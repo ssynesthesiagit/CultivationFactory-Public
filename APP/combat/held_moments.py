@@ -53,11 +53,14 @@ def round_image(ctx: Any, row: dict[str, Any]) -> None:
                                       "hp": target.current_hp, "conditions": list(target.conditions)})
 
 
+# The conditions a return to the kept image can end.
+ORDINARY_CONDITIONS = {"charmed", "frightened", "unconscious", "poisoned", "blinded", "deafened", "stunned",
+                       "paralyzed", "restrained", "prone", "grappled", "incapacitated"}
+
 def round_return(ctx: Any, row: dict[str, Any]) -> None:
     """Back to the kept image: its space (or the nearest free one within 15 feet), its Hit Points if they were more, and without the
     ordinary conditions gained since."""
     from . import zones
-    from .factory_compiler import _KNOWN_TARGET_CONDITIONS
     from .typed_executor import run_effects
 
     engine, target = ctx.engine, ctx.target
@@ -74,7 +77,7 @@ def round_return(ctx: Any, row: dict[str, Any]) -> None:
             zones.note(engine, ctx.source, target, f"{target.display_name} stands where the image was made.")
             zones.on_moved(engine, target, here, target.position, forced=True)
     for held in [held for key, held in target.conditions.items() if key not in image["conditions"]
-                 and held.condition_id.removeprefix(CONDITION_PREFIX) in _KNOWN_TARGET_CONDITIONS]:
+                 and held.condition_id.removeprefix(CONDITION_PREFIX) in ORDINARY_CONDITIONS]:
         engine._remove_condition_instance(target, held.instance_id, ctx.source)
     if image["hp"] > target.current_hp:
         run_effects(ctx, [{"type": "healing", "applies_to": "target", "flat": image["hp"] - target.current_hp}])

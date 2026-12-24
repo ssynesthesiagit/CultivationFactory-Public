@@ -69,7 +69,7 @@ def bears_metal(engine: Any, actor: Any, *, worn_only: bool = False) -> bool:
 
     items = (carrying_of(engine, actor.entity_id) or {}).get("items") or []
     return wielding_a_shield(engine, actor) or any(
-        is_metal(item.get("item_id")) and (item.get("worn") or not worn_only and item.get("weapon_action")) for item in items)
+        is_metal(item.get("item_id")) and item.get("material_id") not in _not_metal() and (item.get("worn") or not worn_only and item.get("weapon_action")) for item in items)
 
 
 def pounds(text: Any) -> float:

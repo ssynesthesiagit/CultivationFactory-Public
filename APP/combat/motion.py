@@ -44,6 +44,7 @@ from itertools import combinations
 from typing import Any, Iterator, NamedTuple
 from . import typed_executor
 from .read_queries import memo
+from .source_compilation import has_trait
 from .space import point
 
 FOCUS = "resource:core.martial_focus"
@@ -113,6 +114,11 @@ def resource_motion_rows(rows, resources, kind):
 
 
 def _holds(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
+    if row.get("self"):  # states the creature must be in, as on the other blocks (an item's part: it is borne)
+        from .event_filters import _in_state
+
+        if not _in_state(engine, actor, actor, row["self"]):
+            return False
     gate = resource_gate(row, actor.resources)
     if gate is not None:
         return gate
@@ -236,9 +242,10 @@ def speed_bonus(engine: Any, actor: Any) -> int:
 
 
 def firm_ground(engine: Any, actor: Any, material: str | None) -> bool:
-    """A condition rule's ``firm_ground``: the materials the creature crosses as stable ground during its own turn."""
-    return engine.state.current_actor_id == actor.entity_id and any(
-        material in (row.get("firm_ground") or ()) for row in typed_executor.condition_rules(actor, engine=engine))
+    """A condition rule's ``firm_ground``: the materials the creature crosses as stable ground during its own turn; the passive trait
+    "walk_on_liquids" stands for water."""
+    return engine.state.current_actor_id == actor.entity_id and (material == "water" and has_trait(engine, actor, "walk_on_liquids") or any(
+        material in (row.get("firm_ground") or ()) for row in typed_executor.condition_rules(actor, engine=engine)))
 
 
 def ignores_difficult(engine: Any, actor: Any) -> bool:

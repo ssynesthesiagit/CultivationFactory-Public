@@ -1525,7 +1525,7 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
     if success and data.get("keeps_hold"):
         payer = engine.state.actors[record.source_actor_id]
         run_effects(zones.context(engine, payer, record.source_definition_id, numbers_of(engine, payer), [held]), data["on_success"])
-    elif success:
+    elif success and not data.get("damages"):  # a blow to what holds it ends the hold only when that breaks
         from .posture import escaped, how_for
 
         freed = [held.conditions[iid] for iid in data.get("guards") or [] if iid in held.conditions]
@@ -1542,7 +1542,7 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
             run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_success"])
         if data.get("frees_another_by") and _last_check(engine) >= dc + data["frees_another_by"]:
             _free_another(ctx, roller, held, record)
-    else:
+    elif not success:
         note(engine, ctx.source, roller, f"{who} fails to break free of {data.get('name') or 'the hold'}.", targets=[held])
         if data.get("on_fail"):
             owner = engine.state.actors[record.source_actor_id]

@@ -714,6 +714,10 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     # Impulse (Heavenly Leap) routes rise and fall in three dimensions just like flight.
     vertical = mode in ("fly", "impulse")
     ceiling = start[2] + budget // engine.grid.square_size_ft if vertical and capability.can_ascend else start[2]
+    from .typed_executor import condition_rules
+    if mode == "fly":  # a rule's ``flight_ceiling_ft``: "cannot fly higher than 20 feet above the ground"; whoever is above it only comes down
+        ceiling = min([ceiling, *(max(start[2], row["flight_ceiling_ft"] // engine.grid.square_size_ft)
+                                  for row in condition_rules(actor, engine=engine) if "flight_ceiling_ft" in row)])
     from . import candidate_knowledge
     if candidate_knowledge.active(engine):
         from .flight_decision import highest_useful

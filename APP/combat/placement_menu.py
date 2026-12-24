@@ -11,7 +11,25 @@ from contextvars import ContextVar
 _QUERY = ContextVar('placement_menu_query', default=False)
 _RANGE = ContextVar('placement_menu_range', default=None)
 _PREVIEW_AIM = ContextVar('placement_menu_preview_aim', default=None)
+_FOES_ONLY = ContextVar('placement_menu_foes_only', default=False)
 CHOICE = 'choice:placement_menu.square'
+
+
+def foes_only():
+    """Whether a square asked about now is of no use when its area catches no enemy (see search())."""
+    return _FOES_ONLY.get()
+
+
+@contextmanager
+def _searching(action):
+    parameters = action.parameters if action is not None else {}
+    may_stand_empty = (action is None or parameters.get('ai_allow_empty_area') or not parameters.get('ai_empty_area_filter', True)
+                       or ((parameters.get('typed') or {}).get('zone_spec') or {}).get('wall'))  # effect_cover.tactical
+    token = _FOES_ONLY.set(not may_stand_empty)
+    try:
+        yield
+    finally:
+        _FOES_ONLY.reset(token)
 
 
 def axes(grid, intent, levels):
@@ -282,7 +300,7 @@ def search(engine, root, context, *, budget=None, exact_cache=None):
     # still owns each action/origin frame; nothing survives this search or is
     # reused by execution/the next decision. annotate() may already own the pass
     # for every root; candidate_pass joins it instead of reopening it.
-    with observed(engine), candidate_pass(engine):
+    with observed(engine), candidate_pass(engine), _searching(action):
         # These are already projected creatures, not hidden battlefield positions.
         for point in [*(a.position for a in context.actors),
                       Position.model_validate(root.metadata['placement_witness'])]:

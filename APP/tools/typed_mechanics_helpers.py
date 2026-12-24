@@ -176,6 +176,19 @@ def _gather_sources() -> list[dict]:
             rows.append({"id": row[key], "name": row["name"], "kind": TREASURE_KIND, "text": section.text, "aspect_id": None, "bible": True,
                          "source": {"path": "authority/bible/" + section.rel_path, "line": section.line_start, "end_line": section.line_end,
                                     "file_sha256": section.file_sha256, "text_sha256": hashlib.sha256(section.text.encode("utf-8")).hexdigest()}})
+    # Weapon enchantments, armour enhancements and item materials: each is a record bound to the item that carries it.
+    for authority, columns in (("Weapon", (("enchantments", "enchantment_id"), ("materials", "material_id"))),
+                               ("Armor", (("enhancements", "enhancement_id"), ("materials", "material_id")))):
+        parts = json.loads((APP / f"authority/Tianxia_Treasure_{authority}_Authority_R1.json").read_bytes())
+        book = parts["sources"]["bible_book6"]
+        lines = (APP / book["path"]).read_text(encoding="utf-8").split("\n")
+        for column, key in columns:
+            for row in parts[column]:
+                start, end = row["source"]["line_start"], row["source"]["line_end"]
+                text = "\n".join(lines[start - 1:end])
+                rows.append({"id": row[key], "name": row["name"], "kind": TREASURE_KIND, "text": text, "aspect_id": None, "bible": True,
+                             "source": {"path": book["path"], "line": start, "end_line": end, "file_sha256": book["sha256"],
+                                        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}})
     # Base abilities the catalog read from the wrong heading or left out (docket 2026-09-28: Dreamscape, the Flower Aspect's
     # Fragrance): their printed text from the compendium, with its path, line and hash.
     fixes = json.loads(BASE_ABILITY_SOURCES.read_text(encoding="utf-8")).get("abilities") or {} if BASE_ABILITY_SOURCES.is_file() else {}
@@ -192,7 +205,7 @@ def _gather_sources() -> list[dict]:
             text = section.text
             source = {**_source({"source_path": fix["source"]["path"], "source_line": section.line_start,
                                   "source_file_sha256": fix["source"]["file_sha256"]}, text)}
-        fixed = {"id": record_id, "name": fix["name"], "kind": "base_ability", "text": text, "aspect_id": fix.get("aspect_id"),
+        fixed = {"id": record_id, "name": fix["name"], "kind": fix.get("kind", "base_ability"), "text": text, "aspect_id": fix.get("aspect_id"),
                  "source": source,
                  **({"granted_with": list(fix["granted_with"])} if fix.get("granted_with") else {})}
         rows = [row for row in rows if row["id"] != record_id] + [fixed]

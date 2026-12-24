@@ -125,7 +125,7 @@ function tableHarness() {
   const slots = new Map(), boardState = {}, messages = [], requests = [], toasts = [], clearedTimers = [];
   app.channel = {postMessage: msg => messages.push(msg)};
   const board = {};
-  for (const name of ["setTokens", "setZones", "setHighlights", "setMovementExplanation", "setFog"]) {
+  for (const name of ["wipe", "setTokens", "setZones", "setHighlights", "setMovementExplanation", "setFog"]) {
     board[name] = value => { boardState[name] = value; };
   }
   const context = createContext({app, board, document, URLSearchParams, refreshSequence: 0, seatReadSequence: 0, feedFollow: {}, enc: encodeURIComponent,

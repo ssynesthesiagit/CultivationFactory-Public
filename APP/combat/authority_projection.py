@@ -93,7 +93,6 @@ def compile_project_character(authority, project_id, sheet, **kwargs):
     """Compile native acquired ownership and preserve the recorded (not refilled) pools."""
     from .factory_compiler import compile_character
     from .gate2_runtime_models import ResourceDefinition
-    from .canonical import canonical_sha256
 
     projected = project_sheet(authority, project_id, sheet)
     bundle = compile_character(projected, **kwargs)
@@ -106,6 +105,4 @@ def compile_project_character(authority, project_id, sheet, **kwargs):
         if row is not None:
             resource['initial'] = row['current']
             ResourceDefinition.model_validate(resource)
-    bundle.pop('bundle_sha256', None)
-    bundle['bundle_sha256'] = canonical_sha256(bundle)
     return bundle

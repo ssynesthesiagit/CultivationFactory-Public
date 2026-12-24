@@ -41,9 +41,9 @@ from .sheet_fields import (
     armor_class_basis, decode as _json, initiative_ability, maximum_hp, overall_cl, published_total,
     canonical_skill_name, published_skill_totals, saving_throw_totals, skill_ability, skill_rows,
 )
-from .treasure_equipment import given_item_key, owned_treasures, project_ability_equipment, stocked, wondrous_equipment
+from .treasure_equipment import (bound, given_item_key, item_parts, kit_armour, owned_treasures, project_ability_equipment, stocked,
+                                 weapon_hits, weapon_profile, wondrous_equipment)
 import path_keys
-from .canonical import canonical_sha256
 from .creature_types import from_record as printed_creature_types
 from .display_text import augment_toggle_label
 from .effect_rows import walk_effects as _walk
@@ -106,103 +106,12 @@ def _dice(text: str) -> tuple[DiceSpec, str]:
     return DiceSpec(count=int(match.group(1)), sides=int(match.group(2)), modifier=0), match.group(3).upper()
 
 
-# An enchantment is automated only when it is plain on-hit damage; anything
-# conditional or situational reaches the GM as a call on the hit.
-_ON_HIT_DAMAGE = re.compile(
-    r"^(?:Whenever|When) (?:you hit (?:(?:a creature or object|a creature|a target|an enemy) )?with (?:the|this) weapon|the weapon hits(?: a creature)?), "
-    r"(?:it|the target|that creature|the attack) (?:takes|deals) an additional (\d+)d(\d+) (\w+) damage", re.I)
-# "... and cannot regain Hit Points until the start of your next turn" (Moonless-Yin Inscription, forged-worker
-# 2026-09-29): the same no-healing rider Unmaking's Execution already types (combat/unmaking.py).
-_NO_HEAL_CLAUSE = re.compile(r"\b(?:and )?(?:it |the target )?(?:can'?t|cannot) regain hit points[^.]*\.?", re.I)
-# "... and its Speed is reduced by N feet until the start of your next turn" (Frost-Meridian Inscription): a real,
-# refreshed-per-hit Speed penalty (combat/typed_executor.py block_speed); the printed stacking cap beyond one hit's
-# worth (Frost-Meridian: "up to a maximum reduction of 15 feet") is not enforced here -- block_speed's own "refresh,
-# don't stack" rule (multiple hits from the same weapon replace the modifier instead of adding it) undershoots the
-# print rather than inventing a multi-hit counter, so the GM is told once per hit rather than trusted to add silently.
-_SPEED_CLAUSE = re.compile(r"\b(?:and )?its speed is reduced by (\d+) feet?[^.]*\.", re.I)
-# Ignite/extinguish toggles with no in-combat consequence on this table (Flame-Vein Inscription): automated as always
-# lit rather than a rarely-touched free toggle button (forged-worker 2026-09-29's call) -- the bonus damage is a plain
-# rider on top of the weapon's own type, not a light source anything here reacts to (no darkvision/stealth check keys
-# off a wielded weapon's flame), so "extinguished" would only ever matter as flavor the GM already narrates freely.
-_LIT_TOGGLE = re.compile(r"\byou can ignite or extinguish[^.]*\.\s*while extinguished[^.]*\.", re.I)
-# "Whenever ... hits a creature/target/enemy that is X, Y, or Z, it takes an additional NdM TYPE damage" (Dream-Piercing
-# Inscription): a real per-hit condition check (combat/ext/forged_treasure.py "conditional_damage"), for the conditions
-# this table actually tracks; a clause this table cannot check (an Aspect-specific state, "affected by a Way of Dreams
-# effect") stays a rider alongside it rather than silently applying or silently dropping.
-_TARGET_STATE_DAMAGE = re.compile(
-    r"^(?:Whenever|When) (?:you hit|the weapon hits) (?:a creature|a target|an enemy) that is (.+?), "
-    r"(?:it|the target) takes an additional (\d+)d(\d+) (\w+) damage", re.I)
-_KNOWN_TARGET_CONDITIONS = {"charmed", "frightened", "unconscious", "poisoned", "blinded", "deafened", "stunned",
-                            "paralyzed", "restrained", "prone", "grappled", "incapacitated"}
-
-
-def _enchantment_on_hit(enchantments: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Keep each attached effect attributable to its independently active property.
-
-    Item-property consumers can suppress one inscription without removing the
-    physical weapon attack or an unrelated inscription on that weapon.
-    """
-    return [{**effect, "item_property": row.get("enchantment_id") or row.get("name")}
-            for row in enchantments or []
-            for effect in _enchantment_effects([row])]
-
-
-def _enchantment_effects(enchantments: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Typed on-hit effects for a treasure weapon's enchantments."""
-    effects: list[dict[str, Any]] = []
-    for row in enchantments or []:
-        text = " ".join(str(row.get("text") or "").split())
-        match = _ON_HIT_DAMAGE.match(text)
-        state_match = None if match else _TARGET_STATE_DAMAGE.match(text)
-        if match:
-            effects.append({"type": "damage", "dice": {"count": int(match.group(1)), "sides": int(match.group(2))},
-                            "damage_types": [match.group(3).lower()], "applies_to": "target", "evidence": text[:200]})
-            rest = re.sub(r"^(?:and|then)\s+", "", text[match.end():].lstrip(",. "), flags=re.I)
-            heal_clause = _NO_HEAL_CLAUSE.search(rest)
-            if heal_clause:
-                effects.append({"type": "healing_reduction", "applies_to": "target", "amount": "none", "evidence": heal_clause.group(0).lstrip("and ")})
-                rest = (rest[:heal_clause.start()] + rest[heal_clause.end():]).strip()
-            speed_clause = _SPEED_CLAUSE.search(rest)
-            if speed_clause:
-                effects.append({"type": "speed", "applies_to": "target", "flat": -int(speed_clause.group(1)),
-                                "expires_on": "START_OF_SOURCE_NEXT_TURN",
-                                "evidence": f"{row.get('name')}: a further hit this round refreshes the -{speed_clause.group(1)} ft "
-                                            "penalty rather than stacking it; watch a printed higher stacking cap by hand."})
-                rest = (rest[:speed_clause.start()] + rest[speed_clause.end():]).strip()
-            rest = _LIT_TOGGLE.sub("", rest).strip(" .,")
-            if rest:
-                effects.append({"type": "rider", "evidence": f"{row.get('name')}: {rest[:300]}"})
-        elif state_match:
-            clause, count, sides, damage_type = state_match.groups()
-            names = [part.strip(" .").lower() for part in re.split(r",|\bor\b", clause) if part.strip(" .")]
-            known = [name for name in names if name in _KNOWN_TARGET_CONDITIONS]
-            unknown = [name for name in names if name not in _KNOWN_TARGET_CONDITIONS]
-            if known:
-                effects.append({"type": "conditional_damage", "applies_to": "target", "when_target_condition": known,
-                                "dice": {"count": int(count), "sides": int(sides)}, "damage_types": [damage_type.lower()],
-                                "evidence": text[:200]})
-                tail = text[state_match.end():].strip(" .")
-                pieces = [piece for piece in (f"also applies if {', '.join(unknown)}" if unknown else "", tail) if piece]
-                if pieces:
-                    effects.append({"type": "rider", "evidence": f"{row.get('name')}: {'; '.join(pieces)[:300]}"})
-            else:
-                effects.append({"type": "rider", "evidence": f"{row.get('name')}: {text[:300]}"})
-        elif text:
-            # Nothing dropped silently (owner 2026-09-29 audit: Balanced-Grip, Cloud-Riding and similar non-hit
-            # enchantments used to vanish -- no automated effect and no GM line either -- whenever their printed text
-            # never says "hit"). What bears on a hit specifically still reaches the GM on each hit (owner 2026-09-29
-            # playtest: Ghost-Slaying, Returning and Soundless Edge inscriptions posted a GM line on every hit); a
-            # passive property with no hit trigger is shown the same way, once per attack with the weapon, rather than
-            # nowhere at all.
-            effects.append({"type": "rider", "evidence": f"{row.get('name')}: {text[:300]}"})
-    return effects
-
 
 def _treasure_row(treasure: dict[str, Any], key: str, inventory_key: str) -> dict[str, Any]:
     return {"item_id": treasure["chassis"]["item_id"], "name": treasure.get("name") or treasure["chassis"]["name"],
             "damage": treasure["chassis"]["damage"], "properties": treasure["chassis"].get("properties") or "",
             "refinement": int(treasure.get("refinement_bonus") or 0), "treasure": True, "key": key,
-            "enchantments": list(treasure.get("enchantments") or []),
+            "enchantments": list(treasure.get("enchantments") or []), "material": treasure.get("material"),
             "inventory_key": inventory_key}
 
 
@@ -277,7 +186,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
     catalog = _authorities()[1]
     carried: list[dict[str, Any]] = []
     treasures = [("treasure_weapon", row) for row in (kit.get("resolved_treasure_weapon"),) if isinstance(row, dict) and row.get("chassis")]
-    treasures += [("treasure_armor", row) for row in (kit.get("resolved_treasure_armor"),) if isinstance(row, dict) and row.get("chassis")]
+    treasures += [(key, row) for key, row in kit_armour(kit, owner_items) if row.get("chassis")]
     treasures += [(given_item_key(index, row), row.get("record") or {}) for index, row in enumerate(owner_items)
                   if isinstance(row, dict) and (row.get("record") or {}).get("chassis")]
     replaced = [str(row["chassis"].get("item_id") or "") for _, row in treasures]
@@ -297,11 +206,19 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
                             "printed": _item_weight(catalog, item.get("item_id")), "category": (catalog.get(item.get("item_id")) or {}).get("armor_category"),
                             "stealth": (catalog.get(item.get("item_id")) or {}).get("stealth"), **item_constraints(item),
                             **({"combat_weapon_key": item["combat_weapon_key"]} if item.get("combat_weapon_key") else {})})
+    mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
     for key, row in treasures:
         chassis = row["chassis"]
+        profile = weapon_profile(row, mechanics)
+        printed = chassis.get("weight") or _item_weight(catalog, chassis.get("item_id"))
+        if "weight_times" in profile and _pounds(printed) is not None:
+            printed = f'{_pounds(printed) * profile["weight_times"]:g} lb'
         carried.append({"key": key, "item_id": str(chassis.get("item_id") or ""), "name": str(row.get("name") or chassis.get("name")), "quantity": 1,
-                        "printed": chassis.get("weight") or _item_weight(catalog, chassis.get("item_id")), "category": chassis.get("armor_category"),
-                        "stealth": chassis.get("stealth"), "treasure": True, "attunement_slots": _treasure_slots(key, row), **item_constraints(row)})
+                        "printed": printed, "category": chassis.get("armor_category"),
+                        "stealth": chassis.get("stealth"), "treasure": True, "on_body": row is kit.get("resolved_treasure_armor"),
+                        "attunement_slots": _treasure_slots(key, row), **item_constraints(row),
+                        **({"material_id": row["material"]["material_id"]} if row.get("material") else {}),
+                        **({"protected": True} if profile.get("protected") else {})})
     for key, row in wondrous_equipment(kit, owner_items):
         carried.append({"key": key, "item_id": str(row.get("treasure_id") or row.get("custom_id") or ""),
                         "name": str(row.get("name") or "Wondrous Treasure"), "quantity": 1,
@@ -326,6 +243,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
                       **item_constraints(row),
                       **({"treasure": True} if row.get("treasure") else {}),
                       **({"combat_weapon_key": row["combat_weapon_key"]} if row.get("combat_weapon_key") else {}),
+                      **({"material_id": row["material_id"]} if row.get("material_id") else {}),
                       **({"attunement_slots": row["attunement_slots"]} if row.get("attunement_slots") else {})})
     capacity = int(15 * int(strength or 10) * _SIZE_CARRY.get(str(identity.get("size") or "medium").lower(), 1))
     # Pounds as text: the bundle's canonical JSON carries no binary floats.
@@ -419,7 +337,7 @@ def _worn_armor_key(carried: list[dict[str, Any]], kit: dict[str, Any] | None = 
     defense beats it is listed but never marked worn, which is the same decision combat/armour.py makes.
     """
     body = [row for row in carried if row.get("category") and row["category"] != "shield"]
-    treasure = next((row for row in body if row.get("treasure")), None)
+    treasure = next((row for row in body if row.get("on_body")), None)
     if kit is not None and base_ac is not None and mods is not None and armour.wearing(base_ac, kit, mods) is None:
         return None
     return (treasure or (body[0] if body else {})).get("key")
@@ -517,10 +435,10 @@ def attunement(kit: dict[str, Any], owner_items: list[dict[str, Any]], chosen: A
 
 
 def _unattuned(kit: dict[str, Any], owner_items: list[dict[str, Any]], attuned: set[str], attunable: set[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """A treasure that needs attunement and isn't attuned fights as its base item: no refinement bonus, no enchantments."""
+    """A treasure that needs attunement and isn't attuned fights as its base item: no refinement bonus, enchantments or material."""
     def plain(row: dict[str, Any]) -> dict[str, Any]:
         name = re.sub(r"\s*\+\d+\b", "", str(row.get("name") or (row.get("chassis") or {}).get("name") or "Treasure")).strip()
-        return {**row, "refinement_bonus": 0, "enchantments": [], "enhancements": [], "unattuned": True, "name": f"{name} (unattuned)"}
+        return {**row, "refinement_bonus": 0, "enchantments": [], "enhancements": [], "material": None, "unattuned": True, "name": f"{name} (unattuned)"}
     kit = dict(kit)
     for key, slot in (("treasure_weapon", "resolved_treasure_weapon"), ("treasure_armor", "resolved_treasure_armor")):
         if key in attunable and key not in attuned and isinstance(kit.get(slot), dict):
@@ -1571,6 +1489,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         act["effects"] = [*(upgrade.get("first") or []), *act["effects"], *added]
         if upgrade.get("paired_while"):
             record["modifier"] = {**record["modifier"], "paired_while": upgrade["paired_while"]}
+        if upgrade.get("paired_joined"):
+            record["modifier"] = {**record["modifier"], "paired_joined": True}
         if upgrade.get("modifier"):
             record["modifier"] = {**record["modifier"], "effects": [*(record["modifier"].get("effects") or []), *upgrade["modifier"]]}
         for option in record.get("options") or []:  # a button does its own effects only, so it takes the added ones too
@@ -1944,7 +1864,7 @@ def _choose_pool(mechanic: dict[str, Any], action_id: str, primary: str, pools: 
 # creature per fight: the counter is widened and the creatures are listed by the per-target section at the end of this module.  Deliberately not matched, left to the GM as printed:
 # once per realm/month/campaign arc/cultivation session/major processing scene, once per item per scene, once per
 # spend/triggering hit, and Blood Mending's "per target, not per use".
-_FIGHT_LIMIT = re.compile(r"\b(?:once|pb times) per (?:(?:target|creature) per )?(?:scene|combat|fight|encounter|day|week|short rest|long rest)\b")
+_FIGHT_LIMIT = re.compile(r"\b(?:once|twice|pb times) per (?:(?:target|creature) per )?(?:scene|combat|fight|encounter|day|week|short rest|long rest)\b")
 
 
 def _fight_limited(mechanic: dict[str, Any]) -> bool:
@@ -2089,7 +2009,8 @@ def _costs_and_ways(mechanic: dict[str, Any], primary: str, pb: int, action_id: 
     limit: list[tuple[str, int]] = []
     if _fight_limited(mechanic):  # owner ruling 2026-09-29: scene/day/week/rest limits are one use per fight
         counter, cost = _uses_of(action_id.split("+")[0] if mechanic.get("same_use") else action_id,
-                                 pb if re.match(r"(text:)?pb times per (scene|\w+ rest)", str(mechanic["use_limit"]).lower()) else 1)
+                                 pb if re.match(r"(text:)?pb times per (scene|\w+ rest)", str(mechanic["use_limit"]).lower())
+                                 else 2 if "twice" in mechanic["use_limit"] else 1)
         extra.append(counter)
         limit = [cost]
     return [*ways[0][1], *limit], extra, choice, [(number, [*costs, *limit], words) for number, costs, words in ways[1:]], variable
@@ -2824,15 +2745,20 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     insight_boundaries: dict[str, dict[str, Any]] = {}
     ids = _admit_insight_ids(ids, mechanics, diagnostics, insight_boundaries)
     admitted_insights = {key for key in ids if key.startswith("insight.")}
-    # A base ability that comes with another record (docket 2026-09-28: the Flower Aspect's Fragrance, missing from the
-    # catalog, comes with Fragrant Veil; tools/build_typed_mechanics_authority.py base_ability_sources.json).
-    ids += [key for key, row in mechanics.items() if row.get("granted_with") and key not in ids and set(row["granted_with"]) & set(ids)]
     # A record printing several abilities under one heading compiles as those abilities (owner 2026-09-26, Yin's
     # "Marking a Creature"; tools/build_typed_mechanics_authority.py apply_splits).
     # Of a Path feature that has the player choose one form, only the chosen form.
     forms = {key: row["parts_of"] for key, row in contracts().items() if row.get("parts_of")}
     treasures = owned_treasures(kit, owner_items, attuning)
     ids += [key for key in treasures if key in mechanics]
+    from .typed_reactions import rules as block_rules
+
+    parts, mechanics = bound(item_parts(equipment.weapons, kit, owner_items), mechanics, block_rules().get("features") or {})
+    ids += parts
+    treasures.update(dict.fromkeys(parts))  # printed charges, as a treasure's
+    # A record that comes with another one (tools/build_typed_mechanics_authority.py base_ability_sources.json): the Flower
+    # Aspect's Fragrance with Fragrant Veil, a Treasure Set's own entry with the piece that wakes it.
+    ids += [key for key, row in mechanics.items() if row.get("granted_with") and key not in ids and set(row["granted_with"]) & set(ids)]
     ids = [child for key in ids for child in ([f"{forms[key]}#{picked(owner_sheet, key)}"] if key in forms else (mechanics.get(key) or {}).get("split_into", [key]))]
     if any(key.startswith("insight.") and key not in admitted_insights for key in ids):
         ids = _admit_insight_ids(ids, mechanics, diagnostics, insight_boundaries)
@@ -2840,7 +2766,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # earned occurrence and its sheet projection). Ownership is an ordered set;
     # occurrence-sensitive providers still read the original owner sheet.
     ids = list(dict.fromkeys(ids))
-    mechanics, item_pools = stocked(treasures, mechanics)
+    mechanics, item_pools = stocked(treasures, mechanics, int(numbers["pb"]))
     ids, mechanics = with_expressions(ids, with_picks(ids, mechanics, owner_sheet), owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], int(numbers["cl"])) for key in ids if key in mechanics}}
     ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])))
@@ -3023,6 +2949,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         weapon_class = str(book_row.get("proficiency_class") or "").lower()
         melee_kind = str(book_row.get("attack_kind") or "").lower() == "melee"
         also_thrown = bool(thrown) and "thrown" in properties.lower() and ("melee" in weapon_class or (not weapon_class and melee_kind))
+        profile = weapon_profile(weapon, mechanics)
+        if thrown and "thrown" in properties.lower():
+            normal_ft, long_ft = normal_ft * profile.get("thrown_times", 1), long_ft * profile.get("thrown_times", 1)
+        elif thrown:  # a bow, crossbow or sling
+            normal_ft += profile.get("ranged_add_ft", 0)
         # Loading: one shot per action whatever Extra Attack allows. Heavy: Disadvantage without Strength 13 (melee)
         # or Dexterity 13 (ranged), as does Treasury and Armory's "Strength 13" (2024 rules).
         count = 1 if _has_property(properties, "Loading") else attacks
@@ -3043,14 +2974,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                  **weapon_delivery_flags({**book_row, "properties": properties}), "proficient": proficient[index],
                                  # A weapon a Qualifying Pair is made of (Cyclone Cut's "each weapon in your Qualifying Pair").
                                  "pairable": index in pairable and (mixed or _one_handed_melee(weapon))})
-        enchantment_hits = _enchantment_on_hit(weapon["enchantments"])
+        part_hits = weapon_hits(weapon, mechanics)
         extra_hits = passive_on_hit("weapon")
         save_dc = 8 + pb + mods.get(ability, 0)  # a mastery's or maneuver's save, as in the 2024 masteries
         reach = int(special.get("reach_ft") or 0) or _melee_reach(properties)
         # The weapon's mastery: the 2024 property of its nearest 5e weapon, on every attack with it.
         mastery = special.get("mastery") if _mastery_allowed(rules, weapon["item_id"], proficient[index], aspects) else None
         mastery_hits, mastery_misses = _mastery_effects(mastery, mods.get(ability, 0), _weapon_damage_types(printed_damage)[0])
-        on_hit = [{"type": "damage", "weapon_damage": True}, *enchantment_hits, *extra_hits, *mastery_hits,
+        on_hit = [{"type": "damage", "weapon_damage": True}, *part_hits, *extra_hits, *mastery_hits,
                   *((made_by or {}).get("on_hit") or [])]
         opens = [offhand_flag(other) for other in pairable if index in pairable
                  and (other != index or _has_property(properties, "Paired"))]
@@ -3142,13 +3073,13 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 "weapon": {"damage": {"count": dice.count, "sides": dice.sides, "modifier": damage_bonus}, "damage_type": damage_type,
                            "damage_types": list(dict.fromkeys([*_weapon_damage_types(printed_damage), *((made_by or {}).get("damage_types") or [])])),
                            "ability": ability, "ability_modifier": mods.get(ability, 0), "properties": properties,
-                           "implement_id": weapon["item_id"], "weapon_family": weapon.get("weapon_family"),
+                           "implement_id": weapon["item_id"], "key": weapon["inventory_key"], "weapon_family": weapon.get("weapon_family"),
                            # Delivery is per compiled variant: a thrown melee
                            # weapon has both a melee attack and a ranged throw.
                            "attack_delivery": "ranged" if ranged else "melee",
                            "omits_ability_damage": unmodified,
                            **({"in_state": [{**held, "damage": {**held["damage"], "modifier": bonus if held.get("ability") else damage_bonus}} for held in paired_states
-                                            if offhand or not held.get("ability")]} if paired_states else {}), **({"refinement": weapon["refinement"]} if weapon["refinement"] else {})},
+                                            if offhand or not held.get("ability")]} if paired_states else {}), **({"refinement": weapon["refinement"]} if weapon["refinement"] else {}), **({"reroll_ones": True} if profile.get("reroll_ones") else {})},
                 "duration": {"kind": "instant"}, "range_ft": normal_ft if ranged else None, "long_range_ft": long_ft if ranged else None,
                 **({"weapon_methods": [name for name, _method in methods]} if methods else {}),
                 "riders": [], "source": weapon["item_id"], **({"made_by": made_by["feature_id"]} if made_by else {}), **labels, "proficient": proficient[index], "mastery": mastery,
@@ -3164,7 +3095,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             from .loadout import traits as thrown_traits
 
             traits = thrown_traits({"owned_ids": ids, "weapon": weapon, "typed": typed,
-                                    "actor_id": actor_id, "action_id": variant_id})
+                                    "actor_id": actor_id, "action_id": variant_id,
+                                    "returns": profile.get("returns")})
             if traits is not None:
                 typed.update(traits)
             if extra.get("spend_focus"):  # Ambidexterity: the Martial Focus is expended when it is used
@@ -3172,7 +3104,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             per_hit = (dice.count * (dice.sides + 1)) // 2 + damage_bonus + sum(
                 (row["dice"]["count"] * (row["dice"]["sides"] + 1) // 2
                  if row.get("type") == "damage" and row.get("dice") else int(row.get("expected_damage") or 0))
-                for row in enchantment_hits)
+                for row in part_hits)
             actions.append(ActionDefinition(
                 source_definition_id=variant_id, display_name=display_name, owner_id=actor_id,
                 economy=economy, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
@@ -3405,6 +3337,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                     typed["unless_state"] = option["unless_state"]
                 if option.get("needs"):  # a state its user must be in for this option
                     typed["needs"] = option["needs"]
+                if option.get("once_group"):  # options that share one use a turn
+                    typed["once_group"] = option["once_group"]
                 _printed_attack_ranges(typed, {**mechanic, 'range': option_range})
                 option_key = f"{mechanic_id}#opt{index}"
                 own = option.get("economy") or (option.get("activation") or {}).get("economy")  # an option's own action, beside a rite's too
@@ -3438,55 +3372,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         built[mechanic_id] = {"action_id": action_id, "name": mechanic.get("act_name") or mechanic["name"], "economy": economy, "target_kind": target_kind,
                               "range_ft": range_ft, "costs": list(costs), "typed": typed, "mechanic": mechanic, "modifiers": []}
         option_index[mechanic_id] = [mechanic_id, *_add_ways(built, mechanic_id, other_ways)]
-
-    # A compiled generic reaction whose printed activation requires a state
-    # (activation_requirements.compile_state_requirement). Pure transform over one
-    # row; None retains it. Every other reaction keeps the row it compiled to.
-    from .technique_interception import compile_state_requirement
-    for _reaction_key in list(generic_reactions):
-        _reaction_row = generic_reactions[_reaction_key]
-        _reaction_mechanic_id = str(_reaction_row.get("feature_id") or "")
-        _sealed = compile_state_requirement(_reaction_row,
-            {"owner_sheet": owner_sheet, "owned_ids": owned_ids, "numbers": dict(numbers),
-             "mechanic_id": _reaction_mechanic_id,
-             "mechanic": mechanics.get(_reaction_mechanic_id)})
-        if _sealed is not None:
-            generic_reactions[_reaction_key] = _sealed
-
-    # A modifier that names a generic reaction (e.g. Draw Past / Hand on the Wrist -> Flowing Response)
-    # attaches to it directly: it never enters ``built``, so apply_modifiers below cannot see it
-    # (owner 2026-09-25).
-    reaction_modifier_rows, reaction_modifier_ids = _attach_reaction_modifiers(generic_reactions, owned, mechanics, set(blocks["automated"]),
-                                                                               primary=primary, pools=pools)
-
-    # Talents that change other abilities (owner 2026-09-25): an always-on modifier becomes part of the
-    # ability it changes; an optional one ("you may...") is its own choice, "Water Lash + Water Whip".
-    modifier_rows = reaction_modifier_rows + apply_modifiers(built, owned, mechanics, primary, pools,
-                                                             automated=set(blocks["automated"]) | reaction_modifier_ids,
-                                                             foundation_resource=foundation_resource, option_index=option_index)
-    for row in built.values():
-        row_numbers = row['typed']['numbers'] if row['typed'].get('source') in subpath_grants else numbers
-        actions.append(_action_definition(row, actor_id, row_numbers))
-        for variant in row["variants"]:
-            actions.append(_action_definition(variant, actor_id, row_numbers))
-        # Which augments the next use carries: a free toggle for each, and one to clear them (owner 2026-09-27, any number
-        # of augments on one use; combat/zones.py augments_of).
-        for augment in (row.get("loadout") or {}).get("augments") or []:
-            for key, label, effect in ((augment["key"], augment["name"], {"type": "toggle_augment", "family": row["action_id"], "augment": augment["key"]}),):
-                actions.append(ActionDefinition(
-                    source_definition_id=f"{row['action_id']}.toggle.{hashlib.sha256(key.encode()).hexdigest()[:8]}",
-                    display_name=augment_toggle_label(row["name"], label), owner_id=actor_id, economy=EconomyKind.NONE, resolution_kind="TYPED",
-                    target_kind="SELF", parameters={"typed": {"effects": [effect], "numbers": numbers, "duration": {"kind": "instant"}, "riders": []},
-                                                    "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": key,
-                                                    "augment_name": label, "augment_family_name": row["name"]}))
-        if row.get("loadout"):
-            actions.append(ActionDefinition(
-                source_definition_id=f"{row['action_id']}.toggle.none", display_name=augment_toggle_label(row["name"], None), owner_id=actor_id,
-                economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                parameters={"typed": {"effects": [{"type": "toggle_augment", "family": row["action_id"], "augment": None}], "numbers": numbers,
-                                      "duration": {"kind": "instant"}, "riders": []},
-                            "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": None,
-                            "augment_family_name": row["name"]}))
 
     # Forged Techniques (combat/forged.py; owner 2026-09-27): the Base Form carries the Primary Aspect Effect's typed
     # core -- a Strike with the character's weapon, a Burst as an area save, an Aura or Zone left on the map -- with
@@ -3550,7 +3435,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  "weapon": None, "duration": mechanic.get("duration") or {"kind": "instant"},
                  "area": _aimed_area(mechanic, numbers.get("cl")),
                  "range_ft": range_ft, "source": technique_id, "typing_status": mechanic.get("typing_status"),
-                 "coverage": mechanic.get("coverage"), "forged_from": mechanic["forged_from"], "base_form": mechanic["base_form"]}
+                 "coverage": mechanic.get("coverage"), "aspect": mechanic.get("aspect_id"),
+                 "forged_from": mechanic["forged_from"], "base_form": mechanic["base_form"]}
         # Preserve printed ownership/limit provenance for opaque forged action
         # IDs. This is descriptive metadata; the existing fight-use policy and
         # costs above remain authoritative. Old bundles are never recompiled.
@@ -3562,14 +3448,58 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             # A Strike is "weapon or unarmed delivery": without a fitting weapon it is an Unarmed Strike (1 + Strength).
             strength = mods.get("STR", 0)
             typed["unarmed_fallback"] = {"attack_bonus": pb + strength, "weapon": unarmed_strike_weapon(strength)}
-        actions.append(ActionDefinition(
-            source_definition_id=action_id, display_name=name, owner_id=actor_id,
-            economy=EconomyKind.ACTION if economy == "action" else EconomyKind.BONUS_ACTION,
-            resolution_kind="TYPED", target_kind=target_kind, range_ft=range_ft,
-            radius_ft=(mechanic.get("area") or {}).get("size_ft"), costs=tuple(costs),
-            concentration=bool((mechanic.get("duration") or {}).get("concentration")),
-            parameters={"typed": typed, "expected_damage": _expected_damage(mechanic["effects"], numbers, source=technique_id)},
-        ))
+        # A row like any ability's, so the talents that change abilities (apply_modifiers below) reach it too.
+        built[technique_id] = {"action_id": action_id, "name": name, "economy": economy, "target_kind": target_kind,
+                               "range_ft": range_ft, "costs": costs, "typed": typed, "mechanic": mechanic, "modifiers": []}
+
+    # A compiled generic reaction whose printed activation requires a state
+    # (activation_requirements.compile_state_requirement). Pure transform over one
+    # row; None retains it. Every other reaction keeps the row it compiled to.
+    from .technique_interception import compile_state_requirement
+    for _reaction_key in list(generic_reactions):
+        _reaction_row = generic_reactions[_reaction_key]
+        _reaction_mechanic_id = str(_reaction_row.get("feature_id") or "")
+        _sealed = compile_state_requirement(_reaction_row,
+            {"owner_sheet": owner_sheet, "owned_ids": owned_ids, "numbers": dict(numbers),
+             "mechanic_id": _reaction_mechanic_id,
+             "mechanic": mechanics.get(_reaction_mechanic_id)})
+        if _sealed is not None:
+            generic_reactions[_reaction_key] = _sealed
+
+    # A modifier that names a generic reaction (e.g. Draw Past / Hand on the Wrist -> Flowing Response)
+    # attaches to it directly: it never enters ``built``, so apply_modifiers below cannot see it
+    # (owner 2026-09-25).
+    reaction_modifier_rows, reaction_modifier_ids = _attach_reaction_modifiers(generic_reactions, owned, mechanics, set(blocks["automated"]),
+                                                                               primary=primary, pools=pools)
+
+    # Talents that change other abilities (owner 2026-09-25): an always-on modifier becomes part of the
+    # ability it changes; an optional one ("you may...") is its own choice, "Water Lash + Water Whip".
+    modifier_rows = reaction_modifier_rows + apply_modifiers(built, owned, mechanics, primary, pools,
+                                                             automated=set(blocks["automated"]) | reaction_modifier_ids,
+                                                             foundation_resource=foundation_resource, option_index=option_index)
+    for row in built.values():
+        row_numbers = row['typed']['numbers'] if row['typed'].get('source') in subpath_grants else numbers
+        actions.append(_action_definition(row, actor_id, row_numbers))
+        for variant in row["variants"]:
+            actions.append(_action_definition(variant, actor_id, row_numbers))
+        # Which augments the next use carries: a free toggle for each, and one to clear them (owner 2026-09-27, any number
+        # of augments on one use; combat/zones.py augments_of).
+        for augment in (row.get("loadout") or {}).get("augments") or []:
+            for key, label, effect in ((augment["key"], augment["name"], {"type": "toggle_augment", "family": row["action_id"], "augment": augment["key"]}),):
+                actions.append(ActionDefinition(
+                    source_definition_id=f"{row['action_id']}.toggle.{hashlib.sha256(key.encode()).hexdigest()[:8]}",
+                    display_name=augment_toggle_label(row["name"], label), owner_id=actor_id, economy=EconomyKind.NONE, resolution_kind="TYPED",
+                    target_kind="SELF", parameters={"typed": {"effects": [effect], "numbers": numbers, "duration": {"kind": "instant"}, "riders": []},
+                                                    "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": key,
+                                                    "augment_name": label, "augment_family_name": row["name"]}))
+        if row.get("loadout"):
+            actions.append(ActionDefinition(
+                source_definition_id=f"{row['action_id']}.toggle.none", display_name=augment_toggle_label(row["name"], None), owner_id=actor_id,
+                economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
+                parameters={"typed": {"effects": [{"type": "toggle_augment", "family": row["action_id"], "augment": None}], "numbers": numbers,
+                                      "duration": {"kind": "instant"}, "riders": []},
+                            "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": None,
+                            "augment_family_name": row["name"]}))
 
     # Immortal Arts: owner_sheet["immortal_arts"] is a list, a single dict, or null (owner 2026-09-26).
     immortal_actions, immortal_reactions, immortal_resources = _compile_immortal_arts(
@@ -3857,8 +3787,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             typed.update(option_of=part["part_of"], option_label=part["name"])
         if ((typed or {}).get("own_economy") or (part.get("activation") or {}).get("economy")) == "ritual":  # too long for a fight: chosen while setting it up (combat/prefight.py)
             row.parameters["before_fight"] = True
-        if part.get("once_group"):  # "1/turn" shared by every button of one benefit
-            row.parameters["blocked_by_turn_flag"] = f"typed_once_turn:{part['once_group']}"
+        if group := (typed or {}).get("once_group") or part.get("once_group"):  # "1/turn" shared by every button of one benefit
+            row.parameters["blocked_by_turn_flag"] = f"typed_once_turn:{group}"
         if part.get("state"):
             if isinstance(part["state"], list) or " " in part["state"]:  # phrases of combat/event_filters.py ("marked ...")
                 row.parameters["needs"] = part["state"] if isinstance(part["state"], list) else [part["state"]]
@@ -3890,6 +3820,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             # Keep _gm_text's build-choice use below on the original rules.
             from .display_text import plain as player_prose
             typed["gm_text"] = player_prose(_rules_text().get(str(typed.get("option_of") or typed.get("source") or "")))
+        elif row.resolution_kind == "TYPED" and isinstance(typed, dict) and (rows := typed.get("effects")) and all(
+                e.get("type") == "save" and e.get("applies_to") == "self" and not e.get("on_success") for e in rows):
+            row.parameters["inert"] = True  # it can only hurt whoever presses it: off the computer's menu, the player's to press
         if isinstance(typed, dict):  # its targets must hear the user (Deafened, 2024); its shots ignore Half Cover
             record = mechanics.get(str(typed.get("option_of") or typed.get("source") or "")) or {}
             typed.update({flag: True for flag in ("requires_hearing", "ignores_half_cover", "ignores_cover", "through_solid") if record.get(flag)})
@@ -4044,7 +3977,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         for resource_id, _amount in action.costs:
             if resource_id.startswith("resource:uses.") and resource_id not in declared:
                 declared.add(resource_id)
-                resources.append(_use_counter(resource_id))
+                limit = str(mechanics.get(resource_id[len("resource:uses."):], {}).get("use_limit") or "").lower().removeprefix("text:")
+                resources.append(_use_counter(resource_id, pb if limit.startswith("pb times") else 1))
     resources = per_target_counters(resources, mechanics)  # "once per creature per rest": the limit is kept per creature
     from .dynamic_size import category_name
     armor_terms: list[dict[str, Any]] = []
@@ -4247,7 +4181,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     if admission_ids:
         bundle["source_acquisitions"] = copy.deepcopy(owner_sheet["combat_acquisitions"])
     stamp_source_levels(bundle, source_levels)
-    bundle["bundle_sha256"] = canonical_sha256(bundle)
     return bundle
 
 
@@ -4290,7 +4223,8 @@ def _conducted(actions: list[ActionDefinition], weapon_kinds: list[dict[str, Any
     aimed at a single creature. An owned record's ``conducts`` rows say with what: ``family`` (and ``kind``) of weapon, ``qi`` more it
     costs, ``before`` (effects that come first: where the shot starts), ``within_ft`` the farthest technique it takes, ``longer`` (the longer of the two ranges counts), ``needs`` (a state of its user)
     and ``ability`` (the attack's own, for a weapon that may use another; "key": the user's Qi Cultivation key ability; a row with
-    nothing but that gives it to all the others). A miss delivers nothing;
+    nothing but that gives it to all the others); ``volley`` ("pb"): on the Attack action it may ride up to that many of the weapon's attacks,
+    1 Qi for each after the first, what it does for its user still once. A miss delivers nothing;
     a hit deals the weapon's damage, then does all the technique does."""
     from .action_variants import extend_variant
 
@@ -4324,7 +4258,7 @@ def _conducted(actions: list[ActionDefinition], weapon_kinds: list[dict[str, Any
                                                                  for effect in copy.deepcopy(swing["effects"])], carries=len(carried) - 1, carried_by="armament")
                 else:
                     own.update(effects=[*copy.deepcopy(row.get("before") or []), {"type": "attack", "attack_kind": "weapon", "count": 1, "on_hit": carried}], carries=len(carried) - 1, carried_by=row["family"],
-                               weapon_delivery={key: row.get(key) for key in ("family", "kind", "ability")} | ({"longer": base.range_ft} if row.get("longer") else {}))
+                               weapon_delivery={key: row.get(key) for key in ("family", "kind", "ability", "volley")} | ({"longer": base.range_ft} if row.get("longer") else {}))
                 parameters = {key: value for key, value in base.parameters.items() if key != "augment_loadout"} | {"typed": own}
                 needs = [row["needs"]] if row.get("needs") and not (way == "armament" and row["needs"].startswith("moved ")) else []  # the Armament goes to its target itself
                 if needs or way == "armament":  # states of its user (combat/event_filters.py)
@@ -4445,6 +4379,36 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
             # A line or burst of the weapon's cuts keeps its own aim.
             **({} if (typed.get("area") or {}).get("size_ft") else {"target_kind": "HOSTILE_ENTITY", "range_ft": delivery_range, "radius_ft": None}),
             "parameters": {**row.parameters, "typed": new_typed, "expected_damage": per_attack * count + int(row.parameters.get("expected_damage") or 0)}}))
+        if (conducted or {}).get("volley") and row.economy is EconomyKind.ACTION:
+            out += _volleys(out[-1], base, actions, per_attack)
+    return out
+
+
+def _volleys(carrier: ActionDefinition, base: ActionDefinition, actions: list[ActionDefinition], per_attack: int) -> list[ActionDefinition]:
+    """A technique carried by one attack of a weapon (_conducted), carried by more of them for 1 Qi each: by the Attack action's
+    others, or by the attack that follows as a Bonus Action (Barrage). What it does for its user comes once."""
+    from .action_variants import extend_variant
+
+    qi, typed = RESOURCE_IDS["qi"], carrier.parameters["typed"]
+    strike, carried = next(effect for effect in typed["effects"] if effect.get("type") == "attack"), int(carrier.parameters["expected_damage"]) - per_attack
+    flag, out = f"carried:{carrier.source_definition_id}", []
+    for count in range(2, min(int(base.parameters["typed"]["effects"][0].get("count") or 1), int(typed["numbers"]["pb"])) + 1):
+        costs = tuple({**dict(carrier.costs), qi: dict(carrier.costs).get(qi, 0) + count - 1}.items())
+        more = {**strike, "count": count, "on_hit": [{**hit, "first_hit_only": True} if hit.get("applies_to") == "self" else hit for hit in strike["on_hit"]]}
+        out.append(extend_variant(carrier.model_copy(update={
+            "source_definition_id": f"{carrier.source_definition_id}_x{count}", "display_name": f"{carrier.display_name}, {count} attacks", "costs": costs,
+            "parameters": {**carrier.parameters, "expected_damage": (per_attack + carried) * count,
+                           "typed": {**typed, "effects": [more if effect is strike else effect for effect in typed["effects"]]}}}),
+            choice("volley", f"x{count}", f"{count} attacks carry it", cost_delta(costs, carrier.costs))))
+    for follow in actions:
+        if follow.source_definition_id.startswith(f"{base.source_definition_id}#follow_up_") and (follow.parameters["typed"]["effects"][0]).get("type") == "attack":
+            shot = {**follow.parameters["typed"]["effects"][0], "on_hit": [hit for hit in strike["on_hit"] if hit.get("applies_to") != "self"]}
+            typed.setdefault("opens", []).append(flag)
+            out.append(follow.model_copy(update={
+                "source_definition_id": f"{carrier.source_definition_id}_{follow.source_definition_id.rsplit('#', 1)[1]}",
+                "display_name": f"{follow.display_name}, carrying {carrier.display_name}", "costs": (*follow.costs, (qi, 1)),
+                "parameters": {**follow.parameters, "requires_turn_flag": flag, "expected_damage": int(follow.parameters["expected_damage"]) + carried,
+                               "typed": {**typed, "opens": [], "weapon": follow.parameters["typed"]["weapon"], "effects": [shot]}}}))
     return out
 
 
@@ -5418,12 +5382,16 @@ def _sorted_skipped(skipped: dict[str, list[str]], actions: list[ActionDefinitio
     """The sheet's "not automated yet" lists, kept honest:
     an area talent the fight runs as a shape of its area (Numbing Darkness), and Clearsight, are not skipped; a choice
     made when the character is built (a Subpath, an Ability Score Improvement, an Aspect's Training grants) is listed as
-    "build" -- its result is already in the build; a ritual is "outside" fights."""
+    "build" -- its result is already in the build; a ritual, and a complete treasure that does nothing in a fight, is
+    "outside" fights."""
     shaped = {str(shape.get("name")) for row in actions for shape in ((((row.parameters or {}).get("typed") or {}).get("zone_spec") or {}).get("shapes") or {}).values()
               if shape.get("triggers") or shape.get("inside") or shape.get("move_through")}
     shaped |= {str(mechanics[mid].get("name")) for mid in owned if mid in mechanics
                and re.search(r"immune to negative effects (?:created by|of) your", _rules_text().get(mid) or "", re.I)}
     shaped |= {str(mechanics[mid].get("name")) for mid in owned if mid in mechanics and mid in HANDLED_IN_CODE}
+    # A weapon's material or enchantment has no button or modifier of its own: it is in the weapon's attack.
+    shaped |= {str(mechanics[mid].get("name")) for mid in owned if mid in mechanics
+               and (mechanics[mid].get("weapon_hits") or mechanics[mid].get("weapon_profile"))}
     # An ability whose whole effect is the area it leaves (Darkness) has no typed effects but runs as a zone.
     shaped |= {str((mechanics.get(str(typed.get("option_of") or typed.get("source") or "")) or {}).get("name"))
                for row in actions for typed in [((row.parameters or {}).get("typed") or {})] if typed.get("zone_spec")}
@@ -5437,7 +5405,8 @@ def _sorted_skipped(skipped: dict[str, list[str]], actions: list[ActionDefinitio
             name = str(mechanics[mid].get("name"))
             if _BUILD_CHOICE.match(_gm_text(mid, 400)):
                 labels.setdefault(name, "build")
-            elif (mechanics[mid].get("activation") or {}).get("economy") == "ritual":
+            elif (mechanics[mid].get("activation") or {}).get("economy") == "ritual" \
+                    or mechanics[mid].get("kind") == "treasure" and mechanics[mid].get("coverage") == "FULL":
                 labels.setdefault(name, "outside")
     out = {**skipped}
     sorted_out: dict[str, list[str]] = {"build": [], "outside": [], "definition": [], "table": []}
@@ -6837,7 +6806,17 @@ def _changed(effects: list[dict[str, Any]], modifier: dict[str, Any]) -> list[di
         for row in _every_row(tree):
             if row.get("type") == change["type"] and row.get("name") == change.get("name", row.get("name")):
                 row.update(copy.deepcopy(change["set"]))
+    if modifier.get("amount_plus"):  # "+PB damage/healing": the technique's first damage or healing grows by that much
+        row = next((row for row in _walk(tree) if row.get("type") in ("damage", "extra_damage", "healing")), None)
+        if row is not None:
+            had = row.get("formula")
+            row["formula"] = f"{had}+{modifier['amount_plus']}" if had not in (None, "none") else modifier["amount_plus"]
     for row in _walk(tree):
+        if modifier.get("turns_plus") and row.get("type"):  # "+1 round": what lasts until somebody's next turn lasts one more
+            from .typed_executor import _turn_edge
+
+            if _turn_edge(row):
+                row["turns"] = row.get("turns", 1) + modifier["turns_plus"]
         if modifier.get("duration_times") and row.get("duration"):
             row["duration"] = _longer(row["duration"], modifier)
         if modifier.get("wall") and row.get("wall"):  # {"hp": "cl", "length_ft": 5}: the wall it raises has that much more
@@ -6881,6 +6860,8 @@ def _meets_requirements(row: dict[str, Any], requires: dict[str, Any] | None) ->
     if requires.get("concentration") and not ((row.get("typed") or {}).get("duration") or {}).get("concentration"):
         return False
     typed = row.get("typed") or {}
+    if requires.get("joins_aspects") and not row["mechanic"].get("joins_aspects"):
+        return False
     if requires.get("aspects") and typed.get("aspect") not in requires["aspects"]:
         return False
     if requires.get("has_area") and not typed.get("area"):
@@ -7082,8 +7063,8 @@ def _pays(modifier: dict[str, Any]) -> bool:
 def _free_and_harmless(modifier: dict[str, Any], spend: list[tuple[str, int]]) -> bool:
     """An option with no cost, no condition and no downside is simply always used (owner 2026-09-25:
     a separate "+ X" choice that is always better is clutter)."""
-    if spend or _pays(modifier) or modifier.get("precondition"):
-        return False
+    if spend or _pays(modifier) or modifier.get("precondition") or modifier.get("one_a_turn"):
+        return False  # "once a turn" is only kept on a choice: folded in, it would change every use
     # Replacing an effect removes part of the printed ability. Even when the
     # replacement is beneficial and costs nothing, choosing it is meaningful:
     # optional replacements must leave the original ability available.
@@ -7169,7 +7150,8 @@ def _modifier_payments(modifier: dict[str, Any], base_costs: list[tuple[str, int
         if resource == focus:
             return costs if any(paid == focus for paid, _ in costs) else [*costs, (focus, amount)]
         if any(paid == resource for paid, _ in costs):
-            return [(paid, due + amount if paid == resource else due) for paid, due in costs]
+            # A discount never takes a price below 1 ("reduce the CP cost by 1 (min 1)").
+            return [(paid, max(due + amount, min(due, 1)) if paid == resource else due) for paid, due in costs]
         return [*costs, (resource, amount)]
 
     named_names = {row["resource_id"]: row["name"] for row in _named_list(foundation_resource)}
@@ -7522,6 +7504,8 @@ def _modifier_area_duration(modifier: dict[str, Any], typed: dict[str, Any]) -> 
         typed["numbers"] = {**typed["numbers"], "attack_bonus": int(typed["numbers"]["attack_bonus"]) + modifier["attack_plus"]}
     if modifier.get("one_a_turn"):
         typed["one_a_turn"] = modifier["one_a_turn"]
+    if modifier.get("counter_disadvantage"):  # a counter against it is rolled with Disadvantage
+        typed["numbers"] = {**typed["numbers"], "counter_disadvantage": True}
     if modifier.get("area_size_ft"):
         area = {"shape": modifier.get("area_shape") or "sphere", "size_ft": int(modifier["area_size_ft"])}
         if modifier.get("area_size_ft_by_cl"):
@@ -7594,16 +7578,21 @@ def _augmented_duration(duration: dict[str, Any], traits: dict[str, bool]) -> di
 
 def _augments_exclude(one: dict[str, Any], other: dict[str, Any], cl: int = 0) -> bool:
     """Two augments that never share a use: two options of one menu (its record's "together": N, "together_from_cl" lets N of them),
-    or one whose record excludes the other (Eternal Darkness is stationary, so it cannot carry Clinging Darkness)."""
-    return (one["key"] == other["key"] and _together(one["modifier"], cl) < 2 or other["key"] in (one["modifier"].get("excludes") or ())
+    one whose record excludes the other (Eternal Darkness is stationary, so it cannot carry Clinging Darkness), or two that
+    share one once-a-turn word (``one_a_turn``: "apply one Modulation talent")."""
+    once = one["modifier"].get("one_a_turn")
+    return (bool(once) and once == other["modifier"].get("one_a_turn") and one["key"] != other["key"]
+            or one["key"] == other["key"] and _together(one["modifier"], cl) < 2 or other["key"] in (one["modifier"].get("excludes") or ())
             or one["key"] in (other["modifier"].get("excludes") or ()))
 
 
-def _go_together(parts: list[dict[str, Any]], cl: int = 0) -> bool:
+def _go_together(parts: list[dict[str, Any]], cl: int = 0, joined: bool = False) -> bool:
     """Whether these augments can share one use: none excludes another, but for one pair that its owner may join while in a
-    state (``paired_while``: "apply two Blast Types to every blast")."""
+    state (``paired_while``: "apply two Blast Types to every blast"), or on a technique that joins two Aspects
+    (``paired_joined``: two different Modulations on one Forged Technique)."""
     clashes = [(one, other) for number, one in enumerate(parts) for other in parts[number + 1:] if _augments_exclude(one, other, cl)]
-    return not clashes or len(clashes) == 1 and clashes[0][0]["key"] != clashes[0][1]["key"] and bool(clashes[0][0]["modifier"].get("paired_while"))
+    return not clashes or len(clashes) == 1 and clashes[0][0]["key"] != clashes[0][1]["key"] and bool(
+        clashes[0][0]["modifier"].get("paired_while") or joined and clashes[0][0]["modifier"].get("paired_joined"))
 
 
 def _serves(part: dict[str, Any], other: dict[str, Any]) -> bool:
@@ -7631,10 +7620,11 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
     pool_ids = set(RESOURCE_IDS.values()) - {RESOURCE_IDS["martial_focus"]}
     legal = [[number] for number in range(len(singles))]
     cl = int((base["typed"].get("numbers") or {}).get("cl") or 0)
+    joined = bool(base["mechanic"].get("joins_aspects"))
 
     def full(parts: list[dict[str, Any]], other: dict[str, Any]) -> bool:
         menu = sum(part["key"] == other["key"] for part in parts)
-        return bool(menu) and menu >= _together(other["modifier"], cl) or not _go_together([*parts, other], cl)
+        return bool(menu) and menu >= _together(other["modifier"], cl) or not _go_together([*parts, other], cl, joined)
 
     for picks in legal:  # grows while it is read: every legal set, one more augment at a time
         parts = [singles[number]["_compose"] for number in picks]
@@ -7660,7 +7650,8 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
                 effects = _changed(effects, modifier)
                 if modifier.get("extra_cp"):
                     pool = next((resource for resource, _ in costs if resource in pool_ids), RESOURCE_IDS[primary])
-                    costs = [(resource, amount + (modifier["extra_cp"] if resource == pool else 0)) for resource, amount in costs]
+                    costs = [(resource, max(amount + modifier["extra_cp"], min(amount, 1)) if resource == pool else amount)
+                             for resource, amount in costs]
                     if not any(resource == pool for resource, _ in costs):
                         costs.append((pool, int(modifier["extra_cp"])))
                 if modifier.get("martial_focus") and not any(resource == RESOURCE_IDS["martial_focus"] for resource, _ in costs):
@@ -7705,6 +7696,7 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
                                                                      if _serves(variant["_compose"], other["_compose"])]} if variant in needing else {}),
                                                        **({"paired_while": variant["_compose"]["modifier"]["paired_while"]}
                                                           if variant["_compose"]["modifier"].get("paired_while") else {}),
+                                                       **({"paired_joined": True} if joined and variant["_compose"]["modifier"].get("paired_joined") else {}),
                                                        **({"exclude_reason": variant["_compose"]["modifier"]["exclude_reason"]}
                                                           if variant["_compose"]["modifier"].get("exclude_reason") else {})}
                                                       for variant in singles]}

@@ -1,7 +1,7 @@
 {
   "schema": "TianxiaCombat.Materials.v1",
   "not_metal": [
-    "tianxia.mortal.armor.beast_hide_harness",
+    "tianxia.treasure.armor_material.spirit_beast_bone_lamellae", "tianxia.mortal.armor.beast_hide_harness",
     "tianxia.mortal.armor.lacquered_leather",
     "tianxia.mortal.armor.padded_battle_robes",
     "tianxia.mortal.weapon.bang",

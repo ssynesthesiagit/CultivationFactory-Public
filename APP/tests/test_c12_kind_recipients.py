@@ -115,8 +115,6 @@ def test_excluded_context_target_does_not_veto_other_recipients(tmp_path, recipi
         typed = action["parameters"]["typed"]
         typed["area"] = {"shape": "sphere", "size_ft": 30, "centered_on_self": True}
         typed["effects"][0]["applies_to"] = recipient
-        owner.pop("bundle_sha256")
-        owner["bundle_sha256"] = canonical_sha256(owner)
 
     combat, table, mid, send, commit = fixture(
         tmp_path, [MEND], allies=[SECOND], bundle_transform=prepare)

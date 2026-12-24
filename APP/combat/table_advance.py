@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import pickle
 import re
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -499,7 +500,8 @@ def recompute_from_abilities(sheet: dict[str, Any], old_scores: dict[str, int], 
 
 def copy_to_write(sheet: dict[str, Any]) -> dict[str, Any]:
     """The sheet's own copy for growth to change. The creation history, nine tenths of the record, is only ever read."""
-    return {key: value if key == "advancement_history" else copy.deepcopy(value) for key, value in sheet.items()}
+    return {key: value if key == "advancement_history" else pickle.loads(pickle.dumps(value, pickle.HIGHEST_PROTOCOL))
+            for key, value in sheet.items()}
 
 
 def memorized(sheet: dict[str, Any]) -> dict[str, Any]:
@@ -794,8 +796,11 @@ def validate_ability_history(sheet: dict[str, Any], document: Any, *,
     """
     from .table_method import replay
     table = normalized(document)
-    sheet = replay(sheet, table["levels"], table["method_changes"])
-    entries = normalized(document)["abilities"]
+    return _ability_history(replay(sheet, table["levels"], table["method_changes"]), table["abilities"], new_index=new_index)
+
+
+def _ability_history(sheet: dict[str, Any], entries: list[dict[str, Any]], *, new_index: int | None = None) -> dict[str, Any]:
+    """``validate_ability_history`` for a sheet that already stands at its table level."""
     rows = [{"index": index, **row, "status": {"legal": True, "gm": False, "reasons": []}}
             for index, row in enumerate(entries)]
     scores = current_scores(sheet)
@@ -862,7 +867,7 @@ def validate_ability_history(sheet: dict[str, Any], document: Any, *,
                 last_change[a] = index
     return {"legal": projectable and all(row["status"]["legal"] or row["gm"] for row in rows),
             "projectable": projectable, "entries": rows, "scores": scores,
-            "bonuses": earned, "recorded_cls": recorded_ability_increase_cls(sheet, document)}
+            "bonuses": earned, "recorded_cls": recorded_ability_increase_cls(sheet, {"abilities": entries})}
 
 
 def score_sources(sheet: dict[str, Any], document: Any) -> dict[str, list[dict[str, Any]]]:
@@ -959,7 +964,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
             and not table["variant_key_abilities"]:
         return sheet
     from .table_method import replay
-    out = copy_to_write(replay(sheet, table["levels"], table["method_changes"]))
+    leveled = replay(sheet, table["levels"], table["method_changes"])
+    out = copy_to_write(leveled)
     if table["variant_key_abilities"]:
         # The printed Strength/Dexterity-or-Constitution choice for a Body
         # Refining Aspect. It is a saved table decision read by the compiler,
@@ -992,7 +998,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     # Manuals the table gave: listed with the character's training sources; their talents are then known (memorized, below).
     out["training_sources"] = [*(out.get("training_sources") or []), *[manual_source(row) for row in table["manuals"]]]
     if table["abilities"]:
-        history = validate_ability_history(sheet, table)
+        history = _ability_history(leveled, table["abilities"])
         require_ability_history(history)
         out = recompute_from_abilities(out, current_scores(sheet), history["scores"])
         reasons = {"gm_respec": "GM score reset", "level_increase": "level increase", "insight_selection": "Insight ability increase"}

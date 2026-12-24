@@ -1,11 +1,20 @@
 """Wondrous equipment shared by the compiler and table loadout."""
 
+import copy
+from collections import Counter
+
 from .ability_scores import base_scores, effective_score
 
 
 def given_item_key(index, item):
     """Retain an item's inventory key when earlier belongings are left behind."""
     return (item or {}).get("_equipment_key") or f"given.{index}"
+
+
+def kit_armour(kit, owner_items):
+    """The treasure armour of the starting kit with its key; a given armour worn in its place goes by its own key."""
+    worn = kit.get("resolved_treasure_armor")
+    return [("treasure_armor", worn)] if worn and all((item or {}).get("record") is not worn for item in owner_items or ()) else []
 
 
 def wondrous_equipment(kit, owner_items):
@@ -40,23 +49,123 @@ def project_ability_equipment(sheet, treasures, worn):
 # --- Folded from APP/combat/ext/forged_treasure.py (ENGINEIN2D).
 
 
-from typing import Any
 
 
 
-def _conditional_damage(ctx: Any, effect_row: dict[str, Any]) -> None:
-    """Bonus on-hit damage gated on the target already bearing one of ``when_target_condition`` (condition ids end in
-    the printed name, e.g. "condition:typed.charmed" -> "charmed"). Delegates the actual roll and commit to
-    block_damage so it rolls, types and resists exactly like any other on-hit damage effect."""
-    target = ctx.target
-    wanted = set(effect_row.get("when_target_condition") or ())
-    if target is None or not wanted:
-        return
-    if not any(condition.condition_id.rsplit(".", 1)[-1] in wanted for condition in target.conditions.values()):
-        return
-    from . import typed_executor
+def _part_ids(row, column):
+    """The ids of the enchantments or enhancements (``column``) and of the material on one treasure weapon, armour or Shield."""
+    material = row.get("material") or {}
+    return [one[column] for one in row.get(f"{column.split('_')[0]}s") or []] + ([material["material_id"]] if material else [])
 
-    typed_executor.block_damage(ctx, {**effect_row, "type": "damage"})
+
+def _named(value, key):
+    """An item part's rules with "$item" naming the item that carries it."""
+    if isinstance(value, str):
+        return value.replace("$item", key)
+    if isinstance(value, list):
+        return [_named(one, key) for one in value]
+    if isinstance(value, dict):
+        return {_named(name, key): _named(one, key) for name, one in value.items()}
+    return value
+
+
+def _gate(row, field, state):
+    held = row.get(field)
+    row[field] = [*([held] if isinstance(held, str) else held or []), state]
+
+
+def item_parts(weapons, kit, owner_items):
+    """(part id, item key) for every enchantment, enhancement and material on the fighter's weapons, armour and Shields."""
+    for row in (entry["row"] for entry in weapons):
+        if row["treasure"]:
+            for part in _part_ids(row, "enchantment_id"):
+                yield part, row["inventory_key"]
+    armours = [*kit_armour(kit, owner_items), *((given_item_key(index, item), item["record"]) for index, item in enumerate(owner_items or [])
+                                                if item.get("kind") == "armour")]
+    for key, row in armours:
+        for part in _part_ids(row, "enhancement_id"):
+            yield part, key
+
+
+def _own_strike(where, key):
+    """Whether an event reading is of a strike with the item itself ("with" names its key)."""
+    return any(str(word).split("+")[0] == key for word in (where or {}).get("with") or [])
+
+
+def bound(parts, mechanics, features):
+    """(the ids, the ability table with them): each part's record as its item's own. It holds only while the item is borne
+    (combat/event_filters.py "borne"): its buttons and Reactions, what answers an event and its feature blocks are all gated."""
+    table, ids, seen = dict(mechanics), [], Counter()
+    for part, key in parts:
+        if part not in mechanics:
+            continue
+        seen[part] += 1
+        own = part if seen[part] == 1 else f"{part}@{seen[part]}"
+        block = features.get(part)
+        record = _named(copy.deepcopy({**mechanics[part], "blocks": [block, *(block.get("also") or [])] if block else []}), key)
+        state = f"borne {key} {part}"
+        if seen[part] > 1:
+            record["name"] = f"{record['name']} ({seen[part]})"
+        record["activation"] = dict(record["activation"])
+        answered = (record["activation"].get("trigger_reading") or {}).get("where")
+        _gate(record["activation"], "needs", state + " struck" if _own_strike(answered, key) else state)
+        for option in record.get("options") or []:
+            _gate(option, "needs", state)
+        for effect in record["effects"]:
+            if effect["type"] == "on_event":
+                _gate(effect, "self", state + " struck" if _own_strike(effect, key) else state)
+        for spec in record["blocks"]:
+            spec.pop("also", None)
+            if spec["block"] == "defense":
+                for entry in spec["defenses"]:
+                    _gate(entry, "requires_self", state)
+            elif spec["block"] == "aura":
+                _gate(spec, "while", state)
+            else:
+                for row in spec.get("rules") or spec.get("passive_traits") or [spec]:
+                    answers = row.get("on") if isinstance(row.get("on"), list) else []
+                    _gate(row, "self", state + " struck" if answers and all(_own_strike(one.get("where"), key) for one in answers) else state)
+        table[own] = record
+        ids.append(own)
+    return ids, table
+
+
+def weapon_hits(row, mechanics):
+    """What a weapon's enchantments and material add to its own hits: their records' ``weapon_hits``."""
+    def stamped(effect, part):  # its own rows too ("if the target ..."), so each knows which part it comes from
+        return {**effect, **{name: [stamped(one, part) for one in effect[name]] for name in ("effects", "otherwise") if effect.get(name)},
+                "item_property": part}
+
+    return [stamped(_named(effect, row["inventory_key"]), part)
+            for part in (_part_ids(row, "enchantment_id") if row.get("treasure") else ())
+            for effect in (mechanics.get(part) or {}).get("weapon_hits") or []]
+
+
+def weapon_profile(row, mechanics):
+    """How a weapon's material and enchantments change the weapon itself (their records' ``weapon_profile``): "ranged_add_ft"
+    on a bow's or crossbow's normal range, "thrown_times" both ranges of a thrown weapon, "weight_times" its weight, and
+    "protected" (it cannot be disarmed or dropped against its bearer's will), "returns" a thrown weapon to hand."""
+    return {name: value for part in _part_ids(row, "enchantment_id")
+            for name, value in ((mechanics.get(part) or {}).get("weapon_profile") or {}).items()}
+
+
+def borne(engine, actor, key, part, struck=None):
+    """Whether this fighter has the item where its part works: a weapon or Shield in hand, armour on; and the part not suppressed.
+    ``struck``: what answers the item's own hit or kill -- the strike proves where it was (a thrown weapon has left the hand)."""
+    from . import armour, carry, item_uses
+
+    item = carry.item_of(carry.carrying_of(engine, actor.entity_id), key=key)
+    if item is None or item_uses.suppressed(engine, actor.entity_id, key, part):
+        return False
+    if struck:
+        return True
+    if item.get("shield"):
+        return armour.shield_item_key(engine, actor) == key and armour.shield_in_hand(engine, actor)
+    bearer, location = carry.item_location(engine, actor, item)
+    weapon = item.get("weapon_action")
+    if bearer != actor.entity_id or not weapon:
+        return bearer == actor.entity_id and location == "worn"
+    return not carry.supports_grips(engine, actor) or weapon in carry.weapon_grips(engine, actor)
 
 
 def owned_treasures(kit, owner_items, attuning):
@@ -73,15 +182,20 @@ def owned_treasures(kit, owner_items, attuning):
     return uses
 
 
-def stocked(uses, mechanics):
+def stocked(uses, mechanics, pb):
     """(the ability table with every consumable's use costing one piece of it, the pools of pieces and of printed charges). A record's
-    ``charges`` is the treasure's number of charges; its costs, its options' and its parts', name them "charge"."""
+    ``charges`` is the treasure's number of charges ("pb": as many as its bearer's Proficiency Bonus); its costs, its options' and its parts', name them "charge"."""
     from .gate2_runtime_models import ResourceDefinition
 
     table, pools = dict(mechanics), []
     for key, quantity in uses.items():
         record = mechanics.get(key) or {}
-        most = quantity or record.get("charges")
+        for block in record.get("blocks") or ():
+            if block.get("block") == "generate":  # charges the item itself stores, empty when the fight starts
+                resource = "resource:named." + block["resource"]
+                pools.append({"name": block["resource"].replace("_", " ").title(), "resource_id": resource,
+                              "definition": ResourceDefinition(resource_id=resource, initial=0, maximum=block["max"])})
+        most = quantity or (pb if record.get("charges") == "pb" else record.get("charges"))
         if not most:
             continue
         name = record["name"] if quantity else f"{record['name']} charge"

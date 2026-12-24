@@ -12,6 +12,9 @@
     "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#rime_mirror_surface": {
       "status": "outside"
     },
+    "insight.mirror-of-frozen-breath": {
+      "status": "outside"
+    },
     "TAL_ILLUSION_APPLY_GLAMER": {
       "status": "outside"
     },
@@ -97,6 +100,9 @@
       "status": "outside"
     },
     "TAL_FATE_SENSE_THE_LEDGER": {
+      "status": "outside"
+    },
+    "tianxia.talent.verdant_growth.sovereign_grove_arts#inheritance_orchard_preparation": {
       "status": "outside"
     }
   }

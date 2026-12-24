@@ -821,12 +821,13 @@ Effect type "end_effect" (an ability's typed effect):
    "check": {"name": "Music Check", "default_dc": 15, "double_pb_from_cl": 15,
              "ordinary_below_cl": true},  # no check against an effect whose source's CL is below the user's (Hold the Heart's "ordinary")
                                           # -- leave "check" out and it works without a roll (Internal Hammer's failed save)
-   "on_success": "end" | "suppress" | "take" (it moves to the user; "to_ally_ft": 60: to an ally of its choice that near; "whole": with all that ability gave, for the time it has left), "success_rounds": 10,     # "1 minute" is ten rounds
+   "on_success": "end" | "suppress" | "shorten" (it ends with the holder's next turn) | "take" (it moves to the user; "to_ally_ft": 60: to an ally of its choice that near; "whole": with all that ability gave, for the time it has left), "success_rounds": 10,     # "1 minute" is ten rounds
    "on_failure": "suppress" | "none", "failure_rounds": null,  # null: until the end of the holder's next turn
    "ended": [effects],   # what the creature gets when an effect on it ends (not when it is only held down)
    "by_cl_gap": [[1, "end"], [0, 10], [-20, 1]], "else_save": true,   # by the user's CL over the source's: end, or rounds held
                                           # down, or {fields of this row for that tier: check, on_success, until ...}; "else_save": a repeat save with Advantage when it does not end
                                           # effect's maker: it holds the effect down, and 10 or more over ends it
+   "seal_as": "sealed_affliction",   # the user keeps what it moved in this state of its own; {"type": "unseal", "state": ...} puts it on another creature
    "resource_id": "resource:named.ash_charge",   # gained once for each effect ended or suppressed
    "kinds": ["defense", "aura"],          # what it is (``of_kind``); "source_cl_over": 2 -- a source's CL up to two above the user's
    "numbers_only": true,                  # only changed numbers (AC, Speed), no conditions
@@ -1608,6 +1609,32 @@ def _bear(engine: Any, bearer: Any, kind: str, item: Any, expires: str | None = 
                              expires_on=expires, source_actor_id=item.source_actor_id)
 
 
+def _seal(ctx: Any, kind: str, item: Any, label: str, state: str) -> None:
+    """The effect waits in the user's keeping, a state that stores it with the rounds it had left, until :func:`unseal` lets it out."""
+    left = parse_round(item.expires_on)
+    ctx.engine._apply_condition(ctx.actor, f"{CONDITION_PREFIX}state.{state}", ctx.source, ctx.actor.entity_id, expires_on=None, data={
+        "label": f"{state.replace('_', ' ').capitalize()}: {label}",
+        "sealed": {"kind": kind, "effect": item.model_dump(mode="json"), "rounds": max(1, left[0] - int(ctx.engine.state.round_number)) if left else 10 if item.expires_on is None else 1}})
+
+
+def unseal(ctx: Any, row: dict[str, Any]) -> None:
+    """One effect that an ``end_effect`` row stored ("seal_as") settles on the target for the rounds it had left: {"type": "unseal", "state": ...}."""
+    from .gate2_runtime_models import ConditionInstance, ModifierInstance
+
+    kept = {key: held.data for key, held in ctx.actor.conditions.items() if held.condition_id == f"{CONDITION_PREFIX}state.{row['state']}"}
+    if not kept:
+        return
+    labels = {key: data["label"] for key, data in kept.items()}
+    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "unseal"), ctx.actor, CHOICE + "unseal", list(labels), labels=labels,
+                 name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: which one do you release into {ctx.target.display_name}?") \
+        if len(labels) > 1 else list(labels)
+    key = picked[0] if picked else next(iter(labels))
+    sealed = kept[key]["sealed"]
+    item = (ConditionInstance if sealed["kind"] == "condition" else ModifierInstance).model_validate(sealed["effect"])
+    _bear(ctx.engine, ctx.target, sealed["kind"], item, round_token(ctx.engine, sealed["rounds"]))
+    remove_instance(ctx.engine, ctx.actor, "condition", key, ctx.source)
+
+
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
@@ -1727,11 +1754,18 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             if success and kind == "condition" and eff.get("on_success") == "take" and typed_executor.condition_immune(
                     ctx.engine, ctx.actor, item.condition_id.removeprefix(CONDITION_PREFIX)):
                 eff = {**eff, "on_success": "suppress", "success_rounds": 1, "until": "actor"}  # nothing to bear: held down for now
+            if success and eff.get("seal_as"):
+                _seal(ctx, kind, item, label, eff["seal_as"])
             if success and eff.get("on_success") == "take":
                 if eff.get("to_ally_ft") and item.source_definition_id not in bearers:
                     bearers[item.source_definition_id] = _new_bearer(ctx, eff["to_ally_ft"], label)
                 _bear(ctx.engine, bearers.get(item.source_definition_id, ctx.actor), kind, item, item.expires_on if eff.get("whole") else None)
-            if success and eff.get("on_success", "end") != "suppress":
+            if success and eff.get("on_success") == "shorten":
+                from .state_events import record_instance_update
+                item.expires_on = typed_executor.effect_expiry(ctx, {"expires_on": "END_OF_TARGET_NEXT_TURN"}, holder, condition=kind == "condition")
+                record_instance_update(ctx.engine, holder, kind, key, item)
+                note(ctx.engine, ctx.source, ctx.actor, f"{holder.display_name}'s {label} now ends with its next turn.", (holder,))
+            elif success and eff.get("on_success", "end") != "suppress":
                 _remove(ctx, holder, kind, key, item)
                 ended += 1
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} ends {holder.display_name}'s {label}.", (holder,))

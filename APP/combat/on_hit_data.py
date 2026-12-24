@@ -360,7 +360,7 @@ def _check_boost(ctx: Any, name: str, boost: dict[str, Any]) -> int:
 
 def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = None, against: Any = None) -> Any:
     """The user's Aspect check (d20 + PB + key modifier), rolled and written to the log; ``total`` decides. ``check`` adds
-    "advantage", a flat "bonus", "double_pb_from_cl" and "boost"; a condition rule's check_mode and check_bonus
+    "area" (what the area it is made against is called), "advantage", a flat "bonus", "double_pb_from_cl" and "boost"; a condition rule's check_mode and check_bonus
     (combat/roll_checkpoints.py) name the check they change ({"Qiweaving Check": "pb"})."""
     from .roll_checkpoints import floored
     from .typed_executor import _exhaustion_check_penalty
@@ -376,9 +376,9 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
         bonus += _check_boost(ctx, name, check["boost"])
     reason = f"CHECK:{ctx.source}:{name}"
     with engine.d20_scope({"kind": "check", "actor_id": actor.entity_id, "target_id": ctx.target.entity_id if ctx.target else None,
-                           "source_id": ctx.source, "dc": dc, "reason": reason}):
+                           "source_id": ctx.source, "source_actor_id": actor.entity_id, "dc": dc, "reason": reason, "named": check.get("area") or ()}):
         roll = engine.roll_check(modifier=bonus, actor_id=actor.entity_id, reason=reason, skill=name,
-                                 modes=("ADVANTAGE",) if check.get("advantage") else ())
+                                 modes=(("ADVANTAGE",) if check.get("advantage") else ()) + (("DISADVANTAGE",) if check.get("disadvantage") else ()))
     engine._record_roll(roll)
     roll = floored(engine, actor, roll, dc)
     engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=((against or actor).entity_id,),

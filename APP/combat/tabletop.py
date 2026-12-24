@@ -436,6 +436,8 @@ def normalize_lighting(document: dict[str, Any], width: int, height: int) -> dic
                else TIME_OF_DAY[time_of_day]}
         if ambient.get("indoor_level") is not None:
             row["indoor_level"] = level_of(ambient["indoor_level"], "The indoor level")
+        if ambient.get("weather"):   # rain, snow or mist, drawn over the map
+            row["weather"] = ambient["weather"]
         out["ambient"] = row
     regions: list[dict[str, Any]] = []
     for index, region in enumerate(document.get("ambient_regions") or []):
@@ -1527,7 +1529,7 @@ class TabletopMapStore:
     def arenas(self) -> dict[str, dict[str, Any]]:
         result = {}
         for row in self.list():
-            arena = self._battlefield(row)
+            arena = self._battlefield(str(row["map_id"]))
             if arena is not None:
                 result[row["arena_id"]] = arena
         return result
@@ -1536,13 +1538,12 @@ class TabletopMapStore:
         """``arenas().get(arena_id)``, converting only that listed map (a fight uses one)."""
         if not arena_id.startswith(MAP_PREFIX):
             return None
-        row = next((row for row in self.list() if row["arena_id"] == arena_id), None)
-        return self._battlefield(row) if row is not None else None
+        return self._battlefield(arena_id[len(MAP_PREFIX):])
 
-    def _battlefield(self, row: dict[str, Any]) -> dict[str, Any] | None:
-        """The engine arena for one listed map, or None when the map no longer converts."""
+    def _battlefield(self, map_id: str) -> dict[str, Any] | None:
+        """The engine arena for one map, or None when there is none or it no longer converts."""
         try:
-            return to_battlefield(self.get(str(row["map_id"])))
+            return to_battlefield(self.get(map_id))
         except (TabletopError, KeyError, ValueError):
             return None
 
@@ -1871,7 +1872,8 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                     elif effect.get("flat"):
                         texts.append(f"{int(effect['flat']) + (take_first_hit() if on_attack_hit else 0)} "
                                      f"{type_choice(effect.get('damage_types'))}".strip())
-            for key in ("on_hit", "on_fail"):
+            # "otherwise": what a hit deals to anybody the condition before it does not name.
+            for key in ("on_hit", "on_fail", "otherwise"):
                 walk(effect.get(key) or [], on_attack_hit=on_attack_hit or (effect is attack and key == "on_hit"))
 
     # A Grapple or Shove deals no damage of its own; the attacks left in the same action have their own buttons.
@@ -1997,7 +1999,8 @@ def saving_throw_text(save: dict[str, Any] | None, numbers: dict[str, Any]) -> s
 def _measured_from(effects: list[dict[str, Any]], names: dict[Any, str]) -> str:
     """" from the Domain Armament": what the range is counted from when an ability always starts at an area or mark of the user's."""
     row = next((row for row in effects if row.get("type") == "origin_choice" and row.get("only") and not row.get("within")), {})
-    place = names.get(row["area_source"]) if row.get("area_source") else row.get("mark")
+    area = row.get("area_source")  # its printed name; a second Armament ("...+twin_armament") has only its button's
+    place = (_authority_index().get(area) or {}).get("name") or names.get(area) if area else row.get("mark")
     return f" from the {place}" if place else ""
 
 
@@ -2857,7 +2860,7 @@ def _aspect_text_index() -> dict[str, dict[str, Any]]:
     is read here (display only; no character state).
     """
     from .factory_compiler import APP
-    document = json.loads((APP / "catalog_authority/cat3/generated/catalog_authority.v1.json").read_text(encoding="utf-8"))
+    document = rule_json(APP / "catalog_authority/cat3/generated/catalog_authority.v1.json")
     return {str(row["canonical_aspect_id"]): {"name": row.get("display_name"), "text": row.get("full_exact_source_text") or ""}
             for row in document["aspects"] if row.get("canonical_aspect_id")}
 

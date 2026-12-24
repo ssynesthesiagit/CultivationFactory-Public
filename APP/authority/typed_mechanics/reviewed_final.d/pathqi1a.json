@@ -22155,8 +22155,8 @@
       {
        "type": "forced_movement",
        "applies_to": "target",
-       "distance_ft": 20,
-       "direction": "away_line"
+       "distance_ft": 10,
+       "direction": "perpendicular"
       },
       {
        "type": "reaction_denied",
@@ -22185,21 +22185,37 @@
              "defensive_only": true,
              "until": "scene"
             }
-           ]
-          },
-          {
-           "type": "if_lower_cl",
-           "by": 5,
-           "unless": true,
-           "effects": [
+           ],
+           "otherwise": [
             {
-             "type": "end_effect",
-             "applies_to": "target",
-             "select": "beneficial",
-             "on_success": "suppress",
-             "choose_instance": true,
-             "defensive_only": true,
-             "success_rounds": 10
+             "type": "if_lower_cl",
+             "by": 0,
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "select": "beneficial",
+               "on_success": "suppress",
+               "choose_instance": true,
+               "defensive_only": true,
+               "success_rounds": 10,
+               "restored_by": {
+                "ability": "CON",
+                "successes": 1
+               }
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "select": "beneficial",
+               "on_success": "suppress",
+               "choose_instance": true,
+               "defensive_only": true,
+               "until": "actor"
+              }
+             ]
             }
            ]
           }
@@ -22219,7 +22235,7 @@
        "type": "forced_movement",
        "applies_to": "target",
        "distance_ft": 5,
-       "direction": "away_line"
+       "direction": "perpendicular"
       },
       {
        "type": "reaction_denied",
@@ -22243,6 +22259,44 @@
      "ignore_threshold": true,
      "ignore_resistance": true,
      "attack_roll": false
+    },
+    {
+     "type": "end_areas",
+     "kinds": [
+      "any"
+     ],
+     "spares_secret": true,
+     "by_cl_gap": [
+      [
+       1,
+       {
+        "until": {
+         "rounds": 10
+        }
+       }
+      ],
+      [
+       0,
+       {
+        "check": {
+         "name": "Cultivation Check"
+        },
+        "until": {
+         "rounds": 10
+        },
+        "failed": "start_of_your_next_turn"
+       }
+      ],
+      [
+       -20,
+       {
+        "check": {
+         "name": "Cultivation Check"
+        },
+        "until": "end_of_your_next_turn"
+       }
+      ]
+     ]
     }
    ],
    "activation": {
@@ -22267,7 +22321,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.earthshaking_blow": {
    "text_sha256": "247be74a0aa44161dca569e9b8446e6c11085b2b043795830dfd49124d759abe",

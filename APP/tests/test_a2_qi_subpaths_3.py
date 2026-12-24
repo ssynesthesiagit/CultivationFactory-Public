@@ -60,8 +60,6 @@ def test_off_turn_modifier_provider_expires_on_reactors_next_start_after_reload(
             'feature_id': feature, 'name': 'Test off-turn protection', 'ask': True,
             'costs': [], 'range_ft': 60, 'numbers': {'cl': 18, 'pb': 6, 'key_mod': 4},
             'effects': [effect]})
-        owner.pop('bundle_sha256')
-        owner['bundle_sha256'] = canonical_sha256(owner)
 
     combat, table, mid = fixture(tmp_path, [], cl=18, seed='QI-OFF-TURN', bundle_transform=prepare)
     turn(table, mid, FOE)

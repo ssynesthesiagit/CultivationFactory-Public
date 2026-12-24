@@ -99,6 +99,13 @@ def test_finishing_a_foe_beats_hurting_a_fresh_one(tmp_path):
     assert worth.harm(10, foe) > 2 * fresh
 
 
+def test_the_last_point_of_a_pool_is_dearer_than_the_one_before(tmp_path):
+    combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at=FAR)
+    worth = Worth(context_for(combat, session))
+    held = worth.actor.resources["resource:core.qi"]
+    assert worth.cost([("resource:core.qi", held)]) - worth.cost([("resource:core.qi", held - 1)]) >= 60
+
+
 def test_a_healing_art_is_never_used_on_a_foe(tmp_path):
     combat, _, session = fight(tmp_path, melee=True, foe_at=BESIDE)
     context = context_for(combat, session)

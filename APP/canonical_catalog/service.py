@@ -10,6 +10,7 @@ from typing import Any, Callable, Iterable, Mapping
 
 from app.core import FoundryError, sha256_json
 from aspect_component_authority import build_aspect_automatic_component_authority
+from rule_files import rule_json
 
 
 CANONICAL_STATUS = "CAT3_P1R_CANONICAL_CATALOG_SOURCE_READY_FOR_INDEPENDENT_REVIEW"
@@ -397,7 +398,7 @@ class CanonicalCatalogAuthorityService:
             self._loaded = cached
             return cached
         try:
-            document = json.loads(self.authority_path.read_text(encoding="utf-8"))
+            document = rule_json(self.authority_path)
         except (OSError, json.JSONDecodeError) as exc:
             raise FoundryError(
                 "CANONICAL_CATALOG_AUTHORITY_INVALID",

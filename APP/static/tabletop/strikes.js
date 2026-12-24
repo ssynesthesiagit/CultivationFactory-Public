@@ -2,10 +2,11 @@
 // and dice of tabletop.js playEventBatch keep the time.
 const TINTS = {FIRE: "#ff8a3c", COLD: "#a8dcff", LIGHTNING: "#a9b8ff", THUNDER: "#cfd6ea", ACID: "#b6e04a", POISON: "#8fd05a",
   NECROTIC: "#a070d8", RADIANT: "#ffe9a0", FORCE: "#b48cff", PSYCHIC: "#ff9adf", RUIN: "#d0486a"};
+const LEFT = {FIRE: "soot", LIGHTNING: "soot", COLD: "rime", ACID: "etch", POISON: "etch", NECROTIC: "blight", RUIN: "blight", THUNDER: "dust"};   // what each leaves on the ground
 const STEEL = "#e8e4da", QI = "#ffd890";
 const tintOf = type => TINTS[type] || STEEL;
 
-// events: one batch, as the table plays it. at(id): {x, y, size} of a creature or object, or undefined. Returns the
+// events: one batch, as the table plays it. at(id): {x, y, size, flesh} of a creature or object, or undefined; flesh bleeds. Returns the
 // pictures of one event: rows for the scene's burst.
 export function strikes(events, at) {
   const steps = new Map();   // what a step of the fight does, so its first event already wears the right colour
@@ -32,12 +33,14 @@ export function strikes(events, at) {
         if (!to) return [];
         const tint = tintOf(payload.damage_type);
         if (!payload.hp_damage) return [{kind: "guard", to, size: 1.1 * size, ms: 520, tint: STEEL}];
-        const struck = step.attacked.has(row.target_ids[0]), hit = {kind: step.hurt > 1 || struck || !far ? "hit" : "blast", to, size: 1.2 * size, ms: 560, tint, wait: struck ? 0 : 160};
+        const type = payload.damage_type, much = size * (.55 + Math.min(payload.hp_damage, 60) / 80);
+        const mark = LEFT[type] ? {kind: LEFT[type], size: much * 1.2, rays: 1} : TINTS[type] ? null : to.flesh ? {kind: "blood", size: much, drops: 1} : {kind: "dust", size: much, rays: 1};
+        const struck = step.attacked.has(row.target_ids[0]), hit = {kind: step.hurt > 1 || struck || !far ? "hit" : "blast", to, size: 1.2 * size, ms: 560, tint, wait: struck ? 0 : 160, mark};
         return struck || !far || step.hurt > 1 ? [hit] : [{kind: "beam", from, to, size: 1, ms: 420, tint}, hit];
       }
       case "HEALING_APPLIED": return [{kind: "heal", to: to || from, size: 1.2 * (to || from)?.size, ms: 900, tint: "#9be08a"}];
       case "TEMP_HP_GRANTED": return [{kind: "guard", to: to || from, size: 1.2 * (to || from)?.size, ms: 700, tint: "#9cc4ff"}];
-      case "ENTITY_DEFEATED": return [{kind: "fall", to: from, size: 1.4 * from?.size, ms: 900, tint: STEEL}];
+      case "ENTITY_DEFEATED": return [{kind: "fall", to: from, size: 1.4 * from?.size, ms: 900, tint: STEEL, mark: from?.flesh ? {kind: "blood", size: 1.1 * from.size} : null}];
       default: return [];
     }
   };

@@ -5,8 +5,7 @@ from tests.hunt12_support import ME, FOE, candidate, fight, hit_dice, reload, se
 KIT = {"starting_kit": {"items": [], "resolved_treasure_weapon": {
     "chassis": {"item_id": "test.mountainblade", "name": "Mountainblade", "damage": "1d10 Slashing", "properties": ""},
     "refinement_bonus": 0,
-    "enchantments": [{"name": "Mountain-Weight Inscription",
-                      "text": "Whenever you hit with the weapon, the target takes an additional 1d4 force damage."}]}}}
+    "enchantments": [{"name": "Mountain-Weight Inscription", "enchantment_id": "tianxia.treasure.enchantment.mountain_weight_inscription"}]}}}
 
 
 @pytest.mark.parametrize("auto,critical", [(False, True), (True, False)])

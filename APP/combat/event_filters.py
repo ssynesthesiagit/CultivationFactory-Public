@@ -42,6 +42,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   forces_save     only an ability whose targets make a save with one of these (["DEX"])
   from_save       only damage from a save it just failed, with one of these abilities (["DEX", "CON"]), or ["any"]
   supernatural    true: not a plain weapon's or a fall's damage
+  opened          true: only an ability of a closed cultivation system that its user has forced open (action_availability.open_system)
   scoped          true: only the kinds of technique the owner's Foundation names (its pool row's "scope")
   melee           true: not a ranged attack or technique; false: a ranged one
   opportunity     true: it is an opportunity attack
@@ -84,7 +85,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   harmed          true: the trap that went off cost it Hit Points or a failed save
   least           at least this much, a number, "pb" or "half_hp": half the Hit Points it had (CP paid, HP regained or lost, feet moved)
   rose            the healing brought the creature back from 0 Hit Points
-  self, subject   a state each must be in, or several: the name of a condition (prone, dodging), hidden (when it attacked), stalking (hidden, or
+  self, subject   a state each must be in, or several: the name of a condition (prone, dodging), "ally", "team", "enemy" (of the owner), hidden (when it attacked), stalking (hidden, or
                    concealed in a way its "hidden_also" rule counts), obscured,
                    elsewhere (its attack or technique in flight starts from another place than its own space), "at most 50 hp" (it has that many Hit Points or fewer),
                    "full of fate_tension" (that pool of its is at its maximum), acted (its Action is spent),
@@ -99,7 +100,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
                   pillar or larger creature), "inside <area>" / "near <area>" (in, or in or beside, an area
                   of the owner of this name; "inside any": in any of its areas), "near 15 <area>" (within that many feet of it, or of a
-                  creature that bears the owner's mark of this name), "by 15 <area>" (of its center), "partner 60 <mark>" (of the other creature that shares this mark), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
+                  creature that bears the owner's mark of this name), "by 15 <area>" (of its center, or of an object of this name the owner set up), "owner <state>" (the owner is in it), "partner 60 <mark>" (of the other creature that shares this mark), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
                   that many areas of the owner of this name have their center within 10 feet), "not <state>",
                   "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "crowded 10" (another enemy of the owner is within that many feet of it),
                   "approached <mark>", "orbited <mark>", "departed <mark>" (it has walked 10 feet or more this turn and ends nearer to, about as
@@ -120,7 +121,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   commanding (a war standard's aura is up around it, or a creature it called fights for it),
                   "low 15" (no more than that many feet above the ground),
                   tethered (the owner's tether holds it, or their chain, whip, rope or hook reaches it),
-                  "larger 2" (at least two sizes larger than the owner), lower_cl (a lower Cultivation Level than the owner's), mount_ready (it rides a mount that has not acted this turn),
+                  "larger 2" (at least two sizes larger than the owner), "size Large" (Large or smaller), "borne <item key> <part>" (it has that
+                  item where the part works: in hand or worn, not suppressed), lower_cl (a lower Cultivation Level than the owner's), mount_ready (it rides a mount that has not acted this turn),
                   "wielding <words of ``with``, comma between>", "<state>|<state>" (either),
                   "3 of <state>|<state>|<state>" (at least that many of them),
                   "holding 3 <pool>" (at least that many points of it),
@@ -135,7 +137,10 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   next to it), "from dreams" (it bears a condition that an ability of this Aspect gave it),
                   fooled (cannot tell the owner from its false images), misled (no Truesight or Blindsight of it reaches the owner),
                   spent (no Cultivation Points left), sealed (one of its cultivation systems is suppressed), "lower 6" (that many
-                  Cultivation Levels below the owner), "holds 10 corruption" (at least that many points of this pool),
+                  Cultivation Levels below the owner), "holds 10 corruption" (at least that many points of this pool), "int 7" (an Intelligence score of 7 or lower; "str 12" likewise),
+                  "immune cold" / "immune poisoned" (that damage type or condition), "resists fire" (it has that Resistance), "cl under quarter" (its
+                  Cultivation Level is under a quarter of the owner's), "natural_armor 18" (a creature of a kind other than Humanoid, unarmoured, AC that high),
+                  "magical_darkness" (it stands in one), "teleport_barred" (something already keeps it from teleporting),
                   "natural 60 water" (the map itself has such ground within that many feet: rules/terrain.json "natural_ground"),
                   "hampered cp" (an effect on it is of this category of "end_effect": cp, speech, movement, ...),
                   "within 10" (that many feet from the owner), friend (the owner or one of its side), acting (it is its turn), area_up (an area it made stands),
@@ -606,7 +611,7 @@ def weapon_words(typed: dict[str, Any]) -> set[str]:
 
     item = weapon.get("implement_id") or str(typed.get("weapon_source") or typed.get("source") or "")
     return {str(kind).lower() for kind in weapon.get("damage_types") or ()} | {
-        f"{weapon_form(typed)} form", item.split(".")[-1]} | _weapon_words(
+        f"{weapon_form(typed)} form", item.split(".")[-1], str(weapon.get("key") or "").lower()} | _weapon_words(
         {"proficiency": {"groups": _groups()}}, item, str(weapon.get("properties") or "")) | (
         {"metal"} if is_metal(weapon.get("implement_id")) else set())
 
@@ -737,6 +742,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return any(_in_state(engine, owner, who, one) for one in state.split("|"))
     if state.startswith("not "):
         return not _in_state(engine, owner, who, state[4:])
+    if state in ("self", "ally", "team", "enemy"):  # a willing creature is one of the team
+        return _related(engine, owner, who, state)
     if state in _any_of():
         return any(_in_state(engine, owner, who, one) for one in _any_of()[state])
     if state.startswith("full of "):
@@ -768,6 +775,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return in_place(engine, who, state)
     if state == "kindled":
         return kindled(engine, owner, who)
+    if state == "openable":  # a system of its own is closed that the owner can help it force open
+        from .action_availability import openable
+
+        return bool(openable(engine, owner, who))
     if state == "unacted":
         return not who.turns_started
     if state == "hit this turn":  # the owner hit it with an attack this turn
@@ -982,6 +993,35 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .source_authority import effective_level
 
         return effective_level(engine, owner) - effective_level(engine, who) >= int(state[6:])
+    if state.startswith(("int ", "str ")):  # "int 7": an Intelligence score of 7 or lower
+        from .ability_checks import ability_modifier
+
+        return ability_modifier(who, state[:3].upper(), engine=engine) <= (int(state[4:]) - 10) // 2
+    if state.startswith(("immune ", "resists ")):
+        from .typed_executor import condition_immune
+        from .typed_reactions import _defenses
+
+        word, _, name = state.partition(" ")
+        found = _defenses(engine, who, name, None, None)
+        return found["resist" if word == "resists" else "immune"] or word == "immune" and condition_immune(engine, who, name)
+    if state == "cl under quarter":
+        from .source_authority import effective_level
+
+        return effective_level(engine, who) < effective_level(engine, owner) // 4
+    if state.startswith("natural_armor "):
+        from .armour import wears_body_armor
+        from .creature_types import types_for
+
+        return bool(set(types_for(who)) - {"humanoid"}) and who.armor_class >= int(state.split()[1]) and not wears_body_armor(engine, who)
+    if state == "magical_darkness":
+        from .zones import _inside, heavy_zones, scope
+
+        return any((zone.trigger_profile.get("visual") or {}).get("darkness") and scope(engine, zone) != "ordinary"
+                   and _inside(engine, who, zone) for zone in heavy_zones(engine))
+    if state == "teleport_barred":
+        from .typed_executor import teleport_blocked
+
+        return teleport_blocked(who)
     if state == "unwounded":
         return who.current_hp >= who.maximum_hp
     if state == "marked":
@@ -1078,12 +1118,15 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("natural "):  # "natural 60 water": such ground of the map itself is that close, not what somebody made
         feet, kind = state[8:].split(" ")
         return natural_ground(engine, who.position, kind, int(feet))
-    if state.startswith("by "):  # "by 5 guiding lantern": the center of such an area is that close
+    if state.startswith("owner "):  # "owner procession": the owner itself is in that state
+        return _in_state(engine, owner, owner, state[6:])
+    if state.startswith("by "):  # "by 5 guiding lantern": the center of such an area, or an object of that name it set there, is that close
         from . import zones
+        from .object_interaction import set_up
 
-        feet, _, area = state[3:].partition(" ")
-        return any(max(abs(who.position.x - zone.center.x), abs(who.position.y - zone.center.y)) * engine.grid.square_size_ft <= int(feet)
-                   for zone in zones.owned(engine, owner, area))
+        feet, _, name = state[3:].partition(" ")
+        places = [zone.center for zone in zones.owned(engine, owner, name)] + [obj.position for obj in set_up(engine, owner, name)]
+        return any(max(abs(who.position.x - at.x), abs(who.position.y - at.y)) * engine.grid.square_size_ft <= int(feet) for at in places)
     if state.startswith("ringed "):
         from . import zones
 
@@ -1144,6 +1187,14 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         _, feet, group = state.split(" ")
         return nearest(engine, owner, group, who, int(feet)) is not None
+    if state.startswith("size "):  # "size Large": Large or smaller, as it stands now
+        from .dynamic_size import CATEGORIES, current_category
+
+        return CATEGORIES.index(current_category(engine, who)) <= CATEGORIES.index(state[5:])
+    if state.startswith("borne "):  # "borne <item key> <part id>": an item part's own gate (treasure_equipment.bound)
+        from .treasure_equipment import borne
+
+        return borne(engine, who, *state.split(" ")[1:])
     if state.startswith("larger "):
         from .dynamic_size import CATEGORIES, current_category
 
@@ -1462,7 +1513,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("support") and event.get("support") != line["support"]:
         return False
-    if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "aspects", "with", "without", "paid", "technique", "modified_by", "tagged")) or line.get("powered") is False:
+    if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "aspects", "with", "without", "paid", "technique", "modified_by", "tagged", "opened")) or line.get("powered") is False:
+        from .action_availability import is_opened
         from .factory_compiler import with_aspect_weapon
         from .source_expressions import is_path_or_subpath_feature
         from .typed_reactions import _aspect, _source_attack_kinds, _typed
@@ -1483,6 +1535,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 or line.get("modified_by") and (typed.get("modifier") or {}).get("id") not in line["modified_by"] \
                 or line.get("powered") is not None and line["powered"] != bool(typed.get("qi_powered") or _costs_cp(engine, event)) \
                 or line.get("tagged") and not any(word in tag for tag in typed.get("tags") or () for word in line["tagged"]) \
+                or line.get("opened") and not is_opened(actor, str(typed.get("source") or event.get("source_id")), aspect) \
                 or line.get("scoped") and not in_scope(engine, owner, typed):
             return False
         if line.get("paid") and not _cp_cost(engine, event.get("via") or event.get("source_id")):

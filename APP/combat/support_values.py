@@ -6,8 +6,8 @@ their ordinary caps. No engine support provider remains (STRIPALL), so every
 value keeps its original signed amount.
 """
 from dataclasses import dataclass
-from functools import lru_cache
-import json
+
+from rule_files import rule_json
 
 
 @dataclass(frozen=True)
@@ -32,11 +32,10 @@ class SupportRollSource:
     purpose: str
 
 
-@lru_cache(maxsize=1)
 def method_catalog():
     """Read the shipped authority, shared by source-aware support providers."""
     from .factory_compiler import TYPED_AUTHORITY
-    return json.loads(TYPED_AUTHORITY.read_bytes())['mechanics']
+    return rule_json(TYPED_AUTHORITY)['mechanics']
 
 
 def method_of(engine, actor, source_id):

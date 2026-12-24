@@ -1,0 +1,1855 @@
+{
+ "features": {
+  "tianxia.treasure.armor_enhancement.frost_shedding_lining": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "cold"
+     ],
+     "amount": "pb"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.frost_jade_segments": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "fire"
+     ],
+     "amount": 1
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.mountain_weight_inscription": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "add_dice": {
+    "count": 1,
+    "sides": 8
+   },
+   "damage_type": "force"
+  },
+  "tianxia.treasure.armor_material.hundred_fold_steel_plates": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "amount": 1,
+     "mundane_only": true,
+     "attacks_only": true
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.hundred_layer_battle_cotton": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "fall_damage_less",
+     "amount": 2
+    },
+    {
+     "kind": "slam_damage_less",
+     "amount": 2
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.storm_iron_mesh": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "lightning"
+     ],
+     "amount": "pb"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.moon_silver_thread": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Pale Reflection",
+     "who": "self",
+     "op": "advantage",
+     "rolls": [
+      "check"
+     ],
+     "against": [
+      "illusion"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.sun_copper_plates": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "cold",
+      "necrotic"
+     ],
+     "amount": 1
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.river_jade_scales": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "movement_speed_grant",
+     "mode": "swim",
+     "basis": "walk",
+     "numerator": 1,
+     "denominator": 1
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.spirit_beast_hide": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "movement_speed_grant",
+     "mode": "climb",
+     "basis": 10,
+     "numerator": 1,
+     "denominator": 1,
+     "self": [
+      "$item climb"
+     ]
+    },
+    {
+     "kind": "movement_speed_grant",
+     "mode": "swim",
+     "basis": 10,
+     "numerator": 1,
+     "denominator": 1,
+     "self": [
+      "$item swim"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_material.mountain_root_jade_plates": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "forced_movement_reduction",
+     "distance_ft": 10
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "save_advantage",
+       "against": [
+        "prone"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.dragon_scale_lamellae": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "acid"
+     ],
+     "requires_self": [
+      "$item acid"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ],
+     "requires_self": [
+      "$item cold"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ],
+     "requires_self": [
+      "$item fire"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": [
+      "$item lightning"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "poison"
+     ],
+     "requires_self": [
+      "$item poison"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_material.phoenix_ash_silk": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.ghost_iron_mail": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "possession",
+      "possessed",
+      "remnant_possession"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "bars_incorporeal"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.voidglass_scales": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "force"
+     ],
+     "amount": "pb"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.blood_jade_links": {
+   "block": "life_state",
+   "kind": "death_mode",
+   "mode": "ADVANTAGE"
+  },
+  "tianxia.treasure.armor_material.mirror_sea_silver": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "illusion",
+      "gaze"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.deepsea_cold_iron": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.tribulation_steel": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning",
+      "thunder"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_material.five_phase_alloy": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "acid"
+     ],
+     "requires_self": [
+      "$item acid"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ],
+     "requires_self": [
+      "$item cold"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ],
+     "requires_self": [
+      "$item fire"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": [
+      "$item lightning"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "poison"
+     ],
+     "requires_self": [
+      "$item poison"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_material.soul_jade_plates": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "psychic"
+     ]
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "possession",
+      "possessed",
+      "remnant_possession",
+      "compelled",
+      "command",
+      "commanded"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.heaven_bearing_stone": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "acid",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "poison",
+      "psychic",
+      "radiant",
+      "thunder"
+     ],
+     "amount": 2,
+     "floor": 1
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.phoenix_blood_scarlet_gold": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "immunity",
+     "damage_types": [
+      "fire"
+     ],
+     "mundane_only": true
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.calamity_tempered_imperial_gold": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "acid"
+     ],
+     "requires_self": [
+      "$item acid"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ],
+     "requires_self": [
+      "$item cold"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ],
+     "requires_self": [
+      "$item fire"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "force"
+     ],
+     "requires_self": [
+      "$item force"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": [
+      "$item lightning"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "necrotic"
+     ],
+     "requires_self": [
+      "$item necrotic"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "radiant"
+     ],
+     "requires_self": [
+      "$item radiant"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "thunder"
+     ],
+     "requires_self": [
+      "$item thunder"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_material.immortal_tear_verdant_gold": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "necrotic",
+      "radiant"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "aura",
+     "radius_ft": 5,
+     "name": "Sanctuary Metal",
+     "inside": [
+      {
+       "id": "sanctuary_metal",
+       "who": "ally",
+       "name": "Sanctuary Metal",
+       "reading": "Advantage on saves against Frightened.",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.dragon_patterned_abyssal_gold": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "force"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 20
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.elemental_conversion_shell": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "acid"
+     ],
+     "requires_self": [
+      "$item acid"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ],
+     "requires_self": [
+      "$item cold"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ],
+     "requires_self": [
+      "$item fire"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": [
+      "$item lightning"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "poison"
+     ],
+     "requires_self": [
+      "$item poison"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_enhancement.shield_link_inscription": {
+   "block": "aura",
+   "radius_ft": 5,
+   "while": "not incapacitated",
+   "name": "Shield Link",
+   "ally_cover": {
+    "within_ft": 5,
+    "bonus": 2
+   }
+  },
+  "tianxia.treasure.armor_enhancement.fire_shedding_lining": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "fire"
+     ],
+     "amount": "pb"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.lightning_grounding_mesh": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "lightning"
+     ],
+     "amount": "pb"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.elemental_resistance_weave": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "acid"
+     ],
+     "requires_self": [
+      "$item acid"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ],
+     "requires_self": [
+      "$item cold"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ],
+     "requires_self": [
+      "$item fire"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": [
+      "$item lightning"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "poison"
+     ],
+     "requires_self": [
+      "$item poison"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "thunder"
+     ],
+     "requires_self": [
+      "$item thunder"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_enhancement.sovereign_resistance_matrix": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "acid"
+     ],
+     "requires_self": [
+      "$item acid"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "cold"
+     ],
+     "requires_self": [
+      "$item cold"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "fire"
+     ],
+     "requires_self": [
+      "$item fire"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ],
+     "requires_self": [
+      "$item lightning"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "poison"
+     ],
+     "requires_self": [
+      "$item poison"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "psychic"
+     ],
+     "requires_self": [
+      "$item psychic"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "radiant"
+     ],
+     "requires_self": [
+      "$item radiant"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "necrotic"
+     ],
+     "requires_self": [
+      "$item necrotic"
+     ]
+    },
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "thunder"
+     ],
+     "requires_self": [
+      "$item thunder"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_enhancement.grasp_breaking_plates": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "grapple_escape_mode",
+     "mode": "ADVANTAGE",
+     "checks": true,
+     "saves": true
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.mountain_pattern_fortress": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing",
+      "acid",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "poison",
+      "psychic",
+      "radiant",
+      "thunder"
+     ],
+     "amount": "pb",
+     "floor": 1
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.immovable_mountain_grand_shell": {
+   "block": "condition_immunity",
+   "conditions": [
+    "forced_movement",
+    "prone",
+    "teleport"
+   ],
+   "self": "not unconscious",
+   "also": [
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "effective_size",
+       "steps": 1,
+       "roles": [
+        "resist"
+       ],
+       "purposes": [
+        "grapple",
+        "shove",
+        "carrying"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.force_dispersal_circuit": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "force"
+     ]
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "force"
+     ],
+     "amount": "pb",
+     "beside_resistance": true
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.heaven_veil_imperial_robe": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "force"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_enhancement.iron_rain_deflection": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Iron-Rain Deflection",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "on_me": true,
+     "when": "before",
+     "op": "disadvantage",
+     "roller": [
+      "not within 25"
+     ],
+     "weapon": [
+      "ranged"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.voidless_sanctuary_armor": {
+   "block": "condition_immunity",
+   "conditions": [
+    "teleport"
+   ],
+   "also": [
+    {
+     "block": "aura",
+     "radius_ft": 10,
+     "name": "Voidless Sanctuary",
+     "inside": [
+      {
+       "id": "voidless_sanctuary",
+       "who": "ally",
+       "name": "Voidless Sanctuary",
+       "reading": "You cannot be teleported against your will.",
+       "rule": {
+        "condition_immunities": [
+         "teleport"
+        ]
+       }
+      },
+      {
+       "id": "voidless_ward",
+       "who": "hostile",
+       "name": "Voidless Sanctuary",
+       "reading": "Teleporting into the sanctuary needs a Charisma save.",
+       "rule": {
+        "teleport_save": {
+         "ability": "CHA",
+         "across": true
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.calamity_sheltering_shell": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Calamity Sheltering",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "succeed",
+     "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.cold_iron_spirit_cage": {
+   "block": "condition_immunity",
+   "conditions": [
+    "possessed",
+    "possession"
+   ],
+   "self": "not unconscious",
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "save_advantage",
+       "against": [
+        "possession",
+        "possessed"
+       ]
+      }
+     ],
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.spirit_guarding_hood": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "charmed",
+      "frightened",
+      "possession",
+      "possessed"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.stone_root_stabilizers": {
+   "block": "condition_immunity",
+   "conditions": [
+    "forced_movement",
+    "prone"
+   ],
+   "self": "stone_rooted",
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_enhancement.padded_impact_layers": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "fall_damage_less",
+     "amount": "pb"
+    },
+    {
+     "kind": "slam_damage_less",
+     "amount": "pb"
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.featherfall_skirt": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "safe_fall",
+     "distance_ft": 30,
+     "first": true
+    },
+    {
+     "kind": "lands_upright"
+    }
+   ]
+  },
+  "tianxia.treasure.material.black_iron": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "add_weapon_die": 1,
+   "needs_any": [
+    "unattended",
+    "structure"
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Heavy Construction",
+       "rolls": [
+        "attack"
+       ],
+       "who": "self",
+       "when": "before",
+       "op": "disadvantage",
+       "self": "str 12",
+       "weapon": [
+        "$item+not light"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.spirit_iron": {
+   "block": "magical_attacks",
+   "with": [
+    "$item"
+   ]
+  },
+  "tianxia.treasure.material.star_silver": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 2,
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "melee": false
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.material.dragonfang_ivory": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "piercing"
+     ],
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.material.soul_jade": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "possession",
+      "possessed"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.heaven_splitting_stone": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "needs_any": [
+    "unattended",
+    "structure"
+   ],
+   "multiplier": 2
+  },
+  "tianxia.treasure.material.mirror_sea_silver": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "illusion"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.calamity_tempered_imperial_gold": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "lightning"
+     ]
+    },
+    {
+     "kind": "reduction",
+     "damage_types": [
+      "lightning"
+     ],
+     "amount": "pb",
+     "beside_resistance": true
+    }
+   ]
+  },
+  "tianxia.treasure.material.immortal_tear_verdant_gold": {
+   "block": "aura",
+   "radius_ft": 5,
+   "name": "Immortal Tear",
+   "inside": [
+    {
+     "id": "immortal_tear_calm",
+     "who": "ally",
+     "name": "Immortal Tear",
+     "reading": "Advantage on saving throws against being Frightened.",
+     "rule": {
+      "save_against": {
+       "mode": "ADVANTAGE",
+       "against": [
+        "frightened"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.material.feathered_celestial_green_gold": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 5,
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.material.origin_void_copper": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "possession",
+      "possessed",
+      "teleport",
+      "charmed",
+      "compelled"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Origin-Void Copper",
+       "rolls": [
+        "save"
+       ],
+       "who": "self",
+       "op": "better",
+       "limit": "fight",
+       "against": [
+        "possession",
+        "possessed",
+        "teleport",
+        "charmed",
+        "compelled"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.stonebreaker_inscription": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "ignore_resistance": true,
+   "add_dice": {
+    "count": 1,
+    "sides": 6
+   },
+   "damage_type": "force",
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "where": {
+        "with": [
+         "$item"
+        ],
+        "subject": "kind construct"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.wood_severing_inscription": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "slashing"
+     ],
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": "kind plant"
+     }
+    }
+   ],
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "$item",
+     "needs": [
+      "wooden"
+     ],
+     "ignore_resistance": [
+      "slashing"
+     ],
+     "add_dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "damage_type": "slashing"
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.formation_sundering_inscription": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "ignore_resistance": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+   ],
+   "add_dice": {
+    "count": 1,
+    "sides": 6
+   },
+   "damage_type": "force",
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "where": {
+        "with": [
+         "$item"
+        ],
+        "subject": "summoned"
+       }
+      }
+     ]
+    },
+    {
+     "block": "magical_attacks",
+     "with": [
+      "$item"
+     ]
+    }
+   ],
+   "needs_any": [
+    "barrier",
+    "temporary_barrier",
+    "formation_anchor",
+    "created"
+   ]
+  },
+  "tianxia.treasure.enchantment.formation_anchor_breaker": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "ignore_resistance": true,
+   "add_dice": {
+    "count": 2,
+    "sides": 6
+   },
+   "damage_type": "force",
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "where": {
+        "with": [
+         "$item"
+        ],
+        "subject": "summoned"
+       }
+      },
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "where": {
+        "with": [
+         "$item"
+        ],
+        "subject": "kind construct"
+       }
+      }
+     ]
+    }
+   ],
+   "needs_any": [
+    "barrier",
+    "temporary_barrier",
+    "formation_anchor",
+    "created",
+    "construct"
+   ]
+  },
+  "tianxia.treasure.enchantment.heaven_splitting_edge": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "$item",
+   "ignore_resistance": [
+    "bludgeoning",
+    "piercing",
+    "slashing",
+    "force"
+   ],
+   "add_dice": {
+    "count": 3,
+    "sides": 8
+   },
+   "damage_type": "force",
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing",
+        "force"
+       ],
+       "where": {
+        "with": [
+         "$item"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "maximize_for": [
+    "unattended",
+    "structure"
+   ]
+  },
+  "tianxia.treasure.enchantment.armor_piercing_dao_mark": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.devouring_furnace_mark": {
+   "block": "generate",
+   "resource": "devouring_charge",
+   "max": 3,
+   "per": "turn",
+   "on": [
+    {
+     "event": "own_kill",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": [
+       "enemy",
+       "not kind construct"
+      ]
+     }
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.enchantment.calamity_hungry_edge": {
+   "block": "generate",
+   "resource": "calamity_charge",
+   "max": 3,
+   "per": "turn",
+   "on": [
+    {
+     "event": "own_save_succeeded",
+     "where": {
+      "against": [
+       "damage:acid",
+       "damage:cold",
+       "damage:fire",
+       "damage:lightning",
+       "damage:poison",
+       "damage:thunder",
+       "damage:force",
+       "damage:necrotic",
+       "damage:psychic",
+       "damage:radiant"
+      ]
+     }
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.enchantment.cloud_riding_inscription": {
+   "block": "motion",
+   "rules": [
+    {
+     "kind": "speed_bonus",
+     "ft": 5
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.pursuing_star_inscription": {
+   "block": "attack_mode_removal",
+   "with": [
+    "$item"
+   ],
+   "remove": [
+    "DISADVANTAGE:long_range"
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_cover",
+       "amount": 2,
+       "where": {
+        "with": [
+         "$item"
+        ],
+        "melee": false
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.thousand_li_pursuit_inscription": {
+   "block": "attack_mode_removal",
+   "with": [
+    "$item"
+   ],
+   "remove": [
+    "DISADVANTAGE:long_range"
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_cover",
+       "amount": 5,
+       "where": {
+        "with": [
+         "$item"
+        ]
+       }
+      }
+     ],
+     "keeps_compiling": true
+    },
+    {
+     "block": "attack_mode_removal",
+     "with": [
+      "$item"
+     ],
+     "remove": [
+      "DISADVANTAGE:invisible"
+     ],
+     "subject": "marked thousand_li",
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.predator_s_pursuit_mark": {
+   "block": "attack_mode_removal",
+   "with": [
+    "$item"
+   ],
+   "remove": [
+    "DISADVANTAGE:invisible"
+   ],
+   "subject": "marked predator_pursuit",
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.enchantment.phasing_edge_inscription": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 2,
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    },
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": "incorporeal"
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.phasing_strike_inscription": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 5,
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.poison_shedding_temper": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "poisoned"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.soul_guarding_inscription": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "possession",
+      "possessed",
+      "compelled",
+      "charmed"
+     ]
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Soul-Guarding",
+       "rolls": [
+        "save"
+       ],
+       "who": "self",
+       "op": "reroll",
+       "limit": "fight",
+       "against": [
+        "possession",
+        "possessed",
+        "compelled",
+        "charmed"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.weapon_spirit_seed": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Weapon Spirit: Guard",
+     "limit": "fight",
+     "self": "$item guard",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "on_me": true,
+     "when": "hit",
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       99,
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "name": "Weapon Spirit: Pursue",
+     "limit": "fight",
+     "self": "$item pursue",
+     "rolls": [
+      "attack"
+     ],
+     "who": "self",
+     "op": "reroll",
+     "weapon": [
+      "$item"
+     ]
+    },
+    {
+     "name": "Weapon Spirit: Suppress",
+     "limit": "fight",
+     "self": "$item suppress",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "reroll",
+     "against": [
+      "charmed",
+      "frightened",
+      "possession",
+      "possessed"
+     ]
+    }
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ],
+     "self": [
+      "$item warn"
+     ],
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.awakened_weapon_spirit": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Weapon Spirit: Guard",
+     "limit": "fight",
+     "self": "$item guard",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "on_me": true,
+     "when": "hit",
+     "op": "bonus",
+     "dice_by_cl": [
+      [
+       1,
+       99,
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "name": "Weapon Spirit: Pursue",
+     "limit": "fight",
+     "self": "$item pursue",
+     "rolls": [
+      "attack"
+     ],
+     "who": "self",
+     "op": "reroll",
+     "weapon": [
+      "$item"
+     ]
+    },
+    {
+     "name": "Weapon Spirit: Suppress",
+     "limit": "fight",
+     "self": "$item suppress",
+     "rolls": [
+      "save"
+     ],
+     "who": "self",
+     "op": "reroll",
+     "against": [
+      "charmed",
+      "frightened",
+      "possession",
+      "possessed"
+     ]
+    }
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ],
+     "self": [
+      "$item warn"
+     ],
+     "keeps_compiling": true
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.heaven_earth_severing_wave": {
+   "block": "object_damage",
+   "on": "technique",
+   "maximize_for": [
+    "unattended",
+    "structure"
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.law_resisting_seal_plates": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "supernatural"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.meridian_clear_underlayer": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "resources_barred"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.poison_filtering_collar": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "inhaled+poison"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.voidglass_alloy": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "opportunity_reach",
+     "group": "$item",
+     "ft": 5
+    }
+   ]
+  }
+ }
+}

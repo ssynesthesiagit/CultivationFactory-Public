@@ -96,7 +96,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "conducts")
+_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "conducts", "weapon_hits", "weapon_profile")
 NATIVE_PROFILES = APP / "combat/rules/native_art_profiles.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.
@@ -808,6 +808,11 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     for mechanic in result["mechanics"].values():
         if mechanic["coverage"] == "FULL":
             mechanic["coverage"] = _coverage(mechanic, typed=True)
+    # A split record is only its parts (the compiler uses them instead), so it is as finished as they are.
+    for mechanic in result["mechanics"].values():
+        if mechanic.get("split_into"):
+            parts = {result["mechanics"][part]["coverage"] for part in mechanic["split_into"]}
+            mechanic["coverage"] = "FULL" if parts == {"FULL"} else "RIDERS_ONLY" if parts == {"RIDERS_ONLY"} else "CORE_WITH_RIDERS"
     from combat.on_hit_data import seal_on_hit
 
     seal_on_hit(result["mechanics"])

@@ -236,14 +236,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Calamity Charge": [
     {
+      "source": "tianxia.treasure.enchantment.calamity_hungry_edge",
+      "name": "Calamity-Hungry Edge",
+      "text": "- Calamity-Hungry Edge (+3 eq · Min Imperial): When you succeed on a saving throw against a damaging effect, the weapon stores 1 Calamity charge, to a maximum of 3.\nWhenever you hit with the weapon, you can expend 1 Calamity charge to deal an additional 2d8 damage of a type dealt by the triggering effect that created the charge.\nAll unused Calamity charges disappear when you complete a Long Rest."
+    },
+    {
       "source": "tianxia.subpath.qi.tribulation_vessel.feature.gather_calamity",
       "name": "Gather Calamity",
       "text": "CL3 — Gather Calamity\nAfter a Qualifying Calamity resolves, gain one Calamity Charge of the appropriate type.\nSpend Calamity\nOnce per turn, when you activate a Qi-powered feature or make a Cultivation Attack, spend one Charge to choose one benefit:\n- Add 1d8 damage of a type associated with the Charge to one damage roll.\n- Gain Temporary Hit Points equal to twice your Proficiency Bonus.\n- Move 10 feet without provoking Opportunity Attacks.\n- Increase one push, pull, lift, or forced movement by 10 feet.\n- Move your Domain Armament 20 feet.\n- Add your Proficiency Bonus to one Cultivation Check made as part of the activation.\nThe Charge is spent even if the attack misses or the target succeeds unless the feature never legally activates.\nCalamity Sense\nWhen you perceive an active hazard, hostile field, tribulation residue, damaged Formation, unstable artifact, or environmental catastrophe within 60 feet, you learn:\n- Its broad Calamity Type.\n- Whether it is stable, growing, collapsing, or about to discharge.\n- Its Source CL.\n- Whether surviving it could create a Calamity Charge.\nCalamity Sense does not reveal exact damage or hidden triggers unless another feature permits it."
-    },
-    {
-      "source": "tianxia.subpath.qi.tribulation_vessel.feature.calamity_furnace",
-      "name": "Calamity Furnace",
-      "text": "CL14 — Calamity Furnace\nYour maximum Calamity Charges increases by 3.\nFurnace Response\nReaction\nTrigger: You fail a saving throw, take damage, become Grappled, Prone, or Restrained, or would be forcibly moved.\nCost: 2 Calamity Charges\nLimit: Once per round\nChoose the appropriate response:\nReverse the Save\nAdd your Proficiency Bonus to the failed saving throw, potentially turning it into a success.\nThis is not saving-throw proficiency.\nConsume the Damage\nReduce the triggering damage by:\n4d8 + your Qi Cultivation key ability modifier\nRoot Against Heaven\nReduce forced movement to 0 and prevent being knocked Prone by the triggering effect.\nBurn the Binding\nImmediately repeat a saving throw or escape check against Grappled or Restrained with Advantage.\nIf no escape roll normally exists, make a Strength, Dexterity, or Cultivation Check, your choice, against the effect’s save DC.\nOn success, the condition ends.\nScar of Authority\nWhen Furnace Response successfully turns a failed save into a success, reduces damage to 0, prevents forced movement, or ends a condition, gain one Tribulation Scar.\nYou may maintain one Tribulation Scar.\nIt records the triggering effect’s Calamity Type and Source CL.\nBefore your next long rest, consume the Scar to choose one:\n- Treat one Calamity Charge as the recorded type.\n- Add the recorded Source CL difference, maximum +5, to one Cultivation Check made to resist or overcome a similar effect.\n- Allow Tribulation Release to ignore ordinary Resistance to the recorded damage type.\n- Recognize the same named technique automatically when you perceive it again.\nA formal breakthrough tribulation may create a persistent named Scar through the breakthrough rules rather than this temporary one."
     }
   ],
   "Celestial Mark": [],
@@ -1649,14 +1649,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Soul Fragment": [
     {
-      "source": "insight.soul-devouring-scripture",
-      "name": "Soul-Devouring Scripture",
-      "text": "Soul-Devouring Scripture\nRequires: Qi Devourer, access to a forbidden or predatory manual, CL12+ · Ability Bonus (+1): Constitution, Wisdom, Charisma\nAbility Increase (Level Selection): Increase your Constitution, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.\nWhen Qi Devourer consumes essence from a sentient creature, you may take a deeper soul fragment.\nIf you do:\n- regain 4 additional Qi;\n- learn one dominant emotion, unresolved oath, major fear, or active spiritual allegiance carried by the victim; and\n- the victim suffers Soul Depletion."
-    },
-    {
       "source": "tianxia.path.spirit_awakening.feature.spiritual_sense",
       "name": "Spiritual Sense",
       "text": "CL 1 — Spiritual Sense\nAlways active unless suppressed: 10 ft (CL 1–10), 30 ft (CL 11–16), 60 ft (CL 17–20).\n- Functions as Blindsight against living creatures, spirits, possessing entities, projected souls, and animated undead within range (blocked by Total Cover and stronger soul concealment, does not perceive soulless traps or ordinary objects).\n- Reveals whether a perceived entity is Embodied, Manifested, Hosted, possessing, projected, or carrying your Resonance Mark.\n- Read the Spirit (Action, within Spiritual Sense range): Learn a target soul or spiritual effect's category, relative Source CL (lower/equal/higher), stability/strain state, and whether it is a Complete Soul, Soul Fragment, or Imprint (contested via Cultivation Check against concealed effects)."
+    },
+    {
+      "source": "tianxia.path.spirit_awakening.feature.soul_splitting",
+      "name": "Soul Splitting",
+      "text": "CL 17 — Soul Splitting\nAction\nRange: 30 ft (stays within 300 ft)\nDuration: Scene (no Concentration)\nCost: 8 Resonance\nSplit off one cultivated Soul Fragment (AC = Save DC, HP = 5 × PB, Fly 40 ft Hover, Psychic Resistance, immune to Poison/mundane attacks, moves at the end of each of your turns).\n- Second Origin: Originate any Spirit Awakening feature from yourself or your Fragment (still one activation and cost).\n- Fragment Expression (No Action, 1/turn after spending Resonance or using Mind Spike): Choose one:\n - Echo Spike: Deal WIS mod + PB Psychic damage to a Resonance Marked creature within 60 ft of the Fragment.\n - Maintain Pressure: Apply one Spiritual Pressure to a Resonance Marked creature within 60 ft of the Fragment.\n - Guard Soul: One ally within 30 ft of the Fragment gains 2 × PB Temporary HP and Advantage on its next mental save before your next turn.\n- If the Fragment is destroyed, you take 4d10 Psychic damage (ignores Resistance) and cannot use Soul Splitting again until a Full Cultivation Session."
     }
   ],
   "Soul Treasure Hit Points": [],
@@ -1693,14 +1693,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Spirit Seed": [
     {
-      "source": "tianxia.talent.blacksmith.tempering_sequence_forge",
-      "name": "Tempering Sequence",
-      "text": "Tempering Sequence (Forge)\nRequires: CL 10+\nAction\nCost: Spend 3 Forge Marks on a workpiece\n- Hardening Sequence (10 min): Armor/shield gains +2 AC; weapon/tool gains +2 to hit and checks.\n- Softening Sequence: Advantage on the next repair, disarm, or modification check.\n- Purifying Sequence: Strip mundane corrosion, poison, rust, or crafting flaws (or suppress a minor curse for 1 scene).\n- Awakening Sequence (until Long Rest): Spark a temporary Item Spirit Seed (grants Advantage once on its named purpose)."
+      "source": "tianxia.treasure.enchantment.weapon_spirit_seed",
+      "name": "Weapon-Spirit Seed",
+      "text": "- Weapon-Spirit Seed (+2 eq · Min Sovereign): The weapon develops a dormant spirit seed.\nChoose one Instinct when the enchantment is created:\n- Guard. Once per Long Rest, when you are hit by an attack, the weapon imposes a -1d6 penalty on the attack roll, potentially causing it to miss.\n- Pursue. Once per Long Rest, when you miss with a weapon attack, the weapon rerolls the attack and must use the new result.\n- Warn. You cannot be surprised while the weapon is on your person and not dormant.\n- Suppress. Once per Long Rest, when you fail a saving throw against being Charmed, Frightened, or possessed, you reroll it and must use the new result.\nThe weapon spirit does not speak, take turns, or activate other properties unless later awakened."
     },
     {
-      "source": "insight.item-spirit-midwife",
-      "name": "Item-Spirit Midwife",
-      "text": "Item-Spirit Midwife\nRequires: Way of the Blacksmith, Spirit-Listening Tap, CL 10+ · Ability Bonus (+1): Intelligence, Strength, Constitution\nAbility Increase (Level Selection): Increase your Intelligence, Strength, or Constitution score by 1, to the maximum allowed by your current Realm.\nWhen working on an item with an item spirit seed, you may spend 1 hour coaxing it.\nChoose one:\ncalm a hostile or fearful seed for one scene;\nlearn one material it desires;\nlearn one use it dislikes;\ngrant its bearer Advantage on one roll made with the item before the next Full Cultivation Session;\nprevent one minor item-spirit complication from worsening until the next Full Cultivation Session.\nThis does not force obedience."
+      "source": "tianxia.treasure.enchantment.awakened_weapon_spirit",
+      "name": "Awakened Weapon Spirit",
+      "text": "- Awakened Weapon Spirit (+4 eq · Min Imperial): The weapon’s spirit awakens and can communicate telepathically with its attuned bearer while on the same plane.\nChoose two Instincts from Weapon-Spirit Seed. Each selected Instinct can function once per Long Rest.\nIndependent Guard. When you are Incapacitated but not dead, the weapon can use one of its unused defensive Instincts without requiring your action.\nThe weapon remains an item and does not take independent turns."
     }
   ],
   "Spirit-Source Dew": [

@@ -203,12 +203,37 @@ def bible_section(rel_path: str | Path, heading: str, *, within: BibleSection | 
 BIBLE_ROOT = APP / "authority/bible"
 
 
+def _table_reader():
+    """The pinned matcher, with one correction to its cut: a Book 5 Insight ends at the next Insight.
+
+    Its named parts (a rite, a drawback, a set of choices) are printed at the Insight's own heading level and
+    carry no Prerequisite line, so a level cut alone drops them."""
+    from authority.bible.tools.check_damage_floor import BibleIndex
+
+    class Reader(BibleIndex):
+        def slice_entry_block(self, rel, ln):
+            start, end, text = super().slice_entry_block(rel, ln)
+            if not rel.startswith("05_cultivation_insights/") or "**Prerequisite:**" not in text:
+                return start, end, text
+            lines = self.get_lines(rel)
+            heading = lines[start - 1].split(" ", 1)[0] + " "
+            while True:
+                part = next((i for i in range(end, len(lines)) if lines[i].strip()), None)
+                if part is None or not lines[part].startswith(heading):
+                    return start, end, "\n".join(lines[start - 1:end])
+                _, last, body = super().slice_entry_block(rel, part + 1)
+                if "**Prerequisite:**" in body:
+                    return start, end, "\n".join(lines[start - 1:end])
+                end = last
+
+    return Reader
+
+
 @lru_cache(maxsize=None)
 def bible_index(root: Path):
     """The pinned Bible's matcher; a copy of another pin is read by that pin's own matcher."""
     if root == BIBLE_ROOT:
-        from authority.bible.tools.check_damage_floor import BibleIndex
-        return BibleIndex(root)
+        return _table_reader()(root)
     name = "_bible_matcher_" + sha256(str(root).encode("utf-8")).hexdigest()[:16]
     spec = importlib.util.spec_from_file_location(name, root / "tools/check_damage_floor.py")
     matcher = importlib.util.module_from_spec(spec)

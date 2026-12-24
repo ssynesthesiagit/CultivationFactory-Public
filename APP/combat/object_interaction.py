@@ -408,7 +408,7 @@ Typed row (put it right after the condition row or zone row it guards, inside th
    "native_lifecycle": true,              opt in to native state_event cleanup; missing keeps the old Gate4 lifecycle
    "at": "holder",                        "holder" (the held creature's space), "zone" (the area's centre), "self", "cardinals"
                                           (one post at each of the area's four outermost points; the area ends with the last),
-                                          "parts" (one in the middle of each part of the divided area), "beside" (a free space next to the held creature)
+                                          "north", "east", "south" or "west" (one of those four), "parts" (one in the middle of each part of the divided area), "beside" (a free space next to the held creature)
    "holds": {"least": 3, "free": 5},      several objects carry the area: with fewer than ``least`` left it ends, with fewer
                                           than ``free`` left its owner has to concentrate on it
    "resist": ["FORCE"], "vulnerable": ["FIRE"], "immune": [...]   besides the Poison/Psychic immunity every object has
@@ -480,6 +480,12 @@ def bound(obj: Any) -> dict[str, Any] | None:
 def holding(engine: Any, creature: Any) -> Any | None:
     """The standing object whose guarded effect holds this creature."""
     return next((obj for obj in engine.state.objects.values() if not obj.destroyed and (bound(obj) or {}).get("holder") == creature.entity_id), None)
+
+
+def set_up(engine: Any, owner: Any, name: str) -> list[Any]:
+    """The bound objects of this name that ``owner`` made (one that just broke still marks its place)."""
+    return [obj for obj in engine.state.objects.values()
+            if (bound(obj) or {}).get("owner") == owner.entity_id and str(obj.component["name"]).lower() == name.lower()]
 
 
 def _newest_instances(holder: Any, names: list[str], source: str, owner_id: str) -> list[str]:
@@ -565,8 +571,8 @@ def bound_object(ctx: Any, row: dict[str, Any]) -> None:
         return
     names = [str(name) for name in row.get("guards") or []]
     at = str(row.get("at") or ("zone" if row.get("guards_zone") and not names else "holder"))
-    zone = _newest_zone(ctx.engine, ctx.source, ctx.actor.entity_id) if row.get("guards_zone") else None
-    zone_ids = [zone.zone_id] if zone is not None else []
+    zone = _newest_zone(ctx.engine, ctx.source, ctx.actor.entity_id) if row.get("guards_zone") or at in SIDES else None
+    zone_ids = [zone.zone_id] if zone is not None and row.get("guards_zone") else []
     from .typed_executor import _default_subject
 
     holders = _default_subject(ctx, row, harmful=False) if row.get("applies_to") in ("self", "ally") and names else [subject for subject in ([ctx.target] if ctx.target is not None else list(ctx.targets)) if subject is not None] if names else []
@@ -587,9 +593,14 @@ def bound_object(ctx: Any, row: dict[str, Any]) -> None:
             from .terrain_materials import free_square
 
             position = free_square(ctx, {"name": row["name"], "within_ft": 5}, holder.position) or holder.position
+        elif at in SIDES:
+            position = _cardinal_points(zone)[SIDES.index(at)]
         else:
             position = {"holder": holder.position, "self": ctx.actor.position}.get(at, zone.center if zone is not None else holder.position)
         place(ctx, row, holder=holder, instance_ids=instance_ids, zone_ids=zone_ids, position=position)
+
+
+SIDES = ("north", "east", "south", "west")
 
 
 def _cardinal_points(zone: Any) -> list[Any]:

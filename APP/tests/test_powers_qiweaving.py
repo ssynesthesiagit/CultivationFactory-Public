@@ -1,7 +1,7 @@
 """Qiweaving, Source, Space, Force and Illusion powers fire on their printed condition with the printed number. One table per shape."""
 from combat import needle, typed_reactions
 from tests.foundation_fight import *
-from tests.h1_support import ready, script, use
+from tests.h1_support import duel, ready, script, use
 
 T = "tianxia.talent."
 PLANT, RESPOND = "ILLUSION_BASE_PLANT_FALSE_PREMISE", "TAL_ILLUSION_MISDIRECTION_RESPONSES"
@@ -144,3 +144,16 @@ def test_sundering_pressure():
         events = act(f, button, FOE, 18, 4, 4, 4, 4, 4, 4)
         assert [e.payload.get("expression") for e in events if e.event_type == "DAMAGE_ROLLED"] == dice, (kind, button)
         assert before - qi(f) == price
+
+
+def test_modulations_one_a_use_and_on_forged_techniques():
+    """One Modulation a use; Twin-Aspect allows two on a two-Aspect Forged Technique, Shared Cost Scripture takes 1 CP off it."""
+    q = T + "qiweaving."
+    forged = {"technique_id": "test.gale", "name": "Gale", "action_type": "action", "base_form": {"form_id": "cone"},
+              "primary_aspect_effect": {"talent_id": "FIRE_BASE_CONFLAGRATION"}, "secondary_aspect_effects": [{"talent_id": "AIR_BASE_WIND_LASH"}],
+              "cp_cost": {"final": 3}}
+    e = duel([q + "gentle_modulation_1_cp", q + "distant_modulation_1_cp", q + "shared_cost_scripture_harmonic",
+              q + "core_unweaving_control#twin_aspect_modulation", "FIRE_BASE_CONFLAGRATION", "AIR_BASE_WIND_LASH"], forged=[forged])
+    costs = {a.display_name: dict(a.costs).get("resource:core.qi") for a in e.action_catalog.values()}
+    assert (costs["Gale + Distant Modulation + Gentle Modulation"], costs["Gale + Shared Cost Scripture"]) == (5, 2)
+    assert "Conflagration + Gentle Modulation" in costs and "Conflagration + Distant Modulation + Gentle Modulation" not in costs

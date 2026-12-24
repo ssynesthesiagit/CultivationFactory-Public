@@ -512,7 +512,10 @@
            ]
           }
          ],
-         "origin": "model_v2"
+         "origin": "model_v2",
+         "save_categories": [
+          "inhaled"
+         ]
         }
        ]
       }
@@ -2350,7 +2353,10 @@
            "applies_to": "target"
           }
          ],
-         "applies_to": "enemies_in_area"
+         "applies_to": "enemies_in_area",
+         "save_categories": [
+          "inhaled"
+         ]
         }
        ]
       }

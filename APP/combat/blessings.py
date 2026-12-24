@@ -4,11 +4,12 @@ The ability that gives the blessing carries a row for each button:
 
   {"type": "bearer_action", "state": <the blessing's own state>, "name": "Release ...", "effects": [...],
    "release": true          it is the bearer's Reaction and ends the blessing before the effects run,
-   "economy": "bonus_action"  what else it costs, when it is not a Release,
+   "economy": "bonus_action"  what else it costs ("no_action": nothing), when it is not a Release,
     "target": "ally", "range_ft": 30   an ally, or "enemy", it is aimed at (default: the bearer itself),
     "cp": "pb"               Cultivation Points of the bearer's own that it costs,
     "alone_ft": 5            only while no other creature is that near,
-    "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in}
+    "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in, or a list of them; a button without "state" is
+                             anyone's who fits "needs" (a neighbour of something the ability set up)}
 
 The effects run as the bearer's, with the numbers of whoever gave the blessing ("applies_to": "owner" is that giver). A Release that changes a d20 is a rule of
 combat/d20_rewrite.py instead ("release"); one that answers an event is an "on_event" line whose effect is
@@ -59,7 +60,7 @@ def install(engine: Any) -> None:
             own = {name: value for name, value in typed.items() if name not in ("zone_spec", "target")}
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "display_name": row["name"], "owner_id": "*", "costs": (),
-                "economy": "NONE" if row.get("release") else row["economy"].upper(),
+                "economy": "NONE" if row.get("release") or row["economy"] == "no_action" else row["economy"].upper(),
                 "target_kind": {"ally": "ALLY_OR_SELF", "enemy": "HOSTILE_ENTITY"}.get(row.get("target"), "SELF"), "range_ft": row.get("range_ft") or 0,
                 "parameters": {"typed": {**own, "giver": action.owner_id, "area": None, "effects": effects,
                                          "duration": {"kind": "instant"}, "riders": []},
@@ -74,7 +75,7 @@ def _usable(engine: Any, bearer: Any, row: dict[str, Any]) -> bool:
     from .typed_amounts import formula_value
     from .typed_reactions import _can_react
 
-    if held(bearer, row["state"], row["giver"]) is None or row.get("release") and not _can_react(engine, bearer):
+    if row.get("state") and held(bearer, row["state"], row["giver"]) is None or row.get("release") and not _can_react(engine, bearer):
         return False
     if row.get("needs") and not _in_state(engine, engine.state.actors[row["giver"]], bearer, row["needs"]):
         return False

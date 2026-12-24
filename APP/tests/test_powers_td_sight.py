@@ -1,7 +1,7 @@
 """Dispelling, revealing and cleansing powers, one table per shared rule. ALLY plays the rival caster unless a row says otherwise."""
 import pytest
 
-from combat import concentration, life_state, zones
+from combat import concentration, flight, life_state, zones
 from combat.d20_rewrite import pool_id
 from combat.effect_endings import found
 from combat.gate2_runtime_models import ActionIntent
@@ -18,8 +18,8 @@ BELL = T + "music.core_concertos_heart_sound_palace#bell_that_reveals_false_note
 PURIFY = R + "dawnmark_scripture_purifying_radiance#purifying_radiance"
 
 
-def fight(mine, theirs=(), rival=True):
-    e = duel([mine], ally_mids=list(theirs), cl=17)
+def fight(mine, theirs=(), rival=True, kit=None):
+    e = duel([mine] if mine else [], ally_mids=list(theirs), cl=17, kit=kit)
     for who in (ME, ALLY):
         a = e.state.actors[who]
         a.resource_maximums[pool_id(a, "cp")] = a.resources[pool_id(a, "cp")] = 60
@@ -142,3 +142,42 @@ def test_morning_breath_raises_the_dead_and_heals_the_living():
     e.state.round_number += 5
     act(e, "Resurrection", ALLY)
     assert not life_state.is_dead(ally) and 54 <= ally.current_hp <= 82 and 804 <= me.current_hp <= 832
+
+
+def carrying(kind, treasure, theirs=()):
+    row = {"wondrous": {"treasure_id": treasure, "name": treasure, "attunement_slots": 0, "item_type": "Wondrous Item", "text": ""},
+           "consumables": {"consumable_id": treasure, "name": treasure, "batch_quantity": 1}}[kind]
+    return fight(None, theirs, rival=bool(theirs), kit={"starting_kit": {"items": [], "resolved_treasure_purchases": {kind: [row]}}})
+
+
+@pytest.mark.parametrize("roll,burning", [(3, 13), (20, 0)])
+def test_a_ward_against_a_field_asks_its_maker_once(roll, burning):
+    # Firebreak Jade Sand: the maker of a Fire area rolls against DC 13; a failure quiets the covered squares, a success keeps them all.
+    fire = "tianxia.talent.fire.court_of_the_living_flame_fire_domain"
+    e = carrying("consumables", "tianxia.treasure.consumable.064.firebreak_array_tiles", [fire])
+    act(e, "Court of the Living Flame", who=ALLY)
+    act(e, "Firebreak", at=(3, 8), dice=(roll,))
+    field = next(z for z in zones.typed_zones(e) if z.source_definition_id.endswith("fire_domain"))
+    assert len(field.trigger_profile.get("suppressed") or []) == bool(burning)
+    assert sum(event.event_type == "CHECK_ROLLED" for event in e.events) == 1
+
+
+def test_nobody_climbs_above_a_flight_ceiling():
+    # The gravity anchor lets a flyer rise 5 feet; one that is already higher only comes down.
+    e = carrying("wondrous", "tianxia.treasure.wondrous.215.earth_sealing_belt")
+    act(e, "Earth-Sealing Belt", dice=(20,) * 4)
+    foe = e.state.actors[FOE]
+    foe.fly_speed_ft, e.state.current_actor_id = 120, FOE
+    for start, highest in ((0, 1), (8, 8)):
+        foe.position = foe.position.model_copy(update={"z": start})
+        ready(e)
+        assert max(cell.z for cell in flight.reachable(e, foe, mode="fly")) == highest
+
+
+@pytest.mark.parametrize("kind,offered", [("beast", True), ("humanoid", False)])
+def test_an_area_around_its_user_is_offered_for_whom_it_catches(kind, offered):
+    # The Command Bell does nothing to its bearer: a beast in the fight is what makes it worth ringing.
+    e = carrying("wondrous", "tianxia.treasure.wondrous.146.ten_thousand_beast_command_bell")
+    e.state.actors[ALLY].creature_types = [kind]
+    ready(e)
+    assert any(c.display_name.startswith("Ten-Thousand Beast") for c in e.legal_candidates()) == offered

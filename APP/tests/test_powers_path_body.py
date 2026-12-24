@@ -2,9 +2,10 @@
 
 from combat.factory_compiler import compile_character
 from combat.paid_relocation import activation, transaction
+from combat.typed_executor import level
 from combat.typed_reactions import on_event, on_forced_movement
 from tests.foundation_fight import Fight
-from tests.h1_support import FOE, ME, sheet
+from tests.h1_support import FOE, ME, duel, sheet
 
 FEATURE = "tianxia.path.body_refining.feature."
 TEMPERING = FEATURE + "core_tempering_expression"
@@ -43,6 +44,21 @@ def test_a_payment_is_an_event_that_rows_answer():
         assert fight.me.current_hp - before == healed and fight.me.temporary_hp == temp, (cl, hp)
         _spend(fight)
         assert fight.me.current_hp - before == healed and fight.me.temporary_hp == temp, "once a turn"
+
+
+def test_a_pool_spent_to_zero_is_one_level_of_exhaustion():
+    """The printed 0 CP rule: above 0 to exactly 0 gives a level, and again after the pool is refilled and emptied."""
+    fight = _fight("stamina_guard")
+    for held, levels in ((2, 0), (None, 1), (1, 2)):
+        fight.me.resources[STAMINA] = held or fight.me.resources[STAMINA]
+        _spend(fight)
+        assert level(fight.me) == levels, held
+    fight.e._apply_condition(fight.me, "condition:typed.state.steady", "test:needle", FOE, expires_on="UNTIL_REMOVED",
+                             data={"rule": {"spares_empty_pool": True}})
+    for levels in (2, 3):  # a state that spares it works once
+        fight.me.resources[STAMINA] = 1
+        _spend(fight)
+        assert level(fight.me) == levels
 
 
 def test_a_row_can_end_only_what_its_source_level_allows():
@@ -152,3 +168,25 @@ def test_the_plan_lists_a_paid_event_row():
         row = next(r for r in built["typed_passives"] if r["block"] == "on_event")
         assert (row.get("ask"), row.get("held_back")) == flags, plan
         assert key in [choice["id"] for choice in built["reaction_plan"]["choices"]]
+
+
+def test_a_gain_of_a_named_pool_is_answered_against_what_was_held():
+    """Heart-Devil Negotiator: "DC 12 + your current Corruption", and success takes the new points back. A button that only
+    hurts its owner (Broken Seal) is left to the player."""
+    engine = duel(["insight.heart-devil-negotiator", "insight.legacy-broken-seal"])
+    me, pool, seen = engine.state.actors[ME], "resource:named.corruption", len(engine.events)
+    me.resources[pool] = 3
+    engine._gain_resource(me, pool, 2, "test:taint")
+    check = next(event.payload for event in engine.events[seen:] if event.event_type == "CHECK_ROLLED")
+    assert (check["dc"], check["success"], me.resources[pool]) == (15, True, 3)
+    assert next(a for a in engine.action_catalog.values() if a.display_name == "Broken Seal").parameters["inert"]
+
+
+def test_a_state_lowers_the_save_dcs_its_bearer_forces():
+    """Qi-Disrupting Dao Mark: "the save DCs of its ... abilities are reduced by 2"."""
+    engine = duel([])
+    me, seen = engine.state.actors[ME], len(engine.events)
+    engine._apply_condition(engine.state.actors[FOE], "condition:typed.state.disrupted", "test:mark", ME, expires_on="UNTIL_REMOVED",
+                            data={"rule": {"save_dc": -2}})
+    engine._roll_save(me, "wis", 15, "test:foe", roll_context={"source_actor_id": FOE})
+    assert [event.payload["dc"] for event in engine.events[seen:] if event.event_type == "SAVE_ROLLED"] == [13]

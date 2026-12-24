@@ -14,6 +14,7 @@ from .gate2_grid import SquareGrid
 from .gate2_runtime_models import LegalCandidate
 from .gate4_models import ComponentScore
 from .relations import ALLY, ENEMY, ordinary_turn, relation
+from .typed_executor import empties_pool
 
 LIFE = 1000
 SUMMON = 0.4         # a summoned creature, next to the one who called it
@@ -25,6 +26,7 @@ OUT_OF_REACH = 60    # one enemy that can no longer strike at a flier
 FOE_TURN = 0.2       # the share of a whole life one enemy usually takes in its turn
 GUESS = 0.15         # a blind strike at the place where an enemy was last seen
 CROWDED = 0.7        # a shot with an enemy beside the shooter
+EXHAUSTED = 60       # the level of Exhaustion for emptying a CP pool: about half a lost turn over the rest of a fight
 # What each part of a move's worth is, in the words of its reason.
 WORDS = {"harm": "it hurts the enemy most for what it costs", "control": "it holds an enemy back",
          "command": "it sends the summoned creatures into the fight", "setup": "it makes the next moves stronger",
@@ -120,6 +122,9 @@ class Worth:
                 total += 8
             else:
                 total += min(60, 70 * amount / max(1, self.profile.get("maximums", {}).get(pool) or amount))
+                held = self.actor.resources.get(pool, 0)
+                if empties_pool(pool, held, held - amount):
+                    total += EXHAUSTED
         return total
 
     # ---- what a place is worth

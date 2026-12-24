@@ -39,9 +39,9 @@
           "rule": {
            "flight_disabled": true,
            "no_willing_teleport": true,
-           "no_phasing": true,
-           "speed_delta": -10
-          }
+           "no_phasing": true
+          },
+          "speed_delta": -10
          },
          "repeat_save": {
           "ability": "STR",
@@ -205,9 +205,9 @@
           "rule": {
            "flight_disabled": true,
            "no_willing_teleport": true,
-           "no_phasing": true,
-           "speed_delta": -10
-          }
+           "no_phasing": true
+          },
+          "speed_delta": -10
          },
          "repeat_save": {
           "ability": "STR",

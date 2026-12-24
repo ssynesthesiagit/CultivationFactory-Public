@@ -141,8 +141,8 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
     return out
 
 
-def bundle(mids, actor_id=ME, **kw):
-    return compile_character(sheet(mids, **kw), actor_id=actor_id)
+def bundle(mids, actor_id=ME, owner_items=None, **kw):
+    return compile_character(sheet(mids, **kw), actor_id=actor_id, owner_items=owner_items)
 
 
 def finish_direct_setup(engine):

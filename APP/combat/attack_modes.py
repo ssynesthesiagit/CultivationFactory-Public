@@ -417,10 +417,11 @@ def other_ability(ctx, target):
     return max(0, max(offered) - int(weapon["ability_modifier"])) if offered else 0
 
 
-def _live(engine, attacker, target, ranged):
+def _live(engine, attacker, target, ranged, source=None):
     """The removal rows of both sides that hold for this attack."""
-    from .event_filters import _in_state, path_near
+    from .event_filters import _in_state, path_near, suits
     from .typed_executor import active, bears_mark
+    from .typed_reactions import _typed
     for owner, defensive in ((attacker, False), (target, True)):
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
             if row.get('block') != BLOCK or row.get('held_back'):
@@ -430,6 +431,8 @@ def _live(engine, attacker, target, ranged):
             if row.get('while_state') and active(engine, owner, row['while_state']) is None:
                 continue
             if row.get('ranged') is not None and (ranged is None or bool(row['ranged']) != ranged):
+                continue
+            if row.get('with') and not suits(_typed(engine, source), set(row['with'])):  # only when the attack is made with it
                 continue
             if row.get('while') and f"condition:typed.state.{row['while']}" not in {held.condition_id for held in owner.conditions.values()}:
                 continue
@@ -461,7 +464,7 @@ def used(engine, attacker, target, ranged, token):
 
 def owned_removals(engine, attacker, target, ranged, attack=None):
     from .typed_executor import condition_rule_instances
-    tokens = [token for row in _live(engine, attacker, target, ranged) for token in row.get('remove') or ()]
+    tokens = [token for row in _live(engine, attacker, target, ranged, (attack or (None,))[0]) for token in row.get('remove') or ()]
     if ((attack or ('', {}))[1] or {}).get('ignores_disadvantage'):  # this one attack says so itself
         tokens.append('DISADVANTAGE')
     if target is not None and any(row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id

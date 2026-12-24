@@ -62,7 +62,7 @@ def coming(scene) -> dict | None:
         if what == "war" and (world.setting("held") or {}).get((this := war.breaks(world, scene.land, at))["place"]) != at // DAY:
             return {"what": what, "left": left, "name": this["event"], "at": this["place"], "about": this["about"], "talk": this["before" if left else "about"], "prize": None}
         if what in kind and (world.setting("held") or {}).get(kind[what]["at"]) != at // DAY:
-            offered = days.offered(world, kind[what]["at"], at, scene.actor["body"]["level"])
+            offered = days.offered(world, what, kind[what]["at"], at)
             return {**{key: kind[what][key] for key in ("name", "at", "about")}, "talk": kind[what]["about"], "what": what, "left": left, "prize": offered[-1], "offered": offered}
     return None
 
@@ -136,12 +136,10 @@ def _event(scene, what: str) -> dict:
 
 
 def enter(scene, marks: list[dict], how: str) -> str:
-    """The character puts their name down, or has come to watch. The further on, the stronger those who are left."""
+    """The character puts their name down, or has come to watch. Those who go in are of the character's realm, whatever their own level, and the further on, the stronger those who are left."""
     world, one, event = scene.world, scene.actor, _event(scene, "bouts")
-    level, prize, plays = one["body"]["level"], coming(scene)["prize"], not how.startswith("Watch")
-    low = max(1, level // 5 * 5)
-    less, more = max(low, level - 1), min(low // 5 * 5 + 4, level + 1)
-    ring = {**_gather(scene, event, [level] * (not plays) + [less, level, level, less, level, more, more], marks), "round": 0, "prize": prize}
+    prize, plays, low = coming(scene)["prize"], not how.startswith("Watch"), standing.rungs(scene)[0]
+    ring = {**_gather(scene, event, [low + further for further in (*[0] * (not plays), 0, 0, 1, 1, 2, 2, 3)], marks), "round": 0, "prize": prize}
     field = [one] * plays + [world.thing(guest) for guest in ring["guests"]]
     one["data"]["ring"] = ring | {"field": [each["id"] for each in field], "front": field[0]["id"]}
     _next(scene, field[1])
@@ -198,8 +196,8 @@ def fought(scene, marks: list[dict], front: dict, beside: list[dict]) -> str:
 def visit(scene, marks: list[dict]) -> str:
     """The character comes to the sale. What each thing is worth to somebody else is settled before the first bid."""
     world, one, event = scene.world, scene.actor, _event(scene, "sale")
-    offered, level = coming(scene)["offered"], one["body"]["level"]
-    one["data"]["sale"] = sale = {**_gather(scene, event, [level] * 3, marks), "lot": 0}
+    offered = coming(scene)["offered"]
+    one["data"]["sale"] = sale = {**_gather(scene, event, standing.levels(scene, 3), marks), "lot": 0}
     sale["lots"] = [{**each, "asked": max(1, round(standing.cost(scene, each["worth"]) * OPENS)), "rival": mortal.chance.choice(sale["guests"]), "limit": round(standing.cost(scene, each["worth"]) * mortal.chance.uniform(*WANTED))} for each in offered]
     rivals = "; ".join(f"{world.thing(guest)['name']}, {world.thing(guest)['about']}" for guest in sale["guests"])
     return SALE.format(name=one["name"], event=event["name"], at=event["at"], clock=clock_label(world.now), about=event["about"], rivals=rivals, lot=treasures.told(sale["lots"][:1]))

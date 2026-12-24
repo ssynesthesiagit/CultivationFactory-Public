@@ -815,7 +815,8 @@ def modifier_adds_something(modifier: dict[str, Any] | None) -> bool:
                 or modifier.get("range_ft_by_cl")
                 or modifier.get("area_size_ft") or modifier.get("add_area_ft") or modifier.get("damage_die_steps")
                 or modifier.get("extra_attacks") or modifier.get("economy") or modifier.get("row_set")
-                or any(modifier.get(word) for word in ("range_times", "area_grows", "duration_times", "wall", "dc_plus", "attack_plus")))
+                or any(modifier.get(word) for word in ("range_times", "area_grows", "duration_times", "wall", "dc_plus", "attack_plus",
+                                                      "amount_plus", "turns_plus", "counter_disadvantage")))
 
 
 # ------------------------------------------------------------------ choose-one menu detection (owner 2026-09-26)

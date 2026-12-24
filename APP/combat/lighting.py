@@ -678,9 +678,7 @@ def _pure_zones(engine: Any) -> list[Any]:
 
 
 def _feet_to(engine: Any, viewer: Any, point: Any) -> int:
-    from . import senses
-
-    return int(engine._distance_actor_to_actor(viewer, senses.cell_probe(_position_of(point))))
+    return int(engine._distance_actor_to_cell(viewer, _position_of(point)))
 
 
 def _view_bytes(engine: Any, viewer: Any) -> bytes:
@@ -701,15 +699,20 @@ def _view(engine: Any, viewer: Any) -> bytes:
 
     width, height = int(engine.grid.width), int(engine.grid.height)
     darkened, levels = bool(zones.heavy_zones(engine)), bytearray(_base_bytes(engine))
-    if not darkened and not (viewer is not None and _darkvision(engine, viewer, viewer.position)):
+    reach = _darkvision(engine, viewer, viewer.position) if viewer is not None else 0
+    if not darkened and not reach:
         return bytes(levels)  # every eye sees the light as it falls
+    everywhere = not darkened and not _pure_zones(engine)  # then Darkvision is all there is to add, one step as far as it reaches
     for y in range(height):
         for x in range(width):
             if levels[y * width + x] == BRIGHT and not darkened:
                 continue  # nothing takes full light away, and no sense adds to it
             roof_ft = engine.grid.roof_height_at(x, y) if hasattr(engine.grid, "roof_height_at") else None
             z = int(roof_ft // 5) if roof_ft is not None else 0
-            levels[y * width + x] = seen_level(engine, viewer, (x, y, z))
+            if not everywhere:
+                levels[y * width + x] = _seen_level(engine, viewer, _position_of((x, y, z)))
+            elif engine._distance_actor_to_cell(viewer, _Point(x, y, z)) <= reach:
+                levels[y * width + x] += 1
     return bytes(levels)
 
 

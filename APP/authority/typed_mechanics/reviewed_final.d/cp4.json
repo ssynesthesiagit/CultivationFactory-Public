@@ -1385,7 +1385,7 @@
      "check": {
       "name": "Way of the Axe Check"
      },
-     "section": "all",
+     "section": "square",
      "until": "end_of_your_next_turn",
      "construct": {
       "on_success": [
@@ -1401,8 +1401,7 @@
          "slashing"
         ]
        }
-      ],
-      "on_failure": []
+      ]
      },
      "wall_dice": {
       "count": 8,

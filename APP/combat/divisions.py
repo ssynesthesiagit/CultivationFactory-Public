@@ -8,9 +8,13 @@ An area with ``divides`` {"what": ...} parts what is on either side of it for on
   healing  healing, Temporary Hit Points, the end of a condition and Cultivation Points given back
   command  orders to companions and summons, and the areas and origins somebody controls
   effects  every effect
+  ranged   ranged attacks, areas and techniques that reach beyond a touch
+
+An area with ``edge`` is divided from the ground around it instead: it stops what its owner's enemies send in from outside.
 
 Whoever stands in the plane's own squares stands on neither side. Where ``contested``, a user whose Cultivation Level is not
-below the owner's may carry one activation across with a Cultivation Check against the owner's save DC.
+below the owner's may carry one activation across with a Cultivation Check against the owner's save DC; with "equal" only an
+equal needs that check and a higher one simply crosses.
 """
 from __future__ import annotations
 
@@ -21,13 +25,19 @@ COMMANDS = frozenset({"bearer_action", "summon_takes", "with_reaction"})
 ARRIVALS = frozenset({"summon", "teleport", "reaction_teleport", "swap_places"})
 
 
-def between(engine: Any, start: Any, end: Any, *kinds: str) -> Iterator[Any]:
+def between(engine: Any, actor: Any, start: Any, end: Any, *kinds: str) -> Iterator[Any]:
     from .terrain_occlusion import crossed_cells
-    from .zones import typed_zones
+    from .zones import hostile_to, typed_zones
 
     way = None
     for zone in typed_zones(engine):
-        if (zone.trigger_profile.get("divides") or {}).get("what") not in kinds:
+        divides = zone.trigger_profile.get("divides") or {}
+        if divides.get("what") not in kinds:
+            continue
+        if divides.get("edge"):
+            inside = [(at.x, at.y) in {(cell.x, cell.y) for cell in zone.affected_cells} for at in (start, end)]
+            if inside == [False, True] and hostile_to(engine, zone, actor):
+                yield zone
             continue
         way = set(crossed_cells(start, end)) - {(start.x, start.y), (end.x, end.y)} if way is None else way
         here = {(cell.x, cell.y) for cell in zone.affected_cells}
@@ -48,17 +58,23 @@ def _relations(action: Any) -> list[str]:
 
     typed = (action.parameters or {}).get("typed") or {}
     return ["effects", *(["qi"] if typed.get("aspect") or any(pool in CP_POOLS for pool, _amount in action.costs or ()) else []),
-            *(["sound"] if _voiced(action, typed) else [])]
+            *(["ranged"] if (action.range_ft or 0) > 5 or typed.get("area") else []), *(["sound"] if _voiced(action, typed) else [])]
 
 
 def crosses(engine: Any, zone: Any, actor: Any, seen: dict[Any, bool] | None) -> bool:
     """Whether this user's activation goes through; ``seen`` is None while buttons are being listed, when nothing is rolled."""
     from .source_authority import effective_level
     from .source_expressions import cultivation_check, numbers_of
+    from .zones import unharmed_by
 
+    if unharmed_by(zone, actor):
+        return True
     owner = engine.state.actors[zone.owner_id]
-    if not zone.trigger_profile["divides"].get("contested") or effective_level(engine, actor) < effective_level(engine, owner):
+    contested, above = zone.trigger_profile["divides"].get("contested"), effective_level(engine, actor) - effective_level(engine, owner)
+    if not contested or above < 0:
         return False
+    if above and contested == "equal":
+        return True
     if seen is None:
         return True
     key = ("divided", zone.zone_id)
@@ -77,7 +93,7 @@ def refused(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:
     if subject is ctx.actor or not any(zone.trigger_profile.get("divides") for zone in typed_zones(ctx.engine)):
         return None
     kinds = [*_relations(ctx.action), *(["healing"] if effect.get("type") in HEALING else ()), *(["command"] if effect.get("type") in COMMANDS else ())]
-    for zone in between(ctx.engine, point(ctx.engine, ctx.actor), subject.position, *kinds):
+    for zone in between(ctx.engine, ctx.actor, point(ctx.engine, ctx.actor), subject.position, *kinds):
         if not crosses(ctx.engine, zone, ctx.actor, None if while_listing() else ctx.damage_cache):
             return False
     return None
@@ -98,11 +114,11 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
         ways.append((actor.position, start, ["qi", "command"]))
     if candidate.destination and any(row.get("type") in ARRIVALS for row in walk_effects(((action.parameters or {}).get("typed") or {}).get("effects"))):
         ways.append((actor.position, candidate.destination, ["space"]))
-    if any(not crosses(engine, zone, actor, None) for a, b, names in ways for zone in between(engine, a, b, *names)):
+    if any(not crosses(engine, zone, actor, None) for a, b, names in ways for zone in between(engine, actor, a, b, *names)):
         return False
     return None
 
 
 def holds(engine: Any, actor: Any, destination: Any) -> bool:
     """Whether a division of space stops this teleport."""
-    return any(not crosses(engine, zone, actor, {}) for zone in list(between(engine, actor.position, destination, "space")))
+    return any(not crosses(engine, zone, actor, {}) for zone in list(between(engine, actor, actor.position, destination, "space")))

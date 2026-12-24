@@ -29,6 +29,22 @@ CATEGORY_ORDER = ("light", "medium", "heavy")
 # See treasure_weapons.CAPACITY_RULES_CURRENT: rules 2 adds Heaven-Mark Violet
 # Gold's "+1 enchantment capacity"; records keep their built version.
 MATERIAL_CAPACITY_BONUS = {"tianxia.treasure.armor_material.heaven_mark_violet_gold": 1}
+# The chassis penalty a material or enhancement takes away: its Strength requirement or its Disadvantage on Stealth.
+LIFTS = {"tianxia.treasure.armor_material.cloud_void_crystal": "strength",
+         "tianxia.treasure.armor_enhancement.weightless_harness": "strength",
+         "tianxia.treasure.armor_enhancement.silent_lacing": "stealth"}
+
+
+def protections(enhancement_ids: list) -> dict:
+    """"Cannot be removed, disarmed, or dropped against your will": the carried item is "protected"."""
+    return {"protected": True} if "tianxia.treasure.armor_enhancement.sure_strap_inscription" in enhancement_ids else {}
+
+
+def chassis_of(chassis: dict, material_id: str, enhancement_ids: list) -> dict:
+    """The record's chassis fields, without the penalties its parts take away."""
+    lifted = {LIFTS.get(part) for part in (material_id, *enhancement_ids)}
+    return {key: "" if key in lifted else chassis[key]
+            for key in ("item_id", "name", "armor_category", "armor_class", "strength", "stealth", "weight", "construction_tags")}
 
 
 def material_capacity_bonus(material_id: str, capacity_rules: int) -> int:
@@ -179,7 +195,7 @@ def resolve_treasure_armor(
         "name": f"{material['name']} {chassis['name']} +{refinement}",
         "grade": grade,
         "grade_label": f"{grade} Treasure",
-        "chassis": {key: chassis[key] for key in ("item_id", "name", "armor_category", "armor_class", "strength", "stealth", "weight", "construction_tags")},
+        "chassis": chassis_of(chassis, material_id, chosen), **protections(chosen),
         "material": {key: material[key] for key in ("material_id", "name", "grade", "affinities", "property_name", "property_text")},
         "refinement_bonus": refinement,
         "enchantment_capacity": grade_info["enchantment_capacity"] + material_capacity_bonus(material_id, capacity_rules),

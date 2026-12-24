@@ -179,6 +179,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
             lines.append("Nobody of a lower Cultivation Level can stop it from regaining CP")
     if rule.get("no_unseen_advantage"):
         lines.append("Being unseen gives it no Advantage on attack rolls against whoever caused this or their allies")
+    if rule.get("turns_back_ft"):
+        lines.append(f"Its first walk each turn leads up to {rule['turns_back_ft']} feet the opposite way instead")
     if rule.get("farther_ft"):
         lines.append(f"Its targets count as {rule['farther_ft']} feet farther away for its attacks and hostile techniques")
     if rule.get("approach_extra_ft"):
@@ -208,7 +210,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("unhindered"):
         lines.append("Nothing hostile can hinder you with a condition or a penalty")
     if rule.get("unharmed_by"):
-        lines.append(f"Your {_listed(rule['unharmed_by']).title()} neither harms nor hinders it")
+        lines.append(f"{'' if rule.get('anyones') else 'Your '}{_listed(rule['unharmed_by']).title()} neither harms nor hinders it")
     if rule.get("muffles"):
         lines.append("Disadvantage to hear it; its heavy armor gives no Stealth Disadvantage")
     if rule.get("no_teleport"):
@@ -229,6 +231,10 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
                      + (" without passing a Cultivation Check" if kept.get("check") else f" without passing a {_ability(kept['ability'])} save"))
     if rule.get("holds_fast"):
         lines.append("It can't be pushed or pulled by anyone whose save DC isn't higher than that of whoever anchored it")
+    if "flight_ceiling_ft" in rule:
+        lines.append(f"It can't fly higher than {rule['flight_ceiling_ft']} feet above the ground")
+    if rule.get("no_unwilling_teleport"):
+        lines.append("Nobody can teleport it against its will")
     if rule.get("no_willing_teleport") and not rule.get("no_teleport"):
         lines.append("It can't teleport willingly, but can be teleported against its will")
     if rule.get("no_incorporeal"):
@@ -250,6 +256,10 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
             label = 'ability' if skill == 'ALL' else _ability(skill)
             qualifier = ' while it can see the source of its fear' if rule.get('roll_modes_require_source_visible') else ''
             lines.append(f"{mode[how]} on {label} checks{qualifier}")
+    if rule.get("save_dc"):
+        lines.append(f"Its Save DCs change by {rule['save_dc']:+d}")
+    if rule.get("spares_empty_pool"):
+        lines.append("The next Cultivation Point pool it empties gives no Exhaustion")
     if rule.get("concentration_mode") in mode:
         lines.append(f"{mode[rule['concentration_mode']]} on Concentration saving throws")
     if (rule.get("save_against") or {}).get("of_source"):

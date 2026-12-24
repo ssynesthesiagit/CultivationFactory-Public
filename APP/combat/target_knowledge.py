@@ -13,7 +13,7 @@ from typing import Any
 from . import senses
 from .candidate_knowledge import active, perceived_ids, target_allowed
 from .gate2_runtime_models import Position
-from .read_queries import pure, memo, invariant_query
+from .read_queries import pure, memo, invariant_query, read_frame
 from .space import point
 from .stealth import hidden
 
@@ -193,6 +193,11 @@ def write_personal_receipt(engine: Any, receipt: dict) -> None:
 
 def observe(engine: Any) -> None:
     """Record perceived positions and opt-in freshness; never follow concealment."""
+    with read_frame(engine):  # nothing moves while everyone looks, so the light and who sees whom are worked out once
+        _observe(engine)
+
+
+def _observe(engine: Any) -> None:
     from .knowledge_policy import renew_search_observations
     refresh = renew_search_observations(engine)
     if refresh is not None and type(refresh) is not bool:

@@ -395,7 +395,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "7c4ee130fc4bb11fdb01096754c6f3290c58b011bf7eb64041589a45886c41de",
+   "text_sha256": "d30f8fe5d50bb5d9d066ad800ec0c7527d286b6bcc5d1e6d19585e28611dbf2d",
    "automation_coverage": "FULL"
   },
   "insight.living-siege-engine": {
@@ -418,6 +418,32 @@
    "after": null,
    "min_cp_cost": null,
    "automation_coverage": "FULL"
+  },
+  "insight.mirror-of-frozen-breath": {
+   "text_sha256": "14f1ec49ada42e2bab9a221f94b46aedfcf93b85833da26e8f265267d92f3fc9",
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "cost": [],
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
+   "area": null,
+   "use_limit": null,
+   "duration": {
+    "kind": "until_start_of_next_turn",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "effects": [],
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1481",
+   "origin": "reviewed"
   }
  }
 }

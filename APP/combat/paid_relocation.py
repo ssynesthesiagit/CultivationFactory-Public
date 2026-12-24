@@ -610,7 +610,7 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
     # From beside one of the mover's own anchors to beside another. The row's reach is the printed distance between
     # the two anchors plus the 5 feet allowed at each end.
     from .typed_executor import teleport_reach
-    team, named = where[7:].startswith("allied "), where[7:].removeprefix("allied ").replace("_", " ")  # "between their ally's anchors"
+    team, named = where[7:].startswith("allied "), where[7:].removeprefix("allied ").replace("_", " ").replace("+", "|")  # "between their ally's anchors"
     # An area (or a summoned creature) that counts as one of the anchors is an anchor in each of its squares.
     anchors = [cell for zone in (_areas_named if team else zones.owned)(engine, actor, named)
                for cell in (zone.affected_cells if (zone.trigger_profile.get("profile") or {}).get("counts_as") else (zone.center,))]
@@ -980,6 +980,8 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     if not actor.active or feet <= 0:
         return False
     cells = destinations(ctx.engine, actor, feet, where=row.get("where"), requires_sight=row.get("sight") is not False)
+    if only := row.get("destination_filter"):
+        cells = [cell for cell in cells if only(cell)]
     if not cells:
         return False
     away = ctx.target if ctx.target is not None and ctx.target is not actor else None

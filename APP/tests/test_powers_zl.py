@@ -128,3 +128,73 @@ def test_the_plain_way_is_offered_once_beside_the_improved_ones():
     f = Fight(["FORMATIONS_BASE_PREPARED_ARRAY", "FORMATIONS_BASE_KILLING_LINE", PREPARED + "self_sustaining_circuit", PREPARED + "vein_tapping_anchors"], cl=9, qi=20)
     names = [a.display_name for a in f.e.action_catalog.values() if a.owner_id == ME and "Prepared Array" in a.display_name]
     assert sum("Usual" in name for name in names) == 1 and len(names) == 4, names
+
+
+def test_a_blessings_free_button_and_a_rule_for_death_saves():
+    """Catches: a blessing's button that costs nothing and is never offered, and a rule for death saves that no death save reaches."""
+    from combat import life_state, prefight
+    f = Fight(["tianxia.subpath.qi.culinary_cultivator.feature.banquet_of_ten_thousand_tables"], cl=18, qi=20)
+    bundle = next(b for b in f.e.typed_bundle_documents if b.get("actor_id") == ME)
+    prefight.cast(f.e, f.me, {**bundle, "prefight": {**bundle["prefight"], "picks": [o["action_id"] for o in bundle["prefight"]["options"]]}})
+    with picking("Iron-Bone", "Clear-Fish", "Speed"):
+        f.me_uses("Banquet: choose your Courses")
+    assert f.me.maximum_hp == 68 and "Banquet: choose your Courses" not in {c.display_name for c in f.e.legal_candidates()}
+    f.ally.current_hp, f.ally.life_state = 0, "DYING"
+    script(f.e, [3, 5, 5, 5, 5])
+    life_state.death_save(f.e, f.ally)
+    assert f.ally.current_hp == 22  # 4d8 and the key ability modifier
+
+
+def test_a_closed_system_is_forced_open_and_an_affliction_waits_in_a_needle():
+    """Catches: a system that stays shut (or stays open once the price is paid), and an effect that is lost between its two bearers."""
+    from combat.effect_endings import round_token
+    subpath = "tianxia.subpath.qi.meridian_physician.feature."
+    f = Fight([subpath + "open_the_twelve_gates", subpath + "extract_and_redirect_affliction", "AIR_BASE_WIND_LASH"], cl=18, qi=30)
+    source = next(key for key, action in f.e.action_catalog.items() if action.owner_id == FOE)
+    f.e._apply_condition(f.me, "condition:typed.system_sealed_air", source, FOE, expires_on=None, data={"label": "Suppressed: Air"})
+    names = lambda: {c.display_name for c in f.e.legal_candidates()}
+    f.me_uses("Open the Twelve Gates: Gate of Motion", ME)
+    assert not any("Wind Lash" in name for name in names())
+    f.me_uses("Forced Circulation: open a closed system")
+    for _ in range(3):
+        before = f.me.current_hp
+        f.me_uses("Wind Lash: Pull 5 ft", FOE)
+        assert 2 <= before - f.me.current_hp <= 16
+    ready(f.e)
+    assert not any("Wind Lash" in name for name in names()) and any("exhaustion" in c.condition_id for c in f.me.conditions.values())
+    poisoned = lambda who: [c.expires_on for c in who.conditions.values() if c.condition_id == "condition:typed.poisoned"]
+    f.e._apply_condition(f.ally, "condition:typed.poisoned", source, FOE, expires_on=round_token(f.e, 4), data={})
+    f.me_uses("Extract and Redirect Affliction", ALLY)
+    assert not poisoned(f.ally)
+    f.me_hits(); script(f.e, [1, 1]); f.me_uses("Redirect Affliction", FOE)
+    assert poisoned(f.foe) == [round_token(f.e, 4)] and not any("sealed_affliction" in c.condition_id for c in f.me.conditions.values())
+
+
+def test_what_an_area_and_its_buttons_put_on_a_foe_ends_with_it():
+    """Catches: a condition from an area's trigger or a bearer's button that outlives the Concentration, and a button that is not tied to the object beside it."""
+    from combat import objects, zones
+    f = Fight(["tianxia.subpath.qi.puzzle_cultivator.feature.palace_of_the_final_riddle"], cl=18, qi=30)
+    ready(f.e)
+    f.me_uses(next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith("Palace") and c.display_name.endswith("8,6")))
+    riddles = lambda: sum("final_riddle" in c.condition_id for c in f.foe.conditions.values())
+
+    def foe_uses(name, die):
+        f.foe.action_available, f.e.state.current_actor_id = True, FOE
+        script(f.e, [die])
+        with picking("Dexterity"):
+            use(f.e, name, actor_id=FOE)
+    script(f.e, [1]); f.e.state.current_actor_id = FOE
+    zones.on_turn_start(f.e, f.foe)
+    assert riddles() == 4
+    foe_uses("Solve a Final Riddle: Test", 19)
+    foe_uses("Solve a Final Riddle: Test", 3)
+    assert riddles() == 4
+    f.foe.action_available = True
+    clue = lambda: {c.display_name for c in f.e.legal_candidates() if "Clue Node" in c.display_name}
+    assert not clue()
+    f.foe.position = f.foe.position.model_copy(update={"x": 8, "y": 1})
+    assert clue() == {"Solve the Clue Node: Observe"}
+    core = next(o for o in f.e.state.objects.values() if (o.component or {}).get("name") == "Riddle Core")
+    assert objects.deal(f.e, f.foe, core, [(20, "FORCE")], "test:blow")["total"] == 10  # it resists until a Node is gone
+    objects.deal(f.e, f.foe, core, [(400, "FORCE")], "test:blow")
+    assert riddles() == 0

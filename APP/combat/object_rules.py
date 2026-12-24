@@ -161,6 +161,8 @@ def has_tag(obj: Any, tag: str) -> bool:
         return bool(component.get("structure"))
     if tag == "flammable":
         return bool(obj.flammable)
+    if tag == "created":  # an ability put it there
+        return bool(component.get("bound"))
     if tag == "fragile":  # Explicit map classification takes precedence over the brittle-material fallback.
         if isinstance(component.get("fragile"), bool):
             return component["fragile"]

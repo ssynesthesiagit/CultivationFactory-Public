@@ -2801,7 +2801,10 @@
            "origin": "model_v2"
           }
          ],
-         "origin": "model_v2"
+         "origin": "model_v2",
+         "save_categories": [
+          "inhaled"
+         ]
         }
        ]
       }

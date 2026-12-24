@@ -89,11 +89,14 @@ _FIELDS = {
     "walk_on_liquids": frozenset({"kind"}),  # water is ground it walks on, not something it swims
     "push_farther": frozenset({"kind", "distance_ft", "of"}),  # its pushes go this much farther; "of": "path_feature" (those of its Path and Subpath features) or "any"
     "size_protection_ignored": frozenset({"kind", "larger_by"}),  # a creature at most this much larger has no protection by its size against its Grapples, Shoves and forced movement
-    "fall_damage_less": frozenset({"kind", "per_cl"}),
+    "fall_damage_less": frozenset({"kind"}),  # "per_cl" or "amount" (a number or "pb") off the damage of a fall
+    "slam_damage_less": frozenset({"kind"}),  # the same off the damage of being driven into something
+    "lands_upright": frozenset({"kind"}),  # it lands on its feet from a fall while not Incapacitated
     "jump": frozenset({"kind", "standing_times"}),
     "jump_by_dexterity": frozenset({"kind"}),  # its jumps are measured by Dexterity when that is higher
     "one_more": frozenset({"kind", "of", "costs"}),  # a second ability of an ``only_one`` family in one turn, at this cost
     "weapon_as_shield": frozenset({"kind"}),
+    "bars_incorporeal": frozenset({"kind"}),  # no Incorporeal creature off its side passes through its space
     "opportunity_reach": frozenset({"kind", "ft", "group"}),
     "turn_reach": frozenset({"kind", "ft", "group"}),  # its melee attacks with these weapons reach this much farther on its own turn
     "range_reach": frozenset({"kind", "ft", "group"}),  # its ranged attacks with these weapons have this much more range
@@ -111,7 +114,8 @@ _FIELDS = {
 # "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
 # "stops_lower_cl": once per round, what a creature of a lower Cultivation Level does moves it 0 feet; "aspects": only what techniques of these do.
 _OPTIONAL = {"forced_movement_reduction": frozenset({"stops_lower_cl", "aspects"}), "crosses_creatures": frozenset({"hostile"}),
-             "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"})}
+             "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"}),
+             "fall_damage_less": frozenset({"per_cl", "amount"}), "slam_damage_less": frozenset({"per_cl", "amount"})}
 _ROLES = frozenset({"act", "resist"})
 _PURPOSES = frozenset({"forced", "shove", "grapple", "prone", "comparison", "brutal_shove", "overrun", "carrying", "dragging", "wrestling", "living_weapon"})
 _MODES = frozenset({"ADVANTAGE", "DISADVANTAGE"})
@@ -206,13 +210,13 @@ def _compile_passive_traits(passives: list[dict[str, Any]], info: dict[str, Any]
     result = list(passives)
     if not owned_ids:
         return result
-    from .typed_reactions import rules
+    from .typed_reactions import block_specs, rules
 
     features = rules().get("features") or {}
     for feature_id in dict.fromkeys(owned_ids):
-        primary = features.get(feature_id) or {}
-        specs = [spec for spec in (primary, *(primary.get("also") or ())) if "passive_traits" in spec]
-        picked = ((info.get("mechanics") or {}).get(feature_id) or {}).get("picked")
+        record = (info.get("mechanics") or {}).get(feature_id)
+        specs = [spec for spec in block_specs(record, features.get(feature_id)) if "passive_traits" in spec]
+        picked = (record or {}).get("picked")
         if picked:  # what the character chose for this ability
             from character_creation.feature_choices import fill
 

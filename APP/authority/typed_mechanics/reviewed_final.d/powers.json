@@ -31457,9 +31457,9 @@
             "rule": {
              "flight_disabled": true,
              "no_willing_teleport": true,
-             "no_phasing": true,
-             "speed_delta": -10
-            }
+             "no_phasing": true
+            },
+            "speed_delta": -10
            },
            "repeat_save": {
             "ability": "STR",
@@ -31700,7 +31700,22 @@
       "shape": "cylinder",
       "size_ft": 60,
       "height_ft": 100,
-      "placed": true
+      "placed": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "81a0bf00369958e621e320663af891a51664504c555a2c90ee4694cbd1b80f12": "hostile"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "ignores_cover": true,
      "duration": {
@@ -31804,9 +31819,9 @@
               "rule": {
                "flight_disabled": true,
                "no_willing_teleport": true,
-               "no_phasing": true,
-               "speed_delta": -10
-              }
+               "no_phasing": true
+              },
+              "speed_delta": -10
              },
              "repeat_save": {
               "ability": "STR",
@@ -32480,7 +32495,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Alone",
@@ -32490,7 +32505,7 @@
        "applies_to": "self",
        "distance_ft": 130,
        "no_opportunity_attacks": true,
-       "where": "beside:read_the_dragon_vein|imperial_anchor",
+       "where": "beside:read_the_dragon_vein+imperial_anchor",
        "links": [
         [
          "dragon_vein_network",
@@ -32531,7 +32546,7 @@
        "applies_to": "self",
        "distance_ft": 130,
        "no_opportunity_attacks": true,
-       "where": "beside:read_the_dragon_vein|imperial_anchor",
+       "where": "beside:read_the_dragon_vein+imperial_anchor",
        "links": [
         [
          "dragon_vein_network",
@@ -32580,7 +32595,7 @@
        "applies_to": "self",
        "distance_ft": 130,
        "no_opportunity_attacks": true,
-       "where": "beside:read_the_dragon_vein|imperial_anchor",
+       "where": "beside:read_the_dragon_vein+imperial_anchor",
        "links": [
         [
          "dragon_vein_network",
@@ -42678,7 +42693,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.flowing_water_slash_hand_1_turn_on_sword_hit": {
    "text_sha256": "70f2a0edcb7d5b0eeb1e00a16ddc0a0f6a1007c76fed51d18c55efde431c9d65",
@@ -43306,7 +43321,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null
   },
   "tianxia.talent.spear.core_piercing_supremacy": {
@@ -43370,7 +43385,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step": {
    "text_sha256": "399989bf62d673538f93217eda04bce6a63c4d50f1441edd3c4e70f78df53b8a",
@@ -43391,7 +43406,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.core_clinch_supremacy": {
    "text_sha256": "3efd507346f9a172020eba3ac5b2165734be89fbfb3ca2ea6855c4af445fd739",
@@ -43412,7 +43427,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.impale_opening_strike_tackle": {
    "text_sha256": "aaafda8fe127b4bf0123f1b5bb4fa2a83fe46aa93c1fa3424570fd8fe1ea74ad",
@@ -43454,7 +43469,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.sovereign_throws_soul_seizing": {
    "text_sha256": "8569a2536f0d507c9669d09e17e142c4912ba3185e20315d975b93b092114000",
@@ -43475,7 +43490,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching": {
    "text_sha256": "cd5a42f55119f53d2ec6b843e5a81f95d11964fcdfbce102d836818f519c6ef9",
@@ -43496,7 +43511,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal": {
    "text_sha256": "44ffcec31a249dd955e811413780087b747cd566801fddf9b515ddc26ff42668",
@@ -44818,7 +44833,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts": {
    "text_sha256": "9e53973e5c78466e34fb9a2ff7b99c7b2682dca555fe228a23998f9261214f10",
@@ -45635,7 +45650,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e798a24c00e5991d0d6d0cb3c5c50d0fe3068f505013ab2df901ca4d27c891da",
+   "text_sha256": "90537d4c4996e191e0de37bcf9bd2ce5a42872dfad736b66edd3de36bc6dd2ae",
    "automation_coverage": "FULL"
   },
   "insight.mission-born-reputation": {
@@ -46482,7 +46497,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "363ea724a6274829625735beb0cb522a909085eadedae11214a8d4139743a26c",
+   "text_sha256": "a466e49aec7392cfb9b7880345b4c49d8b9ad401aa887ba1dc6f60a3b728641a",
    "automation_coverage": "FULL"
   },
   "insight.spring-founding-adept": {
@@ -46735,7 +46750,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "8b923a50fdf214f6bb18216f85c559f126f196da78b15f22a7df892c3ced14cb",
+   "text_sha256": "93bc5a66c503fb19dc48938567f3c74feff55a2c345a2afdf64dc5dbb84810e3",
    "automation_coverage": "FULL"
   },
   "insight.void-body-initiate": {
@@ -50369,7 +50384,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "dcf2288e8fa767b3d2f4139cd031fa7527f4aa1de64fa6fcaa40f145ed24cc80",
+   "text_sha256": "8877c497f56037273c1bd86b10dad5261b5148fe2200fdb57258c8af93db09fd",
    "automation_coverage": "FULL"
   },
   "insight.bright-armor-changes-the-field": {
@@ -51620,7 +51635,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "4cabae26a234b31906b16f0d8a8b9da73f180f3f67e6b4fd190eec0e0abf0300",
+   "text_sha256": "8d73a94f9c21045e9baab27949707bde24a741ebd053e9effb76ddbb50cb8d07",
    "automation_coverage": "FULL"
   },
   "insight.ledger-bound-memory": {
@@ -51724,13 +51739,31 @@
    "automation_coverage": "FULL"
   },
   "insight.legacy-broken-seal": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "self",
+     "on_fail": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "evidence": "lose Reactions until the start of your next turn"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "button": true,
+    "modifies": null,
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "reviewed",
+    "trigger": null
    },
    "range": null,
    "area": null,
@@ -51746,7 +51779,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fe3365c69a62a4c0be8a6bce3e651da6ec2fe4c00c25892875a31af7b797c4a1",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-closed-meridian-circuit": {
    "effects": [],
@@ -52026,7 +52059,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a6410427409015b2410b9c7073b0b52525b296464f972f5d5b34fe5c393d5992",
+   "text_sha256": "f9048eebb3995e54d7a8bb4d11b860a47c9716d2d250e227a283fbe82e36f726",
    "automation_coverage": "FULL"
   },
   "insight.earth-ring-discipline": {
@@ -53367,9 +53400,84 @@
       }
      ],
      "pick": "driving"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.$pick_2"
+     ],
+     "limit": "once_per_turn",
+     "optional": true,
+     "pick": "flowing",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.$pick_2"
+     ],
+     "limit": "once_per_turn",
+     "optional": true,
+     "pick": "sheltering",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "affected": true,
+       "count": 1,
+       "sight": false,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "2*pb"
+        }
+       ],
+       "range_from_user": false
+      }
+     ]
     }
    ],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "all_targets": true,
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_turn",
+    "precondition": "",
+    "effects": [],
+    "any_feature": true,
+    "one_a_turn": "elemental_core_expansive",
+    "area_grows": {
+     "line": 10,
+     "wall": 0,
+     "emanation": 5,
+     "other": 5
+    },
+    "target_requires": {
+     "aspects": [
+      "tianxia.aspect.$pick_2"
+     ],
+     "min_area_ft": 5
+    },
+    "cost": [],
+    "pick": "expansive"
+   },
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -53389,7 +53497,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ae8ff7073fea4d19f4886ea4ebfb3487c26bf4b15a78e326f4c5f83c47bbb881",
+   "text_sha256": "ff2134019f9515de80dba68eabca20e54395a0f681d8f40c53a64681078834f7",
    "automation_coverage": "FULL"
   },
   "insight.bloodline-core-fusion": {
@@ -53850,7 +53958,63 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ecb00b8e283e271241d3e268336034a840e87b2e42f963f7310abfa6e63f4b26",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "pick": "refusing",
+     "name": "Heaven-Refusing Scar",
+     "cost": [],
+     "range": {
+      "kind": "self"
+     },
+     "free": true,
+     "use_limit": "once_per_scene",
+     "activation": {
+      "economy": "no_action",
+      "button": false,
+      "trigger": "A lower-Source-CL effect would banish, possess or kill you",
+      "trigger_reading": [
+       {
+        "kind": "condition_gained",
+        "conditions": [
+         "spatial_absence",
+         "possessed",
+         "slain"
+        ],
+        "where": {
+         "actor": "lower_cl",
+         "by": "enemy"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "aspect_check",
+       "name": "Cultivation Check",
+       "dc_of": "target_save_dc",
+       "on_success": [
+        {
+         "type": "prevent_condition"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.walking_apocalypse",
+      "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.living_heavenly_tribulation",
+      "tianxia.subpath.qi.tribulation_vessel.feature.walking_tribulation"
+     ],
+     "set": {
+      "use_limit": "text:twice per scene"
+     },
+     "pick": "matching"
+    }
+   ]
   },
   "insight.fivefold-conversion": {
    "effects": [],
@@ -54099,7 +54263,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "81cf09c13675ed55e1cffbf4dd1f866581052705c73c7914417a09a0ab83fa26",
+   "text_sha256": "5b60818b48ad354d80023e7c4a4b53bc51daa7dfd46435bd8fc23ca01d0ce462",
    "automation_coverage": "FULL"
   },
   "insight.circulating-core-refinement": {
@@ -63350,7 +63514,119 @@
   },
   "tianxia.subpath.qi.meridian_physician.feature.open_the_twelve_gates": {
    "text_sha256": "00147ef44de4567768f5b8a7abb2c6ff2971680c6780e0713e3751dc78eb06ee",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "team",
+     "about": "actor",
+     "opened": true,
+     "name": "Forced Circulation",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ],
+       "unreducible": true
+      },
+      {
+       "type": "state",
+       "name": "closing_strain",
+       "label": "Closing Strain: no Twelve Gates until a short rest",
+       "applies_to": "target",
+       "duration": "until_short_rest"
+      },
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "states": [
+        "treatment_strain_2"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.treatment_strain_2"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.twelve_gates"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "circulation"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.gate_of_continuity"
+        },
+        {
+         "type": "exhaustion",
+         "applies_to": "target",
+         "amount": 1
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "if_target_state",
+         "applies_to": "target",
+         "states": [
+          "treatment_strain_1"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "state.treatment_strain_1"
+          },
+          {
+           "type": "state",
+           "name": "treatment_strain_2",
+           "label": "Treatment Strain: 2 of 3",
+           "applies_to": "target",
+           "duration": "one_minute"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "state",
+           "name": "treatment_strain_1",
+           "label": "Treatment Strain: 1 of 3",
+           "applies_to": "target",
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "team",
+     "subject": "twelve_gates",
+     "name": "Closing Strain",
+     "effects": [
+      {
+       "type": "state",
+       "name": "closing_strain",
+       "label": "Closing Strain: no Twelve Gates until a short rest",
+       "applies_to": "target",
+       "duration": "until_short_rest"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -63377,9 +63653,10 @@
     "concentration": false
    },
    "target": {
-    "text": "One willing creature"
+    "text": "One willing creature",
+    "requires_state": "not closing_strain"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Gate of Breath",
@@ -63456,6 +63733,20 @@
         ]
        },
        "duration": "one_minute"
+      },
+      {
+       "type": "bearer_action",
+       "state": "twelve_gates",
+       "economy": "no_action",
+       "name": "Forced Circulation: open a closed system",
+       "needs": "openable",
+       "effects": [
+        {
+         "type": "open_system",
+         "duration": "one_minute",
+         "lasts_while": "twelve_gates"
+        }
+       ]
       }
      ]
     },
@@ -63484,7 +63775,8 @@
           "once_per_round": true
          }
         ],
-        "ignore_difficult": true
+        "ignore_difficult": true,
+        "standing_cost_ft": 0
        },
        "speed_delta": 10
       },
@@ -63519,6 +63811,20 @@
            "flat": 1
           }
          ]
+        }
+       ]
+      },
+      {
+       "type": "bearer_action",
+       "state": "twelve_gates",
+       "economy": "no_action",
+       "name": "Forced Circulation: open a closed system",
+       "needs": "openable",
+       "effects": [
+        {
+         "type": "open_system",
+         "duration": "one_minute",
+         "lasts_while": "twelve_gates"
         }
        ]
       }
@@ -63601,6 +63907,20 @@
         ]
        },
        "duration": "one_minute"
+      },
+      {
+       "type": "bearer_action",
+       "state": "twelve_gates",
+       "economy": "no_action",
+       "name": "Forced Circulation: open a closed system",
+       "needs": "openable",
+       "effects": [
+        {
+         "type": "open_system",
+         "duration": "one_minute",
+         "lasts_while": "twelve_gates"
+        }
+       ]
       }
      ]
     },
@@ -63674,6 +63994,20 @@
        "consume": "held",
        "once_per_turn": "gate_of_power",
        "duration": "one_minute"
+      },
+      {
+       "type": "bearer_action",
+       "state": "twelve_gates",
+       "economy": "no_action",
+       "name": "Forced Circulation: open a closed system",
+       "needs": "openable",
+       "effects": [
+        {
+         "type": "open_system",
+         "duration": "one_minute",
+         "lasts_while": "twelve_gates"
+        }
+       ]
       }
      ]
     },
@@ -63752,6 +64086,20 @@
          ]
         }
        ]
+      },
+      {
+       "type": "bearer_action",
+       "state": "twelve_gates",
+       "economy": "no_action",
+       "name": "Forced Circulation: open a closed system",
+       "needs": "openable",
+       "effects": [
+        {
+         "type": "open_system",
+         "duration": "one_minute",
+         "lasts_while": "twelve_gates"
+        }
+       ]
       }
      ]
     },
@@ -63823,6 +64171,20 @@
        "label": "Gate of Continuity",
        "applies_to": "target",
        "duration": "one_minute"
+      },
+      {
+       "type": "bearer_action",
+       "state": "twelve_gates",
+       "economy": "no_action",
+       "name": "Forced Circulation: open a closed system",
+       "needs": "openable",
+       "effects": [
+        {
+         "type": "open_system",
+         "duration": "one_minute",
+         "lasts_while": "twelve_gates"
+        }
+       ]
       }
      ]
     }
@@ -114297,47 +114659,6 @@
    "text_sha256": "fe98f36622415c5d17c88dc267c764f4739bc1424213b6f81fbd223fd7453f3e",
    "effects": [
     {
-     "type": "state",
-     "name": "banquet_seat",
-     "applies_to": "self",
-     "duration": "until_removed",
-     "label": "Banquet: choose two Meal Courses and a Body-Forging Course"
-    },
-    {
-     "type": "state",
-     "name": "banquet",
-     "applies_to": "self",
-     "duration": "until_removed",
-     "label": "Banquet of Ten Thousand Tables"
-    },
-    {
-     "type": "state",
-     "name": "feast_waiting",
-     "applies_to": "self",
-     "duration": "until_removed",
-     "label": "Feast Before Battle can still be awakened"
-    },
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "saving throws against Exhaustion",
-     "duration": "until_removed",
-     "roll_target": {
-      "kind": "save",
-      "against": [
-       "exhaustion"
-      ]
-     }
-    },
-    {
-     "type": "mark",
-     "mark": "Heavenly Ration",
-     "applies_to": "self",
-     "duration": {
-      "kind": "until_removed"
-     }
-    },
-    {
      "type": "extra_targets",
      "who": "ally",
      "count": "any",
@@ -114719,7 +115040,8 @@
        "dice": {
         "count": 1,
         "sides": 8
-       }
+       },
+       "on_hit_bonus": null
       }
      ]
     },
@@ -114740,7 +115062,8 @@
        "dice": {
         "count": 1,
         "sides": 8
-       }
+       },
+       "on_hit_bonus": null
       }
      ]
     },
@@ -114829,7 +115152,7 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Heavenly Ration: stand again",
@@ -114868,10 +115191,18 @@
        "formula": "key_ability_modifier"
       },
       {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "conditions": [
+       "type": "if_target_state",
+       "states": [
         "prone"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "conditions": [
+          "prone"
+         ]
+        }
        ]
       }
      ],
@@ -114916,10 +115247,18 @@
        "formula": "key_ability_modifier"
       },
       {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "conditions": [
+       "type": "if_target_state",
+       "states": [
         "prone"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "conditions": [
+          "prone"
+         ]
+        }
        ]
       }
      ]
@@ -117462,7 +117801,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -117511,6 +117850,18 @@
              "forced_movement_ft": -10,
              "ignore_difficult": true,
              "cover_vs_ranged": 2
+            }
+           },
+           {
+            "id": "claimed_ground_checks",
+            "who": "hostile",
+            "name": "Claimed Ground",
+            "while": "imperial_dragon_vein",
+            "rule": {
+             "check_bonus": {
+              "read the dragon vein": "-1d4",
+              "imperial anchor": "-1d4"
+             }
             }
            }
           ],
@@ -117597,7 +117948,7 @@
               "name": "Metal Circuit",
               "modifiers": [
                {
-                "field": "ac",
+                "field": "armor_class",
                 "operation": "ADD",
                 "value": 1
                }
@@ -117930,6 +118281,18 @@
              "ignore_difficult": true,
              "cover_vs_ranged": 2
             }
+           },
+           {
+            "id": "claimed_ground_checks",
+            "who": "hostile",
+            "name": "Claimed Ground",
+            "while": "imperial_dragon_vein",
+            "rule": {
+             "check_bonus": {
+              "read the dragon vein": "-1d4",
+              "imperial anchor": "-1d4"
+             }
+            }
            }
           ],
           "name": "Vein Anchor",
@@ -118015,7 +118378,7 @@
               "name": "Metal Circuit",
               "modifiers": [
                {
-                "field": "ac",
+                "field": "armor_class",
                 "operation": "ADD",
                 "value": 1
                }
@@ -118348,6 +118711,18 @@
              "ignore_difficult": true,
              "cover_vs_ranged": 2
             }
+           },
+           {
+            "id": "claimed_ground_checks",
+            "who": "hostile",
+            "name": "Claimed Ground",
+            "while": "imperial_dragon_vein",
+            "rule": {
+             "check_bonus": {
+              "read the dragon vein": "-1d4",
+              "imperial anchor": "-1d4"
+             }
+            }
            }
           ],
           "name": "Vein Anchor",
@@ -118433,7 +118808,7 @@
               "name": "Metal Circuit",
               "modifiers": [
                {
-                "field": "ac",
+                "field": "armor_class",
                 "operation": "ADD",
                 "value": 1
                }
@@ -118766,6 +119141,18 @@
              "ignore_difficult": true,
              "cover_vs_ranged": 2
             }
+           },
+           {
+            "id": "claimed_ground_checks",
+            "who": "hostile",
+            "name": "Claimed Ground",
+            "while": "imperial_dragon_vein",
+            "rule": {
+             "check_bonus": {
+              "read the dragon vein": "-1d4",
+              "imperial anchor": "-1d4"
+             }
+            }
            }
           ],
           "name": "Vein Anchor",
@@ -118851,7 +119238,7 @@
               "name": "Metal Circuit",
               "modifiers": [
                {
-                "field": "ac",
+                "field": "armor_class",
                 "operation": "ADD",
                 "value": 1
                }
@@ -119184,6 +119571,18 @@
              "ignore_difficult": true,
              "cover_vs_ranged": 2
             }
+           },
+           {
+            "id": "claimed_ground_checks",
+            "who": "hostile",
+            "name": "Claimed Ground",
+            "while": "imperial_dragon_vein",
+            "rule": {
+             "check_bonus": {
+              "read the dragon vein": "-1d4",
+              "imperial anchor": "-1d4"
+             }
+            }
            }
           ],
           "name": "Vein Anchor",
@@ -119269,7 +119668,7 @@
               "name": "Metal Circuit",
               "modifiers": [
                {
-                "field": "ac",
+                "field": "armor_class",
                 "operation": "ADD",
                 "value": 1
                }
@@ -119585,6 +119984,85 @@
      "target": {
       "kind": "self"
      }
+    },
+    {
+     "name": "Circuit Relay",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "use_limit": "once_per_turn",
+     "once_group": "circuit_relay",
+     "target": {
+      "kind": "self"
+     },
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "unless_state": "dragon_vein_network",
+     "effects": [
+      {
+       "type": "state",
+       "name": "circuit_relay",
+       "label": "Circuit Relay",
+       "applies_to": "self",
+       "duration": "turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area": "read the dragon vein|imperial anchor",
+        "aspect": [
+         "tianxia.aspect.formations",
+         "tianxia.aspect.earth",
+         "tianxia.aspect.water",
+         "tianxia.aspect.verdant_growth",
+         "tianxia.aspect.metal",
+         "tianxia.aspect.gravity",
+         "tianxia.aspect.space"
+        ],
+        "linked_ft": 60
+       }
+      }
+     ]
+    },
+    {
+     "name": "Circuit Relay: through the Network",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "use_limit": "once_per_turn",
+     "once_group": "circuit_relay",
+     "target": {
+      "kind": "self"
+     },
+     "state": "dragon_vein_network",
+     "effects": [
+      {
+       "type": "state",
+       "name": "circuit_relay",
+       "label": "Circuit Relay",
+       "applies_to": "self",
+       "duration": "turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area": "read the dragon vein|imperial anchor",
+        "aspect": [
+         "tianxia.aspect.formations",
+         "tianxia.aspect.earth",
+         "tianxia.aspect.water",
+         "tianxia.aspect.verdant_growth",
+         "tianxia.aspect.metal",
+         "tianxia.aspect.gravity",
+         "tianxia.aspect.space"
+        ]
+       }
+      }
+     ]
     }
    ]
   },
@@ -119669,7 +120147,7 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Network Adjustment",
@@ -143605,7 +144083,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null
   },
   "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit": {
@@ -143630,7 +144108,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null
   },
   "tianxia.talent.shield.foundation_deflections_rescue_arts#heaven_warding_blockade": {
@@ -155987,7 +156465,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beauty.fragrant_sleeve_diversion": {
    "text_sha256": "56daf89b31577fb1622dda29c8697be11ed472098b4686ddad7745e1bfccf8ec",
@@ -159066,23 +159544,74 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "upgrades": [
-    {
-     "of": [
-      "tianxia.talent.qiweaving.gentle_modulation_1_cp",
-      "tianxia.talent.qiweaving.distant_modulation_1_cp",
-      "tianxia.talent.qiweaving.stable_modulation_1_cp",
-      "tianxia.talent.qiweaving.foundation_weave_arts#retune_current"
-     ],
-     "modifier": [
-      {
-       "type": "damage_modifier",
-       "formula": "pb"
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "all_targets": true,
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "precondition": "",
+    "effects": [],
+    "needs": [
+     "tianxia.talent.qiweaving.gentle_modulation_1_cp",
+     "tianxia.talent.qiweaving.distant_modulation_1_cp",
+     "tianxia.talent.qiweaving.stable_modulation_1_cp",
+     "tianxia.talent.qiweaving.foundation_weave_arts#retune_current"
+    ],
+    "options": [
+     {
+      "label": "+30 ft range",
+      "effects": [],
+      "modifier": {
+       "add_range_ft": 30,
+       "target_requires": {
+        "min_range_ft": 5
+       }
       }
-     ]
-    }
-   ]
+     },
+     {
+      "label": "+5 ft radius",
+      "effects": [],
+      "modifier": {
+       "area_grows": {
+        "line": 0,
+        "wall": 0,
+        "other": 5
+       },
+       "target_requires": {
+        "has_area": true
+       }
+      }
+     },
+     {
+      "label": "+1 round",
+      "effects": [],
+      "modifier": {
+       "turns_plus": 1
+      }
+     },
+     {
+      "label": "+PB damage or healing",
+      "effects": [],
+      "modifier": {
+       "amount_plus": "pb"
+      }
+     },
+     {
+      "label": "harder to counter",
+      "effects": [],
+      "modifier": {
+       "counter_disadvantage": true
+      }
+     }
+    ]
+   }
   },
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals#ten_thousand_tags_obey": {
    "text_sha256": "f06891bca355b95a282c3aedc040828b8a200f8e2a398b83c7d6e9a7ab659f01",
@@ -159915,14 +160444,32 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "text:PB times per long rest",
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "all_targets": true,
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "group": "augment",
+    "precondition": "",
+    "effects": [],
+    "extra_cp": -1,
+    "target_requires": {
+     "joins_aspects": true
+    }
+   }
   },
   "tianxia.talent.qiweaving.paired_resonance_harmonic": {
    "text_sha256": "e1e3f3c3fe18e41cd54ff81945b834669559aeb81066cd0e0dae7d9dbf9f29fa",
@@ -162560,7 +163107,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TRAP_BASE_TRAPS_TRAINING": {
    "text_sha256": "7ba04b4e26cc6815eaa28f4484da897738110932c6c98ec2193044e55d5a1841",
@@ -162827,7 +163374,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#preparation": {
    "text_sha256": "cf24291f7262fcc27d9ccf1bd85b841cc33611763077e703fb70f33892962849",
@@ -162943,7 +163490,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery": {
    "text_sha256": "df0587d616670bdd6fd8c15d23285aafe81d5486757b4a261f921a169a68e059",
@@ -162964,7 +163511,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally": {
    "text_sha256": "ac7dc7ccb8e9ca5c726469972eba5aeddc836d869d9a2078b32b20ad480d476d",
@@ -166436,7 +166983,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yin.sovereign_stillness_arts": {
    "text_sha256": "847f7f72ba4e096e012b3c263fb5b2e388b3d333c367643bc88666a908665cd1",
@@ -179350,7 +179897,7 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "pool_gained",
+     "event": "pool_raised",
      "pool": "resource:named.corruption",
      "by": "self",
      "limit": "once_per_scene",
@@ -179559,7 +180106,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "fe44790ea89cfe1d146ade28c7bec313345a9526aaff4b70c904f92411624ffc",
+   "text_sha256": "f970bf4fc9bf036003bc2dd65706684430e503000a595c4280d4f7c80f0765c0",
    "automation_coverage": "FULL",
    "typing_status": "reviewed_final"
   },
@@ -182034,17 +182581,7 @@
   },
   "tianxia.treasure.consumable.001.nine_breath_recovery_pill": {
    "text_sha256": "02fea854c955aef437baadbf3ef17c7c6c01ebc9a74251a84f44d6ae0eac44cf",
-   "effects": [
-    {
-     "type": "healing",
-     "applies_to": "self",
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "flat": 2
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -182063,9 +182600,48 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Giving it to an ally at 0 Hit Points is an Action."
+   "automation_coverage": "FULL",
+   "riders": [],
+   "options": [
+    {
+     "label": "Take it",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "flat": 2
+      }
+     ]
+    },
+    {
+     "label": "Give it to a creature at 0 Hit Points",
+     "activation": {
+      "economy": "action"
+     },
+     "range": {
+      "kind": "touch",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally",
+      "requires_state": "down"
+     },
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "flat": 2
+      }
+     ]
+    }
    ]
   },
   "tianxia.treasure.consumable.011.dragon_furnace_explosive_pellet": {
@@ -182118,10 +182694,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Loose things that burn catch fire in the blast."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.consumable.012.frost_bloom_pellet": {
    "text_sha256": "a559c69b40d3773e5251cf09b3c97dfeaf484b92c0065a521ea928c07fe7f00b",
@@ -182314,10 +182888,8 @@
     "kind": "enemy",
     "text": "one creature, object or Formation component"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "An object, structure or Formation part takes the most damage the dice allow; an object brought to 0 is dissolved."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.consumable.019.calamity_star_pellet": {
    "text_sha256": "4b06fccbaa9125e89fc7ba7d12a09fe70b240ade9cf97c63f43017d424f1f779",
@@ -182385,10 +182957,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Loose objects and Formation parts take the most force damage the dice allow."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.consumable.021.swift_step_talisman": {
    "text_sha256": "7fa7c38677b4b22990dcb9b7cd36e91a2b29f846ba35d4e21025e921308d4482",
@@ -190574,6 +191144,9 @@
        "type": "half_damage",
        "applies_to": "target"
       }
+     ],
+     "save_categories": [
+      "inhaled"
      ]
     },
     {
@@ -190613,6 +191186,9 @@
            "type": "half_damage",
            "applies_to": "target"
           }
+         ],
+         "save_categories": [
+          "inhaled"
          ]
         }
        ]
@@ -191477,6 +192053,13 @@
              "damage_types": [
               "radiant"
              ]
+            },
+            {
+             "type": "state",
+             "name": "incense_barred",
+             "label": "Cannot enter the incense again",
+             "applies_to": "target",
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
@@ -191489,6 +192072,17 @@
          ]
         }
        ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "incense_barred",
+       "who": "any",
+       "is": "incense_barred",
+       "name": "Ghost-Banishing Incense",
+       "rule": {
+        "no_entering": true
+       }
       }
      ]
     }
@@ -191515,10 +192109,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Whoever fails cannot come back in before their next turn. A strong wind ends the incense."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.consumable.040.imperial_heaven_cleansing_incense": {
    "text_sha256": "c3d7723a2baf7acce595acefab3002c580a809202ac69f6eab57f7d6b5d5065a",
@@ -191992,7 +192584,7 @@
     "kind": "until_long_rest"
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Resist acid",
@@ -192015,6 +192607,335 @@
         "acid"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -192039,6 +192960,335 @@
         "cold"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -192063,6 +193313,335 @@
         "fire"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -192087,6 +193666,335 @@
         "lightning"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -192111,6 +194019,335 @@
         "poison"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -192135,6 +194372,335 @@
         "radiant"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -192159,13 +194725,340 @@
         "necrotic"
        ],
        "duration": "until_long_rest"
+      },
+      {
+       "type": "state",
+       "name": "dao_banquet",
+       "label": "Nine-Course Sovereign Dao Banquet",
+       "applies_to": "self",
+       "duration": "until_long_rest"
+      },
+      {
+       "type": "bearer_action",
+       "state": "dao_banquet",
+       "name": "Dao Banquet: name the skill",
+       "economy": "no_action",
+       "needs": "not dao_banquet_skill",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Advantage on one skill",
+         "count": 1,
+         "options": [
+          {
+           "label": "Acrobatics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Acrobatics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Acrobatics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Animal Handling",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Animal Handling",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Animal Handling": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Arcana",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Arcana",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Arcana": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Athletics",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Athletics",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Athletics": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Deception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Deception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "History",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on History",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "History": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Insight",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Insight",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Intimidation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Intimidation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Intimidation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Investigation",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Investigation",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Investigation": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Medicine",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Medicine",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Medicine": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Nature",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Nature",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Nature": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Perception",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Perception",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Performance",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Performance",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Performance": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Persuasion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Persuasion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Persuasion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Religion",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Religion",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Religion": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sleight of Hand",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Sleight of Hand",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Sleight of Hand": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Stealth",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Stealth",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Stealth": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Survival",
+           "effects": [
+            {
+             "type": "state",
+             "name": "dao_banquet_skill",
+             "label": "Advantage on Survival",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "rule": {
+              "check_mode": {
+               "Survival": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }
    ],
-   "riders": [
-    "Pick one skill: Advantage on its checks until the next Long Rest."
-   ]
+   "riders": []
   },
   "tianxia.treasure.consumable.050.imperial_feast_of_returning_spring": {
    "text_sha256": "7a38f55c7fabbcaddb73b774873d841d75c9069a90b0e81529930eea178422af",
@@ -193259,6 +196152,18 @@
        "formula": "0",
        "effects": [
         {
+         "type": "state",
+         "name": "emperor_killing_dose",
+         "label": "Immunity to poison counts as Resistance",
+         "applies_to": "target",
+         "duration": "until_end_of_current_turn",
+         "rule": {
+          "immunity_as_resistance": [
+           "POISON"
+          ]
+         }
+        },
+        {
          "type": "save",
          "ability": "con",
          "dc": 19,
@@ -193285,6 +196190,19 @@
            "damage_types": [
             "necrotic"
            ]
+          },
+          {
+           "type": "state",
+           "name": "emperor_killing_venom",
+           "label": "Hit Point maximum lowered",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "maximum_hp": {
+            "dealt": [
+             "necrotic"
+            ],
+            "lose": true
+           }
           }
          ],
          "on_success": [
@@ -193317,10 +196235,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "On a failed save the Hit Point maximum also falls by the necrotic damage, until three Long Rests. Immunity to poison counts as Resistance here."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.consumable.062.mist_hiding_array_plates": {
    "text_sha256": "d365a3d415fa2a7b3ca8a3b1218631a51af89297a77a14b7b8eade1e19281a12",
@@ -193391,7 +196307,17 @@
         ]
        }
       }
-     ]
+     ],
+     "dispels": {
+      "kinds": [
+       "fire"
+      ],
+      "until": "its_next_turn",
+      "check": {
+       "name": "Cultivation Check",
+       "maker": 13
+      }
+     }
     }
    ],
    "activation": {
@@ -193416,10 +196342,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Magical fire in the area rests until its maker's next turn unless the maker passes a DC 13 ability check."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.consumable.065.minor_binding_array_flags": {
    "text_sha256": "fb446f14b8ebaadca501931d88b5d106307cc7882ccfabbe42192ad828f07f50",
@@ -194635,14 +197559,37 @@
   },
   "tianxia.treasure.consumable.087.formation_breaking_arrowheads": {
    "text_sha256": "a63356a8fa15502cb0f8ea16f3e992774b4ad75708cd9d2c4c454844f63c288b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "chosen_weapon",
+     "held": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "formation_breaking",
+       "label": "Formation-Breaking Arrowhead nocked",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ],
+     "weapon_words": [
+      "bow",
+      "crossbow",
+      "sling"
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "manual_review_required",
+    "button": true,
+    "free": true
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -194652,7 +197599,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.consumable.088.void_nail_weapon_coating": {
    "text_sha256": "f8884f02b8ea4d27d9183816104a1455f4d6d2795790d945d9614f5d3a01f153",
@@ -195315,7 +198262,32 @@
   },
   "tianxia.treasure.wondrous.044.smoke_breath_rescue_mask": {
    "text_sha256": "8d5759890158cd13afc98b1102398897cbf7c3b0287599d97705221305b420a3",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "rescue_mask",
+       "label": "Smoke-Breath Rescue Mask",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "inhaled",
+          "smoke",
+          "gas"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -195334,7 +198306,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.wondrous.107.spirit_beast_evolution_cauldron": {
    "text_sha256": "67270d3b93cb275216801c7cb1337f863aae53e837577a537243af3a31634c38",
@@ -195361,9 +198334,78 @@
   },
   "tianxia.treasure.wondrous.119.ghost_warding_gate_lions": {
    "text_sha256": "3ad148af4d7f78076affe1a151478c23e1e66b08ee5e49001b529d8391f931c0",
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "gate_lions_set",
+     "label": "The Gate Lions stand ready: lay their ward in your first turn",
+     "applies_to": "self",
+     "duration": "until_end_of_your_next_turn"
+    },
+    {
+     "type": "bearer_action",
+     "state": "gate_lions_set",
+     "name": "Ghost-Warding Gate Lions: lay the ward",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "self",
+       "zone_spec": {
+        "name": "Ghost-Warding Gate",
+        "shape": "line",
+        "size_ft": 30,
+        "ask_place": 30,
+        "duration": {
+         "kind": "until_removed"
+        },
+        "triggers": [],
+        "inside": [
+         {
+          "id": "gate_lions",
+          "who": "any",
+          "name": "Ghost-Warding Gate Lions",
+          "kinds": [
+           "ghost",
+           "undead",
+           "spirit"
+          ],
+          "rule": {
+           "save_to_cross": {
+            "ability": "cha",
+            "way": "any",
+            "dc": 17,
+            "lasting": true
+           },
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "damage_types": [
+              "radiant"
+             ]
+            }
+           ]
+          }
+         }
+        ],
+        "height_ft": 30
+       }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.gate_lions_set"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "ritual",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
@@ -195375,12 +198417,10 @@
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "until_dispelled"
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.160.ninefold_tribulation_shelter": {
    "text_sha256": "0637671d45d19e54777694b9896187c435977feba60a6e34da783266d864abb5",
@@ -195453,15 +198493,54 @@
   },
   "tianxia.treasure.wondrous.212.pulse_reading_jade_dial": {
    "text_sha256": "b27544ce25efcb98dd7761450545bcb2bc2746667c4b1fa58e9514b492952eef",
-   "effects": [],
+   "effects": [
+    {
+     "type": "read_creature",
+     "applies_to": "target",
+     "facts": [
+      "wounds",
+      "conditions",
+      "body"
+     ]
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "your next Pressure Points attack against it",
+     "roll_target": {
+      "kind": "attack",
+      "next": true,
+      "vs": true,
+      "of": [
+       "tianxia.aspect.pressure_points"
+      ]
+     },
+     "duration": "until_end_of_your_next_turn"
+    },
+    {
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "your next Medicine check on it",
+     "roll_target": {
+      "kind": "check",
+      "next": true,
+      "vs": true,
+      "checks": [
+       "medicine"
+      ]
+     },
+     "duration": "until_end_of_your_next_turn"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
    },
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "cost": [],
@@ -195471,14 +198550,16 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "any_creature"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.224.rotating_trigram_command_board": {
    "text_sha256": "f97048e11a270343ef797978c674499c7b2fa04f06667bc60f24c1178f0a8ecc",
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
@@ -195488,37 +198569,100 @@
    },
    "area": null,
    "cost": [],
-   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Emergency Relocation",
+     "economy": "action",
+     "use_limit": {
+      "count": 3,
+      "per": "long_rest"
+     },
+     "range": {
+      "kind": "self"
+     },
+     "area": null,
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area": "Heaven Gate|Earth Gate|Fire Gate|Water Gate|Thunder Gate|Wind Gate|Mountain Gate|Lake Gate",
+       "distance_ft": 60,
+       "choice": "trigram_gate",
+       "label": "Emergency Relocation"
+      }
+     ]
+    }
+   ],
+   "riders": [
+    "Array Control: move up to 25 Hit Points between two deployed Gates yourself, once a round."
+   ],
+   "use_limit": null
   },
   "tianxia.treasure.wondrous.151.ocean_stilling_pearl": {
    "text_sha256": "06bd89a5aed937f7eeecf44a49d7b4647aa06ef36457647ab41e860e2258ebae",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Still Waters",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10,
+      "concentration": true
+     },
+     "dispels": {
+      "kinds": [
+       "water"
+      ],
+      "hostile": true,
+      "check": {
+       "name": "Cultivation Check",
+       "maker": "save_dc"
+      }
+     }
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "manual_review_required",
+    "needs": "natural 300 water"
    },
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 300
    },
-   "area": null,
-   "cost": [],
+   "area": {
+    "shape": "sphere",
+    "size_ft": 5280,
+    "preserve_size": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 3
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "charges": 7,
+   "riders": []
   },
   "tianxia.treasure.wondrous.011.cloudstep_jade_anklets#stride": {
    "text_sha256": "918473b31f7ea9a7b3a568f9275ecaee0d077d6c01620f9e3b7ba74b3451ab71",
@@ -195665,10 +198809,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Walk on liquid during your turn (Difficult Terrain without a Swim Speed) and sink at its end. Advantage on keeping your footing."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.wondrous.013.cliff_clinging_gecko_gloves#cling": {
    "text_sha256": "fdbb9822e05fb805fa863c55f5193883a9bb5bda42acc45b7e3eed0b13666afb",
@@ -197869,7 +201011,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Mountain",
@@ -197918,9 +201060,9 @@
         {
          "id": "low_sky",
          "who": "hostile",
-         "name": "Cannot fly",
+         "name": "Cannot fly higher than 20 feet",
          "rule": {
-          "flight_disabled": true
+          "flight_ceiling_ft": 20
          }
         }
        ]
@@ -197962,16 +201104,26 @@
           }
          ]
         }
+       ],
+       "inside": [
+        {
+         "id": "river_road",
+         "who": "ally",
+         "name": "Crosses liquids and walls",
+         "rule": {
+          "firm_ground": [
+           "water"
+          ],
+          "climb_without_check": true
+         }
+        }
        ]
       }
      ]
     }
    ],
    "charges": 7,
-   "riders": [
-    "Mountain: flying is stopped here; a flight below 20 feet stays allowed.",
-    "River: allies may cross liquids and walls during their turn."
-   ]
+   "riders": []
   },
   "tianxia.treasure.wondrous.145.sky_watching_imperial_astrolabe": {
    "text_sha256": "18fbfbf2234071ad165a0ee968df14b560097bc59d189722d8ca4c3f57910a6f",
@@ -198033,38 +201185,46 @@
         {
          "type": "if_target_state",
          "states": [
-          "bears belled"
+          "int 7"
          ],
-         "effects": [],
-         "otherwise": [
+         "effects": [
           {
-           "type": "save",
-           "ability": "wis",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "condition",
-             "condition": "charmed",
-             "applies_to": "target",
-             "duration": {
-              "kind": "minutes",
-              "amount": 1,
-              "concentration": true
-             },
-             "repeat_save": {
-              "ability": "WIS",
-              "when": "damaged"
-             }
-            }
+           "type": "if_target_state",
+           "states": [
+            "bears belled"
            ],
-           "on_success": [
+           "effects": [],
+           "otherwise": [
             {
-             "type": "mark",
-             "mark": "Belled",
+             "type": "save",
+             "ability": "wis",
              "applies_to": "target",
-             "duration": {
-              "kind": "until_long_rest"
-             }
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "charmed",
+               "applies_to": "target",
+               "duration": {
+                "kind": "minutes",
+                "amount": 1,
+                "concentration": true
+               },
+               "repeat_save": {
+                "ability": "WIS",
+                "when": "damaged"
+               }
+              }
+             ],
+             "on_success": [
+              {
+               "type": "mark",
+               "mark": "Belled",
+               "applies_to": "target",
+               "duration": {
+                "kind": "until_long_rest"
+               }
+              }
+             ]
             }
            ]
           }
@@ -198104,11 +201264,9 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "charges": 7,
-   "riders": [
-    "Only beasts and monstrosities with Intelligence 7 or lower obey."
-   ]
+   "riders": []
   },
   "tianxia.treasure.wondrous.147.ancestor_court_tablet": {
    "text_sha256": "f4abfceec0f76b8bb0577762d691c40dd48a3087377360b1c2d237562e920e8a",
@@ -198289,6 +201447,14 @@
          ]
         }
        }
+      },
+      {
+       "id": "void_nail_rest",
+       "who": "any",
+       "name": "Cannot be teleported against its will",
+       "rule": {
+        "no_unwilling_teleport": true
+       }
       }
      ]
     }
@@ -198314,10 +201480,8 @@
     "amount": 8
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Nobody inside is teleported against their will; portals up to Sovereign grade stay shut."
-   ]
+   "automation_coverage": "FULL",
+   "riders": []
   },
   "tianxia.treasure.wondrous.150.heaven_sound_warning_bell": {
    "text_sha256": "0b6ea969c5f9db1dc363dfba37bda39034323a15be66d3b03fee04c357c4a71a",
@@ -198934,7 +202098,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Restore Hit Points",
@@ -199099,9 +202263,34 @@
      "label": "Remove a level of Exhaustion",
      "effects": [
       {
-       "type": "exhaustion",
-       "amount": -1,
-       "applies_to": "target"
+       "type": "if_state",
+       "target_states": [
+        "exhaustion"
+       ],
+       "effects": [
+        {
+         "type": "if_state",
+         "target_states": [
+          "bears cabinet tonic"
+         ],
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "exhaustion",
+           "amount": -1,
+           "applies_to": "target"
+          },
+          {
+           "type": "mark",
+           "mark": "Cabinet Tonic",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_long_rest"
+           }
+          }
+         ]
+        }
+       ]
       }
      ],
      "cost": [
@@ -199150,9 +202339,7 @@
     }
    ],
    "charges": 20,
-   "riders": [
-    "Exhaustion: one level a Long Rest for each creature. The dead: within 1 minute, with a willing soul."
-   ]
+   "riders": []
   },
   "tianxia.treasure.wondrous.209.heaven_meridian_needle_case": {
    "text_sha256": "147593c51726c80087ecf4c3004ad8cc3a6dc78fa710a7880a56b2501a902445",
@@ -199818,9 +203005,9 @@
       {
        "id": "low_sky",
        "who": "hostile",
-       "name": "Cannot fly",
+       "name": "Cannot fly higher than 5 feet",
        "rule": {
-        "flight_disabled": true
+        "flight_ceiling_ft": 5
        }
       }
      ]
@@ -199855,11 +203042,9 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "charges": 3,
-   "riders": [
-    "Flying is stopped here; hovering up to 5 feet stays allowed."
-   ]
+   "riders": []
   },
   "tianxia.treasure.wondrous.216.heaven_gate": {
    "text_sha256": "607a755719882a7230fb7583f00e462996cdb750808b95d82a3eb0d5309c8ae1",
@@ -199916,10 +203101,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.217.earth_gate": {
    "text_sha256": "2cdc3b120364148a5548c3234a267e2672171b0eb12ad3915d9371789ae61c95",
@@ -199971,10 +203153,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.218.fire_gate": {
    "text_sha256": "2c126d561024bbd83d7b081e3ba9be3eaec0c114c0da0c8d1e985ba510a14ca1",
@@ -200025,10 +203204,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.219.water_gate": {
    "text_sha256": "846b71b9a6d706d7dcb2f96b1f7eed830501bac39f4297e97c6a739c0a31da4f",
@@ -200046,11 +203222,12 @@
       {
        "id": "water",
        "who": "ally",
-       "name": "Gate Blessing: cold resistance",
+       "name": "Gate Blessing: cold resistance, forced movement halved",
        "rule": {
         "damage_resistances": [
          "COLD"
-        ]
+        ],
+        "forced_movement_half": true
        }
       }
      ]
@@ -200078,10 +203255,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.220.thunder_gate": {
    "text_sha256": "b81039141a5f69d9c9c4e4f6c590168463f1b408affce6d4b21fdb900dceecf2",
@@ -200134,10 +203308,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.221.wind_gate": {
    "text_sha256": "700a420524a33200ec2bfe08254eed6b7daf9225caaff2292c69b5c52101612b",
@@ -200196,10 +203367,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.222.mountain_gate": {
    "text_sha256": "864c35e86cedf2234f003f6b3ce862632b7ea1417541c2caaedd466a5523052f",
@@ -200259,10 +203427,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.223.lake_gate": {
    "text_sha256": "9fa0a74b5bea299309e0f594a726534a2f2ae8ba603c98597e80f47604d14fbd",
@@ -200339,10 +203504,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Gate pulse: no damage is printed; agree on it at the table."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.225.azure_crown_of_office": {
    "text_sha256": "78f7c51354d46b8eb4281d695a7ddd73be0b956fd521f0a8768fdce89fa6a48a",
@@ -200410,6 +203572,40 @@
         "no_reactions": true
        },
        "expires_on": "END_OF_TARGET_NEXT_TURN"
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "range_ft": 60,
+       "choice_name": "the envoy",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "target",
+         "zone_spec": {
+          "name": "Envoy's Ground",
+          "shape": "sphere",
+          "size_ft": 15,
+          "anchor_id": "target",
+          "duration": {
+           "kind": "until_end_of_next_turn"
+          },
+          "triggers": [],
+          "inside": [
+           {
+            "id": "decreed",
+            "who": "hostile",
+            "is": "decreed",
+            "name": "Seal of Law",
+            "rule": {
+             "no_entering": true
+            }
+           }
+          ]
+         }
+        }
+       ]
       }
      ]
     }
@@ -200442,11 +203638,9 @@
    "target": {
     "kind": "enemy"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "charges": 3,
-   "riders": [
-    "The creature may not come within 15 feet of the envoy you name."
-   ]
+   "riders": []
   },
   "tianxia.treasure.wondrous.228.bell_of_loyal_names": {
    "text_sha256": "082bd5ff89e6ebbccba4e53d38f3d4d1b02db95ddb2800a9e9d8712d7b25dd41",
@@ -208737,6 +211931,1411 @@
    },
    "target": null,
    "automation_coverage": "FULL"
+  },
+  "insight.formation-wedge-cutter": {
+   "effects": [
+    {
+     "type": "on_event",
+     "by": "ally",
+     "to": "actor",
+     "actor": "formation_opening",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.formation_opening"
+      }
+     ],
+     "event": "moved"
+    },
+    {
+     "type": "on_event",
+     "by": "ally",
+     "to": "actor",
+     "actor": "formation_opening",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.formation_opening"
+      }
+     ],
+     "event": "creature_acted"
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "8951ab2440f060e5308fcbca6667524a9030fef78b865e72a3ccd6e1fd1901d1",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.axes.axe_bites_the_formation_split"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "suppress_area",
+        "check": {
+         "name": "Way of the Axe Check"
+        },
+        "section": "square",
+        "until": "end_of_your_next_turn",
+        "construct": {
+         "on_success": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "sides": 8
+           },
+           "damage_types": [
+            "force",
+            "slashing"
+           ]
+          }
+         ]
+        },
+        "wall_dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "lower_cl": true,
+        "on_success": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "ally",
+          "range_ft": 30,
+          "exclude_self": true,
+          "requires_state": "not formation_opening",
+          "optional": true,
+          "choice_name": "Who may ignore the opened area once",
+          "effects": [
+           {
+            "type": "state",
+            "name": "formation_opening",
+            "label": "Ignores the opened area for one movement, attack or technique",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+             "unharmed_by": [
+              "$event:area"
+             ],
+             "anyones": true
+            }
+           }
+          ]
+         }
+        ],
+        "on_success_by_5": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "ally",
+          "range_ft": 30,
+          "exclude_self": true,
+          "requires_state": "not formation_opening",
+          "optional": true,
+          "choice_name": "Who may ignore the opened area once",
+          "effects": [
+           {
+            "type": "state",
+            "name": "formation_opening",
+            "label": "Ignores the opened area for one movement, attack or technique",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+             "unharmed_by": [
+              "$event:area"
+             ],
+             "anyones": true
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.barrage-conduction": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "9901b16006193602d961cbbece8f899cf3f0cd36693cf0c7d5d847190e6e1d74",
+   "automation_coverage": "FULL",
+   "conducts": [
+    {
+     "volley": "pb"
+    }
+   ]
+  },
+  "insight.ruin-without-hatred": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "ruin_without_hatred",
+       "label": "Ruin Without Hatred",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "extra_damage_or": [
+         {
+          "of": "unmaking",
+          "states": [
+           "possessed",
+           "possession",
+           "charmed",
+           "captivated",
+           "cursed_sleep",
+           "blood_puppet"
+          ],
+          "name": "Ruin Without Hatred",
+          "label": "Strike the link that holds it",
+          "effects": [
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "conditions": [
+             "possessed",
+             "possession",
+             "charmed",
+             "captivated",
+             "cursed_sleep",
+             "blood_puppet"
+            ],
+            "select": "any",
+            "choose_instance": true,
+            "check": {
+             "name": "Unmaking Check"
+            },
+            "by_cl_gap": [
+             [
+              6,
+              "end"
+             ],
+             [
+              3,
+              10
+             ],
+             [
+              -2,
+              1
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "f0967a3ce76404e4eab81920fb9148ac04205d5f54d3953566fbf325eaeb40d2",
+   "automation_coverage": "FULL"
+  },
+  "insight.method-bearing-grip": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "weapon"
+     ],
+     "other_weapon": true,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Method-Bearing Grip",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "of_last": true
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "7e89bce668975f4340ce5fa5cb61e9ed220fe2d7204a6947eb90f65834e21f30",
+   "automation_coverage": "FULL"
+  },
+  "insight.field-refinement-doctrine": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "af5a6f981537386f60f2e9df319ff4179ed9b9ebae503f3c2593a281191dbb67",
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#move",
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "plus_ft": 10,
+     "pick": "movement"
+    },
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+     ],
+     "plus_ft": 10,
+     "pick": "range"
+    }
+   ]
+  },
+  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks": {
+   "text_sha256": "d47face0d0a95c8a049b51790540462b98305de168c09175846cefa55fe411b0",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "reaction_denied",
+     "evidence": "cannot take Reactions",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths": {
+   "text_sha256": "47d666740faf7020ba03355267e781c1e480138bbdf39f5a7d40e76f5ec443a4",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "amount": 3,
+     "evidence": "+3 AC",
+     "origin": "parser"
+    },
+    {
+     "type": "advantage",
+     "on": "saves against mental/spiritual control and deal `+3d10` Nature damage once per turn",
+     "evidence": "Advantage on saves against mental/spiritual control and deal `+3d10` Nature damage once per turn",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths": {
+   "text_sha256": "58943690fc2ce75dd6dde3d0f8b56910ba6c4cd459dd9a738f8383faf392c9c3",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "1 Nature-linked check, a minor movement mode (Climb/Swim/glide), or `+1d6` Nature damage once per turn",
+     "evidence": "Advantage on 1 Nature-linked check, a minor movement mode (Climb/Swim/glide), or `+1d6` Nature damage once per turn",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "Nature"
+      ],
+      "preview": {
+       "kind": "check",
+       "group": "1 nature-linked check, a minor movement mode (climb/swim/glide), or `+1d6` nature damage once per turn"
+      }
+     }
+    },
+    {
+     "type": "disadvantage",
+     "on": "the hostile check)",
+     "evidence": "Disadvantage on the hostile check)",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds": {
+   "text_sha256": "b44c135ccbd9bd7badc125ecd3a9deba6c105c2f1f1d9155c234b94c859c9b7c",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "amount": 2,
+     "evidence": "+2 AC",
+     "origin": "parser"
+    },
+    {
+     "type": "half_damage",
+     "evidence": "half damage",
+     "origin": "parser"
+    },
+    {
+     "type": "ac_bonus",
+     "amount": 1,
+     "evidence": "+1 AC",
+     "origin": "parser"
+    },
+    {
+     "type": "advantage",
+     "on": "1 theme save and forcing enemies entering/starting inside to make a Constitution or Dexterity save (matching the spirit's Nature when cast) or take `3d8` Nature damage and `-10 ft` Speed (half damage and no Speed reduction on success)",
+     "evidence": "Advantage on 1 theme save and forcing enemies entering/starting inside to make a Constitution or Dexterity save (matching the spirit's Nature when cast) or take `3d8` Nature damage and `-10 ft` Speed (half damage and no Speed reduction on success)",
+     "origin": "parser",
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [],
+      "abilities": [
+       "DEX",
+       "CON"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "1 theme save and forcing enemies entering/starting inside to make a constitution or dexterity save (matching the spirit's nature when cast) or take `3d8` nature damage and `-10 ft` speed (half damage and no speed reduction on success)"
+      }
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain": {
+   "text_sha256": "e0581cb136d419e4dea1fef1834d4fc72f0241c5149feaf2e44220780517f83d",
+   "effects": [
+    {
+     "type": "ac_bonus",
+     "amount": 1,
+     "evidence": "+1 AC",
+     "origin": "parser"
+    },
+    {
+     "type": "advantage",
+     "on": "Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as Aligned",
+     "evidence": "Advantage on Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as Aligned",
+     "origin": "parser",
+     "roll_target": null
+    },
+    {
+     "type": "condition",
+     "condition": "reaction_denied",
+     "evidence": "cannot take Reactions",
+     "origin": "parser"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "c3950c72bb54ab257a912fa208d4593e7b39876d7d5892749c2aabbb506be330": "hostile"
+     },
+     "cues": {
+      "enemy": true,
+      "allies": true,
+      "choice": false,
+      "in_area": false,
+      "self": false
+     }
+    }
+   },
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 6,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae": {
+   "text_sha256": "0bfd01773c21cd75d3aab219047615c00511f0095353764307c8ea746b6dec28",
+   "effects": [
+    {
+     "type": "disadvantage",
+     "on": "attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it)",
+     "evidence": "Disadvantage on attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it)",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.talismans.talisman_god_body_heavenly_seals": {
+   "text_sha256": "5cc47351e3a617ec4e30ecea06f97f3d8632d669984c3edd50c0c439096064be",
+   "effects": [
+    {
+     "type": "advantage",
+     "on": "all Talisman Crafting Checks, Immunity to backlash from Common–Rare tags, automatic identification of Common–Rare tags, zero brush/ink needed for *Emergency Stroke* (write in mid-air with pure Qi), and `PB`/Long Rest flash-draw an Uncommon or Rare talisman via *Emergency Stroke*",
+     "evidence": "Advantage on all Talisman Crafting Checks, Immunity to backlash from Common–Rare tags, automatic identification of Common–Rare tags, zero brush/ink needed for *Emergency Stroke* (write in mid-air with pure Qi), and `PB`/Long Rest flash-draw an Uncommon or Rare talisman via *Emergency Stroke*",
+     "origin": "parser",
+     "roll_target": null
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.trap.sovereign_mechanism_warfare": {
+   "text_sha256": "50af1df08193efcdd64db7a026696aa8a0040bfce6e1fa3a77313f1deec1d906",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.formation-piercer": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "text_sha256": "1ce3a89db476c9fa8ee493d36a1d3cfe37648178a2c3dfb3a32b7eda3aede05f",
+   "automation_coverage": "FULL"
+  },
+  "insight.ricochet-savant": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "text_sha256": "264cc417e801abe8049a8252cc645e09a41b761f3fbf0e0dd9a0ca96c9325357",
+   "automation_coverage": "FULL"
+  },
+  "insight.heart-devil-negotiator": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "pool_raised",
+     "pool": "resource:named.corruption",
+     "by": "self",
+     "limit": "once_per_scene",
+     "name": "Bargain with the Inner Demon",
+     "effects": [
+      {
+       "type": "skill_check",
+       "applies_to": "self",
+       "ability": "WIS",
+       "skill": "Insight",
+       "dc": 12,
+       "dc_plus_held": "resource:named.corruption",
+       "on_success": [
+        {
+         "type": "spend_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.corruption",
+         "formula": "trigger_damage"
+        },
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "delayed_corruption",
+         "label": "Delayed Corruption",
+         "ends_with_scene": 1,
+         "on_expire": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.corruption",
+           "formula": "trigger_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "7b38048f888596b04e369fdd228624a4961666f98dfda5633e8f8cd5f23e00c1",
+   "automation_coverage": "FULL",
+   "typing_status": "reviewed_final"
+  },
+  "tianxia.treasure.set.eight_trigram_boundary_formation_set": {
+   "text_sha256": "7ea918eae30755d62351f8baae36fda81e0f50f51a8fa40ab05ce1a47c5871b2",
+   "effects": [],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": [
+    {
+     "label": "Ignite the Grand Boundary",
+     "economy": "action",
+     "use_limit": "once_per_long_rest",
+     "needs": [
+      "standing Heaven Gate",
+      "standing Earth Gate",
+      "standing Fire Gate",
+      "standing Water Gate",
+      "standing Thunder Gate",
+      "standing Wind Gate",
+      "standing Mountain Gate",
+      "standing Lake Gate"
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "shape": "sphere",
+      "size_ft": 120,
+      "centered_on_self": true
+     },
+     "target": {
+      "text": "the domain"
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Eight-Trigram Grand Boundary",
+       "duration": "ten_minutes",
+       "inside": [
+        {
+         "id": "trigram_ward",
+         "who": "hostile",
+         "name": "Eight-Trigram Grand Boundary",
+         "reading": "Teleporting out of or into the boundary needs a Charisma save.",
+         "rule": {
+          "teleport_save": {
+           "ability": "CHA",
+           "dc": 19,
+           "across": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Gate Pulse: Heaven Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Heaven Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Earth Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Earth Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "zone",
+       "name": "Broken Ground",
+       "lands": "use",
+       "needs_area": true,
+       "applies_to": "creatures_in_area",
+       "difficult": true,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Fire Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Fire Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Water Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Water Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "cold"
+         ]
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "amount": -10,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "cold"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Thunder Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Thunder Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Wind Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Wind Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "direction": "away"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Mountain Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Mountain Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "gate_pinned",
+         "applies_to": "target",
+         "duration": "until_end_of_next_turn",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN",
+         "condition_data": {
+          "label": "Speed 0",
+          "rule": {
+           "speed_zero": true
+          }
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    },
+    {
+     "label": "Gate Pulse: Lake Gate",
+     "economy": "no_action",
+     "needs": [
+      "standing Eight-Trigram Grand Boundary",
+      "standing Lake Gate"
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "centered_on_self": false
+     },
+     "target": {
+      "text": "enemies in the area"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": 17,
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ]
+        },
+        {
+         "type": "end_concentration",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ]
+        }
+       ]
+      }
+     ],
+     "once_group": "trigram_pulse"
+    }
+   ]
+  },
+  "tianxia.talent.qiweaving.core_unweaving_control#twin_aspect_modulation": {
+   "text_sha256": "a5bccfa00beace065d164a65266169a01987288fe1cc2d3ee45c835b67710be4",
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "inferred",
+    "modifies": null
+   },
+   "range": {
+    "kind": "self"
+   },
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.gentle_modulation_1_cp",
+      "tianxia.talent.qiweaving.distant_modulation_1_cp",
+      "tianxia.talent.qiweaving.stable_modulation_1_cp",
+      "tianxia.talent.qiweaving.foundation_weave_arts#retune_current"
+     ],
+     "paired_joined": true
+    }
+   ]
+  },
+  "tianxia.talent.verdant_growth.sovereign_grove_arts#inheritance_orchard_preparation": {
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "text_sha256": "c74fe59d0bbf3f8ff731725bf8b692d442c00b696d43c8c47ef3426ce607fd0f"
+  },
+  "tianxia.talent.space.core_dimensional_arts#expand_the_room": {
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed_action_type"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "text_sha256": "2b19596f67f8eb3ff49c01d3c65c2c80c6c318fe1324a68628fd235072f5af22"
   }
  }
 }

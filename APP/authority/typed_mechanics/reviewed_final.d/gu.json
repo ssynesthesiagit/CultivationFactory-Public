@@ -2248,7 +2248,10 @@
         }
        ],
        "mode": "breathing",
-       "harmful": true
+       "harmful": true,
+       "save_categories": [
+        "inhaled"
+       ]
       }
      ]
     },

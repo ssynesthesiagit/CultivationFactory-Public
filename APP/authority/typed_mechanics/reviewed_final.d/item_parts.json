@@ -1,0 +1,7520 @@
+{
+ "mechanics": {
+  "tianxia.treasure.enchantment.frost_meridian_inscription": {
+   "text_sha256": "c73ed43dac0db9641edee56d3f81672392171da9f09f7e1702481db793438815",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "cold"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 4
+     }
+    },
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "flat": -5,
+     "expires_on": "START_OF_SOURCE_NEXT_TURN",
+     "stack_to": 15
+    }
+   ]
+  },
+  "tianxia.treasure.material.frost_jade": {
+   "text_sha256": "5acb104b97081b2436acabc04694ae5797a0eaf283329573b3636bb630f87d9a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "cold"
+     ],
+     "flat": 1
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.chain_binding_inscription": {
+   "text_sha256": "dd33129f434fbf31a220101a772d4b96a34dd26de5ed9ea24a9df66d284532e6",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "becomes": 0,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a Large or smaller creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": "size Large"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.thousand_needle_division": {
+   "text_sha256": "ceee75b26a24e0f4a85f2e904413b8dc265bdc8977113de7b6557f408229c8ac",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": "pb",
+     "sight": false,
+     "prefer": "all_hostile",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "piercing"
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 8
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy"
+   },
+   "automation_coverage": "FULL",
+   "charges": 3
+  },
+  "tianxia.treasure.armor_enhancement.thorn_retaliation_plates": {
+   "text_sha256": "8a54fc152b386eca00d792982d2848044b9e86bc0b975596b9c34b2d4e2b6bb8",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "melee": true,
+     "by_within_ft": 5,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "damage_types": [
+        "piercing"
+       ],
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.frost_shedding_lining": {
+   "text_sha256": "9ee3b588ea08a10ceb26ae398b7b7a5bb7cef55ec5bb1a0e0ffd5dd5434bc09e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.frost_jade_segments": {
+   "text_sha256": "e12879a0cf20e645746b7f505c921dd82338f899cb3ee0dd163aa89ff0fbd28e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.mountain_weight_inscription": {
+   "text_sha256": "30a0ad3e51cf6ecc8bb3bda8f76d9fedc2d0c8da7a344265c5fddf6b9d0b8085",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_size_at_most",
+     "applies_to": "target",
+     "max_size": "Medium",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "if_size_larger",
+     "applies_to": "target",
+     "min_size": "Large",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.hundred_fold_steel_plates": {
+   "text_sha256": "88965cdb9d536c1302668fe1d787171c7ff2e025645facf0f3adddd463cf7015",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.lacquered_beast_hide": {
+   "text_sha256": "d0999ea33c7f9536f9f74d22d125981cdb574ca238f69b81d2ffe3bc4cc54d8d",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.hundred_layer_battle_cotton": {
+   "text_sha256": "ef6e140025c2dab7de0460db3bd1deb3c188fe79d754657315449ecb23e41d73",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.rattan_bamboo_lamellae": {
+   "text_sha256": "92271cc9c0468899f993c2481846d6ab38f4dbe4b06e329259ba819cff9cd972",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.spirit_beast_bone_lamellae": {
+   "text_sha256": "bda9465d25faddaa460817d45d25da5dbea1ec803f51d567da524e20b225647c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.paper_lamellar_scripture_sheets": {
+   "text_sha256": "9ecdada3764d32613aa04a00583c0c57cf5d4ea5b0798ce1cc7f941b4f0cab29",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.spirit_iron_lamellae": {
+   "text_sha256": "d9a4d86986964d26c4c3770b6e72688929fcb9b70ace088384487bab66aa9545",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.cloud_silk": {
+   "text_sha256": "17024525bea29016e28de2b6cf58bd4000860c5454704a5c11d0952e11ca8078",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.storm_iron_mesh": {
+   "text_sha256": "af04c6919049a1dfeba3d2b55d8063f9987d0a3b95b996f8d34c63f885b8c5d2",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.moon_silver_thread": {
+   "text_sha256": "9a7c0b5b4b96de08a9df095f23d1d8054dd8fb75cfc3f350221c0fb43769ba41",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.sun_copper_plates": {
+   "text_sha256": "2d2ec14ba0c661574aadfad62e5c4e7ba0b8657004e88f04fafbd5a19c0510a9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.river_jade_scales": {
+   "text_sha256": "f1151f76ab8b2c822835f73e7d5f92bc49716179b4bdfc698eedef80f2e5775f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.spirit_beast_hide": {
+   "text_sha256": "3865baa42cb3a8eeac1b0246feb1006d814826ca2b078bc48f461160a4300e2e",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Beast Adaptation: Climb",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item climb",
+       "label": "Beast Adaptation: Climb",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Beast Adaptation: Swim",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item swim",
+       "label": "Beast Adaptation: Swim",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Beast Adaptation: Harsh Climate",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item climate",
+       "label": "Beast Adaptation: Harsh Climate",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.mountain_root_jade_plates": {
+   "text_sha256": "6961f04dbc50b0b93858ba465624c0c67d7de22f3b836637c85fefb827b20104",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.dragon_scale_lamellae": {
+   "text_sha256": "bac5e9c65f60165342af09a6b7b33f69aaa911065300844931afdb62c41269b2",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Draconic Resistance: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item acid",
+       "label": "Draconic Resistance: Acid",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Draconic Resistance: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item cold",
+       "label": "Draconic Resistance: Cold",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Draconic Resistance: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item fire",
+       "label": "Draconic Resistance: Fire",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Draconic Resistance: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item lightning",
+       "label": "Draconic Resistance: Lightning",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Draconic Resistance: Poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item poison",
+       "label": "Draconic Resistance: Poison",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.phoenix_ash_silk": {
+   "text_sha256": "3a0e9fa2524f4715321475a49ca6ff450f1d0967834605d4b4c1d667a81fe992",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.ghost_iron_mail": {
+   "text_sha256": "c2916f9744ca388e36ee9b29969ea6bf79a66d664057a64b77e6735558dd7a4b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.voidglass_scales": {
+   "text_sha256": "1552cfd21caaca109450d3755920cbd7b81bfa81140c7a25800c52ec0d60b5b0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.blood_jade_links": {
+   "text_sha256": "6bb91aee00e051021156441e5bce520c8c570f124afd8c25aea57c0eca3ac33d",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.mirror_sea_silver": {
+   "text_sha256": "a1c75fd8a02fa5e5508d70520c386a6cee384ed5801022b52bce3f24b8381e51",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.deepsea_cold_iron": {
+   "text_sha256": "b7d209177ee31f920dfa254fee507ffbf97765b0c7818befc209368046605843",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.tribulation_steel": {
+   "text_sha256": "e1ae9dbb84dc722e401a1e53c6c5dae18af084739d94c6a90af013ed15eef7b5",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "damage:lightning",
+      "damage:thunder"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "calamity_charged",
+       "label": "Calamity Memory: charged",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "melee": true,
+     "self": [
+      "calamity_charged"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "attacker",
+       "damage_types": [
+        "lightning"
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.calamity_charged"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.five_phase_alloy": {
+   "text_sha256": "2b1daaece15744212a40fa6e989913db23acec833572c8897bbbf2e3c807bf13",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Balanced Protection: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item acid",
+       "label": "Balanced Protection: Acid",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Balanced Protection: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item cold",
+       "label": "Balanced Protection: Cold",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Balanced Protection: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item fire",
+       "label": "Balanced Protection: Fire",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Balanced Protection: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item lightning",
+       "label": "Balanced Protection: Lightning",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Balanced Protection: Poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item poison",
+       "label": "Balanced Protection: Poison",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.soul_jade_plates": {
+   "text_sha256": "51b2fe630bdbb2ae481fa7a958b69f7152f719cf6148d46ca41a6baf5b91bbd8",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.heaven_bearing_stone": {
+   "text_sha256": "9f2d26672b248a08bec3c4106666bde1d1aad47bec8575730c30b146d017ee0e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.cloud_void_crystal": {
+   "text_sha256": "7b6a4edffbda33a3357bd639e23564f7b48a58c5051aefb840f57c37fb069735",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.world_turtle_shell": {
+   "text_sha256": "718a254c529598d64a2afc644dca768bed231d9a5f896468d7f6e8a7f843bf54",
+   "effects": [
+    {
+     "type": "max_hp",
+     "formula": "double_pb",
+     "applies_to": "self",
+     "duration": "until_removed"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.armor_material.phoenix_blood_scarlet_gold": {
+   "text_sha256": "1cab6db6592004a39466a970649e0df951e4528f2143489692d19673b118fb37",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.heaven_mark_violet_gold": {
+   "text_sha256": "447fa3f3fdcd100feaa65c8152cc2e90393a8d9f866a25d7fa96994151e767c1",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.calamity_tempered_imperial_gold": {
+   "text_sha256": "abb6bd18bb6334dad639d61c68cd1bd3a2c4412e7dbf510debc370110dd69f18",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Tribulation Guard: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item acid",
+       "label": "Tribulation Guard: Acid",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item cold",
+       "label": "Tribulation Guard: Cold",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item fire",
+       "label": "Tribulation Guard: Fire",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Force",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item force",
+       "label": "Tribulation Guard: Force",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item lightning",
+       "label": "Tribulation Guard: Lightning",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Necrotic",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item necrotic",
+       "label": "Tribulation Guard: Necrotic",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Radiant",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item radiant",
+       "label": "Tribulation Guard: Radiant",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Tribulation Guard: Thunder",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item thunder",
+       "label": "Tribulation Guard: Thunder",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_material.immortal_tear_verdant_gold": {
+   "text_sha256": "9b314d5cb1168ca72bff246326d90404f927d2d3159e521a2563068daeae5770",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_material.dragon_patterned_abyssal_gold": {
+   "text_sha256": "7378c7fb64707d63d32218ad8629fa75b2295d9b0bd572aef536b5799e64ca7f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.elemental_conversion_shell": {
+   "text_sha256": "7fb99e8bea657295edada06fcbc12c3dd86748036ee5598cf2d15c8dd9671bed",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true,
+   "options": [
+    {
+     "label": "Elemental Conversion: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item acid",
+       "label": "Elemental Conversion: Acid",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Conversion: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item cold",
+       "label": "Elemental Conversion: Cold",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Conversion: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item fire",
+       "label": "Elemental Conversion: Fire",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Conversion: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item lightning",
+       "label": "Elemental Conversion: Lightning",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Conversion: Poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item poison",
+       "label": "Elemental Conversion: Poison",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.guardian_intercession_harness": {
+   "text_sha256": "bac83de627da7a5cbe005e013f90a29b645b1314291bdce3932b8b8c06cb4f9c",
+   "effects": [
+    {
+     "type": "redirect_attack"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An ally within 5 feet is hit by an attack",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "ally_attacked",
+     "range_ft": 5
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.armor_enhancement.shield_link_inscription": {
+   "text_sha256": "f737412910e76b985b72551c2202aa379b3d3f6408549cd8701f3a346ef45ee0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.ancestral_battle_dress_spirit": {
+   "text_sha256": "b70569e6e6b41e6c3901f14d17b6c7543adf76cf6f3f102b0029727ed81932b4",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "formula": "double_pb"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative with 0 Temporary Hit Points",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative",
+     "where": {
+      "self": "not temp_hp"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.armor_enhancement.rank_bearing_mirror_plates": {
+   "text_sha256": "8f9b3fbaac15cbce807ca088c3071daab9c2cfd059beed66ed151d7a875c8dca",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.walking_barrier_mantle": {
+   "text_sha256": "66b5603ff3129d436e82237a2a2efca003bf958d1ad726a314ae79141081b48a",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 30,
+     "duration": "one_minute"
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 2
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "charges": 5
+  },
+  "tianxia.treasure.armor_enhancement.concealing_mist_mantle": {
+   "text_sha256": "a3e10b225ccb158826b3a1f713af25db8bf4a2660ac2b2c3677ff712b4a5ab70",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "invisible",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "concealing_mist",
+     "label": "Concealing Mist",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "on_event",
+     "event": [
+      "own_hit",
+      "missed",
+      "save_forced"
+     ],
+     "by": "self",
+     "self": [
+      "concealing_mist"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "invisible"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "charges": 3
+  },
+  "tianxia.treasure.armor_enhancement.helmet_seal_inscription": {
+   "text_sha256": "561863055a67c227622d64030b8eb999d8359c621cc848c891ffb0121e32f5a9",
+   "effects": [
+    {
+     "type": "critical_becomes_normal"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "A critical hit is scored against you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "critical_hit"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.armor_enhancement.ten_thousand_plate_domain": {
+   "text_sha256": "5fb0ffcb4fcb36e2263b8238181813fa2fc10c18e207ea6d642e8e5e282e54c8",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Ten-Thousand-Plate Domain",
+     "duration": "concentration",
+     "difficult": "hostile",
+     "inside": [
+      {
+       "id": "plate_domain",
+       "who": "ally",
+       "name": "Ten-Thousand-Plate Domain",
+       "reading": "Damage you take is reduced by the wearer's Proficiency Bonus.",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "pb",
+          "damage_types": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING",
+           "ACID",
+           "COLD",
+           "FIRE",
+           "FORCE",
+           "LIGHTNING",
+           "NECROTIC",
+           "POISON",
+           "PSYCHIC",
+           "RADIANT",
+           "THUNDER"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": {
+    "shape": "emanation",
+    "size_ft": 20,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 3
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "charges": 5
+  },
+  "tianxia.treasure.armor_enhancement.mirror_flash_reversal": {
+   "text_sha256": "3974056dd53d7308b8f278ca48dd67016ba0bcb9e4ec172ec3311e375443972b",
+   "effects": [
+    {
+     "type": "disadvantage",
+     "applies_to": "attacker",
+     "on": "attack rolls",
+     "roll_target": {
+      "kind": "attack"
+     },
+     "duration": "triggering_attack"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "mirror_flash",
+     "label": "Mirror-Flash: step if it misses",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "self": [
+      "mirror_flash"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.mirror_flash"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "on": "self",
+     "self": [
+      "mirror_flash"
+     ],
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.mirror_flash"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature you can see attacks you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "attacked",
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.dark_sight_visor": {
+   "text_sha256": "c7975754f6cf4e46b33b6faf131a089ec93102b3bbdf59e0738a574d69861b69",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.fire_shedding_lining": {
+   "text_sha256": "2b9f731d7f5be03f9564753c932003e8b564dda8d1f7467b35f4d763f0f46e09",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.lightning_grounding_mesh": {
+   "text_sha256": "e04b51b4437e8a8277645fb906185c0faf0b962f71d0b1df6e1509d8476cf201",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.elemental_resistance_weave": {
+   "text_sha256": "685afdc7a3119678ecb11d7bc6a23eebd94be760506f78665225d30e9d932994",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Elemental Resistance: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item acid",
+       "label": "Elemental Resistance: Acid",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Resistance: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item cold",
+       "label": "Elemental Resistance: Cold",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Resistance: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item fire",
+       "label": "Elemental Resistance: Fire",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Resistance: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item lightning",
+       "label": "Elemental Resistance: Lightning",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Resistance: Poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item poison",
+       "label": "Elemental Resistance: Poison",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Elemental Resistance: Thunder",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item thunder",
+       "label": "Elemental Resistance: Thunder",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.armor_enhancement.sovereign_resistance_matrix": {
+   "text_sha256": "b3a0cb581bce2da5e44cb54a6c453aa64e8c758f5116d1361d9f3f2f2ede24c2",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Sovereign Resistance Matrix: two damage types",
+     "count": 2,
+     "options": [
+      {
+       "label": "Sovereign Matrix: Acid",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item acid",
+         "label": "Sovereign Matrix: Acid",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Cold",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item cold",
+         "label": "Sovereign Matrix: Cold",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Fire",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item fire",
+         "label": "Sovereign Matrix: Fire",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Lightning",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item lightning",
+         "label": "Sovereign Matrix: Lightning",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Poison",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item poison",
+         "label": "Sovereign Matrix: Poison",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Psychic",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item psychic",
+         "label": "Sovereign Matrix: Psychic",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Radiant",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item radiant",
+         "label": "Sovereign Matrix: Radiant",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Necrotic",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item necrotic",
+         "label": "Sovereign Matrix: Necrotic",
+         "duration": "special"
+        }
+       ]
+      },
+      {
+       "label": "Sovereign Matrix: Thunder",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "name": "$item thunder",
+         "label": "Sovereign Matrix: Thunder",
+         "duration": "special"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.armor_enhancement.void_step_escape_lining": {
+   "text_sha256": "875796e69a457bf15bd79f3a57857ea6ccf199d1809439721f36aa944765fdc1",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 30
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You take damage",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "damaged"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.space_folded_evasion": {
+   "text_sha256": "a6f11ee60799af120258d14b4f514c48652e1eae875e2601697bafc78f004a70",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 30
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An attack roll would hit you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "hit",
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.grasp_breaking_plates": {
+   "text_sha256": "28bbc54100d13f8f9a54073fcd1fcf54041f4c0fec8b38c86d209a8ba53e9245",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.second_skin_transformation": {
+   "text_sha256": "39e62745214f1a6f0a5ca392121648d6b7d9c77f09ed75b0e3726eb94edd6db1",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.quick_release_clasps": {
+   "text_sha256": "3c0bf76ecd6de9611f59bcc55794d6c1f6d834295be630b4f168fd28f5fcdf3c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.sure_strap_inscription": {
+   "text_sha256": "04806ce248b537e07bb9049ce3663259951c5ebb742a515f127455cac4981408",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.mountain_pattern_fortress": {
+   "text_sha256": "f408e091d581ecbb1ceecef9badce947d0109bc1a43fd3616d72b662b6aba69b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.immovable_mountain_grand_shell": {
+   "text_sha256": "a59912efd8c22d6220928dbf501e5b22d1a0ddb80e6a1d847e360715940a0646",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.poison_filtering_collar": {
+   "text_sha256": "5bce0a37a5d1b041f60f6c93b0a37e4ab20973890708a7849c36f1cc1e2260c9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.water_sealed_weave": {
+   "text_sha256": "ed7a27f5fb09902bd92c64ab95ef985e7a90eafd6699603602f880ce54873058",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.heaven_breath_filter": {
+   "text_sha256": "70e37dc339cb26122a72a57f47c605dc11661acec3d36e67de3409d0d426071f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.beast_scent_masking": {
+   "text_sha256": "bf9ca8b28a8db2ce625bbaf829f4b5f3abe03d97f2b3980ab112723c4ee88b73",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.force_dispersal_circuit": {
+   "text_sha256": "b16902060a8592a9354c9a0bce2138230585e390940d4e9e34ead3cf40433e70",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.heaven_veil_imperial_robe": {
+   "text_sha256": "db9e282bcf0245fa8fa78f503a7fa312d4eec471573fb2318fdc4a108305563c",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       }
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature within 60 feet damages you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "by_within_ft": 60
+     }
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.formation_guard_stitching": {
+   "text_sha256": "22b3744647d3dd27b58b0f6427eb53c04d9aa6f221d4c37a67a47c262af92272",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.armor_enhancement.meridian_clear_underlayer": {
+   "text_sha256": "ef4dced079bce34ce7d0bb04881d697ff34252cfc52a5fbe01d2fd117baba5fb",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.qi_conductive_lacing": {
+   "text_sha256": "a6ef6220949b2a6e51258145e7354b4e76f1d604f2e1617bbe028f636641183b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.talisman_socket": {
+   "text_sha256": "020c38b512cc98efb11bd129afcc9b77cd2d5f03eecd612fe3490928d7fabad4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.formation_circuit_armor": {
+   "text_sha256": "421d9b78990a12cc379708e8b757a90fbf6e06001e226604bb98ab985a1e2916",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.armor_enhancement.anti_corrosion_temper": {
+   "text_sha256": "76088efda7ce7d48821691fbd28f5a701f36d8fd2016ce49b54e786a48a71040",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.self_mending_lacquer": {
+   "text_sha256": "3655420bc75c1b7f3cf999fb65a755c89f58f6da2921f24776d079c9352f00d9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.weightless_harness": {
+   "text_sha256": "65e5a44327b902e527c7abc63dfdde374e2dd2adc94ce30314771d1dd5ef372a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.hidden_plates_glamour": {
+   "text_sha256": "24a2ac767193adc7f198e54a55414cf8152a9511f65139ad8672ac50c93bf58a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.silent_lacing": {
+   "text_sha256": "23922be83a0b13a2823a624d051060ece3f3cb0872c5c7eb07ec03220589b1c1",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.sound_dampening_felt": {
+   "text_sha256": "a0840f1813ed5bd88e588fc97dc750f811c0af15deb21f0ec69b9942fe3103b6",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.iron_rain_deflection": {
+   "text_sha256": "d52218192d0e96a0c9b92e0d73e5debfbfdbfb97420dcf3b249c19c2906a8aa9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.regenerative_lacquer": {
+   "text_sha256": "1e4ae1947f67262336b9fe0dc9663df6360991343ddb78ced9e609572415af87",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.mirror_heaven_counter": {
+   "text_sha256": "51dc57b716695ea2ed20fe004915362e770a88287fc11ca4c57243644ba930f1",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 4,
+      "sides": 8
+     },
+     "formula": "pb"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       }
+      }
+     ],
+     "only_if_zero": true
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An attack by a creature you can see damages you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "hit",
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.restful_inner_robe": {
+   "text_sha256": "aea8ea66d4c6010d0b194fafb0ac49dcb925508c5a5704877ab880c73e646205",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.voidless_sanctuary_armor": {
+   "text_sha256": "3dba03d7e0f95f69e9d09d9479c07948a6856693e9643d26b12d7dd41117fc48",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.calamity_sheltering_shell": {
+   "text_sha256": "98b3834809fa4d6935ee6b34c09c5da0c3e394ad544a76b057ca05e0a4243224",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.heaven_turning_shield_face": {
+   "text_sha256": "5335a959860df257a1b2787ee7b0abfd1acb18f1005d9b7ee8210fe07b46c14a",
+   "effects": [
+    {
+     "type": "negate_attack"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A ranged attack would affect you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "attacked",
+     "self_only": true,
+     "ranged_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "charges": 3
+  },
+  "tianxia.treasure.armor_enhancement.deflecting_shield_face": {
+   "text_sha256": "1ec66e16241c584fb1c200d5ca2f5331086a450aa0abd908a91c695716f3bdea",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "formula": "pb"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "You or an ally within 5 feet takes damage from an attack",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 5
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.ninefold_dragon_guard": {
+   "text_sha256": "37e94d8cde13a94e1d6238791e5ed9a479ad449623b3987687289669f65c1492",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.armor_enhancement.cold_iron_spirit_cage": {
+   "text_sha256": "3d6668c04c3a280c3d973433e777e2a2d9397174ac3547022a4d286b6b0f0d8c",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "possession",
+      "possessed"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "formula": "double_pb"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.spirit_guarding_hood": {
+   "text_sha256": "234254bbdf78a949386b4f37bc970afdae448ac5ce56d11963a2a787b8acd863",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.stone_root_stabilizers": {
+   "text_sha256": "21608cdee5daecb61388d9d1038d53e81528e6fb039badcf2a0820ac4eb748da",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": -10,
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "state",
+     "applies_to": "self",
+     "name": "stone_rooted",
+     "label": "Stone-Root: rooted",
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "Your turn starts: spend 10 feet of movement to root",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_turn_start"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.armor_enhancement.law_resisting_seal_plates": {
+   "text_sha256": "32f843d1101c5a1692f0ecd4e2b02354d4a445031935e63d7bf32291a4bdf370",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.pilgrim_s_pocket_lining": {
+   "text_sha256": "b8057cfe656933108789782fb3d0b849922b8ee42d1b6d995084c5232dfb4251",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.blood_sealing_inner_layer": {
+   "text_sha256": "f87421827e2977ff0e001142f534d69edb638d4712aa332812bb1640ea8e82c6",
+   "effects": [
+    {
+     "type": "hold_at_1hp",
+     "applies_to": "self",
+     "keep": 1
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You would drop to 0 Hit Points",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "drop_to_zero"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.armor_enhancement.padded_impact_layers": {
+   "text_sha256": "5ad5d13d7ebb39cdc9c422fa84630f65e00e7846c0fd7bd07ba07e50d3ab1269",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.featherfall_skirt": {
+   "text_sha256": "f1bd60bc519de5fd3d81c30cdc330e323de54e86c78ce70ca2ee8f60c8bd6961",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.armor_enhancement.cloud_walking_greaves": {
+   "text_sha256": "3a824d7b629cae500ca99b037d267dbb36e696f4a869f3c065c6c654a37d121b",
+   "effects": [
+    {
+     "type": "state",
+     "name": "cloud_walking",
+     "label": "Cloud-Walking",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "fly_speed_ft": "walk",
+     "flight_hover": 1,
+     "passive_traits": [
+      {
+       "kind": "walk_on_liquids"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "At the start of your turn",
+    "requirement": null,
+    "source": "reviewed_final",
+    "trigger_reading": {
+     "kind": "own_turn_start"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.material.refined_hundred_fold_steel": {
+   "text_sha256": "1c11945fc6407286faed22fcd513d30abc48ae665d9aad5139fdf8522c6c5f82",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "reroll_ones": true
+   }
+  },
+  "tianxia.treasure.material.black_iron": {
+   "text_sha256": "abbf8d7bc254fa552ad5fa194f55d5849869cd31c6a3c87dbfea42b9aaddb0f4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "weight_times": 2
+   }
+  },
+  "tianxia.treasure.material.spirit_beast_bone": {
+   "text_sha256": "23756cbeecd00c3081da42855a074141df3f1d0090774524a7e4146a12381b38",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "weight_times": 0.5
+   }
+  },
+  "tianxia.treasure.material.cloudwood": {
+   "text_sha256": "eb1ab40c4fc7a45af755d446e7a4471f3e53a5edcea0aa4782295ae06293d8f9",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "ranged_add_ft": 10
+   }
+  },
+  "tianxia.treasure.material.white_jade_composite": {
+   "text_sha256": "88ab3f81697a4e948b718efd822f3f3b11d2661d03ce4b22d76dbf7f957e9780",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.spirit_iron": {
+   "text_sha256": "036959fa6c6d7dd1b639e9d80ece72751054dd1883431da2b59fb343a9db7c9c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.storm_iron": {
+   "text_sha256": "8bfc03339f3e04f8cee27491483b03a0ce59704fb6f7ccf64666f5fc937bf680",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "bears_metal"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "flat": 2
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "flat": 1
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.moon_silver": {
+   "text_sha256": "5fd6bc8a158f8e0e0c2e61f3ce5cbad4f40239c7fba7a6d0c29d71158123cb07",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.material.sun_copper": {
+   "text_sha256": "238c81b55a1f36aed35706cac7824327037badcb12ba5a36b3537f21a3972d77",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind undead"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "flat": 1
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "flat": 1
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.river_jade": {
+   "text_sha256": "625f13b4879c522e06482cf06ac9a2063df7bb6439d3e63b514d13ceff1102ca",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": [
+      "own_hit",
+      "missed"
+     ],
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "limit": "turn",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.thunderwood": {
+   "text_sha256": "bd923da9afbdddcb34db3aca8c4bbde739e2cea31b1242081d495886081d8d2e",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "thunder"
+       ],
+       "formula": "pb"
+      }
+     ],
+     "critical": true
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.spirit_bamboo": {
+   "text_sha256": "251360bffaeee3d767b85c090edd42bfdf5ba650222a619bc413b42a9e8f797a",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 5,
+     "own_turn": true,
+     "attacks": {
+      "groups": [
+       "$item+reach"
+      ]
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "weight_times": 0.5
+   }
+  },
+  "tianxia.treasure.material.mountain_root_jade": {
+   "text_sha256": "774973f58ec2a0125a83b42e337482c36df0f7b5984850532d3b5cc92c8f723f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_size_at_most",
+     "applies_to": "target",
+     "max_size": "Large",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "marks": [
+        "Mountain-Root"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "save",
+         "ability": "str",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "if_target_state",
+           "applies_to": "target",
+           "states": [
+            "flying"
+           ],
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "down"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Mountain-Root",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.star_silver": {
+   "text_sha256": "9dd8f622d8cee50200ad8da82e0a02b6f6937e3c4435b73cc8b98faf23178ca7",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "thrown_times": 2
+   }
+  },
+  "tianxia.treasure.material.dragonfang_ivory": {
+   "text_sha256": "de486624ce3494c87a7de6db143f60b34ffcd796bea38a6cf6277d64a64d8ee2",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item+not piercing"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "flat": 1
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.ghost_iron": {
+   "text_sha256": "f71b1b82d24e599cfa33420299a4c4c61e7cdc028748e465ebcc87defd872970",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "incorporeal",
+      "kind undead"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "flat": 1
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.material.phoenix_ash_steel": {
+   "text_sha256": "7ee025bfa692cd0f4be1934981b78d61c895e4056ccd514f3fd3ceb871dc16db",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.voidglass_alloy": {
+   "text_sha256": "e97a36608cf96ea88241c428cd8e95cb9fe0c26cf8e3f419420e72dc7b1942ff",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "ranged_add_ft": 30
+   }
+  },
+  "tianxia.treasure.material.blood_jade": {
+   "text_sha256": "d191435f70eed41a6c458cc84d46e8aea120e97a56b901bee1d9ceb269f0a03c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.material.deepsea_cold_iron": {
+   "text_sha256": "6fad7ad6e9900204875b9c636bf57f22e7ef80bc4015693363d90ed84ef68852",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "immune cold"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "stack_to": 15
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.tribulation_steel": {
+   "text_sha256": "9d4799112d7aa692c65e2c2844bc208b000f9937120b6b69bb4fec79245f84e3",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "damage:lightning"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "storm_charged_lightning",
+       "label": "Tribulation-charged (lightning)",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "damage:thunder"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "storm_charged_thunder",
+       "label": "Tribulation-charged (thunder)",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "conditions": [
+      "state.storm_charged_lightning"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "conditions": [
+      "state.storm_charged_thunder"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "thunder"
+       ],
+       "flat": 1
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.five_phase_alloy": {
+   "text_sha256": "20d1d9ea80674b10aaa59d6ae34884ef76493bb39f7d27168ff2bfce77579b15",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Balanced Conduction: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item conduction",
+       "label": "Balanced Conduction: Acid",
+       "duration": "special",
+       "weapon_types": {
+        "$item": [
+         "acid"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Balanced Conduction: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item conduction",
+       "label": "Balanced Conduction: Cold",
+       "duration": "special",
+       "weapon_types": {
+        "$item": [
+         "cold"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Balanced Conduction: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item conduction",
+       "label": "Balanced Conduction: Fire",
+       "duration": "special",
+       "weapon_types": {
+        "$item": [
+         "fire"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Balanced Conduction: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item conduction",
+       "label": "Balanced Conduction: Lightning",
+       "duration": "special",
+       "weapon_types": {
+        "$item": [
+         "lightning"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Balanced Conduction: Poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item conduction",
+       "label": "Balanced Conduction: Poison",
+       "duration": "special",
+       "weapon_types": {
+        "$item": [
+         "poison"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.soul_jade": {
+   "text_sha256": "dd52e36bf89847221d5721784dbcb9b1237c074ba8e3d9660577c58bcb3e9071",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "int 3"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "flat": 1
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.heaven_splitting_stone": {
+   "text_sha256": "32c9b94ada587fb8d0e6c6a0c125838e4ac0151e7579f2fcfd3f0dc8d0dcf459",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "heavy_armor",
+      "natural_armor 18"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "flat": 2
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.material.cloud_void_crystal": {
+   "text_sha256": "6af9f0e28d1f564354e31593f8e38ba7ce4bc35e58cb48f997893e6f3d201e9a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "weight_times": 0,
+    "protected": true
+   }
+  },
+  "tianxia.treasure.material.demon_heart_iron": {
+   "text_sha256": "298093ec47c69de796484271246a50a5744ff62b6e433fdb61b8b386eddf4938",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.material.mirror_sea_silver": {
+   "text_sha256": "c1c6a2c4b463f9522b7cebc002cfe40d6b84ca7540b923ce174ad8e29177556b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.phoenix_blood_scarlet_gold": {
+   "text_sha256": "4ac7fed501f36e8b67bd0cffe01b5baff7a326b8bc59276ecdbf8570393f4696",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "fire"
+     ],
+     "flat": 2
+    }
+   ]
+  },
+  "tianxia.treasure.material.heaven_mark_violet_gold": {
+   "text_sha256": "55efcca61326c6ad5acf748c6635205b4068b802a45e5dafa1fe583c570bc3a2",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.calamity_tempered_imperial_gold": {
+   "text_sha256": "64d5a302f9c23f2cd9c6fee331d1bce32d9b0825cba0d8bbf9b32f91a890b7cf",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.immortal_tear_verdant_gold": {
+   "text_sha256": "9e1082f05014ad2a7e0872bcefa634604a51b02e9da2a34589ac202ab2e598b6",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind aberration",
+      "kind fiend",
+      "kind undead"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "flat": 2
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.material.dragon_patterned_abyssal_gold": {
+   "text_sha256": "54b286b8a9719ad0b72156035ba2390f6a155e80600d538778b7c11119a2f79c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_size_at_most",
+     "applies_to": "target",
+     "max_size": "Huge",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "marks": [
+        "Abyssal Dragon"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "save",
+         "ability": "str",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Abyssal Dragon",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.feathered_celestial_green_gold": {
+   "text_sha256": "e9f18375e000bd75a026f27e5d9c28490414e13f8c4a4eb0105c848d554f038a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "thrown_times": 3
+   }
+  },
+  "tianxia.treasure.material.primordial_mother_weight_essence": {
+   "text_sha256": "ec716deec58134c418fed730d073e58db8ca78b4d7f9fbd5771b187d96e5915b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "force"
+     ],
+     "flat": 4
+    },
+    {
+     "type": "if_size_at_most",
+     "applies_to": "target",
+     "max_size": "Gargantuan",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "marks": [
+        "Mother-Weight"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "save",
+         "ability": "str",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Mother-Weight",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.material.origin_void_copper": {
+   "text_sha256": "13fe3272d681f67e30239f1dd726e7edf3f94ca6286439bf4616ab0582527d96",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.enlightenment_tree_heartwood": {
+   "text_sha256": "00e33b2a82336839352dc00257eda9ab993de7f5816f814a2438ceae36478446",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.material.world_heart_crystal": {
+   "text_sha256": "91072f9c656a239f36e4b8cdfde0a00cca4de779bf1cac896cba02a13f4c337a",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.corrosion_vein_inscription": {
+   "text_sha256": "938392ccbb9daf3953ff7a95220157b6a34b46da9821c12e5f622cd6928e77fc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "acid"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 4
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.resonant_sound_inscription": {
+   "text_sha256": "4b27c0367584a2308883c8bd50bb1732bbae6d27c1f582178598128d92bd28be",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "thunder"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 4
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.venom_bloom_inscription": {
+   "text_sha256": "fc9d988785747075742a89ebd85e1fa25d005cb8989305eb741d04325d042a71",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "immune poisoned"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "poison"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.thunder_conducting_inscription": {
+   "text_sha256": "0af27b8483e4b192f38aeeb5890453e7347690b89a783f7e72fc0f160e1b8817",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "bears_metal"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.flame_vein_inscription": {
+   "text_sha256": "265f31ae42e06b6a1eba6a1d7e8b8d4946003fd184946c563f83c31f18d594ea",
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Extinguish the flame",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item doused",
+       "label": "Flame extinguished",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Ignite the flame",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.$item doused"
+      }
+     ]
+    }
+   ],
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "states": [
+      "$item doused"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.moonless_yin_inscription": {
+   "text_sha256": "4abd81d0c4428862fa832eb1424516282ddb7f35f41acd98ca76ef1adf584abb",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "cold"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 6
+     }
+    },
+    {
+     "type": "ongoing",
+     "condition": "moonless_yin",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "rule": {
+      "healing_denied": true
+     },
+     "turn_start_effects": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.radiant_sun_inscription": {
+   "text_sha256": "d8d7ac3c48603d96282219bba5ec2efdbc38a30342df5150c80533f94184b19b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind undead",
+      "kind fiend",
+      "magical_darkness"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.solar_yang_inscription": {
+   "text_sha256": "d62b008f753d5452db95377d62b3236e3c36e715d7778b651735e719437984f0",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "fire"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 6
+     }
+    },
+    {
+     "type": "ongoing",
+     "condition": "solar_yang",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn",
+     "rule": {
+      "save_against": {
+       "mode": "ADVANTAGE",
+       "against": [
+        "frightened",
+        "speed_reduced"
+       ]
+      }
+     },
+     "turn_start_effects": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.spirit_striking_inscription": {
+   "text_sha256": "ba553b7ca600aba5ec3f642d600ae60a41b08d77b5ac4fb6127a5c1d29549e41",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind aberration",
+      "kind celestial",
+      "kind elemental",
+      "kind fey",
+      "kind fiend",
+      "kind undead"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.ghost_slaying_inscription": {
+   "text_sha256": "3cf7821c16c04eb413216a38385eda43fe49530163dc04595acfb6767b3affdc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind undead",
+      "incorporeal"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "radiant"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.dream_piercing_inscription": {
+   "text_sha256": "5c34eb24c0bf03c217ad033ffb1d4d256680f47c42de0f55017ea1459ccb10d6",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "charmed",
+      "frightened",
+      "unconscious",
+      "from dreams"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.water_cutting_inscription": {
+   "text_sha256": "b5119b8089766ba83a3f3699feb077447c2c8ba7a4ea2610435d7f7aa2ac447e",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "in_water"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.beast_hunter_inscription": {
+   "text_sha256": "acbfcd79603c3a35196133df4771edb6b857d689eb540a29cea369fc7be47779",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind beast",
+      "kind monstrosity"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 4
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.stonebreaker_inscription": {
+   "text_sha256": "c225affa296e4eb94c9b09e0bd3adf05c4ed6f96fcfcd981b6128233341b0621",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind construct"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.wood_severing_inscription": {
+   "text_sha256": "1fcc37f08455e77cbb254a7eb19ff2ab7b9be140fc1658fcd4e4ec79a8f81a7b",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "kind plant"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.formation_sundering_inscription": {
+   "text_sha256": "f183e16924de1b344b97319f2155c289fd84ad4a84ed85645d76d022a38c9115",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "summoned"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.formation_anchor_breaker": {
+   "text_sha256": "ae97ef4a78cfc0b0f7f90301064d9460229062c82670fbccd350381cc2908ebb",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "summoned",
+      "kind construct"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 6
+       }
+      }
+     ],
+     "otherwise": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.heaven_splitting_edge": {
+   "text_sha256": "902c73e8e74e27559db3f8b8ed4d81c870ac17cb36a52ade1b3be0dfced528bc",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "force"
+     ],
+     "dice": {
+      "count": 3,
+      "sides": 8
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.armor_piercing_dao_mark": {
+   "text_sha256": "9cc6a4ca27ebf49f428c94e1effbc3dd90b309cbb1fd5be2bcf8de56f20c6aaa",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "resists bludgeoning",
+      "resists piercing",
+      "resists slashing"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.soul_locking_inscription": {
+   "text_sha256": "e22ddeb2b35f8ddc3c7e6e8d973003cc85ea85324f20ba8e4ee3be3cbb64c55c",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "psychic"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 8
+     }
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.void_nail_inscription": {
+   "text_sha256": "e360600f3de2bfeaadfac1804f1a0b58f41627cbb82ceb6ad88271f785b1df22",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "applies_to": "target",
+     "states": [
+      "teleport_barred"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ],
+     "otherwise": []
+    },
+    {
+     "type": "ongoing",
+     "condition": "void_nail",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "rule": {
+      "no_teleport": true
+     },
+     "turn_start_effects": []
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.meridian_sealing_point": {
+   "text_sha256": "76fb1a12b9e0f44aae68d88b101c1b01ef069e89f8212aa56e844cae598b465e",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "meridian_sealed",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "no_reactions": true,
+        "no_cp_spend": true
+       },
+       "turn_start_effects": []
+      }
+     ],
+     "on_success": [
+      {
+       "type": "ongoing",
+       "condition": "meridian_jarred",
+       "applies_to": "target",
+       "duration": "until_end_of_current_turn",
+       "rule": {
+        "no_reactions": true
+       },
+       "turn_start_effects": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.qi_disrupting_dao_mark": {
+   "text_sha256": "1c20d412c2eeb2b412023d594ade3965df71c1a2959de0a206f3d7c3d742da6b",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "qi_disrupted",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "no_reactions": true,
+        "save_dc": -2
+       },
+       "turn_start_effects": []
+      }
+     ],
+     "on_success": [
+      {
+       "type": "ongoing",
+       "condition": "qi_jarred",
+       "applies_to": "target",
+       "duration": "until_end_of_current_turn",
+       "rule": {
+        "no_reactions": true
+       },
+       "turn_start_effects": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.silent_heaven_inscription": {
+   "text_sha256": "38c65349c4d86dbb4f320ebf30e1ff17e0e0b8551031184f9c0bcb52a83f6af6",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "ongoing",
+       "condition": "silent_heaven",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "silenced": true
+       },
+       "turn_start_effects": []
+      }
+     ],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "silent_heaven",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": "not marked silent_heaven"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.gale_edge_inscription": {
+   "text_sha256": "489dc3996d7f99326e8ecd30a16e2248f492d59450f527876d08dcd5a1256e33",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "any"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "gale_edge",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a Large or smaller creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": [
+       "size Large",
+       "not marked gale_edge"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.gravity_hook_inscription": {
+   "text_sha256": "d490abcccd06e16e36efb60c987aa62c220afb0ad96fb982e1574fd4370a6ede",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "toward"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "gravity_hook",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a Large or smaller creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": [
+       "size Large",
+       "not marked gravity_hook"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.gravitational_prison_seal": {
+   "text_sha256": "5ca484032a62b355597d7795bc17b9d670c61c29c49e46bcfa5bf4b8804398df",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "restrained",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "gravity_prison",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "mark",
+       "mark": "gravity_prison",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a Huge or smaller creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": [
+       "size Huge",
+       "not marked gravity_prison"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.sovereign_suppression_mark": {
+   "text_sha256": "b957b35f1e3ebe67c02102a15bf0bace730c981135754613ad15d6926258f109",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "if_size_at_most",
+     "applies_to": "target",
+     "max_size": "Huge",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "marks": [
+        "sovereign_suppression"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "save",
+         "ability": "str",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -20,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "next_d20_mode",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "kinds": [
+            "save"
+           ],
+           "abilities": [
+            "str",
+            "dex"
+           ],
+           "duration": "until_start_of_your_next_turn"
+          },
+          {
+           "type": "mark",
+           "mark": "sovereign_suppression",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "sovereign_suppression",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.blazing_detonation_seal": {
+   "text_sha256": "d979d6d100d3499d190b2cdc47ffe4fe515c413a0effb61e3f3efcb12d801505",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "any",
+     "count": "any",
+     "sight": false,
+     "within_ft_of_first": 10,
+     "choose": false,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
+         "dice": {
+          "count": 3,
+          "sides": 6
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "charges": 3
+  },
+  "tianxia.treasure.enchantment.heaven_calamity_inscription": {
+   "text_sha256": "fd8d276386df34ff6529b7df66d96baeb735f6deb750d1fd24ffa0df57585b54",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "lightning"
+     ],
+     "dice": {
+      "count": 6,
+      "sides": 8
+     }
+    },
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "extra_targets",
+     "who": "any",
+     "count": "any",
+     "sight": false,
+     "within_ft_of_first": 20,
+     "choose": false,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning"
+         ],
+         "dice": {
+          "count": 8,
+          "sides": 8
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon: call down Calamity Descent",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_long_rest",
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_hits": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "lightning"
+     ],
+     "dice": {
+      "count": 2,
+      "sides": 8
+     }
+    }
+   ],
+   "free": true
+  },
+  "tianxia.treasure.enchantment.law_denying_edge": {
+   "text_sha256": "4bcb7239263c2bcd8fb772ae8820ba64f89e50af54e64415eb22e7d3854a8865",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "on_success": "suppress",
+       "until": "actor",
+       "choose_instance": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "ongoing",
+       "condition": "law_denying_resisted",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "turn_start_effects": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon",
+    "requirement": null,
+    "source": "reviewed_final",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ],
+      "subject": "not law_denying_resisted"
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 3,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.life_burning_overload": {
+   "text_sha256": "996b089b807469a8523bbfc015e5e7c9c7a912a0724ccfe45155bafb1a833e0f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.enchantment.vitality_returning_inscription": {
+   "text_sha256": "8617a0dc3bd37f077082823f513437687a038cd1b7c7fa2f7c5355010f9e5dda",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ],
+     "critical": true,
+     "subject": [
+      "enemy",
+      "not kind construct",
+      "not cl under quarter"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ],
+     "subject": [
+      "enemy",
+      "not kind construct",
+      "not cl under quarter"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.blood_drinking_inscription": {
+   "text_sha256": "dcadcbf76b77e7e607bee3746867e3dd222464e9be7635d5d41cd4d61b168fb1",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb+key"
+      }
+     ],
+     "subject": [
+      "enemy",
+      "not kind construct",
+      "not cl under quarter"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.devouring_furnace_mark": {
+   "text_sha256": "ed2f4cf4a917f586a0d090c888ac7680fe6b8cba04af1308ca70d9cb5403322c",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "necrotic"
+     ],
+     "dice": {
+      "count": 2,
+      "sides": 8
+     }
+    },
+    {
+     "type": "regain_half_dealt",
+     "applies_to": "self",
+     "own": true
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit with the weapon: spend a Devouring charge",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resource:named.devouring_charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.calamity_hungry_edge": {
+   "text_sha256": "939b4af9fadf3d3021317d15d5bb6261c62e6bfb7e6edb2b442cde2f8fa62381",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "acid",
+      "cold",
+      "fire",
+      "lightning",
+      "poison",
+      "thunder",
+      "force",
+      "necrotic",
+      "psychic",
+      "radiant"
+     ],
+     "dice": {
+      "count": 2,
+      "sides": 8
+     }
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit with the weapon: spend a Calamity charge",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "resource:named.calamity_charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.sword_light_missile_inscription": {
+   "text_sha256": "71718434dbcec1d4984641ed8fa2df54ab106d3eed0729fb4b0d8adae3db568f",
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": {
+    "kind": "enemy"
+   },
+   "automation_coverage": "FULL",
+   "charges": 3
+  },
+  "tianxia.treasure.enchantment.heaven_earth_severing_wave": {
+   "text_sha256": "fa5622331ba2dc68658ddaa866a575fbdd56b434eec01b33e1ae82055da7d66e",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "creatures_in_area",
+     "ability": "dex",
+     "all_creatures": true,
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 12,
+        "sides": 8
+       }
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "object_damage",
+     "dice": {
+      "count": 12,
+      "sides": 8
+     },
+     "damage_types": [
+      "force"
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 120,
+    "width_ft": 10
+   },
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "charges": 3
+  },
+  "tianxia.treasure.enchantment.ten_thousand_sword_domain": {
+   "text_sha256": "44d8767fd5d9bed44fd763448593d2e4f5d688deee987821784bc0a53ae814a5",
+   "effects": [
+    {
+     "type": "zone",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "enemies_in_area",
+         "ability": "dex",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 8
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "sword_domain",
+     "label": "Sword Domain: strike from any point inside",
+     "applies_to": "self",
+     "duration": "until_end_of_scene",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.treasure.enchantment.ten_thousand_sword_domain",
+      "weapons": "$item",
+      "anywhere": true
+     }
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "sphere",
+    "size_ft": 20,
+    "centered_on_self": true
+   },
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 3
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "charges": 5
+  },
+  "tianxia.treasure.enchantment.guardian_reversal_inscription": {
+   "text_sha256": "28e8c8394826099f498438e158d62673fd6f5ebfae81fbf8bd80f98960a6bc6e",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "formula": "pb"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "no_opportunity_attacks": true,
+     "only_if_zero": true
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature you can see hits you with an attack",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "hit",
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.mirror_polished_countermark": {
+   "text_sha256": "d471091ccda706ab09d1dc9cfba708ae3b8f4fc5544d43c90920423fbce400f5",
+   "effects": [
+    {
+     "type": "granted_weapon_attack",
+     "melee": true,
+     "at": "target"
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "A creature you can see misses you with a melee attack",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "missed",
+     "melee_only": true
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "charges": "pb"
+  },
+  "tianxia.treasure.enchantment.river_flow_inscription": {
+   "text_sha256": "6dab0b5f953ffa1adb98a396625bf78bb09fa2255673386102e30cb4aeb4eb49",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.shadow_passing_inscription": {
+   "text_sha256": "ad2f888df50bee11a490cdccea0ba0f87fed02b90dcf996fbe2ebe413d5611c1",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "within_ft_of_target": 15
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You hit a creature with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.space_cutting_step": {
+   "text_sha256": "70382b0061b9fbfde40b98d9fea3095ccba823842981ada21052f543b75a8eeb",
+   "effects": [
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 20
+    }
+   ],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You make an attack with the weapon",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "free": true
+  },
+  "tianxia.treasure.enchantment.cloud_riding_inscription": {
+   "text_sha256": "0a904d204b7732419b0ce5902123e2cfbe070d5f609e6de2c8ff3f7b5fad28c4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "watcher": "self",
+     "action": "dash",
+     "effects": [
+      {
+       "type": "state",
+       "name": "cloud_riding",
+       "label": "Cloud Riding",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "climb_speed_ft": "walk",
+       "passive_traits": [
+        {
+         "kind": "walk_on_liquids"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.flying_sword_command": {
+   "text_sha256": "d9d5b4aa418967ea8dcde471ef019650c59421bc0d16b6b34211aac84271ec0a",
+   "effects": [
+    {
+     "type": "end_areas",
+     "own": "flying sword"
+    },
+    {
+     "type": "zone",
+     "applies_to": "area",
+     "name": "Flying Sword",
+     "leash_ft": 60,
+     "at_once": 1,
+     "visual": {
+      "material": "metal"
+     }
+    },
+    {
+     "type": "state",
+     "name": "sword_hovering",
+     "label": "Flying Sword: hovering",
+     "applies_to": "self",
+     "duration": "until_end_of_scene",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.treasure.enchantment.flying_sword_command",
+      "weapons": "$item",
+      "moves_ft": 30
+     }
+    }
+   ],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
+   },
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "hours",
+    "amount": 1,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Recall the Flying Sword",
+     "state": "sword_hovering",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "end_areas",
+       "own": "flying sword"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "condition:typed.state.sword_hovering"
+      }
+     ]
+    }
+   ],
+   "unless_state": "sword_hovering"
+  },
+  "tianxia.treasure.enchantment.returning_inscription": {
+   "text_sha256": "984a306bf3f80a2d225214cf732d3a2f05764e0bead2781200b26ddea498868f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "returns": true
+   }
+  },
+  "tianxia.treasure.enchantment.long_reach_inscription": {
+   "text_sha256": "beb40ef9ad1307cf3323b6de0d9127f121801af5b2405e9232864ac84a7598ad",
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "reach_bonus",
+     "feet": 5,
+     "own_turn": true,
+     "attacks": {
+      "groups": [
+       "$item"
+      ]
+     }
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.balanced_grip_inscription": {
+   "text_sha256": "75ff37e176b217d97a658252ba601dca53ec2759ab2d9458f674d75974ddd465",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "weapon_profile": {
+    "protected": true
+   }
+  },
+  "tianxia.treasure.enchantment.pursuing_star_inscription": {
+   "text_sha256": "76230d0d6c689d2b98a93593e5688b2b7f7a85d132e797171537f02647054afe",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.thousand_li_pursuit_inscription": {
+   "text_sha256": "e67b1d8a96f77e5af583c869512193fef058b535276fe19c5ba5eaf693fc443a",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "thousand_li",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_scene"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.predator_s_pursuit_mark": {
+   "text_sha256": "39afe99dac8d62049a969d235e8bf6684cfd1722364d1eab1b0d893603ac1da9",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "predator_pursuit",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.phasing_edge_inscription": {
+   "text_sha256": "b919968f7166c32edf1622463da3566899e53b32bd04dd73d0d932f84a59af74",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.phasing_strike_inscription": {
+   "text_sha256": "c359cef0f60a329089cba46ecf31f591ba606d2fafd04b141f595c759e167fca",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.poison_shedding_temper": {
+   "text_sha256": "a58681bbfbaa796607f77a7cf02cb8f872a0130f08fd702e1e11ca9e07759bac",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.soul_guarding_inscription": {
+   "text_sha256": "44ab52887c0abe3738b77a99e2b1ef2ecb9e36b9d55bc0e5ac286e905cbab2f8",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.unbreaking_temper": {
+   "text_sha256": "1e531b477d254899a3ef50f3f4606ff8812d0c5bca0edd75f305c2b24a280710",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.enchantment.weapon_spirit_seed": {
+   "text_sha256": "e88293dcffd238b2755bc5402f825652d15249053d8fcce4d4b5736082a74f24",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Guard",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item guard",
+       "label": "Weapon Spirit: Guard",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Pursue",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item pursue",
+       "label": "Weapon Spirit: Pursue",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Suppress",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item suppress",
+       "label": "Weapon Spirit: Suppress",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Warn",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item warn",
+       "label": "Weapon Spirit: Warn",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.awakened_weapon_spirit": {
+   "text_sha256": "07852b87524ea2726b8eeea847ac0fdf771544d137e3a356f5074574f3533f8b",
+   "effects": [],
+   "activation": {
+    "economy": "no_action",
+    "trigger": "You roll Initiative",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "initiative"
+    }
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Guard + Pursue",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item guard",
+       "label": "Weapon Spirit: Guard",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item pursue",
+       "label": "Weapon Spirit: Pursue",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Guard + Suppress",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item guard",
+       "label": "Weapon Spirit: Guard",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item suppress",
+       "label": "Weapon Spirit: Suppress",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Guard + Warn",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item guard",
+       "label": "Weapon Spirit: Guard",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item warn",
+       "label": "Weapon Spirit: Warn",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Pursue + Suppress",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item pursue",
+       "label": "Weapon Spirit: Pursue",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item suppress",
+       "label": "Weapon Spirit: Suppress",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Pursue + Warn",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item pursue",
+       "label": "Weapon Spirit: Pursue",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item warn",
+       "label": "Weapon Spirit: Warn",
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Suppress + Warn",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item suppress",
+       "label": "Weapon Spirit: Suppress",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item warn",
+       "label": "Weapon Spirit: Warn",
+       "duration": "special"
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.light_bearing_inscription": {
+   "text_sha256": "71b8e0796ffa715108df5648643785e14d3e413a8706a36440ae84358938ea0d",
+   "effects": [],
+   "activation": {
+    "economy": "bonus_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Shed light",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "self",
+       "light": {
+        "bright_ft": 20,
+        "dim_ft": 40,
+        "magical": true
+       },
+       "duration": "special"
+      }
+     ]
+    },
+    {
+     "label": "Put out the light",
+     "effects": [
+      {
+       "type": "put_out_lights",
+       "within_ft": 1,
+       "magical": true
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.qi_sensing_inscription": {
+   "text_sha256": "758a3b29f3a2e8b790ec305b1040cae4a40f2fdbc0fc4ec4010006da16322ab3",
+   "effects": [
+    {
+     "type": "gain_sense",
+     "sense": "qi_sensing",
+     "range_ft": 30,
+     "duration": "until_end_of_your_next_turn"
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [],
+   "use_limit": "once_per_short_rest",
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.soundless_edge_inscription": {
+   "text_sha256": "7d9fca331eaa145a5e2e093caa4075b058ebb5474a921c351d70806cd22dafe4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.hidden_sheath_inscription": {
+   "text_sha256": "a28837b1f15156142bb54be4300ab96e69a1e6c5742f08848c2ca6c7708b80da",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.ancestral_recognition_seal": {
+   "text_sha256": "8c0e65f953c0ea40cac8655d207504bb9ec6327040a2078139831f6971cc937f",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.harvesting_edge_inscription": {
+   "text_sha256": "8572a597aecf48f713c8631b01dcbb607c320d827aa14b5db38b31533b99ee19",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.blood_scent_tracking_mark": {
+   "text_sha256": "1a79174be254b947cbf2d911bdb2efcbfcc8d2b52a22788fb933a175fa5f2d75",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.talisman_channel_groove": {
+   "text_sha256": "cf76fcad7a8b545d14951c6b7807743ef0d646016440bd8c2e40a826838b5938",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  },
+  "tianxia.treasure.enchantment.talisman_launching_groove": {
+   "text_sha256": "f390060ca2bfac6a1c641d5d3aa667d11edbc429079729359a24f6facbab2ec4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.enchantment.meridian_conducting_channels": {
+   "text_sha256": "a94b447ec8b8b557fd4c0397d6f7296c879d7df560f2855e0ce188885c0d9b61",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.enchantment.tribulation_tempered_growth": {
+   "text_sha256": "cd4a5490e7a693beea30b29196121fb2360992096ee62912f7f84bf874e5999d",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.enchantment.dao_vessel_foundation": {
+   "text_sha256": "b83296d49ea128e761f408737d795b4a14082289f02ba67bb400007be4f5a4f4",
+   "effects": [],
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "manual_review_required"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "CORE_WITH_RIDERS"
+  },
+  "tianxia.treasure.enchantment.five_phase_cycling_inscription": {
+   "text_sha256": "49421e817b854faff53a4c474d883a4298d49ffb69e6ef83859e1faa129b028b",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Five-Phase Cycling",
+       "count": 1,
+       "options": [
+        {
+         "label": "Five-Phase Cycling: Acid",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "name": "$item acid",
+           "label": "Five-Phase Cycling: Acid",
+           "duration": "special",
+           "ends": [
+            "$item cold",
+            "$item fire",
+            "$item lightning",
+            "$item poison"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Five-Phase Cycling: Cold",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "name": "$item cold",
+           "label": "Five-Phase Cycling: Cold",
+           "duration": "special",
+           "ends": [
+            "$item acid",
+            "$item fire",
+            "$item lightning",
+            "$item poison"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Five-Phase Cycling: Fire",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "name": "$item fire",
+           "label": "Five-Phase Cycling: Fire",
+           "duration": "special",
+           "ends": [
+            "$item acid",
+            "$item cold",
+            "$item lightning",
+            "$item poison"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Five-Phase Cycling: Lightning",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "name": "$item lightning",
+           "label": "Five-Phase Cycling: Lightning",
+           "duration": "special",
+           "ends": [
+            "$item acid",
+            "$item cold",
+            "$item fire",
+            "$item poison"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Five-Phase Cycling: Poison",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "name": "$item poison",
+           "label": "Five-Phase Cycling: Poison",
+           "duration": "special",
+           "ends": [
+            "$item acid",
+            "$item cold",
+            "$item fire",
+            "$item lightning"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "economy": "action",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": {
+    "kind": "self"
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Five-Phase Cycling: Acid",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item acid",
+       "label": "Five-Phase Cycling: Acid",
+       "duration": "special",
+       "ends": [
+        "$item cold",
+        "$item fire",
+        "$item lightning",
+        "$item poison"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Five-Phase Cycling: Cold",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item cold",
+       "label": "Five-Phase Cycling: Cold",
+       "duration": "special",
+       "ends": [
+        "$item acid",
+        "$item fire",
+        "$item lightning",
+        "$item poison"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Five-Phase Cycling: Fire",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item fire",
+       "label": "Five-Phase Cycling: Fire",
+       "duration": "special",
+       "ends": [
+        "$item acid",
+        "$item cold",
+        "$item lightning",
+        "$item poison"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Five-Phase Cycling: Lightning",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item lightning",
+       "label": "Five-Phase Cycling: Lightning",
+       "duration": "special",
+       "ends": [
+        "$item acid",
+        "$item cold",
+        "$item fire",
+        "$item poison"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Five-Phase Cycling: Poison",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "name": "$item poison",
+       "label": "Five-Phase Cycling: Poison",
+       "duration": "special",
+       "ends": [
+        "$item acid",
+        "$item cold",
+        "$item fire",
+        "$item lightning"
+       ]
+      }
+     ]
+    }
+   ],
+   "weapon_hits": [
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "states": [
+      "$item acid"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "acid"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "states": [
+      "$item cold"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "cold"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "states": [
+      "$item fire"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "states": [
+      "$item lightning"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "if_target_state",
+     "of": "self",
+     "states": [
+      "$item poison"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "poison"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.enchantment.mirror_heaven_reversal": {
+   "text_sha256": "1bed3729834cd86842fb84ef0ce656586496614462054fbe98359fb1da3149cc",
+   "effects": [
+    {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": 4,
+      "sides": 8
+     },
+     "formula": "pb"
+    },
+    {
+     "type": "attack",
+     "attack_kind": "cultivation_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       }
+      }
+     ],
+     "only_if_zero": true
+    }
+   ],
+   "activation": {
+    "economy": "reaction",
+    "trigger": "An attack by a creature you can see damages you",
+    "requirement": null,
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "hit",
+     "self_only": true
+    }
+   },
+   "range": {
+    "kind": "feet",
+    "feet": 120
+   },
+   "area": null,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "automation_coverage": "FULL"
+  }
+ }
+}

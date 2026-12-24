@@ -21,7 +21,8 @@ is everything that touches the fight:
                  inside take double damage") has an "object_damage" row for that feature: after its effects ran, each object
                  in the area takes the technique's damage roll (an object makes no saving throw: the texts have it "take" the
                  damage, not half), doubled once when the text says so; a row's "dice" gives objects their own printed amount
-                 ("Objects ... in the line take 24d10 Ruin damage automatically"), its "formula" an amount without dice ("2*cl")
+                 ("Objects ... in the line take 24d10 Ruin damage automatically"), its "formula" an amount without dice ("2*cl"; of its "damage_type", else of
+                 the technique's first); "ignites": loose things that burn catch fire, and nothing takes damage
  direct rows    (an attack technique aimed at an object) also take "add_pb": true, or how many times (Black Trace's Crack) and "after_effects": the
                 ability's own top-level row types to run after the attack at the object, hit or miss (Unbound Trace's price);
                 like every object row they take the tag words "needs"/"needs_any"/"forbids", read by allows at
@@ -312,9 +313,12 @@ def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], number
 
 
 def _rows(engine: Any, actor_id: str, on: str) -> list[dict[str, Any]]:
+    from .event_filters import _in_state
     from .typed_reactions import _rows as rows
 
-    return [row for row in rows(engine, actor_id, BLOCK) if row.get("on") == on]
+    actor = engine.state.actors.get(actor_id)
+    return [row for row in rows(engine, actor_id, BLOCK) if row.get("on") == on
+            and (not row.get("self") or _in_state(engine, actor, actor, row["self"]))]
 
 
 def attack_group(row: Any, typed: dict[str, Any], attack: dict[str, Any]) -> str:
@@ -668,7 +672,8 @@ def _mine(row: dict[str, Any], obj: Any, actor: Any, typed: dict[str, Any]) -> b
     if wants == "melee":
         if not typed.get("object_melee"):
             return False
-    elif wants not in (None, typed.get("object_weapon_group"), str((typed.get("object_weapon") or {}).get("implement_id")).split(".")[-1]):
+    elif wants not in (None, typed.get("object_weapon_group"), str((typed.get("object_weapon") or {}).get("implement_id")).split(".")[-1],
+                       (typed.get("object_weapon") or {}).get("key")):
         weapon = {"item_id": (typed.get("object_weapon") or {}).get("implement_id"), "name": ""}
         if wants not in weapon_groups() or not fits_delivery_family(weapon, {"family": wants}):
             return False
@@ -1264,6 +1269,7 @@ def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = ()) -
 
 def _attack(ctx: Any, obj: Any) -> None:
     """The Attack action's swings at a map object or a section of a raised wall."""
+    from . import object_rules
     from .effect_eligibility import once_gate
     from .gate2_runtime_models import DiceSpec
     from .typed_reactions import _counts_as_mundane
@@ -1306,14 +1312,20 @@ def _attack(ctx: Any, obj: Any) -> None:
                 add = dice_for_cl(row.get("add_dice_by_cl"), row["cl"]) or row["add_dice"]
                 extra = DiceSpec(count=int(add["count"]), sides=int(add["sides"]), modifier=0)
             if extra is not None:
-                roll_extra = engine.roller.roll(extra, actor_id=actor.entity_id, reason=f"DAMAGE:{row['feature_id']}:object:{index + 1}", critical=critical)
-                engine._record_roll(roll_extra)
-                packets.append((int(roll_extra.total), str(row.get("damage_type") or kind).upper()))
+                if any(object_rules.has_tag(obj, tag) for tag in row.get("maximize_for") or []):
+                    amount = extra.count * extra.sides * (2 if critical else 1)  # a printed maximum, no roll
+                else:
+                    roll_extra = engine.roller.roll(extra, actor_id=actor.entity_id, reason=f"DAMAGE:{row['feature_id']}:object:{index + 1}", critical=critical)
+                    engine._record_roll(roll_extra)
+                    amount = int(roll_extra.total)
+                packets.append((amount, str(row.get("damage_type") or kind).upper()))
         reduce = sum(int(row.get("reduce_threshold") or 0) + (int(row["pb"]) if row.get("reduce_threshold_pb") else 0) for row in mine)
         mundane = (obj.component or {}).get("resist_mundane") or [] if _counts_as_mundane(engine, typed, actor.entity_id, ctx.source) else []
         deal(engine, actor, obj, packets, ctx.source, ignore_threshold=any(row.get("ignore_threshold") for row in mine), reduce_threshold=reduce,
              extra_resist_types=tuple(kind for _amount, kind in packets) if "ALL" in mundane else tuple(mundane),
-             ignore_resistance=any(row.get("ignore_resistance") for row in mine), multiplier=max([1, *(int(row.get("multiplier") or 1) for row in mine)]))
+             ignore_resistance=any(row.get("ignore_resistance") is True for row in mine),
+             ignore_resistance_types=tuple(str(word).upper() for row in mine if isinstance(row.get("ignore_resistance"), list)
+                                           for word in row["ignore_resistance"]), multiplier=max([1, *(int(row.get("multiplier") or 1) for row in mine)]))
 
 
 def _technique_start_refused(engine, actor, action) -> bool:
@@ -1330,7 +1342,8 @@ def _technique_start_refused(engine, actor, action) -> bool:
 def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
     """An attack technique aimed at an object (Unmake Barrier, Heaven-Emptying Lance): its own attack roll against the
     object's AC, then the damage of its "on hit" (a critical hit rolls the dice twice, 2024 core rules); the creature-only
-    parts (a saving throw, a condition) have nothing to act on. The row's own words: ignore_threshold, double_for.
+    parts (a saving throw, a condition) have nothing to act on. The row's own words: ignore_threshold, double_for, maximum (its dice
+    fall on their highest).
 
     A technique whose hit payload is a named effect rather than an ordinary "damage" row (row["on_hit_effects"]) still gets
     the same roll and gets that effect run at the object on a hit, with the object in scope and the natural result of the
@@ -1361,6 +1374,8 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
     if damage is not None:
         amount, kind = typed_executor._damage_roll(ctx, damage)
         dice = ctx.dice(typed_executor._effect_dice(ctx, damage))
+        if row.get("maximum"):
+            amount = dice.count * dice.sides + dice.modifier
         if natural == 20 and isinstance(dice, DiceSpec):
             amount += typed_executor._roll(ctx, DiceSpec(count=dice.count, sides=dice.sides, modifier=0), "DAMAGE")
         for one in attack.get("on_hit") or []:  # the dice an augment adds
@@ -1527,6 +1542,11 @@ def technique_used(ctx: Any) -> None:
               *walls_struck(engine, actor.position, aim, area, row)]
     if not struck:
         return
+    if row.get("ignites"):
+        for obj in struck:
+            if obj.unattended and obj.flammable:
+                ignite(engine, obj.object_id, ctx.source, actor.entity_id)
+        return
     packets = [value for key, value in ctx.damage_cache.items() if isinstance(key, int) and isinstance(value, tuple) and len(value) == 2
                and isinstance(value[0], int) and isinstance(value[1], str)]
     if row.get("dice"):  # its own number for objects ("Objects ... in the line take 24d10 Ruin damage automatically", rider lane C5)
@@ -1537,7 +1557,7 @@ def technique_used(ctx: Any) -> None:
         packets = [(int(rolled.total), str((first.get("damage_types") or ["force"])[0]).upper())]
     if row.get("formula"):  # a printed amount without dice ("2 x CL Lightning damage automatically")
         first = _first_damage(typed.get("effects")) or {}
-        packets = [(ctx.formula(row["formula"]), str((first.get("damage_types") or ["force"])[0]).upper())]
+        packets = [(ctx.formula(row["formula"]), str(row.get("damage_type") or (first.get("damage_types") or ["force"])[0]).upper())]
     if not packets and row.get("packet_types"):
         first = _first_damage(typed.get("effects")) or {}
         declared = {str(kind).upper() for kind in first.get("damage_types") or []}
@@ -1564,6 +1584,9 @@ def technique_used(ctx: Any) -> None:
     def dealt(tagged: Any) -> tuple[list[tuple[int, str]], int, list[dict[str, Any]]]:
         """This blast's packets, multiplier and upgrade rows for one thing it strikes; ``tagged`` answers for the words of the row."""
         each = [(int(amount), str(kind).upper()) for amount, kind in packets]
+        if any(tagged(tag) for tag in row.get("maximize_for") or []):
+            dice = typed_executor._effect_dice(ctx, first)
+            each = [(int(dice["count"]) * int(dice["sides"]) + int(dice.get("modifier") or 0), each[0][1])]
         if row.get("extra_die") and sides >= 2 and (not row.get("extra_die_for") or any(tagged(tag) for tag in row["extra_die_for"])):
             extra = engine.roller.roll(DiceSpec(count=1, sides=sides, modifier=0), actor_id=actor.entity_id, reason=f"DAMAGE:{ctx.source}:object", critical=False)
             engine._record_roll(extra)

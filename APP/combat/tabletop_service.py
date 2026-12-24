@@ -1690,11 +1690,10 @@ class TabletopService:
         """Opt-in presentation seam, cached for this match's saved state version.
 
         All policy lives in the public senses.perception API. No engine or live
-        actor is retained; returns a copy so callers cannot corrupt the cache.
+        actor is retained; each row is the caller's own to leave entries out of.
         The state request holds the per-match lock; the shared cache lock also
         serializes cache access between matches.
         """
-        import copy
         from .senses import perception
 
         if engine is None:
@@ -1714,9 +1713,8 @@ class TabletopService:
             self._fog_cache.move_to_end(match_id)
             while len(self._fog_cache) > 8:
                 self._fog_cache.popitem(last=False)
-            projected = copy.deepcopy({viewer_id: result[viewer_id] for viewer_id in
-                                       (viewer_ids if viewer_ids is not None else result)
-                                       if viewer_id in result})
+            projected = {viewer_id: dict(result[viewer_id]) for viewer_id in
+                         (viewer_ids if viewer_ids is not None else result) if viewer_id in result}
             if viewer_ids is None:
                 # The union-of-all-eyes fog view transports geometry only.
                 # Private information needs an explicitly selected own viewer.
@@ -2652,11 +2650,11 @@ class TabletopService:
         auto = collapse_weapon_copies(auto_buttons(bundle, summary))
         custom = self.buttons.get(project_id)
         # Ownership-only markers are bundle receipts, not player-facing abilities.
-        passives = [row.get("feature_id") for row in bundle.get("typed_passives") or []
-                    if not row.get("ownership_only")]
-        # Split trigger records are listed once under their canonical source.
+        # The form an ability takes in a state ("ability+state") and split trigger records are listed once, under the ability.
+        passives = list(dict.fromkeys(str(row.get("feature_id") or "").split("+", 1)[0] for row in bundle.get("typed_passives") or []
+                                      if not row.get("ownership_only")))
         reactions = list(dict.fromkeys(
-            str(row.get("feature_id") or "").split("#", 1)[0]
+            str(row.get("feature_id") or "").split("#", 1)[0].split("+", 1)[0]
             for row in bundle.get("typed_reactions") or [] if row.get("feature_id")
         ))
         skipped = (bundle.get("diagnostics") or {}).get("skipped") or {}

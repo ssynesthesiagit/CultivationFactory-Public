@@ -342,6 +342,7 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
 
 # ------------------------------------------------------------------------------------------------ a whole system
 SEALED = "system_sealed_"
+OPENED = "system_opened_"  # forced open again (:func:`open_system`), whatever closed it
 _CORE_SYSTEMS = {"golden_core": "Golden Core", "nascent_soul": "Nascent Soul", "domain_armament": "Domain Armament"}
 
 
@@ -365,10 +366,57 @@ def is_sealed(creature: Any, mechanic: str, aspect: Any = None) -> bool:
     closed = {c.condition_id.removeprefix("condition:typed." + SEALED) for c in creature.conditions.values()
               if c.condition_id.startswith("condition:typed." + SEALED)}
     closed.update(word for c in creature.conditions.values() for word in ((c.data or {}).get("rule") or {}).get("suppresses") or ())
-    if not closed:
-        return False
-    system = system_of(mechanic, aspect)
-    return bool(system and not closed.isdisjoint({"all", _slug(system), system.split(":")[0]}))
+    return bool(closed) and _shut(closed, system_of(mechanic, aspect)) and not is_opened(creature, mechanic, aspect)
+
+
+def _shut(closed: set[str], system: str) -> bool:
+    return bool(system) and not closed.isdisjoint({"all", _slug(system), system.split(":")[0]})
+
+
+def is_opened(creature: Any, mechanic: str, aspect: Any = None) -> bool:
+    """Whether the ability belongs to a closed system that its owner has forced open."""
+    opened = "condition:typed." + OPENED
+    return any(c.condition_id.startswith(opened) for c in creature.conditions.values()) \
+        and (system := system_of(mechanic, aspect)) != "" and any(c.condition_id == opened + _slug(system) for c in creature.conditions.values())
+
+
+def openable(engine: Any, giver: Any, creature: Any) -> dict[str, str]:
+    """The creature's closed systems that ``giver`` can help it force open: whatever closes them has a Source CL no higher than theirs."""
+    from types import SimpleNamespace
+
+    from .cultivation_access import cl
+    from .effect_endings import source_cl
+
+    ctx, most = SimpleNamespace(engine=engine), cl(engine, giver.entity_id)
+    closers = [({row.condition_id.removeprefix("condition:typed." + SEALED)} if row.condition_id.startswith("condition:typed." + SEALED)
+                else set(((row.data or {}).get("rule") or {}).get("suppresses") or ()), row) for row in creature.conditions.values()]
+    found = {}
+    for system, label in _systems(engine, creature).items():
+        shut = [row for closed, row in closers if _shut(closed, system)]
+        if shut and all(source_cl(ctx, row) <= most for row in shut) \
+                and not any(row.condition_id == "condition:typed." + OPENED + _slug(system) for row in creature.conditions.values()):
+            found[system] = label
+    return found
+
+
+def open_system(ctx: Any, row: dict[str, Any]) -> None:
+    """The user forces one of its own closed systems open, as far as the giver's Source CL allows (:func:`openable`):
+
+      {"type": "open_system", "duration": ..., "lasts_while": <a state of the user>}
+    """
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import run_effects
+
+    giver = ctx.engine.state.actors[ctx.typed.get("giver") or ctx.actor.entity_id]
+    options = openable(ctx.engine, giver, ctx.actor)
+    if not options:
+        return
+    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "open_system"), ctx.actor, CHOICE + "open_system", list(options),
+                 labels=options, name=_effect_name(ctx), prompt=f"{_effect_name(ctx)}: which closed system do you force open?") \
+        if len(options) > 1 else list(options)
+    system = picked[0] if picked else next(iter(options))
+    run_effects(ctx, [{"type": "condition", "applies_to": "self", "condition": OPENED + _slug(system), "duration": row["duration"],
+                       "condition_data": {"label": f"Forced open: {options[system]}", "lasts_while": row["lasts_while"]}}])
 
 
 def _slug(system: str) -> str:
@@ -446,6 +494,8 @@ def _technique_barred(actor: Any, action: Any) -> bool:
     from .speech import needs_voice
     from .typed_executor import condition_rules, walk_effects
 
+    if ((action.parameters or {}).get("blessing") or {}).get("giver", actor.entity_id) != actor.entity_id:
+        return False  # a button somebody else's ability hands it ("Break the Seal") is no cultivation of its own
     typed = (action.parameters or {}).get("typed") or {}
     if is_sealed(actor, key_of(action), typed.get("aspect")):
         return True

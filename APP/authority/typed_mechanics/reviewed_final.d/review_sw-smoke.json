@@ -239,6 +239,9 @@
                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                "duration": "until_start_of_your_next_turn"
               }
+             ],
+             "save_categories": [
+              "inhaled"
              ]
             }
            ]
