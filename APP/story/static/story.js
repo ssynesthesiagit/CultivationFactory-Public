@@ -106,31 +106,48 @@ const COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }, POINTS = 
 
 const again = id => { location.hash = `again-${id}`; };
 
-/** One drawn life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. ``past``: the dead one whose soul wakes in it. */
-async function birth({ world, background = "", spent = null, past = null }) {
-  let { bought, rise, rises, ...life } = await call(`/draw?region=empire&world=${world.number}${background ? `&background=${encodeURIComponent(background)}` : ""}`);
+/** One life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. ``past``: the dead one whose soul wakes in it.
+ * ``drawn``: the life on the slip, if it is not a new one. ``who``: what the player has written about them. ``before``: the page as it was before the game master wrote on it. */
+async function birth({ world, background = "", spent = null, past = null, drawn = null, who = "", before = null }) {
+  const slipped = drawn || await call(`/draw?region=empire&world=${world.number}${background ? `&background=${encodeURIComponent(background)}` : ""}`);
+  let { bought, rise, rises, ...life } = structuredClone(slipped);
   document.body.dataset.view = "birth";
   const name = el("input", { id: "name", value: life.name, maxLength: 40, autocomplete: "off", spellcheck: false });
   const beside = el("select", { id: "beside" }, el("option", { value: "" }, "Alone"),
     home.lives.filter(one => one.world === world.number && one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party }, `Beside ${one.name}`)));
-  const kinds = el("select", { id: "background", onchange: event => birth({ world, background: event.target.value, spent, past }) }, el("option", { value: "" }, "Any background"),
+  const kinds = el("select", { id: "background", onchange: event => birth({ world, background: event.target.value, spent, past, who: own() }) }, el("option", { value: "" }, "Any background"),
     home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
+  const sex = el("select", { id: "sex" }, [["f", "Woman"], ["m", "Man"]].map(([value, text]) => el("option", { value, selected: value === life.lean }, text)));
+  const told = el("textarea", { id: "who", rows: 6, maxLength: 3000, value: who || life.who || "", placeholder: "Looks, temper, habits, history. A few words are enough.", oninput: () => { write.textContent = offer(); } });
+  const untouched = () => before && told.value === life.who;
+  const own = () => untouched() ? before.who : told.value.trim();  // what the game master wrote belongs to one slip only
+  const offer = () => untouched() ? "Write it differently" : told.value.trim() ? "Let the game master fill it out" : "Let the game master write it";
+  const now = () => ({ ...life, name: name.value.trim() || life.name, lean: sex.value });
+  const write = button(offer(), async () => {
+    const from = untouched() ? before : { world, background, past, drawn: { ...now(), bought, rise, rises }, who: own() };
+    write.disabled = begin.disabled = other.disabled = told.readOnly = true;
+    write.textContent = "The game master is writing";
+    try {
+      const made = await call("/who", { life: from.drawn, text: from.who, world: world.number });
+      await birth({ ...from, spent, background: background && made.background, drawn: made, who: "", before: from });
+    } catch (problem) { wrong.textContent = problem.message; write.disabled = begin.disabled = other.disabled = told.readOnly = false; write.textContent = offer(); }
+  });
   const wrong = el("p", { className: "wrong", role: "alert" });
   const begin = button(past ? "Open your eyes" : "Begin this life", async () => {
     slip.classList.add("stamped");
     begin.disabled = other.disabled = true;
     try {
-      const [made] = await Promise.all([call("/lives", { life: { ...life, name: name.value.trim() || life.name }, party: Number(beside.value) || null, past: past?.id, world: world.number }), new Promise(done => setTimeout(done, 700))]);
+      const [made] = await Promise.all([call("/lives", { life: { ...now(), who: told.value.trim() }, party: Number(beside.value) || null, past: past?.id, world: world.number }), new Promise(done => setTimeout(done, 700))]);
       location.hash = made.player;
     } catch (problem) { wrong.textContent = problem.message; begin.disabled = other.disabled = false; slip.classList.remove("stamped"); }
   }, "primary");
-  const other = button(past ? "Look for another body" : "Draw another life", () => birth({ world, background: kinds.value, past }));
+  const other = button(past ? "Look for another body" : "Draw another life", () => birth({ world, background: kinds.value, past, who: own() }));
   const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
   const slip = el("section", { className: "slip", ariaLabel: "Trial candidate slip" },
     el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, [...life.hanzi].map(one => el("span", {}, one))),
     el("div", { className: "slip-form" },
       el("h2", {}, "Trial candidate slip"),
-      el("label", { htmlFor: "name" }, "Name", name), el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
+      el("label", { htmlFor: "name" }, "Name", name), life.meaning && el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
       el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason), field("Dated", `${world.clock.split(",")[0]}, ${world.reign}`)),
       el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, el("span", {}, "准"), el("span", {}, "考"))));
   if (spent) Object.assign(bought, spent);
@@ -156,8 +173,9 @@ async function birth({ world, background = "", spent = null, past = null }) {
   settle();
   page.replaceChildren(el("section", { className: "birth" },
     el("div", { className: "birth-head" }, ...past ? [el("h1", {}, `You were ${past.name}`), el("p", {}, "You drank the bowl of forgetting and spilled all of it. Whoever is on this slip died tonight, and nobody has covered the face yet. You will remember everything and carry nothing. The 27 points in the six scores are yours to move.")]
-      : [el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses where they are born. Take the life on the slip, or draw another. The 27 points in the six scores are yours to move.")]),
+      : [el("h1", {}, "You are born a mortal"), el("p", {}, "Nobody chooses where they are born. Take the life on the slip, draw another, or write under it who you want to be. The 27 points in the six scores are yours to move.")]),
     slip,
+    el("div", { className: "birth-who" }, el("label", { htmlFor: "who" }, past ? "Who they were" : "Who you are", told), el("div", {}, write, before && button("Undo", () => birth({ ...before, spent }), "quiet"))),
     el("div", { className: "birth-facts" },
       el("div", { className: "points-row" }, left, button("Set all to 8", () => { for (const { key } of rows) bought[key] = 8; spent = bought; settle(); }, "quiet")),
       el("ul", { className: "scores" }, rows.map(({ key, bonus, score, more, less }) => el("li", {}, el("span", {}, key), more, bonus, score, less))),
@@ -165,9 +183,9 @@ async function birth({ world, background = "", spent = null, past = null }) {
       el("label", { htmlFor: "rise" }, `${life.background} adds`, lifts),
       el("dl", {}, hp, field("Trained in", life.trained.join(", ")),
         field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")))),
-    el("div", { className: "birth-how" }, el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "beside" }, "Start", beside)),
+    el("div", { className: "birth-how" }, el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "sex" }, "Sex", sex), el("label", { htmlFor: "beside" }, "Start", beside)),
     el("div", { className: "birth-act" }, wrong, other, begin)));
-  scrollTo(0, 0);
+  if (drawn) write.focus({ preventScroll: true }); else scrollTo(0, 0);
 }
 
 // The play page
@@ -591,7 +609,7 @@ function you() {
   ...idle && view.soul.leaves ? [leaving()] : [],
   el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
-  el("section", { className: "group" }, el("h3", {}, "Before"), el("p", {}, `From ${one.home}. ${one.reason}`)),
+  el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason}`)),
   view.soul.past ? el("section", { className: "group my-way" }, hexagram(view.soul.past.way.lines), el("div", {}, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end))) : null,
   view.others.length ? group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))) : null];
 }

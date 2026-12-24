@@ -8,7 +8,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import models, mortal
+from . import models, mortal, slip
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -65,9 +65,20 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         models.choose(folder, body["id"])
         return {"chosen": body["id"]}
 
+    def taken(world: int) -> list[str]:
+        return [row["name"] for row in worlds()[world].world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
+
     @app.get("/api/story/draw")
     def draw(region: str = "empire", background: str | None = None, world: int = 0) -> dict:
-        return mortal.draw(region, background, [row["name"] for row in worlds()[world].world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")])
+        return mortal.draw(region, background, taken(world))
+
+    @app.post("/api/story/who")
+    def describe(body: dict = Body()) -> dict:
+        model = models.chosen(folder)
+        try:
+            return slip.written(model, body["life"], body["text"], taken(body["world"]))
+        except OSError as problem:
+            raise HTTPException(503, models.silent(model)) from problem
 
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:

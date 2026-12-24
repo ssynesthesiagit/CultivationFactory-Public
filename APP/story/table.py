@@ -357,7 +357,7 @@ class Table:
 
     def _reason(self, problem: Exception) -> str:
         if isinstance(problem, OSError):
-            return f"{self.model()['name']} is not answering. Start it, or choose another game master."
+            return models.silent(self.model())
         return f"The turn did not go through: {problem}"
 
     def _line(self, party_id: int, kind: str, who: int | None, text: str, data: dict | None = None) -> int:
@@ -380,7 +380,7 @@ class Table:
 
         def order() -> str:
             if kind == "ask":
-                return gm.ASIDE
+                return gm.ASIDE.format(purse=mortal.coins(one["data"]["coin"]))
             if kind == "open":
                 return (souls.WAKE if reborn else gm.ARRIVE).format(**first)
             if kind == "fight":
