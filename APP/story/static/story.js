@@ -136,6 +136,7 @@ async function birth({ world, background = "", spent = null, past = null, drawn 
   const begin = button(past ? "Open your eyes" : "Begin this life", async () => {
     slip.classList.add("stamped");
     begin.disabled = other.disabled = true;
+    if (beside.value) begin.textContent = "Walking over to them";
     try {
       const [made] = await Promise.all([call("/lives", { life: { ...now(), who: told.value.trim() }, party: Number(beside.value) || null, past: past?.id, world: world.number }), new Promise(done => setTimeout(done, 700))]);
       location.hash = made.player;

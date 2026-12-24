@@ -2904,7 +2904,7 @@ class TabletopService:
         key_ability = path_keys.sheet_key(sheet)
         base = self.combat._factory_owner_sheet(project_id, apply_table=False)
         history = table_advance.validate_ability_history(base, saved)
-        abilities = history["entries"]
+        abilities = [{**row, "with_level": table_advance.came_with_level(saved, row)} for row in history["entries"]]
         increase_rule = table_advance.level_increase_rule(sheet)
         from factory_authoring import body_refining_variants
 
@@ -3361,8 +3361,7 @@ class TabletopService:
         if kind == "ability":
             index = int(record_id) if record_id.isdigit() else -1
             if 0 <= index < len(saved["abilities"]):
-                if (saved["abilities"][index].get("reason") in ("level_increase", "insight_selection")
-                        and saved["abilities"][index].get("cl") in {r["cl"] for r in saved["levels"]}):
+                if table_advance.came_with_level(saved, saved["abilities"][index]):
                     raise TabletopError("TABLETOP_LEVEL_GAIN", "Use Undo last level to remove a level-up ability increase.", 409)
                 del saved["abilities"][index]
                 base = self.combat._factory_owner_sheet(project_id, apply_table=False)

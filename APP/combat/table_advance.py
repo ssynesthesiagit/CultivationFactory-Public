@@ -728,6 +728,12 @@ def recorded_ability_increase_cls(sheet: dict[str, Any], document: Any = None) -
     return recorded
 
 
+def came_with_level(document: dict[str, Any], row: dict[str, Any]) -> bool:
+    """An ability increase taken while leveling up at the table: only undoing that level removes it."""
+    return row.get("reason") in ("level_increase", "insight_selection") and row.get("cl") in {
+        level["cl"] for level in document["levels"]}
+
+
 def validate_ability_history(sheet: dict[str, Any], document: Any, *,
                              new_index: int | None = None) -> dict[str, Any]:
     """One chronological replay for Grow add/reset/remove/status and all overlays.

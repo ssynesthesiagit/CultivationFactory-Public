@@ -81,6 +81,8 @@ class Table:
     def begin(self, life: dict, party_id: int | None = None, past_id: int | None = None) -> dict:
         """Bring a drawn mortal into the world, alone or beside another character. ``past_id`` is the dead one whose soul wakes in them."""
         world, old = self.world, past_id and self.world.thing(past_id)
+        with self.changed:  # whoever joins the others walks in when the passage being told has ended
+            self.changed.wait_for(lambda: not (self.live.get(party_id) or {}).get("busy"))
         with world.saving():
             start = world.named(mortal.region(life["region"])["start"], "place")
             party = world.thing(party_id) if party_id else None
@@ -101,7 +103,7 @@ class Table:
         if old:
             self.play(party_id, who, self._unheard("wakings", life["region"]).format(name=life["name"]) + (f" {there} is in the room, a stranger until now." if there else ""), kind="open")
         elif opened:
-            self.play(party_id, who, f"{life['name']} notices {there}, a stranger until now: how {there} looks and what is going on around them, never what they say or think.", kind="open")
+            self.play(party_id, who, f"{life['name']} notices {there}, a stranger until now: how {there} looks and what {there} is busy with, never what {there} says or thinks.", kind="open")
         else:
             self.play(party_id, who, f"{self._unheard('stirrings', life['region'])} It ends with one of them turning to {life['name']}.", kind="open")
         return {"party": party_id, "player": who}
@@ -377,6 +379,7 @@ class Table:
         """What was asked, the game master's passage, the lines that came with it, the dice rolled on the way, and where the story has gone on by the end of it."""
         one, rolls, blows, fights = scene.actor, [], "", kind == "you" and fight.may(scene)
         tried, reborn = ordeal(one), "past" in one["data"]
+        opening, opens, moment = (souls.WAKE, gm.ARRIVED, souls.RISES) if reborn else (gm.JOINS, gm.JOINED.replace("{name}", one["name"]).replace("{there}", " and ".join(other["name"] for other in pace.others(scene))), "") if scene.lines else (gm.ARRIVE, gm.ARRIVED, gm.MOMENT)  # the town and the trial are told once
         page = scene.page(self._about(scene.last))
         base = page + scene.brought(text, self._about(text)) + "NOW\n"
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just {'begun to breathe again' if reborn else 'arrived'}.)" if kind == "open" else text
@@ -391,7 +394,7 @@ class Table:
             if kind == "ask":
                 return gm.ASIDE.format(purse=mortal.coins(one["data"]["coin"]))
             if kind == "open":
-                return (souls.WAKE if reborn else gm.ARRIVE).format(**first)
+                return opening.format(**first)
             if kind == "fight":
                 return fight.ORDER.format(name=one["name"])
             if "fight" in scene.party["data"] and "ring" not in one["data"]:
@@ -407,6 +410,8 @@ class Table:
             self._show(party_id, text=passage)
             return any(row[0] == "CHECK" for row in called) and not passage and not rolls and "\n" in so_far.strip(" \n") + so_far[-1:]
 
+        # A set phrase of its own ("the paper-thin skin at its throat") is some six words long. What it records has to copy names and may repeat more.
+        model = {**model, "options": {**model.get("options", {}), "dry_allowed_length": 6}}
         if kind == "you":
             blows = fight.strikes(scene, text, self._judge)
         if tried is realm and kind == "you":
@@ -420,12 +425,12 @@ class Table:
             last = order() + others + gm.PLAINLY * (kind != "ask")
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + last
             talk = [*talk, f"({rolls[0]['text']})\n\n{last}"] if talk else [asked]  # it has to see its own CHECK answered, or it wants to write it once more and loses the thread
-            shape = gm.answer(scene) if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
+            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
             passage, called = gm.split(models.ask(model, scene.system(), talk, show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
                 passage = sound(passage)
                 leap = None if rolls and rolls[0]["left"] or "fight" in scene.party["data"] else beat.get("leap")
-                then = leap["ask"] if leap else ((souls.RISES if reborn else gm.MOMENT).format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
+                then = leap["ask"] if leap else (moment.format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
                         tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
                 if then:
                     told = passage + "\n\n" + (f"{leap['head']}\n\n" if leap and leap["head"] else "")

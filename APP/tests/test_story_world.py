@@ -1,6 +1,7 @@
 """The Story: what the game master records stays in the world, and the dice decide who lives."""
 
 import random
+import threading
 from types import SimpleNamespace
 
 from fastapi import FastAPI
@@ -138,6 +139,9 @@ def play(tmp_path, monkeypatch):
                 assert not script, "the turn asked fewer times than expected"
             return out
 
+    for thread in threading.enumerate():
+        if "_wake" in thread.name:  # the table's own start is over before a test begins: it draws from the same luck
+            thread.join()
     return Play()
 
 
@@ -267,7 +271,9 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert fixed["you"]["coin"] == seen["you"]["coin"] + 2 and fixed["lines"][-2]["text"] == "I did charge you twice."
 
     monkeypatch.setattr(pace, "left", LEFT)  # two who go together: what one asks the other is for that one's own player to answer
-    left, friend = lambda: play.game.world.thing(who["party"])["data"]["scene"], play.born("She looks up.", "A cart.", "TIME | 1 minute", party=who["party"])["player"]
+    play.game._show(who["party"], busy=True)  # the second one comes while a passage is being told
+    threading.Timer(0.1, play.game._show, (who["party"],), {"busy": False}).start()
+    left, friend = lambda: play.game.world.thing(who["party"])["data"]["scene"], play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"]
     assert left() == 6 and (name := play.game.world.thing(friend)["name"])
     seen = play.act(who, "The others look round.", "CHOICE | I nod.", "TIME | 1 minute", text="I ask her who she is.")
     assert seen["lines"][-1]["data"] == {"who": friend, "choices": ["I nod."]} and f"Stop before {name} has answered" in play.asked[-3] and left() == 6
