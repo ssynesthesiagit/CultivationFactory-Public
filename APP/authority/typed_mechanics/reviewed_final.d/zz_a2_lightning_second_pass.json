@@ -5,36 +5,37 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "creature_save_failed",
+     "event": "own_hit",
      "by": "self",
-     "of": [
+     "modified_by": [
       "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"
      ],
+     "limit": "once_per_turn",
      "effects": [
       {
-       "type": "damage",
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "damage_types": [
-        "lightning"
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning"
+         ],
+         "formula": "pb"
+        },
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 5,
+         "no_oa": true,
+         "label": "Electric Fist",
+         "once_per_scene": true
+        }
        ],
-       "formula": "pb"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "creature_save_failed",
-     "limit": "once_per_scene",
-     "by": "self",
-     "of": [
-      "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"
-     ],
-     "effects": [
-      {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
+       "on_success": []
       }
      ]
     }
@@ -60,7 +61,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d6474a99ebc6b9ccff5371b8ebe62714c30d28e93d723c8b7abe4564e7304ec9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

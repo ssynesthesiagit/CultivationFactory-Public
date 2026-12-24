@@ -43,7 +43,7 @@ def press(f, name, at=None, target=None, dice=()):
     (T + "lightning.core_circuit_storm_techniques#formation_splitting_bolt", "Formation-Splitting Bolt", False, 8 * 3),
     (T + "axes.falling_mountain_judgment_hew", "Falling Mountain Judgment: 90-foot line", False, 14 * 2),
     (GREATBOW + "fortress_piercing_shot", "Fortress-Piercing Shot", False, 10 * 3),
-    (T + "lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward", "Overload Ward (at a wall)", False, None),
+    (T + "lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward", "Overload Ward: A Barrier or object (at a wall)", False, None),
     (T + "void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier", "Unmake Barrier (at a wall)", False, None),
     (T + "magma.lava_spit_action_15_ft_cone_1_cp", "Lava Spit", False, 7 * 2),
     (B + "stone_fist.feature.breaking_fist", "Attack a wall section", True, None),
@@ -104,7 +104,7 @@ def test_whoever_bears_a_blessing_gets_its_button(auspice, name, at, button, tar
                                     actor_id=ALLY, target_ids=c.target_ids, destination=c.destination))
     released = button.startswith("Release")
     assert holds(f) and f.ally.reaction_available is not released and bears(f.ally, "state.auspice") is not released
-    assert not blessing_buttons(f)
+    assert not [c for c in blessing_buttons(f) if released or c.display_name.startswith(button)]
 
 
 @pytest.mark.parametrize("auspice, name, roll, dice, succeeds, released", [

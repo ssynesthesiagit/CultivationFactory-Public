@@ -111,16 +111,27 @@ def approach(engine, actor, row, target):
 
 def travel(engine, actor, target, source):
     """The active origin moves to where it strikes from."""
-    from .effect_kinds import _recenter, republish
+    from .gate2_engine import put_area
 
     row = record_for(engine, actor)
     if not row or not row.get('moves_ft'):
         return
     zone, cell = engine.state.zones[row['id']], approach(engine, actor, row, target)
     if _xy(cell) != _xy(zone.center):
-        _recenter(engine, zone, cell)
-        republish(engine, zone, source)
-        engine._effect_origin = (*engine._effect_origin[:2], _area_origin(zone, row.get('moves_ft')))
+        put_area(engine, zone, cell, source)
+
+
+def here(engine, actor):
+    """The areas the effects start from now ("area": "here"): the one whose attack or turn this is."""
+    row = record_for(engine, actor)
+    return [engine.state.zones[row['id']]] if row and row['id'] in engine.state.zones else []
+
+
+def moved(engine, zone):
+    """An area went elsewhere: what starts from it now starts there."""
+    active = getattr(engine, '_effect_origin', None)
+    if active and active[2]['id'] == zone.zone_id:
+        engine._effect_origin = (*active[:2], _area_origin(zone, active[2].get('moves_ft'), active[2].get('anywhere')))
 
 
 def volume(engine, actor):
@@ -173,7 +184,7 @@ def origins(engine, actor, action):
     """Other places this action may start from: each "origin_choice" row offers every creature or place bearing the user's
     mark, or every creature of its "summon" group or kin (combat/summons.py) within the reach of the user's command, or every area of the
     user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target; "anywhere": any point of
-    the area, so the one nearest the target."""
+    the area, so the one nearest the target; "another": only one that has made no attack this turn."""
     from .typed_executor import condition_rules
 
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
@@ -184,9 +195,12 @@ def origins(engine, actor, action):
             continue
         if row.get('area_source'):
             from . import zones
+            from .event_filters import arms_used
             from .gate2_engine import _areas_of, in_leash
 
-            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, actor, row['area_source']) if in_leash(engine, zone, zone.center))
+            struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
+            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, engine.state.actors.get(row.get('by'), actor), row['area_source'])
+                       if in_leash(engine, zone, zone.center) and not (row.get('another') and zone.zone_id in struck))
             continue
         lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}
         out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out)
@@ -245,9 +259,9 @@ def marked_places(engine, actor, row):
         from .zones import typed_zones
 
         body = engine._actor_cells(actor)
-        out.extend(_area_origin(zone, None) for zone in typed_zones(engine)
-                   if zone.owner_id == actor.entity_id and zone.trigger_profile.get('mark') == row['mark']
-                   and engine.grid.distance_between_cell_sets_ft(body, {(zone.center.x, zone.center.y)}) <= int(row.get('reach_ft') or 0))
+        out.extend(_area_origin(zone, None, len(marks) > 1) for zone in typed_zones(engine)
+                   if zone.owner_id == actor.entity_id and (marks := _marks(zone, row['mark']))
+                   and engine.grid.distance_between_cell_sets_ft(body, {_xy(cell) for cell in marks}) <= int(row.get('reach_ft') or 0))
     return out
 
 
@@ -267,9 +281,16 @@ def gap_ft(engine, actor, other, mark=None):
     """How far a creature is from the actor or, with ``mark``, from the nearest thing within 60 feet that bears that mark of theirs."""
     near = engine._distance_actor_to_actor(actor, other)
     for place in marked_places(engine, actor, {"mark": mark, "reach_ft": 60}) if mark else ():
-        spot = other.position.model_copy(update=place["position"])
-        near = min(near, engine.grid.distance_ft(spot, other.position))
+        cells = engine.state.zones[place["id"]].affected_cells if place.get("anywhere") else [other.position.model_copy(update=place["position"])]
+        near = min(near, *(engine.grid.distance_ft(cell, other.position) for cell in cells))
     return near
+def _marks(zone, mark):
+    """Where a place that bears this mark counts as it: its centre, or each of its squares if it "counts_as" one."""
+    from .zones import _kinds
+
+    return zone.affected_cells if mark in _kinds(zone.trigger_profile) else [zone.center] * (zone.trigger_profile.get('mark') == mark)
+
+
 def mark_cells(engine, actor, mark):
     """The squares of the creatures and places that bear the user's mark."""
     from .typed_executor import bears_mark
@@ -277,7 +298,7 @@ def mark_cells(engine, actor, mark):
 
     return [other.position for other in engine.state.actors.values()
             if other is not actor and other.active and bears_mark(other, actor.entity_id, mark)] + [
-        zone.center for zone in typed_zones(engine) if zone.owner_id == actor.entity_id and zone.trigger_profile.get('mark') == mark]
+        cell for zone in typed_zones(engine) if zone.owner_id == actor.entity_id for cell in _marks(zone, mark)]
 
 
 def marked_partner(engine, owner_id, mark, holder):
@@ -290,7 +311,7 @@ def marked_partner(engine, owner_id, mark, holder):
 
 def valid(engine, actor, action):
     row = record_for(engine, actor, action.source_definition_id)
-    if row is None or getattr(engine, '_effect_origin_committed', False):
+    if row is None or row.get('fixed') or getattr(engine, '_effect_origin_committed', False):  # fixed: what goes off by itself, from where it lies
         return True
     # An origin chosen earlier must still be on offer (the mark may have ended, the creature may have moved).
     with activate(engine, actor, action.source_definition_id, None):

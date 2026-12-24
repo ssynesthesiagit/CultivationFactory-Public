@@ -62,7 +62,8 @@ def save_dc(engine: Any, actor: Any, basis: str = DEFAULT, *, aspect_id: str | N
     if str(basis) == "passive_perception":
         from .ability_checks import ordinary_check_bonus, passive_score
 
-        return passive_score(ordinary_check_bonus(engine, actor, "WIS", "Perception", numbers=sealed) or 0)
+        lent = [held.data["holds"] for held in actor.conditions.values() if (held.data or {}).get("holds") and (held.data.get("rule") or {}).get("passive_perception")]
+        return max(passive_score(ordinary_check_bonus(engine, actor, "WIS", "Perception", numbers=sealed) or 0), *lent, 0)  # an ally's roll in its place
     if str(basis) == "ten_plus_pb":
         return 10 + pb
     if str(basis) == "strength":

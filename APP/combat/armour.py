@@ -821,30 +821,34 @@ def equip_allowed(engine, actor, candidate, action):
     mode = equipment_mode(action)
     if mode is None:
         return None
-    from . import carry
-    from .carry import free_hands
     row = next(row for row in action.parameters['typed']['effects'] if row.get('type') == 'shield_equip')
-    key = row.get('item_key') or shield_item_key(engine, actor)
+    return can_equip(engine, actor, row.get('item_key') or shield_item_key(engine, actor), mode)
+
+
+def can_equip(engine, actor, key, mode):
+    """Whether this Shield can be put on ("don") or off ("doff") now."""
+    from . import carry
     if key is None or not carry.holds(engine, actor, key) or orbiting(engine, actor):
         return False
     equipped = not carry.lost_to_another_hand(actor, key)
     active = shield_item_key(engine, actor)
     another_wielded = active != key and active is not None and not carry.lost_to_another_hand(actor, active)
-    return equipped if mode == 'doff' else not equipped and not another_wielded and bool(free_hands(engine, actor))
+    return equipped if mode == 'doff' else not equipped and not another_wielded and bool(carry.free_hands(engine, actor))
 
 
 def equip(ctx, row):
-    from . import carry
-    from .carry import free_hands
     engine, actor = ctx.engine, ctx.actor
-    if equip_allowed(engine, actor, None, ctx.action) is not True:
-        return
-    key = row.get('item_key') or shield_item_key(engine, actor)
-    location = 'carried' if row['mode'] == 'doff' else 'hand:' + free_hands(engine, actor)[0]
-    carry.clear_owned_item_location(engine, actor, key, ctx.source)
-    engine._apply_condition(actor, LOCATION, ctx.source, actor.entity_id, expires_on='UNTIL_REMOVED',
+    if equip_allowed(engine, actor, None, ctx.action) is True:
+        place_shield(engine, actor, row.get('item_key') or shield_item_key(engine, actor), row['mode'], ctx.source)
+
+
+def place_shield(engine, actor, key, mode, source):
+    from . import carry
+    location = 'carried' if mode == 'doff' else 'hand:' + carry.free_hands(engine, actor)[0]
+    carry.clear_owned_item_location(engine, actor, key, source)
+    engine._apply_condition(actor, LOCATION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
         data={'item_key': key, 'item_name': 'Shield', 'held_by': actor.entity_id, 'object_location': location,
-              'label': 'Shield equipped' if row['mode'] == 'don' else 'Shield carried (no Shield Bonus)'})
+              'label': 'Shield equipped' if mode == 'don' else 'Shield carried (no Shield Bonus)'})
 
 
 # ---- folded from combat/ext/guard_broken.py ----
@@ -856,8 +860,19 @@ CURRENT = "_guard_attack"
 
 
 def break_guard(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import _default_subject, effect_expiry
+    """``lends_guard_break`` (rule on the user, naming the ability): the user may open the guard for the next attack of one
+    ally instead of its own, after a made save only until the turn ends."""
+    from .save_context import pick
+    from .typed_executor import _default_subject, condition_rules, effect_expiry
 
+    if any(rule.get("lends_guard_break") == row.get("source_modifier") for rule in condition_rules(ctx.actor) if rule.get("lends_guard_break")):
+        allies = {one.entity_id: one.display_name for one in ctx.engine.state.actors.values()
+                  if one.active and one.team_id == ctx.actor.team_id and one is not ctx.actor}
+        chosen = pick(ctx.engine, ctx.actor, "guard_for", row.get("label") or "Shield moved aside", list(allies), labels=allies,
+                      subject=ctx.target, automatic=False, choose="One ally may make use of it instead of you.") if allies else []
+        if chosen:
+            row = {**row, "beneficiary_id": chosen[0], "next": True, "axe": False, "by": allies[chosen[0]],
+                   **({"duration": "until_end_of_turn"} if row.get("next") else {})}
     parts = " and ".join(name for name, on in (("Shield AC", row.get("shield", True)), ("cover", row.get("cover"))) if on)
     for subject in _default_subject(ctx, row, harmful=True):
         if subject.active:

@@ -77,7 +77,7 @@ CONDITION = 'condition:typed.response_round'
 
 
 # {"type": "response_use", "group": "verdant_response", "name": "Verdant Response", "per": "turn"}: abilities of one group share one
-# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state (a list: one more use for each held); "after": only once this group was used;
+# use a round (or a turn). "second_while": two uses (or this many "times") while the user is in this state (a list: one more use for each held); without it "times" is how many uses there are (a number, "pb", "double_pb"); "after": only once this group was used;
 # "different_while": in this state none of the group may be used twice.
 
 
@@ -97,7 +97,11 @@ def available(engine: Any, actor: Any, row: dict, source: str | None = None) -> 
         return False
     states = row.get('second_while') or []
     held = sum(_holds_state(engine, actor, state) for state in ([states] if isinstance(states, str) else states))
-    limit = 1 + held * (row.get('times', 2) - 1)
+    if states:
+        limit = 1 + held * (row.get('times', 2) - 1)
+    else:
+        times = row.get('times', 1)
+        limit = {'pb': 1, 'double_pb': 2}[times] * actor.proficiency_bonus if isinstance(times, str) else times
     return _times_used(engine, actor, row['group']) < limit and (not row.get('after') or _times_used(engine, actor, row['after']) > 0)
 
 
@@ -277,7 +281,7 @@ Charge without an action" (Lightning Sovereign Incarnation): a free copy of the 
 and once used is gone for the turn (or the round).  It is declared on the talent's own ``state`` effect (combat/ext/typed_executor.py):
 
   {"type": "state", "name": "court_of_charged_paths", "duration": "one_minute",
-   "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # "once": "turn" (default) or "round"
+   "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # "once": "turn" (default), "round" or "fight"
 
 A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
 Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (rider lane C4: Void's Court of the Empty
@@ -285,6 +289,7 @@ Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". `
 ``"once": null`` leaves it unlimited, and ``"cp": 2`` is what the copy costs instead, ``"less": 2`` takes that much off its cost (at least 1 is paid). ``range_for`` also sets how far a teleport goes.
 ``"techniques": 4`` in place of ``of`` means every Aspect technique of a base cost of 1 to 4 that takes an Action or a Bonus Action, and
 ``"other_aspect": true`` offers only those of another Aspect than the technique used before. Without them a copy is as before.
+``"bonus_actions": true`` in place of ``of`` means every ability of the user's that takes a Bonus Action.
 
 At compile time each named ability of the character (an option of a choose-one ability, "Lightning Lash: Arc", counts as that
 ability) gets a sibling action with no economy ("... (free)") that costs what the ability costs and does what it does.  Every
@@ -387,8 +392,10 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
         wanted = [str(name) for name in spec.get("of") or ["an Aspect technique"]]
         for action in info["actions"]:
             name = str(action.display_name)
-            if action.economy == EconomyKind.NONE or not (_aspect_technique(action, spec["techniques"]) if spec.get("techniques") else any(
-                    name == want or name.startswith(want + ":") for want in wanted)):
+            if action.economy == EconomyKind.NONE or not (
+                    _aspect_technique(action, spec["techniques"]) if spec.get("techniques")
+                    else action.economy.value == "BONUS_ACTION" and "typed" in (action.parameters or {}) if spec.get("bonus_actions")
+                    else any(name == want or name.startswith(want + ":") for want in wanted)):
                 continue
             typed = dict((action.parameters or {}).get("typed") or {})
             feet = (spec.get("range_for") or {}).get(typed.get("source"))
@@ -403,7 +410,7 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
             made.append(action.model_copy(update={
                 "source_definition_id": f"{action.source_definition_id}+free{index}",
                 "display_name": f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else f"{spec['cp']} CP" if spec.get('cp') else 'free'})",
-                "economy": economy, **({"costs": ()} if costless else {"costs": tuple((pool, int(spec["cp"])) for pool, _ in action.costs)} if spec.get("cp")
+                "economy": economy, **({"costs": tuple(cost for cost in action.costs if isinstance(spec["costless"], str) and cost[0] != "resource:core." + spec["costless"])} if costless else {"costs": tuple((pool, int(spec["cp"])) for pool, _ in action.costs)} if spec.get("cp")
                                              else {"costs": tuple((pool, max(1, amount - spec["less"])) for pool, amount in action.costs)} if spec.get("less")
                                              else {"costs": tuple((pool, amount - waived) for pool, amount in action.costs if amount > waived)} if waived else {}),
                 "range_ft": int(feet) if feet is not None else action.range_ft,
@@ -447,7 +454,7 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
 
 
 def _flag(engine: Any, rule: dict[str, Any]) -> str:
-    return f"free_use_{rule['key']}" + (f"_round_{engine.state.round_number}" if rule["once"] == "round" else "")
+    return f"free_use_{rule['key']}" + {"round": f"_round_{engine.state.round_number}", "fight": "_round_fight"}.get(rule["once"], "")
 
 
 def _available_grant(engine: Any, actor: Any, rule: dict[str, Any]) -> dict[str, Any] | None:

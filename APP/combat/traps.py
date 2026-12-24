@@ -3,11 +3,16 @@
   reach_ft  how far from the trap a creature may be for it to strike when it is made to go off (a dart: 90; a snare: 5)
   stays     it stays armed once it has gone off (a tripwire); any other trap is spent
   wary      a creature that knows of it saves with Advantage (a tripwire)
+  kind      another thing that lies in wait and goes off, with a count of its own: a "sigil". Enemies see it. ``beyond_limit``
+            keeps one out of the count; ``most``: no more of this very name
+  set_off_by  its maker chooses what sets it off as it is laid down: [[text, who, moment], ...] for every trigger that names no
+            moment of its own. Moments: "enter", "struck" (what it is on takes damage), "word" (``spring_trap`` with "moment")
+  holds     it holds a technique of its maker (combat/borrowed_abilities.py), which its trigger lets go ("release_technique")
 
 A creature maintains as many as its Proficiency Bonus; the oldest makes room. Its ``trap_rules`` blocks change that:
 "limit" ("pb": that many more), "height_ft_by_cl" (how high its traps reach), "snaps" (a trap set on an enemy goes off at
-once), "perception_penalty"; each may name a state it needs ("while"). An enemy knows of a trap only when its passive
-Perception meets the Save DC. Every trap that goes off is the event ``trap_triggered``: by its owner, on the creature it
+once), "perception_penalty"; each may name a state it needs ("while") and the ``kind`` it speaks of. An enemy knows of a trap only when its passive
+Perception meets the Save DC. Every trap that goes off is the event ``trap_triggered`` ("<kind>_triggered"): by its owner, on the creature it
 struck, ``harmed`` when that creature failed its save or lost Hit Points to it.
 """
 from __future__ import annotations
@@ -19,10 +24,10 @@ from typing import Any
 FALSE_TRIGGER = "false_trigger"
 
 
-def _rules(engine: Any, owner: Any) -> list[dict[str, Any]]:
+def _rules(engine: Any, owner: Any, kind: str | None = None) -> list[dict[str, Any]]:
     from .typed_executor import active
 
-    return [row for row in engine.typed_passive_rows.get(owner.entity_id, ()) if row.get("block") == "trap_rules"
+    return [row for row in engine.typed_passive_rows.get(owner.entity_id, ()) if row.get("block") == "trap_rules" and row.get("kind") == kind
             and (not row.get("while") or active(engine, owner, row["while"]) is not None)]
 
 
@@ -30,10 +35,29 @@ def is_trap(zone: Any) -> bool:
     return bool(zone.active and zone.trigger_profile.get("trap"))
 
 
-def owned(engine: Any, owner: Any) -> list[Any]:
+def owned(engine: Any, owner: Any, kind: str | None = None) -> list[Any]:
     from .zones import typed_zones
 
-    return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id and is_trap(zone)]
+    return [zone for zone in typed_zones(engine) if zone.owner_id == owner.entity_id and is_trap(zone) and zone.trigger_profile["trap"].get("kind") == kind]
+
+
+def armed(ctx: Any, spec: dict[str, Any]) -> dict[str, Any] | None:
+    """The trap with what its maker chooses as it is laid down: what sets it off, and the technique it holds (None: it holds none)."""
+    from .borrowed_abilities import set_aside
+    from .save_context import pick
+
+    trap, spec = spec["trap"], copy.deepcopy(spec)
+    if trap.get("set_off_by"):
+        ways = {str(number): way for number, way in enumerate(trap["set_off_by"])}
+        chosen = pick(ctx.engine, ctx.actor, "choice:set_off_by", ctx.action.display_name, list(ways), subject=ctx.actor, optional=False,
+                      preferred=["0"], labels={key: way[0] for key, way in ways.items()}, trigger=f"{spec['name']}: what sets it off?")
+        _text, who, moment = ways[chosen[0]]
+        spec["triggers"] = [trigger if trigger.get("on") else {**trigger, "who": who, "on": [moment]} for trigger in spec["triggers"]]
+    if trap.get("holds"):
+        spec["trap"]["technique"] = set_aside(ctx, trap["holds"], spec["name"])
+        if spec["trap"]["technique"] is None:
+            return None
+    return spec
 
 
 def shaped(engine: Any, owner: Any, spec: dict[str, Any], cl: int) -> dict[str, Any]:
@@ -42,12 +66,17 @@ def shaped(engine: Any, owner: Any, spec: dict[str, Any], cl: int) -> dict[str, 
     return {**spec, "height_ft": max(heights)} if heights else spec
 
 
-def make_room(engine: Any, owner: Any, pb: int) -> None:
+def make_room(engine: Any, owner: Any, pb: int, trap: dict[str, Any] | None = None, name: str | None = None) -> None:
     from .zones import remove
 
-    limit = pb + sum(pb if row["limit"] == "pb" else int(row["limit"]) for row in _rules(engine, owner) if row.get("limit"))
-    mine = [zone for zone in owned(engine, owner) if not zone.trigger_profile["trap"].get("beyond_limit")]
-    for old in mine[:max(0, len(mine) + 1 - limit)]:
+    trap = trap or {}
+    if trap.get("beyond_limit"):
+        return
+    kind = trap.get("kind")
+    limit = pb + sum(pb if row["limit"] == "pb" else int(row["limit"]) for row in _rules(engine, owner, kind) if row.get("limit"))
+    mine = [zone for zone in owned(engine, owner, kind) if not zone.trigger_profile["trap"].get("beyond_limit")]
+    alike = [zone for zone in mine if zone.trigger_profile["name"] == name] if trap.get("most") else []
+    for old in {zone.zone_id: zone for zone in (*mine[:max(0, len(mine) + 1 - limit)], *alike[:max(0, len(alike) + 1 - trap.get("most", 0))])}.values():
         remove(engine, old, "REPLACED")
 
 
@@ -66,7 +95,7 @@ def unnoticed(engine: Any, zone: Any, creature: Any) -> bool:
     """Whether this enemy does not know the trap is there."""
     from .ability_checks import ordinary_check_bonus
 
-    if not is_trap(zone) or not (owner := engine.state.actors.get(zone.owner_id)) or owner.team_id == creature.team_id:
+    if not is_trap(zone) or zone.trigger_profile["trap"].get("kind") or not (owner := engine.state.actors.get(zone.owner_id)) or owner.team_id == creature.team_id:
         return False
     penalty = max((int(row.get("perception_penalty") or 0) for row in _rules(engine, owner)), default=0)
     return 10 + ordinary_check_bonus(engine, creature, "WIS", "Perception") - penalty < int(zone.trigger_profile["numbers"]["save_dc"])
@@ -99,30 +128,38 @@ def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int) -> 
     harmed = any(event.event_type == "DAMAGE_COMMITTED" and creature.entity_id in event.target_ids
                  or event.event_type == "SAVE_ROLLED" and event.actor_id == creature.entity_id and not event.payload.get("success")
                  for event in engine.events[before:])
-    if not zone.trigger_profile["trap"].get("stays"):
+    if not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains"):
         remove(engine, zone, "SPRUNG")
-    on_creature_event(engine, creature, "trap_triggered", by=owner, source_id=zone.source_definition_id, harmed=harmed,
+    on_creature_event(engine, creature, f"{zone.trigger_profile['trap'].get('kind') or 'trap'}_triggered", by=owner, source_id=zone.source_definition_id, harmed=harmed,
                       zone_id=zone.zone_id)
+
+
+def reaching(engine: Any, actor: Any, target: Any, row: dict[str, Any]) -> dict[str, Any]:
+    """The user's armed traps (of this ``kind``) that this row can make go off at the target now."""
+    from .zones import _applies, _turn_key
+
+    within, moment, near = int(row.get("within_ft") or 10_000), row.get("moment") or "enter", {}
+    for zone in owned(engine, actor, row.get("kind")):
+        feet = min(engine.grid.distance_ft(cell, target.position) for cell in zone.affected_cells)
+        if feet <= min(within, int(zone.trigger_profile["trap"].get("reach_ft", 5))) and not any(
+                key.endswith(f":{target.entity_id}") and when == _turn_key(engine) for key, when in zone.per_turn_triggered.items()) and any(
+                moment in trigger["on"] and _applies(engine, zone, target, trigger) for trigger in zone.trigger_profile["triggers"]):
+            near[zone.zone_id] = zone
+    return near
 
 
 def spring(ctx: Any, row: dict[str, Any]) -> None:
     """One of the user's armed traps goes off at the target: any that reaches it (and lies ``within_ft`` of it). The user picks."""
     from .needle import ask
-    from .zones import _turn_key, fire_trigger
+    from .zones import fire_trigger
 
     engine, target = ctx.engine, ctx.target
-    within = int(row.get("within_ft") or 10_000)
-    near = {}
-    for zone in owned(engine, ctx.actor):
-        feet = min(engine.grid.distance_ft(cell, target.position) for cell in zone.affected_cells)
-        if feet <= min(within, int(zone.trigger_profile["trap"].get("reach_ft") or 5)) and not any(
-                key.endswith(f":{target.entity_id}") and when == _turn_key(engine) for key, when in zone.per_turn_triggered.items()):
-            near[zone.zone_id] = zone
+    near = reaching(engine, ctx.actor, target, row)
     if near:
         chosen = ask(engine, ctx.intent, f"spring-trap:{ctx.source}", ctx.actor, "choice:spring_trap", list(near),
                      labels={key: zone.trigger_profile.get("name") or "Trap" for key, zone in near.items()},
                      name=ctx.action.display_name, prompt="Which trap goes off?", target_id=target.entity_id)
-        fire_trigger(engine, near[chosen[0]], target, "enter")
+        fire_trigger(engine, near[chosen[0]], target, row.get("moment") or "enter")
 
 
 def _kinds(ctx: Any) -> dict[str, Any]:
@@ -137,7 +174,7 @@ def _kinds(ctx: Any) -> dict[str, Any]:
 
 def _built(action: Any) -> dict[str, Any] | None:
     spec = ((action.parameters or {}).get("typed") or {}).get("zone_spec") or {}
-    return spec if spec.get("trap") else None
+    return spec if spec.get("trap") and not spec["trap"].get("kind") else None
 
 
 def _layer(ctx: Any, trap: dict[str, Any], own: str | None, place: str) -> None:

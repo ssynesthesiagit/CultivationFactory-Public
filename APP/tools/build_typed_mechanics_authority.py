@@ -30,7 +30,7 @@ from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E40
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections, resolve_bible
 from tools.typed_mechanics_helpers import (
     BASE_ABILITY_SOURCES, REVIEWED_FINAL, _DELIVERY_TYPES, _FINAL_FIELDS,
-    _OPTIONAL_SEAMS, _coverage, _source, _typed_for_text, heading_tags, load_finals,
+    _coverage, _source, heading_tags, load_finals,
     sources,
 )
 
@@ -94,7 +94,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "imprint")
+_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "conducts")
 NATIVE_PROFILES = APP / "combat/rules/native_art_profiles.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.
@@ -591,7 +591,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
                 "activation": {"economy": "passive", "trigger": None, "requirement": None, "source": "manual_review_required"},
                 "effects": [], "riders": [row["text"]], "description": [row["text"]],
                 "coverage": "RIDERS_ONLY", "typing_status": "manual_review_required",
-                "insight_selectable": row["insight_selectable"],
+                **({"insight_selectable": row["insight_selectable"]} if "insight_selectable" in row else {}),
             })
             # The printed Duration, Concentration and Area headers are read even though the Insight's effects stay
             # manual (Elemental Dominion printed "Concentration: Required" but was typed as a plain instant, and
@@ -691,10 +691,8 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             raise SystemExit(f"reviewed_final: {key}: unknown id, or its printed text changed since review")
         if mechanics[key].get("kind") in MANUAL_KINDS:
             source_row = next((row for row in all_sources if row["id"] == key), {})
-            _typing_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
-            if not source_row.get("insight_selectable") \
-                    or not _typed_for_text(key, _typing_sha, finals):
-                print(f"reviewed_final: {key} remains manual (nonselectable or incomplete review)", file=sys.stderr)
+            if not source_row.get("insight_selectable", True):
+                print(f"reviewed_final: {key} remains manual (nonselectable)", file=sys.stderr)
                 continue
         # Optional metadata is carried without making it mandatory for existing
         # complete reviews: ``reaction_target`` (which

@@ -283,7 +283,7 @@ def expiry_text(name: Any, actor_names: dict[str, str], source_actor: str, holde
 _FIELDS = {
     "armor_class": "AC", "armor_class_vs_ranged": "AC against ranged attacks",
     "armor_class_vs_melee": "AC against melee attacks", "armor_class_vs_reactions": "AC against attacks made as Reactions",
-    "armor_class_vs_opportunity": "AC against Opportunity Attacks", "speed_ft": "Speed",
+    "armor_class_vs_opportunity": "AC against Opportunity Attacks", "armor_class_vs_weapons": "AC against weapon attacks", "speed_ft": "Speed",
     "attack_roll": "attack rolls", "damage_roll": "damage rolls",
     "attack_mode": "attack rolls", "incoming_attack_mode": "attacks against them",
     "attack_mode_vs": "attack rolls",

@@ -36,7 +36,9 @@ def test_the_iron_fist_die_and_its_talents_on_the_unarmed_strike():
     damage = strike["parameters"]["typed"]["weapon"]["damage"]
     assert (damage["count"], damage["sides"]) == (1, 10)  # Core Formation
     knuckle = next(row for row in bundle["modifiers"] if row["name"] == "Breaking Knuckle")
-    assert knuckle["status"] == "applied" and "Unarmed Strike (Iron Fist)" in knuckle["applied"]
+    assert knuckle["status"] == "applied"
+    forms = [group for group in strike["parameters"]["typed"]["attack_modifier_loadout"] if group.get("one_of") == "Form"]
+    assert len(forms) > 1 and [group["name"] for group in forms if group.get("starts_on")] == ["Breaking Knuckle"]  # one Form per strike
     assert any(row["display_name"] == "Open the Gate: Hooking Step" for row in bundle["action_catalog"])
 
 

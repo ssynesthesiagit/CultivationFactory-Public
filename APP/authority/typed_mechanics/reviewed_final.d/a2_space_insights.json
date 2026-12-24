@@ -60,8 +60,23 @@
       "category:forced_pocket_space",
       "category:spatial_possession",
       "category:forced_planar_travel"
-     ],
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3058"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "teleported_another",
+     "by": "enemy",
+     "on": "self",
+     "limit": "once_per_scene",
+     "optional": true,
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "cell": "$event:from",
+       "distance_ft": 60
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -86,7 +101,7 @@
    "min_cp_cost": null,
    "text_sha256": "0d2242824896d9f3db7fcf553191ccc0894f7b44567c25c638235d08b4cc350f",
    "min_cl": 8,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

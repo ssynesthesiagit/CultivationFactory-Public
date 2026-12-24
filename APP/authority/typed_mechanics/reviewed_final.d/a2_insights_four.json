@@ -57,12 +57,30 @@
   },
   "insight.legacy-distant-technique": {
    "effects": [],
-   "modifier": null,
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "all_targets": true,
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "precondition": "",
+    "effects": [],
+    "group": "Distant Technique",
+    "extra_cp": 1,
+    "range_times": 2,
+    "target_requires": {
+     "min_range_ft": 10
+    }
+   },
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed"
    },
    "range": null,
    "area": null,
@@ -77,19 +95,40 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "text_sha256": "091ad587cdf925566c70fcfcd78a6648727a57627d2dcb7a46dcdde4bbe21e1c"
   },
   "insight.legacy-empowered-technique": {
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "all_targets": true,
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "precondition": "",
+    "effects": [
+     {
+      "type": "damage_reroll",
+      "dice": "key_mod"
+     }
+    ],
+    "group": "Empowered Technique",
+    "extra_cp": 1,
+    "target_requires": {
+     "deals_damage": true
+    }
+   },
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -101,8 +140,9 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "text_sha256": "073d15625f7bd6d2b07273e0aca9a5f103e6928221c8b59987d1e20d4a48636b"
   },
   "insight.legacy-enhanced-meridians": {
@@ -131,15 +171,47 @@
    "text_sha256": "4c699afa4858039fd11fe95a7d40f421e1d087d0e29d353f516f57fe28616d9e"
   },
   "insight.legacy-adamantine-breath": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "unless": "adamantine_breath",
+     "effects": [
+      {
+       "type": "state",
+       "name": "adamantine_breath",
+       "label": "Adamantine Breath: one die of Stamina Guard counts as 10",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "soak_top": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "unless": "adamantine_breath",
+     "effects": [
+      {
+       "type": "state",
+       "name": "adamantine_breath",
+       "label": "Adamantine Breath: one die of Stamina Guard counts as 10",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "soak_top": true
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -151,8 +223,9 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "text_sha256": "79c5f5a3c68375aea9657d9caf023bd2679fd0fd8b48e4afcf9df1fbd797edd7"
   },
   "insight.hollow-script-custodian": {

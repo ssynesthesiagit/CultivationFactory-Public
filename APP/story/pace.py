@@ -27,6 +27,13 @@ LEAVES = """You read what is going on around somebody in a story and what they d
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I shrug and go to the market for a knife", "YES")))
 ASKS = re.compile(r"\?|\bask", re.I)
 CLIMBS = re.compile(r"\b(climb\w*|stairs?|steps?|trial|go up)\b", re.I)
+NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit)\b.*\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
+SLEEPS = """You read what somebody in a story does next and answer one question: do they spend the night with it, asleep or waiting for the morning, YES or NO?
+
+""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
+    ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
+    ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
+    ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO")))
 STARTS = """Somebody has come to take a sect's trial, which is a climb up a long stair. You read what they do and answer one question: do they start the climb with it, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
@@ -73,6 +80,12 @@ def climbs(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words start the climb. Whoever has companions leaves them by the button at the gate."""
     if scene.actor["data"]["trial"] == "waiting" and len(scene.living) == 1 and CLIMBS.search(words) and ask(STARTS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         return "climb", ""
+
+
+def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
+    """Whether the player's own words end the day, as the button does. On a duty the night is part of the work."""
+    if not scene.actor["data"].get("errand") and NIGHT.search(words) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+        return "sleep", ""
 
 
 def beat(scene, words: str, ask) -> dict:
@@ -130,10 +143,10 @@ def _when(scene) -> tuple[int, str]:
     """When the story goes on. Nobody sleeps through a great day or the hour of a promise."""
     now, dice = scene.world.now, mortal.chance
     day, hour = now - now % DAY, now % DAY // HOUR
-    evening, morning, count = (day + 20 * HOUR, "That evening"), (day + 8 * HOUR + DAY * (hour >= 6), "The next morning"), dice.randint(2, 6)
+    evening, morning, count = (day + 20 * HOUR, "That evening"), (day + 8 * HOUR + DAY * (hour >= 5), "The next morning"), dice.randint(2, 6)
     if scene.actor["data"]["trial"] == "waiting":
         return evening
-    at, when = dice.choices((evening, morning, (day + count * DAY + dice.choice((9, 14, 19)) * HOUR, f"{LATER[count]} days later")), (2 * (6 <= hour < 17), 4, 4))[0]
+    at, when = dice.choices((evening, morning, (day + count * DAY + dice.choice((9, 14, 19)) * HOUR, f"{LATER[count]} days later")), (2 * (5 <= hour < 17), 4, 4))[0]
     if (coming := great.coming(scene)) and coming["left"] and day + coming["left"] * DAY < at:
         at, when = day + coming["left"] * DAY + 9 * HOUR, "The next morning" if coming["left"] == 1 else f"{LATER.get(coming['left'], 'Some')} days later"
     if soon := _due(scene, at):

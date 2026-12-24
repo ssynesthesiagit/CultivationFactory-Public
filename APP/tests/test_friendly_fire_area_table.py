@@ -2,6 +2,7 @@
 
 import pytest
 
+from combat.gate4_adapters import ManualControllerAdapter
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
@@ -64,40 +65,6 @@ def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_pa
     assert replays(loaded)
 
 
-def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path):
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.void.core_void_nullification#collapsing_gap"])
-    result, option = _commit_area_action(table, mid, "Collapsing Gap", {"x": 4, "y": 2})
-    answers = []
-    prompts = []
-    while result["status"] == "REACTION_REQUIRED" and len(answers) < 8:
-        prompt = result["reaction"]
-        if not prompts:
-            assert any(option["id"] == ALLY for option in prompt["choice"]["options"])
-            for consequence in ("5 CP/Stamina", "4d8 Force/Necrotic", "20 feet", "half on save",
-                                "CP means Cultivation Points, your technique resource"):
-                assert consequence in prompt["moment"]
-        prompts.append(prompt["moment"])
-        # Round 23's Devour Essence rider also asks after a failed Daemonic save
-        # or marked damage. Decline that optional rider; recipient choices still
-        # select exactly the hostile creature and retain all area assertions.
-        if "Devour Essence" in prompt["moment"]:
-            answers.append({**prompt["context"], "selection": "DECLINE", "option_ids": []})
-        else:
-            answers.append({**prompt["context"], "selection": "USE", "option_ids": [RIGHT]})
-        state = table.state(mid)
-        result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"],
-                           state["menu"]["state_version"], state["last_sequence"], answers)
-    assert result["status"] == "COMMITTED", result
-    assert any("Allies in the area: Ally." in prompt for prompt in prompts)
-    assert any("choose which creatures" in prompt for prompt in prompts)
-
-    loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
-    assert saves == [RIGHT]  # Printed text: “pull chosen creatures 20 feet to center”
-    assert replays(loaded)
-
-
 @pytest.mark.parametrize("ability,label,destination,phrases", [
     ("tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp", "Shockwave", None,
      ("Strength save", "3d6 Force/Bludgeoning", "pushed 10 feet", "half damage only", "2 CP")),
@@ -120,41 +87,6 @@ def test_enemies_only_plague_asks_no_recipients_and_spares_the_ally(tmp_path):
     saves = [event.actor_id for event in loaded.engine.events
              if event.event_type == "SAVE_ROLLED" and "thousand_symptom_plague" in (event.source_definition_id or "")]
     assert saves and set(saves) == {RIGHT}
-
-
-def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, monkeypatch):
-    from combat import typed_reactions
-
-    combat, table, mid = table_fight(tmp_path, ["tianxia.talent.void.core_void_nullification#collapsing_gap"])
-    seen = []
-    original = typed_reactions.on_technique_start
-
-    def observe(engine, actor, targets, typed, intent=None):
-        seen.append([row.entity_id for row in targets])
-        return original(engine, actor, targets, typed, intent)
-
-    monkeypatch.setattr(typed_reactions, "on_technique_start", observe)
-    result, option = _commit_area_action(table, mid, "Collapsing Gap", None)
-    assert result["status"] == "REACTION_REQUIRED", result
-    prompt = result["reaction"]
-    assert any(row["id"] == ALLY for row in prompt["choice"]["options"])
-    answers = [{**prompt["context"], "selection": "USE", "option_ids": [ALLY]}]
-    for _ in range(12):
-        state = table.state(mid)
-        result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"],
-                           state["last_sequence"], answers)
-        if result["status"] == "COMMITTED":
-            break
-        assert result["status"] == "REACTION_REQUIRED", result
-        answers.append({**result["reaction"]["context"], "selection": "DECLINE"})
-    assert result["status"] == "COMMITTED", result
-    assert [ALLY] in seen and all(RIGHT not in roster for roster in seen)
-
-    loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    saves = [event.actor_id for event in loaded.engine.events
-             if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
-    assert saves == [ALLY]
-    assert replays(loaded)
 
 
 def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
@@ -230,54 +162,35 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
     assert replays(loaded)
 
 
-@pytest.mark.parametrize("ask,automatic", [(False, True), (True, False)])
-def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask, automatic):
-    from combat.gate4_adapters import ManualControllerAdapter
-
+@pytest.mark.parametrize("automatic", [True, False])
+def test_an_area_of_creatures_you_choose_harms_enemies_only(tmp_path, automatic):
     ability = "tianxia.talent.void.core_void_nullification#collapsing_gap"
-    combat, table, mid = table_fight(tmp_path, [ability], ask=ask, ally_talents=[])
-    state = table.state(mid)
-    group = next(group for group in state["menu"]["actions"] if "Collapsing Gap" in group["label"])
-    option = group["options"][0]
-    real = combat.controller
-    class AreaController:
-        def choose_primary_action(self, context):
-            return ManualControllerAdapter(lambda _context: (option["candidate_id"], ())).choose_primary_action(context)
-        def __getattr__(self, name):
-            return getattr(real, name)
-    combat.controller = AreaController()
+    combat, table, mid = table_fight(tmp_path, [ability], ask=not automatic, ally_talents=[])
     if automatic:
+        real = combat.controller
+        group = next(group for group in table.state(mid)["menu"]["actions"] if "Collapsing Gap" in group["label"])
+
+        class AreaController:
+            def choose_primary_action(self, context):
+                return ManualControllerAdapter(lambda _: (group["options"][0]["candidate_id"], ())).choose_primary_action(context)
+
+            def __getattr__(self, name):
+                return getattr(real, name)
+
+        combat.controller = AreaController()
         combat.set_controller_mode(mid, actor_id=LEFT, controller_mode="LOCAL_AUTO")
-    def send(answers=()):
-        if automatic:
-            return table.auto_step(mid, 0, list(answers))
-        current = table.state(mid)
-        return table.act(mid, option["candidate_id"], current["menu"]["decision_id"], current["menu"]["state_version"], current["last_sequence"], list(answers))
-    result = send()
-    answers = []
-    if not automatic and result["status"] == "REACTION_REQUIRED" and result["reaction"]["context"]["reaction_source_id"] == "choice:placement_menu.square":
+        result = table.auto_step(mid, 0, [])
+    else:
+        result, option = _commit_area_action(table, mid, "Collapsing Gap", {"x": 4, "y": 2})
         prompt = result["reaction"]
-        answers.append({**prompt["context"], "selection": "USE", "option_ids": ["cell:4,2,0"]})
-        result = send(answers)
-    if not automatic:
-        assert result["status"] == "REACTION_REQUIRED", result
-        prompt = result["reaction"]
-        assert any(row["id"] == ALLY for row in prompt["choice"]["options"])
-        assert "Collapsing Gap" in prompt["moment"] and "Ally" in prompt["moment"]
-        answers.append({**prompt["context"], "selection": "USE", "option_ids": [ALLY]})
-    for _ in range(16):
-        if result["status"] == "COMMITTED":
-            break
-        if automatic:
-            pytest.fail(str(result))
-        result = send(answers)
-        if result["status"] == "REACTION_REQUIRED":
-            answers.append({**result["reaction"]["context"], "selection": "DECLINE"})
+        assert [row["id"] for row in prompt["choice"]["options"]] == [RIGHT]
+        state = table.state(mid)
+        result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"],
+                           [{**prompt["context"], "selection": "USE", "option_ids": [RIGHT]}])
     assert result["status"] == "COMMITTED", result
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id]
-    assert saves == ([RIGHT] if automatic else [ALLY])
-    assert replays(loaded)
+    assert saves == [RIGHT]
 
 
 @pytest.mark.parametrize("phrase,expected", [

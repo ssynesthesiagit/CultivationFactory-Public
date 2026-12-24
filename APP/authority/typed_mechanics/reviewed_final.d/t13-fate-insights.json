@@ -24,25 +24,46 @@
    "automation_coverage": "FULL"
   },
   "insight.loaded-destiny": {
-   "text_sha256": "c356bbd41da2d8d916ba9b8b28956d8d6c86dd4c5852b63cfc304fcffb3e2925",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "store_roll",
+       "applies_to": "self",
+       "name": "loaded_destiny",
+       "label": "Loaded Destiny",
+       "most_by_cl": [
+        [
+         1,
+         20,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
    "range": null,
    "area": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant"
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "activation": {
-    "economy": "passive",
-    "source": "reviewed_final"
-   },
-   "effects": [],
    "options": null,
-   "modifier": null,
-   "cost": [],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "min_cp_cost": null,
+   "text_sha256": "c356bbd41da2d8d916ba9b8b28956d8d6c86dd4c5852b63cfc304fcffb3e2925",
+   "automation_coverage": "FULL"
   },
   "insight.gambler-s-instinct": {
    "effects": [],
@@ -86,7 +107,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f6a6748722e087302f6f4ebf5173607fec120dae42e75c48b60952b1c1ae3ac3",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -108,25 +129,116 @@
    ]
   },
   "insight.name-sheltering-talisman": {
-   "text_sha256": "b414dd24757673f60b92a48bcb865a8eda536600e26da2b1807952110106c6f6",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Whose name is sheltered",
+       "count": 1,
+       "options": [
+        {
+         "label": "Your own",
+         "effects": [
+          {
+           "type": "state",
+           "name": "name_sheltered",
+           "label": "Name sheltered",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "rule": {
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [
+              "fate",
+              "aspect:fate",
+              "curse",
+              "cursed",
+              "category:curse",
+              "possession",
+              "possessed",
+              "category:possession",
+              "dominated",
+              "emotional_domination",
+              "category:domination",
+              "name",
+              "category:name"
+             ]
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "A willing creature's",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "count": 1,
+           "range_ft": 1000,
+           "sight": false,
+           "choice_name": "Name-Sheltering Talisman",
+           "effects": [
+            {
+             "type": "state",
+             "name": "name_sheltered",
+             "label": "Name sheltered",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "rule": {
+              "save_against": {
+               "mode": "ADVANTAGE",
+               "against": [
+                "fate",
+                "aspect:fate",
+                "curse",
+                "cursed",
+                "category:curse",
+                "possession",
+                "possessed",
+                "category:possession",
+                "dominated",
+                "emotional_domination",
+                "category:domination",
+                "name",
+                "category:name"
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "source": "reviewed_final"
+   },
    "range": null,
    "area": null,
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant"
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "activation": {
-    "economy": "passive",
-    "source": "reviewed_final"
-   },
-   "effects": [],
    "options": null,
-   "modifier": null,
-   "cost": [],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "min_cp_cost": null,
+   "text_sha256": "b414dd24757673f60b92a48bcb865a8eda536600e26da2b1807952110106c6f6",
+   "automation_coverage": "FULL"
   }
  }
 }

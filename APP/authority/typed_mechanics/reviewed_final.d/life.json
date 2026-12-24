@@ -2987,7 +2987,9 @@
      "label": "Court of the Three-Legged Cauldron",
      "condition_data": {
       "rule": {
-       "check_bonus": {"alchemy": 2}
+       "check_bonus": {
+        "alchemy": 2
+       }
       }
      }
     },
@@ -4122,7 +4124,8 @@
        "repeat_save": {
         "ability": "CHA",
         "when": "end"
-       }
+       },
+       "per_mark": "Debt Imprint"
       }
      ],
      "on_success": []
@@ -4153,7 +4156,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.court_of_cause_and_effect_karma_domain": {
    "text_sha256": "d3e8b302def6df3b2141dad92e42f4ab095d4825b3b8337b5219372b53bb3d9c",
@@ -4166,6 +4169,23 @@
      "holds_marks": [
       "Debt Imprint",
       "Grace Imprint"
+     ],
+     "inside": [
+      {
+       "who": "ally",
+       "is": "marked grace imprint",
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "value": 1
+        }
+       ],
+       "rule": {
+        "save_bonus": {
+         "bonus": 1
+        }
+       }
+      }
      ]
     },
     {
@@ -4184,7 +4204,7 @@
      "within_ft": 30,
      "to": "actor",
      "while": "karma_court",
-     "limit": "once_per_turn",
+     "limit": "once_per_turn_per_target",
      "effects": [
       {
        "type": "if_marked",
@@ -4232,33 +4252,115 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_KARMA_RECORD_THE_DEED"
+     ],
+     "while": "karma_court",
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 120
+      },
+      "use_limit": null,
+      "activation": {
+       "economy": "reaction",
+       "trigger": "Witness a meaningful Cause within range",
+       "trigger_reading": {
+        "kind": "ally_damaged",
+        "includes_self": true,
+        "range_ft": 120,
+        "reading": "Witness a meaningful Cause within range"
+       }
+      },
+      "effects": [
+       {
+        "type": "response_use",
+        "group": "record_the_deed",
+        "name": "Record the Deed",
+        "second_while": "karma_court|karma_sovereign_form"
+       },
+       {
+        "type": "mark",
+        "mark": "Debt Imprint",
+        "applies_to": "attacker",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": {
+         "cap": "PB",
+         "shared": "Karmic Imprint"
+        }
+       }
+      ],
+      "answers": [
+       {
+        "activation": {
+         "economy": "reaction",
+         "trigger": "An ally heals or shelters another creature within range",
+         "trigger_reading": [
+          {
+           "kind": "healed",
+           "range_ft": 120,
+           "includes_self": true,
+           "where": {
+            "by": "ally",
+            "on": "team",
+            "to": "actor"
+           }
+          },
+          {
+           "kind": "temp_hp_gained",
+           "range_ft": 120,
+           "includes_self": true,
+           "where": {
+            "by": "ally",
+            "on": "team",
+            "to": "actor"
+           }
+          }
+         ]
+        },
+        "effects": [
+         {
+          "type": "response_use",
+          "group": "record_the_deed",
+          "name": "Record the Deed",
+          "second_while": "karma_court|karma_sovereign_form"
+         },
+         {
+          "type": "mark",
+          "mark": "Grace Imprint",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "stacking": {
+           "cap": "PB",
+           "shared": "Karmic Imprint"
+          },
+          "harmful": false
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#fragrant_mirage": {
    "text_sha256": "23cb7c4b3eaa2d599a6e8b2fba33a6480589d3a1b53349fdfd503ea34f3ee453",
    "effects": [
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Stealth"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "dexterity (stealth) checks while lightly obscured"
-      }
-     },
-     "type": "advantage",
+     "type": "state",
+     "name": "fragrant_mirage",
+     "label": "Fragrant Mirage",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "Dexterity (Stealth) checks while Lightly Obscured",
-     "duration": "concentration",
-     "origin": "model_v2"
+     "duration": "concentration"
     },
     {
      "roll_target": {
@@ -4276,6 +4378,31 @@
      "on": "opportunity attacks against you",
      "duration": "concentration",
      "origin": "model_v2"
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "on": "enemy",
+     "of": [
+      "TAL_FLOWERS_PETAL_DART"
+     ],
+     "limit": "once_per_turn",
+     "self": [
+      "fragrant_mirage",
+      "inside fragrance"
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "this attack",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -4299,7 +4426,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#five_venom_formula": {
    "text_sha256": "4d9b82ba0d9214bb5c36bbd9b6193c53c19fab455b2f19d14a0c7c968e7a458b",

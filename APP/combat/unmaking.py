@@ -79,12 +79,20 @@ def gain_strain_checked(ctx: Any, amount: int, source: str) -> None:
     engine, actor = ctx.engine, ctx.actor
     if amount <= 0 or STRAIN not in actor.resources:
         return
-    if "last_inch_control" in _kinds(engine, actor) and not actor.turn_flags.get("last_inch_control_used") and _last_inch_wanted(ctx, amount, source):
+    pb = int(ctx.numbers.get("pb") or 2)
+    if not actor.resources[STRAIN] and "first_strain" in _kinds(engine, actor) and not actor.turn_flags.get("_round_first_strain") \
+            and _instead_of_strain(ctx, amount, source, "first_strain", "Black Vein Initiate", f"Take {pb} Ruin damage instead of the Strain", "once per scene"):
+        actor.turn_flags["_round_first_strain"] = True
+        self_damage(engine, actor, pb, f"{source}.first_strain")
+        return
+    if "last_inch_control" in _kinds(engine, actor) and not actor.turn_flags.get("last_inch_control_used") and _instead_of_strain(
+            ctx, amount, source, "last_inch_control", "Last Inch Control",
+            f"Roll the Constitution save: on a success take {pb} Ruin damage instead of the Strain", "once per turn"):
         actor.turn_flags["last_inch_control_used"] = True
         dc = int(ctx.numbers.get("save_dc") or 10)
         roll = engine._roll_save(actor, "CON", dc, "passive:tianxia.talent.unmaking.last_inch_control_black_vein_1_turn")
         if roll is not None and roll.total >= dc:
-            self_damage(engine, actor, int(ctx.numbers.get("pb") or 2), f"{source}.last_inch_control")
+            self_damage(engine, actor, pb, f"{source}.last_inch_control")
             return
     from .choice_presentation import resource_gain_scope
 
@@ -92,17 +100,14 @@ def gain_strain_checked(ctx: Any, amount: int, source: str) -> None:
         gain_strain(engine, actor, amount, source, cultivation_level(engine, actor))
 
 
-def _last_inch_wanted(ctx: Any, amount: int, source: str) -> bool:
-    """Last Inch Control is optional ("you may make a Constitution saving throw"): a player is asked; the built-in AI rolls."""
+def _instead_of_strain(ctx: Any, amount: int, source: str, key: str, name: str, instead: str, limit: str) -> bool:
+    """Whether the player takes the way out this talent offers ("you may"): a player is asked; the built-in AI does."""
     from .choice_presentation import action_context
     from .needle import CHOICE, ask, checkpoint_id
 
-    pb = int(ctx.numbers.get("pb") or 2)
-    labels = {"roll": f"Roll the Constitution save: on a success take {pb} Ruin damage instead of the Strain",
-              "strain": f"Gain the {amount} Black Vein Strain"}
-    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "LAST_INCH_CONTROL", source, ctx.actor.entity_id), ctx.actor,
-                 CHOICE + "last_inch_control", ["roll", "strain"], labels=labels, name="Last Inch Control",
-                 prompt=f"Last Inch Control: {ctx.action.display_name} would give you {amount} Black Vein Strain (once per turn).",
+    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, key.upper(), source, ctx.actor.entity_id), ctx.actor,
+                 CHOICE + key, ["roll", "strain"], labels={"roll": instead, "strain": f"Gain the {amount} Black Vein Strain"}, name=name,
+                 prompt=f"{name}: {ctx.action.display_name} would give you {amount} Black Vein Strain ({limit}).",
                  prompt_context=action_context(ctx.engine, ctx.actor, ctx.source, ctx.actor))
     return (picked or ["roll"])[0] == "roll"
 
@@ -209,6 +214,13 @@ def _overdraw_rule(ctx: Any) -> dict[str, Any]:
     return next((row for row in ctx.typed.get("effects") or [] if isinstance(row, dict) and row.get("type") == "overdraw_rule"), {})
 
 
+def _deeper(ctx: Any) -> dict[str, int]:
+    """What its user's rule ``overdraw_more`` ({"dice": 2, "strain": 1}) adds to an Overdraw."""
+    from .typed_executor import condition_rules
+
+    return next((rule["overdraw_more"] for rule in condition_rules(ctx.actor) if rule.get("overdraw_more")), {"dice": 0, "strain": 0})
+
+
 def _overdraw_targets(ctx: Any, target: Any) -> list[Any]:
     """Who takes the Overdraw damage: the damaged target, or the failed-save targets a technique names (Ruin Wave: one of them,
     the owner's pick; Third Ruin Form: every one)."""
@@ -294,7 +306,7 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
     overdraw_to = _overdraw_targets(ctx, target) if strain else []
     if overdraw_to:
         index = realm_index(cl)
-        added = _roll(ctx.engine, ctx.actor, _OVERDRAW_ADD[index], 6, 0, f"OVERDRAW:{ctx.source}")
+        added = _roll(ctx.engine, ctx.actor, _OVERDRAW_ADD[index] + _deeper(ctx)["dice"], 6, 0, f"OVERDRAW:{ctx.source}")
         for subject in overdraw_to:
             bonus = 0
             if "bitter_release" in kinds:
@@ -338,7 +350,7 @@ def _pay_overdraw(ctx: Any, strain: int) -> None:
     ctx.actor.turn_flags["overdrawn"] = strain
     dice = _OVERDRAW_SELF[realm_index(int(ctx.numbers.get("cl") or 1))]
     self_damage(ctx.engine, ctx.actor, _roll(ctx.engine, ctx.actor, dice, 6, int(ctx.numbers.get("pb") or 2), f"OVERDRAW_SELF:{ctx.source}"), f"{ctx.source}.overdraw")
-    gain_strain_checked(ctx, strain, f"{ctx.source}.overdraw")
+    gain_strain_checked(ctx, strain + _deeper(ctx)["strain"], f"{ctx.source}.overdraw")
 
 
 def overdraw_object(ctx: Any, obj: Any, dice: dict[str, int] | None = None) -> None:
@@ -354,7 +366,7 @@ def overdraw_object(ctx: Any, obj: Any, dice: dict[str, int] | None = None) -> N
         return
     dice = dice or {"count": _OVERDRAW_ADD[realm_index(int(ctx.numbers.get("cl") or 1))], "sides": 6}
     bonus = int(ctx.numbers.get("pb") or 2) if "bitter_release" in kinds else 0
-    added = _roll(ctx.engine, ctx.actor, dice["count"], dice["sides"], bonus, f"OVERDRAW:{ctx.source}")
+    added = _roll(ctx.engine, ctx.actor, dice["count"] + _deeper(ctx)["dice"], dice["sides"], bonus, f"OVERDRAW:{ctx.source}")
     result = objects.deal(ctx.engine, ctx.actor, obj, [(added, "FORCE")], f"{ctx.source}.overdraw")
     _pay_overdraw(ctx, strain)
     _devouring_dregs(ctx, bool(result.get("destroyed")), kinds)

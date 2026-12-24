@@ -74,13 +74,13 @@ def _printed_prompt(feature_id: str, name: str) -> str:
 def pool(feature_id):
     """The features that pick from one printed list ("a second ...") share a pool: each of their picks must differ."""
     contract = contracts()[feature_id]
-    return contract.get("pool") or contract.get("parts_of") or feature_id
+    return contract.get("pool") or contract.get("parts_of") or contract.get("adds_to") or feature_id
 
 
 def _taken(built):
     out = {}
     for feature_id, value in (built or {}).items():
-        out.setdefault(pool(feature_id), set()).add(value["choice"])
+        out.setdefault(pool(feature_id), set()).update([value["choice"], *value["choice"].split("+")])
     return out
 
 
@@ -129,6 +129,16 @@ def picked(sheet, feature_id):
     taken = {built[key]["choice"] for key in group if key in built}
     free = [option["id"] for option in contracts()[feature_id]["options"] if option["id"] not in taken]
     return free[[key for key in group if key not in built].index(feature_id)]
+
+
+def known(sheet, feature_id, owned):
+    """What the character knows of this feature's list: its own choice, what its later features add (their ``adds_to``), and the
+    whole list from the level ``all_from_cl``."""
+    contract = contracts()[feature_id]
+    if int((sheet.get("identity") or {}).get("cultivation_level") or 1) >= contract.get("all_from_cl", 99):
+        return "+".join(dict.fromkeys(part for option in contract["options"] for part in option["id"].split("+")))
+    more = [key for key in owned if (contracts().get(key) or {}).get("adds_to") == feature_id]
+    return "+".join(picked(sheet, key) for key in [feature_id, *more])
 
 
 def creation_features(path_ids):

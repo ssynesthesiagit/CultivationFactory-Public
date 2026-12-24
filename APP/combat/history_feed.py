@@ -35,7 +35,7 @@ def concealed_condition_instances(state: dict[str, Any] | None) -> set[str]:
 
 
 # Items and the load (owner 2026-09-27, combat/carry.py): said plainly, not as conditions.
-_CARRY = (".dropped_item", ".encumbered", ".unburdened")
+_CARRY = (".dropped_item", ".stored_item", ".encumbered", ".unburdened")
 
 # Records that open a new action. A damage roll is committed by the action that declared it, so
 # nothing still queued from an earlier action can belong to this one. Used only to bound the
@@ -53,6 +53,8 @@ def _carry_line(condition_id: Any, applied: bool, who: str, source: str, data: d
                                            if str(source or "").startswith(verb)), "") or "an item"
     if kind == "dropped_item":
         return f"{who} dropped {thing}; it lies at their feet." if applied else f"{who} picked up {thing}."
+    if kind == "stored_item":
+        return f"{who} puts {thing} away." if applied else f"{who} brings {thing} back out."
     if kind == "encumbered":
         return (f"{who} is over their carrying capacity: Speed at most 5 ft from their next turn." if applied
                 else f"{who} is no longer over their carrying capacity.")

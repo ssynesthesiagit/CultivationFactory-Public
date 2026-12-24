@@ -2671,7 +2671,7 @@
      }
     ]
    ],
-   "use_limit": "text:once per week.",
+   "use_limit": "once_per_week",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -2729,8 +2729,129 @@
          "companions": [
           "silenced"
          ]
+        },
+        "Compel a one-word command each turn": {
+         "start_effects": [
+          {
+           "type": "choose_effects",
+           "name": "One word",
+           "count": 1,
+           "options": [
+            {
+             "label": "Halt",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "commanded",
+               "applies_to": "target",
+               "duration": "until_end_of_current_turn"
+              }
+             ]
+            },
+            {
+             "label": "Kneel",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target",
+               "duration": "instant"
+              },
+              {
+               "type": "ongoing",
+               "condition": "kneeling",
+               "condition_label": "It kneels",
+               "applies_to": "target",
+               "duration": "until_end_of_current_turn",
+               "rule": {
+                "cannot_stand": true
+               }
+              }
+             ]
+            },
+            {
+             "label": "Drop",
+             "effects": [
+              {
+               "type": "drop_item",
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Approach",
+             "effects": [
+              {
+               "type": "compelled_walk",
+               "direction": "toward",
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Flee",
+             "effects": [
+              {
+               "type": "compelled_walk",
+               "direction": "away",
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        }
+      },
+      {
+       "type": "choose_system",
+       "applies_to": "target",
+       "menu": "true_name",
+       "option": "Strip one Damage Immunity",
+       "name": "Strip one Damage Immunity",
+       "of": "immunities",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "immunity_stripped",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "parent_condition": "affliction",
+         "condition_data": {
+          "label": "No $label Immunity",
+          "rule": {
+           "immunity_lost": [
+            "$system"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "choose_system",
+       "applies_to": "target",
+       "menu": "true_name",
+       "option": "Seal one Aspect",
+       "name": "Seal one Aspect",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "technique_sealed",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "parent_condition": "affliction",
+         "condition_data": {
+          "label": "Sealed: $label",
+          "rule": {
+           "bars_system": [
+            "$system"
+           ]
+          }
+         }
+        }
+       ]
       }
      ],
      "on_success": [
@@ -2770,12 +2891,7 @@
      "default": [
       "Set its Speed to 0",
       "Silence its words and command arts"
-     ],
-     "gm": {
-      "Strip one Damage Immunity": "The Game Master removes one Damage Immunity from the target until its repeat save succeeds.",
-      "Seal one Aspect": "The Game Master seals one Aspect of the target until its repeat save succeeds.",
-      "Compel a one-word command each turn": "The target obeys one single-word command each turn, as the Game Master rules, until its repeat save succeeds."
-     }
+     ]
     }
    ],
    "provenance": {
@@ -2785,7 +2901,7 @@
    "structure_source": "model_v2",
    "text_sha256": "bbb15c604bd81096f7b606896fe9b57c5cdedd8a957d125f0ee0715d1edcb0f8",
    "min_cl": 17,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ink.combat_strokes_mobility#ink_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

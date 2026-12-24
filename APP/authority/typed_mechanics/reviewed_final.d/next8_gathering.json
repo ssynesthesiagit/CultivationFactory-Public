@@ -56,51 +56,69 @@
          }
         },
         {
-         "type": "extra_damage",
+         "type": "mark",
+         "mark": "Weak Point",
          "applies_to": "target",
-         "deferred": true,
-         "inherit_damage_type": true,
-         "duration": "until_end_of_next_turn",
-         "dice": {
-          "count": 1,
-          "sides": 6
-         },
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           6
-          ],
-          [
-           5,
-           9,
-           2,
-           6
-          ],
-          [
-           10,
-           14,
-           3,
-           6
-          ],
-          [
-           15,
-           20,
-           4,
-           6
-          ]
-         ],
-         "on_hit_bonus": {
-          "trigger": "hit",
-          "limit": null,
-          "bound": true,
-          "named": false,
-          "clause": "",
-          "attach_to_attack": true
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
          }
+        },
+        {
+         "type": "target_resistance_ignored",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+         ],
+         "attacker_scope": "chooser",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
         }
        ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "subject": "marked Weak Point",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         9,
+         2,
+         6
+        ],
+        [
+         10,
+         14,
+         3,
+         6
+        ],
+        [
+         15,
+         40,
+         4,
+         6
+        ]
+       ],
+       "on_hit_bonus": null
       }
      ]
     }
@@ -126,7 +144,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -166,49 +184,23 @@
               }
              },
              {
-              "type": "extra_damage",
+              "type": "mark",
+              "mark": "Weak Point",
               "applies_to": "target",
-              "deferred": true,
-              "inherit_damage_type": true,
-              "duration": "until_end_of_next_turn",
-              "dice": {
-               "count": 1,
-               "sides": 6
-              },
-              "dice_by_cl": [
-               [
-                1,
-                4,
-                1,
-                6
-               ],
-               [
-                5,
-                9,
-                2,
-                6
-               ],
-               [
-                10,
-                14,
-                3,
-                6
-               ],
-               [
-                15,
-                20,
-                4,
-                6
-               ]
-              ],
-              "on_hit_bonus": {
-               "trigger": "hit",
-               "limit": null,
-               "bound": true,
-               "named": false,
-               "clause": "",
-               "attach_to_attack": true
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
               }
+             },
+             {
+              "type": "target_resistance_ignored",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning",
+               "piercing",
+               "slashing"
+              ],
+              "attacker_scope": "chooser",
+              "expires_on": "END_OF_SOURCE_NEXT_TURN"
              }
             ]
            }
@@ -248,49 +240,23 @@
               }
              },
              {
-              "type": "extra_damage",
+              "type": "mark",
+              "mark": "Weak Point",
               "applies_to": "target",
-              "deferred": true,
-              "inherit_damage_type": true,
-              "duration": "until_end_of_next_turn",
-              "dice": {
-               "count": 1,
-               "sides": 6
-              },
-              "dice_by_cl": [
-               [
-                1,
-                4,
-                1,
-                6
-               ],
-               [
-                5,
-                9,
-                2,
-                6
-               ],
-               [
-                10,
-                14,
-                3,
-                6
-               ],
-               [
-                15,
-                20,
-                4,
-                6
-               ]
-              ],
-              "on_hit_bonus": {
-               "trigger": "hit",
-               "limit": null,
-               "bound": true,
-               "named": false,
-               "clause": "",
-               "attach_to_attack": true
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
               }
+             },
+             {
+              "type": "target_resistance_ignored",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning",
+               "piercing",
+               "slashing"
+              ],
+              "attacker_scope": "chooser",
+              "expires_on": "END_OF_SOURCE_NEXT_TURN"
              }
             ]
            }

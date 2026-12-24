@@ -3,30 +3,103 @@
  "note": "MGR-T17 (owner: make the Flowing River insight river-without-edges real). The printed passage clause is automated by combat/ext/flowing_river_edges.py through the native granted-movement seams; the printed Ability Increase is character construction, not a fight rule, so it is not typed here.",
  "mechanics": {
   "insight.river-without-edges": {
-   "text_sha256": "d1be2528bcdf23b03b19bf84b68e931a64e126083301d3316bfa7cb2ce25e5ee",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "cost": [],
-   "use_limit": null,
    "range": null,
    "area": null,
-   "target": null,
+   "cost": [],
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
+   "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "min_cl": 10,
-   "modifier": null,
    "options": [],
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY"
+   "min_cp_cost": null,
+   "text_sha256": "d1be2528bcdf23b03b19bf84b68e931a64e126083301d3316bfa7cb2ce25e5ee",
+   "min_cl": 10,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "self",
+        "formula": "pb",
+        "flat": 0,
+        "on": "the triggering attack",
+        "duration": "triggering_attack"
+       },
+       {
+        "type": "on_event",
+        "event": "missed",
+        "on": "self",
+        "to": "actor",
+        "answered_with": [
+         "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+        ],
+        "effects": [
+         {
+          "type": "state",
+          "name": "river_without_edges",
+          "label": "River Without Edges",
+          "applies_to": "self",
+          "duration": "until_end_of_turn",
+          "passive_traits": [
+           {
+            "kind": "crosses_creatures"
+           },
+           {
+            "kind": "walk_on_liquids"
+           }
+          ]
+         },
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_oa": true,
+          "label": "Flowing Response"
+         },
+         {
+          "type": "end_effect",
+          "applies_to": "self",
+          "conditions": [
+           "state.river_without_edges"
+          ],
+          "select": "any",
+          "count": "all"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Response",
+          "group": "Response",
+          "count": 1,
+          "result": "was turned aside",
+          "options": [],
+          "allow_decline": true,
+          "without": [
+           "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

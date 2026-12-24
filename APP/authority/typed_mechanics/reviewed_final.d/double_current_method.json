@@ -2,14 +2,12 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.double-current-method": {
-   "text_sha256": "41807064f8627b057fadf9fad6624de6ff09876451509197755419813d16e035",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -21,8 +19,41 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "41807064f8627b057fadf9fad6624de6ff09876451509197755419813d16e035",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "missed",
+       "on": "self",
+       "to": "actor",
+       "answered_with": [
+        "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+       ],
+       "limit": "once_per_scene",
+       "optional": true,
+       "name": "Double Current: a second Response",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Response",
+         "group": "Response",
+         "count": 1,
+         "result": "was turned aside",
+         "allow_decline": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -6,12 +6,17 @@
       "against": [
         "prone",
         "forced_movement",
-        "unwilling_spatial_transport"
+        "unwilling_spatial_transport",
+        "crushing_pressure",
+        "category:crushing_pressure",
+        "pressure",
+        "heat_pressure"
       ],
       "passive_traits": [
         {
           "kind": "forced_movement_reduction",
-          "distance_ft": 10
+          "distance_ft": 10,
+          "stops_lower_cl": true
         }
       ]
     },

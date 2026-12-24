@@ -18,7 +18,39 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Formation Thread Relay",
+     "state": "array_pulsed",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One keyed ally",
+      "inside": "array"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "thread_relay",
+       "label": "Formation Thread Relay: one attack or technique may start from the array",
+       "applies_to": "ally",
+       "duration": "until_start_of_your_next_turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area_source": "FORMATIONS_BASE_SET_ARRAY",
+        "anywhere": true,
+        "uses_up": true
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

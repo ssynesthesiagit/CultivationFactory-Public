@@ -953,8 +953,12 @@ def jump_score(engine, actor):
 
 
 def jump_times(actor):
-    """How many times its usual distance it jumps ("double Jump distance"): the largest ``jump_times`` it has."""
-    return max([1, *(condition.data.get("jump_times", 1) for condition in actor.conditions.values())])
+    """How many times its usual distance it jumps ("double Jump distance"): the largest ``jump_times`` it has; half of that
+    under a condition's rule ``jump_halved``."""
+    from .typed_executor import condition_rules
+
+    times = max([1, *(condition.data.get("jump_times", 1) for condition in actor.conditions.values())])
+    return times / 2 if any(rule.get("jump_halved") for rule in condition_rules(actor)) else times
 
 
 def standing_share(engine, actor, running):
@@ -1157,12 +1161,12 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
         from .movement_speeds import land_speed_grant
 
         grant = land_speed_grant(ctx.engine, subject)
-    elif type(speed) is int and speed > 0:
+    elif type(speed) is int:
         grant = {"fly_speed_ft": speed}
     else:
         grant = None
     if grant is None:
-        raise ValueError("A fixed flight grant requires positive integer feet")
+        raise ValueError("A flight grant requires a Speed")
     condition = f"{CONDITION_PREFIX}state.{row['state']}" if row.get("state") else FLIGHT_CONDITION
     expires = effect_expiry(ctx, row, subject, condition=True)
     if not expires:

@@ -65,10 +65,50 @@
          "way": "out"
         }
        }
+      },
+      {
+       "id": "law_eye",
+       "who": "hostile",
+       "name": "Law of the Eye",
+       "while": "law_eye",
+       "rule": {
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ]
+       }
+      },
+      {
+       "id": "law_hidden_ally",
+       "who": "ally",
+       "name": "Law of the Hidden Road",
+       "while": "law_hidden_road",
+       "rule": {
+        "check_mode": {
+         "Stealth": "ADVANTAGE"
+        },
+        "hide_in_light_obscurement": true
+       }
+      },
+      {
+       "id": "law_hidden_foe",
+       "who": "hostile",
+       "name": "Law of the Hidden Road",
+       "while": "law_hidden_road",
+       "rule": {
+        "check_mode": {
+         "Perception": "DISADVANTAGE",
+         "Investigation": "DISADVANTAGE"
+        }
+       }
       }
      ],
      "profile": {
       "counts_as": "array"
+     },
+     "difficult": {
+      "who": "hostile",
+      "while": "law_locked_road|locking_gate"
      }
     },
     {
@@ -97,82 +137,272 @@
      "result": "is inscribed",
      "added_to": "FORMATIONS_BASE_SET_ARRAY",
      "count": 4,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "state",
-     "name": "array_stands",
-     "applies_to": "self",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "label": "Formation Array"
+     "lasting": "one_minute",
+     "applies_to": "self"
     },
     {
      "type": "choose_effects",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 4,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "state",
-     "name": "array_stands",
+     "name": "World Laws",
+     "count": 5,
+     "options": [
+      {
+       "label": "Law of the Eye",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_eye",
+         "label": "Law of the Eye",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Eye"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Gate",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_gate",
+         "label": "Law of the Gate",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Gate"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Locked Road",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_locked_road",
+         "label": "Law of the Locked Road",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Locked Road"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Hidden Road",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_hidden_road",
+         "label": "Law of the Hidden Road",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Hidden Road"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Killing Line",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_killing_line",
+         "label": "Law of the Killing Line",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Killing Line"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Returning Breath",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_returning_breath",
+         "label": "Law of the Returning Breath",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Returning Breath"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Suppressed Current",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_suppressed_current",
+         "label": "Law of the Suppressed Current",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Suppressed Current"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Shattered Formation",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_shattered_formation",
+         "label": "Law of the Shattered Formation",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Shattered Formation"
+        }
+       ]
+      },
+      {
+       "label": "Law of the Nine Palaces",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_nine_palaces",
+         "label": "Law of the Nine Palaces",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the Nine Palaces",
+         "set": {
+          "parts": 3
+         }
+        }
+       ]
+      },
+      {
+       "label": "Law of the World Anchor",
+       "effects": [
+        {
+         "type": "state",
+         "name": "law_world_anchor",
+         "label": "Law of the World Anchor",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "rename_zone",
+         "applies_to": "self",
+         "mechanic_ids": [
+          "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+         ],
+         "also": "Law of the World Anchor",
+         "set": {
+          "parts": 3
+         }
+        },
+        {
+         "type": "bound_object",
+         "name": "World Anchor",
+         "kind": "anchor",
+         "material": "jade",
+         "ac": 19,
+         "hp": "15*pb",
+         "guards_zone": true,
+         "native_lifecycle": true,
+         "at": "parts",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "holds": {
+          "least": 3,
+          "free": 5
+         }
+        }
+       ]
+      }
+     ],
      "applies_to": "self",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "label": "Formation Array"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 4,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "state",
-     "name": "array_stands",
-     "applies_to": "self",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "label": "Formation Array"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 4,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "state",
-     "name": "array_stands",
-     "applies_to": "self",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "label": "Formation Array"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 4,
-     "lasting": "one_minute"
+     "allow_decline": true
     },
     {
      "type": "state",
@@ -193,14 +423,83 @@
         "Suppressing Vein",
         "Killing Line",
         "Binding Array",
-        "Sealing Gate"
+        "Sealing Gate",
+        "Law of the Shattered Formation"
        ],
        "once": "turn"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "line_crossed",
+     "by": "enemy",
+     "to": "actor",
+     "line": "law of the nine palaces",
+     "limit": "once_per_turn",
+     "each_creature": "actor",
+     "name": "Law of the Nine Palaces",
+     "while": "law_nine_palaces",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Law of the Nine Palaces",
+         "count": 1,
+         "options": [
+          {
+           "label": "Lost: it cannot willingly move closer to one creature",
+           "effects": [
+            {
+             "type": "held_at_distance",
+             "applies_to": "target",
+             "mode": "closer",
+             "anchor": "chosen",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Slowed: its Speed is halved",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Exposed: no Invisible, no Half Cover",
+           "effects": [
+            {
+             "type": "ongoing",
+             "condition": "palace_exposed",
+             "condition_label": "Exposed by the Nine Palaces",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "rule": {
+              "no_invisible": true,
+              "half_cover_ignored": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Grand Convergence Pulse",
@@ -234,7 +533,12 @@
           "sides": 10
          },
          "damage_types": [
-          "force"
+          "force",
+          "acid",
+          "cold",
+          "fire",
+          "lightning",
+          "thunder"
          ]
         },
         {
@@ -289,7 +593,285 @@
        "distance_ft": 30,
        "where": "heaven and earth become the diagram"
       }
+     ],
+     "use_limit": "once_per_turn"
+    },
+    {
+     "name": "Law of the Gate",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self",
+      "from_inside": "law of the gate",
+      "lent": true
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 60,
+       "where": "heaven and earth become the diagram"
+      }
      ]
+    },
+    {
+     "name": "Law of the Killing Line",
+     "state": "law_killing_line",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "shape": "line",
+      "size_ft": 120
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Law of the Shattered Formation",
+     "state": "law_shattered_formation",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 300
+     },
+     "effects": [
+      {
+       "type": "suppress_area",
+       "check": {
+        "name": "Formation Check"
+       },
+       "section": "all",
+       "until": {
+        "rounds": 10
+       },
+       "spares_secret": true,
+       "others": true,
+       "weaken": true
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Law of the Locked Road: a hostile creature moves more than 10 feet inside",
+      "trigger_reading": [
+       {
+        "kind": "moved",
+        "at_step": true,
+        "min_move_ft": 15,
+        "range_ft": 1000,
+        "where": {
+         "by": "enemy",
+         "actor": "inside law of the locked road"
+        }
+       }
+      ]
+     },
+     "free": true,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "stop_movement"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -999,
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "use_limit": "once_per_round",
+     "name": "Law of the Locked Road"
+    },
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Law of the Returning Breath: a keyed ally inside drops to 0 Hit Points",
+      "trigger_reading": [
+       {
+        "kind": "ally_drop_to_zero",
+        "range_ft": 1000,
+        "where": {
+         "subject": [
+          "inside law of the returning breath",
+          "not marked Returned Breath"
+         ],
+         "self": "not breath_returned"
+        }
+       }
+      ]
+     },
+     "free": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "breath_returned",
+       "label": "Law of the Returning Breath spent this round",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "target",
+       "keep": 1
+      },
+      {
+       "type": "mark",
+       "mark": "Returned Breath",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 30,
+       "no_opportunity_attacks": true,
+       "optional": true,
+       "choose_subject_destination": true
+      }
+     ],
+     "name": "Law of the Returning Breath"
+    },
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Law of the Returning Breath: you drop to 0 Hit Points",
+      "trigger_reading": [
+       {
+        "kind": "drop_to_zero",
+        "range_ft": 1000,
+        "where": {
+         "subject": [
+          "inside law of the returning breath",
+          "not marked Returned Breath"
+         ],
+         "self": "not breath_returned"
+        }
+       }
+      ]
+     },
+     "free": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "breath_returned",
+       "label": "Law of the Returning Breath spent this round",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "self",
+       "keep": 1
+      },
+      {
+       "type": "mark",
+       "mark": "Returned Breath",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "no_opportunity_attacks": true,
+       "optional": true,
+       "choose_subject_destination": true
+      }
+     ],
+     "name": "Law of the Returning Breath"
+    },
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Law of the Suppressed Current: an enemy spends CP inside",
+      "trigger_reading": [
+       {
+        "kind": "technique_used",
+        "min_cp_cost": 1,
+        "range_ft": 1000,
+        "where": {
+         "by": "enemy",
+         "actor": [
+          "inside law of the suppressed current",
+          "not marked Suppressed Current"
+         ]
+        }
+       }
+      ]
+     },
+     "free": true,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Suppressed Current",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_next_turn"
+       },
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "name": "Law of the Suppressed Current"
     }
    ]
   },
@@ -332,14 +914,48 @@
      "on": "enemy",
      "while": "edge_circuit",
      "limit": "once_per_round",
+     "once_group": "first_circuit",
+     "weapon": true,
      "effects": [
       {
        "type": "damage",
        "applies_to": "target",
-       "formula": "pb",
        "damage_types": [
         "lightning"
-       ]
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.edge_circuit",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "on": "enemy",
+     "while": "edge_circuit",
+     "limit": "once_per_round",
+     "once_group": "first_circuit",
+     "aspects": [
+      "tianxia.aspect.lightning"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "formula": "pb"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.edge_circuit",
+       "applies_to": "self"
       }
      ]
     },
@@ -351,6 +967,7 @@
      "damage_type": "lightning",
      "while": "body_circuit",
      "limit": "once_per_round",
+     "once_group": "first_circuit",
      "effects": [
       {
        "type": "rider_step",
@@ -358,6 +975,124 @@
        "distance_ft": 5,
        "no_oa_from_target": true,
        "label": "Body Circuit"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.body_circuit",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "spent": "resource:named.thunder_charge",
+     "while": "body_circuit",
+     "limit": "once_per_round",
+     "once_group": "first_circuit",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa_from_target": true,
+       "label": "Body Circuit"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.body_circuit",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "conditions": [
+      "speed_reduced"
+     ],
+     "on": "self",
+     "by": "enemy",
+     "while": "nerve_circuit",
+     "limit": "once_per_round",
+     "once_group": "first_circuit",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 10,
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.nerve_circuit",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "conditions": [
+      "prone"
+     ],
+     "on": "self",
+     "by": "enemy",
+     "while": "nerve_circuit",
+     "limit": "once_per_round",
+     "once_group": "first_circuit",
+     "effects": [
+      {
+       "type": "state",
+       "name": "nerve_rise",
+       "label": "Nerve Circuit: stands up for 5 feet less",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "stands_cheaper_ft": 5
+       }
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.nerve_circuit",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "conditions": [
+      "reaction_denied"
+     ],
+     "on": "self",
+     "by": "enemy",
+     "while": "nerve_circuit",
+     "limit": "once_per_round",
+     "once_group": "first_circuit",
+     "effects": [
+      {
+       "type": "state",
+       "name": "nerve_return",
+       "label": "Nerve Circuit: its Reaction returns",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "on_expire": [
+        {
+         "type": "remove_condition",
+         "condition": "reaction_denied",
+         "applies_to": "self"
+        },
+        {
+         "type": "regain_reaction"
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.nerve_circuit",
+       "applies_to": "self"
       }
      ]
     },
@@ -376,11 +1111,16 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        }
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.conduction_circuit",
+       "applies_to": "self"
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [],
    "answers": [
     {

@@ -87,14 +87,14 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"),
+        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "YES", "NO"), (treasures.WHOSE, "now", "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay
             if system == judge and coming not in said.split():
                 return otherwise
         if system == standing.TAKES:  # whoever names it takes it
             things, does = talk[-1].split("\n")[:2]
-            return next((one for one in things.removeprefix("The things: ").split("; ") if one in does), "NOTHING")
+            return next((one for thing in things.removeprefix("The things: ").split("; ") if (one := thing.partition(" (")[0]) in does), "NOTHING")
         if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
             raise OSError
         prompts.append("\n".join(talk))
@@ -155,16 +155,20 @@ def test_a_father_who_never_was_is_out_of_the_passage_before_anything_is_built_o
     seen = play.act(who, 'The agent waits. "Your father climbed," he says, "and never came down."', "WRONG | their father climbed the stair | their father drowned", 'The agent waits. "Your father drowned," he says.', "TIME | 5 minutes")
     assert "that their father climbed the stair\nWhat is so: their father drowned" in play.asked[-2]
     assert "Your father drowned" in play.asked[-1] and "never came down" not in play.asked[-1] + str(seen)
+    kin = play.game.world.thing(who["player"])["data"]["kin_names"][0]
+    assert kin in str(play.act(who, f"A carter asks after {kin}.", "TIME | 5 minutes"))
+    seen = play.act(who, f"A boy looks for a girl called {kin}.", "ANOTHER WOMAN", "TIME | 5 minutes")
+    assert "a girl called" in play.asked[-1] and f"called {kin}" not in play.asked[-1] + str(seen)
 
 
 def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game_master(play):
     drawn = {**slip.drawn(play.game.world, "empire", "River Child"), "lean": "f"}
-    play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none", "Thin."])
+    play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none\nNAMES | none", "Thin."])
     assert slip.written({}, drawn, "Thin.", play.game.world) == {**drawn, "who": "Thin."}  # the rest of the slip stays, and nobody called her Meilin
     grandfather = {**drawn, "reason": "A grandfather passed this trial, came home once, and would not speak of it."}
-    play.left.extend(["NAME | none\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | A smith, Old Hu, who found them.", "Thin."])
+    play.left.extend(["NAME | none\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | A smith, Old Hu, who found them.\nNAMES | Hu", "Thin."])
     assert slip.written({}, grandfather, "Old Hu the smith found me.", play.game.world)["reason"] not in ("", grandfather["reason"])  # there is no grandfather now
-    play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.\nFAMILY | Two sons, both dead at the ford.", "One of his eyes is white."])
+    play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.\nFAMILY | Two sons, both dead at the ford.\nNAMES | none", "One of his eyes is white."])
     bao = slip.written({}, drawn, "An old deserter called Bao Three-Fingers.", play.game.world)
     assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1] and "there is nobody else: Two sons, both dead at the ford." in play.asked[-1]
     assert (bao["name"], bao["lean"], bao["age"], bao["background"], bao["home"]) == ("Bao Three-Fingers", "m", 61, "War Refugee", "Iron Ferry")
@@ -178,7 +182,7 @@ def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game
 def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
     who = play.born()
     purse, kin = play.game.world.thing(who["player"])["data"]["coin"], play.game.world.thing(who["player"])["name"].split()[0] + " Dahu"
-    play.act(who, "Wen Tao sells you a bell.", f"PERSON | {kin} | a cousin | | here\nTIME | 2 hours\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
+    play.act(who, "Wen Tao sells you a bell for a silver and gives you nine copper back.", f"PERSON | {kin} | a cousin | | here\nTIME | 2 hours\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
                                                f"ITEM | cracked bell | rings flat | Senior Brother {kin.split()[0]}\nFACT | Wen Tao | knows every barge by its sound\nFACT | Wen Tao | a bell seller who is blind in one eye\nPROMISE | you | bring Wen Tao his brother's letter | dawn", "paid for a bell | -1 ST +9 CC")
     again = table.Table(tmp_path, play.game.world.bodies)
     seen = again.view(who["party"], who["player"])
@@ -222,12 +226,15 @@ def test_one_characters_deed_reaches_another_later(play):
 
 def test_the_night_and_the_bell_are_kept_by_the_game(play):
     who = play.born()
-    seen = play.act(who, "Cold floor.", "TIME | until dawn", kind="sleep")
+    seen = play.act(who, "YES", "Cold floor.", "TIME | until dawn", text="I sleep until the bell.")
     assert seen["clock"] == "Day 2, early morning" and seen["gate"] and "Then the bell is struck" in play.asked[-2]
     play.act(who, "The bell.", "TIME | 1 hour", text="I climb onto the wall.")
     assert not play.game.view(who["party"], who["player"])["you"].get("climb")
     seen = play.act(who, "YES", "The first step.", "TIME | 3 days", text="I climb.")
     assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
+    life = play.game.world.thing(who["player"])["data"]  # the trial is asked for with what is true of them
+    held = play.asked[-2].split("fits best:\n- ")[1].split("\nNobody")[0].split("\n- ")
+    assert len(held) == 3 and all(each.removeprefix("On the way here they did this: ") in f"{life['reason']} {life['kin']} I sleep until the bell. I climb onto the wall." for each in held)
 
 
 def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
@@ -249,6 +256,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play):
     assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."]}
     assert not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
     purse = seen["you"]["coin"]
+    assert gm.Scene(play.game.world, who["party"], who["player"]).paid('She gives you the peel. "You can sell it on Ladle Lane."', None) == []  # no coin is spoken of, and nobody is asked
     play.act(who, "Two copper, and the bunk is yours. She yawns.", "TIME | 1 minute", "paid for a bunk | -2 CC")
     seen = play.act(who, "She counts them.", "TIME | 3 hours", "nothing as it is written down already | 0", text="I pay.")  # still written down when the clock has moved far
     assert "Heard before: Two copper, and the bunk is yours.\nBefore: I pay.\nPassage: She counts them.\nAlready written down: −2 CC for a bunk\n" in play.asked[-1]
@@ -357,7 +365,7 @@ def test_a_dao_offers_a_choice_calls_its_shadow_and_changes_after_a_night(play):
     assert "SHADOW" in play.asked[-2]
     seen = play.act(who, "You shut them in.", "SHADOW | I bar it.", "TIME | 1 minute", text="I hold the gate.")
     seen = play.act(who, "They burn.", "TIME | 1 minute", text="I bar it.")
-    seen = play.act(who, "DAO | You hold on after it is dead. | You barred the gate.", "Morning.", "TIME | 1 minute", kind="sleep", text="")
+    seen = play.act(who, "YES", "DAO | You hold on after it is dead. | You barred the gate.", "Morning.", "TIME | 1 minute", text="I go to bed.")
     assert "I bar it." in play.asked[-3] and (seen["you"]["dao"], seen["you"]["wrong"]) == ("You hold on after it is dead.", True)
 
 
@@ -369,7 +377,7 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     assert [mind.aged(about) for about in ("a girl of twelve, quick", "a smith for ten years, twenty-eight", "a thief with nine fingers, around 9")] == [12, 28, 9]
     monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4, [0.0, 0.0, 0.0, 99.0], [0.0] * 4])  # stubborn, before the weak
     play.act(who, "Old Shen sits down in the boat.", "TIME | 1 minute", text="I wave to Shen.")
-    assert "Old Shen has a will of their own. Without being asked they refuse" in play.asked[-2] and before["older"][0] in play.asked[-2]
+    assert "Old Shen has a will of their own. Without being asked they refuse" in play.asked[-2] and before["older"][-1] in play.asked[-2]
     assert play.game.world.named("Old Shen", "person")["data"]["being"] != before["being"]  # it has become part of who they are
     world, sui = play.game.world, play.game.world.named("White-Glove Sui", "person")["id"]  # deals in odd things, and has more every morning
     counter = lambda: world.things("kind='item' AND holder=?", sui)
@@ -457,9 +465,11 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     assert "begins something of their own" in play.asked[-2]
     monkeypatch.setattr(mortal.chance, "random", lambda: .3)  # the next morning, and people who have something between them
     who, world = disciple(play, dao="You hold on.", leaned={"dao": 0, "shadow": 0}, read=0, hurt=5)
+    with world.saving():
+        world.set("clock", dawn := world.now - world.now % gm.DAY + gm.DAY + 5 * gm.HOUR)
     scene_is(play, who, 1)
     seen = play.act(who, "It is written down.", "Two of them come.", "TIME | 1 minute", "DAO | You hold on. | the same")
-    assert seen["clock"].endswith("morning") and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["place"]["in"] == "White Lotus Cloud Granary"
+    assert world.now > dawn + gm.DAY and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["place"]["in"] == "White Lotus Cloud Granary"
     promised = world.now + 600
     with world.saving():
         world.add("promise", "you to Senior Sister Kuang", "sweep the terrace", holder=who["player"], region="empire", data={"due": promised})
@@ -491,12 +501,13 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert came == (duty["place"], seen["place"]["id"]) and not seen["standing"]["board"]
     play.act(who, "It comes out.", "TIME | 1 hour")
     play.act(who, "It comes to a head.", "TIME | 1 hour")
+    assert not pace.sleeps(gm.Scene(world, who["party"], who["player"]), "I wait at the gate until dawn.", lambda *_: "YES")  # on a duty that is part of the work
     assert f"{mate['name']} has a will of their own" in play.asked[-2]
     seen = play.act(who, "It is over.", "Written down: nine merit.", "TIME | 1 hour")  # the merit of a duty is the game's to count
     assert seen["place"]["name"] == "Merit Hall" and world.now == start + duty["hours"] * 60
     assert (seen["standing"]["merit"], seen["standing"]["attained"], seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
-    seen = play.act(who, "Gu smiles and has your merit.", "TIME | 1 minute", "paid for what Gu calls a lesson | -2 merit")
-    assert seen["standing"]["merit"] == merit - 2
+    seen = play.act(who, "Gu smiles and has your merit.", "TIME | 1 minute\nGO | Weigh-Lock Market", "paid for what Gu calls a lesson | -2 merit")
+    assert seen["standing"]["merit"] == merit - 2 and seen["place"]["in"] == "Baizha"  # from the town below, the board is as near as from the terraces
     assert (duty := seen["standing"]["board"][0]["title"]) in play.asked[-3]  # the game master knows what is on the board
     assert play.act(who, "The way there.", "TIME | 1 hour", text=f"I sign for this one: {duty}.")["standing"]["errand"]["title"] == duty
     seen = play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")
@@ -634,6 +645,8 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
 
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
+    card = "Clear the Air\nRequires: CL 5+ (Cultivation Level)\nCurrent.\nYou push the air aside, and nothing that was thrown arrives. It lasts a breath."
+    assert arts.gist(arts.short(card, "Clear the Air")) == "Current. You push the air aside, and nothing that was thrown arrives."
     who, world = disciple(play, aspect="Way of Ash", learned=["ASH_TAL_CINDER_BURST"], abilities=dict.fromkeys(mortal.ABILITIES, 12))
     seen = play.game.view(who["party"], who["player"])["arts"]
     costly, third = next(one for one in seen["known"] if one["cost"]), seen["open"][0]

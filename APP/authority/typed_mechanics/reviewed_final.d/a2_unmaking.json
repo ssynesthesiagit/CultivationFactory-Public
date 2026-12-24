@@ -2,16 +2,14 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.black-vein-initiate": {
-   "text_sha256": "8e18bff4ae0038402404e5a624e0718b898143f172f6b55a6666a08d58480384",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -23,8 +21,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "8e18bff4ae0038402404e5a624e0718b898143f172f6b55a6666a08d58480384",
+   "automation_coverage": "FULL"
   },
   "insight.ruin-safe-grip": {
    "effects": [

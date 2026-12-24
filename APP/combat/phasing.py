@@ -2,7 +2,8 @@
 
 A state rule ``phases`` lets its holder move through walls, floors and objects as Difficult Terrain. Matter that is ``sealed``, an
 artifact, and whatever locks its holder against teleporting still stop it: ``phases: true`` never passes them, ``phases: "contest"``
-tries each with an opposed Cultivation Check, once a turn, and passes a sealed barrier of its own Cultivation Level or lower. The rule
+tries each with an opposed Cultivation Check, once a turn, and passes a sealed barrier of its own Cultivation Level or lower;
+``phases: 10`` is ``true`` through solids at most that many feet thick. The rule
 ``no_phasing`` takes phasing away. Movement asks ``grid`` for the map as its mover crosses it; a move still has to end in a free space
 of the real map, and ``ejected`` moves out whoever is stopped inside one.
 
@@ -34,7 +35,7 @@ class PhaseGrid(SquareGrid):
 def _rule(mover: Any) -> Any:
     rows = [one.data["rule"] for one in mover.conditions.values() if one.data.get("rule")]
     found = [row["phases"] for row in rows if row.get("phases")]
-    return None if not found or any(row.get("no_phasing") for row in rows) else "contest" if "contest" in found else True
+    return None if not found or any(row.get("no_phasing") for row in rows) else "contest" if "contest" in found else True if True in found else max(found)
 
 
 def _locked(mover: Any) -> bool:
@@ -64,12 +65,26 @@ def _holders(engine: Any, mover: Any, cell: Any, rule: Any) -> list[tuple[str, A
     return found
 
 
+def _thicker(grid: Any, cell: Any, feet: int) -> bool:
+    """Whether the solid around this cell is thicker than that in every direction."""
+    most = feet // grid.square_size_ft
+
+    def run(dx: int, dy: int) -> int:
+        length = 1
+        for way in (1, -1):
+            x, y = cell[0] + way * dx, cell[1] + way * dy
+            while length <= most and grid.in_bounds((x, y)) and grid.terrain_at((x, y, *cell[2:]), "BLOCKED"):
+                length, x, y = length + 1, x + way * dx, y + way * dy
+        return length
+    return min(run(1, 0), run(0, 1)) > most
+
+
 def grid(engine: Any, mover: Any) -> SquareGrid:
     """The map as this creature may cross it. What it can still try to pass stays open until it has failed."""
     from .creature_passage import own_grid
 
     rule = _rule(mover)
-    if not rule or (_locked(mover) and (rule is True or mover.turn_flags.get(LOCK) is False)):
+    if not rule or (_locked(mover) and (rule != "contest" or mover.turn_flags.get(LOCK) is False)):
         return own_grid(engine, mover)
 
     def build() -> SquareGrid:
@@ -77,7 +92,8 @@ def grid(engine: Any, mover: Any) -> SquareGrid:
 
         def shut(cell: Any) -> bool:
             if cell not in known:
-                known[cell] = any(rule is True or mover.turn_flags.get(key) is False for key, _ in _holders(engine, mover, cell, rule))
+                known[cell] = any(rule != "contest" or mover.turn_flags.get(key) is False for key, _ in _holders(engine, mover, cell, rule)) \
+                    or type(rule) is int and _thicker(engine.grid, cell, rule)
             return known[cell]
         return PhaseGrid(own_grid(engine, mover), shut)
     return memo(engine, ("phase_grid", mover.entity_id, id(mover)), build)

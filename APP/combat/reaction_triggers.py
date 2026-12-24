@@ -43,7 +43,7 @@ SUMMONS_PATH = RULES_PATH.parent / "summons.json"
 # attack-hit/miss hooks (owner 2026-09-26). "moved" has no hook and stays non-runnable.
 RUNNABLE_KINDS = frozenset({
     "attacked", "hit", "missed", "damaged", "save",
-    "ally_hit", "ally_attacked", "ally_missed", "ally_damaged",
+    "ally_hit", "ally_attacked", "ally_missed", "ally_damaged", "ally_critical_hit",
     "drop_to_zero", "bloodied", "condition_gained", "critical_hit", "natural_1",
     "technique_targets", "technique_used",
     # The character's own acts (owner 2026-09-26): typed_reactions.on_own_event, mostly resource generation.
@@ -57,6 +57,7 @@ RUNNABLE_KINDS = frozenset({
     # out of range and reach; grapples; an ally about to drop to 0; one effect damaging several creatures; own follow-ups.
     "creature_acted", "reaction_used", "own_ability", "creature_d20", "creature_nat", "own_d20_fail", "own_save_succeeded",
     "creature_attack_missed", "creature_turn_start", "ally_turn_start", "own_turn_start", "enters_range", "leaves_reach",
+    "moves_in_reach",  # from one square within reach to another
     "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
     "initiative", "grapple_failed", "strength_contest_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8 (owner 2026-09-26): another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
@@ -76,6 +77,7 @@ RUNNABLE_KINDS = frozenset({
     "pool_gained",
     "save_forced",  # it makes a creature save, before the roll
     "pool_full",  # it would gain a point of a pool that is at its maximum
+    "delivered",  # an attack carried a technique to its target ("conducts"). on_event rows only.
     # The Way of Unmaking: an Overdraw was made, a Ruin Backlash was suffered (unmaking.py). on_event rows only.
     "overdraw", "ruin_backlash",
     # A contest is decided, seen from whoever made it (a feint, a disarm, a theft): actor, subject its opponent. on_event rows only.
@@ -95,17 +97,23 @@ RUNNABLE_KINDS = frozenset({
     # A creature phasing through matter comes out of it, or can go no further inside and is moved out (combat/phasing.py). on_event rows only.
     "emerged", "ejected",
     # A trap goes off, or only clicks (combat/traps.py).
-    "trap_triggered", "trap_clicked",
+    "trap_triggered", "trap_clicked", "sigil_triggered",
     # A wall is struck, about to break, or broken (effect_cover._damage): actor whoever did it, subject the wall's owner.
-    "structure_damaged", "structure_destroyed", "structure_would_break", "cracked",
+    "structure_damaged", "structure_destroyed", "structure_would_break", "object_would_break", "cracked",
     # A creature moved through another's space (creature_passage.entered): actor the mover, subject the one passed.
     "passed_through",
+    # A creature failed its roll to get out of a hold (posture.stayed_held): actor the held one, subject its holder.
+    "escape_failed",
+    # A rule of the creature's own kept part of a hostile drain from it (path_numbers.drain_reduction).
+    "drain_reduced",
     # A creature steps over a line between two joined areas (joined_areas.stepped). on_event rows only.
     "line_crossed",
     # A creature failed a death saving throw, before the failure counts (life_state.death_save).
     "death_save_failed",
     # A creature starts a fall of 10 feet or more (falling.settle), before it drops.
     "starts_falling",
+    # A creature lands after falling, or comes down by itself, before the fall does its damage (falling.came_down). "amount": the feet.
+    "descends",
     # The character unraveled a pattern, or stopped a technique as it was cast. on_event rows only.
     "pattern_unwoven", "technique_countered",
     # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones._fire).

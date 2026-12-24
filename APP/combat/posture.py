@@ -191,6 +191,15 @@ def escaped(engine: Any, holder: Any, held: Any, how: str, *, by: Any = None, so
     on_event(engine, {"kind": "escaped", "actor": holder, "subject": engine.state.actors.get(holds[0]["owner"], holder), "source_id": record["source"]})
 
 
+def stayed_held(engine: Any, holder: Any, grips: Any, source: str) -> None:
+    """The event "escape_failed": ``holder`` rolled to get out of a hold and did not; the subject is whoever holds it."""
+    from .typed_reactions import on_event
+
+    owner = next((engine.state.actors.get(c.source_actor_id) for c in grips or () if is_hold(c.condition_id)), None)
+    if owner is not None:
+        on_event(engine, {"kind": "escape_failed", "actor": holder, "subject": owner, "source_id": source})
+
+
 # ---------------------------------------------------------------------- the engine's own end-of-turn repeat saves
 def _applied(engine: Any, instance_id: str) -> Any | None:
     """The CONDITION_APPLIED event of a (now removed) instance: who applied it and with what."""

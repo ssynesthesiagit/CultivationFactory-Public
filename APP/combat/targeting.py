@@ -78,6 +78,11 @@ def line_of_effect(engine, actor, *, target=None, destination=None):
     return next(rays(engine, starts, ends, purpose='effect'), None) is not None
 
 
+def through_solid(action):
+    """Whether the ability passes through walls and solid ground to its target (record key ``through_solid``)."""
+    return bool(((action.parameters or {}).get('typed') or {}).get('through_solid'))
+
+
 def directional_area_aim(action):
     """Whether a cell selects only the direction of a self-originating area.
 
@@ -132,7 +137,7 @@ def reason(engine, actor, target, action):
                                 destination=known.position if known.mode == 'LAST_OBSERVED' else None)
     if clear is False:
         return "Can't target: no legal move within this ability's movement brings the target within attack reach and line of effect."
-    if clear is None and not bypassed:
+    if clear is None and not bypassed and not through_solid(action):
         clear = (line_of_effect(engine, actor, destination=known.position) if known.mode == 'LAST_OBSERVED'
                  else line_of_effect(engine, actor, target=target))
     if clear is False:
@@ -301,7 +306,7 @@ def attack_line_of_effect(engine, actor, target, source):
                     and candidate.source_definition_id == source and candidate.destination is not None):
                 origin = candidate.destination
             return line_of_effect(engine, actor, destination=origin)
-    return line_of_effect(engine, actor, target=target)
+    return action is not None and through_solid(action) or line_of_effect(engine, actor, target=target)
 
 
 def attack_missed(engine, actor, target, source, index=1, *, spec=None):

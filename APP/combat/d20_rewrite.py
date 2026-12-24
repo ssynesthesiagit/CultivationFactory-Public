@@ -46,14 +46,14 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    With range_ft, the blessing of any creature that near to the roller, who then chooses and reacts
   sacrifice        the owner's mark on the roller that this ends, with all its technique put there: the owner chooses
   straight         a reroll leaves out the Disadvantage the roll was made with
-  limit, uses      "turn", "round" or "fight" ("target_fight": once for each creature), and how many times (a number or "pb")
+  limit, uses      "turn", "round" or "fight" ("target_fight", "target_turn": once for each creature; the latter is not asked about), and how many times (a number or "pb")
   shared           true: every option of the ability spends the same uses
   once, once_group the use it shares with other abilities (typed_reactions._once_left)
   unwilling        the save a foe makes first; its success leaves the roll alone, and what follows is only then "resisted"
   resisted         on a friend's roll: whoever forced it makes the "unwilling" save, and its success leaves only this bonus;
                    on a foe's: its success leaves only these dice, [count, sides]
   counter          the save a foe of the owner's Cultivation Level or higher makes with its Reaction: its success halves the dice
-  then             what follows: {"success" | "success_by_5" (that much over the DC) | "failure" | "always" | "resisted": effect rows;
+  then             what follows: {"success" | "success_by_5" (that much over the DC) | "natural_20" | "failure" | "always" | "resisted": effect rows;
                    "success_against": [[causes], effect rows]: on a success, only if the roll was against one of these}; their target is
                    whoever rolled, and applies_to "attacker" is who forced the roll
 
@@ -125,8 +125,8 @@ def _price(actor: Any, row: dict[str, Any]) -> list[tuple[str, int]] | None:
 
 
 def _limit_key(row: dict[str, Any], roller: Any) -> str:
-    if row["limit"] == "turn":
-        return f"typed_once_turn:d20:{row['key']}"  # cleared as each turn begins
+    if row["limit"] in ("turn", "target_turn"):  # cleared as each turn begins
+        return f"typed_once_turn:d20:{row['key']}" + (f":{roller.entity_id}" if row["limit"] == "target_turn" else "")
     return f"_round_d20:{row['feature_id'] if row.get('shared') else row['key']}" + (f":{roller.entity_id}" if row["limit"] == "target_fight" else "")
 
 
@@ -198,10 +198,11 @@ def _shifted(roll: Any, amount: int) -> Any:
 def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any, rolled: int | None = None) -> int:
     """What is added to the roll; before its dice are rolled, the most they can give."""
     from .event_filters import _in_state
+    from .roll_modifiers import eased
 
     count, sides = row.get("dice") or (0, 0)
     bonus = row["bonus"] + (count * sides if rolled is None else rolled) + sum(amount for state, amount in row["bonus_while"] if _in_state(engine, actor, actor, state))
-    return bonus if roller.team_id == actor.team_id else -bonus
+    return bonus if roller.team_id == actor.team_id else eased(engine, roller, -bonus) if rolled is not None else -bonus
 
 
 def _origin(engine: Any, source_id: Any) -> set[str]:
@@ -224,9 +225,12 @@ def _blast(engine: Any, row: dict[str, Any], context: dict[str, Any]) -> bool:
 
 
 def _marked(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any]) -> Any | None:
-    """The creature whose mark this use spends."""
+    """The creature whose mark this use spends; with ``mark_near_ft`` another ally of the roller within that many feet of it."""
     from .typed_executor import bears_mark
 
+    if row.get("mark_near_ft"):
+        return next((one for one in engine.state.actors.values() if one is not roller and one.active and one.team_id == roller.team_id
+                     and engine._distance_actor_to_actor(one, roller) <= row["mark_near_ft"] and bears_mark(one, actor.entity_id, row["spend_mark"])), None)
     return next((one for one in (roller, *(engine.state.actors.get(context[key]) for key in ("source_actor_id", "target_id")))
                  if one is not None and bears_mark(one, actor.entity_id, row["spend_mark"])), None)
 
@@ -265,7 +269,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     if row.get("self") and not event_filters._in_state(engine, actor, actor, row["self"]):
         return False
     if row.get("concentration") and not (context["source_id"] == SYSTEM_CONCENTRATION and (
-            row["concentration"] is True or any(row["concentration"] in source for source in concentration.sources(actor)))):
+            row["concentration"] is True or any(row["concentration"].lower() in source.lower() for source in concentration.sources(actor)))):
         return False
     if row.get("own_talent") and not (context["source_actor_id"] == actor.entity_id
                                       and len(_origin(engine, context["source_id"])) == 2):  # a talent belongs to an Aspect
@@ -372,7 +376,7 @@ def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
     """The AI decides for itself; a player who wants to be asked gets the ordinary Use / Pass question."""
     from .typed_reactions import _consent
 
-    if not price and not row.get("reaction") and not row.get("limit"):
+    if not price and not row.get("reaction") and row.get("limit") in (None, "target_turn"):
         return True  # always there: "+2 AC against it"
     chooser = _user(engine, row, actor, roller)
     if chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ()):
@@ -536,6 +540,8 @@ def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     context = engine.d20_context() or {}
     if payload["success"] and then.get("success_by_5") and payload["result"]["total"] >= context["dc"] + 5:
         effects += then["success_by_5"]
+    if payload["result"].get("natural_result") == 20:
+        effects += then.get("natural_20", [])
     causes, more = then.get("success_against") or ((), [])
     if payload["success"] and {*context.get("named", ()), *_origin(engine, context.get("source_id"))} & set(causes):
         effects += more

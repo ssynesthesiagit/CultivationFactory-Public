@@ -1794,36 +1794,25 @@
      "label": "Saber Tempest Sovereign",
      "applies_to": "self",
      "duration": "one_minute",
+     "fly_speed_ft": 60,
+     "flight_hover": 1,
      "rule": {
       "damage_resistances": [
        "BLUDGEONING",
        "PIERCING",
        "SLASHING",
        "FORCE"
-      ]
-     },
-     "fly_speed_ft": 60,
-     "flight_hover": 1
-    },
-    {
-     "type": "on_event",
-     "event": "own_turn_start",
-     "by": "self",
-     "while": "saber_tempest_sovereign",
-     "effects": [
-      {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 0,
-       "resource_id": "resource:named.gale_momentum",
-       "formula": "pb"
-      }
-     ]
+      ],
+      "unprovoking": true,
+      "move_through": true
+     }
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "Saber-Gale Field",
      "duration": "one_minute",
+     "follows_owner": true,
      "triggers": [
       {
        "who": "hostile",
@@ -1831,6 +1820,7 @@
         "enter",
         "start"
        ],
+       "per_turn": true,
        "effects": [
         {
          "type": "save",
@@ -1862,13 +1852,14 @@
              5,
              8
             ]
-           ]
+           ],
+           "owner_chooses_type": true
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -1878,10 +1869,379 @@
           }
          ]
         }
-       ],
-       "per_round": true
+       ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "saber_gale_field",
+     "label": "Saber-Gale Field",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "speed_delta": 10,
+     "rule": {
+      "ignore_difficult": true,
+      "move_through": true
+     }
+    },
+    {
+     "type": "anchor_area",
+     "area": "Saber-Gale Field",
+     "or_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "within_ft": 30
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.gale_momentum",
+       "flat": 0,
+       "formula": "pb"
+      }
+     ],
+     "by": "self",
+     "while": "saber_tempest_sovereign"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "wind_following",
+       "name": "Wind-Following Cut",
+       "per": "turn",
+       "times": "pb"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Wind-Following Cut",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Wind-Following Cut",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Draw or stow a saber",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "draw",
+            "stow"
+           ],
+           "with": [
+            "saber"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "wind_following_storm",
+     "limit": "once_per_turn",
+     "each_creature": true,
+     "while": "saber_tempest_sovereign"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "wind_following",
+       "name": "Wind-Following Cut",
+       "per": "turn",
+       "times": "pb"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Wind-Following Cut",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Wind-Following Cut",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Draw or stow a saber",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "draw",
+            "stow"
+           ],
+           "with": [
+            "saber"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "wind_following_storm",
+     "limit": "once_per_turn",
+     "each_creature": true,
+     "while": "saber_tempest_sovereign"
+    },
+    {
+     "type": "on_event",
+     "event": "delivered",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Ten-Thousand-Cut Delivery",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Every later saber hit this turn may deliver it too, for 1 Qi each",
+         "effects": [
+          {
+           "type": "state",
+           "name": "ten_thousand_cut",
+           "label": "Ten-Thousand-Cut Delivery",
+           "applies_to": "self",
+           "duration": "turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "while": "saber_tempest_sovereign",
+     "of": [
+      "conducted"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "ten_thousand_cut"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Ten-Thousand-Cut Delivery",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Deliver the same technique to it",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "deliver",
+           "again": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "while": "ten_thousand_cut"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Ten-Thousand-Cut Delivery",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Deliver the same technique to it",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "deliver",
+           "again": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "while": "ten_thousand_cut"
+    },
+    {
+     "type": "on_event",
+     "event": "passed",
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "tempest_passage",
+       "name": "Tempest Passage",
+       "per": "turn",
+       "times": "double_pb"
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 8
+         },
+         "owner_chooses_type": true
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "each_creature": true,
+     "once_group": "tempest_passage",
+     "while": "saber_tempest_sovereign"
     }
    ],
    "activation": {
@@ -1905,19 +2265,25 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "area": {
     "shape": "emanation",
-    "size_ft": 15
+    "size_ft": 15,
+    "centered_on_self": true
    },
    "while_active": [
     {
      "name": "Sever the Battlefield",
      "economy": "no_action",
      "state": "saber_tempest_sovereign",
+     "activation": {
+      "needs": [
+       "moved 30"
+      ]
+     },
      "use_limit": "text:once per scene",
      "range": {
       "kind": "self"
@@ -1944,7 +2310,8 @@
          "dice": {
           "count": 10,
           "sides": 10
-         }
+         },
+         "owner_chooses_type": true
         },
         {
          "type": "condition",
@@ -1955,8 +2322,8 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_end_of_next_turn",
-         "expires_on": "END_OF_TARGET_NEXT_TURN"
+         "expires_on": "END_OF_TARGET_NEXT_TURN",
+         "duration": "until_end_of_next_turn"
         }
        ],
        "on_success": [
@@ -2004,7 +2371,226 @@
   "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.endless_shoreline": {
    "text_sha256": "1dd0094aab34083cc5c4f506512544153948d5c66a4ee041160486f7970bedfd",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Two-Wave Delivery",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Deliver the same technique with this saber too",
+         "effects": [
+          {
+           "type": "deliver",
+           "again": true,
+           "own_cost": 2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "two_wave",
+     "limit": "once_per_turn",
+     "other_weapon": "delivered"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Two-Wave Delivery",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Deliver the same technique with this saber too",
+         "effects": [
+          {
+           "type": "deliver",
+           "again": true,
+           "own_cost": 2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "two_wave",
+     "limit": "once_per_turn",
+     "other_weapon": "delivered"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Shoreline Reversal",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Make one saber attack against it",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "while": "wielding saber",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon",
+           "strike_with": "saber",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Strike it with your Domain Armament",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "while": "armament_assault",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_melee",
+           "strike_with": "armament",
+           "count": 1,
+           "on_hit": []
+          }
+         ]
+        },
+        {
+         "label": "The protected creature moves 10 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "no_opportunity_attacks": true
+            }
+           ],
+           "who": "ally",
+           "requires_state": [
+            "receiving_mode"
+           ],
+           "range_ft": 60,
+           "sight": false,
+           "choice_name": "Who moves 10 feet?"
+          }
+         ]
+        },
+        {
+         "label": "Push it 10 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "if_size_at_most",
+           "larger": 1,
+           "applies_to": "target",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Pull it 10 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "if_size_at_most",
+           "larger": 1,
+           "applies_to": "target",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "toward"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "It can't take Reactions",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "enemy",
+     "on": "team",
+     "subject": "receiving_mode",
+     "to": "actor"
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -2017,74 +2603,989 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null,
-   "answers": [
+   "answers": null,
+   "upgrades": [
     {
-     "activation": {
-      "economy": "no_action",
-      "trigger": "A creature misses you with an attack",
-      "trigger_reading": {
-       "kind": "missed"
-      }
-     },
-     "cost": [
-      [
+     "of": [
+      "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.flowing_pair"
+     ],
+     "set": {
+      "effects": [
        {
-        "resource": "tide_flow",
-        "amount": 1
+        "type": "if_lower_cl",
+        "by": 0,
+        "applies_to": "target",
+        "effects": [
+         {
+          "type": "negate_attack",
+          "contest": "attack",
+          "by": 5,
+          "on_less": [
+           {
+            "type": "damage_modifier",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "choose_effects",
+            "name": "Shoreline Reversal",
+            "count": 1,
+            "allow_decline": true,
+            "options": [
+             {
+              "label": "Make one saber attack against it",
+              "costs": [
+               [
+                "resource:named.tide_flow",
+                1
+               ]
+              ],
+              "while": "wielding saber",
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "weapon",
+                "strike_with": "saber",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Strike it with your Domain Armament",
+              "costs": [
+               [
+                "resource:named.tide_flow",
+                1
+               ]
+              ],
+              "while": "armament_assault",
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "cultivation_melee",
+                "strike_with": "armament",
+                "count": 1,
+                "on_hit": []
+               }
+              ]
+             },
+             {
+              "label": "The protected creature moves 10 feet",
+              "costs": [
+               [
+                "resource:named.tide_flow",
+                1
+               ]
+              ],
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Push it 10 feet",
+              "costs": [
+               [
+                "resource:named.tide_flow",
+                1
+               ]
+              ],
+              "effects": [
+               {
+                "type": "if_size_at_most",
+                "larger": 1,
+                "applies_to": "target",
+                "effects": [
+                 {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "distance_ft": 10,
+                  "direction": "away"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Pull it 10 feet",
+              "costs": [
+               [
+                "resource:named.tide_flow",
+                1
+               ]
+              ],
+              "effects": [
+               {
+                "type": "if_size_at_most",
+                "larger": 1,
+                "applies_to": "target",
+                "effects": [
+                 {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "distance_ft": 10,
+                  "direction": "toward"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "It can't take Reactions",
+              "costs": [
+               [
+                "resource:named.tide_flow",
+                1
+               ]
+              ],
+              "effects": [
+               {
+                "type": "reaction_denied",
+                "applies_to": "target",
+                "expires_on": "START_OF_TARGET_NEXT_TURN",
+                "duration": "until_start_of_next_turn"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "aspect_check",
+          "name": "Cultivation Check",
+          "dc_of": "target_save_dc",
+          "applies_to": "target",
+          "on_success": [
+           {
+            "type": "negate_attack",
+            "contest": "attack",
+            "by": 5,
+            "on_less": [
+             {
+              "type": "damage_modifier",
+              "applies_to": "target",
+              "dice": {
+               "count": 2,
+               "sides": 8
+              },
+              "formula": "key_ability_modifier"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "choose_effects",
+              "name": "Shoreline Reversal",
+              "count": 1,
+              "allow_decline": true,
+              "options": [
+               {
+                "label": "Make one saber attack against it",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "while": "wielding saber",
+                "effects": [
+                 {
+                  "type": "attack",
+                  "attack_kind": "weapon",
+                  "strike_with": "saber",
+                  "count": 1,
+                  "on_hit": [
+                   {
+                    "type": "damage",
+                    "weapon_damage": true
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Strike it with your Domain Armament",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "while": "armament_assault",
+                "effects": [
+                 {
+                  "type": "attack",
+                  "attack_kind": "cultivation_melee",
+                  "strike_with": "armament",
+                  "count": 1,
+                  "on_hit": []
+                 }
+                ]
+               },
+               {
+                "label": "The protected creature moves 10 feet",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "movement",
+                  "applies_to": "self",
+                  "distance_ft": 10,
+                  "no_opportunity_attacks": true
+                 }
+                ]
+               },
+               {
+                "label": "Push it 10 feet",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "if_size_at_most",
+                  "larger": 1,
+                  "applies_to": "target",
+                  "effects": [
+                   {
+                    "type": "forced_movement",
+                    "applies_to": "target",
+                    "distance_ft": 10,
+                    "direction": "away"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Pull it 10 feet",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "if_size_at_most",
+                  "larger": 1,
+                  "applies_to": "target",
+                  "effects": [
+                   {
+                    "type": "forced_movement",
+                    "applies_to": "target",
+                    "distance_ft": 10,
+                    "direction": "toward"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "It can't take Reactions",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "reaction_denied",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_TARGET_NEXT_TURN",
+                  "duration": "until_start_of_next_turn"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "on_fail": [
+           {
+            "type": "negate_attack",
+            "contest": "attack",
+            "by": 99,
+            "on_less": [
+             {
+              "type": "damage_modifier",
+              "applies_to": "target",
+              "dice": {
+               "count": 2,
+               "sides": 8
+              },
+              "formula": "key_ability_modifier"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "choose_effects",
+              "name": "Shoreline Reversal",
+              "count": 1,
+              "allow_decline": true,
+              "options": [
+               {
+                "label": "Make one saber attack against it",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "while": "wielding saber",
+                "effects": [
+                 {
+                  "type": "attack",
+                  "attack_kind": "weapon",
+                  "strike_with": "saber",
+                  "count": 1,
+                  "on_hit": [
+                   {
+                    "type": "damage",
+                    "weapon_damage": true
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Strike it with your Domain Armament",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "while": "armament_assault",
+                "effects": [
+                 {
+                  "type": "attack",
+                  "attack_kind": "cultivation_melee",
+                  "strike_with": "armament",
+                  "count": 1,
+                  "on_hit": []
+                 }
+                ]
+               },
+               {
+                "label": "The protected creature moves 10 feet",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "movement",
+                  "applies_to": "self",
+                  "distance_ft": 10,
+                  "no_opportunity_attacks": true
+                 }
+                ]
+               },
+               {
+                "label": "Push it 10 feet",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "if_size_at_most",
+                  "larger": 1,
+                  "applies_to": "target",
+                  "effects": [
+                   {
+                    "type": "forced_movement",
+                    "applies_to": "target",
+                    "distance_ft": 10,
+                    "direction": "away"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Pull it 10 feet",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "if_size_at_most",
+                  "larger": 1,
+                  "applies_to": "target",
+                  "effects": [
+                   {
+                    "type": "forced_movement",
+                    "applies_to": "target",
+                    "distance_ft": 10,
+                    "direction": "toward"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "It can't take Reactions",
+                "costs": [
+                 [
+                  "resource:named.tide_flow",
+                  1
+                 ]
+                ],
+                "effects": [
+                 {
+                  "type": "reaction_denied",
+                  "applies_to": "target",
+                  "expires_on": "START_OF_TARGET_NEXT_TURN",
+                  "duration": "until_start_of_next_turn"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Tide Follows Tide",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Attack it with your other saber",
+            "while": "paired",
+            "costs": [
+             [
+              "resource:core.qi",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "weapon",
+              "strike_with": "off_hand",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "weapon_damage": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Attack another creature with your other saber",
+            "while": "paired",
+            "costs": [
+             [
+              "resource:core.qi",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "weapon",
+                "strike_with": "off_hand",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ],
+              "who": "hostile",
+              "exclude_first": true,
+              "range_ft": 5,
+              "choice_name": "Tide Follows Tide"
+             }
+            ]
+           },
+           {
+            "label": "Attack it with your Domain Armament",
+            "while": "armament_assault",
+            "costs": [
+             [
+              "resource:core.qi",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "cultivation_melee",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "slashing",
+                 "force"
+                ],
+                "dice": {
+                 "count": 1,
+                 "sides": 8
+                },
+                "dice_by_cl": [
+                 [
+                  1,
+                  12,
+                  1,
+                  8
+                 ],
+                 [
+                  13,
+                  16,
+                  2,
+                  8
+                 ],
+                 [
+                  17,
+                  20,
+                  3,
+                  8
+                 ]
+                ],
+                "owner_chooses_type": true
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "by": "self",
+        "with": [
+         "saber"
+        ],
+        "once_group": "tide_follows_tide",
+        "limit": "once_per_turn",
+        "own_turn": true,
+        "unless": "two_seas_become_one"
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Tide Follows Tide",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Attack it with your other saber",
+            "while": "paired",
+            "costs": [
+             [
+              "resource:core.qi",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "weapon",
+              "strike_with": "off_hand",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "weapon_damage": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Attack another creature with your other saber",
+            "while": "paired",
+            "costs": [
+             [
+              "resource:core.qi",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "weapon",
+                "strike_with": "off_hand",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ],
+              "who": "hostile",
+              "exclude_first": true,
+              "range_ft": 5,
+              "choice_name": "Tide Follows Tide"
+             }
+            ]
+           },
+           {
+            "label": "Attack it with your Domain Armament",
+            "while": "armament_assault",
+            "costs": [
+             [
+              "resource:core.qi",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "cultivation_melee",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "slashing",
+                 "force"
+                ],
+                "dice": {
+                 "count": 1,
+                 "sides": 8
+                },
+                "dice_by_cl": [
+                 [
+                  1,
+                  12,
+                  1,
+                  8
+                 ],
+                 [
+                  13,
+                  16,
+                  2,
+                  8
+                 ],
+                 [
+                  17,
+                  20,
+                  3,
+                  8
+                 ]
+                ],
+                "owner_chooses_type": true
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "by": "self",
+        "of": [
+         "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+        ],
+        "once_group": "tide_follows_tide",
+        "limit": "once_per_turn",
+        "own_turn": true,
+        "unless": "two_seas_become_one"
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Tide Follows Tide",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Attack it with your other saber",
+            "while": "paired",
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "weapon",
+              "strike_with": "off_hand",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "weapon_damage": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Attack another creature with your other saber",
+            "while": "paired",
+            "effects": [
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "weapon",
+                "strike_with": "off_hand",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ],
+              "who": "hostile",
+              "exclude_first": true,
+              "range_ft": 5,
+              "choice_name": "Tide Follows Tide"
+             }
+            ]
+           },
+           {
+            "label": "Attack it with your Domain Armament",
+            "while": "armament_assault",
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "cultivation_melee",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "slashing",
+                 "force"
+                ],
+                "dice": {
+                 "count": 1,
+                 "sides": 8
+                },
+                "dice_by_cl": [
+                 [
+                  1,
+                  12,
+                  1,
+                  8
+                 ],
+                 [
+                  13,
+                  16,
+                  2,
+                  8
+                 ],
+                 [
+                  17,
+                  20,
+                  3,
+                  8
+                 ]
+                ],
+                "owner_chooses_type": true
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "by": "self",
+        "with": [
+         "saber"
+        ],
+        "once_group": "tide_follows_tide",
+        "limit": "once_per_turn",
+        "own_turn": true,
+        "while": "two_seas_become_one"
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Tide Follows Tide",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Attack it with your other saber",
+            "while": "paired",
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "weapon",
+              "strike_with": "off_hand",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "weapon_damage": true
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Attack another creature with your other saber",
+            "while": "paired",
+            "effects": [
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "weapon",
+                "strike_with": "off_hand",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ],
+              "who": "hostile",
+              "exclude_first": true,
+              "range_ft": 5,
+              "choice_name": "Tide Follows Tide"
+             }
+            ]
+           },
+           {
+            "label": "Attack it with your Domain Armament",
+            "while": "armament_assault",
+            "effects": [
+             {
+              "type": "attack",
+              "attack_kind": "cultivation_melee",
+              "count": 1,
+              "on_hit": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "slashing",
+                 "force"
+                ],
+                "dice": {
+                 "count": 1,
+                 "sides": 8
+                },
+                "dice_by_cl": [
+                 [
+                  1,
+                  12,
+                  1,
+                  8
+                 ],
+                 [
+                  13,
+                  16,
+                  2,
+                  8
+                 ],
+                 [
+                  17,
+                  20,
+                  3,
+                  8
+                 ]
+                ],
+                "owner_chooses_type": true
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "by": "self",
+        "of": [
+         "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+        ],
+        "once_group": "tide_follows_tide",
+        "limit": "once_per_turn",
+        "own_turn": true,
+        "while": "two_seas_become_one"
+       },
+       {
+        "type": "path_passive",
+        "kind": "save_advantage",
+        "against": [
+         "disarmed"
+        ]
        }
       ]
-     ],
-     "use_limit": "once_per_round",
-     "options": [
-      {
-       "label": "Make one saber attack against the attacker",
-       "effects": [
-        {
-         "type": "attack",
-         "attack_kind": "saber",
-         "count": 1,
-         "on_hit": []
-        }
-       ]
-      },
-      {
-       "label": "Move 10 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "self",
-         "distance_ft": 10,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "label": "Push the attacker 10 feet",
-       "effects": [
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 10,
-         "direction": "away"
-        }
-       ]
-      },
-      {
-       "label": "The attacker can't take Reactions",
-       "effects": [
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
-        }
-       ]
-      }
-     ],
-     "effects": [],
-     "name": "Shoreline Reversal"
+     }
     }
    ]
   },
@@ -3557,6 +5058,19 @@
        }
       }
      ]
+    },
+    {
+     "label": "Draw or stow one weapon, Shield or implement",
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "draw",
+        "stow"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -4666,11 +6180,6 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "limit": "once_per_turn",
-     "with": [
-      "saber"
-     ],
      "effects": [
       {
        "type": "extra_damage",
@@ -4679,54 +6188,208 @@
         "slashing",
         "force"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "owner_chooses_type": true,
+       "on_hit_bonus": null
       },
       {
-       "type": "movement",
+       "type": "rider_step",
        "applies_to": "self",
        "distance_ft": 5,
-       "no_opportunity_attacks": true
+       "label": "Rising Saber",
+       "no_oa": true
       }
-     ]
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "rising_saber",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "unless": "two_seas_become_one"
     },
     {
      "type": "on_event",
      "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "formula": "pb",
+       "owner_chooses_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "label": "Rising Saber",
+       "no_oa": true
+      }
+     ],
      "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "rising_saber",
+     "own_turn": true,
      "limit": "once_per_turn",
+     "unless": "two_seas_become_one"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "formula": "pb",
+       "owner_chooses_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "label": "Rising Saber",
+       "no_oa": true
+      }
+     ],
+     "by": "self",
      "with": [
       "saber"
      ],
+     "once_group": "rising_saber",
+     "own_turn": true,
+     "limit": "once_per_turn_per_weapon",
+     "while": "two_seas_become_one"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "formula": "pb",
+       "owner_chooses_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "label": "Rising Saber",
+       "no_oa": true
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "rising_saber",
+     "own_turn": true,
+     "limit": "once_per_turn_per_weapon",
+     "while": "two_seas_become_one"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ],
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "limit": "once_per_round",
+     "self": "wielding saber|domain_armament"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.tide_flow"
+       "resource_id": "resource:named.tide_flow",
+       "flat": 1
       }
-     ]
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "tide_flow",
+     "limit": "once_per_turn",
+     "uses": [
+      [
+       14,
+       2
+      ]
+     ],
+     "other_weapon": true
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "costs": [
+     "effects": [
       {
+       "type": "gain_resource",
+       "applies_to": "self",
        "resource_id": "resource:named.tide_flow",
-       "amount": 1
+       "flat": 1
       }
      ],
-     "with": [
-      "saber"
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
      ],
+     "once_group": "tide_flow",
+     "limit": "once_per_turn",
+     "uses": [
+      [
+       14,
+       2
+      ]
+     ],
+     "other_weapon": true
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
      "effects": [
       {
        "type": "choose_effects",
        "name": "Spend Tide Flow",
        "count": 1,
+       "allow_decline": true,
        "options": [
         {
-         "label": "Additional damage",
+         "label": "More damage",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
          "effects": [
           {
            "type": "extra_damage",
@@ -4739,6 +6402,8 @@
             "count": 1,
             "sides": 8
            },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null,
            "dice_by_cl": [
             [
              1,
@@ -4764,17 +6429,50 @@
         },
         {
          "label": "Move 5 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
          "effects": [
           {
-           "type": "movement",
+           "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 5,
-           "no_opportunity_attacks": true
+           "label": "Tide Flow",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move a floating saber 10 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
           }
          ]
         },
         {
          "label": "Temporary Hit Points",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
          "effects": [
           {
            "type": "temp_hp",
@@ -4784,7 +6482,13 @@
          ]
         },
         {
-         "label": "Reduce the target's Speed by 5 feet",
+         "label": "Its Speed falls by 5 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
          "effects": [
           {
            "type": "speed",
@@ -4797,6 +6501,145 @@
         }
        ]
       }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Spend Tide Flow",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "More damage",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null,
+           "dice_by_cl": [
+            [
+             1,
+             10,
+             1,
+             8
+            ],
+            [
+             11,
+             16,
+             2,
+             8
+            ],
+            [
+             17,
+             20,
+             3,
+             8
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Move 5 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Tide Flow",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move a floating saber 10 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Its Speed falls by 5 feet",
+         "costs": [
+          [
+           "resource:named.tide_flow",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
      ]
     }
    ],
@@ -4813,8 +6656,14 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": null
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "conducts": [
+    {
+     "family": "saber",
+     "qi": 0
+    }
+   ]
   },
   "tianxia.subpath.body.sumo.feature.sumo_strike": {
    "text_sha256": "9caffc45e71a2a8a3631f6200ce04b9833b8f825a2c092e4c9bdb54945ec2951",

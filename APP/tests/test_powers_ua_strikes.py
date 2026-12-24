@@ -118,6 +118,8 @@ def test_what_lasts_until_leaving_ends_on_leaving(ability, button, held):
 @pytest.mark.parametrize("die,first,second", [(1, 4, 0), (20, 6, 0)])
 def test_the_one_who_does_the_harm_pays_for_it(die, first, second):
     f = fight(T + "karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger")
+    for _ in range(2):  # only a foe with two Imprints can be judged
+        f._give(FOE, {"type": "mark", "mark": "Debt Imprint", "applies_to": "target", "stacking": "PB"})
     cast(f, "Trial of the Ledger", die)
     lost = []
     for _ in range(2):

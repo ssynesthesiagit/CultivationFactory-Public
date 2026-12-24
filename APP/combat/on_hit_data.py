@@ -278,17 +278,19 @@ def replace_owned_zones(ctx: Any, eff: dict[str, Any]) -> None:
 
 def renamable_zones(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
     return [zone for zone in _owned_zones_of(engine, actor, eff["mechanic_ids"])
-            if zone.trigger_profile.get("name") != eff["name"]]
+            if zone.trigger_profile.get("name") != eff.get("name")]
 
 
 def rename_zone(ctx: Any, eff: dict[str, Any]) -> None:
     """Turn the actor's standing area from the listed abilities into another printed kind of itself: same squares,
     same remaining duration and Concentration, new name. ``replaces``: the kinds it counted as and no longer does.
-    ``set``: what else of the area is different now ({"obscured": "light"})."""
+    ``set``: what else of the area is different now ({"obscured": "light"}). ``also`` in place of ``name``: one more name
+    beside its own."""
     from .zones import _kinds, sync_inside
 
     for zone in renamable_zones(ctx.engine, ctx.actor, eff):
-        zone.trigger_profile.update(name=eff["name"], **(eff.get("set") or {}))
+        named = {"talents": [*(zone.trigger_profile.get("talents") or []), eff["also"]]} if eff.get("also") else {"name": eff["name"]}
+        zone.trigger_profile.update(**named, **(eff.get("set") or {}))
         if eff.get("replaces"):
             zone.trigger_profile["profile"] = {**(zone.trigger_profile.get("profile") or {}), "counts_as": [
                 kind for kind in _kinds(zone.trigger_profile) if kind not in eff["replaces"]]}

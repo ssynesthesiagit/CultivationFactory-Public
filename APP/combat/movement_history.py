@@ -82,6 +82,44 @@ def willing_distance(engine,actor):
     return total
 
 
+def descended_ft(engine, actor):
+    """The feet it has come down since its latest turn began, falling or by its own movement."""
+    total = 0
+    for event in reversed(engine.events):
+        if event.event_type == 'TURN_STARTED' and event.actor_id == actor.entity_id:
+            break
+        if event.event_type == 'MOVEMENT_COMMITTED' and event.actor_id == actor.entity_id and not event.payload.get('teleport'):
+            path = [int(cell.get('z') or 0) for cell in event.payload.get('path') or ()]
+            total += sum(max(0, a - b) for a, b in zip(path, path[1:])) * 5
+    return total
+
+
+def leapt_ft(engine, actor):
+    """The feet it has jumped since its latest turn began."""
+    return sum(max(engine.grid.distance_ft(path[0], path[-1]), int(path[-1].z - path[0].z) * 5)
+               for payload, path in _turn_paths(engine, actor) if payload.get('movement_mode') == 'jump')
+
+
+def passed_ft(engine, actor):
+    """The feet it has walked since its latest turn began right beside a wall or pillar, or beside a creature larger than itself."""
+    size = engine._footprint(actor.entity_id).width_cells
+    solid = set(engine.grid.blocked) | {cell for other in engine.state.actors.values() if other.active
+                                        and engine._footprint(other.entity_id).width_cells > size for cell in engine._actor_cells(other)}
+    return 5 * sum(any((cell.x + dx, cell.y + dy) in solid for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                   for _payload, path in _turn_paths(engine, actor) for cell in path[1:])
+
+
+def _turn_paths(engine, actor):
+    """Each willing movement since its latest turn began, with its route."""
+    for event in reversed(engine.events):
+        if event.event_type == 'TURN_STARTED' and event.actor_id == actor.entity_id:
+            break
+        payload = event.payload or {}
+        if event.event_type == 'MOVEMENT_COMMITTED' and event.actor_id == actor.entity_id and not payload.get('forced') and not payload.get('teleport') \
+                and len(path := willing_route(payload)) > 1:
+            yield payload, path
+
+
 def latest_start(engine, who):
     """Where its latest movement began."""
     return next((Position.model_validate(event.payload['path'][0]) for event in reversed(engine.events)

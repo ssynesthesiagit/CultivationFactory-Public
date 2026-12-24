@@ -768,8 +768,8 @@
        "applies_to": "target",
        "avoid": "ally",
        "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:102",
-       "origin": "reviewed"
+       "origin": "reviewed",
+       "area": "array"
       }
      ],
      "on_success": [],
@@ -796,14 +796,26 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "trigger_reading": [
+     {
+      "kind": "moved",
+      "crosses": "set array"
+     },
+     {
+      "kind": "creature_turn_start",
+      "where": {
+       "actor": "inside array"
+      }
+     }
+    ]
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.double_team_reaction": {
    "text_sha256": "6419a0cd6332b08c08fd127632e7acaa3182f7129c63ddaa093dfd7bdfbf1035",
@@ -1345,6 +1357,58 @@
        "parent_condition": "ink_edict",
        "menu": "ink_edict",
        "option": "Shapeshift"
+      },
+      {
+       "type": "condition",
+       "condition": "commands_sealed",
+       "condition_label": "Black-Seal Edict: no commands",
+       "applies_to": "target",
+       "duration": "concentration",
+       "parent_condition": "ink_edict",
+       "menu": "ink_edict",
+       "option": "Speak commands",
+       "condition_data": {
+        "rule": {
+         "no_commands": true,
+         "bars_named": [
+          "command"
+         ]
+        }
+       }
+      },
+      {
+       "type": "chosen_weapon",
+       "menu": "ink_edict",
+       "option": "Draw a marked weapon",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "weapon_sealed",
+         "condition_label": "Black-Seal Edict: it cannot draw this weapon",
+         "applies_to": "target",
+         "duration": "concentration",
+         "parent_condition": "ink_edict",
+         "condition_data": {
+          "rule": {
+           "no_draw": true
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "place_sealed",
+       "condition_label": "Black-Seal Edict: bound within 30 feet of its spot",
+       "applies_to": "target",
+       "duration": "concentration",
+       "parent_condition": "ink_edict",
+       "menu": "ink_edict",
+       "option": "Move more than 30 feet from a point",
+       "condition_data": {
+        "tether_ft": 30,
+        "tether_here": true
+       }
       }
      ],
      "on_success": [],
@@ -1374,7 +1438,7 @@
     "text": "One creature bearing one of your Ink Marks.",
     "requires_mark": "Ink Mark"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag": {
    "text_sha256": "18cc12c577c6070c907cf7cd81befc2155bfccd36cec66770b42ea96351b2352",

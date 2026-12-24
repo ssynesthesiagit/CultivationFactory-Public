@@ -239,13 +239,18 @@ def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None = No
 
 
 def leaving_space(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
-    """A creature is about to leave its space (leaves_space): asked as a move begins, and on the step out of the watcher's reach."""
+    """A creature is about to leave its space (leaves_space): asked as a move begins, and on the step out of the watcher's reach; a
+    reading that says "leaving" an area of the watcher: on the step out of that area."""
+    from . import zones
     from .movement_steps import context
     from .typed_reactions import dispatch_creature_reactions, physical_melee_reach
 
     first = not context(engine, mover).get("travelled_ft")
 
-    def asked(_row: dict[str, Any], watcher: Any) -> bool:
+    def asked(row: dict[str, Any], watcher: Any) -> bool:
+        if (row.get("where") or {}).get("leaving"):
+            areas = zones.owned(engine, watcher, row["where"]["leaving"])
+            return any(zones._inside(engine, mover, zone) for zone in areas) and not any(zones._inside(engine, mover, zone, nxt) for zone in areas)
         reach = physical_melee_reach(engine, watcher) or 5
         return first or engine._distance_actor_to_actor(watcher, mover) <= reach < engine._distance_actor_to_actor(watcher, mover, target_position=nxt)
 

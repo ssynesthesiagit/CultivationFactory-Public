@@ -636,7 +636,11 @@ from typing import Any
 def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
     """"It uses its movement to move toward you by the safest available route" (``direction`` "toward" or "away"): the creature
     walks with its own movement, never into a danger it can see, and has no movement left afterwards."""
+    from .typed_executor import condition_immune
+
     engine, walker, aim = ctx.engine, ctx.target, ctx.actor.position
+    if condition_immune(engine, walker, "compelled_walk", int(ctx.numbers.get("cl") or 1), ctx.actor):
+        return
     toward = row["direction"] == "toward"
     gap = lambda square: max(5, engine.grid.distance_ft(square, aim)) if toward else -engine.grid.distance_ft(square, aim)  # noqa: E731
     routes = [move for move in engine._movement_candidates(walker) if gap(move.destination) < gap(walker.position) and not move.metadata["hazard_exposure"]]
@@ -945,7 +949,7 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
         cells = area_cells(engine, actor.position, ctx.damage_cache['_checkpoint_aim'], ctx.typed['area'])
         options = {key: c for key, c in options.items()
                    if min(engine.grid.distance_ft(c.destination, cell) for cell in cells) == engine.grid.square_size_ft}
-    toward_id = str(row.get('toward_id') or '')
+    toward_id = str(row.get('toward_id') or (ctx.target.entity_id if row.get('toward') == 'target' and ctx.target else ''))
     if toward_id and options:
         options = {key: candidate for key, candidate in options.items() if ends_no_farther(engine, actor, candidate, toward_id)}
     if row.get('toward_mark'):  # nearer to a creature or place that bears the user's mark

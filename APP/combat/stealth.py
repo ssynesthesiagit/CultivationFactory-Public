@@ -120,6 +120,8 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
     if iid is None:
         return
     for row in motion._active(engine, actor, "hide_kept"):
+        if row.get("of") and source not in row["of"]:
+            continue
         if row["on"] == "drop" and hit and target.current_hp <= 0:
             total = int((actor.conditions[iid].data or {}).get("stealth_total") or HIDE_DC)
             if all(passive_score(ordinary_check_bonus(engine, foe, "WIS", "Perception") or 0) < total

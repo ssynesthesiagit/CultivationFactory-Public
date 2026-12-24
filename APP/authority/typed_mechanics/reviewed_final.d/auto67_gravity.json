@@ -2,14 +2,130 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.talent.gravity.weight_arts#falling_hammer": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       2,
+       6
+      ],
+      [
+       5,
+       9,
+       3,
+       6
+      ],
+      [
+       10,
+       10,
+       4,
+       6
+      ],
+      [
+       11,
+       14,
+       5,
+       6
+      ],
+      [
+       15,
+       40,
+       6,
+       6
+      ]
+     ],
+     "damage_types": [
+      "force"
+     ],
+     "on_hit_bonus": null
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "rider_menu",
+       "id": "gravity_heavying",
+       "count": 1,
+       "label": "Push 5 feet, pull 5 feet or knock Prone",
+       "options": [
+        {
+         "id": "push",
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "id": "pull",
+         "label": "Pull it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ]
+        },
+        {
+         "id": "prone",
+         "label": "Knock it Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": null
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "weapon": true,
+      "melee": true,
+      "self": [
+       "body_heavying",
+       "descended 10"
+      ]
+     }
+    },
+    "keeps_compiling": true
    },
    "cost": [],
    "duration": {
@@ -18,7 +134,95 @@
     "concentration": false
    },
    "text_sha256": "78267f70946ac14781b7acf480bbcfca31110fb5a9a5460ee36006f961000fdf",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE",
+   "free": true,
+   "once": "turn",
+   "once_group": "weighted_strike",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "weapon": true,
+        "melee": true,
+        "self": [
+         "body_lightening",
+         "descended 10"
+        ]
+       }
+      }
+     },
+     "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE",
+     "free": true,
+     "cost": [],
+     "once": "turn",
+     "once_group": "weighted_strike",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         2,
+         6
+        ],
+        [
+         5,
+         9,
+         3,
+         6
+        ],
+        [
+         10,
+         10,
+         4,
+         6
+        ],
+        [
+         11,
+         14,
+         5,
+         6
+        ],
+        [
+         15,
+         40,
+         6,
+         6
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "label": "Lightening Blow"
+      },
+      {
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "on": "the next Opportunity Attack it makes"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.gravity.weight_arts_counters#reverse_gravity_step": {
    "text_sha256": "c0762e486313312f80dcfc5a345ce95e7e8d0cacb22f227e6c8140807066f194",
@@ -153,37 +357,7 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "distance_ft": 20,
-     "duration": "concentration",
-     "triggers": [
-      {
-       "on": [
-        "enter",
-        "start"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "enemies_in_area",
-         "ability": "str",
-         "dc": "technique_save_dc",
-         "on_fail": [],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96",
-         "origin": "reviewed"
-        }
-       ]
-      }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:96",
-     "origin": "reviewed"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -219,7 +393,478 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Down is north",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              0,
+              -1
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is north-east",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              1,
+              -1
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is east",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              1,
+              0
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is south-east",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              1,
+              1
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is south",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              0,
+              1
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is south-west",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              -1,
+              1
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is west",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              -1,
+              0
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is north-west",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 40,
+             "in_area": true,
+             "heading": [
+              -1,
+              -1
+             ],
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning"
+               ],
+               "dice": {
+                "count_formula": "trigger_tens",
+                "sides": 6
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Down is up",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 20,
+       "duration": "concentration",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "up"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#falling_star_calamity": {
    "text_sha256": "fe08d36f23ff675154d7480f6de5a29c142395b8cc246cfc82f61413dc320379",
@@ -383,114 +1028,83 @@
    ],
    "effects": [
     {
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "ability": "none",
-       "applies_to": "creatures_in_area",
-       "condition": "none",
-       "damage_types": [
-        "force"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 8,
-        "count_formula": null,
-        "sides": 8
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:101",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "damage"
-      },
-      {
-       "ability": "none",
-       "applies_to": "creatures_in_area",
-       "condition": "prone",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:101",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "condition"
-      }
-     ],
-     "on_success": [
-      {
-       "ability": "none",
-       "applies_to": "creatures_in_area",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:101",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "half_damage"
-      }
-     ],
-     "origin": "model_v2",
-     "type": "save"
+     "type": "state",
+     "name": "star_fall",
+     "label": "Meteoric Descent: the fall does you no harm",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "rule": {
+      "fall_damage_immune": true
+     }
     },
     {
-     "ability": "none",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 15,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:101",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "zone"
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": "any",
+     "range_ft": 15,
+     "sight": false,
+     "choose": false,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 8,
+          "sides": 8,
+          "plus_formula": "trigger_tens_20_4"
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "duration": "instant"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "special",
+    "economy": "no_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
-   },
-   "area": {
-    "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:101",
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": false,
-      "choice": false,
-      "enemy": false,
-      "in_area": true,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "85d390d7d05e1c6a4f1857a6520a7c2d59a9f9bda7906db8b81373a5c29d3365": "hostile"
+    "trigger": "You come down 20 feet or more",
+    "trigger_reading": [
+     {
+      "kind": "descends",
+      "includes_self": true,
+      "range_ft": 0,
+      "where": {
+       "on": "self",
+       "least": 20
+      }
      }
-    },
-    "shape": "sphere",
-    "size_ft": 15,
-    "source": "text"
+    ]
    },
+   "area": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   }
  }
 }

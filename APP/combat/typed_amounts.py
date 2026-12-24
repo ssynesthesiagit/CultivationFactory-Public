@@ -68,6 +68,8 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
     if name == 'half_pb_up':
         # "½ PB rounds (rounded up)": the printed rounding up of half a Proficiency Bonus
         return (int(numbers.get('pb', 0)) + 1) // 2, None
+    if name == 'pb_x_cl':
+        return int(numbers.get('pb', 0)) * int(numbers.get('cl', 0)), None
     if name in {'double_pb', 'triple_pb'}:
         return int(numbers.get('pb', 0)) * (2 if name == 'double_pb' else 3), None
     if name == 'cl_x5':
@@ -80,8 +82,13 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return int(numbers.get('key_mod', 0)), None
     if name == 'half_trigger_damage':
         return min(int(trigger_damage or 0) // 2, 5 * int(numbers.get('cl', 1) or 1)), None
+    if name == 'half_trigger_up':  # the same, rounded up
+        return (int(trigger_damage or 0) + 1) // 2, None
     if name == 'half_trigger':  # half of whatever the event brought: damage, healing, feet
         return int(trigger_damage or 0) // 2, None
+    if name.startswith('trigger_tens'):  # the tens of feet the event brought: "trigger_tens", or "trigger_tens_20_4": only those over 20, at most 4
+        over, most = [int(part) for part in name.split('_')[2:]] or (0, 20)
+        return max(0, min(most, (int(trigger_damage or 0) - over) // 10)), None
     if name == 'trigger_damage_to_double_pb':
         return min(int(trigger_damage or 0), 2 * int(numbers.get('pb', 0))), None
     if name in {'trigger_damage', 'trigger_damage_to_cl_x3', 'trigger_damage_to_cl_x10'}:
@@ -304,6 +311,8 @@ def formula_bounds(name, numbers=None, *, ability_mods=None, weapon=None):
     if name == 'half_pb':
         # ``//`` floors, and pb is nonnegative, so each end floors with it.
         return _floor_half(_input_bounds('pb', values))
+    if name == 'pb_x_cl':
+        return int(numbers.get('pb', 0)) * int(numbers.get('cl', 0)), None
     if name in {'double_pb', 'triple_pb'}:
         return _scale(_input_bounds('pb', values), 2 if name == 'double_pb' else 3)
     if name == 'cl_x5':
@@ -361,6 +370,8 @@ def dice_terms(spec, *, flat=0, formula=None, resolve):
     count = spec.get('count')
     if count is None and spec.get('count_formula'):
         count = resolve(spec['count_formula'])
+    if spec.get('plus_formula'):
+        count = int(count or 0) + resolve(spec['plus_formula'])
     modifier = int(spec.get('bonus') or 0) + resolve(spec.get('bonus_formula')) + int(flat or 0) + resolve(formula)
     return int(count or 0), int(spec.get('sides') or 0), modifier
 

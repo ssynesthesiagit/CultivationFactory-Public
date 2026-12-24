@@ -183,8 +183,6 @@ class Table:
                         scene.actor["data"].update(trial="offered", offer=offer)
                         scene.keep()
                     return self._show(party_id, busy=False)
-                if kind == "sleep" and scene.actor["data"].get("dao"):
-                    self._dream(party_id, scene, model)
                 if kind == "fight" and not (text := self._board(scene, text)):
                     return self._show(party_id, busy=False)
                 mercy = dropped = None
@@ -192,9 +190,11 @@ class Table:
                     mercy = scene.actor["data"].pop("mercy", None)
                     dropped = None if "ring" in scene.actor["data"] else scene.party["data"].pop("fight", None)  # in the ring they wait
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
-                said, meant = text, kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene)))
+                said, meant = text, kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene)))
                 if meant:
                     kind, text = meant
+                if kind == "sleep" and scene.actor["data"].get("dao"):
+                    self._dream(party_id, scene, model)
                 if kind not in ("open", "you", "ask"):
                     with world.saving():
                         if meant:

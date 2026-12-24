@@ -5,7 +5,7 @@
    "text_sha256": "71e4e262b1154d21b7205427e0e5f73c201bd57135d46a9c007dab97fc5d5256",
    "activation": {
     "economy": "passive",
-    "trigger": "You hit a creature with a greatbow-family weapon attack, Greatbow Domain Armament Attack, or greatbow-delivered technique",
+    "trigger": null,
     "requirement": null,
     "source": "reviewed_final",
     "modifies": null
@@ -16,57 +16,129 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "limit": "once_per_turn",
-     "with": [
-      "bow"
-     ],
-     "costs": [
-      {
-       "resource_id": "resource:core.qi",
-       "amount": 2
-      }
-     ],
      "effects": [
       {
        "type": "save",
        "ability": "str",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
-         "type": "rider_repeat_group",
-         "name": "Sky Nail",
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "direction": "down"
+        },
+        {
+         "type": "condition",
+         "condition": "sky_nail",
+         "applies_to": "target",
          "duration": "one_minute",
-         "effects": [
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -999,
-           "movement_mode": "fly",
-           "duration": "one_minute",
-           "origin": "reviewed"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "duration": "one_minute",
-           "origin": "reviewed"
-          },
-          {
-           "type": "condition",
-           "condition": "cannot_willingly_teleport",
-           "condition_label": "Sky Nail",
-           "applies_to": "target",
-           "duration": "one_minute",
-           "repeat_save": {
-            "ability": "STR",
-            "when": "end"
-           },
-           "origin": "reviewed"
+         "condition_data": {
+          "label": "Sky Nail: cannot fly, teleport willingly or turn incorporeal",
+          "rule": {
+           "flight_disabled": true,
+           "no_willing_teleport": true,
+           "no_phasing": true,
+           "speed_delta": -10
           }
+         },
+         "repeat_save": {
+          "ability": "STR",
+          "when": "end"
+         }
+        },
+        {
+         "type": "bound_object",
+         "name": "Sky Nail",
+         "ac": "save_dc",
+         "hp": "3*pb",
+         "guards": [
+          "sky_nail"
          ],
-         "origin": "reviewed"
+         "guards_zone": false,
+         "at": "beside",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ]
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "sky_nail"
+         ],
+         "kind": "check",
+         "help": true,
+         "name": "Pull out the Sky Nail",
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "cultivation": "or",
+         "on_success": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "sky_nail"
+         ],
+         "kind": "check",
+         "help": true,
+         "name": "Draw the Sky Nail as a healer",
+         "abilities": [
+          "WIS"
+         ],
+         "skill": "Medicine"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Nail to the Earth",
+         "count": 1,
+         "allow_decline": true,
+         "while_target": "grounded",
+         "options": [
+          {
+           "label": "Pin it to the ground",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "nailed_to_the_earth",
+             "applies_to": "target",
+             "duration": "until_start_of_its_next_turn",
+             "condition_data": {
+              "label": "Nailed to the Earth: Speed 0",
+              "rule": {
+               "speed_zero": true
+              }
+             }
+            },
+            {
+             "type": "cannot_stand",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "label": "Nailed to the Earth"
+            }
+           ]
+          }
+         ]
         }
        ],
        "on_success": [
@@ -75,19 +147,201 @@
          "applies_to": "target",
          "flat": -20,
          "movement_mode": "fly",
-         "duration": "until_start_of_next_turn",
-         "origin": "reviewed"
+         "duration": "until_start_of_your_next_turn"
         },
         {
          "type": "condition",
-         "condition": "cannot_willingly_teleport",
-         "condition_label": "Sky Nail",
+         "condition": "sky_nail_grazed",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "origin": "reviewed"
+         "duration": "until_start_of_your_next_turn",
+         "condition_data": {
+          "label": "Cannot teleport willingly",
+          "rule": {
+           "no_willing_teleport": true
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "bow"
+     ],
+     "once_group": "sky_nail",
+     "subject": "not sky_nail",
+     "limit": "once_per_turn",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "direction": "down"
+        },
+        {
+         "type": "condition",
+         "condition": "sky_nail",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "condition_data": {
+          "label": "Sky Nail: cannot fly, teleport willingly or turn incorporeal",
+          "rule": {
+           "flight_disabled": true,
+           "no_willing_teleport": true,
+           "no_phasing": true,
+           "speed_delta": -10
+          }
+         },
+         "repeat_save": {
+          "ability": "STR",
+          "when": "end"
+         }
+        },
+        {
+         "type": "bound_object",
+         "name": "Sky Nail",
+         "ac": "save_dc",
+         "hp": "3*pb",
+         "guards": [
+          "sky_nail"
+         ],
+         "guards_zone": false,
+         "at": "beside",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ]
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "sky_nail"
+         ],
+         "kind": "check",
+         "help": true,
+         "name": "Pull out the Sky Nail",
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "cultivation": "or",
+         "on_success": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "sky_nail"
+         ],
+         "kind": "check",
+         "help": true,
+         "name": "Draw the Sky Nail as a healer",
+         "abilities": [
+          "WIS"
+         ],
+         "skill": "Medicine"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Nail to the Earth",
+         "count": 1,
+         "allow_decline": true,
+         "while_target": "grounded",
+         "options": [
+          {
+           "label": "Pin it to the ground",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "nailed_to_the_earth",
+             "applies_to": "target",
+             "duration": "until_start_of_its_next_turn",
+             "condition_data": {
+              "label": "Nailed to the Earth: Speed 0",
+              "rule": {
+               "speed_zero": true
+              }
+             }
+            },
+            {
+             "type": "cannot_stand",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "label": "Nailed to the Earth"
+            }
+           ]
+          }
+         ]
         }
        ],
-       "origin": "reviewed"
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -20,
+         "movement_mode": "fly",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "condition",
+         "condition": "sky_nail_grazed",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "condition_data": {
+          "label": "Cannot teleport willingly",
+          "rule": {
+           "no_willing_teleport": true
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "sky_nail",
+     "subject": "not sky_nail",
+     "limit": "once_per_turn",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
       }
      ]
     }
@@ -97,7 +351,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null
   }
  }

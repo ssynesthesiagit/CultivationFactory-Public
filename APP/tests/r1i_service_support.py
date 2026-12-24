@@ -82,6 +82,9 @@ def fixture(tmp_path, talents, *, foe_ac=14, seed="R1I-SERVICE", owner_dc=50, ow
                 a.update(selection="USE", option_ids=(p["choice"].get("preferred") or [p["choice"]["options"][0]["id"]])[:1])
             answers.append(a)
         raise AssertionError("too many prompts")
+    menu = table.state(mid)["menu"]
+    if menu["actions"][0].get("source_definition_id") == "system:combat.fight_setup":
+        commit(menu["actions"][0]["options"][0]["candidate_id"])  # the opening questions come before the first turn
     if before_turns is not None:
         before_turns(combat, table, mid, send, commit)
     while table.state(mid)["menu"]["actor_id"] != OWNER:

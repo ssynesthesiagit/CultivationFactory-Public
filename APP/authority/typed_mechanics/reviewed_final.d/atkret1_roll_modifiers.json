@@ -41,7 +41,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -225,6 +225,26 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "by": "team",
+     "actor": "frozen_ward",
+     "to": "other",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "cold"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -250,7 +270,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": null,
    "answers": [
     {
@@ -351,6 +371,13 @@
        },
        "on": "the triggering save",
        "stance": "helpful"
+      },
+      {
+       "type": "state",
+       "name": "frozen_ward",
+       "label": "Frozen Trajectory: 4d8 Cold back at the source on a pass",
+       "duration": "turn",
+       "applies_to": "ally"
       }
      ]
     }

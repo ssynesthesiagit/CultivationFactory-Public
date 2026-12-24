@@ -38,7 +38,33 @@
    "target": {
     "text": "One willing creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Ledger Override: force a reroll",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "auspice_harmonizing_cup",
+       "label": "Harmonizing Cup: may force a reroll",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empty_road_auspice": {
    "text_sha256": "98f50ddaf7fa9829bbf62f65783f8a88a4bb936923a70c968786e7a50f96886d",
@@ -96,7 +122,33 @@
    "target": {
     "text": "One willing creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Ledger Override: reroll a failed save",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "auspice_empty_road",
+       "label": "Empty Road: may reroll a failed save",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
   }
  }
 }

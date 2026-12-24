@@ -88,29 +88,70 @@
    "automation_coverage": "FULL"
   },
   "insight.tide-court-footwork": {
-   "text_sha256": "fd06197074764d572a939d87ce2b1f257e8670b95ae2bcd929bb03427d3f6251",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "passed_through",
+     "by": "team",
+     "on": "enemy",
+     "actor": "inside court of the endless tide",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Soaked",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
-   "cost": [],
-   "use_limit": null,
    "activation": {
     "economy": "passive",
     "source": "reviewed_final",
     "trigger": null,
     "requirement": null
    },
-   "options": null,
    "range": null,
    "area": null,
-   "target": null,
-   "after": null,
-   "min_cp_cost": null,
+   "cost": [],
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "fd06197074764d572a939d87ce2b1f257e8670b95ae2bcd929bb03427d3f6251",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.water.court_of_the_endless_tide_domain"
+     ],
+     "zone": {
+      "inside": [
+       {
+        "id": "tide_court_footwork",
+        "who": "ally",
+        "name": "Tide-Court Footwork",
+        "reading": "May move through hostile creatures' spaces.",
+        "passive_traits": [
+         {
+          "kind": "crosses_creatures"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

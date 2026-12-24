@@ -7,6 +7,15 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "Flowing Passage",
+     "at_once": 1,
+     "wall": {
+      "length_ft": 30,
+      "height_ft": 5,
+      "thick_ft": 5,
+      "see_through": true,
+      "blocks_movement": false
+     },
      "inside": [
       {
        "id": "flowing_passage",
@@ -20,24 +29,25 @@
         }
        ],
        "rule": {
-        "ignore_difficult": true
+        "ignore_difficult": true,
+        "firm_ground": [
+         "water"
+        ],
+        "unprovoking": "first"
        }
       }
-     ],
-     "at_once": 1
+     ]
     }
    ],
    "modifier": null,
    "options": null,
    "area": {
-    "shape": "line",
+    "shape": "wall",
     "size_ft": 30,
-    "placed": true,
-    "width_ft": 5
+    "thick_ft": 5,
+    "placed": true
    },
-   "target": {
-    "text": "One visible point"
-   },
+   "target": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -62,7 +72,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

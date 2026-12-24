@@ -15,7 +15,7 @@ movement_pass_through hook (combat/ext/__init__.py), which is default-inert.
 """
 from . import relations
 from .dynamic_size import CATEGORIES, current_category
-from .source_compilation import has_trait
+from .source_compilation import _traits, has_trait
 
 
 # Named conditions that are the Incapacitated condition or include it (Paralyzed, Petrified, Stunned and
@@ -56,6 +56,12 @@ def passable(engine, mover, other):
     gap = abs(CATEGORIES.index(current_category(engine, mover))
               - CATEGORIES.index(current_category(engine, other)))
     return gap >= 2
+
+
+def free_through(engine, mover, other):
+    """True when a trait of the mover takes it through this enemy's space at no extra cost."""
+    return relations.relation(engine, mover, other) != relations.ALLY and any(
+        row.get("hostile") == "free" for row in _traits(engine, mover, "crosses_creatures"))
 
 
 def passable_occupants(engine, mover):

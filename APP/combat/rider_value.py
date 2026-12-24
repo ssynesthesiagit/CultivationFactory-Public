@@ -66,7 +66,7 @@ ACTION_PREPARATION = Fraction(1, 2)
 LASTING_WORTH = 2
 LASTING_WORTH_PER_POINT = 4
 LASTING_KINDS = frozenset({
-    "ac_becomes", "ac_bonus", "advantage", "choose_effects", "condition", "disadvantage", "extra_targets", "general_flight",
+    "ac_becomes", "ac_bonus", "armor_ac_lost", "advantage", "choose_effects", "condition", "disadvantage", "extra_targets", "general_flight",
     "healing_reduction", "immunity", "mark", "on_event", "ongoing", "path_passive", "reaction_denied", "resistance",
     "rider_damage_state", "roll_modifier", "singleton_benefit", "speed", "stance", "state", "summon", "temp_hp", "zone"})
 _DISABLED = ("inert", "gm_only", "manual", "setting_only", "player_only")

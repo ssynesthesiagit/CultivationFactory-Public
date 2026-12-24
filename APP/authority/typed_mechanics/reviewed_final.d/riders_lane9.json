@@ -86,6 +86,20 @@
      "applies_to": "self",
      "duration": "concentration",
      "label": "Formation Array"
+    },
+    {
+     "type": "bound_object",
+     "name": "Array Eye",
+     "kind": "eye",
+     "material": "jade",
+     "ac": 13,
+     "hp": "5+cl",
+     "guards_zone": true,
+     "native_lifecycle": true,
+     "immune": [
+      "POISON",
+      "PSYCHIC"
+     ]
     }
    ],
    "activation": {
@@ -173,9 +187,55 @@
     "concentration": false
    },
    "target": {
+    "kind": "self",
     "text": "a Node or Eye"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Heal the Eye",
+     "effects": [
+      {
+       "type": "mend_object",
+       "bound": "Array Eye",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier"
+      }
+     ]
+    },
+    {
+     "label": "Clear the disruption",
+     "effects": [
+      {
+       "type": "restore_area",
+       "mark": "array"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.formations.new_pattern_layers_layering#binding_array": {
    "text_sha256": "9de36d0f89bf7fd56ef04d8280600338a2b3a0e0e8dd407c23de558b1b2f1601",
@@ -444,7 +504,16 @@
   },
   "tianxia.talent.formations.formation_compass_disrupt_node_breaking#disrupt_node": {
    "text_sha256": "79cf783e9b65787868f83ee97dd2e66a63552a3b6bde94643c543596957abf99",
-   "effects": [],
+   "effects": [
+    {
+     "type": "suppress_area",
+     "check": {
+      "name": "Formation Check"
+     },
+     "section": "all",
+     "until": "start_of_your_next_turn"
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -456,7 +525,7 @@
     "feet": 60
    },
    "area": null,
-   "cost": [],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -466,7 +535,7 @@
    "target": {
     "text": "an enemy Node/Eye"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.formations.new_pattern_layers_layering#elemental_killing_array": {
    "text_sha256": "3822de862ae10a85efda4eee013469138d23a1daccc55ca620989f367a19687c",
@@ -2381,29 +2450,57 @@
    "text_sha256": "2efb33fc8b0efdcc894b7243f50b7151ac263dc59d7fe87e33ca7dac9a3f3fe9",
    "effects": [
     {
-     "type": "spend_resource",
+     "type": "let_go"
+    },
+    {
+     "type": "state",
+     "name": "auxiliary_eye",
+     "label": "Auxiliary Eye: you hold the array for 1 round",
      "applies_to": "self",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:108",
-     "origin": "model_v2"
+     "duration": {
+      "kind": "rounds",
+      "amount": 1
+     },
+     "on_expire": [
+      {
+       "type": "end_concentration",
+       "of": [
+        "FORMATIONS_BASE_SET_ARRAY"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "if its Eye breaks",
+    "trigger": "When the Eye of your array would break while you are inside it",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "object_would_break",
+      "includes_self": true,
+      "of": [
+       "FORMATIONS_BASE_SET_ARRAY"
+      ],
+      "where": {
+       "on": "self",
+       "subject": "inside array"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -2411,7 +2508,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass": {
    "text_sha256": "79cf783e9b65787868f83ee97dd2e66a63552a3b6bde94643c543596957abf99",
@@ -2824,29 +2921,39 @@
    "text_sha256": "d9ddf5658359fa6cf7da90af6c244cb7494ccc7d3e3d60f9004753e1fd5c67cb",
    "effects": [
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:57",
-     "origin": "model_v2"
+     "type": "repair",
+     "hold_at": 1
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "a destroyed Node/Eye",
+    "trigger": "When a Node or Eye of your array would be destroyed",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "object_would_break",
+      "includes_self": true,
+      "of": [
+       "FORMATIONS_BASE_SET_ARRAY"
+      ],
+      "where": {
+       "on": "self"
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -2854,7 +2961,22 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "FORMATIONS_BASE_SET_ARRAY"
+     ],
+     "effects": [
+      {
+       "type": "bound_object",
+       "raises": "Set Array",
+       "ac": 13,
+       "hp": "5+2*cl"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern": {
    "text_sha256": "569e13719758ea27a905f28e3d5cd6f8f77d1e30d96dbeed4a38a6cfc1f6957a",
@@ -3400,7 +3522,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3431,12 +3553,30 @@
    "text_sha256": "6fd2fd131be2392758982da41dce36f8f04564c808e20906a5c9b74e0ba2af54",
    "effects": [
     {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "type": "extra_targets",
+     "count": "any",
+     "who": "hostile",
+     "in_my_zone": true,
+     "range_from_user": false,
+     "range_ft": 120,
+     "sight": false,
+     "choice_name": "Turn the Battlefield Inside Out",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "swap_places",
+         "with": "own ally",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
    "activation": {
@@ -3449,11 +3589,7 @@
     "kind": "feet",
     "feet": 120
    },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "One Formation Array you control"
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -3469,8 +3605,11 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": {
+    "kind": "self",
+    "text": "One Formation Array you control"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.formations.rapid_array_node": {
    "text_sha256": "ebc5b3ff510c09c4569ea855a01a88b701548f05240b4a9663dc83be5d165093",
@@ -3608,7 +3747,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3681,6 +3820,14 @@
             ]
            }
           ]
+         },
+         {
+          "type": "mark",
+          "mark": "Nine Palaces",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
          }
         ]
        },
@@ -3757,6 +3904,102 @@
               "ends": [
                "harmonized_killing_line"
               ]
+             }
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Nine Palaces",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "who": "hostile",
+        "choose": false,
+        "sight": false,
+        "range_ft": 120,
+        "requires_mark": "Nine Palaces",
+        "fewest": 2,
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "area": {
+           "shape": "between",
+           "size_ft": 5
+          },
+          "name": "Flow Line",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          },
+          "triggers": [
+           {
+            "on": [
+             "created"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "on_fail": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                 "count": 6,
+                 "sides": 8
+                },
+                "damage_types": [
+                 "force",
+                 "acid",
+                 "cold",
+                 "fire",
+                 "lightning",
+                 "thunder",
+                 "poison",
+                 "necrotic",
+                 "radiant",
+                 "psychic",
+                 "slashing",
+                 "piercing",
+                 "bludgeoning"
+                ]
+               }
+              ],
+              "on_success": [
+               {
+                "type": "half_damage",
+                "applies_to": "target"
+               }
+              ],
+              "save_damage_shared": true
+             }
+            ]
+           },
+           {
+            "on": [
+             "enter"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force"
+              ],
+              "formula": "cl"
              }
             ]
            }
@@ -3935,20 +4178,7 @@
   "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#array_that_swallows_the_attack": {
    "text_sha256": "9ce32e921b2fbfb1986b818db1fbcbaed1c1b4780e259b952a6a733d92b1a521",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Formation Devours Technique"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When you use Formation Devours Technique and succeed",
@@ -3966,7 +4196,270 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_devours_technique"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Cut its damage",
+        "effects": [
+         {
+          "type": "counter_technique",
+          "answers_hostile": true,
+          "on_win": [
+           {
+            "type": "extra_targets",
+            "count": "any",
+            "who": "ally",
+            "choose": false,
+            "in_my_zone": true,
+            "range_from_user": false,
+            "sight": false,
+            "effects": [
+             {
+              "type": "damage_reduction",
+              "applies_to": "target",
+              "dice": {
+               "count": 5,
+               "sides": 8
+              },
+              "dice_by_cl": [
+               [
+                1,
+                14,
+                5,
+                8
+               ],
+               [
+                15,
+                40,
+                7,
+                8
+               ]
+              ],
+              "once_per_round": true,
+              "duration": "end_of_current_turn"
+             }
+            ]
+           },
+           {
+            "type": "paid_option",
+            "name": "Array That Swallows the Attack: bank what it prevents",
+            "ways": [
+             [
+              {
+               "resource_id": "resource:core.qi",
+               "amount": 3
+              }
+             ],
+             [
+              {
+               "resource_id": "resource:core.stamina",
+               "amount": 3
+              }
+             ],
+             [
+              {
+               "resource_id": "resource:core.resonance",
+               "amount": 3
+              }
+             ]
+            ],
+            "effects": [
+             {
+              "type": "if_state",
+              "applies_to": "self",
+              "names": [
+               "swallowed"
+              ],
+              "effects": [
+               {
+                "type": "state",
+                "name": "swallowed_more",
+                "label": "Swallowed: 12d8 for the next Pulse",
+                "applies_to": "self",
+                "duration": {
+                 "kind": "minutes",
+                 "amount": 1
+                },
+                "ends": [
+                 "swallowed"
+                ]
+               }
+              ],
+              "otherwise": [
+               {
+                "type": "state",
+                "name": "swallowed",
+                "label": "Swallowed: 7d8 for the next Pulse",
+                "applies_to": "self",
+                "duration": {
+                 "kind": "minutes",
+                 "amount": 1
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Advantage on saves",
+        "effects": [
+         {
+          "type": "counter_technique",
+          "answers_hostile": true,
+          "on_win": [
+           {
+            "type": "extra_targets",
+            "count": "any",
+            "who": "ally",
+            "choose": false,
+            "in_my_zone": true,
+            "range_from_user": false,
+            "sight": false,
+            "effects": [
+             {
+              "type": "ongoing",
+              "applies_to": "target",
+              "condition": "formation_devours",
+              "rule": {
+               "save_mode": {
+                "STR": "ADVANTAGE",
+                "DEX": "ADVANTAGE",
+                "CON": "ADVANTAGE",
+                "INT": "ADVANTAGE",
+                "WIS": "ADVANTAGE",
+                "CHA": "ADVANTAGE"
+               }
+              },
+              "duration": "end_of_current_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Steal CP",
+        "effects": [
+         {
+          "type": "counter_technique",
+          "answers_hostile": true,
+          "on_win": [
+           {
+            "type": "spend_resource",
+            "applies_to": "target",
+            "resource_id": "cp",
+            "formula": "pb"
+           },
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "cp",
+            "flat": 0,
+            "formula": "pb"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Discharge what the array swallowed (7d8)",
+     "state": [
+      "swallowed",
+      "array_pulsed"
+     ],
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "inside": "array"
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 7,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.swallowed"
+      }
+     ]
+    },
+    {
+     "name": "Discharge what the array swallowed (12d8)",
+     "state": [
+      "swallowed_more",
+      "array_pulsed"
+     ],
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "inside": "array"
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 12,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.swallowed_more"
+      }
+     ]
+    }
+   ]
   },
   "TALISMANS_BASE_EMERGENCY_STROKE": {
    "text_sha256": "506c1c0a22d5b0242a495684d9760e98b8ff992e4b1f8fcf65cebaf9a5db6ff7",
@@ -5903,22 +6396,139 @@
   },
   "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop": {
    "text_sha256": "de31571b34078096b2313ce349b47744480d6ead8928d6244076667ab6c2ae9e",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Set the Scene",
-     "Punchline"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "once_per_round",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": [
+      "hit",
+      "missed"
+     ],
+     "by": "enemy",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Foil: Strike the Fool",
+       "effects": [
+        {
+         "type": "state",
+         "name": "too_proud_to_stop",
+         "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ],
+     "on": "self"
+    },
+    {
+     "type": "on_event",
+     "event": [
+      "hit",
+      "missed",
+      "creature_save_failed",
+      "creature_save_succeeded"
+     ],
+     "by": "enemy",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Foil: Ignore the Fool",
+       "effects": [
+        {
+         "type": "state",
+         "name": "too_proud_to_stop",
+         "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ],
+     "on": "ally"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_acted",
+     "by": "enemy",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Foil: Show Your Hand",
+       "effects": [
+        {
+         "type": "state",
+         "name": "too_proud_to_stop",
+         "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ],
+     "technique": true
+    },
+    {
+     "type": "on_event",
+     "event": "entered_reach",
+     "by": "enemy",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Foil: Come Closer",
+       "effects": [
+        {
+         "type": "state",
+         "name": "too_proud_to_stop",
+         "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ],
+     "on": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "enters_range",
+     "by": "enemy",
+     "to": "actor",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Foil: Come Closer",
+       "effects": [
+        {
+         "type": "state",
+         "name": "too_proud_to_stop",
+         "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+         "applies_to": "self",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ],
+     "subject": "approached me"
+    },
+    {
+     "type": "on_event",
+     "event": "spend_mark",
+     "by": "self",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "state.too_proud_to_stop",
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When your Foil fulfills a Proposition and you do not deliver a Punchline",
@@ -5936,7 +6546,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#dongfang_shuo_s_court_hermit_step": {
    "text_sha256": "51975f823a18f118fca4abad8c1989e1ceca13ba6f0431d35ef2b2a9bb3cb421",
@@ -8473,27 +9083,37 @@
    "text_sha256": "9fa1f3687e06de631a4f1913e65e74436048f052360d07a8dbf35a5bd1026644",
    "effects": [
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/43_life.md:102",
-     "origin": "model"
+     "type": "spend_mark",
+     "mark": "Latent Mend",
+     "applies_to": "target"
+    },
+    {
+     "type": "same_effects",
+     "of": "LIFE_BASE_MEND_THE_PULSE"
     }
    ],
    "activation": {
     "economy": "reaction",
-    "trigger": "a Sealed Ally facing death",
+    "trigger": "A Sealed Ally with a banked healing would drop to 0 Hit Points",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 10000,
+      "where": {
+       "subject": [
+        "marked pulse seal",
+        "marked latent mend"
+       ]
+      }
+     }
+    ]
    },
-   "range": null,
+   "range": {
+    "kind": "special",
+    "text": "Same plane"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -8502,8 +9122,84 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": {
+    "kind": "ally"
+   },
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Life-Preserving Diagnosis: banked Borrowed Breath",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A Sealed Ally with a banked healing would drop to 0 Hit Points",
+      "trigger_reading": {
+       "kind": "ally_drop_to_zero",
+       "range_ft": 10000,
+       "where": {
+        "subject": [
+         "marked pulse seal",
+         "marked latent breath"
+        ]
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Latent Breath",
+       "applies_to": "target"
+      },
+      {
+       "type": "same_effects",
+       "of": "LIFE_BASE_BORROWED_BREATH"
+      }
+     ]
+    },
+    {
+     "name": "Life-Preserving Diagnosis: delay death",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A Sealed Ally would drop to 0 Hit Points",
+      "trigger_reading": {
+       "kind": "ally_drop_to_zero",
+       "range_ft": 10000,
+       "where": {
+        "subject": "marked pulse seal"
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1,
+        "amount_formula": null
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "death_delayed",
+       "label": "Death delayed: fights on at 0 Hit Points for one round",
+       "applies_to": "target",
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       },
+       "rule": {
+        "fights_at_zero": true
+       },
+       "on_expire": [
+        {
+         "type": "fall_at_zero",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.life.wound_closing_palm": {
    "text_sha256": "ba6ac1675177a8fe3db690e0c0b5e0a3a91b966772e2be88895dc5799e48100b",
@@ -10281,6 +10977,12 @@
        "type": "exhaustion",
        "applies_to": "ally",
        "amount": 1
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.heaven_s_notice",
+       "flat": 1
       }
      ]
     },
@@ -10299,6 +11001,12 @@
        "damage_types": [
         "necrotic"
        ]
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.heaven_s_notice",
+       "flat": 1
       }
      ]
     },
@@ -10309,6 +11017,12 @@
        "type": "hold_at_1hp",
        "applies_to": "ally",
        "keep": 1
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.heaven_s_notice",
+       "flat": 3
       }
      ]
     }
@@ -10346,7 +11060,67 @@
    "notes": [
     "Not typed in this row: Sever the Red Thread (Action, 60 ft, 10 CP) (authority/bible/02_aspects_of_the_dao/24_fate.md:144)."
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Sever the Red Thread",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 10,
+        "amount_formula": null
+       }
+      ]
+     ],
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "choose_instance": true,
+       "conditions": [
+        "possessed",
+        "dominated"
+       ],
+       "words": [
+        "possess\\w*",
+        "oath",
+        "vow",
+        "pact",
+        "covenant",
+        "bond",
+        "tether",
+        "link\\w*",
+        "summon\\w*",
+        "thread"
+       ],
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "by_cl_gap": [
+        [
+         0,
+         "end"
+        ],
+        [
+         -20,
+         10
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#calamity_finds_a_path": {
    "text_sha256": "812d96d5fcad7021e98e58ae9d1e0e41c59c6357770e0573e6d519385ff8709f",
@@ -10623,7 +11397,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -10784,7 +11558,39 @@
    "target": {
     "text": "One willing creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Ledger Override: no Opportunity Attacks",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "guiding_star_released",
+       "label": "Guiding Star: provokes no Opportunity Attacks",
+       "applies_to": "target",
+       "rule": {
+        "unprovoking": true
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.fate.words#jinxed_name": {
    "text_sha256": "0464c6b95f1e680662847014244322ca62cd6c7fef857e156dbc3b138c24ef9a",
@@ -10994,7 +11800,40 @@
    },
    "target": {
     "text": "One willing creature"
-   }
+   },
+   "while_active": [
+    {
+     "name": "Ledger Override: end a condition",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "conditions": [
+        "incapacitated",
+        "paralyzed",
+        "stunned",
+        "unconscious"
+       ],
+       "count": 1,
+       "choose_instance": true,
+       "on_success": "end"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict": {
    "text_sha256": "f21cf6884fa13d90d3c282879607f7b8e6324b3c8efd8407987cf00e5b0fbd93",
@@ -11463,7 +12302,47 @@
    "target": {
     "text": "One willing creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Ledger Override: a bonus to one roll",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "turning_wheel_strikes",
+       "label": "Turning Wheel: a bonus to one roll",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "state",
+       "name": "turning_wheel_saves",
+       "label": "Turning Wheel: a bonus to one roll",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "state",
+       "name": "turning_wheel_checks",
+       "label": "Turning Wheel: a bonus to one roll",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
   },
   "TAL_FATE_TWIST_OF_FATE": {
    "text_sha256": "801f2d039eda6f4bb0b11648cf6720b01c5e433ecfc725fd73b35f5c690ce8d0",
@@ -11558,13 +12437,36 @@
      "applies_to": "target",
      "on_fail": [
       {
-       "type": "condition",
-       "condition": "violence_word",
+       "type": "state",
+       "name": "violence_word",
+       "label": "Violence Word: strikes the nearest creature",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn"
+       "duration": "until_end_of_next_turn",
+       "harmful": true
       }
      ],
      "on_success": []
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "subject": "violence_word",
+     "watcher": "any_creature",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "state.violence_word",
+       "applies_to": "target"
+      },
+      {
+       "type": "granted_weapon_attack",
+       "by": "target",
+       "melee": true,
+       "nearest": true,
+       "spends": "action"
+      }
+     ]
     }
    ],
    "activation": {
@@ -11594,9 +12496,10 @@
     "concentration": false
    },
    "target": {
+    "kind": "enemy",
     "text": "One creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "ICE_BASE_CRYSTALLIZE_PATH": {
    "text_sha256": "f3710c8dcb92437363aa4a6d1401abca9c98d9744ec58138b66920fe5873c2ec",
@@ -12089,6 +12992,43 @@
        "duration": {
         "kind": "until_removed"
        }
+      },
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "name": "Frost Lattice",
+       "center": "target",
+       "area": {
+        "shape": "cube",
+        "size_ft": 5,
+        "placed": true
+       },
+       "profile": {
+        "counts_as": "frost lattice"
+       },
+       "visual": {
+        "material": "ice"
+       },
+       "duration": "one_minute",
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Fracture Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "all_areas": true
+        }
+       ]
       }
      ]
     }
@@ -12121,7 +13061,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.tactical_reactions_lattice_manipulation#frozen_river_reversal": {
    "text_sha256": "cbd810357a8b3380723c673e47543818d0a75ea7edb7601a89b90b8e99f9872b",
@@ -12627,23 +13567,79 @@
     {
      "type": "on_event",
      "event": "technique_paid",
+     "once": "turn",
      "effects": [
       {
        "type": "if_state",
+       "applies_to": "self",
        "names": [
         "digestive_mantle"
        ],
        "effects": [
         {
-         "type": "temp_hp",
+         "type": "if_state",
          "applies_to": "self",
-         "formula": "pb"
+         "names": [
+          "demon_course"
+         ],
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Marrow-Furnace Pulse",
+           "count": 1,
+           "options": [
+            {
+             "label": "Temporary Hit Points equal to PB",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "self",
+               "formula": "pb"
+              }
+             ]
+            },
+            {
+             "label": "+PB damage this turn, +1 Impurity when the Mantle ends",
+             "effects": [
+              {
+               "type": "roll_modifier",
+               "applies_to": "self",
+               "roll": "damage",
+               "amount": "pb",
+               "consume": "next",
+               "duration": "until_end_of_current_turn"
+              },
+              {
+               "type": "state",
+               "name": "marrow_debt",
+               "applies_to": "self",
+               "duration": "one_minute",
+               "label": "+1 Impurity when the Mantle ends",
+               "on_expire": [
+                {
+                 "type": "gain_resource",
+                 "applies_to": "self",
+                 "resource_id": "resource:named.impurity",
+                 "flat": 1
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
         }
-       ],
-       "applies_to": "self"
+       ]
       }
-     ],
-     "once": "turn"
+     ]
     }
    ],
    "activation": {
@@ -12661,7 +13657,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null
   },
   "tianxia.talent.hunger.imperial_banquets_soul_appetite#the_empty_bowl_watches": {
@@ -13170,7 +14166,7 @@
     "kind": "creature",
     "requires_mark": "Debt Imprint"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "GLASS_BASE_TEMPER_GLASS_SURFACE": {
    "text_sha256": "21689837789dc3169fff621d2d89784bba2923ed11f36c11116d14d988d69ba4",
@@ -13398,21 +14394,7 @@
   "TAL_GLASS_SHARD_NEEDLE": {
    "text_sha256": "ec5210f8523486095a016a85146cefedb8ed490c2fe7034dea08d3858455875f",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Glass Shard"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "add_range_ft": 30,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When you use Glass Shard",
@@ -13430,7 +14412,44 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "GLASS_BASE_GLASS_SHARD"
+     ],
+     "plus_range_ft": 30
+    },
+    {
+     "of": [
+      "GLASS_BASE_GLASS_SHARD"
+     ],
+     "path": "tianxia.path.body_refining",
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "hit",
+       "by": "self",
+       "of": [
+        "GLASS_BASE_GLASS_SHARD"
+       ],
+       "within_ft": 30,
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing"
+         ],
+         "formula": "key_ability_modifier",
+         "on_hit_bonus": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#walking_pane_body": {
    "text_sha256": "19dd3179ba5eb2e57ea32731693abc9c34b7f2a5889346df639752af98efd3e3",

@@ -31,7 +31,7 @@ def test_a_failed_save_mark_lands_on_the_saver():
 
 def _self_denials(node):
     if isinstance(node, dict):
-        hit = node.get("applies_to") == "self" and (node.get("type") == "reaction_denied" or node.get("condition") == "reaction_denied")
+        hit = node.get("applies_to") == "self" and node.get("type") != "remove_condition" and (node.get("type") == "reaction_denied" or node.get("condition") == "reaction_denied")
         return [node] * hit + [row for value in node.values() for row in _self_denials(value)]
     if isinstance(node, list):
         return [row for value in node for row in _self_denials(value)]
