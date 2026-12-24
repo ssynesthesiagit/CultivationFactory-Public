@@ -140,6 +140,26 @@ test('a question that waits while nobody is chosen is asked once a fighter is', 
   assert.deepEqual(h.prompts, [pending_action]);
 });
 
+test('a new fight between computer players begins once somebody watches it, an old one waits for Play', async () => {
+  for (const fresh of [true, false]) {
+    const h = createTableHarness({state:tableState([actor('own',OUT,{controller_mode:'LOCAL_AUTO'})]),initialize:false});
+    const played = [], timers = [];
+    const {scheduleAutoPlay, applyViewerChange} = production(h, ['scheduleAutoPlay', 'applyViewerChange'], {
+      ...renderBindings, scheduleAutoPlay:undefined, play:() => played.push(1), setTimeout:run => timers.push(run),
+      serverDriving:() => false, automaticSlot:() => false, isManualActor:() => false, hasManualFighter:() => false,
+      viewerStore:h.viewerStore, NO_FOG_VIEW:'none', DEFAULT_FOG_VIEW:'own', resetViewerPresentation() {}, menuHere:() => null, resumeServerPrompt() {},
+    });
+    const settle = () => { while (timers.length) timers.shift()(); };
+    h.app.newFight = fresh ? 'match' : null;
+    assert.equal(await h.loadMatch('match'), true);
+    scheduleAutoPlay(); settle();
+    assert.equal(played.length, 0);
+    h.viewerStore.bindGM('match');
+    applyViewerChange(); settle();
+    assert.equal(played.length, fresh ? 1 : 0);
+  }
+});
+
 test('player confirmation refuses empty, missing and nonprimary choices without opening the map', async () => {
   const h = createTableHarness({roster:[actor('a',OUT),
     actor('summon',IN,{primary_combatant:false,owner_id:'a',summon_status:'present'})]});

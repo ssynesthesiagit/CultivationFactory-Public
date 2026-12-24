@@ -63,11 +63,21 @@ def level(one: dict) -> int:
     return min(4, max(1, ((one["data"].get("age") or aged(one["about"])) - 13) // 4)) if of == 0 else of or 0
 
 
-def begin(one: dict, embed) -> None:
-    """A life for someone new: background, Dao, and the older years, each met in their own way."""
+def lived(world) -> list[str]:
+    """What has already happened to somebody in this world."""
+    return [row["value"] for row in world.rows("SELECT value FROM thing, json_each(data, '$.older') WHERE kind='person'")]
+
+
+def _new(whens, count: int, others: list[str]) -> list[str]:
+    """Drawn by lot, and first of all what has happened to nobody here yet."""
+    return sorted(mortal.chance.sample(list(whens), len(whens)), key=lambda when: sum(year.startswith(when) for year in others))[:count]
+
+
+def begin(one: dict, embed, others: list[str]) -> None:
+    """A life for someone new: background, Dao, and the older years, each met in their own way. ``others`` are the years that people here have had, and gets these too."""
     net, own = network(), one["data"]
     if "spirit" in own:
-        return _begin_spirit(one, embed)
+        return _begin_spirit(one, embed, others)
     [said] = meanings([f"{one['name']}, {one['about']} {one['hidden']}"], embed)
     near = lambda past: sum(a * b for a, b in zip(said, net["raised"][past]["means"]))
     own.update(background=max(net["raised"], key=near), age=aged(one["about"]), dao=mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
@@ -76,21 +86,25 @@ def begin(one: dict, embed) -> None:
         own["being"] = live(own["being"], heard)
     whose = ("", own["background"], dao.aspects()[own["dao"]]["key"])
     for stage, count in (("child", 1 if own["age"] < 15 else 2), ("young", own["age"] >= 15), ("grown", (own["age"] >= 24) + (own["age"] >= 38)), ("lately", 1)):
-        for year in mortal.chance.sample([year for year in years() if year["age"] == stage and year["of"] in whose], int(count)):
+        every = {year["when"]: year for year in years() if year["age"] == stage and year["of"] in whose}
+        for when in _new(every, int(count), others):
             did = _alone(own["being"])
-            own["older"].append(f"{year['when']} {year['met'][did]}")
-            own["being"] = live(own["being"], year["heard"][did])
+            own["older"].append(f"{when} {every[when]['met'][did]}")
+            own["being"] = live(own["being"], every[when]["heard"][did])
+    others += own["older"]
 
 
-def _begin_spirit(one: dict, embed) -> None:
+def _begin_spirit(one: dict, embed, others: list[str]) -> None:
     """A spirit has a Dao too, and a long life of its own kind."""
     net, own = network(), one["data"]
     own.update(background="Spirit", age=mortal.chance.choice((90, 300, 700)), dao=mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3, older=[])
     own["being"] = live([0.0] * len(net["hear.bias"]), net["daos"][dao.aspects()[own["dao"]]["key"]][own["wrong"]])
     for stage, count in (("long ago", 3), ("lately", 1)):
-        for case, ways in mortal.chance.sample(spirits.years(stage), count):
-            own["older"].append(f"{case} {ways[_alone(own['being'])]}")
+        every = dict(spirits.years(stage))
+        for case in _new(every, count, others):
+            own["older"].append(f"{case} {every[case][_alone(own['being'])]}")
             lives(one, own["older"][-1:], embed)
+    others += own["older"]
 
 
 def _alone(being: list[float]) -> int:
@@ -172,10 +186,10 @@ def lives(one: dict, lines: list[str], embed) -> None:
 
 def grow(scene, passage: str, embed) -> list[dict]:
     """After a passage: whoever is new gets a life, and whoever was in it has lived through it. Returns those who changed."""
-    changed = []
+    changed, others = [], lived(scene.world)
     for one in scene.people():
         if "being" not in one["data"]:
-            begin(one, embed)
+            begin(one, embed, others)
             changed.append(one)
         elif seen := [part for part in passage.split("\n\n") if named(one["name"], part)]:
             lives(one, seen, embed)

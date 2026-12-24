@@ -313,8 +313,15 @@ function pixelCanvas() {
 // (no pixel data behind it -- the stub's constant placeholder, or no image at all).
 const pixelsFromHref = href => pixelCanvasesByToken.get(href) || null;
 // The real alpha buffer a rasterCanvas's traceable toDataURL() token stands for, parsed out of a CSS
-// `url(data:raster-test;id=N)` mask-image string, or null for anything else (e.g. 'none').
-const alphaFromHref = url => rasterCanvasesByToken.get((/^url\((.*)\)$/.exec(url) || [])[1]) || null;
+// `url(data:raster-test;id=N)` mask-image string, or null for anything else (e.g. 'none'). The styles stretch it over the
+// board, so it is read at the board's own size: every pixel of a smaller mask covers the board pixels it is drawn over.
+function alphaFromHref(url) {
+  const mask = rasterCanvasesByToken.get((/^url\((.*)\)$/.exec(url) || [])[1]);
+  if (!mask) return null;
+  const width = WIDTH * CELL, height = HEIGHT * CELL, share = mask.width / width;
+  return {width, height, alpha: Float32Array.from({length: width * height}, (_, i) =>
+    mask.alpha[Math.floor(Math.floor(i / width) * share) * mask.width + Math.floor((i % width) * share)])};
+}
 let pixelRasterOn = false;
 // REMEMBERART2: board.js's own persistent canvases (the live floor, built once by createBoard, long before any
 // test turns pixelRasterOn on around setMap/setFog/setRemembered) stay the stub's inert Element otherwise, so a
@@ -1019,6 +1026,7 @@ test('FOGGREY3 offset open prop survives both changed cells and reload regardles
     // alpha-canvas window so the unchanged production sight cut is measurable.
     pixelRasterOn = true;
     try { reloaded.board.setRemembered(state); } finally { pixelRasterOn = false; }
+    delete reloaded.board.element.querySelector('.tt-fog').litMask.inverseUrl;  // the cut is kept with its sight mask; make it again as a raster
     rasterOn = true;
     try { reloaded.board.setRemembered(state); } finally { rasterOn = false; }
     return process.env.FOGGREY3_RASTER === '1' ? rememberedRaster(reloaded) : null;

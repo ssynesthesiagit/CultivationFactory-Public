@@ -9,6 +9,7 @@ import re
 
 from factory_authoring import aspect_dao
 from . import mortal
+from .world import tale
 
 BIBLE = mortal.APP / "authority" / "bible"
 ASPECTS = BIBLE / "02_aspects_of_the_dao"
@@ -117,7 +118,7 @@ def suited(aspect: str, path: str) -> list[dict]:
 
 def deeds(scene, since: int) -> str:
     """What was done from line ``since`` on, as the story told it."""
-    lines = scene.world.rows("SELECT * FROM line WHERE party=? AND id>=? AND kind IN ('gm','you','roll') ORDER BY id DESC LIMIT ?", scene.party["id"], since, LONG)
+    lines = scene.world.rows(f"SELECT * FROM line WHERE {tale(scene.actor)} AND id>=? AND kind IN ('gm','you','roll') ORDER BY id DESC LIMIT ?", since, LONG)
     return "\n\n".join(map(scene.said, reversed(lines)))
 
 

@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS knows(who INTEGER, thing INTEGER, PRIMARY KEY(who, th
 CREATE TABLE IF NOT EXISTS bond(person INTEGER, toward INTEGER, score INTEGER, why TEXT, PRIMARY KEY(person, toward));
 CREATE TABLE IF NOT EXISTS line(id INTEGER PRIMARY KEY, party INTEGER, at INTEGER, kind TEXT, who INTEGER, text TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS summary(id INTEGER PRIMARY KEY, party INTEGER, upto INTEGER, at INTEGER, text TEXT);
+CREATE VIEW IF NOT EXISTS recap AS SELECT *, lag(upto, 1, 0) OVER (PARTITION BY party ORDER BY id) AS since FROM summary;
 CREATE TABLE IF NOT EXISTS vector(ref TEXT PRIMARY KEY, v BLOB);
 CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(text, ref UNINDEXED, tokenize='porter unicode61');
 CREATE INDEX IF NOT EXISTS thing_place ON thing(place);
@@ -60,6 +61,19 @@ TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Aunt
 def named(name: str, text: str) -> bool:
     """Whether a text speaks of the one with this name: a part of the name with its capital, or all of it. A title alone could be anybody's."""
     return bool(({part for part in name.split() if part[0].isupper()} - TITLES) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
+
+
+def tale(one: dict, first: str = "id", last: str = "id") -> str:
+    """Which lines tell the story of this character or party, as a condition for SQL.
+    Whoever has come over from another party brings along what was told there (``before``), and has read nothing here from before they came (``since``)."""
+    data = one["data"]
+    stretches = [*data.get("before", []), [data.get("party", one["id"]), data.get("since", -1), 2**62]]
+    return "(" + " OR ".join(f"party={party} AND {first}>{since} AND {last}<={until}" for party, since, until in stretches) + ")"
+
+
+def recaps(one: dict) -> str:
+    """The summaries that tell nothing but their story: each one goes from the line after ``since`` to the line ``upto``."""
+    return f"SELECT * FROM recap WHERE {tale(one, 'since+1', 'upto')}"
 
 
 class World:

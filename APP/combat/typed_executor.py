@@ -4889,7 +4889,7 @@ def teleport_warded(ctx: Any, actor: ActorState, destination: Any) -> bool:
     engine, way = ctx.engine, set(crossed_cells(actor.position, destination))
     for area in list(zones.typed_zones(engine)):
         ward = next((row["rule"]["teleport_check"] for row in area.trigger_profile.get("inside") or []
-                     if row["rule"].get("teleport_check") and zones.continuous_rule_applies(engine, area, ctx.actor, row)), None)
+                     if (row.get("rule") or {}).get("teleport_check") and zones.continuous_rule_applies(engine, area, ctx.actor, row)), None)
         cells = {(c.x, c.y) for c in area.affected_cells}
         if ward is None or not way & cells:
             continue
@@ -4927,7 +4927,7 @@ def teleport_save_held(engine: Any, actor: ActorState, source: str, destination:
                    for rule in condition_rules(engine.state.actors[held.source_actor_id]) if rule.get("on_grappled"))) if row.get("teleport_save")]
     held_by += [(row["rule"]["teleport_save"], area.owner_id, area.source_definition_id, None)
                 for area in zones.typed_zones(engine) for row in area.trigger_profile.get("inside") or []
-                if (row["rule"].get("teleport_save") or {}).get("across") and not zones._inside(engine, actor, area, actor.position)
+                if ((row.get("rule") or {}).get("teleport_save") or {}).get("across") and not zones._inside(engine, actor, area, actor.position)
                 and zones._inside(engine, actor, area, destination) and zones.continuous_rule_applies(engine, area, actor, row)]
     for rule, owner_id, by, area in held_by:
         owner = engine.state.actors.get(owner_id)

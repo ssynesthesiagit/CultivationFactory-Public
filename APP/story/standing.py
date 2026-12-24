@@ -121,14 +121,14 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     kind = of(scene)
     if not kind or not home(scene) or scene.actor["data"].get("errand"):
         return None
-    every = {one["title"]: ("errand", f"{one['title']} {one['place']} duty job errand board", "pay" in kind and f"pays {_worth(kind, one)}") for one in board(scene)}
+    every = {one["title"]: ("errand", f"{one['title'].partition(' ')[2]} {one['place']} duty job errand board", "pay" in kind and f"pays {_worth(kind, one)}") for one in board(scene)}
     if "unit" in kind:
         every |= {one["name"]: ("buy", f"{one['name']} buy", f"costs {says(scene, one['cost'])}") for one in shelf(scene) if one["cost"] <= has(scene)}
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _half(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and"}
     if not (every := {one: row for one, row in every.items() if said & set(re.findall(r"\w+", row[1].lower()))}):
-        return None  # only what they have named can be meant
+        return None  # only what they have named can be meant, and "take" names nothing
     things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())
     name = ask(TAKES, f"The things: {things}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(one, ensure_ascii=False) for one in ("NOTHING", *every)))
     return (every[name][0], name.removeprefix("Sell ")) if name in every else None

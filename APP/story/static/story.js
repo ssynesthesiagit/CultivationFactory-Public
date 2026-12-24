@@ -393,7 +393,7 @@ function drawn(lines) {
   const out = [];
   for (const line of lines) {
     if (line.kind === "gm") out.push(passage(line.text));
-    else if (line.kind === "you") out.push(said(line.who, line.text));
+    else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
     else if (line.kind === "roll") out.push(rolled(line.data));
@@ -409,7 +409,7 @@ function drawn(lines) {
   return out;
 }
 const passage = text => el("div", { className: "passage" }, ...prose(text));
-const said = (who, text) => el("p", { className: "said" }, view.others.length ? el("strong", {}, `${[view.you, ...view.others].find(one => one.id === who)?.name || ""} `) : null, text);
+const said = (who, text) => el("p", { className: "said" }, view.others.length || who !== view.you.name ? el("strong", {}, `${who} `) : null, text);
 const sentence = text => text[0].toUpperCase() + text.slice(1);
 function rolled(roll) {
   return el("div", { className: `roll ${roll.passed ? "passed" : "failed"}` }, el("span", { className: "die" }, icon("die"), el("b", {}, roll.kept)),
@@ -448,7 +448,7 @@ function known() {
 function now(live) {
   const inside = [];
   if (live.busy) {
-    if (live.you) inside.push(live.kind === "ask" ? el("p", { className: "said aside" }, live.you) : said(live.who, live.you));
+    if (live.you) inside.push(live.kind === "ask" ? el("p", { className: "said aside" }, live.you) : said([view.you, ...view.others].find(one => one.id === live.who)?.name, live.you));
     inside.push(...live.rolls.map(rolled));
     inside.push(live.text ? passage(live.text) : el("p", { className: "thinking" }, live.kind === "open" ? "The game master is setting the scene" : live.kind === "fight" ? "The fight is under way" : live.rolls.length ? "The game master is seeing it through" : "The game master is deciding"));
   }
@@ -613,14 +613,16 @@ function you() {
   el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
   el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason} ${one.kin || ""}`)),
-  view.soul.past ? el("section", { className: "group my-way" }, hexagram(view.soul.past.way.lines), el("div", {}, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end))) : null,
-  view.others.length ? group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))) : null];
+  view.soul.past ? el("section", { className: "group my-way" }, hexagram(view.soul.past.way.lines), el("div", {}, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end))) : null];
 }
 
 function here() {
-  const all = view.known.filter(one => one.here), idle = !document.querySelector("#composer").hidden && !view.you.storm;
+  const all = view.known.filter(one => one.here), idle = !document.querySelector("#composer").hidden && !view.you.storm, free = idle && !view.you.errand;
   return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
+    group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
+    free && view.free && view.others.some(other => other.state !== "dead") ? button("Go your own way", () => send("part", "")) : null,
+    group("Played by others", view.elsewhere.map(other => el("li", { className: "entry" }, el("strong", {}, other.name), el("p", {}, other.place), free && other.near && button("Go to them", () => send("join", String(other.id)))))),
     group("Hidden here", view.soul.hidden.filter(one => one.here).map(one => el("li", { className: "entry" }, el("strong", {}, one.things), el("p", {}, `It is ${one.about}. Nobody else knows of it.`), idle && button("Take it back", () => send("unearth", String(one.id)))))),
     group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];

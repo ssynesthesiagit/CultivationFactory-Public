@@ -11,7 +11,7 @@ import random
 import re
 
 from . import arts, book, days, fight, great, mind, mortal, roots, souls, standing, treasures
-from .world import DAY, HOUR, World, clock_label, named, plain
+from .world import DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
 
@@ -75,7 +75,7 @@ SECRET | name | something only you know
 FEELS | person | +1 | why, toward the character acting (from -3 to +3, only if it changed)
 PROMISE | who gives it to whom, such as Mei to Old Shen | what they will do | when: today dusk, tomorrow noon, in 3 days, no day named
 DONE | words of the promise | kept or broken
-HEAL | who | 1d4 | how
+HEAL | who | 1d4 | what was done for the wound: a salve, a bandage, a doctor's needle (only for a wound that gets better; a fresh one needs no line, the game has counted it)
 REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
@@ -253,7 +253,7 @@ def due(text: str, now: int) -> int | None:
 def ago(minutes_past: int) -> str:
     if minutes_past < 2 * HOUR:
         return "just now"
-    return f"{minutes_past // HOUR} hours ago" if minutes_past < DAY else f"{minutes_past // DAY} days ago"
+    return f"{minutes_past // HOUR} hours ago" if minutes_past < DAY else f"{(days := minutes_past // DAY)} day{'s' * (days > 1)} ago"
 
 
 def system(land: dict) -> str:
@@ -281,8 +281,8 @@ class Scene:
         return [one["id"] for one in self.players]
 
     def _lines(self) -> list[dict]:
-        done = self.world.one("SELECT max(upto) AS upto FROM summary WHERE party=?", self.party["id"])["upto"] or 0
-        return self.world.rows("SELECT * FROM line WHERE party=? AND id>? ORDER BY id", self.party["id"], done)
+        """What no summary tells yet."""
+        return self.world.rows(f"SELECT * FROM line WHERE {tale(self.party)} AND NOT EXISTS ({recaps(self.party)} AND line.id>since AND line.id<=upto) ORDER BY id")
 
     @property
     def last(self) -> str:
@@ -318,12 +318,11 @@ class Scene:
             return line["text"]
         if line["kind"] in ("roll", "mark", "note"):
             return f"({line['text']})"
-        who = next((one["name"] for one in self.players if one["id"] == line["who"]), "Player")
-        return f"> {who}: {line['text']}"
+        return f"> {self.world.thing(line['who'])['name']}: {line['text']}"
 
     def story(self) -> str:
         """Everything said so far: summaries of the old, the recent word for word."""
-        old = self.world.rows("SELECT text FROM (SELECT id,text FROM summary WHERE party=? ORDER BY id DESC LIMIT 8) ORDER BY id", self.party["id"])
+        old = self.world.rows(f"SELECT text FROM ({recaps(self.party)} ORDER BY id DESC LIMIT 8) ORDER BY id")
         parts = ["EARLIER", *(row["text"] for row in old)] if old else []
         recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
@@ -449,36 +448,31 @@ class Scene:
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
-        """Records brought back because they resemble what is going on now."""
-        world, found = self.world, []
+        """Records brought back because they resemble what is going on now, each of them once and with what is known of it that does."""
+        world, found, known = self.world, {}, {}
         for ref in world.recall(action, meaning):
             kind, number = ref[0], int(ref[1:])
-            if kind == "t":
-                row = world.thing(number)
-                if row["kind"] in ("player", "party", "promise", "cache") or number in shown:
-                    continue
-                shown.add(number)
+            if kind in "tn":
+                fact = world.one("SELECT thing,text FROM note WHERE id=?", number) if kind == "n" else {"thing": number}
+                row = world.thing(fact["thing"])
                 where = world.thing(row["place"] or row["holder"])
-                state = f", {row['state']}" if row["state"] else f", with {where['name']}" if where and row["holder"] else f", at {where['name']}" if where else ""
-                found.append(f"{row['name']} ({row['kind']}{state}): {row['about']} {' '.join(world.notes(number, 'fact', 3))}{self.goods(row) if row['kind'] == 'person' else ''}".strip())
-            elif kind == "n":
-                note = world.one("SELECT * FROM note WHERE id=?", number)
-                if note["thing"] not in shown:
-                    found.append(f"{world.thing(note['thing'])['name']}: {note['text']}")
+                if row["id"] in shown or row["kind"] in ("party", "promise", "cache") or row["kind"] == "player" and kind == "t" or row["holder"] and where["kind"] == "player":
+                    continue  # what a player's character carries stands on their own sheet
+                state = f", {row['state']}" if row["state"] else f", with {where['name']}" if row["holder"] else f", at {where['name']}" if where else ""
+                found[row["id"]] = f"{row['name']} (played by someone else):" if row["kind"] == "player" else f"{row['name']} ({row['kind']}{state}): {row['about']}{self.goods(row) if row['kind'] == 'person' else ''}"
+                known.setdefault(row["id"], []).extend([fact["text"]] if kind == "n" else world.notes(number, "fact", 3))
             elif kind == "e":
                 row = world.one("SELECT * FROM event WHERE id=?", number)
                 if not world.one("SELECT 1 FROM part WHERE event=? AND thing=? UNION SELECT 1 FROM heard WHERE event=? AND who=?",
                                  number, self.actor["id"], number, self.actor["id"]):
                     continue  # word of it has not come this far; news() brings it when it does
-                found.append(f"{row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})")
+                found[ref] = f"{row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})"
             elif kind == "s":
-                row = world.one("SELECT * FROM summary WHERE id=?", number)
-                if row["party"] == self.party["id"] and row["id"] not in {one["id"] for one in world.rows(
-                        "SELECT id FROM summary WHERE party=? ORDER BY id DESC LIMIT 8", self.party["id"])}:
-                    found.append(row["text"])
+                mine = world.rows(recaps(self.party) + " ORDER BY id DESC")
+                found |= {ref: one["text"] for one in mine[8:] if one["id"] == number}
             if len(found) == 5:
                 break
-        return found
+        return [text + (f" Known: {'; '.join(dict.fromkeys(known[key]))}." if known.get(key) else "") for key, text in found.items()]
 
     @property
     def books(self) -> tuple[str, ...]:
@@ -555,7 +549,7 @@ class Scene:
 
     def on_go(self, marks, name, about="", inside="", *_) -> None:
         world = self.world
-        name = name.partition(",")[0]  # the town it lies in has a cell of its own
+        name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = self._known(name, "place")
         if not found:
             parent = world.named(inside, "place") if inside else None
