@@ -1,7 +1,8 @@
 """Powers that answer an act or shape an area: one table per shape, one row per ability.
 Each row: what the printed text gives when its condition holds, and nothing when it does not."""
 from combat.attack_provenance import resolving_defenses
-from combat import needle, typed_reactions, zones
+from combat import needle, typed_executor, typed_reactions, zones
+from combat.paid_relocation import preserve_pending, transaction
 from combat.targeting import line_of_effect
 from combat.typed_executor import mark_condition_id
 from tests.foundation_fight import *
@@ -487,3 +488,31 @@ def test_a_slam_follows_your_own_grapple():
             assert has(f, FOE, lands), slam
         else:  # Hard Whip lets go and throws: 20 feet from CL 11
             assert not has(f, FOE, "grappled") and f.e.grid.distance_ft(start, f.foe.position) == 20
+
+
+def test_a_step_taken_back_leaves_what_was_pending_as_it_stood():
+    """Every question to a player takes the step back first; what is kept beside the fight's state comes back whole, or is absent again."""
+    e = Fight([]).e
+    e.__dict__.pop("_typed_reaction_waived", None)
+    e._typed_negated = {"hit": [1, None, "kept"]}
+    try:
+        with transaction(e, e.state.actors[ME], "test"):
+            preserve_pending(e, "_typed_reaction_waived")
+            preserve_pending(e, "_typed_negated")
+            e._typed_reaction_waived = {}
+            e._typed_negated["hit"].clear()
+            raise InterruptedError
+    except InterruptedError:
+        pass
+    assert "_typed_reaction_waived" not in e.__dict__ and e._typed_negated == {"hit": [1, None, "kept"]}
+
+
+def test_a_choice_inside_a_choice_is_a_question_of_its_own(monkeypatch):
+    f, asked = Fight([]), []
+    monkeypatch.setattr(needle, "ask", lambda engine, intent, key, actor, kind, options, **kw: asked.append((key, options)) or options[:1])
+    gain = lambda label: {"label": label, "effects": [{"type": "temp_hp", "flat": 3, "applies_to": "target"}]}
+    action = next(a for a in f.e.action_catalog.values() if a.owner_id == ME)
+    ctx = typed_executor.Context(f.e, f.me, action, None, {"source": "test", "numbers": {"pb": 4}}, [f.me], f.me, {})
+    typed_executor.run_effects(ctx, [{"type": "choose_effects", "name": "Outer", "count": 1, "options": [
+        {"label": "One", "effects": [{"type": "choose_effects", "name": "Inner", "count": 1, "options": [gain("a"), gain("b")]}]}, gain("Two")]}])
+    assert [options for _, options in asked] == [["One", "Two"], ["a", "b"]] and asked[0][0] != asked[1][0]

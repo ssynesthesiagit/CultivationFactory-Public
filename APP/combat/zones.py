@@ -43,7 +43,7 @@ from . import damage_context, joined_areas, object_interaction, traps
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
 from rule_files import rule_json
-from .read_queries import shared_query
+from .read_queries import pure, shared_query
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "terrain.json"
 KIND = "TYPED"
@@ -1481,6 +1481,7 @@ def _zone_is_difficult(engine, zone, actor, *, nonmagical_ignored=None):
                     and _marked_by_owner(zone, actor, rule[7:])))
 
 
+@pure
 def difficult_cells(engine: Any, actor: ActorState) -> set[tuple[int, int]]:
     """Squares that cost double to ``actor``: all, hostile, or explicitly targeted terrain.
 

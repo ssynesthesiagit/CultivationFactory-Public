@@ -118,7 +118,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     pick = "Choose one:" if count == 1 else f"Choose {count} of them:"
     decline = bool(spec.get("allow_decline"))
     picked = ask(ctx.engine, ctx.intent,
-        checkpoint_id(ctx.engine, "effect_choices", chooser.entity_id, ctx.source, subject.entity_id),
+        checkpoint_id(ctx.engine, "effect_choices", chooser.entity_id, ctx.source, subject.entity_id, name),  # a choice inside a choice is a question of its own
         chooser, CHOICE + "effect_choices", list(entries), minimum=0 if decline else count, maximum=count, default_count=count,
         allow_decline=decline,
         name=name, target_id=subject.entity_id, preferred=preferred,

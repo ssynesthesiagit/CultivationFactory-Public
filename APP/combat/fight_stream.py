@@ -27,12 +27,14 @@ from __future__ import annotations
 import asyncio
 import json
 import threading
+import time
 from collections import deque
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 
 HEARTBEAT_SECONDS = 15
+ABANDONED_SECONDS = 20
 KINDS = frozenset({'events', 'seat-status', 'menu-ready', 'fight-changed'})
 
 
@@ -91,7 +93,9 @@ class FightStream:
         self.queue_size = queue_size
         self.lock = threading.RLock()
         self.subscribers = {}
+        self.left = {}  # match -> when its last page went away
         self._relay = None
+        self._ask_front = None
 
     def _wake(self, sub):
         try:
@@ -108,6 +112,7 @@ class FightStream:
             group.discard(sub)
             if not group:
                 del self.subscribers[sub.match_id]
+                self.left[sub.match_id] = time.monotonic()
         if wake:
             self._wake(sub)
 
@@ -136,6 +141,13 @@ class FightStream:
         with self.lock:
             return self._relay is not None or match_id in self.subscribers
 
+    def abandoned(self, match_id):
+        """Its last page closed a while ago (a reload comes back sooner); a fight no page ever opened is not abandoned."""
+        if self._ask_front is not None:
+            return self._ask_front('abandoned', match_id=match_id)
+        with self.lock:
+            return match_id in self.left and time.monotonic() - self.left[match_id] > ABANDONED_SECONDS
+
     def subscribed_matches(self):
         with self.lock:
             return tuple(self.subscribers)
@@ -147,6 +159,7 @@ class FightStream:
         sub = Subscription(self, match_id, after, asyncio.get_running_loop())
         with self.lock:
             self.subscribers.setdefault(match_id, set()).add(sub)
+            self.left.pop(match_id, None)
         return sub
 
 
@@ -155,12 +168,13 @@ publish = _stream.publish
 subscribe = _stream.subscribe
 has_subscribers = _stream.has_subscribers
 subscribed_matches = _stream.subscribed_matches
+abandoned = _stream.abandoned
 
 
-def _relay_to_front(send):
+def _relay_to_front(send, ask):
     """A single-fight worker has one permanent subscriber on its ordered socket."""
     with _stream.lock:
-        _stream._relay = send
+        _stream._relay, _stream._ask_front = send, ask
 
 
 def _reconnect_browsers(match_id):

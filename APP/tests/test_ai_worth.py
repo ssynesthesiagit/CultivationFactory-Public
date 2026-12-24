@@ -211,7 +211,7 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
             yield
 
     with mood(-10000):
-        choice = combat._local_choice(session)[0]
+        choice = combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))[0]
         # The same save and the same written choice, without the interruption.
         shutil.copytree(data, tmp_path / "normal")
         normal_service = CombatService(ROOT, tmp_path / "normal")
@@ -225,7 +225,7 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
     assert prepared["record_type"] == "CONTROLLER_PREPARE"
     with mood(10000):
         # The fighter would weigh the same moment differently now, and does not think again.
-        assert combat._local_choice(session)[0].record != choice.record
+        assert combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))[0].record != choice.record
         thought = len(thoughts)
         recovered = CombatService(ROOT, data)._load_session(mid)
         assert replays(recovered) and played_again(recovered) == played_again(normal)

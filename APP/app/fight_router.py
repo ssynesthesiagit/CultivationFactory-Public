@@ -108,6 +108,8 @@ class FightRouter:
     def _callback(self, operation, *, request_id=None, **args):
         if operation == 'provider-status':
             return self.provider.status()
+        if operation == 'abandoned':
+            return fight_stream.abandoned(args['match_id'])
         if operation != 'provider-completion':
             raise ValueError('Unknown front operation')
         if 'seat_id' in args:

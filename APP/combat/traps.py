@@ -188,7 +188,7 @@ def spring(ctx: Any, row: dict[str, Any]) -> None:
     if near:
         chosen = ask(engine, ctx.intent, f"spring-trap:{ctx.source}", ctx.actor, "choice:spring_trap", list(near),
                      labels={key: zone.trigger_profile.get("name") or "Trap" for key, zone in near.items()},
-                     name=ctx.action.display_name, prompt="Which trap goes off?", target_id=target.entity_id)
+                     name=ctx.action.display_name, prompt="Which trap goes off?", target_id=target.entity_id, required=True)
         fire_trigger(engine, near[chosen[0]], target, row.get("moment") or "enter")
 
 

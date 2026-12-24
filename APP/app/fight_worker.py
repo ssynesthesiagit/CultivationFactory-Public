@@ -106,7 +106,7 @@ def serve(match_id, settings, withheld, sock):
             except Disconnected:
                 pass  # The front has already closed the stream.
 
-    fight_stream._relay_to_front(relay)
+    fight_stream._relay_to_front(relay, channel.call)
     threading.Thread(target=channel.listen, name='fight-front', daemon=True).start()
     try:
         while not channel.closed.wait(60):

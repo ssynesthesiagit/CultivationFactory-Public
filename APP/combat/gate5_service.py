@@ -2295,13 +2295,11 @@ class CombatService:
                 self._standalone_fights = host
             return host
 
-    def _local_choice(self, session, candidates=None):
+    def _local_choice(self, session, candidates):
         """The one place where a computer-played fighter chooses its next action."""
         from .read_queries import candidate_pass
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
-            if candidates is None:
-                candidates = self._legal_candidates(session, knowledge_only=True)
-            context = self.ai_decision_context(session, progress_guard=True)
+            context = self.ai_decision_context(session, progress_guard=True, candidates=candidates)
             choice = self.controller.choose_primary_action(context)
         from .ai_thinking import named_options
         from .gate4_engine import recovery_provenance
@@ -3594,7 +3592,7 @@ class CombatService:
             return build_decision_context(session.engine, policy, include_item_actions=True,
                                           prepared_candidates=candidates, own_profile=False)
 
-    def ai_decision_context(self, session: Gate4PersistentSession, *, progress_guard: bool = False):
+    def ai_decision_context(self, session: Gate4PersistentSession, *, progress_guard: bool = False, candidates=None):
         """Complete AI context, shared by ranking, suggestions and Auto: read it, never edit it.
 
         The saved-state fingerprint binds geometry, catalog and journal; control
@@ -3604,6 +3602,8 @@ class CombatService:
         no truncated menu and no cached execution authority.
         ``progress_guard=True`` is Local Auto's existing failed-action policy;
         suggestions/model ranking preserve their full native context instead.
+        ``candidates`` is that listing when the caller has just made it: a fight played without the table keeps no state
+        key, so a second listing would be worked out from scratch.
         """
         actor_id = (session.engine.state.pending_resolution.actor_id
                     if session.engine.state.pending_resolution else session.engine.state.current_actor_id)
@@ -3615,7 +3615,8 @@ class CombatService:
             return hit
         from .read_queries import candidate_pass
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
-            candidates = self._legal_candidates(session, knowledge_only=True, progress_guard=progress_guard)
+            if candidates is None:
+                candidates = self._legal_candidates(session, knowledge_only=True, progress_guard=progress_guard)
             known = self._derived_get(key, 'observed_roster') if key is not None else None
             context = build_decision_context(session.engine, policy, for_ai=True,
                                              prepared_candidates=candidates, known_actors=known)

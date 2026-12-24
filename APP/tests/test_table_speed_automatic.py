@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from agent_seats import SeatRunner
 from app.api import create_app
 from app.core import Settings
+from combat import fight_stream
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tools.table_speed_probe import ROOT, fixture
@@ -272,6 +273,14 @@ def test_quantum_resumes_server_side_until_terminal_without_browser_wakeup(tmp_p
         if actor.primary_combatant:
             combat.set_controller_mode(mid, actor_id=actor.entity_id, controller_mode="LOCAL_AUTO")
     runner = SeatRunner(table, background=False)
+    fight_stream._stream.left[mid] = time.monotonic() - 60  # its page closed a minute ago: nobody watches
+    assert runner.drive(mid, max_steps=1, _continue=True) == 0
+    waiting = next(actor.entity_id for actor in session.engine.state.actors.values()
+                   if actor.primary_combatant and actor.entity_id != session.engine.state.current_actor_id)
+    combat.set_controller_mode(mid, actor_id=waiting, controller_mode="MANUAL")
+    assert runner.drive(mid, max_steps=1) == 1  # a fight someone plays goes on to their turn while their phone sleeps
+    combat.set_controller_mode(mid, actor_id=waiting, controller_mode="LOCAL_AUTO")
+    del fight_stream._stream.left[mid]
     assert runner.drive(mid, max_steps=1, _continue=True) > 1
     assert verified(combat, mid)["terminal_result"] is not None
     before = (combat._match_dir(mid) / "Journal.ndjson").read_bytes()

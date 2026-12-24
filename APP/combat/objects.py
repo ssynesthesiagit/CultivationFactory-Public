@@ -258,29 +258,39 @@ def blocking_zones(engine: Any) -> list[Any]:
 
 
 def _blocking_zones(engine: Any) -> list[Any]:
-    from . import zones
-    from .object_rules import sight as object_sight
+    from .space import point
 
+    kept = engine.__dict__.setdefault("_object_zones", {})  # object id -> what it stood like, and the area made of it then
     out = []
     for obj in sorted(engine.state.objects.values(), key=lambda row: row.object_id):
         if obj.destroyed or not (obj.component or {}).get("blocks"):
             continue
-        # combat/object_rules.py sight: the preset's sight shape and stroke kind, so the table never has to guess
-        # from a name (owner 2026-10-23: the centre plus is the default; a square-filling kind says otherwise).
-        # One source for the kind: the state's object_kind, the field tabletop_service.py also reads (never component.kind).
-        sight = object_sight(obj.object_kind)
-        out.append(ZoneState(
-            zone_id=f"zone:{obj.object_id}", source_definition_id=SOURCE, owner_id=zones.MAP_OWNER, center=obj.position, radius_cells=0,
-            affected_cells=target_cells(engine, obj), concentration_link=False, duration_rounds=None, created_round=0,
-            trigger_profile={"kind": zones.KIND, "name": (obj.component or {}).get("name") or "Object", "object": obj.object_id,
-                             "wall": {"blocks_movement": True, **sight,
-                                      **({"cover": obj.component["cover"]} if "width_cells" in obj.component
-                                         and "length_cells" in obj.component
-                                         and obj.component.get("cover") in ("half", "three_quarters") else {}),
-                                      **({"height_ft": obj.height_ft, "base_altitude_ft": obj.position.z * 5} if obj.height_ft is not None else {})},
-                             "follows_owner": False, "shape": "painted", "size_ft": 5, "triggers": [],
-                             "talents": [], "inside": [], "map": True, "numbers": {"save_dc": 10, "pb": 2, "cl": 1}}))
+        stands = (obj.object_kind, point(obj.position), obj.height_ft, obj.component)
+        if kept.get(obj.object_id, (None,))[0] != stands:
+            kept[obj.object_id] = (copy.deepcopy(stands), _object_zone(engine, obj))
+        out.append(kept[obj.object_id][1])
     return out
+
+
+def _object_zone(engine: Any, obj: Any) -> ZoneState:
+    from . import zones
+    from .object_rules import sight as object_sight
+
+    # combat/object_rules.py sight: the preset's sight shape and stroke kind, so the table never has to guess
+    # from a name (owner 2026-10-23: the centre plus is the default; a square-filling kind says otherwise).
+    # One source for the kind: the state's object_kind, the field tabletop_service.py also reads (never component.kind).
+    sight = object_sight(obj.object_kind)
+    return ZoneState(
+        zone_id=f"zone:{obj.object_id}", source_definition_id=SOURCE, owner_id=zones.MAP_OWNER, center=obj.position, radius_cells=0,
+        affected_cells=target_cells(engine, obj), concentration_link=False, duration_rounds=None, created_round=0,
+        trigger_profile={"kind": zones.KIND, "name": (obj.component or {}).get("name") or "Object", "object": obj.object_id,
+                         "wall": {"blocks_movement": True, **sight,
+                                  **({"cover": obj.component["cover"]} if "width_cells" in obj.component
+                                     and "length_cells" in obj.component
+                                     and obj.component.get("cover") in ("half", "three_quarters") else {}),
+                                  **({"height_ft": obj.height_ft, "base_altitude_ft": obj.position.z * 5} if obj.height_ft is not None else {})},
+                         "follows_owner": False, "shape": "painted", "size_ft": 5, "triggers": [],
+                         "talents": [], "inside": [], "map": True, "numbers": {"save_dc": 10, "pb": 2, "cl": 1}})
 
 
 # ------------------------------------------------------------------------------------------------ the rows and actions
