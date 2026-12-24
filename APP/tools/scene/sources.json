@@ -1,5 +1,12 @@
 {
  "ground": {
+  "cloud_sea": {"src": "clouds", "label": "Sea of clouds", "squares": 11, "family": "snow", "biomes": ["mountain", "spirit"]},
+  "chasm": {"src": "sand_03", "tint": [0.24, 0.34, 0.38], "label": "River deep below", "squares": 6, "family": "dirt", "biomes": ["mountain"]},
+  "warm_water": {"src": "ganges_river_pebbles", "tint": [0.72, 1.05, 1.02], "label": "Warm spring water", "squares": 3, "family": "water", "biomes": ["palace", "mountain"]},
+  "salt_flat": {"src": "mud_cracked_dry_03", "tint": [1.75, 1.85, 2.05], "label": "Salt flat", "squares": 4, "family": "sand", "biomes": ["desert"]},
+  "glass_sand": {"src": "sand_01", "tint": [0.78, 0.95, 1.12], "label": "Glass sand", "squares": 4, "family": "sand", "biomes": ["desert", "spirit"]},
+  "bark_floor": {"src": "chinese_cedar_bark", "tint": [0.95, 0.8, 0.62], "label": "Bark and heartwood", "squares": 4, "family": "forest_floor", "biomes": ["forest", "cave"]},
+  "roof_slope": {"src": "slate_floor_02", "tint": [0.5, 0.6, 0.66], "label": "Tiled eaves", "squares": 3, "family": "tile_floor", "biomes": ["temple", "palace"]},
   "grass": {"src": "leafy_grass", "tint": [0.74, 0.9, 0.6], "label": "Grass", "squares": 4, "family": "grass", "biomes": ["forest", "field", "village"], "aka": ["grass_lawn", "grass_trampled", "jungle"]},
   "moss": {"src": "forrest_ground_01", "tint": [0.72, 0.84, 0.64], "label": "Mossy forest ground", "squares": 4, "family": "forest_floor", "biomes": ["forest", "ruin"], "aka": ["forest_moss", "forest_fern"]},
   "leaf_litter": {"src": "forest_leaves_02", "tint": [0.92, 0.86, 0.74], "label": "Fallen leaves", "squares": 3, "family": "forest_floor", "biomes": ["forest", "maple"], "aka": ["forest_leaf_litter", "forest_loam", "forest_mushroom_loam"]},

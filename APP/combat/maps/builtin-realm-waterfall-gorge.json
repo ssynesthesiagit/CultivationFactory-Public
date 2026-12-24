@@ -513,27 +513,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-41",
-   "shape": "circle",
-   "points": [
-    [
-     7.5,
-     6.38
-    ],
-    [
-     9.52,
-     6.38
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-385",
+   "id": "prop-379",
    "shape": "circle",
    "points": [
     [
@@ -553,7 +533,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-386",
+   "id": "prop-380",
    "shape": "circle",
    "points": [
     [
@@ -573,7 +553,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-387",
+   "id": "prop-381",
    "shape": "circle",
    "points": [
     [
@@ -593,7 +573,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-388",
+   "id": "prop-382",
    "shape": "circle",
    "points": [
     [
@@ -613,7 +593,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-389",
+   "id": "prop-383",
    "shape": "circle",
    "points": [
     [
@@ -633,7 +613,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-390",
+   "id": "prop-384",
    "shape": "circle",
    "points": [
     [
@@ -653,7 +633,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-391",
+   "id": "prop-385",
    "shape": "circle",
    "points": [
     [
@@ -673,7 +653,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-392",
+   "id": "prop-386",
    "shape": "circle",
    "points": [
     [
@@ -693,7 +673,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-393",
+   "id": "prop-387",
    "shape": "circle",
    "points": [
     [
@@ -713,7 +693,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-394",
+   "id": "prop-388",
    "shape": "circle",
    "points": [
     [
@@ -733,7 +713,7 @@
    "height_ft": 9
   },
   {
-   "id": "prop-395",
+   "id": "prop-389",
    "shape": "circle",
    "points": [
     [
@@ -1333,14 +1313,6 @@
    "variant": 5
   },
   {
-   "id": "crate",
-   "x": 44.5,
-   "y": 28.56,
-   "rot": 2,
-   "scale": 1.04,
-   "variant": 6
-  },
-  {
    "id": "empty_mine_cart",
    "x": 0.76,
    "y": 30.2,
@@ -1355,14 +1327,6 @@
    "rot": 37,
    "scale": 0.99,
    "variant": 6
-  },
-  {
-   "id": "crate",
-   "x": 2.54,
-   "y": 28.6,
-   "rot": 173,
-   "scale": 1.04,
-   "variant": 1
   },
   {
    "id": "pickaxe",
@@ -1397,14 +1361,6 @@
    "variant": 1
   },
   {
-   "id": "tent",
-   "x": 7.5,
-   "y": 6.38,
-   "rot": 10,
-   "scale": 1.01,
-   "variant": 6
-  },
-  {
    "id": "firewood",
    "x": 6.65,
    "y": 4.24,
@@ -1421,14 +1377,6 @@
    "variant": 3
   },
   {
-   "id": "crate",
-   "x": 10.09,
-   "y": 6.81,
-   "rot": 152,
-   "scale": 0.88,
-   "variant": 2
-  },
-  {
    "id": "wolf_pelt",
    "x": 9.89,
    "y": 3.32,
@@ -1437,28 +1385,12 @@
    "variant": 4
   },
   {
-   "id": "crate",
-   "x": 7.14,
-   "y": 3.46,
-   "rot": 166,
-   "scale": 1.06,
-   "variant": 3
-  },
-  {
    "id": "sacks",
    "x": 7.39,
    "y": 3.79,
    "rot": 316,
    "scale": 0.88,
    "variant": 3
-  },
-  {
-   "id": "crate",
-   "x": 10.71,
-   "y": 3.89,
-   "rot": 124,
-   "scale": 1.08,
-   "variant": 1
   },
   {
    "id": "cushion",
@@ -14035,7 +13967,76 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "crate",
+   "x": 44,
+   "y": 28,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "crate",
+   "x": 2,
+   "y": 28,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "crate",
+   "x": 10,
+   "y": 6,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "army_tent",
+   "x": 6,
+   "y": 5,
+   "rotation": 0,
+   "height_ft": 8,
+   "blocks": true,
+   "width_cells": 3,
+   "length_cells": 3,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "crate",
+   "x": 10,
+   "y": 3,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 6,
+   "kind": "crate",
+   "x": 7,
+   "y": 3,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [
@@ -14320,10 +14321,6 @@
    ],
    [
     5,
-    6
-   ],
-   [
-    5,
     31
    ],
    [
@@ -14353,18 +14350,6 @@
    [
     6,
     2
-   ],
-   [
-    6,
-    5
-   ],
-   [
-    6,
-    6
-   ],
-   [
-    6,
-    7
    ],
    [
     6,
@@ -14401,22 +14386,6 @@
    [
     7,
     2
-   ],
-   [
-    7,
-    4
-   ],
-   [
-    7,
-    5
-   ],
-   [
-    7,
-    6
-   ],
-   [
-    7,
-    7
    ],
    [
     7,
@@ -14465,18 +14434,6 @@
    [
     8,
     2
-   ],
-   [
-    8,
-    5
-   ],
-   [
-    8,
-    6
-   ],
-   [
-    8,
-    7
    ],
    [
     8,
@@ -14537,10 +14494,6 @@
    [
     9,
     2
-   ],
-   [
-    9,
-    6
    ],
    [
     9,

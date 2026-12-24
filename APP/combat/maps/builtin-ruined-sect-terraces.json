@@ -1022,66 +1022,6 @@
    "sight_class": "object",
    "occluder": "centerline",
    "height_ft": 8
-  },
-  {
-   "id": "prop-86",
-   "shape": "circle",
-   "points": [
-    [
-     43.12,
-     7.78
-    ],
-    [
-     43.62,
-     7.78
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-87",
-   "shape": "circle",
-   "points": [
-    [
-     43.05,
-     9.33
-    ],
-    [
-     43.55,
-     9.33
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-91",
-   "shape": "circle",
-   "points": [
-    [
-     43.03,
-     6.58
-    ],
-    [
-     43.53,
-     6.58
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
   }
  ],
  "trees": [
@@ -2318,22 +2258,6 @@
    "variant": 0
   },
   {
-   "id": "bookcase",
-   "x": 43.12,
-   "y": 7.78,
-   "rot": 91,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "bookcase",
-   "x": 43.05,
-   "y": 9.33,
-   "rot": 91,
-   "scale": 1.0,
-   "variant": 1
-  },
-  {
    "id": "sutra_shelf",
    "x": 42.15,
    "y": 10.03,
@@ -2356,14 +2280,6 @@
    "rot": 91,
    "scale": 1.0,
    "variant": 2
-  },
-  {
-   "id": "bookcase",
-   "x": 43.03,
-   "y": 6.58,
-   "rot": 89,
-   "scale": 1.0,
-   "variant": 5
   },
   {
    "id": "broken_table",
@@ -10685,7 +10601,41 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "bookcase",
+   "x": 43,
+   "y": 9,
+   "rotation": 90,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "bookcase",
+   "x": 43,
+   "y": 7,
+   "rotation": 90,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "bookcase",
+   "x": 43,
+   "y": 6,
+   "rotation": 90,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [
@@ -11534,19 +11484,7 @@
    ],
    [
     43,
-    6
-   ],
-   [
-    43,
-    7
-   ],
-   [
-    43,
     8
-   ],
-   [
-    43,
-    9
    ],
    [
     43,

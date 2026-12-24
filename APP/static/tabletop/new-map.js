@@ -31,7 +31,7 @@ function build([{places}, {terrains}]) {
   const viewport = h("div", {class: "nm-board"}), said = h("p", {class: "nm-said", role: "status"});
   const name = h("h3", {}), about = h("p", {class: "tt-muted"});
   const button = (label, act, more = "") => h("button", {class: `tt-tool ${more}`, type: "button", onclick: act}, label);
-  const another = button("Another one", () => make(plan)), edit = button("Edit", async () => { dialog.close(); uses.edit(doc); });
+  const another = button("Another one", () => make(plan)), edit = button("Edit", async () => { dialog.close(); uses.edit(doc); }, "nm-edit");
   const keep = button("Save", kindly(keepIt)), fight = button("Fight here", kindly(async () => { await keepIt(); dialog.close(); uses.fight(kept); }), "tt-primary");
   const result = h("section", {class: "nm-result", "aria-label": "The map"}, h("div", {class: "nm-stage"}, viewport, said),
     h("div", {class: "nm-foot"}, h("div", {class: "nm-words"}, name, about), h("div", {class: "nm-acts"}, another, edit, keep, fight)));

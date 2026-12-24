@@ -9,7 +9,8 @@ One implementation, used by two callers:
 
 A side is defeated when every creature on it is down (Dying, Stable or
 otherwise unable to act) and none of them owns an in-combat way back by itself.
-A summon or ally that can act keeps its side live. ``self_recovery`` is the
+An ally that can act keeps its side live, and so does a summon with an attack
+or another harmful action of its own; a candle or a decoy does not. ``self_recovery`` is the
 pure, default-inert plug-in query for a way back; a natural 20 on a death
 saving throw is not one, because an enemy would finish the creature off.
 
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .effect_harm import classify_effect
 from .gate2_runtime_models import TerminalKind
 
 
@@ -59,9 +61,17 @@ def still_fighting(engine: Any, actor: Any) -> bool:
     fights: the engine has not marked it out of the fight. See the module
     docstring for why a life state alone cannot defeat a legacy side.
     """
+    if actor.summon and not can_harm(engine, actor):
+        return False
     if not uses_new_dying_rules(engine):
         return bool(actor.active)
     return can_act(actor) or recovers_alone(engine, actor)
+
+
+def can_harm(engine: Any, actor: Any) -> bool:
+    """Whether one of the creature's own actions could harm an enemy."""
+    return any(classify_effect(effect) for source_id in actor.action_ids
+               for effect in engine.action_catalog[source_id].parameters["typed"]["effects"])
 
 
 def recovers_alone(engine: Any, actor: Any) -> bool:

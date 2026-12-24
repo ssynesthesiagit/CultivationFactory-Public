@@ -19,7 +19,8 @@ class Study:
         self.doc, self.w, self.h = doc, doc["width_squares"], doc["height_squares"]
         fixed = {**doc, "walls": [w for w in doc["walls"] if not w.get("from_props")], "trees": [t for t in doc["trees"] if not t.get("from_props")]}
         self.fixed = rasterize(fixed)[0]
-        self.deep = {tuple(c) for row in doc["terrain"] if row["type"] == "WATER" for c in row["cells"]}
+        self.over = self.fixed - rasterize({**fixed, "walls": [w for w in fixed["walls"] if w["height_ft"] > 4]})[0]   # one sees over a low wall
+        self.deep = {tuple(c) for row in doc["terrain"] if row["type"] in ("WATER", "DROP") for c in row["cells"]}
         self.lava = {tuple(c) for row in doc["materials"] if row["material"] == "terrain:lava lake" for c in row["cells"]}
         self.deep |= self.lava
         self.slow = {tuple(c) for row in doc["terrain"] if row["type"] in ("DIFFICULT", "QI_HAZARD") for c in row["cells"]}
@@ -38,6 +39,7 @@ class Study:
             for c in cells:
                 self.by.setdefault(c, []).append(i)
         self.shut = self.fixed | set(self.by)
+        self.high = self.shut - self.over
         self.low = {c for cells in self.covers.values() for c in cells}
 
     def lose(self, props):
@@ -89,7 +91,7 @@ class Study:
 
     def sees(self, a, b):
         n = max(abs(a[0] - b[0]), abs(a[1] - b[1]))
-        return not any((round(a[0] + (b[0] - a[0]) * k / n), round(a[1] + (b[1] - a[1]) * k / n)) in self.shut for k in range(1, n))
+        return not any((round(a[0] + (b[0] - a[0]) * k / n), round(a[1] + (b[1] - a[1]) * k / n)) in self.high for k in range(1, n))
 
 
 def spots(study, start):
@@ -190,7 +192,7 @@ def mend(doc, starts, rng, place, rounds=6):
             if doors:
                 away.add(doors[0])
             elif len(doc["walls"]) + len(pocket) < 380:
-                look = "rock_cliff" if place["layout"] in ("rock", "wild") else place["walls"][0]
+                look = "rock_cliff" if place["layout"] in ("rock", "wild", "tiers", "ledges") else place["walls"][0]
                 doc["walls"] += [{"shape": "rect", "points": [[x, y], [x + 1, y + 1]], "filled": True, "look": look, "height_ft": 10} for x, y in sorted(pocket)]
         if "sight lines too blocked" in wrong:
             away.update(i for i in study.stands if rng.random() < .2)
@@ -207,7 +209,7 @@ def mend(doc, starts, rng, place, rounds=6):
             c = int(x), int(y)
             if not (1 <= x < study.w - 1 and 1 <= y < study.h - 1) or c in study.shut | study.deep | r["_"]["_ways"] or any(max(abs(c[0] - u), abs(c[1] - v)) < 3 for u, v in (homes if kind == "low" else walked)):
                 continue
-            name = rng.choice(DATA["cover"][kind].get(place["layout"], DATA["cover"][kind]["wild"]))
+            name = rng.choice(place.get("cover", {}).get(kind) or DATA["cover"][kind].get(place["layout"], DATA["cover"][kind]["wild"]))
             doc["props"].append({"id": name, "x": c[0] + .5, "y": c[1] + .5, "rot": rng.choice((0, 90, 180, 270)), "scale": 1, "variant": rng.randrange(9)})
             moved += 1
     for row in doc["materials"]:   # no ice or lava under the rocks and posts that stand in it

@@ -178,7 +178,8 @@ def _bible() -> str:
 def printed_name(name: str) -> bool:
     """Whether the Bible prints this name. "Prone" and "Dream Seed" are words a player can look up; the name of an
     engine tracker ("Save Against") is not, and its effect is told by the ability that caused it."""
-    return re.search(rf"\b{re.escape(name)}\b", _bible()) is not None
+    text = _bible()
+    return name in text and re.search(rf"\b{re.escape(name)}\b", text) is not None
 
 
 def condition_label(condition_id: Any) -> str:

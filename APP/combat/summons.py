@@ -499,7 +499,7 @@ def _free_anchor_near(engine: Any, anchor: Position, actors: dict[str, ActorStat
                 continue
             if not engine.grid.volume_legal(candidate, footprint=footprint, occupied_cells=taken):
                 continue
-            if z and not (engine.grid.roof_supported(candidate, footprint) or any(
+            if engine.grid.drop_at(candidate, footprint) if not z else not (engine.grid.roof_supported(candidate, footprint) or any(
                     engine.grid.terrain_at((cx, cy, z - 1), "BLOCKED") for cx, cy in cells)):
                 continue
             distance = engine.grid.distance_ft(anchor, candidate)

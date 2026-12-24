@@ -34,7 +34,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
-from .tabletop import GROUNDS
+from .tabletop import DROP_FT, GROUNDS
 from .zones import terrain_rules
 
 # What a creature caught in terrain does when it enters or starts its turn there.
@@ -173,6 +173,10 @@ CELL_READINGS: dict[str, dict[str, Any]] = {
         "of 12.",
         "On a failure it takes 1d4 damage; on a success nothing happens. Each creature is only "
         "affected once per turn, however far it moves through the hazard."]},
+    "cell:drop": {"name": "A drop", "lines": [
+        "There is no ground here, so nobody can walk onto this square. A creature that flies crosses it freely.",
+        f"A creature pushed over the edge falls {DROP_FT} feet, takes {DROP_FT // 10}d6 Bludgeoning damage, "
+        "climbs out at the nearest edge and is Prone there."]},
     "cell:sight": {"name": "Blocks sight", "lines": [
         "This square blocks line of sight: a creature on one side cannot be seen from the other, "
         "so nobody can attack or target it from over there.",

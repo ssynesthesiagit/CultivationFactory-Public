@@ -88,14 +88,14 @@ def test_a_packed_square_refuses_another_object_in_plain_words(tmp_path):
 
 
 def test_old_maps_load_unchanged(tmp_path):
-    """One object per square: the authored fields come back unchanged, apart from the resolved height_ft and
-    sight keys normalize_map stamps on every placement (combat/tabletop.py _objects); a map saved overfull
+    """One object per square: the authored fields come back unchanged, apart from the resolved height_ft, the
+    half cover of what stands low, and the sight keys normalize_map stamps on every placement (combat/tabletop.py _objects); a map saved overfull
     before this rule still opens."""
     legacy = {"map_id": "legacy-yard", "display_name": "Legacy", "width_squares": 10, "height_squares": 8,
               "objects": [{"id": 1, "kind": "crate", "x": 2, "y": 2}, {"id": 2, "kind": "barrel", "x": 3, "y": 2, "rotation": 90}]}
     assert normalize_map(legacy)["objects"] == [
         {"id": 1, "kind": "crate", "x": 2, "y": 2, "height_ft": 3, "occluder": "centerline", "sight_class": "object"},
-        {"id": 2, "kind": "barrel", "x": 3, "y": 2, "rotation": 90, "height_ft": 3, "occluder": "centerline", "sight_class": "object"}]
+        {"id": 2, "kind": "barrel", "x": 3, "y": 2, "rotation": 90, "height_ft": 3, "cover": "half", "occluder": "centerline", "sight_class": "object"}]
     combat = CombatService(ROOT, tmp_path)
     combat.tabletop_maps.root.mkdir(parents=True, exist_ok=True)
     overfull = {**legacy, "objects": [{"id": n, "kind": "statue", "x": 2, "y": 2} for n in (1, 2)]}
@@ -150,7 +150,7 @@ def test_shared_square_rules_targeting_and_destruction_through_the_real_fight_an
         assert _blocked(engine, SHARED) and not _sight_through(engine, SHARED), "the crate still fills the square"
         assert not _blocked(engine, SOFT)
         rows = {row["id"]: row for row in TabletopService._objects(engine)}
-        assert barrel not in rows and rows[crate]["nudge"] == [6, -4]
+        assert rows[barrel]["detail"] == "Broken" and rows[crate]["nudge"] == [6, -4]
 
     check(engine)
     check(CombatService(ROOT, tmp_path)._load_session(mid).engine)

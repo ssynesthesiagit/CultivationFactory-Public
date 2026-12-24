@@ -615,10 +615,10 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
             return False
     elif destination.z != previous.z:
         return False  # jumps and forced vertical movement use their explicit entry points
-    elif previous.z:
+    elif previous.z or engine.grid.drops:
         from .falling import supported
-        if not supported(engine, actor, previous):
-            return False
+        if not supported(engine, actor, previous) or not destination.z and not supported(engine, actor, destination):
+            return False  # nobody walks on air, nor over the edge of a drop
     if mode == "fly" or previous.z or destination.z or engine.grid.finite_heights:
         from .creature_passage import volume_geometry
         if occupied is None:
@@ -682,7 +682,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     def allowed(a, b):
         return ((restriction is None or restriction(a, b))
                 and (edge_allowed is None or edge_allowed(a, b)))
-    if not actor.position.z and walk_budget:
+    if not actor.position.z and walk_budget and not engine.grid.drop_at(actor.position, engine._footprint(actor)):
         from .movement_costs import walk_edge_surcharge
         occupied, end_blocked, extra_difficult, _ = geometry(engine, actor, observed=True)
         drag = engine._drag_multiplier(actor)

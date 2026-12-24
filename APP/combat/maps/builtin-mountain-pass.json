@@ -907,14 +907,6 @@
    "variant": 1
   },
   {
-   "id": "crate",
-   "x": 18.89,
-   "y": 14.1,
-   "rot": 355,
-   "scale": 1.01,
-   "variant": 4
-  },
-  {
    "id": "pickaxe",
    "x": 17.92,
    "y": 15.52,
@@ -5510,7 +5502,19 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "crate",
+   "x": 18,
+   "y": 14,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [

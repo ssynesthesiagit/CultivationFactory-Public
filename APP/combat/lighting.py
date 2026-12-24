@@ -697,13 +697,19 @@ def _view(engine: Any, viewer: Any) -> bytes:
     Each square is queried at its own terrain altitude, or ground level when no
     elevated surface is authored. Darkvision never substitutes the viewer's altitude.
     """
+    from . import zones
+
     width, height = int(engine.grid.width), int(engine.grid.height)
-    levels = bytearray()
+    darkened, levels = bool(zones.heavy_zones(engine)), bytearray(_base_bytes(engine))
+    if not darkened and not (viewer is not None and _darkvision(engine, viewer, viewer.position)):
+        return bytes(levels)  # every eye sees the light as it falls
     for y in range(height):
         for x in range(width):
+            if levels[y * width + x] == BRIGHT and not darkened:
+                continue  # nothing takes full light away, and no sense adds to it
             roof_ft = engine.grid.roof_height_at(x, y) if hasattr(engine.grid, "roof_height_at") else None
             z = int(roof_ft // 5) if roof_ft is not None else 0
-            levels.append(seen_level(engine, viewer, (x, y, z)))
+            levels[y * width + x] = seen_level(engine, viewer, (x, y, z))
     return bytes(levels)
 
 

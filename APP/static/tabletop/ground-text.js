@@ -7,11 +7,11 @@
 
 export function groundCard(cell, ctx = {}) {
   if (!cell) return null;
-  const {style = null, terrain = null, tree = false, difficult = false, hazard = false, cover = false, blocked = false,
-         sight = false, centerline = false, catalog = {}} = ctx;
+  const {bridge = null, style = null, terrain = null, tree = false, difficult = false, hazard = false, cover = false, blocked = false,
+         sight = false, drop = false, centerline = false, catalog = {}} = ctx;
   const lines = [];
   let heading = null;    // the kind that decides what the square DOES; the floor is only the fallback
-  let material = null;   // the painted floor, also named beneath any rule heading
+  let material = bridge; // the bridge laid there or the painted floor, also named beneath any rule heading
   const add = (key, {names = false} = {}) => {
     const entry = catalog[key];
     if (!entry) return;
@@ -22,11 +22,12 @@ export function groundCard(cell, ctx = {}) {
   // The painted floor is only the look, so it is named as the material and never heads the card. A
   // named terrain painted on the square is a rule of its own: it heads the card and its lines follow the
   // material, so hovering a square says what the ground does instead of only what it is drawn as.
-  if (style) add(`floor:${style}`);
+  if (style && !bridge) add(`floor:${style}`);
   if (terrain) add(`terrain:${terrain}`, {names: true});
   if (difficult) add("cell:difficult", {names: true});
   if (cover) add("cell:cover", {names: true});
   if (hazard) add("cell:hazard", {names: true});
+  if (drop) add("cell:drop", {names: true});
   // A solid wall already says it blocks sight, so only a square that is sight-only needs saying
   // separately: it stops sight while a creature still walks through it.
   const geometry = centerline ? ":centerline" : "";

@@ -218,6 +218,7 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-cell-cover { fill: rgba(107, 212, 154, .26); }
 .tt-cell-hazard { fill: rgba(190, 90, 255, .28); }
 .tt-cell-difficult { fill: rgba(200, 150, 80, .28); }
+.tt-cell-drop { fill: rgba(40, 60, 120, .3); }
 .tt-cell-blocked { fill: rgba(230, 90, 70, .24); }
 .tt-cell-sight { fill: rgba(111, 208, 224, .2); }
 /* Outlines of walls: only while the map editor draws, moves or removes them. */

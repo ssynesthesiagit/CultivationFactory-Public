@@ -185,52 +185,12 @@
    "shape": "circle",
    "points": [
     [
-     52.34,
-     20.99
-    ],
-    [
-     54.4,
-     20.99
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-46",
-   "shape": "circle",
-   "points": [
-    [
      54.04,
      24.01
     ],
     [
      52.0,
      24.01
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-61",
-   "shape": "circle",
-   "points": [
-    [
-     2.69,
-     12.24
-    ],
-    [
-     4.65,
-     12.24
     ]
    ],
    "filled": true,
@@ -2208,14 +2168,6 @@
   },
   {
    "id": "tent",
-   "x": 52.34,
-   "y": 20.99,
-   "rot": 340,
-   "scale": 1.03,
-   "variant": 4
-  },
-  {
-   "id": "tent",
    "x": 54.04,
    "y": 24.01,
    "rot": 205,
@@ -2335,14 +2287,6 @@
    "variant": 8
   },
   {
-   "id": "tent",
-   "x": 2.69,
-   "y": 12.24,
-   "rot": 112,
-   "scale": 0.98,
-   "variant": 6
-  },
-  {
    "id": "firewood",
    "x": 4.77,
    "y": 13.75,
@@ -2357,14 +2301,6 @@
    "rot": 16,
    "scale": 0.93,
    "variant": 2
-  },
-  {
-   "id": "crate",
-   "x": 1.38,
-   "y": 14.0,
-   "rot": 137,
-   "scale": 0.88,
-   "variant": 8
   },
   {
    "id": "barrel",
@@ -16664,7 +16600,45 @@
   "save_dc": 13,
   "pb": 2
  },
- "objects": [],
+ "objects": [
+  {
+   "id": 1,
+   "kind": "army_tent",
+   "x": 51,
+   "y": 19,
+   "rotation": 0,
+   "height_ft": 8,
+   "blocks": true,
+   "width_cells": 3,
+   "length_cells": 3,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 2,
+   "kind": "crate",
+   "x": 1,
+   "y": 14,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "army_tent",
+   "x": 1,
+   "y": 11,
+   "rotation": 90,
+   "height_ft": 8,
+   "blocks": true,
+   "width_cells": 3,
+   "length_cells": 3,
+   "occluder": "centerline",
+   "sight_class": "object"
+  }
+ ],
  "cells": {
   "blocked": [
    [
@@ -16701,18 +16675,6 @@
    ],
    [
     1,
-    11
-   ],
-   [
-    1,
-    12
-   ],
-   [
-    1,
-    13
-   ],
-   [
-    1,
     16
    ],
    [
@@ -16725,43 +16687,11 @@
    ],
    [
     2,
-    10
-   ],
-   [
-    2,
-    11
-   ],
-   [
-    2,
-    12
-   ],
-   [
-    2,
-    13
-   ],
-   [
-    2,
     17
    ],
    [
     2,
     36
-   ],
-   [
-    3,
-    10
-   ],
-   [
-    3,
-    11
-   ],
-   [
-    3,
-    12
-   ],
-   [
-    3,
-    13
    ],
    [
     3,
@@ -16786,14 +16716,6 @@
    [
     4,
     9
-   ],
-   [
-    4,
-    11
-   ],
-   [
-    4,
-    12
    ],
    [
     4,
@@ -17449,14 +17371,6 @@
    ],
    [
     50,
-    20
-   ],
-   [
-    50,
-    21
-   ],
-   [
-    50,
     23
    ],
    [
@@ -17481,22 +17395,6 @@
    ],
    [
     51,
-    19
-   ],
-   [
-    51,
-    20
-   ],
-   [
-    51,
-    21
-   ],
-   [
-    51,
-    22
-   ],
-   [
-    51,
     33
    ],
    [
@@ -17517,22 +17415,6 @@
    ],
    [
     52,
-    19
-   ],
-   [
-    52,
-    20
-   ],
-   [
-    52,
-    21
-   ],
-   [
-    52,
-    22
-   ],
-   [
-    52,
     23
    ],
    [
@@ -17550,18 +17432,6 @@
    [
     53,
     0
-   ],
-   [
-    53,
-    19
-   ],
-   [
-    53,
-    20
-   ],
-   [
-    53,
-    21
    ],
    [
     53,

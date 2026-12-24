@@ -212,6 +212,7 @@ def seed(engine: Any) -> None:
                            # silently producing a differently shaped object.
                            **{key: row[key] for key in ('width_cells', 'length_cells')
                               if type(row.get(key)) is int and row[key] >= 1},
+                           **({"cover": row["cover"]} if "cover" in row else {}),
                            **({"spiritual_profile": spiritual} if spiritual is not None else {}),
                            **(door or {})}
             # A property provider owns new component keys only: the reading,
@@ -250,7 +251,8 @@ def blocker_at(engine: Any, position: Any) -> Any | None:
 
 
 def blocking_zones(engine: Any) -> list[Any]:
-    """A door, gate, pillar or barricade that is still standing fills its square like a wall (combat/zones.py sync_walls)."""
+    """A door, gate, pillar or barricade that is still standing fills its square like a wall, a table or a barrel gives
+    cover there (combat/zones.py sync_walls)."""
     # Map objects are invariant during pure enumeration, unlike projected actors.
     # Construct and validate each derived wall once; lists stay caller-owned.
     geometry = (rectangular_cells,)
@@ -263,7 +265,8 @@ def _blocking_zones(engine: Any) -> list[Any]:
     kept = engine.__dict__.setdefault("_object_zones", {})  # object id -> what it stood like, and the area made of it then
     out = []
     for obj in sorted(engine.state.objects.values(), key=lambda row: row.object_id):
-        if obj.destroyed or not (obj.component or {}).get("blocks"):
+        component = obj.component or {}
+        if obj.destroyed or not (component.get("blocks") or component.get("cover")):
             continue
         stands = (obj.object_kind, point(obj.position), obj.height_ft, obj.component)
         if kept.get(obj.object_id, (None,))[0] != stands:
@@ -280,15 +283,17 @@ def _object_zone(engine: Any, obj: Any) -> ZoneState:
     # from a name (owner 2026-10-23: the centre plus is the default; a square-filling kind says otherwise).
     # One source for the kind: the state's object_kind, the field tabletop_service.py also reads (never component.kind).
     sight = object_sight(obj.object_kind)
+    component = obj.component or {}
+    height = obj.height_ft
+    if height is not None and not component.get("blocks"):
+        height = min(4, height)   # low cover never hides what is behind it (combat/scenery_sight.py)
     return ZoneState(
         zone_id=f"zone:{obj.object_id}", source_definition_id=SOURCE, owner_id=zones.MAP_OWNER, center=obj.position, radius_cells=0,
         affected_cells=target_cells(engine, obj), concentration_link=False, duration_rounds=None, created_round=0,
-        trigger_profile={"kind": zones.KIND, "name": (obj.component or {}).get("name") or "Object", "object": obj.object_id,
-                         "wall": {"blocks_movement": True, **sight,
-                                  **({"cover": obj.component["cover"]} if "width_cells" in obj.component
-                                     and "length_cells" in obj.component
-                                     and obj.component.get("cover") in ("half", "three_quarters") else {}),
-                                  **({"height_ft": obj.height_ft, "base_altitude_ft": obj.position.z * 5} if obj.height_ft is not None else {})},
+        trigger_profile={"kind": zones.KIND, "name": component.get("name") or "Object", "object": obj.object_id,
+                         "wall": {**({"blocks_movement": True} if component.get("blocks") else {}), **sight,
+                                  **({"cover": component["cover"]} if component.get("cover") else {}),
+                                  **({"height_ft": height, "base_altitude_ft": obj.position.z * 5} if height is not None else {})},
                          "follows_owner": False, "shape": "painted", "size_ft": 5, "triggers": [],
                          "talents": [], "inside": [], "map": True, "numbers": {"save_dc": 10, "pb": 2, "cl": 1}})
 
@@ -634,6 +639,7 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
         result = {**result, 'total':taken, 'notes':[*result['notes'], 'Destruction protection preserves the object']}
     destroyed = taken > 0 and left == 0
     opens = destroyed and bool((obj.component or {}).get("blocks"))
+    shelters = destroyed and bool((obj.component or {}).get("cover"))
     component = _unmarked(obj.component, spent) if spent and taken > 0 else obj.component
     after = RuntimeObjectState.model_validate(obj.model_copy(update={
         "current_hp": left, "destroyed": destroyed or bool(obj.destroyed), "component": component}).model_dump(mode="json"))
@@ -643,8 +649,9 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     for mark in (obj.component or {}).get(MARK_KEY, {}).values() if destroyed else ():
         if mark.get("then") and spent:
             _shatters(engine, mark, obj)
-    if opens:
+    if opens or shelters:
         zones.sync_walls(engine)
+    if opens:
         from .typed_reactions import on_event
 
         on_event(engine, {"kind": "structure_destroyed", "actor": actor, "subject": actor, "source_id": source, "struck_with": source})

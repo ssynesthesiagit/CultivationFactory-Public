@@ -181,27 +181,7 @@
    "height_ft": 10
   },
   {
-   "id": "prop-43",
-   "shape": "circle",
-   "points": [
-    [
-     8.65,
-     7.8
-    ],
-    [
-     9.172,
-     7.8
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-45",
+   "id": "prop-44",
    "shape": "circle",
    "points": [
     [
@@ -1319,14 +1299,6 @@
    "rot": 0,
    "scale": 0.95,
    "variant": 6
-  },
-  {
-   "id": "folding_screen",
-   "x": 8.65,
-   "y": 7.8,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 7
   },
   {
    "id": "vase",
@@ -13442,6 +13414,17 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 3,
+   "kind": "folding_screen",
+   "x": 8,
+   "y": 7,
+   "rotation": 0,
+   "height_ft": 6,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -13573,10 +13556,6 @@
    [
     8,
     2
-   ],
-   [
-    8,
-    7
    ],
    [
     8,

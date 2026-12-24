@@ -465,7 +465,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-63",
+   "id": "prop-62",
    "shape": "circle",
    "points": [
     [
@@ -485,7 +485,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-64",
+   "id": "prop-63",
    "shape": "circle",
    "points": [
     [
@@ -505,7 +505,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-82",
+   "id": "prop-80",
    "shape": "circle",
    "points": [
     [
@@ -525,7 +525,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-91",
+   "id": "prop-89",
    "shape": "circle",
    "points": [
     [
@@ -545,7 +545,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-140",
+   "id": "prop-138",
    "shape": "circle",
    "points": [
     [
@@ -565,27 +565,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-147",
-   "shape": "circle",
-   "points": [
-    [
-     44.54,
-     23.57
-    ],
-    [
-     45.364,
-     23.57
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-148",
+   "id": "prop-144",
    "shape": "circle",
    "points": [
     [
@@ -934,14 +914,6 @@
    "y": 17.14,
    "rot": 90,
    "scale": 1.15,
-   "variant": 4
-  },
-  {
-   "id": "crate",
-   "x": 15.98,
-   "y": 17.33,
-   "rot": 312,
-   "scale": 0.89,
    "variant": 4
   },
   {
@@ -1327,14 +1299,6 @@
    "rot": 160,
    "scale": 0.93,
    "variant": 4
-  },
-  {
-   "id": "barrel",
-   "x": 7.45,
-   "y": 26.38,
-   "rot": 180,
-   "scale": 0.88,
-   "variant": 2
   },
   {
    "id": "wolf_pelt",
@@ -1945,14 +1909,6 @@
    "variant": 4
   },
   {
-   "id": "barrel",
-   "x": 40.64,
-   "y": 10.61,
-   "rot": 314,
-   "scale": 0.9,
-   "variant": 4
-  },
-  {
    "id": "crate",
    "x": 38.36,
    "y": 10.74,
@@ -1975,14 +1931,6 @@
    "rot": 33,
    "scale": 0.99,
    "variant": 4
-  },
-  {
-   "id": "crate_stack",
-   "x": 44.54,
-   "y": 23.57,
-   "rot": 183,
-   "scale": 1.03,
-   "variant": 1
   },
   {
    "id": "crate_stack",
@@ -2023,22 +1971,6 @@
    "rot": 250,
    "scale": 1.01,
    "variant": 7
-  },
-  {
-   "id": "barrel",
-   "x": 43.82,
-   "y": 25.12,
-   "rot": 186,
-   "scale": 0.95,
-   "variant": 5
-  },
-  {
-   "id": "barrel",
-   "x": 46.23,
-   "y": 23.32,
-   "rot": 125,
-   "scale": 0.86,
-   "variant": 6
   },
   {
    "id": "banner",
@@ -3769,14 +3701,6 @@
    "variant": 8
   },
   {
-   "id": "crate",
-   "x": 17.5,
-   "y": 23.56,
-   "rot": 211,
-   "scale": 0.89,
-   "variant": 8
-  },
-  {
    "id": "fallen_shields",
    "x": 17.19,
    "y": 24.9,
@@ -3791,14 +3715,6 @@
    "rot": 61,
    "scale": 0.68,
    "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 16.82,
-   "y": 23.58,
-   "rot": 191,
-   "scale": 0.85,
-   "variant": 2
   },
   {
    "id": "rope",
@@ -3839,14 +3755,6 @@
    "rot": 107,
    "scale": 0.67,
    "variant": 8
-  },
-  {
-   "id": "crate",
-   "x": 45.62,
-   "y": 16.51,
-   "rot": 141,
-   "scale": 0.72,
-   "variant": 5
   },
   {
    "id": "broken_weapons",
@@ -4023,14 +3931,6 @@
    "rot": 264,
    "scale": 0.89,
    "variant": 1
-  },
-  {
-   "id": "crate",
-   "x": 19.22,
-   "y": 22.53,
-   "rot": 246,
-   "scale": 0.81,
-   "variant": 6
   },
   {
    "id": "arrows",
@@ -4545,14 +4445,6 @@
    "variant": 4
   },
   {
-   "id": "barricade",
-   "x": 50.5,
-   "y": 21.5,
-   "rot": 270,
-   "scale": 1.0,
-   "variant": 1
-  },
-  {
    "id": "sandbags",
    "x": 49.5,
    "y": 24.5,
@@ -4569,22 +4461,6 @@
    "variant": 5
   },
   {
-   "id": "barricade",
-   "x": 49.5,
-   "y": 20.5,
-   "rot": 90,
-   "scale": 1.0,
-   "variant": 5
-  },
-  {
-   "id": "barricade",
-   "x": 49.5,
-   "y": 22.5,
-   "rot": 90,
-   "scale": 1.0,
-   "variant": 7
-  },
-  {
    "id": "sandbags",
    "x": 49.5,
    "y": 21.5,
@@ -4599,14 +4475,6 @@
    "rot": 180,
    "scale": 1.0,
    "variant": 6
-  },
-  {
-   "id": "barricade",
-   "x": 50.5,
-   "y": 22.5,
-   "rot": 180,
-   "scale": 1.0,
-   "variant": 5
   }
  ],
  "starts": {
@@ -5014,17 +4882,6 @@
     [
      9,
      28
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     7,
-     26
     ]
    ],
    "from_props": true,
@@ -5513,17 +5370,6 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     40,
-     10
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      38,
      9
     ],
@@ -5560,28 +5406,6 @@
     [
      46,
      20
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     43,
-     25
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     46,
-     23
     ]
    ],
    "from_props": true,
@@ -5826,17 +5650,6 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     50,
-     21
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      49,
      24
     ]
@@ -5860,28 +5673,6 @@
    "cells": [
     [
      49,
-     20
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     49,
-     22
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     49,
      21
     ]
    ],
@@ -5894,17 +5685,6 @@
     [
      49,
      23
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     50,
-     22
     ]
    ],
    "from_props": true,
@@ -13883,6 +13663,178 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 3,
+   "kind": "barricade",
+   "x": 49,
+   "y": 20,
+   "rotation": 90,
+   "height_ft": 5,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "cell",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "barricade",
+   "x": 50,
+   "y": 20,
+   "rotation": 90,
+   "height_ft": 5,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "cell",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "barricade",
+   "x": 49,
+   "y": 22,
+   "rotation": 90,
+   "height_ft": 5,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "cell",
+   "sight_class": "object"
+  },
+  {
+   "id": 6,
+   "kind": "barricade",
+   "x": 50,
+   "y": 22,
+   "rotation": 0,
+   "height_ft": 5,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "cell",
+   "sight_class": "object"
+  },
+  {
+   "id": 7,
+   "kind": "crate",
+   "x": 19,
+   "y": 22,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 8,
+   "kind": "crate",
+   "x": 15,
+   "y": 17,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 9,
+   "kind": "barrel",
+   "x": 46,
+   "y": 23,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 10,
+   "kind": "crate",
+   "x": 17,
+   "y": 23,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 11,
+   "kind": "crate_stack",
+   "x": 44,
+   "y": 23,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "width_cells": 2,
+   "length_cells": 1,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 12,
+   "kind": "crate",
+   "x": 16,
+   "y": 23,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 13,
+   "kind": "crate",
+   "x": 45,
+   "y": 16,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 14,
+   "kind": "barrel",
+   "x": 43,
+   "y": 25,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 15,
+   "kind": "barrel",
+   "x": 7,
+   "y": 26,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 16,
+   "kind": "barrel",
+   "x": 40,
+   "y": 10,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -14534,10 +14486,6 @@
    [
     39,
     10
-   ],
-   [
-    44,
-    23
    ],
    [
     46,

@@ -16,7 +16,10 @@ def wild(s):
     river = plan["water"] in ("river", "stream")
     reach = DATA["centres"][plan["centre"]]["reach"]
     s.middle = (s.w / 2 + (rng.choice((-1, 1)) * s.w * .13 if river else rng.uniform(-2, 2)), s.h / 2 + rng.uniform(-.1, .1) * s.h)
-    ways(s, 2 if plan["space"] == "tight" or s.place.get("settlement") and s.w < 40 else 3, reach)
+    if plan["water"] == "none" and rng.random() < s.place.get("trails", 0):
+        trails(s, reach)
+    else:
+        ways(s, 2 if plan["space"] == "tight" or s.place.get("settlement") and s.w < 40 else 3, reach)
     s.begin()
     patches(s, 5 + s.w * s.h // 260)
     if river:
@@ -113,6 +116,8 @@ def rock(s):
             centre(s, *s.middle, plan["centre"])
         for t in (.3, .7) if reach else (.28, .5, .72):
             i = round(t * (len(line) - 1))
+            if math.dist(pos(t, 0), s.middle) < reach + 4.5:
+                continue
             room = (up[i] + down[i]) * .5 - width * 1.2 - .8
             if room > .8:
                 x, y = pos(t, 0)
@@ -165,6 +170,27 @@ def chambers(s, gap=0.):
         near = sorted((j for j in rows[0] + rows[1] + [0, 1]), key=lambda j: math.dist(spots[j][:2], spots[k][:2]))
         links += [(k, j) for j in near[:rng.choice((1, 2, 2, 3))]]
     return spots, links, rows
+
+
+def trails(s, reach):
+    """Ways that do not simply go round the middle: two that cross in a clearing, or one that winds and one that cuts
+    through. The heart of the place lies in a clearing of its own beside them."""
+    rng, side = s.rng, s.rng.choice((-1, 1))
+    at = lambda t, off: (s.w * t + rng.uniform(-1, 1), s.h * (.5 + side * off) + rng.uniform(-.8, .8))
+    if s.w < 40 or rng.random() < .5:
+        lines = [[(.3, -.3), (.5, 0), (.7, .3)], [(.3, .3), (.5, 0), (.7, -.3)]]
+        glade, heart = (.5, 0), (.5, -.34)
+    else:
+        lines = [[(.25, -.32), (.42, .28), (.6, -.3), (.78, .3)], [(.3, .06), (.5, -.02), (.7, .04)]]
+        glade, heart = (.51, .02), (.6, .3)
+    for line in lines:
+        s.lane(smooth([s.starts[0], *(at(*p) for p in line), s.starts[1]], 1.), 2.6)
+    x, y = at(*glade)
+    s.lane([(x - 2, y), (x + 2, y)], 5)
+    s.middle = at(*heart)
+    s.lane([s.middle, (x, y)], 2.2)
+    if reach:
+        s.lane([(s.middle[0] - 1, s.middle[1]), (s.middle[0] + 1, s.middle[1])], 2 * reach + 1)
 
 
 def between(s, a, b, sway=1.6):
@@ -284,7 +310,7 @@ def isles(s):
         if -deep > 2.6:
             spots.append([x, y, min(2.6, -deep - .8), min(2.2, -deep - .8)])
     sea = s.floor
-    s.ground(sea, area=[(0, 0), (s.w, 0), (s.w, s.h), (0, s.h)], terrain="WATER", bit=WATER)
+    s.ground(sea, area=[(0, 0), (s.w, 0), (s.w, s.h), (0, s.h)], terrain=s.under, bit=WATER)
     if s.place.get("shallow"):
         for loop, hole in trace(lambda x, y: land(x, y) + 1.5, s.w, s.h, 1.4):
             if not hole:

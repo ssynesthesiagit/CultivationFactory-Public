@@ -32,7 +32,7 @@ import {opacityGrid, lineOfSight, perceivedCells, perceivedObjects, tokenHiddenB
 import {wallSightCells} from "./zones.js?v=sol124-r25x2";
 import {emptyMemory, ghostCells, memoryKey, recordSeen} from "./fog_memory.js?v=ghostmark1bf2";
 import {createFogMemoryStore, indexedMemoryBackend} from "./fog_memory_store.js";
-import {tableObjectTokens} from "./object-presentation.js?v=afterimage-ghost-1";
+import {objectOn, tableObjectTokens} from "./object-presentation.js?v=afterimage-ghost-1";
 import {createPrefightRow, renderPrefightList} from "./prefight_row.js?v=variants25-l40";
 import {automaticTurn} from "./automatic-turn.js";
 import {createFightStream} from "./fight-stream.js";
@@ -873,7 +873,7 @@ function rememberFog(seen, displayedActors, perceivedObjectIds) {
   const memory = rememberedCells();
   if (!fogMemoryStore.ready(key)) return null;
   const enemies = displayedActors.filter(actor => !isOwnedActor(actor) && !unseenByViewers(actor));
-  const objects = (app.state.objects || []).filter(row => row.hp > 0 && perceivedObjectIds?.has(row.id));
+  const objects = (app.state.objects || []).filter(row => perceivedObjectIds?.has(row.id));
   const next = recordSeen(memory, seen, index => {
     const x = index % width, y = Math.floor(index / width);
     return {
@@ -2115,7 +2115,7 @@ async function pickTarget(targetId) {
 // click near the crate never hits the barrel beside it by mistake; a lone object is picked at once.
 function pickObjectInSquare(object, clickedId) {
   const targeting = app.targeting;
-  const here = (app.state?.objects || []).filter(row => row.x === object.x && row.y === object.y && targeting.byTarget.has(row.id));
+  const here = (app.state?.objects || []).filter(row => objectOn(row, object.x, object.y) && targeting.byTarget.has(row.id));
   if (here.length < 2) return pickTarget(here[0]?.id || object.id);
   if (clickedId) here.sort((a, b) => (b.id === clickedId) - (a.id === clickedId));
   const node = $("#ttHint");
@@ -2149,7 +2149,7 @@ function targetChoiceAt(cell) {
   const occupant = actors().find(actor => actor.active && actor.position.x === cell.x && actor.position.y === cell.y);
   if (occupant && targeting.byTarget.has(occupant.entity_id) && !area) return {targetId: occupant.entity_id};
   const object = !occupant && !area && !destination
-    && (app.state?.objects || []).find(row => row.x === cell.x && row.y === cell.y && targeting.byTarget.has(row.id));
+    && (app.state?.objects || []).find(row => objectOn(row, cell.x, cell.y) && targeting.byTarget.has(row.id));
   if (object) return {object};
   const option = area || destination;
   return option ? {option, area: Boolean(area)} : null;
@@ -2295,7 +2295,7 @@ function onCellHover(cell) {
   app.hoverCell = cell;
   if (app.targeting) {
     const actor = cell && actors().find(row => row.active && row.position.x === cell.x && row.position.y === cell.y);
-    const object = cell && (app.state?.objects || []).find(row => row.x === cell.x && row.y === cell.y);
+    const object = cell && (app.state?.objects || []).find(row => row.hp !== 0 && objectOn(row, cell.x, cell.y));
     const id = actor?.entity_id || object?.id;
     app.hoverTarget = id && app.targeting.byTarget.has(id) ? id : null;
     const previews = (app.targeting.byTarget.get(app.hoverTarget) || [])

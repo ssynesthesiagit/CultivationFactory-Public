@@ -530,6 +530,18 @@
       "description": "A plank section of a wooden pier, walkable but breakable underfoot.",
       "group": "water"
     },
+    "crate_stack": {"name": "Stack of crates", "material": "wood", "size": "large", "resilient": false, "blocks": true, "description": "Six crates piled higher than a person; one good blow brings them all down.", "group": "container"},
+    "barrel_stack": {"name": "Stack of barrels", "material": "wood", "size": "large", "resilient": false, "description": "Lying barrels in rows, waist high, ready to roll apart.", "group": "container"},
+    "round_table": {"name": "Round table", "material": "wood", "size": "medium", "resilient": false, "description": "A small round table to duck behind.", "group": "interior"},
+    "feast_table": {"name": "Laid feast table", "material": "wood", "size": "large", "resilient": false, "description": "A long table with bowls and dishes for guests.", "group": "interior"},
+    "fruit_stall": {"name": "Fruit stall", "material": "wood", "size": "large", "resilient": false, "description": "Baskets of fruit under a striped cloth.", "group": "village"},
+    "fish_stall": {"name": "Fish stall", "material": "wood", "size": "large", "resilient": false, "description": "Fresh fish on boards under a striped cloth.", "group": "village"},
+    "cloth_stall": {"name": "Cloth stall", "material": "wood", "size": "large", "resilient": false, "description": "Bolts of coloured cloth under an awning.", "group": "village"},
+    "pottery_stall": {"name": "Pottery stall", "material": "wood", "size": "large", "resilient": false, "description": "Bowls and jars under a striped cloth.", "group": "village"},
+    "herb_stall": {"name": "Herb stall", "material": "wood", "size": "large", "resilient": false, "description": "Baskets of roots and leaves under a striped cloth.", "group": "village"},
+    "spice_stall": {"name": "Spice stall", "material": "wood", "size": "large", "resilient": false, "description": "Cones of bright spice under a striped cloth.", "group": "village"},
+    "weapon_stall": {"name": "Weapon seller's stall", "material": "wood", "size": "large", "resilient": false, "description": "Knives, blades and shields under a striped cloth.", "group": "village"},
+    "low_wall": {"name": "Low stone wall", "material": "stone", "size": "medium", "resilient": true, "structure": true, "description": "A piece of wall, waist high, to hide behind.", "group": "structure", "occluder": "cell"},
     "dining_table": {
       "name": "Dining table",
       "material": "wood",

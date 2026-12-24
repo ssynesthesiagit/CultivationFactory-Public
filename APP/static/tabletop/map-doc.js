@@ -3,7 +3,7 @@ import {treeCells} from "./board.js";
 import {CATALOG} from "./scene-view.js";
 import {propRules} from "./props.js";
 import {rasterizeWalls, bambooStands, mapCenterlines} from "./vision.js";
-import {objectFacing} from "./object-presentation.js";
+import {objectFacing, objectSpan} from "./object-presentation.js";
 import {openingRotation, openingOffset} from "./wall-openings.js";
 import {sceneryHeightFt} from "./map-heights.js";
 
@@ -61,7 +61,7 @@ export function startTokens(doc) {
 }
 
 export function objectToken(object, name, blocked) {
-  return {id: `object:${object.id}`, x: object.x, y: object.y, name, kind: object.kind, open: object.door_open === 1 || object.blocks === false,
+  return {id: `object:${object.id}`, x: object.x, y: object.y, ...objectSpan(object), name, kind: object.kind, open: object.door_open === 1 || object.blocks === false,
     state: object.state, interaction: object.interaction, door_locked: object.door_locked, door_jammed: object.door_jammed,
     rotation: object.mount_axis ? openingRotation(object) : object.rotation, ...openingOffset(object), facing: objectFacing(object, blocked), label: "▣", object: true,
     color: "#a08a5c", height_ft: sceneryHeightFt(object, 'object'), altitude_ft: (object.z || 0) * 5};

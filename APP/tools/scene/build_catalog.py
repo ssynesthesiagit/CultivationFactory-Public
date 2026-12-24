@@ -43,7 +43,7 @@ for p in ROWS:
     files = json.loads(done.read_text())
     for f in files:
         joins.append(f["file"])
-    row = {k: p[k] for k in ("id", "label", "about", "kind", "solid", "sight", "canopy", "biomes", "tags", "tone", "aka") if k in p}
+    row = {k: p[k] for k in ("id", "label", "about", "kind", "solid", "sight", "canopy", "biomes", "tags", "tone", "aka", "broken") if k in p}
     row.update(files=files, w=files[0]["w"], h=files[0]["h"], height_ft=files[0]["ft"])
     catalog["walls" if p["kind"] == "wall" else "props"].append(row)
 with ThreadPoolExecutor(4) as pool:
@@ -51,9 +51,9 @@ with ThreadPoolExecutor(4) as pool:
 # Browsers keep the pictures for good; a new version makes them fetch the pictures again.
 catalog["version"] = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(OUT.rglob("*.webp")))).hexdigest()[:12]
 (OUT / "catalog.json").write_text(json.dumps(catalog, separators=(",", ":")))
-taken = sorted({g["src"] for g in SRC.values()} | {p["from"] for p in ROWS if "from" in p} | set(SOURCES["materials"]))
+taken = sorted({g["src"] for g in SRC.values()} - {"clouds"} | {p["from"] for p in ROWS if "from" in p} | set(SOURCES["materials"]))
 own = sorted(p["label"] for p in ROWS if "script" in p)
 (OUT / "SOURCES.md").write_text("# Where the scene pictures come from\n\nPoly Haven, licence CC0 (free for any use):\n\n"
     + "".join(f"- {name}: https://polyhaven.com/a/{name}\n" for name in taken)
-    + "\nOur own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above):\n\n" + "".join(f"- {label}\n" for label in own))
+    + "\nOur own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:\n\n" + "".join(f"- {label}\n" for label in own))
 print({k: len(v) for k, v in catalog.items()}, round(sum(f.stat().st_size for f in OUT.rglob("*.webp")) / 1e6, 1), "MB")

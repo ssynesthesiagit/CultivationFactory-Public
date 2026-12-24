@@ -23,7 +23,9 @@
     "ballista": 5, "camp_banner": 10, "army_tent": 8, "ammo_crate": 2,
     "alchemy_furnace": 6, "pill_cabinet": 6, "workbench": 3, "blacksmith_anvil": 3,
     "herb_drying_rack": 6, "fallen_log": 5, "tree_stump": 3, "boulder_pile": 5,
-    "rowboat": 3, "dock_section": 0, "dining_table": 3, "wooden_bed": 3,
+    "rowboat": 3, "dock_section": 0, "dining_table": 3, "crate_stack": 7, "barrel_stack": 4, "round_table": 3, "feast_table": 3, "low_wall": 3,
+    "fruit_stall": 4, "fish_stall": 4, "cloth_stall": 4, "pottery_stall": 4, "herb_stall": 4, "spice_stall": 4, "weapon_stall": 4,
+    "wooden_bed": 3,
     "folding_screen": 6, "bookcase": 7, "carved_throne": 5,
     "steamer_trunk": 2, "lacquer_chest": 3
   },

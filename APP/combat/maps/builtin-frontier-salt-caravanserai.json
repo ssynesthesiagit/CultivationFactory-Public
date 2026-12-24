@@ -924,67 +924,7 @@
    "height_ft": 7
   },
   {
-   "id": "prop-61",
-   "shape": "circle",
-   "points": [
-    [
-     9.93,
-     9.8
-    ],
-    [
-     10.73,
-     9.8
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-63",
-   "shape": "circle",
-   "points": [
-    [
-     7.88,
-     4.2
-    ],
-    [
-     8.68,
-     4.2
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-88",
-   "shape": "circle",
-   "points": [
-    [
-     36.35,
-     9.8
-    ],
-    [
-     36.873,
-     9.8
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 7
-  },
-  {
-   "id": "prop-91",
+   "id": "prop-83",
    "shape": "circle",
    "points": [
     [
@@ -1762,51 +1702,11 @@
    "variant": 0
   },
   {
-   "id": "barrel",
-   "x": 5.2,
-   "y": 4.2,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 1
-  },
-  {
    "id": "great_jar",
    "x": 11.8,
    "y": 4.2,
    "rot": 0,
    "scale": 0.95,
-   "variant": 0
-  },
-  {
-   "id": "crate_stack",
-   "x": 9.93,
-   "y": 9.8,
-   "rot": 181,
-   "scale": 1.0,
-   "variant": 4
-  },
-  {
-   "id": "barrel_stack",
-   "x": 7.13,
-   "y": 9.92,
-   "rot": 180,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "crate_stack",
-   "x": 7.88,
-   "y": 4.2,
-   "rot": 2,
-   "scale": 1.0,
-   "variant": 1
-  },
-  {
-   "id": "barrel_stack",
-   "x": 11.92,
-   "y": 7.74,
-   "rot": 92,
-   "scale": 1.0,
    "variant": 0
   },
   {
@@ -1848,22 +1748,6 @@
    "rot": 323,
    "scale": 0.87,
    "variant": 1
-  },
-  {
-   "id": "barrel",
-   "x": 5.79,
-   "y": 7.1,
-   "rot": 23,
-   "scale": 0.88,
-   "variant": 7
-  },
-  {
-   "id": "barrel",
-   "x": 9.52,
-   "y": 5.79,
-   "rot": 139,
-   "scale": 0.99,
-   "variant": 2
   },
   {
    "id": "sacks",
@@ -1992,14 +1876,6 @@
    "rot": 0,
    "scale": 0.95,
    "variant": 1
-  },
-  {
-   "id": "folding_screen",
-   "x": 36.35,
-   "y": 9.8,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 3
   },
   {
    "id": "bonsai",
@@ -2274,22 +2150,6 @@
    "variant": 2
   },
   {
-   "id": "crate",
-   "x": 34.89,
-   "y": 14.67,
-   "rot": 197,
-   "scale": 1.03,
-   "variant": 1
-  },
-  {
-   "id": "barrel",
-   "x": 35.34,
-   "y": 16.32,
-   "rot": 197,
-   "scale": 0.98,
-   "variant": 8
-  },
-  {
    "id": "sacks",
    "x": 39.06,
    "y": 14.5,
@@ -2304,22 +2164,6 @@
    "rot": 62,
    "scale": 0.93,
    "variant": 3
-  },
-  {
-   "id": "crate",
-   "x": 37.82,
-   "y": 17.04,
-   "rot": 353,
-   "scale": 0.87,
-   "variant": 4
-  },
-  {
-   "id": "crate",
-   "x": 11.8,
-   "y": 14.57,
-   "rot": 298,
-   "scale": 0.86,
-   "variant": 0
   },
   {
    "id": "fish_basket",
@@ -2346,28 +2190,12 @@
    "variant": 4
   },
   {
-   "id": "crate",
-   "x": 10.08,
-   "y": 13.06,
-   "rot": 239,
-   "scale": 0.97,
-   "variant": 8
-  },
-  {
    "id": "bird_cages",
    "x": 11.25,
    "y": 13.69,
    "rot": 214,
    "scale": 1.05,
    "variant": 1
-  },
-  {
-   "id": "crate",
-   "x": 10.17,
-   "y": 14.14,
-   "rot": 81,
-   "scale": 1.02,
-   "variant": 4
   },
   {
    "id": "apple_basket",
@@ -4541,75 +4369,12 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     5,
-     4
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     6,
-     9
-    ],
-    [
-     7,
-     9
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     11,
-     7
-    ],
-    [
-     11,
-     8
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
      11,
      4
     ],
     [
      12,
      4
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     5,
-     7
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     9,
-     5
     ]
    ],
    "from_props": true,
@@ -4772,17 +4537,6 @@
    ],
    "from_props": true,
    "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     35,
-     16
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
@@ -10236,6 +9990,174 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 2,
+   "kind": "crate",
+   "x": 37,
+   "y": 17,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 3,
+   "kind": "barrel",
+   "x": 35,
+   "y": 16,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 4,
+   "kind": "crate",
+   "x": 34,
+   "y": 14,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 5,
+   "kind": "crate",
+   "x": 11,
+   "y": 14,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 6,
+   "kind": "crate",
+   "x": 10,
+   "y": 14,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 7,
+   "kind": "crate",
+   "x": 10,
+   "y": 13,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 8,
+   "kind": "barrel_stack",
+   "x": 6,
+   "y": 9,
+   "rotation": 0,
+   "height_ft": 4,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 9,
+   "kind": "crate_stack",
+   "x": 9,
+   "y": 9,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "width_cells": 2,
+   "length_cells": 1,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 10,
+   "kind": "folding_screen",
+   "x": 36,
+   "y": 9,
+   "rotation": 0,
+   "height_ft": 6,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 11,
+   "kind": "barrel_stack",
+   "x": 11,
+   "y": 7,
+   "rotation": 90,
+   "height_ft": 4,
+   "blocks": false,
+   "width_cells": 2,
+   "length_cells": 1,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 12,
+   "kind": "barrel",
+   "x": 5,
+   "y": 7,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 13,
+   "kind": "barrel",
+   "x": 9,
+   "y": 5,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 14,
+   "kind": "barrel",
+   "x": 5,
+   "y": 4,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 15,
+   "kind": "crate_stack",
+   "x": 7,
+   "y": 4,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "width_cells": 2,
+   "length_cells": 1,
+   "occluder": "centerline",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -10450,14 +10372,6 @@
    ],
    [
     7,
-    3
-   ],
-   [
-    7,
-    4
-   ],
-   [
-    7,
     30
    ],
    [
@@ -10470,19 +10384,11 @@
    ],
    [
     8,
-    4
-   ],
-   [
-    8,
     30
    ],
    [
     9,
     2
-   ],
-   [
-    9,
-    9
    ],
    [
     9,
@@ -10495,10 +10401,6 @@
    [
     10,
     3
-   ],
-   [
-    10,
-    9
    ],
    [
     10,
@@ -10931,10 +10833,6 @@
    [
     36,
     7
-   ],
-   [
-    36,
-    9
    ],
    [
     36,

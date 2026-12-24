@@ -539,7 +539,26 @@ def broken(rnd, v, kind="table"):
         box(.45, .45, .05, w, place(0, 0, .1, .4, .2), .01); [tube([(rnd.uniform(-.4, .4), rnd.uniform(-.4, .4), .03), (rnd.uniform(-.5, .5), rnd.uniform(-.5, .5), .05)], .025, w) for i in range(6)]
     elif kind == "wheel":
         wheel_at(0, 0, .1, .62, w)
+    elif kind in ("crate", "boards"):
+        for i in range(9 if kind == "crate" else 14): box(rnd.uniform(.45, .8) * (1 if kind == "crate" else 1.6), .13, .035, w if i % 3 else dark(), place(rnd.uniform(-.3, .3) * (1 if kind == "crate" else 2.2), rnd.uniform(-.3, .3), .03 + i * .018, rnd.uniform(-1.5, 1.5) if kind == "crate" else rnd.uniform(-.7, .7), rnd.uniform(-.12, .12), rnd.uniform(-.1, .1)), .006)
+    elif kind == "barrel":
+        for i in range(11): a = i * .9; box(.62, .11, .03, w if i % 4 else dark(), place(.24 * cos(a) * (i % 3), .2 * sin(a) * (i % 2 + .4), .03 + i * .014, a * 1.3 + .4, rnd.uniform(-.2, .2)), .012)
+        for x, y, r in ((.18, .1, .3), (-.24, -.12, .27)): tube([(x + r * cos(TAU * k / 28), y + r * sin(TAU * k / 28), .2 + .05 * sin(TAU * k / 28)) for k in range(29)], .018, IRON())
     for i in range(12): box(rnd.uniform(.1, .3), .04, .02, w, place(rnd.uniform(-.8, .8), rnd.uniform(-.6, .6), 0, rnd.uniform(0, 6)), 0)
+
+
+def fallen_cloth(rnd, v, looks=(((.60, .50, .35), (.5, .08, .05)), ((.42, .45, .40), (.1, .2, .32)), ((.66, .56, .42), (.42, .3, .08))), W=3.9, D=3.3, stripes=0):
+    """A tent or an awning that came down: cloth in folds over its poles and what stood below."""
+    a, b = looks[v % len(looks)]; q = [(rnd.uniform(-.36, .36) * W, rnd.uniform(-.3, .3) * D, rnd.uniform(.3, .55), rnd.uniform(.16, .5)) for i in range(7)]; p = rnd.uniform(0, 6)
+    fold = lambda x, y: (abs(sin(2.6 * x + 2.4 * sin(1.7 * y + p) + p)) + abs(sin(3.4 * y + 2.1 * sin(2.1 * x + p * 2)))) / 2
+    def spot(u, t):
+        a_, r = (u - .5) * 2, (t - .5) * 2; pull = 1 - .2 * abs(sin(2.5 * a_ + p)) * r * r - .1 * abs(sin(5 * a_ + p)); side = 1 - .2 * abs(sin(2.2 * r + p * 3)) * a_ * a_
+        return a_ * W / 2 * side + .12 * sin(5 * r + p), r * D / 2 * pull + .1 * sin(4 * a_ + p * 2)
+    def f(u, t):
+        x, y = spot(u, t); edge = min(1, 9 * min(u, 1 - u, t, 1 - t))
+        return x, y, .03 + edge * (.24 * fold(x, y) + sum(h * math.exp(-((x - m) ** 2 + (y - n) ** 2) / r ** 2) for m, n, r, h in q))
+    sheet(f, 170, 140, lambda u, t: tuple(c * (.55 + .5 * fold(*spot(u, t)) ** .7) for c in ((a if int(u * stripes) % 2 else b) if stripes else b if min(u, 1 - u, t, 1 - t) < .045 else a)))
+    for i in range(5): x, y, t = rnd.uniform(-.5, .5) * W, rnd.uniform(-.5, .5) * D, rnd.uniform(0, 3); tube([(x, y, .1), (x + 1.3 * cos(t), y + 1.3 * sin(t), rnd.uniform(.3, .62))], .045, wood())
 
 
 def wheel_at(x, y, z, r, m, at=None):
@@ -750,6 +769,19 @@ def stall_with(rnd, v, goods="fruit", a=(.62, .1, .06), b=(.56, .49, .36), sx=2.
             elif goods == "weapons": sword((x, y + .22, .88), (rnd.uniform(-.2, .2), -1, 0), .5) if j == 0 else (tube([(x - .15, y, .89), (x + .15, y + .1, .89)], .015, wood()), lathe([(.13, 0), (.0, .06)], IRON(), 20, place(x + .1, y, .87)))
 
 
+def fallen_stall(rnd, v, goods="fruit", a=(.62, .1, .06), b=(.56, .49, .36)):
+    """A stall knocked over: boards and goods on the ground, its striped cloth across them."""
+    for i in range(9): box(rnd.uniform(.9, 2.2), .16, .05, wood(rnd.uniform(.85, 1.15)), place(rnd.uniform(-.6, .6), rnd.uniform(-.9, .3), .04 + i * .03, rnd.uniform(-.6, .6), rnd.uniform(-.1, .1)), .008)
+    fallen_cloth(rnd, 0, ((a, b),), 2.5, 1.5, 9)
+    for i in range(34):
+        x, y = rnd.uniform(-1.5, 1.5), rnd.uniform(-1.15, .2) - .35; c = rnd.choice({"fruit": ((.7, .08, .05), (.85, .45, .06), (.3, .5, .08)), "herb": ((.12, .3, .07), (.35, .4, .1)), "spice": ((.75, .3, .04), (.8, .6, .1)), "cloth": ((.6, .08, .07), (.1, .25, .5), (.75, .55, .15))}.get(goods, ((.42, .4, .36),)))
+        if goods in ("fruit", "herb", "spice"): ball(.055, CLOTH(c), place(x, y, .05))
+        elif i % 4 == 0 and goods == "fish": fish((x, y, .05), rnd.uniform(0, 6), 1.2, (.42, .48, .52))
+        elif i % 5 == 0 and goods == "cloth": tube([(x, y, .08), (x + .3, y + rnd.uniform(-.2, .2), .08)], .08, CLOTH(c))
+        elif goods == "pottery": box(rnd.uniform(.06, .16), rnd.uniform(.05, .12), .03, clay((.36, .16, .08)), place(x, y, .02, rnd.uniform(0, 6), rnd.uniform(-.4, .4)), .01)
+        elif i % 5 == 0 and goods == "weapons": sword((x, y, .06), (rnd.uniform(-1, 1), rnd.uniform(-1, 1), 0), .5)
+
+
 def cloth_bolts(rnd, v):
     box(1.5, .7, .06, wood(), place(z=.5), .01); [box(.07, .6, .5, wood(), place(x), .01) for x in (-.65, .65)]
     C = ((.6, .08, .07), (.1, .25, .5), (.75, .55, .15), (.15, .4, .3), (.45, .2, .5), (.8, .75, .65), (.3, .1, .08))
@@ -949,3 +981,102 @@ def wall_piece(rnd, v):
             [box(1.5 / n - .02, .44, .42, stone(rnd.uniform(.85, 1.1)), place(-.75 + (i + .5) * 1.5 / n, y, z * .42), .035, .012, rnd) for y in (-.225, .225)]
 def low_piece(rnd, v): [box(1.5 / n - .02, .5, .3, stone(rnd.uniform(.85, 1.1)), place(-.75 + (i + .5) * 1.5 / n, 0, z * .3), .035, .012, rnd) for z, n in enumerate((3, 2, 3)) for i in range(n)]
 def lying_sword(rnd, v): sword((0, .55, .05), (.06, -1, 0), 1.05, ((.62, .68, .76), (.42, .34, .28))[v])
+
+
+# ---- water, bones, stage, terraces
+def hanging_bridge(rnd, v, L=3.05, W=1.25):
+    """Two squares of a hanging walkway; pieces join end to end."""
+    for i in range(n := 11): box(L / n - .05, W * rnd.uniform(.95, 1.04), .05, wood(rnd.uniform(.75, 1.15)), place(-L / 2 + (i + .5) * L / n, rnd.uniform(-.03, .03), .4, rnd.uniform(-.05, .05)), .01)
+    for s in (-1, 1):
+        for z, y in ((.38, .52), (1.25, .7)): tube([(-L / 2 - .02, s * y, z), (L / 2 + .02, s * y, z)], .035, rope())
+        for i in range(8): x = -L / 2 + (i + .5) * L / 8; tube([(x, s * .53, .38), (x + (.1 if i % 2 else -.1), s * .7, 1.25)], .014, rope())
+
+
+def water_wheel(rnd, v, r=1.75, W=.9):
+    """A mill wheel in its stream, seen from above: rims, paddles and the axle in its two bearings."""
+    for y in (-W / 2, W / 2):
+        for k in (r, r * .72): tube([(k * cos(a), y, r * .75 + k * sin(a)) for a in np.linspace(0, TAU, 60)], .06, wood(.8))
+        for i in range(8): a = TAU * i / 8; tube([(0, y, r * .75), (r * cos(a), y, r * .75 + r * sin(a))], .045, wood(.9))
+    for i in range(20): a = TAU * i / 20; box(.05, W + .16, .42, wood(rnd.uniform(.7, 1.1)), place(r * .9 * cos(a), 0, r * .75 + r * .9 * sin(a), 0, 0, pi / 2 - a) @ place(z=-.21), .01)
+    tube([(0, -W / 2 - .5, r * .75), (0, W / 2 + .5, r * .75)], .12, dark())
+    for s in (-1, 1): box(1.0, .22, r * .75 + .12, stone(.9), place(0, s * (W / 2 + .4)), .04)
+
+
+def coral(rnd, v, c=(.8, .16, .1)):
+    """Branches of coral on a stone."""
+    m, tip = mat(tex="worn_rock_natural_01", scale=2.5, tint=tuple(q * 1.7 for q in c)), paint(tuple(min(1, q * 1.2 + .12) for q in c))
+    rock_block(.9, .7, .3, stone(.8, .5), place(), rnd)
+    def grow(p, a, lean, L, r, n):
+        q = (p[0] + cos(a) * sin(lean) * L, p[1] + sin(a) * sin(lean) * L, p[2] + cos(lean) * L); tube([p, q], r, m, [1, .75]); ball(r * .85, tip if n == 0 else m, place(*q))
+        for k in range(3 if n > 1 else 2) if n else (): grow(q, a + (k - .8) * 1.7 + rnd.uniform(-.4, .4), min(1.35, lean + rnd.uniform(-.1, .45)), L * rnd.uniform(.62, .85), r * .72, n - 1)
+    for i in range(7): grow((rnd.uniform(-.2, .2), rnd.uniform(-.15, .15), .2), i * TAU / 7, rnd.uniform(.4, .95), rnd.uniform(.32, .5), .075, 3)
+
+
+def ship_bones(rnd, v, L=13.0, W=4.2):
+    """The keel and ribs of a great ship, planks still on one side, the mast fallen across."""
+    w = [mat(tex="weathered_planks", scale=.5, tint=t) for t in ((1.0, .9, .78), (.8, .7, .6), (.62, .54, .46))]; half = lambda t: W / 2 * min(1, .25 + 3 * t) * min(1, .3 + 2.4 * (1 - t))
+    tube([(-L / 2 + L * t, 0, .15 + 2.0 * abs(2 * t - 1) ** 6) for t in np.linspace(0, 1, 40)], .2, w[2])
+    for i in range(17):
+        t = (i + .8) / 18; x, k = -L / 2 + L * t, half(t)
+        for s in (-1, 1):
+            f = 1 if rnd.random() < .7 else rnd.uniform(.45, .7); tube([(x, s * k * q, .12 + 1.75 * q ** 2.6) for q in np.linspace(0, f, 12)], .11, w[i % 2], [1.1 - .4 * q for q in np.linspace(0, 1, 12)])
+    for j in range(4):
+        a, b = sorted((rnd.uniform(.08, .4), rnd.uniform(.5, .92))); tube([(-L / 2 + L * t, half(t) * (.72 + .1 * j), .62 + .42 * j) for t in np.linspace(a, b, 30)], .09, w[1])
+    for i in range(14): box(rnd.uniform(.8, 1.9), .22, .06, w[i % 3], place(rnd.uniform(-L * .4, L * .4), rnd.uniform(-W * .5, W * .5), .03, rnd.uniform(0, pi), rnd.uniform(-.1, .1)), .01)
+    tube([(-L * .16, -W * .6, .35), (L * .3, W * .75, .5)], .17, w[1], [1, .55])
+
+
+def dragon_skull(rnd, v):
+    """A dragon's skull as long as a wagon, horns swept back, the teeth of the upper jaw along both sides."""
+    b, d = mat(tex="worn_rock_natural_01", scale=1, tint=(1.4, 1.5, 1.45)), paint((.03, .025, .02))
+    lathe([(.0, 0), (.62, .1), (.8, .6), (.72, 1.25), (.5, 1.9), (.42, 2.7), (.34, 3.15), (.0, 3.3)], b, 26, place(-.5, 0, .5, 0, 0, pi / 2) @ Matrix.Diagonal((.62, 1.1, 1, 1)))
+    for s in (-1, 1):
+        ball(.3, b, place(.35, s * .62, .92) @ Matrix.Diagonal((1.5, .7, .6, 1))); ball(.2, d, place(.5, s * .56, 1.02) @ Matrix.Diagonal((1.5, 1, .55, 1))); ball(.09, d, place(2.45, s * .16, .86))
+        tube([(-.2, s * .5, .9), (-1.1, s * .95, 1.35), (-2.0, s * .9, 1.5), (-2.8, s * 1.25, 1.35)], .19, b, [1.1, .85, .55, .08]); tube([(-.25, s * .75, .6), (-.95, s * 1.25, .7), (-1.5, s * 1.35, .6)], .12, b, [1, .7, .1])
+        tube([(-.35, s * .8, .2), (.8, s * .82, .14), (2.0, s * .56, .12), (2.85, s * .2, .12)], .11, b)
+        for i in range(11): t = i / 10; x, y = .7 + 2.0 * t, s * (.8 - .45 * t); tube([(x, y, .55), (x + .05, y * 1.12, .3), (x + .12, y * 1.16, .08)], .06, b, [1, .7, .1])
+
+
+def rice_rows(rnd, v, L=3.05, W=3.05):
+    """Tufts of young rice in rows, their feet under water."""
+    P, C = [], []
+    for i in range(7):
+        for j in range(9):
+            if rnd.random() < .06: continue
+            o = Vector(((i + .5) * L / 7 - L / 2 + rnd.uniform(-.05, .05), (j + .5) * W / 9 - W / 2 + rnd.uniform(-.04, .04), 0))
+            for k in range(11):
+                a, n = k * 2.4 + i + j, rnd.uniform(.3, .5); d, s = Vector((cos(a), sin(a), rnd.uniform(1.1, 2.4))).normalized() * n, Vector((-sin(a), cos(a), 0)) * .022; t = rnd.uniform(.7, 1.35)
+                P += [o + s, o + d * .65 + s, o + d + Vector((cos(a), sin(a), -.4)) * .1, o + d * .65 - s]; C += [tuple(q * t for q in (.15, .33, .05))] * 4
+    add(P, np.arange(len(P)).reshape(-1, 4), mat(attr=True), np.array(C))
+
+
+def tea_rows(rnd, v, L=3.05, W=.95):
+    """Two squares of clipped tea bushes; rows join end to end."""
+    C = ((.045, .1, .03), (.07, .15, .04), (.1, .2, .05), (.16, .28, .08)); box(L, W, .08, mat(color=(.13, .085, .05), rough=.95), place(), .03)
+    for i in range(900):
+        x, t = rnd.uniform(-L / 2 + .1, L / 2 - .1), rnd.uniform(-1, 1); y = t * W * .42; z = .3 + .42 * math.sqrt(max(0, 1 - t * t)) + .04 * sin(x * 7)
+        ball(rnd.uniform(.035, .075), CLOTH(rnd.choice(C)), place(x, y, z + rnd.uniform(-.02, .05)), .7)
+
+
+def stage_curtain(rnd, v, L=6.1, c=(.42, .03, .035)):
+    """A heavy curtain gathered on its rail, with a fringe of gold."""
+    for s in (-1, 1): post(s * (L / 2 - .08), 0, 3.0, .09, red())
+    tube([(-L / 2, 0, 2.95), (L / 2, 0, 2.95)], .07, gold())
+    sheet(lambda u, t: ((u - .5) * (L - .3), .17 * sin(u * 70) * (.6 + .4 * t) + .32 * t, 2.9 - 2.75 * t), 240, 24, lambda u, t: (.7, .48, .14) if t > .9 or t < .05 else tuple(q * (.75 + .45 * (.5 + .5 * sin(u * 70 + 1.2))) for q in c))
+
+
+def thunder_spire(rnd, v):
+    """An iron spire with rings of copper that calls the lightning down."""
+    cyl(.62, .28, stone(.7, .1), sides=8); cyl(.42, .3, stone(.85, .1), place(z=.28), 8)
+    lathe([(.2, 0), (.15, 1.2), (.09, 2.6), (.0, 3.6)], paint((.16, .17, .2), .35, .9), 10, place(z=.55))
+    for z, r in ((1.1, .5), (1.7, .38), (2.3, .27)): tube([(r * cos(a), r * sin(a), z) for a in np.linspace(0, TAU, 40)], .045, paint((.75, .36, .14), .3, .9)); [tube([(0, 0, z), (r * cos(a), r * sin(a), z)], .025, paint((.75, .36, .14), .3, .9)) for a in (0, TAU / 3, 2 * TAU / 3)]
+    for i in range(9):
+        a, p = i * .7, [(.55 * cos(i * .7), .55 * sin(i * .7), .3)]
+        for k in range(5): p.append((p[-1][0] + .13 * cos(a) + rnd.uniform(-.1, .1), p[-1][1] + .13 * sin(a) + rnd.uniform(-.1, .1), .1 + rnd.uniform(-.05, .05)))
+        tube(p, .016, glow((.55, .75, 1.0), 1.4))
+
+
+def stone_block(rnd, v, cut=2):
+    """Blocks as they come from the quarry, one leaning on the other, the wedge holes still in the edge."""
+    box(1.7, 1.1, .85, stone(1.0, .05), place(0, 0, 0, .05), .05, .03, rnd); box(1.2, .8, .7, stone(1.15, 0), place(.15, .1, .85, .4), .05, .03, rnd) if v % 2 == 0 else box(.9, .7, .6, stone(.9, .05), place(1.25, -.5, 0, .7), .05, .03, rnd)
+    for i in range(7): ball(.045, paint((.05, .05, .05)), place(-.7 + i * .22, -.53, .82))

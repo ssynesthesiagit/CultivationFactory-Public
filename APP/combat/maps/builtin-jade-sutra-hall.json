@@ -445,27 +445,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-16",
-   "shape": "circle",
-   "points": [
-    [
-     1.14,
-     5.54
-    ],
-    [
-     1.64,
-     5.54
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "id": "prop-33",
+   "id": "prop-32",
    "shape": "circle",
    "points": [
     [
@@ -485,7 +465,7 @@
    "height_ft": 14
   },
   {
-   "id": "prop-34",
+   "id": "prop-33",
    "shape": "circle",
    "points": [
     [
@@ -505,7 +485,7 @@
    "height_ft": 14
   },
   {
-   "id": "prop-44",
+   "id": "prop-43",
    "shape": "circle",
    "points": [
     [
@@ -525,7 +505,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-45",
+   "id": "prop-44",
    "shape": "circle",
    "points": [
     [
@@ -545,7 +525,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-49",
+   "id": "prop-48",
    "shape": "circle",
    "points": [
     [
@@ -565,7 +545,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-65",
+   "id": "prop-64",
    "shape": "circle",
    "points": [
     [
@@ -585,7 +565,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-66",
+   "id": "prop-65",
    "shape": "circle",
    "points": [
     [
@@ -605,7 +585,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-70",
+   "id": "prop-69",
    "shape": "circle",
    "points": [
     [
@@ -625,7 +605,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-83",
+   "id": "prop-82",
    "shape": "circle",
    "points": [
     [
@@ -645,7 +625,7 @@
    "height_ft": 14
   },
   {
-   "id": "prop-84",
+   "id": "prop-83",
    "shape": "circle",
    "points": [
     [
@@ -665,7 +645,7 @@
    "height_ft": 14
   },
   {
-   "id": "prop-94",
+   "id": "prop-93",
    "shape": "circle",
    "points": [
     [
@@ -685,7 +665,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-95",
+   "id": "prop-94",
    "shape": "circle",
    "points": [
     [
@@ -705,7 +685,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-111",
+   "id": "prop-110",
    "shape": "circle",
    "points": [
     [
@@ -725,7 +705,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-112",
+   "id": "prop-111",
    "shape": "circle",
    "points": [
     [
@@ -745,7 +725,7 @@
    "height_ft": 8
   },
   {
-   "id": "prop-129",
+   "id": "prop-128",
    "shape": "circle",
    "points": [
     [
@@ -765,7 +745,7 @@
    "height_ft": 14
   },
   {
-   "id": "prop-130",
+   "id": "prop-129",
    "shape": "circle",
    "points": [
     [
@@ -775,6 +755,26 @@
     [
      6.2,
      18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-130",
+   "shape": "circle",
+   "points": [
+    [
+     30.5,
+     9.5
+    ],
+    [
+     31.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -790,11 +790,11 @@
    "points": [
     [
      30.5,
-     9.5
+     18.5
     ],
     [
      31.2,
-     9.5
+     18.5
     ]
    ],
    "filled": true,
@@ -809,12 +809,12 @@
    "shape": "circle",
    "points": [
     [
-     30.5,
-     18.5
+     9.5,
+     9.5
     ],
     [
-     31.2,
-     18.5
+     10.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -830,11 +830,11 @@
    "points": [
     [
      9.5,
-     9.5
+     18.5
     ],
     [
      10.2,
-     9.5
+     18.5
     ]
    ],
    "filled": true,
@@ -849,12 +849,12 @@
    "shape": "circle",
    "points": [
     [
-     9.5,
-     18.5
+     26.5,
+     9.5
     ],
     [
-     10.2,
-     18.5
+     27.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -870,11 +870,11 @@
    "points": [
     [
      26.5,
-     9.5
+     18.5
     ],
     [
      27.2,
-     9.5
+     18.5
     ]
    ],
    "filled": true,
@@ -889,12 +889,12 @@
    "shape": "circle",
    "points": [
     [
-     26.5,
-     18.5
+     13.5,
+     9.5
     ],
     [
-     27.2,
-     18.5
+     14.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -910,11 +910,11 @@
    "points": [
     [
      13.5,
-     9.5
+     18.5
     ],
     [
      14.2,
-     9.5
+     18.5
     ]
    ],
    "filled": true,
@@ -929,12 +929,12 @@
    "shape": "circle",
    "points": [
     [
-     13.5,
-     18.5
+     22.5,
+     9.5
     ],
     [
-     14.2,
-     18.5
+     23.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -950,11 +950,11 @@
    "points": [
     [
      22.5,
-     9.5
+     18.5
     ],
     [
      23.2,
-     9.5
+     18.5
     ]
    ],
    "filled": true,
@@ -969,12 +969,12 @@
    "shape": "circle",
    "points": [
     [
-     22.5,
-     18.5
+     17.5,
+     9.5
     ],
     [
-     23.2,
-     18.5
+     18.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -990,11 +990,11 @@
    "points": [
     [
      17.5,
-     9.5
+     18.5
     ],
     [
      18.2,
-     9.5
+     18.5
     ]
    ],
    "filled": true,
@@ -1009,12 +1009,12 @@
    "shape": "circle",
    "points": [
     [
-     17.5,
-     18.5
+     18.5,
+     9.5
     ],
     [
-     18.2,
-     18.5
+     19.2,
+     9.5
     ]
    ],
    "filled": true,
@@ -1030,26 +1030,6 @@
    "points": [
     [
      18.5,
-     9.5
-    ],
-    [
-     19.2,
-     9.5
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 14
-  },
-  {
-   "id": "prop-144",
-   "shape": "circle",
-   "points": [
-    [
-     18.5,
      18.5
     ],
     [
@@ -1063,86 +1043,6 @@
    "sight_class": "object",
    "occluder": "centerline",
    "height_ft": 14
-  },
-  {
-   "id": "prop-149",
-   "shape": "circle",
-   "points": [
-    [
-     10.8,
-     11.4
-    ],
-    [
-     11.475,
-     11.4
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 11
-  },
-  {
-   "id": "prop-150",
-   "shape": "circle",
-   "points": [
-    [
-     10.8,
-     16.6
-    ],
-    [
-     11.475,
-     16.6
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 11
-  },
-  {
-   "id": "prop-151",
-   "shape": "circle",
-   "points": [
-    [
-     25.2,
-     11.4
-    ],
-    [
-     25.875,
-     11.4
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 11
-  },
-  {
-   "id": "prop-152",
-   "shape": "circle",
-   "points": [
-    [
-     25.2,
-     16.6
-    ],
-    [
-     25.875,
-     16.6
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "from_props": true,
-   "sight_class": "object",
-   "occluder": "centerline",
-   "height_ft": 11
   }
  ],
  "trees": [],
@@ -1266,14 +1166,6 @@
    "rot": 91,
    "scale": 1.0,
    "variant": 0
-  },
-  {
-   "id": "bookcase",
-   "x": 1.14,
-   "y": 5.54,
-   "rot": 271,
-   "scale": 1.0,
-   "variant": 6
   },
   {
    "id": "sutra_shelf",
@@ -2330,38 +2222,6 @@
    "rot": 0,
    "scale": 1.0,
    "variant": 3
-  },
-  {
-   "id": "bookcase",
-   "x": 10.8,
-   "y": 11.4,
-   "rot": 0,
-   "scale": 1.35,
-   "variant": 5
-  },
-  {
-   "id": "bookcase",
-   "x": 10.8,
-   "y": 16.6,
-   "rot": 0,
-   "scale": 1.35,
-   "variant": 4
-  },
-  {
-   "id": "bookcase",
-   "x": 25.2,
-   "y": 11.4,
-   "rot": 0,
-   "scale": 1.35,
-   "variant": 7
-  },
-  {
-   "id": "bookcase",
-   "x": 25.2,
-   "y": 16.6,
-   "rot": 0,
-   "scale": 1.35,
-   "variant": 6
   },
   {
    "id": "writing_desk",
@@ -7273,6 +7133,61 @@
    "door_jammed": 0,
    "occluder": "cell",
    "sight_class": "door"
+  },
+  {
+   "id": 7,
+   "kind": "bookcase",
+   "x": 10,
+   "y": 11,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 8,
+   "kind": "bookcase",
+   "x": 25,
+   "y": 11,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 9,
+   "kind": "bookcase",
+   "x": 10,
+   "y": 16,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 10,
+   "kind": "bookcase",
+   "x": 25,
+   "y": 16,
+   "rotation": 0,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 11,
+   "kind": "bookcase",
+   "x": 1,
+   "y": 5,
+   "rotation": 90,
+   "height_ft": 7,
+   "blocks": true,
+   "occluder": "centerline",
+   "sight_class": "object"
   }
  ],
  "cells": {
@@ -7384,10 +7299,6 @@
    [
     1,
     0
-   ],
-   [
-    1,
-    5
    ],
    [
     1,
@@ -7579,14 +7490,6 @@
    ],
    [
     10,
-    11
-   ],
-   [
-    10,
-    16
-   ],
-   [
-    10,
     21
    ],
    [
@@ -7888,14 +7791,6 @@
    [
     25,
     6
-   ],
-   [
-    25,
-    11
-   ],
-   [
-    25,
-    16
    ],
    [
     25,
