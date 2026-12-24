@@ -47,8 +47,8 @@ TURNS = (
     "the weakest one there stops giving way", "what it is really about comes out, and it is much older than today",
     "somebody offers {name} something to look away", "somebody who had nothing to do with it is hurt over it")
 
-NEXT = """That matter is over and stays behind. The story goes on {when}, somewhere else: {place}. {about}{today} In one sentence, the ordinary things that have kept {name} busy until then, and what brings them here; meanwhile they have bound themselves to nobody. {hand}"""
-HAND = """Then a new matter is at hand, one of its own, and it cannot wait: {matter} Tie it to something that {name} has done, owns or comes from. All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 100 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
+NEXT = """That matter is over and stays behind. The story goes on {when}, somewhere else: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
+HAND = """Then a new matter is at hand, one of its own, and it cannot wait: {matter} Tie it to something that {name} has done here or owns, or to their home and family as they stand in the RECORDS. All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 100 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
 {record}"""
 WANTS = "{who} wants something of {name}. It is about {stake}. Going about it, they {how}."
 BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a profit."
@@ -57,7 +57,7 @@ STAKES = (
     "money that somebody owes and cannot pay", "a thing that has gone missing, and {name} was seen near it", "a place, a post or a bed that only one of two can have",
     "something that was done in {name}'s name without their knowing", "a job that pays far too well and has to be done at once", "somebody who has to be hidden, or handed over",
     "a death that nobody will admit to having seen", "a secret that {name} could sell, or keep", "an insult before witnesses that cannot be left standing",
-    "something forbidden that is for sale, and cheap", "a cure that two people need, where there is enough for one", "an old wrong from before {name} came here",
+    "something forbidden that is for sale, and cheap", "a cure that two people need, where there is enough for one", "an old wrong between others, from long before {name} came here",
     "a paper with a seal on it that says something untrue", "somebody weak who is made to pay for somebody strong", "a bet that a whole street has its money on",
     "a wedding, an adoption or a burial that one side wants stopped")
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days

@@ -8,7 +8,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, souls, standing, treasures, trial
+from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, souls, standing, treasures, trial
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again
@@ -325,7 +325,8 @@ class Table:
 
     def _judge(self, judge: str, question: str, shape: str) -> str:
         """A verdict on one thing, by a short text with examples of its own: with the whole page before it, the game master says yes to too much."""
-        return models.ask(self.model(), judge, [question], heat=0, shape=shape)
+        model = self.model()
+        return models.ask({**model, "options": {**model.get("options", {}), "dry_multiplier": 0}}, judge, [question], heat=0, shape=shape)  # here it may say a name or a sentence again
 
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
@@ -411,6 +412,9 @@ class Table:
         if tried is realm and kind == "you":
             rolls.append(realm.meets(scene, self._judge(realm.JUDGE, realm.asked(scene, text), realm.SHAPE)))
             self._show(party_id, rolls=list(rolls))
+        def sound(passage: str) -> str:
+            return roots.right(one, self.world.notes(one["id"], "fact", 8), passage, self._judge)
+
         talk = []
         while True:
             last = order() + gm.PLAINLY * (kind != "ask")
@@ -419,12 +423,13 @@ class Table:
             shape = gm.answer(scene) if kind == "ask" else gm.ARRIVED if kind == "open" else gm.TOLD if kind != "you" or rolls or blows else gm.TOLD_OR_CHECK
             passage, called = gm.split(models.ask(model, scene.system(), talk, show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
+                passage = sound(passage)
                 leap = None if rolls and rolls[0]["left"] or "fight" in scene.party["data"] else beat.get("leap")
                 then = leap["ask"] if leap else ((souls.RISES if reborn else gm.MOMENT).format(**first) if kind == "open" else "" if kind == "ask" or rolls and rolls[0]["left"] else
                         tried.then(scene, rolls) if tried else standing.then(scene, rolls) if kind == "you" else "")
                 if then:
                     told = passage + "\n\n" + (f"{leap['head']}\n\n" if leap and leap["head"] else "")
-                    passage = told + gm.split(models.ask(model, scene.system(), [*talk, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0]
+                    passage = told + sound(gm.split(models.ask(model, scene.system(), [*talk, passage, then], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
                 return asked, passage, called, rolls, leap
             call = next((row for row in called if row[0] == "CHECK"), None)
             if rolls or blows or not call:

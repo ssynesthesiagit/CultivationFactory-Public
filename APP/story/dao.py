@@ -49,7 +49,7 @@ Their Dao as it was read: {dao}
 The truth it rests on: {principle} What it turns into when it goes wrong: {shadow}
 
 {verdict} Answer with one line and nothing else.
-DAO | one sentence to {name}, "you", 12 to 25 words: the one habit under all they do now, grown out of the old sentence, true enough to sting; it holds for any day of their life, so the deeds and the things in them go unnamed | one sentence to "you" that names the deed that changed it"""
+DAO | one sentence to {name}, "you", 12 to 25 words: the one habit under all they do now, true enough to sting; it grows out of the old sentence and shares none of its words but "you"; it holds for any day of their life, so the deeds and the things in them go unnamed | one sentence to "you" that names the deed that changed it"""
 VERDICTS = {
     "wrong": "{name} did what their Dao goes wrong as. Write how it has darkened them.",
     "further": "{name} followed their Dao again and again. Write how it has deepened, and what it asks of them now.",
