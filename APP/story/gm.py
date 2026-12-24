@@ -282,7 +282,7 @@ class Scene:
 
     def _lines(self) -> list[dict]:
         """What no summary tells yet."""
-        return self.world.rows(f"SELECT * FROM line WHERE {tale(self.party)} AND NOT EXISTS ({recaps(self.party)} AND line.id>since AND line.id<=upto) ORDER BY id")
+        return self.world.rows(f"SELECT * FROM line WHERE {tale(self.party)} AND id NOT IN (SELECT line.id FROM ({recaps(self.party)}) JOIN line ON line.id>since AND line.id<=upto) ORDER BY id")
 
     @property
     def last(self) -> str:
