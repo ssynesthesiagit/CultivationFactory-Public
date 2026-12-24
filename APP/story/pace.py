@@ -96,7 +96,7 @@ LAST = """That is over as well. The others have gone up, and it is quiet. Whoeve
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. One of the CHOICE lines is that they start the climb."
 
-AFTER = {"open": 3, "sleep": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:

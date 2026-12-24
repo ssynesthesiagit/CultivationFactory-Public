@@ -37,8 +37,9 @@ SEARCHES = """You read what a player says their character does and answer one qu
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
     ("I look under the floorboards", "YES"),
     ("I ask Hu Lan what she is looking for", "NO"),
-    ("I go through his things while he sleeps", "YES"),
+    ("I go through his room while he sleeps", "YES"),
     ("I look at the clerk and wait", "NO"),
+    ("I search the captain I have beaten and take what he carries", "NO"),
     ("I run my hand along the wall behind the shelf", "YES"),
     ("I read the notice on the board", "NO"),
     ("I look around for anything that has been left here", "YES")))
@@ -243,12 +244,12 @@ def passed(scene, passage: str, ask, counted) -> list[dict]:
     A pill or charm that has just been used comes up because of that, and what is left of it is counted already."""
     marks: list[dict] = []
     before = scene.before()[1]
-    around = [scene.place, *scene.living, *scene.people()]
-    called = lambda one: {scene.place["id"]: ["NOBODY"], scene.actor["id"]: ["YOU"]}.get(one["id"]) or [one["name"], one["name"].split()[-1]]
+    around = scene.hands()
+    called = lambda one: ["NOBODY"] if one["kind"] == "place" else ["YOU"] if one["id"] == scene.actor["id"] else [one["name"], one["name"].split()[-1]]
     near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not counted(item)]
     hidden = {item["id"] for item in unknown(scene, near)}
     for item in near:
-        if item["id"] not in hidden and (item["id"] in scene.moved or spoken(item, passage)):
+        if item["id"] in scene.moved or item["id"] not in hidden and spoken(item, passage):
             has = scene.world.thing(item["holder"])
             hands = {name: one for one in ([has, scene.moved[item["id"]]] if item["id"] in scene.moved else around) for name in called(one)}  # it may come back to whoever had it
             who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {called(has)[0]}\nBefore: {before}\nPassage: {passage}\nAnswer:",

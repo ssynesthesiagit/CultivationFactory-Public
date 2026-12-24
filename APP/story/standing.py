@@ -72,6 +72,22 @@ def of(scene) -> dict | None:
     return {**KINDS[trial], **scene.land["standing"][trial]} if trial in KINDS else None
 
 
+def company(scene, levels: list[int], but=(), friends: bool = False) -> list[dict]:
+    """For each of these levels somebody from where such people live who is in one piece, or a stranger. ``friends`` of the character come first, whatever their level."""
+    world, one, kind, low = scene.world, scene.actor, of(scene), max(1, scene.actor["body"]["level"] // 5 * 5)
+    here = [each for each in days.able(world, scene.land, world.named(kind["at"], "place")["id"], low, low // 5 * 5 + 4) if each["id"] not in but and world.now - each["data"].get("fought", -DAY) >= DAY]
+    mortal.chance.shuffle(here)
+    likes = {each["id"]: friends and world.bond(each["id"], one["id"]) for each in here}
+    here, out = sorted(here, key=lambda each: -likes[each["id"]]), []
+    for level in levels:
+        fit = next((each for each in here if mind.level(each) == level or likes[each["id"]] > 0), None)
+        if fit:
+            here.remove(fit)
+            world.change(fit["id"], data={**fit["data"], "level": mind.level(fit)})
+        out.append(fit or scene.stranger(kind["bouts"]["comer"], level, 13 + 4 * level + mortal.chance.randrange(4), world.named(kind.get("mat") or kind["at"], "place")["id"]))
+    return out
+
+
 # The errands on offer
 
 @lru_cache(maxsize=8)

@@ -3,8 +3,8 @@
 The year turns: seasons of 15 days, each with its customs and its skies, from the land's file. Every day some people have
 to do with each other (days.md); each does what they are like (mind.py), and both keep what they make of it. What is secretly
 true begins to show: an answer in the world book may carry signs, which come out one by one as news. A promise whose time
-is up brings whoever is waiting for it. And every season has its great days: a sale, a run of bouts, and something that opens
-for one day. Whatever no player takes part in there (great.py) is settled here among the people of the land.
+is up brings whoever is waiting for it. And every season has its great days: a sale, a run of bouts or a war, and something that
+opens for one day. Whatever no player takes part in there (great.py) is settled here among the people of the land.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 import random
 import re
 
-from . import book, mind, mortal, spirits, treasures
+from . import book, mind, mortal, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -22,7 +22,7 @@ MEETINGS = 3  # a day, in the whole land
 SELDOM = 1 / 4  # how often a spirit has to do with somebody, next to a person
 GRUDGE = -6  # from here on, force means a killing
 GRACE = 3 * DAY  # how long a promise may be late before it is broken
-GREAT = {3: "sale", 8: "bouts", 13: "opening"}  # the days of a season on which something is held, or opens
+GREAT = {3: "sale", 8: "bouts", 13: "opening", 18: "sale", 23: "war", 28: "opening"}  # the days of two seasons on which something is held, or opens, or breaks out
 LOTS = 4  # things in a sale
 
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
@@ -38,7 +38,7 @@ def season(land: dict, at: int) -> dict:
 
 def great(at: int) -> str:
     """What this day is, if it is a great one."""
-    return GREAT.get(at // DAY % SEASON, "")
+    return GREAT.get(at // DAY % (2 * SEASON), "")
 
 
 @lru_cache(maxsize=1)
@@ -91,10 +91,10 @@ def go_on(world: World, land: dict, embed) -> None:
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
         world.set("lived", today)
-    for person, lines in told.items():
-        one = world.thing(person)
-        mind.lives(one, lines, embed)
-        with world.saving():
+    changed = {person: world.thing(person) for person in told}
+    mind.lives([(changed[person], line) for person, lines in told.items() for line in lines], embed)
+    with world.saving():
+        for person, one in changed.items():
             world.change(person, data=one["data"])
 
 
@@ -161,6 +161,10 @@ def over(world: World, where: str, day: int) -> None:
 def _held(world: World, land: dict, day: int) -> None:
     """A great day that no player had a part in: somebody won, somebody bought, somebody came back with something."""
     if not (what := great(day * DAY)):
+        return
+    if what == "war":
+        if (world.setting("held") or {}).get((this := war.breaks(world, land, day * DAY))["place"]) != day:
+            war.passes(world, land, {**this, "push": 0, "left": this["strong"]}, day * DAY)
         return
     for kind in land["standing"].values():
         event = kind.get("sale" if what == "opening" else what)

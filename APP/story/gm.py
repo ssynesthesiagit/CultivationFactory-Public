@@ -60,7 +60,7 @@ MOMENT = """Now the first thing that happens there, as {name} sees and hears it,
 
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
-Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done."""
+Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done. What is known to you alone stays out of these lines."""
 
 RECORDS = """The passage is told and the player is reading it. Add nothing to it. Now write down what in that passage is new or has changed: one line for each thing, each beginning with one of the capital words below. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
 TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first record)
@@ -68,9 +68,9 @@ GO | place name | what a visitor sees there | the town or place it lies in (only
 PERSON | name, or what the passage calls them, such as the lame ferryman | who they are (their trade, or their rank if the passage shows that they cultivate), age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
 LEAVES | name | where they went
-ITEM | name | what it is | who has it now: a name, or here (a thing that fits in the hands; what is only offered still belongs to whoever offers it)
+ITEM | name | what it is | who has it now: a name, or here (a thing that fits in the hands, never a wound; what is only offered still belongs to whoever offers it)
 GONE | person or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
-FACT | name of a person, place or item | something learned that will still be true next month (no gestures, no moods)
+FACT | name of a person, place or item | something learned that will still be true next month (no gestures, no moods, nothing that is known to you alone)
 SECRET | name | something only you know
 FEELS | person | +1 | why, toward the character acting (from -3 to +3, only if it changed)
 PROMISE | who gives it to whom, such as Mei to Old Shen | what they will do | when: today dusk, tomorrow noon, in 3 days, no day named
@@ -274,6 +274,7 @@ class Scene:
         self.place = world.thing(self.party["place"])
         self.land = mortal.region(self.party["region"])
         self.lines = self._lines()
+        self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
 
     @property
@@ -295,8 +296,12 @@ class Scene:
         did = told.pop()["text"] if told and told[-1]["kind"] == "you" else "nothing"
         return next((line["text"] for line in reversed(told) if line["kind"] == "gm"), ""), did
 
-    def people(self) -> list[dict]:
-        return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", self.place["id"])
+    def people(self, place: dict | None = None) -> list[dict]:
+        return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
+
+    def hands(self) -> list[dict]:
+        """Whoever a thing in a passage can be with, and the places where it can lie."""
+        return [self.place, *self.living, *self.people(), *([self.began, *self.people(self.began)] if self.began["id"] != self.place["id"] else [])]
 
     def elsewhere(self, text: str) -> list[dict]:
         """Whoever a text names, and who is not here by the records."""
@@ -564,7 +569,7 @@ class Scene:
             world.change(found["id"], about=about)
         if found["id"] != self.place["id"]:
             self.place = found
-            for one in sum((self.party["data"].get("fight") or {"sides": []})["sides"], []):  # whoever is about to fight there is there as well
+            for one in sum((self.party["data"].get("fight") or {"sides": []})["sides"], []) if not great.waits(self) else ():  # whoever is about to fight there is there as well
                 if one not in self.ids:
                     world.change(one, place=found["id"])
             marks.append({"type": "go", "text": found["name"]})
@@ -642,7 +647,7 @@ class Scene:
 
     def _item(self, name: str) -> dict | None:
         """The thing in reach with this name; "knife" is the work knife if there is only one knife."""
-        reach = {self.place["id"], *self.ids, *(one["id"] for one in self.people())}
+        reach = {*self.ids, *(one["id"] for one in self.hands())}
         near = [one for one in self.world.things("kind='item' AND state='' ORDER BY id") if one["holder"] in reach]
         close = [one for one in near if set(plain(name).split()) <= set(plain(one["name"]).split())]
         return next((one for one in near if plain(one["name"]) == plain(name)), close[0] if len(close) == 1 else None)
@@ -686,7 +691,7 @@ class Scene:
             if dead:
                 world.bodies.end(found)
                 for item in self.items(found["id"]):  # what they had is there for whoever takes it
-                    world.change(item["id"], f"{found['name']} died with it", holder=self.place["id"])
+                    world.change(item["id"], f"{found['name']} died with it", holder=(self.began if found["place"] == self.began["id"] else self.place)["id"])
 
     def on_fight(self, marks, who, whom="", kind="", *_) -> None:
         if kind:
