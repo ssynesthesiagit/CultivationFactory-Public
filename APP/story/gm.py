@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, fight, great, mind, mortal, souls, standing, treasures
+from . import arts, book, days, fight, great, mind, mortal, roots, souls, standing, treasures
 from .world import DAY, HOUR, World, clock_label, named, plain
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -24,6 +24,7 @@ HOW TO WRITE
 - One detail is enough to see a person or a place by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
 - The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is.
 - Leave the player's words, choices, thoughts and feelings to the player. Go straight to what happens; do not retell their action.
+- The player's past is settled as well. Their home, their family and what they did before stand in the RECORDS, and nobody in the story knows of any other.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
 - End on something happening or someone speaking. Never end on a question from you, a list of options or a summing-up.
 - Say each thing once, plainly, as what it is, in sentences that make sense when read aloud: who does what, and with what. One comparison in a passage is enough. A gesture, an image or a turn of phrase that THE STORY SO FAR already has is used up; find another. Banned: "No X. No Y. Just Z.", "not X but Y", em dashes, groups of three by habit, "a testament to", "seems to hang in the air", "you feel".
@@ -88,7 +89,8 @@ COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if 
 OFFERS = ("CHOICE", "DAO", "SHADOW", "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
-COUNT = {word: number for number, word in enumerate("one two three four five six seven eight nine ten".split(), 1)} | {"an": 1, "a": 1}
+COUNT = {word: number for number, word in enumerate("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)} \
+    | {word: number for number, word in zip(range(20, 101, 10), "twenty thirty forty fifty sixty seventy eighty ninety hundred".split())} | {"dozen": 12, "an": 1, "a": 1}
 
 # Shapes a local model cannot write outside of. The account models go by the words alone.
 PROSE = """prose ::= part ("\\n\\n" part)*
@@ -109,7 +111,7 @@ CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
 COINS = re.compile(r"\b(coins?|coppers?|silver|gold|taels?|CC|ST|GT|merit)\b", re.I)
-MERE = re.compile(rf"((some|few|handful|of|the|{'|'.join(COUNT)}|\d+|coins?|coppers?|silver|gold|taels?|CC|ST|GT)\b\W*)+", re.I)  # money, which is no thing to carry
+MERE = re.compile(rf"((some|few|handful|of|the|{'|'.join(COUNT)}|\d+|coins?|coppers?|cash|silver|gold|taels?|CC|ST|GT)\b\W*)+", re.I)  # money, which is no thing to carry
 PURSE = "In the purse: {purse}\nHeard before: {heard}\nBefore: {before}\nPassage: {passage}\nAlready written down: {done}\nAnswer:"
 PAID = """You read a passage of a story that is told to "you" and keep the purse of "you": which coins has the passage taken out of it or put into it? Say in a few words what for, and then how many: - for what went out, + for what came in. It is 0 as long as a price is only named, offered or owed, when they are other people's coins, and when it is written down already.
 
@@ -326,8 +328,7 @@ class Scene:
         stands = (f"cultivator at {mortal.rung(has['level'])}, on the path of {data['path']}, {data['aspect']}, by the {has['method']}; {belongs}" if has["level"] else "a mortal without qi")
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
-                 f"From {data['home']}. {data['reason']}",
-                 *([f"In the player's own words, which are true wherever the lines above say otherwise: {data['who']}"] if data.get("who") else []),
+                 *roots.settled(one),
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         if rare := treasures.among(things):
@@ -622,7 +623,8 @@ class Scene:
         if MONEY.search(f"{before} {passage}"):
             merit = one["data"]["trial"] == "disciple" and "merit" in f"{before} {passage}".lower()
             heard = " ".join(part for part in re.split(r'(?<=[.!?])["”]? +|\n+', heard) if COINS.search(part))
-            done = "; ".join(line["text"] for line in self.lines if line["kind"] == "note" and re.match(r"\S+ (CC|ST|GT|merit)", line["text"]) and line["at"] > self.world.now - HOUR)
+            since = ([0, 0] + [line["id"] for line in self.lines if line["kind"] == "gm"])[-3]  # the last two passages, however long they took
+            done = "; ".join(line["text"] for line in self.lines if line["kind"] == "note" and re.match(r"\S+ (CC|ST|GT|merit)", line["text"]) and line["id"] > since)
             what, _, much = ask(PAID, PURSE.format(purse=f"{one['data'].get('merit', 0)} merit, " * merit + mortal.coins(one["data"]["coin"]), heard=heard or "nothing", before=before, passage=passage, done=done or "nothing"),
                                 CHANGE % (' | "merit"' * merit)).partition(" | ")
             for settle in (self.on_coin, self.on_merit):

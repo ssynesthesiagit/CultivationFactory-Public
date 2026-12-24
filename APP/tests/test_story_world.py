@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, routes, slip, souls, standing, table, treasures, trial
+from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, table, treasures, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -87,7 +87,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"),
+        for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"),
                                        (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "YES", "NO"), (treasures.WHOSE, "now", "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay
             if system == judge and coming not in said.split():
@@ -147,15 +147,23 @@ def test_every_background_draws_a_complete_mortal():
         assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == life["rise"]
         assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and life["coin"] > 0
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
+        assert life["kin"] and "{" not in life["kin"]
+
+
+def test_a_father_who_never_was_is_out_of_the_passage_before_anything_is_built_on_it(play):
+    who = play.born()
+    seen = play.act(who, 'The agent waits. "Your father climbed," he says, "and never came down."', "WRONG | their father climbed the stair | their father drowned", 'The agent waits. "Your father drowned," he says.', "TIME | 5 minutes")
+    assert "that their father climbed the stair\nWhat is so: their father drowned" in play.asked[-2]
+    assert "Your father drowned" in play.asked[-1] and "never came down" not in play.asked[-1] + str(seen)
 
 
 def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game_master(play):
     drawn = {**slip.drawn(play.game.world, "empire", "River Child"), "lean": "f"}
-    play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none", "Thin."])
+    play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none", "Thin."])
     assert slip.written({}, drawn, "Thin.", play.game.world) == {**drawn, "who": "Thin."}  # the rest of the slip stays, and nobody called her Meilin
-    play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.", "One of his eyes is white."])
+    play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.\nFAMILY | Two sons, both dead at the ford.", "One of his eyes is white."])
     bao = slip.written({}, drawn, "An old deserter called Bao Three-Fingers.", play.game.world)
-    assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1]
+    assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1] and "there is nobody else: Two sons, both dead at the ford." in play.asked[-1]
     assert (bao["name"], bao["lean"], bao["age"], bao["background"], bao["home"]) == ("Bao Three-Fingers", "m", 61, "War Refugee", "Iron Ferry")
     assert {"Survival", "Perception"} <= set(bao["trained"]) and bao["rise"] in bao["rises"]
     began, seen = play._run(("A gate.", "A cart.", "TIME | 5 minutes"), lambda: play.game.begin(bao)), len(play.asked)
@@ -239,7 +247,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play):
     assert not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
     purse = seen["you"]["coin"]
     play.act(who, "Two copper, and the bunk is yours. She yawns.", "TIME | 1 minute", "paid for a bunk | -2 CC")
-    seen = play.act(who, "She counts them.", "TIME | 1 minute", "nothing as it is written down already | 0", text="I pay.")
+    seen = play.act(who, "She counts them.", "TIME | 3 hours", "nothing as it is written down already | 0", text="I pay.")  # still written down when the clock has moved far
     assert "Heard before: Two copper, and the bunk is yours.\nBefore: I pay.\nPassage: She counts them.\nAlready written down: −2 CC for a bunk\n" in play.asked[-1]
     assert seen["you"]["coin"] == purse - 2
     fixed = play.act(who, "I did charge you twice.\nCOIN | you | +2 CC | charged twice", kind="ask")

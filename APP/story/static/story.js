@@ -148,7 +148,7 @@ async function birth({ world, background = "", spent = null, past = null, drawn 
     el("div", { className: "slip-form" },
       el("h2", {}, "Trial candidate slip"),
       el("label", { htmlFor: "name" }, "Name", name), life.meaning && el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
-      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason), field("Dated", `${world.clock.split(",")[0]}, ${world.reign}`)),
+      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field("Reason for climbing", life.reason), field("Family", life.kin), field("Dated", `${world.clock.split(",")[0]}, ${world.reign}`)),
       el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, el("span", {}, "准"), el("span", {}, "考"))));
   if (spent) Object.assign(bought, spent);
   const mod = score => { const bonus = Math.floor((score - 10) / 2); return bonus < 0 ? `−${-bonus}` : `+${bonus}`; };
@@ -610,7 +610,7 @@ function you() {
   ...idle && view.soul.leaves ? [leaving()] : [],
   el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
-  el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason}`)),
+  el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason} ${one.kin || ""}`)),
   view.soul.past ? el("section", { className: "group my-way" }, hexagram(view.soul.past.way.lines), el("div", {}, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end))) : null,
   view.others.length ? group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))) : null];
 }

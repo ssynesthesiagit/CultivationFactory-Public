@@ -8,16 +8,17 @@ from . import gm, models, mortal, treasures
 FORM = """A player says who they want to play, somebody who comes to climb in the trial of the {sect}:
 "{text}"
 
-Fill in the slip of this character from the player's words. Write these six lines and nothing else:
+Fill in the slip of this character from the player's words. Write these seven lines and nothing else:
 NAME | the name that the player gives them, or none
 SEX | woman or man, or none if the words do not tell
 AGE | a number that fits the words, also where they only say young or old, or none if they do not tell
 TRADE | the one that the words call for, or none if they do not tell: {trades}
 FROM | the place where they grew up or lived, or none if the words do not tell
-REASON | why they climb, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell"""
-SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none")
+REASON | why they climb, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell
+FAMILY | who of their people is alive, who is dead, and where they are, in one or two sentences and only what the words say, or none if the words name nobody"""
+SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none") "\\nFAMILY | " (one (" " one)? | "none")
 cell ::= [^|\\n]+""" + gm.ONE
-WHO = """A player is making the character they will play: somebody who comes to climb in the trial of the {sect}. On their slip stands: {name}, {sex} of {age}, {trade}, from {home}. {reason} They carry: {carries}.
+WHO = """A player is making the character they will play: somebody who comes to climb in the trial of the {sect}. On their slip stands: {name}, {sex} of {age}, {trade}, from {home}. {reason} Their family, and there is nobody else: {kin} They carry: {carries}.
 {said}
 Write who this is, in five or six short sentences, 90 words at most, for the player to read and change. First what one sees of them, and one thing that one sees only from close by. Then how they are with people, and something they always do that comes from their trade or their home. Then what happened to them: the one day that changed their life, and who or what they left behind. Say {they} from the first word on, and never {name}. Every sentence states one plain fact that could be drawn or acted. They are a person with work, habits and people, and nobody special yet. Dice for what is still open, to be shown and never named: {temper}."""
 SAID = """
@@ -42,7 +43,7 @@ def _filled(model: dict, life: dict, text: str, world) -> dict:
         life = {**drawn(world, life["region"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "keepsake")}}
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
-    return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"])}
+    return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"]), "kin": said.get("FAMILY", life["kin"])}
 
 
 def written(model: dict, life: dict, text: str, world) -> dict:
@@ -50,6 +51,6 @@ def written(model: dict, life: dict, text: str, world) -> dict:
     if text:
         life = _filled(model, life, text, world)
     land, woman, odd = mortal.region(life["region"]), life["lean"] == "f", life["keepsake"]
-    question = WHO.format(sect=land["sect"], name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], reason=life["reason"],
+    question = WHO.format(sect=land["sect"], name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], reason=life["reason"], kin=life["kin"],
                           carries=", ".join([*life["equipment"], f"{odd['name']} ({odd['text']})"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2))) + gm.PLAINLY
     return {**life, "who": models.ask(model, gm.system(land), [question], heat=0.8, shape='root ::= one (" " one)+' + gm.ONE).strip()}
