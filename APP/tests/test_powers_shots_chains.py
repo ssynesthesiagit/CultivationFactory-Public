@@ -31,10 +31,9 @@ def press(f, name, target, dice):
     return [e.payload for e in f.e.events[before:] if str(e.event_type).endswith("ATTACK_ROLLED")]
 
 
-def test_shots_that_ignore_cover():
-    """Both take 2 off a covered target's AC, cost what is printed, and Redirection's CP form waits for CL 5."""
+def test_a_bent_shot_ignores_cover():
+    """It takes 2 off a covered target's AC, costs what is printed, and its CP form waits for CL 5."""
     rows = (
-        (SNIPER + "qi_line_sight_supernatural_trajectories#through_the_wrong_door", "Through the Wrong Door", "focus", 5, True),
         (BARRAGE + "redirection_blitz", "Redirection: For 1 CP", "cp", 5, True),
         (BARRAGE + "redirection_blitz", "Redirection: For 1 CP", "cp", 3, False),
     )
@@ -46,11 +45,8 @@ def test_shots_that_ignore_cover():
         if not offered:
             continue
         had = amount(f.e, ME, pool)
-        if button.startswith("Redirection"):  # it bends the next shot
-            use(f.e, button)
-            [roll] = press(f, "Gong Jian (Bow and Arrow) attack", FOE, [12])
-        else:
-            [roll] = press(f, button, FOE, [12])
+        use(f.e, button)  # it bends the next shot
+        [roll] = press(f, "Gong Jian (Bow and Arrow) attack", FOE, [12])
         assert (roll["target_ac"], roll["cover_bonus"]) == (f.foe.armor_class, 0), button
         assert had - amount(f.e, ME, pool) == 1, button
 

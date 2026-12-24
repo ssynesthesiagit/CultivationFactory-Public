@@ -63,6 +63,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("attacks_have") in mode:
         qualifier = ' while it can see the source of its fear' if rule.get('roll_modes_require_source_visible') else ''
         lines.append(f"Its attack rolls have {mode[rule['attacks_have']]}{qualifier}")
+    if rule.get("weapon_attacks_have") in mode:
+        lines.append(f"Its weapon attack rolls have {mode[rule['weapon_attacks_have']]}")
     if rule.get("ranged_attacks_have") in mode:
         lines.append(f"Its ranged attack rolls have {mode[rule['ranged_attacks_have']]}")
     if rule.get("ranged_attacked_with") in mode:
@@ -73,6 +75,12 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't use " + ("any of its cultivation" if rule["bars_system"] is True else "its " + _listed([chosen_system.label(system) for system in rule["bars_system"]])))
     if rule.get("immunity_lost"):
         lines.append("It has no Immunity to " + _listed([str(kind).title() for kind in rule["immunity_lost"]]) + " damage")
+    if rule.get("resistance_lost"):
+        lines.append("It has no Resistance to " + _listed([str(kind).title() for kind in rule["resistance_lost"]]) + " damage")
+    if rule.get("condition_immunity_lost"):
+        lines.append("It can be " + _listed([str(name).replace("_", " ").title() for name in rule["condition_immunity_lost"]]) + " again")
+    if isinstance(rule.get("special_speeds_lost"), list):
+        lines.append("It can't " + _listed(rule["special_speeds_lost"]))
     if rule.get("no_draw"):
         lines.append("It can't draw this weapon")
     if rule.get("bars_named"):
@@ -81,6 +89,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"Its attacks at anyone more than {rule['attacks_beyond']['feet']} feet away have {mode[rule['attacks_beyond']['mode']]}")
     if rule.get("attacks_others_have") in mode:
         lines.append(f"Its attacks against anyone but its grappler have {mode[rule['attacks_others_have']]}")
+    if rule.get("attacked_beyond"):
+        lines.append(f"Attacks against it from more than {rule['attacked_beyond']['feet']} feet away have {mode[rule['attacked_beyond']['mode']]}")
     if rule.get("attacked_with") in mode:
         lines.append(f"Attack rolls against it have {mode[rule['attacked_with']]}")
     if rule.get("attacked_with_if_attacker_visible") in mode:
@@ -99,7 +109,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         if how in mode:
             lines.append(f"{mode[how]} on {_ability(ability)} saving throws")
     if rule.get("saves_against_it") in mode:
-        lines.append(f"Saving throws against its techniques have {mode[rule['saves_against_it']]}")
+        lines.append(f"Saving throws against its {' and '.join(rule.get('saves_against_of') or ['techniques'])} have {mode[rule['saves_against_it']]}")
     if rule.get("cant_hear"):
         lines.append("It can't hear: effects that need hearing don't reach it")
     if rule.get("ends_on_stand_up"):
@@ -114,6 +124,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It is not vulnerable to " + _listed([str(kind).title() for kind in rule["no_vulnerability"]]) + " damage")
     if "poisoned" in (rule.get("condition_immunities") or ()):
         lines.append("It can't become Poisoned")
+    if cut := rule.get("cp_regain"):
+        lines.append("It regains half the CP it otherwise would" if cut.get("half") else f"It regains {'that many' if cut['less'] == 'pb' else cut['less']} CP less each time it regains any")
     if rule.get("no_cp_regain"):
         lines.append("It can't regain CP (Qi, Stamina, Resonance)" + _one_system(rule["no_cp_regain"]))
     if rule.get("cost_plus"):

@@ -137,10 +137,13 @@ def crossed_areas(engine, actor, target):
     shooting = [zone for zone in zones.typed_zones(engine) if (zone.trigger_profile or {}).get('shots')]
     if not shooting:
         return
+    from .targeting import through_solid
     from .typed_executor import condition_rules
     clear = any(rule.get('clear_shot') for rule in condition_rules(actor, engine=engine))
     frame = getattr(engine, '_attack_mode_provenance', None)
     shot = engine.action_catalog.get(frame[2]) if frame else None  # none: a preview of no attack in particular
+    if shot and through_solid(shot):
+        return
     for zone in shooting:
         rule = zone.trigger_profile['shots']
         if rule.get('weapon') and shot and not ((shot.parameters or {}).get('typed') or {}).get('weapon'):
@@ -389,12 +392,14 @@ def owned_modes(engine, attacker, target, ranged):
 
 BLOCK = 'attack_mode_removal'
 MODE = 'attack_mode'
-ABILITY = 'attack_ability'  # {"abilities", "weapon": words, "mark"}: those weapons may use one of these abilities instead
+# {"abilities" ("key": its technique ability), "weapon": words, "mark": on the target, "while": a state of the user}: those
+# weapons may use one of these abilities instead
+ABILITY = 'attack_ability'
 
 
 def compile_removal(block, spec, row, numbers):
     if block in (BLOCK, MODE, ABILITY, 'save_damage_scale') and numbers['cl'] >= spec.get('from_cl', 0):  # the last: typed_reactions._offer_save_damage_scale
-        return [{**row, **{key: value for key, value in spec.items() if key not in {'why', 'resource'}},
+        return [{**row, 'key_mod': numbers.get('key_mod', 0), **{key: value for key, value in spec.items() if key not in {'why', 'resource'}},
                  'keeps_compiling': True}]
 
 
@@ -402,12 +407,13 @@ def other_ability(ctx, target):
     """How much better the best ability an "attack_ability" row offers is than the one this weapon attack uses."""
     from .ability_checks import ability_modifier
     from .event_filters import suits
-    from .typed_executor import bears_mark
+    from .typed_executor import active, bears_mark
 
     weapon = ctx.typed.get("weapon")
-    offered = [ability_modifier(ctx.actor, ability, engine=ctx.engine) for row in ctx.engine.typed_passive_rows.get(ctx.actor.entity_id, ())
+    offered = [row["key_mod"] if ability == "key" else ability_modifier(ctx.actor, ability, engine=ctx.engine) for row in ctx.engine.typed_passive_rows.get(ctx.actor.entity_id, ())
                if row.get("block") == ABILITY and weapon and suits(ctx.typed, set(row["weapon"]))
-               and bears_mark(target, ctx.actor.entity_id, row["mark"]) for ability in row["abilities"]]
+               and (not row.get("mark") or bears_mark(target, ctx.actor.entity_id, row["mark"]))
+               and (not row.get("while") or active(ctx.engine, ctx.actor, row["while"])) for ability in row["abilities"]]
     return max(0, max(offered) - int(weapon["ability_modifier"])) if offered else 0
 
 

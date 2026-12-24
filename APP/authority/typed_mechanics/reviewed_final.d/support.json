@@ -405,7 +405,23 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "by": "self",
+     "action": "dodge",
+     "self": "near 300 thread line",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
@@ -471,7 +487,7 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#stitch_the_falling_body": {
    "duration": {
@@ -1146,7 +1162,11 @@
     }
    ],
    "automation_coverage": "FULL",
-   "upgrades": null
+   "upgrades": null,
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ]
   },
   "INK_BASE_PRESS_MARK": {
    "text_sha256": "ec655fe9e5266b1626fc4f6786be9118d6e736fc01c847864329003b19529b96",

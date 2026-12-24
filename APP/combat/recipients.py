@@ -77,11 +77,9 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     needs = action.parameters.get('target_requires_condition')
     if needs and not any(_bears(engine, actor, target, one) for one in ([needs] if isinstance(needs, str) else needs)):
         return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
-    area = (action.parameters.get('typed') or {}).get('target_inside')
-    if area:
-        from . import zones
-        if not any(zones._inside(engine, target, zone) for zone in zones.owned(engine, actor, area)):
-            return reject('TARGET_AREA', f'The target must be inside your {area.title()}.')
+    from .zones import in_users_area
+    if not in_users_area(engine, actor, target, action):
+        return reject('TARGET_AREA', f"The target must be inside your {action.parameters['typed']['target_inside'].title()}.")
     larger = action.parameters.get('target_larger_by')
     if larger and engine._footprint(target).width_cells < engine._footprint(actor).width_cells + larger:
         return reject('TARGET_CONDITION', f'The target must be at least {larger} sizes larger than you.')

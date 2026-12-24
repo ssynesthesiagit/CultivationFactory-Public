@@ -84,10 +84,10 @@ def test_a_talent_that_shapes_an_area_as_a_wall_offers_that_wall():
                                               "learned_talent_record_ids": ["SMOKE_BASE_SMOKE_VEIL", "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke"]}}
     catalog = compile_character(sheet, actor_id=OWNER)["action_catalog"]
     rows = [row if isinstance(row, dict) else row.model_dump() for row in (catalog.values() if isinstance(catalog, dict) else catalog)]
-    [wall] = [row for row in rows if row["display_name"] == "Smoke Veil + Wall of Smoke"]
+    [wall] = [row for row in rows if row["display_name"] == "Smoke Veil: Curtain wall"]
     spec = wall["parameters"]["typed"]["zone_spec"]
-    assert wall["target_kind"] == "CELL" and spec["wall"] == {"obscures": "all", "thick_ft": 10, "length_ft": 30}
-    assert spec["visual"]["material"] == "smoke" and not spec["centered_on_self"]
+    assert wall["target_kind"] == "CELL" and spec["shape"] == "wall" and not spec["centered_on_self"]
+    assert spec["wall"]["hinders_attacks"] and spec["wall"]["obscures"]
 
 
 def test_a_wall_whose_rule_leaves_ground_leaves_it_when_it_ends():

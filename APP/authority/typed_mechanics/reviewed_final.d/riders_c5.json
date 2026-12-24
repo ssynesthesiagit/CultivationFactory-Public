@@ -3372,8 +3372,31 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8f0c26dba1723e55bf5ec4f2f04074e022a48ecacedc58e323c9124ff1718ad2",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": true,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"
+     ],
+     "set": {
+      "activation": {
+       "economy": "reaction",
+       "source": "printed_action_type",
+       "trigger": "A creature you hit with a saber attack moves away from you",
+       "trigger_events": null,
+       "trigger_reading": [
+        {
+         "kind": "leaves_reach",
+         "where": {
+          "subject": "hit in two rounds"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.blood.bloodletting_strike_thread_augment": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4987,7 +5010,7 @@
    "structure_source": "model_v2",
    "text_sha256": "5680026a5457061b6e4e31e12563a2d69046842564391f0bca569ef687c7b9d9",
    "min_cl": 12,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Lucid Escape (Reaction, 5 CP, 1/SR) (authority/bible/02_aspects_of_the_dao/19_dreams.md:114)."
    ]

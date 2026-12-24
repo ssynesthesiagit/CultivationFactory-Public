@@ -10,7 +10,7 @@ import pytest
 from combat.forged import mechanic_for
 from combat.table_advance import forge_request
 from character_creation.constructed_arts.forged_technique import normalize_forged_technique_request
-from character_creation.constructed_arts.records import build_forged_technique_record, validate_forged_technique_record
+from character_creation.constructed_arts.records import build_forged_technique_record, forged_technique_of
 from tests.test_forge_secondary_fit import MECHANICS
 from tests.test_grow1_abilities import PID, ROOT, growth_service
 from types import SimpleNamespace
@@ -72,7 +72,7 @@ def test_creation_unrelated_design_retains_known_sources_and_long_printed_text(t
     for row in known:
         _assert_binding(row)
         assert row["published_text"] == PRINTED.get(row["talent_id"], "").strip()
-    assert validate_forged_technique_record(build_forged_technique_record(technique), root_dir=ROOT) == technique
+    assert forged_technique_of(build_forged_technique_record(technique)) == technique
 
 
 @pytest.mark.parametrize("aspect,effect_id", VARIANTS)
@@ -100,7 +100,7 @@ def test_creation_selected_variant_compiles_with_original_binding(tmp_path, aspe
     selected = technique["primary_aspect_effect"] if slot == "primary" else technique["secondary_aspect_effects"][0]
     assert selected["talent_id"] == effect_id
     assert selected["source"]["source_hash"] == MECHANICS[effect_id]["source"]["text_sha256"]
-    assert validate_forged_technique_record(build_forged_technique_record(technique), root_dir=ROOT) == technique
+    assert forged_technique_of(build_forged_technique_record(technique)) == technique
     assert mechanic_for(technique, MECHANICS)
 
 

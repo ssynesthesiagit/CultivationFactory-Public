@@ -821,7 +821,7 @@ Effect type "end_effect" (an ability's typed effect):
    "check": {"name": "Music Check", "default_dc": 15, "double_pb_from_cl": 15,
              "ordinary_below_cl": true},  # no check against an effect whose source's CL is below the user's (Hold the Heart's "ordinary")
                                           # -- leave "check" out and it works without a roll (Internal Hammer's failed save)
-   "on_success": "end" | "suppress" | "take" (it moves to the user; "to_ally_ft": 60: to an ally of its choice that near), "success_rounds": 10,     # "1 minute" is ten rounds
+   "on_success": "end" | "suppress" | "take" (it moves to the user; "to_ally_ft": 60: to an ally of its choice that near; "whole": with all that ability gave, for the time it has left), "success_rounds": 10,     # "1 minute" is ten rounds
    "on_failure": "suppress" | "none", "failure_rounds": null,  # null: until the end of the holder's next turn
    "ended": [effects],   # what the creature gets when an effect on it ends (not when it is only held down)
    "by_cl_gap": [[1, "end"], [0, 10], [-20, 1]], "else_save": true,   # by the user's CL over the source's: end, or rounds held
@@ -924,11 +924,11 @@ BENEFIT_FIELDS = ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged"
 DEFENSE_FIELDS = tuple(field for field in BENEFIT_FIELDS if field != "speed_ft")
 _BOOKKEEPING = ("mark.", "suppressed.", "concentration_held")
 _TAKES_AWAY = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
-               "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage_against_source")
+               "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage_against_source", "special_speeds_lost", "condition_immunity_lost", "resistance_lost", "cp_regain")
 
 # The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
 # ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
-_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine", "source_cl_below_mine", "of")
+_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine", "source_cl_below_mine", "of", "fed_by")
 _FILTER_KEYS = frozenset(_FILTERS)
 _ELIGIBILITY_QUESTIONS = {
     "provenance": "comes from a wound, tendon injury, pressure disruption, or meridian constriction",
@@ -937,6 +937,7 @@ _ELIGIBILITY_QUESTIONS = {
     "source_cl_at_most_mine": "was made by somebody of at most the user's Cultivation Level",
     "source_cl_below_mine": "was made by somebody of a lower Cultivation Level than the user",
     "of": "comes from one of the abilities this one answers",
+    "fed_by": "comes from that Path",
 }
 
 
@@ -950,6 +951,62 @@ def condition_rule(item: Any, name: str) -> dict[str, Any]:
     if declared.get("effect_kind") == "structural":
         combined["effect_kind"] = "structural"
     return combined
+
+
+def defends(rule: dict[str, Any]) -> bool:
+    """Whether a condition's or state's rule protects whoever bears it."""
+    return rule.get("effect_kind") == "defense" or any(
+        rule.get(key) for key in ("resistance", "damage_reduction", "ac_bonus", "cover", "stance", "condition_immunities", "damage_resistances", "damage_immunities")) \
+        or any(int(value or 0) > 0 for value in (rule.get("ac"), (rule.get("save_bonus") or {}).get("bonus"))) \
+        or rule.get("attacked_with") == "DISADVANTAGE" \
+        or "ADVANTAGE" in (rule.get("save_mode") or {}).values() \
+        or (rule.get("save_against") or {}).get("mode") == "ADVANTAGE"
+
+
+def crack_defense(ctx: Any, eff: dict[str, Any]) -> None:
+    """What the technique just answered has raised is Cracked and breaks at its first hit: a barrier has 1 Hit Point left, a
+    creature it protects loses that benefit once it is hit, a creature it called leaves once it is hit. ``broken``: it breaks now."""
+    from .effect_cover import crack
+    from .event_filters import raised_barrier
+
+    engine, maker, source = ctx.engine, ctx.target, str(ctx.engine._active_action_source_id)  # the technique this Reaction answers
+    zone = raised_barrier(engine, maker)
+    if zone is not None and zone.source_definition_id == source:
+        crack(engine, zone, broken=bool(eff.get("broken")))
+    for holder in list(engine.state.actors.values()):
+        called = _called_by(engine, holder, source)
+        guarded = any(row.source_definition_id == source and row.source_actor_id == maker.entity_id and helpful(row, kind)
+                      for kind, rows in (("condition", holder.conditions), ("modifier", holder.modifiers)) for row in rows.values())
+        if holder.active and (called or guarded):
+            engine._apply_condition(holder, CONDITION_PREFIX + "cracked", ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
+                                    data={"label": "Cracked", "of": source, "rule": {"text": "What protects it breaks at the first hit."}})
+            if eff.get("broken"):
+                break_cracked(engine, holder)
+
+
+def break_cracked(engine: Any, holder: Any) -> None:
+    """A Cracked defense shatters: what its technique gave this creature ends, or the creature it called leaves."""
+    from . import summons
+
+    for held in [row for row in holder.conditions.values() if row.condition_id == CONDITION_PREFIX + "cracked"]:
+        source = held.data["of"]
+        for kind, rows in (("condition", holder.conditions), ("modifier", holder.modifiers)):
+            for key, row in list(rows.items()):
+                if row is held or row.source_definition_id == source and helpful(row, kind):
+                    remove_instance(engine, holder, kind, key, "SHATTERED")
+        if any(row.get("type") == "temp_hp" for row in _typed_effects(engine, source)):
+            holder.temporary_hp = 0
+        if _called_by(engine, holder, source):
+            summons.dismiss(engine, holder, "SHATTERED")
+
+
+def _called_by(engine: Any, creature: Any, source: str) -> bool:
+    record = creature.summon or {}
+    return record.get("status") == "present" and record["source"] == ability_of(engine, source)
+
+
+def _typed_effects(engine: Any, source: str) -> list[dict[str, Any]]:
+    return ((getattr(catalog_action(engine, source), "parameters", None) or {}).get("typed") or {}).get("effects") or []
 
 
 def helpful(item: Any, kind: str, *, defensive_only: bool = False) -> bool:
@@ -969,12 +1026,7 @@ def helpful(item: Any, kind: str, *, defensive_only: bool = False) -> bool:
         classification = rule.get("effect_kind")
         if classification == "structural":
             return False
-        defense = classification == "defense" or name.startswith("stance.") or any(
-            rule.get(key) for key in ("resistance", "damage_reduction", "ac_bonus", "cover", "stance", "condition_immunities", "damage_resistances", "damage_immunities")) \
-            or any(int(value or 0) > 0 for value in (rule.get("ac"), (rule.get("save_bonus") or {}).get("bonus"))) \
-            or rule.get("attacked_with") == "DISADVANTAGE" \
-            or "ADVANTAGE" in (rule.get("save_mode") or {}).values() \
-            or (rule.get("save_against") or {}).get("mode") == "ADVANTAGE"
+        defense = name.startswith("stance.") or defends(rule)
         if defensive_only:
             return defense
         if defense or classification == "benefit":
@@ -1150,6 +1202,18 @@ def _eligibility_question(eff: dict[str, Any]) -> str:
     return " and ".join(asked) if asked else "is one of the effects this ability may touch"
 
 
+def path_pool(engine: Any, item: Any) -> str | None:
+    """The resource of the cultivation Path an effect comes from: its own feature's Path, or for an Aspect talent the one its user walks."""
+    from .roll_modifiers import cp_pool
+
+    source = str(item.source_definition_id)
+    for words, pool in ((("path.body",), "stamina"), (("path.qi",), "qi"), (("path.spirit", "tradition.spirit"), "resonance")):
+        if any(word in source for word in words):
+            return f"resource:core.{pool}"
+    user = engine.state.actors.get(item.source_actor_id)
+    return cp_pool(user) if user is not None else None
+
+
 def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
     """What the row's own eligibility filters say about one stored instance, or None when undecided.
 
@@ -1172,6 +1236,8 @@ def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
     if eff.get("of"):  # the abilities that put it there
         typed = (getattr(engine.action_catalog.get(item.source_definition_id), "parameters", None) or {}).get("typed") or {}
         return (typed.get("option_of") or typed.get("source") or item.source_definition_id) in eff["of"]  # a passive ability is no action: its own id
+    if eff.get("fed_by") and path_pool(engine, item) != eff["fed_by"]:
+        return False
     if eff.get("max_source_cl") is not None:  # set by end_effect from "source_cl_at_most_mine"
         return ((known_source_cl(SimpleNamespace(engine=engine), item) or 0) <= eff["max_source_cl"]) is eff.get("source_cl_at_most_mine", True)
     return True
@@ -1529,16 +1595,17 @@ def _new_bearer(ctx: Any, feet: int, label: str) -> Any:
     return near[picked[0]] if picked else None
 
 
-def _bear(engine: Any, bearer: Any, kind: str, item: Any) -> None:
-    """The bearer gets this effect in its old one's place, for a minute at most."""
+def _bear(engine: Any, bearer: Any, kind: str, item: Any, expires: str | None = None) -> None:
+    """The bearer gets this effect in its old one's place, for a minute at most or as long as ``expires`` says."""
     if bearer is None:
         return
+    expires = expires or round_token(engine, 10)
     if kind == "condition":
         engine._apply_condition(bearer, item.condition_id, item.source_definition_id, item.source_actor_id,
-                                expires_on=round_token(engine, 10), data=dict(item.data or {}))
+                                expires_on=expires, data=dict(item.data or {}))
     else:
         engine._add_modifier(bearer, item.source_definition_id, item.target_field, item.operation, item.value, item.applies_to,
-                             expires_on=round_token(engine, 10), source_actor_id=item.source_actor_id)
+                             expires_on=expires, source_actor_id=item.source_actor_id)
 
 
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
@@ -1601,7 +1668,13 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                                   f"The choice will be {outcome}.")
             if not selected:
                 continue
-            eligible = [row for row in eligible if row[1] == selected[0]]
+            chosen = next(row[2] for row in eligible if row[1] == selected[0])
+            if eff.get("whole"):
+                eligible = [(kind, key, item) for kind, items in (("condition", holder.conditions), ("modifier", holder.modifiers)) for key, item in items.items()
+                            if (item.source_definition_id, item.source_actor_id) == (chosen.source_definition_id, chosen.source_actor_id)
+                            and not (kind == "condition" and item.condition_id.removeprefix(CONDITION_PREFIX).startswith(_BOOKKEEPING))]
+            else:
+                eligible = [row for row in eligible if row[2] is chosen]
         elif not all_instances:
             eligible = eligible[:1]
         if check is not None and check.get("pattern"):
@@ -1657,7 +1730,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             if success and eff.get("on_success") == "take":
                 if eff.get("to_ally_ft") and item.source_definition_id not in bearers:
                     bearers[item.source_definition_id] = _new_bearer(ctx, eff["to_ally_ft"], label)
-                _bear(ctx.engine, bearers.get(item.source_definition_id, ctx.actor), kind, item)
+                _bear(ctx.engine, bearers.get(item.source_definition_id, ctx.actor), kind, item, item.expires_on if eff.get("whole") else None)
             if success and eff.get("on_success", "end") != "suppress":
                 _remove(ctx, holder, kind, key, item)
                 ended += 1
@@ -1825,19 +1898,21 @@ def alive(engine: Any, clock: dict[str, Any]) -> bool:
     return not due(engine, expiry, skipped=int(clock.get("skipped", 0)))
 
 
+def ability_of(engine: Any, source: str) -> str:
+    """The ability an action, or one of its options, belongs to."""
+    typed = (getattr(catalog_action(engine, source), "parameters", None) or {}).get("typed") or {}
+    return str(typed.get("option_of") or typed.get("source") or source)
+
+
 def fades(ctx: Any, row: dict[str, Any]) -> None:
     """What this ability does to its target now ends after ``duration`` instead."""
     from .state_events import record_instance_update
     from .typed_executor import _default_subject, effect_expiry
 
-    def ability(source: str) -> str:
-        typed = (getattr(catalog_action(ctx.engine, source), "parameters", None) or {}).get("typed") or {}
-        return str(typed.get("option_of") or typed.get("source") or source)
-
     for holder in _default_subject(ctx, row, harmful=False):
         for kind, instances in (("condition", holder.conditions), ("modifier", holder.modifiers)):
             for key, model in list(instances.items()):
-                if ability(model.source_definition_id) == ability(ctx.source) and model.source_actor_id == ctx.actor.entity_id:
+                if ability_of(ctx.engine, model.source_definition_id) == ability_of(ctx.engine, ctx.source) and model.source_actor_id == ctx.actor.entity_id:
                     model.expires_on = effect_expiry(ctx, row, holder, condition=kind == "condition")
                     record_instance_update(ctx.engine, holder, kind, key, model)
 

@@ -318,20 +318,7 @@
   "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
    "text_sha256": "75a2a5d74d25e39542f50430ee158edb1a201d5c2e6dfdd03dac5ee27c077cb0",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Talisman Spirit"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -345,7 +332,81 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit"
+     ],
+     "set": {
+      "duration": {
+       "kind": "minutes",
+       "amount": 10,
+       "concentration": false
+      }
+     }
+    }
+   ],
+   "while_active": [
+    {
+     "state": [
+      "with 5000 talisman_spirit",
+      "marked carried talisman"
+     ],
+     "name": "Living Scripture Servitor: trigger one of its talismans",
+     "economy": "bonus_action",
+     "cost": [],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Carried Talisman",
+       "applies_to": "self",
+       "count": 1
+      },
+      {
+       "type": "state",
+       "name": "servitor_carries",
+       "label": "Your Servitor triggers a talisman",
+       "applies_to": "self",
+       "duration": "turn",
+       "lends_origin": {
+        "type": "origin_choice",
+        "summon": "talisman_spirit",
+        "of": [
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+         "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+         "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+         "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+         "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+        ]
+       },
+       "free_use": [
+        {
+         "of": [
+          "Ember Talisman",
+          "Healing Talisman",
+          "Purifying Talisman",
+          "Revealing Talisman",
+          "Warding Talisman",
+          "Binding Talisman",
+          "Ghost-Warding Talisman",
+          "Qi Storage Talisman",
+          "Demon-Subduing Tag"
+         ],
+         "once": "turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb": {
    "text_sha256": "1f4106824d4c1f52601db2ce5a64f9e6b7b5a20e3a1dce7fb825272675db8186",

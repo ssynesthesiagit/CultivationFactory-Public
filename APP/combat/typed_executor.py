@@ -957,14 +957,22 @@ def _effect_refused(ctx: Context, effect: dict[str, Any]) -> bool:
 HINDRANCES = frozenset({"condition", "ongoing", "mark", "disadvantage", "reaction_denied", "speed", "vulnerability", "healing_reduction", "roll_modifier"})
 
 
+def _help_barred(ctx: Context, bar: Any) -> bool:
+    return bool(bar) and (bar is True or any(bears_mark(ctx.actor, maker, bar) for maker in ctx.engine.state.actors))
+
+
 def _default_subject(ctx: Context, effect: dict[str, Any], *, harmful: bool) -> list[ActorState]:
+    from . import effect_cover
+
     subjects = [subject for subject in _declared_subjects(ctx, effect, harmful=harmful)
                 if not _subject_refused(ctx, effect, subject)]
     if harmful and effect.get("type") in HINDRANCES:  # the act that caused it was swallowed whole
         subjects = [who for who in subjects if not who.conditions or not any(rule.get("unhindered") for rule in condition_rules(who))]
-    if not harmful:  # "its allies cannot buff, heal or aid it"
+    if harmful:  # Total Cover on every side (a cocoon): nothing from outside reaches it, only its shell
+        subjects = [who for who in subjects if who is ctx.actor or not who.conditions or effect_cover.granted(ctx.engine, ctx.actor.entity_id, who) < effect_cover.TOTAL]
+    if not harmful:  # "its allies cannot buff, heal or aid it"; a mark's name: only those who bear that mark cannot
         subjects = [who for who in subjects if who is ctx.actor or who.team_id != ctx.actor.team_id or not who.conditions
-                    or not any(rule.get("no_ally_help") for rule in condition_rules(who))]
+                    or not any(_help_barred(ctx, rule.get("no_ally_help")) for rule in condition_rules(who))]
     # The one target selector (combat/target_selection.py): a row's printed
     # filter or count is typed data on the effect itself, never a per-ability
     # effect. Absent target_select, the declared roster above is returned as is.
@@ -1603,12 +1611,17 @@ PHYSICAL = {"BLUDGEONING", "PIERCING", "SLASHING"}
 
 
 def types_from(ctx: Context, effect: dict[str, Any]) -> list[str]:
-    """The damage types an effect takes over (``types_from``): "attack": of the attack being answered; "last": of the damage its
-    user dealt last; "kept <name>": those the units kept under that name stand for (kept_kinds.py, ``as``: unit to types).
+    """The damage types an effect takes over (``types_from``): "attack": of the attack being answered; "trigger": of the damage being answered; "last": of the damage its
+    user dealt last; "deals <name>": the one its user's state gives that name (its rule's "deals": {name: type}); "kept <name>": those the units kept under that name stand for (kept_kinds.py, ``as``: unit to types).
     ``physical_or``: this type is open too when they are only Bludgeoning, Piercing or Slashing."""
     if effect["types_from"] == "attack":
         spec = ctx.typed["triggering_attack_spec"]
         kinds = [str(kind).upper() for kind in spec.get("damage_types") or [spec["damage_type"]]]
+    elif effect["types_from"].startswith("deals "):
+        name = effect["types_from"][6:]
+        kinds = [rule["deals"][name].upper() for rule in condition_rules(ctx.actor) if name in (rule.get("deals") or {})] or effect["damage_types"]
+    elif effect["types_from"] == "trigger":
+        kinds = [ctx.engine._typed_pending_damage_type.upper()]
     elif effect["types_from"].startswith("kept "):
         from .kept_kinds import kept
 
@@ -1806,8 +1819,8 @@ def _damage_roll(ctx: Context, effect: dict[str, Any]) -> tuple[int, str]:
                 raise ValueError("resolved_damage_type requires a nonempty named type")
             resolved_type = resolved_type.upper()
         if effect.get("weapon_damage"):
-            weapon = ctx.typed.get("weapon") or {}
-            dice = DiceSpec(**weapon["damage"]) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
+            weapon = ctx.typed.get("weapon") or (getattr(ctx.engine, "_event_told", {}).get("typed") or {}).get("weapon") or {}
+            dice = DiceSpec(**{**weapon["damage"], **({"modifier": 0} if effect.get("dice_only") else {})}) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
             damage_type = resolved_type or choose_damage_type(ctx, damage_choices(effect, weapon), targets)
         else:
             spec = _effect_dice(ctx, effect)
@@ -1830,7 +1843,7 @@ def _damage_roll(ctx: Context, effect: dict[str, Any]) -> tuple[int, str]:
                     owner_pick = str(kind).upper()
             damage_type = resolved_type or inherited or owner_pick or (choose_damage_type(ctx, swapped_types(ctx, damage_choices(effect)), targets) if effect.get("damage_types") else "UNTYPED")
             damage_type = turned_type(ctx, _turned(ctx, damage_type, targets))
-        kinds = damage_choices(effect, ctx.typed.get("weapon") or {}) if effect.get("weapon_damage") else swapped_types(ctx, damage_choices(effect))
+        kinds = damage_choices(effect, weapon) if effect.get("weapon_damage") else swapped_types(ctx, damage_choices(effect))
         # The roll's RESOLVED damage type is recorded around the modifier fold, exactly as at the attack fold point
         # below: a printed row may offer a choice ("6d8 Radiant or Necrotic damage, your choice"), and only the
         # chosen type is what the dice will carry.  A subscriber that adds a printed bonus to this roll ("add your
@@ -2062,11 +2075,13 @@ def _after_own_blow_in_chain(ctx: Context, subject: ActorState, *, was_active: b
         # Only a positive committed packet, including temporary HP loss, grants this trigger.
         _on_hit_bonuses(ctx, subject, {}, "", damage_only=True)
     if hit:
+        from . import effect_endings
         from .condition_requirements import remove_instance
 
         for held, rule in condition_rule_instances(ctx.actor, engine=ctx.engine):
             if rule.get("until_hit"):
                 remove_instance(ctx.engine, ctx.actor, held.instance_id, "SPENT")
+        effect_endings.break_cracked(ctx.engine, subject)
         typed_reactions.on_own_event(ctx.engine, ctx.actor, subject, "own_hit", ranged=ranged, strike=ctx.typed if ctx.typed.get("weapon_source_id") else None,
                                     source_id=ctx.source, action_name=ctx.action.display_name, critical=ctx.critical_hit)
         typed_reactions.on_creature_event(ctx.engine, subject, "creature_hit", by=ctx.actor, source_id=ctx.source, critical=ctx.critical_hit,
@@ -2123,12 +2138,14 @@ def block_damage(ctx: Context, effect: dict[str, Any]) -> None:
         if ctx.actor.turn_flags.get(flag):
             return
         ctx.actor.turn_flags[flag] = True
+    from .creature_types import for_kind
+
     amount, damage_type = _damage_roll(ctx, effect)
     subjects = _default_subject(ctx, effect, harmful=True)
     with simultaneous(ctx, subjects):
         for subject in subjects:
             delivery = damage_effect_context(ctx, effect)
-            _deal(delivery, subject, amount, damage_type, divisor=ctx.damage_divisor)
+            _deal(delivery, subject, for_kind(ctx, effect, subject, amount), damage_type, divisor=ctx.damage_divisor)
 
 
 def _sustainers(ctx: Context, subject: ActorState) -> list[ActorState]:
@@ -2201,6 +2218,7 @@ def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_ef
     Scale delivery, not the row or cached roll: mixed area outcomes share the full roll.
     Unmarked historical base rows keep their existing direct save resolution.
     """
+    from .creature_types import for_kind
     from .effect_eligibility import damage_bonus_available
 
     explicit_groups = {row.get("damage_bonus_group") for row in success_effects if row.get("damage_bonus_group")}
@@ -2231,7 +2249,7 @@ def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_ef
             if least:
                 amount = max(amount, 2 * _damage_roll(ctx, {**row, "dice": least})[0])
             delivery = damage_effect_context(ctx, row)
-            _deal(delivery, ctx.target, amount, damage_type, divisor=2)
+            _deal(delivery, ctx.target, for_kind(ctx, row, ctx.target, amount), damage_type, divisor=2)
 
 
 def _without_save_damage(effects: list[dict[str, Any]], kinds: list[str] | None = None) -> list[dict[str, Any]]:
@@ -2362,8 +2380,8 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
         | {str(kind).lower() for row in failing if row.get("type") == "damage" for kind in row.get("damage_types") or []}
     causes = save_causes(ctx, against, categories)
     against |= causes
-    typed_reactions.on_event(ctx.engine, {"kind": "save_forced", "actor": ctx.actor, "subject": subject, "source_id": ctx.source,
-                                          "ability": choice.upper(), "against": against})
+    typed_reactions.on_creature_event(ctx.engine, ctx.actor, "save_forced", target=subject, source_id=ctx.source,
+                                      ability=choice.upper(), against=against)
     shaped = typed_reactions.on_d20_pending(ctx.engine, subject, "save", ability=choice, conditions=does)
     from . import pressure
     if pressure.save_advantage(ctx.engine, subject, choice, against):
@@ -2629,6 +2647,10 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
             from .event_filters import _in_state
 
             marked_disadvantage = marked_disadvantage or _in_state(ctx.engine, ctx.actor, subject, effect["disadvantage_if_state"])
+        if effect.get("advantage_if_state"):
+            from .event_filters import _in_state
+
+            immune_advantage = immune_advantage or _in_state(ctx.engine, ctx.actor, subject, effect["advantage_if_state"])
         shaped, named, plug_in_named, against = typed_save_modifiers(ctx, subject, choice, fail_effects, success_effects, categories=effect.get("save_categories"))
         if effect.get("minus_per_mark"):  # "subtract 1 from the save per Depth Mark"
             from .mark_limits import count as held_marks
@@ -2649,9 +2671,12 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
         # activation's typed data for this recipient, so it changes this save only -- not a later save, and not
         # another creature's save from the same technique.
         granted = (ctx.typed.get("reaction_save_modes") or {}).get(subject.entity_id)
+        from .event_filters import _names
+
         modes = {*shaped["modes"], *held_modes, *(["ADVANTAGE"] if bigger or immune_advantage else []),
                  *(["DISADVANTAGE"] if marked_disadvantage else []),
-                 *(row["saves_against_it"] for row in condition_rules(ctx.actor) if row.get("saves_against_it")),
+                 *(row["saves_against_it"] for row in condition_rules(ctx.actor) if row.get("saves_against_it")
+                   and (not row.get("saves_against_of") or _names(ctx.typed) & set(row["saves_against_of"]))),  # only these of its acts ("grapple", "shove")
                  *([granted] if granted in ("ADVANTAGE", "DISADVANTAGE") else [])}
         if "ADVANTAGE" in modes and any(str(choice).upper() in (row.get("no_save_advantage") or []) for row in condition_rules(subject)):
             modes.discard("ADVANTAGE")  # Meridian Snare's Breath Line: "cannot benefit from Advantage on Constitution saving throws"
@@ -2707,6 +2732,8 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
         # Some save consequences must resolve before a successful save's
         # half-damage packet. This data marker is generic and leaves ordinary
         # save branch ordering untouched.
+        if failed and roll.total <= dc - int(shaped["bonus"]) - 5:  # "if it fails by 5 or more, it is also ..."
+            fail_effects = [*fail_effects, *(effect.get("on_fail_by_5") or [])]
         if failed:
             fail_effects = _run_before_save_damage(inner, fail_effects)
         else:
@@ -2915,6 +2942,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
     elif own_strike and not ctx.typed.get("weapon"):
         from .weapon_delivery import with_own_strike
         ctx = with_own_strike(ctx, own_strike)
+    from .carry import floating_blow
+    ctx, effect = floating_blow(ctx, effect)
     if ctx.typed.get("weapon_source_id"):  # read by event_filters: which weapon a power struck with
         ctx.engine._struck_with = {**getattr(ctx.engine, "_struck_with", {}), ctx.source: ctx.typed["weapon_source_id"]}
     if ctx.typed.get("granted_attack") and not effect.get("granted_attack_root"):
@@ -3060,8 +3089,9 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                         add_strike_mode("DISADVANTAGE")
                 elif beyond or ctx.typed.get("disadvantage") or reacted_disadvantage or _enemy_adjacent_to_ranged(ctx):
                     add_strike_mode("DISADVANTAGE")
-                if effect.get("advantage"):  # "make one attack with Advantage"
-                    add_strike_mode("ADVANTAGE")
+                for word in ("advantage", "disadvantage"):  # "make one attack with Advantage"
+                    if effect.get(word):
+                        add_strike_mode(word.upper())
                 for row in effect.get("modes") or ():  # {"mode", "self": a state the attacker is in, "subject": one the target is in}
                     from .event_filters import _in_state
                     if all(_in_state(ctx.engine, ctx.actor, who, row[key]) for key, who in (("self", ctx.actor), ("subject", target)) if row.get(key)):
@@ -3083,6 +3113,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 replies = (opportunity_mode(ctx, target), charm_penalty(ctx, target), opportunity_attack_mode(ctx, target),
                            opportunity_attack_mode_against_target(ctx, target), consume_unarmed_advantage(ctx, target),
                            pending_attack_mode(ctx, target), remember_target(ctx, target), sight_defense(ctx, target))
+                if ctx.typed.get("weapon"):  # "Disadvantage on weapon attacks" (Joint-Locking Scripture)
+                    replies += tuple(rule["weapon_attacks_have"] for rule in condition_rules(ctx.actor) if rule.get("weapon_attacks_have"))
                 for reply in replies:
                     contribution = typed_contribution(reply)
                     if contribution:
@@ -3134,6 +3166,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 if attack_kind == "unarmed" or ctx.typed.get("weapon"):
                     from .event_filters import weapon_form
                     ctx.actor.turn_flags["weapon_form"] = "unarmed" if attack_kind == "unarmed" else weapon_form(ctx.typed)
+                if effect.get("ignores_ac_reactions"):
+                    spec["ignores_ac_reactions"] = True
                 if index == 0 and effect.get("first_roll_bonus"):
                     # A talent's own penalty or bonus to the maneuver's attack roll ("take a -5 penalty to the attack roll": Deadly
                     # Shot), on that one attack of the Attack action (docket 2026-09-28, combat/ext/docket_maneuvers.py).
@@ -3249,16 +3283,17 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 ctx.engine._typed_pending_attack = None
                 negated = getattr(ctx.engine, "_typed_negated", set())
                 decided = (getattr(ctx.engine, "_typed_roll_outcome", None) or {}).pop(ctx.actor.entity_id, None)
+                if spec.get("turned_on"):  # an answer turned the attack before it was rolled
+                    from .attack_outcomes import discard_attempt_modes
+                    discard_attempt_modes(ctx.engine, ctx.actor, sorted(strike_mode_ids))
+                    ctx.engine._typed_negated = negated - {(ctx.actor.entity_id, target.entity_id)}
+                    _strike_again(ctx, effect, spec["turned_on"], {})
+                    continue
                 if (ctx.actor.entity_id, target.entity_id) in negated or decided == "failure":
                     # R6: a reaction negated this attack, or decided it misses (Rewrite Fate on an enemy's roll)
                     ctx.engine._typed_negated = negated - {(ctx.actor.entity_id, target.entity_id)}
                     from .attack_outcomes import discard_attempt_modes
                     discard_attempt_modes(ctx.engine, ctx.actor, sorted(strike_mode_ids))
-                    continue
-                if spec.get("turned_on"):  # an answer turned the attack before it was rolled
-                    from .attack_outcomes import discard_attempt_modes
-                    discard_attempt_modes(ctx.engine, ctx.actor, sorted(strike_mode_ids))
-                    _strike_again(ctx, effect, spec["turned_on"], {})
                     continue
                 if decided == "success":
                     spec["attack_bonus"] = int(spec.get("attack_bonus") or 0) + 100  # Rewrite Fate: "the attack hits"
@@ -3549,14 +3584,16 @@ def _register_on_hit(ctx: Context, effect: dict[str, Any]) -> None:
         return  # an ally row with no ally named: there is nobody to carry the bonus
     evidence = " ".join(str(effect.get("evidence") or "").split())
     bound = ctx.target.entity_id if ctx.target is not None and on_hit["bound"] else ""
-    value = f"{bound}|{evidence}"
-    if ctx.damage_cache.get("_on_hit_weapon_id"):
-        value += "|" + str(ctx.damage_cache["_on_hit_weapon_id"])
+    weapon = str(ctx.damage_cache.get("_on_hit_weapon_id") or "")
+    value = f"{bound}|{evidence}" + (f"|{weapon}" if weapon else "")
     for mid, modifier in list(holder.modifiers.items()):  # using it again refreshes the bonus
-        if modifier.target_field == "typed_on_hit" and modifier.source_definition_id == ctx.source and modifier.value == value:
+        if (modifier.target_field == "typed_on_hit" and modifier.source_definition_id == ctx.source
+                and (str(modifier.value).split("|") + [""])[:3] == (value.split("|") + [""])[:3]):
             del holder.modifiers[mid]  # logged, so the Gate 3 replay removes it too
             ctx.engine._append_event("MODIFIER_REMOVED", ctx.source, actor_id=holder.entity_id, target_ids=(holder.entity_id,),
                                      payload={"modifier_id": mid, "reason": "REFRESHED"})
+    if on_hit.get("hits"):  # "it ends after three hits": the hits still left
+        value = f"{bound}|{evidence}|{weapon}|{on_hit['hits']}"
     ctx.engine._add_modifier(holder, ctx.source, "typed_on_hit", "ADD", value, "SELF",
                              expires_on=effect_expiry(ctx, effect, holder) if own else None if instant else ctx.expires_on())
 
@@ -3743,7 +3780,7 @@ def _on_hit_bonuses(ctx: Context, target: ActorState, attack: dict[str, Any], da
     for mid, modifier in list(ctx.actor.modifiers.items()):
         if modifier.target_field != "typed_on_hit" or mid not in ctx.actor.modifiers:
             continue
-        bound, evidence, weapon_id = (str(modifier.value).split("|", 2) + [""])[:3]
+        bound, evidence, weapon_id, left = (str(modifier.value).split("|") + ["", ""])[:4]
         if weapon_id:
             from .weapon_delivery import available_weapons, is_weapon_hit, weapon_identity
 
@@ -3775,12 +3812,17 @@ def _on_hit_bonuses(ctx: Context, target: ActorState, attack: dict[str, Any], da
             # while this resolution is still running (_moment_scope).
             if not spend_on_hit_rider(ctx.engine, ctx.actor, key, turn, target.entity_id):
                 continue
-        elif on_hit["limit"] == "next":
+        elif on_hit["limit"] == "next" or left:
             del ctx.actor.modifiers[mid]
             ctx.engine._append_event("MODIFIER_REMOVED", modifier.source_definition_id, actor_id=ctx.actor.entity_id,
                                      payload={"modifier_id": mid, "reason": "CONSUMED"})
+            if left and int(left) > 1:
+                ctx.engine._add_modifier(ctx.actor, modifier.source_definition_id, "typed_on_hit", "ADD", f"{bound}|{evidence}|{weapon_id}|{int(left) - 1}",
+                                         "SELF", expires_on=modifier.expires_on)
         source_action = ctx.engine.action_catalog.get(modifier.source_definition_id)
         typed = ((source_action.parameters or {}).get("typed") or ctx.typed) if source_action is not None else ctx.typed
+        if effect.get("weapon_damage"):  # "damage of the weapon's type": the weapon that hit
+            typed = {**typed, "weapon": ctx.typed.get("weapon")}
         # A hit-triggered bonus belongs to this attack's shared defense budget.
         # A damage-triggered mark can also fire on a save/zone, so it remains
         # an independent packet even when this triggering damage was a hit.
@@ -3832,7 +3874,8 @@ def condition_save_data(ctx: Context, effect: dict[str, Any]) -> dict[str, Any]:
     if data.get("tether_here"):
         data["tether_at"] = ctx.target.position.model_dump(mode="json")
     if effect.get("repeat_save"):
-        data["repeat_save"] = {**copy.deepcopy(effect["repeat_save"]), "dc": published_total(ctx.numbers.get("save_dc"), default=10)}
+        data["repeat_save"] = {"dc": (ctx.origin_save or {}).get("dc") or published_total(ctx.numbers.get("save_dc"), default=10),  # the save being repeated
+                               **copy.deepcopy(effect["repeat_save"])}
         inherited = (ctx.origin_save or {}).get("named") or []
         if inherited:
             data["repeat_save"]["named"] = list(dict.fromkeys([
@@ -3849,6 +3892,8 @@ def block_condition(ctx: Context, effect: dict[str, Any]) -> None:
     from . import typed_reactions
 
     name = str(effect.get("condition") or "").lower()
+    if name == "the ended one":  # in answer to an effect that ends: it holds on
+        name = ctx.engine._event_told["condition"]
     if not name or name == "none":
         return
     stands_up = bool(rules()["conditions"].get(name, {}).get("ends_on_stand_up"))
@@ -4095,6 +4140,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
         # A mark whose own rule gives it a deadline (rules/typed_conditions.json "mark_durations": the Tension Mark "lasts until the
         # end of your next turn", Puppetry core rules); its talents' typed rows only say "gains a Tension Mark" (placed-effects 2026-09-29).
         duration_kind = (rules().get("mark_durations") or {}).get(name.lower(), duration_kind)
+    if duration_kind in ("until_start_of_your_next_turn", "until_end_of_your_next_turn"):  # a state's rule "mark_lasts": {<mark>: duration}
+        duration_kind = next((longer for rule in condition_rules(ctx.actor) if (longer := (rule.get("mark_lasts") or {}).get(name))), duration_kind)
     data = None
     marker = marker_expiry(duration_kind)
     if marker:
@@ -4558,7 +4605,9 @@ def _push(ctx: Context, target: ActorState, distance_ft: int, *, pull: bool, cen
     distance_ft = forced_distance(engine, actor.entity_id, ctx.source, distance_ft, target.entity_id)
     engine._push_direction = "toward" if pull else "away"
     distance_ft = typed_reactions.on_forced_movement(engine, target, actor, distance_ft)
-    distance_ft = max(0, distance_ft)
+    from .effect_cover import slowed_ft
+
+    distance_ft = max(0, distance_ft - slowed_ft(engine, actor.position, target.position))
     if distance_ft < engine.grid.square_size_ft:
         return None, 0
     # Away from, or toward, the caster -- or the centre of the area, when the row is centred and the effect has one (a line or a
@@ -4837,6 +4886,11 @@ def block_another_action(ctx: Context, effect: dict[str, Any]) -> None:
         block_remaining_movement(replace(ctx, target=subject, targets=[subject]), {"applies_to": "target", "flat": ctx.engine._effective_speed(subject)})
 
 
+def sightless(typed: dict[str, Any]) -> list[dict[str, Any]]:
+    """The teleport rows whose user "need not see the destination": the square is picked after the button, not from the menu."""
+    return [row for row in typed.get("effects") or [] if isinstance(row, dict) and row.get("type") == "teleport" and row.get("sight") is False]
+
+
 def teleport_reach(engine: Any, actor: ActorState, action: ActionDefinition) -> int | None:
     """How far a self-teleport ability (compiled SELF with its reach in range_ft: combat/factory_compiler.py _target_kind)
     takes its user, in feet; None when the ability is not one. "Speed" distances follow the user's current Speed."""
@@ -4845,7 +4899,7 @@ def teleport_reach(engine: Any, actor: ActorState, action: ActionDefinition) -> 
     rows = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict) and effect.get("applies_to") in (None, "self")
             and (effect.get("type") == "teleport" or (effect.get("type") == "movement" and effect.get("mode") == "teleport")
                  or effect.get("picks_destination"))]
-    if not rows or typed.get("area") or action.target_kind != "SELF":
+    if not rows or typed.get("area") or action.target_kind != "SELF" or sightless(typed):
         return None
     reach = int(action.range_ft or 0)
     for effect in rows:
@@ -5288,7 +5342,8 @@ def block_temp_hp(ctx: Context, effect: dict[str, Any]) -> None:
             ctx.engine, effect_expiry(ctx, effect, subject, fallback="UNTIL_REMOVED"),
             source_actor_id=ctx.actor.entity_id, holder_id=subject.entity_id)
         # The native grant owns the single interception query for every caller.
-        ctx.engine._grant_temp_hp(subject, grant, ctx.source, ctx.actor.entity_id,
+        # ``adds``: more of the Temporary Hit Points it has just been given, not a second pool beside them.
+        ctx.engine._grant_temp_hp(subject, grant + (subject.temporary_hp if effect.get("adds") else 0), ctx.source, ctx.actor.entity_id,
             original_amount=amount,
             offer_cap=max(0, subject.maximum_hp - subject.current_hp) if effect.get('cap_at_missing_hp') else None,
             expires=expires)
@@ -5516,17 +5571,18 @@ def stored_healing_reductions(engine: Any, subject: ActorState, amount: int, *, 
 
 
 def _next_temp_hp_reduction(engine: Any, subject: ActorState, amount: int) -> int:
-    """A Temp HP grant: apply and spend only one-shot healing reductions whose printed scope
-    includes Temp HP (the ``:temp_hp`` suffix ``block_healing_reduction`` stores). Denial,
-    halving, condition minus values, standing reductions and field rules are healing-only and
-    stay untouched here; ``stored_healing_reductions`` owns those on the healing path."""
+    """A Temp HP grant: apply only the healing reductions whose printed scope includes Temp HP
+    (the ``:temp_hp`` suffix ``block_healing_reduction`` stores), and spend the one-shot ones. The rest are healing-only;
+    ``stored_healing_reductions`` owns those on the healing path."""
     for mid, modifier in list(subject.modifiers.items()):
         if modifier.target_field != "healing_reduction":
             continue
         once, includes_temp_hp, kind = _healing_reduction_parts(modifier.value)
-        if not (once and includes_temp_hp):
+        if not includes_temp_hp:
             continue
         amount = _apply_healing_reduction_kind(amount, kind)
+        if not once:
+            continue
         del subject.modifiers[mid]
         engine._append_event("MODIFIER_REMOVED", modifier.source_definition_id, actor_id=subject.entity_id,
                              target_ids=(subject.entity_id,), payload={"modifier_id": mid, "reason": "CONSUMED"})
@@ -5670,13 +5726,17 @@ def ac_field(effect: dict[str, Any]) -> str:
 
 def block_ac_bonus(ctx: Context, effect: dict[str, Any]) -> None:
     from .typed_reactions import reaction_defense_amount
-    value = int(effect.get("amount") or effect_flat(effect, ctx.numbers) + ctx.formula(effect.get("formula")))
+    from .carry import floating
+    value = int(floating(ctx.actor, effect.get("floats") or "").get("ac")  # a real Shield released as the Armament gives its own bonus
+                or effect.get("amount") or effect_flat(effect, ctx.numbers) + ctx.formula(effect.get("formula")))
     effect = {**effect, "amount": reaction_defense_amount(ctx.engine, ctx.actor, {"feature_id": ctx.source}, value), "flat": 0}
     if effect.get("duration") == "triggering_attack":
         from .attack_provenance import grant
         spec = ctx.typed.get("triggering_attack_spec")
         if spec is None:
             raise ValueError("Attack-only AC requires the triggering attack spec")
+        if spec.get("ignores_ac_reactions"):  # the attack says so itself
+            return
         for subject in _default_subject(ctx, effect, harmful=False):
             grant(spec, subject, ctx.source, int(effect.get("amount") or effect.get("flat") or 0))
         return
@@ -5722,6 +5782,8 @@ def _speed_becomes(ctx: Context, effect: dict[str, Any], goal: int) -> None:
         # exclude its user (e.g. a historical speed row beside a presence aura).
         applies = "self" if effect.get("applies_to") == "self" else "target"
         before = ctx.engine._effective_speed(subject)
+        if effect.get("raises") and current >= goal:
+            continue  # it is as fast already
         _modifier(replace(ctx, target=subject), {**effect, "applies_to": applies}, "speed_ft", goal - current, harmful=True)
         lost = before - ctx.engine._effective_speed(subject)
         if lost > 0 and ctx.engine.state.current_actor_id == subject.entity_id:  # a move under way is cut short with it
@@ -5936,12 +5998,14 @@ def _restore_recovered_grip(ctx: Context, weapon: str | None) -> None:
 def block_recover_weapon(ctx: Context, effect: dict[str, Any]) -> None:
     from . import carry
     from .item_uses import weapon_destroyed
-    if effect.get("within_ft"):  # every weapon of its own that lies this close to it
+    if effect.get("within_ft"):  # every weapon of its own ("with": of these words) that lies this close to it
+        from .event_filters import suits
         reach = min(effect["within_ft"], carry.calls_within_ft(ctx.actor))
         here = ctx.actor.position
         for held in list(ctx.actor.conditions.values()):
             spot = held.data.get("dropped_at")
-            if spot and held.data.get("disables_action") and max(abs(spot["x"] - here.x), abs(spot["y"] - here.y)) * ctx.engine.grid.square_size_ft <= reach:
+            if spot and held.data.get("disables_action") and max(abs(spot["x"] - here.x), abs(spot["y"] - here.y)) * ctx.engine.grid.square_size_ft <= reach \
+                    and (not effect.get("with") or suits(ctx.engine.action_catalog[held.data["disables_action"]].parameters["typed"], set(effect["with"]))):
                 block_recover_weapon(ctx, {"weapon": held.data["disables_action"]})
         return
     if weapon_destroyed(ctx.engine, ctx.actor, str(effect.get("weapon") or "")):
@@ -6070,14 +6134,18 @@ def _reapply_weapon_state(ctx: Context, owner: ActorState, iid: str, data: dict[
 
 def block_grab_improvised(ctx: Context, effect: dict[str, Any]) -> None:
     """A stick, a table leg, a brass vase: held until thrown (the turn's free object interaction)."""
-    from .object_interaction import claim
-    claim(ctx.engine, ctx.actor, ctx.source)
+    if not effect.get("free"):
+        from .object_interaction import claim
+        claim(ctx.engine, ctx.actor, ctx.source)
     ctx.engine._apply_condition(ctx.actor, CONDITION_PREFIX + "improvised", ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED")
 
 
 def block_take_weapon(ctx: Context, effect: dict[str, Any]) -> None:
     """Pick up another creature's dropped weapon within 5 ft (2024: an unattended object). Its owner has lost it until
     it disarms the taker, who can fight with it meanwhile."""
+    if effect.get("kick_ft"):  # knocked on over the ground instead
+        from .object_placement import kick_weapon
+        return kick_weapon(ctx, effect)
     for owner, iid in ctx.engine._dropped_weapons_near(ctx.actor)[:1]:
         data = {key: value for key, value in owner.conditions[iid].data.items() if key != "dropped_at"}
         _reapply_weapon_state(ctx, owner, iid, {**data, "held_by": ctx.actor.entity_id})
@@ -6264,7 +6332,7 @@ def method_landed(ctx: Context, effect: dict[str, Any], kind: str = "method_land
     """Tell what answers a Weapon Method that it was used, or that its target failed the saving throw."""
     from .typed_reactions import on_event
 
-    on_event(ctx.engine, {"kind": kind, "actor": ctx.actor, "subject": ctx.target, "source_id": ctx.source, "method": effect["method"]})
+    on_event(ctx.engine, {"kind": kind, "actor": ctx.actor, "subject": ctx.target, "source_id": effect["with"], "method": effect["method"]})
 
 
 def block_forgo_attacks(ctx: Context, effect: dict[str, Any]) -> None:
@@ -6281,15 +6349,28 @@ def block_forgo_attacks(ctx: Context, effect: dict[str, Any]) -> None:
 
 def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
     """One more Weapon Method on this hit at no cost: one of these ``kinds`` ("minor", "major") the weapon allows,
-    or ``only`` those named; ``landed``: one more result of a save already failed."""
+    or ``only`` those named; ``any_weapon``: whether or not its tags allow it; ``paid``: it is the turn's own method, and a major
+    one expends Martial Focus; ``landed``: one more result of a save already failed."""
     from .effect_choose_from import choose_from
     from .factory_compiler import _method_rider, _weapon_rules
 
-    weapon, rules = ctx.typed["weapon"], _weapon_rules()["weapon_methods"]
-    names = [name for name in ctx.typed.get("weapon_methods") or () if rules[name]["kind"] in effect["kinds"] and name in effect.get("only", rules)]
+    from .typed_reactions import _typed
+
+    # The strike's own weapon: this attack's, or the one of the hit an on_event row answers.
+    source = ctx.source if ctx.typed.get("weapon") else ctx.engine._event_told["source_id"]
+    source = getattr(ctx.engine, "_struck_with", {}).get(source) or source  # a power that strikes with a weapon in hand
+    strike = ctx.typed if ctx.typed.get("weapon") else _typed(ctx.engine, source)
+    weapon, rules = strike["weapon"], _weapon_rules()["weapon_methods"]
+    ctx = replace(ctx, typed={**ctx.typed, "weapon": weapon, "numbers": {
+        **ctx.numbers, "save_dc": 8 + ctx.numbers["pb"] + weapon.get("ability_modifier", ctx.numbers["key_mod"])}})
+    free = not effect.get("paid")
+    if not free and ctx.actor.turn_flags.get("weapon_method"):
+        return
+    focused = free or ctx.actor.resources.get("resource:core.martial_focus", 0)
+    names = [name for name in (rules if effect.get("any_weapon") else strike.get("weapon_methods") or ()) if isinstance(rules[name], dict) and (focused or rules[name]["kind"] == "minor") and rules[name]["kind"] in effect["kinds"] and name in effect.get("only", rules)]
     if names:
         choose_from(ctx, {"type": "choose_effects", "name": effect["name"], "count": 1, "allow_decline": True, "options": [
-            {"label": name, "effects": [_method_rider(name, rules[name], damage_type=weapon["damage_type"], key=ctx.source, free=True,
+            {"label": name, "effects": [_method_rider(name, rules[name], damage_type=weapon["damage_type"], key=ctx.typed.get("weapon_source_id") or source, free=free,
                                                         landed=bool(effect.get("landed")))]} for name in names]})
 
 
@@ -6854,7 +6935,7 @@ def block_negate_attack(ctx: Context, effect: dict[str, Any]) -> None:
     what then happens to the attacker, ``otherwise`` what happens when the attack goes on. ``by``: 5 -- only a contest won by
     that much negates it; one won by less runs ``on_less`` for whoever the attack is aimed at. ``technique``: the same against
     an attack that is an ability and no plain weapon attack, which a won contest does not negate.
-    block_attack skips a negated attack, and one whose target left its reach."""
+    ``turned_back``: the attack strikes its own maker instead. block_attack skips a negated attack, and one whose target left its reach."""
     from .paid_relocation import preserve_pending
     preserve_pending(ctx.engine, "_typed_negated")
     pending = getattr(ctx.engine, "_typed_pending_attack", None)
@@ -6887,10 +6968,12 @@ def block_negate_attack(ctx: Context, effect: dict[str, Any]) -> None:
             effect, success = {**effect, "on_less": effect["technique"]}, False
         if margin >= 0 and not success:
             run_effects(replace(ctx, target=protected, targets=[protected]), copy.deepcopy(effect.get("on_less") or []))
-    if success:
+    if success and effect.get("turned_back"):
+        ctx.typed["triggering_attack_spec"]["turned_on"] = {"foes": [attacker.entity_id]}
+    elif success:
         engine._typed_negated = {*getattr(engine, "_typed_negated", set()), (attacker.entity_id, protected.entity_id)}
     run_effects(replace(ctx, target=attacker, targets=[attacker]), copy.deepcopy(effect.get("on_success" if success else "otherwise") or []))
-    ctx.rider(f"{ctx.action.display_name}: the attack on {protected.display_name} is {'negated' if success else 'not negated'}.")
+    ctx.rider(f"{ctx.action.display_name}: the attack on {protected.display_name} is {'' if success else 'not '}{'turned back' if effect.get('turned_back') else 'negated'}.")
 
 
 def block_reaction_move(ctx: Context, effect: dict[str, Any]) -> None:
@@ -6943,9 +7026,19 @@ def block_save_damage_scale(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_opportunity_attack(ctx: Context, effect: dict[str, Any]) -> None:
-    """Make an opportunity attack against the triggering creature, walking up to ``move_ft`` to reach it."""
+    """Make an opportunity attack against the triggering creature, walking up to ``move_ft`` to reach it. ``by`` "ally": one of the
+    user's side whose reach it is in makes it instead, whom the user picks, without its Reaction."""
     from . import typed_reactions
 
+    if effect.get("by") == "ally":
+        from .needle import CHOICE, ask, checkpoint_id
+
+        near = {ally.entity_id: ally for ally in ctx.engine.state.actors.values() if ally.active and ally.team_id == ctx.actor.team_id and ally is not ctx.actor
+                and ctx.engine._distance_actor_to_actor(ally, ctx.target) <= int(typed_reactions.opportunity_reach(ctx.engine, ally) or 0)}
+        for key in near and ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "ally_strikes", ctx.source, ctx.target.entity_id), ctx.actor, CHOICE + "ally_strikes",
+                                list(near), labels={key: ally.display_name for key, ally in near.items()}, prompt=f"{ctx.action.display_name}: who strikes {ctx.target.display_name}?") or ():
+            typed_reactions.opportunity_attack(ctx.engine, near[key], ctx.target, ctx.intent, uses_reaction=False)
+        return
     path = typed_reactions.opportunity_step(ctx.engine, ctx.actor, ctx.target, effect)
     if path is None:
         return
@@ -7212,7 +7305,7 @@ def condition_immune(engine: Any, actor: ActorState, name: str, source_cl: int |
         if not higher(cultivation_level(engine, source), cultivation_level(engine, actor)):
             return True
 
-    if name == "forced_movement" and typed_reactions.unmoored(actor):
+    if name == "forced_movement" and typed_reactions.unmoored(actor) or any(name in rule.get("condition_immunity_lost", ()) for rule in condition_rules(actor)):
         return False
     if source_cl is not None and any(name in row["condition_immunities_by_cl"]["conditions"]
                                      and source_cl < _source_level(engine, condition) + bool(row["condition_immunities_by_cl"].get("equal"))
@@ -7973,8 +8066,12 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
     # reads this window instead of guessing which packet came first. It is set for the whole
     # of this use, including nested hit and save rows, and is resolution-local.
     ctx.technique_event_start = first_event
-    with activation_hold(engine, typed):
-        run_effects(ctx, typed.get("effects") or [])
+    before, engine._typed_running = getattr(engine, "_typed_running", None), ctx  # event_filters.in_flight
+    try:
+        with activation_hold(engine, typed):
+            run_effects(ctx, typed.get("effects") or [])
+    finally:
+        engine._typed_running = before
     _technique_used(ctx)
     from . import unmaking
 
@@ -9337,11 +9434,16 @@ def remember_choice_hits(ctx: Any, target: Any, hit: bool, critical: bool) -> No
 
 
 def _unprovoking(engine: Any, reactor: Any, mover: Any, feet: Any) -> bool:
-    """A rule's ``unprovoking``: true, the feet it may move in a turn before it provokes, or "first": the first enemy whose reach it leaves in a turn."""
+    """A rule's ``unprovoking``: true, the feet it may move in a turn before it provokes, or "first": the first enemy whose reach it leaves in a turn.
+    Any other word is the state the enemy must be in ("hit this turn")."""
     if feet is True:
         return True
     if feet == "first":
         return mover.turn_flags.get("first_reach_left", reactor.entity_id) == reactor.entity_id
+    if isinstance(feet, str):
+        from .event_filters import _in_state
+
+        return _in_state(engine, mover, reactor, feet)
     from .hold_position import moved_ft
     from .movement_steps import context
 
@@ -9494,8 +9596,9 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                                       **({"payload": payload} if payload else {}),
                                       # What the state itself grants: a condition rule (save_against), a larger
                                       # damage_soak die (or its dice better), immunity to being moved by lower CL, its Speeds and traits,
-                                      # a larger unarmed damage die or more unarmed damage types, less falling damage.
-                                      **{key: eff[key] for key in ("soak_die", "soak_twice", "soak_top", "anchored", "on_expire", "jump_times", "passive_traits", "unarmed_die", "unarmed_types", "unarmed_step_to", "attack_types", "swap_types", "area_for", "weapon_types", "speed_delta", "fly_speed_ft", "flight_hover", "climb_speed_ft", "climb_ceiling", "swim_speed_ft", "burrow_speed_ft", "holds", "trail") if eff.get(key)},
+                                      # a larger unarmed damage die or more unarmed damage types, less falling damage,
+                                      # and the one weapon it is about (chosen_weapon).
+                                      **{key: eff[key] for key in ("weapon", "soak_die", "soak_twice", "soak_top", "anchored", "on_expire", "jump_times", "passive_traits", "unarmed_die", "unarmed_types", "unarmed_step_to", "attack_types", "swap_types", "area_for", "weapon_types", "speed_delta", "fly_speed_ft", "flight_hover", "climb_speed_ft", "climb_ceiling", "swim_speed_ft", "burrow_speed_ft", "holds", "trail") if eff.get(key)},
                                       **{key: eff[key] if isinstance(eff[key], int) else ctx.formula(eff[key]) for key in ("fall_damage_less", "soak_least") if eff.get(key)},
                                       "numbers": {"pb": int(ctx.numbers.get("pb") or 0), "cl": int(ctx.numbers.get("cl") or 1)}})
         held = next((held for held in subject.conditions.values() if held.condition_id == condition_id), None)
@@ -9653,6 +9756,15 @@ def if_aspect(ctx: Any, eff: dict[str, Any]) -> None:
             return
         ctx.actor.turn_flags[flag] = True
     run_effects(ctx, eff.get("effects") or [])
+
+
+def if_answering(ctx: Any, eff: dict[str, Any]) -> None:
+    """In an answer to damage: ``effects`` only when that damage is of one of these ``types``, or comes from a technique of one of these ``aspects``."""
+    from .typed_reactions import _typed
+
+    engine = ctx.engine
+    if str(engine._typed_pending_damage_type).lower() in eff["types"] or _typed(engine, engine._active_action_source_id).get("aspect") in eff.get("aspects", ()):
+        run_effects(ctx, eff["effects"])
 
 
 def end_incapacitated_states(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:

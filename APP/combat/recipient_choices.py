@@ -340,10 +340,25 @@ def replacing(ctx: Any, spec: dict[str, Any]) -> None:
 
 def _spare(ctx: Any, spec: dict[str, Any]) -> None:
     """``spare``: up to this many allies the area leaves alone; a standing area for as long as it stands (zones.subject_allowed).
-    As a Reaction's effect it reads the technique that is being answered."""
+    As a Reaction's effect it reads the technique that is being answered. ``swap``: the user's standing area of this name
+    spares another ally in place of one it spared."""
     from . import needle
     from .target_selection import target_count
 
+    if spec.get("swap"):
+        from . import zones
+
+        for zone in zones.owned(ctx.engine, ctx.actor, spec["swap"])[:1]:
+            kept = list(zone.trigger_profile.get("spared_ids") or ())
+            allies = {row.entity_id: row.display_name for row in ctx.engine.state.actors.values()
+                      if row.active and row.team_id == ctx.actor.team_id and row is not ctx.actor}
+            for step, ids, words in (("out", kept, "no longer leaves alone"), ("in", [one for one in allies if one not in kept], "leaves alone from now on")):
+                picked = needle.ask(ctx.engine, ctx.intent, needle.checkpoint_id(ctx.engine, f"swap_{step}", ctx.source), ctx.actor,
+                                    needle.CHOICE + "spared_allies", ids, labels={one: allies.get(one, one) for one in ids}, minimum=0, maximum=1,
+                                    name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: choose the ally your area {words}.") if ids else []
+                kept = [one for one in kept if one not in picked] if step == "out" else [*kept, *picked]
+            zones.reshape(ctx.engine, zone, profile={"spared_ids": kept})
+        return
     used = (getattr(ctx.engine, "_typed_pending_technique", None) or {}).get("context") or ctx
     lasting = any(row.get("type") == "zone" for row in used.typed.get("effects") or []) or used.typed.get("zone_spec")
     allies = {row.entity_id: row.display_name for row in (ctx.engine.state.actors.values() if lasting else used.targets)

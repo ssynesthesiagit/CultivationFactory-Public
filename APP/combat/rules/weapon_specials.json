@@ -336,6 +336,11 @@
     "zhan_chui",
     "liu_xing_chui"
    ],
+   "wire": [
+    "sheng_biao",
+    "jie_bian",
+    "liu_xing_chui"
+   ],
    "axe": [
     "fu",
     "ge",
@@ -390,6 +395,9 @@
    },
    "AXES_BASE_AXE_TRAINING": {
     "group": "axe"
+   },
+   "insight.legacy-thread-master": {
+    "group": "wire"
    },
    "insight.chain-tool-familiarity": {
     "group": "chain"

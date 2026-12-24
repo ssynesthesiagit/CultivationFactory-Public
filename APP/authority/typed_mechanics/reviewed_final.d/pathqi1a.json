@@ -11,21 +11,7 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": "half_speed",
-     "no_opportunity_attacks": true
-    },
-    {
-     "type": "gain_sense",
-     "sense": "tremorsense",
-     "range_ft": 60,
-     "duration": "until_end_of_turn",
-     "expires_on": "END_OF_CURRENT_TURN"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "bonus_action",
     "modifies": null,
@@ -38,7 +24,158 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Earth Glide",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 3
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "earth_glide",
+       "label": "Earth Glide",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "phases": true
+       }
+      },
+      {
+       "type": "gain_sense",
+       "sense": "tremorsense",
+       "range_ft": 60,
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "on_event",
+       "event": "ejected",
+       "by": "self",
+       "while": "earth_glide",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Earth Glide, carrying one willing creature",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 5
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "earth_glide",
+       "label": "Earth Glide",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "phases": true
+       },
+       "on_expire": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "exclude_self": true,
+         "count": "any",
+         "choose": false,
+         "range_ft": 1000,
+         "sight": false,
+         "requires_state": [
+          "marked Carried Through Stone"
+         ],
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "target",
+           "distance_ft": 1000,
+           "beside_user": true,
+           "no_opportunity_attacks": true
+          },
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "conditions": [
+            "mark:Carried Through Stone"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "gain_sense",
+       "sense": "tremorsense",
+       "range_ft": 60,
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "on_event",
+       "event": "ejected",
+       "by": "self",
+       "while": "earth_glide",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_ft": 5,
+       "choose": true,
+       "choice_name": "Whom you carry",
+       "requires_state": [
+        "not larger 1"
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Carried Through Stone",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.tea_sage_cultivator.feature.corrective_pour": {
    "text_sha256": "e4ff018030dbd7ffb55f8866ab182f7eb63af9cc3a587259f8cee4f612372fe1",
@@ -21086,11 +21223,109 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
-   }
+   },
+   "answers": [
+    {
+     "name": "Mason's Intervention: a structure",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A structure, object or Barrier within 60 feet takes damage",
+      "trigger_reading": [
+       {
+        "kind": "structure_would_break",
+        "range_ft": 60
+       },
+       {
+        "kind": "structure_damaged",
+        "range_ft": 60
+       },
+       {
+        "kind": "object_would_break",
+        "range_ft": 60
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "repair",
+       "of": "struck",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "whole": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": 1,
+         "range_ft": 65,
+         "choose": true,
+         "allow_decline": true,
+         "exclude_self": false,
+         "choice_name": "Mason's Intervention",
+         "requires_state": [
+          "near structure"
+         ],
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true,
+           "optional": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.mason_cultivator.feature.raise_barrier",
+      "tianxia.subpath.qi.mason_cultivator.feature.bridge_the_impossible",
+      "tianxia.subpath.qi.mason_cultivator.feature.raise_the_imperial_bastion"
+     ],
+     "wall": {
+      "inside": [
+       {
+        "id": "fortress_crew",
+        "who": "ally",
+        "beside": true,
+        "name": "Fortress Crew",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "prone",
+           "forced_movement"
+          ],
+          "abilities": []
+         },
+         "standing_cost_ft": 5,
+         "climb_without_check": true
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.orbiting_shield_warden.feature.deflecting_orbit": {
    "text_sha256": "697eb3bc7eb5f72499386a587558dfdc8894eaa8297f67dff29c7d4d6c6e87a0",

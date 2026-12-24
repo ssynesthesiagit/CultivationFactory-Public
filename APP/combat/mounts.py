@@ -197,9 +197,9 @@ def shared_space(engine: Any, left: Any, right: Any) -> dict[str, str] | None:
 
 
 # ------------------------------------------------------------------------------------------------ binding
-def bind(engine: Any, rider: Any, mount: Any, *, why: str = "") -> None:
+def bind(engine: Any, rider: Any, mount: Any, *, why: str = "", rule: dict[str, Any] | None = None) -> None:
     engine._apply_condition(rider, MOUNTED, SRC, mount.entity_id, expires_on="UNTIL_REMOVED",
-                            data={"mount": mount.entity_id, "label": f"Mounted on {mount.display_name}"})
+                            data={"mount": mount.entity_id, "label": f"Mounted on {mount.display_name}", **({"rule": rule} if rule else {})})
     engine._apply_condition(mount, CARRYING, SRC, rider.entity_id, expires_on="UNTIL_REMOVED",
                             data={"rider": rider.entity_id, "label": f"Carrying {rider.display_name}"})
     _say(engine, rider, why or f"{rider.display_name} rides {mount.display_name}.")
@@ -705,6 +705,25 @@ def mount_down(ctx: Any, eff: dict[str, Any]) -> None:
     _move(engine, rider, spot, why=ctx.source, extra={"dismounting": mount.entity_id}, forced=False)
     _grant(engine, rider, pool - rider.movement_remaining_ft, ctx.source)
     _say(engine, rider, f"{rider.display_name} dismounts from {mount.display_name} (half of its Speed: {cost} ft).")
+
+
+def climb_in(ctx: Any, eff: dict[str, Any]) -> None:
+    """The target gets into the user's creature of that group within 5 ft and is carried along ("rule": what it has inside); "out": it gets out again."""
+    from .summons import nearest
+
+    engine, rider = ctx.engine, ctx.target
+    held = mount_of(engine, rider)
+    if held is not None:
+        spot = _landing(engine, rider, held)
+        dismount(engine, rider, held)
+        if spot is not None:
+            _move(engine, rider, spot, why=ctx.source, extra={"dismounting": held.entity_id}, forced=False)
+        return
+    shell = nearest(engine, ctx.actor, eff["summon"], rider, 5)
+    if shell is None or rider_of(engine, shell) is not None:
+        return
+    _move(engine, rider, shell.position, why=ctx.source, extra={"mounting": shell.entity_id}, forced=False)
+    bind(engine, rider, shell, why=f"{rider.display_name} gets into {shell.display_name}.", rule=eff.get("rule"))
 
 
 def _mount_turn(ctx: Any, bonus: bool) -> Any | None:

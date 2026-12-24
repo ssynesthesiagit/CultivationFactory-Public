@@ -184,7 +184,8 @@ def origins(engine, actor, action):
     """Other places this action may start from: each "origin_choice" row offers every creature or place bearing the user's
     mark, or every creature of its "summon" group or kin (combat/summons.py) within the reach of the user's command, or every area of the
     user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target; "anywhere": any point of
-    the area, so the one nearest the target; "another": only one that has made no attack this turn."""
+    the area, so the one nearest the target; "another": only one that has made no attack this turn. "ground_ft": a point of the ground within that reach; with "natural",
+    only of such ground of the map itself ("water")."""
     from .typed_executor import condition_rules
 
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
@@ -192,6 +193,9 @@ def origins(engine, actor, action):
     out = []
     for row in (*(((action.parameters or {}).get('typed') or {}).get('effects') or ()), *_lent(actor, action)):
         if row.get('type') != 'origin_choice':
+            continue
+        if row.get('ground_ft'):
+            out.extend(record for record in _ground_points(engine, actor, action, row['ground_ft'], row.get('natural')) if record not in out)
             continue
         if row.get('area_source'):
             from . import zones
@@ -204,6 +208,27 @@ def origins(engine, actor, action):
             continue
         lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}
         out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out)
+    return out
+
+
+def _ground_points(engine, actor, action, reach_ft, natural=None):
+    """The points of the ground within ``ground_ft`` that the user sees and from which the action reaches somebody better than from
+    its own body: for each creature that is out of range or behind something, the nearest square with a clear line to it."""
+    grid, out = engine.grid, []
+    seen = [cell for cell in grid.cells_in_radius(actor.position, reach_ft // grid.square_size_ft) if engine._line_of_sight_actor_to_cell(actor, cell)]
+    if natural:
+        from .event_filters import natural_ground
+
+        seen = [cell for cell in seen if natural_ground(engine, cell, natural)]
+    for other in engine.state.actors.values():
+        if not other.active or other is actor or engine._distance_actor_to_actor(actor, other) <= action.range_ft and grid.line_of_sight(
+                actor.position, other.position) and not grid.cover_bonus(actor.position, other.position):
+            continue
+        clear = [cell for cell in seen if 0 < grid.distance_ft(cell, other.position) <= action.range_ft and grid.line_of_sight(cell, other.position)
+                 and not grid.cover_bonus(cell, other.position)]
+        if clear:
+            cell = min(clear, key=lambda one: (grid.distance_ft(one, other.position), one.x, one.y))
+            out.append({'id': f'ground:{cell.x},{cell.y}', 'label': 'the ground', 'position': {'x': cell.x, 'y': cell.y, 'z': cell.z}})
     return out
 
 

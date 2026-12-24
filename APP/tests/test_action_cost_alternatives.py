@@ -163,15 +163,24 @@ def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
 
 
 def test_attacks_printed_cp_or_stamina_get_a_row_per_way():
-    """Severing Fate ("15 CP or 15 Stamina") and Heaven-Cutting Crescent ("6 CP or 6 Stamina"), for each pool setup."""
+    """Severing Fate ("15 CP or 15 Stamina", one button per printed cut) and Heaven-Cutting Crescent ("6 CP or 6 Stamina"),
+    for each pool setup."""
+    talents = ["TAL_SWORD_SEVERING_FATE", "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"]
+
+    def ways(**kwargs):
+        rows = _ways(_bundle(SWORD, talents, AXE_KIT, cl=15, **kwargs), "")
+        return {name: paid for name, paid in rows.items() if name.startswith(("Severing Fate", "Heaven-Cutting")) and " + " not in name}
+
     for primary, pool in ((QI_ONLY, "qi"), (STAMINA_ONLY, "stamina")):
-        bundle = _bundle(SWORD, ["TAL_SWORD_SEVERING_FATE", "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"], AXE_KIT, primary=primary, cl=15)
-        assert {n: p for n, p in _ways(bundle, "") .items() if n.startswith(("Severing Fate", "Heaven-Cutting")) and " + " not in n} == {
-            "Severing Fate": [(pool, 15)], "Heaven-Cutting Crescent": [(pool, 6)]}
-    both = _bundle(SWORD, ["TAL_SWORD_SEVERING_FATE", "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"], AXE_KIT, cl=15)
-    assert {n: p for n, p in _ways(both, "").items() if n.startswith(("Severing Fate", "Heaven-Cutting")) and " + " not in n} == {
-        "Severing Fate": [("qi", 15)], "Severing Fate (15 Stamina)": [("stamina", 15)],
-        "Heaven-Cutting Crescent": [("qi", 6)], "Heaven-Cutting Crescent (6 Stamina)": [("stamina", 6)]}
+        one = ways(primary=primary)
+        assert one.pop("Heaven-Cutting Crescent") == [(pool, 6)]
+        assert one and all(paid == [(pool, 15)] for paid in one.values())
+    both = ways()
+    assert both.pop("Heaven-Cutting Crescent") == [("qi", 6)] and both.pop("Heaven-Cutting Crescent (6 Stamina)") == [("stamina", 6)]
+    qi = {name: paid for name, paid in both.items() if " (15 Stamina)" not in name}
+    stamina = {name.replace(" (15 Stamina)", ""): paid for name, paid in both.items() if name not in qi}
+    assert qi and qi.keys() == stamina.keys()
+    assert all(paid == [("qi", 15)] for paid in qi.values()) and all(paid == [("stamina", 15)] for paid in stamina.values())
 
 
 # ------------------------------------------------------------------------------------------- the leftovers from K's modifiers

@@ -158,73 +158,12 @@
     "text_sha256": "4a822ec82bef36372dc4b3dc2f8534f73a2aae44fd0f95637da975c8da3f75cf"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When making a Snipe Shot",
-    "requirement": null,
-    "source": "model_v2"
-   },
-   "header_economy": false,
-   "cost": [],
-   "use_limit": null,
-   "range": null,
-   "area": null,
-   "target": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "effects": [],
-   "provenance": {
-    "method": "typed-mechanics-parser.v1"
-   },
-   "typing_status": "model_v2_unchecked",
-   "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Snipe Shot"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": [],
-    "cost": [
-     [
-      {
-       "resource": "martial_focus",
-       "amount": 1
-      }
-     ]
-    ]
-   },
-   "text_sha256": "4a822ec82bef36372dc4b3dc2f8534f73a2aae44fd0f95637da975c8da3f75cf",
-   "automation_coverage": "RIDERS_ONLY"
-  },
-  "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door": {
-   "schema": "TianxiaFoundry.TypedMechanic.v1",
-   "mechanic_id": "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door",
-   "kind": "talent",
-   "name": "Through the Wrong Door",
-   "aspect_id": "tianxia.aspect.sniper",
-   "source": {
-    "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 67,
-    "end_line": 67,
-    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
-    "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75"
-   },
-   "activation": {
-    "economy": "action",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": null
+    "modifies": null,
+    "button": true
    },
    "header_economy": false,
    "cost": [
@@ -246,16 +185,103 @@
    },
    "effects": [
     {
-     "type": "target_cover_ignored",
-     "applies_to": "target",
-     "duration": "this_attack"
+     "type": "state",
+     "name": "bouncing_shot",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "Bouncing Shot: the next shot this turn goes round what stands in the way",
+     "rule": {
+      "bends": 1,
+      "at_once": {
+       "Snipe": -1
+      }
+     }
     },
     {
-     "type": "attack",
-     "attack_kind": "cultivation_ranged",
-     "count": 1,
-     "on_hit": [],
-     "on_miss": []
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.bouncing_shot"
+      }
+     ],
+     "by": "self",
+     "melee": false,
+     "while": "bouncing_shot"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.bouncing_shot"
+      }
+     ],
+     "by": "self",
+     "melee": false,
+     "while": "bouncing_shot"
+    }
+   ],
+   "provenance": {
+    "method": "typed-mechanics-parser.v1"
+   },
+   "typing_status": "model_v2_unchecked",
+   "structure_source": "model_v2",
+   "modifier": null,
+   "text_sha256": "4a822ec82bef36372dc4b3dc2f8534f73a2aae44fd0f95637da975c8da3f75cf",
+   "automation_coverage": "FULL"
+  },
+  "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door": {
+   "schema": "TianxiaFoundry.TypedMechanic.v1",
+   "mechanic_id": "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door",
+   "kind": "talent",
+   "name": "Through the Wrong Door",
+   "aspect_id": "tianxia.aspect.sniper",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
+    "line": 67,
+    "end_line": 67,
+    "file_sha256": "f7057a3c557850dce64e02f7090c4e051328302f9f90a85c7cd50c0163e694d2",
+    "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75"
+   },
+   "activation": {
+    "economy": "no_action",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2",
+    "modifies": null,
+    "button": true,
+    "needs": "bouncing_shot"
+   },
+   "header_economy": false,
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "use_limit": null,
+   "range": null,
+   "area": null,
+   "target": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "state",
+     "name": "wrong_door",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "Through the Wrong Door: not seeing the target does not hinder the bounced shot"
     }
    ],
    "provenance": {
@@ -265,12 +291,30 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "weapon_delivery": {
-    "kind": "ranged",
-    "family": null,
-    "special_attack": false
-   }
+   "automation_coverage": "FULL",
+   "weapon_delivery": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "wrong_door_bounce",
+       "applies_to": "self",
+       "condition_data": {
+        "label": "Bouncing Shot ignores Half and Three-Quarters Cover",
+        "rule": {
+         "cover_ignored": true
+        },
+        "lasts_while": "bouncing_shot"
+       },
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.sniper.core_precision_arts#world_needle_ricochet": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -287,9 +331,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you use Bouncing Shot",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -302,28 +347,35 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "world_needle_ricochet",
+       "applies_to": "self",
+       "condition_data": {
+        "label": "World-Needle Ricochet: your bounced shots glance off enemies too, if they hit their AC",
+        "rule": {
+         "bends_off": true
+        }
+       },
+       "duration": "until_removed"
+      }
+     ],
+     "by": "self"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Bouncing Shot"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "7b72e3bc6e7497673571a6d96ccefed98b874af952f9ddc0381c2538c366a277",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#phasic_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -340,9 +392,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "on Aimed Line",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -363,20 +416,44 @@
    "structure_source": "model_v2",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
     "when": "use",
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "on Aimed Line",
-    "extra_cp": 2,
-    "martial_focus": true,
-    "effects": []
+    "precondition": "",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      },
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ],
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      },
+      {
+       "resource": "stamina",
+       "amount": 2
+      }
+     ]
+    ],
+    "ignores_cover": true,
+    "through_solid": true,
+    "user_requires_state": "aimed_line|not moved 10|inside court of the unerring line"
    },
    "text_sha256": "a5b81f5d37641e399c0e4edd824b918b936964b4d3fc6ae2513d57a7e24759b1",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "TAL_SOUND_HARMONIC_WEAKNESS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -393,7 +470,7 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "Damaging an object, Construct, Barrier, or structure",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
@@ -412,6 +489,11 @@
     {
      "type": "on_event",
      "event": "damaged",
+     "by": "self",
+     "watcher": "any_creature",
+     "kinds": [
+      "construct"
+     ],
      "effects": [
       {
        "type": "mark",
@@ -421,19 +503,21 @@
         "kind": "until_start_of_your_next_turn"
        }
       }
-     ],
-     "by": "self",
-     "watcher": "any_creature",
-     "kinds": [
-      "construct"
      ]
     },
     {
      "type": "on_event",
      "event": "hit",
+     "watcher": "any_creature",
+     "mark": "Harmonic Weakness",
      "effects": [
       {
-       "type": "extra_damage",
+       "type": "spend_mark",
+       "mark": "Harmonic Weakness",
+       "applies_to": "target"
+      },
+      {
+       "type": "damage",
        "applies_to": "target",
        "dice": {
         "count": 1,
@@ -468,16 +552,8 @@
        "damage_types": [
         "thunder"
        ]
-      },
-      {
-       "type": "spend_mark",
-       "mark": "Harmonic Weakness",
-       "applies_to": "target"
       }
-     ],
-     "by": "self",
-     "watcher": "any_creature",
-     "mark": "Harmonic Weakness"
+     ]
     }
    ],
    "provenance": {
@@ -485,20 +561,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_aspect_technique",
-    "when": "hit",
-    "optional": false,
-    "limit": "none",
-    "group": "Sound",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.folded_reach_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -853,7 +918,7 @@
    "structure_source": "model_v2",
    "options": [
     {
-     "label": "Reach or 300-ft Spear Light",
+     "label": "Spear",
      "effects": [
       {
        "type": "menu",
@@ -893,16 +958,14 @@
        "type": "advantage",
        "applies_to": "self",
        "on": "the attack roll",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+       "duration": "instant"
       },
       {
        "type": "ignore_resistance",
        "damage_types": [
         "piercing",
         "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+       ]
       },
       {
        "type": "attack",
@@ -919,15 +982,13 @@
          "damage_types": [
           "piercing",
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+         ]
         },
         {
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
          "on_fail": [
           {
            "type": "condition",
@@ -935,8 +996,7 @@
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "Stunned",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Stunned"
           },
           {
            "type": "condition",
@@ -944,16 +1004,14 @@
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "Speed 0",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Speed 0"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "No Reactions",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "No Reactions"
           },
           {
            "type": "held_at_distance",
@@ -961,8 +1019,7 @@
            "mode": "both",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "Held at Distance",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Held at Distance"
           },
           {
            "type": "end_effect",
@@ -981,8 +1038,7 @@
            "success_rounds": 1,
            "until": "actor",
            "menu": "spear_pinned_heaven",
-           "option": "Defense Suppressed",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Defense Suppressed"
           },
           {
            "type": "mark",
@@ -992,8 +1048,7 @@
             "kind": "until_end_of_your_next_turn"
            },
            "menu": "spear_pinned_heaven",
-           "option": "Spear Intent",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Spear Intent"
           }
          ],
          "on_success": [
@@ -1004,7 +1059,6 @@
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
            "option": "Speed 0",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1013,7 +1067,6 @@
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
            "option": "No Reactions",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1023,7 +1076,6 @@
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
            "option": "Held at Distance",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1044,7 +1096,6 @@
            "until": "actor",
            "menu": "spear_pinned_heaven",
            "option": "Defense Suppressed",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1056,15 +1107,22 @@
            },
            "menu": "spear_pinned_heaven",
            "option": "Spear Intent",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           }
          ]
         }
        ],
-       "on_miss": []
+       "on_miss": [],
+       "ignores_disadvantage": true
       }
-     ]
+     ],
+     "range": {
+      "weapon_delivery": {
+       "kind": "melee",
+       "family": "spear",
+       "special_attack": true
+      }
+     }
     },
     {
      "label": "Spear Light",
@@ -1111,16 +1169,14 @@
        "type": "advantage",
        "applies_to": "self",
        "on": "the attack roll",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+       "duration": "instant"
       },
       {
        "type": "ignore_resistance",
        "damage_types": [
         "piercing",
         "force"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+       ]
       },
       {
        "type": "attack",
@@ -1137,15 +1193,13 @@
          "damage_types": [
           "piercing",
           "force"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+         ]
         },
         {
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
          "applies_to": "target",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
          "on_fail": [
           {
            "type": "condition",
@@ -1153,8 +1207,7 @@
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "Stunned",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Stunned"
           },
           {
            "type": "condition",
@@ -1162,16 +1215,14 @@
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "Speed 0",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Speed 0"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "No Reactions",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "No Reactions"
           },
           {
            "type": "held_at_distance",
@@ -1179,8 +1230,7 @@
            "mode": "both",
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
-           "option": "Held at Distance",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Held at Distance"
           },
           {
            "type": "end_effect",
@@ -1199,8 +1249,7 @@
            "success_rounds": 1,
            "until": "actor",
            "menu": "spear_pinned_heaven",
-           "option": "Defense Suppressed",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Defense Suppressed"
           },
           {
            "type": "mark",
@@ -1210,8 +1259,7 @@
             "kind": "until_end_of_your_next_turn"
            },
            "menu": "spear_pinned_heaven",
-           "option": "Spear Intent",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107"
+           "option": "Spear Intent"
           }
          ],
          "on_success": [
@@ -1222,7 +1270,6 @@
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
            "option": "Speed 0",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1231,7 +1278,6 @@
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
            "option": "No Reactions",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1241,7 +1287,6 @@
            "duration": "until_end_of_your_next_turn",
            "menu": "spear_pinned_heaven",
            "option": "Held at Distance",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1262,7 +1307,6 @@
            "until": "actor",
            "menu": "spear_pinned_heaven",
            "option": "Defense Suppressed",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           },
           {
@@ -1274,19 +1318,35 @@
            },
            "menu": "spear_pinned_heaven",
            "option": "Spear Intent",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:107",
            "menu_success": true
           }
          ]
         }
        ],
-       "on_miss": []
+       "on_miss": [],
+       "ignores_disadvantage": true
+      }
+     ]
+    },
+    {
+     "label": "Against a Barrier, anchor or wall",
+     "range": {
+      "kind": "feet",
+      "feet": 300
+     },
+     "effects": [
+      {
+       "type": "object_damage",
+       "breaks": "Cultivation Check"
       }
      ]
     }
    ],
    "text_sha256": "7214208550a565ed39e131ab812c0243c0b04e8768416af72918103fcd9286f1",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "THREAD_BASE_SPOOL_AND_STRAND": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1341,6 +1401,11 @@
      "duration": {
       "kind": "minutes",
       "amount": 1
+     },
+     "rule": {
+      "mark_lasts": {
+       "Thread Line": "one_minute"
+      }
      }
     }
    ],
@@ -1412,8 +1477,9 @@
             "applies_to": "target",
             "mark": "Thread Line",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
-            }
+             "kind": "one_minute"
+            },
+            "stacking": "PB"
            },
            {
             "type": "forced_movement",
@@ -1424,7 +1490,8 @@
            }
           ],
           "on_miss": [],
-          "origin": "structure"
+          "origin": "structure",
+          "object_target": "any"
          }
         ],
         "cost": [],
@@ -1486,8 +1553,9 @@
             "applies_to": "target",
             "mark": "Thread Line",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
-            }
+             "kind": "one_minute"
+            },
+            "stacking": "PB"
            },
            {
             "type": "speed",
@@ -1497,7 +1565,8 @@
            }
           ],
           "on_miss": [],
-          "origin": "structure"
+          "origin": "structure",
+          "object_target": "any"
          }
         ],
         "cost": [],
@@ -1541,28 +1610,76 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ],
+     "name": "Qi Thread drawn out beforehand (1 CP)",
+     "effects": [
+      {
+       "type": "state",
+       "name": "qi_thread",
+       "label": "Qi Thread",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "rule": {
+        "mark_lasts": {
+         "Thread Line": "one_minute"
+        }
+       }
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Thread Attack"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "a1991370085e39c5114c913f87aed72541d26c2ab6c3877a8ef3c411414b3739",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "THREAD_BASE_SPOOL_AND_STRAND"
+     ],
+     "set": {
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "effects": [
+       {
+        "type": "state",
+        "name": "qi_thread",
+        "label": "Qi Thread",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "rule": {
+         "mark_lasts": {
+          "Thread Line": "one_minute"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#hundred_line_weaving": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1594,28 +1711,93 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 120,
+       "requires_mark": "Thread Line",
+       "allow_decline": true,
+       "choice_name": "Hundred-Line Weaving: which Thread Line holds a turn longer?",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Thread Line",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "stacking": "PB",
+         "again": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Draw the Line"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "bfba177a97593219c50e9475accff6d09def3f6815bb581985376f0259f6f822",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "THREAD_BASE_DRAW_THE_LINE"
+     ],
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Hundred-Line Weaving: a second target",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 30,
+         "exclude_first": true,
+         "effects": [
+          {
+           "type": "same_effects",
+           "of": "itself"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#loom_of_the_narrow_gate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1775,14 +1957,16 @@
    },
    "activation": {
     "economy": "bonus_action",
-    "trigger": "When this Standard is active, once per turn when a Commanded ally damages a hostile creature with an attack",
+    "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
    "header_economy": false,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -1793,9 +1977,48 @@
    "effects": [
     {
      "type": "state",
-     "name": "warleader_standard",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:70",
-     "origin": "reviewed"
+     "name": "standard_deadly_herdsman",
+     "label": "Deadly Herdsman",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn",
+     "lasts_while": [
+      [
+       "court_of_moving_banners",
+       "one_minute"
+      ]
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "team",
+     "on": "enemy",
+     "to": "actor",
+     "limit": "once_per_turn",
+     "while": "standard_deadly_herdsman",
+     "by_within_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ],
+     "effects": [
+      {
+       "type": "basic_action",
+       "action": "shove",
+       "applies_to": "target",
+       "spends": "bonus_action",
+       "opens": true
+      }
+     ]
     }
    ],
    "provenance": {
@@ -1803,20 +2026,12 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "Command",
-    "precondition": "once per turn when a Commanded ally damages a hostile creature with an attack",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "11cff565d8edf9bfe931aae6b6b0bc27fcc3124dcbb1466206a08c5aa756e21a",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "offered_as": [
+    "Standard"
+   ]
   },
   "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1832,7 +2047,7 @@
     "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b"
    },
    "activation": {
-    "economy": "special",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -1848,14 +2063,65 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "ally_turn_start",
+     "by": "any",
+     "on": "ally",
+     "self": "not focused",
+     "subject": "not marked Focusing Tactics",
+     "within_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ],
+     "effects": [
+      {
+       "type": "target_reaction",
+       "economy": "action",
+       "options": [
+        {
+         "label": "Restore the Warleader's Martial Focus",
+         "of_user": true,
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.martial_focus",
+           "flat": 1
+          },
+          {
+           "type": "mark",
+           "mark": "Focusing Tactics",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1898,23 +2164,73 @@
     "amount": 1,
     "concentration": true
    },
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "duration": "concentration",
-     "obscured": "light",
-     "owner_sees": true,
-     "name": "Mist Veil"
-    }
-   ],
+   "effects": [],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "777c88cb47c40aa3c04027436540c5c2e6751e2b3a5ab4e7236d3fd028b13452",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "From a Basin",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15,
+      "centered_on_self": false,
+      "on_own": "water basin"
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "obscured": "light",
+       "owner_sees": true,
+       "name": "Mist Veil",
+       "second_area": {
+        "size_ft": 5,
+        "shape": "sphere",
+        "at_middle": true,
+        "each": {
+         "obscured": "heavy",
+         "name": "Mist Veil (middle)"
+        }
+       }
+      },
+      {
+       "type": "change_ground",
+       "from": "water basin"
+      }
+     ]
+    },
+    {
+     "label": "From open water",
+     "needs": [
+      "natural 60 water"
+     ],
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "obscured": "light",
+       "owner_sees": true,
+       "name": "Mist Veil",
+       "second_area": {
+        "size_ft": 5,
+        "shape": "sphere",
+        "at_middle": true,
+        "each": {
+         "obscured": "heavy",
+         "name": "Mist Veil (middle)"
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.wax_rampart_mold_talent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2040,7 +2356,10 @@
    "typing_status": "checked",
    "structure_source": "reviewed",
    "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_YANG_SPENDING_A_RISING_MARK": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

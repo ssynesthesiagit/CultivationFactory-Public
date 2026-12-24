@@ -9,7 +9,42 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "line_crossed",
+     "by": "enemy",
+     "line": "two allies",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:named.momentum_mark",
+       "amount": 1
+      }
+     ],
+     "subject": "near_ally",
+     "within_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ],
+     "effects": [
+      {
+       "type": "opportunity_attack",
+       "by": "ally"
+      }
+     ]
+    }
+   ],
    "options": [],
    "modifier": null,
    "range": null,
@@ -24,7 +59,8 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "min_cl": 7
   },
   "insight.standard-bearer-adept": {
    "effects": [

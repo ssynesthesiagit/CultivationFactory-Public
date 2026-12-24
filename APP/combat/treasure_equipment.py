@@ -75,7 +75,7 @@ def owned_treasures(kit, owner_items, attuning):
 
 def stocked(uses, mechanics):
     """(the ability table with every consumable's use costing one piece of it, the pools of pieces and of printed charges). A record's
-    ``charges`` is the treasure's number of charges; its cost names them "charge"."""
+    ``charges`` is the treasure's number of charges; its costs, its options' and its parts', name them "charge"."""
     from .gate2_runtime_models import ResourceDefinition
 
     table, pools = dict(mechanics), []
@@ -85,9 +85,17 @@ def stocked(uses, mechanics):
         if not most:
             continue
         name = record["name"] if quantity else f"{record['name']} charge"
-        piece = [{"resource": name, "amount": 1}]
-        table[key] = {**record, "cost": [piece] if quantity else [
-            [{**part, "resource": name} if part.get("resource") == "charge" else part for part in option] for option in record.get("cost") or []]}
+
+        def named(cost):
+            return [[{**part, "resource": name} if part.get("resource") == "charge" else part for part in one] for one in cost or []]
+
+        if quantity:
+            table[key] = {**record, "cost": [[{"resource": name, "amount": 1}]]}
+        else:
+            for part_key in (key, *record.get("split_into", ())):
+                row = mechanics[part_key]
+                table[part_key] = {**row, "cost": named(row.get("cost")), **({"options": [
+                    {**option, "cost": named(option["cost"])} if option.get("cost") else option for option in row["options"]]} if row.get("options") else {})}
         resource = "resource:item." + key.rsplit(".", 1)[-1]
         pools.append({"name": name, "resource_id": resource, "definition": ResourceDefinition(resource_id=resource, initial=most, maximum=most)})
     return table, pools

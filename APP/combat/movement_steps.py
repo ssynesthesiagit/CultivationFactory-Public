@@ -235,7 +235,7 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
 
 def stop_movement(ctx, row: dict) -> None:
     """The creature's current move ends where it stands (a failed save against a trap on its path); ``back``: in the
-    space it came from (it is stopped before it crosses a line)."""
+    space it came from (it is stopped before it crosses a line); ``seize``: the user may walk the feet it had left."""
     for target in ctx.targets or ([ctx.target] if ctx.target is not None else []):
         if target is None or not target.active or not context(ctx.engine, target):
             continue
@@ -248,6 +248,10 @@ def stop_movement(ctx, row: dict) -> None:
             zones.on_moved(ctx.engine, target, here, target.position, forced=True)
         ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(target.entity_id,),
                                  payload={"log": f"{target.display_name}'s movement ends here."})
+        if row.get("seize"):
+            from .granted_movement import _rider_step
+
+            _rider_step(ctx, {"distance_ft": int(context(ctx.engine, target)["remaining_ft"] or 0), "no_oa": True})
 
 
 def loop_back(ctx, row: dict) -> None:
@@ -358,7 +362,12 @@ def _names(record: dict[str, Any], engine: Any, mover: Any) -> tuple[str, str]:
 
 
 def measured_from(ctx: Any, row: dict[str, Any]) -> Any:
-    """The creature "closer" and "farther" are measured from: the user, or with ``anchor`` "chosen" one the user points out."""
+    """The creature "closer" and "farther" are measured from: the user, or with ``anchor`` "chosen" one the user points out,
+    with {"mark": name} the other bearer of that mark of the user's."""
+    if isinstance(row.get("anchor"), dict):
+        from .typed_executor import bears_mark
+
+        return next((who for who in ctx.engine.state.actors.values() if who.active and who is not ctx.target and bears_mark(who, ctx.actor.entity_id, row["anchor"]["mark"])), ctx.target)
     if row.get("anchor") != "chosen":
         return ctx.actor
     from . import needle

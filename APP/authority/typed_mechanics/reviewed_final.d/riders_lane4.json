@@ -34,7 +34,8 @@
       }
      ],
      "on_miss": [],
-     "origin": "structure"
+     "origin": "structure",
+     "object_target": "any"
     }
    ],
    "options": [
@@ -78,7 +79,8 @@
         }
        ],
        "on_miss": [],
-       "origin": "structure"
+       "origin": "structure",
+       "object_target": "any"
       }
      ]
     },
@@ -121,7 +123,8 @@
         }
        ],
        "on_miss": [],
-       "origin": "structure"
+       "origin": "structure",
+       "object_target": "any"
       }
      ]
     },
@@ -178,7 +181,7 @@
          "applies_to": "target",
          "mark": "Thread Line",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          },
          "stacking": "PB"
         },
@@ -191,7 +194,8 @@
         }
        ],
        "on_miss": [],
-       "origin": "structure"
+       "origin": "structure",
+       "object_target": "any"
       }
      ],
      "cost": [
@@ -260,7 +264,7 @@
          "applies_to": "target",
          "mark": "Thread Line",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          },
          "stacking": "PB"
         },
@@ -272,7 +276,8 @@
         }
        ],
        "on_miss": [],
-       "origin": "structure"
+       "origin": "structure",
+       "object_target": "any"
       }
      ],
      "cost": [
@@ -311,11 +316,28 @@
    "target": {
     "text": "One creature, object, weapon, surface, or unattended item within range."
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "replaces_attack": 1
   },
   "THREAD_BASE_THREADED_STRIKE": {
    "text_sha256": "dbab22a5721f5d608d6891df165dbf8b9bbe5620df0cd795717522a6cbe9a2f4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "self",
+     "actor": "marked draw the guard",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    }
+   ],
    "modifier": {
     "effects": [],
     "group": "",
@@ -353,17 +375,37 @@
       ]
      },
      {
+      "label": "Draw the Guard: +1 AC against it until your next turn",
       "effects": [
        {
+        "type": "mark",
+        "mark": "Draw the Guard",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "mark": "Draw the Guard",
-        "type": "mark"
+         "kind": "until_start_of_your_next_turn"
+        }
        }
-      ],
-      "label": "Draw the Guard"
+      ]
+     },
+     {
+      "label": "Draw the Guard: Advantage on your next Thread Attack against it",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "attack",
+         "next": true,
+         "vs": true,
+         "of": [
+          "THREAD_BASE_DRAW_THE_LINE",
+          "tianxia.aspect.thread"
+         ]
+        },
+        "on": "your next Thread Attack against it",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
      },
      {
       "label": "Weighted Knot",
@@ -372,7 +414,8 @@
         "type": "extra_damage",
         "applies_to": "target",
         "formula": "pb",
-        "inherit_damage_type": true
+        "inherit_damage_type": true,
+        "on_hit_bonus": null
        }
       ]
      },
@@ -385,7 +428,8 @@
         "applies_to": "target",
         "duration": {
          "kind": "until_end_of_your_next_turn"
-        }
+        },
+        "stacking": "PB"
        }
       ]
      }
@@ -429,7 +473,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.garrote_thread_action_5_ft_or_10_ft_on_tethered_foe_1_cp_or_focus": {
    "text_sha256": "6892483a9d6fb4242573f7079cb2e19d42f1a7698e3587e353726552531e9b68",
@@ -736,44 +780,52 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.thread.needle_guide": {
    "text_sha256": "ec68325f038b8f8d4b2389c862a0a165bb288837086980d424c05dc7b4f15b39",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "mark",
-      "applies_to": "target",
-      "mark": "Thread Line",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:46"
-     },
-     {
-      "type": "mark",
-      "applies_to": "target",
-      "mark": "Needle Guide",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      },
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:46"
-     }
-    ]
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "with": [
+      "thrown"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Thread Line",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "stacking": "PB"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "with": [
+      "thrown"
+     ],
+     "effects": [
+      {
+       "type": "recover_weapon",
+       "applies_to": "self",
+       "within_ft": 120
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
-    "economy": "linked_modifier",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
@@ -788,7 +840,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#binding_sleeve_method": {
    "effects": [],
@@ -903,74 +955,43 @@
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#counter_archer_s_breath": {
    "text_sha256": "d98eff959a02b4c5b45919ec24ea0903282d8f4693952c054df1e46d3770d4c0",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Intercepting Shot"
-    ],
-    "scope": "named",
-    "when": "success",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "options": [
-     {
-      "label": "regain Focus",
-      "effects": [
-       {
-        "type": "gain_resource",
-        "applies_to": "self",
-        "resource_id": "resource:core.martial_focus",
-        "flat": 1,
-        "duration": "instant"
-       }
-      ]
-     },
-     {
-      "label": "shift 5 ft",
-      "effects": [
-       {
-        "type": "movement",
-        "applies_to": "self",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 5,
-        "on": "",
-        "duration": "instant",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "give them Disadvantage on their next ranged attack",
-      "effects": [
-       {
-        "type": "disadvantage",
-        "applies_to": "attacker",
-        "on": "next ranged attack",
-        "roll_target": {
-         "kind": "attack",
-         "next": true
-        },
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ]
-   },
-   "effects": [],
+   "modifier": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.spoiled_aim"
+      }
+     ],
+     "by": "enemy",
+     "melee": false,
+     "subject": "spoiled_aim"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.spoiled_aim"
+      }
+     ],
+     "by": "enemy",
+     "melee": false,
+     "subject": "spoiled_aim"
+    }
+   ],
    "activation": {
     "economy": "passive",
-    "modifies": "Intercepting Shot",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Intercepting Shot and successfully negate the triggering attack"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -978,7 +999,80 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sniper.intercepting_shot_reaction_via_ready"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "negate_attack",
+        "contest": "attack",
+        "on_success": [
+         {
+          "type": "choose_effects",
+          "name": "Counter-Archer's Breath",
+          "count": 1,
+          "options": [
+           {
+            "label": "Regain Focus",
+            "effects": [
+             {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "resource_id": "resource:core.martial_focus",
+              "flat": 1
+             }
+            ]
+           },
+           {
+            "label": "Knock its weapon away",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "disarmed",
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Shift 5 ft",
+            "effects": [
+             {
+              "type": "rider_step",
+              "applies_to": "self",
+              "distance_ft": 5,
+              "label": "Counter-Archer's Breath",
+              "no_oa": true
+             }
+            ]
+           },
+           {
+            "label": "Disadvantage on its next ranged attack",
+            "effects": [
+             {
+              "type": "state",
+              "name": "spoiled_aim",
+              "applies_to": "target",
+              "duration": "until_removed",
+              "label": "Counter-Archer's Breath: Disadvantage on its next ranged attack",
+              "harmful": true,
+              "rule": {
+               "ranged_attacks_have": "DISADVANTAGE"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.sniper.court_of_the_unerring_line_domain": {
    "text_sha256": "dde38a582032eb5a6cd054a12c22f8d7eb8402d93c1be5d4902505561d0b2a88",
@@ -990,30 +1084,27 @@
      "damage_types": [],
      "distance_ft": 120,
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:78",
      "flat": 0,
      "formula": "none",
      "on": "",
      "origin": "model_v2",
      "type": "zone"
+    },
+    {
+     "type": "state",
+     "name": "unerring_line",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Court of the Unerring Line: Half Cover ignored, two Snipe talents on a shot",
+     "rule": {
+      "half_cover_ignored": true,
+      "at_once": {
+       "Snipe": 1
+      }
+     }
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_turn",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Snipe Shot",
-     "Bouncing Shot",
-     "Intercepting Shot"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -1067,7 +1158,8 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#hindering_projectile": {
    "text_sha256": "77dddf50c122955113c30762a73721c86f3cfac30f579a1438b59978ddf5599b",
@@ -1087,30 +1179,34 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "target",
       "ability": "dex",
-      "duration": "instant",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
       "on_fail": [
        {
         "type": "condition",
-        "applies_to": "target",
         "condition": "hindered",
+        "applies_to": "target",
         "duration": "until_removed"
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "hindered"
+        ],
+        "kind": "certain",
+        "name": "Pull out the projectile"
        }
       ],
       "on_success": [
        {
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
-         }
-        },
         "type": "disadvantage",
         "applies_to": "target",
-        "on": "the next attack roll it makes",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "expires_on": "UNTIL_REMOVED"
        }
       ]
      }
@@ -1129,85 +1225,158 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#falling_star_execution": {
    "text_sha256": "f1e11eabc60060dc63670acae019045fd39da183660483437c9044a860f5f05a",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "target",
-     "condition": "none",
-     "damage_types": [
-      "piercing",
-      "force"
+     "type": "on_event",
+     "event": "own_kill",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Falling Star Execution",
+       "count": 1,
+       "options": [
+        {
+         "label": "Kill it cleanly",
+         "effects": [
+          {
+           "type": "reduce_to_zero",
+           "applies_to": "target",
+           "dies": true
+          }
+         ]
+        },
+        {
+         "label": "Frighten the enemies within 30 feet of it",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": "any",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "frightened",
+             "applies_to": "target",
+             "duration": "until_end_of_your_next_turn"
+            }
+           ],
+           "who": "hostile",
+           "range_ft": 30,
+           "exclude_first": true,
+           "range_from_user": false,
+           "sight": false,
+           "automatic_recipients": "hostile"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.falling_star"
+      }
      ],
-     "dice": {
-      "bonus": null,
-      "bonus_formula": null,
-      "count": 6,
-      "count_formula": null,
-      "sides": 10
-     },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:107",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_hit_bonus": null,
-     "origin": "model",
-     "type": "extra_damage"
+     "by": "self",
+     "while": "falling_star"
     }
    ],
    "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [
+     "Snipe Shot"
+    ],
+    "scope": "named",
+    "when": "hit",
+    "optional": true,
+    "limit": "none",
+    "group": "",
+    "precondition": "",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      },
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ],
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      },
+      {
+       "resource": "stamina",
+       "amount": 2
+      }
+     ]
+    ],
+    "name": "Falling Star Execution",
     "effects": [
      {
-      "ability": "none",
-      "applies_to": "target",
-      "condition": "none",
-      "damage_types": [
-       "piercing",
-       "force"
+      "type": "if_target_state",
+      "states": [
+       "within 59"
       ],
-      "dice": {
-       "bonus": null,
-       "bonus_formula": null,
-       "count": 6,
-       "count_formula": null,
-       "sides": 10
-      },
-      "distance_ft": 0,
-      "duration": "instant",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/64_sniper.md:107",
-      "flat": 0,
-      "formula": "none",
-      "on": "",
-      "on_hit_bonus": null,
-      "origin": "model_v2",
-      "type": "extra_damage"
+      "effects": [],
+      "otherwise": [
+       {
+        "type": "state",
+        "name": "falling_star",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "label": "Falling Star Execution"
+       },
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing",
+         "force"
+        ]
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "heaven_hunting_eye"
+        ],
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 10
+          },
+          "damage_types": [
+           "piercing",
+           "force"
+          ]
+         }
+        ],
+        "of": "self"
+       }
+      ]
      }
-    ],
-    "extra_cp": 2,
-    "group": "",
-    "limit": "none",
-    "martial_focus": true,
-    "optional": true,
-    "precondition": "at 60+ ft",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Head Shot"
-    ],
-    "when": "use"
+    ]
    },
    "activation": {
     "economy": "passive",
-    "modifies": "Head Shot",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "expend Focus + 2 CP/Stamina at 60+ ft"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -1215,7 +1384,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_SNIPER_FAR_SHOT": {
    "effects": [],
@@ -1386,7 +1555,8 @@
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs_target": "in_metal"
    },
    "range": {
     "kind": "feet",
@@ -1403,7 +1573,7 @@
    "target": {
     "text": "a metal-armored enemy"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "METAL_BASE_SHARPEN": {
    "text_sha256": "b0f63a3b14e1c80da99b393cfeef4cdf3a54a924cd94e8c0ed0e4525854bea0a",
@@ -2253,7 +2423,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.metal.core_metal_supremacy#metal_body_formation": {
    "text_sha256": "f5f20d200be59123c94a16e70bbcf7e20ee6d086a42a933986c73af7d8de1232",

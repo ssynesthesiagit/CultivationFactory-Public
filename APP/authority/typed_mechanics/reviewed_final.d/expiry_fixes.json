@@ -164,6 +164,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian": {
@@ -414,7 +417,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail": {
    "text_sha256": "43ad5981215ba5d601c21b4a79812c999ef799862cb1aee2ef328041d3141362",
@@ -509,7 +515,11 @@
    },
    "target": {
     "text": "One creature"
-   }
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal": {
    "effects": [
@@ -592,7 +602,10 @@
     "kind": "any_creature"
    },
    "text_sha256": "b3861ae8fb93060f40ebe6af6d7e67b521ef96b55f9b18a343eb4923f61d4fd7",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE": {
    "text_sha256": "4b8449cb5f680e096522ccf52411259025b1bc3468f27482781624fecf37edd2",
@@ -723,7 +736,10 @@
     "kind": "instant"
    },
    "prerequisite": "CL 17+, Court of the Closed Distance, World-Pinning Clinch, hidden restraint scripture",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.subpath.body.hundred_venom_body.feature.three_sovereign_venoms": {
    "text_sha256": "5b5fe42338e7e2f481c5996092bd4f2b26476e2c307467fc14d8aff9eb42f04c",
@@ -847,7 +863,10 @@
    "target": null,
    "text_sha256": "d42cd4da869ca12bf22b7ccee580aeaa5aa7a76e955982d296b1619e909bbf9a",
    "automation_coverage": "FULL",
-   "answers": null
+   "answers": null,
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.lightning.when_potential_becomes_judgment": {
    "text_sha256": "64cdb2c0052ab2c92cf5776fadc46bb5b01677bb9c71dee5537c8a9bea3a5ffd",
@@ -1284,7 +1303,10 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude": {
    "effects": [
@@ -1360,7 +1382,10 @@
    },
    "target": null,
    "text_sha256": "abce3a96d24ee0344fa8eeb9fa8e508295dde7edc5ba77fa85ff31087eaa9dda",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.puppetry.joint_catching_needle_tension": {
    "text_sha256": "c558ef38c6223ad87a78fef73ff95343c53d96be71d0b6e6e53ba9eda9eb4979",
@@ -2185,7 +2210,11 @@
     "size_ft": 120
    },
    "prerequisite": "CL 17+, Sovereign of the True Name of Things, naming scripture",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "World-Law Artifice Miracle",
+    "Nascent Soul"
+   ]
   },
   "tianxia.tradition.spirit.heartbinder.feature.heart_s_rebuke": {
    "text_sha256": "f5d5a1f73f89e9205798fe1d9999b531b71a145f5a6362ad7aa3256e35bff4de",
@@ -2829,7 +2858,6 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:99",
        "origin": "model_v2"
       },
       {
@@ -2843,7 +2871,6 @@
        "distance_ft": 20,
        "on": "",
        "duration": "until_end_of_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:99",
        "origin": "model",
        "expires_on": "END_OF_CURRENT_TURN"
       }
@@ -2862,6 +2889,12 @@
       "resource": "cp",
       "amount": 4
      }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 4
+     }
     ]
    ],
    "activation": {
@@ -2869,25 +2902,18 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger_events": [
-     {
-      "kind": "leaves_reach",
-      "requires_mark": "*"
-     },
-     {
-      "kind": "teleported",
-      "range_ft": 120,
-      "requires_mark": "*"
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "trigger": null,
+    "trigger_reading": {
+     "kind": "moved",
+     "at_step": true,
+     "min_move_ft": 5,
+     "range_ft": 120,
+     "where": {
+      "by": "enemy",
+      "subject": "hit this fight"
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
     }
    },
    "duration": {
@@ -2895,7 +2921,96 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Kingfisher: sever the teleport",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A foe you damaged teleports",
+      "trigger_reading": {
+       "kind": "technique_used",
+       "range_ft": 120,
+       "where": {
+        "by": "enemy",
+        "actor": "hit this fight",
+        "carries": [
+         "teleport",
+         "swap_places"
+        ]
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ],
+      [
+       {
+        "resource": "stamina",
+        "amount": 4
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 7,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "slashing"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "model_v2"
+        }
+       ],
+       "on_miss": [],
+       "origin": "model_v2"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "tags": [
+    "Pursuit",
+    "Nascent Soul"
+   ]
   },
   "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.break_the_rank": {
    "text_sha256": "3c49176b3bd9effdf0291615dc61eda6121fd36d16798bed9a04382d2c145d32",

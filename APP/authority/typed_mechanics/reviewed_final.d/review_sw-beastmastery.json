@@ -295,6 +295,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.berserker.court_of_the_unbroken_warpath_martial_domain": {
@@ -688,7 +692,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.berserker.the_blow_heaven_refused_to_receive": {
    "text_sha256": "a7032f9a994a481bb1a758b98d6a7ce937b36194649963a40a3c45f77373062e",
@@ -825,7 +832,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_BERSERKER_LEG_SMASHER": {
    "text_sha256": "fd07d65f5aca9a5d53e229eb56a652730680b1e07f37af942382c35f71a5a621",
@@ -1245,7 +1255,10 @@
     "text": "One creature bearing your Beauty Mark",
     "requires_mark": "Beauty Mark"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.beauty.beauty_that_judges": {
    "text_sha256": "1c48647e37284c0a34c11f7bb9fc1ee24db3144fe4ff407d5b4d4450fb7856a5",
@@ -1462,7 +1475,11 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Tamer Sovereign Form",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.beastmastery.court_of_fang_and_rein_martial_domain": {
    "effects": [
@@ -1854,7 +1871,11 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Rider Bond Apex",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.beastmastery.great_beast_charge_rider": {
    "text_sha256": "4fabc7199308444afc51afa63cec1b3b7dd8d1e6b3ea0616a45af46186d320e7",

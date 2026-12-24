@@ -388,10 +388,12 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
             iid, condition = repeatable[0]
         save = _own_or(engine, subject, condition, eff["or_save"]) if eff.get("or_save") else _save_of(condition)
         dc = int(save["dc"])
-        aided = eff.get("advantage")  # "no_higher": only against a source whose level is no higher than the user's
-        if aided == "no_higher":
+        aided = eff.get("advantage")  # "no_higher": only against a source whose level is no higher than the user's; "lower_realm": whose realm is lower
+        if aided in ("no_higher", "lower_realm"):
             from .effect_endings import source_cl
-            aided = source_cl(ctx, condition) <= int(ctx.numbers.get("cl") or 0)
+            from .unmaking import realm_index
+            theirs, own = source_cl(ctx, condition), int(ctx.numbers.get("cl") or 0)
+            aided = theirs <= own if aided == "no_higher" else realm_index(theirs) < realm_index(own)
         if eff.get("suppress") and (eff.get("rounds") or not (condition.data or {}).get("repeat_save")):
             # An effect that allows no repeated save: a Constitution save only quiets it until the end of its next turn, or for "rounds".
             if engine._roll_save(subject, "CON", dc, ctx.source,
@@ -402,6 +404,7 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
         roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, ctx.source, extra_mode="ADVANTAGE" if aided else None,
             roll_context={'source_actor_id': condition.source_actor_id,
                           'named': [condition.condition_id[len(PREFIX):]]})
+        roll = roll.model_copy(update={"total": roll.total + ctx.formula(eff["bonus"])}) if eff.get("bonus") else roll
         if roll.total >= dc and iid in subject.conditions:
             subject.conditions.pop(iid)
             engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=actor.entity_id, target_ids=(subject.entity_id,),

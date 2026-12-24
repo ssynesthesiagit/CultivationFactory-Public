@@ -153,7 +153,8 @@
    "zero_damage_move": {
     "distance_ft": 5,
     "no_oa_from": "attacker"
-   }
+   },
+   "keeps_compiling": true
   },
   "tianxia.talent.iron_fist.body_conditioning_guard": {
    "block": "defense",

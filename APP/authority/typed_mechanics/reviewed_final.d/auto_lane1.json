@@ -281,31 +281,45 @@
    "text_sha256": "27b46ba24aed8d110d0a3127feaaaa3bfdef37988dd405dc3e3164ac43b27049",
    "effects": [
     {
-     "type": "end_effect",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/48_music.md:74",
-     "origin": "auto_lane1",
-     "conditions": [
-      "silenced",
-      "deafened",
-      "speech_knot"
+     "type": "end_areas",
+     "kinds": [
+      "silence"
      ],
-     "choose_instance": true,
-     "check": {
-      "name": "Music Check",
-      "default_dc": 15,
-      "double_pb_from_cl": 15
+     "area": {
+      "shape": "emanation",
+      "size_ft": 30,
+      "centered_on_self": true
      },
-     "on_success": "end",
-     "on_failure": "none"
+     "check": {
+      "name": "Music Check"
+     }
+    },
+    {
+     "type": "extra_targets",
+     "who": "any",
+     "count": "any",
+     "range_ft": 30,
+     "sight": false,
+     "prefer": "all",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "silenced",
+        "deafened",
+        "speech_knot"
+       ],
+       "select": "any",
+       "count": "all",
+       "check": {
+        "name": "Music Check",
+        "default_dc": 15,
+        "double_pb_from_cl": 15
+       },
+       "on_success": "end"
+      }
+     ]
     }
    ],
    "activation": {
@@ -332,7 +346,91 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Silence-Breaking Note",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Silence falls on you or an ally within 30 feet",
+      "trigger_reading": [
+       {
+        "kind": "ally_condition_gained",
+        "includes_self": true,
+        "conditions": [
+         "silenced",
+         "deafened"
+        ],
+        "range_ft": 30
+       },
+       {
+        "kind": "area_made",
+        "range_ft": 30,
+        "where": {
+         "by": "enemy",
+         "area_kind": "silence"
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "end_areas",
+       "kinds": [
+        "silence"
+       ],
+       "area": {
+        "shape": "emanation",
+        "size_ft": 30,
+        "centered_on_self": true
+       },
+       "check": {
+        "name": "Music Check"
+       }
+      },
+      {
+       "type": "extra_targets",
+       "who": "any",
+       "count": "any",
+       "range_ft": 30,
+       "sight": false,
+       "prefer": "all",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "silenced",
+          "deafened",
+          "speech_knot"
+         ],
+         "select": "any",
+         "count": "all",
+         "check": {
+          "name": "Music Check",
+          "default_dc": 15,
+          "double_pb_from_cl": 15
+         },
+         "on_success": "end"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "area": {
+    "shape": "emanation",
+    "size_ft": 30,
+    "centered_on_self": true
+   }
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#wound_memory_suturing": {
    "text_sha256": "8d86e7ad124e9d049b5689f2e4883ef7aa9963c38a5990b0897dc8bc730ac57f",

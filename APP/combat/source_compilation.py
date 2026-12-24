@@ -96,6 +96,7 @@ _FIELDS = {
     "weapon_as_shield": frozenset({"kind"}),
     "opportunity_reach": frozenset({"kind", "ft", "group"}),
     "turn_reach": frozenset({"kind", "ft", "group"}),  # its melee attacks with these weapons reach this much farther on its own turn
+    "range_reach": frozenset({"kind", "ft", "group"}),  # its ranged attacks with these weapons have this much more range
     "effective_size": frozenset({"kind", "steps", "roles", "purposes"}),
     "grapple_escape_mode": frozenset({"kind", "mode", "checks", "saves"}),
     "movement_speed_grant": frozenset({"kind", "mode", "basis", "numerator", "denominator"}),
@@ -112,7 +113,7 @@ _FIELDS = {
 _OPTIONAL = {"forced_movement_reduction": frozenset({"stops_lower_cl", "aspects"}), "crosses_creatures": frozenset({"hostile"}),
              "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"})}
 _ROLES = frozenset({"act", "resist"})
-_PURPOSES = frozenset({"forced", "shove", "grapple", "prone", "comparison", "brutal_shove", "overrun", "carrying", "dragging", "wrestling"})
+_PURPOSES = frozenset({"forced", "shove", "grapple", "prone", "comparison", "brutal_shove", "overrun", "carrying", "dragging", "wrestling", "living_weapon"})
 _MODES = frozenset({"ADVANTAGE", "DISADVANTAGE"})
 _GRAPPLED = frozenset({"condition:typed.grappled", "condition:core.grappled"})
 

@@ -3,42 +3,25 @@
  "note": "Monkey Style automation lane AUTO85 (2026-10-05).",
  "mechanics": {
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal": {
-   "effects": [
-    {
-     "type": "negate_attack"
-    },
-    {
-     "type": "teleport",
-     "applies_to": "self",
-     "distance_ft": 30
-    },
-    {
-     "type": "damage",
-     "applies_to": "target",
-     "damage_types": [
-      "bludgeoning"
-     ],
-     "dice": {
-      "count": 6,
-      "sides": 10
-     },
-     "formula": "key_ability_modifier"
-    },
-    {
-     "type": "condition",
-     "applies_to": "target",
-     "condition": "prone",
-     "duration": "instant"
-    }
-   ],
+   "effects": [],
    "text_sha256": "657527a8ee9d195cf82bf9bfbfcdcbd4d36d6305911887e0f1593c42d87968f1",
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
+    "trigger_events": null,
+    "modifies": null,
+    "trigger": null,
+    "trigger_reading": [
      {
       "kind": "hit"
+     },
+     {
+      "kind": "own_d20_fail",
+      "rolls": [
+       "save"
+      ],
+      "self_only": true
      }
     ]
    },
@@ -64,38 +47,120 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Negate the hit",
+     "answers": [
+      "hit"
+     ],
+     "effects": [
+      {
+       "type": "negate_attack"
+      },
+      {
+       "type": "mark",
+       "mark": "Ape's Back",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "where": "next_to:marked Ape's Back"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10,
+        "bonus_formula": "key_ability_modifier"
+       },
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "Turn the failed save into a success",
+     "answers": [
+      "own_d20_fail"
+     ],
+     "effects": [
+      {
+       "type": "set_outcome",
+       "outcome": "success",
+       "applies_to": "self"
+      },
+      {
+       "type": "mark",
+       "mark": "Ape's Back",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "where": "next_to:marked Ape's Back"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10,
+        "bonus_formula": "key_ability_modifier"
+       },
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing": {
    "effects": [
     {
      "type": "save",
-     "applies_to": "target",
      "ability": "wis",
      "dc": "technique_save_dc",
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88",
+     "applies_to": "target",
      "on_fail": [
+      {
+       "type": "fail_act"
+      },
       {
        "type": "choose_effects",
        "name": "Laughing Theft of Timing",
        "count": 1,
-       "result": "failed the Wisdom saving throw",
        "options": [
         {
          "label": "Extra Attack",
          "effects": [
           {
-           "type": "attack",
-           "attack_kind": "weapon",
-           "count": 1,
-           "on_hit": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "weapon_damage": true
-            }
-           ]
+           "type": "granted_weapon_attack"
           }
          ]
         },
@@ -103,17 +168,19 @@
          "label": "30-foot leap",
          "effects": [
           {
-           "type": "movement",
+           "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 30,
-           "duration": "instant"
+           "no_oa": true,
+           "label": "Laughing Theft of Timing"
           }
          ]
         }
-       ]
+       ],
+       "applies_to": "self"
       }
      ],
-     "strike_with": "weapon"
+     "on_success": []
     }
    ],
    "text_sha256": "34d0b87880d059c5d2cbf7ca4f0eec7641adfcd4cdb85f9013c8e5e59a3c4fe6",
@@ -123,13 +190,17 @@
     "source": "printed_action_type",
     "trigger_events": [
      {
-      "kind": "creature_acted",
+      "kind": "creature_acts",
       "economies": [
-       "BONUS_ACTION"
+       "BONUS_ACTION",
+       "REACTION"
       ],
       "range_ft": 30
      }
-    ]
+    ],
+    "modifies": null,
+    "trigger": null,
+    "trigger_reading": null
    },
    "cost": [
     [
@@ -152,7 +223,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon": {
    "effects": [
@@ -173,10 +244,11 @@
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true
+       "applies_to": "target",
+       "formula": "trigger_damage",
+       "types_from": "trigger"
       }
-     ],
-     "on_miss": []
+     ]
     }
    ],
    "text_sha256": "f06688712260d15b0ca45563663d8044d1b23a8b127de06e25c3e9f19dde1134",
@@ -216,44 +288,45 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
    "effects": [
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "limit": "once_per_turn",
-     "with": [
-      "improvised"
-     ],
-     "while": "monkey_chain",
      "effects": [
       {
        "type": "choose_effects",
-       "name": "Tap with an improvised weapon",
+       "name": "Break it over the foe",
        "count": 1,
        "options": [
         {
-         "label": "Tap Finish: 1d6 + PB more damage",
+         "label": "Break the improvised weapon: 1d10 more damage",
          "effects": [
           {
            "type": "extra_damage",
            "applies_to": "target",
            "inherit_damage_type": true,
-           "on_hit_bonus": null,
            "dice": {
             "count": 1,
-            "sides": 6
-           },
-           "formula": "pb"
+            "sides": 10
+           }
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "improvised"
           }
          ]
         }
        ],
        "allow_decline": true
       }
+     ],
+     "by": "self",
+     "with": [
+      "improvised"
      ]
     }
    ],
@@ -274,7 +347,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

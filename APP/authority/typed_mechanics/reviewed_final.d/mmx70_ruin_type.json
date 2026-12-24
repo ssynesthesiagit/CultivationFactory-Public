@@ -4,16 +4,110 @@
   "tianxia.talent.unmaking.core_unraveling_execution#unmake_the_answer": {
    "text_sha256": "4a36b2045a7319dff2952ba7474f5958a4e45c79a78e21610179e4e2d55ca28f",
    "min_cl": 10,
-   "effects": [],
+   "effects": [
+    {
+     "type": "aspect_check",
+     "name": "Unmaking Check",
+     "dc_of": "target_save_dc",
+     "on_success": [
+      {
+       "type": "pending_technique_result",
+       "after": [
+        {
+         "type": "crack_defense",
+         "applies_to": "target"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "crack_defense",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "on_success_by_5": [
+      {
+       "type": "choose_effects",
+       "name": "Unmake the Answer",
+       "count": 1,
+       "options": [
+        {
+         "label": "5d10 to its creator",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "5d10 to the defense: it shatters",
+         "effects": [
+          {
+           "type": "pending_technique_result",
+           "after": [
+            {
+             "type": "crack_defense",
+             "applies_to": "target",
+             "broken": true
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "crack_defense",
+             "applies_to": "target",
+             "broken": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "foe creates a Barrier, shield, summon, or defensive buff",
+    "trigger": "A foe within 60 feet creates a Barrier, shield, summon or defensive buff",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "technique_used",
+      "range_ft": 60,
+      "where": {
+       "by": "enemy",
+       "carries": [
+        "summon",
+        "defense"
+       ]
+      }
+     },
+     {
+      "kind": "area_made",
+      "range_ft": 60,
+      "where": {
+       "by": "enemy",
+       "walled": true
+      }
+     }
+    ]
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": [
     [
@@ -33,7 +127,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

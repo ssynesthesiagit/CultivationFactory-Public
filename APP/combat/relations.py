@@ -292,7 +292,7 @@ def bars(actor: Any):
     not charm bars and must not reach the ``.get`` calls below (MAINREDGT5)."""
     for instance_id, held in actor.conditions.items():
         bar = (held.data or {}).get("bar")
-        if isinstance(bar, dict) and bar:
+        if isinstance(bar, dict) and bar and ".suppressed." not in held.condition_id:  # held down, it binds nobody
             yield instance_id, held, bar
 
 
@@ -495,8 +495,8 @@ def _side_follows(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     instance_id = kwargs["payload"].get("instance_id")
     for holder in [engine.state.actors[key] for key in kwargs.get("target_ids") or () if key in engine.state.actors]:
         held = holder.conditions.get(instance_id)
-        if event_type == "CONDITION_APPLIED":
-            side = engine.state.actors[held.source_actor_id].team_id if held and any(
+        if event_type == "CONDITION_APPLIED" and held is not None and ".suppressed." not in held.condition_id:
+            side = engine.state.actors[held.source_actor_id].team_id if any(
                 bar.get("joins_side") for key, _, bar in bars(holder) if key == instance_id) else None
         else:
             side = next((event.payload["previous_team_id"] for event in engine.events

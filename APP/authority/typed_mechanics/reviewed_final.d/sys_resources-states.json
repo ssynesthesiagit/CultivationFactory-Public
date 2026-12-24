@@ -111,19 +111,55 @@
      ]
     },
     {
-     "type": "extra_targets",
-     "who": "hostile",
+     "type": "choose_effects",
+     "name": "Objective",
      "count": 1,
-     "range_ft": 60,
-     "choice_name": "Marked Objective",
-     "effects": [
+     "options": [
       {
-       "type": "mark",
-       "mark": "Marked Objective",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
+       "label": "An enemy",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 60,
+         "choice_name": "Marked Objective",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Marked Objective",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "A door or a point",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "zone_spec": {
+          "name": "Marked Objective",
+          "shape": "sphere",
+          "size_ft": 5,
+          "ask_place": 60,
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          },
+          "visual": {
+           "material": "light"
+          }
+         }
+        }
+       ]
       }
      ]
     },
@@ -132,7 +168,7 @@
      "event": "hit",
      "by": "ally",
      "on": "enemy",
-     "subject": "marked",
+     "subject": "marked Marked Objective",
      "while": "standard_marked_objective",
      "limit": "once_per_round",
      "effects": [
@@ -180,7 +216,63 @@
        ]
       }
      ],
-     "to": "actor"
+     "to": "actor",
+     "once_group": "marked_objective"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "ally",
+     "while": "standard_marked_objective",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Marked Objective",
+       "result": "gains",
+       "count": 1,
+       "options": [
+        {
+         "label": "+2 to its next attack roll",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "target",
+           "roll": "attack",
+           "amount": 2,
+           "consume": "next",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "+10 ft Speed",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": 10,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb",
+           "duration": "special"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "to": "actor",
+     "once_group": "marked_objective",
+     "actor": "approached Marked Objective"
     }
    ],
    "modifier": null,
@@ -190,7 +282,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "offered_as": [
     "Standard"
    ],
@@ -248,26 +340,15 @@
   "tianxia.talent.warleader.standards#verbal_commands": {
    "text_sha256": "d13361deafc8c50e145dbaf9fc9841d43c1c68aa25737d3b7c954a970b756131",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "Standard",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Standard"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
-    "modifies": "Standard",
+    "economy": "no_action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true,
+    "requires_state": "warleader_standard"
    },
    "cost": [],
    "duration": {
@@ -275,7 +356,78 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   },
+   "options": [
+    {
+     "label": "Centre it on a point",
+     "effects": [
+      {
+       "type": "end_areas",
+       "own": "Standard Centre"
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "court_of_moving_banners"
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "zone_spec": {
+          "name": "Standard Centre",
+          "shape": "sphere",
+          "size_ft": 20,
+          "ask_place": 60,
+          "duration": {
+           "kind": "one_minute"
+          },
+          "visual": {
+           "material": "light"
+          }
+         }
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "zone_spec": {
+          "name": "Standard Centre",
+          "shape": "sphere",
+          "size_ft": 20,
+          "ask_place": 30,
+          "duration": {
+           "kind": "one_minute"
+          },
+          "visual": {
+           "material": "light"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Centre it on yourself again",
+     "effects": [
+      {
+       "type": "end_areas",
+       "own": "Standard Centre"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#banner_signal_doctrine": {
    "text_sha256": "d2c1d4256b770faa06a19a0390aff08803cb737cd71e5a72f83be0d68f01dff1",
@@ -304,26 +456,62 @@
     "requirement": null,
     "source": "reviewed"
    },
-   "modifier": {
-    "add_range_ft": 120,
-    "effects": [],
-    "group": "Standard",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_aspect_technique",
-    "source": "model_v2",
-    "targets": [],
-    "when": "use"
-   },
+   "modifier": null,
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.warleader.standards#verbal_commands"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Centre it on a point",
+        "effects": [
+         {
+          "type": "end_areas",
+          "own": "Standard Centre"
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "one_minute"
+          },
+          "zone_spec": {
+           "name": "Standard Centre",
+           "shape": "sphere",
+           "size_ft": 20,
+           "ask_place": 120,
+           "duration": {
+            "kind": "one_minute"
+           },
+           "visual": {
+            "material": "light"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "label": "Centre it on yourself again",
+        "effects": [
+         {
+          "type": "end_areas",
+          "own": "Standard Centre"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.warleader.call_attention_shout": {
    "text_sha256": "2c4bf01ebcd0dddaa9bc504ea6ea9e10b2aad328e376a6a1aea3ce3d07640887",
@@ -424,6 +612,14 @@
          "applies_to": "target",
          "condition": "frightened",
          "duration": "one_minute"
+        },
+        {
+         "type": "mark",
+         "mark": "Must Flee",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
         }
        ]
       },
@@ -432,12 +628,37 @@
        "applies_to": "target",
        "condition": "frightened",
        "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "mark",
+       "mark": "Must Flee",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
      ],
      "on_success": []
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "any",
+     "subject": [
+      "marked Must Flee",
+      "frightened"
+     ],
+     "name": "Must Flee",
+     "effects": [
+      {
+       "type": "compelled_walk",
+       "direction": "away",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry": {
    "text_sha256": "9c9897afeed75ad0e34b2a72c4a1ec338da483d38ac12fa610107b0465dc9a0a",
@@ -644,12 +865,21 @@
      "type": "temp_hp",
      "applies_to": "ally",
      "formula": "pb",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/78_warleader.md:54"
+     "duration": "special"
+    },
+    {
+     "type": "state",
+     "name": "rousing_claxon",
+     "label": "Rousing Claxon",
+     "applies_to": "ally",
+     "duration": "one_hour",
+     "rule": {
+      "exhaustion_level": -1
+     }
     }
    ],
    "use_limit": "text:once per creature per short rest",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.warleader.focusing_cry_shout_expend_focus": {
    "text_sha256": "371ee3605e29ee259ef63646249b3d62f805e8ee0e428d2ce34810b5b9945ff1",
@@ -976,6 +1206,7 @@
         "standard_fortifying_phalanx",
         "standard_militant_will",
         "standard_marked_objective",
+        "standard_deadly_herdsman",
         "standard_legion_unending"
        ],
        "duration": "one_minute"
@@ -1070,9 +1301,12 @@
        "label": "End Frightened",
        "effects": [
         {
-         "type": "remove_condition",
+         "type": "end_effect",
          "applies_to": "target",
-         "condition": "frightened"
+         "conditions": [
+          "frightened"
+         ],
+         "source_cl_below_mine": true
         }
        ]
       }
@@ -1086,7 +1320,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat": {
@@ -1206,6 +1440,7 @@
       "standard_fortifying_phalanx",
       "standard_militant_will",
       "standard_marked_objective",
+      "standard_deadly_herdsman",
       "standard_legion_unending"
      ],
      "duration": "one_minute"
@@ -1509,6 +1744,7 @@
       "standard_fortifying_phalanx",
       "standard_militant_will",
       "standard_marked_objective",
+      "standard_deadly_herdsman",
       "standard_legion_unending"
      ],
      "lasts_while": [
@@ -2944,7 +3180,8 @@
     "text": "Empty-Sleeve Hand range"
    },
    "target": {
-    "text": "an enemy"
+    "kind": "enemy",
+    "text": "One enemy"
    },
    "effects": [
     {
@@ -2965,15 +3202,16 @@
      },
      "on_success": [
       {
-       "type": "choose_effects",
-       "name": "Steal Ongoing Technique",
-       "options_from": {
-        "select": "beneficial",
-        "spares_secret": true
-       }
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "beneficial",
+       "count": 1,
+       "choose_instance": true,
+       "on_success": "take",
+       "spares_secret": true,
+       "whole": true
       }
-     ],
-     "on_fail": []
+     ]
     }
    ],
    "activation": {
@@ -2995,7 +3233,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.qiweaving.core_unweaving_control#turbulent_backlash": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3134,7 +3375,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3144,6 +3385,22 @@
       {
        "type": "rider_choose_area_recipients",
        "spare": "key"
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Friend in the Storm: swap an ally",
+     "economy": "bonus_action",
+     "activation": {
+      "needs": "standing turbulent field"
+     },
+     "effects": [
+      {
+       "type": "rider_choose_area_recipients",
+       "spare": "key",
+       "swap": "turbulent field"
       }
      ]
     }
@@ -3166,7 +3423,7 @@
       "turbulent"
      ],
      "count": 1,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:81"
+     "bonus": "key_ability_modifier"
     }
    ],
    "activation": {
@@ -3183,7 +3440,7 @@
     "kind": "instant"
    },
    "use_limit": "text:once per short rest per creature",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.qiweaving.sovereign_weave_arts#calm_the_wild_meridian": {
    "text_sha256": "d262cdd597803801c49615dc194b40322371647f7c2537c92372d2ec42afb422",
@@ -3241,7 +3498,11 @@
     "shape": "sphere",
     "size_ft": 20,
     "centered_on_self": false
-   }
+   },
+   "tags": [
+    "Turbulence",
+    "Nascent Soul"
+   ]
   },
   "TAL_QIWEAVING_READ_CURRENT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

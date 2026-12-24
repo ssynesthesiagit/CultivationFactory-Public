@@ -103,6 +103,25 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "inherit_damage_type": true
+      }
+     ],
+     "by": "ally",
+     "actor": "ally_launch",
+     "melee": true,
+     "limit": "once_per_turn"
     }
    ],
    "modifier": null,
@@ -128,9 +147,38 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "tags": [
     "Counter"
+   ],
+   "while_active": [
+    {
+     "name": "Ally Launch",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "use_limit": "once_per_turn",
+     "target": {
+      "kind": "ally"
+     },
+     "effects": [
+      {
+       "type": "general_flight",
+       "applies_to": "target",
+       "speed_ft": "walk",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "type": "state",
+       "name": "ally_launch",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn",
+       "label": "Launched: +1d8 on its next plunging strike"
+      }
+     ]
+    }
    ]
   }
  }

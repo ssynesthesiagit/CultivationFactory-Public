@@ -70,16 +70,18 @@ def roll_skill_proficiency(engine: Any, actor: Any, roll: Any) -> int | None:
     return skill_rank(engine, actor, skill)
 
 
+def _bundle(engine: Any, actor: Any) -> dict[str, Any]:
+    return next((row for row in getattr(engine, "typed_bundle_documents", ()) or () if row.get("actor_id") == actor.entity_id), {})
+
+
 def skill_rank(engine: Any, actor: Any, skill: Any) -> int | None:
     """How proficient its sheet says it is in this skill."""
-    bundle = next((row for row in getattr(engine, "typed_bundle_documents", ()) or ()
-                   if row.get("actor_id") == actor.entity_id), {})
+    bundle = _bundle(engine, actor)
     return (bundle.get("skill_proficiency") or {}).get(canonical_skill_name(skill))
 
 
 def _listed_skill_bonus(engine: Any, actor: Any, name: str) -> int | None:
-    bundle = next((row for row in getattr(engine, "typed_bundle_documents", ()) or ()
-                   if row.get("actor_id") == actor.entity_id), {})
+    bundle = _bundle(engine, actor)
     key = canonical_skill_name(name)
     value = (bundle.get("skills") or {}).get(key, (actor.skills or {}).get(key))
     return int(value) if value is not None else None

@@ -16,7 +16,8 @@ from app.core import FoundryError
 
 @lru_cache(maxsize=1)
 def contracts():
-    return json.loads((Path(__file__).resolve().parents[1] / "rules/feature_build_choices.json").read_text())
+    rows = json.loads((Path(__file__).resolve().parents[1] / "rules/feature_build_choices.json").read_text())
+    return {key: {**row, "options": rows[row["options_of"]]["options"]} if row.get("options_of") else row for key, row in rows.items()}
 
 
 def fill(row, pick, grants=None):
@@ -137,6 +138,9 @@ def known(sheet, feature_id, owned):
     contract = contracts()[feature_id]
     if int((sheet.get("identity") or {}).get("cultivation_level") or 1) >= contract.get("all_from_cl", 99):
         return "+".join(dict.fromkeys(part for option in contract["options"] for part in option["id"].split("+")))
+    learned = (sheet.get("aspects_and_talents") or {}).get((contract.get("acquisition") or {}).get("field"))
+    if learned:
+        return "+".join(learned)
     more = [key for key in owned if (contracts().get(key) or {}).get("adds_to") == feature_id]
     return "+".join(picked(sheet, key) for key in [feature_id, *more])
 

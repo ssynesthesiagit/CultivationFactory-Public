@@ -439,12 +439,13 @@ def test_resonant_shatter_can_be_aimed_at_a_door_between_you_and_the_foe_and_add
 
 def test_heaven_breaks_the_banner_doubles_map_objects_in_its_area():
     # Bible: "Objects, siege engines, ordinary buildings, and unattended metal structures take double damage."
-    bundle = build("tianxia.aspect.weather", ["tianxia.talent.weather.core_stormlord_arts#stormlord_s_finger", "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#heaven_breaks_the_banner"], cl=20)
+    bundle = build("tianxia.aspect.weather", [f"tianxia.talent.weather.nascent_weather_mandate_calamity_gates#{part}" for part in ("typhoon_haboob_gate", "heaven_breaks_the_banner")], cl=20)
     objects = [{"id": 1, "kind": "door", "x": 8, "y": 6, "hp": 999}, {"id": 2, "kind": "crate", "x": 9, "y": 6, "hp": 999},
                {"id": 3, "kind": "wall_section", "x": 13, "y": 6, "hp": 999, "threshold": 200}]
     engine = fight(bundle, objects=objects)
+    use(engine, "Typhoon-Haboob Gate: Typhoon", at=(5, 6))  # it needs a Severity 3 storm to fall from
     rolls_before = len(engine.rolls)
-    events = use(engine, "Heaven Breaks the Banner (at an object)", at=(8, 6))
+    events = use(engine, "Heaven Breaks the Banner: in a Severity 3 Storm (at an object)", at=(8, 6))
     rolled = damage_dice(engine, rolls_before)
     assert rolled > 0
     assert lost(engine, "object:map.1", events) == 2 * rolled and lost(engine, "object:map.2", events) == 2 * rolled  # "double" once

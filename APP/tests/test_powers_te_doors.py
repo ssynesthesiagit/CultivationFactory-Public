@@ -156,7 +156,7 @@ def test_frightful_roar(already):
     f = fight([T + "warleader.frightful_roar_shout_expend_focus"], focus=1, frightened=already)
     before = set(f.foe.conditions)
     press(f, "Frightful Roar", dice=ONES, target=None)
-    ends = {held.expires_on for key, held in f.foe.conditions.items() if key not in before}
+    ends = {held.expires_on for key, held in f.foe.conditions.items() if key not in before and "frightened" in held.condition_id}
     assert ends == {"END_OF_SOURCE_TURN_AT:3"} | ({"START_OF_SLOT_AT:11:0"} if already else set())  # my next turn; ten rounds
 
 

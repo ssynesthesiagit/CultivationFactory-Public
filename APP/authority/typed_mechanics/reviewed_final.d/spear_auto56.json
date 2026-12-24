@@ -27,8 +27,7 @@
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+       "weapon_damage": true
       },
       {
        "type": "rider_menu",
@@ -43,8 +42,7 @@
           {
            "type": "remaining_movement",
            "applies_to": "target",
-           "becomes": 0,
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+           "becomes": 0
           }
          ]
         },
@@ -55,8 +53,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         },
@@ -68,8 +65,7 @@
            "type": "forced_movement",
            "applies_to": "target",
            "distance_ft": 10,
-           "direction": "away",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+           "direction": "away"
           }
          ]
         },
@@ -82,13 +78,11 @@
            "ability": "str",
            "dc": "technique_save_dc",
            "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84",
            "on_fail": [
             {
              "type": "condition",
              "applies_to": "target",
-             "condition": "prone",
-             "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:84"
+             "condition": "prone"
             }
            ],
            "on_success": []
@@ -98,7 +92,8 @@
        ]
       }
      ],
-     "on_miss": []
+     "on_miss": [],
+     "strike_with": "spear"
     }
    ],
    "weapon_delivery": {
@@ -115,6 +110,10 @@
      {
       "kind": "ally_attacked",
       "range_ft": 5,
+      "requires_mark": "Spear Intent"
+     },
+     {
+      "kind": "moves_in_reach",
       "requires_mark": "Spear Intent"
      }
     ],
@@ -488,7 +487,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.spear.spear_sovereign_zenith_martial_mastery_apex": {
    "text_sha256": "411671aa7b1436a14b1459e4a8d414a98a6d8879dea011f38355f795af3c5cf1",
@@ -573,6 +575,32 @@
        "on_hit_bonus": null
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "hold_the_line",
+     "label": "Hold the Line",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "pierce_the_line",
+     "label": "Pierce the Line",
+     "applies_to": "self",
+     "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "spear_sovereign_incarnation",
+     "effects": [
+      {
+       "type": "free_feet",
+       "quiet": 5
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -588,7 +616,10 @@
     "kind": "minutes"
    },
    "name": "Spear-Sovereign Zenith *(Martial Mastery Apex — Grounded Dragon-Spear)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.spear.core_piercing_supremacy#dragon_coil_spear_soul": {
    "text_sha256": "018cb6b4abc229cd16f1975393fa7fa0c2487de4b346827590059d4a28bb7f12",
@@ -868,6 +899,27 @@
        "no_oa": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "ally",
+     "actor": "near 30",
+     "with": [
+      "spear"
+     ],
+     "to": "actor",
+     "limit": "once_per_turn",
+     "while": "spear_pressure",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "label": "Spear Pressure"
+      }
+     ]
     }
    ],
    "activation": {
@@ -886,7 +938,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.spear.charges_nets_spear_light#spear_wall_formation": {
    "text_sha256": "c95e4393562f8a7736ff076f1188c65849753c57790a20ade7f0f6e5c74e0e28",
@@ -910,7 +962,8 @@
       "rule": {
        "opportunity_reach": {
         "ft": 5,
-        "group": "spear"
+        "group": "spear",
+        "reactions": true
        }
       }
      }
@@ -923,28 +976,125 @@
      "duration": "concentration"
     },
     {
-     "type": "zone",
-     "follows_owner": true,
-     "area": {
-      "shape": "emanation",
-      "size_ft": 5,
-      "centered_on_self": true,
-      "follows_owner": true
-     },
-     "duration": "concentration",
-     "inside": [
+     "type": "choose_effects",
+     "name": "Spear-Wall Formation: the front",
+     "count": 1,
+     "options": [
       {
-       "id": "spear_wall",
-       "who": "ally",
-       "name": "Spear-Wall Formation",
-       "modifiers": [
+       "label": "North",
+       "effects": [
         {
-         "field": "armor_class",
-         "operation": "ADD",
-         "value": 1
+         "type": "state",
+         "name": "spear_front_north",
+         "label": "Front: north",
+         "applies_to": "self",
+         "duration": "concentration"
         }
-       ],
-       "reading": "Allies beside you gain 1 AC."
+       ]
+      },
+      {
+       "label": "East",
+       "effects": [
+        {
+         "type": "state",
+         "name": "spear_front_east",
+         "label": "Front: east",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "South",
+       "effects": [
+        {
+         "type": "state",
+         "name": "spear_front_south",
+         "label": "Front: south",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "West",
+       "effects": [
+        {
+         "type": "state",
+         "name": "spear_front_west",
+         "label": "Front: west",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 5,
+     "actor": "side north",
+     "while": "spear_front_north",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 5,
+     "actor": "side east",
+     "while": "spear_front_east",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 5,
+     "actor": "side south",
+     "while": "spear_front_south",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "ally",
+     "within_ft": 5,
+     "actor": "side west",
+     "while": "spear_front_west",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": 1,
+       "duration": "triggering_attack"
       }
      ]
     }
@@ -963,7 +1113,7 @@
     "kind": "minutes"
    },
    "min_cl": 7,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1011,7 +1161,8 @@
           ]
          }
         ],
-        "on_miss": []
+        "on_miss": [],
+        "strike_with": "spear"
        }
       ]
      }
@@ -1223,7 +1374,10 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

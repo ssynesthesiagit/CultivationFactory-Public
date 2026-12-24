@@ -1171,6 +1171,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.fire.fire_ward": {
@@ -2190,7 +2193,11 @@
    },
    "target": null,
    "prerequisite": "CL 17+, Garden of Infinite Blossoms, hidden floral scripture",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Life-and-Death Garden Miracle",
+    "Nascent Soul"
+   ]
   },
   "TAL_FLOWING_RIVER_SOFT_CAPTURE": {
    "text_sha256": "25e1c9cf0c7403e46ec9000b6089ef2e8b41586b2c406fe934347ce2a957442c",

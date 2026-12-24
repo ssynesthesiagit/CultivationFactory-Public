@@ -240,13 +240,16 @@
     {
      "type": "response_use",
      "group": "smoke",
-     "name": "Smoke Response"
+     "name": "Smoke Response",
+     "second_while": {
+      "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+      "smoke_domain": 1
+     }
     },
     {
      "type": "spend_mark",
      "mark": "Smoke Trace",
-     "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55"
+     "applies_to": "target"
     },
     {
      "type": "save",
@@ -254,52 +257,85 @@
      "applies_to": "target",
      "on_fail": [
       {
-       "roll_target": {
-        "kind": "attack",
-        "preview": {
-         "kind": "attack",
-         "group": "attack"
+       "type": "choose_effects",
+       "name": "Smother the Breath",
+       "count": 1,
+       "options": [
+        {
+         "label": "Disadvantage on its attack rolls with it",
+         "effects": [
+          {
+           "roll_target": {
+            "kind": "attack",
+            "preview": {
+             "kind": "attack",
+             "group": "attack"
+            }
+           },
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll": "triggering_attack",
+           "on": "the triggering attack/check",
+           "duration": "instant",
+           "origin": "reviewed"
+          }
+         ]
+        },
+        {
+         "label": "You and your allies have Advantage on the saves against it",
+         "effects": [
+          {
+           "type": "pending_technique_result",
+           "applies_to": "self",
+           "shelters": true,
+           "save_mode": "ADVANTAGE"
+          },
+          {
+           "type": "extra_targets",
+           "count": "any",
+           "effects": [
+            {
+             "type": "pending_technique_result",
+             "applies_to": "target",
+             "shelters": true,
+             "save_mode": "ADVANTAGE"
+            }
+           ],
+           "who": "ally",
+           "range_ft": 1000,
+           "sight": false,
+           "automatic_recipients": "allies"
+          }
+         ]
         }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll": "triggering_attack",
-       "on": "the triggering attack/check",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55",
-       "origin": "reviewed"
+       ]
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
        "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55",
        "origin": "reviewed"
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/63_smoke.md:55"
+     "on_success": []
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "when traced foe speaks, casts Verbal spell, or uses breath weapon",
-    "trigger_events": [
-     {
-      "kind": "technique_used",
-      "requires_mark": "Smoke Trace"
+    "trigger": "A foe with your Smoke Trace speaks a technique or breathes one out",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 1000,
+     "requires_mark": "Smoke Trace",
+     "where": {
+      "by": "enemy",
+      "voice": true
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
     }
    },
    "cost": [],
@@ -308,7 +344,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.smoke.blacken_the_flame_smoke_response_reaction_when_fire_damage_occurs_in_through_your_veil": {
    "text_sha256": "ef47df98f9e75380622937dbf76cba97d6354f32c2aec68a521d6811dcf81862",
@@ -348,8 +384,10 @@
      "type": "response_use",
      "group": "smoke",
      "name": "Smoke Response",
-     "second_while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
-     "times": 9
+     "second_while": {
+      "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+      "smoke_domain": 1
+     }
     },
     {
      "type": "damage_modifier",
@@ -419,8 +457,10 @@
      "type": "response_use",
      "group": "smoke",
      "name": "Smoke Response",
-     "second_while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
-     "times": 9
+     "second_while": {
+      "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+      "smoke_domain": 1
+     }
     },
     {
      "type": "spend_mark",

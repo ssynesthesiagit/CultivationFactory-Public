@@ -185,15 +185,19 @@ def plain_tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, 
     """The generic shape every unregistered tether shares: an integer tether_ft from the active
     creature that applied the condition; "no_farther" is as long as the two stand apart now."""
     length = (condition.data or {}).get("tether_ft")
+    anchor = engine.state.actors.get(condition.source_actor_id or "")
+    if anchor is not None and condition.data.get("tether_summon") and holder is not None:  # held by the applier's nearest creature of that group
+        from .summons import nearest
+
+        anchor = nearest(engine, anchor, condition.data["tether_summon"], holder)
     if length == "no_farther" and holder is not None:
-        length = max(5, engine.grid.distance_ft(holder.position, engine.state.actors[condition.source_actor_id].position))
+        length = max(5, engine.grid.distance_ft(holder.position, anchor.position)) if anchor is not None else None
     if type(length) is not int or length <= 0:
         return None
     if condition.data.get("tether_at"):
         from .gate2_runtime_models import Position
 
         return Position(**condition.data["tether_at"]), length
-    anchor = engine.state.actors.get(condition.source_actor_id or "")
     if condition.data.get("tether_mark"):
         from .action_geometry import marked_partner
 

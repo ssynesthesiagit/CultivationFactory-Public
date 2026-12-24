@@ -159,7 +159,10 @@
     "kind": "minutes"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.ash.court_of_the_last_ember_ash_domain": {
    "area": {
@@ -709,6 +712,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.ash.rolling_ashfall_ashfall_augment": {

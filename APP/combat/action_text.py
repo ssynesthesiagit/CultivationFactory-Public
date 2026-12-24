@@ -185,7 +185,8 @@ def action_display(row):
         # own_card_text: the row names its own printed Basic Pattern in its words, which must not be replaced by the shared Set/Pulse card.
         return None
     for record in (typed.get("option_from"), typed.get("source"), typed.get("option_of"), compiled):
-        display = record_display(record, typed.get("option_label") or "")
+        # "who lends it::the ability": the printed rule is the ability's own.
+        display = record_display(str(record or "").rpartition("::")[2].partition("+")[0], typed.get("option_label") or "")
         if display:
             return display
     label = str(row.get("display_name") or row.get("label") or row.get("name") or "")
@@ -1233,7 +1234,7 @@ this module turns such a line into data:
 
   {"type": "escape_option", "guards": ["restrained"],      put right after the hold's condition rows (same save branch); the
                                                             newest instance of each named condition from this user and ability
-   "kind": "check" | "save",                               an ability check, or a repeat of the saving throw
+   "kind": "check" | "save" | "certain",                   an ability check, a repeat of the saving throw, or no roll at all
    "abilities": ["STR", "CHA"], "skill": "Athletics",       the player chooses; AI prefers the better success chance
    "skills": {"STR": "Athletics", "DEX": "Acrobatics"},     a skill per ability ("a Strength (Athletics) or Dexterity
                                                             (Acrobatics) check": the Way of Chains's Escape Attempts; C15)
@@ -1307,7 +1308,7 @@ def _describe(data: dict[str, Any], action_cost: str = "Action", include_extras:
         how = (f"repeat the {abilities} saving throw (DC {data['dc']})" if data.get("kind") == "save"
                else f"make a {abilities}{skill} check against DC {data['dc']}")
     article = "an" if action_cost[:1].lower() in "aeiou" else "a"
-    text = f"{data.get('name') or 'This hold'}: use {article} {action_cost} to {how}; success ends it."
+    text = f"{data.get('name') or 'This hold'}: use {article} {action_cost} " + ("and it ends." if data.get("kind") == "certain" else f"to {how}; success ends it.")
     if include_extras and data.get("help"):
         text += (" An adjacent ally may use Help (an Action) to give your next escape check Advantage."
                  if data.get("help_mode") == "advantage" else
@@ -1341,7 +1342,7 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
                 guards.append(max(found)[1])
         if not guards:
             continue  # it saved, or an immunity kept the hold off
-        data = {"guards": sorted(guards), "kind": "save" if row.get("kind") == "save" else "check",
+        data = {"guards": sorted(guards), "kind": row["kind"] if row.get("kind") in ("save", "certain") else "check",
                 "abilities": [str(a).upper() for a in row.get("abilities") or ["STR"]], "skill": str(row.get("skill") or ""),
                 **({"skills": {str(a).upper(): str(k) for a, k in row["skills"].items()}} if row.get("skills") else {}),
                 "dc": int(ctx.numbers.get("save_dc") or 10), "name": str(row.get("name") or ctx.action.display_name),
@@ -1472,7 +1473,7 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
         payer = engine.state.actors[record.source_actor_id]
         run_effects(zones.context(engine, payer, record.source_definition_id, numbers_of(engine, payer), [held]), data["price"])
     ability = abilities[0]
-    if len(abilities) > 1:
+    if len(abilities) > 1 and data.get("kind") != "certain":
         ability = max(abilities, key=preference)
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "escape_ability", held.entity_id, key),
                      roller, "choice:needle.escape_ability", abilities,
@@ -1482,7 +1483,9 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
                             f"to free {held.display_name} (DC {dc}). Success ends this hold; "
                             "no cultivation-point or Stamina cost.")
         ability = (picked or [ability])[0]
-    if data.get("kind") == "save":
+    if data.get("kind") == "certain":  # "may use an Action to wipe it clear": nothing to roll
+        success = True
+    elif data.get("kind") == "save":
         # Recorded save holds use the same escape-specific modifiers as direct
         # escape saves. Scope those modifiers to the live instances guarded by
         # this record; keep the record's source and DC for roll provenance.

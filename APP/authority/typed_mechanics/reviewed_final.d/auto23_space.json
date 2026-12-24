@@ -612,64 +612,75 @@
   },
   "tianxia.talent.space.step_behind_the_sleeve": {
    "text_sha256": "75e45f938bc7fb9f0976921ff43dce2db7101992c995e89146a73f184394eb3a",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Fold Step"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "blinking adjacent to a foe that couldn't see your landing spot",
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "attack",
-       "preview": {
-        "kind": "attack",
-        "group": "attack"
-       }
-      },
-      "type": "advantage",
-      "applies_to": "self",
-      "on": "your next melee attack against it",
-      "duration": "until_removed",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
-      "origin": "reviewed"
-     }
-    ]
-   },
+   "modifier": null,
    "effects": [
     {
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/67_space.md:52",
-     "on": "your next melee attack against it",
-     "origin": "parser",
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
+     "type": "on_event",
+     "event": "aimed",
+     "by": "self",
+     "on": "enemy",
+     "melee": true,
+     "subject": "marked Behind the Sleeve",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "this attack",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Behind the Sleeve",
+       "applies_to": "target"
       }
-     },
-     "type": "advantage"
+     ]
     }
    ],
    "activation": {
     "economy": "passive",
-    "modifies": "Fold Step",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Fold Step"
+    "trigger": null
    },
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SPACE_FOLD_STEP"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "range_ft": 5,
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Behind the Sleeve",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ],
+       "requires_state": "unsighted",
+       "sight": false
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.space.hidden_pocket_prereq_spatial_storage": {
    "text_sha256": "a8e15df3d1bc0e1eff958d1d9191ece303fb4fe0a35b7dc93e55a8a1ba2b9e1d",
@@ -766,6 +777,35 @@
       "restrained"
      ],
      "duration": "until_end_of_turn"
+    },
+    {
+     "type": "state",
+     "name": "phase_step",
+     "label": "Phase Step",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "rule": {
+      "phases": true
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "ejected",
+     "by": "self",
+     "while": "phase_step",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -789,7 +829,7 @@
     "kind": "special",
     "text": "Until the end of your current turn."
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

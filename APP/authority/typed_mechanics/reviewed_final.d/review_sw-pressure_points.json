@@ -157,7 +157,11 @@
    },
    "target": null,
    "text_sha256": "984a54713632b667ed982890d9110402242aedcdf75c4eb92331bd9195ac9103",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Domain",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.protection.bulwark_succor": {
    "effects": [
@@ -466,6 +470,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Bulwark",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.protection.the_wall_that_remains_after_heaven_breaks": {
@@ -731,6 +739,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "PUPPETRY_BASE_PUPPET_STRIKE": {
@@ -856,7 +867,19 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": "puppet_theater"
+       "second_while": [
+        "puppet_theater",
+        "thousand_puppets",
+        "thousand_puppets"
+       ]
+      },
+      {
+       "type": "response_use",
+       "group": "tension_response_round",
+       "name": "Tension Response",
+       "per": "round",
+       "times": 3,
+       "while": "thousand_puppets"
       },
       {
        "type": "spend_mark",
@@ -926,7 +949,19 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": "puppet_theater"
+       "second_while": [
+        "puppet_theater",
+        "thousand_puppets",
+        "thousand_puppets"
+       ]
+      },
+      {
+       "type": "response_use",
+       "group": "tension_response_round",
+       "name": "Tension Response",
+       "per": "round",
+       "times": 3,
+       "while": "thousand_puppets"
       },
       {
        "type": "spend_mark",
@@ -967,7 +1002,19 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": "puppet_theater"
+       "second_while": [
+        "puppet_theater",
+        "thousand_puppets",
+        "thousand_puppets"
+       ]
+      },
+      {
+       "type": "response_use",
+       "group": "tension_response_round",
+       "name": "Tension Response",
+       "per": "round",
+       "times": 3,
+       "while": "thousand_puppets"
       },
       {
        "type": "spend_mark",
@@ -977,7 +1024,19 @@
       },
       {
        "type": "help_advantage",
-       "harmful": true
+       "harmful": true,
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "puppet_hand_feint",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Puppet-Hand Feint: if the helped attack hits, its target gets a Tension Mark"
+         },
+         "duration": "until_start_of_your_next_turn",
+         "only_with": "tianxia.talent.puppetry.puppet_hand_feint_tension"
+        }
+       ]
       },
       {
        "type": "origin_choice",
@@ -1056,104 +1115,57 @@
     "text": "a foe beside your vessel"
    },
    "text_sha256": "ee971881b03e40834b522f6590ce1757cdc1a3c85be9492059e5bf14752959e7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#enemy_string_hook": {
    "effects": [
     {
-     "type": "spend_resource",
-     "applies_to": "self",
-     "flat": 2,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:102",
-     "origin": "model"
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "str",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_round",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:102",
-     "origin": "model",
-     "on_fail": [],
-     "on_success": []
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "str",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_round",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:102",
-     "origin": "model",
-     "on_fail": [],
-     "on_success": []
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [],
+       "on_success": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "string_hook"
+        }
+       ],
+       "harmful": true
+      }
+     ],
+     "by": "enemy",
+     "subject": "string_hook",
+     "on": "enemy"
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Puppet Strike",
-     "Needle Rain Marionette"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 2,
-    "effects": [
-     {
-      "type": "save",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "str",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/53_puppetry.md:102",
-      "origin": "model_v2",
-      "on_fail": [],
-      "on_success": [],
-      "deferred": true
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "trigger": "2 CP on hit",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
      "kind": "own_hit"
-    }
+    },
+    "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -1162,7 +1174,57 @@
    },
    "target": null,
    "text_sha256": "78fa052ff9c75bf502e492123ebc117a499cf90ba1600e51a54f8d8f62cb0d1a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Enemy String Hook",
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Your Puppet Strike or Needle Rain hits a foe with your Tension Mark",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "requires_mark": "Tension Mark",
+       "where": {
+        "of": [
+         "PUPPETRY_BASE_PUPPET_STRIKE",
+         "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#needle_rain_marionette"
+        ]
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "string_hook",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "condition_data": {
+        "label": "String Hook: it cannot move farther from the vessel (Strength save at the start of its turn, or an Action to rip it out)",
+        "tether_ft": "no_farther",
+        "tether_summon": "puppet_vessel"
+       }
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "string_hook"
+       ],
+       "kind": "certain",
+       "name": "Rip out the String Hook"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#forbidden_corpse_puppet_method": {
    "effects": [
@@ -1237,7 +1299,15 @@
         },
         {
          "label": "Laborer's Grip",
-         "effects": []
+         "effects": [
+          {
+           "type": "state",
+           "name": "laborers_grip",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Laborer's Grip: foes escape its Grapple at Disadvantage"
+          }
+         ]
         },
         {
          "label": "Scholar's Posture",
@@ -1322,7 +1392,15 @@
         },
         {
          "label": "Laborer's Grip",
-         "effects": []
+         "effects": [
+          {
+           "type": "state",
+           "name": "laborers_grip",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "Laborer's Grip: foes escape its Grapple at Disadvantage"
+          }
+         ]
         },
         {
          "label": "Scholar's Posture",
@@ -1335,6 +1413,31 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "laborers_hold",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Laborer's Grip: Disadvantage on checks to escape this Grapple",
+        "rule": {
+         "escape_checks": "DISADVANTAGE"
+        }
+       },
+       "duration": "until_end_of_your_next_turn"
+      }
+     ],
+     "condition": "grappled",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "tianxia.talent.puppetry.control_grapple_swarms#grasping_marionette"
+     ],
+     "while": "laborers_grip"
     }
    ],
    "options": null,
@@ -1357,7 +1460,7 @@
    },
    "target": null,
    "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1509,7 +1612,15 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#iron_coffin_puppet_shell": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "climb_in",
+     "summon": "puppet_vessel",
+     "rule": {
+      "cover": 5
+     }
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -1518,7 +1629,10 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -1527,10 +1641,13 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "ally",
+    "text": "A willing ally beside your vessel, or the one inside it"
+   },
    "text_sha256": "53cc06cdeaf43924a88d510dc1b5ce24b8c8fddc849a8c1deb6be29e26d96249",
    "prerequisite": "CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#knot_the_knee": {
    "effects": [
@@ -1752,7 +1869,7 @@
    },
    "target": null,
    "text_sha256": "9c9bc520b0d39baf0a11485d76859a03df73cc07e20b2a8008a5a5051267f663",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Second Vessel Strike",
@@ -2251,7 +2368,7 @@
    },
    "target": null,
    "text_sha256": "072806f959e923a59a7e6caa103a35a8492f5c36685417a5cd664da0bc2a9671",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Thousand-Puppet Strikes",
@@ -2300,6 +2417,10 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#soul_thread_warning": {
@@ -2354,7 +2475,11 @@
    },
    "target": null,
    "text_sha256": "b99b7e627995cf0850e410d7b86a308364139f4c6035837ca92b3d868b95b849",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Spirit Awakening",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.puppetry.control_grapple_swarms#thread_the_weapon": {
    "effects": [

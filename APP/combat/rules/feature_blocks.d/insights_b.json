@@ -175,6 +175,13 @@
             "forced"
           ]
         }
+      ],
+      "also": [
+        {
+          "block": "weapon_training",
+          "groups": [],
+          "one_handed": true
+        }
       ]
     }
   }

@@ -170,7 +170,7 @@ def test_every_bonus_action_can_be_made_free(monkeypatch):
     round_passes(f), round_passes(f)
     press(f, "Three Bodies, One Immortal: Distr")
     f.me.bonus_action_available = True
-    press(f, "Domain Armament (free)")
+    press(f, "Domain Armament: Slashing (free)")
     assert f.me.bonus_action_available
 
 

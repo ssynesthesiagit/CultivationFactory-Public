@@ -115,7 +115,7 @@
        "other_creatures": false,
        "chosen": false,
        "payload_scopes": {
-        "e23f15ed0eeaef6b6893d28fc0178fd6db07a63acc9a08086d22c521e9a65cbd": "hostile"
+        "606d4acffdc6eea710efad006c780cddb8c402958bbe9086bfcac8dfe53a6af7": "hostile"
        },
        "cues": {
         "enemy": true,
@@ -174,7 +174,13 @@
           }
          ]
         }
-       ]
+       ],
+       "difficult": "hostile",
+       "name": "Silk Web Field",
+       "sections": {
+        "ac": "save_dc",
+        "hp": 1
+       }
       }
      ],
      "label": "15-foot square"
@@ -188,7 +194,7 @@
        "other_creatures": false,
        "chosen": false,
        "payload_scopes": {
-        "e23f15ed0eeaef6b6893d28fc0178fd6db07a63acc9a08086d22c521e9a65cbd": "hostile"
+        "606d4acffdc6eea710efad006c780cddb8c402958bbe9086bfcac8dfe53a6af7": "hostile"
        },
        "cues": {
         "enemy": true,
@@ -247,7 +253,13 @@
           }
          ]
         }
-       ]
+       ],
+       "difficult": "hostile",
+       "name": "Silk Web Field",
+       "sections": {
+        "ac": "save_dc",
+        "hp": 1
+       }
       }
      ],
      "label": "10-foot radius"
@@ -256,7 +268,6 @@
    "effects": [
     {
      "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:65",
      "triggers": [
       {
        "on": [
@@ -295,15 +306,20 @@
            "condition": "none",
            "distance_ft": 0,
            "on": "",
-           "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:65"
+           "duration": "instant"
           }
          ],
          "on_success": []
         }
        ]
       }
-     ]
+     ],
+     "difficult": "hostile",
+     "name": "Silk Web Field",
+     "sections": {
+      "ac": "save_dc",
+      "hp": 1
+     }
     }
    ],
    "modifier": null,
@@ -339,7 +355,7 @@
    },
    "target": null,
    "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_THREAD_THE_SINGLE_THREAD_THROUGH_HEAVEN": {
    "effects": [],
@@ -372,13 +388,18 @@
          "count": 2,
          "options": [
           {
-           "label": "Weapon from hand",
+           "label": "Weapon from hand: disarmed, and it cannot be called back",
            "effects": [
             {
              "type": "condition",
              "condition": "disarmed",
              "applies_to": "target",
              "duration": "one_minute",
+             "condition_data": {
+              "rule": {
+               "calls_within_ft": 0
+              }
+             },
              "repeat_save": {
               "ability": "CHA",
               "when": "end"
@@ -387,16 +408,28 @@
            ]
           },
           {
-           "label": "Caster from spell",
+           "label": "Caster from spell: Concentration, Domain and summons collapse",
            "effects": [
             {
              "type": "lose_concentration",
+             "applies_to": "target"
+            },
+            {
+             "type": "end_areas",
+             "everywhere": true,
+             "theirs": true,
+             "kinds": [
+              "any"
+             ]
+            },
+            {
+             "type": "sever_calls",
              "applies_to": "target"
             }
            ]
           },
           {
-           "label": "Life from healing",
+           "label": "Life from body: no healing and no help from its allies",
            "effects": [
             {
              "type": "ongoing",
@@ -404,13 +437,23 @@
              "condition": "no_healing",
              "duration": "one_minute",
              "rule": {
-              "healing_denied": true
+              "healing_denied": true,
+              "no_ally_help": true
              },
-             "turn_start_effects": [],
              "repeat_save": {
               "ability": "CHA",
               "when": "end"
              }
+            }
+           ]
+          },
+          {
+           "label": "Puppet from master, rider from mount",
+           "effects": [
+            {
+             "type": "sever_calls",
+             "applies_to": "target",
+             "mount": true
             }
            ]
           }
@@ -437,27 +480,44 @@
          "count": 2,
          "options": [
           {
-           "label": "Weapon from hand",
+           "label": "Weapon from hand: disarmed, and it cannot be called back",
            "effects": [
             {
              "type": "condition",
              "condition": "disarmed",
              "applies_to": "target",
-             "duration": "until_end_of_your_next_turn"
+             "duration": "until_end_of_your_next_turn",
+             "condition_data": {
+              "rule": {
+               "calls_within_ft": 0
+              }
+             }
             }
            ]
           },
           {
-           "label": "Caster from spell",
+           "label": "Caster from spell: Concentration, Domain and summons collapse",
            "effects": [
             {
              "type": "lose_concentration",
+             "applies_to": "target"
+            },
+            {
+             "type": "end_areas",
+             "everywhere": true,
+             "theirs": true,
+             "kinds": [
+              "any"
+             ]
+            },
+            {
+             "type": "sever_calls",
              "applies_to": "target"
             }
            ]
           },
           {
-           "label": "Life from healing",
+           "label": "Life from body: no healing and no help from its allies",
            "effects": [
             {
              "type": "ongoing",
@@ -465,9 +525,19 @@
              "condition": "no_healing",
              "duration": "until_end_of_your_next_turn",
              "rule": {
-              "healing_denied": true
-             },
-             "turn_start_effects": []
+              "healing_denied": true,
+              "no_ally_help": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Puppet from master, rider from mount",
+           "effects": [
+            {
+             "type": "sever_calls",
+             "applies_to": "target",
+             "mount": true
             }
            ]
           }
@@ -532,7 +602,10 @@
    },
    "target": null,
    "text_sha256": "59afb5957c4edc9224382fdbf2e739abbf4f938dc0212208e4a85f17f75a6da1",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#threaded_weapon_orbit": {
    "effects": [
@@ -859,7 +932,8 @@
          }
         ],
         "on_miss": [],
-        "origin": "structure"
+        "origin": "structure",
+        "object_target": "any"
        }
       ],
       "options": [
@@ -928,7 +1002,8 @@
            }
           ],
           "on_miss": [],
-          "origin": "structure"
+          "origin": "structure",
+          "object_target": "any"
          }
         ]
        },
@@ -996,7 +1071,8 @@
            }
           ],
           "on_miss": [],
-          "origin": "structure"
+          "origin": "structure",
+          "object_target": "any"
          }
         ]
        },
@@ -1053,7 +1129,7 @@
             "mark": "Thread Line",
             "stacking": "PB",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -1065,7 +1141,8 @@
            }
           ],
           "on_miss": [],
-          "origin": "structure"
+          "origin": "structure",
+          "object_target": "any"
          }
         ],
         "cost": [
@@ -1134,7 +1211,7 @@
             "mark": "Thread Line",
             "stacking": "PB",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -1145,7 +1222,8 @@
            }
           ],
           "on_miss": [],
-          "origin": "structure"
+          "origin": "structure",
+          "object_target": "any"
          }
         ],
         "cost": [
@@ -1285,7 +1363,10 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#meridian_lock": {
    "effects": [
@@ -1299,8 +1380,28 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "restrained",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "meridian_lock",
+       "applies_to": "target",
        "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:81"
+       "condition_data": {
+        "label": "Meridian Lock: no techniques to move, teleport or escape",
+        "rule": {
+         "bars_techniques": [
+          "movement",
+          "teleport",
+          "swap_places",
+          "general_flight",
+          "reaction_move",
+          "rider_step",
+          "remove_condition"
+         ],
+         "no_willing_teleport": true
+        }
+       }
       }
      ],
      "on_success": [
@@ -1308,11 +1409,9 @@
        "type": "speed",
        "applies_to": "target",
        "halved": true,
-       "duration": "until_end_of_your_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:81"
+       "duration": "until_end_of_your_next_turn"
       }
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:81"
+     ]
     }
    ],
    "activation": {
@@ -1353,104 +1452,21 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#puppet_line_correction": {
    "effects": [],
-   "options": [
-    {
-     "label": "Add your Proficiency Bonus to an ally's roll",
-     "effects": [
-      {
-       "type": "attack_modifier",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "attack"
-       },
-       "formula": "pb",
-       "on": "triggering attack"
-      },
-      {
-       "type": "attack_modifier",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "save"
-       },
-       "formula": "pb",
-       "on": "triggering save"
-      }
-     ]
-    },
-    {
-     "label": "Foe: Wisdom save or subtract your Proficiency Bonus",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "wis",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "attack_modifier",
-         "applies_to": "target",
-         "roll_target": {
-          "kind": "attack"
-         },
-         "formula": "-pb",
-         "on": "triggering attack"
-        },
-        {
-         "type": "attack_modifier",
-         "applies_to": "target",
-         "roll_target": {
-          "kind": "save"
-         },
-         "formula": "-pb",
-         "on": "triggering save"
-        }
-       ],
-       "on_success": []
-      }
-     ]
-    }
-   ],
+   "options": [],
    "modifier": null,
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_events": [
-     {
-      "kind": "creature_d20",
-      "requires_mark": "Thread Line",
-      "allies": true,
-      "rolls": [
-       "attack",
-       "check",
-       "save"
-      ]
-     },
-     {
-      "kind": "creature_d20",
-      "requires_mark": "Thread Line",
-      "rolls": [
-       "attack",
-       "check",
-       "save"
-      ]
-     }
-    ]
+    "trigger_events": null
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -1459,13 +1475,97 @@
    },
    "target": null,
    "text_sha256": "42b156a8873bbf11742bfe0303d4e0cc43b28873d898eadb877a001e8be22ddf",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.sovereign_thread_arts#sever_the_battle_line": {
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:102"
+     "type": "mark",
+     "mark": "Battle Line",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    },
+    {
+     "type": "extra_targets",
+     "who": "any",
+     "count": 1,
+     "range_ft": 120,
+     "exclude_first": true,
+     "choice_name": "Sever the Battle Line: the line to which other creature?",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Battle Line",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "who": "any",
+     "count": 2,
+     "range_ft": 600,
+     "sight": false,
+     "choose": false,
+     "requires_mark": "Battle Line",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "held_at_distance",
+         "applies_to": "target",
+         "mode": "closer",
+         "anchor": {
+          "mark": "Battle Line"
+         },
+         "duration": "until_end_of_your_next_turn"
+        },
+        {
+         "type": "condition",
+         "condition": "severed_line",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn",
+         "condition_data": {
+          "label": "Severed Line: no Help, healing or buff from the other end",
+          "rule": {
+           "no_ally_help": "Battle Line"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "any",
+     "to": "actor",
+     "actor": "marked battle line",
+     "subject": "marked battle line",
+     "to_another": true,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -1496,9 +1596,15 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "enemy",
+    "text": "One of the two creatures"
+   },
    "text_sha256": "276cb557836abce06d04992639b3bf922c80b4ace936d729a5dfc79c475a79c0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.thread.snaring_crossing_reaction_when_foe_crosses_a_thread_line_1_cp_or_focus": {
    "effects": [
@@ -1539,9 +1645,18 @@
     "economy": "reaction",
     "trigger": "When foe crosses a Thread Line",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": {
+     "kind": "line_crossed",
+     "where": {
+      "line": "thread line"
+     }
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "special",
+    "text": "Your Thread Lines."
+   },
    "area": null,
    "cost": [
     [
@@ -1565,7 +1680,7 @@
    },
    "target": null,
    "text_sha256": "267caa1697781b8d669f7b69328a9df40a3084f7b2915bd87ca5bab9f58718d6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.silk_step_bonus_action_0_cp_mundane_1_cp_qi": {
    "effects": [
@@ -1624,60 +1739,28 @@
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#soul_silk_thread": {
    "effects": [
     {
-     "type": "extra_damage",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "sides": 6
-     },
-     "damage_types": [
-      "psychic"
-     ],
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:87"
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "subject": "marked thread line",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      }
+     ]
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_aspect_technique",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "Thread",
-    "precondition": "when you attach Spirit Threads",
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Spirit Thread",
-      "applies_to": "target",
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [
-         "psychic"
-        ],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:87",
-        "origin": "model_v2",
-        "dice": {
-         "count": 2,
-         "sides": 6
-        }
-       }
-      ]
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -1695,7 +1778,7 @@
    },
    "target": null,
    "text_sha256": "12077a77ab90cfff19e815345d2b3d5b06dbfae3c2236c724753c2b4472722af",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus": {
    "use_limit": null,
@@ -1705,6 +1788,11 @@
      "applies_to": "target",
      "formula": "key_ability_modifier",
      "hit_dice": 1
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "target",
+     "condition": "bleeding"
     },
     {
      "type": "mark",
@@ -1753,7 +1841,7 @@
     "text": "One willing creature or yourself."
    },
    "text_sha256": "677a23ed40b11b4b7f4d9423557dbd32eae9bf4530977f868786f543bf24f65d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom": {
    "effects": [
@@ -2001,6 +2089,11 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Domain",
+    "Sovereign Loom",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.thread.threaded_guard_reaction_when_you_or_a_tethered_ally_is_hit_1_cp_or_focus": {
@@ -2226,8 +2319,29 @@
   "tianxia.talent.thread.weight_on_a_string_thread_the_weapon_unseen_hem": {
    "effects": [
     {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/73_thread.md:53"
+     "type": "recover_weapon",
+     "applies_to": "self",
+     "within_ft": 30
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "with": [
+      "thrown"
+     ],
+     "effects": [
+      {
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "recover_weapon",
+         "applies_to": "self",
+         "within_ft": 120
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": null,
@@ -2239,9 +2353,7 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "special",
-    "feet": null,
-    "text": "Thread range."
+    "kind": "self"
    },
    "area": null,
    "cost": [],
@@ -2252,7 +2364,8 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e0c15be4bdfa35d513b4a33248d60a73401891cbc17d41abd146cff9752d0a2b"
+   "text_sha256": "e0c15be4bdfa35d513b4a33248d60a73401891cbc17d41abd146cff9752d0a2b",
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.court_of_the_hidden_nail_domain": {
    "effects": [
@@ -2465,7 +2578,8 @@
        },
        "damage_types": [
         "force"
-       ]
+       ],
+       "on_hit_bonus": null
       }
      ]
     },
@@ -2484,6 +2598,63 @@
        "amount": "none",
        "applies_to": "target",
        "expires_on": "END_OF_CURRENT_TURN"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "self": "inside domain of collapse",
+     "effects": [
+      {
+       "type": "object_damage",
+       "inside": "Domain of Collapse",
+       "needs_any": [
+        "temporary_barrier",
+        "barrier",
+        "formation_anchor",
+        "construct"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "at_least": "cl"
+      },
+      {
+       "type": "extra_targets",
+       "who": "any",
+       "count": "any",
+       "choose": false,
+       "sight": false,
+       "range_ft": 60,
+       "requires_state": "inside domain of collapse",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "kind summoned construct"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ],
+           "at_least": "cl"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -2522,7 +2693,10 @@
    },
    "target": null,
    "text_sha256": "3faebf5d3c3184f9d8ca7db332bfda5ed2faec12a68daa98e5106751904d7785",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.unmaking.core_unraveling_execution#hollowing_field": {
    "activation": {
@@ -2534,7 +2708,6 @@
    "effects": [
     {
      "type": "zone",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:96",
      "triggers": [
       {
        "on": [
@@ -2564,8 +2737,7 @@
            "type": "healing_reduction",
            "amount": "none",
            "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/75_unmaking.md:96"
+           "duration": "until_start_of_your_next_turn"
           }
          ],
          "on_success": [
@@ -2585,7 +2757,36 @@
        ]
       }
      ],
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "name": "Hollowing Field",
+     "profile": {
+      "double_damage": [
+       "object"
+      ],
+      "double_damage_from": "unmaking"
+     },
+     "inside": [
+      {
+       "id": "hollowing",
+       "who": "any",
+       "is": "kind summoned construct",
+       "name": "Hollowing Field",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "vulnerability",
+          "damage_types": [
+           "FORCE",
+           "NECROTIC"
+          ],
+          "aspects": [
+           "tianxia.aspect.unmaking"
+          ]
+         }
+        ]
+       }
+      }
+     ]
     }
    ],
    "options": [],
@@ -2618,7 +2819,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "2ef62d4037e639a88b7249423294e7e81a77064d182685cdb8c3c66a3243d2b8",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#hollow_the_armor": {
    "effects": [
@@ -2873,7 +3074,10 @@
     "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
    },
    "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#shred_the_temporary_shape": {
    "effects": [
@@ -3108,7 +3312,10 @@
    },
    "target": null,
    "text_sha256": "191a225a22f9068f994e60ca46c95cf95d1cb8d01243413ab0b772118b79ac72",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.unmaking.third_fourth_ruin_forms#third_ruin_form_severing_wave": {
    "effects": [
@@ -3317,7 +3524,10 @@
     "text": "One summon, puppet, clone, spirit projection, construct, or temporary body"
    },
    "text_sha256": "39021dec76b6299c0419a2786ba9b2ee0ab4d52fabc019bdd17f9c5967c402e2",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.unmaking.the_moment_nothing_answers": {
    "effects": [
@@ -3559,7 +3769,10 @@
     "text": "One creature, Barrier, Construct, Formation node, or vessel"
    },
    "text_sha256": "f5be9c06ff76e7f1f8bb6980ef2740c07911736804bde5ae62c4c494d455604b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

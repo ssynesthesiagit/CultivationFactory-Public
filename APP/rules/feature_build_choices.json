@@ -1,4 +1,170 @@
 {
+  "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist": {
+    "source_id": "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist",
+    "name": "Profile Specialist: weapon profile",
+    "options": [
+      {
+        "id": "jian",
+        "name": "Jian",
+        "grants": {}
+      },
+      {
+        "id": "bi_shou",
+        "name": "Bi Shou",
+        "grants": {}
+      },
+      {
+        "id": "cha_hu_cha",
+        "name": "Cha / Hu Cha",
+        "grants": {}
+      },
+      {
+        "id": "chui",
+        "name": "Chui",
+        "grants": {}
+      },
+      {
+        "id": "dan_gong",
+        "name": "Dan Gong",
+        "grants": {}
+      },
+      {
+        "id": "dao",
+        "name": "Dao",
+        "grants": {}
+      },
+      {
+        "id": "duan_cha",
+        "name": "Duan Cha",
+        "grants": {}
+      },
+      {
+        "id": "duan_dao",
+        "name": "Duan Dao",
+        "grants": {}
+      },
+      {
+        "id": "duan_jian",
+        "name": "Duan Jian",
+        "grants": {}
+      },
+      {
+        "id": "emei_ci",
+        "name": "Emei Ci",
+        "grants": {}
+      },
+      {
+        "id": "fei_biao",
+        "name": "Fei Biao",
+        "grants": {}
+      },
+      {
+        "id": "fu",
+        "name": "Fu",
+        "grants": {}
+      },
+      {
+        "id": "ge",
+        "name": "Ge",
+        "grants": {}
+      },
+      {
+        "id": "gong_jian",
+        "name": "Gong Jian",
+        "grants": {}
+      },
+      {
+        "id": "gou_shuang_gou",
+        "name": "Gou",
+        "grants": {}
+      },
+      {
+        "id": "guandao_yanyuedao",
+        "name": "Guandao",
+        "grants": {}
+      },
+      {
+        "id": "gun",
+        "name": "Gun",
+        "grants": {}
+      },
+      {
+        "id": "hu_die_dao",
+        "name": "Hu Die Dao",
+        "grants": {}
+      },
+      {
+        "id": "ji",
+        "name": "Ji",
+        "grants": {}
+      },
+      {
+        "id": "jie_bian",
+        "name": "Jie Bian",
+        "grants": {}
+      },
+      {
+        "id": "liu_xing_chui",
+        "name": "Liu Xing Chui",
+        "grants": {}
+      },
+      {
+        "id": "mao",
+        "name": "Mao",
+        "grants": {}
+      },
+      {
+        "id": "nu_gong",
+        "name": "Nu Gong",
+        "grants": {}
+      },
+      {
+        "id": "qiang",
+        "name": "Qiang",
+        "grants": {}
+      },
+      {
+        "id": "san_jie_gun",
+        "name": "San Jie Gun",
+        "grants": {}
+      },
+      {
+        "id": "sheng_biao",
+        "name": "Sheng Biao",
+        "grants": {}
+      },
+      {
+        "id": "tie_bian",
+        "name": "Tie Bian",
+        "grants": {}
+      },
+      {
+        "id": "tie_chi",
+        "name": "Tie Chi",
+        "grants": {}
+      },
+      {
+        "id": "tie_jian",
+        "name": "Tie Jian",
+        "grants": {}
+      },
+      {
+        "id": "tong_zhu",
+        "name": "Tong Zhu",
+        "grants": {}
+      },
+      {
+        "id": "yue_ya_chan",
+        "name": "Yue Ya Chan",
+        "grants": {}
+      },
+      {
+        "id": "zi_wu",
+        "name": "Zi-Wu",
+        "grants": {}
+      }
+    ]
+  },
   "FORMATIONS_BASE_FORMATION_TRAINING": {
     "source_id": "FORMATIONS_BASE_FORMATION_TRAINING",
     "name": "Formation Training",
@@ -2830,10 +2996,26 @@
         "name": "Jade Tortoise Gift",
         "grants": {}
       },
-      {"id": "fox+deception", "name": "Fox Gift: Deception", "grants": {}},
-      {"id": "fox+insight", "name": "Fox Gift: Insight", "grants": {}},
-      {"id": "fox+performance", "name": "Fox Gift: Performance", "grants": {}},
-      {"id": "fox+persuasion", "name": "Fox Gift: Persuasion", "grants": {}}
+      {
+        "id": "fox+deception",
+        "name": "Fox Gift: Deception",
+        "grants": {}
+      },
+      {
+        "id": "fox+insight",
+        "name": "Fox Gift: Insight",
+        "grants": {}
+      },
+      {
+        "id": "fox+performance",
+        "name": "Fox Gift: Performance",
+        "grants": {}
+      },
+      {
+        "id": "fox+persuasion",
+        "name": "Fox Gift: Persuasion",
+        "grants": {}
+      }
     ]
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.three_common_vessels": {
@@ -3855,6 +4037,162 @@
       }
     ]
   },
+  "tianxia.tradition.spirit.miko.feature.minor_kami_favor": {
+    "source_id": "tianxia.tradition.spirit.miko.feature.minor_kami_favor",
+    "name": "Two Minor Kami Favors",
+    "options": [
+      {
+        "id": "clear_water+guiding_wind",
+        "name": "Clear Water / Guiding Wind",
+        "grants": {
+          "known": [
+            "clear_water",
+            "guiding_wind"
+          ]
+        }
+      },
+      {
+        "id": "clear_water+hearth",
+        "name": "Clear Water / Hearth",
+        "grants": {
+          "known": [
+            "clear_water",
+            "hearth"
+          ]
+        }
+      },
+      {
+        "id": "clear_water+harvest",
+        "name": "Clear Water / Harvest",
+        "grants": {
+          "known": [
+            "clear_water",
+            "harvest"
+          ]
+        }
+      },
+      {
+        "id": "clear_water+lantern",
+        "name": "Clear Water / Lantern",
+        "grants": {
+          "known": [
+            "clear_water",
+            "lantern"
+          ]
+        }
+      },
+      {
+        "id": "clear_water+shrine_hound",
+        "name": "Clear Water / Shrine Hound",
+        "grants": {
+          "known": [
+            "clear_water",
+            "shrine_hound"
+          ]
+        }
+      },
+      {
+        "id": "guiding_wind+hearth",
+        "name": "Guiding Wind / Hearth",
+        "grants": {
+          "known": [
+            "guiding_wind",
+            "hearth"
+          ]
+        }
+      },
+      {
+        "id": "guiding_wind+harvest",
+        "name": "Guiding Wind / Harvest",
+        "grants": {
+          "known": [
+            "guiding_wind",
+            "harvest"
+          ]
+        }
+      },
+      {
+        "id": "guiding_wind+lantern",
+        "name": "Guiding Wind / Lantern",
+        "grants": {
+          "known": [
+            "guiding_wind",
+            "lantern"
+          ]
+        }
+      },
+      {
+        "id": "guiding_wind+shrine_hound",
+        "name": "Guiding Wind / Shrine Hound",
+        "grants": {
+          "known": [
+            "guiding_wind",
+            "shrine_hound"
+          ]
+        }
+      },
+      {
+        "id": "hearth+harvest",
+        "name": "Hearth / Harvest",
+        "grants": {
+          "known": [
+            "hearth",
+            "harvest"
+          ]
+        }
+      },
+      {
+        "id": "hearth+lantern",
+        "name": "Hearth / Lantern",
+        "grants": {
+          "known": [
+            "hearth",
+            "lantern"
+          ]
+        }
+      },
+      {
+        "id": "hearth+shrine_hound",
+        "name": "Hearth / Shrine Hound",
+        "grants": {
+          "known": [
+            "hearth",
+            "shrine_hound"
+          ]
+        }
+      },
+      {
+        "id": "harvest+lantern",
+        "name": "Harvest / Lantern",
+        "grants": {
+          "known": [
+            "harvest",
+            "lantern"
+          ]
+        }
+      },
+      {
+        "id": "harvest+shrine_hound",
+        "name": "Harvest / Shrine Hound",
+        "grants": {
+          "known": [
+            "harvest",
+            "shrine_hound"
+          ]
+        }
+      },
+      {
+        "id": "lantern+shrine_hound",
+        "name": "Lantern / Shrine Hound",
+        "grants": {
+          "known": [
+            "lantern",
+            "shrine_hound"
+          ]
+        }
+      }
+    ]
+  },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian": {
     "source_id": "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian",
     "name": "Known Venom Strains",
@@ -4141,5 +4479,781 @@
         }
       }
     ]
+  },
+  "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE": {
+    "source_id": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+    "name": "Spirit Nature",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.spirit_companions",
+      "field": "spirit_natures"
+    },
+    "options": [
+      {
+        "id": "air",
+        "name": "Air",
+        "grants": {
+          "spirit_natures": [
+            "air"
+          ]
+        }
+      },
+      {
+        "id": "alchemy",
+        "name": "Alchemy",
+        "grants": {
+          "spirit_natures": [
+            "alchemy"
+          ]
+        }
+      },
+      {
+        "id": "ash",
+        "name": "Ash",
+        "grants": {
+          "spirit_natures": [
+            "ash"
+          ]
+        }
+      },
+      {
+        "id": "athletics",
+        "name": "Athletics",
+        "grants": {
+          "spirit_natures": [
+            "athletics"
+          ]
+        }
+      },
+      {
+        "id": "axes",
+        "name": "Axe",
+        "grants": {
+          "spirit_natures": [
+            "axes"
+          ]
+        }
+      },
+      {
+        "id": "barrage",
+        "name": "Barrage",
+        "grants": {
+          "spirit_natures": [
+            "barrage"
+          ]
+        }
+      },
+      {
+        "id": "beastmastery",
+        "name": "Beastmastery",
+        "grants": {
+          "spirit_natures": [
+            "beastmastery"
+          ]
+        }
+      },
+      {
+        "id": "beauty",
+        "name": "Beauty",
+        "grants": {
+          "spirit_natures": [
+            "beauty"
+          ]
+        }
+      },
+      {
+        "id": "berserker",
+        "name": "Berserker",
+        "grants": {
+          "spirit_natures": [
+            "berserker"
+          ]
+        }
+      },
+      {
+        "id": "blacksmith",
+        "name": "Blacksmith",
+        "grants": {
+          "spirit_natures": [
+            "blacksmith"
+          ]
+        }
+      },
+      {
+        "id": "blood",
+        "name": "Blood",
+        "grants": {
+          "spirit_natures": [
+            "blood"
+          ]
+        }
+      },
+      {
+        "id": "brute",
+        "name": "Brute",
+        "grants": {
+          "spirit_natures": [
+            "brute"
+          ]
+        }
+      },
+      {
+        "id": "chains",
+        "name": "Chains",
+        "grants": {
+          "spirit_natures": [
+            "chains"
+          ]
+        }
+      },
+      {
+        "id": "daemonic_cultivation",
+        "name": "Daemon",
+        "grants": {
+          "spirit_natures": [
+            "daemonic_cultivation"
+          ]
+        }
+      },
+      {
+        "id": "dark",
+        "name": "Darkness",
+        "grants": {
+          "spirit_natures": [
+            "dark"
+          ]
+        }
+      },
+      {
+        "id": "death",
+        "name": "Death",
+        "grants": {
+          "spirit_natures": [
+            "death"
+          ]
+        }
+      },
+      {
+        "id": "destruction",
+        "name": "Destruction",
+        "grants": {
+          "spirit_natures": [
+            "destruction"
+          ]
+        }
+      },
+      {
+        "id": "disease",
+        "name": "Disease",
+        "grants": {
+          "spirit_natures": [
+            "disease"
+          ]
+        }
+      },
+      {
+        "id": "dreams",
+        "name": "Dreams",
+        "grants": {
+          "spirit_natures": [
+            "dreams"
+          ]
+        }
+      },
+      {
+        "id": "drunken_style",
+        "name": "Drunken Master",
+        "grants": {
+          "spirit_natures": [
+            "drunken_style"
+          ]
+        }
+      },
+      {
+        "id": "dual_wielding",
+        "name": "Twin Weapons",
+        "grants": {
+          "spirit_natures": [
+            "dual_wielding"
+          ]
+        }
+      },
+      {
+        "id": "earth",
+        "name": "Earth",
+        "grants": {
+          "spirit_natures": [
+            "earth"
+          ]
+        }
+      },
+      {
+        "id": "equipment",
+        "name": "Armaments",
+        "grants": {
+          "spirit_natures": [
+            "equipment"
+          ]
+        }
+      },
+      {
+        "id": "fate",
+        "name": "Fate",
+        "grants": {
+          "spirit_natures": [
+            "fate"
+          ]
+        }
+      },
+      {
+        "id": "fire",
+        "name": "Fire",
+        "grants": {
+          "spirit_natures": [
+            "fire"
+          ]
+        }
+      },
+      {
+        "id": "flowers",
+        "name": "Flowers",
+        "grants": {
+          "spirit_natures": [
+            "flowers"
+          ]
+        }
+      },
+      {
+        "id": "flowing_river",
+        "name": "Flowing River",
+        "grants": {
+          "spirit_natures": [
+            "flowing_river"
+          ]
+        }
+      },
+      {
+        "id": "force",
+        "name": "Force",
+        "grants": {
+          "spirit_natures": [
+            "force"
+          ]
+        }
+      },
+      {
+        "id": "formations",
+        "name": "Formations",
+        "grants": {
+          "spirit_natures": [
+            "formations"
+          ]
+        }
+      },
+      {
+        "id": "glass",
+        "name": "Glass",
+        "grants": {
+          "spirit_natures": [
+            "glass"
+          ]
+        }
+      },
+      {
+        "id": "gravity",
+        "name": "Gravity",
+        "grants": {
+          "spirit_natures": [
+            "gravity"
+          ]
+        }
+      },
+      {
+        "id": "guardian",
+        "name": "Guardian",
+        "grants": {
+          "spirit_natures": [
+            "guardian"
+          ]
+        }
+      },
+      {
+        "id": "harvesting_gathering",
+        "name": "Harvest",
+        "grants": {
+          "spirit_natures": [
+            "harvesting_gathering"
+          ]
+        }
+      },
+      {
+        "id": "hunger",
+        "name": "Hunger",
+        "grants": {
+          "spirit_natures": [
+            "hunger"
+          ]
+        }
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "grants": {
+          "spirit_natures": [
+            "ice"
+          ]
+        }
+      },
+      {
+        "id": "illusion",
+        "name": "Illusion",
+        "grants": {
+          "spirit_natures": [
+            "illusion"
+          ]
+        }
+      },
+      {
+        "id": "imbuement",
+        "name": "Imbuement",
+        "grants": {
+          "spirit_natures": [
+            "imbuement"
+          ]
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "grants": {
+          "spirit_natures": [
+            "ink"
+          ]
+        }
+      },
+      {
+        "id": "iron_fist",
+        "name": "Iron Fist",
+        "grants": {
+          "spirit_natures": [
+            "iron_fist"
+          ]
+        }
+      },
+      {
+        "id": "jester",
+        "name": "Jester",
+        "grants": {
+          "spirit_natures": [
+            "jester"
+          ]
+        }
+      },
+      {
+        "id": "karma",
+        "name": "Karma",
+        "grants": {
+          "spirit_natures": [
+            "karma"
+          ]
+        }
+      },
+      {
+        "id": "life",
+        "name": "Life",
+        "grants": {
+          "spirit_natures": [
+            "life"
+          ]
+        }
+      },
+      {
+        "id": "lightning",
+        "name": "Lightning",
+        "grants": {
+          "spirit_natures": [
+            "lightning"
+          ]
+        }
+      },
+      {
+        "id": "magma",
+        "name": "Magma",
+        "grants": {
+          "spirit_natures": [
+            "magma"
+          ]
+        }
+      },
+      {
+        "id": "metal",
+        "name": "Metal",
+        "grants": {
+          "spirit_natures": [
+            "metal"
+          ]
+        }
+      },
+      {
+        "id": "monkey_style",
+        "name": "Monkey",
+        "grants": {
+          "spirit_natures": [
+            "monkey_style"
+          ]
+        }
+      },
+      {
+        "id": "music",
+        "name": "Music",
+        "grants": {
+          "spirit_natures": [
+            "music"
+          ]
+        }
+      },
+      {
+        "id": "poison",
+        "name": "Poison",
+        "grants": {
+          "spirit_natures": [
+            "poison"
+          ]
+        }
+      },
+      {
+        "id": "pressure_points",
+        "name": "Pressure Points",
+        "grants": {
+          "spirit_natures": [
+            "pressure_points"
+          ]
+        }
+      },
+      {
+        "id": "protection",
+        "name": "Protection",
+        "grants": {
+          "spirit_natures": [
+            "protection"
+          ]
+        }
+      },
+      {
+        "id": "puppetry",
+        "name": "Puppetry",
+        "grants": {
+          "spirit_natures": [
+            "puppetry"
+          ]
+        }
+      },
+      {
+        "id": "qiweaving",
+        "name": "Qiweaving",
+        "grants": {
+          "spirit_natures": [
+            "qiweaving"
+          ]
+        }
+      },
+      {
+        "id": "radiance",
+        "name": "Radiance",
+        "grants": {
+          "spirit_natures": [
+            "radiance"
+          ]
+        }
+      },
+      {
+        "id": "retribution",
+        "name": "Retribution",
+        "grants": {
+          "spirit_natures": [
+            "retribution"
+          ]
+        }
+      },
+      {
+        "id": "sabers",
+        "name": "Saber",
+        "grants": {
+          "spirit_natures": [
+            "sabers"
+          ]
+        }
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "grants": {
+          "spirit_natures": [
+            "sand"
+          ]
+        }
+      },
+      {
+        "id": "scoundrel",
+        "name": "Scoundrel",
+        "grants": {
+          "spirit_natures": [
+            "scoundrel"
+          ]
+        }
+      },
+      {
+        "id": "sect_stewardship",
+        "name": "Sect Stewardship",
+        "grants": {
+          "spirit_natures": [
+            "sect_stewardship"
+          ]
+        }
+      },
+      {
+        "id": "shadow",
+        "name": "Shadow",
+        "grants": {
+          "spirit_natures": [
+            "shadow"
+          ]
+        }
+      },
+      {
+        "id": "shield",
+        "name": "Shield",
+        "grants": {
+          "spirit_natures": [
+            "shield"
+          ]
+        }
+      },
+      {
+        "id": "smoke",
+        "name": "Smoke",
+        "grants": {
+          "spirit_natures": [
+            "smoke"
+          ]
+        }
+      },
+      {
+        "id": "sniper",
+        "name": "Sniper",
+        "grants": {
+          "spirit_natures": [
+            "sniper"
+          ]
+        }
+      },
+      {
+        "id": "sound",
+        "name": "Sound",
+        "grants": {
+          "spirit_natures": [
+            "sound"
+          ]
+        }
+      },
+      {
+        "id": "source",
+        "name": "Source",
+        "grants": {
+          "spirit_natures": [
+            "source"
+          ]
+        }
+      },
+      {
+        "id": "space",
+        "name": "Space",
+        "grants": {
+          "spirit_natures": [
+            "space"
+          ]
+        }
+      },
+      {
+        "id": "spear",
+        "name": "Spear",
+        "grants": {
+          "spirit_natures": [
+            "spear"
+          ]
+        }
+      },
+      {
+        "id": "stars",
+        "name": "Stars",
+        "grants": {
+          "spirit_natures": [
+            "stars"
+          ]
+        }
+      },
+      {
+        "id": "sword",
+        "name": "Sword",
+        "grants": {
+          "spirit_natures": [
+            "sword"
+          ]
+        }
+      },
+      {
+        "id": "talismans",
+        "name": "Talismans",
+        "grants": {
+          "spirit_natures": [
+            "talismans"
+          ]
+        }
+      },
+      {
+        "id": "the_hidden_eye",
+        "name": "Hidden Eye",
+        "grants": {
+          "spirit_natures": [
+            "the_hidden_eye"
+          ]
+        }
+      },
+      {
+        "id": "the_piercing_needle",
+        "name": "Piercing Needle",
+        "grants": {
+          "spirit_natures": [
+            "the_piercing_needle"
+          ]
+        }
+      },
+      {
+        "id": "thread",
+        "name": "Thread",
+        "grants": {
+          "spirit_natures": [
+            "thread"
+          ]
+        }
+      },
+      {
+        "id": "trap",
+        "name": "Traps",
+        "grants": {
+          "spirit_natures": [
+            "trap"
+          ]
+        }
+      },
+      {
+        "id": "unmaking",
+        "name": "Unmaking",
+        "grants": {
+          "spirit_natures": [
+            "unmaking"
+          ]
+        }
+      },
+      {
+        "id": "verdant_growth",
+        "name": "Verdant Growth",
+        "grants": {
+          "spirit_natures": [
+            "verdant_growth"
+          ]
+        }
+      },
+      {
+        "id": "void",
+        "name": "Void",
+        "grants": {
+          "spirit_natures": [
+            "void"
+          ]
+        }
+      },
+      {
+        "id": "warleader",
+        "name": "Warleader",
+        "grants": {
+          "spirit_natures": [
+            "warleader"
+          ]
+        }
+      },
+      {
+        "id": "water",
+        "name": "Water",
+        "grants": {
+          "spirit_natures": [
+            "water"
+          ]
+        }
+      },
+      {
+        "id": "wax",
+        "name": "Wax",
+        "grants": {
+          "spirit_natures": [
+            "wax"
+          ]
+        }
+      },
+      {
+        "id": "weapons",
+        "name": "Weapons",
+        "grants": {
+          "spirit_natures": [
+            "weapons"
+          ]
+        }
+      },
+      {
+        "id": "weather",
+        "name": "Weather",
+        "grants": {
+          "spirit_natures": [
+            "weather"
+          ]
+        }
+      },
+      {
+        "id": "wrestling",
+        "name": "Wrestling",
+        "grants": {
+          "spirit_natures": [
+            "wrestling"
+          ]
+        }
+      },
+      {
+        "id": "yang",
+        "name": "Yang",
+        "grants": {
+          "spirit_natures": [
+            "yang"
+          ]
+        }
+      },
+      {
+        "id": "yin",
+        "name": "Yin",
+        "grants": {
+          "spirit_natures": [
+            "yin"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#dual_nature_expression": {
+    "source_id": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#dual_nature_expression",
+    "name": "Second Spirit Nature",
+    "adds_to": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+    "acquisition": {
+      "talent_id": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths",
+      "field": "spirit_natures"
+    },
+    "options_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
   }
 }

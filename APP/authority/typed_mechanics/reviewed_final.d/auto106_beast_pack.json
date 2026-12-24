@@ -270,7 +270,10 @@
    ],
    "target": {
     "kind": "self"
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

@@ -305,7 +305,10 @@
     "requires_mark": "Growth Mark",
     "mark_count": 3
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST": {
    "area": {
@@ -457,7 +460,10 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree_sovereign_form": {
    "text_sha256": "a08fe2d3b7d09cb9c0c4f9c62d5ef2adeff982c6b53e41181161811046012a7a",
@@ -611,6 +617,10 @@
       }
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity": {
@@ -702,7 +712,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#orchard_of_bitter_medicine": {
    "text_sha256": "8289b65863c5046f2a2eadafe69425a9f3c8dc48a36b8f7a9c8de76f624b75ef",
@@ -1186,7 +1199,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.void.core_void_nullification#void_meridian_seal": {
    "text_sha256": "48cd0bcb36197b60bbbde9341c72bb5a354f0460cf6f31371d1d36997bc8e03f",
@@ -1838,7 +1854,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.void.void_sovereign_incarnation_sovereign_form": {
    "text_sha256": "0e18dea2e4f1dda46153b3f8592be67aecd8f2af02c999d65a413a10234384df",
@@ -1953,6 +1972,10 @@
       "targets": 2
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.void.core_void_nullification#hollow_path_step": {

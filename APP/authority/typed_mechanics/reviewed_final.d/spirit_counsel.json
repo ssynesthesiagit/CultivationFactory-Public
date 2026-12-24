@@ -22,7 +22,7 @@
    "use_limit": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.ethical-exorcist": {
    "effects": [],
@@ -45,46 +45,7 @@
    "min_cp_cost": null,
    "text_sha256": "7c2d148d05c3055bee5ecd13910b9ed5f2636aae7d1e72c6bb1e2d2649e58a53",
    "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal"
-     ],
-     "options": [
-      {
-       "label": "To free, calm or release it: Advantage",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "self",
-         "roll_target": {
-          "kind": "check",
-          "next": true,
-          "checks": [
-           "Cultivation"
-          ]
-         },
-         "duration": "until_end_of_turn"
-        },
-        {
-         "type": "aspect_check",
-         "applies_to": "target",
-         "name": "Break the Cruel Seal",
-         "dc_of": "maker",
-         "condition": "bound_spirit",
-         "on_success": [
-          {
-           "type": "remove_condition",
-           "applies_to": "target",
-           "condition": "bound_spirit"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "upgrades": null
   }
  }
 }

@@ -25,7 +25,11 @@
    "effects": [],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:214",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Utility",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.air.breath_of_no_distance_world_wind_road_utility#world_wind_road": {
    "text_sha256": "603c247ab19d1e5cdca89ea328a93b0c1d0f415b183bd77ad9a3093e51338b70",
@@ -51,7 +55,11 @@
    "effects": [],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:215",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Utility",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.air.clear_the_air_flowing_step#clear_the_air": {
    "text_sha256": "3521e7bd14e235315285a5a12644c2a6c9d81de708ba328b082518570744fa89",
@@ -3277,7 +3285,10 @@
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:141",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#the_burden_of_ten_thousand_steps": {
    "text_sha256": "37ab5341340bfeb47e1eea08f6c13d1fd88883d50b7410127d3db1d95cb51516",
@@ -3392,7 +3403,10 @@
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:133",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#registrar_star_auspice": {
    "text_sha256": "afb2c51977d3358c5eaab75c97ed5f9f3bd36df749fb860455a56475042a8a5e",
@@ -4010,9 +4024,9 @@
       "amount": 24
      },
      "rule": {
-      "sealed": true,
       "speed_zero": true,
-      "death_saves_held": true
+      "death_saves_held": true,
+      "cover": 99
      }
     },
     {
@@ -4030,7 +4044,10 @@
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#i_will_come": {
    "text_sha256": "6154aabefd06439b93f325a84a4bbaf4169ff88e8d6955fa91dbbb6aab2867e5",
@@ -4078,7 +4095,10 @@
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:121",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#guardian_s_reprisal": {
    "text_sha256": "57d3b79b09cb212fa083ef809d1c9ac4fe80c92fef4ef683c0e33c25ba342f9b",
@@ -4861,7 +4881,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:75",
    "origin": "reviewed"
   },
@@ -5024,7 +5044,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
    "origin": "reviewed"
   },
@@ -5117,7 +5137,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:106",
    "origin": "reviewed"
   },
@@ -5297,7 +5317,10 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "kind": "ally_or_self",
+    "text": "One ally"
+   },
    "effects": [
     {
      "type": "ac_bonus",
@@ -5306,13 +5329,27 @@
      "duration": "concentration"
     },
     {
-     "type": "temp_hp",
+     "type": "condition",
+     "condition": "sovereign_halo",
      "applies_to": "target",
-     "flat": 25,
-     "duration": "concentration"
+     "duration": "concentration",
+     "condition_data": {
+      "label": "Halo of the Merciful Sovereign: Resistance to all damage from Unclean foes; it absorbs the first 25 damage",
+      "absorbs": 25,
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "kind": "resistance",
+         "from_kinds": [
+          "unclean"
+         ]
+        }
+       ]
+      }
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
    "origin": "reviewed"
   },
@@ -5510,10 +5547,11 @@
         }
        ]
       }
-     ]
+     ],
+     "applies_to": "creatures_in_area"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:94",
    "origin": "reviewed"
   },
@@ -5860,13 +5898,16 @@
       "frightened",
       "deafened",
       "confused",
-      "possessed"
+      "possessed",
+      "compelled",
+      "commanded"
      ],
      "count": "pb",
-     "choose_targets": true
+     "choose_targets": true,
+     "advantage": "lower_realm"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:70",
    "origin": "reviewed"
   },
@@ -6432,6 +6473,7 @@
      "type": "on_event",
      "event": "own_turn_start",
      "by": "self",
+     "unless": "spear_sovereign_incarnation",
      "effects": [
       {
        "type": "choose_effects",
@@ -6447,19 +6489,6 @@
            "label": "Hold the Line",
            "applies_to": "self",
            "duration": "until_start_of_next_turn"
-          },
-          {
-           "type": "advantage",
-           "applies_to": "self",
-           "duration": "until_start_of_next_turn",
-           "roll_target": {
-            "kind": "save",
-            "against": [
-             "forced_movement"
-            ],
-            "abilities": [],
-            "next": false
-           }
           }
          ]
         },
@@ -6472,6 +6501,10 @@
            "label": "Pierce the Line",
            "applies_to": "self",
            "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "free_feet",
+           "quiet": 5
           }
          ]
         }
@@ -6485,8 +6518,7 @@
      "event": "attacked",
      "by": "enemy",
      "on": "self",
-     "by_within_ft": 10,
-     "melee": true,
+     "by_within_ft": "reach",
      "while": "hold_the_line",
      "effects": [
       {
@@ -6498,7 +6530,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:57",
    "origin": "reviewed"
   },
@@ -6562,7 +6594,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:58",
    "origin": "reviewed"
   },
@@ -6628,108 +6660,18 @@
      "count": 2,
      "options": [
       {
-       "label": "Necrotic",
+       "label": "nature",
        "effects": [
         {
          "type": "resistance",
          "applies_to": "self",
          "damage_types": [
-          "necrotic"
+          "nature"
          ],
          "duration": "one_minute"
         }
-       ]
-      },
-      {
-       "label": "Psychic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "psychic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Cold",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "cold"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Fire",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "fire"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Lightning",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Radiant",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "radiant"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Poison",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "poison"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Force",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "force"
-         ],
-         "duration": "one_minute"
-        }
-       ]
+       ],
+       "each_nature": true
       }
      ]
     },
@@ -6762,14 +6704,7 @@
        "type": "extra_damage",
        "applies_to": "target",
        "damage_types": [
-        "necrotic",
-        "psychic",
-        "cold",
-        "fire",
-        "lightning",
-        "radiant",
-        "poison",
-        "force"
+        "nature"
        ],
        "dice": {
         "count": 3,
@@ -6783,9 +6718,17 @@
      "while": "avatar_hosting"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:106",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ],
+   "expression": {
+    "quick_in": "avatar_hosting"
+   },
+   "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#sovereign_nature_expression": {
    "text_sha256": "e83f1be1ea026effa63f1b116a238e34041e981c533752b6305dcc2beee826e7",
@@ -6809,9 +6752,13 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:110",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "expression": {
+    "realm": "Core Formation"
+   },
+   "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
   },
   "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#great_spirit_covenant": {
    "text_sha256": "f9239028e23fd72b7ae311f2095fff3c0c68eae911bf20e25738e3a01e3a2b59",
@@ -7098,7 +7045,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "one_minute",
+     "duration": "concentration",
      "origin": "model_v2"
     },
     {
@@ -7119,7 +7066,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "involuntary teleportation/displacement",
-     "duration": "one_minute",
+     "duration": "concentration",
      "origin": "model_v2"
     },
     {
@@ -7133,11 +7080,95 @@
      "applies_to": "self",
      "flat": 2,
      "duration": "concentration"
+    },
+    {
+     "type": "mark",
+     "mark": "Guard Star",
+     "applies_to": "self",
+     "duration": {
+      "kind": "concentration"
+     },
+     "stacking": 7,
+     "count": "max"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "while": "constellation_guard",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Guard Star",
+       "applies_to": "self"
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "states": [
+        "not marked guard star"
+       ],
+       "effects": [
+        {
+         "type": "end_concentration"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "answers": [
+    {
+     "name": "Constellation Guard: burst of the last star",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An attack hits you while one star is left",
+      "trigger_reading": {
+       "kind": "hit",
+       "where": {
+        "while": "constellation_guard",
+        "self": [
+         "marked guard star",
+         "not marked 2 guard star"
+        ]
+       }
+      }
+     },
+     "cost": [],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "range_ft": 10,
+       "sight": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "radiant"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "end_concentration"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#star_anchor": {
    "text_sha256": "9518450375949e9fd43a5c5521bee42ec52dd10acaccaedb742fb0e6afc4a30c",
@@ -7147,15 +7178,7 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "range": {
     "kind": "self",
     "feet": 0
@@ -7168,10 +7191,221 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "A Star Anchor you planted today stands here: 2 CP",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Star Anchor: which kind",
+         "count": 1,
+         "options": [
+          {
+           "label": "Technique Anchor",
+           "effects": [
+            {
+             "type": "zone",
+             "applies_to": "creatures_in_area",
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "zone_spec": {
+              "name": "Star Anchor",
+              "shape": "sphere",
+              "size_ft": 30,
+              "ask_place": 60,
+              "duration": {
+               "kind": "hours",
+               "amount": 24
+              },
+              "visual": {
+               "material": "light"
+              },
+              "inside": [
+               {
+                "id": "technique_anchor",
+                "who": "self",
+                "name": "Technique Anchor",
+                "rule": {
+                 "cost_plus": {
+                  "amount": -1,
+                  "least": 1,
+                  "only": "first_each_turn",
+                  "aspect": "tianxia.aspect.stars"
+                 }
+                }
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "label": "Observation Anchor",
+           "effects": [
+            {
+             "type": "zone",
+             "applies_to": "creatures_in_area",
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "zone_spec": {
+              "name": "Star Anchor",
+              "shape": "sphere",
+              "size_ft": 30,
+              "ask_place": 60,
+              "duration": {
+               "kind": "hours",
+               "amount": 24
+              },
+              "visual": {
+               "material": "light"
+              }
+             }
+            },
+            {
+             "type": "state",
+             "name": "observation_anchor",
+             "label": "Observation Anchor",
+             "applies_to": "self",
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             }
+            }
+           ]
+          },
+          {
+           "label": "Warning Anchor",
+           "effects": [
+            {
+             "type": "zone",
+             "applies_to": "creatures_in_area",
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "zone_spec": {
+              "name": "Star Anchor",
+              "shape": "sphere",
+              "size_ft": 30,
+              "ask_place": 60,
+              "duration": {
+               "kind": "hours",
+               "amount": 24
+              },
+              "visual": {
+               "material": "light"
+              },
+              "triggers": [
+               {
+                "on": [
+                 "enter"
+                ],
+                "who": "hostile",
+                "effects": [
+                 {
+                  "type": "exposed",
+                  "applies_to": "target",
+                  "benefits": "hidden",
+                  "against": "self",
+                  "duration": "until_start_of_next_turn"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "label": "Wayfinding Anchor",
+           "effects": [
+            {
+             "type": "zone",
+             "applies_to": "creatures_in_area",
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "zone_spec": {
+              "name": "Star Anchor",
+              "shape": "sphere",
+              "size_ft": 30,
+              "ask_place": 60,
+              "duration": {
+               "kind": "hours",
+               "amount": 24
+              },
+              "visual": {
+               "material": "light"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:74",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "while_active": [
+    {
+     "state": "observation_anchor",
+     "name": "Observation Anchor",
+     "economy": "action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "anchor_sight",
+       "label": "Seeing through the Star Anchor",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "rule": {
+        "sees_from": "star anchor"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#celestial_relay": {
    "text_sha256": "b8af84a786563db6202adcd3186fd47bad44613328b40ca1d2a5a00ba68f9572",
@@ -7333,7 +7567,8 @@
      "label": "Star-Drawn Projectile",
      "duration": "until_end_of_turn",
      "rule": {
-      "half_cover_ignored": true
+      "half_cover_ignored": true,
+      "ranged_plus_ft": 60
      },
      "range_for": {
       "STARS_BASE_STARBOLT": 150,
@@ -7382,7 +7617,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:78",
    "origin": "reviewed",
    "modifier": null
@@ -8448,6 +8683,117 @@
    "effects": [
     {
      "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "chosen_weapon",
+       "held": true,
+       "effects": [
+        {
+         "type": "state",
+         "name": "signature_weapon",
+         "label": "Signature Weapon",
+         "applies_to": "self",
+         "duration": "fight"
+        }
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "One Weapon, Ten Thousand Forms: the flexible Method Tag",
+       "count": 1,
+       "options": [
+        {
+         "label": "Guarding Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_guarding",
+           "label": "Signature Weapon: Guarding Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        },
+        {
+         "label": "Pressing Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_pressing",
+           "label": "Signature Weapon: Pressing Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        },
+        {
+         "label": "Measuring Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_measuring",
+           "label": "Signature Weapon: Measuring Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        },
+        {
+         "label": "Hidden Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_hidden",
+           "label": "Signature Weapon: Hidden Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        },
+        {
+         "label": "Hooking Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_hooking",
+           "label": "Signature Weapon: Hooking Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        },
+        {
+         "label": "Pinning Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_pinning",
+           "label": "Signature Weapon: Pinning Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        },
+        {
+         "label": "Breaking Method",
+         "effects": [
+          {
+           "type": "state",
+           "name": "form_breaking",
+           "label": "Signature Weapon: Breaking Method",
+           "applies_to": "self",
+           "duration": "fight"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
      "event": "weapon_method",
      "by": "self",
      "limit": "once_per_turn",
@@ -8463,10 +8809,168 @@
         "force"
        ]
       }
+     ],
+     "weapon_of": "signature_weapon"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_guarding",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Guarding Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Guarding"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_pressing",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Pressing Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Pressing"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_measuring",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Measuring Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Measuring: +1 to hit",
+        "Measuring: Slow"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_hidden",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Hidden Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Hidden"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_hooking",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Hooking Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Hooking: Pull",
+        "Hooking: No reactions",
+        "Hooking: Weapon disadvantage"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_pinning",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Pinning Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Pinning"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "weapon_of": "signature_weapon",
+     "while": "form_breaking",
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Signature Weapon: Breaking Method",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "only": [
+        "Breaking"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:86",
    "origin": "reviewed"
   },
@@ -8491,10 +8995,73 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "optional": true,
+     "limit": "once_per_scene",
+     "once_group": "tianxia.talent.weapons.nascent_soul_cl_15#empty_hand_full_armory",
+     "effects": [
+      {
+       "type": "grab_improvised"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "improvised"
+     ],
+     "effects": [
+      {
+       "type": "choose_method",
+       "name": "Empty Hand, Full Armory",
+       "kinds": [
+        "minor",
+        "major"
+       ],
+       "any_weapon": true,
+       "paid": true
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:87",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "answers": [
+    {
+     "name": "Empty Hand, Full Armory: draw",
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": {
+       "kind": "enters_range",
+       "at_step": true,
+       "melee_reach": true,
+       "where": {
+        "self": "not improvised"
+       }
+      }
+     },
+     "once": "scene",
+     "once_group": "tianxia.talent.weapons.nascent_soul_cl_15#empty_hand_full_armory",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "grab_improvised"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.weapons.nascent_soul_cl_15#sovereign_arsenal_incarnation": {
    "text_sha256": "f4f7cd8d7f62cc88bc2c32adb0fdd07985841a5fe5ac9adf83716623422ca9ea",
@@ -8642,10 +9209,10 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "limit": "once_per_turn",
-     "of": [
-      "weapon"
+     "with": [
+      "$pick"
      ],
+     "limit": "once_per_turn",
      "effects": [
       {
        "type": "temp_hp",
@@ -8655,9 +9222,10 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:61",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "pick_of": "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist"
   },
   "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#spirit_heirloom_method": {
    "text_sha256": "218eb99bb01d06ab1deea803450b1ce37c58c3a895679eca840bffaee9251d0f",
@@ -8713,11 +9281,894 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
+   "effects": [
+    {
+     "pick": "jian",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "jian"
+     ],
+     "name": "Jian",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "self",
+       "roll": "attack",
+       "amount": 2,
+       "vs": true,
+       "consume": "next",
+       "duration": "until_end_of_your_next_turn",
+       "facing": "within 5"
+      }
+     ]
+    },
+    {
+     "pick": "duan_jian",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "duan_jian"
+     ],
+     "name": "Duan Jian",
+     "within_ft": 5,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "label": "Duan Jian"
+      }
+     ]
+    },
+    {
+     "pick": "dao",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "dao"
+     ],
+     "name": "Dao",
+     "walked_ft": 10,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "slashing"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "pick": "hu_die_dao",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "hu_die_dao"
+     ],
+     "name": "Hu Die Dao",
+     "self": "paired",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "attack",
+       "amount": -1,
+       "vs": true,
+       "consume": "until_expiry",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "pick": "gou_shuang_gou",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "gou_shuang_gou"
+     ],
+     "name": "Gou",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "no_opportunity_attacks",
+         "on": "cannot make Opportunity Attacks against you",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "pick": "fu",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "fu"
+     ],
+     "name": "Fu",
+     "subject": "shielded|dodging",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "pick": "tie_jian",
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "with": [
+      "tie_jian"
+     ],
+     "name": "Tie Jian",
+     "margin": 2,
+     "limit": "once_per_short_rest",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Guard Pressured",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "attacked",
+       "amount": -1,
+       "consume": "next",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "pick": "tie_bian",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "tie_bian"
+     ],
+     "name": "Tie Bian",
+     "subject": "armored",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "pick": "chui",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "chui"
+     ],
+     "name": "Chui",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "max_size_cells": 2
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "pick": "tie_chi",
+     "type": "on_event",
+     "event": "technique_used",
+     "x": "self",
+     "name": "Tie Chi",
+     "by": "enemy",
+     "about": "actor",
+     "self": "wielding tie_chi",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Casting",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "pick": "tie_chi",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "tie_chi"
+     ],
+     "name": "Tie Chi",
+     "subject": "marked Casting",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "pick": "bi_shou",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "bi_shou"
+     ],
+     "name": "Bi Shou",
+     "advantage": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "pick": "emei_ci",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "emei_ci"
+     ],
+     "name": "Emei Ci",
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "emei_ci_pinned",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "label": "Emei Ci: no benefit from Hidden",
+        "rule": {
+         "no_benefit_from": [
+          "hidden"
+         ],
+         "against_source": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "pick": "mao",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "mao"
+     ],
+     "name": "Mao",
+     "walked_ft": 20,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "piercing"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "pick": "gun",
+     "type": "on_event",
+     "event": "own_action",
+     "by": "self",
+     "name": "Gun",
+     "action": "dodge",
+     "self": "wielding gun",
+     "effects": [
+      {
+       "type": "state",
+       "name": "gun_ready",
+       "label": "Gun: ready after the Dodge",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "pick": "gun",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "gun"
+     ],
+     "name": "Gun",
+     "while": "gun_ready",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.gun_ready"
+      }
+     ]
+    },
+    {
+     "pick": "guandao_yanyuedao",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "guandao_yanyuedao"
+     ],
+     "name": "Guandao",
+     "effects": [
+      {
+       "type": "if_size_larger",
+       "min_size": "Large",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "yue_ya_chan",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "yue_ya_chan"
+     ],
+     "name": "Yue Ya Chan",
+     "subject": "kind undead|kind spirit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "pick": "cha_hu_cha",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "cha_hu_cha"
+     ],
+     "name": "Cha / Hu Cha",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "roll_modifier",
+         "applies_to": "target",
+         "roll": "attack",
+         "mode": "DISADVANTAGE",
+         "vs": true,
+         "consume": "until_expiry",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "pick": "duan_cha",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "duan_cha"
+     ],
+     "name": "Duan Cha",
+     "within_ft": 5,
+     "effects": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "duan_cha_pinned",
+       "duration": "until_end_of_your_next_turn",
+       "condition_data": {
+        "label": "Duan Cha: pinned",
+        "rule": {
+         "saves_against_it": "ADVANTAGE",
+         "saves_against_of": [
+          "grapple",
+          "shove"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "pick": "ji",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "ji"
+     ],
+     "name": "Ji",
+     "subject": "mounted|flying|hurried",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "pick": "ge",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "ge"
+     ],
+     "name": "Ge",
+     "subject": "moved 5",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Ge",
+         "count": 1,
+         "options": [
+          {
+           "label": "Pull it 10 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "toward"
+            }
+           ]
+          },
+          {
+           "label": "Pull it 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "pick": "liu_xing_chui",
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "with": [
+      "liu_xing_chui"
+     ],
+     "name": "Liu Xing Chui",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "exclude_first": true,
+       "within_ft_of_first": 5,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "damage_types": [
+            "bludgeoning"
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "jie_bian",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "jie_bian"
+     ],
+     "name": "Jie Bian",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "ignore_oa_from_target",
+       "applies_to": "target",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "pick": "san_jie_gun",
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "name": "San Jie Gun",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "self",
+       "roll": "attack",
+       "amount": 2,
+       "consume": "next",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ],
+     "melee": true,
+     "self": "wielding san_jie_gun"
+    },
+    {
+     "pick": "gong_jian",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "gong_jian"
+     ],
+     "name": "Gong Jian",
+     "subject": "not moved 5",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "piercing"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "gong_jian_seen",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "label": "Gong Jian: its square is known",
+        "rule": {
+         "no_benefit_from": [
+          "hidden"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "pick": "nu_gong",
+     "type": "on_event",
+     "event": "aimed",
+     "by": "self",
+     "name": "Nu Gong",
+     "self": [
+      "sheltered",
+      "wielding nu_gong"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "state",
+       "name": "nu_gong_shot",
+       "label": "Nu Gong: Half Cover ignored",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "half_cover_ignored": true
+       }
+      }
+     ]
+    },
+    {
+     "pick": "tong_zhu",
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "with": [
+      "tong_zhu"
+     ],
+     "name": "Tong Zhu",
+     "unseen": true,
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "pick": "fei_biao",
+     "type": "path_passive",
+     "kind": "range_reach",
+     "ft": 10,
+     "group": "fei_biao"
+    }
+   ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:64",
    "origin": "reviewed",
-   "modifier": null
+   "modifier": null,
+   "answers": [
+    {
+     "pick": "zi_wu",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A melee attack misses you",
+      "trigger_reading": {
+       "kind": "missed",
+       "melee_only": true,
+       "where": {
+        "self": "wielding zi_wu"
+       }
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Zi-Wu",
+       "count": 1,
+       "options": [
+        {
+         "label": "Disarm",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "drop_item",
+             "applies_to": "target"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Bind",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "grappled",
+             "duration": "until_removed"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Shove 5 feet",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        },
+        {
+         "label": "Shove Prone",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "prone"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pick": "qiang",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy enters your reach",
+      "trigger_reading": {
+       "kind": "enters_range",
+       "at_step": true,
+       "melee_reach": true,
+       "where": {
+        "self": "wielding qiang"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "opportunity_attack"
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "pick": "dao",
+     "of": [
+      "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist"
+     ],
+     "beside": [
+      "SABERS_BASE_SABER_LINE_PRESSURE"
+     ],
+     "effects": [
+      {
+       "pick": "dao",
+       "type": "on_event",
+       "event": "own_hit",
+       "by": "self",
+       "with": [
+        "dao"
+       ],
+       "name": "Dao",
+       "walked_ft": 10,
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Guard Pressured",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#twofold_waning": {
    "text_sha256": "01378a06cf95a6bbf6dd941808bf783fe17b8a3d3e4c412311816375724c439f",
@@ -9205,21 +10656,47 @@
        "applies_to": "target",
        "duration": "concentration",
        "expires_on": "CONCENTRATION_END"
+      },
+      {
+       "type": "ongoing",
+       "condition": "no_dawn",
+       "condition_label": "No Dawn in the Wound: half its CP recovery",
+       "applies_to": "target",
+       "rule": {
+        "cp_regain": {
+         "half": true
+        }
+       },
+       "duration": "concentration",
+       "expires_on": "CONCENTRATION_END"
       }
      ],
      "on_success": [
       {
        "type": "healing_reduction",
-       "amount": "pb",
        "includes_temp_hp": true,
        "applies_to": "target",
+       "duration": "concentration",
+       "expires_on": "CONCENTRATION_END",
+       "formula": "pb"
+      },
+      {
+       "type": "ongoing",
+       "condition": "no_dawn",
+       "condition_label": "No Dawn in the Wound: less CP recovered",
+       "applies_to": "target",
+       "rule": {
+        "cp_regain": {
+         "less": "pb"
+        }
+       },
        "duration": "concentration",
        "expires_on": "CONCENTRATION_END"
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
    "origin": "reviewed"
   },
@@ -9335,20 +10812,25 @@
          "damage_types": [
           "psychic",
           "radiant",
-          "necrotic",
-          "cold",
-          "fire",
-          "lightning",
-          "poison",
-          "force"
+          "nature"
          ],
          "dice": {
           "count": 4,
           "sides": 8
          }
-        },
+        }
+       ]
+      },
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "any",
+       "effects": [
         {
          "type": "if_creature_kind",
+         "applies_to": "target",
          "kinds": [
           "spirit"
          ],
@@ -9364,12 +10846,16 @@
         }
        ]
       }
-     ]
+     ],
+     "name": "Court Between Breaths"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:109",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.stars.core_stellar_arts#astral_survey_constellation_road_heaven_mirror_star_map": {
    "text_sha256": "28feb3c897e0500d8177b3adbb67028aabae961ec2f475d281c0f1f1de36187a",
@@ -9419,7 +10905,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:62",
    "origin": "reviewed"
   }

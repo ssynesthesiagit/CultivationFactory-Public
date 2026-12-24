@@ -101,7 +101,31 @@
    "min_cp_cost": null,
    "text_sha256": "4c8dcd5d65bdfa9006e009df7a93e757b1bfc88a117e401a3d3da861819d5329",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Named Treasure Recall: call it to your hand",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "recover_weapon",
+       "applies_to": "self",
+       "within_ft": 5280
+      }
+     ]
+    }
+   ]
   }
  }
 }

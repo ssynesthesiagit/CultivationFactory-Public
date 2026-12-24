@@ -120,7 +120,11 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Forbidden",
+    "Nascent Soul"
+   ]
   }
  }
 }

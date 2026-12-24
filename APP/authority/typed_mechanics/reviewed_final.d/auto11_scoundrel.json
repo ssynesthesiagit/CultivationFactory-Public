@@ -5,28 +5,26 @@
    "text_sha256": "1611995869842a795fd4cbf30fcc1fba463bc6f8193f3558af33cf2be9740d36",
    "effects": [
     {
-     "type": "ac_bonus",
+     "type": "condition",
+     "condition": "bob_and_weave",
      "applies_to": "self",
-     "flat": 2,
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:57"
-    },
-    {
-     "type": "save_bonus",
-     "applies_to": "self",
-     "flat": 2,
-     "abilities": [
-      "DEX"
-     ],
-     "duration": "until_start_of_next_turn",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/59_scoundrel.md:57"
+     "condition_data": {
+      "label": "Bob and Weave: Half Cover while you stay beside an ally or object",
+      "rule": {
+       "cover": 2
+      },
+      "lasts_while": "in_line|beside_object"
+     },
+     "duration": "until_start_of_your_next_turn"
     }
    ],
    "activation": {
     "economy": "bonus_action",
-    "requirement": "Hug an adjacent ally or object",
+    "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "modifies": null,
+    "needs": "in_line|beside_object"
    },
    "range": {
     "feet": 0,
@@ -40,7 +38,8 @@
    },
    "target": {
     "text": "Self"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#quick_thievery": {
    "text_sha256": "70e19f5b1d1ee2a051526cba2638cf96147cf492c976605418b3e21e0d64c5e1",
@@ -97,21 +96,33 @@
      },
      "on_success": [
       {
-       "type": "stop_movement"
+       "type": "stop_movement",
+       "seize": true
+      },
+      {
+       "type": "remaining_movement",
+       "applies_to": "target",
+       "flat": -999
       }
-     ],
-     "on_fail": []
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "a moving/charging/teleporting enemy",
+    "trigger": null,
     "trigger_reading": {
      "kind": "moved",
-     "range_ft": 60
-    }
+     "at_step": true,
+     "min_move_ft": 5,
+     "range_ft": 60,
+     "where": {
+      "by": "enemy"
+     }
+    },
+    "modifies": null,
+    "trigger_events": null
    },
    "cost": [
     [
@@ -127,7 +138,70 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Steal Momentum: a teleport",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy near you teleports",
+      "trigger_reading": {
+       "kind": "technique_used",
+       "range_ft": 60,
+       "where": {
+        "by": "enemy",
+        "carries": [
+         "teleport"
+        ]
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "martial_focus",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Sleight of Hand",
+        "label": "Scoundrel Check",
+        "opening": true
+       },
+       "target_check": {
+        "kind": "dc",
+        "basis": "cultivation",
+        "label": "Cultivation Save DC"
+       },
+       "on_success": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        },
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": "speed",
+         "no_oa": true,
+         "label": "Steal Momentum"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "TAL_SCOUNDREL_SCOUNDREL_TRAINING": {
    "text_sha256": "b27857ca02ba34a20f35779b265abb67bf764b33c7da4da4693ce0390c44f0cc",
@@ -313,7 +387,85 @@
    "text_sha256": "18b89e084930847bcf98fe81171be93e12ae6bd93557d28cfdbb37f4de6e09e4",
    "effects": [],
    "modifier": {
-    "effects": [],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Impossible Fastening",
+      "count": 1,
+      "options": [
+       {
+        "label": "Blinded for 1 minute",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "duration": "one_minute"
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "blinded"
+          ],
+          "kind": "certain",
+          "help": true,
+          "name": "Impossible Fastening"
+         }
+        ],
+        "while_target": "blinded"
+       },
+       {
+        "label": "Deafened for 1 minute",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "deafened",
+          "applies_to": "target",
+          "duration": "one_minute"
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "deafened"
+          ],
+          "kind": "certain",
+          "help": true,
+          "name": "Impossible Fastening"
+         }
+        ],
+        "while_target": "deafened"
+       },
+       {
+        "label": "Speed halved and no Reactions for 1 minute",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "fouled",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Fouled: Speed halved and no Reactions",
+           "rule": {
+            "speed_halved": true,
+            "no_reactions": true
+           }
+          },
+          "duration": "one_minute"
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "fouled"
+          ],
+          "kind": "certain",
+          "help": true,
+          "name": "Impossible Fastening"
+         }
+        ],
+        "while_target": "reaction_denied"
+       }
+      ]
+     }
+    ],
     "group": "",
     "limit": "none",
     "martial_focus": true,
@@ -325,7 +477,7 @@
     "targets": [
      "Dirty Trick"
     ],
-    "when": "use"
+    "when": "success"
    },
    "activation": {
     "economy": "passive",
@@ -340,7 +492,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.scoundrel.master_thief_expend_focus": {
    "text_sha256": "a99c6dff10164b87d3c45c703bb92cf7f7ee6615a131a65795f4fe3c652986a7",

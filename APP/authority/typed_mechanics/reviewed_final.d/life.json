@@ -812,7 +812,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -820,7 +820,73 @@
    "target": {
     "text": "One creature bearing 2 of your Dose Marks",
     "requires_mark": "Dose Mark"
-   }
+   },
+   "answers": [
+    {
+     "name": "Deepen the Burden (on hit)",
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "When you hit a creature bearing 2 of your Dose Marks",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "requires_mark": "Dose Mark",
+       "where": {
+        "mark": "Dose Mark",
+        "mark_count": 2
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Dose Mark",
+       "stacking": "PB",
+       "count": 2,
+       "applies_to": "target",
+       "origin": "claude"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Toxin Burden",
+         "stacking": "PB",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "origin": "claude"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "mark",
+         "mark": "Toxin Burden",
+         "stacking": "PB",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_scene"
+         },
+         "origin": "claude"
+        }
+       ],
+       "origin": "model_v2"
+      }
+     ]
+    }
+   ]
   },
   "TAL_CHAINS_CHAIN_LASH_BASE": {
    "text_sha256": "b944d5772266105fb517f1439912707c179cc247033c102410721378c0bdc6d8",
@@ -4634,8 +4700,38 @@
        "result": "failed the save",
        "options": [
         {
-         "label": "Bitter Foundation: Disadvantage on cultivation checks outside the fight",
-         "effects": []
+         "label": "Meridian Numbness: it regains 1 fewer Cultivation Point each time",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "lingering_meridian_venom",
+           "condition_label": "Lingering Meridian Venom: it regains 1 fewer Cultivation Point each time",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "rule": {
+            "cp_regain": {
+             "less": 1
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Bitter Foundation: Disadvantage on its first Cultivation Check each day",
+         "effects": [
+          {
+           "type": "next_d20_mode",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "kinds": [
+            "cultivation"
+           ],
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           }
+          }
+         ]
         },
         {
          "label": "Closed Channels",
@@ -4695,9 +4791,9 @@
    "target": {
     "text": "One Incapacitated creature with at least 1 Toxin Burden from you",
     "requires_mark": "Toxin Burden",
-    "requires_condition": "incapacitated"
+    "requires_state": "incapacitated"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "LIFE_BASE_LIFE_INITIATION": {
    "text_sha256": "1dda2b7ab2386995b9210b022c2fc817b0bfb4bc67a34640b8706f7e8aaad961",

@@ -6,6 +6,8 @@
                                      an area of this name).
   zone field "parts": 3              the area is divided into three by three parts; a creature stepping from one part into another
                                      is a "line_crossed" too ("line": a name of the area).
+  zone field "line": true            the area is itself such a line: a creature stepping onto it crosses it.
+  A mark named in rules/typed_conditions.json "mark_lines" is a line from its maker to its bearer: "line_crossed" for anyone else.
   zone field "closed_in": "<area>"   this area is the ground those lines close in: it changes with them and ends when they are broken.
   zone field "facets": {"name": "Shape", "count": 1, "of": [{"label", "inside", "triggers", "difficult", "visual"}, ...]}
                                      what its maker chooses for this one area; a chosen label is also one of the area's
@@ -14,6 +16,7 @@
 from __future__ import annotations
 
 import copy
+import itertools
 import math
 from typing import Any
 
@@ -111,20 +114,48 @@ def part_centres(zone: Any) -> list[Any]:
 
 def stepped(engine: Any, mover: Any, start: Any, end: Any) -> None:
     """One step of a creature: it crosses a line when it comes onto it, or over it from one side to the other."""
-    from .typed_reactions import on_event
+    from .typed_reactions import on_creature_event
     from .zones import ground_names, typed_zones
+
+    def crossed_line(owner_id: str, names: list[str]) -> None:
+        on_creature_event(engine, mover, "line_crossed", line_owner=owner_id, line=names)
 
     for zone in [zone for zone in typed_zones(engine) if zone.trigger_profile.get("parts")]:
         was, now = part_at(zone, start), part_at(zone, end)
         if was and now and was != now:
-            on_event(engine, {"kind": "line_crossed", "actor": mover, "subject": mover, "line_owner": zone.owner_id, "line": sorted(ground_names(zone))})
+            crossed_line(zone.owner_id, sorted(ground_names(zone)))
+    for zone in [zone for zone in typed_zones(engine) if zone.trigger_profile.get("line")]:
+        if [(cell.x, cell.y) in {(on.x, on.y) for on in zone.affected_cells} for cell in (start, end)] == [False, True]:
+            crossed_line(zone.owner_id, sorted(ground_names(zone)))
     owners = {zone.owner_id: zone.trigger_profile["name"] for zone in typed_zones(engine) if zone.trigger_profile.get("joins")}
     for owner_id, name in owners.items():
         owner = engine.state.actors[owner_id]
         crossed = [pair for pair in lines(engine, owner, name) if _crosses(pair[0].center, pair[1].center, start, end)]
         if crossed:
-            on_event(engine, {"kind": "line_crossed", "actor": mover, "subject": mover, "line_owner": owner_id,
-                              "line": sorted(set().union(*(ground_names(zone) for pair in crossed for zone in pair)))})
+            crossed_line(owner_id, sorted(set().union(*(ground_names(zone) for pair in crossed for zone in pair))))
+
+
+def stepped_over_marks(engine: Any, mover: Any, start: Any, end: Any) -> None:
+    """One step of a creature over the line between a maker and a bearer of a "mark_lines" mark, or between two of a team
+    within reach of whoever answers the line "two allies" (``within_ft``, ``wider``)."""
+    from .event_filters import widest
+    from .typed_executor import mark_condition_id, rules
+    from .typed_reactions import _rows, on_creature_event, on_event
+
+    for owner in [who for who in engine.state.actors.values() if who.active and who.team_id != mover.team_id]:
+        for row in [row for row in _rows(engine, owner.entity_id, "on_event") if row.get("line") == "two allies"]:
+            feet = widest(engine, owner, row, "within_ft")
+            line = [who.position for who in engine.state.actors.values() if who.active and who.team_id == owner.team_id
+                    and engine._distance_actor_to_actor(owner, who) <= feet]
+            if any(_crosses(a, b, start, end) for a, b in itertools.combinations(line, 2)):
+                on_event(engine, {"kind": "line_crossed", "actor": mover, "subject": mover, "line_owner": owner.entity_id, "line": ["two allies"]})
+
+    for name in rules()["mark_lines"]:
+        prefix = mark_condition_id(name, "")
+        for maker_id, bearer in [(mark.condition_id[len(prefix):], bearer) for bearer in engine.state.actors.values()
+                                 for mark in bearer.conditions.values() if mark.condition_id.startswith(prefix)]:
+            if mover.entity_id not in (maker_id, bearer.entity_id) and _crosses(engine.state.actors[maker_id].position, bearer.position, start, end):
+                on_creature_event(engine, mover, "line_crossed", line_owner=maker_id, line=[name])
 
 
 def _side(a: Any, b: Any, p: Any) -> int:

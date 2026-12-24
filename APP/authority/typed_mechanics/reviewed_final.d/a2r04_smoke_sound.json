@@ -40,7 +40,11 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#smoke_mirror_trail": {
    "text_sha256": "9f88faeef88223b59db8c443edae0ab70c24c4cfc80c5116cffa5e59588bf92c",
@@ -48,23 +52,52 @@
     {
      "type": "on_event",
      "event": "became_hidden",
-     "by": "enemy",
      "effects": [
       {
-       "type": "if_target_state",
-       "in_my_zone": true,
-       "effects": [
-        {
-         "type": "mark",
-         "mark": "Smoke Trace",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         }
-        }
-       ]
+       "type": "mark",
+       "mark": "Smoke Trace",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       }
-     ]
+     ],
+     "by": "enemy",
+     "subject": "inside smoke veil"
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Smoke Trace",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "by": "enemy",
+     "on": "enemy",
+     "condition": "invisible",
+     "subject": "inside smoke veil"
+    },
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Smoke Trace",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ],
+     "by": "enemy",
+     "subject": "left smoke veil|inside smoke veil"
     }
    ],
    "activation": {
@@ -81,7 +114,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#soul_echo_hearing": {
    "text_sha256": "41df2cad218652b1b32e0f04b1df3bb8ec36624cbeadada3e6aeadd72d1735d7",

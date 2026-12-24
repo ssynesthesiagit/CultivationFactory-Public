@@ -578,6 +578,15 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
 
         start = point(engine, actor)
         return frozenset({(start.x, start.y, start.z)})
+    if where == "water":
+        from .swimming import in_water
+
+        return frozenset((x, y, z) for x in range(engine.grid.width) for y in range(engine.grid.height) for z in standing_levels(engine)
+                         if in_water(engine, actor, Position(x=x, y=y, z=z)))
+    if where == "behind_barrier":  # the far side of a wall: a square no straight line reaches
+        here = engine._effect_cells(actor)
+        return frozenset((x, y, z) for x in range(engine.grid.width) for y in range(engine.grid.height) for z in standing_levels(engine)
+                         if not engine.grid.line_of_sight_between_cell_sets(here, (Position(x=x, y=y, z=z),)))
     if where == "remains":  # next to any of them
         from .area_safety import beside_remains
         return beside_remains(engine, actor)
@@ -680,7 +689,8 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     # a cell the shared sight rule would reject, False refuses one it would
     # accept; None keeps the shared sight rule unchanged.
     admitted = False
-    if requires_sight and not admitted:
+    from .typed_executor import sightless
+    if requires_sight and not admitted and not sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):
         if not engine._line_of_sight_actor_to_cell(viewer, cell):
             return False
         seen = actor.model_copy(update={"position": cell, "conditions": {}})
@@ -712,7 +722,7 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         return motion.obscured_at(engine, cell)
     if where == "across a threshold":
         return zones.crosses_threshold(engine, actor, actor.position, cell)
-    if where and (where in ("remains", "origin") or where.startswith(("beside:", "next_to:", "marked:"))):
+    if where and (where in ("remains", "origin", "water", "behind_barrier") or where.startswith(("beside:", "next_to:", "marked:"))):
         return True  # the anchor cells above are the whole rule
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
@@ -770,6 +780,9 @@ def player_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
 
     Gate4 owns AI/canonical enumeration; this hook rechecks explicit players.
     """
+    from .typed_executor import sightless
+    for row in sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):  # "if no legal space exists, it is not consumed"
+        return bool(landings(engine, actor, row["distance_ft"], action=action))
     if (not player_controls(engine, actor) or not (candidate.metadata or {}).get("teleport")
             or not self_teleport_action(action)):
         return None

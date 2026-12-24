@@ -111,7 +111,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Volley",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.barrage.one_arrow_becomes_ten_thousand": {
    "text_sha256": "4396d570f405c89cce0a9b994fb47d664f050783f3ca91159a64d1dbf2a4f9be",
@@ -239,7 +243,10 @@
     "kind": "ranged",
     "special_attack": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop": {
    "text_sha256": "624eb15b92ea843766eacc5ef031429d757f491cc9504f1a5282281c71b9c4fb",
@@ -695,7 +702,11 @@
    "range": {
     "kind": "feet",
     "feet": 30
-   }
+   },
+   "tags": [
+    "Execution",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm": {
    "text_sha256": "27da2e2728654a70cf4bfceb5057075a908e7508b189ea5ad05202b3e7827d5e",
@@ -1365,6 +1376,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.axes.rending_hew_hew_bite": {
@@ -2113,7 +2127,12 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Authority",
+    "Split",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.axes.lodged_axe_pull_returning_axe_line_cast": {
    "text_sha256": "522d5f377e0cf01411adeef59050ae837cf9637a6ac284618027b993cab5d4a0",

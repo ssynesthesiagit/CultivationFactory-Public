@@ -26213,5 +26213,15 @@
         "text_sha256": "689ab13517d0816f8dc0189ee95680527ae1d4065549db3f59d64a4efd423780"
       }
     ]
-  }
+  },
+ "tianxia.treasure.wondrous.421.gourd_with_a_thirst_for_fire": {"text_sha256": "98707861b85cef814be4d99cfb232d1de654f71578cd800a956bccbd7a312bc8", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "drink_flames", "name": "Drink the Flames", "text_lines": [3]}, {"key": "pour_fire", "name": "Pour Out the Flames", "text_lines": [3]}]},
+ "tianxia.treasure.wondrous.011.cloudstep_jade_anklets": {"text_sha256": "918473b31f7ea9a7b3a568f9275ecaee0d077d6c01620f9e3b7ba74b3451ab71", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "stride", "name": "Cloudstep Stride"}, {"key": "leap", "name": "Cloudstep Leap"}]},
+ "tianxia.treasure.wondrous.013.cliff_clinging_gecko_gloves": {"text_sha256": "fdbb9822e05fb805fa863c55f5193883a9bb5bda42acc45b7e3eed0b13666afb", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "cling", "name": "Gecko Cling"}, {"key": "catch", "name": "Gecko Catch"}]},
+ "tianxia.treasure.wondrous.084.moon_mirror_stillwater_mantle": {"text_sha256": "f89338cd28d67193e3852fbc38acf207977a457558c72ddfaf825687270cac11", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "stillness", "name": "Stillwater Sight"}, {"key": "reflection", "name": "Stillwater Reflection"}]},
+ "tianxia.treasure.wondrous.101.phoenix_feather_rescue_fan": {"text_sha256": "41f9f54d8c119ea411ffbfc3d07566bd6a6a8df05cec73e2018626612d7e4ec0", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "rescue", "name": "Rescue Wind"}, {"key": "gust", "name": "Rekindling Gust"}]},
+ "tianxia.treasure.wondrous.102.deep_sea_breathing_pearl": {"text_sha256": "1559c8b9fcdd172d36be3f4b3e3154ddb36cf49e3c1ffd4dc3ba0f2077c8fbdc", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "pearl", "name": "Deep-Sea Pearl"}, {"key": "share", "name": "Share the Deep"}]},
+ "tianxia.treasure.wondrous.120.illusion_piercing_third_eye_circlet": {"text_sha256": "628836571fe6b4733e7e70e448762eecede1fc88f41b85f9e217f9aaffc65cb8", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "eye", "name": "Third Eye"}, {"key": "open", "name": "Open the Third Eye"}]},
+ "tianxia.treasure.wondrous.121.hidden_step_shadow_boots": {"text_sha256": "91d53d4d3d796cb5b4527280c7c51c8707bc72c4d544e75adb849a7e0afeda76", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "stride", "name": "Hidden Stride"}, {"key": "step", "name": "Hidden Step"}]},
+ "tianxia.treasure.wondrous.135.guardian_ancestor_statue": {"text_sha256": "ce25d12799817e22172d2c1cbbfaadb3477929fb66fccabcbc99d1d84c32ffdf", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "intercession", "name": "Ancestral Intercession"}, {"key": "guardian", "name": "Guardian Manifestation"}]},
+ "tianxia.treasure.wondrous.172.heaven_veil_imperial_mantle": {"text_sha256": "824a52b71a498041cce37fc42ca6adce3990e122f00c1ad800e68e0c45e5e6fb", "reviewer": "claude", "reviewed_on": "2026-12-24", "abilities": [{"key": "ward", "name": "Heaven-Veil Ward"}, {"key": "veil", "name": "Heaven Veil"}, {"key": "step", "name": "Veil Step"}]}
 }

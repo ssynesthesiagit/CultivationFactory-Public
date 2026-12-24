@@ -101,8 +101,49 @@
    ]
   },
   "insight.living-illustration-adept": {
-   "text_sha256": "3acfab1a567cca253e57db90774d8856a71756e2a66307cc788e0c271fc0b308",
-   "options": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "painted_beast",
+     "actor": [
+      "painted_serpent"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "poisoned",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "painted_beast",
+     "actor": [
+      "painted_spider"
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "restrained",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -121,14 +162,152 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
+   "text_sha256": "3acfab1a567cca253e57db90774d8856a71756e2a66307cc788e0c271fc0b308",
    "weapon_delivery": null,
-   "effects": [
+   "automation_coverage": "FULL",
+   "upgrades": [
     {
-     "type": "state",
-     "name": "ink_illustration_adept",
-     "deferred": true,
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1639"
+     "of": [
+      "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Living Illustration Adept",
+       "result": "is given the form benefit",
+       "applies_to": "self",
+       "count": 1,
+       "options": [
+        {
+         "label": "Tiger: 3d8 strike",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "painted_beast",
+           "effects": [
+            {
+             "type": "state",
+             "name": "painted_tiger",
+             "label": "Tiger form",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Crane: flight 50 feet",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "painted_beast",
+           "effects": [
+            {
+             "type": "general_flight",
+             "applies_to": "target",
+             "speed_ft": 50,
+             "hover": true,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Serpent: Poisoned on a hit",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "painted_beast",
+           "effects": [
+            {
+             "type": "state",
+             "name": "painted_serpent",
+             "label": "Serpent form",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Spider: climb and web",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "painted_beast",
+           "effects": [
+            {
+             "type": "state",
+             "name": "painted_spider",
+             "label": "Spider form",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "rule": {
+              "passive_traits": [
+               {
+                "kind": "movement_speed_grant",
+                "mode": "climb",
+                "basis": 40,
+                "numerator": 1,
+                "denominator": 1
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Tortoise: +3 AC and cover",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "painted_beast",
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 3,
+             "duration": "until_removed"
+            },
+            {
+             "type": "zone",
+             "applies_to": "target",
+             "zone_spec": {
+              "name": "Painted Shell",
+              "shape": "emanation",
+              "size_ft": 5,
+              "anchor_id": "target",
+              "duration": {
+               "kind": "until_removed"
+              },
+              "triggers": [],
+              "inside": [
+               {
+                "id": "painted_shell",
+                "who": "ally",
+                "name": "Painted Shell",
+                "rule": {
+                 "cover": 2
+                },
+                "reading": "Allies beside the beast have Half Cover."
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   }

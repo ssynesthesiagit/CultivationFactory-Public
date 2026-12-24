@@ -172,8 +172,7 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
     against: dict[str, list[str]] = {}
     rows = list(info.get("rows") or [])
     for condition in actor.conditions.values():
-        if (condition.data.get("rule") or {}).get("special_senses_lost"):
-            return {}
+        rows += [{"sense": sense, "range_ft": feet} for sense, feet in ((condition.data.get("rule") or {}).get("senses") or {}).items()]
         if condition.condition_id == SENSE:
             data = condition.data or {}
             required = data.get("requires_condition")
@@ -192,7 +191,8 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
             rows.append({"feature_id": str(typed_source.get("option_of") or typed_source.get("source") or source),
                          "sense": data.get("sense"), "range_ft": int(data.get("range_ft") or 0), "when": "active",
                          **({"or_add_ft": int(data["or_add_ft"])} if data.get("or_add_ft") else {}),
-                         **({"against_conditions": list(data["against_conditions"])} if data.get("against_conditions") else {})})
+                         **({"against_conditions": list(data["against_conditions"])} if data.get("against_conditions") else {}),
+                         **({"against_kinds": list(data["against_kinds"])} if data.get("against_kinds") else {})})
     for row in rows:
         if unrestricted_only and row.get("against_conditions"):
             continue
@@ -301,14 +301,14 @@ def _kinds() -> dict[str, dict[str, Any]]:
     return rules().get("kinds") or {}
 
 
-def perception_senses(engine: Any, viewer: Any, *, sight_only: bool = False) -> dict[str, dict[str, Any]]:
+def perception_senses(engine: Any, viewer: Any, seen: Any, *, sight_only: bool = False) -> dict[str, dict[str, Any]]:
     """Filter live senses for visual presentation without changing combat sight.
 
     Blindsight and Spiritual Sense count as combat sight by the printed rules,
     but locate creatures without ordinary vision. Visual enhancements such as
     Darkvision and Truesight remain subject to their existing range/area policy.
     """
-    available = of(engine, viewer)
+    available = of(engine, viewer, seen=seen)
     if not sight_only:
         return available
     return {sense: row for sense, row in available.items()
@@ -320,7 +320,7 @@ def pierces(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool 
     """Whether the viewer's senses see ``seen`` through this area of darkness or heavy obscurement (combat/zones.py
     _blocks): Darkvision through the Way of Darkness's Darkness, Truesight through magical darkness, Blindsight through
     both and through smoke or fog -- each within its range."""
-    senses = perception_senses(engine, viewer, sight_only=sight_only)
+    senses = perception_senses(engine, viewer, seen, sight_only=sight_only)
     if not senses:
         return False
     profile = zone.trigger_profile
@@ -338,7 +338,7 @@ def pierces(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool 
 def pierces_wall(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool = False) -> bool:
     """A wall that hides without blocking (Wall of Smoke, Wall of Darkness, Monsoon Wall): Blindsight within range sees
     through any of them, Darkvision and Truesight through a wall of the Way of Darkness's Darkness."""
-    senses = perception_senses(engine, viewer, sight_only=sight_only)
+    senses = perception_senses(engine, viewer, seen, sight_only=sight_only)
     if not senses:
         return False
     material = str((zone.trigger_profile.get("wall") or {}).get("material") or (zone.trigger_profile.get("visual") or {}).get("material") or "")
@@ -412,8 +412,8 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
         # (invariant_query computes afresh without a cache), and building it json-dumps
         # both creatures' condition data on every call. Presentation reads (fog
         # perception) ask thousands of times per read.
-        return _perceives(engine, viewer, seen,
-                          locate_concealed=locate_concealed, sight_only=sight_only)
+        return (_perceives(engine, viewer, seen, locate_concealed=locate_concealed, sight_only=sight_only)
+                or _through_creatures(engine, viewer, seen, locate_concealed, sight_only))
     frame = getattr(engine, '_shot_geometry', None)
     # A scoped plug-in sight route is a creature-to-creature projectile
     # exception. Synthetic cell probes ("can this square be seen?") have no
@@ -443,13 +443,15 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
 
 def _through_creatures(engine: Any, viewer: Any, seen: Any, locate_concealed: bool, sight_only: bool) -> bool:
     """A state's rule "sees_from": the viewer also perceives, with its own senses, from the place of each of its creatures of that group
-    ("eyes_away": and does not see through its own eyes meanwhile)."""
+    ("eyes_away": and does not see through its own eyes meanwhile), or what is inside each of its areas of that name."""
+    from . import zones
     from .summons import owned_by
 
-    return any(_perceives(engine, viewer.model_copy(update={"position": eye.position}), seen,
+    return any(_perceives(engine, viewer.model_copy(update={"position": place}), seen,
                           locate_concealed=locate_concealed, sight_only=sight_only, through=True)
-               for held in viewer.conditions.values() if ((held.data or {}).get("rule") or {}).get("sees_from")
-               for eye in owned_by(engine, viewer.entity_id, held.data["rule"]["sees_from"]) if eye.active and eye is not seen)
+               for held in viewer.conditions.values() if (named := ((held.data or {}).get("rule") or {}).get("sees_from"))
+               for place in (*(eye.position for eye in owned_by(engine, viewer.entity_id, named) if eye.active and eye is not seen),
+                             *(zone.center for zone in zones.owned(engine, viewer, named) if engine._in_zone(seen, zone))))
 
 
 def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = False,
@@ -479,7 +481,7 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
     if any(((c.data or {}).get("rule") or {}).get("blind_to_source") and c.source_actor_id == seen.entity_id for c in viewer.conditions.values()) and (
             sight_only or not any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in ("truesight", "blindsight", "spiritual_sense"))):
         return False
-    available = perception_senses(engine, viewer, sight_only=sight_only)
+    available = perception_senses(engine, viewer, seen, sight_only=sight_only)
 
     if viewer_blinded:
         if sight_only:
@@ -530,7 +532,7 @@ def _sees_into_dark(engine: Any, viewer: Any, seen: Any, available: dict[str, di
 
 def sees_into_dark(engine: Any, viewer: Any, seen: Any) -> bool:
     """Public form of _sees_into_dark for callers asking one viewer about one creature (combat/zones.py attack modes)."""
-    return _sees_into_dark(engine, viewer, seen, perception_senses(engine, viewer))
+    return _sees_into_dark(engine, viewer, seen, perception_senses(engine, viewer, seen))
 
 
 def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
@@ -889,7 +891,7 @@ def summary(engine: Any, actor: Any) -> list[str]:
 # ------------------------------------------------------------------------------------------------ senses for a while
 def _grant(ctx: Any, sense: str, feet: int, *, duration: dict[str, Any], against: list[str] | None = None,
            requires_condition: str | None = None, requires_condition_data: dict[str, Any] | None = None,
-           or_add_ft: int = 0, holder: Any = None) -> None:
+           or_add_ft: int = 0, holder: Any = None, against_kinds: list[str] | None = None) -> None:
     from .effect_endings import until_round
 
     if feet <= 0:
@@ -908,6 +910,7 @@ def _grant(ctx: Any, sense: str, feet: int, *, duration: dict[str, Any], against
                                   **({"until_round": until} if until is not None else {}),
                                   **({"or_add_ft": or_add_ft} if or_add_ft else {}),
                                   **({"against_conditions": list(against)} if against else {}),
+                                  **({"against_kinds": list(against_kinds)} if against_kinds else {}),
                                   **({"requires_condition": requires_condition} if requires_condition else {}),
                                   **({"requires_condition_data": dict(requires_condition_data)} if requires_condition_data else {})})
 
@@ -945,7 +948,7 @@ def gain_sense(ctx: Any, eff: dict[str, Any]) -> None:
     _grant(ctx, str(eff.get("sense") or ""), feet, duration=own,
            requires_condition=str(eff["requires_condition"]) if eff.get("requires_condition") else None,
            requires_condition_data=eff.get("requires_condition_data"), or_add_ft=int(eff.get("or_add_ft") or 0),
-           holder=ctx.target if eff.get("applies_to") == "ally" else None)
+           holder=ctx.target if eff.get("applies_to") == "ally" else None, against_kinds=eff.get("against_kinds"))
 
 
 def nominal_senses_end(engine: Any, actor: Any, checkpoint: str) -> None:

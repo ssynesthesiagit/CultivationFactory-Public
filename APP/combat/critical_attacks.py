@@ -554,6 +554,18 @@ def possessed_setting(engine, actor, candidate, action):
     return None
 
 
+def in_play(engine: Any, actor: Any, family: str, groups: list[dict[str, Any]], category: str) -> list[str]:
+    """The chosen modifiers of a category that apply to one strike: the last one chosen, and as many more or fewer as the
+    condition rule ``at_once`` {category: n} says."""
+    from .typed_executor import condition_rules
+
+    most = 1 + sum((rule.get("at_once") or {}).get(category, 0) for rule in condition_rules(actor, engine=engine))
+    order = [c.data.get("modifier") for c in actor.conditions.values() if c.condition_id == CONDITION and c.data.get("family") == family]
+    on = sorted((g["id"] for g in groups if g.get("one_of") == category and chosen(actor, family, g)["on"]),
+                key=lambda key: order.index(key) if key in order else -1)
+    return on[-most:] if most > 0 else []
+
+
 def set_choice(ctx: Any, row: dict[str, Any]) -> None:
     parent = ctx.engine.action_catalog.get(row["family"])
     if (parent is None or parent.owner_id != ctx.actor.entity_id
@@ -575,14 +587,17 @@ def set_choice(ctx: Any, row: dict[str, Any]) -> None:
                 reading="Attack modifier choices stay until changed; only a qualifying hit pays the selected cost.")
     data[row["field"]] = 1 - int(data.get("on", 0)) if row["field"] == "on" else row["value"]
     changed = {row["modifier"]}
-    if data["on"] and group.get("one_of"):  # one of its category per strike: choosing it puts the others down
-        changed |= {g["id"] for g in groups if g.get("one_of") == group["one_of"]}
     for iid, condition in list(ctx.actor.conditions.items()):
         if condition.condition_id == CONDITION and condition.data.get("family") == row["family"] and condition.data.get("modifier") in changed:
             del ctx.actor.conditions[iid]
             ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.actor.entity_id,),
                                      payload={"condition_id": CONDITION, "instance_id": iid})
     ctx.engine._apply_condition(ctx.actor, CONDITION, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
+    if data["on"] and group.get("one_of"):  # what no longer fits beside it is put down
+        fits = in_play(ctx.engine, ctx.actor, row["family"], groups, group["one_of"])
+        for g in groups:
+            if g["id"] not in fits and g.get("one_of") == group["one_of"] and g["id"] != row["modifier"] and chosen(ctx.actor, row["family"], g)["on"]:
+                set_choice(ctx, {**row, "modifier": g["id"], "name": g["name"], "field": "on", "value": "toggle"})
 
 
 def settings_batch_key(action: Any) -> tuple | None:
@@ -715,6 +730,9 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
                 (key for key, p in payment_choices(group).items() if p == explicit["payment"]), "ask")}
         if not explicit and group.get("legacy_paid") and not saved.get("family"):
             continue  # retain the established Ask-me transport until configured
+        if group.get("one_of") and explicit is None and group["id"] not in in_play(
+                ctx.engine, ctx.actor, family(ctx), ctx.typed["attack_modifier_loadout"], group["one_of"]):
+            continue
         if not saved["on"] or group.get("while") and not _in_state(ctx.engine, ctx.actor, ctx.actor, group["while"]):
             continue
         eligible = {o["id"]: o for o in group["options"] if any(effect_can_apply(hit_ctx, e) for e in o["effects"])}

@@ -2,10 +2,18 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.shield-breaking-eye": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "read_creature",
+     "applies_to": "target",
+     "facts": [
+      "guard"
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed",
@@ -14,17 +22,23 @@
     "trigger_reading": null,
     "trigger_events": null
    },
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
    "area": null,
    "cost": null,
    "use_limit": null,
    "duration": null,
-   "target": null,
+   "target": {
+    "kind": "enemy",
+    "requires_state": "shielded|dodging"
+   },
    "after": null,
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fd982e435459c003313cbdba5dc1b50c353f384f106e71afa9d5116a8eab1d44",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.red-execution-discipline": {
    "effects": [
@@ -830,7 +844,8 @@
         }
        ]
       }
-     ]
+     ],
+     "powered": true
     }
    ],
    "modifier": null,
@@ -854,7 +869,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8319e4ea1443edf790783d90f1ea7dd5d8b713e59452df2315f98953ae3ae4d1",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "from_cl": 12,
@@ -878,7 +893,8 @@
           "applies_to": "target",
           "formula": "2*pb"
          }
-        ]
+        ],
+        "powered": true
        },
        {
         "type": "on_event",
@@ -915,7 +931,8 @@
           ]
          }
         ],
-        "once_group": "restorative_circulation"
+        "once_group": "restorative_circulation",
+        "powered": true
        }
       ]
      }

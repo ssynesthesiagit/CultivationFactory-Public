@@ -106,7 +106,7 @@ def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
         raise ValueError('Unknown movement Speed')
     if mode != 'walk':
         from .typed_executor import condition_rules
-        if any(rule.get('special_speeds_lost') for rule in condition_rules(actor)):
+        if any(lost is True or mode in lost for rule in condition_rules(actor) if (lost := rule.get('special_speeds_lost'))):
             return 0
     if mode != 'walk' and rows is None:
         if mode == 'fly':

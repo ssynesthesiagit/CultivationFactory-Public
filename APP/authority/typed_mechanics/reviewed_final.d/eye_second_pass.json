@@ -33,7 +33,7 @@
    },
    "effects": [],
    "cost": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "duration": {
     "amount": null,
     "concentration": false,

@@ -734,6 +734,8 @@ def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | N
     broken = {word for rule in rules for word in rule.get("weapon_loses") or ()} - {"reach"}  # no shot, or no throw, with a broken weapon
     if any(rule.get("no_attacks") and (typed.get("weapon") or rule["no_attacks"] != "weapon") for rule in rules):  # "weapon": only attacks with one are refused
         return False
+    if suits(typed, {word for rule in rules for word in rule.get("no_attacks_with") or ()}):  # "cannot use two-handed weapons"
+        return False
     return False if broken and int(typed.get("range_ft") or 0) > 5 and suits(typed, broken) else None
 
 

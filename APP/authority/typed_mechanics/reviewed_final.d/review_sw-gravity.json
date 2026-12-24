@@ -482,7 +482,10 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.gravity.field_arts#falling_line": {
    "text_sha256": "dee96f791c405def5161291c3b84e98f1ccd835bf9dfe4ef22a113de52c98d41",
@@ -1046,7 +1049,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.gravity.weight_arts#orbiting_guard": {
    "text_sha256": "9d3cf0eeb18a643c80dfbeb9f1e9512030f4806c6c5bae44918381c36bd6995a",
@@ -1277,7 +1283,10 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "GUARDIAN_BASE_CHALLENGE_PRACTICE": {
    "text_sha256": "52cdcb7c96ace06f16245e8a7d57207d9b72f814fa9605ae7d3d02bc1948e954",
@@ -1466,7 +1475,11 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.guardian.fortress_breaker_s_denial_i_will_hear": {
    "text_sha256": "4b02b7487f348be136a1929dc56fdd65456d0f571fad45b585c800c9f47ee7a2",
@@ -1624,7 +1637,11 @@
     "amount": null,
     "concentration": false
    },
-   "target": null
+   "target": null,
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.guardian.shield_companion_reaction": {
    "text_sha256": "3182add381685463437663a7aba28871623bc56ed4e91107a0ee6ee48fec6529",

@@ -5,7 +5,8 @@ on it, its transformation or stance (``states``: these named states too) and whe
 
 ``go_back`` (an effect): its target is again as it was when its latest turn began. ``what`` lists what comes back: "place",
 "hit_points", "cultivation_points", "conditions" (with the transformation or stance), "armament". ``ask``: the user names one
-of them, and any of the turns remembered. ``paid``: this many of the Cultivation Points stay spent, the price of the return.
+of them, and any of the turns remembered. "place" also brings back whoever is gone from the battlefield. ``marked``: it is whoever bears
+this mark of the user's, wherever that is. ``paid``: this many of the Cultivation Points stay spent, the price of the return.
 
 ``note_event`` (an effect of an "on_event" row): what just happened is kept on the user under a name (``as``), up to ``most``
 (dice and formula). Then, about the event kept ``as`` that name:
@@ -26,7 +27,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .typed_executor import CONDITION_PREFIX, _default_subject, _roll, _walk_rows, active, run_effects
+from .typed_executor import ABSENT, CONDITION_PREFIX, _default_subject, _roll, _walk_rows, absent, active, bears_mark, run_effects
 
 MEMORY = "former_states"
 _KEPT = 10
@@ -106,9 +107,11 @@ def _restore(ctx: Any, creature: Any, then: dict[str, Any], what: str, paid: int
     from .roll_modifiers import cp_pool
 
     engine, source = ctx.engine, ctx.source
-    if not _differs(engine, creature, then, what):
+    if not _differs(engine, creature, then, what) and not (what == "place" and absent(creature)):
         return
     if what == "place":
+        for key in [key for key, held in creature.conditions.items() if held.condition_id == ABSENT]:
+            engine._remove_condition_instance(creature, key, source, actor_id=ctx.actor.entity_id)
         to_nearest_space(engine, creature, source, by=ctx.actor, near=Position.model_validate(then["place"]))
     elif what == "hit_points":
         before, creature.current_hp = creature.current_hp, min(creature.maximum_hp, then["hit_points"])
@@ -142,11 +145,23 @@ def _say(creature: Any, then: dict[str, Any], what: str) -> str:
             "conditions": f"Its conditions ({', '.join(names) or 'none'}), {when}"}[what]
 
 
+def cut_short(ctx: Any, row: dict[str, Any]) -> None:
+    """The way it has just moved or teleported is cut in half: it stands in the space nearest to the middle of that way."""
+    from .gate2_runtime_models import Position
+    from .movement_paths import to_nearest_space
+
+    for creature in _default_subject(ctx, row, harmful=True):
+        way = next(event.payload["path"] for event in reversed(ctx.engine.events) if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == creature.entity_id)
+        middle = way[len(way) // 2] if len(way) > 2 else {axis: (way[0].get(axis, 0) + way[-1].get(axis, 0)) // 2 for axis in ("x", "y", "z")}
+        to_nearest_space(ctx.engine, creature, ctx.source, by=ctx.actor, near=Position.model_validate(middle))
+
+
 def go_back(ctx: Any, row: dict[str, Any]) -> None:
     from .save_context import pick
 
     engine = ctx.engine
-    for creature in _default_subject(ctx, row, harmful=False):
+    for creature in [who for who in engine.state.actors.values() if bears_mark(who, ctx.actor.entity_id, row["marked"])] if row.get("marked") \
+            else _default_subject(ctx, row, harmful=False):
         kept, wanted = _memory(engine, creature), row["what"]
         if not kept:
             continue

@@ -252,3 +252,24 @@ def test_legacy_compilation_stays_unchanged_even_for_hidden_composites():
     saved = dict(technique, primary_aspect_effect={"talent_id": PRIMARY},
                  secondary_aspect_effects=[{"talent_id": "ASH_TAL_ASHEN_BURIAL", "talent_name": MECHANICS["ASH_TAL_ASHEN_BURIAL"]["name"]}])
     assert mechanic_for(saved, MECHANICS) is not None
+
+
+def test_a_counter_built_on_an_event_talent_answers_that_event():
+    """Weather Backlash answers a melee hit on a Sky Mantle bearer: a Counter forged from it does, for its CP and the Reaction."""
+    from tests.foundation_fight import Fight, FOE, ME
+
+    counter = {"technique_id": "forged:backlash", "name": "Backlash Counter", "base_form": {"form_id": "counter"},
+               "primary_aspect_effect": {"talent_id": "TAL_WEATHER_WEATHER_BACKLASH"}, "action_type": "reaction",
+               "cp_cost": {"final": 1}, "design_policy": "single_resolution_v1"}
+    f = Fight(["TAL_WEATHER_WEATHER_BACKLASH"], qi=9, forged=[counter])
+    answered = lambda: [e for e in f.e.events if e.event_type == "PASSIVE_TRIGGERED" and e.source_definition_id == "forged:backlash"]
+    f.foe_hits()
+    assert not answered() and f.pool("qi") == 9  # no Sky Mantle, no Backlash
+    f.me_uses("Sky Mantle: Cold", ME)
+    held = f.pool("qi")
+    f.foe_hits()
+    assert len(answered()) == 1 and answered()[0].target_ids == (FOE,)
+    assert f.pool("qi") == held - 1 and not f.me.reaction_available
+    # The same technique as a Strike lands the first of the talent's effects on whoever it hits.
+    strike = mechanic_for({**counter, "base_form": {"form_id": "strike"}, "action_type": "action"}, MECHANICS)
+    assert [row["type"] for row in strike["effects"][0]["on_hit"]] == ["damage"]

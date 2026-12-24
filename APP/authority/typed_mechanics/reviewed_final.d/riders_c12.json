@@ -943,7 +943,10 @@
     "kind": "minutes"
    },
    "min_cl": 17,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sound.body_resonance_strike_body_refining_or_gm_approval_1_stamina_cp_on_melee_unarmed_hit": {
    "effects": [],
@@ -1274,7 +1277,10 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1975,6 +1981,10 @@
       "answers": []
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   }
  }

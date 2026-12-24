@@ -38,7 +38,9 @@ def _effect_text(engine, held):
 def read_creature(ctx, row):
     """What an ability that inspects a creature tells its user, as one line in the fight log. ``facts`` names the only ones it
     tells: "condition_immunities", "compared_ac", "compared_attack" (higher or lower than the reader's), "ac", "cl", "wounds", "half" (whether it
-    is below half its Hit Points), "creature_type", "conditions", "cultivation_points" (above half, at or below it, or none), "body_saves" or "body" (which of them is best and which worst).
+    is below half its Hit Points), "creature_type", "conditions", "cultivation_points" (above half, at or below it, or none), "body_saves" or "body" (which of them is best and which worst),
+    "guard" (which of STR, DEX and WIS resists best), "pools" (each Path pool: full, above half, below half or empty), "direction", "concealed", "hurt_us" (whether it has
+    damaged the reader's side in this fight), "warded" (whether an area of its own side covers it).
     ``about``: "links": how it is joined to its own side; "cultivation": its Cultivation Points and what runs in it; "direction": only where
     it is from the user; "karma": what it has done to others in this fight, and to whom most."""
     from .deeds import karma
@@ -76,7 +78,7 @@ def read_creature(ctx, row):
         if row.get("about") == "cultivation":
             facts = _cultivation(engine, creature)
         if row.get("about") == "direction":
-            facts = ["to the " + _direction(ctx.actor.position, creature.position)[1] + " of you"]
+            facts = [_FACTS["direction"](engine, ctx.actor, creature)]
         if row.get("about") == "karma":
             facts = karma(engine, ctx.actor, creature)
         if row.get("about") == "links":
@@ -142,7 +144,41 @@ def _points(engine, reader, creature):
     return f"Cultivation Points {share}"
 
 
-_FACTS = {"cultivation_points": _points, "condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
+def _pools(engine, reader, creature):
+    from .typed_executor import CP_POOLS
+
+    held = {pool: (creature.resources.get(pool, 0), creature.resource_maximums[pool]) for pool in CP_POOLS if creature.resource_maximums.get(pool)}
+    return ", ".join(f"{pool.rsplit('.', 1)[-1].title()} " + ("empty" if not now else "full" if now >= most else "above half" if now * 2 > most else "at or below half")
+                     for pool, (now, most) in held.items()) or "no Path resource"
+
+
+def _guard(engine, reader, creature):
+    return "resists best with " + max(("STR", "DEX", "WIS"), key=lambda ability: creature.saving_throws.get(ability, 0))
+
+
+def _concealed(engine, reader, creature):
+    from .stealth import INVISIBLE, hidden
+
+    veiled = hidden(creature) or any(held.condition_id == INVISIBLE for held in creature.conditions.values())
+    return "hidden or invisible" if veiled else "under no concealment"
+
+
+def _hurt_us(engine, reader, creature):
+    team = {actor.entity_id for actor in engine.state.actors.values() if actor.team_id == reader.team_id}
+    harmed = any(event.event_type == "DAMAGE_COMMITTED" and event.actor_id == creature.entity_id and team & set(event.target_ids) for event in engine.events)
+    return "has damaged your side in this fight" if harmed else "has not damaged your side in this fight"
+
+
+def _warded(engine, reader, creature):
+    here = (creature.position.x, creature.position.y)
+    names = sorted({zone.trigger_profile.get("name") or "an area" for zone in engine.state.zones.values()
+                    if zone.active and (owner := engine.state.actors.get(zone.owner_id)) and owner.team_id == creature.team_id
+                    and any((cell.x, cell.y) == here for cell in zone.affected_cells)})
+    return "stands in " + ", ".join(names) + " of its own side" if names else "stands in no area of its own side"
+
+
+_FACTS = {"cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "hurt_us": _hurt_us, "warded": _warded,
+          "direction": lambda engine, reader, creature: "to the " + _direction(reader.position, creature.position)[1] + " of you", "condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
           "ac": lambda engine, reader, creature: f"Armor Class {creature.armor_class}", "body": _body,
           "cl": lambda engine, reader, creature: f"Cultivation Level {_level(engine, creature)}",
           "half": lambda engine, reader, creature: f"{'below' if creature.current_hp * 2 < creature.maximum_hp else 'at or above'} half its Hit Points",

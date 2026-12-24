@@ -20997,7 +20997,8 @@
          ],
          "next": false
         },
-        "ignore_difficult": true
+        "ignore_difficult": true,
+        "climb_without_check": true
        },
        "modifiers": []
       }
@@ -21036,7 +21037,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Raise a Bastion Section",
@@ -21487,6 +21488,160 @@
        },
        "name": "Raised Low Wall",
        "part_of_area": "raise the imperial bastion"
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "state": "imperial_bastion",
+     "use_limit": "once_per_turn",
+     "once_group": "master_builder",
+     "cost": [],
+     "name": "Master Builder's Command: Repair",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "repair",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "within_ft": 90
       }
      ]
     }
@@ -64684,7 +64839,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move both swords inside the field",
@@ -64719,6 +64874,85 @@
        "label": "Move your Domain Armament",
        "another": true,
        "inside": "perfected sword array"
+      }
+     ]
+    },
+    {
+     "name": "Return to the Hand: Domain Armament",
+     "state": "perfected_sword_array",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "return_to_the_hand",
+     "activation": {
+      "needs": [
+       "domain_armament"
+      ]
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "call"
+       ],
+       "as": "domain_armament"
+      },
+      {
+       "type": "end_areas",
+       "own": "domain armament"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.domain_armament",
+        "state.armament_assault",
+        "state.armament_guard",
+        "state.armament_shape"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "name": "Return to the Hand: Seed Sword",
+     "state": "perfected_sword_array",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "return_to_the_hand",
+     "activation": {
+      "needs": [
+       "seed_sword_released"
+      ]
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "call"
+       ],
+       "as": "seed_sword"
+      },
+      {
+       "type": "end_areas",
+       "own": "seed sword"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.seed_sword_released"
+       ],
+       "select": "any",
+       "count": "all"
       }
      ]
     }

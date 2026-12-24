@@ -1130,7 +1130,10 @@
     "concentration": false
    },
    "name": "Sovereign Iron-Body Zenith *(Sovereign Iron-Body Incarnation — Grounded Martial Mastery)*",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_breath": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -1613,10 +1616,6 @@
       "range_ft": 60
      },
      {
-      "kind": "save",
-      "range_ft": 60
-     },
-     {
       "kind": "healed",
       "range_ft": 60
      },
@@ -1629,6 +1628,17 @@
       "kind": "technique_used",
       "range_ft": 60,
       "min_cp_cost": 1
+     },
+     {
+      "kind": "save_forced",
+      "range_ft": 60,
+      "where": {
+       "to": "actor"
+      }
+     },
+     {
+      "kind": "teleported",
+      "range_ft": 60
      }
     ]
    },
@@ -1643,7 +1653,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

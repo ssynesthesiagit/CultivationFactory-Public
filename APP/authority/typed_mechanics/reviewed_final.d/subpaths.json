@@ -8903,25 +8903,7 @@
     "requirement": null,
     "source": "reviewed-simplified"
    },
-   "effects": [
-    {
-     "type": "zone",
-     "applies_to": "area",
-     "name": "Seed Sword",
-     "leash_ft": 30,
-     "at_once": 1,
-     "visual": {
-      "material": "metal"
-     }
-    },
-    {
-     "type": "state",
-     "name": "seed_sword_released",
-     "label": "Seed Sword",
-     "applies_to": "self",
-     "duration": "until_removed"
-    }
-   ],
+   "effects": [],
    "range": {
     "kind": "feet",
     "feet": 30
@@ -8932,7 +8914,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Seed-Sword Attack",
@@ -8970,7 +8952,8 @@
           "sides": 6
          },
          "formula": "key_ability_modifier",
-         "owner_chooses_type": true
+         "owner_chooses_type": true,
+         "floats": "seed_sword"
         }
        ]
       }
@@ -8994,12 +8977,156 @@
        "label": "Move the Seed Sword"
       }
      ]
+    },
+    {
+     "name": "Call the Seed Sword",
+     "state": "seed_sword_released",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "call"
+       ],
+       "as": "seed_sword"
+      },
+      {
+       "type": "end_areas",
+       "own": "seed sword"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.seed_sword_released"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "name": "Call the Seed Sword with your Attack action",
+     "state": "seed_sword_released",
+     "economy": "no_action",
+     "activation": {
+      "needs": [
+       "struck 1"
+      ]
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "call"
+       ],
+       "as": "seed_sword"
+      },
+      {
+       "type": "end_areas",
+       "own": "seed sword"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.seed_sword_released"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
     }
    ],
    "area": {
     "shape": "cube",
     "size_ft": 5
-   }
+   },
+   "options": [
+    {
+     "label": "a sword of Qi",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "area",
+       "name": "Seed Sword",
+       "leash_ft": 30,
+       "at_once": 1,
+       "visual": {
+        "material": "metal"
+       }
+      },
+      {
+       "type": "state",
+       "name": "seed_sword_released",
+       "label": "Seed Sword",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "on_expire": [
+        {
+         "type": "handle_item",
+         "applies_to": "self",
+         "ways": [
+          "fall"
+         ],
+         "as": "seed_sword"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "your real sword",
+     "effects": [
+      {
+       "type": "handle_item",
+       "applies_to": "self",
+       "ways": [
+        "release"
+       ],
+       "with": [
+        "sword"
+       ],
+       "as": "seed_sword"
+      },
+      {
+       "type": "zone",
+       "applies_to": "area",
+       "name": "Seed Sword",
+       "leash_ft": 30,
+       "at_once": 1,
+       "visual": {
+        "material": "metal"
+       }
+      },
+      {
+       "type": "state",
+       "name": "seed_sword_released",
+       "label": "Seed Sword",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "on_expire": [
+        {
+         "type": "handle_item",
+         "applies_to": "self",
+         "ways": [
+          "fall"
+         ],
+         "as": "seed_sword"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_intent": {
    "text_sha256": "82ab414dcfd124a6d6a7962e3e7a53118a08c2017927d5dd9d9d192a701fe49e",

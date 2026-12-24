@@ -9,27 +9,36 @@
     "requirement": null,
     "source": "reviewed_plugin_menu"
    },
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "if_creature_kind",
-     "applies_to": "target",
-     "kinds": [
-      "construct"
-     ],
+     "label": "Repair a structure, object or barrier",
+     "target": {
+      "kind": "self"
+     },
+     "range": {
+      "kind": "self"
+     },
      "effects": [
       {
-       "type": "healing",
-       "applies_to": "target",
+       "type": "repair",
        "dice": {
         "count": 3,
         "sides": 8
        },
-       "formula": "key_ability_modifier"
+       "formula": "key_ability_modifier",
+       "within_ft": 5
       }
      ]
+    },
+    {
+     "label": "Repair a Construct",
+     "target": {
+      "text": "One Construct"
+     },
+     "effects": []
     }
    ],
-   "options": null,
    "modifier": null,
    "range": {
     "kind": "feet",
@@ -47,7 +56,7 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "text": "One Construct, structure or Barrier"
    },
@@ -64,35 +73,49 @@
       ]
      ],
      "range": {
-      "kind": "feet",
-      "feet": 30
-     },
-     "target": {
-      "text": "One structure, Barrier or Construct"
+      "kind": "self"
      },
      "effects": [
       {
-       "type": "ac_bonus",
-       "applies_to": "target",
-       "flat": 2,
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "type": "reinforce",
+       "ac": 0
       },
       {
-       "type": "advantage",
-       "applies_to": "allies_in_area",
-       "on": "saving throws against prone, forced movement",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "abilities": [],
-        "against": [
-         "prone",
-         "forced_movement"
-        ]
-       },
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "type": "reinforce",
+       "ac": 2,
+       "threshold": "pb",
+       "within_ft": 30,
+       "inside": [
+        {
+         "id": "reinforced_position",
+         "who": "ally",
+         "beside": true,
+         "name": "Reinforce Position",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "prone",
+            "forced_movement"
+           ],
+           "abilities": []
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "reinforcing",
+       "label": "Reinforced position",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "on_expire": [
+        {
+         "type": "reinforce",
+         "ac": 0
+        }
+       ]
       }
      ]
     }

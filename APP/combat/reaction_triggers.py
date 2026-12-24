@@ -71,7 +71,7 @@ RUNNABLE_KINDS = frozenset({
     # EVENTSEAM1 (owner 2026-12-08): a mark is spent. combat/typed_executor.block_spend_mark emits it
     # after the mark is removed, so an on_event rider can read "when you spend X Mark".
     "spend_mark",
-    # EVENTSEAM2 (Karpal 2026-12-11): a turn ends, a mark is placed, an effect ends. on_event rows only.
+    # EVENTSEAM2 (Karpal 2026-12-11): a turn ends (a Reaction may answer it too), a mark is placed, an effect ends.
     "turn_start", "turn_end", "mark_applied", "effect_ended",
     # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
     "pool_gained",
@@ -94,7 +94,7 @@ RUNNABLE_KINDS = frozenset({
     "passed",
     # A creature walked out of another's reach: the other side of leaves_reach, actor the walker. on_event rows only.
     "left_reach", "entered_reach",
-    # A creature phasing through matter comes out of it, or can go no further inside and is moved out (combat/phasing.py). on_event rows only.
+    # A creature phasing through matter comes out of it, or can go no further inside and is moved out ("ejected": on_event rows only) (combat/phasing.py).
     "emerged", "ejected",
     # A trap goes off, or only clicks (combat/traps.py).
     "trap_triggered", "trap_clicked", "sigil_triggered",
@@ -114,6 +114,8 @@ RUNNABLE_KINDS = frozenset({
     "starts_falling",
     # A creature lands after falling, or comes down by itself, before the fall does its damage (falling.came_down). "amount": the feet.
     "descends",
+    # Damage is about to end its Concentration ("set_outcome" success keeps it), or its Shield to shatter ("prevent_crack").
+    "losing_concentration", "shield_breaking",
     # The character unraveled a pattern, or stopped a technique as it was cast. on_event rows only.
     "pattern_unwoven", "technique_countered",
     # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones._fire).

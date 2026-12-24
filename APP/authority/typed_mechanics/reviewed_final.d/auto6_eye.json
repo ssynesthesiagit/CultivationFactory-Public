@@ -428,7 +428,10 @@
     "kind": "enemy",
     "text": "One creature"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

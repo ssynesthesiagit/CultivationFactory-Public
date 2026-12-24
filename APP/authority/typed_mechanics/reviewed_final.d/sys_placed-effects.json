@@ -1150,7 +1150,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.trap.net_dart_or_snare": {
    "text_sha256": "d8f183a1722934b6959a9b3164b958191f6fabd829fcbc9c561065aa0fec909b",
@@ -1187,6 +1187,16 @@
             "ability": "STR_OR_DEX",
             "name": "Net"
            }
+          },
+          {
+           "type": "bound_object",
+           "name": "Net",
+           "ac": "save_dc",
+           "hp": "2*cl",
+           "guards": [
+            "restrained"
+           ],
+           "applies_to": "target"
           }
          ],
          "on_success": []
@@ -1217,7 +1227,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -5196,7 +5206,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.space.safe_return_mark_bonus_action_1_min_1_cp": {
    "text_sha256": "2c480ecf05f0a954fd285dddc4c02f7dff3ec5f2a9a96587f505e48e01a57ce9",
@@ -5215,6 +5228,30 @@
      "label": "Safe Return Mark",
      "applies_to": "self",
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.space"
+     ],
+     "while": "safe_return_mark",
+     "optional": true,
+     "name": "Safe Return Mark",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 120,
+       "where": "safe return mark"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.safe_return_mark"
+      }
+     ]
     }
    ],
    "activation": {
@@ -5241,44 +5278,13 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": {
     "shape": "cube",
     "size_ft": 5,
     "centered_on_self": true
    },
-   "while_active": [
-    {
-     "state": "safe_return_mark",
-     "name": "Fold Step to your Safe Return Mark",
-     "economy": "bonus_action",
-     "cost": [
-      [
-       {
-        "resource": "cp",
-        "amount": 1
-       }
-      ]
-     ],
-     "range": {
-      "kind": "feet",
-      "feet": 120
-     },
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "self",
-       "distance_ft": 120,
-       "where": "safe return mark"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.safe_return_mark"
-      }
-     ]
-    }
-   ]
+   "while_active": null
   },
   "tianxia.talent.puppetry.sovereign_marionette_arts#heaven_s_spare_body": {
    "text_sha256": "fc030ec5099eecd22faf60a2c979479847e9702381f4819e084e71473abcf7b0",

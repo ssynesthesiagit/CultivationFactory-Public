@@ -43,7 +43,6 @@ def owned(engine: Any, owner: Any, kind: str | None = None) -> list[Any]:
 
 def armed(ctx: Any, spec: dict[str, Any]) -> dict[str, Any] | None:
     """The trap with what its maker chooses as it is laid down: what sets it off, and the technique it holds (None: it holds none)."""
-    from .borrowed_abilities import set_aside
     from .save_context import pick
 
     trap, spec = spec["trap"], copy.deepcopy(spec)
@@ -53,11 +52,19 @@ def armed(ctx: Any, spec: dict[str, Any]) -> dict[str, Any] | None:
                       preferred=["0"], labels={key: way[0] for key, way in ways.items()}, trigger=f"{spec['name']}: what sets it off?")
         _text, who, moment = ways[chosen[0]]
         spec["triggers"] = [trigger if trigger.get("on") else {**trigger, "who": who, "on": [moment]} for trigger in spec["triggers"]]
-    if trap.get("holds"):
-        spec["trap"]["technique"] = set_aside(ctx, trap["holds"], spec["name"])
-        if spec["trap"]["technique"] is None:
-            return None
-    return spec
+    return _loaded(ctx, spec)
+
+
+def _loaded(ctx: Any, spec: dict[str, Any]) -> dict[str, Any] | None:
+    """The trap with the technique it ``holds``, named on every row that lets it go (None: there is none to hold)."""
+    from .borrowed_abilities import set_aside
+
+    if not spec["trap"].get("holds"):
+        return spec
+    technique, spec = set_aside(ctx, spec["trap"]["holds"], spec["name"]), copy.deepcopy(spec)
+    for trigger in spec["triggers"]:
+        trigger["effects"] = [{**row, "technique": technique} if row["type"] == "release_technique" else row for row in trigger["effects"]]
+    return spec if technique else None
 
 
 def shaped(engine: Any, owner: Any, spec: dict[str, Any], cl: int) -> dict[str, Any]:
@@ -97,8 +104,31 @@ def unnoticed(engine: Any, zone: Any, creature: Any) -> bool:
 
     if not is_trap(zone) or zone.trigger_profile["trap"].get("kind") or not (owner := engine.state.actors.get(zone.owner_id)) or owner.team_id == creature.team_id:
         return False
+    if creature.team_id in zone.trigger_profile["trap"].get("found_by", ()):
+        return False
     penalty = max((int(row.get("perception_penalty") or 0) for row in _rules(engine, owner)), default=0)
     return 10 + ordinary_check_bonus(engine, creature, "WIS", "Perception") - penalty < int(zone.trigger_profile["numbers"]["save_dc"])
+
+
+def find(ctx: Any, row: dict[str, Any]) -> None:
+    """A Cultivation Check finds each hidden enemy trap within ``range_ft`` whose Save DC it meets: {"type": "find_traps", "range_ft": 60}
+    (``advantage``: the check is made with Advantage)."""
+    from .effect_kinds import republish
+    from .history_feed import note
+    from .on_hit_data import roll_aspect
+
+    engine, actor = ctx.engine, ctx.actor
+    near = [zone for zone in engine.state.zones.values() if unnoticed(engine, zone, actor)
+            and min(engine.grid.distance_ft(actor.position, cell) for cell in zone.affected_cells) <= int(row["range_ft"])]
+    if near:
+        dcs = {zone.zone_id: int(zone.trigger_profile["numbers"]["save_dc"]) for zone in near}
+        total = roll_aspect(ctx, "Cultivation Check", min(dcs.values()), row).total
+        near = [zone for zone in near if total >= dcs[zone.zone_id]]
+    for zone in near:
+        zone.trigger_profile["trap"] = {**zone.trigger_profile["trap"], "found_by": [actor.team_id]}
+        republish(engine, zone, zone.source_definition_id)
+    note(engine, ctx.source, actor, f"{ctx.action.display_name}: " + (", ".join(f"{zone.trigger_profile['name']} at {zone.center.x + 1}, {zone.center.y + 1}" for zone in near)
+                                                                    or "no hidden trap found") + ".")
 
 
 def clicks(engine: Any, zone: Any, creature: Any, owner: Any, typed: dict[str, Any]) -> bool:
@@ -187,7 +217,8 @@ def _layer(ctx: Any, trap: dict[str, Any], own: str | None, place: str) -> None:
         chosen = ask(ctx.engine, ctx.intent, f"layer-trap:{place}", ctx.actor, "choice:layer_trap", more, labels={name: name for name in more},
                      name=ctx.action.display_name, prompt="Which other trap is built into it?", allow_decline=True)
         for name in chosen:
-            trap["triggers"][0]["effects"].extend(copy.deepcopy(_built(known[name])["triggers"][0]["effects"]))
+            built_in = _loaded(ctx, _built(known[name]))
+            trap["triggers"][0]["effects"].extend(copy.deepcopy(built_in["triggers"][0]["effects"]) if built_in else [])
 
 
 def rig(ctx: Any, row: dict[str, Any]) -> None:

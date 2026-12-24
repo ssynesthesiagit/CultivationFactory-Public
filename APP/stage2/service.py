@@ -2420,13 +2420,13 @@ class RulesCausalStage2Service:
             validate_forged_technique_acquisition,
         )
         from character_creation.constructed_arts.forging_authority import load_forging_authority
-        from character_creation.constructed_arts.records import published_source_text, validate_forged_technique_record
+        from character_creation.constructed_arts.records import forged_technique_of, published_source_text
 
         blockers: list[dict[str, Any]] = []
         if cl != state["current_cl"] or cl < 1:
             blockers.append(_block("FORGING_BEFORE_LEVEL_ADVANCE", pointer, "Technique Forging requires the causal level-advance event for this CL."))
         try:
-            technique = validate_forged_technique_record(record, root_dir=self.db.settings.root_dir)
+            technique = forged_technique_of(record)
             authority = load_forging_authority(self.db.settings.root_dir)
         except FoundryError as exc:
             blockers.append(_block(exc.code, pointer, exc.message, **{k: v for k, v in (exc.details or {}).items() if k not in {"code", "pointer", "message"}}))

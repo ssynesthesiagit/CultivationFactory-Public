@@ -279,7 +279,7 @@ def lessen(ctx: Any, row: dict) -> None:
     (``one_round``), easier to resist (``save_mode``), without its effects of these kinds (``without``; ``brief``: only those that
     last no longer than a round), with half their feet (``half_feet``), past the creature
     that this row chose (``spares``), not at all when it reaches farther than its range less ``shorter_ft``, over half its area (``half_area``),
-    or only at the start of its user's next turn (``delay``)."""
+    or only at the start of its user's next turn (``delay``; "turn": once the current turn is over)."""
     if row.get('save_mode'):
         apply(ctx, {'save_mode': row['save_mode']})
     flight = ctx.engine._typed_pending_technique['context']
@@ -306,8 +306,9 @@ def _reshape(engine: Any, flight: Any, row: dict) -> None:
     start = point(engine, user)
     aim = getattr(flight.intent, 'destination', None) or flight.damage_cache.get('_checkpoint_aim')
     if row.get('delay'):
-        engine._apply_condition(user, DELAYED, flight.source, user.entity_id, expires_on='START_OF_SOURCE_NEXT_TURN', unavoidable=True,
-                                data={'label': f'{flight.action.display_name} takes effect at the start of its next turn', 'on_expire': typed.get('effects'),
+        when, words = ('END_OF_CURRENT_TURN', 'when this turn ends') if row['delay'] == 'turn' else ('START_OF_SOURCE_NEXT_TURN', 'at the start of its next turn')
+        engine._apply_condition(user, DELAYED, flight.source, user.entity_id, expires_on=when, unavoidable=True,
+                                data={'label': f'{flight.action.display_name} takes effect {words}', 'on_expire': typed.get('effects'),
                                       'technique': typed, 'targets': [t.entity_id for t in flight.targets if t is not None],
                                       'intent': flight.intent.model_dump(mode='json')})
         engine._typed_countered = True

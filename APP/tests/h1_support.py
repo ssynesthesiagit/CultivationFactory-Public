@@ -51,7 +51,7 @@ def mechanics():
     return _load_mechanics(str(factory_compiler.TYPED_AUTHORITY))
 
 
-def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=14, foundation=None, refined=None, kit=None, name=None, picks=None):
+def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=14, foundation=None, refined=None, kit=None, name=None, picks=None, forged=()):
     """A character owning exactly ``mids`` (talents, aspect base abilities, path/subpath/tradition features, foundation features)."""
     mids = [mids] if isinstance(mids, str) else list(mids)
     mods = mechanics()
@@ -123,6 +123,8 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
         out["aspects_and_talents"] = {"aspect_record_ids": aspects, "learned_talent_record_ids": talents, "automatic_aspect_component_record_ids": bases}
     if kit:
         out["equipment"] = [kit]
+    if forged:
+        out["forged_techniques"] = list(forged)
     if origin:
         out["background_and_origin"] = {"origin_insight": {"origin_insight_id": origin}}
     if insights:

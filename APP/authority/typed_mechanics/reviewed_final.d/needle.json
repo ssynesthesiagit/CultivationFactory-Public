@@ -182,7 +182,11 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Guard",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_guards": {
    "text_sha256": "269476079d0a8ad69674015f610223aba87b6a21c9542f2fbeff3c79301ae09b",
@@ -255,7 +259,11 @@
     "weapon_delivery": {
      "kind": "melee"
     }
-   }
+   },
+   "tags": [
+    "Realm Evolution",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#repositioning_strike": {
    "text_sha256": "ba738128070cb053ef373cb131d9479c2332467f71cf0a8d2e2be51176f827d8",
@@ -567,7 +575,10 @@
     "kind": "minutes"
    },
    "name": "Zero-Motion Duelist Zenith *(Sovereign Needle Incarnation — Grounded Grandmaster)*",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   }
  }
 }

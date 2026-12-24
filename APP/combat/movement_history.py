@@ -138,7 +138,10 @@ def turn_start_cell(engine, who):
 
 
 def goes(engine, way, start, end, point):
-    """Whether going from start to end is an approach, orbit or departure around a point (5 feet either way still orbits)."""
+    """Whether going from start to end is an approach, orbit or departure around a point (5 feet either way still orbits);
+    "behind": it ends next to the point, on the far side of it."""
+    if way == "behind":
+        return engine.grid.distance_ft(end, point) <= 5 and (end.x - point.x) * (start.x - point.x) + (end.y - point.y) * (start.y - point.y) < 0
     gain = engine.grid.distance_ft(end, point) - engine.grid.distance_ft(start, point)
     return {'approached': gain <= -5, 'orbited': abs(gain) <= 5, 'departed': gain >= 5}[way]
 

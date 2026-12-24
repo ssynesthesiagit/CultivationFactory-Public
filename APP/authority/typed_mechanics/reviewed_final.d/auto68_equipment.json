@@ -145,14 +145,25 @@
   },
   "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness": {
    "text_sha256": "726076711677c2efd93aa0b5a965af7ea8efbbe27d27856daf7ee55ce1ecf83f",
-   "effects": [],
+   "effects": [
+    {
+     "type": "handle_item",
+     "applies_to": "self",
+     "ways": [
+      "don",
+      "doff"
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -162,7 +173,20 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness"
+     ],
+     "from_cl": 15,
+     "set": {
+      "activation": {
+       "economy": "bonus_action"
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.equipment.proficiencies_mobility#proficiencies": {
    "text_sha256": "0ae171a42cfe19e9ac2686a6c6342a4a4b67dafaba2fc72caff9e49199a73edc",

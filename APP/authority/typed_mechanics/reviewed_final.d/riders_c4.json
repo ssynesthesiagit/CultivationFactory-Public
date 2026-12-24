@@ -111,12 +111,27 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "targeted by an attack/single-target technique near Sand Terrain",
+    "trigger": null,
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_reading": {
-     "kind": "attacked"
-    }
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "where": {
+       "self": "near sand terrain"
+      }
+     },
+     {
+      "kind": "technique_targets",
+      "where": {
+       "by": "enemy",
+       "alone": true,
+       "self": "near sand terrain"
+      }
+     }
+    ],
+    "modifies": null,
+    "trigger_events": null
    },
    "header_economy": true,
    "cost": [
@@ -142,14 +157,13 @@
      "type": "save",
      "ability": "wis",
      "dc": "technique_save_dc",
+     "applies_to": "target",
      "on_fail": [
       {
-       "type": "negate_attack",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/58_sand.md:94"
+       "type": "fail_act"
       }
      ],
-     "on_success": [],
-     "origin": "model_v2"
+     "on_success": []
     }
    ],
    "provenance": {
@@ -158,7 +172,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "e9430b7527274426575a5959c3b83d81ac2d8c5ce27375ca688a7b36a34a426c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_SAND_ABRADING_WARD": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -574,9 +588,38 @@
    },
    "activation": {
     "economy": "reaction",
-    "trigger": "When a foe teleports, burrows, or turns invisible from your Sand Terrain",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null,
+    "trigger_events": null,
+    "trigger_reading": [
+     {
+      "kind": "technique_used",
+      "range_ft": 120,
+      "where": {
+       "by": "enemy",
+       "actor": "inside sand terrain",
+       "carries": [
+        "teleport",
+        "swap_places",
+        "invisible",
+        "spatial_absence"
+       ]
+      }
+     },
+     {
+      "kind": "leaves_space",
+      "range_ft": 120,
+      "where": {
+       "by": "enemy",
+       "actor": "inside sand terrain",
+       "gait": [
+        "burrow"
+       ]
+      }
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -605,9 +648,25 @@
      "type": "save",
      "ability": "dex_or_cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "fail_act"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "damage_types": [
+        "force",
+        "slashing"
+       ]
+      }
+     ],
+     "on_success": []
     }
    ],
    "provenance": {
@@ -616,7 +675,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cae443ba08042ed782a279f39a8c4a09a5864f1ac6655746772f26a458adc4fa",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.void.core_void_nullification#collapsing_gap": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -975,7 +1037,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "eecf5097e329e473f484bb952be3d5807a5fb31bf9cf4c80f546c800a6fce611",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.void.still_talisman_action_touch_10_min_2_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1338,7 +1403,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "4337fec6a4c97330718d9b91be8e6753664187cdfdab944e5b39f33f6c6216bf",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullification_seal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1579,7 +1647,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "762be0127dc556273020ad53c676a1dc7b0cfae67aa34bb78d6f73a4da0361fe",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.void.court_of_the_empty_horizon_domain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2901,7 +2972,10 @@
    "structure_source": "model_v2",
    "text_sha256": "bbb15c604bd81096f7b606896fe9b57c5cdedd8a957d125f0ee0715d1edcb0f8",
    "min_cl": 17,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.ink.combat_strokes_mobility#ink_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3912,6 +3986,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "TAL_BRUTE_EARTHQUAKE_STOMP": {
@@ -4690,7 +4768,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "07fea149cc7a1eb3846fd5eea0d7868c936fd0fcc01f5c412bcd39cfe0eaec56",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_BRUTE_THUNDEROUS_CLAP": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5532,7 +5613,8 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -5552,7 +5634,120 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "61b863dd7172894e42b010c3ba1a319d34c2e11fc972a208049f1a21d77a64b6",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "options": [
+      {
+       "label": "Peacebound",
+       "effects": [
+        {
+         "type": "state",
+         "name": "peacebound",
+         "label": "Peacebound: violence against it fails on a failed Wisdom save",
+         "applies_to": "ally",
+         "duration": "concentration",
+         "ends": [
+          "attack"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "options": [
+      {
+       "label": "Peacebound",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "name": "Peacebound Ward"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Peacebound",
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A hostile creature attempts violence against the bearer or inside the Ward",
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "where": {
+         "self": "peacebound"
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "range_ft": 1000,
+        "where": {
+         "subject": "peacebound"
+        }
+       },
+       {
+        "kind": "technique_targets",
+        "includes_self": true,
+        "allies": true,
+        "range_ft": 1000,
+        "where": {
+         "subject": "peacebound",
+         "by": "enemy"
+        }
+       },
+       {
+        "kind": "attacked",
+        "where": {
+         "self": "inside peacebound ward"
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "range_ft": 1000,
+        "where": {
+         "subject": "inside peacebound ward"
+        }
+       },
+       {
+        "kind": "technique_targets",
+        "includes_self": true,
+        "allies": true,
+        "range_ft": 1000,
+        "where": {
+         "subject": "inside peacebound ward",
+         "by": "enemy"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "attacker",
+       "on_fail": [
+        {
+         "type": "fail_act"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.punishment_aegis_succor": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6078,10 +6273,11 @@
     "text_sha256": "cce8b2c78af58c960cdcfbedd0cad0d0db8ce5d2f9ee9bd2a359ef663fa1b31b"
    },
    "activation": {
-    "economy": "no_action",
-    "trigger": "Whenever a creature benefiting from one of your Aegises takes damage",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -6101,7 +6297,49 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "cce8b2c78af58c960cdcfbedd0cad0d0db8ce5d2f9ee9bd2a359ef663fa1b31b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "PROTECTION_BASE_AEGIS"
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "community_aegis",
+       "label": "Aegis (Community)",
+       "applies_to": "ally",
+       "duration": "concentration"
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Community: take half of it",
+     "lent_to": "community_aegis",
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "Another Aegis-bearer takes damage",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "range_ft": 1000,
+       "where": {
+        "subject": "community_aegis",
+        "self": "community_aegis"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "redirect_damage_to_self",
+       "half": true
+      }
+     ]
+    }
+   ]
   },
   "TAL_TRAP_THE_EMPTY_ROAD_WAS_NEVER_EMPTY": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6194,7 +6432,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "aef69fdcc6843a028e98e75335f5844879fc8bf05cbef56b5d7225acddc7fd23",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.trap.sovereign_mechanism_warfare#the_route_was_chosen_already": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6305,7 +6546,10 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "07c3065b332183a3c91577cd8604660f5037c768244110b5f498f4cd62025a21",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_launcher": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6938,7 +7182,11 @@
     "zone": "DARK_BASE_DARKNESS",
     "any": true,
     "while": "night_sovereign_incarnation"
-   }
+   },
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ]
   }
  }
 }

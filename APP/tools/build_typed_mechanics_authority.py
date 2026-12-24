@@ -25,7 +25,7 @@ CATALOG = APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
 sys.path.insert(0, str(APP))
 
 from factory_authoring.typed_mechanics import PARSER_VERSION, header_mechanics, part_header, type_mechanic  # noqa: E402
-from factory_authoring.insight_sources import MANUAL_KINDS, catalog_insight_sources  # noqa: E402
+from factory_authoring.insight_sources import MANUAL_KINDS, TREASURE_KIND, catalog_insight_sources  # noqa: E402
 from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E402
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections, resolve_bible
 from tools.typed_mechanics_helpers import (
@@ -94,7 +94,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "conducts")
+_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "conducts")
 NATIVE_PROFILES = APP / "combat/rules/native_art_profiles.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.
@@ -206,7 +206,7 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
         parent = mechanics[parent_id]
         if split["text_sha256"] != parent["source"]["text_sha256"]:
             raise SystemExit(f"split {parent_id}: the printed text changed since it was checked; read it again and renew its text_sha256")
-        if parent.get("kind") in MANUAL_KINDS:
+        if parent.get("kind") in MANUAL_KINDS and parent.get("kind") != TREASURE_KIND:
             continue  # Insight modes must be explicit options in their complete reviewed record.
         children = []
         lines = (texts.get(parent_id) or "").split("\n")
@@ -836,8 +836,10 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             for item in node:
                 _strip_rider_prose(item)
 
-    for mechanic in result["mechanics"].values():
+    for key, mechanic in result["mechanics"].items():
         _strip_rider_prose(mechanic)
+        if (finals.get(key) or {}).get("riders"):  # a review's own short words for what the table leaves to the players, shown in place of the whole entry
+            mechanic["riders"] = list(finals[key]["riders"])
         if isinstance(mechanic.get("description"), list):
             mechanic["description"] = [row for row in mechanic["description"] if not isinstance(row, str)]
         mechanic.pop("notes", None)

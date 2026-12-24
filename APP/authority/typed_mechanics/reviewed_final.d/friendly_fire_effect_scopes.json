@@ -159,7 +159,10 @@
    "range": {
     "kind": "feet",
     "feet": 60
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.calamity_court_field": {
    "text_sha256": "59182f665c730d84e0ec4cb8802a0d4e6310aff8ae32b2ecc5d40fbfb578c8d3",
@@ -3295,7 +3298,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "spatial_domain",
@@ -3316,6 +3319,38 @@
        "type": "response_use",
        "group": "free_blink",
        "per": "turn"
+      }
+     ]
+    },
+    {
+     "name": "Spatial Domain: Swap Places",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "state": "feet 5",
+     "target": {
+      "kind": "ally",
+      "count": 1,
+      "from_inside": "spatial domain",
+      "inside": "spatial domain",
+      "lent": true
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "distorted_stride",
+       "name": "Distorted Stride",
+       "per": "round"
+      },
+      {
+       "type": "free_feet",
+       "spend": 5
+      },
+      {
+       "type": "swap_places",
+       "applies_to": "ally"
       }
      ]
     }
@@ -3475,6 +3510,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place": {

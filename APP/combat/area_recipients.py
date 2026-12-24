@@ -278,7 +278,7 @@ def seal_mechanic_areas(mechanic, text):
     A stale seal is removed when the area no longer has a harmful payload the print describes to seal.
     """
     options = mechanic.get("options") or []
-    shared = [row for option in options if not option.get("area") for row in option.get("effects") or []]
+    shared = [row for option in options if "area" not in option for row in option.get("effects") or []]
     for tree in [mechanic, *options]:
         area = tree.get("area")
         if not isinstance(area, dict):

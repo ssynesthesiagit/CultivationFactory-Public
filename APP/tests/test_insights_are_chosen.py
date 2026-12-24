@@ -1135,20 +1135,14 @@ def _prerequisite_key(prerequisite: str | None) -> str | None:
 
 
 # Substantive metadata disagreements recorded by COVMAP2I/COVMAP2IF1: the
-# typed row and its pinned Bible entry differ in prerequisite content (1)
-# or in the selectable flag (5 equipment insights), after the aspect rename
-# above is normalised away.  CL agrees on all 547 rows.  Re-measured after
+# typed row and its pinned Bible entry differ in prerequisite content (1),
+# after the aspect rename above is normalised away.  CL agrees on all 547 rows.  Re-measured after
 # OLDDATATRAIN1 fix 4: legacy-* ids now resolve to their Additional appendix
 # entries, and the typed prerequisite fallback reads the Bible printed line,
 # so the 17 old prerequisite disagreements (open marker spellings in the
 # replaced printed texts) no longer appear.
 KNOWN_INSIGHT_METADATA_DISAGREEMENTS = frozenset({
     "insight.ancestral-bloodline-awakening",
-    "insight.armor-is-not-a-cage",
-    "insight.bright-armor-changes-the-field",
-    "insight.cloth-can-hide-iron",
-    "insight.many-plates-one-breath",
-    "insight.the-helmet-is-a-promise",
 })
 
 
@@ -1168,8 +1162,7 @@ def test_every_insight_row_matches_its_pinned_bible_metadata() -> None:
     is a disagreement when any of the three metadata values differs.
 
     The known substantive disagreements are pinned exactly below
-    (COVMAP2IF1: 1 prerequisite-content row and the 5 selectable rows
-    named there; CL agrees on every row).  The assertion compares the
+    (COVMAP2IF1: 1 prerequisite-content row; CL agrees on every row).  The assertion compares the
     disagreement id set to that pin, so a new drift fails and fixing a
     pinned row fails until the pin is shrunk -- neither passes silently.
     Legacy-* ids resolve to their Additional appendix entries directly.

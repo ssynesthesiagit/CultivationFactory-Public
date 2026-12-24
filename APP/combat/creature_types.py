@@ -167,7 +167,7 @@ def matches(actor: Any, kinds: Any, by: Any = None) -> bool:
 def _matches(have: Any, actor: Any, kinds: Any) -> bool:
     # A summon is a summon whatever its stat block prints (Undead, Construct): "summon" is its kind, not a printed label.
     if actor.summon is not None:
-        have = have | {"summon"}
+        have = have | {"summon"} | ({"summoned construct"} if "construct" in have else set())
     if "living" in (kinds or ()):  # "a living creature": no undead, ghost or construct
         return not have & {"undead", "ghost", "construct"}
     if not have:
@@ -257,6 +257,23 @@ def kind_damage_bonus(ctx: Any, effect: Any, kinds: Any) -> int | None:
     if key:
         ctx.actor.turn_flags[key] = True
     return int(ctx.formula(str(row.get("formula") or "none")) + int(row.get("flat") or 0))
+
+
+def for_kind(ctx: Any, effect: dict[str, Any], subject: Any, amount: int) -> int:
+    """One damage roll against one of those it falls on: ``for_kind`` {"kinds", "times", "dice"} is what these kinds take of it
+    ("double damage to Constructs", "+1 die against Constructs"; the extra dice are rolled once for all of them)."""
+    from .damage_cache import effect_cache_key
+    from .typed_executor import _roll
+
+    row = effect.get("for_kind")
+    if not row or not matches(subject, row["kinds"], ctx.actor):
+        return amount
+    if row.get("dice"):
+        key = ("for_kind", effect_cache_key(ctx.damage_cache, effect))
+        if key not in ctx.damage_cache:
+            ctx.damage_cache[key] = _roll(ctx, ctx.dice(row["dice"]), "DAMAGE")
+        amount += ctx.damage_cache[key]
+    return amount * row.get("times", 1)
 
 
 def _fits(engine: Any, subject: Any, wanted: Any) -> bool:

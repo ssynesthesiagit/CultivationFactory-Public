@@ -52,6 +52,14 @@
      "while": "domain_of_the_unanswered_cut",
      "effects": [
       {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing"
+       ],
+       "lands": "before"
+      },
+      {
        "type": "extra_damage",
        "applies_to": "target",
        "dice": {
@@ -165,7 +173,12 @@
    },
    "target": null,
    "text_sha256": "9bd18f888009b0f30d440153b01b247aab6ba30f795a195ca922b3027ae8b4a6",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Domain",
+    "Sovereign Stance",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#hewing_entry": {
    "effects": [
@@ -858,7 +871,10 @@
    },
    "target": null,
    "text_sha256": "f41b0901f1bd734e0978f0bf0d67f7b17c2fb6558c120141e94ee94f6ff1cbc3",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sand.court_of_ten_thousand_dunes_domain": {
    "effects": [
@@ -1077,23 +1093,46 @@
        ],
        "origin": "model_options"
       }
-     ]
+     ],
+     "target": {
+      "kind": "enemy",
+      "text": "One foe"
+     }
     },
     {
      "label": "Break the Water",
+     "area": {
+      "shape": "cube",
+      "size_ft": 30,
+      "terrain": [
+       "shallow sand terrain"
+      ]
+     },
      "effects": [
       {
+       "type": "end_areas",
+       "kinds": [
+        "water",
+        "verdant_growth",
+        "poison",
+        "ice",
+        "flowers"
+       ],
+       "spares_secret": true
+      },
+      {
+       "type": "end_areas",
+       "kinds": [
+        "cloud"
+       ],
+       "hostile": true,
+       "spares_secret": true
+      },
+      {
        "type": "zone",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 30,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "origin": "model_options"
+       "applies_to": "creatures_in_area",
+       "name": "Dry Sand",
+       "duration": "one_hour"
       }
      ]
     },
@@ -1108,6 +1147,16 @@
        },
        "damage_types": [
         "necrotic"
+       ]
+      },
+      {
+       "type": "object_mark",
+       "applies_to": "object",
+       "mark": "Desiccated",
+       "doubles": [
+        "FIRE",
+        "BLUDGEONING",
+        "SLASHING"
        ]
       }
      ]
@@ -1144,7 +1193,10 @@
     "text": "One creature, object, area of water, water-based effect, plant mass, ooze, or fluid-bodied creature"
    },
    "text_sha256": "ad2e2dd6dd2ec14b7b6d2965fe4a49993f0dd3d5ca30767f5017a489494a9fee",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#desert_skin_method": {
    "effects": [
@@ -1187,6 +1239,23 @@
      "on": "vs heat/thirst Exhaustion",
      "duration": "one_minute",
      "origin": "model_v2"
+    },
+    {
+     "type": "state",
+     "name": "desert_skin",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Desert Skin: hostile sand does nothing to you",
+     "rule": {
+      "terrain_immunity": {
+       "names": [
+        "shallow sand terrain",
+        "deep sand terrain",
+        "storming sand terrain"
+       ],
+       "owner": "any"
+      }
+     }
     }
    ],
    "options": null,
@@ -1216,7 +1285,7 @@
    },
    "target": null,
    "text_sha256": "1e3327df2df322d5fa9f0f328ecd4758791fb0b8a718341c58aeb0414c1321db",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": {
    "effects": [
@@ -1653,6 +1722,21 @@
        ]
       }
      ]
+    },
+    {
+     "label": "Anchor Scour: hold a section or an anchor still",
+     "effects": [
+      {
+       "type": "suppress_area",
+       "pick_within_ft": 90,
+       "of": "any",
+       "section": 5,
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "until": "start_of_your_next_turn"
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -1686,7 +1770,7 @@
     "text": "Grind stone, armor, weapons, or Barriers"
    },
    "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": {
    "effects": [
@@ -1810,7 +1894,11 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "91a2184ac4f1ce003cd515c76db24e3712838c3124b172a17858437d55a38104"
+   "text_sha256": "91a2184ac4f1ce003cd515c76db24e3712838c3124b172a17858437d55a38104",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sand.dune_heart_sand_quicksand_gate#quicksand_gate": {
    "effects": [
@@ -2423,6 +2511,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "TAL_SAND_THE_MOUNTAIN_REMEMBERS_IT_IS_DUST": {
@@ -2540,6 +2631,20 @@
       "force"
      ],
      "ignore_resistance": true
+    },
+    {
+     "type": "shatter_barriers"
+    },
+    {
+     "type": "end_areas",
+     "kinds": [
+      "formations"
+     ],
+     "spares_secret": true,
+     "check": {
+      "name": "Cultivation Check",
+      "ordinary_below_cl": true
+     }
     }
    ],
    "options": [],
@@ -2578,7 +2683,10 @@
    "target": null,
    "text_sha256": "cac334e3b681871ccef42151c16c90a44de49d83d83767a48d35d20744e241e0",
    "min_cl": 17,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#thousand_grain_grip": {
    "min_cl": 5,
@@ -2778,7 +2886,11 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "10bba821cd01725eb3f5c1e3d17a4ffdc3d50a6b1c64657cf5a29f82fa703e97"
+   "text_sha256": "10bba821cd01725eb3f5c1e3d17a4ffdc3d50a6b1c64657cf5a29f82fa703e97",
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.scoundrel.reliances_reversals#reliances": {
    "effects": [],
@@ -2936,7 +3048,11 @@
    },
    "target": null,
    "text_sha256": "73277a0f2df1baa435507b714686de62052fcc2b1f3a375f41eb4a8df72cea11",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.scoundrel.reliances_reversals#steal_voice": {
    "effects": [],
@@ -3028,20 +3144,13 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:98",
        "origin": "model_v2"
       },
       {
        "type": "condition",
        "condition": "no_opportunity_attacks",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:98"
-      },
-      {
-       "type": "cone_passage",
-       "choose_allies": true,
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:98"
+       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": [
@@ -3056,11 +3165,36 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:98",
        "origin": "model_v2"
+      },
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn"
       }
      ],
      "origin": "model_v2"
+    },
+    {
+     "type": "zone",
+     "name": "Thousand-Saber Road",
+     "applies_to": "creatures_in_area",
+     "duration": "until_end_of_your_next_turn",
+     "inside": [
+      {
+       "id": "saber_road",
+       "who": "ally",
+       "name": "Thousand-Saber Road",
+       "reading": "+15 feet of Speed and no Opportunity Attacks in the carved lane.",
+       "speeds": {
+        "speed_delta": 15
+       },
+       "rule": {
+        "unprovoking": true
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -3082,8 +3216,13 @@
     [
      {
       "resource": "cp",
-      "amount": 8,
-      "amount_formula": null
+      "amount": 8
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 8
      }
     ]
    ],
@@ -3095,7 +3234,11 @@
    },
    "target": null,
    "text_sha256": "87b042f5df66c6e1f1e2f790863ac0f3b967867f24e26324f5ef1909b112800e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Battleline",
+    "Nascent Soul"
+   ]
   }
  }
 }

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TALENT = "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum"
 EDGE = "resource:named.edge_momentum"
 MISS = {"attack_kind": "weapon", "range_ft": 5}
-PRINTED_COST = [[{"resource": "text", "text": "1 Edge Momentum"}]]
+PRINTED_COST = [[{"resource": EDGE, "amount": 1}]]
 
 
 def _row(bundle):

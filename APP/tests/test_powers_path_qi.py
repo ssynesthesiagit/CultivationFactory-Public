@@ -46,21 +46,21 @@ def _turn(fight, qi):
 def test_the_armament_flies_to_a_foe_and_strikes_from_there():
     fight = Fight(ARMAMENT, cl=9)
     assert not _buttons(fight, "Domain Armament: Assault")
-    assert _use(fight, "Domain Armament at 8,3") == 1
+    assert _use(fight, "Domain Armament: Slashing at 8,3") == 1
     _place(fight.foe, 6, 5)
     script(fight.e, [15, 4, 4, 4])
     hp = fight.foe.current_hp
     assert _use(fight, "Domain Armament: Assault", FOE) == 0
     [(x, y)] = _areas(fight)
     assert max(abs(x - 6), abs(y - 5)) == 1 and fight.foe.current_hp < hp
-    _use(fight, "Domain Armament at 4,4")
+    _use(fight, "Domain Armament: Slashing at 4,4")
     assert _areas(fight) == [(4, 4)]  # one at a time
 
 
 # Only one mode holds, so a Guarding Armament does not also strike.
 def test_guard_mode_shields_one_neighbour_from_ranged_attacks_and_stops_the_assault():
     fight = Fight(ARMAMENT, cl=9)
-    _use(fight, "Domain Armament at 4,8")
+    _use(fight, "Domain Armament: Slashing at 4,8")
     _use(fight, "Switch to Guard Mode")
     assert not _buttons(fight, "Domain Armament: Assault")
     assert not _buttons(fight, "Domain Armament: Guard", ME)  # 10 feet from it
@@ -72,7 +72,7 @@ def test_guard_mode_shields_one_neighbour_from_ranged_attacks_and_stops_the_assa
 @pytest.mark.parametrize("extra, cl, answers", [([], 9, False), ([LINK], 13, True)])
 def test_an_armament_out_of_range_does_not_answer(extra, cl, answers):
     fight = Fight([*ARMAMENT, *extra], cl=cl)
-    _use(fight, "Domain Armament at 8,6")
+    _use(fight, "Domain Armament: Slashing at 8,6")
     _place(fight.me, 16, 6)
     _place(fight.foe, 9, 6)
     assert bool(_buttons(fight, "Domain Armament: Assault", FOE)) is answers
@@ -83,7 +83,7 @@ def test_an_armament_out_of_range_does_not_answer(extra, cl, answers):
 def test_a_technique_may_start_from_the_armament(extra, name, price):
     fight = Fight([*ARMAMENT, LINK, *extra, "AIR_BASE_WIND_LASH"], cl=15)
     _place(fight.foe, 18, 6)
-    _use(fight, "Domain Armament at 9,6")  # the foe is 75 feet from its owner
+    _use(fight, "Domain Armament: Slashing at 9,6")  # the foe is 75 feet from its owner
     assert not _buttons(fight, "Wind Lash", FOE)
     assert _use(fight, name) == price
     _use(fight, "Wind Lash", FOE)
@@ -93,7 +93,7 @@ def test_a_technique_may_start_from_the_armament(extra, name, price):
 # Twin Armaments cost 1 Qi together and guard two allies.
 def test_the_immortal_controls_two_armaments():
     fight = Fight([*ARMAMENT, LINK, IMMORTAL], cl=20)
-    assert _use(fight, "Domain Armament at 4,8") + _use(fight, "Twin Armament at 2,7") == 1
+    assert _use(fight, "Domain Armament: Slashing at 4,8") + _use(fight, "Twin Armament at 2,7") == 1
     _use(fight, "Switch to Guard Mode")
     _use(fight, "Domain Armament: Guard", ALLY)
     _use(fight, "Twin Guard", ME)

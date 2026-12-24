@@ -495,9 +495,10 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
     from .gate2_runtime_models import Position
     from .objects import technique_used
     from .movement_routes import step
-    from .typed_executor import run_effects
+    from .typed_executor import movement_distance_ft, run_effects
 
     engine, actor, grid = ctx.engine, ctx.actor, ctx.engine.grid
+    reach = movement_distance_ft(engine, actor, row["distance_ft"], ctx.numbers)
     if row.get("barrier"):
         ctx.damage_cache["_targets_used"] = 0
     technique_used(ctx)
@@ -509,7 +510,7 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
     shape, taken = engine._footprint(actor), engine._occupied_volumes_except(actor.entity_id)
     for number in range(1, steps + 1):
         cell = Position(**{axis: round(getattr(here, axis) + way * number / steps) for axis, way in zip("xyz", ways)})
-        if grid.distance_ft(here, cell) > row["distance_ft"]:
+        if grid.distance_ft(here, cell) > reach:
             break
         if row.get("barrier") and not grid.volume_step_legal(path[-1], cell, footprint=shape):
             _strike_barrier(ctx, cell, row["barrier"])
@@ -635,12 +636,22 @@ from typing import Any
 
 def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
     """"It uses its movement to move toward you by the safest available route" (``direction`` "toward" or "away"): the creature
-    walks with its own movement, never into a danger it can see, and has no movement left afterwards."""
+    walks with its own movement, never into a danger it can see, and has no movement left afterwards. ``from`` "area": away from the
+    area's middle instead of the user; ``spends`` "reaction": it runs its Speed with its Reaction, and only if it has one."""
+    from .event_filters import _in_state
+    from .gate2_runtime_models import Position
     from .typed_executor import condition_immune
 
     engine, walker, aim = ctx.engine, ctx.target, ctx.actor.position
     if condition_immune(engine, walker, "compelled_walk", int(ctx.numbers.get("cl") or 1), ctx.actor):
         return
+    if row.get("from") == "area" and ctx.typed.get("_area_centre"):
+        aim = Position(x=ctx.typed["_area_centre"][0], y=ctx.typed["_area_centre"][1])
+    if row.get("spends") == "reaction":
+        if not _in_state(engine, ctx.actor, walker, "can_react"):
+            return
+        walker.reaction_available = False
+        walker.movement_remaining_ft = engine._effective_speed(walker)
     toward = row["direction"] == "toward"
     gap = lambda square: max(5, engine.grid.distance_ft(square, aim)) if toward else -engine.grid.distance_ft(square, aim)  # noqa: E731
     routes = [move for move in engine._movement_candidates(walker) if gap(move.destination) < gap(walker.position) and not move.metadata["hazard_exposure"]]
@@ -746,7 +757,7 @@ def reposition(ctx, row):
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
-    from .typed_executor import _declared_subjects, condition_immune, teleport_blocked, teleport_subject
+    from .typed_executor import _declared_subjects, bears_mark, condition_immune, teleport_blocked, teleport_subject
     from .movement_paths import resolve
     from .movement_steps import measured_from
     from .choice_checkpoints import InvalidChoiceOptions
@@ -887,7 +898,11 @@ def reposition(ctx, row):
                              unwilling=bool(row.get("unwilling", row.get("applies_to") == "target")),
                              forced=forced)
         else:
-            resolve(engine, subject, routes[(destination.x, destination.y, destination.z)], ctx.source, kind="forced",
+            # "without Opportunity Attacks from marked foes": it walks by itself, and only those foes let it go
+            mark = row.get("oa_unless_marked")
+            walks = {"kind": "granted", "provokes": True, "ignore_oa_from": tuple(
+                other.entity_id for other in engine.state.actors.values() if bears_mark(other, controller.entity_id, mark))} if mark else {"kind": "forced"}
+            resolve(engine, subject, routes[(destination.x, destination.y, destination.z)], ctx.source, **walks,
                     feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
         ctx.hop_completed.add(hop)
     return True

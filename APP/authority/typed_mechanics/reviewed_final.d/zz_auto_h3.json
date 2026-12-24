@@ -164,40 +164,137 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.shield.sovereign_bastion_techniques#shield_soul_never_falls": {
    "text_sha256": "36f990f91c5ac95fa4e494b96633b6ee1bc0cd5a95f0b69e79030eb01482f876",
    "activation": {
     "economy": "no_action",
-    "trigger": "You would drop to 0 HP",
+    "trigger": "You would drop to 0 HP, lose Concentration or have your Shield shattered",
     "requirement": null,
     "source": "reviewed",
-    "trigger_reading": {
-     "kind": "drop_to_zero"
-    }
+    "trigger_reading": [
+     {
+      "kind": "drop_to_zero"
+     },
+     {
+      "kind": "losing_concentration"
+     },
+     {
+      "kind": "shield_breaking"
+     }
+    ],
+    "modifies": null
    },
    "use_limit": "once_per_long_rest",
-   "effects": [
-    {
-     "type": "hold_at_1hp",
-     "applies_to": "self",
-     "keep": 1
-    },
-    {
-     "type": "temp_hp",
-     "applies_to": "self",
-     "flat": 25
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": true,
+   "options": [
+    {
+     "label": "Hold at 1 HP with 25 Temporary HP",
+     "answers": [
+      "drop_to_zero"
+     ],
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "self",
+       "keep": 1
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "flat": 25
+      }
+     ]
+    },
+    {
+     "label": "Keep Concentration",
+     "answers": [
+      "losing_concentration"
+     ],
+     "effects": [
+      {
+       "type": "set_outcome",
+       "outcome": "success",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "label": "Keep the Shield whole",
+     "answers": [
+      "shield_breaking"
+     ],
+     "effects": [
+      {
+       "type": "prevent_crack"
+      }
+     ]
+    },
+    {
+     "label": "Raise a Shield Face: North",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "north",
+       "width_ft": 15,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "no_action"
+    },
+    {
+     "label": "Raise a Shield Face: South",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "south",
+       "width_ft": 15,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "no_action"
+    },
+    {
+     "label": "Raise a Shield Face: West",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "west",
+       "width_ft": 15,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "no_action"
+    },
+    {
+     "label": "Raise a Shield Face: East",
+     "effects": [
+      {
+       "type": "shield_face",
+       "applies_to": "self",
+       "edge": "east",
+       "width_ft": 15,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "economy": "no_action"
+    }
+   ]
   },
   "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus": {
    "text_sha256": "6ead764b9ee24863e4b45e5348d68957577b092d0e36152dbd83ddea18074a9f",
@@ -673,7 +770,11 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the target finishes a long rest"
-   }
+   },
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation": {
    "text_sha256": "e4c7eadff518fce49c3fe8acc79bf848c69c99ccb908cdd4ee4129cf80a8d65e",
@@ -755,7 +856,11 @@
    "target": {
     "text": "One creature that died within the last round"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Diagnostic",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.death.orthodox_rites_utility#quiet_burial": {
    "text_sha256": "969f14f184d8239290fdc4cb8686dfa64ff45b1eee202e9490a0b79ace695678",

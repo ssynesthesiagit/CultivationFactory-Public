@@ -2614,6 +2614,7 @@
       "standard_fortifying_phalanx",
       "standard_militant_will",
       "standard_marked_objective",
+      "standard_deadly_herdsman",
       "standard_legion_unending"
      ],
      "lasts_while": [
@@ -2629,6 +2630,10 @@
      "name": "Set the Standard",
      "result": "is raised",
      "count": 1
+    },
+    {
+     "type": "end_areas",
+     "own": "Standard Centre"
     }
    ],
    "activation": {

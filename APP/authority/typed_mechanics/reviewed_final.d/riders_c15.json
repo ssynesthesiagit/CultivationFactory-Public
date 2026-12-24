@@ -639,6 +639,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
@@ -815,15 +818,19 @@
     "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd"
    },
    "activation": {
-    "economy": "reaction",
-    "trigger": "A creature bearing one of your Pressure Points within 30 feet would regain HP, gain Temporary HP, or end a condition affecting itself",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "modifies": null
    },
    "header_economy": true,
    "cost": [],
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -831,14 +838,90 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "effects": [
+      {
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "the ended one",
+           "applies_to": "target",
+           "duration": "until_end_of_its_next_turn"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ],
+     "on": "enemy",
+     "mark": "Point",
+     "within_ft": 30,
+     "optional": true,
+     "name": "Reversing Pulse: the condition holds on"
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Reversing Pulse",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A marked foe within 30 feet would heal or gain Temporary Hit Points",
+      "trigger_reading": [
+       {
+        "kind": "healed",
+        "range_ft": 30,
+        "requires_mark": "Point"
+       },
+       {
+        "kind": "temp_hp_gained",
+        "range_ft": 30,
+        "requires_mark": "Point"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "amount": "half",
+         "includes_temp_hp": true,
+         "pending_gain": true,
+         "duration": "instant"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force": {
    "mechanic_id": "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force",

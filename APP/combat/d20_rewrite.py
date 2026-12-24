@@ -33,11 +33,12 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    set (a friend's die becomes a 20, a foe's a 1; "value" names another number, "stored" a die the owner
                    rolled and kept, which is offered while it is good for the owner, or the owner's pool that holds a die
                    rolled earlier), succeed (a foe fails), bonus,
-                   none (the roll stands; a successful roll is only the moment for "then"), plain (a friend's roll with Disadvantage, or a foe's with Advantage, stands as its first die)
+                   none (the roll stands; a successful roll is only the moment for "then"), plain (a friend's roll with Disadvantage, or a foe's with Advantage, stands as its first die; with a "bonus" that is added too, and it may be used without Disadvantage)
   low_die          with Advantage only, a die that shows this or less: that one die is rolled again
   weapon           what the weapon of an attack roll is, as "with" of combat/event_filters.py
   under_passive    only a roll that does not beat the owner's passive score in this Dexterity skill
   bonus            what is added, a list of "pb", "key_mod" and numbers; taken off a foe's roll. A reroll may carry one too
+  half_if_trained  true: half the bonus when the roller is proficient in the skill it rolls
   flat_by_cl       a bonus that grows, [[from CL, to CL, amount], ...]
   plus             {state: [amounts]}: more bonus while the owner is in that state
   dice_by_cl       dice added the same way, [[from CL, to CL, count, sides], ...]
@@ -105,13 +106,13 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
 
 
 def pool_id(actor: Any, name: str) -> str | None:
-    """The resource a cost names on this creature: "cp" (its fullest pool), a core pool, or an Aspect's or Foundation's own."""
+    """The resource a cost names on this creature: "cp" (its fullest pool), a core pool, an Aspect's or Foundation's own, or a treasure's charges."""
     from .typed_executor import CP_POOLS
 
     if name == "cp":
         return max((pool for pool in CP_POOLS if actor.resource_maximums.get(pool, 0) > 0),
                    key=lambda pool: actor.resources.get(pool, 0), default=None)
-    names = [_POOLS[name]] if name in _POOLS else [f"resource:named.{name}", f"resource:foundation.{name}"]
+    names = [_POOLS[name]] if name in _POOLS else [f"resource:named.{name}", f"resource:foundation.{name}", f"resource:item.{name}"]
     return next((resource for resource in names if resource in actor.resources), None)
 
 
@@ -195,13 +196,18 @@ def _shifted(roll: Any, amount: int) -> Any:
     return roll.model_copy(update={"modifier": roll.modifier + amount, "total": roll.total + amount})
 
 
-def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any, rolled: int | None = None) -> int:
+def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any, roll: Any, rolled: int | None = None) -> int:
     """What is added to the roll; before its dice are rolled, the most they can give."""
     from .event_filters import _in_state
     from .roll_modifiers import eased
 
     count, sides = row.get("dice") or (0, 0)
-    bonus = row["bonus"] + (count * sides if rolled is None else rolled) + sum(amount for state, amount in row["bonus_while"] if _in_state(engine, actor, actor, state))
+    fixed = row["bonus"]
+    if row.get("half_if_trained"):
+        from .ability_checks import roll_skill_proficiency
+
+        fixed = fixed // 2 if roll_skill_proficiency(engine, roller, roll) else fixed
+    bonus = fixed + (count * sides if rolled is None else rolled) + sum(amount for state, amount in row["bonus_while"] if _in_state(engine, actor, actor, state))
     return bonus if roller.team_id == actor.team_id else eased(engine, roller, -bonus) if rolled is not None else -bonus
 
 
@@ -325,7 +331,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
             return False
     elif result is not (not friend):
         return False
-    if row["op"] == "plain" and roll.mode != ("DISADVANTAGE" if friend else "ADVANTAGE"):
+    if row["op"] == "plain" and not row.get("bonus") and not _hampered(roll, friend):
         return False
     if row.get("limit") and _used(engine, actor, row, roller) >= row["uses"]:
         return False
@@ -341,10 +347,10 @@ def _matters(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
     nothing, a free one with every one its owner can pay for, so that the free one comes first and the paid one decides."""
     if row["op"] not in ("bonus", "plain") and not row.get("value"):
         return True
-    changed, now = _changed(engine, actor, row, _signed(engine, row, actor, roller), context, roll), succeeded(engine, context, roll)
+    changed, now = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll), context, roll), succeeded(engine, context, roll)
     if succeeded(engine, context, changed) is not now:
         return True
-    more = sum(_signed(engine, other, owner, roller) for owner, other in open_rows
+    more = sum(_signed(engine, other, owner, roller, roll) for owner, other in open_rows
                if other is not row and other["op"] == "bonus" and (not _paid(other) or not _paid(row) and _price(owner, other) is not None)
                and _qualifies(engine, owner, other, roller, context, roll))
     return bool(more) and succeeded(engine, context, _shifted(changed, more)) is not now
@@ -400,6 +406,10 @@ def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
         "roll_victim_id": context["target_id"] if kind == "attack" else None})
 
 
+def _hampered(roll: Any, friend: bool) -> bool:
+    return roll.mode == ("DISADVANTAGE" if friend else "ADVANTAGE")
+
+
 def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: dict[str, Any], roll: Any) -> Any:
     op = row["op"]
     if op == "none":
@@ -419,8 +429,9 @@ def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: 
     if op == "set":
         return roll
     if op == "plain":
-        return roll.model_copy(update={"mode": "NORMAL", "natural_result": roll.dice[0], "total": roll.dice[0] + roll.modifier})
-    if op != "bonus":
+        if _hampered(roll, friend):
+            roll = roll.model_copy(update={"mode": "NORMAL", "natural_result": roll.dice[0], "total": roll.dice[0] + roll.modifier})
+    elif op != "bonus":
         mode = op.upper() if op in ("advantage", "disadvantage") else "NORMAL" if row.get("mode") or row.get("low_die") else roll.mode
         if row.get("straight") and mode == "DISADVANTAGE":
             mode = "NORMAL"
@@ -483,7 +494,7 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
                 roller.reaction_available = False
                 if engine._roll_save(roller, row["counter"], row["numbers"]["save_dc"], source).total >= row["numbers"]["save_dc"]:
                     rolled //= 2
-        result = _changed(engine, actor, row, _signed(engine, row, actor, roller, rolled), context, roll)
+        result = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll, rolled), context, roll)
         if row.get("stored"):
             engine._remove_condition(actor, _kept(actor, row, roller.team_id == actor.team_id)[0], source)
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={

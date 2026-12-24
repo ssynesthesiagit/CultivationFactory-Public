@@ -3,7 +3,8 @@
  "mark_aliases": {"resonance_mark": "resonance", "resonance_marked": "resonance"},
  "mark_counts_as": {"resonance": ["soul_wick_mark", "pursuit_mark", "reflection_trace", "dream_spore_mark", "hourglass_mark"]},
  "states": {
-  "aligned": ["stars_aligned", "star_map", "outdoors", "star_sovereign_incarnation", "inside court of the celestial compass", "inside world beneath the constellations"]
+  "aligned": ["stars_aligned", "star_map", "outdoors", "star_sovereign_incarnation", "inside court of the celestial compass", "inside world beneath the constellations"],
+  "dodging": ["dodge"]
  },
  "conditions": {
   "spirit_body_fly": {"pill_tone": "beneficial"},
@@ -70,7 +71,6 @@
   "shadow_mantle": {"shadow_mantle_sight": 1, "shadow_mantle_opportunity": 1},
   "dizzying_combination": {},
   "active_ability": {"pill_tone": "beneficial"},
-  "dodging": {"pill_tone": "beneficial"},
   "afterimage": {"pill_tone": "beneficial"},
   "unburdened": {"pill_tone": "beneficial"},
   "aura_active": {"pill_tone": "beneficial"},
@@ -358,7 +358,6 @@
   "disarmed": {"file": "02_aspects_of_the_dao/00_how_aspects_work.md", "line": "| **Disarmed** |"},
   "dizzying_combination": {"file": "02_aspects_of_the_dao/21_dual_wielding.md", "line": "- **Dizzying Combination:**"},
   "dodge": {"file": "01_cultivators_handbook/11_combat_and_cultivation_actions.md", "heading": "Dodge"},
-  "dodging": {"file": "01_cultivators_handbook/11_combat_and_cultivation_actions.md", "heading": "Dodge"},
   "domain_armament": {"file": "01_cultivators_handbook/05_qi_cultivation.md", "heading": "CL 9 — Domain Armament"},
   "drowsing_root": {"file": "03_paths_and_subpaths/03_spirit_awakening_traditions.md", "line": "- **Drowsing Root:**"},
   "drowsy": {"file": "02_aspects_of_the_dao/19_dreams.md", "line": "- **Drowsy:**"},
@@ -415,6 +414,7 @@
  "condition_aliases": {"life_unconscious": "unconscious"},
  "condition_id_aliases": {"condition:core.dodge": "dodge"},
  "mark_durations": {"tension mark": "until_end_of_your_next_turn", "thread line": "until_end_of_your_next_turn", "fracture mark": "until_end_of_your_next_turn", "faultline mark": "until_end_of_your_next_turn", "burden mark": "until_end_of_your_next_turn", "shadow mark": "until_start_of_your_next_turn"},
+ "mark_lines": ["thread line"],
  "mark_families": {"rising": ["kindled mark", "overkindled mark", "rising mark"]},
  "durations": {
   "instant": null,

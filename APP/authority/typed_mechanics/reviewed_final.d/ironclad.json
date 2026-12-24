@@ -171,7 +171,7 @@
    "text_sha256": "1995b44a405287b74aabe7c3fe220b2cfcb64e7f851dc16c59665286b90ade1a",
    "modifier": {
     "targets": [
-     "Unarmed Strike"
+     "Unarmed Push"
     ],
     "scope": "named",
     "when": "failed_save",
@@ -1801,8 +1801,10 @@
      "type": "response_use",
      "group": "smoke",
      "name": "Smoke Response",
-     "second_while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
-     "times": 9
+     "second_while": {
+      "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+      "smoke_domain": 1
+     }
     },
     {
      "roll_target": {
@@ -1829,7 +1831,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Slip the Chimney Path",

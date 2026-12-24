@@ -1,6 +1,15 @@
 {
   "schema": "TianxiaFoundry.SummonRules.v1",
   "sources": {
+    "tianxia.treasure.wondrous.104.cloud_riding_crane_carving": {
+      "creature": "cloud_crane",
+      "arrives": "action",
+      "count": 1,
+      "command": "free",
+      "range_ft": 10,
+      "choose_visible_space": true,
+      "duration_rounds": 4800
+    },
     "tianxia.path.spirit_awakening.feature.soul_splitting": {
       "creature": "soul_fragment",
       "arrives": "action",
@@ -47,6 +56,7 @@
       "concentration": true,
       "range_ft": 60
     },
+    "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette#double": {"ability": "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette", "creature": "shadow_twin", "group": "severed_silhouette", "name": "Shadow Double", "arrives": "action", "count": 1, "command": "bonus_action", "command_range_ft": 60, "range_ft": 5},
     "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
       "creature": "shadow_lurk",
       "arrives": "action",
@@ -77,7 +87,12 @@
     },
     "tianxia.talent.death.corpse_servant_corpse_command": {
       "creature": "corpse_servant",
-      "beyond_control": [{"ability": "insight.bone-general", "plus": 1}],
+      "beyond_control": [
+        {
+          "ability": "insight.bone-general",
+          "plus": 1
+        }
+      ],
       "arrives": "start",
       "count": "pb",
       "command": "bonus_action",
@@ -888,6 +903,16 @@
       "arrives": "action",
       "count": 1
     },
+    "tianxia.tradition.spirit.miko.feature.minor_kami_favor#shrine_hound": {
+      "ability": "tianxia.tradition.spirit.miko.feature.minor_kami_favor",
+      "creature": "shrine_hound",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 5,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 1
+    },
     "tianxia.tradition.spirit.miko.feature.kami_s_messenger": {
       "creature": "kami_messenger",
       "command": "free",
@@ -1113,6 +1138,7 @@
       "creature": "painted_beast",
       "ac": 2,
       "hp": "2*cl",
+      "attacks": [{"name": "Tiger Strike", "attack_bonus": "atk", "dice": "3d8", "bonus": "key", "damage_type": "SLASHING", "damage_types": ["SLASHING", "PSYCHIC"], "reach_ft": 5, "requires_state": "painted_tiger"}],
       "evidence": "*Painted Beast* gains `+2 AC`, `+2 × CL` HP"
     },
     "insight.graveyard-sovereign": {
@@ -1317,6 +1343,17 @@
     }
   },
   "creatures": {
+    "cloud_crane": {
+      "name": "Cloud Crane",
+      "ac": 17,
+      "hp": 60,
+      "speed": 20,
+      "fly_speed_ft": 80,
+      "size": "large",
+      "mountable": true,
+      "trained": true,
+      "creature_type": "Construct"
+    },
     "soul_fragment": {
       "name": "Soul Fragment",
       "ac": "dc",
@@ -1589,6 +1626,9 @@
     },
     "corpse_servant": {
       "name": "Corpse Servant",
+      "traits": [
+        {"name": "Grave Body", "block": "defense", "kind": "save_advantage", "abilities": [], "against": ["exhaustion", "poisoned", "frightened"]}
+      ],
       "creature_type": "Undead",
       "ac": "12+pb",
       "hp": "5*cl+key",
@@ -2709,6 +2749,63 @@
             }
           ]
         }
+      ],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        },
+        {
+          "id": "seal",
+          "name": "Place a Wax Seal",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "numbers": {
+            "save_dc": "dc"
+          },
+          "effects": [
+            {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "on_success": [],
+              "origin": "model_v2",
+              "on_fail": [
+                {
+                  "type": "mark",
+                  "mark": "Wax Seal",
+                  "applies_to": "target",
+                  "duration": {
+                    "kind": "one_minute"
+                  }
+                },
+                {
+                  "type": "escape_option",
+                  "guards": [
+                    "mark:Wax Seal"
+                  ],
+                  "kind": "check",
+                  "abilities": [
+                    "STR",
+                    "DEX"
+                  ],
+                  "skills": {
+                    "STR": "Athletics"
+                  },
+                  "help": true,
+                  "name": "Tear off the Wax Seal"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "spirit_lotus": {
@@ -2826,7 +2923,21 @@
             }
           ]
         }
-      ]
+      ],
+      "innate_reaction": {
+        "name": "Guard",
+        "kind": "ally_attacked",
+        "range_ft": 5,
+        "evidence": "can guard allies for `+2 AC`",
+        "effects": [
+          {
+            "type": "ac_bonus",
+            "applies_to": "ally",
+            "flat": 2,
+            "duration": "triggering_attack"
+          }
+        ]
+      }
     },
     "flying_sword": {
       "name": "Flying Sword",
@@ -5088,6 +5199,16 @@
         "WIS",
         "CHA"
       ]
+    },
+    "shrine_hound": {
+      "name": "Shrine Hound",
+      "ac": 12,
+      "hp": 1,
+      "size": "tiny",
+      "size_category": "tiny",
+      "speed": 40,
+      "fly_speed_ft": 40,
+      "hover": true
     },
     "kami_messenger": {
       "name": "Kami's Messenger",

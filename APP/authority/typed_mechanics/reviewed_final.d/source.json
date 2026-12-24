@@ -181,7 +181,10 @@
    },
    "target": null,
    "text_sha256": "13e5186dcccac19a6e1ab2ba541fc393eaf5fd8a05ed35dba0984eb41b0c2da1",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#earth_line_snare": {
    "effects": [
@@ -256,34 +259,7 @@
   },
   "tianxia.talent.source.fault_finding_pulse": {
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [
-     "Source Pulse"
-    ],
-    "scope": "named",
-    "when": "hit",
-    "optional": false,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "next damage roll the chosen creature makes against that target",
-      "duration": "until_start_of_next_turn",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/66_source.md:59"
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "source": "printed_action_type",
@@ -292,7 +268,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": "once_per_turn",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -300,7 +276,56 @@
    },
    "target": null,
    "text_sha256": "32f7ef535c533a9b315b0edfc8a37e49d7b48fa51dba16081f4c6573a700d4e9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "SOURCE_BASE_SOURCE_PULSE"
+     ],
+     "attack": {
+      "on_hit": [
+       {
+        "type": "choose_effects",
+        "name": "Fault-Finding Pulse",
+        "result": "sees the fault",
+        "count": 1,
+        "options": [
+         {
+          "label": "You",
+          "effects": [
+           {
+            "type": "roll_modifier",
+            "applies_to": "self",
+            "roll": "damage",
+            "amount": "pb",
+            "consume": "next",
+            "vs": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "An ally",
+          "effects": [
+           {
+            "type": "roll_modifier",
+            "applies_to": "ally",
+            "roll": "damage",
+            "amount": "pb",
+            "consume": "next",
+            "vs": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ],
+        "modifier_once": "fault_finding_pulse",
+        "modifier_once_period": "turn"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.source.grounded_guard_reaction_when_taking_b_p_s_damage_on_a_mineral_surface_1_cp": {
    "effects": [

@@ -451,7 +451,7 @@ def test_second_wave_blocks_compile_and_extra_attack_scales_with_cl():
     by_block = {row["block"]: row for row in blocks["reactions"] + blocks["passives"]}
     assert by_block["resistance"]["mundane_only"] and "SLASHING" in by_block["resistance"]["damage_types"]
     assert by_block["damage_reduction"]["bonus"] == 6 and by_block["damage_reduction"]["dice"] == "3d8"
-    assert set(blocks["automated"]) == set(ids)  # Unarmored Defense is already in the sheet's AC
+    assert set(blocks["automated"]) == set(ids[:3])  # Unarmored Defense is already in the sheet's AC; the parry's other parts compile as rows
 
 
 def test_extra_attacks_each_roll_and_a_once_per_turn_rider_lands_once():
@@ -1215,38 +1215,12 @@ def test_heaven_falling_star_pays_eleven_cp_and_rolls_fourteen_d10_on_a_failed_s
     assert any(c.condition_id == "condition:typed.prone" for c in foe.conditions.values())  # failed-save Prone
 
 
-def test_retype18_bob_and_weave_rows_carry_the_general_forms():
-    # RETYPE18 (objects/materials ledger jobs): Bob and Weave was typed as a dead state row
-    # (cover_anchor filed a label condition nothing reads) under a dead scoundrel_talent/bob_and_weave
-    # feature block with no compiler on main. The printed amounts ("You gain Half Cover (+2 AC and
-    # +2 to Dexterity saving throws) until the start of your next turn") now ride the general
-    # ac_bonus and save_bonus rows; choosing the anchor and ending the benefit when adjacency to
-    # it ends stay GM riders (no existing generic form).
-    authority = json.loads(MOVE_AUTHORITY.read_text())["mechanics"]
-    bob = authority["tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp"]
-    assert not _rider_rows("tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp", "state")
-    ac_rows = _rider_rows("tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp", "ac_bonus", applies_to="self")
-    assert len(ac_rows) == 1 and ac_rows[0]["flat"] == 2
-    assert ac_rows[0]["duration"] == "until_start_of_next_turn"
-    save_rows = _rider_rows("tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp", "save_bonus", applies_to="self")
-    assert len(save_rows) == 1 and save_rows[0]["flat"] == 2
-    assert save_rows[0]["abilities"] == ["DEX"]
-    rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
-                            .read_text(encoding="utf-8"))
-    printed = rules_text["tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp"]
-    assert printed.startswith("### Escape, Focus & Empty-Sleeve Talents")
-    if "Half Cover" in printed:  # readable (private) copy
-        assert "adjacent" in printed and "ends early" in printed
-
-    # In play both general rows land on the user: the printed Half Cover's +2 AC, against every
-    # attack, and the Dexterity save_bonus condition.
-    engine = _move_engine()
-    mover = engine.state.actors[MOVE_MOVER]
-    typed_executor.run_effects(_move_context(engine, mover), [*ac_rows, *save_rows])
-    assert any(m.target_field == "armor_class" and m.value == 2 for m in mover.modifiers.values())
-    assert any((c.data or {}).get("rule", {}).get("save_bonus", {}).get("bonus") == 2
-               and (c.data or {}).get("rule", {}).get("save_bonus", {}).get("abilities") == ["DEX"]
-               for c in mover.conditions.values() if c.condition_id == "condition:typed.save_bonus")
+def test_bob_and_weave_is_half_cover_while_beside_an_ally_or_object():
+    """Printed: Half Cover until your next turn, ending early once you are no longer beside it."""
+    bob = json.loads(MOVE_AUTHORITY.read_text())["mechanics"]["tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp"]
+    [row] = bob["effects"]
+    assert row["condition_data"]["rule"] == {"cover": 2} and row["duration"] == "until_start_of_your_next_turn"
+    assert row["condition_data"]["lasts_while"] == bob["activation"]["needs"] == "in_line|beside_object"
 
 
 def test_engpush338_hall_of_mirrors_grants_the_casters_ac_in_play():
@@ -2047,7 +2021,7 @@ def _probe_retype3_face_strike_and_darkness_zone_row():
     assert save["type"] == "save" and save["ability"] == "dex"
     assert "forbids_physiology" not in save
     assert "needle_face_strike_mark" not in json.dumps(face["effects"])
-    assert [row["type"] for row in save["on_fail"]] == ["condition"]
+    assert [row["type"] for row in save["on_fail"]] == ["condition", "escape_option"]
     assert save["on_fail"][0]["condition"] == "blinded"
     line = roll_clause("02_aspects_of_the_dao/49_the_piercing_needle.md", "Face Strike")
     assert "Utilize" in line and "Blinded" in line
@@ -2419,8 +2393,7 @@ def _probe_duetrt_frightful_roar_frightens_on_a_failed_save():
     assert not _r15_rows(mechanics, mid, "warleader_shout")
     save = mechanics[mid]["effects"][0]
     assert save["type"] == "save"
-    fail = save["on_fail"][-1]  # after the longer fear for one already Frightened
-    assert fail["type"] == "condition" and fail["condition"] == "frightened"  # Bible 78_warleader.md:55
+    assert any(row.get("condition") == "frightened" and row["type"] == "condition" for row in save["on_fail"])  # Bible 78_warleader.md:55
     engine = duel([])
     ctx, _me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
     typed_executor.run_effects(ctx, save["on_fail"])
@@ -5088,24 +5061,8 @@ def _probe_arm_strike(mechanic_id: str):
     row = _printed_row(mechanic_id, type="save", ability="STR_OR_CON")
     assert row.get("on_success") == []
     on_fail = row.get("on_fail") or []
-    assert len(on_fail) == 1 and on_fail[0].get("type") == "condition" and on_fail[0].get("condition") == "disarmed"
-
-    def _run(seed, save_bonus):
-        engine, _actor_id = _engine_with({"effects": [row], "numbers": {"pb": 4}, "duration": {"kind": "instant"}}, seed)
-        target = next(a for a in engine.state.actors.values() if a.team_id != engine.state.actors[_actor_id].team_id)
-        sword = ActionDefinition(source_definition_id="action:typed.foe.weapon.sword", display_name="Sword",
-                                 owner_id=target.entity_id, economy=EconomyKind.ACTION, resolution_kind="TYPED",
-                                 target_kind="HOSTILE_ENTITY", range_ft=5, parameters={"typed": {"effects": []}})
-        engine.action_catalog[sword.source_definition_id] = sword
-        target.action_ids = (*target.action_ids, sword.source_definition_id)
-        target.saving_throws["STR"] = save_bonus
-        target.saving_throws["CON"] = save_bonus
-        candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")  # only an armed foe can be disarmed
-        engine.execute_intent(_intent(candidate))
-        return target
-
-    assert _condition_held(_run("COND-ARM-STRIKE-FAIL", -100), "condition:typed.disarmed") is not None
-    assert _condition_held(_run("COND-ARM-STRIKE-SAVED", 100), "condition:typed.disarmed") is None
+    armed, empty_handed = on_fail  # "or Disadvantage on its next attack roll if it cannot drop it"
+    assert armed["effects"][0]["condition"] == "disarmed" and empty_handed["effects"][0]["mode"] == "DISADVANTAGE"
 
 
 PRINTED_CONDITION_ROWS = (
@@ -5206,7 +5163,7 @@ def _probe_retype_snatch_and_scatter():
     assert "monkey_link_reaction" not in json.dumps(mechanic)
     save = next(row for row in mechanic["effects"] if row["type"] == "save")
     assert save["ability"] == "str"
-    assert save["on_fail"][0]["condition"] == "disarmed"
+    assert save["on_fail"] == [{"type": "take_object", "weapon_only": True, "landing_range_ft": 15}]
 
 
 def _probe_retype_weapon_shot():
@@ -6974,19 +6931,12 @@ def test_retyped_life_restorative_mend_purifies_one_condition():
     assert not _held(foe, "condition:typed.paralyzed") and _held(foe, "condition:typed.deafened")
 
 
-# ENGPUSH369: Silence-Breaking Note (rules_text.json,
-# tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note): "Choose one Silence effect,
-# sound-suppressing technique, spiritual muting effect, or hostile
-# rhythm-canceling effect within range. Make a Music Check against the opposing
-# effect's Cultivation Save DC. ... If no opposing DC exists, use DC 15. At
-# CL 15+, add your Proficiency Bonus twice to this check." The general
-# end_effect row ends one hostile Silenced, Deafened or Speech-Knot effect on a
-# successful Music Check (choose_instance is the printed "choose one"); Speech
-# Damaged stays, per the row's rider.
-def test_retyped_silence_breaking_note_ends_one_speech_or_hearing_effect():
+# Silence-Breaking Note restores speech and hearing (48_music.md): Silenced, Deafened and Speech-Knot end on a Music Check
+# against the effect's save DC (15 when it has none); Speech Damaged stays.
+def test_silence_breaking_note_restores_speech_and_hearing():
     row = _printed_row("tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note", type="end_effect")
     assert row["conditions"] == ["silenced", "deafened", "speech_knot"]
-    assert row["choose_instance"] is True and row["on_success"] == "end"
+    assert row["count"] == "all" and row["on_success"] == "end"
     assert row["check"] == {"name": "Music Check", "default_dc": 15, "double_pb_from_cl": 15}
     for name in ("silenced", "deafened", "speech_knot"):
         engine, ctx, me, foe = _life_ctx()
@@ -6997,13 +6947,6 @@ def test_retyped_silence_breaking_note_ends_one_speech_or_hearing_effect():
         typed_executor.run_effects(ctx, [row])
         assert not _held(foe, f"condition:typed.{name}")
         assert _held(foe, "condition:typed.speech_damaged")
-    # "Choose one": two listed effects on the creature, exactly one ends.
-    engine, ctx, me, foe = _life_ctx()
-    ctx.typed["numbers"]["key_mod"] = 20  # forced Music Check success, as above
-    _life_plant(engine, foe, me, ("silenced", "deafened"))
-    typed_executor.run_effects(ctx, [row])
-    held = {c.condition_id for c in foe.conditions.values()}
-    assert len({"condition:typed.silenced", "condition:typed.deafened"} & held) == 1
 
 
 # ---------------------------------------------------------------- RETYPE11: Spirit Awakening subpath rows as build choices

@@ -234,12 +234,6 @@ export const CONDITION_READINGS = {
     "While dodging, attack rolls against you have Disadvantage if you can see the attacker, and you have Advantage on Dexterity saving throws.",
     "Dodge does not alter your AC, and its benefit ends early if you become Incapacitated or your Speed drops to 0."
   ],
-  "dodging": [
-    "Dodge.",
-    "Taking the Dodge action focuses your guard until the start of your next turn.",
-    "While dodging, attack rolls against you have Disadvantage if you can see the attacker, and you have Advantage on Dexterity saving throws.",
-    "Dodge does not alter your AC, and its benefit ends early if you become Incapacitated or your Speed drops to 0."
-  ],
   "domain_armament": [
     "CL 9 — Domain Armament.",
     "Project or bind a floating external Qi implement—a flying sword, spear, fan, bell, mirror, brush, orb, talisman array, or shield.",

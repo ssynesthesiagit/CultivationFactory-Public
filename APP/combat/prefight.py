@@ -34,8 +34,8 @@ def _long(duration: dict[str, Any] | None) -> bool:
 
 
 def is_rite(mechanic: dict[str, Any]) -> bool:
-    """A finished rite that lasts 10 minutes or longer: the only time to cast it is before the fight."""
-    return mechanic.get("coverage") == "FULL" and bool(mechanic.get("effects") or mechanic.get("options")) and _long(mechanic.get("duration"))
+    """A rite that does something and lasts 10 minutes or longer: the only time to cast it is before the fight."""
+    return mechanic.get("coverage") in ("FULL", "CORE_WITH_RIDERS") and bool(mechanic.get("effects") or mechanic.get("options")) and _long(mechanic.get("duration"))
 
 
 def _walk(effects: Any):
@@ -206,8 +206,12 @@ def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
         typed = dict(action.parameters.get("typed") or {})
         typed["numbers"] = dict(typed.get("numbers") or {})
         effects = copy.deepcopy(typed.get("effects") or [])
-        # Cast on itself before the fight (an ally buff too: its allies' picks are their own).
-        ctx = typed_executor.Context(engine, actor, action, None, typed, [actor], actor)
+        # Cast on itself before the fight (an ally buff too: its allies' picks are their own). A rite with an area
+        # reaches its user's side standing in it.
+        size = (typed.get("area") or {}).get("size_ft")
+        side = [other for other in engine.state.actors.values()
+                if other.team_id == actor.team_id and other.active and engine._distance_actor_to_actor(actor, other) <= size] if size else []
+        ctx = typed_executor.Context(engine, actor, action, None, typed, side or [actor], None if size else actor)
         if option["concentration"]:
             engine._start_concentration(actor, action.source_definition_id)
         typed_executor.run_effects(ctx, effects)

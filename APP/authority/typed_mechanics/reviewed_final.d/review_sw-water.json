@@ -559,7 +559,10 @@
    },
    "target": null,
    "text_sha256": "30f781afb1c6825f7d8ea3ce522d2572d142620836ded6cafb972c6f19feff90",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami": {
    "text_sha256": "d2d8ab5fe5c82228c96ac022b8bb48587ac7518863975d33c5b5dc9d409167f7",
@@ -633,7 +636,10 @@
     "kind": "feet",
     "feet": 240
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.water.ocean_sovereign_incarnation_tidal_architect_apex": {
    "effects": [
@@ -641,10 +647,7 @@
      "type": "state",
      "name": "ocean_sovereign_incarnation",
      "duration": "one_minute",
-     "cast_only": true,
-     "range_for": {
-      "WATER_BASE_WATER_LASH": 300
-     }
+     "cast_only": true
     },
     {
      "type": "ac_bonus",
@@ -678,38 +681,76 @@
      "condition_data": {
       "swim_speed_ft": 80,
       "rule": {
-       "unprovoking": true
+       "unprovoking": true,
+       "firm_ground": [
+        "water"
+       ]
       },
       "passive_traits": [
        {
         "kind": "movement_speed_grant",
         "mode": "climb",
-        "basis": "walk",
-        "numerator": 1,
-        "denominator": 1
+        "basis": 50
        }
       ],
-      "label": "Ocean-Sovereign: Swim 80 feet; no Opportunity Attacks; walks on walls"
+      "label": "Ocean-Sovereign: Swim 80 feet; surfs 50 feet over ground, walls and water; no Opportunity Attacks"
+     },
+     "duration": "one_minute"
+    },
+    {
+     "type": "speed",
+     "applies_to": "self",
+     "becomes": 50,
+     "raises": true,
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "ocean_lash_a_Basin",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Ocean-Sovereign: Water Lash may start from a Basin",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "WATER_BASE_SHAPE_CURRENT",
+      "anywhere": true,
+      "of": [
+       "WATER_BASE_WATER_LASH"
+      ]
+     }
+    },
+    {
+     "type": "state",
+     "name": "ocean_lash_the_Tide",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Ocean-Sovereign: Water Lash may start from the Tide",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.water.court_of_the_endless_tide_domain",
+      "anywhere": true,
+      "of": [
+       "WATER_BASE_WATER_LASH"
+      ]
+     }
+    },
+    {
+     "type": "state",
+     "name": "ocean_lash_open_water",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Ocean-Sovereign: Water Lash may start from open water",
+     "lends_origin": {
+      "type": "origin_choice",
+      "ground_ft": 300,
+      "natural": "water",
+      "of": [
+       "WATER_BASE_WATER_LASH"
+      ]
      }
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Water Lash",
-     "Return the Flow",
-     "Court of the Endless Tide",
-     "Water Shield"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Realm Evolution",
-    "precondition": "While this incarnation lasts",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -736,7 +777,7 @@
    "target": null,
    "text_sha256": "ea1d3a80344655c58d778a1e9198b7a264abd45378a8c93f35c3fd58218ba145",
    "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -796,6 +837,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
@@ -1287,6 +1331,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "TAL_WAX_MOLD_WAX": {
@@ -2014,94 +2061,9 @@
     ]
    ],
    "range": {
-    "kind": "feet",
-    "feet": 90
+    "kind": "self"
    },
-   "effects": [
-    {
-     "type": "save",
-     "harmful": true,
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 8,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "fire"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "origin": "model_v2",
-       "dice_by_cl": [
-        [
-         10,
-         14,
-         8,
-         8
-        ],
-        [
-         15,
-         20,
-         10,
-         8
-        ]
-       ]
-      },
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 15,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "origin": "model_v2",
-       "direction": "away_center"
-      },
-      {
-       "type": "mark",
-       "mark": "Impressed",
-       "applies_to": "target",
-       "duration": {
-        "kind": "one_minute"
-       }
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2",
-     "disadvantage_if_marked": "Wax Seal"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -2115,7 +2077,374 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "area": null,
+   "options": [
+    {
+     "label": "Every seal, candle and wax form",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "range_ft": 105,
+       "requires_state": [
+        "near 15 wax seal",
+        "near 15 soft wax",
+        "near 15 set wax",
+        "near 15 wax candle"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "harmful": true,
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2",
+           "dice_by_cl": [
+            [
+             10,
+             14,
+             8,
+             8
+            ],
+            [
+             15,
+             20,
+             10,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 15,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 15,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2",
+           "direction": "away"
+          },
+          {
+           "type": "mark",
+           "mark": "Impressed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "disadvantage_if_marked": "Wax Seal",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "any",
+       "count": "any",
+       "choose": false,
+       "range_ft": 90,
+       "requires_mark": "Wax Seal",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Wax Seal",
+         "applies_to": "target",
+         "all": true
+        }
+       ]
+      },
+      {
+       "type": "end_areas",
+       "own": "soft wax"
+      },
+      {
+       "type": "end_areas",
+       "own": "set wax"
+      },
+      {
+       "type": "end_areas",
+       "own": "wax candle"
+      }
+     ]
+    },
+    {
+     "label": "Wax Seals only",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "range_ft": 105,
+       "requires_state": [
+        "near 15 wax seal"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "harmful": true,
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2",
+           "dice_by_cl": [
+            [
+             10,
+             14,
+             8,
+             8
+            ],
+            [
+             15,
+             20,
+             10,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 15,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 15,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2",
+           "direction": "away"
+          },
+          {
+           "type": "mark",
+           "mark": "Impressed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "disadvantage_if_marked": "Wax Seal",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "who": "any",
+       "count": "any",
+       "choose": false,
+       "range_ft": 90,
+       "requires_mark": "Wax Seal",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Wax Seal",
+         "applies_to": "target",
+         "all": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Candles and wax forms only",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "range_ft": 105,
+       "requires_state": [
+        "near 15 soft wax",
+        "near 15 set wax",
+        "near 15 wax candle"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "harmful": true,
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2",
+           "dice_by_cl": [
+            [
+             10,
+             14,
+             8,
+             8
+            ],
+            [
+             15,
+             20,
+             10,
+             8
+            ]
+           ]
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 15,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 15,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2",
+           "direction": "away"
+          },
+          {
+           "type": "mark",
+           "mark": "Impressed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "origin": "model_v2"
+          }
+         ],
+         "origin": "model_v2",
+         "disadvantage_if_marked": "Wax Seal",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "end_areas",
+       "own": "soft wax"
+      },
+      {
+       "type": "end_areas",
+       "own": "set wax"
+      },
+      {
+       "type": "end_areas",
+       "own": "wax candle"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.wax.court_of_ten_thousand_candles_wax_domain": {
    "text_sha256": "85fb9d33c283612400ad8ef760e653a0977e4ba401aba7b3df1f361a2dbd915f",
@@ -2440,6 +2769,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent": {
@@ -2753,6 +3085,10 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Seal Talent",
+    "Nascent Soul"
    ]
   },
   "TAL_WAX_SEAL_WOUND": {
@@ -3442,7 +3778,7 @@
     "size_ft": 30,
     "source": "text"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "White Wax Edict: Reaction",
@@ -3456,10 +3792,6 @@
      },
      "activation": {
       "economy": "no_action",
-      "trigger": null,
-      "trigger_events": null,
-      "trigger_qualifiers": null,
-      "modifies": null,
       "trigger_reading": [
        {
         "kind": "reaction_used",
@@ -3479,6 +3811,9 @@
        "applies_to": "target",
        "on_fail": [
         {
+         "type": "reaction_fails"
+        },
+        {
          "type": "damage",
          "applies_to": "target",
          "dice": {
@@ -3516,7 +3851,7 @@
      ]
     },
     {
-     "name": "White Wax Edict: Invisible",
+     "name": "White Wax Edict: Teleport, Invisibility or Shape",
      "free": true,
      "range": {
       "kind": "feet",
@@ -3527,94 +3862,20 @@
      },
      "activation": {
       "economy": "no_action",
-      "trigger": null,
-      "trigger_events": null,
-      "trigger_qualifiers": null,
-      "modifies": null,
       "trigger_reading": [
        {
-        "kind": "became_hidden",
-        "range_ft": 1000,
+        "kind": "technique_used",
         "where": {
          "by": "enemy",
-         "actor": "inside white wax edict"
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "type": "save",
-       "ability": "cha",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 8,
-          "sides": 8
-         },
-         "damage_types": [
-          "fire",
-          "force"
+         "actor": "inside white wax edict",
+         "carries": [
+          "teleport",
+          "invisible",
+          "transformation",
+          "swap_places"
          ]
         },
-        {
-         "type": "mark",
-         "mark": "Impressed",
-         "applies_to": "target",
-         "duration": {
-          "kind": "one_minute"
-         }
-        },
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "condition": "invisible"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage"
-        },
-        {
-         "type": "mark",
-         "mark": "Impressed",
-         "applies_to": "target",
-         "duration": {
-          "kind": "one_minute"
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "White Wax Edict: Teleport",
-     "free": true,
-     "range": {
-      "kind": "feet",
-      "feet": 1000
-     },
-     "duration": {
-      "kind": "instant"
-     },
-     "activation": {
-      "economy": "no_action",
-      "trigger": null,
-      "trigger_events": null,
-      "trigger_qualifiers": null,
-      "modifies": null,
-      "trigger_reading": [
-       {
-        "kind": "teleported",
-        "range_ft": 1000,
-        "where": {
-         "by": "enemy",
-         "actor": "inside white wax edict"
-        }
+        "range_ft": 1000
        }
       ]
      },
@@ -3625,6 +3886,10 @@
        "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
+        {
+         "type": "pending_technique_result",
+         "cancel": true
+        },
         {
          "type": "damage",
          "applies_to": "target",
@@ -3662,6 +3927,10 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Seal Domain",
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold": {
@@ -3741,22 +4010,6 @@
          ]
         }
        ]
-      },
-      {
-       "id": "alcove",
-       "name": "Waxen City: healing alcove",
-       "on": [
-        "enter"
-       ],
-       "who": "ally",
-       "per_round": true,
-       "effects": [
-        {
-         "type": "temp_hp",
-         "applies_to": "target",
-         "formula": "triple_pb"
-        }
-       ]
       }
      ],
      "inside": [
@@ -3776,6 +4029,94 @@
      ],
      "profile": {
       "counts_as": "soft wax"
+     },
+     "name": "Waxen City",
+     "facets": {
+      "name": "architectural features",
+      "count": 4,
+      "of": [
+       {
+        "label": "Ramparts",
+        "inside": [
+         {
+          "id": "ramparts",
+          "who": "ally",
+          "name": "Waxen City: ramparts",
+          "rule": {
+           "cover": 5
+          },
+          "reading": "Allies have Three-Quarters Cover from the ramparts."
+         }
+        ]
+       },
+       {
+        "label": "Healing alcoves",
+        "triggers": [
+         {
+          "id": "alcove",
+          "name": "Waxen City: healing alcove",
+          "on": [
+           "enter"
+          ],
+          "who": "ally",
+          "per_round": true,
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "triple_pb"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Elevated bridges",
+        "inside": [
+         {
+          "id": "bridges",
+          "who": "ally",
+          "name": "Waxen City: elevated bridges",
+          "rule": {
+           "move_through": true,
+           "unprovoking": true
+          },
+          "reading": "Allies cross over the heads of enemies on the bridges."
+         }
+        ]
+       },
+       {
+        "label": "Sealed gates",
+        "inside": [
+         {
+          "id": "gates",
+          "who": "hostile",
+          "name": "Waxen City: sealed gates",
+          "rule": {
+           "no_leaving": true
+          },
+          "reading": "Enemies cannot walk out through the sealed gates."
+         }
+        ]
+       },
+       {
+        "label": "Witness-sealed walls",
+        "inside": [
+         {
+          "id": "witness",
+          "who": "hostile",
+          "name": "Waxen City: Witness-sealed walls",
+          "rule": {
+           "hiding_denied": [
+            "all"
+           ],
+           "traced": 1000
+          },
+          "reading": "The walls tell you where every enemy in the district is."
+         }
+        ]
+       }
+      ]
      }
     }
    ],
@@ -3792,7 +4133,11 @@
     "size_ft": 60,
     "source": "text"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Sovereign Mold",
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.wax.adhesive_pool_mold_talent": {
    "text_sha256": "777f465981c12eba7b2e8a82d1c299a1991c4f68233b1089463210c46fd3433d",

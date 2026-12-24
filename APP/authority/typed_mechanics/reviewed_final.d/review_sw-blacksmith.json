@@ -449,6 +449,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.blood.blood_emperor_incarnation_vital_tide_apex": {
@@ -725,6 +728,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#scarlet_mist_form": {
@@ -1030,7 +1036,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.blood.rivers_run_red": {
    "text_sha256": "f4762d98b248c0c354a632644bccac6f947ca13184d73c4acce1c1ad5ca0b9df",
@@ -1166,7 +1175,10 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_BRUTE_HEAVEN_CRASHING_THROW": {
    "text_sha256": "64bb9442443126307c8bfe586c1c811ed858296972e1edae345f1ed5f0ae9fa2",
@@ -1306,7 +1318,10 @@
    "range": {
     "kind": "reach",
     "feet": 5
-   }
+   },
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_BRUTE_THE_HAND_THAT_REPOSITIONED_HEAVEN": {
    "text_sha256": "5ff98a2b77d7dc9f840410f3e9036c798bf185cb4d126808ac89e5d4fac6f3f9",
@@ -1681,7 +1696,10 @@
    },
    "prerequisite": "CL 17+, Court of the Moving Mountain, mountain-moving scripture",
    "automation_coverage": "FULL",
-   "area": null
+   "area": null,
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.brute.court_of_the_moving_mountain_martial_domain": {
    "text_sha256": "61a0e8865fa3881d98c90cfcf524f1552d31ee8f183f7077a040e6aa5ec6cd17",

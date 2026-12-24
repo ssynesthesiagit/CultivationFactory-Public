@@ -425,7 +425,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "TAL_EARTH_VALLEY_THAT_RECEIVES_THE_ARMY": {
    "text_sha256": "a127e2405f42780a5cf33a132c22e1ff71470e3208c721886e19d3f774dcab23",
@@ -537,7 +540,10 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.subpath.qi.culinary_cultivator.feature.thousand_person_commissary": {
    "text_sha256": "946e6478059c80484e3dfe09184e66e73ef5e6b71ff47da6334efc2a228c3345",

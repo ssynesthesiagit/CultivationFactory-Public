@@ -231,7 +231,7 @@ from typing import Any
 
 
 def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
-    from .typed_executor import CONDITION_PREFIX, _default_subject, condition_immune, effect_expiry, mark_condition_id, rules
+    from .typed_executor import CONDITION_PREFIX, _default_subject, condition_immune, effect_expiry, mark_condition_id, parent_instance_id, rules
     from . import typed_reactions
     from .cost_reductions import seal_cap
 
@@ -258,6 +258,8 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
         seal_cap(data["rule"], ctx.numbers)
         if effect.get("ac"):  # "its AC is reduced by 2 until it succeeds on a save" (condition_text.ac)
             data["ac"] = int(effect["ac"])
+        if effect.get("parent_condition"):  # one clause of that condition's effect: it ends with it
+            data["ends_with_instance"] = parent_instance_id(subject, effect["parent_condition"], ctx.source, ctx.actor.entity_id)
         if effect.get("weapon"):  # the one weapon it is about (effect_kinds.chosen_weapon)
             data["weapon"] = effect["weapon"]
         if effect.get("bar"):  # whom it may not attack, whose harm ends it (combat/relations.py)
@@ -277,8 +279,10 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
             # action/source refreshes that effect instead of stacking ticks.
             for iid, old in list(subject.conditions.items()):
                 if (old.condition_id == condition_id
-                        and old.source_definition_id == ctx.source
+                        and (old.source_definition_id == ctx.source or effect.get("rises"))
                         and old.source_actor_id == ctx.actor.entity_id):
+                    for number, more in (effect.get("rises") or {}).items():  # each time in a row it is this much worse (Choke Hold)
+                        data["rule"][number] = old.data["rule"].get(number, 0) + more
                     subject.conditions.pop(iid)
                     ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id,
                                              target_ids=(subject.entity_id,),
@@ -540,7 +544,8 @@ def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
     if ctx.target is None or ctx.target.team_id == ctx.actor.team_id:
         return
     allies = [a for a in actors_for(ctx.engine, ctx.actor) if a.active
-              and a.team_id == ctx.actor.team_id and a.entity_id != ctx.actor.entity_id]
+              and a.team_id == ctx.actor.team_id and a.entity_id != ctx.actor.entity_id
+              and not (a.summon or {}).get("moves_only")]
     if not allies:
         return
     if row.get("all"):  # "the first attack roll made by every ally against it"
@@ -562,6 +567,11 @@ def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
     ctx.engine._add_modifier(ally, ctx.source, 'attack_mode_vs', 'SET',
         f'ADVANTAGE:{ctx.target.entity_id}', 'NEXT_ATTACK',
         expires_on=holder_next_turn(ctx.actor))
+    if row.get("effects"):  # what else the helped ally gets
+        from dataclasses import replace
+        from .typed_executor import run_effects
+
+        run_effects(replace(ctx, target=ally), row["effects"])
 
 
 def step(engine: Any, mover: Any, key: str, name: str, subject: Any, feet: int, source: str, intent: Any = None, *,

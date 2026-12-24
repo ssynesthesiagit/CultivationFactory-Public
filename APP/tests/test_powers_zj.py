@@ -1,0 +1,133 @@
+"""Spirits' Natures, cut healing, answered teleports and areas, marked walls and holds: one test per shared rule built for them,
+each with what must not happen."""
+import pytest
+
+from combat import life_state, objects
+from combat.effect_cover import WallSection
+from tests.foundation_fight import *
+from tests.test_cost_alternatives import SWORD_KIT
+
+CALL = "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+
+
+def parts(*names):
+    return [next(key for key in mechanics() if key.endswith(name)) for name in names]
+
+
+def fight(*names, foes=(), nature=None):
+    """I own ``names``; with ``foes`` the ally is my enemy, owns those, and the usual foe is my friend."""
+    f = Fight(parts(*names), allies=parts(*foes), cl=20, primary="wis", **({"picks": {CALL: nature}} if nature else {}))
+    if foes:
+        f.ally.team_id, f.foe.team_id = f.foe.team_id, f.me.team_id
+    for who in (f.me, f.ally):
+        who.resources.update(who.resource_maximums)
+    f.e.typed_reaction_rows[ME] = [row for row in f.e.typed_reaction_rows[ME] if any(row["feature_id"].endswith(name) for name in names)]
+    return f
+
+
+def mark(f, who, name):
+    f.e._apply_condition(f.e.state.actors[who], f"condition:typed.mark.{name}.{ME}", "test", ME, expires_on="CONCENTRATION_END")
+
+
+def press(f, name, target=None, dice=(2,), who=ME, best=lambda c: 0):
+    ready(f.e)
+    f.e.state.current_actor_id = who
+    script(f.e, list(dice) * 30)
+    c = max((c for c in f.e.legal_candidates() if c.actor_id == who and c.display_name.startswith(name) and (target is None or not c.target_ids or target in c.target_ids)), key=best)
+    f.e.execute_intent(ActionIntent(intent_id=name, decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+                                    actor_id=who, target_ids=c.target_ids, destination=c.destination))
+
+
+@pytest.mark.parametrize("nature,kind", [("fire", "FIRE"), ("ice", "COLD")])
+def test_a_spirit_acts_through_the_nature_chosen_for_it(nature, kind):
+    """Catches: a bonded spirit offered another Aspect's abilities, its bolt dealing another Nature's damage, or a learned talent missing."""
+    f = fight(CALL, "first_nature_expression_repeatable", nature=nature)
+    ids = {a.source_definition_id for a in f.e.action_catalog.values() if a.owner_id == ME and "::" in (a.source_definition_id or "")}
+    aspects = {mechanics()[key.split("::")[2].partition("#opt")[0]]["aspect_id"].rpartition(".")[2] for key in ids}
+    assert aspects == {nature} and any("first_nature" in key for key in ids)
+    press(f, "Manifest the Spirit Nature", FOE, (15, 4, 4, 4, 4))
+    assert {e.payload["damage_type"] for e in f.e.events if e.event_type == "DAMAGE_COMMITTED"} == {kind}
+
+
+@pytest.mark.parametrize("die,healed,shield", [(2, 5, 10), (20, 6, 16)])
+def test_cut_healing_cuts_pools_and_temporary_hit_points_too(die, healed, shield):
+    """Catches: No Dawn in the Wound halving Hit Points only, or halving them after a successful save."""
+    f = fight("#no_dawn_in_the_wound")
+    mark(f, FOE, "waning_mark")
+    press(f, "No Dawn in the Wound", FOE, (die,))
+    f.foe.temporary_hp = f.foe.resources["resource:core.stamina"] = 0
+    f.e._gain_resource(f.foe, "resource:core.stamina", 10, "test")
+    f.temp(FOE, 20)
+    assert (f.foe.resources["resource:core.stamina"], f.foe.temporary_hp) == (healed, shield)
+
+
+@pytest.mark.parametrize("amount", [30, 50])
+def test_a_reaction_to_healing_knows_the_amount(amount):
+    """Catches: The Action Cannot Stay Small adding nothing, or a fixed number, to the healing it doubles."""
+    f = fight("#the_action_cannot_stay_small")
+    mark(f, ALLY, "kindled_mark")
+    f.e.typed_reaction_rows[ME] = [row for row in f.e.typed_reaction_rows[ME] if "double the healing" in str(row.get("name"))]
+    f.ally.maximum_hp, f.ally.current_hp, f.me.reaction_available = 900, 100, True
+    life_state.heal_to(f.e, f.ally, amount, "test", ALLY)
+    assert (f.ally.current_hp, f.me.reaction_available) == (100 + 2 * amount, False)
+
+
+@pytest.mark.parametrize("die,stopped", [(2, True), (20, False)])
+def test_a_teleport_is_cut_short_only_on_a_failed_save(die, stopped):
+    """Catches: Incomplete Departure leaving the teleport whole, undoing it, or cutting it after a successful save."""
+    f = fight("#incomplete_departure", foes=["TAL_SPACE_FOLD_STEP"])
+    mark(f, ALLY, "waning_mark")
+    start = f.ally.position.x, f.ally.position.y
+    press(f, "Fold Step", dice=(die,), who=ALLY, best=lambda c: abs(c.destination.x - 3) + abs(c.destination.y - 7))
+    gone = max(abs(f.ally.position.x - start[0]), abs(f.ally.position.y - start[1]))
+    whole = fight(foes=["TAL_SPACE_FOLD_STEP"])
+    press(whole, "Fold Step", who=ALLY, best=lambda c: abs(c.destination.x - 3) + abs(c.destination.y - 7))
+    full = max(abs(whole.ally.position.x - start[0]), abs(whole.ally.position.y - start[1]))
+    assert 0 < gone <= full and (gone < full) is stopped and not f.me.reaction_available
+
+
+@pytest.mark.parametrize("caught", [True, False])
+def test_an_area_is_answered_only_when_it_catches_more_than_one(caught):
+    """Catches: The World Receives the Blow never offered while an area's damage falls, or offered against one creature's blow."""
+    f = fight("#the_world_receives_the_blow", foes=["#lava_burst"])
+    if not caught:
+        f.foe.position = f.foe.position.model_copy(update={"x": 12, "y": 1})
+    press(f, "Lava Burst", ME, who=ALLY, best=lambda c: (c.destination.x, c.destination.y) == (4, 6))
+    assert f.me.reaction_available is not caught
+
+
+def test_a_vulnerable_wall_takes_double_damage():
+    """Catches: the mark that doubles damage read on placed objects only, not on walls."""
+    for marked, lost in ((True, 20), (False, 10)):
+        f = fight("#the_action_cannot_stay_small", foes=["humble_wall_action_30_ft_1_min_1_cp"])
+        if marked:
+            mark(f, ALLY, "overkindled_mark")
+        press(f, "Humble Wall", who=ALLY)
+        zone = next(iter(f.e.state.zones.values()))
+        wall = WallSection(zone, zone.affected_cells[0])
+        before = wall.current_hp
+        objects.deal(f.e, f.me, wall, [(10, "FORCE")], "test:blow")
+        assert before - wall.current_hp == lost
+
+
+@pytest.mark.parametrize("walked", [True, False])
+def test_a_method_granted_by_a_hit_takes_effect(walked):
+    """Catches: Thousand-Change Weapon Step asking for a method that then does nothing, or granting it without the 10 feet walked."""
+    f = Fight(parts("#thousand_change_weapon_step"), cl=20, kit=SWORD_KIT)
+    f.ally.position = f.ally.position.model_copy(update={"x": 1, "y": 1})
+    if walked:
+        for y in (7, 8, 7, 6):
+            f.me.movement_remaining_ft = 30
+            press(f, f"Move to 3,{y}")
+    press(f, "Jian (Straight Sword) attack", FOE, (15,), best=lambda c: "+" not in c.display_name)
+    assert any(m.target_field == "attack_mode_vs" for m in f.foe.modifiers.values()) is walked
+
+
+def test_a_reaction_strike_is_made_with_the_weapon_in_hand():
+    """Catches: Weapon-Breaking Retort striking with a bare fist while a sword is held, or answering a hit."""
+    f = Fight(parts("#weapon_breaking_retort"), cl=20, focus=1, kit=SWORD_KIT)
+    for answer, kinds in ((f.foe_hits, set()), (f.foe_misses, {"PIERCING"})):
+        f.me.reaction_available, before = True, len(f.e.events)
+        script(f.e, [15] * 9)
+        answer(who=ME)
+        assert {e.payload["damage_type"] for e in f.e.events[before:] if e.event_type == "DAMAGE_COMMITTED" and e.actor_id == ME} == kinds

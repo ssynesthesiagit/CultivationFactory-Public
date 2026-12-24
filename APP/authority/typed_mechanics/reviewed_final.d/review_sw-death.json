@@ -709,6 +709,10 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Sovereign Form",
+    "Nascent Soul"
    ]
   },
   "TAL_DEATH_GRAVE_SENSE": {
@@ -1020,7 +1024,10 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Nascent Soul"
+   ]
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#soul_funeral": {
    "text_sha256": "3d6e6526e88c34dc1114223b6ded0130dcc55b6e43e458fa0f0c2ff59c1e596e",
@@ -1275,6 +1282,9 @@
       }
      ]
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.death.withering_field_corpse_explosion#withering_field": {
@@ -1936,6 +1946,9 @@
       ]
      }
     }
+   ],
+   "tags": [
+    "Nascent Soul"
    ]
   },
   "tianxia.talent.disease.purging_breath_action_touch_1_cp": {
