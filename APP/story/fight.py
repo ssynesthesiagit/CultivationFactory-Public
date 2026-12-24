@@ -341,7 +341,7 @@ def _fate(scene, one: dict, winner: dict) -> str:
         return f"{them} does not stop when {name} is down, and kills them. Write how."
     if did == 2 and (things := treasures.among(scene.items(one["id"]))):
         world.change(things[0]["id"], f"{them} took it off {name}", holder=winner["id"])
-        return f"{name} is down and bleeding, and lives. {them} takes the {things[0]['name']} off them and keeps it."
+        return f"{name} is down and bleeding, and lives. {them} takes {treasures.the(things[0]['name'])} off them and keeps it."
     if did == 1:
         return f"{name} is down, and {them} kneels, stops the bleeding and lets them live. Show why somebody like {them} would."
     return f"{name} is down and bleeding, and lives. {them} looks at them once and walks away."

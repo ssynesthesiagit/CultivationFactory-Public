@@ -1390,17 +1390,17 @@ function renderActionBar() {
   const current = actorById(p.current_actor_id);
   const modelSeatOwner = modelOwner(app.seatStatus, current);
   const serverAI = serverDriving(app.seatStatus);
-  const aiPlaying = serverAI ? !app.seatStatus.paused : app.playing;
+  const halted = app.seatStatus?.status === "ERROR" ? app.seatStatus.text : serverAI && app.seatStatus.paused ? "Paused" : "";
+  const aiPlaying = serverAI ? !halted : app.playing;
   const mine = Boolean(app.menu) || isManualActor(current) && !automaticSlot(current) && playsHere(current);
   if (modelSeatOwner) {
     const seat = app.seatStatus.seats[modelSeatOwner];
     bar.innerHTML = `<div class="tt-ab-who"><strong></strong><span class="tt-muted"></span></div>
       <div class="tt-ab-auto"><button class="tt-tool tt-primary" type="button" data-play>${aiPlaying ? "Pause" : "Play AI turns"}</button></div>`;
     bar.querySelector("strong").textContent = current?.display_name || "—";
-    bar.querySelector(".tt-muted").textContent = app.seatStatus.paused ? "Paused"
-      : app.seatStatus.status === "DECIDING"
+    bar.querySelector(".tt-muted").textContent = halted || (app.seatStatus.status === "DECIDING"
       ? `is deciding… (played by ${providerLabel(app.providers, seat.provider_id)})`
-      : `is played by ${providerLabel(app.providers, seat.provider_id)}`;
+      : `is played by ${providerLabel(app.providers, seat.provider_id)}`);
     bar.querySelector("[data-play]").addEventListener("click", toggleAIPlayback);
     return;
   }
@@ -1422,7 +1422,7 @@ function renderActionBar() {
     bar.querySelector("[data-step]").disabled = aiPlaying || serverAI;
     bar.querySelector("[data-step]").addEventListener("click", () => autoStep());
     bar.querySelector("[data-play]").addEventListener("click", toggleAIPlayback);
-    if (serverAI && app.seatStatus.paused) bar.querySelector(".tt-muted").textContent = "Paused";
+    if (halted) bar.querySelector(".tt-muted").textContent = halted;
     const speed = bar.querySelector("[data-speed]");
     speed.value = String(1.5 - app.speed);
     speed.addEventListener("input", () => { app.speed = 1.5 - Number(speed.value); });
@@ -1431,7 +1431,7 @@ function renderActionBar() {
       bar.querySelector(".tt-muted").textContent = "is down; this turn passes automatically";
       bar.querySelector("[data-step]").title = "Advance this turn (S)";
       bar.querySelector("[data-play]").textContent = aiPlaying ? "Pause" : "Advance turns";
-      if (serverAI && app.seatStatus.paused) bar.querySelector(".tt-muted").textContent = "Paused";
+      if (halted) bar.querySelector(".tt-muted").textContent = halted;
       const take = bar.querySelector("[data-take]");
       if (take) take.disabled = true;
     }

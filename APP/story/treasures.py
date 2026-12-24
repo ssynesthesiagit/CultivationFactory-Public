@@ -84,6 +84,11 @@ def _record(spec: str) -> dict:
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
 
+def the(name: str) -> str:
+    """What it is called in the middle of a sentence. Some have an article of their own."""
+    return name if name.startswith(("The ", "A ", "An ")) else f"the {name}"
+
+
 def record(item: dict) -> dict:
     return _record(json.dumps(item["data"]["treasure"]))
 
@@ -281,6 +286,7 @@ def spend(scene, use: dict) -> list[dict]:
 
 def passed(scene, passage: str, ask, counted) -> list[dict]:
     """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so.
+    What an errand leads to is asked about by whatever name: "the rolled road" is a yard of old road too.
     A pill or charm that has just been used comes up because of that, and what is left of it is counted already."""
     marks: list[dict] = []
     before = scene.before()[1]
@@ -289,7 +295,7 @@ def passed(scene, passage: str, ask, counted) -> list[dict]:
     near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not counted(item)]
     hidden = {item["id"] for item in unknown(scene, near)}
     for item in near:
-        if item["id"] in scene.moved or item["id"] not in hidden and spoken(item, passage):
+        if item["id"] in scene.moved or item["id"] == scene.sought or item["id"] not in hidden and spoken(item, passage):
             has = scene.world.thing(item["holder"])
             hands = {name: one for one in ([has, scene.moved[item["id"]]] if item["id"] in scene.moved else around) for name in called(one)}  # it may come back to whoever had it
             who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {called(has)[0]}\nBefore: {before}\nPassage: {passage}\nAnswer:",

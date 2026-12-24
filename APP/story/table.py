@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roots, souls, standing, stones, treasures, trial, war
+from . import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roads, roots, souls, standing, stones, treasures, trial, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -270,7 +270,7 @@ class Table:
                         self._marks(party_id, scene.write([row for row in called if row[0] in ("COIN", "ITEM", "GONE", "HEAL", "FACT", "DONE")]))
                     else:  # the game has already settled the time, and nobody has paid for anything or gone anywhere before their first turn
                         tried = ordeal(scene.actor)
-                        errand = kind in ("you", "errand") and scene.actor["data"].get("errand")
+                        errand = kind in ("you", "errand", "cling") and scene.actor["data"].get("errand")
                         settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] if leap else SETTLED.get(kind, [])
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
                         scene.party["data"]["unrecorded"] = {"line": line, "at": began, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": None if kind == "fight" else scene.actor["data"].pop("mercy", None),
@@ -440,7 +440,7 @@ class Table:
             if "fight" in scene.party["data"] and (blows or not great.waits(scene)):
                 ours, foes = map(listed, self._people(scene))
                 return (fight.FACES if fight.watched(scene) else fight.BREATH).format(name=one["name"], ours=ours, foe=foes)
-            return ((f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if may_fail and not rolls and not blows else "Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
+            return ((f"Whatever {one['name']} tries in this place can go wrong. Answer with a CHECK line alone. " if must else f"If what {one['name']} just tried can go wrong, answer with a CHECK line alone. Talk, looking and quiet work cannot: write the passage. " if may_fail and not rolls and not blows else "Write the passage now, with what the roll leads to. " if rolls else "Write the passage now. ")
                     + (tried.rule(scene, rolls) if tried else f"{beat['order']} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"130 words at most, in two or three paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows and "leap" not in beat else "")
@@ -466,16 +466,17 @@ class Table:
 
         talk, others = [], "" if kind == "ask" else "".join(pace.OTHERS.format(other=other["name"]) for other in pace.others(scene))
         while True:
+            must = scene.far and may_fail and not rolls and not blows
             last = order() + others + gm.PLAINLY * (kind != "ask")
             asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + "\n\n" + last
             talk = [*talk, f"({rolls[0]['text']})\n\n{last}"] if talk else [asked]  # it has to see its own CHECK answered, or it wants to write it once more and loses the thread
-            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD_OR_CHECK if may_fail and not rolls and not blows else gm.TOLD
+            shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.CHECK if must else gm.TOLD_OR_CHECK if may_fail and not rolls and not blows else gm.TOLD
             passage, called = gm.split(models.ask(model, scene.system(), talk, show, heat=0.3 if kind == "ask" else 0.6, shape=shape))
             if passage:
                 passage = sound(passage)
                 leap = None if rolls and rolls[0]["left"] or "fight" in scene.party["data"] else beat.get("leap")
                 then, head = (leap["ask"], leap["head"]) if leap else (moment.format(**first), "") if kind == "open" else ("", "") if kind == "ask" or rolls and rolls[0]["left"] else \
-                    (tried or standing).then(scene, rolls) if tried or kind == "you" else ("", "")
+                    (tried or standing).then(scene, rolls) if tried or kind in ("you", "cling") else ("", "")
                 if then:
                     told = passage + "\n\n" + (f"{head}\n\n" if head else "")
                     passage = told + sound(gm.split(models.ask(model, scene.system(), [*talk, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
@@ -488,7 +489,7 @@ class Table:
             roll = mortal.check(one, skill, scene.against(skill, difficulty, stake), edge)
             roll["left"], roll["stake"] = "", stake
             roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {stake}"
-            if not roll["passed"] and (dice := mortal.dice(harm)):
+            if not roll["passed"] and (dice := scene.far and roads.harm(scene.far, one) or mortal.dice(harm)):
                 roll["left"], told = scene.wound(one, dice)
                 roll["text"] += ". " + told
             rolls.append(roll)
@@ -557,7 +558,8 @@ class Table:
         """Whoever has been given a sheet in the meantime has it from now on."""
         with self.world.saving():
             for one in [one for one, sheet in self.made.items() if sheet.done()]:
-                self.world.change(one, data=self.world.thing(one)["data"] | self.made.pop(one).result())
+                if not (made := self.made.pop(one)).exception():  # whatever could not be made is tried again when it is needed
+                    self.world.change(one, data=self.world.thing(one)["data"] | made.result())
 
     def _fight_out(self, sides: list[list[dict]], sheets: dict[int, Future], place: dict, land: dict, at: int) -> list[dict]:
         """More than two sides go against each other two by two until one is left, and every fight on the way is there, the last one last."""
@@ -589,7 +591,7 @@ class Table:
             scene.dies(one, "wounds")
         if cast["end"] == "stable":
             world.set("clock", world.now + mortal.roll("1d4")[0] * HOUR)
-        return {"dead": f"({one['name']} has died of their wounds. Write their death and what is left behind.)",
+        return {"dead": f"({one['name']} has died of their wounds, and nothing brings them back. Begin with the last thing they notice. Then one short sentence says plainly that they are dead. Then what the others do without them, and what is left behind.)",
                 "stable": f"({one['name']} lived, and wakes hours later with 1 HP. Say where they are and who is there, if anyone.)",
                 "awake": f"({one['name']} comes to with 1 HP, minutes later.)"}.get(cast["end"], "")
 
@@ -824,7 +826,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and one["data"]["trial"] in ("waiting", "at the gate"),
             "offer": self._offered(one["data"]) if one["data"]["trial"] == "offered" else None,
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
-            "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], **one["data"], "purse": mortal.coins(one["data"]["coin"]),
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),
                     "mods": {key: mortal.signed(mortal.mod(score)) for key, score in one["body"]["scores"].items()},

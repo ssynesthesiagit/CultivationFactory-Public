@@ -17,6 +17,7 @@ from pathlib import Path
 import queue
 import threading
 import time
+import traceback
 import uuid
 
 from combat import fight_stream, journal_feed
@@ -373,7 +374,8 @@ class SeatRunner:
             # Exception text may contain a provider's URL/key; keep only its type.
             self._log(mid, {"kind": "ERROR", "error": type(exc).__name__,
                             "text": "Automatic control stopped (%s: %s). Press Play to try again."
-                                    % (type(exc).__name__, _safe_error_text(exc))})
+                                    % (type(exc).__name__, _safe_error_text(exc)),
+                            "at": [f"{Path(row.filename).name}:{row.lineno} {row.name}" for row in traceback.extract_tb(exc.__traceback__)[-6:]]})
             with self._guard:
                 self._status[mid] = {"status": "ERROR", "text": "Automatic play stopped. Press Play to try again."}
         finally:

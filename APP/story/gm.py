@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, days, fight, great, mind, mortal, roots, souls, standing, stones, treasures
+from . import arts, book, days, fight, great, mind, mortal, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -117,6 +117,7 @@ BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handli
 HOPELESS = "21"
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
     f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))
+CHECK = TOLD_OR_CHECK.replace("root ::= prose | ", "root ::= ")
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
@@ -280,6 +281,7 @@ class Scene:
         self.lines = self._lines()
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
+        self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
 
     @property
     def ids(self) -> list[int]:
@@ -304,9 +306,16 @@ class Scene:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
 
     def against(self, skill: str, difficulty: str, stake: str) -> str:
-        """How hard a thing is. A mortal who lays hands on a cultivator, or would slip past one, has next to no chance, whatever the game master makes of it."""
+        """How hard a thing is. In a far place that is the place's own to say. A mortal who lays hands on a cultivator, or would slip past one, has next to no chance, whatever the game master makes of it."""
+        if self.far:
+            return str(roads.hard(self.far, self.actor))
         beneath = not self.actor["body"]["level"] and self.actor["data"]["trial"] != "climbing" and skill in BODILY
         return HOPELESS if beneath and any(mind.level(one) and named(one["name"], stake) for one in self.people()) else difficulty
+
+    @property
+    def far(self) -> int:
+        """The level of the far place that they have gone to, if they have. It is the same for everybody who came along."""
+        return max((one["data"].get("errand") or {}).get("level", 0) for one in self.players)
 
     def hands(self) -> list[dict]:
         """Whoever a thing in a passage can be with, and the places where it can lie."""
@@ -418,7 +427,8 @@ class Scene:
         out.append("NEARBY\n" + "\n".join(
             f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
                 "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
-        out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
+        if not self.far:
+            out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
         out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
         if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(one["name"] for one in others)
@@ -431,7 +441,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), great.page(self), stones.page(self)))
+        out += filter(None, (standing.offers(self), great.page(self), stones.page(self), roads.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -769,6 +779,7 @@ class Scene:
         self.world.change(one["id"], f"Died: {what}", state="dead", place=self.place["id"])
         self.world.happened(f"{one['name']} died at {self.place['name']}: {what}.", place=self.place["id"], region=self.party["region"],
                             reach="town", about=[*self.ids, *(person["id"] for person in self.people())])
+        standing.alone(self, one)
 
     def on_heal(self, marks, who, much="", how="", *_) -> None:
         one = self._who(who)

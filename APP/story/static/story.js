@@ -527,11 +527,11 @@ function open(id) { card = id; side(); lift(); }
 function side() {
   const box = document.querySelector("#side");
   if (tab === "standing" && !view.standing) tab = "you";
-  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, you: "You", here: "Here", journal: "Journal" }[key]);
+  const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, you: "You", here: "Here", map: "Map", journal: "Journal" }[key]);
   const one = card && view.known.find(each => each.id === card);
-  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], "you", "here", "journal"].map(choose),
+  box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], "you", "here", "map", "journal"].map(choose),
     el("button", { type: "button", className: "side-close", ariaLabel: "Close", onclick: lower }, icon("close"))),
-    el("div", { className: "side-page" }, (one ? about(one) : { standing, you, here, journal }[tab]()).filter(Boolean)));
+    el("div", { className: "side-page" }, (one ? about(one) : { standing, you, here, map, journal }[tab]()).filter(Boolean)));
 }
 
 /** What the character lives by: the errands on offer, what they pay, what that buys, and the next level. */
@@ -553,7 +553,7 @@ function standing() {
     needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
-  errand ? el("section", { className: "group" }, el("h3", {}, `${words.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, words.with(errand.mate))) : null,
+  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : words.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : words.with(errand.mate))) : null,
   ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm, and three things step out of it that know what you have done. Each wants an answer. Rest first."),
     el("p", {}, `It takes ten hours and one roll${ripe.gate ? " against 20" : ""}. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
     el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
@@ -646,6 +646,27 @@ function here() {
     group("Hidden here", view.soul.hidden.filter(one => one.here).map(one => el("li", { className: "entry" }, el("strong", {}, one.things), el("p", {}, `It is ${one.about}. Nobody else knows of it.`), idle && button("Take it back", () => send("unearth", String(one.id)))))),
     group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];
+}
+
+/** The land, drawn, with the far places on it. Each has the level it has, whoever comes; the colour says what that means for this character. */
+let road = "";
+function map() {
+  const { roads, standing, you: { level, max_hp, storm } } = view, on = standing?.errand, realm = level => Math.floor(level / 5) + (level > 0);
+  const one = roads.find(each => each.title === road) || roads.find(each => each.title === on?.title) || roads.find(each => !each.walked) || roads[0];
+  const land = el("div", { className: "land" });
+  land.innerHTML = `<svg viewBox="0 0 400 520" aria-hidden="true"><use href="/story/static/land-empire.svg#land"></use></svg>`;
+  land.append(...roads.map(each => {
+    const far = (each.days / 20) ** .42, way = each.bearing * Math.PI / 180;
+    const seal = el("button", { type: "button", className: `stamp ${realm(each.level) > realm(level) ? "over" : each.level > level ? "above" : ""}`, title: each.title, ariaLabel: `${each.title}, level ${each.level}`, ariaCurrent: String(each === one), onclick: () => { road = each.title; side(); } }, each.level);
+    seal.style.left = `${(200 + 175 * far * Math.sin(way)) / 4}%`; seal.style.top = `${(270 - 225 * far * Math.cos(way)) / 5.2}%`;
+    return seal;
+  }));
+  return [land, el("section", { className: "group" }, el("h2", {}, one.title), el("p", { className: "muted" }, `${one.away.replace(/^a/, "A")} away, ${one.by}`), el("p", {}, one.about),
+    el("p", {}, `What lives there has come as far as ${one.rung}. Every move is a roll against `, el("strong", {}, one.hard), one.hard > 20 ? ", and a 20 on the die always does it" : "", `. Fail two of three, and you go home with nothing.`),
+    one.harm ? el("p", {}, "Every failure costs ", el("strong", {}, one.harm), ` hit points. You have ${max_hp}.`) : null,
+    el("p", {}, `What can be found there is of the ${one.grade} grade.${one.walked ? " You have come through it before." : ""}`),
+    on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out for it who has the trial still ahead.") : storm || document.querySelector("#composer").hidden ? null : button("Set out", () => send("errand", one.title), "primary")),
+    el("p", { className: "muted" }, "The number is the level of a place, and it stays what it is, however far you come. Gold is above you. Red is a whole realm above you.")];
 }
 
 const where = one => one.at ? `${one.held ? "With" : one.kind === "place" ? "In" : "Last at"} ${one.at}` : "";

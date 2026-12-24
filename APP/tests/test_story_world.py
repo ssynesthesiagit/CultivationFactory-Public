@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
+from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -599,6 +599,40 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert play.act(who, "The way there.", "TIME | 1 hour", text=f"I sign for this one: {duty}.")["standing"]["errand"]["title"] == duty
     seen = play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")
     assert seen["standing"]["merit"] == merit - 2 and not seen["standing"]["errand"]
+    scene = gm.Scene(world, who["party"], who["player"])
+    with world.saving():
+        for _ in range(20):  # there is always more to do
+            standing.take(scene, [], standing.board(scene)[0]["title"])
+            standing.alone(scene, scene.actor)
+    assert len(standing.board(scene)) >= 3
+
+
+def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play)
+    far = {one["title"]: one for one in play.game.view(who["party"], who["player"])["roads"]}
+    near, beyond = far["The Reed Sea"], far["The Nine Fallen Halls"]
+    assert (near["hard"], near["harm"], near["grade"], beyond["hard"], beyond["harm"], beyond["grade"]) == (13, "", "Spiritual", 47, "12d4", "Sovereign")
+    start, fell = world.now, iter([20, 1, 20, 1, 20])
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: next(fell, 10) if high == 20 else low)
+    move = lambda *told: play.act(who, "CHECK | Stealth | 5 | to be seen | plain | 1d4", *told, "TIME | 1 hour")
+    seen = play.act(who, "Eight days west.", "TIME | 1 hour", kind="errand", text=beyond["title"])
+    keeper = world.thing(world.thing(seen["place"]["id"])["data"]["keeper"])
+    assert (seen["place"]["name"], world.now, seen["standing"]["errand"]["far"]) == (beyond["title"], start + 8 * 1440 + 180, True)
+    assert keeper["name"] in play.asked[-2] and "far beneath that" in play.asked[-2] and mind.level(keeper) == 13
+    seen = move("It does not see you.")  # a 20, against 47
+    assert "against 47: success" in play.asked[-2] and seen["you"]["hp"] == seen["you"]["max_hp"]
+    assert world.thing(seen["you"]["errand"]["find"])["holder"] == seen["place"]["id"]  # there is something, and nobody has told them where
+    assert "takes 12 damage" in (move("It does."), play.asked[-2])[1]
+    wake = lambda *told: play.act(who, *told, "TIME | 1 hour", kind="cling")
+    monkeypatch.setattr(roads, "harm", lambda *_: "1d4")  # enough for somebody who has just got up
+    assert wake("You come to.")["place"]["name"] == beyond["title"]
+    assert move("It does again.")["place"]["name"] == beyond["title"]  # nobody is home while they lie there
+    find = seen["you"]["errand"]["find"]
+    seen = play.act(who, "You come to with it in your hand.", "Home.", "TIME | 1 hour", "now in your hand | YOU", kind="cling")  # by whatever name: nobody has said its own
+    assert world.thing(find)["holder"] == who["player"] and "errand" not in seen["you"]
+    assert (world.now, seen["place"]["name"]) == (start + 16 * 1440 + 720, mortal.region("empire")["standing"]["disciple"]["at"]) and seen["you"]["hp"] == seen["you"]["max_hp"]
 
 
 def test_whoever_was_turned_away_wakes_another_way_and_lives_off_work(play, monkeypatch):

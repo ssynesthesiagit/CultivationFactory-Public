@@ -150,10 +150,11 @@ def _card_has_room() -> bool:
 
 
 @contextmanager
-def _brief_studio(on_card: bool) -> Iterator[str]:
-    """Anima for as long as one picture takes."""
+def _brief_studio() -> Iterator[bool]:
+    """Anima for as long as one picture takes, and whether it paints on the card."""
     with _BRIEF:
         subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False, stderr=subprocess.DEVNULL)  # one left by a restart of the game
+        on_card = _card_has_room()
         subprocess.run(["systemd-run", "--user", "--quiet", "--collect", f"--unit={BRIEF_UNIT}", f"--working-directory={STUDIO / 'ComfyUI'}",
                         "--property=MemoryMax=16G", "--property=Nice=5", "--property=RuntimeMaxSec=900",
                         "--setenv=HF_HUB_OFFLINE=1", "--setenv=TRANSFORMERS_OFFLINE=1", "--setenv=OMP_NUM_THREADS=8",
@@ -168,9 +169,12 @@ def _brief_studio(on_card: bool) -> Iterator[str]:
                 if time.monotonic() > deadline:
                     raise TabletopError("TABLETOP_ANIMA_UNAVAILABLE", "Anima did not start. Try again.", 503)
                 time.sleep(0.5)
-            yield BRIEF_URL
+            yield on_card
         finally:
             subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False)
+            deadline = time.monotonic() + 5
+            while on_card and not _card_has_room() and time.monotonic() < deadline:
+                time.sleep(0.1)  # the card gives the memory back a moment after the program has ended
 
 
 @busy()
@@ -181,9 +185,8 @@ def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> byte
     full = _graph(prompt, seed, width, height, 12, prefix)
     if _answers(ANIMA_URL):
         return _painted(ANIMA_URL, full, 240.0)
-    on_card = _card_has_room()
-    with _brief_studio(on_card) as base_url:
-        return _painted(base_url, full if on_card else _graph(prompt, seed, width * 7 // 12, height * 7 // 12, 8, prefix), 800.0)
+    with _brief_studio() as on_card:
+        return _painted(BRIEF_URL, full if on_card else _graph(prompt, seed, width * 7 // 12, height * 7 // 12, 8, prefix), 800.0)
 
 
 def _painted(base_url: str, graph: dict[str, Any], timeout: float) -> bytes:
