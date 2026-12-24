@@ -789,26 +789,12 @@ def wants_opportunity_attack(engine: Any, reactor: Any, mover: Any, *, ask: bool
 def opportunity_profile(engine: Any, actor: Any) -> tuple[dict[str, Any] | None, Any, int]:
     """Pure public profile for an explicitly granted Opportunity Attack.
 
-    Factory actors return their owned reaction row and compiled attack. Native
-    runtime actors return a transient reaction row and their native attack
-    spec. ``None`` means the actor has no supported melee profile. Explicit
+    Factory actors return their owned reaction row and compiled attack. ``None`` means the actor has no supported melee profile. Explicit
     consumers still own target legality, consent and Reaction payment.
     """
     row = _opportunity_row(engine, actor)
     if row is None:
-        from .gate2_engine import SYSTEM_OPPORTUNITY
-        if actor.entity_id not in getattr(engine, "runtime_actor_ids", set()):
-            return None, None, 0
-        spec = dict(engine.reaction_parameters.get("reaction:core.opportunity_attack", {}) or {})
-        spec.setdefault("attack_bonus", 2)
-        spec.setdefault("fixed_damage", 2)
-        spec.setdefault("damage_type", "BLUDGEONING")
-        reach = int(spec.get("reach_ft", 5))
-        row = {"feature_id": SYSTEM_OPPORTUNITY, "name": "Opportunity Attack",
-               "block": "opportunity", "action_id": spec.get("source_definition_id", SYSTEM_OPPORTUNITY),
-               "native_spec": spec, "reach_ft": reach,
-               "effects": [{"type": "attack", "attack_kind": "weapon_melee", "count": 1}]}
-        return row, spec, reach
+        return None, None, 0
     action, reach = _opportunity_profile(engine, actor, row)
     return (row, action, reach) if action is not None else (None, None, 0)
 
@@ -823,23 +809,17 @@ def opportunity_reaction_notice(engine: Any, actor: Any, target_ids: tuple[str, 
     row, action, _ = opportunity_profile(engine, actor)
     if row is None:
         return None
-    if row.get("native_spec") is not None:
-        from .gate2_engine import SYSTEM_OPPORTUNITY
-        source_id = SYSTEM_OPPORTUNITY
-        effects = row.get("effects") or []
-        name = "Opportunity Attack"
-    else:
-        source_id = action.source_definition_id
-        typed = action.parameters.get("typed") or {}
-        effects = typed.get("effects") or []
-        name = action.display_name
+    source_id = action.source_definition_id
+    typed = action.parameters.get("typed") or {}
+    effects = typed.get("effects") or []
+    name = action.display_name
     return {**row, "feature_id": source_id, "name": name, "effects": effects,
             "target_ids": target_ids}
 
 
 def opportunity_attack(engine: Any, reactor: Any, mover: Any, intent: Any, *, reach_ft: int | None = None,
                        reaction_opened: bool = False, trigger: str = "granted", uses_reaction: bool = True) -> None:
-    """Resolve an explicitly granted OA using the Factory or native melee profile.
+    """Resolve an explicitly granted OA using the fighter's melee profile.
 
     ``reach_ft`` (general seam, rider lane C11) supports an attack the rule
     grants after forced movement took the target out of reach. ``reaction_opened``
@@ -854,8 +834,7 @@ def opportunity_attack(engine: Any, reactor: Any, mover: Any, intent: Any, *, re
     row, profile, _ = opportunity_profile(engine, reactor)
     if row is None:
         return
-    source = row["feature_id"] if row.get("native_spec") is not None else row["action_id"]
-    attack_source = source if row.get("native_spec") is not None else profile.source_definition_id
+    source, attack_source = row["action_id"], profile.source_definition_id
     with relocation_activation(engine, reactor, source, independent=False), \
             opportunity_scope(engine, reactor, mover, trigger, attack_source):
         _opportunity_attack_in_scope(engine, reactor, mover, intent, reach_ft=reach_ft,
@@ -933,28 +912,6 @@ def _opportunity_attack_in_scope(engine: Any, reactor: Any, mover: Any, intent: 
                                   reaction_opened: bool = False, uses_reaction: bool = True) -> None:
     row, profile, profiled_reach = opportunity_profile(engine, reactor)
     if row is None:
-        return
-    if row.get("native_spec") is not None:
-        from .native_reactions import attack_scope
-        from .gate2_engine import SYSTEM_OPPORTUNITY
-        spec = dict(profile)
-        spec["reach_ft"] = int(reach_ft if reach_ft is not None else profiled_reach)
-        with attack_scope(engine, reactor, mover, SYSTEM_OPPORTUNITY, "Opportunity Attack",
-                          runtime=reactor.entity_id in getattr(engine, "runtime_actor_ids", set()),
-                          publish=uses_reaction and not reaction_opened):
-            if reactor.entity_id in getattr(engine, "runtime_actor_ids", set()):
-                from .character_runtime_adapter import CharacterCombatRuntimeEngine
-                runtime = CharacterCombatRuntimeEngine.__new__(CharacterCombatRuntimeEngine)
-                runtime.__dict__.update(engine.__dict__)
-                CharacterCombatRuntimeEngine._resolve_character_attack(
-                    runtime, reactor, mover, source_id=SYSTEM_OPPORTUNITY,
-                    attack_bonus=int(spec.get("attack_bonus", 2)), damage=None,
-                    damage_type=str(spec.get("damage_type", "BLUDGEONING")), intent=intent,
-                    fixed_damage=int(spec.get("fixed_damage", 2)), ranged=False)
-                engine.__dict__.update(runtime.__dict__)
-            else:
-                engine._resolve_attack_spec(reactor, mover, spec, intent, reaction_depth=1,
-                                            source_definition_id=SYSTEM_OPPORTUNITY)
         return
     from .typed_executor import Context, run_effects
     action, profiled_reach = profile, profiled_reach
@@ -1230,8 +1187,6 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
                    if m.target_field == "damage_resistance_next" and str(m.value) == kind and m.applies_to in ("ALWAYS", source_actor_id)}
     ordinary = as_resistance or any(m.target_field == "damage_resistance" and str(m.value) == kind for _, m in modifiers) or any(
         row.get("kind", "resistance") == "resistance" for row in rows)
-    if native and target.entity_id in getattr(engine, 'runtime_actor_ids', set()):
-        ordinary = ordinary or kind in {str(value).upper() for value in target.damage_resistances}
     resist = ordinary or bool(next_groups)
     suppressed = any(m.target_field == "resistance_suppressed" and str(m.value) == kind for _, m in modifiers) or any(
         kind in rule.get("resistance_lost", ()) for rule in condition_rules(target))

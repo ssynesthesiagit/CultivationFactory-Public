@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 import types
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -21,10 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _install(userdata, project_id):
     from tests.factory_character_support import SHEET
-    folder = userdata / "portable_characters" / project_id
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
+    sheet_file = userdata / "character_sheets" / f"{project_id}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(SHEET))
 
 
 def _geometry_copies(data):
@@ -107,8 +105,7 @@ def test_overflow_placement_respects_large_footprint_hazards_and_front_line(tmp_
 def _set_owner_size(data, pid, size):
     from tests.factory_character_support import SHEET
     sheet = {**SHEET, "identity": {**SHEET["identity"], "size": size}}
-    with zipfile.ZipFile(data / "portable_characters" / pid / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    (data / "character_sheets" / f"{pid}.json").write_text(json.dumps(sheet))
 
 
 def test_gargantuan_overflow_refuses_mist_courtyard_without_engine_fallback(tmp_path, monkeypatch):

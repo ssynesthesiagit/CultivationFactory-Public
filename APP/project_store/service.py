@@ -1,23 +1,21 @@
 from __future__ import annotations
 
-import gc
+import io
 import json
 import os
 import uuid
 import zipfile
-import unicodedata
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from copy import deepcopy
-from pathlib import Path, PurePosixPath
-from typing import Any
+from pathlib import Path
+from typing import Any, BinaryIO
 
 from app.power_band import DEFAULT_POWER_BAND
 from app.core import (
     Database,
     FoundryError,
     canonical_json,
-    sha256_bytes,
     sha256_file,
     sha256_json,
     utcnow,
@@ -41,12 +39,6 @@ ALLOWED_DRAFT_EVENT_TYPES = {
 ALLOWED_ACTORS = {"human", "ai-planner", "system", "migration"}
 RESERVED_GENERIC_DRAFT_ACTORS = {"ai-planner", "system", "migration"}
 RESERVED_GENERIC_DRAFT_CHANNELS = {"fixture-reconstruction", "deterministic-projection-migration"}
-# The installed CAT3 authority now carries the exact R2 Insight occurrence
-# ledger in project lock snapshots.  Keep the expanded archive guard at 256 MiB
-# while allowing the resulting compressed portable project to cross the former
-# 64 MiB boundary without weakening traversal or expansion checks.
-MAX_PROJECT_ARCHIVE = 96 * 1024 * 1024
-MAX_PROJECT_EXPANDED = 256 * 1024 * 1024
 
 # Canonical validation still runs everywhere it ran before; only the durable
 # audit row is opt-in.  Set this to 1/true/yes/on to record successful write
@@ -1982,136 +1974,41 @@ class ProjectStore:
             "state_hash": replay["state_hash"],
         }
 
-    def compatibility_projection_status(self, project_id: str) -> dict[str, Any]:
-        replay = self.replay(project_id)
-        return {
-            "project_id": project_id,
-            "status": "DRAFT_COMPATIBILITY_PROJECTION_NOT_FACTORY_COMPILABLE",
-            "project_state_hash": replay["state_hash"],
-            "projector_input_available": True,
-            "phase3_sections_required": [
-                "identity", "source_profile", "build_profile", "advancement", "background_origin", "paths_subpaths",
-                "aspects_talents", "insights", "foundation", "cultivation_method", "equipment", "companions",
-                "actions", "states", "modifiers", "resources", "procedures", "recorded_arts", "forged_techniques",
-                "dao_iching", "semantic_contract", "release_metadata",
-            ],
-            "factory_compile_allowed": False,
-        }
+    _TABLE_FILES = ("tabletop_buttons", "owner_items")  # <folder>/<project_id>.json: levels gained, settings and items
 
-    def export_project(self, project_id: str, filename: str | None = None) -> dict[str, Any]:
-        wrapper = self.get_project(project_id)
-        project = wrapper["project"]
-        replay = self.replay(project_id)
-        filename = filename or f"{project_id}.tianxia-project.zip"
-        if Path(filename).name != filename:
-            raise FoundryError("UNSAFE_FILENAME", "Export filename must be a plain filename.")
-        target = self.db.settings.exports_dir / filename
+    def export_project(self, project_id: str) -> bytes:
+        """One zip with everything ``import_project`` needs to rebuild the character."""
+        from non_aspect_authority import NonAspectAuthorityService
+
+        project = self.get_project(project_id)["project"]
         with self.db.connection() as conn:
             events = self._event_rows(conn, project_id)
-            records = [json.loads(r[0]) for r in conn.execute(
+            records = [json.loads(row[0]) for row in conn.execute(
                 "SELECT record_json FROM project_own_records WHERE project_id=? ORDER BY record_id", (project_id,),
             )]
-            for event in events:
-                self._validate_or_raise(event, boundary="event_export", family="advancement_event", key=event["event_id"], conn=conn)
-        files: dict[str, bytes] = {
-            "project.json": canonical_json(project).encode("utf-8"),
-            "content-lock.json": canonical_json(project["content_lock"]).encode("utf-8"),
-            "events.json": canonical_json(events).encode("utf-8"),
-            "locked-records.json": canonical_json(records).encode("utf-8"),
-            "replay.json": canonical_json(replay).encode("utf-8"),
-            "compatibility-projection-status.json": canonical_json(self.compatibility_projection_status(project_id)).encode("utf-8"),
-        }
-        from non_aspect_authority import NonAspectAuthorityService
-        non_aspect_export = NonAspectAuthorityService(self.db).export_state(project_id)
-        if non_aspect_export is not None:
-            files["non-aspect-authority.json"] = canonical_json(non_aspect_export).encode("utf-8")
-        checksums = {name: sha256_bytes(data) for name, data in files.items()}
-        manifest = {
-            "schema_version": "TianxiaFoundry.ProjectExport.v1",
-            "project_id": project_id,
-            "created_at": utcnow(),
-            "canonical_project_hash": canonical_project_hash(project),
-            "event_count": len(events),
-            "state_hash": replay["state_hash"],
-            "latest_event_hash": replay["latest_event_hash"],
-            "content_lock_hash": project["content_lock"]["lock_hash"],
-            "files": checksums,
-        }
-        files["manifest.json"] = canonical_json(manifest).encode("utf-8")
-        files["SHA256SUMS.txt"] = "".join(f"{digest}  {name}\n" for name, digest in sorted(checksums.items())).encode("utf-8")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            for name, data in sorted(files.items()):
-                info = zipfile.ZipInfo(name)
-                info.date_time = (1980, 1, 1, 0, 0, 0)
-                info.external_attr = 0o644 << 16
-                zf.writestr(info, data)
-        return {"exported": True, "path": str(target), "filename": target.name, "sha256": sha256_file(target), "project_hash": canonical_project_hash(project), "state_hash": replay["state_hash"], "event_count": len(events)}
+        files = {"project.json": project, "events.json": events, "locked-records.json": records}
+        non_aspect = NonAspectAuthorityService(self.db).export_state(project_id)
+        if non_aspect is not None:
+            files["non-aspect-authority.json"] = non_aspect
+        for folder in self._TABLE_FILES:
+            path = self.db.settings.data_dir / folder / f"{project_id}.json"
+            if path.is_file():
+                files[f"table/{folder}.json"] = json.loads(path.read_text(encoding="utf-8"))
+        target = io.BytesIO()
+        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as package:
+            for name, document in files.items():
+                package.writestr(name, canonical_json(document))
+        return target.getvalue()
 
-    def import_project(self, package: Path) -> dict[str, Any]:
-        package = package.resolve()
-        if not package.exists() or package.stat().st_size > MAX_PROJECT_ARCHIVE:
-            raise FoundryError("PROJECT_PACKAGE_INVALID", "Project package is missing or too large.")
-        with zipfile.ZipFile(package) as zf:
-            total = 0
-            names = []
-            collision_keys = set()
-            for info in zf.infolist():
-                p = PurePosixPath(info.filename)
-                mode = (info.external_attr >> 16) & 0o170000
-                if p.is_absolute() or ".." in p.parts or "\\" in info.filename:
-                    raise FoundryError("ZIP_TRAVERSAL", "Project package contains an unsafe path.")
-                if info.flag_bits & 0x1:
-                    raise FoundryError("PROJECT_PACKAGE_ENCRYPTED", "Encrypted project-package members are forbidden.")
-                if mode not in (0, 0o100000) or info.is_dir():
-                    raise FoundryError("PROJECT_PACKAGE_SPECIAL_FILE", "Project packages may contain regular files only.")
-                key = unicodedata.normalize("NFC", info.filename).casefold()
-                if key in collision_keys:
-                    raise FoundryError("PROJECT_PACKAGE_PATH_COLLISION", "Project package contains duplicate, case-colliding, or Unicode-colliding paths.")
-                collision_keys.add(key); names.append(info.filename)
-                total += info.file_size
-                if total > MAX_PROJECT_EXPANDED:
-                    raise FoundryError("ARCHIVE_EXPANSION_LIMIT", "Project package expands beyond the configured limit.")
-                if info.compress_size and info.file_size / max(info.compress_size, 1) > 1000:
-                    raise FoundryError("ARCHIVE_EXPANSION_LIMIT", "Project package member has an abusive expansion ratio.")
-            required_metadata = {"manifest.json", "SHA256SUMS.txt"}
-            required_payload = {"project.json", "content-lock.json", "events.json", "locked-records.json", "replay.json", "compatibility-projection-status.json"}
-            if not required_metadata | required_payload <= set(names):
-                raise FoundryError("PROJECT_PACKAGE_INCOMPLETE", "Project package is missing required files.")
-            contents = {name: zf.read(name) for name in names}
-        manifest = json.loads(contents["manifest.json"])
-        if manifest.get("schema_version") != "TianxiaFoundry.ProjectExport.v1" or not isinstance(manifest.get("files"), dict):
-            raise FoundryError("PROJECT_MANIFEST_INVALID", "Project package manifest schema is invalid.")
-        declared = manifest["files"]
-        payload_names = set(contents) - {"manifest.json", "SHA256SUMS.txt"}
-        if set(declared) != payload_names:
-            raise FoundryError("PROJECT_MANIFEST_COVERAGE_MISMATCH", "Project package manifest does not exactly cover every payload member.", details={"declared": sorted(declared), "payload": sorted(payload_names)})
-        ledger = {}
-        try:
-            for raw in contents["SHA256SUMS.txt"].decode("utf-8").splitlines():
-                digest, name = raw.split("  ", 1)
-                if name in ledger or len(digest) != 64:
-                    raise ValueError
-                ledger[name] = digest
-        except Exception as exc:
-            raise FoundryError("PROJECT_CHECKSUM_LEDGER_INVALID", "Project checksum ledger is malformed.") from exc
-        if set(ledger) != payload_names:
-            raise FoundryError("PROJECT_CHECKSUM_COVERAGE_MISMATCH", "SHA256SUMS.txt does not exactly cover every payload member.", details={"ledger": sorted(ledger), "payload": sorted(payload_names)})
-        for name in sorted(payload_names):
-            actual = sha256_bytes(contents[name])
-            if declared[name] != ledger[name] or actual != declared[name]:
-                raise FoundryError("PROJECT_FILE_HASH_MISMATCH", "Manifest, checksum ledger, and actual payload hash must agree.", details={"file": name})
-        project = json.loads(contents["project.json"])
-        events = json.loads(contents["events.json"])
-        records = json.loads(contents["locked-records.json"])
-        expected_replay = json.loads(contents["replay.json"])
-        compatibility_status = json.loads(contents["compatibility-projection-status.json"])
+    def import_project(self, package: BinaryIO) -> dict[str, Any]:
+        """Bring in a character saved by ``export_project``."""
+        with zipfile.ZipFile(package) as archive:
+            names = set(archive.namelist())
+            if not {"project.json", "events.json", "locked-records.json"} <= names:
+                raise FoundryError("PROJECT_PACKAGE_INCOMPLETE", "This file is not a saved character.")
+            contents = {name: json.loads(archive.read(name)) for name in names if name.endswith(".json")}
+        project, events, records = contents["project.json"], contents["events.json"], contents["locked-records.json"]
         project_id = project["project_id"]
-        # Validate the imported project envelope before its immutable locks are
-        # used to bind pre-persistence non-Aspect provenance.  The destination
-        # row does not exist yet, so this is the authenticated import boundary's
-        # exact project document rather than a database lookup.
-        self._validate_or_raise(project, boundary="project_import_parse", family="character_project", key=project_id)
         imported_non_aspect_state = None
         imported_non_aspect_hash = None
         imported_non_aspect_ledger = None
@@ -2120,17 +2017,13 @@ class ProjectStore:
             from non_aspect_authority.service import _TRUSTED_PROJECT_IMPORT_BOUNDARY
             imported_non_aspect_state, imported_non_aspect_hash, imported_non_aspect_ledger = NonAspectAuthorityService(self.db).validate_import_payload(
                 project_id,
-                json.loads(contents["non-aspect-authority.json"]),
+                contents["non-aspect-authority.json"],
                 project_document=project,
                 _project_document_authority=_TRUSTED_PROJECT_IMPORT_BOUNDARY,
             )
-        if canonical_project_hash(project) != manifest.get("canonical_project_hash"):
-            raise FoundryError("PROJECT_CANONICAL_HASH_MISMATCH", "Imported canonical project hash does not match its manifest.")
-        for event in events:
-            self._validate_or_raise(event, boundary="event_import_parse", family="advancement_event", key=event.get("event_id", "unknown"))
         with self.db.transaction() as conn:
             if conn.execute("SELECT 1 FROM projects WHERE project_id=?", (project_id,)).fetchone():
-                raise FoundryError("PROJECT_ALREADY_EXISTS", "A project with this ID already exists.")
+                raise FoundryError("PROJECT_ALREADY_EXISTS", "This character is already here.")
             conn.execute(
                 """INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,target_factory_version,
                 target_candidate_schema_version,catalog_build_hash,quality_target,project_json,
@@ -2139,24 +2032,14 @@ class ProjectStore:
                 (project_id, project["name"], project["status"], project["revision"], project["created_at"], project["updated_at"],
                  project["factory_target"]["producer"], project["factory_target"]["candidate_schema"],
                  project["content_lock"]["catalog_build_id"], "imported", canonical_json(project),
-                 canonical_json(compatibility_status), "NOT_IMPLEMENTED_PHASE2R", "NOT_RUN_NO_COMPILED_CHARACTER",
+                 "NOT_IMPLEMENTED_PHASE2R", "NOT_IMPLEMENTED_PHASE2R", "NOT_RUN_NO_COMPILED_CHARACTER",
                  canonical_project_hash(project), project["schema_version"], "valid"),
             )
-            # Packages written before 2026-12-22 also list every pack record.
-            pack_ids = {pack["pack_id"] for pack in project["content_lock"]["packs"]}
-            own_records = [record for record in records if record["content_binding"]["pack_id"] not in pack_ids]
-            for record in own_records:
+            for record in records:
                 binding = record["content_binding"]
                 conn.execute(
                     "INSERT INTO project_own_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
-                    (
-                        project_id,
-                        record["record_id"],
-                        binding["pack_id"],
-                        binding["pack_version"],
-                        record["record_hash"],
-                        canonical_json(record),
-                    ),
+                    (project_id, record["record_id"], binding["pack_id"], binding["pack_version"], record["record_hash"], canonical_json(record)),
                 )
             for event in events:
                 conn.execute(
@@ -2164,12 +2047,6 @@ class ProjectStore:
                     (project_id, event["sequence"], event["event_id"], event["event_hash"], event["previous_event_hash"] or ZERO_HASH, event["created_at"], canonical_json(event), None, event["schema_version"], "valid"),
                 )
             replay = self._replay_events(conn, project_id)
-            if replay["state_hash"] != manifest["state_hash"] or replay["state_hash"] != expected_replay["state_hash"]:
-                raise FoundryError("PROJECT_STATE_HASH_MISMATCH", "Imported project replay did not reproduce the exported state hash.")
-            if replay["latest_event_hash"] != manifest["latest_event_hash"]:
-                raise FoundryError("PROJECT_EVENT_HASH_MISMATCH", "Imported project event chain differs from the export.")
-            if project["event_stream"]["head_hash"] != replay["latest_event_hash"] or project["event_stream"]["count"] != len(events):
-                raise FoundryError("PROJECT_EVENT_STREAM_MISMATCH", "Canonical project event stream metadata differs from imported events.")
             conn.execute("INSERT INTO snapshots(project_id,sequence_no,state_hash,state_json,created_at) VALUES(?,?,?,?,?)", (project_id, len(events), replay["state_hash"], canonical_json(replay["state"]), utcnow()))
             if imported_non_aspect_state is not None:
                 from non_aspect_authority import NonAspectAuthorityService
@@ -2198,10 +2075,9 @@ class ProjectStore:
                     "INSERT INTO non_aspect_character_states(project_id,schema_version,authority_snapshot_hash,state_json,state_hash,updated_at) VALUES(?,?,?,?,?,?)",
                     (project_id, imported_non_aspect_state["schema_version"], imported_non_aspect_state["authority_snapshot_hash"], canonical_json(imported_non_aspect_state), imported_non_aspect_hash, imported_non_aspect_state["updated_at"]),
                 )
-            self._validate_or_raise(project, boundary="project_import_persist", family="character_project", key=project_id, conn=conn)
-        result = {"imported": True, "project_id": project_id, "project_hash": canonical_project_hash(project), "state_hash": replay["state_hash"], "latest_event_hash": replay["latest_event_hash"], "event_count": len(events)}
-        # Drop the parsed package before the caller begins projection and
-        # Character Sheet reconstruction.
-        del records
-        gc.collect()
-        return result
+        for folder in self._TABLE_FILES:
+            if f"table/{folder}.json" in contents:
+                path = self.db.settings.data_dir / folder / f"{project_id}.json"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(canonical_json(contents[f"table/{folder}.json"]), encoding="utf-8")
+        return {"project_id": project_id, "name": project["name"]}

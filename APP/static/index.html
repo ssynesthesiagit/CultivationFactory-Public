@@ -34,11 +34,9 @@
       <div class="advanced-product-actions" role="group" aria-label="Advanced and developer areas">
         <button data-screen="packs" type="button">Manage Content</button>
         <button data-screen="status" type="button">Advanced Details</button>
-        <button id="diagnosticsToggle" type="button" aria-pressed="false" aria-controls="diagnosticsDrawer">Developer / Diagnostics</button>
         <button id="refreshAll" type="button">Refresh all data</button>
       </div>
     </details>
-    <span id="ownerSaveState" class="save-state" role="status">Ready</span>
   </div>
 </header>
 <main>
@@ -46,19 +44,11 @@
     <div id="combatScreenIntro" class="page-heading">
       <div>
         <h2 id="combatHeading">Combat</h2>
-        <p>Choose a battlefield and two teams, then let the app run the fight.</p>
+        <p>Play a fight on the table, or let the app run one.</p>
       </div>
-      <div id="combatServiceStatus" class="owner-status-pill" role="status" hidden>Loading combat…</div>
     </div>
 
     <section id="combatSetup" class="combat-panel">
-      <div class="creation-mode" role="tablist" aria-label="Combat setup views">
-        <button id="combatFriendlySetupTab" class="active" type="button" role="tab" aria-selected="true" aria-controls="combatFriendlySetup">Fight Setup</button>
-        <button id="combatAdvancedSetupTab" type="button" role="tab" aria-selected="false" aria-controls="combatAdvancedSetup">Advanced</button>
-      </div>
-
-      <div id="combatFriendlySetup" role="tabpanel" aria-labelledby="combatFriendlySetupTab">
-        <!-- Owner 2026-09-25: the new combat table and its map editor, easy to find. -->
         <section class="section-heading table-callout" aria-label="Combat table">
           <div><h3>The combat table</h3><p>Grid, fog of war, your own maps, pop-out sheets and 3D dice.</p></div>
           <div class="button-row">
@@ -79,95 +69,6 @@
         </section>
         <p id="combatSetupStatus" class="friendly-status" role="status"></p>
 
-        <!-- Historical sample actors remain available only inside their saved fights. -->
-        <details class="owner-advanced-disclosure combat-legacy-setup">
-          <summary>Installed characters</summary>
-        <section id="combatCandidateSection" class="combat-candidate-panel" aria-labelledby="combatCandidateHeading">
-          <div class="section-heading">
-            <div>
-              <h3 id="combatCandidateHeading">Choose who will fight</h3>
-              <p>Pick from your saved, combat-ready characters. Nothing changes until you create the fight.</p>
-            </div>
-          </div>
-          <div id="combatCandidateLibrary" class="combat-candidate-library" aria-live="polite"></div>
-          <p id="combatCandidateStatus" class="friendly-status" role="status">Loading your characters…</p>
-          <div id="combatPreEncounterDraftResult" class="combat-draft-result" aria-live="polite"></div>
-        </section>
-
-        <div class="friendly-grid friendly-combat-intro">
-          <div>
-            <h3>Name the fight</h3>
-            <p>Choose any two teams of <strong>Combat Ready</strong> fighters. You play them yourself unless you choose an AI.</p>
-          </div>
-          <label>Fight name
-            <input id="combatDisplayName" maxlength="240">
-          </label>
-          <label>Team 1 name<input id="combatTeam1Name" maxlength="120" value="Team 1"></label>
-          <label>Team 2 name<input id="combatTeam2Name" maxlength="120" value="Team 2"></label>
-        </div>
-
-        <section class="visual-upload-card battlefield-upload" aria-labelledby="combatBackgroundHeading">
-          <div class="visual-preview-frame battlefield-preview-frame">
-            <img id="combatBackgroundPreview" alt="Current battlefield background preview">
-          </div>
-          <div class="visual-upload-copy">
-            <h4 id="combatBackgroundHeading">Battlefield background</h4>
-            <p>PNG, JPEG or WebP, up to 12 MB. The picture does not change the grid or terrain.</p>
-            <label class="combat-map-calibration-choice" for="combatBackgroundCalibrationMode">Map alignment
-              <select id="combatBackgroundCalibrationMode">
-                <option value="EXACT_PLAYABLE_RECT">Exact: a map without a grid, in the shape of the battlefield</option>
-                <option value="COVER_DECORATIVE" selected>Fill the battlefield, crop the edges</option>
-                <option value="CONTAIN_DECORATIVE">Show the whole picture, leave margins</option>
-              </select>
-            </label>
-            <p class="field-help">Painted walls do not give cover.</p>
-            <div class="button-row">
-              <label class="button-link upload-button" for="combatBackgroundUpload">Choose Background</label>
-              <input id="combatBackgroundUpload" class="visually-hidden-file" type="file" accept="image/png,image/jpeg,image/webp">
-            <button id="combatBackgroundReset" type="button">Use Built-In Arena</button>
-          </div>
-            <p id="combatBackgroundStatus" class="friendly-status" role="status">Using the plain grid.</p>
-          </div>
-        </section>
-
-        <div class="section-heading">
-          <div>
-            <h3>Teams</h3>
-            <p>Set starting resources, positions, tokens and who plays each fighter.</p>
-          </div>
-          <div id="combatAPIStatus" class="owner-status-pill">Checking API key…</div>
-        </div>
-        <div id="combatTeamSetup" class="combat-team-grid" aria-label="Teams and fighter controls"></div>
-
-        <section class="sheet-section">
-          <h3>Who plays the fighters</h3>
-          <p><strong>Manual</strong>: you do. <strong>Local AI</strong>: a model on this computer. <strong>API AI</strong>: an online service with your key. The rules are the same for all three.</p>
-          <div class="button-row"><button id="combatConfigureAPI" type="button">Set up API key</button></div>
-        </section>
-
-        <div class="button-row combat-create-row">
-          <button id="combatCreateMatch" class="primary-action" type="button">Review &amp; Create Fight</button>
-          <button id="combatRefreshMatches" type="button">Refresh Saved Fights</button>
-        </div>
-        </details>
-
-      </div>
-
-      <div id="combatAdvancedSetup" role="tabpanel" aria-labelledby="combatAdvancedSetupTab" hidden>
-        <h3>Advanced setup and readiness</h3>
-        <p>Seeds, readiness checks and control modes. Fight Setup is not changed by this page.</p>
-        <div class="sheet-field-grid">
-          <label>Encounter
-            <select id="combatEncounter" aria-describedby="combatKnownLimitations"></select>
-          </label>
-          <label>Seed
-            <input id="combatSeed" maxlength="200" placeholder="Random when blank">
-          </label>
-        </div>
-        <div id="combatReadinessList" class="readiness-grid" aria-label="Combat readiness"></div>
-        <div id="combatControlSetup" class="control-mode-grid" aria-label="Technical control-mode summary"></div>
-        <p id="combatKnownLimitations" class="honest-limit"></p>
-      </div>
     </section>
 
     <section id="combatWorkspace" class="combat-workspace r667-combat-shell" data-surface="table" hidden>
@@ -216,7 +117,7 @@
               <button id="combatToggleNameplates" type="button" aria-pressed="true">Nameplates</button>
               <button id="combatToggleGeometry" type="button" aria-pressed="true">Geometry</button>
             </div>
-            <div class="combat-map-status-stack"><span id="combatBoardLegend">20 × 14 squares · 5 ft each</span><span id="combatCalibrationStatus" role="status">Map calibration pending</span></div>
+            <div class="combat-map-status-stack"><span id="combatBoardLegend">20 × 14 squares · 5 ft each</span></div>
           </div>
           <div id="combatHistoricalBanner" class="historical-banner" role="status" hidden>Viewing authoritative history. Execution is disabled until Return to Live.</div>
           <div id="combatPresentationFindingBanner" class="combat-presentation-finding-banner" role="alert" hidden></div>
@@ -489,191 +390,15 @@
 
   <section id="screen-projects" class="screen active" aria-labelledby="charactersHeading">
     <div class="page-heading"><div><h2 id="charactersHeading">Character Sheets</h2><p>Open a saved character or continue one that is still in progress.</p></div><button id="refreshCharacters" type="button">Refresh</button></div>
-    <p id="characterLibraryResumeStatus" class="friendly-status error" role="status"></p>
     <div class="character-library-layout">
       <aside class="character-library" aria-label="Saved characters">
     <div class="character-search" role="search"><label for="characterSearchInput">Search characters</label><div class="character-search-controls"><input id="characterSearchInput" type="search" autocomplete="off" aria-describedby="characterSearchCount"><button id="clearCharacterSearch" type="button" aria-label="Clear character search" hidden>×</button></div><p id="characterSearchCount" class="field-help" role="status" aria-live="polite">0 of 0 characters</p></div>
     <button id="showArchivedCharacters" type="button" aria-pressed="false">Show deleted characters</button>
     <div id="characterCardList" class="character-card-list" aria-live="polite"></div>
-    <details class="character-import-disclosure disclosure">
-      <summary>Import a character</summary>
-    <section id="characterZipImportPanel" class="character-import-panel disclosure-body" aria-labelledby="characterZipImportHeading">
-      <h3 id="characterZipImportHeading">Import Character ZIP</h3><p>Preview checks the package without changing your characters.</p>
-      <div id="characterZipDropZone" class="character-zip-drop-zone" role="button" tabindex="0" aria-describedby="characterZipAccepted">
-        <strong>Drop Character ZIP here</strong><span>or use Choose ZIP</span>
-        <input id="characterZipFile" type="file" accept=".zip,application/zip" hidden>
-        <button id="chooseCharacterZip" type="button">Choose ZIP</button>
-      </div>
-      <p id="characterZipAccepted" class="field-help">Choose one Character ZIP, up to 128 MB. You can preview it before importing.</p>
-      <p id="characterZipSelection" class="character-import-selection">No ZIP selected.</p>
-      <div class="button-row"><button id="previewCharacterZip" type="button" disabled>Preview</button><button id="importCharacterZip" class="primary-action" type="button" disabled>Import Character</button><button id="replaceCharacterZip" type="button">Replace ZIP</button><button id="removeCharacterZip" type="button">Remove ZIP</button></div>
-      <div id="characterZipProgress" class="character-import-progress" role="status" aria-live="polite">Select a package to begin.</div>
-      <div id="characterZipPreview" class="character-import-preview" hidden></div>
-      <details id="characterZipDetails" hidden><summary>Advanced details</summary><pre id="characterZipTechnical"></pre></details>
-    </section>
-    </details>
+    <button id="importCharacter" type="button">Import a character</button><input id="characterFile" type="file" accept=".zip,application/zip" hidden>
+    <p id="characterImportStatus" class="field-help" role="status"></p>
       </aside>
       <section id="ownerCharacterSheet" class="owner-character-sheet" aria-live="polite"><div class="empty-sheet gm-empty-state"><h3>Choose a character</h3><p>Their full sheet opens here: abilities, combat, cultivation and gear.</p></div></section></div>
-    <details id="characterManagement" class="owner-advanced-disclosure character-management" hidden><summary>Cultivation, saving and export</summary>
-    <section id="nonAspectAuthorityPanel" class="non-aspect-authority-panel" aria-labelledby="nonAspectHeading">
-      <div class="non-aspect-heading"><div><h3 id="nonAspectHeading">Paths, Method, Foundation, and Resources</h3><p>Manage this character's cultivation choices and progression.</p></div><button id="refreshNonAspectAuthority" type="button">Refresh</button></div>
-      <p class="field-help">The Primary Method decides which Paths advance.</p>
-      <div class="non-aspect-controls">
-        <label>Primary Method<select id="nonAspectPrimaryMethod"><option value="">Select a character first</option></select></label>
-        <button id="setNonAspectPrimaryMethod" type="button" disabled>Set Primary Method</button>
-        <label>Orthodox Foundation<select id="nonAspectFoundation"><option value="">None selected</option></select></label>
-        <button id="setNonAspectFoundation" type="button" disabled>Set Foundation</button>
-      </div>
-      <section id="nonAspectAdvancement" class="non-aspect-advancement" aria-labelledby="nonAspectAdvancementHeading">
-        <h4 id="nonAspectAdvancementHeading">Advancement</h4>
-        <p>Advance through the current Primary Method. The correct cost is applied automatically.</p>
-        <div id="nonAspectAdvancementControls"></div>
-      </section>
-      <div id="nonAspectPathTracks" class="non-aspect-path-tracks"><p>Select a character to see their Paths.</p></div>
-      <div id="nonAspectReadiness" class="non-aspect-readiness" aria-live="polite"></div>
-      <details id="nonAspectAuthorityAdvanced" class="owner-advanced-disclosure non-aspect-authority-advanced">
-        <summary><span>Advanced</span><small>Training records and diagnostics</small></summary>
-        <p id="nonAspectAuthorityStatus" class="technical-authority-status">Loading…</p>
-        <div class="non-aspect-evidence-controls">
-          <label>Training and access records<select id="nonAspectAccessSources" multiple size="5"><option value="">None recorded</option></select></label>
-          <button id="setNonAspectAccessSources" type="button">Save selection</button>
-        </div>
-        <details class="developer-diagnostics"><summary>Developer / Diagnostics: authority and migration details</summary><pre id="nonAspectTechnical">No character selected.</pre></details>
-      </details>
-    </section>
-    <section id="ownerWorkflowPanel" class="owner-workflow-panel" aria-labelledby="ownerWorkflowHeading">
-      <div class="owner-workflow-heading"><div><h3 id="ownerWorkflowHeading">Save or export this character</h3><p>Create backups or specialist packages when you need them.</p></div></div>
-      <details id="advancedExports" class="advanced-exports">
-        <summary>Advanced exports</summary>
-        <p>Prepare a file, then choose where to save it.</p>
-        <div class="button-row"><button id="ownerDeveloperMode" type="button" aria-pressed="false">Developer / Diagnostics mode: Off</button></div>
-        <div class="artifact-grid">
-          <button type="button" data-artifact-kind="chat_request">Chat request ZIP</button>
-          <button type="button" data-artifact-kind="project_backup">Backup</button>
-          <button type="button" data-artifact-kind="completed_character">Character ZIP</button>
-          <button type="button" data-artifact-kind="gm_character">Save character file</button>
-          <button type="button" data-artifact-kind="combat_package">Combat package</button>
-        </div>
-        <div class="save-as-row"><label>Save to<input id="ownerSaveAsPath" placeholder="Documents/Character.zip"></label><button id="ownerSaveAs" type="button" disabled>Save As</button></div>
-        <pre id="ownerArtifactResult" class="compact-technical">Nothing prepared yet.</pre>
-        <section id="xiangContinuation" class="continuation-panel">
-          <h4 id="stage1ContinuationHeading">Advancement request</h4>
-          <p id="stage1ContinuationSummary"><strong>Select a character</strong> to prepare or continue its request.</p>
-          <button id="xiangPrepareAdvancement" type="button">Prepare Advancement Request</button>
-          <p id="xiangContinuationStatus" class="friendly-status">Select a character first.</p>
-        </section>
-        <section id="gmExportPanel" class="gm-export-panel" hidden><h3>Game Master package</h3><details><summary>Dao and Game Master notes</summary><div id="gmGuidance"></div></details><p id="factoryWorkspaceExplanation"></p><div class="button-row"><button id="prepareFactoryWorkspace" type="button">Prepare workspace</button><button id="authorGmTactical" type="button">Write Game Master notes with local AI</button><button id="issueGmRatificationChallenge" type="button">Start approval</button><button id="ratifyGmAuthoring" type="button" disabled>Approve these notes</button></div><pre id="factoryWorkspaceResult" class="compact-technical">Nothing prepared yet.</pre><h4>Character file</h4><p id="gmExportExplanation"></p><div class="button-row"><button id="gmExportCharacter" class="primary-action" type="button">Save character file</button><a id="gmExportDownload" class="button-link" hidden>Download character file</a></div><pre id="gmExportResult" class="compact-technical">Nothing saved yet.</pre></section>
-      </details>
-    </section>
-    </details>
-    <details class="advanced-project-tools developer-only" hidden><summary>Advanced project tools</summary><p>Technical controls for troubleshooting and advanced Factory work. Most owners do not need these.</p>
-    <form id="createProject" class="toolbar">
-      <input id="projectName" placeholder="Working name" required>
-      <button type="submit">Create project</button>
-    </form>
-    <div class="split">
-      <div><table><thead><tr><th>Name</th><th>Revision</th><th>Status</th></tr></thead><tbody id="projectRows"></tbody></table></div>
-      <div>
-        <pre id="projectDetail">Select a project.</pre>
-        <h3>Append test/draft event</h3>
-        <form id="draftEvent" class="stack">
-          <input id="eventRecordId" placeholder="Stable rule ID">
-          <input id="eventChannel" placeholder="Acquisition channel">
-          <input id="eventCL" type="number" min="0" placeholder="Effective CL">
-          <button type="submit">Append, validate, approve, and commit</button>
-        </form>
-        <div class="toolbar">
-          <button id="replayProject" type="button">Replay</button>
-          <button id="buildProjection" type="button">Build deterministic projection</button>
-          <button id="projectionStatus" type="button">Projection status</button>
-          <button id="exportProject" type="button">Export</button>
-        </div>
-        <div id="projectionDownloads" class="toolbar"></div>
-        <pre id="projectActionResult">No project operation run.</pre>
-
-
-        <section class="stage-panel" id="stage1Panel">
-          <h3>Stage 1 — Blueprint Intent Clipboard Bridge</h3>
-          <p class="honest-limit"><strong>Blueprint-only / advanced.</strong> This legacy Stage 1 tool records planning intent only and cannot produce or finalize a complete character.</p>
-          <p id="stage1ProjectRevision">Select a project.</p>
-          <label>Immutable user locks (JSON array; append-only before prompt generation)</label>
-          <textarea id="stage1Locks" rows="6" spellcheck="false">[
-  {"field":"concept","value":""},
-  {"field":"source_reference","value":""},
-  {"field":"target_cl","value":13},
-  {"field":"power_band","value":"supporting"}
-]</textarea>
-          <div class="toolbar">
-            <button id="saveStage1Locks" type="button">Append User Locks</button>
-            <button id="generateStage1Prompt" type="button">Generate Deterministic Prompt</button>
-            <button id="copyStage1Prompt" type="button">Copy Prompt</button>
-          </div>
-          <label>Prompt preview and manual-copy fallback</label>
-          <textarea id="stage1Prompt" rows="12" readonly spellcheck="false"></textarea>
-          <section class="provider-panel" aria-labelledby="deepSeekHeading">
-            <h4 id="deepSeekHeading">Optional DeepSeek Stage 1 transport</h4>
-            <p><strong>Off by default.</strong> Enabling this sends the exact prompt above to DeepSeek and may incur charges on your DeepSeek account. The key is protected with Windows DPAPI and is never placed in the project, database, prompt, logs, or export. The returned JSON still has no mechanical authority and still requires the same local validation and named human approval.</p>
-            <div class="provider-grid">
-              <label><input type="checkbox" id="aiProviderEnabled"> Enable optional provider</label>
-              <label>Model <input id="aiProviderModel" value="deepseek-v4-flash" autocomplete="off"></label>
-              <label>Thinking
-                <select id="aiProviderThinking"><option value="disabled">Disabled (lower cost)</option><option value="enabled">Enabled</option></select>
-              </label>
-              <label>Maximum output tokens <input id="aiProviderMaxTokens" type="number" min="512" max="32768" value="16384"></label>
-              <label>Timeout seconds <input id="aiProviderTimeout" type="number" min="10" max="300" value="120"></label>
-              <label>Named acknowledgement <input id="aiProviderActor" value="local-user" maxlength="200"></label>
-            </div>
-            <label><input type="checkbox" id="aiProviderAcknowledged"> I understand that the exact Stage 1 prompt will leave this computer and be processed by DeepSeek.</label>
-            <div class="toolbar">
-              <button id="saveAIProviderConfig" type="button">Save Provider Settings</button>
-              <input id="aiProviderKey" type="password" placeholder="DeepSeek API key" autocomplete="new-password" aria-label="DeepSeek API key">
-              <button id="saveAIProviderKey" type="button">Protect &amp; Save Key</button>
-              <button id="deleteAIProviderKey" type="button">Remove Saved Key</button>
-              <button id="runAIProvider" type="button" disabled>Send This Prompt Once</button>
-            </div>
-            <pre id="aiProviderStatus">Provider status not loaded.</pre>
-          </section>
-          <label>Paste AI response JSON</label>
-          <textarea id="stage1Response" rows="14" spellcheck="false"></textarea>
-          <div class="toolbar">
-            <button id="validateStage1Response" type="button">Validate Response</button>
-            <input id="stage1Approver" value="local-user" aria-label="Approval actor">
-            <button id="approveCommitStage1" type="button" disabled>Approve Blueprint Intent</button>
-          </div>
-          <h4>Diagnostics, evidence, decision diff, and non-mechanical intent projection</h4>
-          <pre id="stage1Result">No Stage 1 operation run.</pre>
-          <div id="stage1ProjectionDownloads" class="toolbar"></div>
-        </section>
-
-        <section class="stage-panel" id="stage2Panel">
-          <h3>Stage 2 — Rules-Causal Advancement Ledger / advanced</h3>
-          <p><strong>Deterministic core only.</strong> This panel accepts Stage2AdvancementProposal.v2 JSON. It does not call an AI provider and cannot author formulas, statistics, rules, or results. Every mechanical choice must resolve to a published ID in the project's immutable content lock; the application computes training, PB, HP, resources, capacity, and cumulative state.</p>
-          <label>Target CL <input id="stage2TargetCL" type="number" min="1" max="20" value="1"></label>
-          <label>Typed event choices JSON array</label>
-          <textarea id="stage2Choices" rows="18" spellcheck="false">[
-  {
-    "kind": "starting_state",
-    "effective_cl": 0,
-    "record_id": "",
-    "acquisition_channel": "starting-state",
-    "parameters": {"ability_scores":{"STR":10,"DEX":10,"CON":10,"INT":10,"WIS":10,"CHA":10}}
-  }
-]</textarea>
-          <div class="toolbar">
-            <button id="createStage2Proposal" type="button">Create Proposal</button>
-            <button id="validateStage2Proposal" type="button" disabled>Validate</button>
-            <input id="stage2Approver" value="local-user" aria-label="Stage 2 approval actor">
-            <button id="approveStage2Proposal" type="button" disabled>Approve</button>
-            <button id="commitStage2Proposal" type="button" disabled>Atomic Commit</button>
-            <button id="rebuildStage2Ledger" type="button">Rebuild Ledger</button>
-            <button id="refreshStage2Status" type="button">Status</button>
-          </div>
-          <pre id="stage2Result">No Stage 2 operation run.</pre>
-          <div id="stage2Downloads" class="toolbar"></div>
-        </section>
-      </div>
-    </div>
-    </details>
   </section>
 
   <section id="screen-settings" class="screen settings-screen" aria-labelledby="settingsHeading">
@@ -766,14 +491,8 @@
     </div>
   </section>
 </main>
-<aside id="diagnosticsDrawer" class="diagnostics-drawer" aria-hidden="true" aria-label="Developer and diagnostics panel" role="dialog" aria-modal="true" tabindex="-1">
-  <div class="drawer-head"><h2>Diagnostics</h2><button id="closeDiagnostics" class="icon-button" type="button" aria-label="Close diagnostics">×</button></div>
-  <div id="ownerDiagnosticsSummary" class="diagnostic-stack"><div><span>Technical details</span><code id="diagnosticsTechnicalState">Open the Advanced fold on any screen for more.</code></div></div>
-</aside>
-<div id="drawerScrim" class="drawer-scrim" hidden></div>
-<script src="/static/sheet_view_model.js?v=ui5"></script>
 <script src="/static/character_search.js?v=r24"></script>
-<script src="/static/app.js?v=ui6"></script>
+<script src="/static/app.js?v=ui7"></script>
 <script src="/static/appearance-settings.js?v=ui2"></script>
 </body>
 </html>

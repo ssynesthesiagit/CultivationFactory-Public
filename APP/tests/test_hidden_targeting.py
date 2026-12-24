@@ -5,7 +5,6 @@ remembered-square candidate seam. They exercise real casts, moves and commits.
 """
 import json
 import shutil
-import zipfile
 
 import pytest
 
@@ -37,10 +36,9 @@ def table_fight(tmp_path, *, left_at=(7, 11), right_at=(15, 11), left_abilities=
         document = sheet(owned, kit=kit if pid == 'left' else None,
                          primary=left_primary if pid == 'left' else 'Qi')
         document['identity']['display_name'] = pid.title()
-        folder = tmp_path / 'portable_characters' / pid
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{pid}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     combat = CombatService(ROOT, tmp_path)
     combat.tabletop_maps.save({'display_name': 'Hidden yard', 'width_squares': 25, 'height_squares': 25,
         'walls': [], 'starts': {'team1': [list(left_at)], 'team2': [list(right_at)]}})

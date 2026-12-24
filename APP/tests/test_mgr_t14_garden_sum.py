@@ -66,7 +66,6 @@ def test_garden_activation_is_once_per_long_rest(tmp_path):
 # native zone consumer's shared round clock (the structured minutes1 duration). ---
 
 import json
-import zipfile
 
 from combat import zones
 from combat.gate5_service import CombatService
@@ -96,10 +95,9 @@ def garden_match(tmp_path, *, maximum_rounds=10, seed="MGR-T14-GARDEN-CLOCK"):
         doc["identity"]["display_name"] = aid.split("mgrt14-")[-1].title()
         doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
         doc["ability_scores_and_statistics"]["technique_attack_bonus"] = 100
-        folder = tmp_path / "portable_characters" / aid
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     bundles = [compile_character(doc, actor_id=aid) for aid, doc in zip(ids, docs)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

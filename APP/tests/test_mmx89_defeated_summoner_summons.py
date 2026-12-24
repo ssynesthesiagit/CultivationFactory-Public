@@ -7,7 +7,6 @@ that test is not authority to opt any printed ability into the policy.
 """
 
 import json
-import zipfile
 
 
 from combat import summons
@@ -42,10 +41,9 @@ def table_fixture(tmp_path, *, owner_hp=1, abilities=None, plan=None, seed="MMX8
         doc["ability_scores_and_statistics"]["technique_attack_bonus"] = 100
     ids = [OWNER, ALLY, FOE, SECOND]
     for actor_id, doc in zip(ids, docs):
-        folder = tmp_path / "portable_characters" / actor_id.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{actor_id.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     bundles = [compile_character(doc, actor_id=actor_id, summon_plan=plan if index == 0 else None)
                for index, (actor_id, doc) in enumerate(zip(ids, docs))]
     combat = CombatService(ROOT, tmp_path)

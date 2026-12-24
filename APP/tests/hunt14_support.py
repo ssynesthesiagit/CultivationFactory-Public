@@ -1,6 +1,5 @@
 """Public synthetic table fixtures reproducing hunt14's seeded path probes."""
 import json
-import zipfile
 from pathlib import Path
 
 from combat.gate5_service import CombatService
@@ -28,10 +27,9 @@ def fight(tmp_path, *, seed=0, cl=17, pb=4, offturn=False, mantle=False):
         doc["identity"].update(display_name=["Tester", "Ally", "Target", "Other"][index], path="Body Refining", key_ability="CON")
         if index == 0:
             doc["identity"]["proficiency_bonus"] = pb
-        path = tmp_path / "portable_characters" / pid
-        path.mkdir(parents=True)
-        with zipfile.ZipFile(path / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        path = tmp_path / "character_sheets" / f"{pid}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc))
     ButtonStore(tmp_path / "tabletop_buttons").save_reactions(IDS[0], {"mode": "ask"}, {"opportunity_attack"})
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

@@ -19,12 +19,7 @@ from pathlib import Path
 
 from app.core import FoundryError, utcnow
 
-PROJECT_FOLDERS = (
-    "projects", "portable_characters", "character_sheets", "factory_workspaces",
-    "factory_gm_authoring", "factory_candidates", "factory_final_character",
-    "workspaces", "logs/gm_exports",
-)
-PROJECT_FILES = ("owner_items", "tabletop_buttons")
+PROJECT_FILES = ("character_sheets", "owner_items", "tabletop_buttons")
 RUN_FOLDERS = {
     "character_creation_gm_candidates/runs": 32,
     "character_creation_gm_authoring/runs": 32,
@@ -209,8 +204,7 @@ class PermanentProjectDeletion:
             refuse("Cancel or finish this character's active build before deleting it permanently.")
 
     def paths(self, project_id, rows):
-        paths = [f"{folder}/{project_id}" for folder in PROJECT_FOLDERS]
-        paths += [f"{folder}/{project_id}.json" for folder in PROJECT_FILES]
+        paths = [f"{folder}/{project_id}.json" for folder in PROJECT_FILES]
         for row in rows.get("character_creation_runs", []):
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", row["run_id"]):
                 refuse("A build run has an unsafe filesystem ID.")

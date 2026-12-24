@@ -2,7 +2,6 @@
 route/commit/reload helpers. Used by test_climb_grip_shared.py, test_roof_movement.py and
 test_roof_route_onto.py."""
 import json
-import zipfile
 
 from app.models import TabletopRouteCommitRequest, TabletopRoutePreviewRequest
 from combat import flight
@@ -73,10 +72,9 @@ def roof_fight(tmp_path, *, owner_talents=(WIND,), foe_talents=(),
             strength.update(score=owner_strength, modifier=(owner_strength - 10) // 2)
         document["identity"]["display_name"] = name
         document["ability_scores_and_statistics"]["initiative"] = {"bonus": initiative}
-        folder = tmp_path / "portable_characters" / project
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{project}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     combat = CombatService(ROOT, tmp_path)
     saved_map = combat.tabletop_maps.save(roof_document(**map_options))
     arena_id = "battlefield:map." + saved_map["map_id"]

@@ -43,7 +43,6 @@ import subprocess
 import sys
 import time
 import uuid
-import zipfile
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -62,11 +61,10 @@ from combat.tabletop import normalize_map, to_battlefield  # noqa: E402
 from combat.tabletop_service import TabletopService  # noqa: E402
 
 LIVE_ROOT = (Path.home() / ".local/state/cultivation-factory").resolve()
-LIVE_ROSTER = LIVE_ROOT / "portable_characters"
+LIVE_ROSTER = LIVE_ROOT / "character_sheets"
 LIVE_MAPS = LIVE_ROOT / "combat_maps"
 BUILTIN_MAPS_DIR = APP / "combat" / "maps"
 OWNER_MAPS = ("bamboo-road", "wooden-dungeon")
-SHEET_NAME = "Tianxia_Owner_Character_Sheet_v1.json"
 TEAM_SIZES = (1, 2, 3, 4)
 DEFAULT_CAP_BYTES = 60_000
 DEFAULT_FREE_FLOOR_GB = 40
@@ -211,8 +209,8 @@ def disk_free_gb(path):
 
 
 def ensure_scratch_roster(scratch_root):
-    """Copy the live portable roster and usable maps once; never write back."""
-    roster_dir = scratch_root / "portable_characters"
+    """Copy the live character sheets and usable maps once; never write back."""
+    roster_dir = scratch_root / "character_sheets"
     maps_dir = scratch_root / "combat_maps"
     # Checked unconditionally, even on the "already exists" reuse path: a
     # symlink planted at exactly this path before the run would otherwise
@@ -221,13 +219,10 @@ def ensure_scratch_roster(scratch_root):
     assert_path_owned(maps_dir, scratch_root, "scratch maps directory")
     if not roster_dir.exists():
         mkdir_owned(roster_dir, scratch_root)
-        for src in sorted(LIVE_ROSTER.glob("*/current.zip")):
-            dest = roster_dir / src.parent.name
-            assert_path_owned(dest, scratch_root, "scratch roster pid directory")
-            mkdir_owned(dest, scratch_root)
-            dest_zip = dest / "current.zip"
-            assert_path_owned(dest_zip, scratch_root, "scratch roster zip")
-            copy_owned_new(src, dest_zip, scratch_root)
+        for src in sorted(LIVE_ROSTER.glob("*.json")):
+            dest = roster_dir / src.name
+            assert_path_owned(dest, scratch_root, "scratch roster sheet")
+            copy_owned_new(src, dest, scratch_root)
     if not maps_dir.exists():
         mkdir_owned(maps_dir, scratch_root)
         for name in OWNER_MAPS:
@@ -244,11 +239,7 @@ def ensure_scratch_roster(scratch_root):
 
 def load_roster(roster_dir):
     """pid -> parsed owner character sheet, from the scratch copy only."""
-    sheets = {}
-    for path in sorted(roster_dir.glob("*/current.zip")):
-        with zipfile.ZipFile(path) as archive:
-            sheets[path.parent.name] = json.loads(archive.read(SHEET_NAME))
-    return sheets
+    return {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in sorted(roster_dir.glob("*.json"))}
 
 
 def roster_hash(roster):
@@ -460,14 +451,12 @@ def run_fight(*, lineage_id, roster, map_name, battlefield, team_size, rng,
     # outside the scratch root; resolve() below walks through any such link.
     assert_path_owned(fight_root, scratch_root, "fight root")
     mkdir_owned(fight_root, scratch_root)
-    roster_copy = fight_root / "portable_characters"
+    roster_copy = fight_root / "character_sheets"
+    mkdir_owned(roster_copy, scratch_root)
     for pid in team1_pids + team2_pids:
-        dest = roster_copy / pid
-        assert_path_owned(dest, scratch_root, "fight roster pid directory")
-        mkdir_owned(dest, scratch_root)
-        dest_zip = dest / "current.zip"
-        assert_path_owned(dest_zip, scratch_root, "fight roster zip")
-        copy_owned_new(scratch_root / "portable_characters" / pid / "current.zip", dest_zip, scratch_root)
+        dest = roster_copy / f"{pid}.json"
+        assert_path_owned(dest, scratch_root, "fight roster sheet")
+        copy_owned_new(scratch_root / "character_sheets" / f"{pid}.json", dest, scratch_root)
 
     started = time.monotonic()
     terminal_kind, error = None, None

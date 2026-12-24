@@ -58,7 +58,6 @@ WHAT THIS DOES NOT CLAIM
 
 import json
 import os
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -98,10 +97,9 @@ def _install_factory(root, name, mids, primary):
         stats = document["ability_scores_and_statistics"]
         stats["hit_points"]["maximum"] = 400
         stats["technique_attack_bonus"] = 100
-        folder = root / "portable_characters" / actor_id.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = root / "character_sheets" / f"{actor_id.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     return ids, [compile_character(document, actor_id=actor_id)
                  for actor_id, document in zip(ids, documents)]
 

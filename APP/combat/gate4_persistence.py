@@ -201,15 +201,12 @@ class Gate4Persistence(Gate3Persistence):
         self, *, match_seed: str, maximum_rounds: int = 20,
         genesis_setup: dict[str, dict[str, object]] | None = None,
         roster_setup: dict[str, object] | None = None,
-        runtime_authority: dict[str, Any] | None = None,
-        source_package: Path | None = None,
         typed_bundles: tuple[dict[str, Any], ...] = (),
         battlefield: dict[str, Any] | None = None,
     ) -> Gate4PersistentSession:
         base = super().create_match(
             match_seed=match_seed, maximum_rounds=maximum_rounds,
             genesis_setup=genesis_setup, roster_setup=roster_setup,
-            runtime_authority=runtime_authority, source_package=source_package,
             typed_bundles=typed_bundles, battlefield=battlefield,
         )
         return Gate4PersistentSession(self, base)

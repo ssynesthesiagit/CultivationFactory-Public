@@ -2,7 +2,6 @@
 
 import json
 import re
-import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -5265,10 +5264,9 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
     for index, doc in enumerate(docs):
         doc["identity"]["display_name"] = ["Brawler", "Ally", "Target", "Foe"][index]
         doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
-        folder = tmp_path / "portable_characters" / IDS[index].removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{IDS[index].removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
 
     bundles = [compile_character(doc, actor_id=actor_id,
                 reaction_plan={"ask": True} if index == 0 else None)

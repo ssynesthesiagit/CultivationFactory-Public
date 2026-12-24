@@ -1,7 +1,6 @@
 """Shared helpers for the status-text tests: a synthetic sheet installed as a portable package, the table
 fixture and the condition-row reader. Nothing here reads the owner's character pool."""
 import json
-import zipfile
 from pathlib import Path
 from combat.canonical import canonical_sha256
 from combat.condition_text import all_conditions
@@ -15,10 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _install(root, project, sheet):
-    folder = root / "portable_characters" / project
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    sheet_file = root / "character_sheets" / f"{project}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(sheet))
 
 
 def _rows(table, combat, mid):

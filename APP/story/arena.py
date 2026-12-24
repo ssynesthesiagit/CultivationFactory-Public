@@ -19,7 +19,7 @@ from combat.tabletop_service import TabletopService
 from . import arts, fight, mortal
 
 MEMORY = "/dev/shm"
-READS = ("character_sheets", "portable_characters", "projects", "tabletop_buttons", "owner_items")  # what the board knows of its fighters
+READS = ("character_sheets", "tabletop_buttons", "owner_items")  # what the board knows of its fighters
 AT_ONCE = 4
 
 

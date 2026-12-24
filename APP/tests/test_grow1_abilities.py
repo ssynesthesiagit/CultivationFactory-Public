@@ -6,9 +6,7 @@ import hashlib
 import json
 import shutil
 import subprocess
-import zipfile
 from pathlib import Path
-from copy import deepcopy
 
 import pytest
 
@@ -172,10 +170,9 @@ def installed_sheet():
 
 
 def install(data_root):
-    package = data_root / "portable_characters" / PID / "current.zip"
+    package = data_root / "character_sheets" / f"{PID}.json"
     package.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(package, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(installed_sheet()))
+    package.write_text(json.dumps(installed_sheet()))
     return package
 
 
@@ -183,7 +180,7 @@ def growth_service(data_root):
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
 
-    if not (data_root / "portable_characters" / PID / "current.zip").is_file():
+    if not (data_root / "character_sheets" / f"{PID}.json").is_file():
         install(data_root)
     service = TabletopService(CombatService(ROOT, data_root), data_root)
     # No catalog choices are needed to exercise growth; still use the real
@@ -198,13 +195,12 @@ def test_saved_growth_reloads_recalculates_compiled_pools_and_removes(tmp_path, 
     from combat.factory_compiler import compile_character
 
     service = growth_service(tmp_path)
-    package = tmp_path / "portable_characters" / PID / "current.zip"
+    package = tmp_path / "character_sheets" / f"{PID}.json"
     baseline = installed_sheet()
     definition = baseline["ability_scores_and_statistics"]["primary_resource"]["definitions"][0]
     definition["formula_id"] = formula_id
     definition["authority_components"][0]["formula_id"] = formula_id
-    with zipfile.ZipFile(package, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(baseline))
+    package.write_text(json.dumps(baseline))
     sealed_hash = hashlib.sha256(package.read_bytes()).hexdigest()
     original = service.combat._factory_owner_sheet(PID)
     service.add_ability(PID, {"reason": "level_increase", "cl": 4, "changes": {"INT": 2}})
@@ -245,11 +241,6 @@ def test_real_http_add_factory_sheet_cold_reload_remove_and_override(tmp_path, m
 
     install(tmp_path)
     app = create_app(Settings.from_env(ROOT, tmp_path))
-    # Synthetic display projection, not a fake mutation or growth reader.
-    # The HTTP handler still overlays the real persisted ButtonStore record.
-    monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
-        "owner_character_sheet": installed_sheet(), "display_owner_character_sheet": installed_sheet(),
-        "sections": {"abilities_statistics": {"data": installed_sheet()["ability_scores_and_statistics"]}}})
     # Catalog-independent menu projection for this synthetic character.
     monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {})
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: [])
@@ -262,11 +253,10 @@ def test_real_http_add_factory_sheet_cold_reload_remove_and_override(tmp_path, m
             "reason": "level_increase", "cl": 4, "changes": {"INT": 2}})
         assert added.status_code == 200, added.text
         assert growth_service(tmp_path).buttons.get(PID)["advancement"]["abilities"][0]["gm"] is False
-        view = client.get(f"/api/characters/{PID}/sheet").json()
-        for snapshot in (view["owner_character_sheet"], view["display_owner_character_sheet"]):
-            assert ta.current_scores(snapshot)["INT"] == 17
-            assert "adjusted at the table" in snapshot["ability_scores_and_statistics"]["table_adjustment_note"]
-        assert view["sections"]["abilities_statistics"]["data"]["primary_resource"]["maximum"] == 12
+        shown = growth_service(tmp_path).combat._factory_owner_sheet(PID)
+        assert ta.current_scores(shown)["INT"] == 17
+        assert "adjusted at the table" in shown["ability_scores_and_statistics"]["table_adjustment_note"]
+        assert shown["ability_scores_and_statistics"]["primary_resource"]["maximum"] == 12
         removed = client.post(prefix + "/remove", headers=headers, json={"kind": "ability", "record_id": "0"})
         assert removed.status_code == 200, removed.text
         assert growth_service(tmp_path).combat._factory_owner_sheet(PID) == installed_sheet()
@@ -276,43 +266,7 @@ def test_real_http_add_factory_sheet_cold_reload_remove_and_override(tmp_path, m
         assert growth_service(tmp_path).buttons.get(PID)["advancement"]["abilities"][0]["gm"] is True
         restored = client.post(prefix + "/remove", headers=headers, json={"kind": "ability", "record_id": "0"})
         assert restored.status_code == 200
-        assert ta.current_scores(client.get(f"/api/characters/{PID}/sheet").json()["display_owner_character_sheet"])["INT"] == 15
-
-
-@pytest.mark.parametrize("profile", ["legacy_phase2h_v1", "fire_qi_c2c1_v1", "canonical_v2"])
-def test_gm_adapter_reads_installed_growth_without_changing_package(tmp_path, monkeypatch, profile):
-    from gm2_contract import adapter
-
-    package = install(tmp_path)
-    sealed_hash = hashlib.sha256(package.read_bytes()).hexdigest()
-    service = growth_service(tmp_path)
-    service.add_ability(PID, {"reason": "level_increase", "cl": 4, "changes": {"INT": 2}})
-    stats_block = installed_sheet()["ability_scores_and_statistics"]
-    source = {"identity": installed_sheet()["identity"], "stats": stats_block}
-    source["identity"].update(display_name="Synthetic", CL=4)
-    if profile == "legacy_phase2h_v1":
-        source["stats"] = {**stats_block, "ability_scores": {**OLD, "INT": 15}, "ability_modifiers": {a: ta.ability_modifier(v) for a, v in {**OLD, "INT": 15}.items()},
-                           "hp_max": 15, "hp_current": 15, "ac_active": 14, "speed_ft": 30, "save_dc": 12,
-                           "primary_resource_name": "Qi", "primary_resource_current": 6, "primary_resource_max": 8,
-                           "skills": {"Endurance": 4, "Lore": 4}}
-    selected = {"profile": profile, "model": source, "model_sha256": "a" * 64, "manifest": {},
-                "path": "synthetic.json", "runtime_package": False}
-    if profile == "canonical_v2":
-        selected["profile"] = "fire_qi_c2c1_v1"
-        selected["model"] = adapter._migrate_fire(selected, sealed_hash)[0]
-        selected["profile"] = profile
-    monkeypatch.setattr(adapter, "audit_package", lambda _: {"package_sha256": sealed_hash})
-    monkeypatch.setattr(adapter, "select_candidate", lambda _: deepcopy(selected))
-    result = adapter.migrate_package(package)
-    assert result["status"] != "REJECTED", result
-    model = result["model"]
-    assert model["ability_scores"]["INT"]["score"] == 17
-    assert model["combat"]["saving_throws"][3]["bonus"] == 5
-    assert model["cultivation"]["resources"][0]["maximum"] == 12
-    assert any("adjusted at the table" in row["message"] for row in result["diagnostics"])
-    assert "adjusted at the table" in adapter.render_reference_html(result)
-    assert result["normalized_view"]["core_stats"]["ability_scores"]["INT"]["score"] == 17
-    assert hashlib.sha256(package.read_bytes()).hexdigest() == sealed_hash
+        assert ta.current_scores(growth_service(tmp_path).combat._factory_owner_sheet(PID))["INT"] == 15
 
 
 def test_respec_preserves_background_and_prior_table_increase():

@@ -795,7 +795,6 @@ class Gate2Engine:
         actor_footprints: dict[str, ActorFootprintDefinition] | None = None,
         genesis_setup: dict[str, dict[str, object]] | None = None,
         roster_setup: dict[str, object] | None = None,
-        runtime_authority: dict[str, Any] | None = None,
         typed_bundles: tuple[dict[str, Any], ...] = (),
         battlefield: dict[str, Any] | None = None,
         _binding_state: MatchState | None = None,
@@ -808,25 +807,8 @@ class Gate2Engine:
         self.action_catalog = dict(ACTIONS)
         self.actor_templates = {}
         self.reaction_parameters = {}
-        self.runtime_authority = None
-        self.runtime_actor_ids: set[str] = set()
         self._ignore_resistance_sources: set[str] = set()
         self._persistent_match_created = True
-        if runtime_authority:
-            from .portable_runtime_authority import PortableRuntimeAuthority
-            authority = PortableRuntimeAuthority.model_validate(runtime_authority)
-            bundle = authority.runtime_bundle()
-            self.runtime_authority = authority
-            self.runtime_actor_ids.add(authority.runtime_actor_id)
-            self.actor_templates[authority.runtime_actor_id] = bundle.actor_template
-            for row in bundle.action_catalog:
-                if row.source_definition_id in self.action_catalog:
-                    raise ValueError(f"C3D_RUNTIME_ACTION_ID_COLLISION:{row.source_definition_id}")
-                self.action_catalog[row.source_definition_id] = row
-            for reaction_id, params in bundle.reaction_parameters.items():
-                if reaction_id in self.reaction_parameters and self.reaction_parameters[reaction_id] != params:
-                    raise ValueError(f"C3D_RUNTIME_REACTION_ID_COLLISION:{reaction_id}")
-                self.reaction_parameters[reaction_id] = copy.deepcopy(params)
         # Compiled Factory characters (combat/factory_compiler.py).
         self.typed_actor_ids: set[str] = set()
         self.typed_bundle_documents: tuple[dict[str, Any], ...] = tuple(typed_bundles)
@@ -853,7 +835,7 @@ class Gate2Engine:
             definition = supplied_footprints.get(actor_id)
             if actor_id in self.summon_records and not (actor_footprints and actor_id in actor_footprints):
                 definition = self.__dict__.get('_summon_footprints', {}).get(actor_id)
-            if definition is None and (actor_id in self.runtime_actor_ids or actor_id in self.typed_actor_ids):
+            if definition is None and actor_id in self.typed_actor_ids:
                 from .footprints import native_actor_footprint
                 definition = native_actor_footprint(actor_id, self.actor_templates[actor_id].size_category)
             if definition is None:
@@ -1274,9 +1256,6 @@ class Gate2Engine:
                 resources={r.resource_id: r.initial for r in template.resources},
                 resource_maximums={r.resource_id: r.maximum for r in template.resources},
                 action_ids=template.action_ids, reaction_ids=template.reaction_ids,
-                passive_ids=template.passive_ids if entity_id in self.runtime_actor_ids else (),
-                augment_ids=template.augment_ids if entity_id in self.runtime_actor_ids else (),
-                damage_resistances=template.damage_resistances if entity_id in self.runtime_actor_ids else (),
                 turn_flags={'resource_round_retained_excess:' + key: value for key, value in retained.items()},
             )
         init_rows: list[tuple[int, int, int, str]] = []
@@ -3216,26 +3195,6 @@ class Gate2Engine:
             from .target_knowledge import location_missed
             if location_missed(self, actor, target, action.source_definition_id):
                 return  # costs/economy are spent; no effects or reactions target an absent creature
-        if actor.entity_id in self.runtime_actor_ids and action.resolution_kind.startswith("C3AR_"):
-            from .character_runtime_adapter import CharacterCombatRuntimeEngine, RuntimeActionRequest
-            runtime = CharacterCombatRuntimeEngine.__new__(CharacterCombatRuntimeEngine)
-            runtime.__dict__.update(self.__dict__)
-            request = RuntimeActionRequest(
-                request_id=intent.intent_id,
-                actor_id=actor.entity_id,
-                action_id=action.source_definition_id,
-                target_id=candidate.target_ids[0] if candidate.target_ids else None,
-                destination=candidate.destination,
-                option_ids=intent.option_ids,
-                object_ids=getattr(intent, "object_ids", ()),
-                condition_instance_id=getattr(intent, "condition_instance_id", None),
-                penalty_id=getattr(intent, "penalty_id", None),
-                source_effect_dc=getattr(intent, "source_effect_dc", None),
-                reaction_decisions=intent.reaction_decisions,
-            )
-            runtime._dispatch_action(action, actor, target, request, intent)
-            self.__dict__.update(runtime.__dict__)
-            return
         target = target or actor
         kind = action.resolution_kind
         if kind == "ATTACK":
@@ -3413,11 +3372,10 @@ class Gate2Engine:
                                       self._distance_actor_to_actor(actor, target))
             removed_modes = attack_modes.removed(self, actor, target, ranged_attack, attack_modes.roll_attack(self, actor, target))
             chosen_modes = attack_modes.chosen(self, source_definition_id, spec)
-            mode_sources = set()
             mode = self._attack_mode(actor, target, removed=removed_modes,
                                     ranged=ranged_attack,
                                     provenance=attack_modes.provenance_for(self, actor, target, source_definition_id),
-                                    contributions=mode_sources, chosen_modes=chosen_modes)
+                                    chosen_modes=chosen_modes)
             from .roll_reasons import remember, later_source
             remember(self, getattr(mode, 'mode_sources', ()))
             later_receipts = []
@@ -3435,11 +3393,6 @@ class Gate2Engine:
                 # composition (review 2026-10-16 finding 2), so a checkpoint
                 # answer cancelling an earlier effect explains the cancellation.
                 later_receipts.extend(later_source(self, row) for row in filtered_checkpoints)
-            from .native_reactions import roll_mode
-            mode = roll_mode(self, actor.entity_id, source_definition_id, mode,
-                             contributions=mode_sources,
-                             checkpoints=attack_modes.checkpoint_results(checkpoint_results, removed_modes),
-                             reasons=later_receipts)
             remember(self, [row for row in later_receipts if row])
             attack_bonus = int(spec.get("attack_bonus") or 0)
             from . import critical_attacks
@@ -3670,12 +3623,6 @@ class Gate2Engine:
             return 0 if bypass_temp else target.temporary_hp
         typed_target = target.entity_id in getattr(self, "typed_actor_ids", set())
         additional = None if typed_target else typed_reactions.additional_defenses(self, target, damage_type, source_definition_id, source_actor_id)
-        if not components and target.entity_id in getattr(self, "runtime_actor_ids", set()) and not additional:
-            from .character_runtime_adapter import CharacterCombatRuntimeEngine
-            runtime = CharacterCombatRuntimeEngine.__new__(CharacterCombatRuntimeEngine)
-            runtime.__dict__.update(self.__dict__)
-            pending = CharacterCombatRuntimeEngine._apply_damage_resistance(runtime, target, pending, damage_type, source_definition_id)
-            self.__dict__.update(runtime.__dict__)
         typed_kind = str(damage_type).upper()
         if components:
             pending,defended_components=typed_reactions.defend_components(self,target,components,source_definition_id,source_actor_id,native=not typed_target)
@@ -3787,14 +3734,6 @@ class Gate2Engine:
         if target.entity_id in getattr(self, "typed_actor_ids", set()):
             from .typed_reactions import on_damage
             return on_damage(self, target, pending, reaction_depth)
-        if any("reaction:fire.fire_ward" in actor.reaction_ids for actor in self.state.actors.values()) and hasattr(self, "runtime_actor_ids"):
-            from .character_runtime_adapter import CharacterCombatRuntimeEngine
-            runtime = CharacterCombatRuntimeEngine.__new__(CharacterCombatRuntimeEngine)
-            runtime.__dict__.update(self.__dict__)
-            result = CharacterCombatRuntimeEngine._resolve_damage_reaction(runtime, target, pending, intent, reaction_depth)
-            self.__dict__.update(runtime.__dict__)
-            if result != pending:
-                return result
         self._append_event("REACTION_DECLINED",source_definition_id="system:combat.damage_reaction_window",actor_id=target.entity_id,payload={"pending_damage":pending})
         return pending
 
@@ -4353,10 +4292,6 @@ class Gate2Engine:
                 result["attack_delivery"] = describe(self, actor, spec, result["source_id"])["delivery"]
             if actor is not None and target is not None:
                 _, result["ac"] = self._attack_defense(actor, target, spec, result["source_id"])
-        from .native_reactions import context as reaction_context
-        reaction = reaction_context(self, result["actor_id"], result["source_id"])
-        if reaction and result["kind"] == "attack":
-            result.update(economy="REACTION", reaction_source_id=reaction["reaction_source_id"])
         return result
 
     def _attack_defense(self, actor, target, spec, source_id=None):

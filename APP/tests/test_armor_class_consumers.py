@@ -49,35 +49,16 @@ def test_unarmored_bonus_requires_its_actual_calculation(feature):
 
 @pytest.mark.parametrize('feature', [STONE_SKIN, DRAGON_SCALES, TEMPERED_FLESH])
 def test_owner_sheet_service_publishes_real_bonus_provenance(tmp_path, feature):
-    from tests.test_character_sheet_complete_character import _service
-    contract = {
-        'schema_version': 'TianxiaFoundry.CharacterSheetDisplayContract.v1',
-        'canonical_project_id': 'synthetic-ac',
-        'typed_choice_snapshot_sha256': 'synthetic-snapshot',
-        'rules': [],
-    }
-    artifacts = {
-        'Character_Master_Ledger.json': {
-            'readiness': {'advancement': 'ADVANCEMENT_READY'},
-            'character': {'character_id': 'synthetic-ac', 'name': 'Test fighter', 'cl': 1, 'pb': 2},
-            'core_stats': {},
-            'typed_none': {name: {'state': 'none', 'source_backed': True}
-                           for name in ('method', 'foundation', 'manuals', 'equipment', 'forged_techniques', 'immortal_arts')},
-        },
-        'Rules_Selection_Packets.json': {'packets': []},
-        'Projection_Provenance_Map.json': {
-            'typed_choice_snapshot': {'snapshot_sha256': 'synthetic-snapshot'},
-            'project_display_contract': contract,
-        },
-        'Projection_Coverage_Report.json': {'valid': True},
-        'Projection_Diagnostics.json': {'valid': True},
-    }
+    from app.core import Database, Settings
+    from character_sheet.service import CharacterSheetService
     ac = projected_sheet(feature)['ability_scores_and_statistics']['armor_class']
-    core = artifacts['Character_Master_Ledger.json']['core_stats']
-    core.update(ac_base=ac['base_value'], ac_active=ac['value'], ac_generation=ac['generation'])
-    snapshot, _ = _service(tmp_path)._build_snapshot(
-        project={'project_id': 'abcdef12', 'revision': 1, 'user_locks': []},
-        artifacts=artifacts, projection_status={'status': 'READY', 'projection_id': 'ac-regression'})
+    ledger = {
+        'character': {'character_id': 'synthetic-ac', 'name': 'Test fighter', 'cl': 1, 'pb': 2},
+        'core_stats': {'ac_base': ac['base_value'], 'ac_active': ac['value'], 'ac_generation': ac['generation']},
+    }
+    service = CharacterSheetService(Database(Settings.from_env(ROOT, tmp_path / 'data')))
+    snapshot = service._build_snapshot(
+        {'project_id': 'abcdef12', 'revision': 1, 'user_locks': []}, ledger, {'packets': []}, {'rules': [], 'earned_feature_occurrences': []})
     published = snapshot['ability_scores_and_statistics']['armor_class']
     assert published['generation'] == ac['generation']
     assert published['base_value'] == 17 and published['value'] == 18

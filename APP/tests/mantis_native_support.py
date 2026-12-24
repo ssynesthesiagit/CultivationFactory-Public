@@ -1,6 +1,5 @@
 """Synthetic native Mantis table fixture shared by Mantis and damage tests."""
 import json
-import zipfile
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
@@ -65,10 +64,9 @@ def native(tmp_path,cl=18,foe_kit=None,before_acquire=None,before_combat=None,co
         stats['primary_resource']['maximum']=owner_stamina if owner else 100
         stats['hit_points']['maximum']=foe_hp if aid==FOE else 1000
         stats['armor_class']['base_value']=5
-        folder=tmp_path/'portable_characters'/aid.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder/'current.zip','w') as z:
-            z.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     combat=CombatService(ROOT,tmp_path)
     combat.tabletop_maps.save({'map_id':'mantis-native','display_name':'Mantis native training yard',
         'width_squares':20,'height_squares':14,'objects':[],

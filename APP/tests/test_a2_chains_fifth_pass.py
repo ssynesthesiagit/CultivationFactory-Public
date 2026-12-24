@@ -5,7 +5,6 @@ perception, foundations shared-pool and void regression tests (SDMERGE6).
 """
 import json
 import re
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -344,8 +343,8 @@ def test_ai_area_excludes_unperceived_enemy_inside_radius(tmp_path):
     talents=['tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place','TAL_SCOUNDREL_STEAL','TAL_SCOUNDREL_DIRTY_TRICK']
     docs={who:S._doc(talents if who==S.THIEF else [],kit=S.PACK,name=who.rsplit('.',1)[-1]) for who in ids}
     for who,doc in docs.items():
-        folder=tmp_path/'portable_characters'/who.removeprefix('actor:factory.');folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder/'current.zip','w') as z:z.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{who.removeprefix('actor:factory.')}.json";sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     bundles=[compile_character(docs[who],actor_id=who,reaction_plan={'ask':True} if who==S.THIEF else None) for who in ids]
     combat=CombatService(S.ROOT,tmp_path);table=TabletopService(combat,tmp_path)
     arena=combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)

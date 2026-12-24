@@ -4,7 +4,6 @@ from collections import Counter
 import json
 from pathlib import Path
 from unittest.mock import patch
-import zipfile
 
 import pytest
 
@@ -38,10 +37,9 @@ def fight(tmp_path_factory):
             },
             "equipment": [{"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon." + weapon}]}}],
         }
-        folder = service.combatant_library.install_root / pid
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+        sheet_file = service.characters_root / f"{pid}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(sheet))
 
     service.tabletop_maps.save({
         "map_id": "weapon-yard", "display_name": "Weapon yard", "width_squares": 8, "height_squares": 8,

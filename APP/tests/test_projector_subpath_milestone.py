@@ -3,7 +3,6 @@ from __future__ import annotations
 import pytest
 
 from app.core import FoundryError
-from projector.service import _paths_subpaths_semantic_node_proven
 from projector.v3_bridge import _validated_cl4_selection_authority, _validated_subpath_events
 
 
@@ -66,29 +65,3 @@ def test_generic_cl4_projection_still_requires_selection_authority() -> None:
     }
 
 
-def test_generic_cl1_path_without_subpath_proves_paths_subpaths_node() -> None:
-    ledger = {
-        "character": {"cl": 1},
-        "path_selections": [{"path_id": "tianxia.path.qi_cultivation"}],
-        "subpaths": [],
-        "subpath_authority": {
-            "status": "NOT_YET_DUE",
-            "first_selection_cl": 3,
-            "selected_path_ids": ["tianxia.path.qi_cultivation"],
-        },
-    }
-    assert _paths_subpaths_semantic_node_proven(ledger) is True
-
-
-def test_cl3_without_authenticated_subpath_does_not_prove_paths_subpaths_node() -> None:
-    ledger = {
-        "character": {"cl": 3},
-        "path_selections": [{"path_id": "tianxia.path.qi_cultivation"}],
-        "subpaths": [],
-        "subpath_authority": {
-            "status": "NOT_YET_DUE",
-            "first_selection_cl": 3,
-            "selected_path_ids": ["tianxia.path.qi_cultivation"],
-        },
-    }
-    assert _paths_subpaths_semantic_node_proven(ledger) is False

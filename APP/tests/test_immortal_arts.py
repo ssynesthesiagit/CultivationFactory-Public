@@ -2,8 +2,7 @@
 talent's typed core at the art's own economy and printed activation cost, with its Factor layer mapped
 where it fits and everything else preserved as a GM rider.  Fixtures below are trimmed copies of real
 constructed Immortal Art records (Ye Yi, Ning Kai, Lingyue Frostveil at CL20) and their source mechanics
-from Tianxia_Typed_Mechanics_Authority_R1.json, read from
-~/.local/state/cultivation-factory/portable_characters/<project_id>/current.zip.
+from Tianxia_Typed_Mechanics_Authority_R1.json.
 """
 
 from pathlib import Path

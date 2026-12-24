@@ -13,7 +13,6 @@ from .gate2_runtime_content import ACTIONS
 from .footprint_registry import resolve_actor_footprint
 from .footprints import ActorFootprintProjection, project_actor_footprint
 from .gate2_runtime_models import ActionDefinition, LegalCandidate, Position
-from .map_calibration import MapVisualProjection, normalize_map_visual
 from .models import StrictModel
 from .summons import never_entered_play
 
@@ -172,12 +171,7 @@ class ConditionProjection(StrictModel):
 
 
 class VisualSnapshotProjection(StrictModel):
-    kind: Literal["image", "initials"]
-    public_url: str | None = None
-    asset_id: str | None = None
-    sha256: str | None = None
-    initials: str | None = None
-    source: str | None = None
+    initials: str
 
 
 class ActionCostProjection(StrictModel):
@@ -292,7 +286,6 @@ class CombatPresentationProjection(StrictModel):
     terminal: bool
     terminal_result: dict[str, Any] | None = None
     battlefield: BattlefieldGeometryProjection
-    map_visual: MapVisualProjection | None = None
     teams: tuple[TeamPresentation, ...]
     actors: tuple[CombatSheetProjection, ...]
     initiative_order: tuple[str, ...]
@@ -348,18 +341,9 @@ class CombatPresentationProjector:
         team_by_id = {str(row["team_id"]): row for row in catalog.get("teams", [])}
         return projection_by_actor, team_by_id
 
-    def _visual(self, actor: dict[str, Any], metadata: dict[str, Any]) -> VisualSnapshotProjection:
-        row = (metadata.get("visual_assets") or {}).get("tokens", {}).get(actor["entity_id"])
-        if isinstance(row, dict) and row.get("public_url"):
-            return VisualSnapshotProjection(
-                kind="image",
-                public_url=row.get("public_url"),
-                asset_id=row.get("asset_id"),
-                sha256=row.get("sha256"),
-                initials=None,
-                source=row.get("source") or "match_snapshot",
-            )
-        return VisualSnapshotProjection(kind="initials", initials=_initials(str(actor["display_name"])))
+    @staticmethod
+    def _visual(actor: dict[str, Any]) -> VisualSnapshotProjection:
+        return VisualSnapshotProjection(initials=_initials(str(actor["display_name"])))
 
     def _action_definition(
         self,
@@ -564,22 +548,6 @@ class CombatPresentationProjector:
             difficult_cells=tuple(difficult),
             mechanical_source_sha256=sha256_file(self.battlefield_path),
         )
-
-        raw_map_visual = (metadata.get("visual_assets") or {}).get("map")
-        map_visual: MapVisualProjection | None = None
-        if isinstance(raw_map_visual, dict):
-            map_visual, calibration_findings = normalize_map_visual(
-                raw_map_visual,
-                grid_width=geometry.width_squares,
-                grid_height=geometry.height_squares,
-            )
-            presentation_findings.extend(PresentationFinding.model_validate(row) for row in calibration_findings)
-        elif raw_map_visual is not None:
-            presentation_findings.append(PresentationFinding(
-                code="map_visual_invalid",
-                severity="ERROR",
-                message="The match map visual snapshot is not a typed record. The battlefield geometry remains authoritative.",
-            ))
 
         actor_rows = list(state.get("actors") or [])
         actor_name_by_id = {str(row["entity_id"]): str(row["display_name"]) for row in actor_rows}
@@ -808,7 +776,7 @@ class CombatPresentationProjector:
                 concentration_effects=self._concentration_effects(actor, action_defs),
                 action_definitions=tuple(action_defs),
                 action_availability=availability,
-                visual=self._visual(actor, metadata),
+                visual=self._visual(actor),
                 findings=tuple(actor_findings),
             ))
             presentation_findings.extend(actor_findings)
@@ -846,7 +814,6 @@ class CombatPresentationProjector:
             terminal=state.get("terminal_result") is not None,
             terminal_result=state.get("terminal_result"),
             battlefield=geometry,
-            map_visual=map_visual,
             teams=teams,
             actors=tuple(actors),
             initiative_order=tuple(state.get("initiative_order") or []),

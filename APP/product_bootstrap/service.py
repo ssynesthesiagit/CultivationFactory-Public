@@ -72,21 +72,6 @@ class ProductReadinessService:
         except Exception as exc:
             return {"ready": False, "project_count": None, "event_count": None, "reason": str(exc)}
 
-    def combat_runtime_status(self) -> dict[str, Any]:
-        required = [
-            self.settings.root_dir / "combat" / "pre_encounter.py",
-            self.settings.root_dir / "combat" / "character_runtime_adapter.py",
-            self.settings.root_dir / "R6_6_9_2_C3B_STATUS.json",
-        ]
-        missing = [str(path) for path in required if not path.is_file()]
-        return {
-            "ready": not missing,
-            "status": "COMBATANT_LIBRARY_READY_PRE_ENCOUNTER_DRAFT" if not missing else "COMBAT_RUNTIME_SOURCE_INCOMPLETE",
-            "runtime_semantics": "RUNTIME_READY_PRE_ENCOUNTER",
-            "live_encounter": "NOT_ATTEMPTED",
-            "missing": missing,
-        }
-
     @staticmethod
     def _capability(ready: bool, blockers: list[dict[str, str]]) -> dict[str, Any]:
         return {
@@ -99,15 +84,7 @@ class ProductReadinessService:
         database = self.database_status()
         project_store = self.project_store_status()
         corpus = self.repo_status()
-        # Transitional keys for app/api.py (last old-data lane): repo-derived,
-        # never the vendor adapter status or a zip hash.
-        adapter = {
-            "configured": bool(corpus["ready"]),
-            "health": "READY" if corpus["ready"] else "NOT_CONFIGURED",
-            "factory_root": str(self.settings.root_dir),
-        }
         catalog = CatalogService(self.db).status()
-        combat = self.combat_runtime_status()
         canonical = CanonicalCatalogAuthorityService(self.settings.root_dir).status()
 
         blockers: list[dict[str, str]] = []
@@ -125,7 +102,7 @@ class ProductReadinessService:
         import_blockers = [row for row in blockers if row["code"] != "PRODUCT_CANONICAL_CATALOG_AUTHORITY_NOT_READY"]
         import_ready = not import_blockers
         creator_ready = not blockers
-        product_ready = import_ready and combat["ready"]
+        product_ready = import_ready
         status = BOOTSTRAP_READY if product_ready else BOOTSTRAP_BLOCKED
         return {
             "schema": "TianxiaFactory.ProductReadiness.v1",
@@ -142,12 +119,10 @@ class ProductReadinessService:
             "database": database,
             "project_store": project_store,
             "producer_corpus": corpus,
-            "factory_adapter": adapter,
             "catalog": catalog,
             "canonical_catalog_authority": canonical,
             "character_creation": self._capability(creator_ready, list(blockers)),
             "portable_import": self._capability(import_ready, list(import_blockers)),
-            "combat_runtime": combat,
             "native_windows": {"status": NATIVE_WINDOWS_STATUS, "accepted": False},
             "blocking_reasons": blockers,
             "product_ready": product_ready,

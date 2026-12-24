@@ -1,21 +1,19 @@
 from __future__ import annotations
 
 import asyncio
+import io
 import json
 import logging
 import os
-import re
 import secrets
 import tempfile
-import shutil
 import threading
 import time
-from copy import deepcopy
-from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
+from fastapi.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -27,8 +25,6 @@ from combat import fight_stream
 from combat.ai_thinking import thinking
 
 logger = logging.getLogger(__name__)
-_COMBAT_AC_FAILURES: set[tuple[str, str]] = set()
-_COMBAT_AC_FAILURES_LOCK = threading.Lock()
 
 from app.core import (
     APP_STATUS,
@@ -36,11 +32,8 @@ from app.core import (
     Database,
     FoundryError,
     Settings,
-    canonical_json,
     configure_timing_logger,
     resolve_inside,
-    sha256_file,
-    utcnow,
 )
 from app.static_build import BUILD_HEADER, StaticBuild
 from app.models import (
@@ -93,54 +86,18 @@ from app.models import (
     AIAgentRejectRequest,
     AIProviderConfigureRequest,
     AIProviderKeyRequest,
-    AIProviderRunRequest,
-    ApproveRequest,
-    CreateProjectRequest,
-    NS1RStateUpdateRequest,
-    NS1RPrimaryMethodRequest,
-    NS1RTargetCLRequest,
-    NS1RAccessSourcesRequest,
-    NS1RPathAttainmentRequest,
-    NS1RAPAllocationRequest,
-    NS1RResourceRequest,
-    NS1RSubpathRequest,
-    NS1RFoundationRequest,
-    NS1RCompatibilityRequest,
-    NS1RBackgroundValidationRequest,
-    NS1RMigrationPreviewRequest,
     CanonicalCreatorProjectionRequest,
-    DraftEventRequest,
-    ExportRequest,
-    OwnerArtifactStageRequest,
-    OwnerArtifactSaveAsRequest,
     FoundationHandoffPrepareRequest,
     PackageRequest,
     PackageChallengeRequest,
     PackStateRequest,
     PackStateChallengeRequest,
-    ProjectionBuildRequest,
-    Stage1UserLocksRequest,
-    Stage1ResponseRequest,
-    Stage1ApproveCommitRequest,
-    Stage2ProposalRequest,
-    Stage2ApproveRequest,
-    ApprovalChallengeRequest,
-    Stage2CommitRequest,
-    GMAuthoringRatificationChallengeRequest,
-    GMAuthoringRatificationRequest,
-    CombatResourceInitializationRequest,
-    CombatPreEncounterDraftPreviewRequest,
-    CombatPreEncounterDraftDiscardRequest,
-    CombatCreateMatchRequest,
     CombatFactoryLineupRequest,
     CombatFactoryMatchRequest,
     OwnerItemSpecRequest,
     OwnerItemChoicesRequest,
     CustomItemsImportRequest,
     CombatControllerModeRequest,
-    CombatFightPreflightRequest,
-    CombatFightCreateRequest,
-    CombatVisualUploadRequest,
     CombatPreviewRequest,
     CombatIntentSubmitRequest,
     CombatLocalRunRequest,
@@ -151,21 +108,12 @@ from catalog.service import CatalogService
 from canonical_catalog import CanonicalCatalogAuthorityService
 from character_library_archive import CharacterLibraryArchiveService
 from project_store.deletion_queue import ProjectDeletionQueue, hidden_project_ids, project_matches
-from character_sheet import CharacterSheetService
-from gm_export import GMCharacterExportService
-from portable_character import PortableCharacterPackageService
-from portable_character.service import MAX_ARCHIVE_BYTES
-from factory_authoring import FactoryAuthoringWorkspaceService
+from character_sheet.service import CharacterSheetService
 from content_packs.service import ContentPackManager
 from project_store.service import ProjectStore
-from projector.service import ProjectionService, ARTIFACT_MEDIA
-from vendor_adapter.service import FactoryAdapter
 from contracts.registry import SchemaRegistry
-from stage1.service import Stage1ClipboardService
-from stage2.service import PROPOSAL_V2, Stage2AdvancementService
 from security.local_identity import BoundPrincipalProvider, PrincipalProvider, ProcessPrincipalProvider
 from ai_provider.service import AIProviderService
-from character_creation.production_release import CharacterProductionReleaseAdapter
 from foundation_adapter import (
     FoundationHandoffError,
     build_foundation_pack_plan,
@@ -176,21 +124,9 @@ from foundation_adapter import (
 from combat.gate5_service import DEFAULT_FACTORY_ARENA, CombatService, CombatServiceError
 from product_bootstrap import NATIVE_WINDOWS_STATUS, ProductReadinessService
 from non_aspect_authority import NonAspectAuthorityService
-from path_method_authority import PATH_DISPLAY_NAMES
 
 
 _LOOPBACK_ORIGIN_HOSTS = {"127.0.0.1", "::1", "localhost", "testserver"}
-_OWNER_PATH_NAMES = dict(PATH_DISPLAY_NAMES)
-def _invert_stamp(value: str) -> str:
-    """Return a key that sorts an ISO-8601 stamp descending among its peers."""
-
-    text = str(value or "")
-    if not text:
-        return "\uffff"
-    # Invert every character so lexicographic ascending becomes newest-first.
-    return "".join(chr(0x10FFFF - ord(ch)) for ch in text)
-
-
 def _is_allowed_loopback_authority(authority: str) -> bool:
     """Accept a complete loopback authority with an optional valid port."""
     try:
@@ -232,75 +168,6 @@ def _request_timing_message(request: Request, status: int, elapsed_ms: float) ->
     )
 
 
-
-
-def _verified_completed_character_source(
-    portable_characters: PortableCharacterPackageService,
-    project_id: str,
-) -> tuple[Path, dict[str, Any]]:
-    """Return the current verified package without producing a new export."""
-    try:
-        result = portable_characters.verified_status(project_id)
-    except (OSError, TypeError, ValueError, KeyError) as exc:
-        raise FoundryError(
-            "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
-            "The verified completed Character package is unavailable or no longer current.",
-            status_code=409,
-        ) from exc
-    if not isinstance(result, dict) or result.get("status") == "STALE":
-        raise FoundryError(
-            "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
-            "The verified completed Character package is unavailable or no longer current.",
-            details={"project_id": project_id, "status": result.get("status") if isinstance(result, dict) else None},
-            status_code=409,
-        )
-    if result.get("project_id") != project_id:
-        raise FoundryError(
-            "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
-            "The verified completed Character package is unavailable or no longer current.",
-            details={"project_id": project_id, "reason": "PROJECT_ID_MISMATCH"},
-            status_code=409,
-        )
-    package_path = result.get("package_path")
-    package_sha256 = result.get("package_sha256")
-    audit = result.get("audit")
-    if not isinstance(package_path, str) or not package_path.strip() or not isinstance(package_sha256, str) or not isinstance(audit, dict):
-        raise FoundryError(
-            "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
-            "The verified completed Character package is unavailable or no longer current.",
-            details={"project_id": project_id, "reason": "VERIFICATION_EVIDENCE_INCOMPLETE"},
-            status_code=409,
-        )
-    try:
-        source = Path(package_path).resolve()
-        audit_path = Path(audit.get("path") or "").resolve()
-    except (OSError, RuntimeError, TypeError, ValueError) as exc:
-        raise FoundryError(
-            "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
-            "The verified completed Character package is unavailable or no longer current.",
-            status_code=409,
-        ) from exc
-    try:
-        current_sha256 = sha256_file(source) if source.is_file() else None
-    except OSError:
-        current_sha256 = None
-    audit_manifest = audit.get("manifest")
-    if (
-        not source.is_file()
-        or current_sha256 != package_sha256
-        or audit.get("valid") is not True
-        or audit.get("sha256") != package_sha256
-        or audit_path != source
-        or not isinstance(audit_manifest, dict)
-        or audit_manifest.get("project_id") != project_id
-    ):
-        raise FoundryError(
-            "OWNER_ARTIFACT_COMPLETED_PACKAGE_NOT_CURRENT",
-            "The verified completed Character package is unavailable or no longer current.",
-            details={"project_id": project_id, "reason": "PACKAGE_IDENTITY_MISMATCH"},
-            status_code=409,
-        )
-    return source, result
 
 
 def build_seats(combat, data_dir, canonical_catalog, **runner_options):
@@ -511,34 +378,14 @@ def create_app(
     packs = ContentPackManager(db, principal_provider=principal_provider)
     projects = ProjectStore(db)
     character_library_archives = CharacterLibraryArchiveService(db)
-    vendor = FactoryAdapter(db)
-    projections = ProjectionService(db)
     schema_registry = SchemaRegistry(settings.root_dir)
-    stage1 = Stage1ClipboardService(db)
     character_sheets = CharacterSheetService(db)
-    gm_exports = GMCharacterExportService(db)
-    portable_characters = PortableCharacterPackageService(db)
-    factory_authoring = FactoryAuthoringWorkspaceService(
-        db,
-        principal_provider=principal_provider,
-    )
+    character_sheets.take_from_old_packages()
     ai_provider = AIProviderService(db, transport=ai_transport, secret_store=ai_secret_store)
-    stage2 = Stage2AdvancementService(db, principal_provider=principal_provider)
-    production_release = CharacterProductionReleaseAdapter(db)
     combat = CombatService(settings.root_dir, settings.data_dir, ai_provider=ai_provider, authority=non_aspect_authority,
-                           refresh_character=production_release.refresh)
-    combatant_library = combat.combatant_library  # one cached install audit for the whole app (same roots)
-
-    def _warm_combatant_inventory() -> None:
-        try:
-            combatant_library.inventory()
-        except Exception:  # noqa: BLE001 - a warm-up only; the request path reports real errors
-            pass
-
-    threading.Thread(target=_warm_combatant_inventory, name="combatant-inventory-warm", daemon=True).start()
+                           refresh_character=character_sheets.refresh)
     product_readiness = ProductReadinessService(db)
     session_token = secrets.token_urlsafe(32)
-    staged_owner_artifacts: dict[str, dict[str, Any]] = {}
 
     app = FastAPI(
         title="Tianxia Character Foundry",
@@ -554,19 +401,10 @@ def create_app(
     app.state.packs = packs
     app.state.projects = projects
     app.state.character_library_archives = character_library_archives
-    app.state.vendor = vendor
-    app.state.projections = projections
     app.state.schema_registry = schema_registry
-    app.state.stage1 = stage1
     app.state.character_sheets = character_sheets
-    app.state.gm_exports = gm_exports
-    app.state.portable_characters = portable_characters
-    app.state.factory_authoring = factory_authoring
     app.state.ai_provider = ai_provider
-    app.state.production_release = production_release
-    app.state.stage2 = stage2
     app.state.combat = combat
-    app.state.combatant_library = combatant_library
     app.state.product_readiness = product_readiness
     app.state.non_aspect_authority = non_aspect_authority
     app.state.session_token = session_token
@@ -582,7 +420,6 @@ def create_app(
         app.state.character_builder_startup_cleanup = projects.cleanup_temporary_projects(
             reason="startup_after_interrupted_or_abandoned_builder"
         )
-        _schedule_library_summary_fill()
 
     @app.on_event("shutdown")
     def cleanup_unfinished_temporary_characters() -> None:
@@ -644,12 +481,10 @@ def create_app(
             "bound_host": "127.0.0.1",
             "database_ready": readiness["database"]["ready"],
             "producer_corpus_ready": readiness["producer_corpus"]["ready"],
-            "factory_adapter_ready": readiness["factory_adapter"].get("health") == "READY",
             "catalog_ready": int(readiness["catalog"].get("record_count") or 0) > 0,
             "canonical_catalog_ready": readiness.get("canonical_catalog_authority", {}).get("ready", False),
             "character_creation_ready": readiness["character_creation"]["ready"],
             "portable_import_ready": readiness["portable_import"]["ready"],
-            "combat_runtime_ready": readiness["combat_runtime"]["ready"],
             "native_windows_status": NATIVE_WINDOWS_STATUS,
             "blocking_reasons": readiness["blocking_reasons"],
             "readiness": readiness,
@@ -659,362 +494,24 @@ def create_app(
     def version() -> dict[str, Any]:
         return {"foundry_version": APP_VERSION}
 
-    # Per-project list caches (smoke test 2026-09-25: /api/characters took 151 s and
-    # /api/character-library 25 s, re-reading every project's multi-megabyte records on each
-    # call, and the builder page asked three times at once).  A project's row is rebuilt only
-    # when one of its cheap change markers moves: project revision/update time, lifecycle, its
-    # newest build run, its newest projection, or its per-project data folders.
-    # /api/characters no longer caches built rows: it projects the durable library
-    # summary (the same facts /api/character-library cards use), so a cold list is a
-    # few indexed reads instead of a sheet build, a workflow recovery, and a portable
-    # package audit per character.  The full sheet, workflow, and portable readiness
-    # load for one character from /api/characters/{project_id}/sheet when it is opened.
-    _library_cache_lock = threading.Lock()   # the builder's character library
-    _library_identity_cache: dict[str, tuple[Any, Any]] = {}
-    _library_summary_fill_lock = threading.Lock()
-    _library_summary_fills: set[str] = set()
-    _library_summary_worker_lock = threading.Lock()
-    _library_summary_worker_active = False
-    _project_dirs = ("portable_characters", "factory_workspaces", "character_sheets", "factory_candidates", "projects")
-
-    def _project_fingerprints(connection: Any = None, project_id: str | None = None) -> dict[str, tuple]:
-        with (nullcontext(connection) if connection is not None else projects.db.connection()) as conn:
-            rows = conn.execute(
-                """SELECT p.project_id, p.updated_at, p.revision, l.updated_at, l.persistence_state,
-                          (SELECT max(r.updated_at) FROM character_creation_runs r WHERE r.project_id = p.project_id),
-                          (SELECT count(*) FROM character_creation_runs r WHERE r.project_id = p.project_id),
-                          (SELECT max(pr.created_at) FROM projection_runs pr WHERE pr.project_id = p.project_id),
-                          (SELECT revision FROM project_library_source_revision v WHERE v.project_id = p.project_id)
-                   FROM projects p LEFT JOIN character_builder_project_lifecycle l ON l.project_id = p.project_id
-                   WHERE NOT EXISTS (SELECT 1 FROM project_deletion_requests q
-                       WHERE q.project_id=p.project_id AND q.status IN ('queued','failed'))"""
-                + (" AND p.project_id=?" if project_id is not None else ""),
-                (project_id,) if project_id is not None else (),
-            ).fetchall()
-        stamps: dict[str, tuple] = {}
-        for row in rows:
-            project_id = str(row[0])
-            marks = []
-            for folder in _project_dirs:
-                path = settings.data_dir / folder / project_id
-                try:
-                    marks.append(path.stat().st_mtime_ns)
-                except OSError:
-                    marks.append(None)
-            try:
-                marks.append((settings.data_dir / "portable_characters" / project_id / "current.json").stat().st_mtime_ns)
-            except OSError:
-                marks.append(None)
-            stamps[project_id] = (tuple(row[1:]), tuple(marks))
-        return stamps
-
-    def _library_source_revisions(connection: Any = None) -> dict[str, int]:
-        """Durable per-project source versions, advanced by every writer.
-
-        /api/character-library and /api/characters both project the same saved
-        state, so a caller that joins them can tell which row was read from the
-        newer source and refuse to let an older read overwrite it.
-        """
-        with (nullcontext(connection) if connection is not None else projects.db.connection()) as conn:
-            rows = conn.execute("SELECT project_id,revision FROM project_library_source_revision").fetchall()
-        return {str(row[0]): int(row[1] or 0) for row in rows}
-
-    @app.get("/api/characters")
-    def characters_list() -> list[dict[str, Any]]:
-        """Chooser summary rows only: the fields the character list reads.
-
-        The list screen reads name, path/path_summary, target/current CL,
-        lifecycle/updated_at, and source_revision from these rows (the durable
-        library summary supplies name, target_cl, and paths).  It never read the
-        full workflow or portable readiness that used to be built per row, so
-        those load with the full sheet on open instead of for every character.
-        current_cl/path_summary stay null here (as on /api/character-library
-        rows): the card detail falls back to target_cl and the joined path.
-        A stale or missing durable summary schedules the library's existing
-        background fill and falls back to the project working name, exactly as
-        the library cards' first paint does.
-        """
-        stamps = _project_fingerprints()
-        fingerprints = {project_id: canonical_json(stamp) for project_id, stamp in stamps.items()}
-        revisions = _library_source_revisions()
-        with projects.db.connection() as conn:
-            summaries = {
-                row["project_id"]: row
-                for row in conn.execute("SELECT * FROM project_library_summary")
-            }
-        if any(
-            summaries.get(project_id) is None
-            or summaries[project_id]["fingerprint"] != fingerprints[project_id]
-            for project_id in stamps
-        ):
-            _schedule_library_summary_fill()
-        rows: list[dict[str, Any]] = []
-        for project in projects.list_projects():
-            project_id = project.get("project_id")
-            if not isinstance(project_id, str) or not project_id or project_id not in stamps:
-                continue
-            summary = summaries.get(project_id)
-            fresh = summary is not None and summary["fingerprint"] == fingerprints[project_id]
-            paths = json.loads(summary["paths_json"] or "[]") if fresh else []
-            summary_name = summary["name"] if fresh else None
-            working_name = project.get("working_name")
-            rows.append({
-                "project_id": project_id,
-                "name": summary_name if working_name in (None, "", "AI-proposed character") and summary_name else working_name,
-                "lifecycle": project.get("builder_lifecycle") or {},
-                "current_cl": None,
-                "target_cl": summary["target_cl"] if fresh else None,
-                "path": ", ".join(paths) or None,
-                "path_summary": None,
-                "updated_at": project.get("updated_at"),
-                "source_revision": revisions.get(project_id, 0),
-            })
-        rows.sort(key=lambda item: (str(item.get("name") or "").casefold(), item["project_id"]))
-        return rows
-
-    def _library_identity_from_rows(conn: Any, project_id: str) -> tuple[dict[str, Any], str | None, str | None, dict[str, Any]]:
-        """Extract card facts once, only when the durable summary is stale."""
-        identity: dict[str, Any] = {"name": None, "title": None, "target_cl": None, "background": None, "paths": [], "last_worked_at": None}
-        run = conn.execute(
-            """SELECT COALESCE(json_extract(accepted_descriptive_fields_json, '$.identity.name'), json_extract(owner_descriptive_fields_json, '$.identity.name')) AS name,
-                      COALESCE(json_extract(accepted_descriptive_fields_json, '$.identity.title'), json_extract(owner_descriptive_fields_json, '$.identity.title')) AS title,
-                      updated_at,
-                      (SELECT MAX(completed_at) FROM character_creation_runs finalized
-                       WHERE finalized.project_id = ? AND finalized.status = 'CLEAN_AND_FINALIZED'
-                         AND finalized.completed_at IS NOT NULL) AS completed_at
-               FROM character_creation_runs WHERE project_id=? ORDER BY updated_at DESC LIMIT 1""",
-            (project_id, project_id),
-        ).fetchone()
-        completed = run["completed_at"] if run and isinstance(run["completed_at"], str) and run["completed_at"] else None
-        if run:
-            identity["name"] = run["name"] if isinstance(run["name"], str) and run["name"].strip() else None
-            identity["title"] = run["title"] if isinstance(run["title"], str) and run["title"].strip() else None
-            identity["last_worked_at"] = run["updated_at"]
-        lock_fields: dict[str, Any] = {}
-        for row in conn.execute(
-            """SELECT json_extract(l.value, '$.field') AS field, l.value AS lock_json
-               FROM projects p, json_each(p.project_json, '$.user_locks') l
-               WHERE p.project_id=? AND json_extract(l.value, '$.field') IN ('target_cl', 'character.identity.display_name', 'character_sheet.locked_choices')""",
-            (project_id,),
-        ):
-            try:
-                value = json.loads(row["lock_json"]).get("value")
-            except (TypeError, ValueError):
-                continue
-            lock_fields[row["field"]] = value
-            if row["field"] == "target_cl" and type(value) is int:
-                identity["target_cl"] = value
-            elif row["field"] == "character.identity.display_name" and isinstance(value, str) and value.strip() and not identity["name"]:
-                identity["name"] = value.strip()
-            elif row["field"] == "character_sheet.locked_choices" and isinstance(value, dict):
-                background = value.get("background_choice")
-                if isinstance(background, list) and background and isinstance(background[0], str):
-                    identity["background"] = background[0].rsplit(".", 1)[-1].replace("_", " ").title()
-                paths = value.get("path_choice")
-                if isinstance(paths, list):
-                    identity["paths"] = [
-                        _OWNER_PATH_NAMES.get(path_id, path_id.rsplit(".", 1)[-1].replace("_", " ").title())
-                        for path_id in paths if isinstance(path_id, str)
-                    ]
-        return identity, completed, run["updated_at"] if run else None, lock_fields
-
-    def _library_cached_facts(stamps: dict[str, tuple]) -> tuple[dict[str, str], dict[str, Any]]:
-        completed_at_by_project: dict[str, str] = {}
-        identity_by_project: dict[str, Any] = {}
-        with projects.db.connection() as conn:
-            stored = {row["project_id"]: row for row in conn.execute("SELECT * FROM project_library_summary")}
-        for project_id, stamp in stamps.items():
-            row = stored.get(project_id)
-            if row is None or row["fingerprint"] != canonical_json(stamp):
-                continue
-            identity = {
-                "name": row["name"], "title": row["title"], "target_cl": row["target_cl"],
-                "background": row["background"], "paths": json.loads(row["paths_json"] or "[]"),
-                "last_worked_at": row["last_worked_at"],
-            }
-            cached = (stamp, {"completed_at": row["completed_at"], "identity": identity})
-            _library_identity_cache[project_id] = cached
-            if cached[1]["completed_at"]:
-                completed_at_by_project[project_id] = cached[1]["completed_at"]
-            identity_by_project[project_id] = cached
-        return completed_at_by_project, identity_by_project
-
-    def _fill_library_summary(project_id: str, stamp: tuple) -> None:
-        """Fill one stale card summary; concurrent callers share the in-flight project."""
-        with _library_summary_fill_lock:
-            if project_id in _library_summary_fills:
-                return
-            _library_summary_fills.add(project_id)
-        try:
-            # WAL read snapshots leave the writer free during large JSON extraction.
-            # A changed source is retried; never publish facts under another version.
-            for _attempt in range(3):
-                with projects.db.connection() as conn:
-                    conn.execute("BEGIN")
-                    stamp = _project_fingerprints(conn, project_id).get(project_id)
-                    if stamp is None:
-                        return
-                    fingerprint = canonical_json(stamp)
-                    current = conn.execute(
-                        "SELECT fingerprint FROM project_library_summary WHERE project_id=?", (project_id,)
-                    ).fetchone()
-                    if current is not None and current["fingerprint"] == fingerprint:
-                        return
-                    identity, completed, last_worked, lock_fields = app.state.library_summary_identity_reader(conn, project_id)
-                if _publish_library_summary(project_id, stamp, identity, completed, last_worked, lock_fields):
-                    return
-            # Leave it pending under sustained mutation; the next poll retries.
-        finally:
-            with _library_summary_fill_lock:
-                _library_summary_fills.discard(project_id)
-
-    def _publish_library_summary(project_id: str, stamp: tuple, identity: dict[str, Any],
-                                 completed: str | None, last_worked: str | None, lock_fields: dict[str, Any]) -> bool:
-        fingerprint = canonical_json(stamp)
-        paths_json = canonical_json(identity["paths"])
-        lock_fields_json = canonical_json(lock_fields)
-        with projects.db.transaction() as conn:
-            if _project_fingerprints(conn, project_id).get(project_id) != stamp:
-                return False
-            current = conn.execute(
-                "SELECT fingerprint FROM project_library_summary WHERE project_id=?", (project_id,)
-            ).fetchone()
-            if current is not None and current["fingerprint"] == fingerprint:
-                return True
-            conn.execute(
-                """INSERT INTO project_library_summary(
-                           project_id,fingerprint,name,title,target_cl,background,paths_json,
-                           completed_at,last_worked_at,user_lock_fields_json,updated_at
-                       ) VALUES(?,?,?,?,?,?,?,?,?,?,?)
-                       ON CONFLICT(project_id) DO UPDATE SET
-                           fingerprint=excluded.fingerprint,name=excluded.name,title=excluded.title,
-                           target_cl=excluded.target_cl,background=excluded.background,
-                           paths_json=excluded.paths_json,completed_at=excluded.completed_at,
-                           last_worked_at=excluded.last_worked_at,
-                           user_lock_fields_json=excluded.user_lock_fields_json,updated_at=excluded.updated_at""",
-                (project_id, fingerprint, identity["name"], identity["title"], identity["target_cl"],
-                 identity["background"], paths_json, completed, last_worked,
-                 lock_fields_json, utcnow()),
-            )
-        return True
-
-    def _fill_missing_library_summaries() -> None:
-        stamps = _project_fingerprints()
-        with projects.db.connection() as conn:
-            stored = {row["project_id"]: row["fingerprint"] for row in conn.execute(
-                "SELECT project_id,fingerprint FROM project_library_summary"
-            )}
-        for project_id, stamp in stamps.items():
-            if stored.get(project_id) != canonical_json(stamp):
-                try:
-                    _fill_library_summary(project_id, stamp)
-                except Exception:  # noqa: BLE001 - request reads remain available; next startup retries
-                    continue
-                time.sleep(0.01)  # yield between projects so request threads get prompt CPU and DB access
-
-    app.state.fill_missing_character_library_summaries = _fill_missing_library_summaries
-    app.state.library_summary_identity_reader = _library_identity_from_rows
-
-    def _schedule_library_summary_fill() -> None:
-        nonlocal _library_summary_worker_active
-        with _library_summary_worker_lock:
-            if _library_summary_worker_active:
-                return
-            _library_summary_worker_active = True
-
-        def run() -> None:
-            nonlocal _library_summary_worker_active
-            try:
-                _fill_missing_library_summaries()
-            finally:
-                with _library_summary_worker_lock:
-                    _library_summary_worker_active = False
-
-        worker = threading.Thread(target=run, name="character-library-summary-fill", daemon=True)
-        app.state.character_library_summary_fill_thread = worker
-        worker.start()
-
-    app.state.schedule_character_library_summary_fill = _schedule_library_summary_fill
-
-    def _has_sheet(project_id: str) -> bool:
-        return (combat.combatant_library.install_root / project_id / "current.zip").is_file()
-
     @app.get("/api/character-library")
     def character_library() -> list[dict[str, Any]]:
-        archived_project_ids = character_library_archives.archived_project_ids()
-        # The true completion time and card identity are read from durable summaries.
-        # Missing or stale summaries are scheduled for background refresh so this
-        # request can still return the lightweight project card immediately.
-        with _library_cache_lock:
-            stamps = _project_fingerprints()
-            revisions = _library_source_revisions()
-            with projects.db.connection() as conn:
-                known_fingerprints = {
-                    row["project_id"]: row["fingerprint"]
-                    for row in conn.execute("SELECT project_id,fingerprint FROM project_library_summary")
-                }
-            if any(known_fingerprints.get(project_id) != canonical_json(stamp) for project_id, stamp in stamps.items()):
-                _schedule_library_summary_fill()
-            completed_at_by_project, identity_by_project = _library_cached_facts(stamps)
-            for stale_project_id in set(_library_identity_cache) - set(stamps):
-                _library_identity_cache.pop(stale_project_id, None)
-            cards = [
-                project for project in projects.list_projects()
-                if isinstance(project.get("project_id"), str) and project["project_id"]
-                and project["project_id"] not in archived_project_ids
-            ]
-            compile_statuses = projects.compile_statuses([project["project_id"] for project in cards])
-            result: list[dict[str, Any]] = []
-            for project in cards:
-                project_id = project["project_id"]
-                build_status = compile_statuses.get(project_id) or project.get("status") or "NOT_STARTED"
-                cached = identity_by_project.get(project_id)
-                if cached is not None and cached[1]["identity"] is not None:
-                    identity = cached[1]["identity"]
-                else:
-                    # Normal first paint can precede the background summary fill.
-                    identity = {"name": None, "title": None, "target_cl": None, "background": None, "paths": [], "last_worked_at": None}
-                    if cached is not None:
-                        cached[1]["identity"] = identity
-                working_name = project.get("working_name")
-                generic_name = working_name in (None, "", "AI-proposed character")
-                result.append({
-                    "project_id": project_id,
-                    "summary_pending": cached is None and project_id in stamps,
-                    "source_revision": revisions.get(project_id, 0),
-                    "completed_at": completed_at_by_project.get(project_id),
-                    "name": (identity["name"] if generic_name and identity["name"] else working_name) or project_id,
-                    "working_name": working_name,
-                    "title": identity["title"],
-                    "background": identity["background"],
-                    "paths": identity["paths"],
-                    "last_worked_at": identity["last_worked_at"] or project.get("updated_at"),
-                    "lifecycle": project.get("builder_lifecycle") or {},
-                    "build_status": build_status,
-                    "target_cl": identity["target_cl"],
-                    "current_cl": None,
-                    "path": ", ".join(identity["paths"]) or None,
-                    "updated_at": project.get("updated_at"),
-                    "can_export_gm": False,
-                    "has_sheet": _has_sheet(project_id),
-                    "plain_summary": "Open the character sheet to inspect this saved project.",
+        """Finished characters first, the latest changed on top, then the ones never finished."""
+        archived = character_library_archives.archived_project_ids()
+        finished = {row["project_id"]: row for row in combat.factory_characters()}
+        cards = []
+        for project in projects.list_projects():
+            made = finished.get(project["project_id"])
+            if project["project_id"] not in archived:
+                cards.append({
+                    "project_id": project["project_id"], "has_sheet": made is not None,
+                    "name": made["display_name"] if made else project["working_name"] or project["project_id"],
+                    "path": made and (made["path_summary"] or " · ".join(filter(None, (made["path"], made["subpath"])))),
+                    "level": made and made["cultivation_level"],
+                    "updated_at": made["edited_at"] if made else project["updated_at"],
                 })
-        # Owner request 2026-09-13: finished characters lead by completion date
-        # (newest first); characters still in progress follow by recency; every
-        # abandoned draft falls to the bottom.  Name breaks ties so the order is
-        # stable between identical timestamps.
-        def _library_order(row: dict[str, Any]) -> tuple[int, int, str, str]:
-            stamp = str(row.get("completed_at") or row.get("last_worked_at") or row.get("updated_at") or "")
-            if row.get("completed_at"):
-                tier = 0
-            elif str((row.get("lifecycle") or {}).get("persistence_state") or "") == "temporary":
-                tier = 1
-            else:
-                tier = 2
-            return (tier, 0 if stamp else 1, _invert_stamp(stamp), str(row.get("name") or "").casefold())
-
-        result.sort(key=_library_order)
-        return result
+        cards.sort(key=lambda card: (card["has_sheet"], card["updated_at"]), reverse=True)
+        return cards
 
     @app.get("/api/character-library/archived")
     def archived_character_library() -> list[dict[str, Any]]:
@@ -1032,7 +529,7 @@ def create_app(
             result.append({
                 **(project or {"project_id": archived["project_id"]}),
                 "archived_at": archived["archived_at"],
-                "has_sheet": _has_sheet(archived["project_id"]),
+                "has_sheet": character_sheets.path(archived["project_id"]).is_file(),
             })
         return result + deletion_queue.hidden_cards()
 
@@ -1056,137 +553,38 @@ def create_app(
     def undo_character_library_deletion(project_id: str) -> dict[str, Any]:
         return deletion_queue.undo(project_id)
 
-    @app.get("/api/characters/{project_id}/sheet")
-    def character_sheet_get(project_id: str) -> dict[str, Any]:
-        production_release.refresh(project_id)
-        result = character_sheets.sheet(project_id)
-        # Display the same growth record as the table without altering either
-        # the authenticated projection or the sealed portable install.
-        from combat import table_advance
+    @app.get("/api/characters/{project_id}/file")
+    def character_file(project_id: str) -> Response:
+        """The whole character as one file, to keep or to bring into another copy of the game."""
+        name = combat._factory_installed_sheet(project_id)["identity"]["display_name"]
+        return Response(projects.export_project(project_id), media_type="application/zip",
+                        headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(name)}.zip"})
 
-        growth = table_advance.normalized(tabletop.buttons.get(project_id).get("advancement"))
-        if any(growth[key] for key in growth if key != "schema"):
-            for key in ("owner_character_sheet", "display_owner_character_sheet"):
-                if isinstance(result.get(key), dict):
-                    result[key] = table_advance.apply(result[key], growth)
-            adjusted = result.get("display_owner_character_sheet") or result.get("owner_character_sheet") or {}
-            sections = result.get("sections") or {}
-            section = sections.get("abilities_statistics") or {}
-            result["sections"] = {**sections, "abilities_statistics": {
-                **section, "data": adjusted.get("ability_scores_and_statistics", {})}}
-        display_sheet = result.get("display_owner_character_sheet")
-        if isinstance(display_sheet, dict):
-            # Cached sheets may predate the acquisition caller. Derive pending
-            # choices without altering the sealed artifact or choosing for its owner.
-            from character_creation.feature_choices import project_acquisitions
-            display_sheet = project_acquisitions(deepcopy(display_sheet))
-            result["display_owner_character_sheet"] = display_sheet
-        try:
-            from combat.display_values import compiled_armor_class
+    @app.post("/api/characters/import")
+    async def character_import(request: Request) -> dict[str, Any]:
+        package = io.BytesIO(await request.body())
 
-            combat_ac = compiled_armor_class(project_id, tabletop)
-        except Exception as exc:  # noqa: BLE001 -- keep sheet available but make unavailable AC explicit
-            failure_key = (project_id, f"{type(exc).__name__}: {exc}")
-            with _COMBAT_AC_FAILURES_LOCK:
-                first_failure = failure_key not in _COMBAT_AC_FAILURES
-                _COMBAT_AC_FAILURES.add(failure_key)
-            if first_failure:
-                logger.warning("Compiled AC unavailable for character %s: %s", project_id, exc)
-            combat_ac = {"value": None, "tooltip": "AC from combat unavailable."}
-        if isinstance(display_sheet, dict):
-            display_stats = display_sheet.get("ability_scores_and_statistics")
-            if isinstance(display_stats, dict):
-                result["display_owner_character_sheet"] = {
-                    **display_sheet, "ability_scores_and_statistics": {**display_stats, "combat_armor_class": combat_ac},
-                }
-        sections = result.get("sections") or {}
-        abilities = sections.get("abilities_statistics") or {}
-        data = dict(abilities.get("data") or {})
-        data["combat_armor_class"] = combat_ac
-        result["sections"] = {**sections, "abilities_statistics": {**abilities, "data": data}}
-        try:  # manuals given at the table, shown beside the sealed ones (combat/tabletop_service.py table_manuals)
-            result["table_manuals"] = tabletop.table_manuals(project_id)
-        except Exception:  # noqa: BLE001 -- a display extra never blocks the sheet
-            result["table_manuals"] = []
-        return result
-
-    @app.get("/api/characters/{project_id}/factory-workspace/status")
-    def character_factory_workspace_status(project_id: str) -> dict[str, Any]:
-        return factory_authoring.status(project_id)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/build")
-    def character_factory_workspace_build(project_id: str) -> dict[str, Any]:
-        return factory_authoring.build(project_id)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/gm-author")
-    def character_factory_workspace_gm_author(project_id: str) -> dict[str, Any]:
-        """Explicitly invoke local model GM authoring; build/status remain provider-free."""
-        return factory_authoring.author_gm_tactical(project_id, ai_provider)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/gm-author/ratification-challenge")
-    def character_factory_workspace_gm_ratification_challenge(
-        project_id: str,
-        body: GMAuthoringRatificationChallengeRequest,
-    ) -> dict[str, Any]:
-        return factory_authoring.issue_gm_authoring_ratification_challenge(project_id, body.ttl_seconds)
-
-    @app.post("/api/characters/{project_id}/factory-workspace/gm-author/ratify")
-    def character_factory_workspace_gm_ratify(
-        project_id: str,
-        body: GMAuthoringRatificationRequest,
-    ) -> dict[str, Any]:
-        return factory_authoring.ratify_gm_authoring(project_id, body.receipt_id, body.challenge_id, body.nonce)
-
-    @app.get("/api/characters/{project_id}/factory-workspace/view")
-    def character_factory_workspace_view(project_id: str) -> dict[str, Any]:
-        return factory_authoring.view(project_id)
-
-    @app.get("/api/characters/{project_id}/gm-export/status")
-    def character_gm_export_status(project_id: str) -> dict[str, Any]:
-        return gm_exports.status(project_id)
-
-    @app.post("/api/characters/{project_id}/gm-export")
-    def character_gm_export(project_id: str, body: ExportRequest) -> dict[str, Any]:
-        result = gm_exports.export(project_id, filename=body.filename)
-        result["download_url"] = f"/api/characters/{project_id}/gm-export/download?filename={result['filename']}"
-        return result
-
-    @app.get("/api/characters/{project_id}/gm-export/download")
-    def character_gm_export_download(project_id: str, filename: str = Query(..., min_length=1, max_length=240)) -> FileResponse:
-        character_sheets.sheet(project_id, compact=True)
-        if Path(filename).name != filename or not filename.lower().endswith(".zip"):
-            raise FoundryError("GM_CHARACTER_EXPORT_FILENAME_INVALID", "Use a plain .zip filename.")
-        root = (settings.exports_dir / "CharacterBuilder" / "Character_Files").resolve()
-        path = resolve_inside(root, filename)
-        if not path.is_file():
-            raise FoundryError("GM_CHARACTER_EXPORT_NOT_FOUND", "That character file was not found.", status_code=404)
-        return FileResponse(path, media_type="application/zip", filename=path.name)
+        def bring_in() -> dict[str, Any]:
+            imported = projects.import_project(package)
+            character_sheets.make(imported["project_id"])
+            return imported
+        return await run_in_threadpool(bring_in)
 
     @app.get("/api/system/status")
     def system_status() -> dict[str, Any]:
         with db.connection() as conn:
             recent_errors = [dict(r) for r in conn.execute("SELECT created_at,code,message FROM recent_errors ORDER BY error_id DESC LIMIT 10")]
         readiness = product_readiness.report()
-        inventory = combatant_library.inventory().model_dump(mode="json")
         return {
             "health": health(),
             "readiness": readiness,
             "build": readiness["build"],
             "project_store": readiness["project_store"],
             "producer_corpus": readiness["producer_corpus"],
-            "factory_adapter": readiness["factory_adapter"],
             "catalog": readiness["catalog"],
             "canonical_catalog_authority": readiness.get("canonical_catalog_authority"),
-            "combat_runtime": readiness["combat_runtime"],
-            "combatant_library": {
-                "status": inventory.get("status"),
-                "accepted_count": inventory.get("accepted_count"),
-                "blocked_count": inventory.get("blocked_count"),
-                "live_encounter": "NOT_ATTEMPTED",
-            },
             "native_windows": readiness["native_windows"],
             "ai_provider": ai_provider.status(),
-            "combat": combat.status(),
             "installed_content_packs": packs.list(),
             "recent_errors": recent_errors,
             "directories": {
@@ -1208,106 +606,6 @@ def create_app(
     # Gate 5 Factory combat integration. All mutation routes remain behind
     # the application's existing loopback + x-foundry-token middleware.
     # ------------------------------------------------------------------
-    @app.get("/api/combat/status")
-    def combat_status() -> dict[str, Any]:
-        return combat.status()
-
-    @app.get("/api/combat/candidates")
-    def combat_candidates() -> dict[str, Any]:
-        inventory = combatant_library.inventory().model_dump(mode="json", by_alias=True)
-        hidden = hidden_project_ids(db)
-        inventory["accepted_candidates"] = [row for row in inventory["accepted_candidates"] if row["character_project_id"] not in hidden]
-        inventory["blocked_candidates"] = [row for row in inventory["blocked_candidates"] if row.get("project_id") not in hidden]
-        inventory["accepted_count"] = len(inventory["accepted_candidates"])
-        inventory["blocked_count"] = len(inventory["blocked_candidates"])
-        from combat.canonical import canonical_sha256
-        inventory.pop("inventory_commitment_sha256")
-        inventory["inventory_commitment_sha256"] = canonical_sha256(inventory)
-        return inventory
-
-    @app.get("/api/combat/candidates/{entry_id}")
-    def combat_candidate(entry_id: str) -> dict[str, Any]:
-        return combatant_library.candidate(entry_id).model_dump(mode="json", by_alias=True)
-
-    @app.post("/api/combat/candidates/{entry_id}/resource-validation")
-    def combat_candidate_resource_validation(entry_id: str, body: CombatResourceInitializationRequest) -> dict[str, Any]:
-        return combatant_library.validate_resource_initialization(
-            entry_id,
-            qi_current=body.qi_current,
-            martial_focus_current=body.martial_focus_current,
-            provenance_kind=body.provenance_kind,
-            provenance_id=body.provenance_id,
-        ).model_dump(mode="json", by_alias=True)
-
-    @app.post("/api/combat/pre-encounter-drafts/preview")
-    def combat_pre_encounter_draft_preview(body: CombatPreEncounterDraftPreviewRequest) -> dict[str, Any]:
-        return combatant_library.preview_draft(
-            participants=[row.model_dump(mode="json") for row in body.participants],
-            battlefield_id=body.battlefield_id,
-            battlefield_provenance_kind=body.battlefield_provenance_kind,
-            battlefield_provenance_id=body.battlefield_provenance_id,
-        ).model_dump(mode="json", by_alias=True)
-
-    @app.post("/api/combat/pre-encounter-drafts/discard")
-    def combat_pre_encounter_draft_discard(body: CombatPreEncounterDraftDiscardRequest) -> dict[str, Any]:
-        return combatant_library.discard_draft(body.draft_id)
-
-
-
-    @app.post("/api/combat/new-fight/preflight")
-    def combat_new_fight_preflight(body: CombatFightPreflightRequest) -> dict[str, Any]:
-        return combat.preflight_new_fight(body.model_dump(mode="json"))
-
-    @app.post("/api/combat/new-fight/create")
-    def combat_new_fight_create(body: CombatFightCreateRequest) -> dict[str, Any]:
-        return combat.create_confirmed_fight(body.model_dump(mode="json"))
-
-    @app.get("/api/combat/catalog")
-    def combat_catalog() -> dict[str, Any]:
-        return combat.catalog()
-
-    @app.get("/api/combat/visual-assets")
-    def combat_visual_assets() -> dict[str, Any]:
-        return combat.visual_assets()
-
-    @app.post("/api/combat/setup-visuals/background")
-    def combat_visual_background_upload(body: CombatVisualUploadRequest) -> dict[str, Any]:
-        return combat.save_visual_upload(
-            kind="background",
-            actor_id=None,
-            original_filename=body.original_filename,
-            declared_media_type=body.media_type,
-            data_base64=body.data_base64,
-            calibration_mode=body.calibration_mode,
-            playable_rect_pixels=(body.playable_rect_pixels.model_dump() if body.playable_rect_pixels else None),
-        )
-
-    @app.delete("/api/combat/setup-visuals/background")
-    def combat_visual_background_reset() -> dict[str, Any]:
-        return combat.reset_visual_upload(kind="background")
-
-    @app.post("/api/combat/setup-visuals/tokens/{actor_id}")
-    def combat_visual_token_upload(actor_id: str, body: CombatVisualUploadRequest) -> dict[str, Any]:
-        return combat.save_visual_upload(
-            kind="token",
-            actor_id=actor_id,
-            original_filename=body.original_filename,
-            declared_media_type=body.media_type,
-            data_base64=body.data_base64,
-            calibration_mode="COVER_DECORATIVE",
-            playable_rect_pixels=None,
-        )
-
-    @app.delete("/api/combat/setup-visuals/tokens/{actor_id}")
-    def combat_visual_token_reset(actor_id: str) -> dict[str, Any]:
-        return combat.reset_visual_upload(kind="token", actor_id=actor_id)
-
-    @app.get("/api/combat/setup-visuals/assets/{stored_name}")
-    def combat_visual_profile_asset(stored_name: str) -> FileResponse:
-        path = combat.visual_profile_asset_path(stored_name)
-        media_type = {".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}.get(path.suffix.lower(), "application/octet-stream")
-        return FileResponse(path, media_type=media_type, filename=path.name)
-
     @app.get("/api/combat/matches")
     def combat_matches() -> list[dict[str, Any]]:
         hidden = hidden_project_ids(db)
@@ -1319,10 +617,6 @@ def create_app(
         from combat.gate3_storage import encode_match_directory_name
         return [row for row in combat.list_matches() if row["match_id"] not in hidden_matches
                 and encode_match_directory_name(row["match_id"]) not in hidden_matches]
-
-    @app.post("/api/combat/matches")
-    def combat_match_create(body: CombatCreateMatchRequest) -> dict[str, Any]:
-        return combat.create_match(**body.model_dump())
 
     @app.get("/api/combat/factory-characters")
     def combat_factory_characters() -> list[dict[str, Any]]:
@@ -1480,12 +774,6 @@ def create_app(
         path = combat.export(match_id)
         return FileResponse(path, media_type="application/zip", filename=path.name)
 
-    @app.get("/api/combat/matches/{match_id}/visual-assets/{filename}")
-    def combat_match_visual_asset(match_id: str, filename: str) -> FileResponse:
-        path = combat.match_visual_asset_path(match_id, filename)
-        media_type = {".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}.get(path.suffix.lower(), "application/octet-stream")
-        return FileResponse(path, media_type=media_type, filename=path.name)
-
     @app.get("/api/combat/matches/{match_id}/ai-frame")
     def combat_match_ai_frame(match_id: str) -> dict[str, Any]:
         return combat.ai_frame(match_id)
@@ -1525,22 +813,6 @@ def create_app(
     @app.get("/api/catalog/validation")
     def catalog_validation() -> dict[str, Any]:
         return catalog.validate_all_canonical()
-
-    @app.get("/api/factory/status")
-    def factory_status() -> dict[str, Any]:
-        return vendor.status()
-
-    @app.post("/api/factory/configure")
-    def factory_configure() -> dict[str, Any]:
-        return vendor.configure()
-
-    @app.post("/api/factory/health-check")
-    def factory_health_check() -> dict[str, Any]:
-        return vendor.health_check()
-
-    @app.get("/api/factory/runs")
-    def factory_runs() -> list[dict[str, Any]]:
-        return vendor.recent_runs()
 
     @app.get("/api/catalog/status")
     def catalog_status() -> dict[str, Any]:
@@ -1871,101 +1143,6 @@ def create_app(
         return packs.uninstall(pack_id, version, actor=body.actor or principal.display_name, challenge_id=body.challenge_id, nonce=body.nonce)
 
 
-    @app.get("/api/non-aspect/authority/status")
-    def non_aspect_authority_status() -> dict[str, Any]:
-        return non_aspect_authority.authority_status()
-
-    @app.get("/api/non-aspect/paths")
-    def non_aspect_paths() -> dict[str, Any]:
-        return non_aspect_authority.path_catalog()
-
-    @app.get("/api/non-aspect/methods")
-    def non_aspect_methods(project_id: str | None = None) -> dict[str, Any]:
-        state = non_aspect_authority.get_state(project_id) if project_id else None
-        return non_aspect_authority.method_catalog(state)
-
-    @app.get("/api/non-aspect/foundations")
-    def non_aspect_foundations() -> dict[str, Any]:
-        return non_aspect_authority.foundation_catalog()
-
-    @app.get("/api/non-aspect/backgrounds")
-    def non_aspect_backgrounds() -> dict[str, Any]:
-        return non_aspect_authority.background_catalog()
-
-    @app.get("/api/non-aspect/subpaths")
-    def non_aspect_subpaths(path_id: str | None = None) -> dict[str, Any]:
-        return non_aspect_authority.subpath_catalog(path_id)
-
-    @app.get("/api/non-aspect/projects/{project_id}/state")
-    def non_aspect_project_state(project_id: str) -> dict[str, Any]:
-        return non_aspect_authority.get_state(project_id)
-
-    @app.put("/api/non-aspect/projects/{project_id}/state")
-    def non_aspect_project_state_put(project_id: str, body: NS1RStateUpdateRequest) -> dict[str, Any]:
-        return non_aspect_authority.save_state(project_id, body.state)
-
-    @app.post("/api/non-aspect/projects/{project_id}/primary-method")
-    def non_aspect_primary_method(project_id: str, body: NS1RPrimaryMethodRequest) -> dict[str, Any]:
-        return non_aspect_authority.set_primary_method(project_id, body.method_id, body.evidence_ids)
-
-    @app.post("/api/non-aspect/projects/{project_id}/target-cl")
-    def non_aspect_target_cl(project_id: str, body: NS1RTargetCLRequest) -> dict[str, Any]:
-        return non_aspect_authority.set_target_cl(project_id, body.target_cl)
-
-    @app.post("/api/non-aspect/projects/{project_id}/access-sources")
-    def non_aspect_access_sources(project_id: str, body: NS1RAccessSourcesRequest) -> dict[str, Any]:
-        return non_aspect_authority.set_access_sources(project_id, body.evidence_ids)
-
-    @app.post("/api/non-aspect/projects/{project_id}/path-attainment")
-    def non_aspect_path_attainment(project_id: str, body: NS1RPathAttainmentRequest) -> dict[str, Any]:
-        return non_aspect_authority.set_path_attainment(
-            project_id, body.path_id, body.attainment,
-            operation_mode=body.operation_mode, source_record_id=body.source_record_id,
-        )
-
-    @app.post("/api/non-aspect/projects/{project_id}/advancement")
-    def non_aspect_advancement(project_id: str, body: NS1RAPAllocationRequest) -> dict[str, Any]:
-        return non_aspect_authority.allocate_advancement(
-            project_id, body.allocations, evidence_id=body.evidence_id, idempotency_key=body.idempotency_key,
-        )
-
-    @app.post("/api/non-aspect/projects/{project_id}/resource")
-    def non_aspect_resource(project_id: str, body: NS1RResourceRequest) -> dict[str, Any]:
-        return non_aspect_authority.set_resource(project_id, body.path_id, current=body.current, maximum=body.maximum)
-
-    @app.post("/api/non-aspect/projects/{project_id}/subpath")
-    def non_aspect_subpath(project_id: str, body: NS1RSubpathRequest) -> dict[str, Any]:
-        return non_aspect_authority.select_subpath(project_id, body.path_id, body.selection_id, body.evidence_ids,
-                                                  acquisition_choices=body.acquisition_choices, aspects=body.aspects)
-
-    @app.post("/api/non-aspect/projects/{project_id}/foundation")
-    def non_aspect_foundation(project_id: str, body: NS1RFoundationRequest) -> dict[str, Any]:
-        return non_aspect_authority.select_foundation(project_id, body.foundation_id)
-
-    @app.get("/api/non-aspect/projects/{project_id}/evidence")
-    def non_aspect_project_evidence(project_id: str) -> dict[str, Any]:
-        return non_aspect_authority.available_evidence(project_id)
-
-    @app.get("/api/non-aspect/projects/{project_id}/ap-eligibility")
-    def non_aspect_ap_eligibility(project_id: str, path_id: str | None = None) -> dict[str, Any]:
-        return non_aspect_authority.ap_eligibility(project_id, path_id)
-
-    @app.post("/api/non-aspect/compatibility/resolve")
-    def non_aspect_compatibility(body: NS1RCompatibilityRequest) -> dict[str, Any]:
-        return non_aspect_authority.resolve_compatibility(body.method_id, body.foundation_id, body.active_path_ids)
-
-    @app.get("/api/non-aspect/projects/{project_id}/readiness")
-    def non_aspect_readiness(project_id: str) -> dict[str, Any]:
-        return non_aspect_authority.readiness(project_id)
-
-    @app.post("/api/non-aspect/backgrounds/validate")
-    def non_aspect_background_validate(body: NS1RBackgroundValidationRequest) -> dict[str, Any]:
-        return non_aspect_authority.validate_background(body.background_id, selected_route_ids=body.selected_route_ids)
-
-    @app.post("/api/non-aspect/migration/preview")
-    def non_aspect_migration_preview(body: NS1RMigrationPreviewRequest) -> dict[str, Any]:
-        return non_aspect_authority.migration_preview(body.legacy)
-
     # Items tab (owner 2026-09-24): make treasures and give them to characters.
     from factory_authoring import owner_items as owner_item_rules
 
@@ -2044,253 +1221,6 @@ def create_app(
     app.state.quick_builds = quick_builds = QuickBuilds(app.state.creation, settings.data_dir / "quick_builds")
     app.include_router(creation_routes(app.state.creation))
 
-    @app.post("/api/projects")
-    def project_create(body: CreateProjectRequest) -> dict[str, Any]:
-        return projects.create_project(
-            working_name=body.working_name,
-            quality_target=body.quality_target,
-            user_locks=body.user_locks,
-            source_evidence=body.source_evidence,
-        )
-
-    @app.get("/api/projects")
-    def project_list() -> list[dict[str, Any]]:
-        archived_project_ids = character_library_archives.archived_project_ids()
-        return [
-            project for project in projects.list_projects()
-            if project.get("project_id") not in archived_project_ids
-        ]
-
-    @app.get("/api/projects/{project_id}")
-    def project_get(project_id: str) -> dict[str, Any]:
-        return projects.get_project(project_id)
-
-    @app.get("/api/projects/{project_id}/canonical")
-    def project_canonical(project_id: str) -> dict[str, Any]:
-        return projects.get_project(project_id)["project"]
-
-    @app.get("/api/projects/{project_id}/read-models")
-    def project_read_models(project_id: str) -> dict[str, Any]:
-        return projects.read_models(project_id)
-
-    @app.get("/api/projects/{project_id}/content-locks")
-    def project_locks(project_id: str) -> list[dict[str, Any]]:
-        return projects.get_project(project_id)["content_locks"]
-
-    @app.get("/api/projects/{project_id}/catalog/effective")
-    def project_effective_catalog(
-        project_id: str,
-        content_type: str | None = None,
-        include_replaced: bool = False,
-    ) -> dict[str, Any]:
-        return catalog.effective_catalog(
-            project_id,
-            content_types={content_type} if content_type else None,
-            include_replaced=include_replaced,
-        )
-
-    @app.get("/api/projects/{project_id}/events")
-    def project_events(project_id: str) -> list[dict[str, Any]]:
-        return projects.timeline(project_id)
-
-    @app.post("/api/projects/{project_id}/draft-events")
-    def project_append_draft(project_id: str, body: DraftEventRequest) -> dict[str, Any]:
-        return projects.append_draft(project_id, body.model_dump())
-
-    @app.post("/api/draft-events/{draft_id}/validate")
-    def draft_validate(draft_id: str) -> dict[str, Any]:
-        return projects.validate_draft(draft_id)
-
-    @app.post("/api/draft-events/{draft_id}/approve")
-    def draft_approve(draft_id: str, body: ApproveRequest) -> dict[str, Any]:
-        return projects.approve_draft(draft_id, body.approved_by)
-
-    @app.post("/api/draft-events/{draft_id}/commit")
-    def draft_commit(draft_id: str) -> dict[str, Any]:
-        return projects.commit_draft(draft_id)
-
-    @app.post("/api/projects/{project_id}/replay")
-    def project_replay(project_id: str) -> dict[str, Any]:
-        return projects.replay(project_id)
-
-    @app.get("/api/projects/{project_id}/event-chain")
-    def project_chain(project_id: str) -> dict[str, Any]:
-        return projects.verify_chain(project_id)
-
-    @app.post("/api/projects/{project_id}/read-models/rebuild")
-    def project_rebuild_read_models(project_id: str) -> dict[str, Any]:
-        return projects.rebuild_read_models(project_id)
-
-    @app.get("/api/projects/{project_id}/compatibility-projection")
-    def compatibility_projection(project_id: str) -> dict[str, Any]:
-        return projects.compatibility_projection_status(project_id)
-
-
-    @app.post("/api/projects/{project_id}/stage1/user-locks")
-    def stage1_user_locks(project_id: str, body: Stage1UserLocksRequest) -> dict[str, Any]:
-        return projects.append_user_locks(project_id, body.locks)
-
-    @app.post("/api/projects/{project_id}/stage1/prompt")
-    def stage1_prompt_generate(project_id: str, insight_page: int | None = Query(None, ge=0)) -> dict[str, Any]:
-        result = stage1.generate_prompt(project_id, insight_page=insight_page)
-        # The prompt text already embeds the complete envelope. Returning the
-        # envelope a second time doubled this owner-facing response to several
-        # megabytes and could stall constrained browser bridges. The sealed
-        # envelope remains available through Stage1ClipboardService/get_prompt.
-        return {key: value for key, value in result.items() if key != "envelope"}
-
-    @app.post("/api/owner-artifacts/stage")
-    def owner_artifact_stage(body: OwnerArtifactStageRequest) -> dict[str, Any]:
-        kind = body.artifact_kind
-        if kind == "chat_request":
-            prompt_id = body.prompt_id
-            if not prompt_id:
-                if not body.project_id:
-                    raise FoundryError("OWNER_ARTIFACT_PROJECT_REQUIRED", "Select a character project first.", status_code=409)
-                prompt_id = stage1.prepare_prompt(body.project_id)["prompt_id"]
-            prompt = stage1.get_prompt(prompt_id)
-            if body.project_id and prompt["project_id"] != body.project_id:
-                raise FoundryError("OWNER_ARTIFACT_PROJECT_PROMPT_MISMATCH", "The Stage 1 request does not belong to the selected project.", status_code=409)
-            result = stage1.save_prompt_file(prompt_id, zipped=True, reuse_existing=True)
-            source = Path(result["path"]).resolve()
-        elif kind == "project_backup":
-            if not body.project_id:
-                raise FoundryError("OWNER_ARTIFACT_PROJECT_REQUIRED", "Select a character project first.", status_code=409)
-            result = projects.export_project(body.project_id, body.filename)
-            source = Path(result["path"]).resolve()
-        elif kind == "completed_character":
-            if not body.project_id:
-                raise FoundryError("OWNER_ARTIFACT_PROJECT_REQUIRED", "Select a completed character first.", status_code=409)
-            source, result = _verified_completed_character_source(portable_characters, body.project_id)
-        elif kind == "gm_character":
-            if not body.project_id:
-                raise FoundryError("OWNER_ARTIFACT_PROJECT_REQUIRED", "Select a completed character first.", status_code=409)
-            result = gm_exports.export(body.project_id, filename=body.filename)
-            source = Path(result["path"]).resolve()
-        else:
-            if not body.match_id:
-                raise FoundryError("OWNER_ARTIFACT_MATCH_REQUIRED", "Select a legal saved fight first.", status_code=409)
-            source = combat.export(body.match_id).resolve()
-            result = {"match_id": body.match_id}
-        if not source.is_file():
-            raise FoundryError("OWNER_ARTIFACT_STAGE_FAILED", "The requested artifact was not produced.", status_code=500)
-        artifact_id = secrets.token_urlsafe(18)
-        staged_owner_artifacts[artifact_id] = {"path": source, "kind": kind, "created_at": utcnow()}
-        return {"artifact_id": artifact_id, "artifact_kind": kind, "filename": source.name, "path": str(source), "bytes": source.stat().st_size, "sha256": sha256_file(source), "ready_for_save_as": True, "source_result": result}
-
-    @app.post("/api/owner-artifacts/save-as")
-    def owner_artifact_save_as(body: OwnerArtifactSaveAsRequest) -> dict[str, Any]:
-        staged = staged_owner_artifacts.get(body.artifact_id)
-        if not staged:
-            raise FoundryError("OWNER_ARTIFACT_NOT_STAGED", "Stage the artifact again before saving it.", status_code=404)
-        source = Path(staged["path"]).resolve()
-        if not source.is_file():
-            raise FoundryError("OWNER_ARTIFACT_SOURCE_MISSING", "The staged artifact is no longer available.", status_code=409)
-        destination = Path(body.destination_path).expanduser().resolve()
-        if destination.suffix.lower() != ".zip":
-            raise FoundryError("OWNER_SAVE_AS_EXTENSION", "Choose a .zip destination.", status_code=400)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        if destination.exists() and not body.overwrite:
-            raise FoundryError("OWNER_SAVE_AS_EXISTS", "A file already exists at that location. Choose another name or explicitly replace it.", details={"path": str(destination)}, status_code=409)
-        temporary = destination.with_name(destination.name + ".tmp")
-        shutil.copy2(source, temporary)
-        os.replace(temporary, destination)
-        return {"saved": True, "artifact_id": body.artifact_id, "artifact_kind": staged["kind"], "path": str(destination), "filename": destination.name, "bytes": destination.stat().st_size, "sha256": sha256_file(destination)}
-
-    @app.post("/api/stage1/prompts/{prompt_id}/responses/validate")
-    def stage1_response_validate(prompt_id: str, body: Stage1ResponseRequest) -> dict[str, Any]:
-        return stage1.validate_response(prompt_id, body.response_text, prior_attempt_id=body.prior_attempt_id)
-
-    @app.get("/api/stage1/attempts/{attempt_id}")
-    def stage1_attempt_get(attempt_id: str) -> dict[str, Any]:
-        return stage1._attempt_result(attempt_id)
-
-    @app.post("/api/stage1/attempts/{attempt_id}/approve-commit")
-    def stage1_approve_commit(attempt_id: str, body: Stage1ApproveCommitRequest) -> dict[str, Any]:
-        return stage1.approve_and_commit(attempt_id, body.approved_by)
-
-    @app.get("/api/projects/{project_id}/stage1/status")
-    def stage1_project_status(project_id: str) -> dict[str, Any]:
-        return stage1.project_status(project_id)
-
-    @app.post("/api/projects/{project_id}/stage2/proposals")
-    def stage2_proposal_create(project_id: str, body: Stage2ProposalRequest) -> dict[str, Any]:
-        payload = body.model_dump()
-        # Never infer a mechanical contract version.  Explicit v1 remains
-        # available for legacy/migration callers, while new HF1 callers use v2.
-        # Treating omission as v1 silently downgraded an otherwise v2-shaped
-        # request into the weaker legacy compiler.
-        if "schema_version" not in body.model_fields_set:
-            raise FoundryError(
-                "STAGE2_SCHEMA_VERSION_REQUIRED",
-                "Stage 2 mechanical proposals must explicitly select the v2 HF1 contract.",
-                status_code=422,
-            )
-        if body.schema_version != PROPOSAL_V2:
-            raise FoundryError(
-                "STAGE2_LEGACY_WRITE_DISABLED",
-                "Legacy Stage 2 proposals are read-only; new mechanical proposals must use the v2 HF1 contract.",
-                details={"supplied": body.schema_version, "required": PROPOSAL_V2},
-                status_code=409,
-            )
-        payload["project_id"] = project_id
-        return stage2.create_proposal(payload)
-
-    @app.get("/api/projects/{project_id}/stage2/proposals")
-    def stage2_proposal_list(project_id: str) -> list[dict[str, Any]]:
-        return stage2.list_proposals(project_id)
-
-    @app.get("/api/stage2/proposals/{proposal_id}")
-    def stage2_proposal_get(proposal_id: str) -> dict[str, Any]:
-        return stage2.get_proposal(proposal_id)
-
-    @app.post("/api/stage2/proposals/{proposal_id}/validate")
-    def stage2_proposal_validate(proposal_id: str) -> dict[str, Any]:
-        return stage2.validate_proposal(proposal_id)
-
-    @app.post("/api/stage2/proposals/{proposal_id}/approval-challenge")
-    def stage2_proposal_approval_challenge(proposal_id: str, body: ApprovalChallengeRequest) -> dict[str, Any]:
-        return stage2.issue_approval_challenge(proposal_id, ttl_seconds=body.ttl_seconds)
-
-    @app.post("/api/stage2/proposals/{proposal_id}/approve")
-    def stage2_proposal_approve(proposal_id: str, body: Stage2ApproveRequest) -> dict[str, Any]:
-        if not body.challenge_id or not body.nonce:
-            raise FoundryError("APPROVAL_CHALLENGE_REQUIRED", "Stage 2 approval requires a one-time exact-byte server challenge.", status_code=409)
-        return stage2.approve_proposal(proposal_id, body.approved_by, challenge_id=body.challenge_id, nonce=body.nonce)
-
-    @app.post("/api/stage2/proposals/{proposal_id}/commit")
-    def stage2_proposal_commit(proposal_id: str, body: Stage2CommitRequest) -> dict[str, Any]:
-        if not body.confirm_atomic_commit:
-            raise FoundryError("STAGE2_ATOMIC_CONFIRMATION_REQUIRED", "Stage 2 commits are atomic and require explicit confirmation.")
-        return stage2.commit_proposal(proposal_id)
-
-    @app.get("/api/projects/{project_id}/stage2/status")
-    def stage2_status(project_id: str) -> dict[str, Any]:
-        return stage2.status(project_id)
-
-    @app.post("/api/projects/{project_id}/stage2/rebuild")
-    def stage2_rebuild(project_id: str) -> dict[str, Any]:
-        return stage2.rebuild(project_id)
-
-    @app.get("/api/projects/{project_id}/stage2/audit")
-    def stage2_audit(project_id: str) -> dict[str, Any]:
-        return stage2.audit(project_id)
-
-    @app.get("/api/projects/{project_id}/stage2/ledger")
-    def stage2_ledger(project_id: str) -> dict[str, Any]:
-        return stage2.ledger(project_id)
-
-    @app.get("/api/projects/{project_id}/stage2/artifacts/{artifact_name}")
-    def stage2_artifact(project_id: str, artifact_name: str):
-        media_type, data, _digest = stage2.artifact(project_id, artifact_name)
-        return Response(content=data, media_type=media_type, headers={"Content-Disposition": f'attachment; filename="{artifact_name}"'})
-
-    @app.get("/api/projects/{project_id}/stage2/quarantine/{artifact_name}")
-    def stage2_quarantine_artifact(project_id: str, artifact_name: str):
-        media_type, data, _digest = stage2.quarantine_artifact(project_id, artifact_name)
-        return Response(content=data, media_type=media_type, headers={"Content-Disposition": f'attachment; filename="{artifact_name}"'})
-
-
     @app.get("/api/ai-provider")
     def ai_provider_status() -> dict[str, Any]:
         return ai_provider.status()
@@ -2306,14 +1236,6 @@ def create_app(
     @app.delete("/api/ai-provider/key")
     def ai_provider_key_delete() -> dict[str, Any]:
         return ai_provider.delete_api_key()
-
-    @app.post("/api/stage1/prompts/{prompt_id}/ai-provider/run")
-    def ai_provider_stage1_run(prompt_id: str, body: AIProviderRunRequest) -> dict[str, Any]:
-        return ai_provider.run_stage1(prompt_id, idempotency_key=body.idempotency_key)
-
-    @app.get("/api/ai-provider/runs/{run_id}")
-    def ai_provider_run_get(run_id: str) -> dict[str, Any]:
-        return ai_provider.get_run(run_id)
 
     # ---- Agent bridge: hand one authoring request to a harness-held agent ----
     # The agent receives exactly the OpenAI-compatible body the app would have
@@ -2372,94 +1294,6 @@ def create_app(
             agent_id=body.agent_id,
             reason=body.reason,
         )
-
-    @app.get("/api/projects/{project_id}/ai-provider/runs")
-    def ai_provider_runs_list(project_id: str, limit: int = Query(default=50, ge=1, le=200)) -> dict[str, Any]:
-        return {"project_id": project_id, "runs": ai_provider.list_runs(project_id, limit=limit)}
-
-    @app.get("/api/projects/{project_id}/projection/status")
-    def projection_status(project_id: str) -> dict[str, Any]:
-        return projections.status(project_id)
-
-    @app.post("/api/projects/{project_id}/projection/build")
-    def projection_build(project_id: str, body: ProjectionBuildRequest) -> dict[str, Any]:
-        result = projections.build(project_id, force=body.force)
-        result["builder_lifecycle"] = projects.mark_builder_completed(project_id, source="projection_build_completed")
-        return result
-
-    @app.get("/api/projects/{project_id}/projection/artifacts/{artifact_name}")
-    def projection_artifact(project_id: str, artifact_name: str):
-        path = projections.artifact(project_id, artifact_name)
-        return FileResponse(path, media_type=ARTIFACT_MEDIA[artifact_name], filename=artifact_name)
-
-    @app.post("/api/projects/{project_id}/export")
-    def project_export(project_id: str, body: ExportRequest) -> dict[str, Any]:
-        return projects.export_project(project_id, body.filename)
-
-    @app.post("/api/projects/import")
-    def project_import(body: PackageRequest) -> dict[str, Any]:
-        return projects.import_project(resolve_inside(settings.inbox_dir, body.package_name))
-
-    async def stage_portable_character_upload(request: Request) -> tuple[Path, dict[str, Any]]:
-        original = request.headers.get("x-tianxia-filename", "character.zip")
-        browser_name = Path(str(original).replace("\\", "/")).name
-        safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", browser_name).strip("._-")[:96] or "character.zip"
-        if not browser_name.lower().endswith(".zip") or not safe_stem.lower().endswith(".zip"):
-            raise FoundryError("PORTABLE_CHARACTER_UPLOAD_EXTENSION", "Choose a .zip portable Character package.")
-        declared_length = request.headers.get("content-length")
-        if declared_length:
-            try:
-                if int(declared_length) > MAX_ARCHIVE_BYTES:
-                    raise FoundryError("PORTABLE_CHARACTER_UPLOAD_TOO_LARGE", "The selected ZIP exceeds the 128 MB upload limit.")
-            except ValueError:
-                raise FoundryError("PORTABLE_CHARACTER_UPLOAD_LENGTH_INVALID", "The upload size header was invalid.")
-        staging_root = settings.data_dir / "upload_staging"
-        staging_root.mkdir(parents=True, exist_ok=True)
-        target = staging_root / f"{secrets.token_hex(16)}-{safe_stem}"
-        total = 0
-        try:
-            with target.open("xb") as handle:
-                async for chunk in request.stream():
-                    total += len(chunk)
-                    if total > MAX_ARCHIVE_BYTES:
-                        raise FoundryError("PORTABLE_CHARACTER_UPLOAD_TOO_LARGE", "The selected ZIP exceeds the 128 MB upload limit.")
-                    handle.write(chunk)
-                handle.flush()
-                os.fsync(handle.fileno())
-            if total == 0:
-                raise FoundryError("PORTABLE_CHARACTER_UPLOAD_EMPTY", "The selected ZIP was empty.")
-            audit = portable_characters.audit(target)
-            return target, audit
-        except Exception:
-            target.unlink(missing_ok=True)
-            raise
-
-    @app.post("/api/characters/portable-preview")
-    async def portable_character_preview_upload(request: Request) -> dict[str, Any]:
-        target, audit = await stage_portable_character_upload(request)
-        try:
-            result = portable_characters.preview_for_factory(target, audit=audit)
-            result["package"]["filename"] = Path(request.headers.get("x-tianxia-filename", "character.zip")).name
-            return result
-        finally:
-            target.unlink(missing_ok=True)
-
-    @app.post("/api/characters/portable-import-upload")
-    async def portable_character_import_upload(request: Request) -> dict[str, Any]:
-        target, _audit = await stage_portable_character_upload(request)
-        try:
-            result = portable_characters.import_into_factory(target)
-            result["owner_message"] = (
-                "Already installed — identical package" if result.get("status") == "ALREADY_INSTALLED_IDENTICAL"
-                else "Character imported successfully."
-            )
-            return result
-        finally:
-            target.unlink(missing_ok=True)
-
-    @app.post("/api/characters/import-portable")
-    def portable_character_import(body: PackageRequest) -> dict[str, Any]:
-        return portable_characters.import_into_factory(resolve_inside(settings.inbox_dir, body.package_name))
 
     @app.get("/api/contracts")
     def service_contracts() -> dict[str, Any]:
@@ -2911,7 +1745,7 @@ def create_app(
             for row in combat.factory_characters():
                 combat.factory_prefight_options(row["project_id"])
 
-        for warm in (app.state.creation.warm, character_library, characters_list, fighters):
+        for warm in (app.state.creation.warm, character_library, fighters):
             try:
                 warm()
             except Exception:  # noqa: BLE001 - a warm-up only; the request path reports real errors

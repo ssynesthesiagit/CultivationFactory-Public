@@ -8,7 +8,6 @@ so the player's log opened at the first commit and the fight appeared to begin m
 """
 import json
 import re
-import zipfile
 
 from fastapi.testclient import TestClient
 
@@ -35,10 +34,9 @@ def opening_fight(tmp_path):
         document["identity"]["display_name"] = NAMES[aid]
         document["ability_scores_and_statistics"]["hit_points"]["maximum"] = 200
         document["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 100
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         bundles.append(compile_character(document, actor_id=aid, reaction_plan={"ask": aid == ME}))
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(

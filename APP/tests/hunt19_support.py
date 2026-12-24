@@ -1,6 +1,5 @@
 """Synthetic portable characters for hunt19 table commit/reload regressions."""
 import json
-import zipfile
 
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
@@ -19,10 +18,9 @@ def fight(tmp_path, talents, *, right_types=(), rider=False, right_rider=False, 
             doc['identity']['creature_types'] = list(right_types)
         if rider and name == 'left':
             doc['aspects_and_talents']['automatic_aspect_component_record_ids'].append('BEASTMASTERY_BASE_RIDER_PACKAGE')
-        folder = tmp_path / 'portable_characters' / PROJECTS[name]
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{PROJECTS[name]}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     if ask:
         ButtonStore(tmp_path / 'tabletop_buttons').save_reactions(PROJECTS['left'], {'mode': 'ask'}, {'opportunity_attack'})
     combat = CombatService(ROOT, tmp_path)

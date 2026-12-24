@@ -21,7 +21,6 @@ import json
 import os
 import subprocess
 import xml.etree.ElementTree as ElementTree
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -94,10 +93,9 @@ def walled_yard(tmp_path_factory):
         doc = sheet([], cl=17)
         doc["identity"]["display_name"] = aid.removeprefix(FACTORY_ACTOR_PREFIX).title()
         doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
-        folder = tmp_path / "portable_characters" / aid.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         docs.append(doc)
     bundles = [compile_character(doc, actor_id=aid) for aid, doc in zip(ids, docs)]
     combat = CombatService(ROOT, tmp_path)

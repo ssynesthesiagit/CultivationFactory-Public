@@ -5,37 +5,6 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  // Normalized working names that must never win over a real finalized name.
-  // "AI-proposed character" is the literal stored working_name of delegated-name
-  // projects; it stays a builder-status label only.
-  const PLACEHOLDER_NAMES = Object.freeze(["", "ai-proposed character", "unnamed character"]);
-
-  function normalizeName(value) {
-    return typeof value === "string" ? value.trim() : "";
-  }
-
-  function isPlaceholderName(value) {
-    return PLACEHOLDER_NAMES.includes(normalizeName(value).toLowerCase());
-  }
-
-  /**
-   * Deterministic final-name precedence for the Character Sheets library and
-   * sheet header. Inputs arrive from payloads the Factory already returns:
-   * - characterListName: GET /api/characters row `name` (the server already
-   *   overlays the resolved workflow identity name onto placeholder names).
-   * - libraryName: GET /api/character-library row `name` (projects.working_name).
-   * The first non-placeholder candidate wins; otherwise the empty string is
-   * returned so callers can render an honest unnamed state without inventing one.
-   */
-  function resolveOwnerFinalName(inputs) {
-    const source = inputs && typeof inputs === "object" ? inputs : {};
-    for (const candidate of [source.characterListName, source.libraryName]) {
-      if (isPlaceholderName(candidate)) continue;
-      return normalizeName(candidate);
-    }
-    return "";
-  }
-
   // Display only: never evaluate rules or infer a bonus from a condition's name.
   function armorBreakdown(ac = {}, live = null) {
     const names = {DEX: "Dexterity", STR: "Strength", CON: "Constitution", INT: "Intelligence", WIS: "Wisdom", CHA: "Charisma"};
@@ -136,5 +105,5 @@
             full: {label: "Full calculation", text: armorBreakdown(ac, live), open: false}};
   }
 
-  return {armorBreakdown, armorCard, isPlaceholderName, resolveOwnerFinalName};
+  return {armorBreakdown, armorCard};
 });

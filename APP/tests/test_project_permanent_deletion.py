@@ -11,7 +11,7 @@ import pytest
 
 from app.core import FoundryError
 from character_library_archive import CharacterLibraryArchiveService
-from project_store.permanent_deletion import PermanentProjectDeletion, PROJECT_FOLDERS, PROJECT_FILES, RUN_FOLDERS
+from project_store.permanent_deletion import PermanentProjectDeletion, PROJECT_FILES, RUN_FOLDERS
 from project_store.service import ProjectStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,11 +48,6 @@ def seed(db, pid="00000000-0000-4000-8000-000000000001", state="temporary", run_
         insert(conn, "projection_runs", project_id=pid, projection_id=f"projection-{pid}", generated_dir=f"projects/{pid}/projection")
         insert(conn, "projection_artifacts", projection_id=f"projection-{pid}", artifact_name="sheet", path=f"projects/{pid}/projection/sheet", bytes=4)
     root = db.settings.data_dir
-    for folder in PROJECT_FOLDERS:
-        directory = root / folder / pid
-        directory.mkdir(parents=True)
-        (directory / "data.bin").write_bytes(b"\x00\xff" + pid.encode())
-        (directory / "empty").mkdir()
     for folder in PROJECT_FILES:
         (root / folder).mkdir(exist_ok=True)
         (root / folder / f"{pid}.json").write_text(json.dumps({"owner": pid}))

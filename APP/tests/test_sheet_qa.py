@@ -62,33 +62,17 @@ def test_overlay_gives_todays_text_by_record_id_and_is_idempotent():
 
 def test_table_sheet_opens_a_character_with_an_art_saved_under_older_names(tmp_path, monkeypatch):
     """Characters made before the Aspect rename have such a Forged Technique; their sheet answered with an error."""
-    import zipfile
-
-    from character_creation.constructed_arts.records import FORGED_TECHNIQUE_PACK_ID
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
-    from contracts.canonical import canonical_record_hash
-    from portable_character.service import PROJECT_MEMBER
     from tests.ac_sheet_support import ROOT, AXE, _kit, _sheet
 
     technique = {"schema": "TianxiaFoundry.ForgedTechnique.v1", "name": "Old Needle", "action_type": "action",
                  "primary_sphere_effect": {"talent_id": "TAL_GONE"}}
-    record = {"record_id": "tianxia.constructed.forged_technique.old",
-              "content_binding": {"pack_id": FORGED_TECHNIQUE_PACK_ID},
-              "compatibility": {"factory": {"constructed_art": {"kind": "forged_technique", "technique": technique}}}}
-    record["record_hash"] = canonical_record_hash(record)
     sheet = _sheet(_kit(AXE), strength=16, dex=12)
     sheet.setdefault("selected_record_sections", {})["talents"] = []
-    sheet["forged_techniques"] = [{**technique, "record_id": record["record_id"], "record_hash": record["record_hash"]}]
-    project = tmp_path / "project.zip"
-    with zipfile.ZipFile(project, "w") as archive:
-        archive.writestr("locked-records.json", json.dumps([record]))
-    package = tmp_path / "current.zip"
-    with zipfile.ZipFile(package, "w") as archive:
-        archive.write(project, PROJECT_MEMBER)
+    sheet["forged_techniques"] = [{**technique, "record_id": "tianxia.constructed.forged_technique.old"}]
     combat = CombatService(ROOT, tmp_path)
     monkeypatch.setattr(combat, "_factory_owner_sheet", lambda _pid: deepcopy(sheet))
-    monkeypatch.setattr(combat, "require_factory_character", lambda _pid: package)
     result = TabletopService(combat, tmp_path).sheet("0badc0de-0000-4000-8000-000000000190")
     rows = {r.get("name"): r for _, r in library_entries(result["library"])}
     assert rows["Old Needle"]["text"] == OLDER_VERSION_LINE

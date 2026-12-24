@@ -8,7 +8,6 @@ reload leaves in the saved fight. Nothing here reaches into a plug-in's private 
 from __future__ import annotations
 
 import json
-import zipfile
 from pathlib import Path
 
 from combat import needle
@@ -63,10 +62,9 @@ def fight(tmp_path, talents, *, victim_kit=PACK, thief_kit=PACK, seed="AUTO11F1-
     if victim_proficiencies is not None:
         docs[VICTIM]["proficiencies"] = dict(victim_proficiencies)
     for aid in ids:
-        folder = tmp_path / "portable_characters" / aid.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(docs[aid]))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(docs[aid]))
     ask = {THIEF, VICTIM} if victim_asks else {THIEF}
     bundles = [compile_character(docs[aid], actor_id=aid, reaction_plan={"ask": True} if aid in ask else None)
                for aid in ids]

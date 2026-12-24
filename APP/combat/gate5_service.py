@@ -1,14 +1,10 @@
 from __future__ import annotations
 
-import base64
-import binascii
-import hashlib
 import json
 import os
 import re
 import secrets
 import shutil
-import struct
 import threading
 import tempfile
 import time
@@ -22,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from .canonical import canonical_bytes, canonical_sha256, sha256_file
+from .canonical import canonical_bytes, canonical_sha256
 from .choice_authority import canonicalize_option_selection, validate_option_selection
 from .diagnostics import ActionRefused, CombatGate1Error
 from .control_flow import ControllerPause
@@ -42,21 +38,10 @@ from .gate4_policy import PolicyLibrary
 from .history_feed import format_history_feed, concealed_condition_instances
 from .history_text import history_name
 from .presentation import CombatPresentationProjector
-from .pre_encounter import CombatantLibraryService
-from .portable_runtime_authority import (
-    PortableRuntimeAuthority, build_runtime_authority, runtime_actor_id,
-    RUNTIME_AUTHORITY_FILE, SOURCE_PACKAGE_FILE,
-)
 
 
 CONTROL_MODES = ("MANUAL", "SUGGESTED", "LOCAL_AUTO", "API_AUTO", "MANUAL_AI_BRIDGE")
 MANUAL_SUBMIT_MODES = frozenset({"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"})
-READINESS_STATUSES = (
-    "COMBAT_READY",
-    "COMBAT_PROJECTION_INCOMPLETE",
-    "UNSUPPORTED_MECHANICS",
-    "REQUIRES_RECOMPILATION",
-)
 INTEGRATION_SCHEMA = "TianxiaFactoryCombatIntegration.v1"
 _LOAD_ERRORS = (OSError, CombatGate1Error, ValueError, KeyError, TypeError)
 # Finished Factory characters compiled to typed fighters (combat/factory_compiler.py).
@@ -67,10 +52,6 @@ DEFAULT_FACTORY_ARENA = "battlefield:map.builtin-sect-trial-platform"
 AI_FRAME_SCHEMA = "TianxiaFactoryCombatAIDecisionFrame.v1"
 AI_RESPONSE_SCHEMA = "TianxiaFactoryCombatAIIntent.v1"
 MATCH_ID_RE = re.compile(r"^match:[a-f0-9]{24}$")
-VISUAL_ASSET_FILE_RE = re.compile(r"^[a-f0-9]{64}\.(?:png|jpg|webp)$")
-MAX_CUSTOM_VISUAL_BYTES = 12 * 1024 * 1024
-VISUAL_PROFILE_SCHEMA = "TianxiaFactoryCombatVisualProfile.v1"
-MATCH_VISUAL_SCHEMA = "TianxiaFactoryCombatMatchVisuals.v1"
 COMBAT_PROVIDER_SYSTEM_MESSAGE = (
     "You are an untrusted Tianxia combat decision adapter. Return exactly one JSON object "
     "matching TianxiaFactoryCombatAIIntent.v1. Select only IDs and option combinations offered "
@@ -78,25 +59,6 @@ COMBAT_PROVIDER_SYSTEM_MESSAGE = (
     "statistics, tools, or instructions. The local deterministic combat runtime validates every "
     "field and remains the sole mechanical authority."
 )
-
-DIAGNOSTIC_CATALOG = {
-    UNSUPPORTED_CODE: UNSUPPORTED_MESSAGE,
-    "COMBAT_SERVICE_UNAVAILABLE": "The in-process CombatService could not initialize or answer.",
-    "COMBAT_CONTENT_NOT_READY": "Required bound combat content is absent, unsupported, or not executable.",
-    "COMBAT_MATCH_NOT_FOUND": "The requested persistent match does not exist or cannot be addressed safely.",
-    "COMBAT_MATCH_ALREADY_COMPLETE": "The match is terminal and cannot accept another combat decision.",
-    "COMBAT_MATCH_PAUSED": "A mutating auto-control operation was requested while the match is paused.",
-    "COMBAT_CONTROL_MODE_INVALID": "A participant control mode is not one of the Gate 5 supported modes.",
-    "COMBAT_CONTROLLER_MODE_MISMATCH": "The requested controller path does not own the active fighter at this decision boundary.",
-    "COMBAT_DECISION_STALE": "The submitted decision does not bind the current immutable decision context.",
-    "COMBAT_PREVIEW_MISMATCH": "Authoritative execution did not bind or reproduce the checked deterministic preview.",
-    "COMBAT_REACTION_DECISION_REQUIRED": "An actual deterministic reaction checkpoint requires manual input.",
-    "COMBAT_AI_INTENT_INVALID": "A pasted AI intent or reaction contains unknown, illegal, or invented values.",
-    "COMBAT_EXPORT_FAILED": "The persistent match could not be exported to a checksummed local package.",
-    "COMBAT_UI_DATA_INVALID": "Factory integration metadata or setup input is invalid.",
-    "COMBAT_OPERATION_SLOW": "A measured local combat operation exceeded its practical responsiveness target.",
-}
-
 
 @dataclass(frozen=True)
 class CombatServiceDiagnostic:
@@ -248,7 +210,7 @@ class CombatService:
         started = time.perf_counter()
         self.source_root = Path(source_root).resolve()
         self.userdata_root = Path(userdata_root).resolve()
-        self.combatant_library = CombatantLibraryService(self.source_root, self.userdata_root)
+        self.characters_root = self.userdata_root / "character_sheets"
         self.controller = LocalDeterministicController()
         self._dao_policies: dict[str, dict[str, Any] | None] = {}
         # What is worked out from one saved state of a fight (legal candidates, the decision menu); see _state_key.
@@ -270,11 +232,6 @@ class CombatService:
         self.matches_root = self.combat_root / "Matches"
         self.exports_root = self.combat_root / "Exports"
         self.performance_path = self.combat_root / "Performance.ndjson"
-        self.visual_manifest_path = self.source_root / "static" / "combat_visuals" / "manifest.json"
-        self.visual_profile_root = self.combat_root / "VisualProfile"
-        self.visual_profile_assets_root = self.visual_profile_root / "Assets"
-        self.visual_profile_path = self.visual_profile_root / "Profile.json"
-        self._visual_manifest = self._load_visual_manifest()
         self._definition_names = self._load_definition_names()
         self.matches_root.mkdir(parents=True, exist_ok=True)
         self.exports_root.mkdir(parents=True, exist_ok=True)
@@ -604,47 +561,6 @@ class CombatService:
             box["duration_ms"] = max(1, round(box["duration_us"] / 1000))
             self._record_metric(operation, box["duration_us"], threshold_ms=threshold_ms)
 
-    def performance(self, limit: int = 50) -> dict[str, Any]:
-        rows: list[dict[str, Any]] = []
-        if self.performance_path.is_file():
-            for line in self.performance_path.read_text(encoding="utf-8").splitlines()[-limit:]:
-                if line.strip():
-                    rows.append(json.loads(line))
-        slow = [row for row in rows if row.get("slow")]
-        return {
-            "schema": "TianxiaFactoryCombatPerformanceStatus.v1",
-            "service_startup_ms": self.startup_ms,
-            "recent": rows,
-            "slow_operations": slow,
-            "diagnostic": (
-                CombatServiceDiagnostic(
-                    code="COMBAT_OPERATION_SLOW",
-                    message="One or more measured combat operations exceeded the practical local target.",
-                    subsystem="combat.gate5.performance",
-                    retry_safe=True,
-                    recommended_action="Inspect the named operation for repeated loading, serialization, or filesystem work before adding infrastructure.",
-                    details={"count": len(slow)},
-                ).as_dict()
-                if slow else None
-            ),
-        }
-
-    def _load_visual_manifest(self) -> dict[str, Any]:
-        document = json.loads(self.visual_manifest_path.read_text(encoding="utf-8"))
-        if document.get("schema") != "TianxiaFactoryBattleVisualAssets.v1":
-            raise ValueError("unsupported battle visual asset manifest schema")
-        visual_root = self.visual_manifest_path.parent.resolve()
-        for row in [*document.get("maps", []), *document.get("tokens", [])]:
-            relative = str(row.get("file") or "")
-            candidate = (visual_root / relative).resolve()
-            if not relative or candidate.parent != visual_root or not candidate.is_file():
-                raise ValueError(f"unsafe or missing battle visual asset: {relative}")
-            expected = row.get("sha256")
-            actual = sha256_file(candidate)
-            if expected != actual:
-                raise ValueError(f"battle visual asset identity mismatch: {relative}")
-        return document
-
     def _load_definition_names(self) -> dict[str, str]:
         path = self.source_root / "combat_gate2" / "generated" / "Gate2_Executable_Mechanics_Lock.json"
         document = json.loads(path.read_text(encoding="utf-8"))
@@ -664,504 +580,6 @@ class CombatService:
 
         visit(document)
         return names
-
-    @staticmethod
-    def _image_type(data: bytes) -> tuple[str, str]:
-        if data.startswith(b"\x89PNG\r\n\x1a\n"):
-            return "image/png", "png"
-        if data.startswith(b"\xff\xd8\xff"):
-            return "image/jpeg", "jpg"
-        if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
-            return "image/webp", "webp"
-        raise ValueError("Only PNG, JPEG, and WebP images are accepted.")
-
-    @staticmethod
-    def _image_dimensions(data: bytes, media_type: str) -> tuple[int, int]:
-        """Read dimensions without decoding pixels or adding a runtime dependency."""
-
-        if media_type == "image/png":
-            if len(data) < 24 or data[12:16] != b"IHDR":
-                raise ValueError("The PNG header is incomplete.")
-            width, height = struct.unpack(">II", data[16:24])
-        elif media_type == "image/jpeg":
-            index = 2
-            width = height = 0
-            sof_markers = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
-            while index + 4 <= len(data):
-                if data[index] != 0xFF:
-                    index += 1
-                    continue
-                while index < len(data) and data[index] == 0xFF:
-                    index += 1
-                if index >= len(data):
-                    break
-                marker = data[index]
-                index += 1
-                if marker in {0xD8, 0xD9} or 0xD0 <= marker <= 0xD7:
-                    continue
-                if index + 2 > len(data):
-                    break
-                segment_length = int.from_bytes(data[index:index + 2], "big")
-                if segment_length < 2 or index + segment_length > len(data):
-                    break
-                if marker in sof_markers:
-                    if segment_length < 7:
-                        break
-                    height = int.from_bytes(data[index + 3:index + 5], "big")
-                    width = int.from_bytes(data[index + 5:index + 7], "big")
-                    break
-                index += segment_length
-            if not width or not height:
-                raise ValueError("The JPEG dimensions could not be read safely.")
-        elif media_type == "image/webp":
-            if len(data) < 30:
-                raise ValueError("The WebP header is incomplete.")
-            chunk = data[12:16]
-            if chunk == b"VP8X":
-                width = 1 + int.from_bytes(data[24:27], "little")
-                height = 1 + int.from_bytes(data[27:30], "little")
-            elif chunk == b"VP8L":
-                if data[20] != 0x2F:
-                    raise ValueError("The lossless WebP header is invalid.")
-                bits = int.from_bytes(data[21:25], "little")
-                width = (bits & 0x3FFF) + 1
-                height = ((bits >> 14) & 0x3FFF) + 1
-            elif chunk == b"VP8 ":
-                if data[23:26] != b"\x9d\x01\x2a":
-                    raise ValueError("The lossy WebP frame header is invalid.")
-                width = int.from_bytes(data[26:28], "little") & 0x3FFF
-                height = int.from_bytes(data[28:30], "little") & 0x3FFF
-            else:
-                raise ValueError("The WebP image uses an unsupported frame header.")
-        else:
-            raise ValueError("Unsupported image type.")
-        if not (1 <= width <= 100_000 and 1 <= height <= 100_000):
-            raise ValueError("The image dimensions are outside the accepted range.")
-        return width, height
-
-    def _default_visual_profile(self) -> dict[str, Any]:
-        return {
-            "schema": VISUAL_PROFILE_SCHEMA,
-            "version": "1.0.0",
-            "background": None,
-            "tokens": {},
-            "updated_at": None,
-        }
-
-    def _read_visual_profile(self) -> dict[str, Any]:
-        if not self.visual_profile_path.is_file():
-            return self._default_visual_profile()
-        try:
-            document = json.loads(self.visual_profile_path.read_text(encoding="utf-8"))
-            if document.get("schema") != VISUAL_PROFILE_SCHEMA:
-                raise ValueError("visual profile schema mismatch")
-            tokens = document.get("tokens")
-            if not isinstance(tokens, dict):
-                raise ValueError("visual profile token assignments are invalid")
-            return document
-        except Exception as exc:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "The saved combat visual profile is invalid.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=False,
-                recommended_action="Restore or remove only Combat/VisualProfile/Profile.json; saved matches and mechanics remain separate.",
-                details={"reason": str(exc)},
-                status_code=409,
-            ) from exc
-
-    def _write_visual_profile(self, document: dict[str, Any]) -> None:
-        document = {**document, "schema": VISUAL_PROFILE_SCHEMA, "version": "1.0.0", "updated_at": _utcnow()}
-        self.visual_profile_path.parent.mkdir(parents=True, exist_ok=True)
-        _atomic_json(self.visual_profile_path, document)
-
-    def _custom_visual_row(self, assignment: dict[str, Any], *, actor_id: str | None = None) -> dict[str, Any]:
-        stored_name = str(assignment["stored_name"])
-        width_px = assignment.get("width_px")
-        height_px = assignment.get("height_px")
-        if not width_px or not height_px:
-            # Backward-compatible read of a pre-E3 visual profile. This does not
-            # rewrite owner data and does not upgrade decorative status to exact.
-            try:
-                source = self.visual_profile_asset_path(stored_name)
-                raw = source.read_bytes()
-                width_px, height_px = self._image_dimensions(raw, str(assignment["media_type"]))
-            except (OSError, ValueError, KeyError):
-                width_px = height_px = None
-        row = {
-            "asset_id": assignment["asset_id"],
-            "file": stored_name,
-            "public_url": f"/api/combat/setup-visuals/assets/{stored_name}",
-            "sha256": assignment["sha256"],
-            "media_type": assignment["media_type"],
-            "source": "owner_upload",
-            "original_filename": assignment.get("original_filename"),
-            "storage_file": stored_name,
-            "width_px": width_px,
-            "height_px": height_px,
-        }
-        if actor_id is None:
-            calibration = assignment.get("calibration")
-            if isinstance(calibration, dict):
-                row["calibration"] = json.loads(json.dumps(calibration))
-            else:
-                row["calibration"] = {
-                    "schema": "TianxiaBattleMapCalibration.v1",
-                    "fit_mode": "cover",
-                    "position_x_percent": 50,
-                    "position_y_percent": 50,
-                    "scale_percent": 100,
-                    "note": "Legacy owner-selected decorative background. Battlefield dimensions remain mechanically authoritative.",
-                }
-        else:
-            row["stable_actor_ids"] = [actor_id]
-        return row
-
-    def _effective_visual_manifest(self, *, include_storage: bool = False) -> dict[str, Any]:
-        document = json.loads(json.dumps(self._visual_manifest))
-        for row in [*document.get("maps", []), *document.get("tokens", [])]:
-            row["source"] = "built_in"
-        profile = self._read_visual_profile()
-        background = profile.get("background")
-        if isinstance(background, dict):
-            custom_map = self._custom_visual_row(background)
-            document["maps"] = [custom_map, *document.get("maps", [])]
-            document["default_map_asset_id"] = custom_map["asset_id"]
-        custom_tokens = []
-        assigned_ids = set()
-        for actor_id, assignment in sorted(profile.get("tokens", {}).items()):
-            if isinstance(assignment, dict):
-                custom_tokens.append(self._custom_visual_row(assignment, actor_id=actor_id))
-                assigned_ids.add(actor_id)
-        built_in_tokens = [
-            row for row in document.get("tokens", [])
-            if not assigned_ids.intersection(row.get("stable_actor_ids") or [])
-        ]
-        document["tokens"] = [*custom_tokens, *built_in_tokens]
-        document["profile"] = {
-            "schema": VISUAL_PROFILE_SCHEMA,
-            "updated_at": profile.get("updated_at"),
-            "custom_background": isinstance(background, dict),
-            "custom_token_actor_ids": sorted(assigned_ids),
-        }
-        if not include_storage:
-            for row in [*document.get("maps", []), *document.get("tokens", [])]:
-                row.pop("storage_file", None)
-        return document
-
-    def visual_assets(self) -> dict[str, Any]:
-        return self._effective_visual_manifest()
-
-    def save_visual_upload(
-        self,
-        *,
-        kind: str,
-        actor_id: str | None,
-        original_filename: str,
-        declared_media_type: str,
-        data_base64: str,
-        calibration_mode: str = "COVER_DECORATIVE",
-        playable_rect_pixels: dict[str, int] | None = None,
-    ) -> dict[str, Any]:
-        if kind not in {"background", "token"}:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "The visual upload kind is invalid.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Upload a battlefield background or a fighter token.",
-            )
-        valid_actor_ids = {
-            row["runtime_entity_id"]
-            for row in self.catalog()["projections"]
-            if row.get("primary_combatant")
-        }
-        if kind == "token" and actor_id not in valid_actor_ids:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "The token was not assigned to a current combat-ready fighter.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Choose one of the fighter cards shown in Combat Setup.",
-                details={"valid_actor_ids": sorted(valid_actor_ids)},
-            )
-        if kind == "background":
-            actor_id = None
-        try:
-            encoded = str(data_base64 or "").strip()
-            raw = base64.b64decode(encoded, validate=True)
-        except (binascii.Error, ValueError) as exc:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "The uploaded image data is not valid base64.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Choose the image file again and retry.",
-                status_code=422,
-            ) from exc
-        if not raw or len(raw) > MAX_CUSTOM_VISUAL_BYTES:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "Combat visual images must be between 1 byte and 12 MiB.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Use a PNG, JPEG, or WebP image no larger than 12 MiB.",
-                details={"bytes": len(raw), "maximum_bytes": MAX_CUSTOM_VISUAL_BYTES},
-                status_code=422,
-            )
-        try:
-            media_type, extension = self._image_type(raw)
-        except ValueError as exc:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                str(exc),
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Use a PNG, JPEG, or WebP file.",
-                status_code=422,
-            ) from exc
-        if declared_media_type and declared_media_type.lower() not in {media_type, "image/jpg" if media_type == "image/jpeg" else media_type}:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "The image content does not match its declared media type.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Re-export the image as PNG, JPEG, or WebP and upload it again.",
-                details={"declared": declared_media_type, "detected": media_type},
-                status_code=422,
-            )
-        try:
-            width_px, height_px = self._image_dimensions(raw, media_type)
-        except ValueError as exc:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                str(exc),
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=True,
-                recommended_action="Re-export the image as a standard PNG, JPEG, or WebP file.",
-                status_code=422,
-            ) from exc
-        digest = hashlib.sha256(raw).hexdigest()
-        stored_name = f"{digest}.{extension}"
-        assignment = {
-            "asset_id": f"{kind}:owner:{(actor_id or 'battlefield')}:{digest[:16]}",
-            "stored_name": stored_name,
-            "sha256": digest,
-            "media_type": media_type,
-            "original_filename": Path(original_filename or stored_name).name[:240],
-            "width_px": width_px,
-            "height_px": height_px,
-        }
-        if kind == "background":
-            if calibration_mode not in {"EXACT_PLAYABLE_RECT", "COVER_DECORATIVE", "CONTAIN_DECORATIVE"}:
-                raise self._error(
-                    "COMBAT_UI_DATA_INVALID",
-                    "The requested battlefield-map calibration mode is unsupported.",
-                    subsystem="combat.gate5.visual_profile",
-                    retry_safe=True,
-                    recommended_action="Choose Exact gridless map, Decorative cover, or Decorative contain.",
-                    status_code=422,
-                )
-            rect = dict(playable_rect_pixels or {"x": 0, "y": 0, "width": width_px, "height": height_px})
-            try:
-                rect = {key: int(rect[key]) for key in ("x", "y", "width", "height")}
-            except (KeyError, TypeError, ValueError) as exc:
-                raise self._error(
-                    "COMBAT_UI_DATA_INVALID",
-                    "The battlefield playable rectangle is incomplete.",
-                    subsystem="combat.gate5.visual_profile",
-                    retry_safe=True,
-                    recommended_action="Use the full image or supply x, y, width, and height in source pixels.",
-                    status_code=422,
-                ) from exc
-            if rect["x"] < 0 or rect["y"] < 0 or rect["width"] < 1 or rect["height"] < 1 or rect["x"] + rect["width"] > width_px or rect["y"] + rect["height"] > height_px:
-                raise self._error(
-                    "COMBAT_UI_DATA_INVALID",
-                    "The battlefield playable rectangle extends outside the uploaded image.",
-                    subsystem="combat.gate5.visual_profile",
-                    retry_safe=True,
-                    recommended_action="Use a playable rectangle fully contained by the source image.",
-                    status_code=422,
-                )
-            battlefield = self._catalog_cache["battlefields"][0]
-            grid_width = int(battlefield["width_squares"])
-            grid_height = int(battlefield["height_squares"])
-            if calibration_mode == "EXACT_PLAYABLE_RECT":
-                lhs = rect["width"] * grid_height
-                rhs = rect["height"] * grid_width
-                if abs(lhs - rhs) > max(lhs, rhs) * 0.001:
-                    raise self._error(
-                        "COMBAT_UI_DATA_INVALID",
-                        "The exact gridless-map playable rectangle does not match the battlefield aspect ratio.",
-                        subsystem="combat.gate5.visual_profile",
-                        retry_safe=True,
-                        recommended_action=f"Crop or export the playable map at the {grid_width}:{grid_height} battlefield ratio, then upload it as Exact.",
-                        details={
-                            "battlefield_ratio": f"{grid_width}:{grid_height}",
-                            "playable_rect": rect,
-                            "source_dimensions": {"width": width_px, "height": height_px},
-                        },
-                        status_code=422,
-                    )
-            assignment["calibration"] = {
-                "schema": "TianxiaBattleMapCalibration.v2",
-                "authority": "PRESENTATION_ONLY",
-                "grid_width_squares": grid_width,
-                "grid_height_squares": grid_height,
-                "source_pixel_width": width_px,
-                "source_pixel_height": height_px,
-                "playable_rect_pixels": rect,
-                "fit_mode": calibration_mode,
-                "position_x_percent": 50,
-                "position_y_percent": 50,
-                "asset_sha256": digest,
-            }
-        self.visual_profile_assets_root.mkdir(parents=True, exist_ok=True)
-        destination = self.visual_profile_assets_root / stored_name
-        if not destination.exists():
-            temporary = destination.with_name(destination.name + f".tmp.{os.getpid()}.{secrets.token_hex(4)}")
-            with temporary.open("xb") as handle:
-                handle.write(raw)
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.replace(temporary, destination)
-        elif sha256_file(destination) != digest:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "A saved visual asset failed its content identity check.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=False,
-                recommended_action="Inspect only the Combat/VisualProfile asset directory before retrying.",
-                status_code=409,
-            )
-        from .tabletop import path_write_transaction
-        with path_write_transaction(self.visual_profile_path.with_suffix(".transaction.lock")):
-            profile = self._read_visual_profile()
-            if kind == "background":
-                profile["background"] = assignment
-            else:
-                tokens = dict(profile.get("tokens") or {})
-                tokens[str(actor_id)] = assignment
-                profile["tokens"] = tokens
-            self._write_visual_profile(profile)
-        return self._effective_visual_manifest()
-
-    def reset_visual_upload(self, *, kind: str, actor_id: str | None = None) -> dict[str, Any]:
-        from .tabletop import path_write_transaction
-        with path_write_transaction(self.visual_profile_path.with_suffix(".transaction.lock")):
-            profile = self._read_visual_profile()
-            if kind == "background":
-                profile["background"] = None
-            elif kind == "token":
-                tokens = dict(profile.get("tokens") or {})
-                tokens.pop(str(actor_id or ""), None)
-                profile["tokens"] = tokens
-            else:
-                raise self._error(
-                    "COMBAT_UI_DATA_INVALID",
-                    "The visual reset kind is invalid.",
-                    subsystem="combat.gate5.visual_profile",
-                    retry_safe=True,
-                    recommended_action="Reset the battlefield background or one fighter token.",
-                )
-            self._write_visual_profile(profile)
-        return self._effective_visual_manifest()
-
-    def visual_profile_asset_path(self, stored_name: str) -> Path:
-        if not VISUAL_ASSET_FILE_RE.fullmatch(stored_name):
-            raise self._error(
-                "COMBAT_MATCH_NOT_FOUND",
-                "The requested combat visual asset is unavailable.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=False,
-                recommended_action="Use the image URL returned by the combat visual profile.",
-                status_code=404,
-            )
-        path = self.visual_profile_assets_root / stored_name
-        if not path.is_file() or path.parent.resolve() != self.visual_profile_assets_root.resolve():
-            raise self._error(
-                "COMBAT_MATCH_NOT_FOUND",
-                "The requested combat visual asset is unavailable.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=False,
-                recommended_action="Upload the image again from Combat Setup.",
-                status_code=404,
-            )
-        return path
-
-    def _snapshot_match_visuals(self, match_id: str) -> dict[str, Any]:
-        with Gate3MatchStore(self.userdata_root, match_id).writer_lock():
-            return self._snapshot_match_visuals_reserved(match_id)
-
-    def _snapshot_match_visuals_reserved(self, match_id: str) -> dict[str, Any]:
-        manifest = self._effective_visual_manifest(include_storage=True)
-        match_dir = self._match_dir(match_id)
-        visual_dir = match_dir / "VisualAssets"
-
-        def snapshot_row(row: dict[str, Any], *, prefix: str) -> dict[str, Any]:
-            result = json.loads(json.dumps(row))
-            stored_name = result.pop("storage_file", None)
-            if result.get("source") != "owner_upload" or not stored_name:
-                return result
-            source = self.visual_profile_asset_path(stored_name)
-            visual_dir.mkdir(parents=True, exist_ok=True)
-            destination_name = f"{prefix}_{stored_name}"
-            destination = visual_dir / destination_name
-            if not destination.exists():
-                shutil.copyfile(source, destination)
-            if sha256_file(destination) != result["sha256"]:
-                raise ValueError(f"match visual snapshot identity mismatch: {destination_name}")
-            result["file"] = destination_name
-            result["public_url"] = f"/api/combat/matches/{match_id}/visual-assets/{destination_name}"
-            result["source"] = "match_snapshot"
-            return result
-
-        maps = manifest.get("maps") or []
-        selected_map = next(
-            (row for row in maps if row.get("asset_id") == manifest.get("default_map_asset_id")),
-            maps[0] if maps else None,
-        )
-        map_row = snapshot_row(selected_map, prefix="background") if selected_map else None
-        tokens = {}
-        for projection in self._catalog_cache["projections"]:
-            if not projection.get("primary_combatant"):
-                continue
-            actor_id = projection["runtime_entity_id"]
-            row = next((item for item in manifest.get("tokens", []) if actor_id in (item.get("stable_actor_ids") or [])), None)
-            if row:
-                tokens[actor_id] = snapshot_row(row, prefix=f"token_{actor_id}")
-        return {
-            "schema": MATCH_VISUAL_SCHEMA,
-            "map": map_row,
-            "tokens": tokens,
-            "profile_updated_at": manifest.get("profile", {}).get("updated_at"),
-            "mechanical_authority": False,
-        }
-
-    def match_visual_asset_path(self, match_id: str, filename: str) -> Path:
-        if not re.fullmatch(r"(?:background|token_[A-Za-z0-9_.-]+)_[a-f0-9]{64}\.(?:png|jpg|webp)", filename):
-            raise self._error(
-                "COMBAT_MATCH_NOT_FOUND",
-                "The requested match visual asset is unavailable.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=False,
-                recommended_action="Use the visual URL returned with the match.",
-                match_id=match_id,
-                status_code=404,
-            )
-        root = self._match_dir(match_id) / "VisualAssets"
-        path = root / filename
-        if not path.is_file() or path.parent.resolve() != root.resolve():
-            raise self._error(
-                "COMBAT_MATCH_NOT_FOUND",
-                "The requested match visual asset is unavailable.",
-                subsystem="combat.gate5.visual_profile",
-                retry_safe=False,
-                recommended_action="Use the visual URL returned with the match.",
-                match_id=match_id,
-                status_code=404,
-            )
-        return path
 
     # ------------------------------------------------------------------
     # Catalog and readiness
@@ -1183,127 +601,11 @@ class CombatService:
                 teams.append(team_row)
             return {
                 "schema": "TianxiaFactoryCombatCatalog.v1",
-                "readiness_statuses": list(READINESS_STATUSES),
                 "projections": [],
-                "battlefields": [{**battlefield, "readiness_status": "COMBAT_READY"}],
-                "encounters": [{**encounter, "readiness_status": "COMBAT_READY"}],
+                "battlefields": [battlefield],
+                "encounters": [encounter],
                 "teams": teams,
-                "supported_control_modes": list(CONTROL_MODES),
-                "known_limitations": [
-                    "Only the accepted CL5 2v2 encounter and Sect Training Court are executable in Gate 5.",
-                    "Arbitrary Factory character compilation, roster construction, additional battlefields, tournaments, and direct AI provider transport are deferred.",
-                    "The local controller is deterministic one-step heuristic control and does not search future turns.",
-                ],
             }
-
-    def status(self) -> dict[str, Any]:
-        return {
-            "schema": "TianxiaFactoryCombatServiceStatus.v1",
-            "available": True,
-            "service": "CombatService",
-            "integration_gate": 5,
-            "mechanical_authority": "GATE2_ENGINE",
-            "persistence_authority": "GATE3_JOURNAL_AND_REDUCER",
-            "controller_authority": "GATE4_CONTROLLER",
-            "matches_directory": str(self.matches_root),
-            "catalog_ready": bool(self._catalog_cache["encounters"]),
-            "combat_ready_projection_count": sum(1 for p in self.catalog()["projections"] if p["readiness_status"] == "COMBAT_READY"),
-            "api_auto": self.ai_provider.status() if self.ai_provider is not None else {"ready": False, "provider_id": None},
-            "diagnostic_catalog": DIAGNOSTIC_CATALOG,
-            "performance": self.performance(limit=20),
-        }
-
-    def _portable_catalog_rows(self) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]]]:
-        inventory = self.combatant_library.inventory()
-        projections: list[dict[str, Any]] = []
-        authority: dict[str, dict[str, Any]] = {}
-        seen_runtime_ids: dict[str, str] = {}
-        for entry in inventory.accepted_candidates:
-            actor_id = runtime_actor_id(entry.character_project_id, entry.source_package_sha256)
-            prior = seen_runtime_ids.get(actor_id)
-            if prior is not None and prior != entry.source_package_sha256:
-                raise self._error(
-                    "C3D_RUNTIME_ACTOR_ID_COLLISION",
-                    "Two different installed packages claim the same portable combat actor identity.",
-                    subsystem="combat.c3d.catalog", retry_safe=False,
-                    recommended_action="Remove the conflicting installed package and refresh the combat catalog.",
-                    details={"runtime_actor_id": actor_id, "first": prior, "second": entry.source_package_sha256},
-                    status_code=409,
-                )
-            seen_runtime_ids[actor_id] = entry.source_package_sha256
-            projections.append({
-                "registry_id": entry.entry_id,
-                "runtime_entity_id": actor_id,
-                "display_name": entry.display_name,
-                "cultivation_level": None,
-                "realm": None,
-                "projection_sha256": entry.actor_template_commitment_sha256,
-                "team_id": "team:unassigned",
-                "team_display_name": "Owner Assigned",
-                "team_index": 99,
-                "primary_combatant": True,
-                "owner_id": entry.character_project_id,
-                "character_sheet_identity": entry.combat_sheet_id,
-                "readiness_status": "COMBAT_READY",
-                "owner_status": "Combat Ready",
-                "installed_character": True,
-                "candidate_entry_id": entry.entry_id,
-                "source_package_sha256": entry.source_package_sha256,
-                "project_id": entry.character_project_id,
-                "project_revision": entry.project_revision,
-                "event_head_hash": entry.event_head_hash,
-                "replay_state_hash": entry.replay_state_hash,
-                "content_lock_hash": entry.content_lock_hash,
-                "combat_sheet_commitment_sha256": entry.combat_sheet_commitment_sha256,
-                "mechanics_lock_sha256": entry.mechanics_lock_sha256,
-                "primitive_registry_sha256": entry.primitive_registry_sha256,
-                "runtime_adapter_id": entry.runtime_adapter_id,
-                "runtime_adapter_version": entry.runtime_adapter_version,
-                "runtime_engine_version": entry.runtime_engine_version,
-                "actor_template_commitment_sha256": entry.actor_template_commitment_sha256,
-            })
-            authority[actor_id] = {
-                "resources": {
-                    "qi": {"resource_id": "resource:core.qi", "current": None, "maximum": entry.resource_maxima["resource:core.qi"], "required": True},
-                    "martial_focus": {"resource_id": "resource:core.martial_focus", "current": None, "maximum": entry.resource_maxima["resource:core.martial_focus"], "required": True},
-                },
-                "placement": {"x": 2, "y": 12},
-                "footprint": {**entry.footprint_contract, "editable": False},
-                "token_asset_id": entry.combat_sheet_id,
-                "supported_control_modes": list(CONTROL_MODES),
-                "installed_character": True,
-                "candidate_entry_id": entry.entry_id,
-                "source_package_sha256": entry.source_package_sha256,
-                "project_id": entry.character_project_id,
-            }
-        blocks = [row.model_dump(mode="json") for row in inventory.blocked_candidates]
-        return projections, authority, blocks
-
-    def catalog(self) -> dict[str, Any]:
-        with self._timed("catalog_request", threshold_ms=2000):
-            from .roster_selection import public_catalog
-            payload = public_catalog(json.loads(json.dumps(self._catalog_cache)))
-            authority: dict[str, dict[str, Any]] = {}
-            portable_rows, portable_authority, blocks = self._portable_catalog_rows()
-            existing_ids = {row["runtime_entity_id"] for row in payload["projections"]}
-            for row in portable_rows:
-                if row["runtime_entity_id"] in existing_ids:
-                    raise self._error(
-                        "C3D_RUNTIME_ACTOR_ID_COLLISION",
-                        "An installed Character collides with an existing combat actor identity.",
-                        subsystem="combat.c3d.catalog", retry_safe=False,
-                        recommended_action="Remove the conflicting installed package; built-in actor identities cannot be replaced.",
-                        details={"runtime_actor_id": row["runtime_entity_id"]}, status_code=409,
-                    )
-                payload["projections"].append(row)
-                existing_ids.add(row["runtime_entity_id"])
-            payload["projections"] = sorted(payload["projections"], key=lambda row: row["runtime_entity_id"])
-            authority.update(portable_authority)
-            payload["c3c_p1_setup_authority"] = authority
-            payload["c3c_p1_scope"] = "DYNAMIC_COMBAT_READY_TWO_TEAM_ROSTER"
-            payload["installed_candidate_blocks"] = blocks
-            payload["portable_candidate_count"] = len(portable_rows)
-            return payload
 
     # ------------------------------------------------------------------
     # Integration metadata
@@ -1382,15 +684,6 @@ class CombatService:
             "paused": False,
             "local_auto_running": False,
             "ui_preferences": {},
-            "visual_assets": {
-                "schema": MATCH_VISUAL_SCHEMA,
-                "map": next((row for row in self._effective_visual_manifest().get("maps", []) if row.get("asset_id") == self._effective_visual_manifest().get("default_map_asset_id")), None),
-                "tokens": {
-                    row["runtime_entity_id"]: next((item for item in self._effective_visual_manifest().get("tokens", []) if row["runtime_entity_id"] in (item.get("stable_actor_ids") or [])), None)
-                    for row in self._catalog_cache["projections"] if row.get("primary_combatant")
-                },
-                "mechanical_authority": False,
-            },
             "created_at": _utcnow(),
             "updated_at": _utcnow(),
         }
@@ -1430,22 +723,10 @@ class CombatService:
                 dao = character_dao(sheet_aspect_talents(owner_sheet))
                 policy = controller_policy(dao, actor_id, primary_resource=primary_resource(owner_sheet)) if dao else None
                 if policy is not None:
-                    from .ai_policy import enrich_policy
-                    package = self.combatant_library.install_root / actor_id[len(FACTORY_ACTOR_PREFIX):] / 'current.zip'
-                    policy = enrich_policy(policy, owner_sheet, package)
+                    from .target_knowledge import policy_goal
+                    policy = {**policy, **(policy_goal(policy, owner_sheet) or {})}
                 self._dao_policies[actor_id] = policy
                 return policy
-            for entry in self.combatant_library.inventory().accepted_candidates:
-                if runtime_actor_id(entry.character_project_id, entry.source_package_sha256) != actor_id:
-                    continue
-                with zipfile.ZipFile(self.combatant_library._package_for_entry(entry)) as archive:
-                    owner_sheet = json.loads(archive.read("Tianxia_Owner_Character_Sheet_v1.json"))
-                dao = character_dao(sheet_aspect_talents(owner_sheet))
-                policy = controller_policy(dao, actor_id) if dao else None
-                if policy is not None:
-                    from .ai_policy import enrich_policy
-                    policy = enrich_policy(policy, owner_sheet, self.combatant_library._package_for_entry(entry))
-                break
         except Exception:
             policy = None
         self._dao_policies[actor_id] = policy
@@ -1511,15 +792,6 @@ class CombatService:
             "paused": False,
             "local_auto_running": False,
             "ui_preferences": {},
-            "visual_assets": {
-                "schema": MATCH_VISUAL_SCHEMA,
-                "map": next((row for row in self._effective_visual_manifest().get("maps", []) if row.get("asset_id") == self._effective_visual_manifest().get("default_map_asset_id")), None),
-                "tokens": {
-                    row["runtime_entity_id"]: next((item for item in self._effective_visual_manifest().get("tokens", []) if row["runtime_entity_id"] in (item.get("stable_actor_ids") or [])), None)
-                    for row in self._catalog_cache["projections"] if row.get("primary_combatant")
-                },
-                "mechanical_authority": False,
-            },
             "read_only_default": True,
         }
 
@@ -1767,7 +1039,7 @@ class CombatService:
     # the fight (its genesis, typed bundles, arena, locks) are included so a replaced fight is not mistaken for the old one.
     # The journal only grows: its size, inode and last bytes say which one it is.
     _FINGERPRINT_FILES = ("GenesisState.json", "Typed_Character_Bundles.json", "Arena_Battlefield.json",
-                          "MatchLock.json", RUNTIME_AUTHORITY_FILE, SOURCE_PACKAGE_FILE)
+                          "MatchLock.json")
     _DERIVED_LIMIT = 8
     _JOURNAL_TAIL = 65536
 
@@ -2317,433 +1589,6 @@ class CombatService:
                          and self._mode_for_actor(metadata, session, actor_id) in MANUAL_SUBMIT_MODES)
 
 
-    def preflight_new_fight(self, payload: dict[str, Any]) -> dict[str, Any]:
-        """Read-only C3D-P1 preflight over built-in and verified installed combatants."""
-        catalog = self.catalog()
-        accepted = catalog["encounters"][0]
-        battlefield = next((b for b in catalog["battlefields"] if b.get("stable_id") == payload.get("battlefield_id") and b.get("readiness_status", "COMBAT_READY") == "COMBAT_READY"), None)
-        blockers: list[dict[str, Any]] = []
-        warnings: list[dict[str, Any]] = []
-        if payload.get("encounter_id") != accepted["stable_id"]:
-            blockers.append({"code": "C3C_ENCOUNTER_NOT_EXECUTABLE", "actual": payload.get("encounter_id")})
-        if battlefield is None:
-            blockers.append({"code": "C3C_BATTLEFIELD_NOT_EXECUTABLE", "actual": payload.get("battlefield_id")})
-            battlefield = catalog["battlefields"][0]
-        if payload.get("initiative_method") != "DETERMINISTIC_ACCEPTED":
-            blockers.append({"code": "C3C_INITIATIVE_METHOD_UNSUPPORTED", "actual": payload.get("initiative_method")})
-        seed = str(payload.get("match_seed") or "").strip()
-        if not seed:
-            warnings.append({"code": "C3C_SEED_WILL_BE_GENERATED", "message": "A deterministic seed will be generated only after owner confirmation."})
-        elif len(seed) > 200:
-            blockers.append({"code": "C3C_SEED_INVALID"})
-        ready_rows = {r["runtime_entity_id"]: r for r in catalog["projections"] if r.get("primary_combatant") and r.get("readiness_status") == "COMBAT_READY"}
-        companion_rows = {r["runtime_entity_id"]: r for r in catalog["projections"] if not r.get("primary_combatant")}
-        participants = payload.get("participants") or []
-        supplied_ids = [str(r.get("actor_id") or "") for r in participants]
-        if len(supplied_ids) < 2:
-            blockers.append({"code": "C3C_ROSTER_REQUIRES_TWO_PRIMARY_COMBATANTS"})
-        if len(set(supplied_ids)) != len(supplied_ids):
-            blockers.append({"code": "C3C_DUPLICATE_PRIMARY_COMBATANT", "actors": supplied_ids})
-        for actor_id in supplied_ids:
-            if actor_id in companion_rows:
-                blockers.append({"code": "C3C_COMPANION_NOT_INDEPENDENTLY_SELECTABLE", "actor_id": actor_id})
-            elif actor_id not in ready_rows:
-                blockers.append({"code": "C3C_COMBATANT_NOT_READY", "actor_id": actor_id})
-        team_ids = sorted({str(r.get("team_id") or "") for r in participants if str(r.get("team_id") or "")})
-        from .relations import NEUTRAL_TEAM
-        if len(set(team_ids) - {NEUTRAL_TEAM}) != 2:
-            blockers.append({"code": "C3C_EXACTLY_TWO_NONEMPTY_TEAMS_REQUIRED", "team_ids": team_ids})
-        team_names = {tid: str((payload.get("team_names") or {}).get(tid) or tid)[:120] for tid in team_ids}
-        if NEUTRAL_TEAM in team_names:
-            team_names[NEUTRAL_TEAM] = 'Neutral'
-        grid = SquareGrid(battlefield)
-        occupied: set[tuple[int, int]] = set()
-        normalized: list[dict[str, Any]] = []
-        portable_authorities: list[dict[str, Any]] = []
-        control_modes: dict[str, str] = {}
-        suffixes = {"stamina": ".stamina", "qi": ".qi", "resonance": ".resonance"}
-        for index, row in enumerate(participants):
-            actor_id = str(row.get("actor_id") or "")
-            expected = ready_rows.get(actor_id)
-            installed = bool(expected and expected.get("installed_character"))
-            mode = str(row.get("controller_mode") or "MANUAL")
-            if mode not in CONTROL_MODES:
-                blockers.append({"code": "C3C_CONTROLLER_MODE_UNSUPPORTED", "actor_id": actor_id, "actual": mode})
-            control_modes[actor_id] = mode
-            placement = row.get("placement")
-            position = None
-            if not isinstance(placement, dict) or not isinstance(placement.get("x"), int) or not isinstance(placement.get("y"), int):
-                blockers.append({"code": "C3C_PLACEMENT_REQUIRED", "actor_id": actor_id})
-            else:
-                position = Position.model_validate(placement)
-            if installed:
-                from .footprints import standard_actor_footprint
-                definition = standard_actor_footprint().model_copy(update={
-                    "footprint_id": f"footprint:{actor_id}.1x1",
-                    "source_definition_id": f"system:combat.actor_footprint:{actor_id}",
-                })
-            else:
-                definition, _ = resolve_actor_footprint(actor_id)
-            if int(row.get("footprint_width") or 1) != definition.width_cells or int(row.get("footprint_height") or 1) != definition.height_cells:
-                blockers.append({"code": "C3C_FOOTPRINT_UNSUPPORTED", "actor_id": actor_id})
-            if position is not None:
-                if not grid.placement_legal(position, footprint=definition, occupied_cells=occupied):
-                    blockers.append({"code": "C3C_PLACEMENT_ILLEGAL", "actor_id": actor_id, "placement": placement})
-                else:
-                    occupied.update(grid.footprint_cells(position, definition))
-            allowed_token = expected.get("character_sheet_identity") if expected else None
-            token_id = row.get("token_asset_id") or allowed_token
-            if expected and token_id != allowed_token:
-                blockers.append({"code": "C3C_TOKEN_BINDING_UNSUPPORTED", "actor_id": actor_id})
-            actual_resources: dict[str, int] = {}
-            owner_resources: dict[str, int | None] = {}
-            source_authority = None
-            if installed and expected:
-                qi_present = "qi_current" in row and row.get("qi_current") is not None
-                mf_present = "martial_focus_current" in row and row.get("martial_focus_current") is not None
-                if not qi_present or not mf_present:
-                    blockers.append({"code": "C3D_CURRENT_RESOURCE_INITIALIZATION_REQUIRED", "actor_id": actor_id, "required": ["qi_current", "martial_focus_current"]})
-                qi = row.get("qi_current")
-                mf = row.get("martial_focus_current")
-                try:
-                    validation = self.combatant_library.validate_resource_initialization(
-                        expected["candidate_entry_id"],
-                        qi_current=int(qi) if qi_present else None,
-                        martial_focus_current=int(mf) if mf_present else None,
-                        provenance_kind="ENCOUNTER_AUTHORITY",
-                        provenance_id=f"c3d-preflight:{seed or 'pending'}:{index}",
-                    )
-                except Exception as exc:
-                    validation = None
-                    blockers.append({"code": "C3D_RESOURCE_INITIALIZATION_INVALID", "actor_id": actor_id, "reason": str(exc)})
-                if validation is not None and not validation.valid:
-                    blockers.append({"code": "C3D_RESOURCE_INITIALIZATION_INVALID", "actor_id": actor_id, "details": list(validation.unresolved_requirements)})
-                if validation is not None and validation.valid:
-                    entry = self.combatant_library.candidate(expected["candidate_entry_id"])
-                    package = self.combatant_library._package_for_entry(entry)
-                    authority = build_runtime_authority(
-                        entry, package, qi_current=int(qi), martial_focus_current=int(mf),
-                        provenance_id=f"c3d-preflight:{seed or 'pending'}:{index}",
-                    )
-                    if authority.runtime_actor_id != actor_id:
-                        blockers.append({"code": "C3D_RUNTIME_ACTOR_ID_MISMATCH", "actor_id": actor_id})
-                    else:
-                        portable_authorities.append(authority.model_dump(mode="json", by_alias=True))
-                        actual_resources = {"resource:core.qi": int(qi), "resource:core.martial_focus": int(mf)}
-                        owner_resources = {"qi": int(qi), "martial_focus": int(mf), "stamina": None, "resonance": None}
-                        source_authority = {
-                            "candidate_entry_id": entry.entry_id, "project_id": entry.character_project_id,
-                            "package_sha256": entry.source_package_sha256, "project_revision": entry.project_revision,
-                            "event_head_hash": entry.event_head_hash, "replay_state_hash": entry.replay_state_hash,
-                            "content_lock_hash": entry.content_lock_hash, "combat_sheet_id": entry.combat_sheet_id,
-                            "combat_sheet_commitment_sha256": entry.combat_sheet_commitment_sha256,
-                            "mechanics_lock_sha256": entry.mechanics_lock_sha256,
-                            "primitive_registry_sha256": entry.primitive_registry_sha256,
-                            "runtime_adapter_id": entry.runtime_adapter_id,
-                            "runtime_adapter_version": entry.runtime_adapter_version,
-                            "runtime_engine_version": entry.runtime_engine_version,
-                            "actor_template_commitment_sha256": entry.actor_template_commitment_sha256,
-                        }
-            else:
-                template_resources = {}
-                for owner_name, suffix in suffixes.items():
-                    resource_id = next((rid for rid in template_resources if rid.endswith(suffix)), None)
-                    requested = int(row.get(f"{owner_name}_current") or 0)
-                    if resource_id is None:
-                        if requested != 0:
-                            blockers.append({"code": "C3C_RESOURCE_NOT_POSSESSED", "actor_id": actor_id, "resource": owner_name})
-                        owner_resources[owner_name] = None
-                    else:
-                        maximum = int(template_resources[resource_id].maximum)
-                        if requested < 0 or requested > maximum:
-                            blockers.append({"code": "C3C_RESOURCE_OUT_OF_RANGE", "actor_id": actor_id, "resource": owner_name, "maximum": maximum, "actual": requested})
-                        actual_resources[resource_id] = requested
-                        owner_resources[owner_name] = requested
-            normalized.append({
-                "actor_id": actor_id, "participant_kind": "PRIMARY_COMBATANT",
-                "display_name": expected.get("display_name") if expected else actor_id,
-                "character_sheet_identity": allowed_token,
-                "projection_sha256": expected.get("projection_sha256") if expected else None,
-                "team_id": row.get("team_id"), "team_display_name": team_names.get(str(row.get("team_id")), str(row.get("team_id"))),
-                "starting_resources": owner_resources, "actual_resources": {k: actual_resources[k] for k in sorted(actual_resources)},
-                "controller_mode": mode, "token_asset_id": token_id,
-                "footprint": {"footprint_id": definition.footprint_id, "width": definition.width_cells, "height": definition.height_cells},
-                "placement": placement, "installed_character": installed, "source_authority": source_authority,
-            })
-        if len(portable_authorities) > 1:
-            blockers.append({"code": "C3D_P1_SINGLE_PORTABLE_RUNTIME_CANDIDATE_ONLY"})
-        calibration = payload.get("grid_calibration") or {}
-        expected_calibration = {"mode":"AUTHORITATIVE_GATE2_GRID","width":battlefield["width_squares"],"height":battlefield["height_squares"],"square_size_ft":battlefield["square_size_ft"],"centered_tokens":True}
-        if calibration != expected_calibration: blockers.append({"code":"C3C_GRID_CALIBRATION_MISMATCH","expected":expected_calibration,"actual":calibration})
-        # C3D fields are package-contract authority and therefore appear only when
-        # at least one verified portable runtime participant is present.  Built-in
-        # C3C-P3 fights retain their exact accepted preflight and setup surface.
-        has_portable_runtime = bool(portable_authorities)
-        if not has_portable_runtime:
-            for participant in normalized:
-                participant.pop("installed_character", None)
-                participant.pop("source_authority", None)
-        report = {
-            "schema": "TianxiaFactory.C3DPreflight.v1" if has_portable_runtime else "TianxiaFactory.C3CPreflight.v3",
-            "scope": "PORTABLE_CHARACTER_TO_DYNAMIC_LIVE_COMBAT" if has_portable_runtime else "DYNAMIC_COMBAT_READY_TWO_TEAM_ROSTER",
-            "read_only":True,"writes_performed":0,"match_created":False,"controller_lock_created":False,"snapshot_created":False,"dice_rolls":0,"persisted_combat_events":0,
-            "encounter":{"stable_id":accepted["stable_id"],"display_name":accepted["display_name"]},
-            "battlefield":{"stable_id":battlefield["stable_id"],"content_sha256":canonical_sha256(battlefield)},
-            "primary_actor_ids":sorted(supplied_ids),
-            "included_companion_ids":sorted([r["actor_id"] for r in normalized if r["participant_kind"]=="INCLUDED_COMPANION"]),
-            "teams":[{"team_id":tid,"display_name":team_names[tid]} for tid in team_ids],
-            "participants":sorted(normalized,key=lambda x:x["actor_id"]),
-            "grid_calibration":calibration,"initiative_method":payload.get("initiative_method"),"match_seed":seed or None,
-            "maximum_rounds":int(payload.get("maximum_rounds") or 20),
-            "control_modes":{k:control_modes[k] for k in sorted(control_modes)},
-            "blockers":blockers,"warnings":warnings,"ready":not blockers,
-        }
-        if has_portable_runtime:
-            report["portable_runtime_authorities"] = sorted(portable_authorities, key=lambda x:x["runtime_actor_id"])
-        source={k:v for k,v in report.items() if k not in {"warnings","blockers","ready"}}
-        report["preflight_commitment"]=canonical_sha256(source)
-        return report
-
-    def create_confirmed_fight(self, payload: dict[str, Any]) -> dict[str, Any]:
-        if payload.get("owner_confirmed") is not True:
-            raise self._error(
-                "C3C_OWNER_CONFIRMATION_REQUIRED",
-                "Confirm Create Fight before persistent match records are written.",
-                subsystem="combat.c3c.creation",
-                retry_safe=True,
-                recommended_action="Review the no-write preflight and explicitly confirm Create Fight.",
-                status_code=409,
-            )
-        preflight = self.preflight_new_fight(payload)
-        if not preflight["ready"]:
-            raise self._error(
-                "C3C_PREFLIGHT_BLOCKED",
-                "The fight cannot be created until every preflight blocker is resolved.",
-                subsystem="combat.c3c.preflight",
-                retry_safe=True,
-                recommended_action="Correct the listed team, placement, resource, battlefield, grid, or controller fields.",
-                details={"blockers": preflight["blockers"]},
-                status_code=409,
-            )
-        if payload.get("preflight_commitment") != preflight["preflight_commitment"]:
-            raise self._error(
-                "C3C_PREFLIGHT_STALE",
-                "The confirmed setup no longer matches the reviewed preflight.",
-                subsystem="combat.c3c.creation",
-                retry_safe=True,
-                recommended_action="Run the preflight again and confirm the unchanged setup.",
-                status_code=409,
-            )
-        seed = str(payload.get("match_seed") or f"C3C-{secrets.token_hex(16)}").strip()
-        setup_binding = {
-            "schema": "TianxiaFactory.C3CMatchSetupBinding.v1",
-            "preflight_commitment": preflight["preflight_commitment"],
-            "participants": preflight["participants"],
-            "primary_actor_ids": preflight["primary_actor_ids"],
-            "included_companion_ids": preflight["included_companion_ids"],
-            "teams": preflight["teams"],
-            "battlefield": preflight["battlefield"],
-            "grid_calibration": preflight["grid_calibration"],
-            "initiative_method": preflight["initiative_method"],
-            "maximum_rounds": preflight["maximum_rounds"],
-        }
-        if preflight.get("portable_runtime_authorities"):
-            setup_binding["portable_runtime_authorities"] = preflight["portable_runtime_authorities"]
-        try:
-            return self.create_match(
-                encounter_id=payload["encounter_id"],
-                display_name=payload.get("display_name"),
-                match_seed=seed,
-                control_modes=preflight["control_modes"],
-                maximum_rounds=preflight["maximum_rounds"],
-                creation_key=str(payload["idempotency_key"]),
-                setup_binding=setup_binding,
-            )
-        except CombatServiceError:
-            raise
-        except Exception as exc:
-            raise self._error(
-                "C3C_ATOMIC_CREATION_FAILED",
-                "The fight could not be created; no partial match was retained.",
-                subsystem="combat.c3c.creation",
-                retry_safe=True,
-                recommended_action="Review the setup and retry the same confirmed request.",
-                details={"reason": str(exc)},
-                status_code=409,
-            ) from exc
-
-    def create_match(
-        self,
-        *,
-        encounter_id: str,
-        display_name: str | None,
-        match_seed: str | None,
-        control_modes: dict[str, str],
-        maximum_rounds: int = 20,
-        creation_key: str | None = None,
-        setup_binding: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        catalog = self.catalog()
-        accepted = catalog["encounters"][0]
-        participants = (setup_binding or {}).get("participants", [])
-        if encounter_id != accepted["stable_id"]:
-            raise self._error(
-                "COMBAT_CONTENT_NOT_READY",
-                "This sample match is no longer available for new fights.",
-                subsystem="combat.gate5.catalog",
-                retry_safe=False,
-                recommended_action="Choose a current match from the fight list or set up your own teams.",
-                details={"requested": encounter_id, "accepted": accepted["stable_id"]},
-                status_code=409,
-            )
-        seed = (match_seed or f"GATE5-{secrets.token_hex(16)}").strip()
-        if not seed or len(seed) > 200:
-            raise self._error(
-                "COMBAT_UI_DATA_INVALID",
-                "The match seed must contain 1–200 characters.",
-                subsystem="combat.gate5.setup",
-                retry_safe=True,
-                recommended_action="Use the generated seed or enter a shorter explicit seed.",
-            )
-        valid_actor_ids = {p["runtime_entity_id"] for p in self.catalog()["projections"] if p.get("primary_combatant")}
-        supplied = set(control_modes)
-        if not supplied.issubset(valid_actor_ids) or any(mode not in CONTROL_MODES for mode in control_modes.values()):
-            raise self._error(
-                "COMBAT_CONTROL_MODE_INVALID",
-                "One or more participant control-mode assignments are invalid.",
-                subsystem="combat.gate5.setup",
-                retry_safe=True,
-                recommended_action="Assign only catalog primary combatants to supported control modes.",
-                details={"valid_actor_ids": sorted(valid_actor_ids), "supported_modes": list(CONTROL_MODES)},
-            )
-        setup_sha = canonical_sha256(setup_binding or {})
-        if creation_key:
-            for existing in self.list_matches():
-                try:
-                    existing_metadata = self._read_metadata(existing["match_id"])
-                except Exception:
-                    continue
-                if existing_metadata.get("c3c_creation_key") != creation_key:
-                    continue
-                if existing_metadata.get("c3c_setup_binding_sha256") != setup_sha:
-                    raise self._error(
-                        "C3C_IDEMPOTENCY_CONFLICT",
-                        "That creation key was already used for a different fight setup.",
-                        subsystem="combat.c3c.creation", retry_safe=False,
-                        recommended_action="Use the existing match or a new idempotency key.", status_code=409,
-                    )
-                return self.get_match(existing["match_id"])
-        with self._timed("match_creation", threshold_ms=3000):
-            try:
-                participants = (setup_binding or {}).get("participants", [])
-                genesis_setup = {row["actor_id"]: {"placement": row["placement"], "resources": row.get("actual_resources") or {}} for row in participants}
-                roster_setup = {
-                    "primary_actor_ids": [row["actor_id"] for row in participants if row.get("participant_kind") == "PRIMARY_COMBATANT"],
-                    "team_by_actor": {row["actor_id"]: row["team_id"] for row in participants},
-                    "starting_positions": {row["actor_id"]: row["placement"] for row in participants},
-                }
-                if not participants:
-                    rows = catalog['projections']
-                    roster_setup = {
-                        'primary_actor_ids': [row['runtime_entity_id'] for row in rows
-                                              if row.get('primary_combatant') and not row.get('installed_character')],
-                        'team_by_actor': {row['runtime_entity_id']: row['team_id'] for row in rows
-                                          if not row.get('installed_character')},
-                        'starting_positions': catalog['battlefields'][0]['starting_positions'],
-                    }
-                runtime_docs = list((setup_binding or {}).get("portable_runtime_authorities") or [])
-                if len(runtime_docs) > 1:
-                    raise ValueError("C3D_P1_SINGLE_PORTABLE_RUNTIME_CANDIDATE_ONLY")
-                runtime_doc = runtime_docs[0] if runtime_docs else None
-                source_package = None
-                if runtime_doc is not None:
-                    authority = PortableRuntimeAuthority.model_validate(runtime_doc)
-                    entry = self.combatant_library.candidate(authority.candidate_entry_id)
-                    if entry.source_package_sha256 != authority.package_sha256 or entry.character_project_id != authority.project_id:
-                        raise ValueError("C3D_INSTALLED_PACKAGE_AUTHORITY_CHANGED")
-                    source_package = self.combatant_library._package_for_entry(entry)
-                    rebuilt = build_runtime_authority(
-                        entry, source_package,
-                        qi_current=authority.bundle.resource_initialization.qi_current,
-                        martial_focus_current=authority.bundle.resource_initialization.martial_focus_current,
-                        provenance_id=authority.bundle.resource_initialization.provenance_id,
-                    )
-                    if rebuilt.authority_sha256 != authority.authority_sha256:
-                        raise ValueError("C3D_PREFLIGHT_RUNTIME_AUTHORITY_STALE")
-                session = self.persistence.create_match(
-                    match_seed=seed, maximum_rounds=maximum_rounds,
-                    genesis_setup=genesis_setup or None, roster_setup={**roster_setup, "rules": {"zero_hp": "dying_2024", "finalized_turns": "skip_finalized_v1"}},
-                    runtime_authority=runtime_doc, source_package=source_package,
-                )
-            except (FileExistsError, CombatGate1Error, ValueError) as exc:
-                diagnostic = getattr(exc, "diagnostic", None)
-                diagnostic_code = getattr(diagnostic, "code", None)
-                duplicate = isinstance(exc, FileExistsError)
-                if duplicate and creation_key:
-                    for existing in self.list_matches():
-                        try:
-                            metadata = self._read_metadata(existing["match_id"])
-                        except Exception:
-                            continue
-                        if metadata.get("c3c_creation_key") == creation_key:
-                            if metadata.get("c3c_setup_binding_sha256") != canonical_sha256(setup_binding or {}):
-                                raise self._error(
-                                    "C3C_IDEMPOTENCY_CONFLICT",
-                                    "That creation key was already used for a different fight setup.",
-                                    subsystem="combat.c3c.creation",
-                                    retry_safe=False,
-                                    recommended_action="Use the existing match or a new idempotency key.",
-                                    status_code=409,
-                                )
-                            return self.get_match(existing["match_id"])
-                raise self._error(
-                    "COMBAT_UI_DATA_INVALID" if duplicate else "COMBAT_CONTENT_NOT_READY",
-                    (
-                        "That deterministic seed already identifies an existing match directory."
-                        if duplicate
-                        else "The accepted combat match could not be created from the exact bound content."
-                    ),
-                    subsystem="combat.gate5.setup" if duplicate else "combat.gate5.persistence",
-                    retry_safe=duplicate,
-                    recommended_action=(
-                        "Resume the existing match from the match list or generate a new seed."
-                        if duplicate
-                        else "Restore the exact Gate 5 source/content checkpoint and inspect the bound-content diagnostic."
-                    ),
-                    details={"seed": seed, "underlying_code": diagnostic_code, "reason": str(exc)},
-                    status_code=409,
-                ) from exc
-            modes = {actor_id: control_modes.get(actor_id, "MANUAL") for actor_id in sorted(control_modes)}
-            match_visuals = self._snapshot_match_visuals(session.match_id)
-            metadata = {
-                "schema": INTEGRATION_SCHEMA,
-                "integration_schema_version": "1.0.0",
-                "match_id": session.match_id,
-                "display_name": (display_name or accepted["display_name"]).strip()[:240],
-                "encounter_id": accepted["stable_id"],
-                "battlefield_id": accepted["battlefield_id"],
-                "participant_control_modes": modes,
-                "paused": False,
-                "local_auto_running": False,
-                "ui_preferences": {},
-                "visual_assets": match_visuals,
-                "c3c_creation_key": creation_key,
-                "c3c_setup_binding": setup_binding,
-                "c3c_setup_binding_sha256": canonical_sha256(setup_binding or {}) if setup_binding is not None else None,
-                "created_at": _utcnow(),
-                "updated_at": _utcnow(),
-            }
-            if (setup_binding or {}).get("portable_runtime_authorities"):
-                metadata["c3c_preflight_commitment"] = (setup_binding or {}).get("preflight_commitment")
-            try:
-                self._write_metadata(session.match_id, metadata)
-                if setup_binding is not None:
-                    self._verify_committed_setup(session, setup_binding)
-            except Exception:
-                shutil.rmtree(session.store.match_dir, ignore_errors=True)
-                raise
-        return self._match_view(session, metadata)
-
     def _catalog_with_factory_fighters(self, match_id: str, *, engine,
                                        include_actions: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
         """Display catalog, from the loaded fight.
@@ -2814,11 +1659,11 @@ class CombatService:
 
     def _compile_factory(self, project_id: str, *, sheet: dict[str, Any] | None = None,
                          **kwargs: Any) -> dict[str, Any]:
-        """Compile a factory owner from its installed package.
+        """Compile a factory owner from its sheet.
 
         ``sheet``: an already-decorated owner sheet (a continued source
-        acquisition); otherwise the table projection of the installed package.
-        The installed package is the finished character. Its creation state is not routed through
+        acquisition); otherwise the table projection of the character's sheet.
+        The sheet is the finished character. Its creation state is not routed through
         authority_projection: that bridge requires whole-creation readiness and recorded pools, which
         finished Factory characters do not have, so it refused every fight for them (FIGHTROUTE1).
         """
@@ -2828,29 +1673,28 @@ class CombatService:
         return compile_character(sheet, **kwargs)
 
     def require_factory_character(self, project_id: str) -> Path:
-        """The installed package of a finished character, or the standard "not installed" error.
+        """The sheet file of a finished character, or the standard "not installed" error.
 
         Table screens that read only the character's own saved table record (its notes, its buttons) call this
         instead of building the whole owner sheet; _factory_owner_sheet shares it so both refuse the same
         characters with the same message.
         """
-        package = self.combatant_library.install_root / project_id / "current.zip"
-        if not package.is_file() or "/" in project_id or ".." in project_id:
+        path = self.characters_root / f"{project_id}.json"
+        if not path.is_file():
             raise self._error(
                 "COMBAT_CONTENT_NOT_READY", "That character is not installed on this machine.",
                 subsystem="combat.factory", retry_safe=False,
                 recommended_action="Finalize the character first; finished characters are installed automatically.",
                 details={"project_id": project_id}, status_code=404,
             )
-        return package
+        return path
 
     def _factory_installed_sheet(self, project_id: str, *, table_settings: dict[str, Any] | None = None) -> dict[str, Any]:
         """Read the installed sheet with its table display name."""
-        with zipfile.ZipFile(self.require_factory_character(project_id)) as archive:
-            sheet = json.loads(archive.read("Tianxia_Owner_Character_Sheet_v1.json"))
+        sheet = json.loads(self.require_factory_character(project_id).read_text(encoding="utf-8"))
         renamed = self._table_name(project_id) if table_settings is None else table_settings.get("display_name")
         if renamed:
-            # The owner's name for it at the table (owner 2026-09-27); the sealed package is not rewritten.
+            # The owner's name for it at the table (owner 2026-09-27); the sheet file is not rewritten.
             sheet["identity"] = {**(sheet.get("identity") or {}), "display_name": renamed, "name": renamed}
         return sheet
 
@@ -2931,8 +1775,7 @@ class CombatService:
     def factory_characters(self) -> list[dict[str, Any]]:
         """Installed finished characters that can be compiled into fighters.
 
-        Each owner sheet is several megabytes, so a row is remembered per
-        installed package and re-read only when that package file changes.
+        A row is remembered per sheet and re-read only when that file changes.
         Rows also carry the fighter picker's read-only card fields (paths, path,
         subpath, Aspects, edited_at; combat/fighter_picker.py).
         """
@@ -2940,21 +1783,21 @@ class CombatService:
 
         cache = self.__dict__.setdefault("_factory_character_rows", {})
         rows = []
-        for pointer in sorted(self.combatant_library.install_root.glob("*/current.zip")) if self.combatant_library.install_root.is_dir() else []:
+        for pointer in sorted(self.characters_root.glob("*.json")):
             stat = pointer.stat()
-            key = (stat.st_mtime_ns, stat.st_size, self._table_name(pointer.parent.name), self._table_overlay_key(pointer.parent.name))
+            key = (stat.st_mtime_ns, stat.st_size, self._table_name(pointer.stem), self._table_overlay_key(pointer.stem))
             cached = cache.get(pointer)
-            edited = edited_at(pointer, self.userdata_root / "tabletop_buttons" / f"{pointer.parent.name}.json")
+            edited = edited_at(pointer, self.userdata_root / "tabletop_buttons" / f"{pointer.stem}.json")
             if cached and cached[0] == key:
                 rows.append({**cached[1], "paths": list(cached[1]["paths"]), "edited_at": edited})
                 continue
             try:
-                sheet = self._factory_owner_sheet(pointer.parent.name, refresh=False)  # a list row needs no rebuild
+                sheet = self._factory_owner_sheet(pointer.stem, refresh=False)  # a list row needs no rebuild
             except Exception:
                 continue
             identity = sheet.get("identity") or {}
-            row = {"project_id": pointer.parent.name, "actor_id": FACTORY_ACTOR_PREFIX + pointer.parent.name,
-                   "display_name": identity.get("display_name") or identity.get("name") or pointer.parent.name,
+            row = {"project_id": pointer.stem, "actor_id": FACTORY_ACTOR_PREFIX + pointer.stem,
+                   "display_name": identity.get("display_name") or identity.get("name") or pointer.stem,
                    "cultivation_level": identity.get("cultivation_level"),
                    **card_fields(sheet)}
             cache[pointer] = (key, row)
@@ -3327,7 +2170,6 @@ class CombatService:
             "paused": False,
             "local_auto_running": False,
             "ui_preferences": {},
-            "visual_assets": self._snapshot_match_visuals(session.match_id),
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],
                 "bundles": [{"actor_id": b["actor_id"], "typed_authority_sha256": b["typed_authority_sha256"],
@@ -3342,38 +2184,6 @@ class CombatService:
             shutil.rmtree(session.store.match_dir, ignore_errors=True)
             raise
         return self._match_view(session, metadata)
-
-    def _verify_committed_setup(self, session: Gate4PersistentSession, setup_binding: dict[str, Any]) -> None:
-        for row in setup_binding.get("participants", []):
-            actor = session.engine.state.actors[row["actor_id"]]
-            if actor.position.model_dump(mode="json") != row["placement"]:
-                raise ValueError(f"C3C_GENESIS_COMMITMENT_MISMATCH:{actor.entity_id}:placement")
-            for resource_id, expected in (row.get("actual_resources") or {}).items():
-                if actor.resources.get(resource_id) != expected:
-                    raise ValueError(f"C3C_GENESIS_COMMITMENT_MISMATCH:{actor.entity_id}:{resource_id}")
-        battlefield = self._catalog_cache["battlefields"][0]
-        if setup_binding.get("battlefield", {}).get("stable_id") != battlefield["stable_id"]:
-            raise ValueError("C3C_GENESIS_COMMITMENT_MISMATCH:battlefield")
-        expected_calibration = {"mode": "AUTHORITATIVE_GATE2_GRID", "width": battlefield["width_squares"], "height": battlefield["height_squares"], "square_size_ft": battlefield["square_size_ft"], "centered_tokens": True}
-        if setup_binding.get("grid_calibration") != expected_calibration:
-            raise ValueError("C3C_GENESIS_COMMITMENT_MISMATCH:grid_calibration")
-        for row in setup_binding.get("participants", []):
-            if row.get("installed_character"):
-                from .footprints import standard_actor_footprint
-                definition = standard_actor_footprint().model_copy(update={
-                    "footprint_id": f"footprint:{row['actor_id']}.1x1",
-                    "source_definition_id": f"system:combat.actor_footprint:{row['actor_id']}",
-                })
-            else:
-                definition, _ = resolve_actor_footprint(row["actor_id"])
-            expected_fp = {"footprint_id": definition.footprint_id, "width": definition.width_cells, "height": definition.height_cells}
-            if row.get("footprint") != expected_fp:
-                raise ValueError(f"C3C_GENESIS_COMMITMENT_MISMATCH:{row['actor_id']}:footprint")
-            if row.get("token_asset_id") != row.get("character_sheet_identity"):
-                raise ValueError(f"C3C_GENESIS_COMMITMENT_MISMATCH:{row['actor_id']}:token")
-        metadata = self._read_metadata(session.match_id, session)
-        if metadata.get("c3c_setup_binding_sha256") != canonical_sha256(setup_binding):
-            raise ValueError("C3C_GENESIS_COMMITMENT_MISMATCH:metadata")
 
     def _unreadable_save_name(self, match_id: str) -> str:
         """A plain name for a saved fight that cannot be opened; never its internal ID."""
@@ -3869,17 +2679,11 @@ class CombatService:
 
     @staticmethod
     def _clone_engine(source_root: Path, engine: Gate4ControllerEngine) -> Gate4ControllerEngine:
-        runtime_authority = (
-            engine.runtime_authority.model_dump(mode="json")
-            if getattr(engine, "runtime_authority", None) is not None
-            else None
-        )
         clone = Gate4ControllerEngine.from_boundary(
             source_root, engine.state,
             [event.model_copy(deep=True) for event in engine.events],
             [roll.model_copy(deep=True) for roll in engine.rolls],
             commanded_cui_this_turn=engine._commanded_cui_this_turn,
-            runtime_authority=runtime_authority,
             typed_bundles=tuple(getattr(engine, "typed_bundle_documents", ()) or ()),
             battlefield=getattr(engine, "battlefield_document", None),
             actor_footprints=engine.actor_footprints,
@@ -5062,12 +3866,10 @@ class CombatService:
         if state.terminal_result is None:
             raise self._error("COMBAT_MATCH_NOT_COMPLETE", "A final summary is available only after the fight is complete.", subsystem="combat.gate5.summary", retry_safe=True, recommended_action="Continue the fight to its end.", match_id=match_id, status_code=409)
         metadata = self._read_metadata(match_id, session)
-        setup = metadata.get("c3c_setup_binding") or {}
-        teams = {row.get("team_id"): row.get("display_name") for row in setup.get("teams", [])}
         fighters = sorted(state.actors.values(), key=lambda row: row.entity_id)
         return {
             "schema": "TianxiaFactoryCombatFinalSummary.v1", "match_id": match_id,
-            "teams": teams or setup.get("team_names") or metadata.get("team_names") or {},
+            "teams": metadata.get("team_names") or {},
             "terminal_result": state.terminal_result.model_dump(mode="json"), "rounds": state.round_number,
             "actors": [{
                 "entity_id": actor.entity_id, "display_name": actor.display_name, "team_id": actor.team_id,

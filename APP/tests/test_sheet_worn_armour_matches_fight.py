@@ -25,8 +25,6 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
-from pathlib import Path
-from zipfile import ZipFile
 
 import pytest
 
@@ -48,7 +46,7 @@ def _service(tmp_path):
 
 
 def _artifacts_for(sheet, *, equipment=True):
-    """Synthetic ledger and sealed display mapping for the sheet under test."""
+    """Synthetic ledger, packets and display contract for the sheet under test."""
     stats = sheet['ability_scores_and_statistics']
     armor_class = stats['armor_class']
     printed = json.loads((ROOT / 'authority/typed_mechanics/rules_text.json').read_text())['SHIELD_BASE_SHIELD_TRAINING']
@@ -64,15 +62,9 @@ def _artifacts_for(sheet, *, equipment=True):
                        'anchor': 'SHIELD_BASE_SHIELD_TRAINING',
                        'source_hash': __import__('hashlib').sha256(printed.encode()).hexdigest()},
         })
-    contract = {'schema_version': 'TianxiaFoundry.CharacterSheetDisplayContract.v1',
-                'canonical_project_id': 'synthetic-ac', 'typed_choice_snapshot_sha256': 'synthetic-snapshot',
-                'rules': rules}
     ledger = {
-        'readiness': {'advancement': 'ADVANCEMENT_READY'},
         'character': {'character_id': 'synthetic-ac', 'name': 'Test fighter', 'cl': 10, 'pb': 4,
                       'path': 'Body Refining', 'key_ability': 'STR'},
-        'typed_none': {name: {'state': 'none', 'source_backed': True}
-                       for name in ('method', 'foundation', 'manuals', 'equipment', 'forged_techniques', 'immortal_arts')},
         'core_stats': {
             'ac_base': int(armor_class['base_value']),
             'ac_active': int(armor_class.get('value') or armor_class['base_value']),
@@ -88,35 +80,20 @@ def _artifacts_for(sheet, *, equipment=True):
     if equipment:
         ledger['automatic_aspect_components'] = [{'component_id': 'SHIELD_BASE_SHIELD_TRAINING', 'name': 'Shield Training'}]
         ledger['equipment'] = [{'starting_kit': sheet['equipment'][0]['starting_kit']}]
-    return {
-        'Character_Master_Ledger.json': ledger,
-        'Rules_Selection_Packets.json': {'packets': []},
-        'Projection_Provenance_Map.json': {'typed_choice_snapshot': {'snapshot_sha256': 'synthetic-snapshot'},
-                                           'project_display_contract': contract},
-        'Projection_Coverage_Report.json': {'valid': True},
-        'Projection_Diagnostics.json': {'valid': True},
-    }
+    return ledger, {'packets': []}, {'rules': rules, 'earned_feature_occurrences': []}
 
 
 def _published_sheet(tmp_path, sheet, project_id='abcdef12'):
     """The owner-facing sheet exactly as the service publishes it."""
-    return _written_sheet(tmp_path, sheet, project_id)[0]['ability_scores_and_statistics']
+    return _written_sheet(tmp_path, sheet, project_id)['ability_scores_and_statistics']
 
 
 def _written_sheet(tmp_path, sheet, project_id='abcdef12'):
-    """The owner-facing sheet as it is actually SAVED: the snapshot plus the document read back from disk.
-
-    ``_build_snapshot`` writes ``Tianxia_Owner_Character_Sheet_v1.json`` and that file -- not the
-    in-memory dict -- is what the compiler is handed on the next fight, so the round-trip tests must
-    read it back rather than trust the object the service happened to return.
-    """
+    """The owner-facing sheet as it is actually SAVED: the document read back from disk, which the fight reads."""
     service = _service(tmp_path)
-    _snapshot, artifact = service._build_snapshot(
-        project={'project_id': project_id, 'revision': 1, 'user_locks': []},
-        artifacts=_artifacts_for(sheet),
-        projection_status={'status': 'READY', 'projection_id': f'MMX73-{project_id}'},
-    )
-    return json.loads(Path(artifact['path']).read_text(encoding='utf-8')), artifact
+    service.write(project_id, service._build_snapshot(
+        {'project_id': project_id, 'revision': 1, 'user_locks': []}, *_artifacts_for(sheet)))
+    return json.loads(service.path(project_id).read_text(encoding='utf-8'))
 
 
 def _heavy_and_shield(strength):
@@ -140,11 +117,10 @@ def _projected_sheet(feature):
 
 
 def _install_sheet(tmp_path, sheet, pid='hero'):
-    """Install a synthetic sheet as a portable character package."""
-    folder = tmp_path / 'portable_characters' / pid
+    """Install a synthetic sheet as a finished character."""
+    folder = tmp_path / 'character_sheets'
     folder.mkdir(parents=True)
-    with ZipFile(folder / 'current.zip', 'w') as archive:
-        archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(sheet))
+    (folder / f'{pid}.json').write_text(json.dumps(sheet))
 
 
 # ------------------------------------------------------------------ NEW-1: the Strength Speed penalty
@@ -223,8 +199,7 @@ def test_sheet_and_fight_agree_across_the_strength_requirement(tmp_path, strengt
 def test_the_published_sheet_still_compiles_to_the_same_actor(tmp_path):
     """The new fields are published *beside* the compiler's inputs, never over them.
 
-    This sheet is written as ``Tianxia_Owner_Character_Sheet_v1.json`` and is exactly what the compiler
-    reads next time: ``_ac_basis`` recovers the unarmored basis from ``armor_class.base_value``/``value``
+    This sheet is exactly what the compiler reads next time: ``_ac_basis`` recovers the unarmored basis from ``armor_class.base_value``/``value``
     and the Strength penalty is subtracted from ``speed.walking_ft``.  If the fix had overwritten either,
     the fight would count the penalty twice (10 ft) or fold the armour into the always-on bonuses.
 
@@ -233,9 +208,8 @@ def test_the_published_sheet_still_compiles_to_the_same_actor(tmp_path):
     the published fields away, so it never exercised the file the fight really reads.
     """
     sheet = _heavy_and_shield(strength=10)
-    written, artifact = _written_sheet(tmp_path, sheet)
+    written = _written_sheet(tmp_path, sheet)
     statistics = written['ability_scores_and_statistics']
-    assert Path(artifact['path']).is_file(), "the service must have written the owner sheet"
     recompiled = compile_character(written, actor_id='actor:mmx73')['actor_template']
 
     # The fight run from the saved document agrees with the numbers the sheet published beside it.
@@ -274,7 +248,7 @@ def test_the_sheet_publishes_the_unarmored_total_beside_the_fight_number(tmp_pat
     sheet and the fight cannot drift apart.
     """
     sheet = _heavy_and_shield(strength=10)
-    written, _artifact = _written_sheet(tmp_path, sheet)
+    written = _written_sheet(tmp_path, sheet)
     published = written['ability_scores_and_statistics']['armor_class']
     actor = compile_character(written, actor_id='actor:mmx73')['actor_template']
 
@@ -296,10 +270,8 @@ def test_a_sheet_with_no_starting_kit_publishes_no_armour_facts(tmp_path):
     A synthetic ledger leaves the optional equipment subsystem absent, which is the shape
     every sheet written before the equipment ledger existed has.
     """
-    artifacts = _artifacts_for(_sheet(), equipment=False)
-    snapshot, _artifact = _service(tmp_path)._build_snapshot(
-        project={'project_id': 'abcdef12', 'revision': 1, 'user_locks': []},
-        artifacts=artifacts, projection_status={'status': 'READY', 'projection_id': 'MMX73-no-equipment'})
+    snapshot = _service(tmp_path)._build_snapshot(
+        {'project_id': 'abcdef12', 'revision': 1, 'user_locks': []}, *_artifacts_for(_sheet(), equipment=False))
     published = snapshot['ability_scores_and_statistics']
 
     assert 'effective_value' not in published['armor_class']

@@ -1,7 +1,6 @@
 """Synthetic persisted tables for hunt 15; no private characters or live data."""
 import copy
 import json
-import zipfile
 
 from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
@@ -21,10 +20,9 @@ def fight(tmp_path, left=(), right=(), *, effects=None, target="SELF", seed="HUN
     for aid, mids in actors:
         document = sheet(list(mids), cl=15, primary=primary, kit={"starting_kit": KIT})
         document["identity"]["display_name"] = {LEFT: "River Keeper", RIGHT: "Visiting Fighter", ALLY: "Guarding Friend"}[aid]
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         bundle = compile_character(document, actor_id=aid, reaction_plan={"ask": aid == LEFT})
         if legacy_reactions:
             # Recreate the old sealed row shape, before the compiler retained sight.

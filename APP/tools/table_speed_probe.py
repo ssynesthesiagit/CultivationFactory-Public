@@ -19,7 +19,6 @@ import shutil
 import socket
 import threading
 import time
-import zipfile
 
 import httpx
 import uvicorn
@@ -120,10 +119,9 @@ def fixture(combat, data, actors, seed):
     from combat.gate5_service import FACTORY_ACTOR_PREFIX
     ids = [f"probe-{i}" for i in range(actors)]
     for pid in ids:
-        path = data / "portable_characters" / pid / "current.zip"
+        path = data / "character_sheets" / f"{pid}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(path, "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet()))
+        path.write_text(json.dumps(sheet()))
     half = actors // 2
     combat.tabletop_maps.save({"display_name": "Probe yard", "width_squares": 12, "height_squares": 8,
                               "walls": [], "starts": {

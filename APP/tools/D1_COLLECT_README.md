@@ -49,8 +49,8 @@ nohup python3 /var/tmp/auto-tools/heavyq.py run --label D1DATA-collect -- \
   each fight; it stops itself once either drops below `--free-floor-gb`,
   default 40 GB).
 - `--scratch-root`: same live-root protection as `--out-dir`. A fresh,
-  read-only copy of the live portable roster
-  (`~/.local/state/cultivation-factory/portable_characters`) and the usable
+  read-only copy of the live character sheets
+  (`~/.local/state/cultivation-factory/character_sheets`) and the usable
   maps (the owner's `bamboo-road`/`wooden-dungeon` plus every non-retired
   `combat/maps/builtin-*.json`) is made in `<scratch-root>/run-<run_id>/`
   for each invocation. Existing descendant links in an older scratch tree

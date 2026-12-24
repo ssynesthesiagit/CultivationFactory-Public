@@ -1,7 +1,6 @@
 """Small persisted-table fixture shared by Hunt 48 regressions."""
 
 import json
-import zipfile
 
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -27,10 +26,9 @@ def fixture(tmp_path, talents, *, seed, extra_foe=False, bundle_transform=None, 
         document["identity"]["display_name"] = actor_id.rsplit("-", 1)[-1].title()
         document["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
         document["ability_scores_and_statistics"]["technique_attack_bonus"] = 100
-        folder = tmp_path / "portable_characters" / actor_id.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{actor_id.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         bundles.append(compile_character(document, actor_id=actor_id,
                                          reaction_plan={"ask": True} if actor_id == OWNER else None))
     if bundle_transform:

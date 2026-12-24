@@ -66,7 +66,6 @@ from tests.asyncio_wakeup import install_if_needed as _install_asyncio_wakeup_if
 _install_asyncio_wakeup_if_needed()
 
 from app.core import Database, Settings
-from vendor_adapter.service import FactoryAdapter
 from tests.r4v_harness import provision_external_test_key
 
 _ORIGINAL_SETTINGS_FROM_ENV = Settings.from_env
@@ -86,9 +85,7 @@ def factory_environment(tmp_path_factory):
     data = tmp_path_factory.mktemp("vendor_session")
     settings = Settings.from_env(ROOT, data)
     db = Database(settings); db.migrate()
-    adapter = FactoryAdapter(db)
-    config = adapter.configure()
-    return {"settings": settings, "db": db, "adapter": adapter, "root": Path(config["factory_root"])}
+    return {"settings": settings, "db": db, "root": ROOT}
 
 
 @pytest.fixture

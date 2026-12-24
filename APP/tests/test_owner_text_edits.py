@@ -116,9 +116,3 @@ def test_a_hand_kept_cl_price_agrees_with_the_printed_text():
         # read from the record itself rather than a copied sentence.
         cost_line = next((line for line in texts[key].splitlines() if "Cost:" in line), "")
         assert re.search(rf"\b{int(amount)} \w+ at CL {int(cl)}\b", cost_line), (key, cl, amount, cost_line)
-
-
-def test_the_portable_runtime_reads_qi_armor_from_the_typed_record(authority):
-    from combat.character_runtime_adapter import CharacterCombatRuntimeAdapter
-
-    assert CharacterCombatRuntimeAdapter._qi_armor_numbers(None) == {"cost": 2, "ac_bonus": 5}

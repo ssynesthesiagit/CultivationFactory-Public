@@ -3,7 +3,6 @@ stop at walls, breakable walls and cover, terrain made by a hit or a kill, auras
 combat/ext/docket_*.py)."""
 
 import json
-import zipfile
 from pathlib import Path
 
 from combat import factory_compiler, senses, stealth, zones
@@ -495,10 +494,9 @@ def compiled_pair(sheet: dict, actor_id: str, family: str):
 
 def _install(root, project, sheet):
     """The portable character sheet a factory match is built from."""
-    folder = root / "portable_characters" / project
-    folder.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(folder / "current.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    sheet_file = root / "character_sheets" / f"{project}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(sheet))
 
 
 def table_fight(root, sheet: dict, mode: str):

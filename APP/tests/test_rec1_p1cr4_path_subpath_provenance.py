@@ -223,11 +223,6 @@ def test_dynamic_display_provenance_binds_each_subpath_feature_to_its_own_event(
 
     contract = _dynamic_display_contract(
         {"project_id": "p", "revision": 4},
-        {
-            "canonical_project_id": "p",
-            "project_revision": 4,
-            "snapshot_sha256": "b" * 64,
-        },
         {"feature.body": feature("feature.body"), "feature.spirit": feature("feature.spirit")},
         [],
         ["feature.body", "feature.spirit"],

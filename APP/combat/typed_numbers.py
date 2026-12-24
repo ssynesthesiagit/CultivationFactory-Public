@@ -4,8 +4,7 @@ Numbers come from the typed record in the built authority (typed from the Bible 
 fights read that record only. Used by:
 
 - combat/typed_reactions.py ``compile_blocks``: a combat/rules/feature_blocks.json value written as "typed" (``ac`` of a
-  hit_ac block; ``cost`` of a hit_ac, save_rescue or damage_reduction block);
-- combat/character_runtime_adapter.py: the portable runtime's Qi Armor reaction parameters.
+  hit_ac block; ``cost`` of a hit_ac, save_rescue or damage_reduction block).
 
 Each reader returns None when the record does not state the number exactly once (no record, no such effect, two different
 values, a cost with alternatives), so a caller never guesses; the typed-numbers tests check every "typed" value in
@@ -54,16 +53,3 @@ def typed_number(record: dict[str, Any] | None, field: str, *, resource: str = "
     if field == "cost":
         return cost(record, resource) if resource else None
     return None
-
-
-def required_ac_reaction(record_id: str, resource: str) -> dict[str, int]:
-    """Cost and AC for historical reaction profiles; fail closed on ambiguous authority.
-
-    Legacy runtime content and its generated mechanics lock share this reader.
-    Values come from the same built record used by Factory and portable fighters.
-    """
-    record = authority_mechanics().get(record_id)
-    amount, bonus = cost(record, resource), ac_bonus(record)
-    if amount is None or bonus is None:
-        raise ValueError('The reaction needs a clear resource cost and Armor Class bonus in its rules.')
-    return {'cost': amount, 'ac_bonus': bonus}

@@ -18,7 +18,7 @@ def cold(combat, mid):
 
 def crowd(tmp_path):
     """Five visible enemies exceed the printed PB=4; all data is sealed before genesis."""
-    import json, zipfile
+    import json
     from combat.factory_compiler import compile_character
     ids = [S.THIEF, S.ALLY, *[S.VICTIM + str(i) for i in range(5)]]
     positions = [(3,6),(3,7),(4,6),(2,6),(3,5),(2,7),(4,7)]
@@ -26,10 +26,9 @@ def crowd(tmp_path):
                        name='Thief' if who == S.THIEF else ('Ally' if who == S.ALLY else f'Enemy {i}'))
             for i,who in enumerate(ids)}
     for who,doc in docs.items():
-        folder = tmp_path/'portable_characters'/who.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder/'current.zip','w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{who.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     bundles = [compile_character(docs[who],actor_id=who,reaction_plan={'ask':True} if who==S.THIEF else None) for who in ids]
     combat = CombatService(S.ROOT,tmp_path); table=TabletopService(combat,tmp_path)
     arena=combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)

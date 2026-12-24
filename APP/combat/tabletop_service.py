@@ -274,34 +274,6 @@ def _map_section(path: Path) -> dict[str, Any]:
     return {**table_section(battlefield_as_map(arena)), "map_id": None, "objects": objects}
 
 
-@functools.lru_cache(maxsize=32)
-def _locked_displays(package: Path, _written: int, hashes: tuple[tuple[str, str], ...]) -> dict[str, dict[str, Any]]:
-    """The cards of these locked records. A package holds thousands of locks, so it is read once until it is written again."""
-    import io
-    import zipfile
-
-    from character_creation.constructed_arts.records import render_constructed_art_display
-    from contracts.canonical import canonical_record_hash
-    from portable_character.service import PROJECT_MEMBER
-
-    with zipfile.ZipFile(package) as installed:
-        if PROJECT_MEMBER not in installed.namelist():
-            return {}
-        with zipfile.ZipFile(io.BytesIO(installed.read(PROJECT_MEMBER))) as project:
-            records = json.loads(project.read("locked-records.json"))
-
-    wanted, displays = dict(hashes), {}
-    for record in records:
-        record_id = record["record_id"]
-        # The projection commits to the full record, including the typed design policy. Never read that policy
-        # from another revision.
-        if record_id in wanted and canonical_record_hash(record) == record.get("record_hash") == wanted[record_id]:
-            display = render_constructed_art_display(record)
-            if display is not None:
-                displays[record_id] = display["display_projection"]
-    return displays
-
-
 class TabletopService:
     def __init__(self, combat: Any, data_root: Path):
         self.combat = combat
@@ -848,13 +820,12 @@ class TabletopService:
             # A fight without saved metadata derives it (seats, visuals) on every read: never kept.
             raise LookupError("fight metadata is derived, not saved")
         data_root = self.buttons.root.parent
-        library = getattr(self.combat, "combatant_library", None)
         return (self.combat._fingerprint(match_id),
                 inputs.folder_files(match_dir, skip=("Journal.ndjson",)),
                 inputs.folder_files(match_dir / "Snapshots", content=False),
                 inputs.tree_files(data_root / "tabletop_tokens"),
                 inputs.folder_files(self.buttons.root),
-                inputs.project_files(getattr(library, "install_root", None)),
+                inputs.folder_files(self.combat.characters_root, content=False),
                 inputs.switches(),
                 inputs.code_identity(self, self.combat))
 
@@ -2630,15 +2601,6 @@ class TabletopService:
                                    attuned=saved["attuned"] if isinstance(saved.get("attuned"), list) else None)
         return sheet, bundle, sheet_summary(sheet, bundle=bundle)
 
-    def _installed_forged_displays(self, project_id: str, sheet: dict[str, Any]) -> dict[str, dict[str, Any]]:
-        """Render projected techniques from the matching locks in the installed package."""
-        hashes = tuple((row["record_id"], row["record_hash"]) for row in sheet.get("forged_techniques") or []
-                       if isinstance(row, dict) and row.get("record_id") and row.get("record_hash"))
-        if not hashes:
-            return {}
-        package = self.combat.require_factory_character(project_id)
-        return _locked_displays(package, package.stat().st_mtime_ns, hashes)
-
     def sheet(self, project_id: str) -> dict[str, Any]:
         _sheet, bundle, summary = self._bundle_and_summary(project_id)
         from .settings_service import sheet_rows
@@ -2679,9 +2641,7 @@ class TabletopService:
         from character_creation import feature_choices
         from character_sheet.current_rules import overlay_constructed_art_display
 
-        display_sheet = overlay_constructed_art_display(
-            _sheet, locked_displays=self._installed_forged_displays(project_id, _sheet),
-        )
+        display_sheet = overlay_constructed_art_display(_sheet)
         library = sheet_library(display_sheet, presented, automated,
                                 {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])})
         from factory_authoring.record_display import record_display

@@ -1,6 +1,5 @@
 """Nail save-result choices through transactional table previews and reload."""
 import json
-import zipfile
 
 import pytest
 
@@ -24,10 +23,9 @@ def fixture(tmp_path, mids, *, seed, foe_score, configure):
         document["identity"]["display_name"] = {P: "Rider Player", F: "Rider Foe"}[aid]
         document["ability_scores_and_statistics"]["hit_points"]["maximum"] = 2000
         document["ability_scores_and_statistics"]["technique_attack_bonus"] = 100
-        folder = tmp_path / "portable_characters" / aid.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         bundles.append(compile_character(document, actor_id=aid, reaction_plan={"ask": True}))
     configure(bundles)
     combat = CombatService(ROOT, tmp_path)

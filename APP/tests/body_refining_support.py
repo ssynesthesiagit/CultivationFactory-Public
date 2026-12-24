@@ -1,7 +1,6 @@
 """Synthetic portable characters for S1; no owner fixtures, history or model calls."""
 from pathlib import Path
 import json
-import zipfile
 
 from canonical_catalog.service import CanonicalCatalogAuthorityService
 from combat.gate5_service import CombatService
@@ -39,10 +38,9 @@ def sheet(*, cl=4, paths=None, aspects=(), talents=(), insights=()):
 
 
 def install(root, document, *, pid=PID):
-    path = root / "portable_characters" / pid / "current.zip"
+    path = root / "character_sheets" / f"{pid}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+    path.write_text(json.dumps(document))
     return path
 
 

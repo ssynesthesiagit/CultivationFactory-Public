@@ -1,6 +1,5 @@
 """Real portable-character table harness for rider integration regressions."""
 import json
-import zipfile
 from combat.factory_compiler import compile_character
 from combat.gate4_adapters import ManualControllerAdapter
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -34,10 +33,9 @@ def fixture(tmp_path, talents, *, foe_ac=14, seed="R1I-SERVICE", owner_dc=50, ow
             doc["ability_scores_and_statistics"]["armor_class"]["base_value"] = owner_ac
         if aid != OWNER:
             doc["ability_scores_and_statistics"]["armor_class"]["base_value"] = foe_ac
-        folder = tmp_path / "portable_characters" / aid.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     bundles = [compile_character(doc, actor_id=aid, reaction_plan={"ask": True} if aid == OWNER or aid == SECOND and second_talents else None)
                for aid, doc in zip(ids, docs)]
     original_economies = [{a["source_definition_id"]: a.get("economy")

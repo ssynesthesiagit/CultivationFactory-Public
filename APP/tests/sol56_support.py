@@ -6,7 +6,7 @@ AI primary actions use the
 supported controller interface; reactions use production decisions. Scratch
 saves are removed after comparing committed state, fresh reload and replay.
 """
-import pathlib, json, shutil, zipfile, traceback, os
+import pathlib, json, shutil, traceback, os
 from tests.persistence_support import replays
 APP = pathlib.Path(os.environ.get('SOL56_APP', pathlib.Path(__file__).resolve().parents[1]))
 from combat.factory_compiler import compile_character
@@ -33,10 +33,9 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
         docs = [sheet(m, cl=12, primary='Qi', kit=kit) for m in [mine, ally, attacker, []]]
         for n, doc in enumerate(docs):
             doc['identity']['display_name'] = ['Owner', 'Ally', 'Attacker', 'Other'][n]
-            folder = scratch / 'portable_characters' / IDS[n].split('.')[-1]
-            folder.mkdir(parents=True)
-            with zipfile.ZipFile(folder / 'current.zip', 'w') as z:
-                z.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(doc))
+            sheet_file = scratch / "character_sheets" / f"{IDS[n].split('.')[-1]}.json"
+            sheet_file.parent.mkdir(parents=True, exist_ok=True)
+            sheet_file.write_text(json.dumps(doc))
         bundles = [compile_character(doc, actor_id=aid, reaction_plan={'ask': True}) for aid, doc in zip(IDS, docs)]
         svc = CombatService(APP, scratch)
         table = TabletopService(svc, scratch)

@@ -1,10 +1,6 @@
 let token = null;
 let selectedProject = null;
 let lastPackValidation = null;
-let ownerCharacterSheet = null;
-let lastGMExport = null;
-let gmAuthoringRatificationChallenge = null;
-const TianxiaSheetViewModel = globalThis.TianxiaSheetViewModel;
 const pretty = value => JSON.stringify(value, null, 2);
 
 function clearNode(node) {
@@ -56,7 +52,7 @@ function showScreen(name) {
 document.querySelectorAll("button[data-screen]").forEach(btn => btn.addEventListener("click", async () => {
   if (btn.closest("#advancedProductMenu")) closeAdvancedProductMenu();
   showScreen(btn.dataset.screen);
-  if (btn.dataset.screen === "projects") await loadProjects().catch(() => {});
+  if (btn.dataset.screen === "projects") await renderCharacterLibrary().catch(() => {});
   if (btn.dataset.screen === "catalog") await loadCatalog().catch(() => {});
   if (btn.dataset.screen === "items") await loadItemsScreen().catch(error => itemsStatus(plainAPIError(error, "Items could not load."), true));
 }));
@@ -376,44 +372,6 @@ document.getElementById("itemsGive")?.addEventListener("click", async () => {
   }
 });
 
-const diagnosticsDrawer = document.getElementById("diagnosticsDrawer");
-const diagnosticsToggle = document.getElementById("diagnosticsToggle");
-const closeDiagnostics = document.getElementById("closeDiagnostics");
-const drawerScrim = document.getElementById("drawerScrim");
-let diagnosticsOpener = null;
-function diagnosticsFocusables() {
-  return diagnosticsDrawer ? Array.from(diagnosticsDrawer.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')).filter(node => !node.disabled && node.offsetParent !== null) : [];
-}
-function setDiagnostics(open) {
-  if (!diagnosticsDrawer || !diagnosticsToggle || !drawerScrim) return;
-  diagnosticsDrawer.classList.toggle("is-open", open);
-  diagnosticsDrawer.setAttribute("aria-hidden", String(!open));
-  diagnosticsToggle.setAttribute("aria-pressed", String(open));
-  drawerScrim.hidden = !open;
-  if (open) {
-    diagnosticsOpener = document.activeElement;
-    requestAnimationFrame(() => (diagnosticsFocusables()[0] || diagnosticsDrawer).focus({preventScroll: true}));
-  } else {
-    requestAnimationFrame(() => diagnosticsOpener?.focus?.({preventScroll: true}));
-  }
-}
-diagnosticsToggle?.addEventListener("click", () => {
-  closeAdvancedProductMenu();
-  setDiagnostics(true);
-});
-closeDiagnostics?.addEventListener("click", () => setDiagnostics(false));
-drawerScrim?.addEventListener("click", () => setDiagnostics(false));
-document.addEventListener("keydown", event => {
-  if (!diagnosticsDrawer?.classList.contains("is-open")) return;
-  if (event.key === "Escape") { event.preventDefault(); setDiagnostics(false); return; }
-  if (event.key !== "Tab") return;
-  const focusables = diagnosticsFocusables();
-  if (!focusables.length) { event.preventDefault(); diagnosticsDrawer.focus(); return; }
-  const first = focusables[0]; const last = focusables[focusables.length - 1];
-  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-});
-
 function parseAPIError(error) {
   const raw = error?.message || String(error || "");
   try {
@@ -425,56 +383,8 @@ function parseAPIError(error) {
   }
 }
 
-function readableDiagnosticValue(value, key = "") {
-  if (Array.isArray(value)) return value.map(item => readableDiagnosticValue(item, key)).join(", ");
-  if (value && typeof value === "object") {
-    return Object.entries(value).map(([name, item]) => `${friendlyLabel(name)}: ${readableDiagnosticValue(item, name)}`).join("; ");
-  }
-  if (value === null || value === undefined || value === "") return "not supplied";
-  if (typeof value === "boolean") return value ? "yes" : "no";
-  if (typeof value === "string" && ["path", "paths", "required_path_ids", "unsupported_path_ids", "proposed_method_granted_path_ids"].some(token => key.includes(token))) {
-    const ids = value.split(", ").map(item => item.trim()).filter(Boolean);
-    return ids.map(id => friendlyLabel(id.split(".").pop())).join(", ");
-  }
-  return String(value);
-}
-
-function ownerDiagnosticMessage(diagnostic, fallback = "The requested action could not be completed.") {
-  const message = diagnostic?.message || fallback;
-  const details = diagnostic?.details;
-  if (diagnostic?.code === "FORGING_TALENT_NOT_KNOWN" && details && typeof details === "object") {
-    const technique = details.technique_name || "the proposed Forged Technique";
-    const talent = details.talent_name || "an unknown talent";
-    return `Cannot forge ${technique}: it uses ${talent}, which this character does not know at this level. Choose a known talent.`;
-  }
-  if (!details || typeof details !== "object") return message;
-  if (details.required_path_ids || details.unsupported_path_ids || details.proposed_method_granted_path_ids) {
-    const expected = readableDiagnosticValue(details.required_path_ids || [], "required_path_ids");
-    const proposed = readableDiagnosticValue(details.proposed_method_granted_path_ids || [], "proposed_method_granted_path_ids");
-    const missing = readableDiagnosticValue(details.unsupported_path_ids || [], "unsupported_path_ids");
-    return `${message} The Method must support every chosen Path (${expected || "none chosen"}). This one supports ${proposed || "none of them"}; missing: ${missing || "none"}.`;
-  }
-  const expected = details.expected ?? details.required ?? details.expected_value;
-  const proposed = details.proposed ?? details.actual ?? details.actual_value;
-  if (expected !== undefined || proposed !== undefined) {
-    const parts = [];
-    if (expected !== undefined) parts.push(`Expected: ${readableDiagnosticValue(expected, "expected")}`);
-    if (proposed !== undefined) parts.push(`Proposed: ${readableDiagnosticValue(proposed, "proposed")}`);
-    return `${message} ${parts.join(" ")}`;
-  }
-  if (details.mismatches && typeof details.mismatches === "object") {
-    const mismatch = Object.entries(details.mismatches).slice(0, 3).map(([field, value]) => {
-      const row = value && typeof value === "object" ? value : {actual: value};
-      return `${friendlyLabel(field)} expected ${readableDiagnosticValue(row.expected, "expected")}, proposed ${readableDiagnosticValue(row.actual ?? row.proposed, "proposed")}`;
-    });
-    if (mismatch.length) return `${message} Expected-versus-proposed: ${mismatch.join("; ")}.`;
-  }
-  return message;
-}
-
 function plainAPIError(error, fallback) {
-  const diagnostic = parseAPIError(error);
-  return ownerDiagnosticMessage(diagnostic, fallback);
+  return parseAPIError(error).message || fallback;
 }
 
 function setScreenState(elementId, state, message, retry = null, error = null) {
@@ -500,25 +410,6 @@ function setScreenState(elementId, state, message, retry = null, error = null) {
   }
 }
 
-const acquisitionChoiceControl = (row, current = "") => {
-  if (row.value_type === "text") {
-    const input = document.createElement("textarea");
-    input.rows = 3;
-    if (row.maximum_length != null) input.maxLength = row.maximum_length;
-    input.value = current;
-    return input;
-  }
-  const select = document.createElement("select");
-  const empty = document.createElement("option"); empty.value = ""; empty.textContent = "Choose an option";
-  select.appendChild(empty);
-  for (const value of row.options) {
-    const option = document.createElement("option"); option.value = value;
-    option.textContent = friendlyLabel(value); select.appendChild(option);
-  }
-  select.value = current;
-  return select;
-};
-
 function recoveryActionButton(label, handler, primary = false) {
   const button = document.createElement("button");
   button.type = "button";
@@ -527,17 +418,6 @@ function recoveryActionButton(label, handler, primary = false) {
   button.addEventListener("click", event => { event.stopPropagation(); void handler(); });
   return button;
 }
-function providerStatusMessage(status, dirty = false) {
-  const display = status?.profile?.display_name || status?.settings?.provider_id || "API Provider";
-  const saved = status?.readiness_reason || "It is not known whether the API key works.";
-  const prefix = dirty ? "Settings not saved. " : "";
-  if (["agent", "local", "lemonade"].includes(status?.provider_id)) {
-    return `${prefix} A different route is saved. Save and test these API key settings to use them.`;
-  }
-  const key = status?.secret?.present ? "Protected key stored." : "No protected key stored.";
-  return `${prefix}${saved} ${key} Manual Chat remains available without ${display}.`;
-}
-
 async function loadStatus() {
   setScreenState("statusScreenState", "loading", "Loading application health and data locations…");
   try {
@@ -548,11 +428,8 @@ async function loadStatus() {
       ["Writable data root", {data_root: data.readiness?.data_root, directories: data.directories}],
       ["Project store / database", data.project_store || data.readiness?.project_store],
       ["Rules source", data.producer_corpus || data.readiness?.producer_corpus],
-      ["Read by", data.factory_adapter],
       ["Core catalog", data.catalog],
       ["Rules catalogue", data.canonical_catalog_authority || data.readiness?.canonical_catalog_authority],
-      ["Combat runtime", data.combat_runtime || data.readiness?.combat_runtime],
-      ["Combatant library", data.combatant_library],
       ["Native Windows acceptance", data.native_windows || {status: "NATIVE_WINDOWS_OWNER_ACCEPTANCE_DEFERRED"}],
       ["Optional AI provider", data.ai_provider]
     ];
@@ -777,77 +654,6 @@ async function installExactTrustedPack() {
   } catch (e) { document.getElementById("packResult").textContent = e.message; }
 }
 
-async function loadProjects() {
-  const rows = await api("/api/projects");
-  const body = document.getElementById("projectRows"); clearNode(body);
-  for (const row of rows) {
-    const tr = document.createElement("tr");
-    appendTextCell(tr, row.working_name);
-    appendTextCell(tr, row.revision);
-    appendTextCell(tr, `${row.builder_lifecycle?.display_label || "Saved / existing"} · ${row.status}`);
-    tr.onclick = async () => { selectedProject = row.project_id; document.getElementById("projectDetail").textContent = pretty(await api(`/api/projects/${row.project_id}/read-models`)); };
-    body.appendChild(tr);
-  }
-  return rows;
-}
-
-document.getElementById("createProject").addEventListener("submit", async event => {
-  event.preventDefault();
-  const result = await api("/api/projects", {method: "POST", body: JSON.stringify({working_name: document.getElementById("projectName").value})});
-  selectedProject = result.project_id; document.getElementById("projectDetail").textContent = pretty(result); await loadProjects();
-});
-
-document.getElementById("draftEvent").addEventListener("submit", async event => {
-  event.preventDefault(); if (!selectedProject) return;
-  const project = await api(`/api/projects/${selectedProject}`);
-  const recordId = document.getElementById("eventRecordId").value.trim();
-  const body = {
-    event_type: "acquire", effective_point: {cl: Number(document.getElementById("eventCL").value || 1)}, actor_type: "human",
-    stable_rule_ids: [recordId], acquisition_channel: document.getElementById("eventChannel").value.trim(),
-    content_pack_references: project.content_locks.map(x => ({pack_id: x.pack_id, version: x.version, pack_hash: x.pack_hash})),
-    payload: {}, rationale: "UI Phase 2 test event"
-  };
-  try {
-    const draft = await api(`/api/projects/${selectedProject}/draft-events`, {method: "POST", body: JSON.stringify(body)});
-    const validation = await api(`/api/draft-events/${draft.draft_id}/validate`, {method: "POST", body: "{}"});
-    if (!validation.valid) throw new Error(pretty(validation));
-    await api(`/api/draft-events/${draft.draft_id}/approve`, {method: "POST", body: JSON.stringify({approved_by: "local-user"})});
-    const committed = await api(`/api/draft-events/${draft.draft_id}/commit`, {method: "POST", body: "{}"});
-    document.getElementById("projectActionResult").textContent = pretty(committed); await loadProjects();
-  } catch (e) { document.getElementById("projectActionResult").textContent = e.message; }
-});
-
-document.getElementById("replayProject").onclick = async () => {
-  if (!selectedProject) return; document.getElementById("projectActionResult").textContent = pretty(await api(`/api/projects/${selectedProject}/replay`, {method: "POST", body: "{}"}));
-};
-
-document.getElementById("buildProjection").onclick = async () => {
-  if (!selectedProject) return;
-  try {
-    const result = await api(`/api/projects/${selectedProject}/projection/build`, {method: "POST", body: JSON.stringify({force: false})});
-    document.getElementById("projectActionResult").textContent = pretty(result);
-    renderProjectionDownloads(result);
-  } catch (e) { document.getElementById("projectActionResult").textContent = e.message; }
-};
-document.getElementById("projectionStatus").onclick = async () => {
-  if (!selectedProject) return;
-  const result = await api(`/api/projects/${selectedProject}/projection/status`);
-  document.getElementById("projectActionResult").textContent = pretty(result);
-  renderProjectionDownloads(result);
-};
-function renderProjectionDownloads(result) {
-  const host = document.getElementById("projectionDownloads"); clearNode(host);
-  for (const artifact of (result.artifacts || [])) {
-    const a = document.createElement("a");
-    a.href = `/api/projects/${selectedProject}/projection/artifacts/${encodeURIComponent(artifact.artifact_name)}`;
-    a.textContent = artifact.artifact_name; a.target = "_blank"; host.appendChild(a);
-  }
-}
-
-document.getElementById("exportProject").onclick = async () => {
-  if (!selectedProject) return; document.getElementById("projectActionResult").textContent = pretty(await api(`/api/projects/${selectedProject}/export`, {method: "POST", body: "{}"}));
-};
-
 document.getElementById("catalogSearch").addEventListener("submit", loadCatalog);
 document.getElementById("validatePack").onclick = () => packOperation("validate");
 document.getElementById("installPack").onclick = () => packOperation("install");
@@ -876,289 +682,11 @@ document.getElementById("foundationHandoffAction").addEventListener("submit", as
 });
 document.getElementById("refreshAll").onclick = async () => {
   closeAdvancedProductMenu();
-  await Promise.allSettled([loadStatus(), loadCatalog(), loadPacks(), loadProjects()]);
+  await Promise.allSettled([loadStatus(), loadCatalog(), loadPacks(), renderCharacterLibrary()]);
 };
-
-let stage1PromptData = null;
-let stage1Attempt = null;
-let aiProviderStatus = null;
-let aiProviderDirty = false;
-
-function updateAIProviderControls() {
-  document.getElementById("runAIProvider").disabled = !(
-    stage1PromptData && aiProviderStatus && aiProviderStatus.ready
-  );
-}
-
-async function loadAIProviderStatus() {
-  aiProviderStatus = await api("/api/ai-provider");
-  const settings = aiProviderStatus.settings;
-  document.getElementById("aiProviderEnabled").checked = settings.enabled;
-  document.getElementById("aiProviderModel").value = settings.model;
-  document.getElementById("aiProviderThinking").value = settings.thinking_mode;
-  document.getElementById("aiProviderMaxTokens").value = settings.max_output_tokens;
-  document.getElementById("aiProviderTimeout").value = settings.timeout_seconds;
-  document.getElementById("aiProviderAcknowledged").checked = settings.data_sharing_acknowledged;
-  if (settings.acknowledged_by) document.getElementById("aiProviderActor").value = settings.acknowledged_by;
-  aiProviderDirty = false;
-  document.getElementById("aiProviderStatus").textContent = providerStatusMessage(aiProviderStatus);
-  updateAIProviderControls();
-  return aiProviderStatus;
-}
-
-async function refreshSelectedProject() {
-  if (!selectedProject) return null;
-  const project = await api(`/api/projects/${selectedProject}`);
-  const canonical = project.project;
-  document.getElementById("stage1ProjectRevision").textContent = `Project ${canonical.name} — revision ${canonical.revision} — catalog ${canonical.content_lock.catalog_build_id}`;
-  document.getElementById("projectDetail").textContent = pretty(await api(`/api/projects/${selectedProject}/read-models`));
-  await loadNonAspectAuthorityPanel();
-  return project;
-}
 
 function friendlyLabel(value) {
   return String(value || "").replaceAll("_", " ").replace(/\b\w/g, letter => letter.toUpperCase());
-}
-
-let nonAspectCatalogCache = null;
-let nonAspectPanelRequestGeneration = 0;
-let nonAspectPanelContext = null;
-
-function setNonAspectActionControlsDisabled(disabled) {
-  for (const id of [
-    "nonAspectAccessSources", "nonAspectPrimaryMethod", "nonAspectFoundation",
-    "setNonAspectAccessSources", "setNonAspectPrimaryMethod", "setNonAspectFoundation",
-  ]) {
-    const node = document.getElementById(id);
-    if (node) node.disabled = Boolean(disabled);
-  }
-}
-
-function invalidateNonAspectPanelActions() {
-  nonAspectPanelRequestGeneration += 1;
-  nonAspectPanelContext = null;
-  setNonAspectActionControlsDisabled(true);
-}
-
-function currentNonAspectActionContext() {
-  const context = nonAspectPanelContext;
-  if (!context || context.requestGeneration !== nonAspectPanelRequestGeneration || selectedProject !== context.projectId) return null;
-  return context;
-}
-
-function nonAspectActionIsCurrent(context) {
-  return Boolean(
-    context
-    && context.requestGeneration === nonAspectPanelRequestGeneration
-    && selectedProject === context.projectId
-    && nonAspectPanelContext?.requestGeneration === context.requestGeneration
-    && nonAspectPanelContext?.projectId === context.projectId,
-  );
-}
-
-function rejectStaleNonAspectAction() {
-  const technical = document.getElementById("nonAspectTechnical");
-  if (technical) technical.textContent = "This Cultivation control is stale for the current character. Refresh the panel before saving.";
-  return null;
-}
-
-function nonAspectOption(select, value, label, {disabled = false, selected = false} = {}) {
-  const option = document.createElement("option");
-  option.value = value; option.textContent = label; option.disabled = disabled; option.selected = selected;
-  select.appendChild(option); return option;
-}
-
-function readNonAspectEvidence() {
-  const field = document.getElementById("nonAspectAccessSources");
-  if (!field) return [];
-  return Array.from(field.selectedOptions || []).map(option => option.value).filter(Boolean);
-}
-
-function evidenceMatches(record, authorityType, matches = {}) {
-  return record.authority_type === authorityType && Object.entries(matches).every(([key, value]) => record.targets?.[key] === value);
-}
-
-async function loadNonAspectAuthorityPanel(projectId = selectedProject) {
-  const statusNode = document.getElementById("nonAspectAuthorityStatus");
-  const technical = document.getElementById("nonAspectTechnical");
-  if (!statusNode || !technical) return;
-  const requestGeneration = ++nonAspectPanelRequestGeneration;
-  nonAspectPanelContext = null;
-  setNonAspectActionControlsDisabled(true);
-  const isCurrent = () => requestGeneration === nonAspectPanelRequestGeneration && selectedProject === projectId;
-  try {
-    if (!nonAspectCatalogCache) {
-      const [status, paths, foundations] = await Promise.all([
-        api("/api/non-aspect/authority/status"), api("/api/non-aspect/paths"), api("/api/non-aspect/foundations")
-      ]);
-      nonAspectCatalogCache = {status, paths, foundations};
-    }
-    if (!isCurrent()) return;
-    const {status, paths, foundations} = nonAspectCatalogCache;
-    statusNode.textContent = `${friendlyLabel(status.status)} · ${status.method_count} Methods · ${status.orthodox_foundation_count} orthodox Foundations`;
-    if (!projectId) {
-      document.getElementById("setNonAspectPrimaryMethod").disabled = true;
-      document.getElementById("setNonAspectFoundation").disabled = true;
-      document.getElementById("nonAspectPathTracks").innerHTML = "<p>Select a character to inspect its persistent Path tracks.</p>";
-      technical.textContent = pretty(status);
-      nonAspectPanelContext = Object.freeze({projectId, requestGeneration});
-      return;
-    }
-    const [state, methods, readiness, apEligibility, evidenceLedger, ...subpathCatalogs] = await Promise.all([
-      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/state`),
-      api(`/api/non-aspect/methods?project_id=${encodeURIComponent(projectId)}`),
-      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/readiness`),
-      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/ap-eligibility`),
-      api(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/evidence`),
-      ...paths.records.map(row => api(`/api/non-aspect/subpaths?path_id=${encodeURIComponent(row.path_id)}`))
-    ]);
-    if (!isCurrent()) return;
-    const actionContext = Object.freeze({projectId, requestGeneration});
-    nonAspectPanelContext = actionContext;
-    const evidenceSelect = document.getElementById("nonAspectAccessSources"); clearNode(evidenceSelect);
-    const selectedEvidence = new Set((state.access_source_records || []).map(row => row.evidence_id));
-    for (const record of evidenceLedger.evidence || []) {
-      if (record.authority_type === "ap_award") continue;
-      nonAspectOption(evidenceSelect, record.evidence_id, `${friendlyLabel(record.authority_type)} · ${Object.values(record.targets || {}).join(" · ")}`, {selected: selectedEvidence.has(record.evidence_id)});
-    }
-    if (!(evidenceLedger.evidence || []).some(record => record.authority_type !== "ap_award")) nonAspectOption(evidenceSelect, "", "Nothing on record yet", {disabled:true});
-    const methodSelect = document.getElementById("nonAspectPrimaryMethod"); clearNode(methodSelect);
-    nonAspectOption(methodSelect, "", "Choose one known or accessible Method", {selected: !state.primary_method_id});
-    for (const row of methods.records.sort((a,b) => a.method_id.localeCompare(b.method_id))) {
-      const d = row.disposition || {};
-      nonAspectOption(methodSelect, row.method_id, `${row.method_id} — ${row.name} — ${friendlyLabel(d.state)}`, {disabled: !d.selectable_as_primary, selected: row.method_id === state.primary_method_id});
-    }
-    document.getElementById("setNonAspectPrimaryMethod").disabled = false;
-    const foundationSelect = document.getElementById("nonAspectFoundation"); clearNode(foundationSelect);
-    nonAspectOption(foundationSelect, "", "No Foundation selected", {selected: !state.foundation_id});
-    for (const row of foundations.orthodox) nonAspectOption(foundationSelect, row.foundation_id, `${row.catalog_number}. ${row.display_name}`, {selected: row.foundation_id === state.foundation_id});
-    document.getElementById("setNonAspectFoundation").disabled = false;
-    document.getElementById("setNonAspectAccessSources").disabled = false;
-    for (const id of ["nonAspectAccessSources", "nonAspectPrimaryMethod", "nonAspectFoundation"]) document.getElementById(id).disabled = false;
-
-    const host = document.getElementById("nonAspectPathTracks"); clearNode(host);
-    state.paths.forEach((path, index) => {
-      const card = document.createElement("section"); card.className = "non-aspect-path-card";
-      const title = document.createElement("h4"); title.textContent = path.display_name;
-      const statusLine = document.createElement("p"); statusLine.className = "path-status"; statusLine.textContent = `${friendlyLabel(path.status.toLowerCase())}, level ${path.attainment} of ${state.target_cl}`;
-      const resource = document.createElement("p"); resource.textContent = `${path.resource.resource_name}: ${path.resource.maximum === null || path.resource.maximum === undefined ? "not set yet" : `${path.resource.current ?? 0} / ${path.resource.maximum}`}`;
-      const methodProfile = document.createElement("small"); methodProfile.textContent = path.resource.method_profile ? "Your Primary Method feeds this Path." : "Your Primary Method does not feed this Path.";
-      const controls = document.createElement("div"); controls.className = "path-controls";
-      const attainmentLabel = document.createElement("p"); attainmentLabel.textContent = "Raise its level below.";
-      controls.append(attainmentLabel);
-      const currentLabel = document.createElement("label"); currentLabel.textContent = `Current ${path.resource.resource_name}`;
-      const current = document.createElement("input"); current.type = "number"; current.min = "0"; current.value = path.resource.current ?? "";
-      const maxLabel = document.createElement("label"); maxLabel.textContent = `Maximum ${path.resource.resource_name}`;
-      const maximum = document.createElement("input"); maximum.type = "number"; maximum.min = "0"; maximum.value = path.resource.maximum ?? "";
-      const setResource = document.createElement("button"); setResource.type = "button"; setResource.textContent = "Save resource";
-      setResource.onclick = () => updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/resource`, {path_id: path.path_id, current: current.value === "" ? null : Number(current.value), maximum: maximum.value === "" ? null : Number(maximum.value)}, actionContext);
-      currentLabel.appendChild(current); maxLabel.appendChild(maximum); controls.append(currentLabel, maxLabel, setResource);
-      const subLabel = document.createElement("label"); subLabel.textContent = "Subpath / Tradition";
-      const subSelect = document.createElement("select");
-      nonAspectOption(subSelect, "", path.subpath_or_tradition_id ? "Cannot be cleared here" : "None selected", {selected: !path.subpath_or_tradition_id});
-      const subRecords = new Map();
-      for (const choice of subpathCatalogs[index].records) {
-        subRecords.set(choice.canonical_id, choice);
-        const accessCategory = choice.access.canonical_category || friendlyLabel(choice.access.tier);
-        const kind = choice.option_type === "tradition" ? "Spirit Tradition" : `${choice.owning_path_name} Subpath`;
-        nonAspectOption(subSelect, choice.canonical_id, `${choice.display_name} — ${kind} — ${accessCategory}`, {selected: choice.canonical_id === path.subpath_or_tradition_id});
-      }
-      // Printed requirements for the chosen Subpath: owned Aspects and permanent acquisition choices.
-      const subDetail = document.createElement("div"); subDetail.className = "non-aspect-subpath-detail";
-      let aspectInputs = [], choiceInputs = [];
-      const renderSubDetail = () => {
-        clearNode(subDetail); aspectInputs = []; choiceInputs = [];
-        const choice = subRecords.get(subSelect.value);
-        if (!choice) return;
-        for (const aspectId of choice.required_aspects || []) {
-          const row = document.createElement("label"); row.className = "non-aspect-aspect-choice";
-          const box = document.createElement("input"); box.type = "checkbox"; box.value = aspectId;
-          box.checked = (path.subpath_acquired_aspects || []).includes(aspectId);
-          aspectInputs.push(box); row.append(box, ` Owned Aspect required: ${friendlyLabel(aspectId.replace(/^tianxia\.aspect\./, ""))}`);
-          subDetail.appendChild(row);
-        }
-        for (const field of choice.acquisition_fields || []) {
-          const row = document.createElement("label"); row.className = "non-aspect-acquisition-choice";
-          const prompt = document.createElement("small"); prompt.textContent = field.prompt || "";
-          const input = acquisitionChoiceControl(field);
-          input.dataset.choiceId = field.choice_id;
-          choiceInputs.push(input);
-          row.append(`${field.name || friendlyLabel(field.choice_id)} `, input, prompt);
-          subDetail.appendChild(row);
-        }
-      };
-      subSelect.onchange = renderSubDetail;
-      renderSubDetail();
-      const setSubpath = document.createElement("button"); setSubpath.type = "button"; setSubpath.textContent = "Set selection"; setSubpath.disabled = path.attainment < 3;
-      setSubpath.onclick = () => {
-        if (!subSelect.value) return;
-        const aspects = aspectInputs.filter(box => box.checked).map(box => box.value);
-        const acquisitionChoices = {};
-        for (const input of choiceInputs) {
-          const value = String(input.value || "").trim();
-          if (value) acquisitionChoices[input.dataset.choiceId] = value;
-        }
-        updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/subpath`, {path_id: path.path_id, selection_id: subSelect.value, evidence_ids: readNonAspectEvidence(actionContext), aspects, acquisition_choices: acquisitionChoices}, actionContext);
-      };
-      subLabel.appendChild(subSelect); controls.append(subLabel, subDetail, setSubpath);
-      card.append(title, statusLine, resource, methodProfile, controls); host.appendChild(card);
-    });
-    const advanceHost = document.getElementById("nonAspectAdvancementControls"); clearNode(advanceHost);
-    if (apEligibility.paths) {
-      const inputs = {};
-      for (const route of apEligibility.paths) {
-        const label = document.createElement("label"); label.textContent = `${state.paths.find(path => path.path_id === route.path_id).display_name} level up`;
-        const input = document.createElement("input"); input.type = "number"; input.min = "0"; input.value = "0"; input.disabled = !route.eligible;
-        inputs[route.path_id] = input; label.appendChild(input); advanceHost.appendChild(label);
-      }
-      const sourceLabel = document.createElement("label"); sourceLabel.textContent = "Committed AP award";
-      const source = document.createElement("select");
-      nonAspectOption(source, "", "Select a matching AP award");
-      for (const record of evidenceLedger.evidence || []) {
-        if (evidenceMatches(record, "ap_award", {method_id: state.primary_method_id, target_cl: state.target_cl}) && Number(record.remaining_amount || 0) > 0) {
-          nonAspectOption(source, record.evidence_id, `${record.evidence_id} · ${record.remaining_amount}/${record.amount_awarded} AP remaining`);
-        }
-      }
-      sourceLabel.appendChild(source); advanceHost.appendChild(sourceLabel);
-      const button = document.createElement("button"); button.type = "button"; button.textContent = `Apply advancement (${apEligibility.numeric_burden_multiplier || "?"}× burden)`;
-      button.onclick = () => {
-        const allocations = Object.fromEntries(Object.entries(inputs).map(([pathId, input]) => [pathId, Number(input.value || 0)]));
-        if (!source.value) throw new Error("Choose the AP award to spend.");
-        updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(projectId)}/advancement`, {
-          allocations, evidence_id: source.value, idempotency_key: crypto.randomUUID()
-        }, actionContext);
-      };
-      advanceHost.appendChild(button);
-    } else {
-      advanceHost.textContent = apEligibility.blocker?.message || "Choose an acquired Primary Method before allocating AP.";
-    }
-
-    const readyNode = document.getElementById("nonAspectReadiness");
-    const ready = Boolean(readiness.ready);
-    readyNode.className = `non-aspect-readiness ${ready ? "ready" : "blocked"}`;
-    readyNode.textContent = ready ? "This character's cultivation is complete." : `Not finished: ${(readiness.blockers || []).map(row => ownerDiagnosticMessage(row, "Some cultivation choices are still open.")).join(" · ") || "Some cultivation choices are still open."}`;
-    technical.textContent = pretty({state, readiness, ap_eligibility: apEligibility, authority: status});
-  } catch (error) {
-    if (!isCurrent()) return;
-    statusNode.textContent = plainAPIError(error, "Cultivation could not be loaded.");
-    technical.textContent = statusNode.textContent;
-  }
-}
-
-async function updateNonAspect(url, body, actionContext = currentNonAspectActionContext()) {
-  if (!nonAspectActionIsCurrent(actionContext)) return rejectStaleNonAspectAction();
-  const technical = document.getElementById("nonAspectTechnical");
-  try {
-    if (!nonAspectActionIsCurrent(actionContext)) return rejectStaleNonAspectAction();
-    technical.textContent = "Saving…";
-    const result = await api(url, {method: "POST", body: JSON.stringify(body)});
-    if (!nonAspectActionIsCurrent(actionContext)) return;
-    technical.textContent = pretty(result);
-    await loadNonAspectAuthorityPanel(actionContext.projectId);
-    if (selectedProject === actionContext.projectId) await openOwnerCharacterSheet(actionContext.projectId, false);
-  } catch (error) {
-    if (nonAspectActionIsCurrent(actionContext)) technical.textContent = plainAPIError(error, "Cultivation state was not changed.");
-  }
 }
 
 function gmEl(tag, className, text) {
@@ -1168,85 +696,7 @@ function gmEl(tag, className, text) {
   return node;
 }
 
-// Client-side join inputs captured while rendering the Character Sheets
-// library, keyed by project_id, so the sheet header can apply deterministic
-// final-name precedence without changing any API payload.
-const gmLibraryJoin = {characterListRows: new Map(), libraryRows: new Map(), enrichmentError: null};
-const GM_LIBRARY_ENRICHMENT_TIMEOUT_MS = Number(globalThis.__TIANXIA_LIBRARY_ENRICHMENT_TIMEOUT_MS__) > 0
-  ? Number(globalThis.__TIANXIA_LIBRARY_ENRICHMENT_TIMEOUT_MS__)
-  : 5000;
-let gmLibraryRequestGeneration = 0;
-let gmLibraryEnrichmentAttempt = null;
-let gmSheetRequestGeneration = 0;
-
-function gmInfoCard(title, lines, extraClass = "") {
-  const card = gmEl("article", `gm-info-card${extraClass ? ` ${extraClass}` : ""}`);
-  card.appendChild(gmEl("h5", null, title));
-  const body = gmEl("div", "gm-info-body");
-  for (const line of Array.isArray(lines) ? lines : [lines]) {
-    if (line === null || line === undefined || line === "") continue;
-    body.appendChild(gmEl("p", null, line));
-  }
-  if (!body.childElementCount) body.appendChild(gmEl("p", "gm-muted", "Not available yet."));
-  card.appendChild(body);
-  return card;
-}
-
-// For the Game Master: the character's Dao as its Aspects make it, the I Ching reading of it, and the written notes.
-const GM_NOTE_FIELDS = [["core_theme", "Theme"], ["principles", "Principles"], ["strengths", "Strengths"], ["risks", "Risks"],
-  ["tactical_expression", "In combat"], ["roleplay_expression", "Roleplay"], ["gm_usage_notes", "At the table"],
-  ["dao_phrase", "Dao phrase"], ["combat_doctrine", "Combat doctrine"], ["resource_policy", "Resource policy"], ["reaction_policy", "Reaction policy"],
-  ["preferred_engagements", "Preferred engagements"], ["avoidance_rules", "Avoids"], ["risk_thresholds", "Risk thresholds"],
-  ["target_selection_logic", "Target selection"], ["failure_recovery", "After a failure"], ["forbidden_behaviors", "Never does"],
-  ["reading_name", "Reading"], ["hexagram_or_trigram", "Hexagram or trigram"], ["natural_tendency", "Natural tendency"], ["testing_tendency", "Testing tendency"],
-  ["low_resource_shift", "When resources run low"], ["shift_triggers", "What turns it"], ["combat_state_interpretation", "In each state of a fight"], ["composite_hooks", "Hooks"]];
-
-function gmGuidance(sheet) {
-  const out = [], dao = sheet.character_dao, layers = dao?.layers || [];
-  const text = value => Array.isArray(value) ? value.join("; ") : typeof value === "string" ? value : "";
-  const percent = share => `${Math.round(share * 100)}%`;
-  if (layers.length) {
-    const {posture, hexagram, excess, trigram_pressure: pressure} = dao;
-    const trigram = row => `${row.symbol || ""} ${row.name} / ${row.image}`.trim();
-    const stress = pressure.natural[1] || posture.natural;
-    out.push(gmInfoCard(`Primary Dao: ${[dao.primary_aspect, dao.secondary_aspect].filter(Boolean).join(", tempered by ")}`, [
-      layers[0].reality_principle,
-      `How they act: ${layers.slice(0, 3).map(layer => `${layer.name}: ${layer.dao_trail}`).join(" ")}`,
-      `Temptation: ${layers[0].shadow}`,
-      `Built-in combat AI: ${GM_POSTURE_IN_COMBAT[posture.natural.trigram]}; when pressed it ${GM_POSTURE_IN_COMBAT[stress.trigram]}.`,
-      "Let the world notice who they keep becoming; do not tell the player what their Dao is.",
-    ]));
-    for (const layer of layers) {
-      const fold = gmEl("details", "gm-dao-layer");
-      fold.append(gmEl("summary", null, `${layer.name}, ${percent(layer.share)} (${layer.talents} ${layer.talents === 1 ? "talent" : "talents"}, ${layer.resonance})`),
-        gmEl("p", null, layer.reality_principle), gmEl("p", null, `Dao trail: ${layer.dao_trail}`), gmEl("p", null, `Shadow: ${layer.shadow}`), gmEl("p", null, `Verbs: ${layer.dao_verbs.join(", ")}.`));
-      out.push(fold);
-    }
-    out.push(gmInfoCard(`I Ching: hexagram ${hexagram.number} ${hexagram.symbol}`, [
-      `Moves naturally through ${trigram(posture.natural)}. Tested by ${trigram(posture.testing)}. Distorts under ${trigram(posture.shadow)}, line ${posture.shadow.line}.`,
-      excess.becomes && `In excess, line ${excess.line} changes and the hexagram becomes ${excess.becomes.number} ${excess.becomes.symbol}.`,
-      `Across all layers: ${pressure.natural.slice(0, 4).map(row => `${row.name} ${percent(row.share)}`).join(", ")}.`,
-    ]));
-  }
-  // Until an AI has written this character's notes, the record holds only a template that says nothing about the character.
-  const view = sheet.gm_authoring_view, notes = view?.gm_authoring_actual ? view.dao_i_ching : sheet.complete_character?.surfaces?.dao_i_ching?.data;
-  const written = [["Written Dao", notes?.dao], ["Written I Ching reading", notes?.i_ching]].filter(([, block]) => block && !String(block.authoring_id).includes(".project."));
-  for (const [title, block] of written) out.push(gmInfoCard(block.display_name || title, GM_NOTE_FIELDS.map(([field, label]) => text(block[field]) && `${label}: ${text(block[field])}`).filter(Boolean)));
-  if (!written.length) out.push(gmEl("p", "gm-muted", "The GM notes of this character are not written yet."));
-  return out;
-}
-
-// The Daos of the character's Aspects are the building blocks of how it acts, at the table and in the built-in combat AI.
-const GM_POSTURE_IN_COMBAT = {
-  qian: "presses the strongest foe and seeks the decisive finish",
-  zhen: "strikes first and accepts exposure to keep the initiative",
-  kan: "keeps to cover, baits and ambushes, and withdraws when the ground turns",
-  gen: "holds its ground, guards, and spends little",
-  kun: "covers its allies before itself",
-  xun: "works the angles and wears down the weakened",
-  li: "fixes on one visible target until it falls",
-  dui: "fights with and for the group",
-};
+let characterLibraryRequest = 0;
 
 // A character's own sheet, the page the combat table opens (/tabletop/sheet).
 function showCharacterSheet(host, projectId, name) {
@@ -1270,595 +720,90 @@ function showUnfinishedCharacter(host, row) {
   host.replaceChildren(box);
 }
 
-// What the GM notes, saving and exporting need. It is read when their panel is open.
-async function loadCharacterManagement(projectId) {
-  const generation = gmSheetRequestGeneration;
-  try {
-    const sheet = await api(`/api/characters/${encodeURIComponent(projectId)}/sheet`);
-    if (generation !== gmSheetRequestGeneration || selectedProject !== projectId) return;
-    ownerCharacterSheet = sheet;
-    renderGmExport(sheet);
-    document.getElementById("gmGuidance").replaceChildren(...gmGuidance(sheet));
-  } catch (error) {
-    if (generation !== gmSheetRequestGeneration || selectedProject !== projectId) return;
-    document.getElementById("factoryWorkspaceExplanation").textContent = plainAPIError(error, "The Game Master notes could not be loaded.");
-  }
-}
-
-function renderGmExport(sheet) {
-  document.getElementById("gmExportPanel").hidden = false;
-  const workspace = sheet.factory_workspace || {status: "NOT_ATTEMPTED"};
-  const workspaceComplete = workspace.status === "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE";
-  const workspaceRebuildPending = workspace.provider_free_rebuild_available === true;
-  if (workspaceRebuildPending) gmAuthoringRatificationChallenge = null;
-  const gmAuthoringProvisional = workspace.gm_authoring === "PROVISIONAL_GM_GUIDANCE_ONLY";
-  const gmAuthoringActual = workspace.gm_authoring === "ACTUAL_GM_AUTHORING";
-  const gmCandidateReady = workspace.command5 === "GM_MODEL_CANDIDATE_READY";
-  document.getElementById("factoryWorkspaceExplanation").textContent = gmCandidateReady
-    ? "The GM notes are built. Finish the character to save its file."
-    : workspaceRebuildPending
-    ? "The GM notes are written and saved. Prepare them again before you approve them."
-    : gmAuthoringProvisional
-    ? "These GM notes are a first draft made from the rules. An AI has to write the full ones, and you approve them."
-    : gmAuthoringActual
-    ? "The GM notes are written. They wait for your approval."
-    : workspaceComplete
-    ? "The GM notes are written and prepared. They still have to be built."
-    : workspace.status === "STALE"
-      ? "The character changed since the GM notes were prepared. Prepare them again."
-      : "Prepare the training sources, the Dao and I Ching reading, and a description of how this character behaves.";
-  const workspaceButton = document.getElementById("prepareFactoryWorkspace");
-  workspaceButton.disabled = (!workspaceRebuildPending && workspaceComplete) || sheet.build_status !== "CHARACTER_SHEET_READY";
-  workspaceButton.textContent = workspaceRebuildPending
-    ? "Rebuild Command 1–4 workspace"
-    : workspaceComplete
-    ? (gmAuthoringProvisional ? "Provisional GM Guidance Prepared" : "Command 1–4 Workspace Prepared")
-    : "Prepare Command 1–4 Workspace";
-  const authorButton = document.getElementById("authorGmTactical");
-  if (authorButton) {
-    authorButton.disabled = sheet.build_status !== "CHARACTER_SHEET_READY";
-    authorButton.textContent = gmAuthoringActual ? "Re-author GM guidance with Local AI" : "Author GM guidance with Local AI";
-  }
-  const challengeButton = document.getElementById("issueGmRatificationChallenge");
-  if (challengeButton) challengeButton.disabled = !gmAuthoringActual || workspaceRebuildPending || workspace.gm_owner_ratified === true;
-  const ratifyButton = document.getElementById("ratifyGmAuthoring");
-  if (ratifyButton) ratifyButton.disabled = !gmAuthoringRatificationChallenge || workspaceRebuildPending || workspace.gm_owner_ratified === true;
-  document.getElementById("factoryWorkspaceResult").textContent = gmCandidateReady
-    ? "The sheet is ready and the GM notes are built. The character is not finished yet, so there is no character file."
-    : workspaceRebuildPending
-    ? "The sheet is ready and the GM notes are saved. Prepare them again before you approve them."
-    : gmAuthoringProvisional
-    ? "The sheet is ready. The GM notes are a first draft, so there is no export yet."
-    : gmAuthoringActual
-    ? "The sheet is ready. The GM notes wait for your approval, so there is no export yet."
-    : workspaceComplete
-    ? "The sheet is ready and the GM notes are prepared. The character is not finished yet."
-    : "GM tactical authoring has not been prepared.";
-  document.getElementById("gmExportExplanation").textContent = sheet.gm_export.available ? "Ready to save." : `${sheet.gm_export.blockers.join(" ")} ${sheet.gm_export.next_step || "GM authoring is the next step."}`;
-  const button = document.getElementById("gmExportCharacter"); button.disabled = !sheet.gm_export.available;
-  document.getElementById("gmExportDownload").hidden = true;
-  document.getElementById("gmExportResult").textContent = sheet.gm_export.available ? "The sheet, the GM notes and the character file are ready." : gmCandidateReady ? "The GM notes are built but the character is not finished, so there is no character file yet." : gmAuthoringProvisional ? "The GM notes are a first draft. They have to be written and approved before you can export." : gmAuthoringActual ? "The GM notes wait for your approval, so there is no export yet." : workspaceComplete ? "Command 5 and Command 6 have not been run, so there is no character file yet." : "The Character Sheet is complete. The GM notes have not been written yet.";
-}
-
-function setSelectedCharacterWorkspaceVisible(visible) {
-  document.getElementById("characterManagement").hidden = !visible;
-}
-
-async function openOwnerCharacterSheet(projectId, refreshNonAspect = true) {
-  gmSheetRequestGeneration += 1;
-  invalidateNonAspectPanelActions();
-  selectedProject = projectId;
-  lastGMExport = null;
-  if (!gmLibraryJoin.libraryRows.has(projectId)) await renderCharacterLibrary();
-  if (selectedProject !== projectId) return;
-  const row = gmLibraryJoin.libraryRows.get(projectId), host = document.getElementById("ownerCharacterSheet");
-  if (row.has_sheet) showCharacterSheet(host, projectId, row.name);
-  else showUnfinishedCharacter(host, row);
-  setSelectedCharacterWorkspaceVisible(true);
-  if (!document.getElementById("characterManagement").open) return;
-  if (refreshNonAspect) void loadNonAspectAuthorityPanel(projectId);
-  await loadCharacterManagement(projectId);
-}
-
-document.getElementById("characterManagement")?.addEventListener("toggle", event => {
-  if (!event.currentTarget.open || !selectedProject) return;
-  void loadNonAspectAuthorityPanel(selectedProject);
-  void loadCharacterManagement(selectedProject);
-});
-
-function ownerStageLabel(character) {
-  const summary = String(character?.plain_summary || "").toLowerCase();
-  const build = String(character?.build_status || "").toUpperCase();
-  if (summary.includes("stage 1") || summary.includes("blueprint") || build.includes("STAGE1") || build.includes("BLUEPRINT")) return "Stage 1 Plan Sealed";
-  return character?.lifecycle?.display_label || "Saved / existing";
-}
-
-function gmFormatCharacterCardTimestamp(value) {
-  if (typeof value !== "string" || !value.trim()) return null;
-  const normalized = value.trim();
-  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.exec(normalized);
-  if (!match) return null;
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const hour = Number(match[4]);
-  const minute = Number(match[5]);
-  const second = Number(match[6] || 0);
-  const daysInMonth = [31, year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  if (month < 1 || month > 12 || day < 1 || day > daysInMonth[month - 1] || hour > 23 || minute > 59 || second > 59) return null;
-  if (match[7] !== "Z" && (Number(match[7].slice(1, 3)) > 23 || Number(match[7].slice(4, 6)) > 59)) return null;
-  const timestamp = Date.parse(normalized);
-  if (!Number.isFinite(timestamp)) return null;
-  return new Date(timestamp).toLocaleString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
-}
-
-function gmCharacterCardTimestamp(character, listRow) {
-  const lifecycle = character?.lifecycle || listRow?.lifecycle;
-  if (["owner_save_draft", "owner_discard_retained_owner_input"].includes(lifecycle?.lifecycle_source)) {
-    const saved = gmFormatCharacterCardTimestamp(lifecycle.updated_at);
-    if (saved) return `Saved ${saved}`;
-  }
-  for (const value of [character?.updated_at, listRow?.updated_at]) {
-    const updated = gmFormatCharacterCardTimestamp(value);
-    if (updated) return `Last updated ${updated}`;
-  }
-  return null;
-}
-
-function gmCharacterCardDetail(character, listRow) {
-  if (character.summary_pending) return "Character details are loading…";
-  return [
-    listRow?.path_summary || character.path_summary || listRow?.path || character.path,
-    listRow?.current_cl ? `CL ${listRow.current_cl}` : listRow?.target_cl ? `Target CL ${listRow.target_cl}` : character.current_cl ? `CL ${character.current_cl}` : character.target_cl ? `Target CL ${character.target_cl}` : null,
-    gmCharacterCardTimestamp(character, listRow),
-  ].filter(Boolean).join(" · ") || character.plain_summary;
-}
-
-function gmRenderLibraryEnrichmentDiagnostic() {
-  const host = document.getElementById("characterCardList");
-  const existing = host.querySelector(".gm-library-enrichment-diagnostic");
-  if (existing) existing.remove();
-  if (!gmLibraryJoin.enrichmentError) return;
-  const details = document.createElement("details");
-  details.className = "developer-diagnostics gm-library-enrichment-diagnostic";
-  const summary = document.createElement("summary");
-  summary.textContent = "Advanced / Developer: optional character metadata unavailable";
-  details.append(summary, gmEl("p", "gm-muted", "Saved characters remain available. Finalized-name and metadata enrichment can be retried with Refresh Characters."));
-  details.appendChild(gmEl("pre", null, gmLibraryJoin.enrichmentError));
-  host.appendChild(details);
-}
-
-// Durable per-project source version, when the payload reports one.
-function gmLibrarySourceRevision(row) {
-  const value = Number(row?.source_revision);
-  return Number.isFinite(value) && value >= 0 ? value : null;
-}
-
-// Optional enrichment is read on its own slower request, so a response can be
-// older than the summary a background poll has already completed. Comparing the
-// source version before writing keeps a slow read from undoing a newer fact.
-function gmCharacterEnrichmentIsStale(listRow, libraryRow) {
-  const enrichmentRevision = gmLibrarySourceRevision(listRow);
-  const libraryRevision = gmLibrarySourceRevision(libraryRow);
-  return enrichmentRevision !== null && libraryRevision !== null && enrichmentRevision < libraryRevision;
-}
-
-function gmApplyCharacterEnrichment(requestGeneration, rows) {
-  if (requestGeneration !== gmLibraryRequestGeneration || !Array.isArray(rows)) return;
-  gmLibraryJoin.characterListRows = new Map();
-  for (const row of rows) {
-    if (!row || !row.project_id) continue;
-    if (gmCharacterEnrichmentIsStale(row, gmLibraryJoin.libraryRows.get(row.project_id))) continue;
-    gmLibraryJoin.characterListRows.set(row.project_id, row);
-  }
-  gmLibraryJoin.enrichmentError = null;
-  const host = document.getElementById("characterCardList");
-  for (const card of host.querySelectorAll("[data-character-project-id]")) {
-    const projectId = card.dataset.characterProjectId;
-    const character = gmLibraryJoin.libraryRows.get(projectId);
-    const listRow = gmLibraryJoin.characterListRows.get(projectId) || null;
-    if (!character || !listRow) continue;
-    const displayName = TianxiaSheetViewModel.resolveOwnerFinalName({
-      characterListName: listRow.name,
-      libraryName: character.name,
-    }) || character.working_name || "Unnamed character in progress";
-    const name = card.querySelector(".character-card-name");
-    const detail = card.querySelector(".character-card-detail");
-    const main = card.querySelector(".card-main");
-    if (name) name.textContent = displayName;
-    if (detail) detail.textContent = character.deletion_status
-    ? character.deletion_reason || "Hidden from character lists and fight setup. You can undo delete until the Factory next restarts. A complete backup will be kept."
-    : gmCharacterCardDetail(character, listRow);
-    if (main) {
-    if (character.deletion_status) {
-      main.removeAttribute("role"); main.removeAttribute("tabindex"); main.removeAttribute("aria-label");
-      main.onclick = null; main.onkeydown = null;
-    } else {
-      main.tabIndex = 0; main.setAttribute("role", "button");
-      main.setAttribute("aria-label", `Open Character Sheet for ${displayName}`);
-      main.onclick = () => gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card));
-      main.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); void gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card)); } };
-    }
-  }
-  }
-  applyCharacterLibrarySearch();
-  gmRenderLibraryEnrichmentDiagnostic();
-}
-
-function gmCancelCharacterEnrichment() {
-  if (gmLibraryEnrichmentAttempt) gmLibraryEnrichmentAttempt.cancel();
-  gmLibraryEnrichmentAttempt = null;
-}
-
-function gmStartCharacterEnrichment(requestGeneration) {
-  gmCancelCharacterEnrichment();
-  const controller = typeof AbortController === "function" ? new AbortController() : null;
-  let timeoutId = null;
-  let cancelled = false;
-  const timeout = new Promise((_, reject) => {
-    timeoutId = setTimeout(() => {
-      if (controller) controller.abort();
-      const error = new Error(`Optional /api/characters enrichment timed out after ${GM_LIBRARY_ENRICHMENT_TIMEOUT_MS} ms.`);
-      error.code = "GM_LIBRARY_ENRICHMENT_TIMEOUT";
-      reject(error);
-    }, GM_LIBRARY_ENRICHMENT_TIMEOUT_MS);
-  });
-  const options = controller ? {signal: controller.signal} : {};
-  const request = api("/api/characters", options);
-  const attempt = {
-    cancel() {
-      cancelled = true;
-      if (timeoutId !== null) clearTimeout(timeoutId);
-      if (controller) controller.abort();
-    },
-  };
-  gmLibraryEnrichmentAttempt = attempt;
-  Promise.race([request, timeout]).then(rows => {
-    if (timeoutId !== null) clearTimeout(timeoutId);
-    if (cancelled || requestGeneration !== gmLibraryRequestGeneration) return;
-    if (!Array.isArray(rows)) {
-      gmLibraryJoin.characterListRows = new Map();
-      gmLibraryJoin.enrichmentError = "Optional /api/characters enrichment returned an invalid payload.";
-      gmRenderLibraryEnrichmentDiagnostic();
-      return;
-    }
-    gmApplyCharacterEnrichment(requestGeneration, rows);
-  }, error => {
-    if (timeoutId !== null) clearTimeout(timeoutId);
-    if (cancelled || requestGeneration !== gmLibraryRequestGeneration) return;
-    gmLibraryJoin.characterListRows = new Map();
-    gmLibraryJoin.enrichmentError = String(error?.message || error);
-    gmRenderLibraryEnrichmentDiagnostic();
-  }).then(() => {
-    if (gmLibraryEnrichmentAttempt === attempt) gmLibraryEnrichmentAttempt = null;
-  }, error => {
-    if (!cancelled && requestGeneration === gmLibraryRequestGeneration) {
-      gmLibraryJoin.enrichmentError = String(error?.message || error);
-      gmRenderLibraryEnrichmentDiagnostic();
-    }
-    if (gmLibraryEnrichmentAttempt === attempt) gmLibraryEnrichmentAttempt = null;
-  });
-}
-
-function gmRenderCharacterLibraryError(error) {
-  setSelectedCharacterWorkspaceVisible(false);
-  const host = document.getElementById("characterCardList");
-  clearNode(host);
-  const box = gmEl("section", "gm-error gm-library-error");
-  box.appendChild(gmEl("strong", null, "Saved characters could not be loaded."));
-  box.appendChild(gmEl("p", null, plainAPIError(error, "The character library could not be loaded.")));
-  const retry = recoveryActionButton("Try again", () => { void renderCharacterLibrary().catch(() => {}); }, true);
-  retry.className = `${retry.className || ""} gm-library-retry`.trim();
-  box.appendChild(retry);
-  const technical = document.createElement("details");
-  technical.className = "developer-diagnostics";
-  const summary = document.createElement("summary");
-  summary.textContent = "Technical details";
-  technical.append(summary, gmEl("pre", null, String(error?.message || error)));
-  box.appendChild(technical);
-  host.appendChild(box);
-}
-
-// The latest row behind each rendered card. Card controls read it when they
-// fire, so a background refresh never has to rebind a listener (re-adding one
-// would make a single click run the action twice). Keyed weakly: a card that
-// leaves the host is collected with its entry.
-const gmLibraryCardRows = new WeakMap();
-
-function gmNodeContains(parent, node) {
-  if (!parent || !node) return false;
-  if (typeof parent.contains === "function") return Boolean(parent.contains(node));
-  for (let current = node; current; current = current.parentNode) if (current === parent) return true;
-  return false;
-}
-
-function gmCharacterCardDisclosures(root) {
-  const out = [];
-  const walk = node => {
-    for (const child of node.children || []) {
-      if (String(child.tagName || "").toUpperCase() === "DETAILS") out.push(child);
-      walk(child);
-    }
-  };
-  walk(root);
-  return out;
-}
-
-// Can the owner put the keyboard on this node? A card holds buttons, the
-// "Advanced details" summary, and any link or field a future card row adds, so
-// the list is open rather than pinned to one control type. A plain text node is
-// never focusable, and neither is a container that never asked for the keyboard.
-function gmCharacterCardFocusable(node) {
-  const name = String(node?.tagName || "").toUpperCase();
-  if (["BUTTON", "SUMMARY", "A", "INPUT", "SELECT", "TEXTAREA"].includes(name)) return true;
-  return Number(node?.tabIndex) >= 0;
-}
-
-// Find the card control the owner was using by the text they can see. Any
-// focusable control qualifies -- a button, the "Advanced details" summary, a
-// link, a field -- so a background poll can hand focus back to whatever was
-// focused without this lookup knowing the card's control list in advance.
-// `tag` breaks a tie between two controls that read the same and is optional.
-function gmCharacterCardControl(card, label, tag = "") {
-  const wanted = String(label || "").trim();
-  const wantedTag = String(tag || "").trim().toUpperCase();
-  let firstMatch = null;
-  const stack = [...(card?.children || [])];
-  while (stack.length) {
-    const node = stack.shift();
-    stack.unshift(...(node.children || []));
-    if (String(node.textContent || "").trim() !== wanted) continue;
-    if (String(node.tagName || "").toUpperCase() === wantedTag) return node;
-    if (!firstMatch && gmCharacterCardFocusable(node)) firstMatch = node;
-  }
-  return firstMatch;
-}
-
-// Leave cards that are already in place alone instead of detaching every card
-// on each poll. Ordinary insertBefore moves still remove/reinsert a subtree
-// and can lose focus, even within this host; the capture/restore helpers below
-// restore the focused control, open disclosures and scroll after reconciliation.
-// Only leftovers (the "no characters match" note) are removed outright.
-function gmOrderCharacterLibraryCards(host, cards) {
-  const wanted = new Set(cards);
-  for (const node of [...host.children]) {
-    if (!wanted.has(node)) node.remove();
-  }
-  cards.forEach((card, index) => {
-    if (host.children[index] === card) return;
-    host.insertBefore(card, host.children[index] || null);
-  });
-}
-
-// The card host is repainted automatically while any summary is still filling.
-// Snapshot what the owner is using right now -- the focused control, the scroll
-// position and which "Advanced details" they opened -- so a poll that only
-// refreshes facts never takes those controls away mid-interaction.
-function gmCaptureCharacterLibraryInteraction(host) {
-  const state = {scrollTop: 0, focus: null, open: new Map()};
-  if (!host) return state;
-  state.scrollTop = Number(host.scrollTop) || 0;
-  const focused = document.activeElement;
-  for (const card of host.querySelectorAll("[data-character-project-id]")) {
-    const opened = gmCharacterCardDisclosures(card).map(node => Boolean(node.open));
-    if (opened.some(Boolean)) state.open.set(card.dataset.characterProjectId, opened);
-    if (!focused || focused === card || !gmNodeContains(card, focused)) continue;
-    state.focus = {
-      projectId: card.dataset.characterProjectId,
-      cardMain: focused === card.querySelector(".card-main"),
-      tag: String(focused.tagName || "").toUpperCase(),
-      label: String(focused.textContent || "").trim(),
-    };
-  }
-  return state;
-}
-
-function gmRestoreCharacterLibraryInteraction(host, state) {
-  if (!host || !state) return;
-  // querySelectorAll answers with a NodeList, which has no .map().
-  const cards = new Map(Array.from(host.querySelectorAll("[data-character-project-id]"), card => [card.dataset.characterProjectId, card]));
-  for (const [projectId, opened] of state.open) {
-    const card = cards.get(projectId);
-    if (!card) continue;
-    gmCharacterCardDisclosures(card).forEach((node, index) => { node.open = Boolean(opened[index]); });
-  }
-  if (state.focus) {
-    const card = cards.get(state.focus.projectId);
-    if (card) {
-      const target = state.focus.cardMain ? card.querySelector(".card-main") : gmCharacterCardControl(card, state.focus.label, state.focus.tag);
-      if (target && typeof target.focus === "function") target.focus();
-    }
-  }
-  if (state.scrollTop) host.scrollTop = state.scrollTop;
-}
-
-async function gmOpenCharacterLibraryCard(character) {
-  if (!character || character.deletion_status) return;
+function openCharacterCard(character) {
+  if (character.deletion_status) return;
   selectedProject = character.project_id;
   document.querySelectorAll(".character-library-card").forEach(card => card.classList.toggle("selected", card.dataset.characterProjectId === selectedProject));
-  stage1PromptData = null;
-  stage1Attempt = null;
-  document.getElementById("approveCommitStage1").disabled = true;
-  updateAIProviderControls();
-  document.getElementById("stage1Prompt").value = "";
-  await openOwnerCharacterSheet(character.project_id);
+  const host = document.getElementById("ownerCharacterSheet");
+  if (character.has_sheet) showCharacterSheet(host, character.project_id, character.name);
+  else showUnfinishedCharacter(host, character);
   // Below 860px the sheet sits under the list.
-  if (window.matchMedia?.("(max-width: 860px)").matches) document.getElementById("ownerCharacterSheet").scrollIntoView?.({block: "start"});
-  const stage = await api(`/api/projects/${character.project_id}/stage1/status`);
-  if (stage.current_prompt_id) {
-    stage1PromptData = {
-      prompt_id: stage.current_prompt_id,
-      project_id: stage.project_id,
-      project_revision: stage.project_revision,
-    };
-  }
-  document.getElementById("stage1Result").textContent = pretty(stage);
-  renderSelectedStage1State(character, stage);
-  await refreshSelectedProject();
-  await refreshStage2Status();
-  await renderCharacterLibrary();
+  if (window.matchMedia?.("(max-width: 860px)").matches) host.scrollIntoView?.({block: "start"});
 }
 
-function gmCharacterCardActionSignature(character) {
-  if (!character) return "";
-  return [
-    character.deletion_status || "",
-    character.archived_at || "",
-    (character.lifecycle || character.builder_lifecycle || {}).persistence_state || "",
-  ].filter(Boolean).join("|");
+function characterCardDetail(character) {
+  if (character.deletion_status) return character.deletion_reason || "Gone when the game next restarts; until then you can undo this. A copy stays in the backups folder.";
+  const changed = character.updated_at && new Date(character.updated_at).toLocaleString(undefined, {year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+  return [character.path, character.level ? `CL ${character.level}` : null, changed ? `Last changed ${changed}` : null].filter(Boolean).join(" · ");
 }
 
-function gmApplyCharacterLibraryCardFacts(card, character) {
-  const listRow = gmLibraryJoin.characterListRows.get(character.project_id) || null;
-  const displayName = TianxiaSheetViewModel.resolveOwnerFinalName({
-    characterListName: listRow?.name,
-    libraryName: character.name,
-  }) || character.working_name || "Unnamed character in progress";
-  card.classList.toggle("selected", selectedProject === character.project_id);
-  const main = card.querySelector(".card-main");
-  const name = card.querySelector(".character-card-name");
-  const status = card.querySelector(".character-card-status");
-  const detail = card.querySelector(".character-card-detail");
-  const build = card.querySelector(".character-card-build-state");
-  const combatState = card.querySelector(".character-card-combat-state");
-  if (main) {
-    if (character.deletion_status) {
-      main.removeAttribute("role"); main.removeAttribute("tabindex"); main.removeAttribute("aria-label");
-      main.onclick = null; main.onkeydown = null;
-    } else {
-      main.tabIndex = 0; main.setAttribute("role", "button");
-      main.setAttribute("aria-label", `Open Character Sheet for ${displayName}`);
-      main.onclick = () => gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card));
-      main.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); void gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card)); } };
-    }
-  }
-  if (name) name.textContent = displayName;
-  if (status) status.textContent = character.deletion_status === "queued" ? "Will be deleted when the Factory next restarts"
-    : character.deletion_status === "failed" ? "Deletion could not finish"
-    : character.archived_at ? "Archived character" : ownerStageLabel(character);
-  if (detail) detail.textContent = character.deletion_status
-    ? character.deletion_reason || "Hidden from character lists and fight setup. You can undo delete until the Factory next restarts. A complete backup will be kept."
-    : gmCharacterCardDetail(character, listRow);
-  if (build) build.textContent = `Build status: ${friendlyLabel(character.build_status)}`;
-  if (combatState) {
-    combatState.textContent = character.portable_readiness
-      ? "Combat package: ready. Fight setup still needs current resources, teams, battlefield, placement, initiative, and controllers."
-      : "Combat package: not ready.";
-  }
-  return displayName;
-}
-
-// Only the controls themselves are rebuilt, and only when a project gains or
-// loses an action; the card element and its disclosure are left alone.
-function gmBuildCharacterLibraryCardActions(card, character) {
-  const actions = card.querySelector(".character-card-actions");
-  if (!actions) return;
-  clearNode(actions);
-  if (character.deletion_status) {
-    actions.appendChild(recoveryActionButton("Undo delete", async () => {
-      try {
-        await api(`/api/character-library/${encodeURIComponent(character.project_id)}/undo-delete`, {method: "POST"});
-        await loadProjects();
-      } catch (error) { window.alert(parseAPIError(error).message || "Delete could not be undone."); }
-    }, false));
-    return;
-  }
-  actions.appendChild(recoveryActionButton("Delete", async () => {
-    const displayName = card.querySelector(".character-card-name").textContent;
-    if (!window.confirm(`Delete “${displayName}”? It disappears now and is gone for good when the game next restarts. Until then “Show deleted characters” can bring it back.`)) return;
+function characterCardActions(character) {
+  const changed = async (action, failure) => {
     try {
-      await api(`/api/character-library/${encodeURIComponent(character.project_id)}/delete-permanently`, {
-        method: "POST", body: JSON.stringify({confirm_project_id: character.project_id}),
-      });
-      if (selectedProject === character.project_id) {
+      await api(`/api/character-library/${encodeURIComponent(character.project_id)}/${action.path}`, {method: "POST", ...action.options});
+      if (selectedProject === character.project_id && action.path === "delete-permanently") {
         selectedProject = null;
         clearNode(document.getElementById("ownerCharacterSheet"));
       }
-      await loadProjects();
-    } catch (error) { window.alert(parseAPIError(error).message || "The character could not be deleted."); }
-  }, false));
-}
-
-function gmCreateCharacterLibraryCard(character) {
-  const listRow = gmLibraryJoin.characterListRows.get(character.project_id) || null;
-  const displayName = TianxiaSheetViewModel.resolveOwnerFinalName({
-    characterListName: listRow?.name,
-    libraryName: character.name,
-  }) || character.working_name || "Unnamed character in progress";
-  const card = document.createElement("article");
-  card.className = `character-library-card${selectedProject === character.project_id ? " selected" : ""}`;
-  card.dataset.characterProjectId = character.project_id;
-  gmLibraryCardRows.set(card, character);
-  const main = document.createElement("div"); main.className = "card-main"; main.tabIndex = 0; main.setAttribute("role", "button"); main.setAttribute("aria-label", `Open Character Sheet for ${displayName}`);
-  const name = document.createElement("strong"); name.className = "character-card-name"; name.textContent = displayName;
-  const status = document.createElement("span"); status.className = "character-card-status"; status.textContent = ownerStageLabel(character);
-  const detail = document.createElement("small"); detail.className = "character-card-detail";
-  detail.textContent = gmCharacterCardDetail(character, listRow);
-  const combatState = document.createElement("small");
-  combatState.className = "character-card-combat-state";
-  combatState.textContent = character.portable_readiness
-    ? "Combat package: ready. Fight setup still needs current resources, teams, battlefield, placement, initiative, and controllers."
-    : "Combat package: not ready.";
-  main.append(name, status, detail);
-  const advanced = document.createElement("details"); advanced.className = "character-card-advanced owner-advanced-disclosure";
-  const advancedSummary = document.createElement("summary"); advancedSummary.textContent = "Advanced details";
-  const build = document.createElement("span"); build.className = "character-card-build-state"; build.textContent = `Build status: ${friendlyLabel(character.build_status)}`;
-  advanced.append(advancedSummary, build, combatState);
-  const actions = document.createElement("div"); actions.className = "recovery-actions character-card-actions";
-  // Returns the promise, as before: callers and tests await the opened sheet.
-  main.onclick = () => gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card));
-  main.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); void gmOpenCharacterLibraryCard(gmLibraryCardRows.get(card)); } };
-  card.append(main, actions, advanced);
-  gmApplyCharacterLibraryCardFacts(card, character);
-  gmBuildCharacterLibraryCardActions(card, character);
-  return card;
-}
-
-function gmUpdateCharacterLibraryCard(card, character) {
-  const previousSignature = gmCharacterCardActionSignature(gmLibraryCardRows.get(card));
-  gmLibraryCardRows.set(card, character);
-  gmApplyCharacterLibraryCardFacts(card, character);
-  if (previousSignature !== gmCharacterCardActionSignature(character)) gmBuildCharacterLibraryCardActions(card, character);
-  return card;
-}
-
-function gmRenderCharacterLibraryRows(characters) {
-  const host = document.getElementById("characterCardList");
-  setSelectedCharacterWorkspaceVisible(Boolean(selectedProject));
-  if (!characters.length) {
-    setSelectedCharacterWorkspaceVisible(false);
-    clearNode(host);
-    const empty = document.createElement("div");
-    const message = document.createElement("p"); message.textContent = "No saved characters yet. Create one, or import a Character ZIP.";
-    const button = document.createElement("button"); button.type = "button"; button.className = "empty-library-actions"; button.textContent = "Create a Character";
-    button.addEventListener("click", () => { location.href = "/create"; }); empty.append(message, button); host.appendChild(empty); applyCharacterLibrarySearch(); return;
-  }
-  // An automatic poll repaints this host every second or two, so cards are
-  // updated and reordered in place: a focused control and an opened
-  // "Advanced details" survive instead of being replaced underneath the owner.
-  const interaction = gmCaptureCharacterLibraryInteraction(host);
-  // querySelectorAll answers with a NodeList, which has no .map().
-  const existing = new Map(Array.from(host.querySelectorAll("[data-character-project-id]"), card => [card.dataset.characterProjectId, card]));
-  const cards = characters.map(character => {
-    const card = existing.get(character.project_id);
-    return card ? gmUpdateCharacterLibraryCard(card, character) : gmCreateCharacterLibraryCard(character);
+      await renderCharacterLibrary();
+    } catch (error) { window.alert(parseAPIError(error).message || failure); }
+  };
+  if (character.deletion_status) return [recoveryActionButton("Undo delete", () => changed({path: "undo-delete"}, "Delete could not be undone."))];
+  const remove = recoveryActionButton("Delete", async () => {
+    if (!window.confirm(`Delete “${character.name}”? It disappears now and is removed when the game next restarts. Until then “Show deleted characters” can bring it back.`)) return;
+    await changed({path: "delete-permanently", options: {body: JSON.stringify({confirm_project_id: character.project_id})}}, "The character could not be deleted.");
   });
-  const kept = new Set(cards);
-  for (const card of existing.values()) {
-    if (kept.has(card)) continue;
-    gmLibraryCardRows.delete(card);
-    card.remove();
+  if (!character.has_sheet) return [remove];
+  const save = gmEl("a", "button-link", "Save a copy");
+  save.href = `/api/characters/${encodeURIComponent(character.project_id)}/file`;
+  save.setAttribute("download", "");
+  return [save, remove];
+}
+
+function renderCharacterCard(character) {
+  const card = gmEl("article", `character-library-card${selectedProject === character.project_id ? " selected" : ""}`);
+  card.dataset.characterProjectId = character.project_id;
+  const main = gmEl("div", "card-main");
+  main.append(
+    gmEl("strong", "character-card-name", character.name),
+    gmEl("span", "character-card-status", character.deletion_status === "queued" ? "Will be deleted when the Factory next restarts"
+      : character.deletion_status === "failed" ? "Deletion could not finish"
+      : character.archived_at ? "Archived character" : character.has_sheet ? "Ready to play" : "Not finished"),
+    gmEl("small", "character-card-detail", characterCardDetail(character)),
+  );
+  if (!character.deletion_status) {
+    main.tabIndex = 0;
+    main.setAttribute("role", "button");
+    main.setAttribute("aria-label", `Open Character Sheet for ${character.name}`);
+    main.onclick = () => openCharacterCard(character);
+    main.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCharacterCard(character); } };
   }
-  gmOrderCharacterLibraryCards(host, cards);
-  gmRestoreCharacterLibraryInteraction(host, interaction);
+  const actions = gmEl("div", "recovery-actions character-card-actions");
+  actions.append(...characterCardActions(character));
+  card.append(main, actions);
+  return card;
+}
+
+function renderCharacterCards(characters) {
+  const host = document.getElementById("characterCardList");
+  if (characters.length) host.replaceChildren(...characters.map(renderCharacterCard));
+  else {
+    const empty = document.createElement("div");
+    const button = recoveryActionButton("Create a Character", () => { location.href = "/create"; });
+    button.className = "empty-library-actions";
+    empty.append(gmEl("p", null, "No saved characters yet. Create one, or import one from a file."), button);
+    host.replaceChildren(empty);
+  }
   applyCharacterLibrarySearch();
-  gmRenderLibraryEnrichmentDiagnostic();
+}
+
+function renderCharacterLibraryError(error) {
+  const box = gmEl("section", "gm-error gm-library-error");
+  const retry = recoveryActionButton("Try again", () => { void renderCharacterLibrary().catch(() => {}); }, true);
+  retry.className = `${retry.className} gm-library-retry`;
+  box.append(gmEl("strong", null, "Saved characters could not be loaded."),
+    gmEl("p", null, plainAPIError(error, "The character library could not be loaded.")), retry);
+  document.getElementById("characterCardList").replaceChildren(box);
 }
 
 function applyCharacterLibrarySearch() {
@@ -1914,397 +859,44 @@ document.getElementById("showArchivedCharacters").onclick = async () => {
 };
 
 async function renderCharacterLibrary() {
-  // The library endpoint is authoritative for first paint. Character-list data
-  // is optional enrichment and is isolated by generation, timeout, and abort.
-  const requestGeneration = ++gmLibraryRequestGeneration;
-  gmLibraryJoin.enrichmentError = null;
-  gmStartCharacterEnrichment(requestGeneration);
+  const request = ++characterLibraryRequest;
   const host = document.getElementById("characterCardList");
-  if (!host.querySelector(".character-library-card")) {
-    clearNode(host);
-    host.appendChild(gmEl("p", "gm-library-loading", "Loading saved characters…"));
-  }
+  if (!host.querySelector(".character-library-card")) host.replaceChildren(gmEl("p", "gm-library-loading", "Loading saved characters…"));
   try {
-    const [visibleCharacters, archivedCharacters] = await Promise.all([
-      api("/api/character-library"), showArchivedLibraryCharacters ? api("/api/character-library/archived") : Promise.resolve([]),
+    const [saved, deleted] = await Promise.all([
+      api("/api/character-library"), showArchivedLibraryCharacters ? api("/api/character-library/archived") : [],
     ]);
-    if (!Array.isArray(visibleCharacters) || !Array.isArray(archivedCharacters)) throw new Error("The character library returned an invalid payload.");
-    const characters = [...visibleCharacters, ...archivedCharacters];
-    if (requestGeneration !== gmLibraryRequestGeneration) return characters;
-    if (!Array.isArray(characters)) throw new Error("The character library returned an invalid payload.");
-    gmLibraryJoin.libraryRows = new Map();
-    for (const row of characters) {
-      if (row && row.project_id) gmLibraryJoin.libraryRows.set(row.project_id, row);
-    }
-    gmRenderCharacterLibraryRows(characters);
-    gmPollPendingCharacterLibrary(requestGeneration, characters);
-    return characters;
+    if (request !== characterLibraryRequest) return;
+    renderCharacterCards([...saved, ...deleted.map(row => ({...row, name: row.working_name}))]);
   } catch (error) {
-    if (requestGeneration !== gmLibraryRequestGeneration) return [];
-    gmCancelCharacterEnrichment();
-    gmRenderCharacterLibraryError(error);
+    if (request !== characterLibraryRequest) return;
+    renderCharacterLibraryError(error);
     throw error;
   }
 }
 
-// One request at a time, with a bounded delay. Generation checks discard old
-// refreshes; partial cards remain available even if a poll or enrichment fails.
-function gmPollPendingCharacterLibrary(requestGeneration, characters, delay = 1000) {
-  if (!characters.some(row => row.summary_pending)) return;
-  setTimeout(async () => {
-    if (requestGeneration !== gmLibraryRequestGeneration) return;
-    let rows = characters;
-    try {
-      const refreshed = await api("/api/character-library");
-      if (requestGeneration !== gmLibraryRequestGeneration) return;
-      if (!Array.isArray(refreshed)) throw new Error("Invalid character library payload.");
-      for (const row of refreshed) {
-        if (!row.summary_pending && gmLibraryJoin.libraryRows.get(row.project_id)?.summary_pending) {
-          gmLibraryJoin.characterListRows.delete(row.project_id);
-        }
-      }
-      rows = refreshed;
-      gmLibraryJoin.libraryRows = new Map(rows.map(row => [row.project_id, row]));
-      gmRenderCharacterLibraryRows(rows);
-    } catch (_error) {
-      // Keep the existing cards and retry without depending on /api/characters.
-    }
-    gmPollPendingCharacterLibrary(requestGeneration, rows, Math.min(delay * 2, 5000));
-  }, delay);
-}
-
-// Keep the advanced table intact while making the owner-facing character library primary.
-loadProjects = async function() {
-  const [projectsResult, charactersResult] = await Promise.allSettled([api("/api/projects"), renderCharacterLibrary()]);
-  const rows = projectsResult.status === "fulfilled" ? projectsResult.value : [];
-  const body = document.getElementById("projectRows"); clearNode(body);
-  for (const row of rows) {
-    const tr = document.createElement("tr"); appendTextCell(tr, row.working_name); appendTextCell(tr, row.revision); appendTextCell(tr, `${row.builder_lifecycle?.display_label || "Saved / existing"} · ${row.status}`);
-    tr.onclick = async () => {
-      selectedProject = row.project_id; stage1PromptData = null; stage1Attempt = null;
-      document.getElementById("approveCommitStage1").disabled = true; updateAIProviderControls();
-      document.getElementById("stage1Prompt").value = "";
-      const stage = await api(`/api/projects/${row.project_id}/stage1/status`);
-      if (stage.current_prompt_id) stage1PromptData = {prompt_id: stage.current_prompt_id, project_id: stage.project_id, project_revision: stage.project_revision};
-      document.getElementById("stage1Result").textContent = pretty(stage);
-      renderSelectedStage1State(row, stage);
-      await refreshSelectedProject(); await refreshStage2Status(); await openOwnerCharacterSheet(row.project_id);
-    };
-    body.appendChild(tr);
-  }
-  if (charactersResult.status === "rejected") {
-    const host = document.getElementById("characterCardList");
-    if (!host.querySelector(".gm-library-error")) gmRenderCharacterLibraryError(charactersResult.reason);
-  }
-  if (projectsResult.status === "rejected" && charactersResult.status === "rejected") throw projectsResult.reason;
-  return rows;
-};
-
-document.getElementById("saveStage1Locks").onclick = async () => {
-  if (!selectedProject) return;
-  try {
-    const locks = JSON.parse(document.getElementById("stage1Locks").value);
-    const result = await api(`/api/projects/${selectedProject}/stage1/user-locks`, {method: "POST", body: JSON.stringify({locks})});
-    document.getElementById("stage1Result").textContent = pretty(result.project);
-    await loadProjects(); await refreshSelectedProject();
-  } catch (e) { document.getElementById("stage1Result").textContent = e.message; }
-};
-
-document.getElementById("generateStage1Prompt").onclick = async () => {
-  if (!selectedProject) return;
-  try {
-    stage1PromptData = await api(`/api/projects/${selectedProject}/stage1/prompt`, {method: "POST", body: "{}"});
-    document.getElementById("stage1Prompt").value = stage1PromptData.prompt_text;
-    document.getElementById("stage1Result").textContent = pretty({prompt_id: stage1PromptData.prompt_id, prompt_sha256: stage1PromptData.prompt_sha256, project_revision: stage1PromptData.project_revision, deterministic: stage1PromptData.deterministic});
-    updateAIProviderControls();
-  } catch (e) { document.getElementById("stage1Result").textContent = e.message; }
-};
-
-document.getElementById("copyStage1Prompt").onclick = async () => {
-  const box = document.getElementById("stage1Prompt");
-  if (!box.value) return;
-  try {
-    await navigator.clipboard.writeText(box.value);
-    document.getElementById("stage1Result").textContent = "Prompt copied. The text area remains available as a manual fallback.";
-  } catch (_e) {
-    box.focus(); box.select();
-    document.getElementById("stage1Result").textContent = "Automatic clipboard access was unavailable. The prompt is selected for manual copy.";
-  }
-};
-
-document.getElementById("validateStage1Response").onclick = async () => {
-  if (!stage1PromptData) return;
-  try {
-    stage1Attempt = await api(`/api/stage1/prompts/${encodeURIComponent(stage1PromptData.prompt_id)}/responses/validate`, {
-      method: "POST", body: JSON.stringify({response_text: document.getElementById("stage1Response").value})
-    });
-    document.getElementById("stage1Result").textContent = pretty(stage1Attempt);
-    document.getElementById("approveCommitStage1").disabled = !stage1Attempt.validation.valid;
-  } catch (e) {
-    document.getElementById("approveCommitStage1").disabled = true;
-    document.getElementById("stage1Result").textContent = e.message;
-  }
-};
-
-document.getElementById("saveAIProviderConfig").onclick = async () => {
-  try {
-    aiProviderStatus = await api("/api/ai-provider/configure", {
-      method: "POST",
-      body: JSON.stringify({
-        enabled: document.getElementById("aiProviderEnabled").checked,
-        model: document.getElementById("aiProviderModel").value.trim(),
-        thinking_mode: document.getElementById("aiProviderThinking").value,
-        max_output_tokens: Number(document.getElementById("aiProviderMaxTokens").value),
-        timeout_seconds: Number(document.getElementById("aiProviderTimeout").value),
-        data_sharing_acknowledged: document.getElementById("aiProviderAcknowledged").checked,
-        acknowledged_by: document.getElementById("aiProviderActor").value.trim() || null
-      })
-    });
-    await loadAIProviderStatus();
-  } catch (e) { document.getElementById("aiProviderStatus").textContent = e.message; }
-};
-
-document.getElementById("saveAIProviderKey").onclick = async () => {
-  const input = document.getElementById("aiProviderKey");
-  try {
-    aiProviderStatus = await api("/api/ai-provider/key", {
-      method: "POST", body: JSON.stringify({api_key: input.value})
-    });
-    input.value = "";
-    await loadAIProviderStatus();
-  } catch (e) { input.value = ""; document.getElementById("aiProviderStatus").textContent = e.message; }
-};
-
-document.getElementById("deleteAIProviderKey").onclick = async () => {
-  try {
-    aiProviderStatus = await api("/api/ai-provider/key", {method: "DELETE"});
-    document.getElementById("aiProviderKey").value = "";
-    await loadAIProviderStatus();
-  } catch (e) { document.getElementById("aiProviderStatus").textContent = e.message; }
-};
-
-["aiProviderEnabled", "aiProviderModel", "aiProviderThinking", "aiProviderMaxTokens", "aiProviderTimeout", "aiProviderAcknowledged", "aiProviderActor"].forEach(id => {
-  const input = document.getElementById(id);
-  const eventName = input.type === "checkbox" || input.tagName === "SELECT" ? "change" : "input";
-  input.addEventListener(eventName, () => {
-    aiProviderDirty = true;
-    document.getElementById("aiProviderStatus").textContent = providerStatusMessage(aiProviderStatus, true);
-    document.getElementById("runAIProvider").disabled = true;
-  });
-});
-
-document.getElementById("runAIProvider").onclick = async () => {
-  if (!stage1PromptData || !aiProviderStatus || !aiProviderStatus.ready) return;
-  const button = document.getElementById("runAIProvider");
-  button.disabled = true;
-  const requestKey = `stage1.ui.${crypto.randomUUID()}`;
-  try {
-    const run = await api(`/api/stage1/prompts/${encodeURIComponent(stage1PromptData.prompt_id)}/ai-provider/run`, {
-      method: "POST", body: JSON.stringify({idempotency_key: requestKey})
-    });
-    stage1Attempt = run.attempt || (run.stage1_attempt_id
-      ? await api(`/api/stage1/attempts/${encodeURIComponent(run.stage1_attempt_id)}`)
-      : null);
-    document.getElementById("stage1Result").textContent = pretty({provider_run: run, stage1_attempt: stage1Attempt});
-    document.getElementById("approveCommitStage1").disabled = !(stage1Attempt && stage1Attempt.validation.valid);
-    await loadAIProviderStatus();
-  } catch (e) {
-    document.getElementById("stage1Result").textContent = e.message;
-    await loadAIProviderStatus();
-  } finally {
-    updateAIProviderControls();
-  }
-};
-
-document.getElementById("approveCommitStage1").onclick = async () => {
-  if (!stage1Attempt || !stage1Attempt.validation.valid) return;
-  try {
-    const result = await api(`/api/stage1/attempts/${encodeURIComponent(stage1Attempt.attempt_id)}/approve-commit`, {
-      method: "POST", body: JSON.stringify({approved_by: document.getElementById("stage1Approver").value})
-    });
-    stage1Attempt = result;
-    document.getElementById("stage1Result").textContent = pretty(result);
-    document.getElementById("approveCommitStage1").disabled = true;
-    await loadProjects(); await refreshSelectedProject();
-    const host = document.getElementById("stage1ProjectionDownloads"); clearNode(host);
-    if (result.commit && result.commit.projection_id) {
-      const note = document.createElement("span");
-      note.textContent = `The plan is saved.`;
-      host.appendChild(note);
-    }
-  } catch (e) { document.getElementById("stage1Result").textContent = e.message; }
-};
-
-let selectedCharacterZip = null;
-let selectedCharacterPreview = null;
-
-function formatFileSize(bytes) {
-  const value = Number(bytes || 0);
-  if (value < 1024) return `${value} bytes`;
-  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
-  return `${(value / (1024 * 1024)).toFixed(1)} MB`;
-}
-
 function setCharacterImportStatus(message, state = "") {
-  const host = document.getElementById("characterZipProgress");
+  const host = document.getElementById("characterImportStatus");
   host.textContent = message;
-  host.classList.toggle("error", state === "error");
-  host.classList.toggle("success", state === "success");
+  host.dataset.state = state;
 }
 
-function renderPortableCharacterPreview(preview) {
-  const host = document.getElementById("characterZipPreview");
-  clearNode(host); host.hidden = false;
-  const character = preview.character || {};
-  const readiness = preview.readiness || {};
-  const rows = [
-    ["Character", character.name || "Unnamed character"],
-    ["Cultivation", [`CL ${character.cultivation_level ?? "?"}`, character.realm].filter(Boolean).join(" · ")],
-    ["Path / subpath", [character.path, character.subpath].filter(Boolean).join(" · ") || "Not recorded"],
-    ["Project ID", character.project_id || "Not recorded"],
-    ["File ID", preview.package?.sha256 || "Not recorded"],
-    ["Advancement", friendlyLabel(readiness.advancement || "PENDING")],
-    ["Character Sheet", friendlyLabel(readiness.character_sheet || "PENDING")],
-    ["Combat Sheet", friendlyLabel(readiness.combat_sheet || "PENDING")],
-    ["Combat runtime", friendlyLabel(readiness.combat_runtime || "PENDING")],
-    ["Combat readiness", readiness.combat === "COMBAT_READY" ? "Combat Ready" : "Not Combat Ready"],
-    ["Combat state", readiness.combat_ready_semantics === "RUNTIME_READY_PRE_ENCOUNTER" ? "Pre-encounter — encounter setup required" : friendlyLabel(readiness.combat_ready_semantics || readiness.combat || "PENDING")],
-    ["Current Qi", readiness.current_qi_required ? "Required at encounter setup" : "Not required"],
-    ["Current Martial Focus", readiness.current_martial_focus_required ? "Required at encounter setup" : "Not required"],
-    ["Opponent / teams", readiness.opponent_team_completion_required ? "Completion required" : "Complete"],
-    ["Battlefield choice", readiness.battlefield_owner_choice_committed ? "Committed" : "Not chosen yet"],
-    ["Token placement", readiness.token_placement_committed ? "Committed" : "Not committed"],
-    ["Initiative", readiness.initiative_attempted ? "Attempted" : "Not attempted"],
-    ["Controllers", friendlyLabel(readiness.controller_selection || "NOT_ATTEMPTED")],
-    ["Product environment", preview.environment_ready ? "Ready" : "Blocked"],
-    ["Install status", preview.disposition === "NEW" ? "New character" : preview.disposition === "IDENTICAL" ? "Already installed — identical package" : "Conflict — import blocked"]
-  ];
-  const dl = document.createElement("dl");
-  for (const [label, value] of rows) {
-    const dt = document.createElement("dt"); dt.textContent = label;
-    const dd = document.createElement("dd"); dd.textContent = value;
-    dl.append(dt, dd);
-  }
-  host.appendChild(dl);
-  document.getElementById("characterZipTechnical").textContent = pretty(preview);
-  document.getElementById("characterZipDetails").hidden = false;
-}
-
-function selectCharacterZip(file) {
-  selectedCharacterZip = file || null;
-  selectedCharacterPreview = null;
-  document.getElementById("characterZipPreview").hidden = true;
-  document.getElementById("characterZipDetails").hidden = true;
-  document.getElementById("importCharacterZip").disabled = true;
-  const previewButton = document.getElementById("previewCharacterZip");
-  if (!file) {
-    document.getElementById("characterZipSelection").textContent = "No ZIP selected.";
-    previewButton.disabled = true;
-    setCharacterImportStatus("Select a package to begin.");
-    return;
-  }
-  document.getElementById("characterZipSelection").textContent = `${file.name} · ${formatFileSize(file.size)}`;
-  const extensionValid = file.name.toLowerCase().endsWith(".zip");
-  const sizeValid = file.size > 0 && file.size <= 128 * 1024 * 1024;
-  previewButton.disabled = !(extensionValid && sizeValid);
-  if (!extensionValid) setCharacterImportStatus("Choose a file ending in .zip.", "error");
-  else if (!sizeValid) setCharacterImportStatus("The package must be larger than 0 bytes and no more than 128 MB.", "error");
-  else setCharacterImportStatus("Ready to check. Your saved characters are not changed.");
-}
-
-function clearCharacterZipSelection(message = "No ZIP selected. Choose or drop one audited Character ZIP.") {
-  selectedCharacterZip = null;
-  selectedCharacterPreview = null;
-  document.getElementById("characterZipFile").value = "";
-  selectCharacterZip(null);
-  setCharacterImportStatus(message);
-}
-
-async function previewSelectedCharacterZip() {
-  if (!selectedCharacterZip) return;
-  const previewButton = document.getElementById("previewCharacterZip");
-  const importButton = document.getElementById("importCharacterZip");
-  previewButton.disabled = true; importButton.disabled = true;
-  setCharacterImportStatus("Checking the file…");
+document.getElementById("importCharacter").onclick = () => document.getElementById("characterFile").click();
+document.getElementById("characterFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  setCharacterImportStatus(`Importing ${file.name}…`);
   try {
-    const preview = await api("/api/characters/portable-preview", {
-      method: "POST",
-      headers: {"Content-Type": "application/zip", "X-Tianxia-Filename": selectedCharacterZip.name},
-      body: selectedCharacterZip
-    });
-    selectedCharacterPreview = preview;
-    renderPortableCharacterPreview(preview);
-    if (!preview.can_import) {
-      setCharacterImportStatus(preview.owner_message || "Import is blocked by a required product prerequisite. No data was changed.", "error");
-      importButton.disabled = true;
-    } else if (preview.disposition === "IDENTICAL") {
-      setCharacterImportStatus(preview.owner_message || "Valid package. This exact character is already installed; Import will confirm the duplicate safely.", "success");
-      importButton.disabled = false;
-    } else {
-      setCharacterImportStatus(preview.owner_message || "Preview complete. Review the summary, then choose Import Character.", "success");
-      importButton.disabled = false;
-    }
+    const imported = await api("/api/characters/import", {method: "POST", headers: {"Content-Type": "application/zip"}, body: file});
+    setCharacterImportStatus(`${imported.name} is here.`, "success");
+    await renderCharacterLibrary();
+    openCharacterCard({...imported, has_sheet: true});
   } catch (error) {
-    selectedCharacterPreview = null;
-    document.getElementById("characterZipTechnical").textContent = error.message || String(error);
-    document.getElementById("characterZipDetails").hidden = false;
-    setCharacterImportStatus(plainAPIError(error, "The file could not be checked. Nothing was changed."), "error");
-  } finally {
-    previewButton.disabled = false;
+    setCharacterImportStatus(plainAPIError(error, "This file could not be imported."), "error");
   }
-}
-
-async function importSelectedCharacterZip() {
-  if (!selectedCharacterZip || !selectedCharacterPreview || selectedCharacterPreview.disposition === "CONFLICT") return;
-  const previewButton = document.getElementById("previewCharacterZip");
-  const importButton = document.getElementById("importCharacterZip");
-  previewButton.disabled = true; importButton.disabled = true;
-  setCharacterImportStatus("Importing the character…");
-  try {
-    const result = await api("/api/characters/portable-import-upload", {
-      method: "POST",
-      headers: {"Content-Type": "application/zip", "X-Tianxia-Filename": selectedCharacterZip.name},
-      body: selectedCharacterZip
-    });
-    document.getElementById("characterZipTechnical").textContent = pretty(result);
-    if (result.status === "ALREADY_INSTALLED_IDENTICAL") {
-      setCharacterImportStatus("Already installed — identical package. Your existing character was left unchanged.", "success");
-    } else {
-      setCharacterImportStatus("Character imported successfully. The saved sheet is open below.", "success");
-    }
-    selectedProject = result.project_id;
-    await loadProjects();
-    if (typeof loadCombatCatalog === "function") await loadCombatCatalog();
-    if (result.project_id) await openOwnerCharacterSheet(result.project_id);
-  } catch (error) {
-    document.getElementById("characterZipTechnical").textContent = error.message || String(error);
-    document.getElementById("characterZipDetails").hidden = false;
-    setCharacterImportStatus(plainAPIError(error, "Import failed safely. Your existing character list was not changed."), "error");
-    importButton.disabled = false;
-  } finally {
-    previewButton.disabled = false;
-  }
-}
-
-const characterZipDropZone = document.getElementById("characterZipDropZone");
-const characterZipFile = document.getElementById("characterZipFile");
-document.getElementById("chooseCharacterZip").addEventListener("click", event => { event.stopPropagation(); characterZipFile.click(); });
-characterZipDropZone.addEventListener("click", event => { if (event.target.id !== "chooseCharacterZip") characterZipFile.click(); });
-characterZipDropZone.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); characterZipFile.click(); }
 });
-for (const eventName of ["dragenter", "dragover"]) characterZipDropZone.addEventListener(eventName, event => { event.preventDefault(); characterZipDropZone.classList.add("drag-active"); });
-for (const eventName of ["dragleave", "drop"]) characterZipDropZone.addEventListener(eventName, event => { event.preventDefault(); characterZipDropZone.classList.remove("drag-active"); });
-characterZipDropZone.addEventListener("drop", event => selectCharacterZip(event.dataTransfer?.files?.[0] || null));
-characterZipFile.addEventListener("change", () => selectCharacterZip(characterZipFile.files?.[0] || null));
-document.getElementById("previewCharacterZip").addEventListener("click", previewSelectedCharacterZip);
-document.getElementById("importCharacterZip").addEventListener("click", importSelectedCharacterZip);
-document.getElementById("replaceCharacterZip").addEventListener("click", () => characterZipFile.click());
-document.getElementById("removeCharacterZip").addEventListener("click", () => clearCharacterZipSelection());
-document.getElementById("refreshCharacters").addEventListener("click", async () => {
-  try { await loadProjects(); setCharacterImportStatus("Character library refreshed.", "success"); }
-  catch (error) { setCharacterImportStatus(plainAPIError(error, "The character library could not be refreshed."), "error"); }
-});
+document.getElementById("refreshCharacters").addEventListener("click", () => { void renderCharacterLibrary().catch(() => {}); });
 
 (async () => {
   try {
@@ -2313,120 +905,14 @@ document.getElementById("refreshCharacters").addEventListener("click", async () 
     setScreenState("statusScreenState", "error", "The Factory could not start.", null, error);
     return;
   }
-  await loadProjects().catch(() => []);
-  await Promise.allSettled([loadStatus(), loadCatalog(), loadPacks(), loadAIProviderStatus()]);
+  await renderCharacterLibrary().catch(() => {});
+  await Promise.allSettled([loadStatus(), loadCatalog(), loadPacks()]);
 })();
 
-let stage2Proposal = null;
-
-function renderStage2Downloads(status) {
-  const host = document.getElementById("stage2Downloads");
-  if (!host) return;
-  clearNode(host);
-  for (const artifact of (status.artifacts || [])) {
-    const a = document.createElement("a");
-    a.href = `/api/projects/${encodeURIComponent(selectedProject)}/stage2/artifacts/${encodeURIComponent(artifact.artifact_name)}`;
-    a.textContent = artifact.artifact_name;
-    a.target = "_blank";
-    host.appendChild(a);
-  }
-}
-
-async function refreshStage2Status() {
-  if (!selectedProject) return null;
-  try {
-    const result = await api(`/api/projects/${encodeURIComponent(selectedProject)}/stage2/status`);
-    document.getElementById("stage2Result").textContent = pretty(result);
-    renderStage2Downloads(result);
-    return result;
-  } catch (e) {
-    document.getElementById("stage2Result").textContent = e.message;
-    return null;
-  }
-}
-
-document.getElementById("createStage2Proposal").onclick = async () => {
-  if (!selectedProject) return;
-  try {
-    const project = await api(`/api/projects/${encodeURIComponent(selectedProject)}`);
-    const canonical = project.project;
-    const choices = JSON.parse(document.getElementById("stage2Choices").value);
-    stage2Proposal = await api(`/api/projects/${encodeURIComponent(selectedProject)}/stage2/proposals`, {
-      method: "POST",
-      body: JSON.stringify({
-        schema_version: "TianxiaFoundry.Stage2AdvancementProposal.v2",
-        expected_project_revision: canonical.revision,
-        expected_content_lock_hash: canonical.content_lock.lock_hash,
-        target_cl: Number(document.getElementById("stage2TargetCL").value),
-        idempotency_key: `stage2.ui.${crypto.randomUUID()}`,
-        choices
-      })
-    });
-    document.getElementById("stage2Result").textContent = pretty(stage2Proposal);
-    document.getElementById("validateStage2Proposal").disabled = false;
-    document.getElementById("approveStage2Proposal").disabled = true;
-    document.getElementById("commitStage2Proposal").disabled = true;
-  } catch (e) { document.getElementById("stage2Result").textContent = e.message; }
-};
-
-document.getElementById("validateStage2Proposal").onclick = async () => {
-  if (!stage2Proposal) return;
-  try {
-    const result = await api(`/api/stage2/proposals/${encodeURIComponent(stage2Proposal.proposal_id)}/validate`, {method:"POST", body:"{}"});
-    document.getElementById("stage2Result").textContent = pretty(result);
-    document.getElementById("approveStage2Proposal").disabled = !result.valid;
-  } catch (e) { document.getElementById("stage2Result").textContent = e.message; }
-};
-
-document.getElementById("approveStage2Proposal").onclick = async () => {
-  if (!stage2Proposal) return;
-  try {
-    const challengeResult = await api(`/api/stage2/proposals/${encodeURIComponent(stage2Proposal.proposal_id)}/approval-challenge`, {
-      method:"POST", body:"{}"
-    });
-    const challenge = challengeResult.challenge;
-    const result = await api(`/api/stage2/proposals/${encodeURIComponent(stage2Proposal.proposal_id)}/approve`, {
-      method:"POST", body:JSON.stringify({
-        approved_by:document.getElementById("stage2Approver").value,
-        challenge_id:challenge.challenge_id,
-        nonce:challenge.nonce
-      })
-    });
-    document.getElementById("stage2Result").textContent = pretty(result);
-    document.getElementById("commitStage2Proposal").disabled = false;
-  } catch (e) { document.getElementById("stage2Result").textContent = e.message; }
-};
-
-document.getElementById("commitStage2Proposal").onclick = async () => {
-  if (!stage2Proposal) return;
-  try {
-    const result = await api(`/api/stage2/proposals/${encodeURIComponent(stage2Proposal.proposal_id)}/commit`, {
-      method:"POST", body:JSON.stringify({confirm_atomic_commit:true})
-    });
-    document.getElementById("stage2Result").textContent = pretty(result);
-    document.getElementById("commitStage2Proposal").disabled = true;
-    await loadProjects();
-    await refreshStage2Status();
-  } catch (e) { document.getElementById("stage2Result").textContent = e.message; }
-};
-
-document.getElementById("rebuildStage2Ledger").onclick = async () => {
-  if (!selectedProject) return;
-  try {
-    const result = await api(`/api/projects/${encodeURIComponent(selectedProject)}/stage2/rebuild`, {method:"POST", body:"{}"});
-    document.getElementById("stage2Result").textContent = pretty(result);
-    renderStage2Downloads(result);
-  } catch (e) { document.getElementById("stage2Result").textContent = e.message; }
-};
-
-document.getElementById("refreshStage2Status").onclick = refreshStage2Status;
 
 // ---------------------------------------------------------------------------
 // Gate 5 combat integration
 // ---------------------------------------------------------------------------
-let combatCatalog = null;
-let combatCandidateInventory = null;
-let combatVisualAssets = null;
 let combatMatch = null;
 let combatHistory = null;
 let combatHistoryIndex = null;
@@ -2440,7 +926,6 @@ const COMBAT_INTERACTION_MODES = new Set(["inspect", "pan", "select_target", "se
 let combatAutoRunning = false;
 let combatAIValidationToken = null;
 let combatSelectedCandidateId = null;
-let combatProviderStatus = null;
 let combatPresentation = null;
 let combatSelectedActorId = null;
 let combatPinnedActorId = null;
@@ -2466,7 +951,7 @@ const combatSelectedBoundary = () => {
 };
 const combatViewState = () => combatIsHistorical() ? combatSelectedBoundary()?.state : combatMatch?.state;
 const combatActorById = actorId => combatPresentation?.actors?.find(actor => actor.entity_id === actorId) || combatViewState()?.actors?.find(actor => actor.entity_id === actorId) || combatMatch?.state?.actors?.find(actor => actor.entity_id === actorId) || null;
-const combatActorName = actorId => combatActorById(actorId)?.display_name || combatCatalog?.projections?.find(row => row.runtime_entity_id === actorId)?.display_name || actorId || "—";
+const combatActorName = actorId => combatActorById(actorId)?.display_name || actorId || "—";
 const combatCellKey = position => position ? `${position.x},${position.y}` : "";
 const combatDecisionCandidates = () => combatDecision?.context?.legal_candidates || [];
 const combatCandidateById = candidateId => combatDecisionCandidates().find(row => row.candidate_id === candidateId) || null;
@@ -2781,538 +1266,6 @@ const combatControlLabels = {
   MANUAL_AI_BRIDGE: "Manual AI bridge — advanced"
 };
 
-function combatModeSelect(actor, selectedMode = "MANUAL") {
-  const label = document.createElement("label");
-  label.className = "fighter-control-label";
-  label.textContent = "Who controls this fighter?";
-  const select = document.createElement("select");
-  select.dataset.combatActor = actor.runtime_entity_id;
-  for (const mode of combatCatalog.supported_control_modes) {
-    const option = document.createElement("option");
-    option.value = mode;
-    option.textContent = combatControlLabels[mode] || combatHumanizeId(mode);
-    if (mode === "API_AUTO" && !combatProviderStatus?.ready) {
-      option.disabled = true;
-      option.textContent += " — configure API first";
-    }
-    if (mode === selectedMode || (!combatCatalog.supported_control_modes.includes(selectedMode) && mode === "MANUAL")) option.selected = true;
-    select.appendChild(option);
-  }
-  label.appendChild(select);
-  return label;
-}
-
-function combatSelectedModes() {
-  const modes = {};
-  document.querySelectorAll("#combatTeamSetup select[data-combat-actor]").forEach(select => { modes[select.dataset.combatActor] = select.value; });
-  return modes;
-}
-
-function combatOwnerSetupParticipant(row, controlModes) {
-  const authority = combatCatalog.c3c_p1_setup_authority?.[row.runtime_entity_id] || {};
-  const resourceValue = name => Number(document.querySelector(`[data-c3c-resource="${name}"][data-c3c-actor="${row.runtime_entity_id}"]`)?.value || 0);
-  const placementValue = axis => Number(document.querySelector(`[data-c3c-placement="${axis}"][data-c3c-actor="${row.runtime_entity_id}"]`)?.value || 0);
-  return {
-    actor_id: row.runtime_entity_id,
-    team_id: document.querySelector(`[data-c3c-team][data-c3c-actor="${row.runtime_entity_id}"]`)?.value || "team:1",
-    qi_current: resourceValue("qi"), martial_focus_current: resourceValue("martial_focus"),
-    stamina_current: resourceValue("stamina"), resonance_current: resourceValue("resonance"),
-    controller_mode: controlModes[row.runtime_entity_id] || "MANUAL",
-    token_asset_id: authority.token_asset_id || row.character_sheet_identity,
-    footprint_width: authority.footprint?.width || 1, footprint_height: authority.footprint?.height || 1,
-    placement: {x: placementValue("x"), y: placementValue("y")}
-  };
-}
-
-function combatVisualPreview(asset, fallbackText) {
-  const frame = document.createElement("div");
-  frame.className = "fighter-token-preview-frame";
-  if (asset?.public_url) {
-    const image = document.createElement("img");
-    image.src = asset.public_url;
-    image.alt = "";
-    image.draggable = false;
-    frame.appendChild(image);
-  } else {
-    const fallback = document.createElement("span");
-    fallback.className = "fighter-token-fallback";
-    fallback.textContent = fallbackText;
-    frame.appendChild(fallback);
-  }
-  return frame;
-}
-
-function renderCombatTeamSetup(preservedModes = null) {
-  const host = document.getElementById("combatTeamSetup");
-  if (!host || !combatCatalog) return;
-  const modes = preservedModes || combatSelectedModes();
-  clearNode(host);
-  const teams = [
-    {team_id: "team:1", display_name: document.getElementById("combatTeam1Name")?.value || "Team 1", team_index: 0},
-    {team_id: "team:2", display_name: document.getElementById("combatTeam2Name")?.value || "Team 2", team_index: 1}
-  ];
-  const primary = combatCatalog.projections.filter(row => row.primary_combatant);
-  const initialTeam = actor => actor.installed_character ? "team:1" : ((actor.team_index || 0) === 1 ? "team:2" : "team:1");
-  for (const team of teams) {
-    const teamCard = document.createElement("section");
-    teamCard.className = `combat-team-card team-${team.team_index + 1}`;
-    const heading = document.createElement("div");
-    heading.className = "section-heading";
-    const title = document.createElement("h4");
-    title.textContent = `Team ${team.team_index + 1}: ${team.display_name}`;
-    const count = document.createElement("span");
-    count.textContent = `${primary.filter(row => initialTeam(row) === team.team_id).length} available`;
-    heading.append(title, count);
-    const fighterList = document.createElement("div");
-    fighterList.className = "fighter-setup-list";
-    for (const actor of primary.filter(row => initialTeam(row) === team.team_id)) {
-      const fighter = document.createElement("article");
-      fighter.className = "fighter-setup-card";
-      fighter.dataset.actorId = actor.runtime_entity_id;
-      const asset = combatVisualAssets?.tokens?.find(row => (row.stable_actor_ids || []).includes(actor.runtime_entity_id)) || null;
-      const preview = combatVisualPreview(asset, actor.display_name.split(/\s+/).map(part => part[0]).join("").slice(0, 2).toUpperCase());
-      const body = document.createElement("div");
-      body.className = "fighter-setup-body";
-      const name = document.createElement("h5");
-      name.textContent = actor.display_name;
-      const rosterRow = document.createElement("div"); rosterRow.className = "button-row";
-      const selectedLabel = document.createElement("label");
-      const selected = document.createElement("input"); selected.type = "checkbox"; selected.checked = !actor.installed_character; selected.dataset.c3cSelected = "true"; selected.dataset.c3cActor = actor.runtime_entity_id;
-      selectedLabel.append(selected, document.createTextNode(" Primary Combatant"));
-      const team = document.createElement("select"); team.dataset.c3cTeam = "true"; team.dataset.c3cActor = actor.runtime_entity_id;
-      for (const [value, text] of [["team:1","Team 1"],["team:2","Team 2"]]) { const option=document.createElement("option"); option.value=value; option.textContent=text; if ((actor.team_index||0)===1 && value==="team:2") option.selected=true; team.appendChild(option); }
-      rosterRow.append(selectedLabel, team);
-      const link = document.createElement("p");
-      link.className = "field-help";
-      link.textContent = actor.installed_character
-        ? "Installed Character · Combat Ready · Primary Combatant when selected"
-        : `Linked to ${actor.display_name}'s character sheet`;
-      const uploadRow = document.createElement("div");
-      uploadRow.className = "button-row fighter-upload-row";
-      const input = document.createElement("input");
-      input.type = "file";
-      input.accept = "image/png,image/jpeg,image/webp";
-      input.className = "visually-hidden-file";
-      input.id = `combatTokenUpload-${actor.runtime_entity_id}`;
-      const choose = document.createElement("label");
-      choose.className = "button-link upload-button";
-      choose.htmlFor = input.id;
-      choose.textContent = asset?.source === "owner_upload" ? "Replace Token" : "Choose Token";
-      const reset = document.createElement("button");
-      reset.type = "button";
-      reset.textContent = "Use Built-In";
-      reset.disabled = asset?.source !== "owner_upload";
-      input.addEventListener("change", async () => {
-        const file = input.files?.[0];
-        if (!file) return;
-        await uploadCombatVisual("token", actor.runtime_entity_id, file);
-        input.value = "";
-      });
-      reset.addEventListener("click", () => resetCombatVisual("token", actor.runtime_entity_id));
-      uploadRow.append(choose, input, reset);
-      const authority = combatCatalog.c3c_p1_setup_authority?.[actor.runtime_entity_id] || {};
-      const setupGrid = document.createElement("div"); setupGrid.className = "sheet-field-grid";
-      for (const resourceName of ["stamina", "qi", "martial_focus", "resonance"]) {
-        const resource = authority.resources?.[resourceName];
-        if (!resource) continue;
-        const labelName = resourceName === "martial_focus" ? "Martial Focus" : `${resourceName[0].toUpperCase()}${resourceName.slice(1)}`;
-        const field = document.createElement("label"); field.textContent = `${labelName} current`;
-        const input = document.createElement("input"); input.type = "number"; input.min = "0"; input.max = String(resource.maximum); input.value = resource.current == null ? "" : String(resource.current);
-        input.dataset.c3cResource = resourceName; input.dataset.c3cActor = actor.runtime_entity_id;
-        field.appendChild(input); setupGrid.appendChild(field);
-      }
-      for (const axis of ["x", "y"]) {
-        const field = document.createElement("label"); field.textContent = `Grid ${axis.toUpperCase()}`;
-        const input = document.createElement("input"); input.type = "number"; input.min = "0"; input.value = String(authority.placement?.[axis] ?? 0);
-        input.dataset.c3cPlacement = axis; input.dataset.c3cActor = actor.runtime_entity_id;
-        field.appendChild(input); setupGrid.appendChild(field);
-      }
-      const footprint = document.createElement("p"); footprint.className = "field-help";
-      footprint.textContent = `Size on the map: ${authority.footprint?.width || 1}×${authority.footprint?.height || 1}`;
-      const advanced = document.createElement("details"); advanced.className = "combat-candidate-advanced";
-      const advancedSummary = document.createElement("summary"); advancedSummary.textContent = "Advanced Details";
-      const advancedPre = document.createElement("pre");
-      advancedPre.textContent = JSON.stringify(actor.installed_character ? {
-        source_package_sha256: actor.source_package_sha256, project_id: actor.project_id, project_revision: actor.project_revision,
-        combat_sheet_commitment_sha256: actor.combat_sheet_commitment_sha256, mechanics_lock_sha256: actor.mechanics_lock_sha256,
-        primitive_registry_sha256: actor.primitive_registry_sha256, runtime_adapter_id: actor.runtime_adapter_id, runtime_engine_version: actor.runtime_engine_version
-      } : {character_sheet_identity: actor.character_sheet_identity, projection_sha256: actor.projection_sha256}, null, 2);
-      advanced.append(advancedSummary, advancedPre);
-      body.append(name, rosterRow, link, combatModeSelect(actor, modes[actor.runtime_entity_id] || "MANUAL"), setupGrid, footprint, advanced, uploadRow);
-      fighter.append(preview, body);
-      fighterList.appendChild(fighter);
-    }
-    teamCard.append(heading, fighterList);
-    host.appendChild(teamCard);
-  }
-}
-
-function renderCombatBackgroundSetup() {
-  const selected = combatVisualAssets?.maps?.find(row => row.asset_id === combatVisualAssets.default_map_asset_id) || combatVisualAssets?.maps?.[0];
-  const image = document.getElementById("combatBackgroundPreview");
-  if (selected?.public_url) image.src = selected.public_url;
-  else image.removeAttribute("src");
-  image.dataset.assetId = selected?.asset_id || "";
-  const custom = selected?.source === "owner_upload";
-  document.getElementById("combatBackgroundReset").disabled = !custom;
-  const mode = document.getElementById("combatBackgroundCalibrationMode");
-  if (selected?.calibration?.schema === "TianxiaBattleMapCalibration.v2") {
-    mode.value = selected.calibration.fit_mode || "COVER_DECORATIVE";
-  }
-  const fit = selected?.calibration?.fit_mode;
-  const alignment = !selected
-    ? "The grid stays as it is."
-    : fit === "EXACT_PLAYABLE_RECT"
-    ? "Exact gridless-map alignment is declared for new matches."
-    : fit === "CONTAIN_DECORATIVE"
-      ? "The image is decorative and may show margins."
-      : "The image is decorative and may be cropped.";
-  document.getElementById("combatBackgroundStatus").textContent = custom
-    ? `Using uploaded background: ${selected.original_filename || "custom image"}. ${alignment} It will be copied into each new match.`
-    : selected
-      ? `Using the built-in arena. ${alignment} The grid stays as it is.`
-      : `No picture chosen. The fight uses a plain grid and simple tokens. ${alignment}`;
-}
-
-function combatFileBase64(file) {
-  return file.arrayBuffer().then(buffer => {
-    const bytes = new Uint8Array(buffer);
-    let binary = "";
-    const chunk = 0x8000;
-    for (let index = 0; index < bytes.length; index += chunk) {
-      binary += String.fromCharCode(...bytes.subarray(index, Math.min(index + chunk, bytes.length)));
-    }
-    return btoa(binary);
-  });
-}
-
-async function uploadCombatVisual(kind, actorId, file) {
-  const setupStatus = document.getElementById("combatSetupStatus");
-  if (!file || file.size > 12 * 1024 * 1024) {
-    setupStatus.textContent = "Choose a PNG, JPEG, or WebP image no larger than 12 MiB.";
-    setupStatus.classList.add("error");
-    return;
-  }
-  const preserved = combatSelectedModes();
-  setupStatus.textContent = `Saving ${kind === "background" ? "background" : "fighter token"}…`;
-  setupStatus.classList.remove("error");
-  try {
-    const body = {
-      original_filename: file.name,
-      media_type: file.type,
-      data_base64: await combatFileBase64(file),
-      calibration_mode: kind === "background"
-        ? document.getElementById("combatBackgroundCalibrationMode").value
-        : "COVER_DECORATIVE"
-    };
-    const path = kind === "background"
-      ? "/api/combat/setup-visuals/background"
-      : `/api/combat/setup-visuals/tokens/${encodeURIComponent(actorId)}`;
-    combatVisualAssets = await api(path, {method: "POST", body: JSON.stringify(body)});
-    renderCombatBackgroundSetup();
-    renderCombatTeamSetup(preserved);
-    setupStatus.textContent = kind === "background" ? "Battlefield background saved." : `Token saved and linked to ${combatActorName(actorId)}.`;
-  } catch (error) {
-    setupStatus.textContent = plainAPIError(error, "The image could not be saved.");
-    setupStatus.classList.add("error");
-  }
-}
-
-async function resetCombatVisual(kind, actorId = null) {
-  const preserved = combatSelectedModes();
-  try {
-    const path = kind === "background"
-      ? "/api/combat/setup-visuals/background"
-      : `/api/combat/setup-visuals/tokens/${encodeURIComponent(actorId)}`;
-    combatVisualAssets = await api(path, {method: "DELETE", body: "{}"});
-    renderCombatBackgroundSetup();
-    renderCombatTeamSetup(preserved);
-    document.getElementById("combatSetupStatus").textContent = kind === "background" ? "Built-in arena restored." : `Built-in token restored for ${combatActorName(actorId)}.`;
-  } catch (error) {
-    document.getElementById("combatSetupStatus").textContent = plainAPIError(error, "The visual could not be reset.");
-  }
-}
-
-function renderCombatTechnicalSetup() {
-  const readiness = document.getElementById("combatReadinessList");
-  clearNode(readiness);
-  for (const record of combatCatalog.projections) {
-    const card = document.createElement("div");
-    card.className = "readiness-card";
-    const name = document.createElement("strong"); name.textContent = record.display_name;
-    const statusLine = document.createElement("span"); statusLine.className = "readiness-status"; statusLine.textContent = record.readiness_status;
-    const reason = document.createElement("p"); reason.textContent = record.readiness_reason;
-    card.append(name, statusLine, reason);
-    readiness.appendChild(card);
-  }
-  const controls = document.getElementById("combatControlSetup");
-  clearNode(controls);
-  for (const actor of combatCatalog.projections.filter(row => row.primary_combatant)) {
-    const card = document.createElement("div");
-    card.className = "control-mode-card";
-    const name = document.createElement("strong"); name.textContent = actor.display_name;
-    const id = document.createElement("code"); id.textContent = actor.runtime_entity_id;
-    const sheet = document.createElement("p"); sheet.textContent = actor.character_sheet_identity;
-    card.append(name, id, sheet);
-    controls.appendChild(card);
-  }
-}
-
-function combatReadinessLine(label, ready = true) {
-  const row = document.createElement("li");
-  row.className = ready ? "ready" : "required";
-  row.textContent = label;
-  return row;
-}
-
-function renderCombatCandidateInventory() {
-  const host = document.getElementById("combatCandidateLibrary");
-  const status = document.getElementById("combatCandidateStatus");
-  if (!host || !status) return;
-  clearNode(host);
-  const accepted = combatCandidateInventory?.accepted_candidates || [];
-  if (!accepted.length) {
-    const empty = document.createElement("p");
-    empty.className = "honest-limit";
-    empty.textContent = "No combat-ready characters are available yet. Finish or import one from Character Sheets.";
-    host.appendChild(empty);
-  }
-  for (const candidate of accepted) {
-    const card = document.createElement("article");
-    card.className = "combat-candidate-card";
-    card.dataset.candidateEntryId = candidate.entry_id;
-
-    const heading = document.createElement("div");
-    heading.className = "section-heading";
-    const title = document.createElement("div");
-    const name = document.createElement("h4");
-    name.textContent = candidate.display_name;
-    const identity = document.createElement("p");
-    identity.textContent = `HP ${candidate.hp_maximum} · AC ${candidate.armor_class} · Speed ${candidate.speed_ft} ft`;
-    title.append(name, identity);
-    const badge = document.createElement("span");
-    badge.className = "owner-status-pill";
-    badge.textContent = "Ready for setup";
-    heading.append(title, badge);
-    card.appendChild(heading);
-
-    const readiness = document.createElement("ul");
-    readiness.className = "combat-candidate-readiness";
-    readiness.append(
-      combatReadinessLine("Character ready"),
-      combatReadinessLine("GM ready"),
-      combatReadinessLine("Combat runtime ready"),
-      combatReadinessLine("Encounter setup required", false),
-      combatReadinessLine("Current Qi required", false),
-      combatReadinessLine("Current Martial Focus required", false),
-      combatReadinessLine("Opponent / team completion required", false),
-      combatReadinessLine("No battlefield chosen yet", false),
-      combatReadinessLine("Fighters not placed yet", false),
-      combatReadinessLine("Initiative not attempted", false),
-      combatReadinessLine("Controllers not selected", false)
-    );
-    const readinessDetails = document.createElement("details");
-    readinessDetails.className = "combat-candidate-readiness-details";
-    const readinessSummary = document.createElement("summary"); readinessSummary.textContent = "Setup checklist";
-    readinessDetails.append(readinessSummary, readiness); card.appendChild(readinessDetails);
-
-    const form = document.createElement("div");
-    form.className = "sheet-field-grid";
-    const qiLabel = document.createElement("label");
-    qiLabel.textContent = `Current Qi (0–${candidate.resource_maxima["resource:core.qi"]})`;
-    const qi = document.createElement("input");
-    qi.type = "number"; qi.min = "0"; qi.max = String(candidate.resource_maxima["resource:core.qi"]); qi.step = "1";
-    qi.dataset.field = "qi"; qi.placeholder = "Required";
-    qiLabel.appendChild(qi);
-    const focusLabel = document.createElement("label");
-    focusLabel.textContent = `Current Martial Focus (0–${candidate.resource_maxima["resource:core.martial_focus"]})`;
-    const focus = document.createElement("input");
-    focus.type = "number"; focus.min = "0"; focus.max = String(candidate.resource_maxima["resource:core.martial_focus"]); focus.step = "1";
-    focus.dataset.field = "focus"; focus.placeholder = "Required";
-    focusLabel.appendChild(focus);
-    const teamLabel = document.createElement("label");
-    teamLabel.textContent = "Team assignment";
-    const team = document.createElement("input");
-    team.type = "text"; team.maxLength = 240; team.dataset.field = "team"; team.placeholder = "Required, for example Team Jade";
-    teamLabel.appendChild(team);
-    form.append(qiLabel, focusLabel, teamLabel);
-    card.appendChild(form);
-
-    const actions = document.createElement("div");
-    actions.className = "button-row";
-    const preview = document.createElement("button");
-    preview.type = "button"; preview.textContent = "Check character setup";
-    preview.addEventListener("click", () => previewCombatCandidateDraft(candidate.entry_id, card));
-    actions.appendChild(preview);
-    card.appendChild(actions);
-
-    const details = document.createElement("details");
-    details.className = "combat-candidate-advanced";
-    const summary = document.createElement("summary");
-    summary.textContent = "Advanced details";
-    const pre = document.createElement("pre");
-    pre.textContent = JSON.stringify({
-      entry_id: candidate.entry_id,
-      character_project_id: candidate.character_project_id,
-      source_package_sha256: candidate.source_package_sha256,
-      combat_sheet_commitment_sha256: candidate.combat_sheet_commitment_sha256,
-      mechanics_lock_sha256: candidate.mechanics_lock_sha256,
-      primitive_registry_sha256: candidate.primitive_registry_sha256,
-      runtime_adapter_id: candidate.runtime_adapter_id,
-      runtime_adapter_version: candidate.runtime_adapter_version,
-      runtime_engine_version: candidate.runtime_engine_version,
-      encounter_status: candidate.encounter_status,
-      controller_status: candidate.controller_status
-    }, null, 2);
-    details.append(summary, pre);
-    card.appendChild(details);
-    host.appendChild(card);
-  }
-  const blockedRows = combatCandidateInventory?.blocked_candidates || [];
-  for (const blocked of blockedRows) {
-    const card = document.createElement("article"); card.className = "combat-candidate-card blocked";
-    const heading = document.createElement("div"); heading.className = "section-heading";
-    const title = document.createElement("div");
-    const name = document.createElement("h4"); name.textContent = "Character unavailable";
-    const message = document.createElement("p"); message.textContent = blocked.message || "This package is not available for combat.";
-    const badge = document.createElement("span"); badge.className = "owner-status-pill"; badge.textContent = "Unavailable";
-    title.append(name, message); heading.append(title, badge); card.appendChild(heading);
-    const details = document.createElement("details"); const summary = document.createElement("summary"); summary.textContent = "Advanced Details";
-    const reason = document.createElement("p"); reason.className = "honest-limit"; reason.textContent = `Not finished: ${blocked.code || "EXACT_VALIDATION_FAILED"}`;
-    const pre = document.createElement("pre"); pre.textContent = JSON.stringify({package_sha256: blocked.package_sha256, installed_record: blocked.installed_record, details: blocked.details}, null, 2);
-    details.append(summary, reason, pre); card.appendChild(details); host.appendChild(card);
-  }
-  const blocked = blockedRows.length;
-  status.textContent = `${accepted.length} ${accepted.length === 1 ? "character is" : "characters are"} ready for combat.${blocked ? ` ${blocked} ${blocked === 1 ? "character is" : "characters are"} currently unavailable.` : ""}`;
-}
-
-function renderCombatDraftPreview(draft) {
-  const host = document.getElementById("combatPreEncounterDraftResult");
-  if (!host) return;
-  clearNode(host);
-  const panel = document.createElement("section");
-  panel.className = "combat-draft-preview-card";
-  const heading = document.createElement("h4");
-  heading.textContent = draft.readiness_state === "DRAFT_VALIDATED_PRE_PLACEMENT"
-    ? "Fight checked"
-    : `Draft blocked: ${friendlyLabel(draft.readiness_state)}`;
-  const explanation = document.createElement("p");
-  explanation.textContent = "This is only a check. No fight has been created.";
-  const requirements = document.createElement("ul");
-  for (const item of draft.unresolved_requirements || []) {
-    const row = document.createElement("li");
-    row.textContent = item.message;
-    requirements.appendChild(row);
-  }
-  const details = document.createElement("details");
-  const summary = document.createElement("summary"); summary.textContent = "Check details";
-  const pre = document.createElement("pre");
-  pre.textContent = JSON.stringify({
-    draft_id: draft.draft_id,
-    draft_commitment_sha256: draft.draft_commitment_sha256,
-    readiness_state: draft.readiness_state,
-    validation_report: draft.validation_report,
-    persisted_event_count: draft.persisted_event_count,
-    is_match: draft.is_match,
-    persistent: draft.persistent
-  }, null, 2);
-  details.append(summary, pre);
-  const discard = document.createElement("button");
-  discard.type = "button"; discard.textContent = "Discard Preview";
-  discard.addEventListener("click", async () => {
-    try {
-      await api("/api/combat/pre-encounter-drafts/discard", {method: "POST", body: JSON.stringify({draft_id: draft.draft_id})});
-      clearNode(host);
-      const message = document.createElement("p");
-      message.className = "friendly-status";
-      message.textContent = "Preview discarded. It was never persisted, so no combat state was deleted or changed.";
-      host.appendChild(message);
-    } catch (error) { host.textContent = plainAPIError(error, "The preview could not be discarded."); }
-  });
-  panel.append(heading, explanation, requirements, details, discard);
-  host.appendChild(panel);
-}
-
-async function previewCombatCandidateDraft(entryId, card) {
-  const result = document.getElementById("combatPreEncounterDraftResult");
-  const qiRaw = card.querySelector('[data-field="qi"]')?.value ?? "";
-  const focusRaw = card.querySelector('[data-field="focus"]')?.value ?? "";
-  const teamId = card.querySelector('[data-field="team"]')?.value?.trim() || null;
-  const battlefield = combatCatalog?.battlefields?.[0];
-  const body = {
-    participants: [{
-      candidate_entry_id: entryId,
-      team_id: teamId,
-      qi_current: qiRaw === "" ? null : Number(qiRaw),
-      martial_focus_current: focusRaw === "" ? null : Number(focusRaw),
-      provenance_kind: "ENCOUNTER_AUTHORITY",
-      provenance_id: `owner-preview:${entryId}`
-    }],
-    battlefield_id: battlefield?.stable_id || null,
-    battlefield_provenance_kind: battlefield ? "TEST_FIXTURE" : null,
-    battlefield_provenance_id: battlefield ? `c3b-ui-preview:${battlefield.stable_id}` : null
-  };
-  if (result) result.textContent = "Checking the fight…";
-  try {
-    const draft = await api("/api/combat/pre-encounter-drafts/preview", {method: "POST", body: JSON.stringify(body)});
-    renderCombatDraftPreview(draft);
-  } catch (error) {
-    if (result) result.textContent = plainAPIError(error, "The fight could not be checked.");
-  }
-}
-
-async function loadCombatCatalog() {
-  try {
-    const [status, catalog, visualAssets, candidateInventory] = await Promise.all([
-      api("/api/combat/status"),
-      api("/api/combat/catalog"),
-      api("/api/combat/visual-assets"),
-      api("/api/combat/candidates")
-    ]);
-    combatCatalog = catalog;
-    combatCandidateInventory = candidateInventory;
-    combatVisualAssets = visualAssets;
-    combatProviderStatus = status.api_auto || {ready: false};
-    const badge = document.getElementById("combatServiceStatus");
-    badge.hidden = false;
-    badge.textContent = status.available ? "Combat ready" : "Combat unavailable";
-    document.getElementById("combatAPIStatus").textContent = combatProviderStatus.ready
-      ? `API AI ready · ${combatProviderStatus.settings?.model || combatProviderStatus.provider_id}`
-      : "API AI not configured · Local AI ready";
-    const encounterSelect = document.getElementById("combatEncounter");
-    clearNode(encounterSelect);
-    for (const encounter of catalog.encounters) {
-      const option = document.createElement("option");
-      option.value = encounter.stable_id;
-      option.textContent = `${encounter.display_name} — ${encounter.readiness_status}`;
-      encounterSelect.appendChild(option);
-      if (!document.getElementById("combatDisplayName").value) document.getElementById("combatDisplayName").placeholder = encounter.display_name;
-    }
-    renderCombatCandidateInventory();
-    renderCombatBackgroundSetup();
-    renderCombatTeamSetup();
-    renderCombatTechnicalSetup();
-    document.getElementById("combatKnownLimitations").textContent = catalog.known_limitations.join(" ");
-    await loadCombatMatches();
-  } catch (error) {
-    const badge = document.getElementById("combatServiceStatus");
-    badge.hidden = false;
-    badge.textContent = "Combat unavailable";
-    combatError(error);
-  }
-}
-
-function setCombatSetupView(view) {
-  const advanced = view === "advanced";
-  document.getElementById("combatFriendlySetup").hidden = advanced;
-  document.getElementById("combatAdvancedSetup").hidden = !advanced;
-  for (const [id, active] of [["combatFriendlySetupTab", !advanced], ["combatAdvancedSetupTab", advanced]]) {
-    const button = document.getElementById(id);
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-selected", active ? "true" : "false");
-  }
-}
-
 function setCombatWorkspaceActive(active) {
   const workspace = document.getElementById("combatWorkspace");
   const setup = document.getElementById("combatSetup");
@@ -3430,7 +1383,6 @@ async function loadFactoryFighters() {
 }
 
 async function loadCombatMatches() {
-  if (!combatCatalog) return [];
   loadFactoryFighters();
   const rows = await api("/api/combat/matches");
   const host = document.getElementById("combatMatchList");
@@ -3747,15 +1699,7 @@ function renderCombatActors() {
       row.dataset.actorId = actor.entity_id;
       const visual = document.createElement("span");
       visual.className = "combat-roster-token";
-      if (actor.visual?.kind === "image" && actor.visual.public_url) {
-        const image = document.createElement("img");
-        image.src = actor.visual.public_url;
-        image.alt = "";
-        image.draggable = false;
-        visual.appendChild(image);
-      } else {
-        visual.textContent = actor.visual?.initials || actor.display_name.slice(0, 2).toUpperCase();
-      }
+      visual.textContent = actor.visual.initials;
       const copy = document.createElement("span");
       const name = document.createElement("strong");
       name.textContent = actor.display_name;
@@ -3836,14 +1780,6 @@ function combatTerrainLookup() {
   return map;
 }
 
-function combatMapAsset() {
-  return combatPresentation?.map_visual
-    || combatMatch?.metadata?.visual_assets?.map
-    || combatVisualAssets?.maps?.find(row => row.asset_id === combatVisualAssets.default_map_asset_id)
-    || combatVisualAssets?.maps?.[0]
-    || null;
-}
-
 function combatConditionBadges(actor) {
   const fragment = document.createDocumentFragment();
   const visible = (actor.conditions || []).slice(0, 3);
@@ -3861,54 +1797,6 @@ function combatConditionBadges(actor) {
     fragment.appendChild(more);
   }
   return fragment;
-}
-
-function combatMapCalibrationLabel(calibration) {
-  const labels = {
-    EXACT_REGISTERED: "Exact gridless-map registration",
-    DECORATIVE_CONTAIN: "Decorative map · contain",
-    DECORATIVE_COVER: "Decorative map · cover",
-    LEGACY_DECORATIVE: "Legacy decorative map",
-    MISSING: "Uncalibrated decorative map",
-    INVALID: "Invalid map calibration"
-  };
-  return labels[calibration?.status] || "No map calibration";
-}
-
-function appendCombatMapLayer(host, mapAsset) {
-  const status = document.getElementById("combatCalibrationStatus");
-  const calibration = mapAsset?.calibration;
-  const label = combatMapCalibrationLabel(calibration);
-  status.textContent = label;
-  status.dataset.calibrationStatus = calibration?.status || "MISSING";
-  status.title = calibration?.message || "The background is only a picture. The grid stays as it is.";
-  host.dataset.mapCalibrationStatus = calibration?.status || "MISSING";
-  host.dataset.mapAssetId = mapAsset?.asset_id || "none";
-  if (!mapAsset?.public_url) return;
-
-  const image = document.createElement("img");
-  image.className = "combat-map-layer";
-  image.src = mapAsset.public_url;
-  image.alt = "";
-  image.draggable = false;
-  image.dataset.assetId = mapAsset.asset_id || "presentation-only";
-  image.dataset.calibrationStatus = calibration?.status || "MISSING";
-
-  if (calibration?.status === "EXACT_REGISTERED" && calibration.playable_rect_pixels) {
-    const rect = calibration.playable_rect_pixels;
-    const sourceWidth = calibration.source_pixel_width;
-    const sourceHeight = calibration.source_pixel_height;
-    image.classList.add("exact-map-layer");
-    image.style.left = `${-rect.x / rect.width * 100}%`;
-    image.style.top = `${-rect.y / rect.height * 100}%`;
-    image.style.width = `${sourceWidth / rect.width * 100}%`;
-    image.style.height = `${sourceHeight / rect.height * 100}%`;
-  } else {
-    image.classList.add("decorative-map-layer");
-    image.style.objectFit = calibration?.fit_mode === "CONTAIN_DECORATIVE" ? "contain" : "cover";
-    image.style.objectPosition = `${calibration?.position_x_percent ?? 50}% ${calibration?.position_y_percent ?? 50}%`;
-  }
-  host.appendChild(image);
 }
 
 function combatActorFootprint(actor) {
@@ -3933,21 +1821,10 @@ function appendCombatTokenContent(token, actor) {
   teamBadge.className = "combat-token-team-badge";
   teamBadge.textContent = String(actor.team_index + 1);
   token.appendChild(teamBadge);
-  if (actor.visual?.kind === "image" && actor.visual.public_url) {
-    const image = document.createElement("img");
-    image.className = "combat-token-image";
-    image.src = actor.visual.public_url;
-    image.alt = "";
-    image.draggable = false;
-    token.appendChild(image);
-    token.dataset.tokenAssetId = actor.visual.asset_id || "match-snapshot";
-  } else {
-    const initials = document.createElement("span");
-    initials.className = "combat-token-initials";
-    initials.textContent = actor.visual?.initials || actor.display_name.slice(0, 2).toUpperCase();
-    token.appendChild(initials);
-    token.dataset.tokenAssetId = "fallback:initials";
-  }
+  const initials = document.createElement("span");
+  initials.className = "combat-token-initials";
+  initials.textContent = actor.visual.initials;
+  token.appendChild(initials);
   const hp = document.createElement("span");
   hp.className = "combat-token-hp";
   const hpFill = document.createElement("i");
@@ -4070,7 +1947,6 @@ function renderCombatBoard() {
   host.style.width = `${Math.round(combatViewportZoom * 100)}%`;
   host.classList.toggle("geometry-hidden", combatGeometryOverlayMode === "off");
   host.classList.toggle("geometry-full", combatGeometryOverlayMode === "full");
-  appendCombatMapLayer(host, combatMapAsset());
   document.getElementById("combatBoardLegend").textContent = `${battlefield.width_squares} × ${battlefield.height_squares} squares · ${battlefield.square_size_ft || 5} ft each`;
   renderCombatInteractionBar();
   const terrain = combatTerrainLookup();
@@ -4161,13 +2037,7 @@ function combatSheetButton(text, handler, className = "") {
 function combatSheetVisual(actor) {
   const visual = document.createElement("span");
   visual.className = "combat-sheet-portrait";
-  if (actor.visual?.kind === "image" && actor.visual.public_url) {
-    const image = document.createElement("img");
-    image.src = actor.visual.public_url;
-    image.alt = "";
-    image.draggable = false;
-    visual.appendChild(image);
-  } else visual.textContent = actor.visual?.initials || actor.display_name.slice(0, 2).toUpperCase();
+  visual.textContent = actor.visual.initials;
   return visual;
 }
 
@@ -4901,55 +2771,6 @@ for (const dialogId of ["combatIntentReviewDialog", "combatReactionDialog"]) {
   });
 }
 
-document.getElementById("combatCreateMatch").onclick = async () => {
-  if (!combatCatalog) return;
-  const status = document.getElementById("combatSetupStatus");
-  status.textContent = "Running the read-only fight preflight…";
-  status.classList.remove("error");
-  const projections = combatCatalog.projections.filter(row => row.primary_combatant && document.querySelector(`[data-c3c-selected][data-c3c-actor="${row.runtime_entity_id}"]`)?.checked);
-  const controlModes = combatSelectedModes();
-  const battlefield = combatCatalog.battlefields[0];
-  const payload = {
-    encounter_id: document.getElementById("combatEncounter").value,
-    display_name: document.getElementById("combatDisplayName").value.trim() || null,
-    match_seed: document.getElementById("combatSeed").value.trim() || null,
-    maximum_rounds: 20,
-    battlefield_id: battlefield.stable_id,
-    initiative_method: "DETERMINISTIC_ACCEPTED",
-    grid_calibration: {mode: "AUTHORITATIVE_GATE2_GRID", width: battlefield.width_squares, height: battlefield.height_squares, square_size_ft: battlefield.square_size_ft, centered_tokens: true},
-    participants: projections.map(row => combatOwnerSetupParticipant(row, controlModes)),
-    team_names: {"team:1": document.getElementById("combatTeam1Name").value.trim() || "Team 1", "team:2": document.getElementById("combatTeam2Name").value.trim() || "Team 2"}
-  };
-  try {
-    const preflight = await api("/api/combat/new-fight/preflight", {
-      method: "POST",
-      body: JSON.stringify(payload)
-    });
-    if (!preflight.ready) {
-      status.textContent = `Fight setup blocked: ${preflight.blockers.map(row => row.code).join(", ")}`;
-      status.classList.add("error");
-      return;
-    }
-    const creation = {
-      ...payload,
-      preflight_commitment: preflight.preflight_commitment,
-      idempotency_key: `owner:${preflight.preflight_commitment}`,
-      owner_confirmed: true
-    };
-    combatMatch = await api("/api/combat/new-fight/create", {
-      method: "POST",
-      body: JSON.stringify(creation)
-    });
-    setCombatWorkspaceActive(true);
-    setCombatWorkspaceView("owner");
-    await loadCombatHistory(combatMatch.match_id);
-    renderCombatMatch(); await refreshCombatDecision(); await loadCombatMatches();
-    status.textContent = "Fight created. You control every fighter unless you change it.";
-    document.getElementById("combatWorkspace").scrollIntoView({behavior: "smooth", block: "start"});
-  } catch (error) { combatError(error); }
-};
-
-document.getElementById("combatRefreshMatches").onclick = () => loadCombatMatches().catch(combatError);
 document.getElementById("combatRefreshDecision").onclick = refreshCombatDecision;
 
 document.getElementById("combatHistorySlider").oninput = event => setCombatHistoryIndex(event.target.value);
@@ -5134,8 +2955,6 @@ document.getElementById("combatExecuteAIIntent").onclick = async () => {
   } catch (error) { document.getElementById("combatAIResult").textContent = error.message; }
 };
 
-document.getElementById("combatFriendlySetupTab").onclick = () => setCombatSetupView("friendly");
-document.getElementById("combatAdvancedSetupTab").onclick = () => setCombatSetupView("advanced");
 document.getElementById("combatReturnSetup").onclick = async () => {
   combatAutoRunning = false;
   setCombatWorkspaceActive(false);
@@ -5234,208 +3053,7 @@ document.addEventListener("keydown", event => {
   if (combatPinnedActorId) { combatPinnedActorId = null; renderCombatSheets(); return; }
   if (combatSelectedActorId) { combatSelectedActorId = null; combatFollowCurrentTurn = false; renderCombatBoard(); renderCombatSheets(); renderCombatActors(); }
 });
-document.getElementById("combatBackgroundUpload").addEventListener("change", async event => {
-  const file = event.target.files?.[0];
-  if (file) await uploadCombatVisual("background", null, file);
-  event.target.value = "";
-});
-document.getElementById("combatBackgroundReset").onclick = () => resetCombatVisual("background");
-document.getElementById("combatConfigureAPI").onclick = () => {
-  showScreen("projects");
-  document.getElementById("deepSeekHeading")?.scrollIntoView({behavior: "smooth", block: "start"});
-};
-
 for (const button of document.querySelectorAll('nav button[data-screen="combat"]')) {
-  button.addEventListener("click", () => { if (!combatCatalog) loadCombatCatalog(); else loadCombatMatches().catch(combatError); });
+  button.addEventListener("click", () => { loadCombatMatches().catch(combatError); });
 }
 
-const prepareFactoryWorkspaceButton = document.getElementById("prepareFactoryWorkspace");
-if (prepareFactoryWorkspaceButton) prepareFactoryWorkspaceButton.onclick = async () => {
-  if (!selectedProject) return;
-  const result = document.getElementById("factoryWorkspaceResult");
-  const pending = ownerCharacterSheet?.factory_workspace?.provider_free_rebuild_available === true;
-  result.textContent = pending ? "Preparing the saved GM notes…" : "Preparing the GM notes…";
-  try {
-    const built = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/build`, {method: "POST", body: "{}"});
-    result.textContent = `Prepared ${friendlyLabel(built.workspace_status)}. Command 5 and Command 6 were not run.`;
-    await openOwnerCharacterSheet(selectedProject);
-  } catch (error) { result.textContent = plainAPIError(error, "The GM notes could not be prepared."); }
-};
-
-const gmExportCharacterButton = document.getElementById("gmExportCharacter");
-if (gmExportCharacterButton) gmExportCharacterButton.onclick = async () => {
-  if (!selectedProject) return;
-  const result = document.getElementById("gmExportResult");
-  result.textContent = "Saving the character file…";
-  try {
-    const saved = await api(`/api/characters/${encodeURIComponent(selectedProject)}/gm-export`, {method: "POST", body: "{}"});
-    const download = document.getElementById("gmExportDownload");
-    download.href = saved.download_url;
-    download.hidden = false;
-    result.textContent = `${saved.owner_message}\n${saved.filename}`;
-  } catch (error) { result.textContent = plainAPIError(error, "The character file could not be saved."); }
-};
-
-const authorGmTacticalButton = document.getElementById("authorGmTactical");
-if (authorGmTacticalButton) authorGmTacticalButton.onclick = async () => {
-  if (!selectedProject) return;
-  const result = document.getElementById("factoryWorkspaceResult");
-  result.textContent = "Requesting one explicit Local AI GM authoring result…";
-  try {
-    const authored = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/gm-author`, {method: "POST", body: "{}"});
-    result.textContent = authored.status === "GM_AUTHORING_PERSISTED_REBUILD_PENDING"
-      ? `The GM notes are written and saved, but could not be prepared. Prepare them again, then approve them.`
-      : `The GM notes are written and saved. Read them, then approve them.`;
-    await openOwnerCharacterSheet(selectedProject);
-  } catch (error) { result.textContent = plainAPIError(error, "Local GM authoring could not be completed."); }
-};
-const issueGmRatificationChallengeButton = document.getElementById("issueGmRatificationChallenge");
-if (issueGmRatificationChallengeButton) issueGmRatificationChallengeButton.onclick = async () => {
-  if (!selectedProject) return;
-  const result = document.getElementById("factoryWorkspaceResult");
-  result.textContent = "Preparing the approval…";
-  try {
-    const issued = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/gm-author/ratification-challenge`, {method: "POST", body: JSON.stringify({ttl_seconds: 300})});
-    gmAuthoringRatificationChallenge = issued.challenge;
-    const ratify = document.getElementById("ratifyGmAuthoring");
-    if (ratify) ratify.disabled = false;
-    result.textContent = `Read the GM notes, then choose Approve.`;
-  } catch (error) { result.textContent = plainAPIError(error, "The approval could not start."); }
-};
-const ratifyGmAuthoringButton = document.getElementById("ratifyGmAuthoring");
-if (ratifyGmAuthoringButton) ratifyGmAuthoringButton.onclick = async () => {
-  if (!selectedProject || !gmAuthoringRatificationChallenge) return;
-  const result = document.getElementById("factoryWorkspaceResult");
-  const currentWorkspace = ownerCharacterSheet?.factory_workspace || {};
-  const workspaceRebuildPending = currentWorkspace.provider_free_rebuild_available === true || currentWorkspace.status === "REBUILD_PENDING";
-  if (workspaceRebuildPending) {
-    gmAuthoringRatificationChallenge = null;
-    ratifyGmAuthoringButton.disabled = true;
-    result.textContent = "Prepare the GM notes again before you approve them.";
-    return;
-  }
-  result.textContent = "Saving your approval…";
-  try {
-    const receiptId = (ownerCharacterSheet?.factory_workspace || {}).gm_receipt_id;
-    if (!receiptId) throw new Error("This character has no GM notes yet.");
-    const decided = await api(`/api/characters/${encodeURIComponent(selectedProject)}/factory-workspace/gm-author/ratify`, {method: "POST", body: JSON.stringify({receipt_id: receiptId, challenge_id: gmAuthoringRatificationChallenge.challenge_id, nonce: gmAuthoringRatificationChallenge.nonce})});
-    gmAuthoringRatificationChallenge = null;
-    ratifyGmAuthoringButton.disabled = true;
-    result.textContent = `You approved the GM notes.`;
-    await openOwnerCharacterSheet(selectedProject);
-  } catch (error) { result.textContent = plainAPIError(error, "Your approval could not be saved."); }
-};
-
-const refreshNonAspectButton = document.getElementById("refreshNonAspectAuthority");
-if (refreshNonAspectButton) refreshNonAspectButton.onclick = () => loadNonAspectAuthorityPanel();
-const setNonAspectMethodButton = document.getElementById("setNonAspectPrimaryMethod");
-if (setNonAspectMethodButton) setNonAspectMethodButton.onclick = () => {
-  const actionContext = currentNonAspectActionContext();
-  if (!actionContext) return rejectStaleNonAspectAction();
-  const methodId = document.getElementById("nonAspectPrimaryMethod").value;
-  if (methodId) updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/primary-method`, {method_id: methodId, evidence_ids: readNonAspectEvidence(actionContext)}, actionContext);
-};
-const setNonAspectAccessSourcesButton = document.getElementById("setNonAspectAccessSources");
-if (setNonAspectAccessSourcesButton) setNonAspectAccessSourcesButton.onclick = () => {
-  const actionContext = currentNonAspectActionContext();
-  if (!actionContext) return rejectStaleNonAspectAction();
-  try {
-    updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/access-sources`, {evidence_ids: readNonAspectEvidence(actionContext)}, actionContext);
-  } catch (error) {
-    document.getElementById("nonAspectTechnical").textContent = plainAPIError(error, "That record cannot be used.");
-  }
-};
-const setNonAspectFoundationButton = document.getElementById("setNonAspectFoundation");
-if (setNonAspectFoundationButton) setNonAspectFoundationButton.onclick = () => {
-  const actionContext = currentNonAspectActionContext();
-  if (!actionContext) return rejectStaleNonAspectAction();
-  updateNonAspect(`/api/non-aspect/projects/${encodeURIComponent(actionContext.projectId)}/foundation`, {foundation_id: document.getElementById("nonAspectFoundation").value || null}, actionContext);
-};
-loadNonAspectAuthorityPanel().catch(() => {});
-
-// W3-P1 owner staging, Save As, continuation, and read-only demo boundary.
-let ownerStagedArtifact = null;
-const ownerArtifactResult = document.getElementById("ownerArtifactResult");
-function renderSelectedStage1State(project, stage) {
-  const name = project?.working_name || project?.name || "Selected character";
-  const heading = document.getElementById("stage1ContinuationHeading");
-  const summary = document.getElementById("stage1ContinuationSummary");
-  const status = document.getElementById("xiangContinuationStatus");
-  if (heading) heading.textContent = `${name} — Stage 1`;
-  if (!summary || !status) return;
-  if (stage.stage1_sealed) {
-    summary.innerHTML = "<strong>Plan saved.</strong> The character can now gain levels.";
-    status.textContent = `Saved for version ${stage.project_revision}.`;
-  } else if (stage.request_prepared) {
-    summary.innerHTML = "<strong>Request ready.</strong> Bring back one answer, check it and approve it to go on.";
-    status.textContent = `Request ready for project revision ${stage.project_revision}.`;
-  } else {
-    summary.innerHTML = "<strong>Ready to prepare Stage 1.</strong> Staging a Chat request will create one request for this exact project and revision.";
-    status.textContent = `No Stage 1 request exists yet for project revision ${stage.project_revision}.`;
-  }
-}
-function ownerSelectedMatchId() { return combatMatch?.match_id || document.querySelector("[data-match-id].selected")?.dataset.matchId || null; }
-for (const button of document.querySelectorAll("[data-artifact-kind]")) {
-  button.addEventListener("click", async () => {
-    const kind = button.dataset.artifactKind;
-    ownerArtifactResult.textContent = "Preparing the file…";
-    try {
-      const payload = {artifact_kind: kind, project_id: selectedProject || null, prompt_id: stage1PromptData?.prompt_id || null, match_id: ownerSelectedMatchId()};
-      ownerStagedArtifact = await api("/api/owner-artifacts/stage", {method:"POST", body:JSON.stringify(payload)});
-      document.getElementById("ownerSaveAs").disabled = false;
-      ownerArtifactResult.textContent = `${friendlyLabel(kind)} staged: ${ownerStagedArtifact.filename}\n${ownerStagedArtifact.bytes} bytes\n${ownerStagedArtifact.sha256}`;
-      if (kind === "chat_request" && selectedProject && ownerStagedArtifact.source_result?.prompt_id) {
-        const [stage, projectEnvelope] = await Promise.all([
-          api(`/api/projects/${encodeURIComponent(selectedProject)}/stage1/status`),
-          api(`/api/projects/${encodeURIComponent(selectedProject)}`),
-        ]);
-        stage1PromptData = {
-          prompt_id: ownerStagedArtifact.source_result.prompt_id,
-          project_id: selectedProject,
-          project_revision: stage.project_revision,
-        };
-        renderSelectedStage1State(projectEnvelope.project || projectEnvelope, stage);
-        updateAIProviderControls();
-      }
-    } catch (error) {
-      ownerStagedArtifact = null;
-      document.getElementById("ownerSaveAs").disabled = true;
-      ownerArtifactResult.textContent = plainAPIError(error, "The file could not be prepared.");
-    }
-  });
-}
-const ownerSaveAs = document.getElementById("ownerSaveAs");
-if (ownerSaveAs) ownerSaveAs.addEventListener("click", async () => {
-  if (!ownerStagedArtifact) return;
-  const destination = document.getElementById("ownerSaveAsPath").value.trim();
-  if (!destination) { ownerArtifactResult.textContent = "Enter the full native .zip destination path."; return; }
-  try {
-    const result = await api("/api/owner-artifacts/save-as", {method:"POST", body:JSON.stringify({artifact_id:ownerStagedArtifact.artifact_id,destination_path:destination,overwrite:false})});
-    ownerArtifactResult.textContent = `Saved: ${result.path}\n${result.bytes} bytes\n${result.sha256}`;
-  } catch (error) { ownerArtifactResult.textContent = plainAPIError(error, "Save As did not complete."); }
-});
-const developerMode = document.getElementById("ownerDeveloperMode");
-if (developerMode) developerMode.addEventListener("click", () => {
-  const enabled = developerMode.getAttribute("aria-pressed") !== "true";
-  developerMode.setAttribute("aria-pressed", String(enabled));
-  developerMode.textContent = `Developer / Diagnostics mode: ${enabled ? "On" : "Off"}`;
-  for (const node of document.querySelectorAll(".developer-only")) node.hidden = !enabled;
-});
-const xiangPrepare = document.getElementById("xiangPrepareAdvancement");
-if (xiangPrepare) xiangPrepare.addEventListener("click", async () => {
-  const status = document.getElementById("xiangContinuationStatus");
-  if (!selectedProject) { status.textContent = "Select a character project first."; return; }
-  try {
-    const stage = await api(`/api/projects/${encodeURIComponent(selectedProject)}/stage1/status`);
-    renderSelectedStage1State({working_name: document.getElementById("stage1ContinuationHeading")?.textContent?.split(" — ")[0]}, stage);
-    if (!stage.stage1_sealed) {
-      status.textContent = stage.request_prepared
-        ? "The request is ready. Bring back its answer, check it and approve it to go on."
-        : "Prepare or stage the Stage 1 request for this selected project first.";
-      return;
-    }
-    showScreen("projects");
-    document.getElementById("stage2Panel")?.scrollIntoView({behavior:"smooth",block:"start"});
-    status.textContent = "The plan is saved. Choose the level-up below. Nothing about the character has changed yet.";
-  } catch (error) { status.textContent = plainAPIError(error, "The Stage 1 continuation could not be prepared."); }
-});

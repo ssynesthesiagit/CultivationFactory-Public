@@ -218,20 +218,7 @@ def sheet_goal(combat, actor_id: str) -> str:
     if not actor_id.startswith(prefix):
         return ""
     try:
-        import json
-        import zipfile
-        project_id = actor_id[len(prefix):]
-        sheet = dict(combat._factory_owner_sheet(project_id))
-        # Authored guidance is already a sheet surface, stored alongside the
-        # owner sheet in its installed package. No Playbook reads or inference.
-        try:
-            package = combat.combatant_library.install_root / project_id / "current.zip"
-            with zipfile.ZipFile(package) as archive:
-                if "Dao_IChing_Combat_Profile.json" in archive.namelist():
-                    sheet["dao_i_ching"] = json.loads(archive.read("Dao_IChing_Combat_Profile.json"))
-        except (AttributeError, OSError, ValueError, zipfile.BadZipFile):
-            pass  # older packages still have the Aspect-derived sheet guidance
-        return goal_text(sheet)
+        return goal_text(combat._factory_owner_sheet(actor_id[len(prefix):]))
     except Exception:
         return ""
 

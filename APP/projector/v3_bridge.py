@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -9,7 +10,6 @@ from app.core import FoundryError, canonical_json, sha256_file, sha256_json
 import path_keys
 from canonical_catalog.service import _realm_for_cl
 from catalog_authority.aspect_identity import aspect_display_label
-from character_creation.choice_snapshot import valid_choice_snapshot
 from character_creation.starting_proficiency_authority import (
     _tool_key,
     granted_tool_keys,
@@ -26,7 +26,7 @@ from creation_training_authority import (
     validate_trained_choice_shape,
 )
 from non_aspect_authority.subpath_excerpts import resolve_bible
-from projector.path_feature_statistics import load_path_feature_statistic_formulas, resolve_armor_class, statistic_formulas_path
+from projector.path_feature_statistics import load_path_feature_statistic_formulas, resolve_armor_class
 from stage2.formulas import FormulaError, evaluate_formula
 from character_creation.constructed_arts.records import constructed_art_payload
 from recorded_art_authority import RECORDED_ART_CONSTRUCTION_KIND
@@ -71,9 +71,6 @@ _SKILL_ABILITY_MAP = {
     "Stealth": "DEX",
     "Survival": "WIS",
 }
-_TRAINING_SOURCE_ACCESS_CALCULATION_SCHEMA = (
-    "TianxiaFoundry.Stage2TrainingSourceAccessCalculation.v1"
-)
 _TRAINING_SOURCE_CONTENT_TYPE_MAP = {
     "source_document": "other",
     "aspect": "other",
@@ -84,13 +81,6 @@ _TRAINING_SOURCE_CONTENT_TYPE_MAP = {
     "martial_manual": "manual",
     "manual_expression": "manual",
 }
-_TRAINING_SOURCE_TARGET_CONTENT_TYPES = {
-    "new_aspect": "aspect",
-    "known_aspect_talent": "talent",
-    "recorded_art": "recorded_art",
-}
-
-
 def _read(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -322,102 +312,6 @@ def _display(record: dict[str, Any]) -> tuple[str, str]:
 
 def _packet_id(event: dict[str, Any]) -> str:
     return f"packet.stage2.{int(event['sequence']):03d}.{event['event_hash'][:16]}"
-
-
-def _event_provenance(event: dict[str, Any], record: dict[str, Any], contract: dict[str, Any], destinations: list[str], transformation: str) -> dict[str, Any]:
-    binding = event["content_binding"]
-    sources = deepcopy(event.get("source_evidence") or [])
-    stage2 = (record.get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
-    return {
-        "provenance_unit": "canonical_advancement_event",
-        "event_id": event["event_id"],
-        "event_hash": event["event_hash"],
-        "event_sequence": event["sequence"],
-        "record_id": record["record_id"],
-        "record_hash": record["record_hash"],
-        "pack_id": binding["pack_id"],
-        "pack_version": binding["pack_version"],
-        "pack_hash": binding["pack_hash"],
-        "canonical_sources": sources,
-        "stage2_rule_id": event["advancement"]["calculation"]["rule_id"],
-        "projection_contract_id": contract["contract_id"],
-        "projection_contract_hash": sha256_json({k: v for k, v in contract.items() if k != "seal_sha256"}),
-        "stage2_normalization_authority": deepcopy(contract["stage2_authority_pack"]),
-        "exact_source_map": deepcopy(contract["exact_source_map"]),
-        "destination_pointers": sorted(destinations),
-        "transformation_kind": transformation,
-        "authority_complete": stage2.get("authority_complete") is True,
-    }
-
-
-def _lock_provenance(lock: dict[str, Any], fixture_path: Path, destinations: list[str], transformation: str) -> dict[str, Any]:
-    return {
-        "provenance_unit": "owner_project_lock",
-        "lock_id": lock["lock_id"],
-        "lock_field": lock["field"],
-        "created_revision": lock["created_revision"],
-        "source": lock.get("source", "local-user"),
-        "fixture_contract_sha256": sha256_file(fixture_path),
-        "destination_pointers": sorted(destinations),
-        "transformation_kind": transformation,
-    }
-
-
-def _baseline_provenance(rule: dict[str, Any], pack: dict[str, Any], pack_path: Path, destinations: list[str], trace: dict[str, Any] | None = None) -> dict[str, Any]:
-    result = {
-        "provenance_unit": "core_character_baseline_rule",
-        "rule_id": rule["rule_id"],
-        "authority_classification": rule["authority_classification"],
-        "source": deepcopy(rule["source"]),
-        "baseline_pack_id": pack["pack_id"],
-        "baseline_pack_version": pack["version"],
-        "baseline_pack_sha256": sha256_file(pack_path),
-        "destination_pointers": sorted(destinations),
-        "transformation_kind": "DIRECT_TYPED_VALUE" if "typed_value" in rule else "SAFE_FORMULA_EVALUATION",
-    }
-    if trace is not None:
-        result["formula_trace"] = trace
-    return result
-
-
-def _capability_entry(record: dict[str, Any], selected_at_cl: int, event: dict[str, Any]) -> dict[str, Any]:
-    record_id = record["record_id"]
-    content_type = record.get("content_type", "unknown")
-    _, full = _display(record)
-    is_executable_surface = content_type in {"talent", "path_feature", "subpath_feature", "origin_insight"}
-    combat = "UNSUPPORTED" if is_executable_surface else "NOT_APPLICABLE"
-    ai = "BLOCKED_BY_DEPENDENCY" if is_executable_surface else "NOT_APPLICABLE"
-    surfaces: list[str] = []
-    lowered = full.lower()
-    for label, terms in {
-        "BURN": ("burn", "burning"),
-        "FIRE_TERRAIN": ("fire terrain", "terrain"),
-        "REACTION": ("reaction",),
-        "CONCENTRATION": ("concentration",),
-        "MOVEMENT": ("move", "push", "pull", "speed"),
-        "DAMAGE_PREVENTION": ("reduce damage", "prevent damage"),
-        "RESOURCE": (" qi", "cost:"),
-        "MODIFIER": ("advantage", "+3 ac", "bonus"),
-        "PROCEDURE": ("trigger:", "save", "attack roll"),
-    }.items():
-        if any(term in lowered for term in terms):
-            surfaces.append(label)
-    return {
-        "record_id": record_id,
-        "record_hash": record["record_hash"],
-        "record_type": content_type,
-        "selected_at_cl": selected_at_cl,
-        "event_id": event["event_id"],
-        "coverage": {
-            "advancement": "SUPPORTED",
-            "character_sheet": "PARTIAL" if is_executable_surface else "SUPPORTED",
-            "gm_display": "PARTIAL" if is_executable_surface else "SUPPORTED",
-            "combat_execution": combat,
-            "ai_policy": ai,
-        },
-        "demonstrated_surfaces": sorted(set(surfaces)),
-        "display_only_not_execution_authority": is_executable_surface,
-    }
 
 
 def _dynamic_display_section(record: dict[str, Any], packets: list[dict[str, Any]]) -> tuple[str, str]:
@@ -1415,7 +1309,6 @@ def _build_earned_feature_occurrences(
 
 def _dynamic_display_contract(
     project: dict[str, Any],
-    choice_snapshot: dict[str, Any],
     locked_records: dict[str, dict[str, Any]],
     packets: list[dict[str, Any]],
     granted_ids: list[str],
@@ -1606,7 +1499,6 @@ def _dynamic_display_contract(
         "contract_id": f"tianxia.character_sheet.display.project.{project['project_id']}",
         "canonical_project_id": project["project_id"],
         "project_revision": project["revision"],
-        "typed_choice_snapshot_sha256": choice_snapshot["snapshot_sha256"],
         "readiness_stage": "CHARACTER_SHEET_READY",
         "policies": {
             "combat_execution_promotion": False,
@@ -2415,43 +2307,12 @@ def _validate_non_aspect_foundation_acquisition_event(
         )
 
 
-def _non_aspect_event_provenance(
-    event: dict[str, Any],
-    record: dict[str, Any],
-    contract: dict[str, Any],
-    destination: str | list[str],
-) -> dict[str, Any]:
-    destinations = [destination] if isinstance(destination, str) else list(destination)
-    return {
-        "provenance_unit": "canonical_non_aspect_authority_event",
-        "event_id": event["event_id"],
-        "event_hash": event["event_hash"],
-        "event_sequence": event["sequence"],
-        "record_id": record["record_id"],
-        "record_hash": record["record_hash"],
-        "pack_id": event["content_binding"]["pack_id"],
-        "pack_version": event["content_binding"]["pack_version"],
-        "pack_hash": event["content_binding"]["pack_hash"],
-        "canonical_sources": deepcopy(event.get("source_evidence") or []),
-        "stage2_rule_id": None,
-        "projection_contract_id": contract["contract_id"],
-        "projection_contract_hash": sha256_json({k: v for k, v in contract.items() if k != "seal_sha256"}),
-        "stage2_normalization_authority": deepcopy(contract["stage2_authority_pack"]),
-        "exact_source_map": deepcopy(contract["exact_source_map"]),
-        "destination_pointers": sorted(destinations),
-        "transformation_kind": "NON_ASPECT_AUTHORITY_AUDIT_ONLY",
-        "authority_complete": True,
-        "mechanical_projection": False,
-    }
-
-
 def _validated_starting_proficiency_lock(
     project: dict[str, Any],
     *,
     path_events: list[dict[str, Any]],
     background_event: dict[str, Any],
     origin_event: dict[str, Any],
-    choice_snapshot: dict[str, Any] | None,
 ) -> dict[str, Any]:
     """Authenticate and normalize the server-derived starting-choice lock.
 
@@ -2561,19 +2422,6 @@ def _validated_starting_proficiency_lock(
             "PROJECTION_STARTING_PROFICIENCY_LOCK_INVALID",
             "The starting-proficiency lock is bound to a different content lock.",
         )
-    if choice_snapshot is not None:
-        if (
-            not valid_choice_snapshot(choice_snapshot)
-            or choice_snapshot.get("canonical_project_id") != project_id
-            or choice_snapshot.get("content_lock_hash") != binding["content_lock_hash"]
-            or type(choice_snapshot.get("project_revision")) is not int
-            or choice_snapshot.get("project_revision") != binding["starting_revision"]
-        ):
-            fail(
-                "PROJECTION_STARTING_PROFICIENCY_LOCK_INVALID",
-                "The starting-proficiency lock does not match the authenticated choice snapshot.",
-            )
-
     response_maps = value.get("response_maps")
     selected_by_slot = value.get("selected_by_slot")
     if (
@@ -2804,9 +2652,6 @@ def _project_starting_proficiency_skills(
     }
 
 
-_BRIDGE_ROOT_DIR = Path(__file__).resolve().parents[1]
-
-
 def starting_kit_row(kit: dict[str, Any]) -> dict[str, Any]:
     """A resolved starting kit as the sheet carries it."""
     resolved = kit.get("resolved") or {}
@@ -2836,19 +2681,22 @@ def starting_kit_row(kit: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]], choice_snapshot: dict[str, Any] | None, state_type: Any, factory_root: Path | None = None) -> Any:
+@dataclass
+class ReducedProjectionState:
+    ledger: dict[str, Any]
+    rules_selection_packets: dict[str, Any]
+    project_display_contract: dict[str, Any]
+
+
+def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events: list[dict[str, Any]], locked_records: dict[str, dict[str, Any]]) -> ReducedProjectionState:
     contract_path = root_dir / "projector" / "contracts" / "C2AR1_Stage2_v3_Projection_Contract.json"
-    profile_path = root_dir / "projector" / "contracts" / "C2AR1_Stage_Aware_Validation_Profile.json"
     fixture_path = root_dir / "authority" / "Tianxia_C2AR1_Fixture_Selections_R1.json"
     baseline_path = root_dir / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json"
     language_path = root_dir / "authority" / "Tianxia_Campaign_Language_Binding_Fire_Qi_Proof_R1.json"
-    amendment_path = root_dir / "authority" / "Tianxia_Core_Character_Baseline_Owner_Amendment_R1.json"
     contract = _read(contract_path)
-    profile = _read(profile_path)
     fixture = _read(fixture_path)
     baseline = _read(baseline_path)
     language = _read(language_path)
-    amendment = _read(amendment_path)
     supported_kinds = set(contract["supported_event_kinds"])
     # The sealed C2A-R.1 contract predates the explicitly causal training-source
     # access event.  Keep the legacy contract bytes unchanged while accepting
@@ -2989,7 +2837,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         "character.identity.display_name": (
             final_display_lock
             or locks.get("character.identity.display_name", {}).get("value")
-            or choice_snapshot.get("display_name_content")
+            or project.get("working_name") or project.get("name") or ""
             if generic_project
             else "W5 Current Fire-Qi Owner-Test Fixture"
             if current_fixture
@@ -3070,7 +2918,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             path_events=path_events,
             background_event=background,
             origin_event=origin,
-            choice_snapshot=choice_snapshot,
         )
         if generic_project
         else None
@@ -3217,7 +3064,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             packet_by_event=packet_by_event,
         )
     packets_list: list[dict[str, Any]] = []
-    capability: list[dict[str, Any]] = []
     for event in events:
         record = event_records[event["event_id"]]
         short, full = _display(record)
@@ -3237,8 +3083,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             "source_evidence": deepcopy(event.get("source_evidence") or []),
             "content_binding": deepcopy(event["content_binding"]),
         })
-        if event["advancement"]["kind"] not in non_projecting_kinds:
-            capability.append(_capability_entry(record, event["advancement"]["target_cl"], event))
     # Include source-granted Subpath features without inventing independent
     # events.  There may be one exact Subpath binding for each selected Path.
     granted_ids_by_subpath_event: dict[str, list[str]] = {}
@@ -3257,7 +3101,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             granted_authority = ((record or {}).get("compatibility") or {}).get("factory", {}).get("stage2_authority") or {}
             if record is None or (granted_id not in supported_records and granted_authority.get("authority_complete") is not True):
                 raise FoundryError("PROJECTION_V3_RECORD_AUTHORITY_MISSING", "A source-granted feature lacks complete locked typed authority.", details={"record_id": granted_id, "subpath_event_id": subpath_event["event_id"]})
-            capability.append(_capability_entry(record, 3, subpath_event))
     granted_ids = sorted({
         granted_id
         for values in granted_ids_by_subpath_event.values()
@@ -3823,24 +3666,10 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         locked_records=locked_records,
         packet_by_event=packet_by_event,
         selected_path_ids=path_ids,
-        factory_root=factory_root if not historical_fixture else None,
+        factory_root=root_dir if not historical_fixture else None,
         insight_events=insight_events,
     )
 
-    readiness = {
-        "active_profile": "ADVANCEMENT_READY",
-        "advancement": "ADVANCEMENT_READY",
-        "character_sheet": "NOT_ATTEMPTED",
-        "gm_screen": "NOT_ATTEMPTED",
-        "combat": "NOT_ATTEMPTED",
-        "profile_id": profile["profile_id"],
-        "profile_sha256": sha256_file(profile_path),
-    }
-    later = {
-        "character_sheet": {"status": "NOT_ATTEMPTED", "pending": profile["later_stage_nodes"]["character_sheet"]},
-        "gm_screen": {"status": "NOT_ATTEMPTED", "pending": profile["later_stage_nodes"]["gm_screen"]},
-        "combat": {"status": "NOT_ATTEMPTED", "pending": profile["later_stage_nodes"]["combat"]},
-    }
     display_packets = [
         packet for packet in packets_list
         if packet["advancement_kind"] not in non_projecting_kinds
@@ -3858,7 +3687,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     dynamic_display_contract = (
         _dynamic_display_contract(
             project,
-            choice_snapshot,
             display_locked_records,
             display_packets,
             granted_ids,
@@ -3883,19 +3711,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     )
     ledger = {
         "schema_version": "HF05ZVK-R1F",
-        "projection_profile": "TianxiaFoundry.AdvancementReadyProjection.v1",
-        "build_mode": "production",
-        "status": "COMMAND_2_ADVANCEMENT_LEDGER_SEALED",
-        "typed_choice_snapshot": {
-            "schema": "TianxiaFoundry.TypedProjectChoiceSnapshotBinding.v1",
-            "canonical_project_id": choice_snapshot["canonical_project_id"],
-            "project_revision": choice_snapshot["project_revision"],
-            "content_lock_hash": choice_snapshot["content_lock_hash"],
-            "event_stream": deepcopy(choice_snapshot["event_stream"]),
-            "snapshot_sha256": choice_snapshot["snapshot_sha256"],
-            "typed_lock_count": len(choice_snapshot.get("typed_locks") or []),
-        },
-        "readiness": readiness,
         "character": {
             "character_id": project["project_id"],
             "name": required_lock_values["character.identity.display_name"],
@@ -4009,15 +3824,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         "equipment": deepcopy(equipment_rows) if equipment_events else deepcopy(typed_none["equipment"]),
         "forged_techniques": deepcopy(forged_technique_rows) if forged_technique_events else deepcopy(typed_none["forged_techniques"]),
         "typed_none": typed_none,
-        "record_capability_coverage": sorted(capability, key=lambda x: x["record_id"]),
-        "later_stage_readiness": later,
-        "authority_identities": {
-            "stage2_authority_pack": deepcopy(contract.get("stage2_authority_pack")),
-            "core_baseline_pack": {"pack_id": baseline["pack_id"], "version": baseline["version"], "sha256": sha256_file(baseline_path)},
-            "owner_amendment": {"amendment_id": amendment["amendment_id"], "sha256": sha256_file(amendment_path)},
-            "campaign_language_binding": {"binding_id": language["binding_id"], "sha256": sha256_file(language_path)},
-            "projection_contract": {"contract_id": contract["contract_id"], "version": contract["version"], "sha256": sha256_file(contract_path)},
-        },
     }
     if immortal_art_events:
         ledger["immortal_arts"] = deepcopy(immortal_art_rows)
@@ -4025,226 +3831,11 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         ledger["immortal_arts"] = deepcopy(typed_none["immortal_arts"])
     if training_source_events:
         ledger["training_sources"] = deepcopy(training_source_rows)
-    if generic_project and not subpath_events and 0 < target_cl < 3:
-        # The selected Path is authenticated, but its first Subpath choice is
-        # not due yet. Keep the subpath array empty; this marker records the
-        # sealed milestone-gated absence for the stage-aware validator.
-        ledger["subpath_authority"] = {
-            "status": "NOT_YET_DUE",
-            "first_selection_cl": 3,
-            "selected_path_ids": [row["path_id"] for row in path_selection_rows],
-        }
-    owner_selections = {
-        "display_name": required_lock_values["character.identity.display_name"],
-        "language": required_lock_values["character.choices.language"],
-        "qi_cultivation_skills": deepcopy(required_lock_values["character.choices.qi_cultivation_skills"]),
-        "street_hardened": required_lock_values["character.choices.street_hardened"],
-        "title": title_value,
-        "typed_choice_snapshot_sha256": choice_snapshot["snapshot_sha256"],
-    }
-    if generic_project:
-        owner_selections.update({
-            "language": deepcopy(selected_languages),
-            "qi_cultivation_skills": deepcopy(
-                path_skills_by_path_id.get("tianxia.path.qi_cultivation", [])
-            ),
-            "street_hardened": expertise_skill,
-            "starting_proficiencies": deepcopy(
-                starting_proficiency["value"]["response_maps"]
-            ),
-        })
     packets = {
         "schema_version": "TianxiaFoundry.RulesSelectionPackets.v2",
         "project_id": project["project_id"],
         "project_revision": project["revision"],
-        "readiness_profile": "ADVANCEMENT_READY",
         "packets": sorted(packets_list, key=lambda x: x["sequence"]),
-        "owner_selections": owner_selections,
-        "baseline_rule_ids": sorted(rules_by_id),
     }
 
-    state = state_type()
-    state.ledger = ledger
-    state.rules_selection_packets = packets
-    state.operations_applied = len(events)
-    state.event_ids = [event["event_id"] for event in events]
-    state.selected_record_ids = sorted({
-        event["subject"]["record_id"]
-        for event in events
-        if event["advancement"]["kind"] not in non_projecting_kinds
-    } | set(granted_ids))
-    state.event_schema_version = V3
-    state.readiness = readiness
-    state.capability_coverage = sorted(capability, key=lambda x: x["record_id"])
-    state.validation_profile = deepcopy(profile)
-    state.project_display_contract = deepcopy(dynamic_display_contract)
-    state.typed_choice_snapshot = deepcopy(choice_snapshot)
-
-    # Semantic provenance: one entry per meaningful node or bounded subtree.
-    semantic: dict[str, dict[str, Any]] = {}
-    semantic["typed_choice_snapshot"] = {
-        "provenance_unit": "revision_bound_typed_project_choice_snapshot",
-        "canonical_project_id": choice_snapshot["canonical_project_id"],
-        "project_revision": choice_snapshot["project_revision"],
-        "content_lock_hash": choice_snapshot["content_lock_hash"],
-        "event_stream": deepcopy(choice_snapshot["event_stream"]),
-        "snapshot_sha256": choice_snapshot["snapshot_sha256"],
-        "destination_pointers": [
-            "/ledger/typed_choice_snapshot",
-            "/ledger/character/character_id",
-            "/ledger/character/name",
-            "/rules_selection_packets/owner_selections",
-        ],
-        "transformation_kind": "SERVER_MATERIALIZED_TYPED_CHOICE_BINDING",
-    }
-    for event in events:
-        record = event_records[event["event_id"]]
-        kind = event["advancement"]["kind"]
-        if kind in non_projecting_kinds:
-            destinations = [f"/rules_selection_packets/packets/{event['sequence'] - 1}"]
-            if kind == "method_acquisition":
-                destinations.append("/ledger/method")
-            elif kind == "foundation_acquisition":
-                destinations.append("/ledger/foundation")
-            semantic[f"event:{event['sequence']:03d}:{event['event_id']}"] = _non_aspect_event_provenance(event, record, contract, destinations)
-            continue
-        destinations = [f"/ledger/advancement/events/{event['sequence']}", f"/rules_selection_packets/packets/{event['sequence'] - 1}"]
-        if kind == "starting_state": destinations += ["/ledger/core_stats/ability_generation"]
-        elif kind == "background_acquisition": destinations += ["/ledger/background_origin/background", "/ledger/core_stats/ability_scores", "/ledger/core_stats/ability_modifiers"]
-        elif kind == "origin_insight_acquisition": destinations += ["/ledger/background_origin/origin_insight"]
-        elif kind == "path_acquisition": destinations += [f"/ledger/path_selections/{path_event_indexes.get(event['event_id'], 0)}"]
-        elif kind in {"background_aspect_acquisition", "ai_bootstrap_aspect_acquisition", CREATION_TRAINING_ASPECT_KIND}: destinations += ["/ledger/aspects"]
-        elif kind == "aspect_training_attempt": destinations += ["/ledger/aspects"]
-        elif kind in {"background_talent_acquisition", "ai_bootstrap_talent_acquisition", "new_aspect_bonus_talent_acquisition", "level_talent_acquisition", CREATION_TRAINING_TALENT_KIND}: destinations += ["/ledger/talents"]
-        if kind in CREATION_TRAINING_KINDS:
-            destinations.append(f"/ledger/advancement/levels/{event['advancement']['target_cl'] - 1}/trained_choices")
-        elif kind == "cultivation_insight_acquisition": destinations += ["/ledger/insights", "/ledger/cultivation_insight_occurrences"]
-        elif kind == "level_advance": destinations += ["/ledger/advancement/levels", "/ledger/core_stats/hp_generation", "/ledger/resources"]
-        elif kind == "subpath_acquisition": destinations += ["/ledger/subpaths", "/ledger/features"]
-        elif kind == "ability_score_change": destinations += ["/ledger/core_stats/ability_scores", "/ledger/core_stats/ability_modifiers"]
-        elif kind == "training_source_access":
-            row_index = training_source_row_indexes.get(event["event_id"])
-            if row_index is None:
-                raise FoundryError(
-                    "PROJECTION_TRAINING_SOURCE_PROVENANCE_MISSING",
-                    "A projected training source lacks its causal semantic destination.",
-                    details={"event_id": event["event_id"]},
-                )
-            destinations += ["/ledger/training_sources", f"/ledger/training_sources/{row_index}"]
-        elif kind == FORGED_TECHNIQUE_KIND:
-            row_index = forged_technique_row_indexes.get(event["event_id"])
-            if row_index is None:
-                raise FoundryError(
-                    "PROJECTION_FORGED_TECHNIQUE_PROVENANCE_MISSING",
-                    "A projected Forged Technique lacks its causal semantic destination.",
-                    details={"event_id": event["event_id"]},
-                )
-            destinations += ["/ledger/forged_techniques", f"/ledger/forged_techniques/{row_index}"]
-        elif kind in {RECORDED_ART_CONSTRUCTION_KIND, "manual_training_attempt"}:
-            row_index = recorded_art_row_indexes.get(event["event_id"])
-            if row_index is not None:
-                destinations += ["/ledger/recorded_arts", f"/ledger/recorded_arts/{row_index}"]
-        elif kind == "immortal_art_creation":
-            row_index = immortal_art_row_indexes.get(event["event_id"])
-            if row_index is None:
-                raise FoundryError(
-                    "PROJECTION_IMMORTAL_ART_PROVENANCE_MISSING",
-                    "A projected Immortal Art lacks its causal semantic destination.",
-                    details={"event_id": event["event_id"]},
-                )
-            destinations += ["/ledger/immortal_arts", f"/ledger/immortal_arts/{row_index}"]
-        elif kind == "typed_none":
-            target = event["advancement"]["details"]["target"]
-            if not (target == "manuals" and training_source_events) and not (target == "forged_techniques" and forged_technique_events):
-                destinations.append(f"/ledger/typed_none/{target}")
-        semantic[f"event:{event['sequence']:03d}:{event['event_id']}"] = _event_provenance(event, record, contract, destinations, "CANONICAL_V3_EVENT_PROJECTION")
-    for field, destinations in {
-        "character.identity.display_name": ["/ledger/character/name"],
-        "character.choices.qi_cultivation_skills": ["/ledger/path_selections/0/selected_skills", "/ledger/core_stats/proficient_skills"],
-        "character.choices.street_hardened": ["/ledger/background_origin/origin_insight/selected_skill", "/ledger/core_stats/skill_proficiency_multipliers/Deception"],
-        "character.choices.language": ["/ledger/background_origin/background/languages/0"],
-    }.items():
-        if field in locks:
-            semantic[f"lock:{field}"] = _lock_provenance(locks[field], fixture_path, destinations, "OWNER_SELECTION_BINDING")
-    if earned_feature_occurrences:
-        semantic["earned_feature_occurrences"] = {
-            "provenance_unit": "authenticated_path_and_subpath_feature_occurrences",
-            "occurrence_count": len(earned_feature_occurrences),
-            "destination_pointers": [
-                "/ledger/earned_feature_occurrences",
-                "/project_display_contract/earned_feature_occurrences",
-            ],
-            "source_packet_ids": sorted({
-                packet_id
-                for occurrence in earned_feature_occurrences
-                for packet_id in occurrence.get("source_packet_ids") or []
-                if isinstance(packet_id, str)
-            }),
-            "transformation_kind": "AUTHENTICATED_EVENT_AND_PATH_PROGRESSION_DISPLAY_DERIVATION",
-            "mechanical_projection": False,
-        }
-    if generic_project:
-        starting_destinations = [
-            *[
-                f"/ledger/path_selections/{path_event_indexes[event['event_id']]}/selected_skills"
-                for event in path_events
-            ],
-            "/ledger/background_origin/background/skill_proficiencies",
-            "/ledger/background_origin/background/tool_proficiencies",
-            "/ledger/background_origin/background/languages",
-            "/ledger/background_origin/origin_insight/selected_skill",
-            "/ledger/background_origin/origin_insight/selected_tool",
-            "/ledger/background_origin/origin_insight/selected_trade",
-            "/ledger/background_origin/origin_insight/selected_language",
-            "/ledger/background_origin/origin_insight/tool_expertise",
-            "/ledger/background_origin/origin_insight/result",
-            "/ledger/core_stats/proficient_skills",
-            "/ledger/core_stats/skills",
-            "/ledger/core_stats/skill_ability_map",
-            "/ledger/core_stats/skill_proficiency_multipliers",
-            "/ledger/core_stats/skill_sources",
-            "/rules_selection_packets/owner_selections/starting_proficiencies",
-        ]
-        semantic["lock:character.choices.starting_proficiencies"] = {
-            "provenance_unit": "server_derived_starting_proficiency_lock",
-            "lock_id": _STARTING_PROFICIENCY_LOCK_ID,
-            "lock_field": _STARTING_PROFICIENCY_LOCK_FIELD,
-            "source": starting_proficiency["lock"].get("source"),
-            "lock_value_sha256": starting_proficiency["value_sha256"],
-            "contract_sha256": starting_proficiency["validated"].get("contract_sha256"),
-            "validation_sha256": starting_proficiency["validated"].get("validation_sha256"),
-            "binding": deepcopy(starting_proficiency["binding"]),
-            "destination_pointers": sorted(starting_destinations),
-            "transformation_kind": "SERVER_DERIVED_STARTING_PROFICIENCY_CHOICE",
-            "mechanical_projection": True,
-        }
-    baseline_destinations = {
-        "tianxia.core.human.species.v1": ["/ledger/character/species"],
-        "tianxia.core.human.creature_type.v1": ["/ledger/character/creature_type"],
-        "tianxia.core.human.size.v1": ["/ledger/character/size"],
-        "tianxia.core.human.walking_speed.v1": ["/ledger/core_stats/speed_ft", "/ledger/core_stats/speed_generation"],
-        "tianxia.core.unarmored_ac.owner_r1": ["/ledger/core_stats/ac_base", "/ledger/core_stats/ac_active", "/ledger/core_stats/ac_generation"],
-        "tianxia.core.initiative.owner_r1": ["/ledger/core_stats/initiative_bonus", "/ledger/core_stats/initiative_generation"],
-    }
-    for rule_id, destinations in baseline_destinations.items():
-        trace = ac_result.trace if rule_id == "tianxia.core.unarmored_ac.owner_r1" else init_result.trace if rule_id == "tianxia.core.initiative.owner_r1" else None
-        semantic[f"baseline:{rule_id}"] = _baseline_provenance(rules_by_id[rule_id], baseline, baseline_path, destinations, trace)
-    for rule, trace in armor_class["applied_rules"]:
-        entry = {
-            "provenance_unit": "path_feature_statistic_rule",
-            "rule_id": rule["rule_id"],
-            "feature_id": rule["feature_id"],
-            "kind": rule["kind"],
-            "authority_classification": statistic_formulas.get("authority_classification"),
-            "source": deepcopy(rule.get("source") or {}),
-            "statistic_pack_id": statistic_formulas.get("pack_id"),
-            "statistic_pack_version": statistic_formulas.get("version"),
-            "statistic_pack_sha256": sha256_file(statistic_formulas_path(root_dir)),
-            "destination_pointers": ["/ledger/core_stats/ac_active", "/ledger/core_stats/ac_generation"] + (["/ledger/core_stats/ac_base"] if rule["kind"] == "base_ac_calculation" else []),
-            "transformation_kind": "SAFE_FORMULA_EVALUATION" if trace is not None else "DIRECT_TYPED_VALUE",
-        }
-        if trace is not None:
-            entry["formula_trace"] = trace
-        semantic[f"statistic:{rule['rule_id']}"] = entry
-    state.provenance = semantic
-    return state
+    return ReducedProjectionState(ledger, packets, dynamic_display_contract)

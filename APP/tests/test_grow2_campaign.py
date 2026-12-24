@@ -9,7 +9,6 @@ No model servers, private fixtures, repository history, or browser process.
 import hashlib
 import json
 from pathlib import Path
-import zipfile
 
 import pytest
 
@@ -82,10 +81,9 @@ def sheet(cl=15, path="qi_cultivation"):
 
 
 def install(root, pid=PID, source=None):
-    path = root / "portable_characters" / pid / "current.zip"
+    path = root / "character_sheets" / f"{pid}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(source or sheet()))
+    path.write_text(json.dumps(source or sheet()))
     return path
 
 
@@ -290,9 +288,6 @@ def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):
     package = install(tmp_path)
     original_hash = digest(package)
     app = create_app(Settings.from_env(ROOT, tmp_path))
-    monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
-        "owner_character_sheet": sheet(), "display_owner_character_sheet": sheet(),
-        "sections": {"abilities_statistics": {"data": sheet()["ability_scores_and_statistics"]}}})
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         headers = {"X-Foundry-Token": client.get("/api/session").json()["token"]}
@@ -303,11 +298,9 @@ def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):
         result = client.post(prefix + "/immortal-art", headers=headers, json={
             "design": ART, "note": "Retreat", "save": True, "proof": completion(preview.json())})
         assert result.status_code == 200, result.text
-        owner = client.get(f"/api/characters/{PID}/sheet")
-        assert owner.status_code == 200, owner.text
-        for key in ("owner_character_sheet", "display_owner_character_sheet"):
-            assert INSIGHT in owner.json()[key]["aspects_and_talents"]["cultivation_insight_record_ids"]
-            assert owner.json()[key]["immortal_arts"][0]["name"] == ART["name"]
+        owner = app.state.combat._factory_owner_sheet(PID)
+        assert INSIGHT in owner["aspects_and_talents"]["cultivation_insight_record_ids"]
+        assert owner["immortal_arts"][0]["name"] == ART["name"]
         assert client.post(prefix + "/immortal-art", headers=headers, json={
             "design": {**ART, "known_sources": []}}).status_code == 422
         assert client.post(prefix + "/insight", headers=headers, json={"record_id": INSIGHT, "note": ""}).status_code == 422

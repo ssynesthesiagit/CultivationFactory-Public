@@ -1,7 +1,6 @@
 """The after-roll window of a journey check, through the journey service, with commit and cold reload."""
 from copy import deepcopy
 import json
-import zipfile
 import pytest
 from canonical_catalog.service import CanonicalCatalogAuthorityService
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -24,10 +23,9 @@ def game(tmp_path, monkeypatch, *, talents=(), aspects=(), automatic=False, wisd
     base['path_and_subpath'] = {'path_record_ids': ['tianxia.path.qi_cultivation']}
     service = CombatService(ROOT, tmp_path)
     for pid in (PID, QID):
-        path = service.combatant_library.install_root / pid / 'current.zip'
+        path = service.characters_root / f"{pid}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(path, 'w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(base))
+        path.write_text(json.dumps(base))
     table = TabletopService(service, tmp_path)
     table.canonical_catalog = CanonicalCatalogAuthorityService(ROOT)
     for aspect in aspects:

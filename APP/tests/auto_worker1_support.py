@@ -9,7 +9,6 @@ run of questions through the real table, picking a named destination cell, makin
 one flight move, and a three-creature duel with a named third actor.
 """
 import json
-import zipfile
 from copy import deepcopy
 
 from combat.canonical import canonical_sha256
@@ -65,10 +64,9 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
         if sheet_edit is not None:
             sheet_edit(doc, aid)
         doc["identity"]["display_name"] = "Keeper" if aid == LEFT else "Visitor"
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         bundle = compile_character(doc, actor_id=aid, reaction_plan={"ask": reaction_ask, **({"options": reaction_options} if reaction_options else {})})
         if effects:
             fixture_effects = deepcopy(list(effects))
@@ -135,10 +133,9 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
         stats["hit_points"]["maximum"] = 1000
         stats["armor_class"]["base_value"] = 1
         doc["identity"]["display_name"] = "Bystander"
-        folder = tmp_path / "portable_characters" / witness.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{witness.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         bundle = compile_character(doc, actor_id=witness, reaction_plan={"ask": True})
         bundle.pop("bundle_sha256", None)
         bundle["bundle_sha256"] = canonical_sha256(bundle)
@@ -279,10 +276,9 @@ def triple_fight(tmp_path, talents=(), *, aspects=(), third_ally=False, left_sco
         stats["hit_points"]["maximum"] = 1000
         stats["armor_class"]["base_value"] = 1
         doc["identity"]["display_name"] = {LEFT: "Keeper", RIGHT: "Visitor", OTHER: "Second visitor"}[aid]
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         bundle = compile_character(doc, actor_id=aid, reaction_plan={"ask": True})
         if cause_stun and aid == RIGHT:
             action_id = "action:test.worker1.third_stun"

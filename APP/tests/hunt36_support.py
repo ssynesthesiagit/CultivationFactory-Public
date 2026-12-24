@@ -1,7 +1,6 @@
 """Synthetic persisted tables for Hidden Strike and Nullifying Strike regressions."""
 import copy
 import json
-import zipfile
 
 from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
@@ -34,10 +33,9 @@ def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, f
             document["ability_scores_and_statistics"]["hit_points"]["maximum"] = foe_hp
             document["ability_scores_and_statistics"]["armor_class"]["base_value"] = foe_ac
         document["identity"]["display_name"] = "River Keeper" if aid == LEFT else "Visiting Fighter"
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         bundle = compile_character(document, actor_id=aid, reaction_plan={"ask": aid == LEFT})
         # Bind scenario traits into genesis so table reloads and mechanical replay see the same actors.
         override = (actor_template_overrides or {}).get(aid, {})

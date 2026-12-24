@@ -13,7 +13,6 @@ import os
 import shutil
 import subprocess
 import time
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -30,11 +29,10 @@ SUBPATH_SHEET = {**SHEET, "path_and_subpath": {**(SHEET.get("path_and_subpath") 
 
 
 def _install(userdata: Path, project_id: str, sheet: dict) -> Path:
-    folder = userdata / "portable_characters" / project_id
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
-    return folder / "current.zip"
+    sheet_file = userdata / "character_sheets" / f"{project_id}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(sheet))
+    return sheet_file
 
 
 def test_character_rows_carry_the_card_fields_and_fights_their_dates(tmp_path):

@@ -17,7 +17,6 @@ from itertools import combinations
 import json
 from pathlib import Path
 import sys
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -156,18 +155,12 @@ def audit_exports(paths):
         root = Path(root).resolve()
         if ".local/state" in str(root) or root == Path.home():
             raise ValueError("Use a specific read-only export copy, never live state or a home directory.")
-        candidates = sorted(root.rglob("current.zip")) if root.is_dir() else [root]
+        candidates = sorted(root.glob("*.json")) if root.is_dir() else [root]
         for path in candidates:
             if ".local/state" in str(path.resolve()):
                 raise ValueError("An export resolves into live state.")
-            if path.suffix == ".zip":
-                with zipfile.ZipFile(path) as archive:
-                    docs = [json.loads(archive.read(name)) for name in archive.namelist()
-                            if name.endswith("Tianxia_Owner_Character_Sheet_v1.json")]
-            else:
-                docs = [json.loads(path.read_text())]
             files += 1
-            for doc in docs:
+            for doc in [json.loads(path.read_text())]:
                 for technique in techniques(doc):
                     key = sha256_json(technique)
                     if key in seen:

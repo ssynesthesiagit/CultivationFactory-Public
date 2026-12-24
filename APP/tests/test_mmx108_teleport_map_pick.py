@@ -22,7 +22,6 @@ squares to the map.
 from __future__ import annotations
 
 import json
-import zipfile
 
 from combat.factory_compiler import compile_character
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
@@ -37,10 +36,9 @@ EMPTY_STEP = "tianxia.talent.void.empty_step_bonus_action_20_ft_1_cp_stamina"
 def _write(doc, aid, tmp_path):
     doc["identity"]["display_name"] = aid.removeprefix(FACTORY_ACTOR_PREFIX)
     doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
-    folder = tmp_path / "portable_characters" / aid.removeprefix(FACTORY_ACTOR_PREFIX)
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+    sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(doc))
 
 
 def _unbind(bundle, suffix):

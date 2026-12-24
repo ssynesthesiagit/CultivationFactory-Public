@@ -1,6 +1,5 @@
 """Hunt 6 regressions through accepted table actions and disk reloads."""
 import json
-import zipfile
 
 import pytest
 
@@ -25,10 +24,9 @@ def table_fight(tmp_path, talents, *, cl=15, kit=None, ask=False, ally_talents=N
         if name == "ally" and ally_types:
             document["identity"]["creature_types"] = list(ally_types)
         document["identity"]["display_name"] = name.title()
-        folder = tmp_path / "portable_characters" / PROJECTS[name]
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{PROJECTS[name]}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     if ask:
         from combat.tabletop import ButtonStore
         ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS["left"], {"mode": "ask"}, {"opportunity_attack"})

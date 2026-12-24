@@ -119,15 +119,6 @@ def resource_scope(ctx: Any, effect: dict[str, Any]):
     return None
 
 
-def native_resource_scope(engine: Any, context: dict[str, Any]):
-    """Use the same provenance stack for accepted native reaction attacks."""
-    if any(row.get("block") == "generate"
-           for rows in (getattr(engine, "typed_passive_rows", {}) or {}).values()
-           for row in rows):
-        return _attack_scope(engine)
-    return None
-
-
 def _triggers(engine: Any, actor: Any, resource_id: str) -> bool:
     """Whether ``resource_id`` is one of this actor's ``generate`` rows (combat/pressure.py)."""
     return any(row.get("resource_id") == resource_id
