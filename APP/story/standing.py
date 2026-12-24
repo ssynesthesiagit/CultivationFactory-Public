@@ -274,11 +274,17 @@ def _worth(kind: dict, errand: dict) -> str:
     return f"{kind['pay'][errand['danger']]} {kind['unit']}" if "pay" in kind and "days" not in errand else ""
 
 
+def _heat(scene, more: int = 0) -> int:
+    """How much those who hunt people without papers have heard of them in this land, and more of it. It stays where it was earned."""
+    heat, land = scene.actor["data"].setdefault("heat", {}), scene.land["key"]
+    heat[land] = heat.get(land, 0) + more
+    return heat[land]
+
+
 def _hunted(scene) -> str:
-    data = scene.actor["data"]
-    if mortal.chance.random() >= data.get("heat", 0) / HUNTED:
+    if mortal.chance.random() >= (heat := _heat(scene)) / HUNTED:
         return ""
-    data["heat"] //= 2
+    _heat(scene, heat // 2 - heat)
     return (f"(Somebody has talked about {scene.actor['name']}, who cultivates without papers. This passage brings {mortal.chance.choice(scene.land['hunters'])}. "
             f"Close and concrete, with what they want and what they know. Stop at the moment before {scene.actor['name']} decides.)")
 
@@ -323,7 +329,7 @@ def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
     if not left:
         scene.on_go(marks, kind["at"])
     if kind["unit"] != "merit":
-        data["heat"] = data.get("heat", 0) + errand["danger"]
+        _heat(scene, errand["danger"])
     if not done:
         marks.append({"type": "gone", "text": f"Unpaid: {on['title']}"})
         return marks
@@ -537,7 +543,7 @@ def _grown(scene, reach: list[str], word: str = "town") -> tuple[str, str]:
     one["data"]["attained"] = 0
     mortal.rest(one, True)
     if of(scene)["unit"] != "merit":
-        one["data"]["heat"] = one["data"].get("heat", 0) + 3
+        _heat(scene, 3)
     rung = mortal.rung(one["body"]["level"])
     scene.world.happened(f"{one['name']} broke through to {rung}.", place=scene.place["id"], region=scene.party["region"], reach=word, about=scene.ids)
     new = " ".join(f"{each['name']}: {each['about']}" for each in arts.known(one) if each["key"] not in had)
@@ -553,7 +559,7 @@ def view(scene) -> dict | None:
     on, here, unit, able = data.get("errand"), home(scene), kind.get("unit"), ripe(one)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(kind, errand)}
     mine = has(scene)
-    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": data.get("heat", 0), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
+    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "light": data.get("light", []), "ripe": able and ({"gate": mortal.REALMS[(level + 1) // 5]} if mortal.gate(level) and "open" not in data else scene.world.bodies.ahead(one)),
             "attained": data.get("attained", 0), "needed": thresholds()[level] if 0 < level < TOP else 0,
             "errand": on and {"title": on["title"], "about": _open(scene)[on["title"]]["about"], "mate": scene.world.thing(on["mate"])["name"], "far": "level" in on},
             "board": [shown(errand) for errand in board(scene)] if here and not on else [], "books": kind.get("books"), "chamber": kind.get("chamber"),

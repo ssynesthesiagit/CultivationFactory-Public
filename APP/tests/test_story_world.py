@@ -656,14 +656,15 @@ def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play
     who, world = disciple(play)
     way, start, there = mortal.region("empire")["crossings"]["yamato"], world.now, mortal.region("yamato")
     with world.saving():
-        world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": way["fare"] + 1})
-    seen = play.act(who, "Grey water.", "TIME | 1 hour", kind="cross", text=way["title"])
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": way["fare"] + 1, "heat": {"empire": 4}})
+    seen = play.act(who, "Grey water.", "TIME | 1 hour", "At home, summed up.", kind="cross", text=way["title"])
     assert (seen["region"]["key"], seen["place"]["name"], seen["you"]["coin"], world.now // 1440) == ("yamato", there["start"], 1, start // 1440 + way["days"])
-    assert "counts for nothing here" in play.asked[-2] and there["paths"]["Qi Cultivation"] in play.asked[-2] and "never seen them before" in play.asked[-2]
-    assert seen["you"]["trial"] == "sectless" and {one["title"] for one in seen["standing"]["board"]} <= standing.errands("yamato", "jobs").keys()
-    seen = play.act(who, "Grey water again.", "TIME | 1 hour", kind="cross", text=there["crossings"]["empire"]["title"])
-    assert there["crossings"]["empire"]["work"] in play.asked[-2] and "has been here before" in play.asked[-2]  # no money for the way back
-    assert (seen["region"]["key"], seen["you"]["trial"]) == ("empire", "disciple") and {one["title"] for one in seen["standing"]["board"]} <= standing.errands("empire", "duties").keys()
+    assert "counts for nothing here" in play.asked[-3] and there["paths"]["Qi Cultivation"] in play.asked[-3] and "never seen them before" in play.asked[-3]
+    assert seen["you"]["trial"] == "sectless" and {one["title"] for one in seen["standing"]["board"]} <= standing.errands("yamato", "jobs").keys() and not seen["standing"]["heat"]
+    seen = play.act(who, "Grey water again.", "TIME | 1 hour", "Abroad, summed up.", kind="cross", text=there["crossings"]["empire"]["title"])
+    assert there["crossings"]["empire"]["work"] in play.asked[-3] and "has been here before" in play.asked[-3]  # no money for the way back
+    assert "At home, summed up." in play.asked[-3] and "The dormitory." not in play.asked[-3]  # what lies over the sea is told in short
+    assert (seen["region"]["key"], seen["you"]["trial"]) == ("empire", "disciple") and {one["title"] for one in seen["standing"]["board"]} <= standing.errands("empire", "duties").keys() and seen["standing"]["heat"] == 4
 
 
 def test_whoever_was_turned_away_wakes_another_way_and_lives_off_work(play, monkeypatch):
