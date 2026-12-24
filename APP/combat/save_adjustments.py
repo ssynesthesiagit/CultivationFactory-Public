@@ -179,6 +179,7 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
     from .save_proficiencies import base
     from .typed_executor import is_active_typed_condition
     total, proficiency_bonus = 0, 0
+    strongest = max(subject.saving_throws, key=subject.saving_throws.get, default=None)
     for condition in subject.conditions.values():
         if not is_active_typed_condition(condition):
             continue
@@ -189,7 +190,7 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
                                         if base(engine, subject, code) else int(subject.proficiency_bonus))
             continue
         abilities, against = list(rule.get("abilities") or []), {str(v).lower() for v in rule.get("against") or []}
-        if (abilities and code not in abilities) or (against and not against & wanted):
+        if (abilities and code not in abilities and not (abilities == ["STRONGEST"] and code == strongest)) or (against and not against & wanted):
             continue
         bonus = int(rule.get("bonus") or 0)
         if rule.get("allies_within_ft"):  # +1 for each conscious ally that near, up to the bonus
@@ -281,8 +282,20 @@ def _answerable(subject: Any, row: dict[str, Any]) -> list[tuple[str, Any]]:
         return sorted(((iid, c) for iid, c in subject.conditions.items() if save_of(c) is not None and any(
             kind in row["ongoing"] for tick in (c.data or {}).get("ongoing_effects") or [] for kind in tick.get("damage_types") or [])),
             key=lambda pair: (int(save_of(pair[1])["dc"]), pair[0]))
+    if row.get("or_save"):
+        return [(iid, c) for iid, c in subject.conditions.items() if c.condition_id.removeprefix(PREFIX) in _names(row)]
     return [(iid, c) for iid, c in _repeatable(subject, _names(row))
             if not quiet or (c.data or {}).get("repeat_save") or c.condition_id[len(PREFIX):] in quiet]
+
+
+def _own_or(engine: Any, subject: Any, condition: Any, abilities: str) -> dict[str, Any]:
+    """The condition's own save, or, when it has none, one of these abilities ("STR_OR_DEX", its better one) against the DC of its source."""
+    if save_of(condition):
+        return save_of(condition)
+    source = engine.action_catalog.get(condition.source_definition_id)
+    numbers = ((source.parameters.get("typed") or {}).get("numbers") or {}) if source else {}
+    return {"ability": max(abilities.split("_OR_"), key=lambda one: subject.saving_throws.get(one, 0)),
+            "dc": (condition.data or {}).get("escape_dc") or numbers.get("save_dc") or 10}
 
 
 def repeat_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -373,7 +386,7 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
             iid, condition = next(pair for pair in repeatable if pair[0] == selected[0])
         else:
             iid, condition = repeatable[0]
-        save = _save_of(condition)
+        save = _own_or(engine, subject, condition, eff["or_save"]) if eff.get("or_save") else _save_of(condition)
         dc = int(save["dc"])
         aided = eff.get("advantage")  # "no_higher": only against a source whose level is no higher than the user's
         if aided == "no_higher":

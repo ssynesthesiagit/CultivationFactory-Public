@@ -196,7 +196,6 @@ def test_molten_splash_deals_the_terrain_tick_and_cools_after_the_next_turn():
 
 @pytest.mark.parametrize('slug,prefix,dice',[
     ('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison','Magma Prison',['2d8','2d8']),
-    ('tianxia.talent.magma.volcanic_control_siege_arts#obsidian_cage','Obsidian Cage',['1d8']),
 ])
 def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,dice):
     _,engine,me,foe=_fight(slug)

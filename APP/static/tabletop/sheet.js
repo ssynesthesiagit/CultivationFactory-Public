@@ -277,7 +277,7 @@ async function main() {
   $("back").hidden = self !== top;
   $("back").addEventListener("click", goBack);
   if (params.get("pick") === "1" || !projectId) return (await import("./sheet-list.js?v=tablelook1")).showList(page,
-    projectId || params.get("pick") === "1" ? "Choose a character to open their sheet in this window:" : "Open this sheet from the combat table, or choose a character:");
+    projectId || params.get("pick") === "1" ? "Choose a character to open their sheet in this window:" : "Choose a character:");
   try { sheet = await fetchJson(url("sheet")); }
   catch (error) { return (await import("./sheet-list.js?v=tablelook1")).showList(page, sheetLoadMessage(error)); }
   draw();

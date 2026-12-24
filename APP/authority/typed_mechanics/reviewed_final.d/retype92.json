@@ -54,9 +54,7 @@
    }
   },
   "insight.expanded-dantian": {
-   "text_sha256": "5680885f664a97133c195428eb71b4bcf681e19f4cd20156954c3fb1281e95fb",
    "effects": [],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -75,8 +73,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "5680885f664a97133c195428eb71b4bcf681e19f4cd20156954c3fb1281e95fb",
+   "automation_coverage": "FULL"
   }
  }
 }

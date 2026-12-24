@@ -3,25 +3,72 @@
  "mechanics": {
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward": {
    "text_sha256": "ae09f5ba24e6bacfd2549ffb40b485df0c7413fb7cf11b2d7517836a2438130a",
-   "effects": [
-    {
-     "type": "object_damage",
-     "dice": {
-      "count": 6,
-      "sides": 8
-     },
-     "damage_types": [
-      "lightning"
-     ],
-     "multiplier": 2,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:75"
-    }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "effects": [],
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
-   }
+   },
+   "options": [
+    {
+     "label": "A Ward or Formation",
+     "effects": [
+      {
+       "type": "suppress_area",
+       "section": "all",
+       "maker_check": "Cultivation Check",
+       "until": {
+        "rounds": 1
+       },
+       "wall_dice": {
+        "count": 12,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "label": "A Barrier or object",
+     "effects": [
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "damage_types": [
+        "lightning"
+       ],
+       "multiplier": 2
+      }
+     ]
+    },
+    {
+     "label": "A construct",
+     "target": {
+      "kind": "enemy",
+      "text": "One construct",
+      "creature_types_any": [
+       [
+        "construct"
+       ]
+      ]
+     },
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 12,
+        "sides": 8
+       },
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#ride_the_return_stroke": {
    "text_sha256": "e0c2ca93d1929bc0ff83c105848204027aed14fa4451c36b9c834e60bd10b8ba",

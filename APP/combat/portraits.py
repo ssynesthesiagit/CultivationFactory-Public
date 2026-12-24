@@ -4,7 +4,7 @@ The sheet's token dialog (static/tabletop/portrait.js) crops an uploaded or gene
 and sends the finished PNG; it is kept per character under <data>/tabletop_tokens/<project_id>.png and drawn on the
 character's token at the table. "Make with Anima" asks the owner's local Anima Studio (ComfyUI on 127.0.0.1:8189,
 ~/.local/opt/anima-character-trial) for a portrait with the graph its accepted trial images used (Anima Turbo v1.1,
-768x768, 12 steps; receipts/01_reference_turbo.json), prompted from the character's sheet and the owner's own words.
+768x768, 12 steps; receipts/01_reference_turbo.json), prompted with the player's own words, or with what the character's Path, Background and Dao look like.
 While that one is off, a copy starts for one picture and stops again: on the graphics card when it has room, otherwise
 smaller and slower on the processor.
 Generation is local; nothing leaves the machine.
@@ -41,19 +41,8 @@ _PNG = b"\x89PNG\r\n\x1a\n"
 NEGATIVE = ("blurry, low quality, malformed hands, extra limbs, duplicate person, multiple people, multiple views, character sheet, "
             "grid, collage, text, calligraphy, kanji, chinese characters, letters, title, logo, watermark, signature, frame, border, "
             "cropped head")
-# What an Aspect looks like on a person (the rest are named as an aura of that Aspect).
-_ASPECT_LOOKS = {
-    "death": "pale bone ornaments, faint ghostly green wisps", "ash": "ash-grey embers drifting around them", "fire": "flickering flame motifs",
-    "magma": "glowing molten cracks on dark stone ornaments", "ice": "frost crystals, cold blue breath", "water": "flowing water ribbons",
-    "lightning": "crackling blue-white lightning", "air": "wind-swept robes and hair", "earth": "stone and jade ornaments",
-    "smoke": "curling grey smoke", "dark": "deep shadows, dim violet light", "radiance": "soft golden radiance", "poison": "green venom sheen",
-    "blood": "crimson blood-red accents", "sand": "desert sand and sun-bleached cloth", "ink": "flowing black calligraphy ink",
-    "sword": "an elegant jian sword", "sabers": "a curved dao saber", "spear": "a long spear", "axes": "a heavy war axe",
-    "iron fist": "wrapped iron-knuckled fists", "music": "a guqin or bamboo flute", "beauty": "graceful ornate silk and flowers",
-    "flowers": "blossoms woven in the hair", "verdant growth": "leaves and vines", "stars": "starlight motifs", "moon": "silver moonlight",
-    "yin": "cool silver-black tones", "yang": "warm golden-red tones", "puppetry": "fine puppet strings", "glass": "shards of glass",
-    "wax": "melted candle wax and candlelight", "unmaking": "void-black cracks of light", "beastmastery": "a beast companion's fur trim",
-}
+# What one sees of a character: the build of its Path, the clothes the Bible gives its Background, the mark of its Aspects.
+LOOKS = json.loads(Path(__file__).with_name("rules").joinpath("looks.json").read_text(encoding="utf-8"))
 
 
 def png_size(raw: bytes) -> tuple[int, int]:
@@ -118,21 +107,24 @@ FRAMINGS = {  # the full picture's framing -> (words, width, height)
 }
 
 
-def portrait_prompt(sheet: dict[str, Any], look: str | None = None, framing: str = "portrait") -> str:
-    """An anime picture of the character, from its sheet and the owner's own words (``look`` comes first: it wins)."""
-    identity = sheet.get("identity") or {}
-    block = sheet.get("aspects_and_talents") or {}
-    aspects = [str(aspect).split(".")[-1].replace("_", " ") for aspect in block.get("aspect_record_ids") or []]
-    cues = [_ASPECT_LOOKS.get(name) or f"a subtle {name} aura" for name in aspects[:3]]
-    species = str(identity.get("species") or "human").lower()
-    title = str(identity.get("title") or "").strip()
-    concept = re.sub(r"\s+", " ", str(identity.get("concept") or "")).strip()
-    parts = ["anime illustration", "solo", "single character", FRAMINGS.get(framing, FRAMINGS["portrait"])[0],
-             *([look.strip()] if look and look.strip() else []), f"{species} xianxia cultivator",
-             *([f"known as {title}"] if title else []), *cues,
-             *([concept[:220]] if concept else []), "traditional hanfu robes",
-             "simple dark background" if framing == "portrait" else "atmospheric xianxia background", "soft rim light", "detailed face"]
-    return ", ".join(part for part in parts if part)
+def described(sheet: dict[str, Any]) -> str:
+    """How the character looks, for the player to read and change: as written when it was made, otherwise from its Path,
+    its Background, its Dao and one more Aspect."""
+    locks = (sheet.get("advancement_history") or {}).get("all_owner_locks") or ()
+    draft = next((row["value"] for row in locks if row.get("field") == "character_creation.draft"), {})
+    if looks := (draft.get("story") or {}).get("looks"):
+        return " ".join(looks.split())[:500]  # as much as the box holds
+    known = (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or []
+    aspects = list(dict.fromkeys([*(draft.get("choices") or {}).get("aspect", []), *known]))[:2]
+    background = (sheet.get("background_and_origin") or {}).get("background_record_id")
+    ids = {"paths": [(sheet.get("identity") or {}).get("path_id")], "backgrounds": [background], "aspects": aspects}
+    return ", ".join(words for kind, ones in ids.items() for one in ones if (words := LOOKS[kind].get(str(one).rpartition(".")[2])))
+
+
+def portrait_prompt(look: str, framing: str = "portrait") -> str:
+    """The way Anima's makers ask for it: its quality words, the framing, then sentences. Only ``look`` speaks of the character."""
+    place = "The background is plain and dark" if framing == "portrait" else "The background is a mountain sect in ancient China"
+    return f"masterpiece, best quality, score_7, safe, solo, {FRAMINGS[framing][0]}. {look.strip().rstrip('.')}. {place}, with soft rim light on the character."
 
 
 def _graph(prompt: str, seed: int, width: int, height: int, steps: int, prefix: str) -> dict[str, Any]:
@@ -202,7 +194,7 @@ def _brief_studio(on_card: bool) -> Iterator[str]:
 @busy()
 def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> bytes:
     """One picture: from Anima Studio while it is open, otherwise from a copy that starts for it and stops again."""
-    _, width, height = FRAMINGS.get(framing, FRAMINGS["portrait"])
+    _, width, height = FRAMINGS[framing]
     prefix = "tianxia_token" if framing == "portrait" else "tianxia_picture"
     full = _graph(prompt, seed, width, height, 12, prefix)
     if _answers(ANIMA_URL):

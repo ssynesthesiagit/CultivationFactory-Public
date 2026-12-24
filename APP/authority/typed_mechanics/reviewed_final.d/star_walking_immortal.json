@@ -2,16 +2,14 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.star-walking-immortal": {
-   "text_sha256": "5883785b1c914ea9454a7ec427553d547e09b1edbc90d1af7df897c821f3a9cd",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -23,14 +21,74 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "text_sha256": "5883785b1c914ea9454a7ec427553d547e09b1edbc90d1af7df897c821f3a9cd",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp"
      ],
-     "plus_ft": 20
+     "plus_ft": 20,
+     "first": [
+      {
+       "type": "choose_effects",
+       "name": "Carry a companion",
+       "count": 1,
+       "options": [
+        {
+         "label": "Carry one willing creature of your size or smaller",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "count": 1,
+           "range_ft": 5,
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Star-Carried",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_turn"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "limit": "once_per_scene",
+       "allow_decline": true
+      }
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_ft": 1000,
+       "sight": false,
+       "choose": false,
+       "requires_mark": "Star-Carried",
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "target",
+         "distance_ft": 100,
+         "beside_user": true
+        },
+        {
+         "type": "spend_mark",
+         "mark": "Star-Carried",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
     }
    ]
   }

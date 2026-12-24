@@ -399,7 +399,9 @@ Typed row (put it right after the condition row or zone row it guards, inside th
    "native_lifecycle": true,              opt in to native state_event cleanup; missing keeps the old Gate4 lifecycle
    "at": "holder",                        "holder" (the held creature's space), "zone" (the area's centre), "self", "cardinals"
                                           (one post at each of the area's four outermost points; the area ends with the last),
-                                          "beside" (a free space next to the held creature)
+                                          "parts" (one in the middle of each part of the divided area), "beside" (a free space next to the held creature)
+   "holds": {"least": 3, "free": 5},      several objects carry the area: with fewer than ``least`` left it ends, with fewer
+                                          than ``free`` left its owner has to concentrate on it
    "resist": ["FORCE"], "vulnerable": ["FIRE"], "immune": [...]   besides the Poison/Psychic immunity every object has
    "threshold": "2*pb",                   less damage than this does nothing to it
    "resists_while": "seal_warden",        Resistance to all damage while its owner is in this state
@@ -511,6 +513,8 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
         record["native_lifecycle"] = 1
     if zone_ids and holder is None:
         record["rides"] = 1  # it stands in its area's middle square and goes where that goes
+    if spec.get("holds"):
+        record["holds"] = dict(spec["holds"])
     if spec.get("outside"):  # to all but the creature it holds: "resist" (its Resistance is against them only) or "immune"
         record["outside"] = spec["outside"]
     if spec.get("resists_while"):  # Resistance to all damage while its owner is in this state
@@ -523,7 +527,7 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
                              maximum_hp=hp, damage_immunities=tuple(immune), damage_threshold=formula(spec.get("threshold"), numbers), destroyed=False,
                              component={"name": name, "material": str(spec.get("material") or "magical"), "size": "medium",
                                         "blocks": bool(spec.get("blocks")), "structure": False, "resilient": False, "artifact": False,
-                                        "kind": "bound", "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
+                                        "kind": "bound", "formation_anchor": "anchor" in f"{spec.get('kind')} {name}".lower().split(), "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
                                         "vulnerable": sorted({str(k).upper() for k in spec.get("vulnerable") or []}), KEY: record})
     engine._update_object(obj, ctx.source, ctx.actor.entity_id)
     note(engine, ctx.source, ctx.actor, f"{name}: an object with AC {ac} and {hp} hit points. Any creature that can reach it "
@@ -556,8 +560,10 @@ def bound_object(ctx: Any, row: dict[str, Any]) -> None:
     from .typed_executor import _default_subject
 
     holders = _default_subject(ctx, row, harmful=False) if row.get("applies_to") in ("self", "ally") and names else [subject for subject in ([ctx.target] if ctx.target is not None else list(ctx.targets)) if subject is not None] if names else []
-    if at == "cardinals":
-        for post in _cardinal_points(zone):
+    if at in ("cardinals", "parts"):
+        from .joined_areas import part_centres
+
+        for post in _cardinal_points(zone) if at == "cardinals" else part_centres(zone):
             place(ctx, row, zone_ids=zone_ids, position=post)
         return
     if not names:
@@ -600,6 +606,28 @@ def carried(engine: Any, zone: Any) -> None:
             engine._update_object(obj.model_copy(update={"position": zone.center}), record["source"], record["owner"])
 
 
+def withstands(engine: Any, obj: Any, amount: int) -> int:
+    """What this object takes of a blow that would break it: its owner first answers (object_would_break) with ``repair``
+    ("hold_at") or ``let_go``."""
+    from .typed_reactions import dispatch_creature_reactions
+
+    owner, breaker = engine.state.actors[bound(obj)["owner"]], engine.state.actors[engine.state.current_actor_id]
+    engine._breaking = blow = {"object": obj, "amount": amount}
+    try:
+        dispatch_creature_reactions(engine, breaker, "object_would_break", source_id=bound(obj)["source"], event={
+            "actor": breaker, "subject": owner, "source_id": bound(obj)["source"]})
+    finally:
+        engine._breaking = None
+    return int(blow["amount"])
+
+
+def let_go(ctx: Any, _row: dict[str, Any]) -> None:
+    """The object about to break no longer carries its area: the area stands without it."""
+    obj = ctx.engine._breaking["object"]
+    record = {**bound(obj), "zones": [], "on_destroyed": [], "ended": 1}
+    ctx.engine._update_object(obj.model_copy(update={"component": {**obj.component, KEY: record}}), SOURCE, record["owner"])
+
+
 def _guarded_left(engine: Any, record: dict[str, Any]) -> bool:
     holder = engine.state.actors.get(record.get("holder") or "")
     conditions = [iid for iid in record.get("conditions") or [] if holder is not None and iid in holder.conditions]
@@ -609,7 +637,9 @@ def _guarded_left(engine: Any, record: dict[str, Any]) -> bool:
 
 def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
     """The object was destroyed: end exactly what it guarded, then its printed consequence."""
-    from . import typed_executor, zones
+    from . import typed_executor
+    from .area_safety import end_area
+    from .concentration import concentrating_on
     from .condition_requirements import remove_instance
 
     from .posture import escaped
@@ -623,12 +653,15 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
             remove_instance(engine, holder, iid, SOURCE)
     for zone_id in record.get("zones") or []:
         zone = engine.state.zones.get(zone_id)
-        if zone is not None and zone.active and standing_posts(engine, zone_id):
-            note(engine, record.get("source") or SOURCE, owner or record.get("owner"),
-                 f"{name} is destroyed; {standing_posts(engine, zone_id)} still hold the area.")
+        left, holds = standing_posts(engine, zone_id), record.get("holds") or {"least": 1, "free": 0}
+        if zone is not None and zone.active and left >= holds["least"]:
+            note(engine, record.get("source") or SOURCE, owner or record.get("owner"), f"{name} is destroyed; {left} still hold the area.")
+            if left < holds["free"] and not concentrating_on(owner, record["source"]):
+                engine._start_concentration(owner, record["source"])
+                owner.concentration.zone_id = zone_id
             return
         if zone is not None and zone.active:
-            zones.remove(engine, zone, "OBJECT_DESTROYED")
+            end_area(engine, zone, "OBJECT_DESTROYED")
     note(engine, record.get("source") or SOURCE, owner or record.get("owner"),
          f"{name} is destroyed, so its effect ends" + (f" and {holder.display_name} is free." if holder is not None else "."),
          targets=[holder] if holder is not None else ())

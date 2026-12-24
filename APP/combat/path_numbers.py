@@ -148,6 +148,10 @@ def drain_reduction(engine, actor, resource_id, drained):
         if row["resource_id"] == resource_id and not once_gate(engine, actor, key, "round"):
             once_gate(engine, actor, key, "round", spend=True)
             kept += row["times_pb"] * row["pb"]
+    if kept:
+        from .typed_reactions import on_own_event
+
+        on_own_event(engine, actor, None, "drain_reduced")
     return min(drained, kept)
 
 

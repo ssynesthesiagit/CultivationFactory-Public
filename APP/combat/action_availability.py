@@ -427,15 +427,21 @@ def suppress_system(ctx: Any, row: dict[str, Any]) -> None:
         keep = {key: row[key] for key in ("duration", "expires_on", "repeat_save") if key in row}
         run_effects(replace(ctx, target=creature, targets=[creature]),
                     [{"type": "condition", "applies_to": "target", "condition": SEALED + _slug(chosen), **keep,
-                      "condition_data": {"label": f"Suppressed: {label}", "rule": rule}}])
+                      "condition_data": {"label": f"Suppressed: {label}", "rule": rule, **({"lasts_while": row["lasts_while"]} if "lasts_while" in row else {})}}])
 
 
 # ------------------------------------------------------------------------------------------------ enforcing it
+def named_with(action: Any, words: Any) -> bool:
+    """Whether one of these words stands in the ability's name or tags."""
+    named = " ".join([action.display_name, *(((action.parameters or {}).get("typed") or {}).get("tags") or ())]).lower()
+    return any(re.search(rf"\b{word}\b", named) for word in words)
+
+
 def _technique_barred(actor: Any, action: Any) -> bool:
     """Condition or area rules: ``bars_techniques`` is true for every Aspect technique, or names the effect kinds it keeps from being
     used ("weapon": delivered with one); ``bars_system``: whole systems (combat/chosen_system.py); ``bars_named``: abilities of any kind
     with one of these words in their name or tags ("rage"); ``bars_damage_types`` stops a technique whose only damage type is one of these.
-    ``bars_features`` stops any feature that is one of these: "any" (of a cultivation system),
+    ``no_concentration`` stops whatever needs Concentration. ``bars_features`` stops any feature that is one of these: "any" (of a cultivation system),
     "harmful", "field" (it lays an area), or has an effect of this kind."""
     from .area_safety import builtin_harmful_effect
     from .typed_executor import condition_rules, walk_effects
@@ -446,8 +452,10 @@ def _technique_barred(actor: Any, action: Any) -> bool:
     if (closed := chosen_system.barred(actor)) and typed.get("source") and chosen_system.closes(closed, typed["source"]):
         return True
     words = [word for rule in condition_rules(actor) for word in rule.get("bars_named") or ()]
-    named = " ".join([action.display_name, *(typed.get("tags") or ())]).lower() if words else ""
-    if any(re.search(rf"\b{word}\b", named) for word in words):
+    if words and named_with(action, words) or (typed.get("duration") or {}).get("concentration") and any(rule.get("no_concentration") for rule in condition_rules(actor)):
+        return True
+    if any(rule.get("no_incorporeal") for rule in condition_rules(actor)) \
+            and any(row.get("type") == "creature_passage" and row.get("solid") for row in walk_effects(typed.get("effects"))):
         return True
     bars = {word for rule in condition_rules(actor) for word in rule.get("bars_features") or ()}
     if bars:

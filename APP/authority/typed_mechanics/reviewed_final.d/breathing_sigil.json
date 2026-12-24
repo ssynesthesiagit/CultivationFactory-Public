@@ -3,31 +3,40 @@
  "mechanics": {
   "tianxia.subpath.qi.sigil_scribe.feature.breathing_sigil": {
    "text_sha256": "9be220101ab9a6c4d5747c26a93b43e34149623686634a12a219545bcdf04e4c",
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 5
-     },
-     {
-      "resource": "text",
-      "text": "rare inscription materials worth 50 GT"
-     }
-    ]
+   "cost": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "prepare_technique",
+       "name": "Breathing Sigil",
+       "max_cp": 4,
+       "economies": [
+        "ACTION",
+        "BONUS_ACTION"
+       ],
+       "applies_to": "self",
+       "who": "ally"
+      }
+     ]
+    }
    ],
-   "effects": [],
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "requirement": null,
     "source": "model_v2",
     "trigger": null
    },
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "until_removed"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   }
  }
 }

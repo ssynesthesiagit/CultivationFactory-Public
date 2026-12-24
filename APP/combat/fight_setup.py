@@ -34,14 +34,29 @@ def resolve(engine, intent):
                          payload={'log': 'Fight setup is complete. The first turn begins.'})
 
 
+# Effects that put a question to the player when they run.
+ASKS = {"choose_effects", "menu", "paid_option", "handle_item", "set_traps", "general_flight", "move_without_provoking", "rider_step", "movement"}
+
+
+def _asks(row) -> bool:
+    """Whether this row answers the Initiative roll with a question for its owner."""
+    if row.get("block") == "generic":
+        return row.get("kind") == "initiative" and bool(row.get("ask")) and not row.get("held_back") and not row.get("free")
+    from .effect_rows import walk_effects
+    return row.get("event") == "initiative" and (bool(row.get("optional")) or any(
+        effect.get("type") in ASKS or effect.get("choose") or effect.get("pick") for effect in walk_effects(row.get("effects"))))
+
+
+def _asking(engine, actor_id) -> list[str]:
+    rows = [row for field in ("typed_reaction_rows", "typed_passive_rows") for row in getattr(engine, field, {}).get(actor_id, ())]
+    return sorted({str(row["feature_id"]) for row in rows if row.get("feature_id") and _asks(row)})
+
+
 def ask_initiative_tasks(engine) -> list[dict[str, str]] | None:
     tasks = []
     control_modes = getattr(engine, "_roster_setup", {}).get("participant_control_modes", {})
-    for actor_id, rows in sorted((getattr(engine, "typed_reaction_rows", {}) or {}).items()):
-        sources = sorted({str(row.get("feature_id") or "") for row in rows
-                          if row.get("block") == "generic" and row.get("kind") == "initiative"
-                          and row.get("ask") and not row.get("held_back")
-                          and not row.get("free") and row.get("feature_id")})
+    for actor_id in sorted(engine.state.actors):
+        sources = _asking(engine, actor_id)
         if sources and control_modes.get(actor_id, "MANUAL") in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
             # One setup task runs this actor's complete Initiative checkpoint, including
             # automatic rows and any further Ask-me rows, exactly once.
@@ -50,9 +65,7 @@ def ask_initiative_tasks(engine) -> list[dict[str, str]] | None:
 
 
 def resolve_ask_initiative(engine, actor, source_id: str, intent) -> bool | None:
-    rows = (getattr(engine, "typed_reaction_rows", {}) or {}).get(actor.entity_id, ())
-    if not any(row.get("block") == "generic" and row.get("kind") == "initiative"
-               and row.get("ask") and not row.get("free") and row.get("feature_id") == source_id for row in rows):
+    if source_id not in _asking(engine, actor.entity_id):
         return None
     from . import typed_reactions
 
@@ -67,13 +80,13 @@ def resolve_ask_initiative(engine, actor, source_id: str, intent) -> bool | None
 
 
 def raise_initiative(ctx, row) -> None:
-    """"Add your Proficiency Bonus to your Initiative roll", chosen as Initiative is rolled: the user goes before everybody
-    not yet begun whose roll is now lower."""
-    engine, me = ctx.engine, ctx.actor.entity_id
+    """"Add your Proficiency Bonus to your Initiative roll" (or "that ally gains +2"), chosen as Initiative is rolled: it goes
+    before everybody not yet begun whose roll is now lower."""
+    engine, me = ctx.engine, (ctx.target if row.get("applies_to") == "target" else ctx.actor).entity_id
     rolled = {event.actor_id: event.payload["total"] for event in engine.events if event.event_type == "INITIATIVE_ROLLED"}
     order, begun = engine.state.initiative_order, engine.state.actors[engine.state.initiative_order[0]].turns_started
     if order[0] != me or not begun:
-        mine = rolled[me] + ctx.formula(row["formula"])
+        mine = rolled[me] + (row.get("flat") or ctx.formula(row["formula"]))
         others = [who for who in order if who != me]
         place = next((at for at, who in enumerate(others) if at >= begun and rolled.get(who, mine) < mine), len(others))
         engine.state.initiative_order = [*others[:place], me, *others[place:]]

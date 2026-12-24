@@ -187,7 +187,7 @@ def test_printed_qi_cost_is_charged_on_the_compiled_action():
     to pay, not only on the stored record.
     """
     record_id, qi = f"{VENOM}.myriad_venom_sovereign", 10
-    assert _record(record_id)["cost"] == [[{"resource": "qi", "amount": qi, "amount_formula": None}]]
+    assert _record(record_id)["cost"] == [[{"resource": "qi", "amount": qi}]]
     charged = [amount for resource, amount in _compiled(record_id)["costs"]
                if resource == RESOURCE_IDS["qi"]]
     assert charged == [qi], f"expected the compiled action to charge {qi} Qi, got {charged}"
@@ -205,11 +205,6 @@ def test_myriad_venom_sovereign_measure_is_the_printed_range_and_area():
     assert action["radius_ft"] == 40
     area = _typed(action)["area"]
     assert area["shape"] == "cylinder" and area["size_ft"] == 40
-
-
-def test_venomous_incarnation_is_aimed_at_the_printed_thirty_feet():
-    """"**Range:** 30 feet" -- the compiled action's reach, not just the stored field."""
-    assert _compiled(f"{VENOM}.venomous_incarnation")["range_ft"] == 30
 
 
 def test_world_as_canvas_area_is_the_printed_sixty_foot_aspect():

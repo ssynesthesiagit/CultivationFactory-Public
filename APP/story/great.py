@@ -66,11 +66,11 @@ def page(scene) -> str:
     return f"WHAT EVERYBODY HERE WAITS FOR\n{day['name']}, {_when(day['left'])}, at {day['at']}: {day['about']}{best}"
 
 
-def meant(scene) -> dict[str, tuple[str, str]]:
-    """What is held today, for words that go there: its name, the kind of turn it is, and what it may be called."""
+def meant(scene) -> dict[str, tuple[str, str, str]]:
+    """What is held today, for words that go there: its name, the kind of turn it is, what it may be called, and no price."""
     if busy(scene) or not (day := coming(scene)) or day["left"] or day["what"] == "opening":
         return {}
-    return {day["name"]: (day["what"], f"{day['name']} {day['at']} " + {"bouts": "bouts ring enter fight name", "sale": "sale auction bid"}[day["what"]])}
+    return {day["name"]: (day["what"], f"{day['name']} {day['at']} " + {"bouts": "bouts ring enter fight name", "sale": "sale auction bid"}[day["what"]], "")}
 
 
 def busy(scene) -> dict | None:

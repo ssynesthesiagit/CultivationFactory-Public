@@ -439,11 +439,19 @@
          ],
          "origin": "model_v2"
         }
+       ],
+       "is": [
+        "grounded"
        ]
       }
      ],
      "follows_owner": true,
-     "difficult": "hostile",
+     "difficult": {
+      "who": "hostile",
+      "is": [
+       "grounded"
+      ]
+     },
      "recipient_text": "- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`3d8` Force or Bludgeoning** plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success)",
      "inside": [
       {
@@ -458,10 +466,25 @@
           "prone"
          ]
         },
-        "step_after_enemy_miss_ft": 5
+        "step_after_enemy_miss_ft": 5,
+        "fall_damage_less": "pb",
+        "slam_damage_less": "pb"
+       }
+      },
+      {
+       "id": "answering_world_walls",
+       "who": "hostile",
+       "name": "Court of the Answering World: Disadvantage against its Barriers",
+       "rule": {
+        "attacks_your_walls": "DISADVANTAGE"
        }
       }
-     ]
+     ],
+     "profile": {
+      "counts_as": [
+       "Pressure Anchor"
+      ]
+     }
     },
     {
      "type": "state",
@@ -502,20 +525,29 @@
    },
    "target": null,
    "text_sha256": "f21d0841b4134e7cfb023b13dd7f1679c544fbbadcb86a3bb4bc82eca5cf38f6",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Pressure Step in the Court",
      "state": "answering_world",
      "economy": "bonus_action",
      "use_limit": "once_per_turn",
-     "range": {},
+     "range": {
+      "kind": "self"
+     },
      "effects": [
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 5,
+       "duration": "until_end_of_turn"
+      },
       {
        "type": "movement",
        "applies_to": "self",
        "distance_ft": 15,
-       "no_opportunity_attacks": true
+       "no_opportunity_attacks": true,
+       "ignore_difficult_terrain": true
       }
      ]
     }
@@ -2278,7 +2310,7 @@
        "on": [
         "enter"
        ],
-       "who": "any",
+       "who": "hostile",
        "effects": [
         {
          "type": "mark",
@@ -2294,6 +2326,25 @@
      "profile": {
       "counts_as": "glass surface"
      }
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "enemy",
+     "actor": [
+      "near contact pane",
+      "sheltered"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Faultline Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -2308,7 +2359,11 @@
     "kind": "touch",
     "feet": 5
    },
-   "area": null,
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "placed": true
+   },
    "cost": [
     [
      {
@@ -2326,7 +2381,8 @@
    },
    "target": null,
    "text_sha256": "65cf9d306774cba11147c30a31f2d282c6e93d5f5784e8df4a4d0c4c0de613df",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": []
   },
   "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain": {
    "effects": [
@@ -2409,7 +2465,10 @@
          "value": 1
         }
        ],
-       "reading": "Allies inside have +1 AC."
+       "reading": "Allies inside have +1 AC and see through illusions.",
+       "rule": {
+        "sees_through_illusions": true
+       }
       }
      ],
      "profile": {
@@ -2448,7 +2507,7 @@
    },
    "target": null,
    "text_sha256": "f8b1a5ce1abfc56ac6156bf5c0ee6fde6f6e63885da9993d3af7cb03a1998e30",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.projected_panes_mobility_study#glass_road": {
    "effects": [
@@ -2547,7 +2606,7 @@
    },
    "target": null,
    "text_sha256": "7f63f5e417c558c5f772449445e1668afe42b52bca06cb99f28b3d29f2b7fd8b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.glass.incarnation_of_the_transparent_fault_mirror_architect_apex": {
    "effects": [
@@ -2616,30 +2675,49 @@
      "effects": [
       {
        "type": "choose_effects",
-       "name": "Faultline",
-       "applies_to": "target",
+       "name": "Transparent Fault",
        "count": 1,
        "options": [
         {
-         "label": "It takes Slashing damage",
+         "label": "One creature takes Slashing damage",
          "effects": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "formula": "pb",
-           "damage_types": [
-            "slashing"
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": 1,
+           "range_ft": 30,
+           "sight": false,
+           "choice_name": "Transparent Fault",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing"
+             ],
+             "formula": "pb"
+            }
            ]
           }
          ]
         },
         {
-         "label": "Gain Temporary Hit Points",
+         "label": "One creature gains Temporary Hit Points",
          "effects": [
           {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
+           "type": "extra_targets",
+           "who": "ally",
+           "count": 1,
+           "range_ft": 30,
+           "sight": false,
+           "choice_name": "Transparent Fault",
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "pb"
+            }
+           ]
           }
          ]
         }
@@ -2675,7 +2753,7 @@
    },
    "target": null,
    "text_sha256": "78bf4a027fc1dd04db56f7379ac37a9567c2868d776391e1d4c99f64e00987bb",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "name": "Incarnation of the Transparent Fault *(Mirror Architect Apex — Grounded)*",
    "upgrades": [
     {

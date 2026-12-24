@@ -43,6 +43,10 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
     }
     if effect.get("opens_walls"):
         profile["opens_walls"] = effect["opens_walls"]
+    if effect.get("only"):
+        profile["difficult_target_ids"] = effect["only"]
+    if effect.get("closed"):
+        profile["closed_to"] = effect["only"]
     if effect.get("becomes"):
         profile["becomes"] = copy.deepcopy(effect["becomes"])
     duration = effect.get("duration") or {}
@@ -376,7 +380,8 @@ def change_ground(ctx: Any, effect: dict[str, Any]) -> None:
         return
     if effect.get("set"):  # the same ground, with these fields of it changed
         zone.trigger_profile = {**zone.trigger_profile, **effect["set"]}
-        return record_zone_update(engine, zone)
+        record_zone_update(engine, zone)
+        return zones.sync_walls(engine)
     cells = sorted(zone.affected_cells, key=lambda cell: (max(abs(cell.x - aim.x), abs(cell.y - aim.y)), abs(cell.x - aim.x) + abs(cell.y - aim.y), cell.x, cell.y))
     if effect.get("squares"):
         cells = cells[:ctx.numbers["pb"] if effect["squares"] == "pb" else effect["squares"]]

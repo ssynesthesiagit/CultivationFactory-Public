@@ -47,9 +47,10 @@ On the far bank two men in grey are already going through the porters' bundles, 
 # Said last, right before it writes: what it falls into most, and copies from its own older passages.
 PLAINLY = """ Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
 
-ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write three paragraphs, 160 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+ARRIVE = """Open the story, for a player who has never heard of this world. {name} is "you" and comes here for the first time. Write four paragraphs, 190 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, the town as {name} walks into it: what kind of town it is, who lives off it, and what a newcomer sees, hears and smells first. Only plain facts, nothing that is just talk.
-Then, in three or four, who {name} is, what they left and why they came; and what they came for, the trial of the {sect}: what that is, what it gives those who pass, that the climb begins at the {gate} when the bell is struck at dawn, and that most who climb fail.
+Then, in two or three, who {name} is, what they left and why they came.
+Then, in two or three, what they came for, the trial of the {sect}: what kind of sect that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
 MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in three to five sentences, 70 words at most: {text} {name} is a stranger and can only follow what is said above or now, so say outright who these people are, what has happened and why it matters here."""
@@ -102,7 +103,8 @@ cell ::= [^|\\n]+
 """  # a paragraph starts like a sentence, never like a CHECK or with "Okay"; outside of speech no sentence starts with "Not" or "No" (nor "Now": the model writes such a word in pieces)
 TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
-ARRIVED = """root ::= one " " one (" " one)? "\\n\\n" one " " one " " one (" " one)? "\\n\\n" one " " one (" " one)?""" + ONE
+ARRIVED = """root ::= some "\\n\\n" some "\\n\\n" some "\\n\\n" some
+some ::= one " " one (" " one)?""" + ONE
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
@@ -110,7 +112,8 @@ TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
-COINS = re.compile(r"\b(coins?|coppers?|silver|gold|taels?|CC|ST|GT|merit)\b", re.I)
+KINDS = {"CC": r"\b(CC|coins?|coppers?|cash)\b", "ST": r"\b(ST|silver|taels?)\b", "GT": r"\b(GT|gold)\b", "merit": r"\bmerit\b"}  # by which words one knows a coin
+COINS = re.compile("|".join(KINDS.values()), re.I)
 MERE = re.compile(rf"((some|few|handful|of|the|{'|'.join(COUNT)}|\d+|coins?|coppers?|cash|silver|gold|taels?|CC|ST|GT)\b\W*)+", re.I)  # money, which is no thing to carry
 PURSE = "In the purse: {purse}\nHeard before: {heard}\nBefore: {before}\nPassage: {passage}\nAlready written down: {done}\nAnswer:"
 PAID = """You read a passage of a story that is told to "you" and keep the purse of "you": which coins has the passage taken out of it or put into it? Say in a few words what for, and then how many: - for what went out, + for what came in. It is 0 as long as a price is only named, offered or owed, when they are other people's coins, and when it is written down already.
@@ -131,7 +134,7 @@ PAID = """You read a passage of a story that is told to "you" and keep the purse
     ("2 CC", "nothing", "I look at the dead man's face", "Somebody has closed his eyes and put a coin on each. The carriers look at you, and then at the coins, and one of them pulls the mat up.", "nothing", "nothing as those are other people's coins | 0")))
 CHANGE = '''root ::= "nothing as " what " | 0" | ("paid for " | "given to " | "lost to ") what " | -" coin (" " [+-] coin)? | "got for " what " | +" coin (" " [+-] coin)?
 what ::= [^|\\n.,:;?()—]+
-coin ::= [1-9] [0-9]? [0-9]? " " ("CC" | "ST" | "GT"%s)'''
+coin ::= [1-9] [0-9]? [0-9]? " " (%s)'''
 PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
 
 """ + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
@@ -353,20 +356,20 @@ class Scene:
     def person(self, one: dict, fully: bool) -> str:
         world = self.world
         text = f"- {one['name']}: {one['about']}"
-        if not fully:
-            return text
         if level := mind.level(one):
             text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
         if one["hidden"]:
             text += f" Secret: {one['hidden']}"
+        if not fully:
+            return text
         if facts := world.notes(one["id"], "fact", 6):
             text += " Known: " + "; ".join(facts) + "."
         for bond in world.rows("SELECT b.*, t.name FROM bond b JOIN thing t ON t.id=b.toward WHERE person=? AND (t.kind='person' OR t.id IN (SELECT value FROM json_each(?))) ORDER BY t.kind='player' DESC, abs(score) DESC LIMIT 4", one["id"], str(self.ids)):
             text += f" Toward {bond['name']} {mortal.signed(bond['score'])}: {bond['why']}."
         text += self.goods(one)
         if older := one["data"].get("older"):
-            text += " Their life so far, which only you know: " + " ".join(older)
-        if past := world.remembers(one["id"]):
+            text += " Their life so far, which only you know: " + " ".join(older[-3:])
+        if past := [row for row in world.remembers(one["id"], 12) if self.lines and row["at"] < self.lines[0]["at"]][-3:]:  # what came later stands in the story
             text += " Remembers: " + " ".join(f"{row['text']} ({ago(world.now - row['at'])})" for row in past)
         return text
 
@@ -379,16 +382,42 @@ class Scene:
 
     def page(self, meaning) -> str:
         """All there is to know before the player says a word, so that it can be read ahead. It comes out the same until
-        something happens. ``meaning`` is that of the last passage."""
-        world, place, out = self.world, self.place, []
+        something happens. ``meaning`` is that of the last passage. What counts most stands last, closest to what is asked."""
+        world, place = self.world, self.place
         spoken = " ".join(line["text"] if line["kind"] == "gm" else line["text"].title() for line in self.lines[-6:])
-        out.append("THE CHARACTER ACTING\n" + self.sheet(self.actor))
-        for one in self.living:
-            if one["id"] != self.actor["id"]:
-                out.append("ALSO IN THE PARTY, played by someone else\n" + self.sheet(one))
+        there = self.people()
+        with_them = [one for one in there if named(one["name"], self.last)]
+        self.apart = [one for one in there if one not in with_them][:8]  # they have no part in it so far
 
-        if reborn := "past" in self.actor["data"]:
+        reborn, life = "past" in self.actor["data"], self.land["standing"].get(self.actor["data"]["trial"], {}).get("page")
+        sure = [book.ref(self.books[-1], name) for name in (place["name"], *[one["name"] for one in with_them][:2], life) if name] + [book.ref("everywhere", "Reincarnation")] * reborn
+        pages = self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
+        out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
+               "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(pages.values())]
+        near = world.things("kind='place' AND place=? AND id!=? ORDER BY id LIMIT 14", world.town(place["id"]), place["id"])
+        out.append("NEARBY\n" + "\n".join(
+            f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
+                "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
+        out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
+        out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
+        if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
+            out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(one["name"] for one in others)
+                       + ". People may talk about them. They never appear, speak or act in this story.")
+        if news := world.news(self.actor):
+            out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
+                       + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
+
+        out.append("RECORDS\n\nTHE CHARACTER ACTING\n" + self.sheet(self.actor))
+        out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
+        if reborn:
             out.append(souls.page(self))
+        out += filter(None, (standing.offers(self), great.page(self)))
+        if owed := self.promises():
+            out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
+        if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
+            out.append("THE PLAYER KEEPS IN MIND\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'fact', 4))}" for one in kept))
+        if dead := [one for one in world.things("kind='person' AND state='dead'") if named(one["name"], spoken)]:
+            out.append("DEAD, and nobody meets them any more\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'change', 1))}" for one in dead))
         inside = world.thing(place["place"]) if place["place"] else None
         today = days.season(self.land, world.now)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
@@ -401,49 +430,18 @@ class Scene:
             here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
                         f"The trial itself is no part of this scene: {self.actor['name']} has not set foot on the stair yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
-
-        people = self.people()
-        people.sort(key=lambda one: not named(one["name"], spoken))
-        talked = [one["name"] for one in people if named(one["name"], spoken)]
-        lying = self.world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
+        lying = world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
         hidden = treasures.unknown(self, treasures.among(lying))
-        shown = {one["id"] for one in people} | {place["id"], *self.ids}
-        out.append("HERE\n" + ("\n".join(self.person(one, number < 5) for number, one in enumerate(people[:12])) or "- nobody known by name")
+        out.append("HERE\n" + ("\n".join([*(self.person(one, False) for one in self.apart), *(self.person(one, True) for one in with_them)]) or "- nobody known by name")
                    + (("\nLying here: " + ", ".join(item["name"] for item in lying if item not in hidden)) if len(lying) > len(hidden) else "")
                    + ("\nHidden here, and known to you alone until you are told that it is found: " + treasures.told(hidden) if hidden else ""))
-        if dead := [one for one in world.things("kind='person' AND state='dead'") if named(one["name"], spoken)]:
-            shown |= {one["id"] for one in dead}
-            out.append("DEAD, and nobody meets them any more\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'change', 1))}" for one in dead))
-        town = world.town(place["id"])
-        near = world.things("kind='place' AND place=? AND id!=? ORDER BY id LIMIT 14", town, place["id"])
-        out.append("NEARBY\n" + "\n".join(
-            f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
-                "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
-        out += filter(None, (standing.offers(self), great.page(self)))
-        if owed := self.promises():
-            out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
-        if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
-            out.append("THE PLAYER KEEPS IN MIND\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'fact', 4))}" for one in kept))
-            shown |= {one["id"] for one in kept}
-        if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
-            out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(one["name"] for one in others)
-                       + ". People may talk about them. They never appear, speak or act in this story.")
-        if news := world.news(self.actor):
-            out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits, and record HEARD with its number.\n"
-                       + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
-        life = self.land["standing"].get(self.actor["data"]["trial"], {}).get("page")
-        sure = [book.ref(self.books[-1], name) for name in (place["name"], *talked[:2], life) if name] + [book.ref("everywhere", "Reincarnation")] * reborn
-        self.shown = shown, self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
-        out.append("FROM THE WORLD BOOK: what is true in this land. The records above outrank it. Use what the moment calls for, in your own words. "
-                   "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(self.shown[1].values()))
-        out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
-        out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
-        return f"{self.story()}\n\nRECORDS\n\n" + "\n\n".join(out) + "\n\n"
+        self.shown = {one["id"] for one in (*with_them, *self.apart, *dead, *kept, place, *self.players)}, pages
+        return "\n\n".join(out) + f"\n\n{self.story()}\n\n"
 
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
-        out = [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.world.recall(action, meaning, self.books) if ref not in pages], MORE).values())
+        out = [self.person(one, True) for one in self.apart if named(one["name"], action)] + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.world.recall(action, meaning, self.books) if ref not in pages], MORE).values())
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
@@ -580,7 +578,7 @@ class Scene:
         return found
 
     def on_person(self, marks, name, about="", hidden="", where="", *_) -> None:
-        world = self.world
+        world, name = self.world, re.sub(r"^(an? )?unnamed ", "the ", name)  # "the boy" is what the next passage calls him
         if self._who(name) or world.named(name, "player"):
             return
         away = where and not re.search(r"\bhere\b", where.lower())
@@ -620,13 +618,15 @@ class Scene:
     def paid(self, passage: str, ask) -> list[dict]:
         """What the passage has taken out of the purse of whoever is acting, or put into it. ``ask`` puts that question by itself."""
         marks, one, (heard, before), passage = [], self.actor, self.before(), passage.partition("\n\n◇")[0]  # where the story has gone on, money is only spoken of
-        if MONEY.search(f"{before} {passage}"):
-            merit = one["data"]["trial"] == "disciple" and "merit" in f"{before} {passage}".lower()
-            heard = " ".join(part for part in re.split(r'(?<=[.!?])["”]? +|\n+', heard) if COINS.search(part))
+        heard = " ".join(part for part in re.split(r'(?<=[.!?])["”]? +|\n+', heard) if COINS.search(part))
+        purse, merit = mortal.coins(one["data"]["coin"]), one["data"]["trial"] == "disciple" and "merit" in f"{before} {passage}".lower()
+        said = f"{heard} {before} {passage}" + f" {purse}" * bool(re.search(r"\b(purse|everything|all)\b", passage, re.I))
+        kinds = [kind for kind, words in KINDS.items() if re.search(words, said, re.I) and (merit or kind != "merit")]
+        if kinds and MONEY.search(f"{before} {passage}"):  # no other kind of coin can have changed hands
             since = ([0, 0] + [line["id"] for line in self.lines if line["kind"] == "gm"])[-3]  # the last two passages, however long they took
             done = "; ".join(line["text"] for line in self.lines if line["kind"] == "note" and re.match(r"\S+ (CC|ST|GT|merit)", line["text"]) and line["id"] > since)
-            what, _, much = ask(PAID, PURSE.format(purse=f"{one['data'].get('merit', 0)} merit, " * merit + mortal.coins(one["data"]["coin"]), heard=heard or "nothing", before=before, passage=passage, done=done or "nothing"),
-                                CHANGE % (' | "merit"' * merit)).partition(" | ")
+            what, _, much = ask(PAID, PURSE.format(purse=f"{one['data'].get('merit', 0)} merit, " * merit + purse, heard=heard or "nothing", before=before, passage=passage, done=done or "nothing"),
+                                CHANGE % " | ".join(f'"{kind}"' for kind in kinds)).partition(" | ")
             for settle in (self.on_coin, self.on_merit):
                 settle(marks, one["name"], much, what.removeprefix("paid ").removeprefix("got "))
         return marks

@@ -398,17 +398,59 @@
    },
    "effects": [
     {
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
+     "type": "on_event",
+     "event": "condition_gained",
+     "watcher": "target",
+     "condition": "grappled",
+     "cause": "unarmed.grapple",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Opened",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "held": true,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "trapped_wrist",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Wrist-Trapping Hand: it cannot attack with this",
+            "rule": {
+             "no_attacks": true
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_not_marked",
+       "mark": "Opened",
+       "effects": [
+        {
+         "type": "chosen_weapon",
+         "held": true,
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "attack",
+           "consume": "until_expiry",
+           "duration": "until_start_of_your_next_turn",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "vs": "others",
+           "label": "Wrist-Trapping Hand"
+          }
+         ]
+        }
+       ]
       }
-     },
-     "type": "disadvantage",
-     "on": "attack rolls made with that object against creatures other than you",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:55",
-     "origin": "parser"
+     ]
     }
    ],
    "provenance": {
@@ -416,20 +458,9 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "modifier": {
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "scope": "named",
-    "when": "failed_save",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.iron_forearm_guard_reaction_0_cp": {
    "text_sha256": "0c9f9498d684b13980a2b636a903cee2f0bbd7bdd097602ab0dfc865c9be1ced",
@@ -854,6 +885,16 @@
         "dc": "technique_save_dc",
         "on_fail": [
          {
+          "type": "ongoing",
+          "condition": "qi_sealed",
+          "condition_label": "Cannot spend Cultivation Points",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn",
+          "rule": {
+           "no_cp_spend": true
+          }
+         },
+         {
           "type": "reaction_denied",
           "applies_to": "target",
           "duration": "until_start_of_your_next_turn"
@@ -890,7 +931,8 @@
               "type": "speed",
               "applies_to": "target",
               "halved": true,
-              "duration": "until_end_of_next_turn"
+              "duration": "until_end_of_next_turn",
+              "at_least": 15
              }
             ]
            },
@@ -945,7 +987,7 @@
     ]
    },
    "text_sha256": "24d5a8bd2fc03f21478b21fb2576fd37a364ca42989e06b6250fbffb002074f9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.meridian_lock_meridian_prereq_meridian_sealing_palm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1056,6 +1098,16 @@
            "dc": "technique_save_dc",
            "on_fail": [
             {
+             "type": "ongoing",
+             "condition": "qi_sealed",
+             "condition_label": "Cannot spend Cultivation Points",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "rule": {
+              "no_cp_spend": true
+             }
+            },
+            {
              "type": "reaction_denied",
              "applies_to": "target",
              "duration": "until_start_of_your_next_turn"
@@ -1100,7 +1152,8 @@
                      "type": "speed",
                      "applies_to": "target",
                      "halved": true,
-                     "duration": "until_end_of_next_turn"
+                     "duration": "until_end_of_next_turn",
+                     "at_least": 15
                     }
                    ]
                   },
@@ -1178,7 +1231,8 @@
                      "type": "speed",
                      "applies_to": "target",
                      "halved": true,
-                     "duration": "until_end_of_next_turn"
+                     "duration": "until_end_of_next_turn",
+                     "at_least": 15
                     }
                    ]
                   },
@@ -1283,26 +1337,8 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "9975838e01a124b3b47d094953893bc5830e17b5bd119735ce8a3845f350f726",
-   "modifier": {
-    "targets": [
-     "Unarmed Strike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "economy": "bonus_action",
-    "effects": [
-     {
-      "type": "rider",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/40_iron_fist.md:86"
-     }
-    ]
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "modifier": null,
+   "automation_coverage": "FULL"
   },
   "TAL_IRON_FIST_FLOWING_COMBINATION": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1569,10 +1605,12 @@
     "trigger": "When a creature misses you in melee",
     "requirement": null,
     "source": "ironclad_inferred_reaction",
-    "trigger_reading": {
-     "kind": "missed",
-     "melee_only": true
-    }
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "melee_only": true
+     }
+    ]
    },
    "cost": [
     [
@@ -1582,28 +1620,73 @@
      }
     ]
    ],
-   "effects": [
-    {
-     "type": "attack",
-     "attack_kind": "unarmed",
-     "count": 1,
-     "strike_with": "unarmed",
-     "on_hit": [
-      {
-       "type": "damage",
-       "weapon_damage": true
-      }
-     ],
-     "on_miss": []
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Strike the attacker",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "unarmed",
+       "count": 1,
+       "strike_with": "unarmed",
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "One Form talent",
+         "count": 1,
+         "options": [],
+         "free": true,
+         "allow_decline": true,
+         "group": "Form",
+         "aspect": "tianxia.aspect.iron_fist"
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    },
+    {
+     "label": "Strike its weapon",
+     "effects": [
+      {
+       "type": "strike_weapon",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "roll_modifier",
+         "roll": "attack",
+         "consume": "until_expiry",
+         "duration": "until_short_rest",
+         "applies_to": "target",
+         "amount": -2,
+         "label": "Struck weapon"
+        },
+        {
+         "type": "roll_modifier",
+         "roll": "damage",
+         "consume": "until_expiry",
+         "duration": "until_short_rest",
+         "applies_to": "target",
+         "amount": -2,
+         "label": "Struck weapon"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.iron_fist.iron_meridian_body_automatic_realm_evolution_at_cl_5": {
    "text_sha256": "a546adb1b25ef7a66e833b843bc90b70174dd4cd21540c99e33dbd831d3a39f7",

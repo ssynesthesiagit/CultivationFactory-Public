@@ -14,14 +14,6 @@
     {
      "type": "on_event",
      "event": "damaged",
-     "by": "self",
-     "on": "enemy",
-     "technique": true,
-     "limit": "once_per_turn",
-     "damage_types": [
-      "lightning",
-      "thunder"
-     ],
      "effects": [
       {
        "type": "movement",
@@ -29,7 +21,55 @@
        "distance_ft": 5,
        "no_opportunity_attacks": true
       }
-     ]
+     ],
+     "by": "self",
+     "on": "enemy",
+     "technique": true,
+     "types": [
+      "lightning",
+      "thunder"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "ride_the_current",
+     "optional": true
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "by": "self",
+     "on": "any",
+     "technique": true,
+     "limit": "once_per_turn",
+     "once_group": "ride_the_current",
+     "optional": true
+    },
+    {
+     "type": "on_event",
+     "event": "area_made",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.air",
+      "tianxia.aspect.weather"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "ride_the_current",
+     "optional": true
     }
    ],
    "options": null,
@@ -41,7 +81,7 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null,
    "modifier": null
   },

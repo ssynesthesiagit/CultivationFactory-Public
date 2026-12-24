@@ -226,16 +226,14 @@
    "automation_coverage": "FULL"
   },
   "insight.dual-mandate-adept": {
-   "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -247,8 +245,32 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_PLACE_MANDATE"
+     ],
+     "options": [
+      {
+       "label": "Layered, at no cost: two Imbue options",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Layered Mandate",
+         "result": "takes the Mandate",
+         "added_to": "IMBUEMENT_BASE_PLACE_MANDATE",
+         "count": 2
+        }
+       ],
+       "cost": []
+      }
+     ]
+    }
+   ]
   }
  }
 }

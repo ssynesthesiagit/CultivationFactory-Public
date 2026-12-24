@@ -2,9 +2,224 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.devil-qi-circulation": {
-   "text_sha256": "c9402cf4c2d7951ea403a7b1514bbb268e3a8dac3d4b1c4279c25fe2099a021a",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "types": [
+      "necrotic"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "devil_qi",
+     "while": "devil_qi_necrotic",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "types": [
+      "psychic"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "devil_qi",
+     "while": "devil_qi_psychic",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "types": [
+      "poison"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "devil_qi",
+     "while": "devil_qi_poison",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "types": [
+      "fire"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "devil_qi",
+     "while": "devil_qi_fire",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "types": [
+      "acid"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "devil_qi",
+     "while": "devil_qi_acid",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "types": [
+      "force"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "devil_qi",
+     "while": "devil_qi_force",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.devoured_essence"
+      }
+     ]
+    }
+   ],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "targets": [],
+    "scope": "any_aspect_technique",
+    "any_aspect": true,
+    "all_targets": true,
+    "when": "use",
+    "optional": true,
+    "limit": "none",
+    "precondition": "",
+    "group": "Devil Qi",
+    "effects": [],
+    "target_requires": {
+     "aspects": [
+      "tianxia.aspect.daemonic_cultivation"
+     ],
+     "deals_damage": true
+    },
+    "options": [
+     {
+      "label": "Deal necrotic",
+      "effects": [],
+      "modifier": {
+       "damage_type": [
+        "necrotic"
+       ],
+       "user_requires_state": "devil_qi_necrotic"
+      }
+     },
+     {
+      "label": "Deal psychic",
+      "effects": [],
+      "modifier": {
+       "damage_type": [
+        "psychic"
+       ],
+       "user_requires_state": "devil_qi_psychic"
+      }
+     },
+     {
+      "label": "Deal poison",
+      "effects": [],
+      "modifier": {
+       "damage_type": [
+        "poison"
+       ],
+       "user_requires_state": "devil_qi_poison"
+      }
+     },
+     {
+      "label": "Deal fire",
+      "effects": [],
+      "modifier": {
+       "damage_type": [
+        "fire"
+       ],
+       "user_requires_state": "devil_qi_fire"
+      }
+     },
+     {
+      "label": "Deal acid",
+      "effects": [],
+      "modifier": {
+       "damage_type": [
+        "acid"
+       ],
+       "user_requires_state": "devil_qi_acid"
+      }
+     },
+     {
+      "label": "Deal force",
+      "effects": [],
+      "modifier": {
+       "damage_type": [
+        "force"
+       ],
+       "user_requires_state": "devil_qi_force"
+      }
+     }
+    ]
+   },
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "trigger": "A creature fails a save against a Daemonic talent",
     "trigger_reading": {
      "kind": "creature_save_failed",
@@ -15,22 +230,13 @@
        "tianxia.aspect.daemonic_cultivation"
       ]
      }
-    }
+    },
+    "source": "reviewed"
    },
-   "effects": [
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "flat": 1,
-     "resource_id": "resource:named.devoured_essence"
-    }
-   ],
-   "modifier": null,
-   "options": null,
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": "once_per_scene",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -38,9 +244,11 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true,
+   "text_sha256": "c9402cf4c2d7951ea403a7b1514bbb268e3a8dac3d4b1c4279c25fe2099a021a",
+   "automation_coverage": "FULL",
+   "free": null,
    "upgrades": [
     {
      "of": [
@@ -48,13 +256,125 @@
      ],
      "effects": [
       {
-       "type": "state",
-       "name": "demon_seed",
-       "applies_to": "self",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       }
+       "type": "choose_effects",
+       "name": "Devil Qi",
+       "count": 1,
+       "options": [
+        {
+         "label": "Necrotic",
+         "effects": [
+          {
+           "type": "state",
+           "name": "devil_qi_necrotic",
+           "label": "Devil Qi: necrotic",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "ends": [
+            "devil_qi_psychic",
+            "devil_qi_poison",
+            "devil_qi_fire",
+            "devil_qi_acid",
+            "devil_qi_force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Psychic",
+         "effects": [
+          {
+           "type": "state",
+           "name": "devil_qi_psychic",
+           "label": "Devil Qi: psychic",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "ends": [
+            "devil_qi_necrotic",
+            "devil_qi_poison",
+            "devil_qi_fire",
+            "devil_qi_acid",
+            "devil_qi_force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Poison",
+         "effects": [
+          {
+           "type": "state",
+           "name": "devil_qi_poison",
+           "label": "Devil Qi: poison",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "ends": [
+            "devil_qi_necrotic",
+            "devil_qi_psychic",
+            "devil_qi_fire",
+            "devil_qi_acid",
+            "devil_qi_force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Fire",
+         "effects": [
+          {
+           "type": "state",
+           "name": "devil_qi_fire",
+           "label": "Devil Qi: fire",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "ends": [
+            "devil_qi_necrotic",
+            "devil_qi_psychic",
+            "devil_qi_poison",
+            "devil_qi_acid",
+            "devil_qi_force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Acid",
+         "effects": [
+          {
+           "type": "state",
+           "name": "devil_qi_acid",
+           "label": "Devil Qi: acid",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "ends": [
+            "devil_qi_necrotic",
+            "devil_qi_psychic",
+            "devil_qi_poison",
+            "devil_qi_fire",
+            "devil_qi_force"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Force",
+         "effects": [
+          {
+           "type": "state",
+           "name": "devil_qi_force",
+           "label": "Devil Qi: force",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "ends": [
+            "devil_qi_necrotic",
+            "devil_qi_psychic",
+            "devil_qi_poison",
+            "devil_qi_fire",
+            "devil_qi_acid"
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }

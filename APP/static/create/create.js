@@ -40,9 +40,14 @@ function groupsOf(id) {
   if (aspects && draft.choices.aspect) aspects.tabs = [{label: "Your first", slots: aspects.tabs[0].slots}, {label: "Learned later", empty: "None yet", hint: "Each takes one of your extra arts, and brings an art of its own.", slots: later}];
   const paths = (draft.choices.path || []).map(id => names.get(id)), own = option => paths.some(name => option.group?.includes(name));
   if (aspects) aspects.options = [...aspects.options].sort((a, b) => own(b) - own(a));
+  if (groups.has("talents")) groups.get("talents").since = learnedAspects();
   if (growth) growth.tabs = growth.tabs[0].slots.map(slot => ({label: at(slot.level), slots: [slot]}));
   return [...groups.values()];
 }
+/** Where each known Aspect comes from, by name: it is why its arts are open. */
+const learnedAspects = () => new Map(look.chapters.flatMap(c => c.slots).flatMap(slot => (draft.choices[slot.slot] || slot.picked).flatMap(id =>
+  slot.slot === "background_talent" ? [[names.get(slot.options.find(option => option.id === id)?.aspect), "from your Background"]]
+    : id.startsWith("tianxia.aspect.") ? [[names.get(id), slot.slot === "aspect" ? "your first Aspect" : `learned at level ${slot.level}`]] : [])));
 const pickedIn = groups => groups.flatMap(g => g.key === "scores" ? topScores() : g.tabs.flatMap(tab => tab.slots.flatMap(slot => draft.choices[slot.slot] || []).filter(id => g.options.some(o => o.id === id)).map(id => names.get(id))));
 const topScores = () => (draft.choices.scores || []).map(p => p.split(":")).sort((a, b) => b[1] - a[1]).slice(0, 2).map(p => p.join(" "));
 const picksOf = id => id === "person" ? [draft.name, draft.title].filter(Boolean) : pickedIn(groupsOf(id));
@@ -84,6 +89,13 @@ const actions = {
   choose(slot, picks, option, took) {
     say(`${option.name} ${took ? "taken" : "let go"}`);
     change({...draft, choices: {...draft.choices, [slot]: picks}, kept: [...draft.kept.filter(s => s !== slot), ...picks.length ? [slot] : []]});
+  },
+  /** All arts of a long list at once; the Aspects among their places stay. */
+  clear(slots, isMine) {
+    const choices = {...draft.choices};
+    for (const {slot} of slots) if (!(choices[slot] = (choices[slot] || []).filter(id => !isMine(id))).length) delete choices[slot];
+    say("All let go");
+    change({...draft, choices, kept: draft.kept.filter(key => !(key in draft.choices) || key in choices)});
   },
   known: id => texts.get(id),
   name: id => names.get(id),

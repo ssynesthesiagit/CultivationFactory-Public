@@ -3,7 +3,9 @@ import "../character_search.js?v=search1-1";
 
 export async function showList({h, $, fetchJson}, message) {
   const status = h("p", {class: "muted", role: "status"}, "Loading characters…");
-  const card = h("main", {class: "character-list"}, h("h1", null, "Character sheets"), h("p", null, message), status);
+  const card = h("main", {class: "character-list"}, h("h1", null, "Character sheets"),
+    h("nav", {class: "elsewhere", "aria-label": "Elsewhere"}, h("a", {class: "btn", href: "/create"}, "New character"), h("a", {class: "btn", href: "/tabletop"}, "Fights"), h("a", {class: "btn", href: "/story"}, "The Story")),
+    h("p", null, message), status);
   $("sheet").replaceChildren(card);
   let list;
   try { list = await fetchJson("/api/combat/factory-characters"); }

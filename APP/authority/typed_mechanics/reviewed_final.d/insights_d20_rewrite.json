@@ -2,7 +2,31 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.imperial-officer-s-circulation": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_self": true,
+       "count": 1,
+       "range_ft": 30,
+       "choice_name": "Imperial Officer: +2 Initiative",
+       "effects": [
+        {
+         "type": "raise_initiative",
+         "applies_to": "target",
+         "flat": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -25,7 +49,7 @@
    "min_cp_cost": null,
    "text_sha256": "bf9bdcbd3b7a734d7b339e8b6acbfe1634f60d5a136d2d94261b983002973322",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-persistent-technique": {
    "text_sha256": "21d2d02453b0e7c43319125eb6a956c494e9504a2e6fdb4ba2eea15876eaf06f",

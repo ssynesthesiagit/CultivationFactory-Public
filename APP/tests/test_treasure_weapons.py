@@ -73,13 +73,12 @@ def test_purchases_respect_budget_signature_grade_and_attunement():
     while options := wondrous_options(plan, wondrous):
         wondrous.append(max(options, key=lambda row: row["value_gt"])["treasure_id"])  # the dearest that still fits
     consumables: list[str] = []
-    while options := consumable_options(plan, consumables):
+    while options := consumable_options(plan, consumables, wondrous):
         consumables.append(max(options, key=lambda row: row["batch_price_gt"])["consumable_id"])
     resolved = resolve_treasure_catalog(target_cl=18, background_id=HEIR, path_id=BODY, wondrous_ids=wondrous, consumable_ids=consumables)
     assert all(row["grade"] != "Imperial" for row in resolved["wondrous"])
     assert plan["attunement_used"] + sum(row["attunement_slots"] for row in resolved["wondrous"]) <= ATTUNEMENT_SLOTS
-    assert resolved["wondrous_value_gt"] <= plan["wondrous_budget_gt"]
-    assert resolved["consumable_value_gt"] <= plan["consumable_budget_gt"]
+    assert resolved["wondrous_value_gt"] + resolved["consumable_value_gt"] <= plan["purse_gt"]
     with pytest.raises(FoundryError):
         resolve_treasure_catalog(target_cl=18, background_id=ORPHAN, path_id=BODY, wondrous_ids=wondrous, consumable_ids=[])
 

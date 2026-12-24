@@ -20,11 +20,15 @@ of the previous"); ``stops_unless``: no further than the first that is not in th
 The pool first goes through the one selector (combat/target_selection.py) for ``who``/``requires_mark``/
 ``requires_condition``; ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one;
 "ended <area name>": where that area lay when it ended), ``held`` (it is in the user's own space away from the fight),
-``beside_departure`` (next to where the user stood before this teleport),
+``beside_departure`` (next to where the user stood before this teleport; "or_arrival": or to where it stands now),
 ``reached_on_the_way`` (it came within ``range_ft`` as the user walked this turn; "reach" there is the user's melee reach), ``beside_the_way``
 (it was within ``range_ft`` of any square of that walk) and ``near_summon`` ({"summon": group, "within_ft": N}: beside one of the user's own creatures of that group; ``near_my_zone`` is the same for an area)
+``from`` (["self", "first", "<area ability>"]: with ``area``, the user picks where the shape starts, itself, the struck creature or one
+of its areas, and which creature it points at; ``may_include_first``: it may catch the struck creature too), ``if_harmed``
+({"least": 2, "effects": [...]}: when that many of them lost Hit Points to it),
 ``burst`` ({"name", "within_ft", "radius_ft"}: whoever is this near to a point the user picks)
-and ``requires_state`` (any of these states of event_filters) are checked per creature in ``eligible`` below.
+with ``fewest`` nothing happens below that number;
+and ``requires_state`` (a state of event_filters, or any of several; one that is a list needs all of its states) are checked per creature in ``eligible`` below.
 """
 import copy
 from dataclasses import replace
@@ -81,6 +85,39 @@ def _burst_center(ctx: Any, burst: dict[str, Any]) -> Any:
     return cells[chosen[0]]
 
 
+def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any) -> tuple[Any, bool]:
+    """Where a shape with several starting places ("from") starts and points, as the user picks it: (the test whether a square is in
+    it, whether the struck creature counts). It starts out on the pick that catches the most enemies and the fewest friends."""
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import in_area
+    from .gate2_engine import _areas_of
+
+    engine, me = ctx.engine, ctx.actor
+    starts = [("you", me.position)] if "self" in row["from"] else []
+    if "first" in row["from"]:
+        starts.append((first.display_name, first.position))
+    starts += [(zone.trigger_profile.get("name") or "your area", zone.center) for source in row["from"] for zone in _areas_of(engine, me, source)]
+    bodies = [other for other in engine.state.actors.values() if other.active]
+    ways = {}
+    for place, (label, at) in enumerate(starts):
+        for foe in bodies:
+            if foe.team_id == me.team_id or foe.position == at:
+                continue
+            inside = lambda cell, at=at, aim=foe.position: in_area(engine, at, aim, cell, row["area"])
+            caught = [other for other in bodies if other is not me and inside(other.position)]
+            for struck in (False, True) if row.get("may_include_first") and first in caught and label != first.display_name else (False,):
+                count = sum((1 if other.team_id != me.team_id else 0) for other in caught if struck or other is not first)
+                text = f"From {label} toward {foe.display_name}" + (f", {first.display_name} too" if struck else "") + f" ({count} caught)"
+                ways[f"{place}:{foe.entity_id}:{int(struck)}"] = (count, text, inside, struck)
+    if not ways:
+        return (lambda cell: False), False
+    best = max(ways, key=lambda key: ways[key][0])
+    picked = ask(engine, ctx.intent, checkpoint_id(engine, "shape", ctx.source, me.entity_id), me, CHOICE + "shape", list(ways),
+                 labels={key: way[1] for key, way in ways.items()}, preferred=[best], minimum=1, maximum=1, name=row.get("choice_name") or ctx.action.display_name,
+                 prompt=f"{row.get('choice_name') or ctx.action.display_name}: choose where it starts and where it points")
+    return ways[picked[0]][2:]
+
+
 def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from . import stealth
     from .event_filters import _in_state, beside_own_zone, walked_routes
@@ -113,7 +150,11 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from_user = row.get("range_from_user", True)
     # "In a 60-foot cone toward the attacker": the shape starts at the user and points at the already-aimed creature.
     shape = None
-    if row.get("area"):
+    if row.get("from"):
+        inside, struck = _aimed_shape(ctx, row, first)
+        shape = {(other.position.x, other.position.y) for other in engine.state.actors.values()
+                 if other.active and inside(other.position) and (struck or other is not first)}
+    elif row.get("area"):
         from .typed_executor import area_cells
         shape = {(cell.x, cell.y) for cell in area_cells(engine, actor.position, first.position, row["area"])}
 
@@ -125,6 +166,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         at, by = first.position, actor.position
         beyond = at.model_copy(update={"x": 2 * at.x - by.x, "y": 2 * at.y - by.y, "z": 2 * at.z - by.z})
         behind = lambda other: in_area(engine, at, beyond, other.position, row["behind_first"])
+
+    def away(other: Any) -> int:  # from where the technique starts now, which need not be the user
+        return engine.grid.distance_between_cell_sets_ft(engine._effect_volume(actor), engine._actor_volume(other))
 
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
@@ -145,21 +189,23 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
             return False
         if row.get("near_summon") and nearest(engine, actor, row["near_summon"]["summon"], other, row["near_summon"]["within_ft"]) is None:
             return False
-        if row.get("near_my_zone"):  # {"name": area, "within_ft": 15}: this near the middle of the newest one
+        if row.get("near_my_zone"):  # {"name": area, "within_ft": 15}: this near the middle of one of them
             from .zones import owned
-            if engine._distance_actor_to_cell(other, owned(engine, actor, row["near_my_zone"]["name"])[-1].center) > row["near_my_zone"]["within_ft"]:
+            if all(engine._distance_actor_to_cell(other, area.center) > row["near_my_zone"]["within_ft"] for area in owned(engine, actor, row["near_my_zone"]["name"])):
                 return False
-        if row.get("beside_departure") and engine._distance_actor_to_cell(other, ctx.damage_cache.get(("teleport_departure", ctx.source), actor.position)) > 5:
+        if row.get("beside_departure") and engine._distance_actor_to_cell(other, ctx.damage_cache.get(("teleport_departure", ctx.source), actor.position)) > 5 \
+                and not (row["beside_departure"] == "or_arrival" and engine._distance_actor_to_actor(other, actor) <= 5):
             return False
         if row.get("reached_on_the_way") and not any(engine._distance_actor_to_cell(other, cell) > reach
                                                      for route in walked_routes(engine, actor) for cell in route):
             return False
         if row.get("beside_the_way") and not any(engine._distance_actor_to_cell(other, cell) <= reach
-                                                 for route in walked_routes(engine, actor) for cell in route):
+                                                 for route in [*walked_routes(engine, actor), [actor.position]] for cell in route):
             return False
         if row.get("held") and not held_away(other, actor.entity_id):
             return False
-        if row.get("requires_state") and not any(_in_state(engine, actor, other, state) for state in row["requires_state"]):
+        asked = row.get("requires_state")
+        if asked and not any(_in_state(engine, actor, other, state) for state in ([asked] if isinstance(asked, str) else asked)):
             return False
         if row.get("legal_recipient"):
             from .recipients import allowed
@@ -172,7 +218,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
                 return False
         # No "who" test here: the pool below already went through the one selector (target_selection),
         # which is the single relation filter for hostile/ally/self/any.
-        return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or engine._distance_actor_to_actor(actor, other) <= reach) and (
+        return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach) and (
             not near_first or (first is not None and other is not first and engine._distance_actor_to_actor(first, other) <= int(near_first))) and (
             not sight or other is actor or (stealth.sees(engine, other, actor) and engine._line_of_sight_actor_to_actor(actor, other)))
 
@@ -183,7 +229,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     relation = {key: row[key] for key in ("who", "requires_mark", "requires_condition") if key in row}
     pool = select_targets(ctx, relation, pool)
     others = sorted((other for other in pool if eligible(other)),
-                    key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
+                    key=lambda other: (away(other), other.entity_id))
     from . import needle
 
     options = [other.entity_id for other in others]
@@ -225,9 +271,15 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
                      name=str(row.get("choice_name") or ctx.action.display_name), preferred=preferred, minimum=0, maximum=count, allow_decline=True,
                      default_count=default_count, automatic=automatic, default=default, automatic_options=automatic_ids)
     chosen = [engine.state.actors[entity_id] for entity_id in ids if entity_id in options][:count]
+    if len(chosen) < row.get("fewest", 0):
+        return []
     spend_extras(ctx, row, len(chosen))
     if chosen:
         ctx.damage_cache["_first_target"] = first.entity_id if first is not None else ""
+        before = {other.entity_id: other.current_hp + other.temporary_hp for other in chosen}
         run_effects(replace(ctx, targets=chosen, target=chosen[0] if len(chosen) == 1 else None,
                             damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(row.get("effects") or []))
+        harmed = row.get("if_harmed")
+        if harmed and sum(other.current_hp + other.temporary_hp < before[other.entity_id] for other in chosen) >= harmed["least"]:
+            run_effects(ctx, copy.deepcopy(harmed["effects"]))
     return chosen

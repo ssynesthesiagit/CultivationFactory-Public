@@ -2,7 +2,25 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.prison-warden": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "escaped",
+     "by": "enemy",
+     "on": "self",
+     "to": "actor",
+     "aspects": [
+      "tianxia.aspect.chains"
+     ],
+     "effects": [
+      {
+       "type": "deny_teleport",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -24,7 +42,7 @@
    "text_sha256": "2b048c9fc07415f1b08ca00f93b7ab15f4d0e82efa8fe5c6cd7c34cf9840e9ab",
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

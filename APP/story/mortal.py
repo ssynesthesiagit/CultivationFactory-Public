@@ -106,7 +106,7 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
-        "age": chance.randint(16, 24), "home": home, "reason": reason, "kin": _kin(land, home, reason),
+        "age": chance.randint(16, 24), "home": home, "reason": reason, **_kin(land, home, reason),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
@@ -114,11 +114,12 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
         "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
 
 
-def _kin(land: dict, home: str, reason: str) -> str:
+def _kin(land: dict, home: str, reason: str) -> dict:
     """Everybody the mortal has, alive or dead, by name, so that nobody has to make them up later. Some reasons and homes tell of kin already."""
     every = land["kin"]
     given = {key: names.generate(chance.randrange(2**40), style="double", lean=lean)["name"].split()[-1] for key, lean in (("man", "m"), ("woman", "f"), ("boy", "m"), ("girl", "f"))}
-    return chance.choice(every.get(reason) or every.get(home) or every[""]).format(**given)
+    text = chance.choice(every.get(reason) or every.get(home) or every[""])
+    return {"kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text]}
 
 
 def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:

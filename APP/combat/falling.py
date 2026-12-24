@@ -149,10 +149,10 @@ def settings(actor):
             any(data.get("fall_lands_upright") for data in held))
 
 
-def cushion(engine, actor, distance):
+def cushion(engine, actor, distance, less_by="fall_damage_less"):
     """(feet of a fall that do not count, damage taken off it): the rules ``fall_ignored_ft`` and ``fall_damage_less``
     (a number or a formula of whoever grants it) of its conditions and the areas it is in. A fall its trait ``safe_fall``
-    covers does not count at all."""
+    covers does not count at all. ``less_by`` "slam_damage_less": what the damage of being slammed into something loses."""
     from .needle import numbers_of
     from .source_compilation import _traits
     from .typed_executor import condition_rule_instances, formula_value
@@ -162,10 +162,10 @@ def cushion(engine, actor, distance):
     for held, rule in condition_rule_instances(actor):
         rule = {**(held.data or {}), **rule}
         value = lambda key: formula_value(rule[key], numbers_of(engine, engine.state.actors[held.source_actor_id]))[0] if rule.get(key) else 0  # noqa: E731
-        feet, less = max(feet, value("fall_ignored_ft")), less + value("fall_damage_less")
-    if any(distance <= row["distance_ft"] for row in _traits(engine, actor, "safe_fall")):
-        feet = distance
-    less += sum(row["per_cl"] * cultivation_level(engine, actor) for row in _traits(engine, actor, "fall_damage_less"))
+        feet, less = max(feet, value("fall_ignored_ft")), less + value(less_by)
+    for row in _traits(engine, actor, "safe_fall"):
+        feet = max(feet, row["distance_ft"] if row.get("first") else distance if distance <= row["distance_ft"] else 0)
+    less += sum(row["per_cl"] * cultivation_level(engine, actor) for row in _traits(engine, actor, less_by))
     return feet, less
 
 
@@ -233,6 +233,15 @@ def landing(engine, actor):
         if engine.grid.volume_legal(candidate, footprint=engine._footprint(actor), occupied_cells=occupied):
             return candidate
     return None
+
+
+def came_down(engine, actor, feet):
+    """It has just come down this far and stands: whoever has an ability for that moment may answer, before any falling damage."""
+    if feet > 0 and actor.active and supported(engine, actor):
+        from .typed_reactions import on_creature_event
+
+        engine._typed_trigger_damage = feet
+        on_creature_event(engine, actor, "descends", moved_ft=feet)
 
 
 def settle(engine, cause="system:combat.effect", intent=None, *, dice=None):
@@ -313,6 +322,8 @@ def _fall(engine, actor, cause, intent, dice=None):
     if not distance:
         return
     destination = actor.position
+    came_down(engine, actor, distance)
+    _, immune, upright = settings(actor)
     amount = 0
     if not immune:
         from .typed_executor import condition_rules

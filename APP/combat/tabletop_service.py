@@ -1533,7 +1533,7 @@ class TabletopService:
             if parameters.get("attack_modifier_setting"):
                 spec = parameters["attack_modifier_setting"]
                 from .critical_attacks import chosen
-                selected = chosen(actor, spec["family"], spec["modifier"])
+                selected = chosen(actor, spec["family"], {"id": spec["modifier"]})
                 active = bool(selected["on"]) if spec["field"] == "on" else selected.get(spec["field"]) == spec["value"]
                 if spec["field"] == "on":
                     active = any(row["on"] for entry in entries for row in entry.get("modifiers") or []
@@ -2698,6 +2698,7 @@ class TabletopService:
             for item in (group.get("aspects") or []) + (group.get("entries") or []):
                 present_entry(item)
         from .ai_tiers import tier_label
+        from .portraits import described
         return {
             "schema": "TianxiaTabletopSheet.v1",
             "library": library,
@@ -2718,10 +2719,10 @@ class TabletopService:
             "carrying": bundle.get("carrying"),
             # Summoned creatures and companions it brings (owner 2026-09-27, combat/summons.py).
             "summons": bundle.get("summon_options") or {"groups": [], "tamer": False},
-            # Its circle token and the words last used to make one with Anima (owner 2026-09-27).
+            # Its circle token, and how it looks: the player's words for Anima, or what its Path, Background and Dao give.
             "token_url": self._tokens_for([FACTORY_PREFIX + project_id]).get(FACTORY_PREFIX + project_id),
             "picture_url": self._picture_store().url(project_id),
-            "token_look": custom.get("token_look") or "",
+            "token_look": custom.get("token_look") or described(_sheet),
             # Everything the character owns, and what it leaves behind for fights (owner 2026-09-27, the Items tab).
             "equipment": self._equipment(_sheet, project_id, custom.get("left_behind") or [],
                                          custom["attuned"] if isinstance(custom.get("attuned"), list) else None),
@@ -3588,14 +3589,13 @@ class TabletopService:
         import base64
         import secrets
 
-        from .portraits import anima_generate, portrait_prompt
+        from .portraits import anima_generate, described, portrait_prompt
 
-        sheet = self.combat._factory_owner_sheet(project_id)
-        cleaned = " ".join(str(look or "").split())[:300]
-        self.buttons.save_token_look(project_id, cleaned)
+        given = described(self.combat._factory_owner_sheet(project_id))
+        look = " ".join((look or "").split()) or given
+        self.buttons.save_token_look(project_id, "" if look == given else look)
         chosen = int(seed) if seed is not None else secrets.randbelow(2**31)
-        framing = framing if framing in ("portrait", "upper", "full") else "portrait"
-        prompt = portrait_prompt(sheet, cleaned, framing)
+        prompt = portrait_prompt(look, framing)
         image = anima_generate(prompt, chosen, framing=framing)
         return {"image": "data:image/png;base64," + base64.b64encode(image).decode("ascii"), "prompt": prompt, "seed": chosen,
                 "framing": framing}

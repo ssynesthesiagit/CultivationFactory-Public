@@ -175,11 +175,19 @@ def _pack(table: Any, project_id: str) -> None:
 
 
 def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
-    choices, db = draft["choices"], rules.db
     projects = app_state.projects
-    access = rules.authority.resolve_initial_method_access(choices["method"][0], route_choice="route-personal-teacher", owner_annotation=None)
+    access = rules.authority.resolve_initial_method_access(draft["choices"]["method"][0], route_choice="route-personal-teacher", owner_annotation=None)
     project = projects.create_project(working_name=draft.get("name") or "Unnamed", quality_target=draft["power"], user_locks=locks(draft, access), builder_persistence_state="temporary")
-    project_id = project["project_id"]
+    try:
+        _build(app_state, rules, draft, project, access)
+    except Exception:  # a character is there whole or not at all; its draft stays
+        projects.delete_project_permanently(project["project_id"])
+        raise
+    return project["project_id"]
+
+
+def _build(app_state: Any, rules: Rules, draft: dict[str, Any], project: dict[str, Any], access: dict[str, Any]) -> None:
+    choices, projects, project_id = draft["choices"], app_state.projects, project["project_id"]
     projects.materialize_server_derived_user_lock(project_id, **proficiencies(rules, project["project"], choices))
     snapshot = materialize_choice_snapshot(projects.get_project(project_id)["project"])
     kit = build_starting_kit_record(starting_kit(draft, project_id))
@@ -193,7 +201,7 @@ def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
         path_attainment_by_id={path_id: 1 for path_id in choices["path"]}, subpath_ids=[],
         trusted_initial_creation=True, _initial_creation_authority=_TRUSTED_INITIAL_CREATION_BOUNDARY,
     )
-    with db.transaction() as conn:
+    with rules.db.transaction() as conn:
         projects.insert_constructed_art_records(conn, project_id, [kit])
         events.write(conn, project_id, creation_rows.build(rules, choices, kit))
     app_state.projections._build_for_character_creation(project_id, stage2_service=events, choice_snapshot=snapshot, force=True)
@@ -203,4 +211,3 @@ def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
     table.buttons.save_advancement(project_id, grown(rules, draft, project_id)[1])
     _pack(table, project_id)
     projects.mark_builder_completed(project_id)
-    return project_id

@@ -56,145 +56,17 @@
      }
     ]
    ],
-   "options": [
-    {
-     "label": "Turn the Bitter Current",
-     "effects": []
-    },
-    {
-     "label": "Settle the Heart",
-     "effects": [
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "conditions": [
-        "charmed",
-        "frightened"
-       ],
-       "select": "any",
-       "choose_instance": true,
-       "on_success": "end"
-      }
-     ]
-    },
-    {
-     "label": "Redirect the Breath",
-     "effects": [
-      {
-       "type": "damage_modifier",
-       "applies_to": "target",
-       "dice": {
-        "count": 2,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "key_ability_modifier",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "the triggering damage",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model"
-      }
-     ]
-    },
-    {
-     "label": "Recenter the Step: Reduce Forced Movement",
-     "effects": [
-      {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 15,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options"
-      }
-     ]
-    },
-    {
-     "label": "Recenter the Step: Stand and Move",
-     "effects": [
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "conditions": [
-        "prone"
-       ],
-       "select": "any",
-       "count": "all"
-      },
-      {
-       "type": "movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 10,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-       "origin": "model_options",
-       "no_opportunity_attacks": true
-      }
-     ]
-    },
-    {
-     "label": "Clear the Senses",
-     "effects": [
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "conditions": [
-        "blinded",
-        "deafened"
-       ],
-       "select": "any",
-       "choose_instance": true,
-       "on_success": "suppress",
-       "success_rounds": 1,
-       "until": "holder"
-      }
-     ]
-    },
-    {
-     "label": "Open the Constricted Meridian",
-     "effects": []
-    }
-   ],
+   "options": null,
    "effects": [
     {
-     "ability": "none",
+     "type": "damage_modifier",
      "applies_to": "target",
-     "condition": "none",
-     "damage_types": [],
      "dice": {
-      "bonus": null,
-      "bonus_formula": null,
       "count": 2,
-      "count_formula": null,
       "sides": 8
      },
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2026",
-     "flat": 0,
      "formula": "key_ability_modifier",
-     "on": "the triggering damage",
-     "origin": "model",
-     "type": "damage_modifier"
+     "on": "the triggering damage"
     }
    ],
    "activation": {
@@ -203,37 +75,15 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": "A creature you can see within 30 feet fails a saving throw, becomes Charmed, Frightened, Poisoned, Prone, or Restrained, is forcibly moved, or takes damage.",
-    "trigger_events": [
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "trigger_reading": [
      {
-      "any_subject": true,
-      "kind": "creature_save_failed",
-      "range_ft": 30
-     },
-     {
-      "includes_self": true,
-      "kind": "ally_condition_gained",
-      "range_ft": 30
-     },
-     {
-      "includes_self": true,
-      "kind": "ally_forced_moved",
-      "range_ft": 30
-     },
-     {
-      "includes_self": true,
       "kind": "ally_damaged",
-      "range_ft": 30
+      "range_ft": 30,
+      "includes_self": true
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    }
+    ]
    },
    "duration": {
     "amount": null,
@@ -243,8 +93,238 @@
    "target": {
     "text": "The triggering creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": "once_per_round"
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "name": "Corrective Pour: Redirect the Breath",
+   "pick_of": "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions",
+   "answers": [
+    {
+     "name": "Corrective Pour: Recenter the Step",
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": [
+       {
+        "kind": "ally_forced_moved",
+        "range_ft": 30,
+        "includes_self": true
+       }
+      ],
+      "trigger_events": null,
+      "trigger_qualifiers": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "infusion_cup",
+        "amount": 1
+       }
+      ],
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [],
+     "options": [
+      {
+       "label": "15 feet less forced movement",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "direction": "away"
+        }
+       ]
+      },
+      {
+       "label": "Stand and move 10 feet",
+       "effects": [
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        },
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Corrective Pour: settle, clear or open",
+     "after": "condition_applied",
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": [
+       {
+        "kind": "ally_condition_gained",
+        "range_ft": 30,
+        "includes_self": true,
+        "where": {
+         "subject": "charmed|frightened|prone|blinded|deafened|from illusions|hampered cp"
+        }
+       }
+      ],
+      "trigger_events": null,
+      "trigger_qualifiers": null
+     },
+     "cost": [
+      [
+       {
+        "resource": "infusion_cup",
+        "amount": 1
+       }
+      ],
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Corrective Pour",
+       "count": 1,
+       "options": [
+        {
+         "label": "Settle the Heart",
+         "while_target": "charmed|frightened",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "choose_instance": true,
+           "on_success": "end",
+           "conditions": [
+            "charmed",
+            "frightened"
+           ],
+           "by_cl_gap": [
+            [
+             0,
+             "end"
+            ],
+            [
+             -40,
+             1
+            ]
+           ],
+           "else_save": true
+          }
+         ]
+        },
+        {
+         "label": "Recenter the Step: stand and move 10 feet",
+         "while_target": "prone",
+         "effects": [
+          {
+           "type": "stand_up",
+           "applies_to": "target"
+          },
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Clear the Senses",
+         "while_target": "blinded|deafened|from illusions",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "choose_instance": true,
+           "on_success": "suppress",
+           "conditions": [
+            "blinded",
+            "deafened"
+           ],
+           "kinds": [
+            "illusion"
+           ],
+           "success_rounds": 1,
+           "until": "holder",
+           "source_cl_at_most_mine": true
+          },
+          {
+           "type": "if_state",
+           "target_states": [
+            "blinded",
+            "deafened"
+           ],
+           "effects": [
+            {
+             "type": "state",
+             "name": "clear_senses",
+             "label": "Advantage on its next saving throw against it",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn",
+             "rule": {
+              "save_against": {
+               "mode": "ADVANTAGE",
+               "against": [
+                "blinded",
+                "deafened",
+                "illusion"
+               ],
+               "next": true
+              }
+             }
+            }
+           ],
+           "otherwise": []
+          }
+         ]
+        },
+        {
+         "label": "Open the Constricted Meridian",
+         "while_target": "hampered cp",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "choose_instance": true,
+           "on_success": "suppress",
+           "categories": [
+            "cp"
+           ],
+           "success_rounds": 1,
+           "until": "holder",
+           "source_cl_at_most_mine": true
+          },
+          {
+           "type": "state",
+           "name": "meridian_opened",
+           "label": "It may spend Cultivation Points up to your Proficiency Bonus",
+           "applies_to": "target",
+           "duration": "until_end_of_next_turn",
+           "rule": {
+            "cp_cap": {
+             "most": "pb"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.bell_tower_cultivator.feature.alarm_resonance": {
    "text_sha256": "2ecc98d936a69dfb36c8c552175ad7d35c49a4acc0f997b957bc8c7e9c69b3c7",
@@ -291,10 +371,22 @@
      "label": "Move 5 feet",
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "ally",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 60,
+       "choose": true,
+       "requires_state": [
+        "not deafened"
+       ],
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
       }
      ]
     },
@@ -302,9 +394,21 @@
      "label": "Temporary Hit Points",
      "effects": [
       {
-       "type": "temp_hp",
-       "applies_to": "ally",
-       "formula": "pb"
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 60,
+       "choose": true,
+       "requires_state": [
+        "not deafened"
+       ],
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
       }
      ]
     },
@@ -312,8 +416,20 @@
      "label": "Stand up",
      "effects": [
       {
-       "type": "stand_up",
-       "applies_to": "ally"
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 60,
+       "choose": true,
+       "requires_state": [
+        "not deafened"
+       ],
+       "effects": [
+        {
+         "type": "stand_up",
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     },
@@ -321,12 +437,24 @@
      "label": "Move Domain Armament 10 feet",
      "effects": [
       {
-       "type": "move_typed_area",
-       "applies_to": "self",
-       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-       "distance_ft": 10,
-       "choice": "domain_armament",
-       "label": "Move your Domain Armament"
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 60,
+       "choose": true,
+       "requires_state": [
+        "not deafened"
+       ],
+       "effects": [
+        {
+         "type": "move_typed_area",
+         "applies_to": "target",
+         "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+         "distance_ft": 10,
+         "choice": "domain_armament",
+         "label": "Move your Domain Armament"
+        }
+       ]
       }
      ]
     },
@@ -334,23 +462,60 @@
      "label": "Advantage on Perception",
      "effects": [
       {
-       "type": "advantage",
-       "applies_to": "ally",
-       "on": "its next Perception check",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "roll_target": {
-        "kind": "check",
-        "next": true,
-        "checks": [
-         "Perception"
-        ]
-       }
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 60,
+       "choose": true,
+       "requires_state": [
+        "not deafened"
+       ],
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "its next Perception check",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "roll_target": {
+          "kind": "check",
+          "next": true,
+          "checks": [
+           "Perception"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Draw or stow one weapon, Shield or implement",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 60,
+       "choose": true,
+       "requires_state": [
+        "not deafened"
+       ],
+       "effects": [
+        {
+         "type": "handle_item",
+         "applies_to": "target",
+         "ways": [
+          "draw",
+          "stow"
+         ]
+        }
+       ]
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.spear_conduction": {
    "text_sha256": "41b2743e874c447e6249d2e8bc898ae27710bcd400b8a713afaa6956cfca1856",
@@ -360,17 +525,6 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "limit": "once_per_turn",
-     "with": [
-      "spear"
-     ],
-     "costs": [
-      {
-       "resource_id": "resource:core.qi",
-       "amount": 1
-      }
-     ],
      "effects": [
       {
        "type": "save",
@@ -391,15 +545,14 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
         },
         {
          "type": "speed",
          "applies_to": "target",
          "flat": -10,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "duration": "until_start_of_your_next_turn"
         }
        ],
        "on_success": [
@@ -414,8 +567,8 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
             }
            ]
           },
@@ -426,14 +579,224 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -5,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Read how full its circulation is",
+           "effects": [
+            {
+             "type": "read_creature",
+             "applies_to": "target",
+             "facts": [
+              "cultivation_points"
+             ]
             }
            ]
           }
          ]
         }
        ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "spear"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "piercing_the_circulation",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Meridian Gate",
+         "applies_to": "target",
+         "stacking": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "choose_effects",
+         "name": "Piercing the Circulation",
+         "count": 1,
+         "options": [
+          {
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Speed reduced by 5 feet",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Read how full its circulation is",
+           "effects": [
+            {
+             "type": "read_creature",
+             "applies_to": "target",
+             "facts": [
+              "cultivation_points"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "piercing_the_circulation",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Meridian Gate",
+         "applies_to": "target",
+         "stacking": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "choose_effects",
+         "name": "Piercing the Circulation",
+         "count": 1,
+         "options": [
+          {
+           "label": "No Reactions",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Speed reduced by 5 feet",
+           "effects": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Read how full its circulation is",
+           "effects": [
+            {
+             "type": "read_creature",
+             "applies_to": "target",
+             "facts": [
+              "cultivation_points"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.spear_meridian_cultivator.feature.heaven_piercing_spear_road",
+      "tianxia.subpath.qi.spear_meridian_cultivator.feature.long_dragon_thrust"
+     ],
+     "on": "enemy",
+     "limit": "once_per_turn",
+     "once_group": "piercing_the_circulation",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
       }
      ]
     }
@@ -443,15 +806,27 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You hit a creature with one of the following: A spear-family weapon attack; A weapon-delivered cultivation technique delivered through a spear-family weapon; A Spear Domain Armament Attack; A Qi-powered technique expressly shaped as a spear, lance, needle, or linear thrust."
+    "trigger": null
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": null
+   "automation_coverage": "FULL",
+   "use_limit": null,
+   "conducts": [
+    {
+     "family": "spear",
+     "within_ft": 30
+    },
+    {
+     "family": "spear",
+     "kind": "thrown",
+     "within_ft": 30,
+     "no_armament": true
+    }
+   ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.nine_gate_exploitation": {
    "text_sha256": "d52b3bc7569777178070a19a7239efff40b05559ac5e89467035e411352b85f5",
@@ -460,229 +835,268 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "limit": "once_per_turn",
-     "subject": "marked",
-     "with": [
-      "spear"
-     ],
-     "costs": [
-      {
-       "resource_id": "resource:core.qi",
-       "amount": 2
-      }
-     ],
      "effects": [
       {
-       "type": "if_marked",
-       "mark": "Meridian Gate",
-       "applies_to": "target",
-       "harmful": true,
-       "effects": [
+       "type": "choose_effects",
+       "name": "Exploit the Open Gate",
+       "count": 1,
+       "options": [
         {
-         "type": "choose_effects",
-         "name": "Exploit the Open Gate",
-         "count": 1,
-         "options": [
+         "label": "Break the Rhythm (1 Gate)",
+         "while_target": "marked 1 meridian gate",
+         "effects": [
           {
-           "label": "Break the Rhythm (1 Gate)",
-           "effects": [
-            {
-             "type": "if_marked",
-             "mark": "Meridian Gate",
-             "least": 1,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "extra_damage",
-               "applies_to": "target",
-               "damage_types": [
-                "piercing",
-                "force"
-               ],
-               "dice": {
-                "count": 2,
-                "sides": 8
-               }
-              },
-              {
-               "type": "reaction_denied",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "harmful": true
-            }
-           ]
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
           },
           {
-           "label": "Cripple the Step (2 Gates)",
-           "effects": [
-            {
-             "type": "if_marked",
-             "mark": "Meridian Gate",
-             "least": 2,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "extra_damage",
-               "applies_to": "target",
-               "damage_types": [
-                "piercing",
-                "force"
-               ],
-               "dice": {
-                "count": 2,
-                "sides": 8
-               }
-              },
-              {
-               "type": "speed",
-               "applies_to": "target",
-               "halved": true,
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_SOURCE_NEXT_TURN"
-              },
-              {
-               "type": "ongoing",
-               "condition": "crippled_step",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_SOURCE_NEXT_TURN",
-               "rule": {
-                "no_dash": true
-               }
-              }
-             ],
-             "harmful": true
-            }
-           ]
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Cripple the Step (2 Gates)",
+         "while_target": "marked 2 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
           },
           {
-           "label": "Choke the Meridian (3 Gates)",
-           "effects": [
-            {
-             "type": "if_marked",
-             "mark": "Meridian Gate",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "extra_damage",
-               "applies_to": "target",
-               "damage_types": [
-                "piercing",
-                "force"
-               ],
-               "dice": {
-                "count": 3,
-                "sides": 8
-               }
-              },
-              {
-               "type": "condition",
-               "condition": "no_cp_regain",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_SOURCE_NEXT_TURN"
-              }
-             ],
-             "harmful": true
+           "type": "condition",
+           "condition": "crippled_step",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Speed halved, no Dash, no new Fly Speed",
+            "rule": {
+             "speed_halved": true,
+             "no_dash": true
             }
-           ]
+           }
           },
           {
-           "label": "Interrupt the Core (4 Gates)",
-           "effects": [
-            {
-             "type": "if_marked",
-             "mark": "Meridian Gate",
-             "least": 4,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "extra_damage",
-               "applies_to": "target",
-               "damage_types": [
-                "piercing",
-                "force"
-               ],
-               "dice": {
-                "count": 4,
-                "sides": 8
-               }
-              },
-              {
-               "type": "end_effect",
-               "applies_to": "target",
-               "select": "beneficial",
-               "on_success": "suppress",
-               "until": "actor_start",
-               "choose_instance": true,
-               "defensive_only": true
-              }
-             ],
-             "harmful": true
-            }
-           ]
+           "type": "deny_effects",
+           "effect_types": [
+            "general_flight"
+           ],
+           "applies_to": "target",
+           "evidence": "Cannot gain a new Fly Speed",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Choke the Meridian (3 Gates)",
+         "while_target": "marked 3 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
           },
           {
-           "label": "Spear Through the Dantian (5 Gates)",
-           "effects": [
+           "type": "condition",
+           "condition": "no_cp_regain",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Regains no Cultivation Points",
+            "rule": {
+             "no_cp_regain": true
+            }
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "choked_meridian",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Its next technique costs 2 more CP",
+            "rule": {
+             "cost_plus": {
+              "amount": 2,
+              "only": "next"
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Interrupt the Core (4 Gates)",
+         "while_target": "marked 4 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "suppress_system",
+           "applies_to": "target",
+           "of": [
+            "golden_core",
+            "domain_armament",
+            "subpath",
+            "foundation",
+            "aspect"
+           ],
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Spear Through the Dantian (5 Gates)",
+         "while_target": "marked 5 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
             {
-             "type": "if_marked",
-             "mark": "Meridian Gate",
-             "least": 5,
-             "applies_to": "target",
-             "effects": [
+             "type": "choose_effects",
+             "name": "Spear Through the Dantian",
+             "count": 1,
+             "options": [
               {
-               "type": "extra_damage",
-               "applies_to": "target",
-               "damage_types": [
-                "piercing",
-                "force"
-               ],
-               "dice": {
-                "count": 5,
-                "sides": 8
-               }
+               "label": "Its Cultivation Points fall to your Proficiency Bonus",
+               "effects": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "down_to": "pb"
+                }
+               ]
               },
               {
-               "type": "save",
-               "ability": "con",
-               "dc": "technique_save_dc",
-               "applies_to": "target",
-               "on_fail": [
+               "label": "It regains no Cultivation Points",
+               "effects": [
                 {
                  "type": "condition",
                  "condition": "no_cp_regain",
                  "applies_to": "target",
                  "duration": "until_end_of_your_next_turn",
-                 "expires_on": "END_OF_SOURCE_NEXT_TURN"
-                },
-                {
-                 "type": "end_effect",
-                 "applies_to": "target",
-                 "select": "beneficial",
-                 "on_success": "suppress",
-                 "until": "actor_start",
-                 "choose_instance": true,
-                 "defensive_only": true
+                 "condition_data": {
+                  "label": "Regains no Cultivation Points",
+                  "rule": {
+                   "no_cp_regain": true
+                  }
+                 }
                 }
-               ],
-               "on_success": [
+               ]
+              },
+              {
+               "label": "Suppress one of its systems",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "golden_core",
+                  "nascent_soul",
+                  "foundation",
+                  "subpath",
+                  "resource"
+                 ],
+                 "duration": "until_end_of_your_next_turn"
+                }
+               ]
+              },
+              {
+               "label": "No feature above 2 Cultivation Points",
+               "effects": [
                 {
                  "type": "condition",
-                 "condition": "no_cp_regain",
+                 "condition": "dantian_pierced",
                  "applies_to": "target",
-                 "duration": "until_start_of_next_turn",
-                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                 "duration": "until_end_of_your_next_turn",
+                 "condition_data": {
+                  "label": "Cannot use a feature costing more than 2 CP",
+                  "rule": {
+                   "cp_cap": {
+                    "most": 2,
+                    "per": "activation"
+                   }
+                  }
+                 }
                 }
                ]
               }
-             ],
-             "harmful": true
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "condition",
+             "condition": "no_cp_regain",
+             "applies_to": "target",
+             "duration": "until_start_of_its_next_turn",
+             "condition_data": {
+              "label": "Regains no Cultivation Points",
+              "rule": {
+               "no_cp_regain": true
+              }
+             }
             }
            ]
           }
@@ -690,7 +1104,345 @@
         }
        ]
       }
+     ],
+     "by": "self",
+     "with": [
+      "spear"
+     ],
+     "once_group": "exploit_the_open_gate",
+     "limit": "once_per_turn",
+     "subject": "marked meridian gate",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Exploit the Open Gate",
+       "count": 1,
+       "options": [
+        {
+         "label": "Break the Rhythm (1 Gate)",
+         "while_target": "marked 1 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Cripple the Step (2 Gates)",
+         "while_target": "marked 2 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "condition",
+           "condition": "crippled_step",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Speed halved, no Dash, no new Fly Speed",
+            "rule": {
+             "speed_halved": true,
+             "no_dash": true
+            }
+           }
+          },
+          {
+           "type": "deny_effects",
+           "effect_types": [
+            "general_flight"
+           ],
+           "applies_to": "target",
+           "evidence": "Cannot gain a new Fly Speed",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Choke the Meridian (3 Gates)",
+         "while_target": "marked 3 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "condition",
+           "condition": "no_cp_regain",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Regains no Cultivation Points",
+            "rule": {
+             "no_cp_regain": true
+            }
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "choked_meridian",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "condition_data": {
+            "label": "Its next technique costs 2 more CP",
+            "rule": {
+             "cost_plus": {
+              "amount": 2,
+              "only": "next"
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Interrupt the Core (4 Gates)",
+         "while_target": "marked 4 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "suppress_system",
+           "applies_to": "target",
+           "of": [
+            "golden_core",
+            "domain_armament",
+            "subpath",
+            "foundation",
+            "aspect"
+           ],
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Spear Through the Dantian (5 Gates)",
+         "while_target": "marked 5 meridian gate",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing",
+            "force"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Spear Through the Dantian",
+             "count": 1,
+             "options": [
+              {
+               "label": "Its Cultivation Points fall to your Proficiency Bonus",
+               "effects": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "down_to": "pb"
+                }
+               ]
+              },
+              {
+               "label": "It regains no Cultivation Points",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "no_cp_regain",
+                 "applies_to": "target",
+                 "duration": "until_end_of_your_next_turn",
+                 "condition_data": {
+                  "label": "Regains no Cultivation Points",
+                  "rule": {
+                   "no_cp_regain": true
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Suppress one of its systems",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "golden_core",
+                  "nascent_soul",
+                  "foundation",
+                  "subpath",
+                  "resource"
+                 ],
+                 "duration": "until_end_of_your_next_turn"
+                }
+               ]
+              },
+              {
+               "label": "No feature above 2 Cultivation Points",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "dantian_pierced",
+                 "applies_to": "target",
+                 "duration": "until_end_of_your_next_turn",
+                 "condition_data": {
+                  "label": "Cannot use a feature costing more than 2 CP",
+                  "rule": {
+                   "cp_cap": {
+                    "most": 2,
+                    "per": "activation"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "condition",
+             "condition": "no_cp_regain",
+             "applies_to": "target",
+             "duration": "until_start_of_its_next_turn",
+             "condition_data": {
+              "label": "Regains no Cultivation Points",
+              "rule": {
+               "no_cp_regain": true
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "exploit_the_open_gate",
+     "limit": "once_per_turn",
+     "subject": "marked meridian gate",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "duration": "until_start_of_its_next_turn",
+       "on": "against you"
+      }
+     ],
+     "by": "self",
+     "with": [
+      "spear"
+     ],
+     "subject": "marked meridian gate"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "duration": "until_start_of_its_next_turn",
+       "on": "against you"
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "subject": "marked meridian gate"
     }
    ],
    "activation": {
@@ -704,7 +1456,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null,
    "modifier": null
   },
@@ -721,24 +1473,100 @@
    "options": [],
    "effects": [
     {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "zone_spec": {
+      "name": "Orbiting Ward",
+      "shape": "sphere",
+      "size_ft": 5,
+      "ask_place": 30,
+      "count": 3,
+      "at_once": 3,
+      "leash_ft": 60,
+      "serves_as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+      "duration": {
+       "kind": "hours",
+       "amount": 8,
+       "concentration": false
+      },
+      "triggers": [],
+      "visual": {
+       "material": "metal"
+      },
+      "profile": {
+       "counts_as": [
+        "domain armament"
+       ]
+      }
+     }
+    },
+    {
      "type": "state",
      "name": "orbiting_ward",
      "label": "Orbiting Ward",
      "applies_to": "self",
      "duration": {
       "kind": "hours",
-      "amount": 8
+      "amount": 8,
+      "concentration": false
      }
     },
     {
      "type": "state",
-     "name": "shield_constellation",
-     "label": "Shield Constellation",
+     "name": "domain_armament",
+     "label": "Domain Armament",
      "applies_to": "self",
      "duration": {
       "kind": "hours",
-      "amount": 8
-     }
+      "amount": 8,
+      "concentration": false
+     },
+     "ends_if_unconscious": true
+    },
+    {
+     "type": "state",
+     "name": "armament_assault",
+     "label": "Assault Mode",
+     "applies_to": "self",
+     "duration": {
+      "kind": "hours",
+      "amount": 8,
+      "concentration": false
+     },
+     "ends": [
+      "armament_guard"
+     ],
+     "ends_if_unconscious": true
+    },
+    {
+     "type": "on_event",
+     "event": "save_forced",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "save",
+       "mode": "ADVANTAGE",
+       "consume": "next",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Constellation Layer",
+       "applies_to": "target",
+       "count": 1
+      }
+     ],
+     "by": "any",
+     "to": "subject",
+     "subject": "marked constellation layer",
+     "against": [
+      "prone",
+      "grappled",
+      "restrained"
+     ],
+     "optional": true,
+     "name": "Constellation Layer: Advantage on the save"
     }
    ],
    "activation": {
@@ -752,124 +1580,33 @@
     "kind": "hours",
     "amount": 8
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "while_active": [
     {
-     "name": "Distribute Protection",
-     "economy": "no_action",
-     "state": "shield_constellation",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "feet",
-      "feet": 60
-     },
-     "target": {
-      "text": "You or one willing creature"
-     },
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Orbiting Ward",
-       "applies_to": "ally",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       },
-       "harmful": false,
-       "stance": "helpful"
-      },
-      {
-       "type": "ac_bonus",
-       "applies_to": "ally",
-       "flat": 2,
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "on": "ranged attack rolls"
-      },
-      {
-       "type": "extra_targets",
-       "count": 2,
-       "effects": [
-        {
-         "type": "mark",
-         "mark": "Orbiting Ward",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_start_of_your_next_turn"
-         },
-         "harmful": false,
-         "stance": "helpful"
-        },
-        {
-         "type": "ac_bonus",
-         "applies_to": "target",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "on": "ranged attack rolls"
-        }
-       ],
-       "who": "ally",
-       "range_ft": 60
-      }
-     ]
-    },
-    {
-     "name": "Constellation Layer",
-     "economy": "no_action",
-     "state": "shield_constellation",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "feet",
-      "feet": 60
-     },
-     "target": {
-      "text": "You or one willing creature"
-     },
-     "effects": [
-      {
-       "type": "if_marked",
-       "mark": "Orbiting Ward",
-       "applies_to": "target",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "target",
-         "on": "the next saving throw against grappled, prone, restrained",
-         "roll_target": {
-          "kind": "save",
-          "next": true,
-          "abilities": [],
-          "against": [
-           "grappled",
-           "prone",
-           "restrained"
-          ]
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      }
-     ]
-    },
-    {
      "name": "Revolving Shield Strike",
      "economy": "bonus_action",
-     "state": "shield_constellation",
+     "state": "armament_assault",
      "range": {
       "kind": "feet",
-      "feet": 60
+      "feet": 5
      },
      "target": {
-      "text": "One creature"
+      "kind": "enemy",
+      "text": "One creature within 5 feet of a Shield"
      },
      "effects": [
       {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "moves_ft": 20,
+       "only": true
+      },
+      {
        "type": "attack",
-       "attack_kind": "cultivation_ranged",
+       "attack_kind": "cultivation_melee",
        "count": 1,
        "on_hit": [
         {
@@ -883,10 +1620,10 @@
           "count": 1,
           "sides": 8
          },
-         "formula": "key_ability_modifier",
+         "owner_chooses_type": true,
          "dice_by_cl": [
           [
-           1,
+           9,
            12,
            1,
            8
@@ -903,11 +1640,218 @@
            3,
            8
           ]
-         ]
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "on_miss": []
+      },
+      {
+       "type": "each_area",
+       "area": "here",
+       "effects": [
+        {
+         "type": "move_typed_area",
+         "applies_to": "self",
+         "area": "here",
+         "distance_ft": 15,
+         "choice": "orbiting_ward",
+         "label": "Move your Ward"
+        },
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "effects": [
+          {
+           "type": "if_state",
+           "target_states": [
+            "marked orbiting ward"
+           ],
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Constellation Layer",
+             "applies_to": "target",
+             "stacking": 2,
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "harmful": false,
+             "stance": "helpful"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "mark",
+             "mark": "Orbiting Ward",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "harmful": false,
+             "stance": "helpful"
+            },
+            {
+             "type": "if_target_state",
+             "applies_to": "target",
+             "harmful": false,
+             "states": [
+              "shieldless"
+             ],
+             "effects": [
+              {
+               "type": "state",
+               "name": "orbiting_ward_cover",
+               "label": "Orbiting Ward: +2 AC against ranged attacks",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN",
+               "harmful": false,
+               "rule": {
+                "armor_class_vs_ranged": 2
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "who": "ally",
+         "range_ft": 5,
+         "sight": false,
+         "choice_name": "Assign Protection"
         }
        ]
       }
      ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Constellation Layer: less damage",
+     "cost": [],
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "button": false,
+      "trigger": "A protected creature takes damage",
+      "trigger_reading": [
+       {
+        "range_ft": 1000,
+        "includes_self": true,
+        "kind": "ally_damaged",
+        "where": {
+         "subject": "marked constellation layer"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "formula": "pb"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Constellation Layer",
+       "applies_to": "target",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "name": "Constellation Layer: 10 feet less forced movement",
+     "cost": [],
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "button": false,
+      "trigger": "A protected creature is moved against its will",
+      "trigger_reading": [
+       {
+        "range_ft": 1000,
+        "includes_self": true,
+        "kind": "ally_forced_moved",
+        "where": {
+         "subject": "marked constellation layer"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "ally",
+       "distance_ft": 10
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Constellation Layer",
+       "applies_to": "target",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "name": "Constellation Layer: keep hold",
+     "cost": [],
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "button": false,
+      "trigger": "A lower-CL creature disarms a protected creature",
+      "trigger_reading": [
+       {
+        "range_ft": 1000,
+        "includes_self": true,
+        "kind": "ally_condition_gained",
+        "conditions": [
+         "disarmed"
+        ],
+        "where": {
+         "subject": "marked constellation layer",
+         "actor": "lower_cl"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "prevent_condition"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Constellation Layer",
+       "applies_to": "target",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.orbiting_shield_warden.feature.raise_the_orbiting_ward"
+     ],
+     "zone": {
+      "at_once": 3
+     }
     }
    ]
   },
@@ -1175,49 +2119,99 @@
      {
       "resource": "qi",
       "amount": 1
-     },
-     {
-      "resource": "text",
-      "text": "the technique's complete Qi cost"
      }
     ]
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Quick Sigil"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "effects": [
     {
-     "applies_to": "target",
-     "duration": {
-      "kind": "until_removed"
-     },
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:7614",
-     "mark": "Quick Sigil",
-     "origin": "structure",
-     "type": "mark"
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "zone_spec": {
+      "name": "Stored Technique",
+      "shape": "square",
+      "size_ft": 15,
+      "duration": {
+       "kind": "hours",
+       "amount": 8
+      },
+      "centre_object": {
+       "ac": "14",
+       "hp": "2*cl",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      },
+      "profile": {
+       "counts_as": [
+        "sigil"
+       ]
+      },
+      "trap": {
+       "kind": "sigil",
+       "reach_ft": 0,
+       "set_off_by": [
+        [
+         "A hostile creature comes within 5 feet",
+         "hostile",
+         "enter"
+        ],
+        [
+         "An ally comes within 5 feet",
+         "ally",
+         "enter"
+        ],
+        [
+         "What it is on takes damage",
+         "any",
+         "struck"
+        ],
+        [
+         "Your command word, within 30 feet",
+         "any",
+         "word"
+        ]
+       ],
+       "holds": {
+        "max_cp": 3,
+        "economies": [
+         "ACTION",
+         "BONUS_ACTION"
+        ],
+        "longest": "minute"
+       },
+       "most": 3
+      },
+      "triggers": [
+       {
+        "effects": [
+         {
+          "type": "release_technique",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "ask_place": 30
+     }
     }
    ],
    "activation": {
     "economy": "ritual",
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "hours",
+    "amount": 8,
+    "concentration": false
+   },
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
    }
   },
   "tianxia.subpath.qi.sigil_scribe.feature.living_sigil": {
@@ -1244,9 +2238,50 @@
         "Quick Sigil"
        ],
        "once": "turn",
-       "costless": true
+       "costless": true,
+       "keep_economy": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "prepare_technique",
+       "name": "Living Technique",
+       "max_cp": 5,
+       "economies": [
+        "ACTION",
+        "BONUS_ACTION"
+       ],
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "sigil_triggered",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      },
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 10,
+       "choice": "domain_armament",
+       "label": "Move your Domain Armament"
+      }
+     ],
+     "by": "self",
+     "limit": "once_per_turn",
+     "while": "array_awakening"
     }
    ],
    "activation": {
@@ -1256,11 +2291,11 @@
     "trigger": null
    },
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -1283,51 +2318,6 @@
    ],
    "while_active": [
     {
-     "name": "Living Array: Detonation",
-     "economy": "no_action",
-     "state": "array_awakening",
-     "use_limit": "text:once per scene",
-     "range": {
-      "kind": "self"
-     },
-     "area": {
-      "shape": "emanation",
-      "size_ft": 20
-     },
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "acid",
-          "cold",
-          "fire",
-          "force",
-          "lightning",
-          "thunder"
-         ],
-         "dice": {
-          "count": 6,
-          "sides": 6
-         }
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
-      }
-     ]
-    },
-    {
      "name": "Living Array",
      "economy": "no_action",
      "state": "array_awakening",
@@ -1335,55 +2325,104 @@
      "range": {
       "kind": "self"
      },
-     "area": {
-      "shape": "emanation",
-      "size_ft": 20
-     },
      "options": [
+      {
+       "label": "Detonation",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 99,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "acid",
+              "cold",
+              "fire",
+              "force",
+              "lightning",
+              "thunder"
+             ],
+             "dice": {
+              "count": 6,
+              "sides": 6
+             }
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "who": "hostile",
+         "requires_state": "within 20",
+         "choose": false,
+         "range_ft": 6000,
+         "sight": false
+        }
+       ]
+      },
       {
        "label": "Binding Array",
        "effects": [
         {
          "type": "zone",
          "applies_to": "creatures_in_area",
-         "duration": "one_minute",
-         "triggers": [
-          {
-           "who": "hostile",
-           "on": [
-            "enter",
-            "start"
-           ],
-           "effects": [
-            {
-             "type": "save",
-             "ability": "str",
-             "dc": "technique_save_dc",
-             "applies_to": "target",
-             "on_fail": [
-              {
-               "type": "condition",
-               "condition": "restrained",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "on_success": [
-              {
-               "type": "speed",
-               "applies_to": "target",
-               "flat": -10,
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ]
-            }
-           ],
-           "per_round": true
-          }
-         ],
-         "obscured": ""
+         "zone_spec": {
+          "name": "Binding Array",
+          "shape": "sphere",
+          "size_ft": 20,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "anchor_id": "self",
+          "triggers": [
+           {
+            "who": "hostile",
+            "on": [
+             "enter",
+             "start"
+            ],
+            "effects": [
+             {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "on_fail": [
+               {
+                "type": "condition",
+                "condition": "restrained",
+                "applies_to": "target",
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ],
+              "on_success": [
+               {
+                "type": "speed",
+                "applies_to": "target",
+                "flat": -10,
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
         }
        ]
       },
@@ -1393,37 +2432,57 @@
         {
          "type": "zone",
          "applies_to": "creatures_in_area",
-         "duration": "one_minute",
-         "inside": [
-          {
-           "id": "warding_array",
-           "who": "ally",
-           "name": "Warding Array",
-           "rule": {
-            "save_against": {
-             "mode": "ADVANTAGE",
-             "against": [
-              "forced_movement",
-              "prone"
-             ],
-             "next": false
-            }
-           },
-           "modifiers": [
-            {
-             "field": "armor_class_vs_ranged",
-             "operation": "ADD",
-             "value": 2
-            }
-           ]
-          }
-         ],
-         "obscured": ""
+         "zone_spec": {
+          "name": "Warding Array",
+          "shape": "sphere",
+          "size_ft": 20,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "anchor_id": "self",
+          "triggers": [],
+          "inside": [
+           {
+            "id": "warding_array",
+            "who": "ally",
+            "name": "Warding Array",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "forced_movement",
+               "prone"
+              ],
+              "next": false
+             }
+            },
+            "modifiers": [
+             {
+              "field": "armor_class_vs_ranged",
+              "operation": "ADD",
+              "value": 2
+             }
+            ]
+           }
+          ]
+         }
         },
         {
-         "type": "temp_hp",
-         "applies_to": "allies_in_area",
-         "formula": "pb"
+         "type": "extra_targets",
+         "count": 99,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ],
+         "who": "ally",
+         "requires_state": "within 20",
+         "choose": false,
+         "range_ft": 6000,
+         "sight": false
         }
        ]
       },
@@ -1433,16 +2492,345 @@
         {
          "type": "zone",
          "applies_to": "creatures_in_area",
-         "duration": "one_minute",
-         "obscured": "heavy",
-         "owner_sees": true
+         "zone_spec": {
+          "name": "Concealment Array",
+          "shape": "sphere",
+          "size_ft": 20,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "anchor_id": "self",
+          "triggers": [],
+          "obscured": "heavy",
+          "owner_sees": true,
+          "team_sees": true,
+          "visual": {
+           "material": "concealment",
+           "sees": "outward"
+          },
+          "inside": [
+           {
+            "id": "concealment_array",
+            "who": "any",
+            "name": "Concealment Array",
+            "rule": {
+             "searched_from_outside": "DISADVANTAGE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Domain Armament: Detonation",
+       "needs": [
+        "domain_armament"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 99,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "acid",
+              "cold",
+              "fire",
+              "force",
+              "lightning",
+              "thunder"
+             ],
+             "dice": {
+              "count": 6,
+              "sides": 6
+             }
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "who": "hostile",
+         "requires_state": "near 20 Domain Armament",
+         "choose": false,
+         "range_ft": 6000,
+         "sight": false
+        }
+       ]
+      },
+      {
+       "label": "Domain Armament: Binding Array",
+       "needs": [
+        "domain_armament"
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "zone_spec": {
+          "name": "Binding Array",
+          "shape": "sphere",
+          "size_ft": 20,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "anchor_id": "area:Domain Armament",
+          "triggers": [
+           {
+            "who": "hostile",
+            "on": [
+             "enter",
+             "start"
+            ],
+            "effects": [
+             {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "on_fail": [
+               {
+                "type": "condition",
+                "condition": "restrained",
+                "applies_to": "target",
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ],
+              "on_success": [
+               {
+                "type": "speed",
+                "applies_to": "target",
+                "flat": -10,
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Domain Armament: Warding Array",
+       "needs": [
+        "domain_armament"
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "zone_spec": {
+          "name": "Warding Array",
+          "shape": "sphere",
+          "size_ft": 20,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "anchor_id": "area:Domain Armament",
+          "triggers": [],
+          "inside": [
+           {
+            "id": "warding_array",
+            "who": "ally",
+            "name": "Warding Array",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "forced_movement",
+               "prone"
+              ],
+              "next": false
+             }
+            },
+            "modifiers": [
+             {
+              "field": "armor_class_vs_ranged",
+              "operation": "ADD",
+              "value": 2
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "type": "extra_targets",
+         "count": 99,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ],
+         "who": "ally",
+         "requires_state": "near 20 Domain Armament",
+         "choose": false,
+         "range_ft": 6000,
+         "sight": false
+        }
+       ]
+      },
+      {
+       "label": "Domain Armament: Concealment Array",
+       "needs": [
+        "domain_armament"
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "zone_spec": {
+          "name": "Concealment Array",
+          "shape": "sphere",
+          "size_ft": 20,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "anchor_id": "area:Domain Armament",
+          "triggers": [],
+          "obscured": "heavy",
+          "owner_sees": true,
+          "team_sees": true,
+          "visual": {
+           "material": "concealment",
+           "sees": "outward"
+          },
+          "inside": [
+           {
+            "id": "concealment_array",
+            "who": "any",
+            "name": "Concealment Array",
+            "rule": {
+             "searched_from_outside": "DISADVANTAGE"
+            }
+           }
+          ]
+         }
         }
        ]
       }
+     ]
+    },
+    {
+     "name": "Inscribe Stored Technique",
+     "economy": "action",
+     "state": "array_awakening",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
      ],
-     "effects": []
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "area": {
+      "shape": "square",
+      "size_ft": 5,
+      "placed": true
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "zone_spec": {
+        "name": "Stored Technique",
+        "shape": "square",
+        "size_ft": 15,
+        "duration": {
+         "kind": "hours",
+         "amount": 8
+        },
+        "centre_object": {
+         "ac": "14",
+         "hp": "2*cl",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ]
+        },
+        "profile": {
+         "counts_as": [
+          "sigil"
+         ]
+        },
+        "trap": {
+         "kind": "sigil",
+         "reach_ft": 0,
+         "set_off_by": [
+          [
+           "A hostile creature comes within 5 feet",
+           "hostile",
+           "enter"
+          ],
+          [
+           "An ally comes within 5 feet",
+           "ally",
+           "enter"
+          ],
+          [
+           "What it is on takes damage",
+           "any",
+           "struck"
+          ],
+          [
+           "Your command word, within 30 feet",
+           "any",
+           "word"
+          ]
+         ],
+         "holds": {
+          "max_cp": 3,
+          "economies": [
+           "ACTION",
+           "BONUS_ACTION"
+          ],
+          "longest": "minute"
+         },
+         "most": 3
+        },
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "release_technique",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
     }
-   ]
+   ],
+   "use_limit": "text:once per scene"
   },
   "tianxia.subpath.qi.alchemical_cultivator.feature.healing_pill_mastery": {
    "text_sha256": "d9d222e9d8f3704e4836b97c2aaa3a42a67b9bc7bad5017c905213e3f175cca7",
@@ -15522,127 +16910,394 @@
   },
   "tianxia.subpath.qi.shugenja.feature.patron_spirit_s_favor": {
    "text_sha256": "c61b6faa37d5f3807320482478e014b8ea65373011008f153adeefd3d47f9e09",
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 2
-     }
-    ]
-   ],
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_aspect_technique",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "Patron",
-    "precondition": "",
-    "effects": [],
-    "options": [
-     {
-      "label": "Empower",
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 3,
-         "count_formula": null,
-         "sides": 8,
-         "bonus": null,
-         "bonus_formula": null
+   "cost": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Patron Spirit's Favor",
+       "count": 1,
+       "options": [
+        {
+         "label": "Empower: 3d8 more on its damage roll",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "self",
+           "roll": "damage",
+           "amount": "3d8",
+           "consume": "next",
+           "duration": "until_end_of_turn"
+          }
+         ]
         },
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 0,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
-        "origin": "model",
-        "on_hit_bonus": null
+        {
+         "label": "Empower: 3d8 more on its healing roll",
+         "effects": [
+          {
+           "type": "state",
+           "name": "favor_mend",
+           "label": "Its healing restores 3d8 more",
+           "applies_to": "self",
+           "duration": "turn"
+          },
+          {
+           "type": "after_technique",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.favor_mend"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Overwhelm: the first saving throw against it loses 1d4",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "self",
+           "roll": "save_dc",
+           "amount": "1d4",
+           "consume": "next",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        },
+        {
+         "label": "Drive: one push, pull or lift goes 10 feet farther",
+         "effects": [
+          {
+           "type": "state",
+           "name": "favor_drive",
+           "label": "Its push, pull or lift goes 10 feet farther",
+           "applies_to": "self",
+           "duration": "turn"
+          },
+          {
+           "type": "after_technique",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.favor_drive"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Shelter: a willing creature gains Temporary Hit Points",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "double_pb"
+            }
+           ],
+           "who": "ally",
+           "requires_state": "caught|within 10",
+           "range_ft": 300,
+           "choice_name": "Shelter"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "aspects": [
+      "$element"
+     ],
+     "powered": true,
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ],
+     "self": "not favor_widen",
+     "name": "Patron Spirit's Favor",
+     "limit": "once_per_turn",
+     "once_group": "patron_favor"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Patron Spirit's Favor",
+       "count": 1,
+       "options": [
+        {
+         "label": "Empower: 3d8 more on its damage roll",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "self",
+           "roll": "damage",
+           "amount": "3d8",
+           "consume": "next",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        },
+        {
+         "label": "Empower: 3d8 more on its healing roll",
+         "effects": [
+          {
+           "type": "state",
+           "name": "favor_mend",
+           "label": "Its healing restores 3d8 more",
+           "applies_to": "self",
+           "duration": "turn"
+          },
+          {
+           "type": "after_technique",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.favor_mend"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Overwhelm: the first saving throw against it loses 1d4",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "applies_to": "self",
+           "roll": "save_dc",
+           "amount": "1d4",
+           "consume": "next",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        },
+        {
+         "label": "Drive: one push, pull or lift goes 10 feet farther",
+         "effects": [
+          {
+           "type": "state",
+           "name": "favor_drive",
+           "label": "Its push, pull or lift goes 10 feet farther",
+           "applies_to": "self",
+           "duration": "turn"
+          },
+          {
+           "type": "after_technique",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.favor_drive"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Shelter: a willing creature gains Temporary Hit Points",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "double_pb"
+            }
+           ],
+           "who": "ally",
+           "requires_state": "caught|within 10",
+           "range_ft": 300,
+           "choice_name": "Shelter"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+     ],
+     "powered": true,
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ],
+     "self": "not favor_widen",
+     "name": "Patron Spirit's Favor",
+     "limit": "once_per_turn",
+     "once_group": "patron_favor"
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.favor_drive"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "away",
+       "heading": "$event"
+      }
+     ],
+     "by": "self",
+     "on": "any",
+     "self": "favor_drive",
+     "name": "Patron Spirit's Favor: Drive"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.favor_mend"
+      },
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
        }
-      ]
-     },
-     {
-      "label": "Widen",
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "self",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 10,
-        "on": "",
-        "duration": "special",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Drive",
-      "effects": [
-       {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "flat": 0,
-        "formula": "none",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 10,
-        "on": "",
-        "duration": "instant",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
-        "origin": "model_options"
-       }
-      ]
-     },
-     {
-      "label": "Shelter",
-      "effects": [
-       {
-        "type": "temp_hp",
-        "applies_to": "ally",
-        "flat": 0,
-        "formula": "double_pb",
-        "damage_types": [],
-        "ability": "none",
-        "condition": "none",
-        "distance_ft": 10,
-        "on": "",
-        "duration": "special",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:506",
-        "origin": "model_options"
-       }
-      ]
-     }
-    ]
-   },
+      }
+     ],
+     "by": "self",
+     "on": "any",
+     "self": "favor_mend",
+     "name": "Patron Spirit's Favor: Empower"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "after_technique",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.favor_widen"
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "aspects": [
+      "$element"
+     ],
+     "powered": true,
+     "self": "favor_widen",
+     "name": "Patron Spirit's Favor ends"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "after_technique",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.favor_widen"
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+     ],
+     "powered": true,
+     "self": "favor_widen",
+     "name": "Patron Spirit's Favor ends"
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You activate a Qi-powered technique carrying your Patron tag."
+    "trigger": null
    },
-   "use_limit": "once_per_turn",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Patron Spirit's Favor: Widen",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "use_limit": "once_per_turn",
+     "once_group": "patron_favor",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "favor_widen",
+       "label": "Your next Patron technique has a larger area",
+       "applies_to": "self",
+       "duration": "turn",
+       "area_for": {
+        "aspects": [
+         "$element"
+        ],
+        "of": [
+         "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
+        ],
+        "add": {
+         "line": 20,
+         "any": 10
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "pick_of": "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.emergency_vessel": {
    "text_sha256": "1a305d24bcb8663c328b1d6c65cbc5d32ef4716337b1c0bb2fb9be7e64ac6850",
@@ -15747,20 +17402,106 @@
      }
     ]
    ],
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "add_range_ft": 5,
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+    },
+    {
+     "type": "piercing_area",
+     "scoped_origin": true,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "creatures_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "piercing",
+          "force"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           4,
+           8
+          ],
+          [
+           11,
+           16,
+           6,
+           8
+          ],
+          [
+           17,
+           20,
+           8,
+           8
+          ]
+         ],
+         "owner_chooses_type": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "Dragon Through the Ranks",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Push it 10 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "away"
+            }
+           ]
+          },
+          {
+           "label": "Pull it 10 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "direction": "toward"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Meridian Gate",
+         "applies_to": "target",
+         "stacking": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -15773,169 +17514,9 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "options": [
-    {
-     "label": "Push",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "piercing",
-          "force"
-         ],
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           10,
-           4,
-           8
-          ],
-          [
-           11,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 10,
-         "direction": "away"
-        },
-        {
-         "type": "mark",
-         "mark": "Meridian Gate",
-         "applies_to": "target",
-         "stacking": 5,
-         "duration": {
-          "kind": "minutes",
-          "amount": 1
-         }
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
-      },
-      {
-       "type": "object_damage",
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
-       "damage_types": [
-        "piercing",
-        "force"
-       ],
-       "multiplier": 2,
-       "attack_roll": false
-      }
-     ]
-    },
-    {
-     "label": "Pull",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "piercing",
-          "force"
-         ],
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           10,
-           4,
-           8
-          ],
-          [
-           11,
-           16,
-           6,
-           8
-          ],
-          [
-           17,
-           20,
-           8,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 10,
-         "direction": "toward"
-        },
-        {
-         "type": "mark",
-         "mark": "Meridian Gate",
-         "applies_to": "target",
-         "stacking": 5,
-         "duration": {
-          "kind": "minutes",
-          "amount": 1
-         }
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
-      },
-      {
-       "type": "object_damage",
-       "dice": {
-        "count": 4,
-        "sides": 8
-       },
-       "damage_types": [
-        "piercing",
-        "force"
-       ],
-       "multiplier": 2,
-       "attack_roll": false
-      }
-     ]
-    }
-   ]
+   "automation_coverage": "FULL",
+   "options": null,
+   "ignores_half_cover": true
   },
   "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.heaven_anvil_impact": {
    "text_sha256": "13bf94423dfc9475235141a911a7211f4ebd6e75732aea6dd30782bcb0a68200",
@@ -16375,8 +17956,14 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "options": null
+   "automation_coverage": "FULL",
+   "options": null,
+   "conducts": [
+    {
+     "family": "maul",
+     "within_ft": 30
+    }
+   ]
   },
   "tianxia.subpath.qi.five_elements_cultivator.feature.perfect_cycle": {
    "text_sha256": "dfbfea95d838bc3f7ac4b1aa5da57be8bccc845bace4f71a0a9c26203bee0f91",
@@ -17817,11 +19404,17 @@
      "name": "one_cup_beneath_heaven",
      "label": "One Cup Beneath Heaven",
      "applies_to": "self",
-     "duration": "one_minute",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
      "free_use": [
       {
        "of": [
-        "Corrective Pour"
+        "Corrective Pour",
+        "Corrective Pour: Redirect the Breath",
+        "Corrective Pour: Recenter the Step",
+        "Corrective Pour: settle, clear or open"
        ],
        "once": "round",
        "costless": true
@@ -17831,12 +19424,23 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "One Cup Beneath Heaven",
      "duration": "one_minute",
-     "inside": [
+     "follows_owner": true
+    },
+    {
+     "type": "extra_targets",
+     "count": "pb",
+     "effects": [
       {
-       "id": "honored_guest",
-       "who": "ally",
-       "name": "Honored Guest",
+       "type": "state",
+       "name": "honored_guest",
+       "label": "Honored Guest",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
        "rule": {
         "save_against": {
          "mode": "ADVANTAGE",
@@ -17844,15 +19448,373 @@
           "charmed",
           "frightened",
           "possession",
+          "possessed",
+          "dream",
+          "memory",
+          "altered_memory",
+          "poison",
           "poisoned",
-          "diseased"
-         ],
-         "next": false
+          "disease",
+          "diseased",
+          "emotion"
+         ]
         }
        }
       }
      ],
-     "follows_owner": true
+     "choice_name": "Honored Guests",
+     "who": "any",
+     "requires_state": "friend",
+     "range_ft": 30,
+     "sight": false
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "The Correct Cup",
+         "count": 1,
+         "options": [
+          {
+           "label": "Restore 4d8 + key Hit Points",
+           "while_target": "not cup_1",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_1",
+             "label": "Has had this cup: Restore 4d8 + key Hit Points",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "healing",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "formula": "key_ability_modifier"
+            }
+           ]
+          },
+          {
+           "label": "Regain Cultivation Points equal to your Proficiency Bonus",
+           "while_target": "not cup_2",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_2",
+             "label": "Has had this cup: Regain Cultivation Points equal to your Proficiency Bonus",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "target",
+             "resource_id": "cp",
+             "formula": "pb"
+            }
+           ]
+          },
+          {
+           "label": "End one hostile condition of at most your level",
+           "while_target": "not cup_3",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_3",
+             "label": "Has had this cup: End one hostile condition of at most your level",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "hostile",
+             "spares_secret": true,
+             "choose_instance": true,
+             "on_success": "end",
+             "source_cl_at_most_mine": true
+            }
+           ]
+          },
+          {
+           "label": "Repeat a save with Advantage",
+           "while_target": "not cup_4",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_4",
+             "label": "Has had this cup: Repeat a save with Advantage",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "repeat_save",
+             "applies_to": "target",
+             "conditions": [
+              "poisoned",
+              "diseased",
+              "charmed",
+              "frightened",
+              "blinded",
+              "deafened",
+              "restrained",
+              "grappled",
+              "paralyzed",
+              "stunned",
+              "incapacitated",
+              "slowed",
+              "possessed",
+              "dreaming",
+              "unconscious"
+             ],
+             "count": "1",
+             "advantage": true
+            }
+           ]
+          },
+          {
+           "label": "Move 20 feet",
+           "while_target": "not cup_5",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_5",
+             "label": "Has had this cup: Move 20 feet",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "no_opportunity_attacks": true
+            }
+           ]
+          },
+          {
+           "label": "+2 AC",
+           "while_target": "not cup_6",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_6",
+             "label": "Has had this cup: +2 AC",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Immune to possession and unwilling Dream entry",
+           "while_target": "not cup_7",
+           "effects": [
+            {
+             "type": "state",
+             "name": "cup_7",
+             "label": "Has had this cup: Immune to possession and unwilling Dream entry",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            },
+            {
+             "type": "state",
+             "name": "cup_warded",
+             "label": "Immune to possession and unwilling Dream entry",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "rule": {
+              "condition_immunities": [
+               "possessed",
+               "dreaming"
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "choice_name": "The Correct Cup",
+       "allow_decline": true,
+       "who": "any",
+       "requires_state": "honored_guest",
+       "range_ft": 30,
+       "sight": false
+      }
+     ],
+     "by": "self",
+     "self": "one_cup_beneath_heaven",
+     "name": "The Correct Cup"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Heaven Receives the Guest",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain 2d8 Hit Points",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "label": "Regain 2 Cultivation Points",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "target",
+           "resource_id": "cp",
+           "flat": 2
+          }
+         ]
+        },
+        {
+         "label": "End one level of Exhaustion",
+         "while_target": "exhaustion",
+         "effects": [
+          {
+           "type": "exhaustion",
+           "applies_to": "target",
+           "amount": -1
+          }
+         ]
+        },
+        {
+         "label": "A new saving throw",
+         "while_target": "repeatable poisoned,diseased,charmed,frightened,blinded,deafened,restrained,grappled,paralyzed,stunned,incapacitated,slowed,possessed,dreaming,unconscious",
+         "effects": [
+          {
+           "type": "repeat_save",
+           "applies_to": "target",
+           "conditions": [
+            "poisoned",
+            "diseased",
+            "charmed",
+            "frightened",
+            "blinded",
+            "deafened",
+            "restrained",
+            "grappled",
+            "paralyzed",
+            "stunned",
+            "incapacitated",
+            "slowed",
+            "possessed",
+            "dreaming",
+            "unconscious"
+           ],
+           "count": "1",
+           "advantage": false
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "any",
+     "on": "any",
+     "subject": [
+      "honored_guest",
+      "not broke_restraint"
+     ],
+     "self": "one_cup_beneath_heaven",
+     "name": "Heaven Receives the Guest"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.broke_restraint"
+      }
+     ],
+     "by": "any",
+     "on": "any",
+     "subject": "broke_restraint",
+     "name": "Heaven Receives the Guest: a new turn"
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "effects": [
+      {
+       "type": "state",
+       "name": "broke_restraint",
+       "label": "Has acted against another",
+       "applies_to": "actor",
+       "duration": "one_minute"
+      }
+     ],
+     "by": "any",
+     "on": "enemy",
+     "actor": "honored_guest",
+     "name": "Heaven Receives the Guest: a hostile act"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "state",
+       "name": "broke_restraint",
+       "label": "Has acted against another",
+       "applies_to": "actor",
+       "duration": "one_minute"
+      }
+     ],
+     "by": "any",
+     "on": "enemy",
+     "actor": "honored_guest",
+     "name": "Heaven Receives the Guest: a hostile act"
     }
    ],
    "options": [],
@@ -17882,13 +19844,13 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "while_active": [
     {
-     "name": "The Correct Cup",
+     "name": "Read an Honored Guest",
      "economy": "no_action",
      "state": "one_cup_beneath_heaven",
      "use_limit": "once_per_turn",
@@ -17897,100 +19859,148 @@
       "feet": 30
      },
      "target": {
-      "text": "One Honored Guest in the aura"
+      "kind": "any_creature",
+      "requires_state": "honored_guest"
      },
-     "options": [
+     "effects": [
       {
-       "label": "Restore Hit Points",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        }
+       "type": "read_creature",
+       "applies_to": "target",
+       "facts": [
+        "conditions"
        ]
       },
       {
-       "label": "Regain Cultivation Points",
-       "effects": [
-        {
-         "type": "gain_resource",
-         "applies_to": "target",
-         "resource_id": "cp",
-         "formula": "pb"
-        }
-       ]
-      },
-      {
-       "label": "End one hostile condition",
-       "effects": [
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "conditions": [
-          "charmed",
-          "frightened",
-          "poisoned",
-          "restrained",
-          "grappled",
-          "blinded",
-          "deafened",
-          "stunned",
-          "paralyzed"
-         ],
-         "count": 1
-        }
-       ]
-      },
-      {
-       "label": "Repeat a save with Advantage",
-       "effects": [
-        {
-         "type": "repeat_save",
-         "applies_to": "target",
-         "conditions": [
-          "charmed",
-          "frightened",
-          "poisoned",
-          "restrained",
-          "stunned",
-          "paralyzed",
-          "blinded"
-         ],
-         "count": "1",
-         "advantage": true
-        }
-       ]
-      },
-      {
-       "label": "Move 20 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 20,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "label": "+2 AC",
-       "effects": [
-        {
-         "type": "ac_bonus",
-         "applies_to": "target",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
+       "type": "state",
+       "name": "cup_read",
+       "label": "Read by the Cup and Pulse",
+       "applies_to": "target",
+       "duration": "scene"
       }
+     ]
+    },
+    {
+     "name": "Last Cup Before Departure",
+     "economy": "no_action",
+     "free": true,
+     "state": "one_cup_beneath_heaven",
+     "once_group": "last_cup",
+     "use_limit": "once_per_scene",
+     "cost": [
+      [
+       {
+        "resource": "infusion_cup",
+        "amount": 1
+       }
+      ],
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
      ],
-     "effects": []
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "The triggering creature"
+     },
+     "activation": {
+      "button": false,
+      "trigger_reading": [
+       {
+        "kind": "ally_drop_to_zero",
+        "range_ft": 30,
+        "where": {
+         "subject": "honored_guest"
+        }
+       },
+       {
+        "kind": "drop_to_zero",
+        "where": {
+         "self": "honored_guest"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "target",
+       "keep": 1
+      }
+     ]
+    },
+    {
+     "name": "Last Cup Before Departure: hold down the hostile state",
+     "after": "condition_applied",
+     "economy": "no_action",
+     "free": true,
+     "state": "one_cup_beneath_heaven",
+     "once_group": "last_cup",
+     "use_limit": "once_per_scene",
+     "cost": [
+      [
+       {
+        "resource": "infusion_cup",
+        "amount": 1
+       }
+      ],
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "The triggering creature"
+     },
+     "activation": {
+      "button": false,
+      "trigger_reading": [
+       {
+        "kind": "ally_condition_gained",
+        "range_ft": 30,
+        "includes_self": true,
+        "conditions": [
+         "unconscious",
+         "possessed",
+         "incapacitated"
+        ],
+        "where": {
+         "subject": "honored_guest"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "any",
+       "choose_instance": true,
+       "on_success": "end",
+       "conditions": [
+        "unconscious",
+        "possessed",
+        "incapacitated"
+       ],
+       "by_cl_gap": [
+        [
+         0,
+         1
+        ]
+       ],
+       "else_save": true
+      }
+     ]
     }
    ]
   },
@@ -20664,13 +22674,573 @@
    "text_sha256": "dfbf94c58436d109148766e6759fe6adfb665bfdc49f9e747f9de6fd8800016e",
    "effects": [
     {
-     "type": "damage_modifier",
-     "applies_to": "ally",
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "formula": "key_ability_modifier"
+     "type": "if_lower_cl",
+     "by": 0,
+     "applies_to": "target",
+     "effects": [
+      {
+       "type": "negate_attack",
+       "contest": "attack",
+       "by": 5,
+       "on_less": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "on_success": []
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "aspect_check",
+       "name": "Cultivation Check",
+       "dc_of": "target_save_dc",
+       "applies_to": "target",
+       "on_success": [
+        {
+         "type": "negate_attack",
+         "contest": "attack",
+         "by": 5,
+         "on_less": [
+          {
+           "type": "damage_modifier",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier"
+          }
+         ],
+         "on_success": []
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "negate_attack",
+         "contest": "attack",
+         "by": 99,
+         "on_less": [
+          {
+           "type": "damage_modifier",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Tide Follows Tide",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Attack it with your other saber",
+         "while": "paired",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon",
+           "strike_with": "off_hand",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Attack another creature with your other saber",
+         "while": "paired",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "weapon",
+             "strike_with": "off_hand",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "weapon_damage": true
+              }
+             ]
+            }
+           ],
+           "who": "hostile",
+           "exclude_first": true,
+           "range_ft": 5,
+           "choice_name": "Tide Follows Tide"
+          }
+         ]
+        },
+        {
+         "label": "Attack it with your Domain Armament",
+         "while": "armament_assault",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_melee",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing",
+              "force"
+             ],
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               12,
+               1,
+               8
+              ],
+              [
+               13,
+               16,
+               2,
+               8
+              ],
+              [
+               17,
+               20,
+               3,
+               8
+              ]
+             ],
+             "owner_chooses_type": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "tide_follows_tide",
+     "limit": "once_per_turn",
+     "own_turn": true,
+     "unless": "two_seas_become_one"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Tide Follows Tide",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Attack it with your other saber",
+         "while": "paired",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon",
+           "strike_with": "off_hand",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Attack another creature with your other saber",
+         "while": "paired",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "weapon",
+             "strike_with": "off_hand",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "weapon_damage": true
+              }
+             ]
+            }
+           ],
+           "who": "hostile",
+           "exclude_first": true,
+           "range_ft": 5,
+           "choice_name": "Tide Follows Tide"
+          }
+         ]
+        },
+        {
+         "label": "Attack it with your Domain Armament",
+         "while": "armament_assault",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_melee",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing",
+              "force"
+             ],
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               12,
+               1,
+               8
+              ],
+              [
+               13,
+               16,
+               2,
+               8
+              ],
+              [
+               17,
+               20,
+               3,
+               8
+              ]
+             ],
+             "owner_chooses_type": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "tide_follows_tide",
+     "limit": "once_per_turn",
+     "own_turn": true,
+     "unless": "two_seas_become_one"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Tide Follows Tide",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Attack it with your other saber",
+         "while": "paired",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon",
+           "strike_with": "off_hand",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Attack another creature with your other saber",
+         "while": "paired",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "weapon",
+             "strike_with": "off_hand",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "weapon_damage": true
+              }
+             ]
+            }
+           ],
+           "who": "hostile",
+           "exclude_first": true,
+           "range_ft": 5,
+           "choice_name": "Tide Follows Tide"
+          }
+         ]
+        },
+        {
+         "label": "Attack it with your Domain Armament",
+         "while": "armament_assault",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_melee",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing",
+              "force"
+             ],
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               12,
+               1,
+               8
+              ],
+              [
+               13,
+               16,
+               2,
+               8
+              ],
+              [
+               17,
+               20,
+               3,
+               8
+              ]
+             ],
+             "owner_chooses_type": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "tide_follows_tide",
+     "limit": "once_per_turn",
+     "own_turn": true,
+     "while": "two_seas_become_one"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Tide Follows Tide",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Attack it with your other saber",
+         "while": "paired",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon",
+           "strike_with": "off_hand",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Attack another creature with your other saber",
+         "while": "paired",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "weapon",
+             "strike_with": "off_hand",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "weapon_damage": true
+              }
+             ]
+            }
+           ],
+           "who": "hostile",
+           "exclude_first": true,
+           "range_ft": 5,
+           "choice_name": "Tide Follows Tide"
+          }
+         ]
+        },
+        {
+         "label": "Attack it with your Domain Armament",
+         "while": "armament_assault",
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "cultivation_melee",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing",
+              "force"
+             ],
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               12,
+               1,
+               8
+              ],
+              [
+               13,
+               16,
+               2,
+               8
+              ],
+              [
+               17,
+               20,
+               3,
+               8
+              ]
+             ],
+             "owner_chooses_type": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "tide_follows_tide",
+     "limit": "once_per_turn",
+     "own_turn": true,
+     "while": "two_seas_become_one"
+    },
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "disarmed"
+     ]
     }
    ],
    "modifier": null,
@@ -20679,12 +23249,14 @@
     "requirement": null,
     "source": "printed_action_type",
     "trigger": "A creature you can perceive hits you or an ally within 5 feet of your Falling Saber",
-    "trigger_reading": {
-     "kind": "ally_damaged",
-     "range_ft": 5,
-     "includes_self": true,
-     "attack": true
-    }
+    "trigger_reading": [
+     {
+      "kind": "ally_hit",
+      "range_ft": 5,
+      "includes_self": true,
+      "allies": true
+     }
+    ]
    },
    "cost": [
     [
@@ -20701,42 +23273,9 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "while_active": [],
-   "answers": [
-    {
-     "activation": {
-      "economy": "no_action",
-      "trigger": "Your Rising Saber hits a creature",
-      "trigger_reading": {
-       "kind": "own_hit",
-       "where": {
-        "with": [
-         "saber"
-        ]
-       }
-      }
-     },
-     "cost": [
-      [
-       {
-        "resource": "qi",
-        "amount": 1
-       }
-      ]
-     ],
-     "use_limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "saber",
-       "count": 1,
-       "on_hit": []
-      }
-     ],
-     "name": "Tide Follows Tide"
-    }
-   ]
+   "automation_coverage": "FULL",
+   "while_active": null,
+   "answers": null
   },
   "tianxia.subpath.qi.poison_cultivator.feature.poison_touch": {
    "text_sha256": "278808c5e9103efd34459fce97d2238550ec9ee9a29e80fa7a7e7cad2cb4a53d",

@@ -827,7 +827,8 @@
    "automation_coverage": "FULL",
    "free": true,
    "once": "turn",
-   "once_group": "weighted_strike"
+   "once_group": "weighted_strike",
+   "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE"
   },
   "tianxia.talent.gravity.weight_arts_counters#light_body_rush": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -972,7 +973,8 @@
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "on": "the next Opportunity Attack it makes"
       }
-     ]
+     ],
+     "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE"
     }
    ]
   },

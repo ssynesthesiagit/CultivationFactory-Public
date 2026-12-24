@@ -451,6 +451,10 @@ def resolve_escape_save(engine: Any, escaper: Any, ability: str, dc: int, source
     result = engine._roll_save(escaper, str(ability).upper(), int(dc), source,
                                extra_mode=next(iter(modes)) if len(modes) == 1 else None)
     success = result.total >= int(dc)
+    if not success:
+        from .posture import stayed_held
+
+        stayed_held(engine, escaper, grips, source)
     return success
 
 
@@ -537,6 +541,10 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
                              payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": success,
                                       **({"ability": ability, "skill": selected_skill} if ability else escape_skill_metadata(effect)),
                                       **({"check": check_name} if check_name else {})})
+    if escape_hooks and not success:
+        from .posture import stayed_held
+
+        stayed_held(ctx.engine, ctx.actor, grips, ctx.source)
     return success
 
 

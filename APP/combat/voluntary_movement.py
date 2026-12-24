@@ -156,7 +156,8 @@ def approach_restriction(engine: Any, actor: Any, start: Any, destination: Any) 
 #   attack_bar    {"applies_to": "target", "avoid": "ally", "duration": ...}
 #
 # avoid names the creature to keep away from: "source" is the ability's user,
-# "ally" is chosen through the owner's bounded choice. movement_bar puts
+# "ally" is chosen through the owner's bounded choice; with "area" that choice also holds the middle and the
+# edge of the user's area that counts as this and that the creature stands in. movement_bar puts
 # condition:typed.no_approach on the creature and gate rejects a Move path whose
 # next step moves nearer. A typed movement and a forced push or pull are not
 # "willingly move" and are untouched. attack_bar gives the next attack against
@@ -229,12 +230,21 @@ def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
                      and (row["avoid"] == "any" or other.team_id == ctx.actor.team_id and other is not ctx.actor)
                      and stealth.sees(engine, subject, other)),
                     key=lambda other: (engine._distance_actor_to_actor(subject, other), other.entity_id))
+    places = {}
+    if row.get("area"):
+        from . import zones
+
+        for zone in zones.typed_zones(engine):
+            if zone.owner_id == ctx.actor.entity_id and zone.trigger_profile.get("counts_as") == row["area"] and zones._inside(engine, subject, zone):
+                at = zone.center.model_dump(mode="json")
+                places = {"eye": {"near": at, "label": "Cannot willingly move closer to the Eye"},
+                          "exit": {"far": at, "label": "Cannot willingly move closer to an exit"}}
     ids = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, 'RED_LINE_ALLY', ctx.source, subject.entity_id),
-        ctx.actor, 'choice:needle.red_line_ally', [a.entity_id for a in allies],
-        labels={a.entity_id: a.display_name for a in allies},
+        ctx.actor, 'choice:needle.red_line_ally', [*(a.entity_id for a in allies), *places],
+        labels={**{a.entity_id: a.display_name for a in allies}, **({"eye": "The Eye", "exit": "The way out"} if places else {})},
         prompt=f"{ctx.action.display_name}: whom may {subject.display_name} not move closer to?",
         name=ctx.action.display_name, target_id=subject.entity_id, maximum=1, allow_decline=True)
-    return engine.state.actors[ids[0]] if ids else None
+    return (places.get(ids[0]) or engine.state.actors[ids[0]]) if ids else None
 
 
 def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
@@ -245,6 +255,10 @@ def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
             continue
         avoided = chosen(ctx, subject, row)
         if avoided is None:
+            continue
+        if isinstance(avoided, dict):
+            ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id, data=avoided,
+                                        expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN")
             continue
         ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
@@ -286,6 +300,13 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
                        for step in (*candidate.canonical_path, candidate.destination)):
                     return False
         if held.condition_id != CONDITION:
+            continue
+        if at := held.data.get("near") or held.data.get("far"):  # a place: no step nearer to it, or none farther from it
+            from .gate2_runtime_models import Position
+
+            away = [engine.grid.distance_ft(step, Position(**at)) for step in (actor.position, *candidate.canonical_path, candidate.destination)]
+            if any(two < one if held.data.get("near") else two > one for one, two in zip(away, away[1:])):
+                return False
             continue
         avoided = engine.state.actors.get(str((held.data or {}).get("avoid") or ""))
         if avoided is None or not avoided.active:

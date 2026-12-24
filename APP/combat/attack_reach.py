@@ -39,7 +39,10 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
             base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
         elif typed.get('weapon') and int(typed.get('range_ft') or 0) > 5:
             base = max([int(base)] + [int(row['ranged_range_ft']) for row in rows if row.get('ranged_range_ft')])
-            base += farther(engine, actor)
+            base = farther(engine, actor, int(base))
+        elif engine.state.current_actor_id == actor.entity_id and typed.get('weapon') and melee(action) \
+                and (longer := [row for row in _traits(engine, actor, 'turn_reach') if suits(typed, {row['group']})]):
+            base = int(base) + sum(int(row['ft']) for row in longer) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
         elif rows and melee(action) and any(row.get('melee_plus_ft') for row in rows):
             base = int(base) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
         elif int(base) > 5 and suits(typed, {'reach'}) and any('reach' in (row.get('weapon_loses') or ()) for row in rows):
@@ -53,11 +56,14 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
     return None if base is None else int(base)
 
 
-def farther(engine, actor):
-    """The feet a condition adds to the ranges of its ranged weapon attacks (rule "ranged_plus_ft")."""
+def farther(engine, actor, base):
+    """A range of its ranged weapon attacks as conditions change it (rules "ranged_plus_ft", and "ranged_percent": 150 for half again as far)."""
     from .typed_executor import condition_rules
 
-    return sum(int(row.get('ranged_plus_ft') or 0) for row in condition_rules(actor, engine=engine))
+    rows = condition_rules(actor, engine=engine)
+    for row in rows:
+        base = base * (row.get('ranged_percent') or 100) // 100
+    return base + sum(int(row.get('ranged_plus_ft') or 0) for row in rows)
 
 
 def spec_maximum(engine, actor, source, spec):

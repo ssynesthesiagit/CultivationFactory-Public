@@ -16,78 +16,77 @@
    ],
    "effects": [
     {
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "only": true
+    },
+    {
      "type": "attack",
      "attack_kind": "weapon",
+     "strike_with": "ranged",
      "count": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16539",
-     "origin": "reviewed",
      "on_hit": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "weapon_damage": true,
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16543",
-       "origin": "reviewed"
-      },
-      {
        "type": "save",
-       "applies_to": "target",
        "ability": "con",
        "dc": "technique_save_dc",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16544",
-       "origin": "reviewed",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "choose_effects",
          "name": "Counter-Battery Shot",
-         "result": "failed Constitution saving throw",
          "count": 1,
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16546",
-         "origin": "reviewed",
          "options": [
           {
-           "label": "The triggering attack is made with Disadvantage",
+           "label": "The triggering attack has Disadvantage",
            "effects": [
             {
              "type": "disadvantage",
              "applies_to": "attacker",
              "roll_target": {
-              "kind": "attack",
-              "preview": {
-               "kind": "attack",
-               "group": "attack"
-              }
+              "kind": "attack"
              },
              "on": "the triggering attack",
-             "duration": "instant",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16548",
-             "origin": "model_options"
+             "duration": "instant"
             }
            ]
           },
           {
-           "label": "Subtract 1d4 from the triggering feature's first DC",
-           "effects": []
+           "label": "-1d4 on its first saving throw DC",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "roll": "save_dc",
+             "amount": "-1d4",
+             "consume": "next",
+             "duration": "until_end_of_turn"
+            }
+           ]
           },
           {
-           "label": "The source cannot use a Remote Technique Origin",
-           "effects": []
+           "label": "Its feature cannot start from anywhere but itself",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "no_remote_origin",
+             "applies_to": "target",
+             "duration": "until_end_of_turn",
+             "condition_data": {
+              "label": "Cannot act through a remote origin",
+              "rule": {
+               "no_remote_origin": true
+              }
+             }
+            }
+           ]
           },
           {
-           "label": "Concentration saving throw against your Cultivation Save DC",
+           "label": "It saves to keep Concentration",
            "effects": [
             {
              "type": "concentration_save",
-             "applies_to": "target",
-             "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16551",
-             "origin": "model_options"
+             "applies_to": "target"
             }
            ]
           }
@@ -98,15 +97,12 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:16555",
-         "origin": "reviewed",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
         }
        ]
       }
-     ],
-     "on_miss": []
+     ]
     }
    ],
    "activation": {
@@ -135,13 +131,142 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "needs": "platform_mode"
    },
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "conducts": [
+    {
+     "family": "bow",
+     "longer": true,
+     "needs": "platform_mode",
+     "before": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "only": true
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Platform Mode",
+     "state": "domain_armament",
+     "unless": "platform_mode",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "armament_mode",
+       "name": "Domain Armament mode",
+       "per": "turn"
+      },
+      {
+       "type": "state",
+       "name": "platform_mode",
+       "label": "Platform Mode",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "ends": [
+        "armament_assault",
+        "armament_guard"
+       ],
+       "rule": {
+        "half_cover_ignored": true,
+        "cover_ignored": true,
+        "ranged_percent": 200
+       }
+      }
+     ]
+    },
+    {
+     "name": "Leave Platform Mode",
+     "state": "platform_mode",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "armament_mode",
+       "name": "Domain Armament mode",
+       "per": "turn"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.platform_mode"
+      },
+      {
+       "type": "state",
+       "name": "armament_assault",
+       "label": "Domain Armament: Assault",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "name": "Remote Draw",
+     "state": "platform_mode",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 600
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "only": true
+      },
+      {
+       "type": "attack",
+       "attack_kind": "weapon",
+       "count": 1,
+       "on_hit": []
+      }
+     ],
+     "weapon_delivery": {
+      "kind": "ranged",
+      "family": "bow",
+      "special_attack": true
+     }
+    },
+    {
+     "name": "Move the Platform",
+     "state": "platform_mode",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "use_limit": "once per turn",
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 20,
+       "choice": "domain_armament",
+       "label": "Move the Platform"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.myriad_venom_sovereign": {
    "text_sha256": "b871634aa5c52192607ae315e99713b428db1b1f6af56e7a74d956678b8babcd",
@@ -155,8 +280,7 @@
     [
      {
       "resource": "qi",
-      "amount": 10,
-      "amount_formula": null
+      "amount": 10
      }
     ]
    ],
@@ -167,10 +291,1332 @@
    "area": {
     "shape": "cylinder",
     "size_ft": 40,
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20083",
-    "source": "text"
+    "height_ft": 40
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "myriad_venom_kingdom",
+     "label": "Ten-Thousand-Poison Kingdom",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Three Venom Strains",
+     "count": 3,
+     "applies_to": "self",
+     "options": [
+      {
+       "label": "Furnace Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_furnace",
+         "label": "Ten Thousand Poison Kingdom holds Furnace Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Frost Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_frost",
+         "label": "Ten Thousand Poison Kingdom holds Frost Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Blood Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_blood",
+         "label": "Ten Thousand Poison Kingdom holds Blood Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Mind Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_mind",
+         "label": "Ten Thousand Poison Kingdom holds Mind Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Spirit Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_spirit",
+         "label": "Ten Thousand Poison Kingdom holds Spirit Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Bone Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_bone",
+         "label": "Ten Thousand Poison Kingdom holds Bone Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Dream Venom",
+       "effects": [
+        {
+         "type": "state",
+         "name": "strain_dream",
+         "label": "Ten Thousand Poison Kingdom holds Dream Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "choose_effects",
+     "name": "Active Venom Strain",
+     "count": 1,
+     "applies_to": "self",
+     "options": [
+      {
+       "label": "Furnace Venom",
+       "while": [
+        "strain_furnace",
+        "not kingdom_furnace"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_frost"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_blood"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_mind"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_spirit"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_bone"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_dream"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_furnace",
+         "label": "Ten Thousand Poison Kingdom: Furnace Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Frost Venom",
+       "while": [
+        "strain_frost",
+        "not kingdom_frost"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_furnace"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_blood"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_mind"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_spirit"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_bone"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_dream"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_frost",
+         "label": "Ten Thousand Poison Kingdom: Frost Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Blood Venom",
+       "while": [
+        "strain_blood",
+        "not kingdom_blood"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_furnace"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_frost"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_mind"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_spirit"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_bone"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_dream"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_blood",
+         "label": "Ten Thousand Poison Kingdom: Blood Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Mind Venom",
+       "while": [
+        "strain_mind",
+        "not kingdom_mind"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_furnace"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_frost"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_blood"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_spirit"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_bone"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_dream"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_mind",
+         "label": "Ten Thousand Poison Kingdom: Mind Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Spirit Venom",
+       "while": [
+        "strain_spirit",
+        "not kingdom_spirit"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_furnace"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_frost"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_blood"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_mind"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_bone"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_dream"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_spirit",
+         "label": "Ten Thousand Poison Kingdom: Spirit Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Bone Venom",
+       "while": [
+        "strain_bone",
+        "not kingdom_bone"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_furnace"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_frost"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_blood"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_mind"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_spirit"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_dream"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_bone",
+         "label": "Ten Thousand Poison Kingdom: Bone Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Dream Venom",
+       "while": [
+        "strain_dream",
+        "not kingdom_dream"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_furnace"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_frost"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_blood"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_mind"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_spirit"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.kingdom_bone"
+        },
+        {
+         "type": "state",
+         "name": "kingdom_dream",
+         "label": "Ten Thousand Poison Kingdom: Dream Venom is active",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Ten Thousand Poison Kingdom",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "who": "hostile",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "per_turn": true,
+       "effects": [
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_furnace"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "plague_furnace",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Furnace Plague: it spends no more Cultivation Points in a turn than the poisoner's Proficiency Bonus",
+                "rule": {
+                 "cp_cap": {
+                  "most": "pb",
+                  "per": "turn"
+                 }
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Furnace Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "furnace venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_frost"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "cold",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "becomes": 0,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Frost Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "frost venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_blood"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "necrotic",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "healing_reduction",
+               "applies_to": "target",
+               "amount": "none",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Blood Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "blood venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_mind"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "psychic",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "lose_concentration",
+               "applies_to": "target"
+              },
+              {
+               "type": "condition",
+               "condition": "plague_mind",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Mind Plague: it cannot concentrate",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Mind Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "mind venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_spirit"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force",
+              "necrotic",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "plague_spirit",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Spirit Plague: no incorporeal form, possession, soul projection or teleport",
+                "rule": {
+                 "no_teleport": true,
+                 "bars_named": [
+                  "possession",
+                  "possess",
+                  "incorporeal",
+                  "spirit projection",
+                  "soul projection"
+                 ]
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Spirit Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "spirit venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_bone"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "acid",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "suppress_resistance",
+               "applies_to": "target",
+               "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing"
+               ],
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Bone Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "bone venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "kingdom_dream"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "psychic",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "plague_dream",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Dazed: an Action or a Bonus Action, not both, and no Reactions",
+                "rule": {
+                 "one_act": true,
+                 "no_reactions": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Dream Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "dream venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "kingdom_core",
+       "who": "hostile",
+       "is": "marked 3 venom stage",
+       "name": "Sovereign-Infected in the Kingdom: regains no Cultivation Points and spends no more at once than the poisoner's Proficiency Bonus",
+       "rule": {
+        "no_cp_regain": true,
+        "cp_cap": {
+         "most": "pb"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Active Venom Strain",
+       "count": 1,
+       "applies_to": "self",
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Furnace Venom",
+         "while": [
+          "strain_furnace",
+          "not kingdom_furnace"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_frost"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_blood"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_mind"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_spirit"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_bone"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_dream"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_furnace",
+           "label": "Ten Thousand Poison Kingdom: Furnace Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        },
+        {
+         "label": "Frost Venom",
+         "while": [
+          "strain_frost",
+          "not kingdom_frost"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_furnace"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_blood"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_mind"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_spirit"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_bone"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_dream"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_frost",
+           "label": "Ten Thousand Poison Kingdom: Frost Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        },
+        {
+         "label": "Blood Venom",
+         "while": [
+          "strain_blood",
+          "not kingdom_blood"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_furnace"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_frost"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_mind"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_spirit"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_bone"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_dream"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_blood",
+           "label": "Ten Thousand Poison Kingdom: Blood Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        },
+        {
+         "label": "Mind Venom",
+         "while": [
+          "strain_mind",
+          "not kingdom_mind"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_furnace"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_frost"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_blood"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_spirit"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_bone"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_dream"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_mind",
+           "label": "Ten Thousand Poison Kingdom: Mind Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        },
+        {
+         "label": "Spirit Venom",
+         "while": [
+          "strain_spirit",
+          "not kingdom_spirit"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_furnace"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_frost"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_blood"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_mind"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_bone"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_dream"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_spirit",
+           "label": "Ten Thousand Poison Kingdom: Spirit Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        },
+        {
+         "label": "Bone Venom",
+         "while": [
+          "strain_bone",
+          "not kingdom_bone"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_furnace"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_frost"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_blood"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_mind"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_spirit"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_dream"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_bone",
+           "label": "Ten Thousand Poison Kingdom: Bone Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        },
+        {
+         "label": "Dream Venom",
+         "while": [
+          "strain_dream",
+          "not kingdom_dream"
+         ],
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_furnace"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_frost"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_blood"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_mind"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_spirit"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.kingdom_bone"
+          },
+          {
+           "type": "state",
+           "name": "kingdom_dream",
+           "label": "Ten Thousand Poison Kingdom: Dream Venom is active",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "any",
+     "on": "any",
+     "self": "myriad_venom_kingdom",
+     "name": "Change the active Venom Strain"
+    }
+   ],
    "modifier": {
     "effects": [],
     "group": "",
@@ -190,639 +1636,140 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "options": [
-    {
-     "label": "Furnace Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "fire",
-              "poison"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Frost Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "cold",
-              "poison"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "speed",
-               "applies_to": "target",
-               "becomes": 0,
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -5,
-             "duration": "one_minute",
-             "stacking": 3
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Blood Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic",
-              "poison"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "healing_reduction",
-               "applies_to": "target",
-               "amount": "none",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "healing_reduction",
-             "applies_to": "target",
-             "amount": "pb",
-             "duration": "one_minute"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Mind Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "psychic",
-              "poison"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "ongoing",
-               "condition": "scattered_mind",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "rule": {
-                "no_concentration": true
-               }
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Spirit Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "psychic",
-              "necrotic"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "condition",
-               "condition": "cannot_willingly_teleport",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "deny_invisible",
-             "applies_to": "target",
-             "duration": "one_minute"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Bone Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "poison",
-              "bludgeoning"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "suppress_resistance",
-               "applies_to": "target",
-               "damage_types": [
-                "bludgeoning",
-                "piercing",
-                "slashing"
-               ],
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN"
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 2,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "ac_bonus",
-               "applies_to": "target",
-               "flat": -1,
-               "duration": "one_minute"
-              }
-             ],
-             "harmful": true
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    },
-    {
-     "label": "Dream Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "psychic",
-              "poison"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
-              {
-               "type": "ongoing",
-               "condition": "dream_venom_daze",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "rule": {
-                "no_reactions": true,
-                "no_bonus_actions": true
-               }
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "myriad_venom_kingdom",
-       "label": "Myriad Venom Kingdom",
-       "applies_to": "self",
-       "duration": "concentration"
-      }
-     ]
-    }
-   ],
+   "automation_coverage": "FULL",
+   "options": null,
    "while_active": [
     {
      "name": "Poison the Core",
      "economy": "no_action",
      "state": "myriad_venom_kingdom",
-     "use_limit": "text:once per scene",
+     "use_limit": "once_per_scene",
      "range": {
       "kind": "feet",
-      "feet": 120
+      "feet": 1000
+     },
+     "target": {
+      "kind": "enemy",
+      "requires_state": [
+       "marked 3 venom stage",
+       "inside Ten Thousand Poison Kingdom"
+      ],
+      "text": "One Sovereign-Infected creature inside"
      },
      "effects": [
       {
-       "type": "save",
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
+       "type": "choose_effects",
+       "name": "Poison the Core",
+       "count": 1,
+       "options": [
         {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "holder",
-         "choose_instance": true,
-         "defensive_only": true
+         "label": "One system of its cultivation",
+         "effects": [
+          {
+           "type": "choose_system",
+           "applies_to": "target",
+           "name": "Poison the Core",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "core_poisoned",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "$label is poisoned",
+                "rule": {
+                 "bars_system": [
+                  "$system"
+                 ]
+                }
+               },
+               "duration": "one_minute",
+               "repeat_save": {
+                "ability": "con",
+                "when": "end",
+                "failures": 3
+               }
+              }
+             ],
+             "on_success": [
+              {
+               "type": "condition",
+               "condition": "core_poisoned",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "$label is poisoned",
+                "rule": {
+                 "bars_system": [
+                  "$system"
+                 ]
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "advantage_if_higher": 1,
+             "disadvantage_if_lower": 6
+            }
+           ]
+          }
+         ]
         },
         {
-         "type": "condition",
-         "condition": "no_cp_regain",
-         "applies_to": "target",
-         "duration": "one_minute",
-         "repeat_save": {
-          "ability": "CON",
-          "when": "end"
-         }
-        }
-       ],
-       "on_success": [
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "actor_start",
-         "choose_instance": true,
-         "defensive_only": true
-        },
-        {
-         "type": "condition",
-         "condition": "no_cp_regain",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "label": "All its Cultivation Point recovery",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "core_poisoned",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its Cultivation Point recovery is poisoned",
+              "rule": {
+               "no_cp_regain": true
+              }
+             },
+             "duration": "one_minute",
+             "repeat_save": {
+              "ability": "con",
+              "when": "end",
+              "failures": 3
+             }
+            }
+           ],
+           "on_success": [
+            {
+             "type": "condition",
+             "condition": "core_poisoned",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its Cultivation Point recovery is poisoned",
+              "rule": {
+               "no_cp_regain": true
+              }
+             },
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "advantage_if_higher": 1,
+           "disadvantage_if_lower": 6
+          }
+         ]
         }
        ]
       }
-     ],
-     "target": {
-      "kind": "enemy",
-      "requires_mark": "Venom Stage",
-      "mark_count": 3,
-      "text": "One Sovereign-Infected creature"
-     }
+     ]
     }
    ]
   },
@@ -860,9 +1807,11 @@
     "kind": "instant"
    },
    "use_limit": "once_per_round",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
+     "name": "Storm Opening",
+     "free": true,
      "activation": {
       "economy": "no_action",
       "trigger": "Initiative is rolled",
@@ -870,50 +1819,130 @@
        "kind": "initiative"
       }
      },
-     "cost": [],
      "use_limit": "text:once per scene",
      "effects": [
       {
-       "type": "movement",
+       "type": "choose_effects",
+       "name": "Storm Opening",
+       "count": 1,
+       "allow_decline": true,
        "applies_to": "self",
-       "distance_ft": 10,
-       "no_opportunity_attacks": true
+       "options": [
+        {
+         "label": "Move up to 10 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Stand up",
+         "while": "prone",
+         "effects": [
+          {
+           "type": "stand_up",
+           "applies_to": "self"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Draw or stow a weapon",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "draw",
+            "stow"
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "extra_targets",
        "count": 1,
        "effects": [
         {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 10,
-         "no_opportunity_attacks": true
+         "type": "choose_effects",
+         "name": "Storm Opening",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Move up to 10 feet",
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "no_opportunity_attacks": true
+            }
+           ]
+          },
+          {
+           "label": "Stand up",
+           "while_target": "prone",
+           "effects": [
+            {
+             "type": "stand_up",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "label": "Draw or stow a weapon",
+           "effects": [
+            {
+             "type": "handle_item",
+             "applies_to": "target",
+             "ways": [
+              "draw",
+              "stow"
+             ]
+            }
+           ]
+          }
+         ]
         }
        ],
        "who": "ally",
-       "range_ft": 30
+       "exclude_self": true,
+       "range_ft": 30,
+       "choice_name": "Storm Opening"
       }
-     ],
-     "name": "Storm Opening"
+     ]
     }
    ]
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow": {
    "text_sha256": "fa37c8039d256de408f954dd66e8afdb461c3d386129024d99846eaa6642bd71",
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 2
-     }
-    ]
-   ],
+   "cost": [],
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -921,213 +1950,451 @@
    },
    "effects": [
     {
-     "type": "healing",
-     "applies_to": "target",
-     "dice": {
-      "count": 2,
-      "sides": 8
-     },
-     "formula": "key_ability_modifier"
-    },
-    {
-     "type": "if_state",
-     "names": [
-      "yin_current",
-      "ultimate_unity"
-     ],
-     "applies_to": "self",
+     "type": "on_event",
+     "event": "own_turn_start",
      "effects": [
       {
-       "type": "temp_hp",
+       "type": "choose_effects",
+       "name": "Balanced Flow",
+       "count": 1,
+       "options": [
+        {
+         "label": "Yin Current: your techniques slow",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.yang_current"
+          },
+          {
+           "type": "state",
+           "name": "yin_current",
+           "label": "Yin Current",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Yang Current: your techniques deal or heal more",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.yin_current"
+          },
+          {
+           "type": "state",
+           "name": "yang_current",
+           "label": "Yang Current",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "self": "not ultimate_unity"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "last_yang"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.last_yang"
+        },
+        {
+         "type": "if_state",
+         "names": [
+          "harmony_gained"
+         ],
+         "applies_to": "self",
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.harmony",
+           "flat": 1
+          },
+          {
+           "type": "state",
+           "name": "harmony_gained",
+           "label": "Harmony gained this turn",
+           "applies_to": "self",
+           "duration": "turn"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "last_yin",
+       "label": "Your latest aligned technique was Yin-aligned",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ],
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.yin",
+      "tianxia.aspect.ice",
+      "tianxia.aspect.dark",
+      "tianxia.aspect.shadow",
+      "tianxia.aspect.death",
+      "tianxia.aspect.illusion",
+      "tianxia.aspect.hunger",
+      "tianxia.aspect.water"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "last_yin"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.last_yin"
+        },
+        {
+         "type": "if_state",
+         "names": [
+          "harmony_gained"
+         ],
+         "applies_to": "self",
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.harmony",
+           "flat": 1
+          },
+          {
+           "type": "state",
+           "name": "harmony_gained",
+           "label": "Harmony gained this turn",
+           "applies_to": "self",
+           "duration": "turn"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "last_yang",
+       "label": "Your latest aligned technique was Yang-aligned",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ],
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.yang",
+      "tianxia.aspect.fire",
+      "tianxia.aspect.radiance",
+      "tianxia.aspect.lightning",
+      "tianxia.aspect.magma",
+      "tianxia.aspect.life",
+      "tianxia.aspect.force",
+      "tianxia.aspect.destruction"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "last_yang"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.last_yang"
+        },
+        {
+         "type": "if_state",
+         "names": [
+          "harmony_gained"
+         ],
+         "applies_to": "self",
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.harmony",
+           "flat": 1
+          },
+          {
+           "type": "state",
+           "name": "harmony_gained",
+           "label": "Harmony gained this turn",
+           "applies_to": "self",
+           "duration": "turn"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "state",
+       "name": "last_yin",
+       "label": "Your latest aligned technique was Yin-aligned",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow"
+     ],
+     "answers_own": true
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "name": "Yin Current",
+     "self": [
+      "yin_current|ultimate_unity"
+     ],
+     "once_group": "yin_current",
+     "technique": true,
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -10,
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "name": "Yin Current",
+     "self": [
+      "yin_current|ultimate_unity"
+     ],
+     "once_group": "yin_current",
+     "technique": true,
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "formula": "pb",
+       "on_hit_bonus": null
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "name": "Yang Current",
+     "self": [
+      "yang_current|ultimate_unity"
+     ],
+     "once_group": "yang_current",
+     "technique": true,
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "effects": [
+      {
+       "type": "healing",
        "applies_to": "target",
        "formula": "pb"
       }
-     ]
-    },
-    {
-     "type": "if_state",
-     "names": [
-      "yang_current",
-      "ultimate_unity"
      ],
-     "applies_to": "self",
-     "effects": [
-      {
-       "type": "movement",
-       "applies_to": "target",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "damaged",
      "by": "self",
-     "on": "enemy",
-     "technique": true,
-     "limit": "once_per_turn",
-     "name": "Yin Current",
-     "effects": [
-      {
-       "type": "if_state",
-       "names": [
-        "yin_current",
-        "ultimate_unity"
-       ],
-       "applies_to": "self",
-       "effects": [
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "damaged",
-     "by": "self",
-     "on": "enemy",
-     "technique": true,
-     "limit": "once_per_turn",
+     "on": "any",
      "name": "Yang Current",
-     "effects": [
-      {
-       "type": "if_state",
-       "names": [
-        "yang_current",
-        "ultimate_unity"
-       ],
-       "applies_to": "self",
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "inherit_damage_type": true,
-         "formula": "pb"
-        }
-       ]
-      }
-     ]
+     "self": [
+      "yang_current|ultimate_unity"
+     ],
+     "once_group": "yang_current",
+     "technique": true,
+     "limit": "once_per_turn"
     }
    ],
    "modifier": null,
    "options": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
-    "kind": "touch",
-    "feet": 5
+    "kind": "self"
    },
    "target": {
     "text": "One creature"
    },
    "while_active": [
     {
-     "name": "Yin Current",
-     "economy": "no_action",
-     "use_limit": "once_per_turn",
+     "name": "Restorative Palm",
      "range": {
-      "kind": "self"
+      "kind": "touch",
+      "feet": 5
      },
-     "effects": [
-      {
-       "type": "state",
-       "name": "yin_current",
-       "label": "Yin Current",
-       "applies_to": "self",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ],
-     "unless_state": "yang_current"
-    },
-    {
-     "name": "Yang Current",
-     "economy": "no_action",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
+     "target": {
+      "text": "One creature"
      },
-     "effects": [
-      {
-       "type": "state",
-       "name": "yang_current",
-       "label": "Yang Current",
-       "applies_to": "self",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      }
-     ],
-     "unless_state": "yin_current"
-    }
-   ],
-   "upgrades": [
-    {
-     "of": [
-      "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow"
-     ],
-     "while": "ultimate_unity",
-     "set": {
-      "activation": {
-       "economy": "bonus_action"
-      },
-      "effects": [
+     "economy": "action",
+     "cost": [
+      [
        {
-        "type": "healing",
-        "applies_to": "target",
-        "dice": {
-         "count": 3,
-         "sides": 8
-        },
-        "formula": "key_ability_modifier"
-       },
-       {
-        "type": "if_state",
-        "names": [
-         "yin_current",
-         "ultimate_unity"
-        ],
-        "applies_to": "self",
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb"
-         }
-        ]
-       },
-       {
-        "type": "if_state",
-        "names": [
-         "yang_current",
-         "ultimate_unity"
-        ],
-        "applies_to": "self",
-        "effects": [
-         {
-          "type": "movement",
-          "applies_to": "target",
-          "distance_ft": 5,
-          "no_opportunity_attacks": true
-         }
-        ]
+        "resource": "qi",
+        "amount": 2
        }
       ]
-     }
+     ],
+     "unless_state": "ultimate_unity",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "yin_current|ultimate_unity"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "yang_current|ultimate_unity"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Restorative Palm (Ultimate Unity)",
+     "range": {
+      "kind": "touch",
+      "feet": 5
+     },
+     "target": {
+      "text": "One creature"
+     },
+     "economy": "bonus_action",
+     "use_limit": "once_per_turn",
+     "state": "ultimate_unity",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "yin_current|ultimate_unity"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "yang_current|ultimate_unity"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
     }
    ],
+   "upgrades": [],
    "answers": []
   },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.venomous_incarnation": {
    "text_sha256": "9bed2baae2de969244700419c72f15c96571bc034747ddbd65904e6ea4f6694d",
    "range": {
-    "kind": "feet",
-    "feet": 30
+    "kind": "self"
    },
    "effects": [
     {
@@ -1137,60 +2404,345 @@
      "applies_to": "self",
      "duration": "one_minute",
      "rule": {
-      "move_through": true
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "except_damage_types": [
+         "FORCE",
+         "RADIANT",
+         "VOID"
+        ]
+       }
+      ],
+      "condition_immunities_below": [
+       "grappled",
+       "restrained"
+      ]
      },
-     "free_use": [
-      {
-       "of": [
-        "Seed Venom"
-       ],
-       "once": "turn",
-       "costless": true
-      }
-     ]
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.venomous_poison_cultivator.feature.plague_of_one_hundred_meridians",
+      "anywhere": true,
+      "aspect": [
+       "tianxia.aspect.poison",
+       "tianxia.aspect.disease",
+       "tianxia.aspect.blood",
+       "tianxia.aspect.smoke",
+       "tianxia.aspect.spirit_companions"
+      ]
+     }
     },
     {
-     "type": "resistance",
+     "type": "state",
+     "name": "incarnation_kingdom",
+     "label": "Your poison techniques may start in the Kingdom",
      "applies_to": "self",
-     "damage_types": [
-      "acid",
-      "bludgeoning",
-      "cold",
-      "fire",
-      "lightning",
-      "necrotic",
-      "piercing",
-      "poison",
-      "psychic",
-      "slashing",
-      "thunder"
-     ],
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.venomous_poison_cultivator.feature.myriad_venom_sovereign",
+      "anywhere": true,
+      "aspect": [
+       "tianxia.aspect.poison",
+       "tianxia.aspect.disease",
+       "tianxia.aspect.blood",
+       "tianxia.aspect.smoke",
+       "tianxia.aspect.spirit_companions"
+      ]
+     }
     },
     {
      "type": "on_event",
-     "event": "damaged",
-     "by": "enemy",
-     "on": "self",
-     "attack": "melee",
-     "limit": "once_per_round",
-     "while": "venomous_incarnation",
+     "event": "hit",
      "effects": [
       {
-       "type": "save",
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "applies_to": "attacker",
-       "on_fail": [
+       "type": "choose_effects",
+       "name": "Venomous Incarnation",
+       "count": 1,
+       "options": [
         {
-         "type": "mark",
-         "mark": "Venom Stage",
-         "applies_to": "attacker",
-         "stacking": 3
+         "label": "Furnace Venom",
+         "pick": "furnace",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Furnace Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "furnace venom"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Frost Venom",
+         "pick": "frost",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Frost Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "frost venom"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Blood Venom",
+         "pick": "blood",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Blood Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "blood venom"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Mind Venom",
+         "pick": "mind",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Mind Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "mind venom"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Spirit Venom",
+         "pick": "spirit",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Spirit Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "spirit venom"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Bone Venom",
+         "pick": "bone",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Bone Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "bone venom"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Dream Venom",
+         "pick": "dream",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Dream Venom Stage",
+             "applies_to": "target",
+             "stacking": {
+              "cap": 3,
+              "shared": "Venom Stage"
+             },
+             "duration": {
+              "kind": "until_removed"
+             }
+            }
+           ],
+           "on_success": [],
+           "save_categories": [
+            "dream venom"
+           ]
+          }
+         ]
         }
        ]
       }
-     ]
+     ],
+     "by": "enemy",
+     "on": "self",
+     "melee": true,
+     "self": "venomous_incarnation",
+     "name": "Venomous Incarnation"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Living venom",
+       "count": 1,
+       "options": [
+        {
+         "label": "It loses its Action",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "venom_no_action",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "It loses its Action",
+            "rule": {
+             "loses_action": true
+            }
+           },
+           "duration": "until_end_of_next_turn",
+           "expires_on": "END_OF_TARGET_TURN"
+          }
+         ]
+        },
+        {
+         "label": "It loses its Bonus Action and Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "no_bonus_actions",
+           "applies_to": "target",
+           "duration": "until_end_of_next_turn",
+           "expires_on": "END_OF_TARGET_TURN"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Its Speed becomes 0",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "becomes": 0,
+           "duration": "until_end_of_next_turn",
+           "expires_on": "END_OF_TARGET_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "any",
+     "on": "enemy",
+     "subject": "venom_host",
+     "name": "Venom Possession"
     }
    ],
    "activation": {
@@ -1202,24 +2754,22 @@
    "cost": [
     [
      {
-      "amount": 7,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 7
      }
     ]
    ],
    "use_limit": "text:once per scene",
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Venom Possession",
      "economy": "bonus_action",
-     "state": "venomous_incarnation",
      "cost": [
       [
        {
@@ -1232,6 +2782,12 @@
       "kind": "feet",
       "feet": 30
      },
+     "target": {
+      "kind": "enemy",
+      "requires_state": "marked 3 venom stage",
+      "text": "One Deeply Envenomed creature"
+     },
+     "unless_state": "myriad_venom_kingdom",
      "effects": [
       {
        "type": "save",
@@ -1241,8 +2797,14 @@
        "on_fail": [
         {
          "type": "condition",
-         "condition": "no_cp_regain",
+         "condition": "venom_host",
          "applies_to": "target",
+         "condition_data": {
+          "label": "Living venom in its body: it regains no Hit Points and no Cultivation Points",
+          "rule": {
+           "no_cp_regain": true
+          }
+         },
          "duration": "until_start_of_next_turn",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         },
@@ -1254,32 +2816,24 @@
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         },
         {
-         "type": "choose_effects",
-         "name": "At the start of its turn",
-         "count": 1,
-         "options": [
+         "type": "spatial_absence",
+         "applies_to": "self",
+         "inside": true,
+         "label": "Inside its body as living venom",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "on_crowded": [
           {
-           "label": "It loses its Reactions",
-           "effects": [
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          },
-          {
-           "label": "Its Speed becomes 0",
-           "effects": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "becomes": 0,
-             "duration": "until_end_of_next_turn",
-             "expires_on": "END_OF_TARGET_NEXT_TURN"
-            }
-           ]
+           "type": "damage",
+           "applies_to": "self",
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "unreducible": true
           }
          ]
         }
@@ -1296,19 +2850,105 @@
          "dice": {
           "count": 4,
           "sides": 8
-         }
+         },
+         "owner_chooses_type": true
         }
        ]
       }
+     ]
+    },
+    {
+     "name": "Venom Possession in the Kingdom",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
      ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
      "target": {
       "kind": "enemy",
-      "requires_mark": "Venom Stage",
-      "mark_count": 3,
+      "requires_state": "marked 3 venom stage",
       "text": "One Deeply Envenomed creature"
-     }
+     },
+     "state": "myriad_venom_kingdom",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "venom_host",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Living venom in its body: it regains no Hit Points and no Cultivation Points",
+          "rule": {
+           "no_cp_regain": true
+          }
+         },
+         "duration": "until_end_of_next_turn",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "healing_reduction",
+         "applies_to": "target",
+         "amount": "none",
+         "duration": "until_end_of_next_turn",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "spatial_absence",
+         "applies_to": "self",
+         "inside": true,
+         "label": "Inside its body as living venom",
+         "duration": "until_end_of_next_turn",
+         "expires_on": "END_OF_SOURCE_NEXT_TURN",
+         "on_crowded": [
+          {
+           "type": "damage",
+           "applies_to": "self",
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "unreducible": true
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "poison",
+          "necrotic",
+          "psychic"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "owner_chooses_type": true
+        }
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "pick_of": "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian"
   },
   "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": {
    "text_sha256": "04d0f1d953c564de30c9d45b362ecd705180c103a3e45a03b7bcd880bbdcd0e0",

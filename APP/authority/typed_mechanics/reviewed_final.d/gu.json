@@ -21,6 +21,10 @@
    "options": [
     {
      "label": "Willing: Body Lightening",
+     "target": {
+      "kind": "ally",
+      "text": "One willing creature"
+     },
      "effects": [
       {
        "type": "if_size_at_most",
@@ -31,10 +35,13 @@
          "type": "speed",
          "applies_to": "target",
          "flat": 10,
-         "formula": "none",
          "duration": "concentration"
         },
         {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+         "duration": "concentration",
          "roll_target": {
           "kind": "check",
           "checks": [
@@ -42,16 +49,24 @@
           ],
           "preview": {
            "kind": "check",
-           "group": "acrobatics to escape grapple or cross narrow footing"
+           "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
           },
           "inside": {
            "exclude": true
           }
-         },
-         "type": "advantage",
+         }
+        },
+        {
+         "type": "state",
+         "name": "body_lightening",
+         "label": "Body Lightening",
          "applies_to": "target",
-         "on": "Acrobatics to escape Grapple or cross narrow footing",
-         "duration": "concentration"
+         "duration": "concentration",
+         "ends_if_incapacitated": true,
+         "rule": {
+          "jump_ft": "5+pb",
+          "fall_damage_less": "5*pb"
+         }
         }
        ]
       },
@@ -65,10 +80,13 @@
          "type": "speed",
          "applies_to": "target",
          "flat": 10,
-         "formula": "none",
          "duration": "concentration"
         },
         {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+         "duration": "concentration",
          "roll_target": {
           "kind": "check",
           "checks": [
@@ -76,16 +94,24 @@
           ],
           "preview": {
            "kind": "check",
-           "group": "acrobatics to escape grapple or cross narrow footing"
+           "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
           },
           "inside": {
            "exclude": true
           }
-         },
-         "type": "advantage",
+         }
+        },
+        {
+         "type": "state",
+         "name": "body_lightening",
+         "label": "Body Lightening",
          "applies_to": "target",
-         "on": "Acrobatics to escape Grapple or cross narrow footing",
-         "duration": "concentration"
+         "duration": "concentration",
+         "ends_if_incapacitated": true,
+         "rule": {
+          "jump_ft": "5+pb",
+          "fall_damage_less": "5*pb"
+         }
         }
        ]
       },
@@ -98,10 +124,13 @@
          "type": "speed",
          "applies_to": "target",
          "flat": 10,
-         "formula": "none",
          "duration": "concentration"
         },
         {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+         "duration": "concentration",
          "roll_target": {
           "kind": "check",
           "checks": [
@@ -109,16 +138,24 @@
           ],
           "preview": {
            "kind": "check",
-           "group": "acrobatics to escape grapple or cross narrow footing"
+           "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
           },
           "inside": {
            "exclude": true
           }
-         },
-         "type": "advantage",
+         }
+        },
+        {
+         "type": "state",
+         "name": "body_lightening",
+         "label": "Body Lightening",
          "applies_to": "target",
-         "on": "Acrobatics to escape Grapple or cross narrow footing",
-         "duration": "concentration"
+         "duration": "concentration",
+         "ends_if_incapacitated": true,
+         "rule": {
+          "jump_ft": "5+pb",
+          "fall_damage_less": "5*pb"
+         }
         }
        ]
       }
@@ -126,6 +163,10 @@
     },
     {
      "label": "Willing: Body Heavying",
+     "target": {
+      "kind": "ally",
+      "text": "One willing creature"
+     },
      "effects": [
       {
        "type": "if_size_at_most",
@@ -136,29 +177,61 @@
          "type": "speed",
          "applies_to": "target",
          "flat": -5,
-         "formula": "none",
          "duration": "concentration"
         },
         {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Strength checks/saves vs forced movement and Prone",
+         "duration": "concentration",
          "roll_target": {
           "kind": "save",
-          "next": false,
+          "abilities": [
+           "STR"
+          ],
           "against": [
            "forced_movement",
            "prone"
           ],
-          "abilities": [
-           "STR"
-          ],
-          "preview": {
-           "kind": "save",
-           "group": "strength checks/saves vs forced movement and prone"
+          "inside": {
+           "saves": [
+            "STR"
+           ]
           }
-         },
-         "type": "advantage",
+         }
+        },
+        {
+         "type": "state",
+         "name": "body_heavying",
+         "label": "Body Heavying",
          "applies_to": "target",
-         "on": "Strength checks/saves vs forced movement and Prone",
-         "duration": "concentration"
+         "duration": "concentration",
+         "ends_if_incapacitated": true,
+         "passive_traits": [
+          {
+           "kind": "effective_size",
+           "steps": 1,
+           "roles": [
+            "resist"
+           ],
+           "purposes": [
+            "shove",
+            "grapple",
+            "forced",
+            "prone"
+           ]
+          },
+          {
+           "kind": "effective_size",
+           "steps": 1,
+           "roles": [
+            "act"
+           ],
+           "purposes": [
+            "carrying"
+           ]
+          }
+         ]
         }
        ]
       },
@@ -172,29 +245,61 @@
          "type": "speed",
          "applies_to": "target",
          "flat": -5,
-         "formula": "none",
          "duration": "concentration"
         },
         {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Strength checks/saves vs forced movement and Prone",
+         "duration": "concentration",
          "roll_target": {
           "kind": "save",
-          "next": false,
+          "abilities": [
+           "STR"
+          ],
           "against": [
            "forced_movement",
            "prone"
           ],
-          "abilities": [
-           "STR"
-          ],
-          "preview": {
-           "kind": "save",
-           "group": "strength checks/saves vs forced movement and prone"
+          "inside": {
+           "saves": [
+            "STR"
+           ]
           }
-         },
-         "type": "advantage",
+         }
+        },
+        {
+         "type": "state",
+         "name": "body_heavying",
+         "label": "Body Heavying",
          "applies_to": "target",
-         "on": "Strength checks/saves vs forced movement and Prone",
-         "duration": "concentration"
+         "duration": "concentration",
+         "ends_if_incapacitated": true,
+         "passive_traits": [
+          {
+           "kind": "effective_size",
+           "steps": 1,
+           "roles": [
+            "resist"
+           ],
+           "purposes": [
+            "shove",
+            "grapple",
+            "forced",
+            "prone"
+           ]
+          },
+          {
+           "kind": "effective_size",
+           "steps": 1,
+           "roles": [
+            "act"
+           ],
+           "purposes": [
+            "carrying"
+           ]
+          }
+         ]
         }
        ]
       },
@@ -207,29 +312,61 @@
          "type": "speed",
          "applies_to": "target",
          "flat": -5,
-         "formula": "none",
          "duration": "concentration"
         },
         {
+         "type": "advantage",
+         "applies_to": "target",
+         "on": "Strength checks/saves vs forced movement and Prone",
+         "duration": "concentration",
          "roll_target": {
           "kind": "save",
-          "next": false,
+          "abilities": [
+           "STR"
+          ],
           "against": [
            "forced_movement",
            "prone"
           ],
-          "abilities": [
-           "STR"
-          ],
-          "preview": {
-           "kind": "save",
-           "group": "strength checks/saves vs forced movement and prone"
+          "inside": {
+           "saves": [
+            "STR"
+           ]
           }
-         },
-         "type": "advantage",
+         }
+        },
+        {
+         "type": "state",
+         "name": "body_heavying",
+         "label": "Body Heavying",
          "applies_to": "target",
-         "on": "Strength checks/saves vs forced movement and Prone",
-         "duration": "concentration"
+         "duration": "concentration",
+         "ends_if_incapacitated": true,
+         "passive_traits": [
+          {
+           "kind": "effective_size",
+           "steps": 1,
+           "roles": [
+            "resist"
+           ],
+           "purposes": [
+            "shove",
+            "grapple",
+            "forced",
+            "prone"
+           ]
+          },
+          {
+           "kind": "effective_size",
+           "steps": 1,
+           "roles": [
+            "act"
+           ],
+           "purposes": [
+            "carrying"
+           ]
+          }
+         ]
         }
        ]
       }
@@ -237,6 +374,10 @@
     },
     {
      "label": "Unwilling: Burden",
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
      "effects": [
       {
        "type": "if_size_at_most",
@@ -247,6 +388,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "rider_repeat_group",
@@ -267,19 +409,6 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -10,
-             "formula": "none",
-             "duration": "concentration"
-            },
-            {
-             "roll_target": {
-              "kind": "check",
-              "checks": [
-               "Acrobatics"
-              ]
-             },
-             "type": "disadvantage",
-             "applies_to": "target",
-             "on": "Acrobatics/jump checks",
              "duration": "concentration"
             },
             {
@@ -288,6 +417,29 @@
              "movement_mode": "fly",
              "halved": true,
              "duration": "concentration"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Acrobatics and jump checks",
+             "duration": "concentration",
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "Acrobatics",
+               "Athletics (jump)"
+              ]
+             }
+            },
+            {
+             "type": "state",
+             "name": "weighed_down",
+             "label": "Burden: jumps half as far",
+             "applies_to": "target",
+             "duration": "concentration",
+             "rule": {
+              "jump_halved": true
+             }
             }
            ]
           }
@@ -306,6 +458,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "rider_repeat_group",
@@ -326,19 +479,6 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -10,
-             "formula": "none",
-             "duration": "concentration"
-            },
-            {
-             "roll_target": {
-              "kind": "check",
-              "checks": [
-               "Acrobatics"
-              ]
-             },
-             "type": "disadvantage",
-             "applies_to": "target",
-             "on": "Acrobatics/jump checks",
              "duration": "concentration"
             },
             {
@@ -347,6 +487,29 @@
              "movement_mode": "fly",
              "halved": true,
              "duration": "concentration"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Acrobatics and jump checks",
+             "duration": "concentration",
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "Acrobatics",
+               "Athletics (jump)"
+              ]
+             }
+            },
+            {
+             "type": "state",
+             "name": "weighed_down",
+             "label": "Burden: jumps half as far",
+             "applies_to": "target",
+             "duration": "concentration",
+             "rule": {
+              "jump_halved": true
+             }
             }
            ]
           }
@@ -364,6 +527,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "rider_repeat_group",
@@ -384,19 +548,6 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -10,
-             "formula": "none",
-             "duration": "concentration"
-            },
-            {
-             "roll_target": {
-              "kind": "check",
-              "checks": [
-               "Acrobatics"
-              ]
-             },
-             "type": "disadvantage",
-             "applies_to": "target",
-             "on": "Acrobatics/jump checks",
              "duration": "concentration"
             },
             {
@@ -405,6 +556,29 @@
              "movement_mode": "fly",
              "halved": true,
              "duration": "concentration"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Acrobatics and jump checks",
+             "duration": "concentration",
+             "roll_target": {
+              "kind": "check",
+              "checks": [
+               "Acrobatics",
+               "Athletics (jump)"
+              ]
+             }
+            },
+            {
+             "type": "state",
+             "name": "weighed_down",
+             "label": "Burden: jumps half as far",
+             "applies_to": "target",
+             "duration": "concentration",
+             "rule": {
+              "jump_halved": true
+             }
             }
            ]
           }
@@ -417,6 +591,10 @@
     },
     {
      "label": "Unwilling: Uplift",
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
      "effects": [
       {
        "type": "if_size_at_most",
@@ -427,6 +605,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "rider_repeat_group",
@@ -444,16 +623,27 @@
              }
             },
             {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Strength checks",
+             "duration": "concentration",
              "roll_target": {
               "kind": "check",
               "checks": [
                "STR"
               ]
-             },
-             "type": "disadvantage",
+             }
+            },
+            {
+             "type": "state",
+             "name": "afloat",
+             "label": "Uplift: afloat off the ground, and moved farther",
              "applies_to": "target",
-             "on": "STR checks/melee leverage",
-             "duration": "concentration"
+             "duration": "concentration",
+             "rule": {
+              "flight_suspended": 1,
+              "forced_movement_ft": 5
+             }
             }
            ]
           }
@@ -472,6 +662,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "rider_repeat_group",
@@ -489,16 +680,27 @@
              }
             },
             {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Strength checks",
+             "duration": "concentration",
              "roll_target": {
               "kind": "check",
               "checks": [
                "STR"
               ]
-             },
-             "type": "disadvantage",
+             }
+            },
+            {
+             "type": "state",
+             "name": "afloat",
+             "label": "Uplift: afloat off the ground, and moved farther",
              "applies_to": "target",
-             "on": "STR checks/melee leverage",
-             "duration": "concentration"
+             "duration": "concentration",
+             "rule": {
+              "flight_suspended": 1,
+              "forced_movement_ft": 5
+             }
             }
            ]
           }
@@ -516,6 +718,7 @@
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "rider_repeat_group",
@@ -533,16 +736,27 @@
              }
             },
             {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "Strength checks",
+             "duration": "concentration",
              "roll_target": {
               "kind": "check",
               "checks": [
                "STR"
               ]
-             },
-             "type": "disadvantage",
+             }
+            },
+            {
+             "type": "state",
+             "name": "afloat",
+             "label": "Uplift: afloat off the ground, and moved farther",
              "applies_to": "target",
-             "on": "STR checks/melee leverage",
-             "duration": "concentration"
+             "duration": "concentration",
+             "rule": {
+              "flight_suspended": 1,
+              "forced_movement_ft": 5
+             }
             }
            ]
           }
@@ -569,7 +783,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.brute.muscular_surge_bonus_action_1_min_not_exhausted": {
    "text_sha256": "59a7f6afec00a5520ed8794c953a42036df1e4caeca91d4db161cbb6ff7a92fe",

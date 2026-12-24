@@ -18,6 +18,7 @@ class Settlement:
     draining: bool = False
     consequences: deque = field(default_factory=deque)
     floors: dict = field(default_factory=dict)
+    kept: dict = field(default_factory=dict)  # who an answer keeps standing: at how many Hit Points
     victory_scope: Any = None
 
 
@@ -166,3 +167,15 @@ def once_per_hit(engine, key, offer):
     if key not in entry.floors:
         entry.floors[key] = offer()
     return entry.floors[key]
+
+
+def keep_standing(engine, who, hit_points):
+    """An answer left it at ``hit_points`` instead of 0: the rest of the same hit does not take it lower."""
+    entry = current(engine)
+    if entry is not None:
+        entry.kept[who.entity_id] = hit_points
+
+
+def left_standing(engine, who):
+    entry = current(engine)
+    return entry.kept.get(who.entity_id) if entry is not None else None

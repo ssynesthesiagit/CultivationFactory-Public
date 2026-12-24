@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from typing import Any
 from .read_queries import candidate_pass
-from . import action_variants, armour, light_sources, mark_limits, treasure_equipment, voluntary_movement
+from . import action_variants, armour, light_sources, mark_limits, voluntary_movement
 
 _QUERY = ContextVar('action_availability', default=None)
 
@@ -237,7 +237,6 @@ def _candidate_rules():
         paid_relocation.player_candidate,
         terrain_patches.repair_allowed,
         loadout.offered,
-        treasure_equipment._stock_gate,
         turn_uses.nick_extra_attack_available,
         targeting.nonally_willing_candidates,
     )
@@ -726,9 +725,12 @@ def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | N
     if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL") or not actor.conditions:
         return None
     from .event_filters import suits
-    from .typed_executor import condition_rules
+    from .typed_executor import condition_rule_instances
+    from .weapon_delivery import weapon_identity
 
-    rules, typed = condition_rules(actor), (action.parameters or {}).get("typed") or {}
+    typed = (action.parameters or {}).get("typed") or {}
+    rules = [rule for held, rule in condition_rule_instances(actor)  # one tied to a weapon speaks of that weapon only
+             if not (held.data or {}).get("weapon") or held.data["weapon"] == weapon_identity(engine, action.source_definition_id, typed, action.parameters)]
     broken = {word for rule in rules for word in rule.get("weapon_loses") or ()} - {"reach"}  # no shot, or no throw, with a broken weapon
     if any(rule.get("no_attacks") and (typed.get("weapon") or rule["no_attacks"] != "weapon") for rule in rules):  # "weapon": only attacks with one are refused
         return False
@@ -748,6 +750,10 @@ CONDITION = "condition:typed.no_bonus_actions"
 
 
 def no_bonus_actions(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if action is not None and str(action.economy) == "ACTION" and actor.conditions:
+        from .typed_executor import condition_rules
+
+        return False if any(rule.get("loses_action") for rule in condition_rules(actor)) else None
     if str(getattr(candidate, "kind", "")) != "BONUS_ACTION" or not actor.conditions:
         return None
     return False if any(row.condition_id == CONDITION for row in actor.conditions.values()) else None

@@ -48,7 +48,42 @@
    "automation_coverage": "FULL"
   },
   "insight.black-lantern-commander": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "grave_formation",
+       "all": true,
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": 10,
+         "duration": "until_removed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "own_summon": "grave_formation",
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "granted_weapon_attack",
+       "applies_to": "target",
+       "by": "target"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -68,7 +103,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7f3b54d4419fe5d8703fc4abb073e24d247bb099f3ea7965280773cee758cb28",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

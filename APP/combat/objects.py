@@ -40,7 +40,7 @@ is everything that touches the fight:
                   hit). The attack rolls against the object's AC exactly as any object attack does; the payload effect itself
                   decides what a hit does (Destructive Blast: "One creature or object")
  upgrade rows   ("on": "upgrade") what another ability of the same character adds to a direct row's damage: "of" names the
-                  abilities, "costs" what its user may pay for it on a hit, "add_pb", "extra_die" (one more of its dice), "add_dice" (its own dice, "add_dice_by_cl" by level; without "sides" more of the ability's dice), "double", "ignore_resistance" and "on_destroy" (see _burst; its own "costs" are asked once it breaks) what it adds, "needs_any" to what,
+                  abilities (or "aspect" all of one Aspect), "costs" what its user may pay for it on a hit, "add_pb", "add_cl" (so many times the Cultivation Level), "extra_die" (one more of its dice), "add_dice" (its own dice, "add_dice_by_cl" by level; without "sides" more of the ability's dice), "double", "ignore_resistance" and "on_destroy" (see _burst; its own "costs" are asked once it breaks) what it adds, "needs_any" to what,
                   "unless_augment", "needs_condition" and "once_per_turn" when; an area technique takes the rows without "costs"
  damage marks   an object can carry an expiring mark that the next matching damage consumes for extra dice ("objects damaged by
                   Fracturing Break count as cracked until the start of your next turn: the next Bludgeoning, Thunder, or Force
@@ -522,6 +522,8 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
         typed = action.parameters.get("typed") or {}
         row = _technique_row(engine, actor, typed)
         return bool(aim is not None and row is not None and _struck(engine, actor.position, aim, typed.get("area") or {}, row))
+    if candidate.source_definition_id.endswith("#object") and not candidate.metadata.get("object_target"):
+        return False
     effects = [eff for eff in ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
                if eff.get("type") != "menu"]
     if effects and all(isinstance(item, dict) and item.get("type") in ("object_attack", *OBJECT_EFFECTS) for item in effects):
@@ -534,6 +536,17 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
 
 
 # ------------------------------------------------------------------------------------------------ damage
+def _hardness_gone(owner: Any) -> bool:
+    """Whether what this creature raised resists nothing for now: its rule ``structures_bare``."""
+    from .typed_executor import condition_rules
+
+    return owner is not None and any(rule.get("structures_bare") for rule in condition_rules(owner))
+
+
+def _bare(obj: Any) -> dict[str, Any]:
+    return {"damage_immunities": [], "component": {**obj.component, "resist": [], "resist_mundane": []}}
+
+
 def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], source: str, *, area_scope_resolved: bool = False, **modifiers: Any) -> dict[str, Any]:
     """One instance of damage on one object, worked out (combat/object_rules.py work_out), taken off its hit points and
     recorded in one OBJECT_UPDATED event (combat/history_feed.py tells it in plain words). A destroyed object opens its
@@ -547,11 +560,21 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     Resistance for this one instance (e.g. Scouring Erosion's bludgeoning,
     piercing and slashing bypass, combat/ext/water_second_pass.py)."""
     from . import effect_cover, object_interaction, object_rules, zones
+    from .event_filters import _in_state
+    from .needle import numbers_of
     from .gate2_runtime_models import RuntimeObjectState
 
-    if _in_ruin(engine, obj):
+    if _in_ruin(engine, obj, source):
         modifiers["multiplier"] = max(2, int(modifiers.get("multiplier") or 1))
     if isinstance(obj, effect_cover.WallSection):
+        if _hardness_gone(engine.state.actors.get(obj.zone.owner_id)):
+            obj.__dict__.update(_bare(obj))
+        if actor is not None and numbers_of(engine, actor)["cl"] < int((obj.zone.trigger_profile.get("numbers") or {}).get("cl") or 0):
+            owner, spared = engine.state.actors.get(obj.zone.owner_id), obj.component["spared_while"]
+            if spared and _in_state(engine, owner, owner, spared):
+                packets = [(0, kind) for _amount, kind in packets]
+            if obj.component["resist_below_cl"]:
+                modifiers["extra_resist_types"] = tuple(kind for _amount, kind in packets)
         return obj.damaged(engine, object_rules.work_out(packets, obj, **modifiers), source)
     from .control_flow import CheckpointError
     from .asset_anchor_runtime import one_area_hit_per_pool
@@ -588,9 +611,13 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     inside = actor is not None and actor.entity_id == held.get("holder")
     if inside and held.get("outside") == "resist":
         modifiers["ignore_resistance"] = True
+    struck = obj.model_copy(update=_bare(obj)) if _hardness_gone(keeper) else obj
     # Combine plug-in and caller bypasses for this damage instance.
-    result = object_rules.work_out(packets, obj, ignore_resistance_types=tuple(sorted(set(bypass) | set(extra_bypass))), **modifiers)
+    result = object_rules.work_out(packets, struck, ignore_resistance_types=tuple(sorted(set(bypass) | set(extra_bypass))), **modifiers)
     taken = 0 if held.get("outside") == "immune" and not inside else int(result["total"])
+    if keeper is not None and taken >= int(obj.current_hp) > 0:
+        taken = object_interaction.withstands(engine, obj, taken)
+        held = object_interaction.bound(obj := engine.state.objects[obj.object_id]) or {}
     if held.get("shares_hp") and taken:
         engine._commit_damage(keeper, taken, result["packets"][0][1], source, actor.entity_id, None, reaction_depth=0,
                               damage_label=obj.component["name"])
@@ -610,6 +637,9 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     engine._update_object(after, source, actor.entity_id, payload={
         "damage": {"taken": taken, "kinds": ", ".join(sorted({kind.lower() for amount, kind in result["packets"] if amount})), "notes": list(result["notes"]),
                    "opened": opens}})
+    for mark in (obj.component or {}).get(MARK_KEY, {}).values() if destroyed else ():
+        if mark.get("then") and spent:
+            _shatters(engine, mark, obj)
     if opens:
         zones.sync_walls(engine)
         from .typed_reactions import on_event
@@ -668,6 +698,8 @@ def mark_object(engine: Any, actor: Any, obj: Any, spec: dict[str, Any], source:
         "damage_types": [str(kind).upper() for kind in spec.get("damage_types") or []],
         "expires_on": str(spec.get("expires_on") or "START_OF_SOURCE_NEXT_TURN"),
         # "takes double <Aspect> damage until the end of your next turn": every such hit, so nothing uses it up
+        # "Break the Line": whoever left it is asked, may have it add this much, and what befalls a creature when the object breaks
+        **({"formula": spec["formula"], "group": spec["group"], "then": spec["then"], "kind": spec["damage_type"].upper(), "expires_on": "START_OF_SOURCE_TURN_AFTER_NEXT"} if spec.get("formula") else {}),
         **({"doubles": str(spec["doubles"]), "expires_on": "START_OF_SOURCE_TURN_AFTER_NEXT"} if spec.get("doubles") else {}),
     }
     component[MARK_KEY] = marks
@@ -689,6 +721,12 @@ def _marks_consumed(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, 
         mark = marks[mark_id]
         if mark.get("doubles"):
             continue
+        if mark.get("formula"):
+            ctx = _asked(engine, mark, obj)
+            if ctx is not None:
+                extra.append((int(ctx.formula(mark["formula"]) or 0), mark["kind"]))
+                spent.append(mark_id)
+            continue
         allowed = {str(kind).upper() for kind in mark.get("damage_types") or []}
         hit = sorted(kinds & allowed) if allowed else sorted(kinds)
         if not hit:
@@ -701,25 +739,60 @@ def _marks_consumed(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, 
     return spent, extra
 
 
+def _asked(engine: Any, mark: dict[str, Any], obj: Any) -> Any:
+    """Whether whoever left this mark spends it now; its answer counts as one of the ``group`` (turn_uses.response_use)."""
+    from . import turn_uses
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import Context
+
+    owner, action, use = engine.state.actors[mark["owner"]], engine.action_catalog.get(mark["source"]), {"type": "response_use", **mark["group"]}
+    if action is None or not turn_uses.available(engine, owner, use) or not ask(
+            engine, engine._active_intent, checkpoint_id(engine, "TURN", mark["source"]), owner, CHOICE + "object_mark", ["use"], labels={"use": "Spend the mark"},
+            name=mark["mark"], prompt=f"{(obj.component or {}).get('name') or 'The marked object'} takes damage: spend your {mark['mark']} on it?", allow_decline=True):
+        return None
+    ctx = Context(engine, owner, action, engine._active_intent, action.parameters["typed"], [], owner)
+    turn_uses.use(ctx, use)
+    return ctx
+
+
+def _shatters(engine: Any, mark: dict[str, Any], obj: Any) -> None:
+    """The marked object broke by it: ``then`` befalls one creature within 5 feet of the user's choice."""
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import Context, run_effects
+
+    owner, action = engine.state.actors[mark["owner"]], engine.action_catalog[mark["source"]]
+    near = {who.entity_id: who for who in engine.state.actors.values() if who.active and engine.grid.distance_ft(who.position, obj.position) <= 5}
+    foes = [key for key, who in near.items() if who.team_id != owner.team_id]
+    for key in ask(engine, engine._active_intent, checkpoint_id(engine, "TURN", mark["source"] + "#broken"), owner, CHOICE + "object_broken", list(near),
+                   labels={key: who.display_name for key, who in near.items()}, preferred=foes, default="first" if foes else "decline", allow_decline=True,
+                   name=mark["mark"], prompt="It breaks: which creature beside it do the pieces strike?") if near else ():
+        run_effects(Context(engine, owner, action, engine._active_intent, action.parameters["typed"], [near[key]], near[key]), mark["then"])
+
+
+def _aspect(engine: Any, source: str) -> str:
+    typed = ((getattr(engine.action_catalog.get(source), "parameters", None) or {}).get("typed")) or {}
+    return str(typed.get("aspect") or "").rsplit(".", 1)[-1]
+
+
 def _doubled(engine: Any, actor: Any, obj: Any, source: str) -> bool:
     """Whether this ability's Aspect does double damage to the object: a mark on the object says so, or a state of the user
     ("your Water attacks deal double damage to objects")."""
-    typed = ((getattr(engine.action_catalog.get(source), "parameters", None) or {}).get("typed")) or {}
-    aspect = str(typed.get("aspect") or "").rsplit(".", 1)[-1]
+    aspect = _aspect(engine, source)
     return bool(aspect) and aspect in {
         *(mark.get("doubles") for mark in ((obj.component or {}).get(MARK_KEY) or {}).values()),
         *(((held.data or {}).get("rule") or {}).get("doubles_objects") for held in actor.conditions.values())}
 
 
-def _in_ruin(engine: Any, obj: Any) -> bool:
+def _in_ruin(engine: Any, obj: Any, source: str) -> bool:
     """Whether the object stands in an area whose profile says such things take double damage there ("structures and Barriers
-    inside take double damage"): ``double_damage`` lists their tags."""
+    inside take double damage"): ``double_damage`` lists their tags, ``double_damage_from`` the only Aspect whose hits count."""
     from . import object_geometry, object_rules, zones
 
     cells = {(obj.section.x, obj.section.y)} if hasattr(obj, "section") else {(cell.x, cell.y) for cell in object_geometry.target_cells(engine, obj)}
     return any(cells & {(cell.x, cell.y) for cell in zone.affected_cells}
                and any(object_rules.has_tag(obj, tag) for tag in zone.trigger_profile["profile"]["double_damage"])
-               for zone in zones.typed_zones(engine) if (zone.trigger_profile.get("profile") or {}).get("double_damage"))
+               for zone in zones.typed_zones(engine) if (zone.trigger_profile.get("profile") or {}).get("double_damage")
+               and zone.trigger_profile["profile"].get("double_damage_from") in (None, _aspect(engine, source)))
 
 
 def _unmarked(component: dict[str, Any] | None, spent: list[str]) -> dict[str, Any]:
@@ -1050,7 +1123,10 @@ def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = ()) -
     from .effect_cover import WallSection
 
     if isinstance(obj, WallSection):
-        modes = (*modes, *seam_mode(engine, actor, obj.zone))
+        from .zones import _ground_rules
+
+        modes = (*modes, *seam_mode(engine, actor, obj.zone), *(rule["attacks_your_walls"] for owner_id, rule in _ground_rules(engine, actor)
+                                                                if rule.get("attacks_your_walls") and owner_id == obj.zone.owner_id))
     roll = engine.roller.d20(
         modifier=bonus,
         actor_id=actor.entity_id,
@@ -1107,7 +1183,7 @@ def _attack(ctx: Any, obj: Any) -> None:
         main = engine.roller.roll(dice, actor_id=actor.entity_id, reason=f"DAMAGE:{ctx.source}:object:{index + 1}", critical=critical,
                                   fixed_damage=weapon.get("fixed_damage"))
         engine._record_roll(main)
-        packets = [(int(main.total) + sum(int(row.get("add_pb") or 0) * int(row.get("pb") or 0) for row in mine), kind)]
+        packets = [(int(main.total) + sum(int(row.get("add_pb") or 0) * int(row.get("pb") or 0) + int(row.get("add_cl") or 0) * row["cl"] for row in mine), kind)]
         for row in mine:
             extra = None
             if row.get("add_weapon_die") and weapon.get("damage"):
@@ -1156,7 +1232,7 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
         return
     damage = _first_damage(attack.get("on_hit"))
     extras = [eff for eff in attack.get("on_hit") or [] if isinstance(eff, dict) and eff is not damage
-              and eff.get("type") in (row.get("on_hit_effects") or [])]
+              and eff.get("type") in ("object_mark", *(row.get("on_hit_effects") or []))]
     if damage is None and not extras and not row.get("non_damaging"):
         return
     if damage is None and not extras:
@@ -1197,7 +1273,7 @@ def _upgrades(ctx: Any, allowed: Any, *, asks: bool = True) -> list[dict[str, An
 
     source, used, held = str(ctx.typed.get("source") or ""), set(ctx.typed.get("augments") or ()), {one.condition_id for one in ctx.actor.conditions.values()}
     rows = [one for one in _rows(ctx.engine, ctx.actor.entity_id, "upgrade")
-            if any(source == name or source.startswith(name + "#") for name in one["of"]) and not used & set(one.get("unless_augment") or ())
+            if (_names(one, ctx.typed) if one.get("aspect") else any(source == name or source.startswith(name + "#") for name in one["of"])) and not used & set(one.get("unless_augment") or ())
             and (not one.get("needs_condition") or one["needs_condition"] in held) and allowed(one)
             and not (one.get("once_per_turn") and once_gate(ctx.engine, ctx.actor, f"object_upgrade:{one['feature_id']}", "turn"))
             and (not one.get("costs") or asks and _paid(ctx, one))]

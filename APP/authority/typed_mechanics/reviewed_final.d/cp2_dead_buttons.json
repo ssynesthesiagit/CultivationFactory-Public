@@ -273,7 +273,7 @@
    "target": null,
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:86",
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Fissure",
@@ -284,20 +284,24 @@
      "area": {
       "shape": "line",
       "size_ft": 40,
-      "width_ft": 10
+      "width_ft": 10,
+      "placed": true,
+      "terrain": [
+       "molten terrain"
+      ]
      },
      "effects": [
       {
        "type": "damage",
        "applies_to": "creatures_in_area",
-       "damage_types": [
-        "fire",
-        "bludgeoning"
-       ],
        "dice": {
         "count": 10,
         "sides": 10
        },
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
        "duration": "instant",
        "harmful": true
       },
@@ -308,28 +312,72 @@
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "bludgeoning"
+         "type": "if_state",
+         "target_states": [
+          "not flying"
          ],
-         "dice": {
-          "count": 2,
-          "sides": 6
-         },
-         "duration": "instant"
-        },
-        {
-         "type": "condition",
-         "applies_to": "target",
-         "condition": "prone"
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "damage_types": [
+            "bludgeoning"
+           ],
+           "duration": "instant"
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone"
+          },
+          {
+           "type": "ongoing",
+           "condition": "fissure_bottom",
+           "condition_label": "20 feet down in the fissure: it cannot walk until it climbs out",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "fissure_bottom"
+           ],
+           "kind": "check",
+           "abilities": [
+            "STR"
+           ],
+           "skills": {
+            "STR": "Athletics"
+           },
+           "name": "Climb out of the fissure"
+          }
+         ]
         }
-       ]
+       ],
+       "on_success": []
+      },
+      {
+       "type": "zone",
+       "name": "Fissure",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+       }
       }
      ]
     },
     {
-     "label": "Rupture an object",
+     "label": "Rupture an object, structure, vehicle, Barrier or Formation Anchor",
      "range": {
       "kind": "feet",
       "feet": 90
@@ -346,7 +394,45 @@
         "bludgeoning"
        ],
        "ignore_threshold": true,
-       "ignore_resistance": true
+       "ignore_resistance": true,
+       "multiplier": 2
+      }
+     ]
+    },
+    {
+     "label": "Rupture a 20-foot cube of ordinary terrain",
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 20,
+      "placed": true
+     },
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "creatures_in_area",
+       "dice": {
+        "count": 10,
+        "sides": 10
+       },
+       "damage_types": [
+        "fire",
+        "bludgeoning"
+       ],
+       "duration": "instant",
+       "harmful": true
+      },
+      {
+       "type": "zone",
+       "name": "Ruptured Ground",
+       "difficult": "all",
+       "profile": {
+        "opens_walls": true
+       },
+       "until_cleared": 1
       }
      ]
     }

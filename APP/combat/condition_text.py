@@ -71,6 +71,10 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("Its attacks against any but its nearest foe have Disadvantage, and it can't willingly move farther from that foe")
     if rule.get("bars_system"):
         lines.append("It can't use " + ("any of its cultivation" if rule["bars_system"] is True else "its " + _listed([chosen_system.label(system) for system in rule["bars_system"]])))
+    if rule.get("immunity_lost"):
+        lines.append("It has no Immunity to " + _listed([str(kind).title() for kind in rule["immunity_lost"]]) + " damage")
+    if rule.get("no_draw"):
+        lines.append("It can't draw this weapon")
     if rule.get("bars_named"):
         lines.append(f"It can't use an ability of {', '.join(rule['bars_named'])}")
     if rule.get("attacks_beyond"):
@@ -126,6 +130,14 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"It regains fewer Hit Points: {'twice ' if times == 2 else ''}the Proficiency Bonus of whoever caused this is taken off")
     if rule.get("no_cost_reduction"):
         lines.append("It can't reduce what its techniques cost")
+    if rule.get("weapon_damage_halved"):
+        lines.append("Its weapons deal half damage")
+    if rule.get("structures_bare"):
+        lines.append("Its walls and structures have no Resistance or Immunity")
+    if rule.get("damage_retuned"):
+        lines.append("; ".join(f"Its {old} damage is {new} damage" for old, new in rule["damage_retuned"].items()))
+    if rule.get("armor_unrefined"):
+        lines.append("Its armor and Shield have no magic bonus")
     if rule.get("shield_useless"):
         lines.append("Its Shield adds nothing to its AC")
     if rule.get("cover"):
@@ -189,6 +201,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("Disadvantage to hear it; its heavy armor gives no Stealth Disadvantage")
     if rule.get("no_teleport"):
         lines.append("It can't teleport, and can't be teleported or summoned")
+    if rule.get("no_summoning"):
+        lines.append("It can't summon anything")
     if rule.get("no_harm_to"):
         lines.append("It can't aim a hostile action at the creature named to it")
     if rule.get("no_crossing"):
@@ -205,6 +219,16 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't be pushed or pulled by anyone whose save DC isn't higher than that of whoever anchored it")
     if rule.get("no_willing_teleport") and not rule.get("no_teleport"):
         lines.append("It can't teleport willingly, but can be teleported against its will")
+    if rule.get("no_incorporeal"):
+        lines.append("It can't become Incorporeal")
+    if "calls_within_ft" in rule:
+        lines.append(f"It can't call an item back from more than {rule['calls_within_ft']} feet away")
+    if rule.get("jump_halved"):
+        lines.append("It jumps half as far")
+    if rule.get("fights_at_zero"):
+        lines.append("It keeps fighting at 0 Hit Points")
+    if rule.get("sees_through_illusions"):
+        lines.append("Illusions do not fool it")
     if feet := rule.get("forced_movement_ft"):
         lines.append(f"Pushes and pulls move it {abs(feet)} feet {'farther' if feet > 0 else 'less'}")
     if rule.get("no_cp_reactions"):
@@ -218,6 +242,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"{mode[rule['concentration_mode']]} on Concentration saving throws")
     if (rule.get("save_against") or {}).get("of_source"):
         lines.append(f"{mode[rule['save_against']['mode']]} on saving throws against the abilities of whoever caused this")
+    if rule.get("temp_hp_halved"):
+        lines.append("Temporary Hit Points it gains are halved")
     if rule.get("healing_halved"):
         lines.append("Hit Points it regains are halved")
     if rule.get("healing_to_half"):
@@ -482,7 +508,11 @@ def speed(engine: Any, actor: Any) -> int:
 
 def ac(engine: Any, target: Any) -> int:
     """Armor Class from what the creature is under: an affliction's parts, or a state of its own that gives some."""
-    return sum(int((condition.data or {}).get("ac") or 0) for condition in target.conditions.values())
+    total = 0
+    for condition in target.conditions.values():
+        change, least = int((condition.data or {}).get("ac") or 0), (condition.data or {}).get("ac_least")
+        total += change if least is None else max(change, min(0, least - target.armor_class))  # "ac_least": it lowers it no further than this
+    return total
 
 
 def periodic(engine: Any, actor: Any) -> None:

@@ -251,7 +251,8 @@ def capture(base: dict[str, Any]) -> None:
             continue
         key = part["key"]
         name, _, label = part["name"].partition(": ")
-        group = groups.setdefault(key, {"id": key, "name": name, "options": []})
+        group = groups.setdefault(key, {"id": key, "name": name, "options": [],
+                                        **{field: modifier[word] for field, word in (("one_of", "_one_of"), ("starts_on", "_starts_on"), ("while", "user_requires_state")) if modifier.get(word)}})
         effects = copy.deepcopy(part["added"])
         signature = json.dumps(effects, sort_keys=True)
         option = next((o for o in group["options"] if json.dumps(o["effects"], sort_keys=True) == signature), None)
@@ -287,10 +288,15 @@ def family(ctx: Any) -> str:
     return ctx.typed.get("attack_modifier_family") or ctx.source
 
 
-def chosen(actor: Any, family: str, key: str) -> dict[str, Any]:
-    for condition in actor.conditions.values():
-        if condition.condition_id == CONDITION and condition.data.get("family") == family and condition.data.get("modifier") == key:
-            return dict(condition.data)
+def chosen(actor: Any, family: str, group: dict[str, Any]) -> dict[str, Any]:
+    """The saved choice of one attack modifier. The first of a category of which one applies per strike is on, unasked,
+    until its owner picks another ("starts_on")."""
+    saved = [condition.data for condition in actor.conditions.values() if condition.condition_id == CONDITION and condition.data.get("family") == family]
+    for data in saved:
+        if data.get("modifier") == group["id"]:
+            return dict(data)
+    if group.get("starts_on") and not any(data["on"] and data.get("one_of") == group["one_of"] for data in saved):
+        return {"on": 1, "option": group["options"][0]["id"], "payment": next(iter(payment_choices(group))), "damage": "ask"}
     return {"on": 0, "option": "ask", "payment": "ask", "damage": "ask"}
 
 
@@ -516,7 +522,7 @@ def enabled_variant(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
     if mode not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
         return None  # No recorded human seat: preserve legacy engine/AI catalogs.
     for group in variant_modifiers(action, modifier_index(engine.action_catalog.values())):
-        saved = chosen(actor, _item_family(parent_id), group["id"])
+        saved = chosen(actor, _item_family(parent_id), group)
         if not saved["on"] and not (group.get("legacy_paid") and not saved.get("family")):
             return False
     return None
@@ -562,14 +568,17 @@ def set_choice(ctx: Any, row: dict[str, Any]) -> None:
              "damage": ["ask", *damage_types([e for o in group["options"] for e in o["effects"]])]}
     if row["value"] not in valid.get(row["field"], []):
         return
-    data = chosen(ctx.actor, row["family"], row["modifier"])
+    data = chosen(ctx.actor, row["family"], group)
     if not data.get("family") and any(g["id"] == row["modifier"] and g.get("legacy_paid") for g in groups):
         data["on"] = 1
-    data.update(family=row["family"], modifier=row["modifier"], label=row["name"],
+    data.update(family=row["family"], modifier=row["modifier"], label=row["name"], one_of=group.get("one_of"),
                 reading="Attack modifier choices stay until changed; only a qualifying hit pays the selected cost.")
     data[row["field"]] = 1 - int(data.get("on", 0)) if row["field"] == "on" else row["value"]
+    changed = {row["modifier"]}
+    if data["on"] and group.get("one_of"):  # one of its category per strike: choosing it puts the others down
+        changed |= {g["id"] for g in groups if g.get("one_of") == group["one_of"]}
     for iid, condition in list(ctx.actor.conditions.items()):
-        if condition.condition_id == CONDITION and condition.data.get("family") == row["family"] and condition.data.get("modifier") == row["modifier"]:
+        if condition.condition_id == CONDITION and condition.data.get("family") == row["family"] and condition.data.get("modifier") in changed:
             del ctx.actor.conditions[iid]
             ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.actor.entity_id,),
                                      payload={"condition_id": CONDITION, "instance_id": iid})
@@ -687,6 +696,7 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
             if effects:
                 apply_paid_effects(ctx, target, source, [], effects)
             held[source] = (costs, [])
+    from .event_filters import _in_state
     from .hit_settlement import consequence, produces
     for group in (roll_groups if roll_groups is not None else _groups if _groups is not None else ctx.typed.get("attack_modifier_loadout") or []):
         if group["id"] in held:
@@ -696,7 +706,7 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
             continue
         if roll_groups is not None:
             held[group["id"]] = ([], [])  # Declining must not ask again after damage.
-        saved = chosen(ctx.actor, family(ctx), group["id"])
+        saved = chosen(ctx.actor, family(ctx), group)
         explicit = selected.get(group["id"])
         if auto and explicit is None:
             continue
@@ -705,7 +715,7 @@ def apply_selected(ctx: Any, target: Any, kind: str, *, roll_groups=None, _group
                 (key for key, p in payment_choices(group).items() if p == explicit["payment"]), "ask")}
         if not explicit and group.get("legacy_paid") and not saved.get("family"):
             continue  # retain the established Ask-me transport until configured
-        if not saved["on"]:
+        if not saved["on"] or group.get("while") and not _in_state(ctx.engine, ctx.actor, ctx.actor, group["while"]):
             continue
         eligible = {o["id"]: o for o in group["options"] if any(effect_can_apply(hit_ctx, e) for e in o["effects"])}
         options = {key: o for key, o in eligible.items()
@@ -836,7 +846,7 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
                 entry = {"base": item, "name": action.display_name, "zone": None, "options": [],
                          "augments": [], "current": None, "augments_label": None, "clear_candidate": None}
                 rows.append(entry)
-            saved = chosen(actor, item, modifier["id"])
+            saved = chosen(actor, item, modifier)
             if modifier.get("legacy_paid") and not saved.get("family"):
                 saved["on"] = 1
             selectors = []

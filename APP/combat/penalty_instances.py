@@ -18,7 +18,7 @@ def modifier_penalty(modifier):
     field, value = modifier['target_field'], modifier['value']
     if modifier['operation'] != 'ADD':
         return None
-    if field in {'speed_ft', 'armor_class', 'armor_class_vs_melee', 'armor_class_vs_ranged',
+    if field in {'speed_ft', 'armor_class', 'armor_class_vs_melee', 'armor_class_vs_ranged', 'armor_class_vs_weapons',
                  'attack_bonus', 'attack_roll', 'saving_throw_bonus', 'eye_sense_range',
                  'next_qualifying_attack_damage'} and type(value) is int:
         return value < 0

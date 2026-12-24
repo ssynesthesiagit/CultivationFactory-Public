@@ -165,7 +165,7 @@ def test_the_toggle_is_a_free_setting_that_survives_a_commit_and_a_reload(tmp_pa
     kept = [c.data for c in engine.state.actors[LEFT].conditions.values() if c.condition_id.endswith("attack_modifiers")]
     assert kept == [{"damage": "psychic", "family": next(a.source_definition_id for a in engine.action_catalog.values()
                                                         if a.display_name == attack),
-                     "label": "Nullifying Strike", "modifier": NULL, "on": 1, "option": "ask", "payment": "0",
+                     "label": "Nullifying Strike", "modifier": NULL, "on": 1, "one_of": None, "option": "ask", "payment": "0",
                      "reading": "Attack modifier choices stay until changed; only a qualifying hit pays the selected cost."}], kept
 
 

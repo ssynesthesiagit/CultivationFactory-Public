@@ -2,7 +2,8 @@
 
   choose_system  {"applies_to": "target", "name": ..., "effects": rows}: the user picks one of the systems this creature uses in a
                  fight, then the rows run with "$system" (its id) and "$label" (its name) filled in. "of": "techniques" lists its
-                 single abilities instead ("aspects": only those of these systems), "of": "creatures" the others in the fight.
+                 single abilities instead ("aspects": only those of these systems, ["any"]: only an Aspect's), "of": "creatures" the others in the fight,
+                 "of": "immunities" the damage types it is Immune to.
 
 The condition rule ``bars_system`` [ids] closes a system, and ``true`` every one of them: its buttons, Reactions and passive answers are gone for as long as the
 condition lasts. What it built into the body (scores, Hit Points, proficiencies) stays.
@@ -41,10 +42,15 @@ def _choices(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
         return {system: label(system) for system, _count in _used(engine, actor).most_common()}
     if row["of"] == "creatures":
         return {other.entity_id: other.display_name for other in engine.state.actors.values() if other.active and other is not actor}
+    if row["of"] == "immunities":
+        from .factory_compiler import _DAMAGE_TYPES
+        from .typed_reactions import target_immune
+
+        return {kind: kind.title() for kind in _DAMAGE_TYPES if target_immune(engine, actor, kind, {}, None)}
     names = {typed["source"].split("#")[0]: action.display_name.split(":")[0] for action in engine.action_catalog.values()
              if action.owner_id == actor.entity_id and (typed := (action.parameters or {}).get("typed") or {}).get("source")}
     return {ability: names[ability] for ability in _used(engine, actor, lambda ability: ability.split("#")[0]) if ability in names
-            and (not row.get("aspects") or system_of(ability) in row["aspects"])}
+            and (not row.get("aspects") or system_of(ability) in row["aspects"] or row["aspects"] == ["any"] and ".aspect." in system_of(ability))}
 
 
 def _filled(value: Any, picked: str, name: str) -> Any:

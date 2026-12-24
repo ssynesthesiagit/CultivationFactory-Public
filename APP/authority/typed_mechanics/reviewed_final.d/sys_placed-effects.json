@@ -2141,7 +2141,117 @@
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#traveling_garden": {
    "text_sha256": "a0a5e125c9362c3bc0e321904d789481e4e0f1d779a682f526923b69f7a31768",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "area_made",
+     "by": "self",
+     "of": [
+      "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp",
+      "tianxia.talent.flowers.exploding_seed_blossom",
+      "TAL_FLOWERS_DELAYED_BLOOM"
+     ],
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Traveling Garden: the Blossom moves with a creature (1 CP)",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "who": "any",
+         "range_ft": 60,
+         "choice_name": "Traveling Garden",
+         "effects": [
+          {
+           "type": "if_target_state",
+           "states": [
+            "ally"
+           ],
+           "effects": [
+            {
+             "type": "anchor_area",
+             "area": [
+              "Thorned Bloom",
+              "Exploding Seed",
+              "Delayed Bloom"
+             ],
+             "on_target": true
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "save",
+             "ability": "wis",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "anchor_area",
+               "area": [
+                "Thorned Bloom",
+                "Exploding Seed",
+                "Delayed Bloom"
+               ],
+               "on_target": true
+              },
+              {
+               "type": "ongoing",
+               "condition": "traveling_garden",
+               "condition_label": "Traveling Garden: the Blossom moves with it",
+               "applies_to": "target",
+               "duration": "one_minute",
+               "rule": {},
+               "repeat_save": {
+                "ability": "WIS",
+                "when": "end"
+               }
+              }
+             ],
+             "on_success": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "min_cl": 7
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "on": "enemy",
+     "condition": "traveling_garden",
+     "effects": [
+      {
+       "type": "anchor_area",
+       "release": true
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -2149,20 +2259,13 @@
     "source": "model_v2",
     "trigger": "When a Blossom blooms into an area"
    },
-   "cost": [
-    [
-     {
-      "resource": "text",
-      "text": "+1 CP"
-     }
-    ]
-   ],
+   "cost": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": {
    "text_sha256": "930ba912667f99a76930e9260134da40006d150ab8bec0fa5afe8ab1f201a37c",
@@ -3008,9 +3111,19 @@
   },
   "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment": {
    "text_sha256": "c683d22c06f9853080a392d8e44bee25f71a2bd32430680c23233e6c4e15d274",
-   "compiled_by_plugin": true,
+   "compiled_by_plugin": null,
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "suppress_area",
+     "applies_to": "creatures_in_area",
+     "section": "all",
+     "take": "illusion",
+     "check": {
+      "name": "Cultivation Check"
+     }
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -3035,10 +3148,13 @@
     "concentration": false,
     "kind": "instant"
    },
-   "target": {
-    "text": "One figment you can perceive"
-   },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": null,
+   "automation_coverage": "FULL",
+   "area": {
+    "shape": "cube",
+    "size_ft": 5,
+    "placed": true
+   }
   },
   "tianxia.talent.illusion.potent_phantasm_phantasm": {
    "text_sha256": "128fc10eae1a1da515e3d127d52003ea762aaf014cb598ef9df737f7cb84698d",
@@ -3215,12 +3331,21 @@
    "modifier": null,
    "effects": [
     {
+     "type": "state",
+     "name": "misdirected",
+     "label": "A Misdirection Response used",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
      "type": "spend_mark",
      "mark": "False Premise",
      "applies_to": "target"
     },
     {
      "type": "choose_effects",
+     "name": "Misdirection Response",
+     "count": 1,
      "options": [
       {
        "label": "Wrong Angle",
@@ -3252,12 +3377,9 @@
        "label": "Wasted Step",
        "effects": [
         {
-         "type": "speed",
-         "amount": -15,
+         "type": "remaining_movement",
          "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_turn"
-         }
+         "flat": -15
         }
        ]
       },
@@ -3267,7 +3389,8 @@
         {
          "type": "advantage",
          "roll_target": {
-          "kind": "incoming_attack"
+          "kind": "incoming_attack",
+          "next": true
          },
          "applies_to": "target",
          "duration": {
@@ -3289,13 +3412,19 @@
       "kind": "attacked",
       "by": "enemy",
       "requires_mark": "False Premise",
-      "per_round": 1
+      "range_ft": 60,
+      "where": {
+       "self": "not misdirected"
+      }
      },
      {
       "kind": "ally_attacked",
       "by": "enemy",
       "requires_mark": "False Premise",
-      "per_round": 1
+      "range_ft": 60,
+      "where": {
+       "self": "not misdirected"
+      }
      }
     ]
    },
@@ -3305,8 +3434,171 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": true,
+   "answers": [
+    {
+     "name": "Misdirection: its Reaction",
+     "free": true,
+     "optional": true,
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A creature bearing your False Premise takes a Reaction",
+      "trigger_reading": {
+       "kind": "creature_acts",
+       "economies": [
+        "REACTION"
+       ],
+       "requires_mark": "False Premise",
+       "range_ft": 60,
+       "where": {
+        "self": "not misdirected"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "misdirected",
+       "label": "A Misdirection Response used",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "False Premise",
+       "applies_to": "target"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Misdirection Response",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lost Timing",
+         "effects": [
+          {
+           "type": "fail_act",
+           "applies_to": "target"
+          },
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        },
+        {
+         "label": "False Opening",
+         "effects": [
+          {
+           "type": "advantage",
+           "roll_target": {
+            "kind": "incoming_attack",
+            "next": true
+           },
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Misdirection: its step",
+     "free": true,
+     "optional": true,
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A creature bearing your False Premise moves",
+      "trigger_reading": {
+       "kind": "moved",
+       "at_step": true,
+       "min_move_ft": 5,
+       "requires_mark": "False Premise",
+       "range_ft": 60,
+       "where": {
+        "self": "not misdirected"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "misdirected",
+       "label": "A Misdirection Response used",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "False Premise",
+       "applies_to": "target"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Misdirection Response",
+       "count": 1,
+       "options": [
+        {
+         "label": "Wasted Step",
+         "effects": [
+          {
+           "type": "remaining_movement",
+           "applies_to": "target",
+           "flat": -15
+          }
+         ]
+        },
+        {
+         "label": "Lost Timing",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        },
+        {
+         "label": "False Opening",
+         "effects": [
+          {
+           "type": "advantage",
+           "roll_target": {
+            "kind": "incoming_attack",
+            "next": true
+           },
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard": {
    "text_sha256": "2bcf2e20401ee22974d03958e699744ccde6669840c0c2ac8074ae097cfb0f7e",

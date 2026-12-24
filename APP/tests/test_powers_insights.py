@@ -119,7 +119,7 @@ def test_counter_script_returns_martial_focus_at_initiative(owned):
 @pytest.mark.parametrize("insight, kind, damage, first, second", [
     ("corpse-tempered-body", "NECROTIC", 20, 10, 10),  # resistance for its minute, the triggering hit included
     ("corpse-tempered-body", "FIRE", 20, 20, 20),
-    ("grounded-rod-body", "LIGHTNING", 30, 20, 30),  # CL 10 off, once a fight
+    ("grounded-rod-body", "LIGHTNING", 30, 5, 15),  # Resistance on firm ground, then CL 10 off once a fight
     ("grounded-rod-body", "FIRE", 30, 30, 30),
 ])
 def test_body_reactions_to_damage(insight, kind, damage, first, second):

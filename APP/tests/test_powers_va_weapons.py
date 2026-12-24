@@ -114,7 +114,7 @@ def test_a_blow_reads_the_marks_the_foe_bore_before_it():  # the mark it leaves 
         fight = _fight("TAL_BERSERKER_BATTER", "berserker.heaven_shaking_batter_exertion_ruin")
         if marked:
             _mark(fight, "Battered")
-        button = next(row.display_name for row in fight.e.legal_candidates() if row.display_name.endswith("+ Heaven-Shaking Batter"))
+        button = next(row.display_name for row in fight.e.legal_candidates() if row.display_name.endswith("Batter"))
         _press(fight, button, 15, *[2] * 30)
         effects.append((fight.foe.position.x, any(row.condition_id.endswith("prone") for row in fight.foe.conditions.values())))
     assert effects == [(7, False), (7, True)]  # one of the printed effects (the push), then two (and Prone)

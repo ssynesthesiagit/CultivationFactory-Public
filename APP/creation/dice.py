@@ -66,6 +66,9 @@ class Dice:
 
     def _aspect(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """The Aspects the Subpaths print beside those the character has, the main one above all."""
+        first = [walk.menus.talents[key]["aspect"] for key in walk.wanted.get("aspect_talent", []) if key in walk.menus.talents and "aspect_talent" in self.held(walk)]
+        if name == "aspect" and first:  # the first talent belongs to the first Aspect
+            return 1.0 if option["id"] in first else 1e-9
         primary = set(path_access.access()[option["id"]]["primary"]) & set(walk.have["paths"])
         if option["id"] in self.needed(walk):
             return 1000.0
@@ -76,9 +79,13 @@ class Dice:
         return (4.0 if primary else 1.0) * (0.02 + near)
 
     @staticmethod
-    def needed(walk: Any) -> set[str]:
+    def held(walk: Any) -> list[str]:
+        """The choices of the draft that bind a new Aspect; while the Dao itself is rolled anew, the kept ones."""
+        return [name for name in walk.wanted if "arts" in walk.fills or name in walk.draft["kept"]]
+
+    def needed(self, walk: Any) -> set[str]:
         """The Aspects of talents the player already chose for later."""
-        chosen = {walk.menus.talents[key]["aspect"] for picks in walk.wanted.values() for key in picks if key in walk.menus.talents}
+        chosen = {walk.menus.talents[key]["aspect"] for name in self.held(walk) for key in walk.wanted[name] if key in walk.menus.talents}
         return chosen - walk.have["aspects"]
 
     def _background(self, walk: Any, name: str, option: dict[str, Any]) -> float:

@@ -77,6 +77,7 @@
     },
     "tianxia.talent.death.corpse_servant_corpse_command": {
       "creature": "corpse_servant",
+      "beyond_control": [{"ability": "insight.bone-general", "plus": 1}],
       "arrives": "start",
       "count": "pb",
       "command": "bonus_action",
@@ -242,6 +243,20 @@
       "concentration": true,
       "appearance_traits": {
         "label": "Lava Beast: leaves Molten Terrain behind it",
+        "rider_damage": {
+          "name": "Lava Beast",
+          "grappler_turn_start": [
+            {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+                "fire"
+              ],
+              "duration": "instant"
+            }
+          ]
+        },
         "trail": {
           "terrain": "molten terrain",
           "duration": {
@@ -535,6 +550,10 @@
         {
           "ability": "tianxia.talent.puppetry.core_stagecraft_substitutions#red_thread_command_seat",
           "plus": 1
+        },
+        {
+          "ability": "insight.puppet-artisan",
+          "plus": 1
         }
       ]
     },
@@ -595,7 +614,8 @@
       "count": 3,
       "command": "free",
       "range_ft": 60,
-      "duration_rounds": 10
+      "duration_rounds": 10,
+      "command_range_ft": 1000
     },
     "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster#hound": {
       "ability": "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster",
@@ -1094,6 +1114,161 @@
       "ac": 2,
       "hp": "2*cl",
       "evidence": "*Painted Beast* gains `+2 AC`, `+2 × CL` HP"
+    },
+    "insight.graveyard-sovereign": {
+      "creature": "bone_guard",
+      "hp": "2*cl",
+      "resist_damage": [
+        "NECROTIC"
+      ],
+      "evidence": "Your Bone Guard's maximum and current Hit Points increase by `2 × your Cultivation Level`, and it gains Resistance to Necrotic damage.",
+      "specials": [
+        {
+          "id": "grapple",
+          "name": "Grapple",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "grappled",
+                  "applies_to": "target",
+                  "until_escape": true
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "shove_prone",
+          "name": "Shove: Prone",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "shove_push",
+          "name": "Shove: Push 5 ft",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "save",
+              "ability": "STR_OR_DEX",
+              "max_size_larger": 1,
+              "on_fail": [
+                {
+                  "type": "forced_movement",
+                  "direction": "away",
+                  "distance_ft": 5,
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "8+pb"
+          }
+        },
+        {
+          "id": "guard_threshold",
+          "name": "Guard a doorway",
+          "range_ft": null,
+          "target_kind": "SELF",
+          "effects": [
+            {
+              "type": "condition",
+              "condition": "guards_threshold",
+              "applies_to": "self",
+              "expires_on": "START_OF_SELF_NEXT_TURN",
+              "condition_data": {
+                "label": "Guards this doorway"
+              }
+            }
+          ]
+        },
+        {
+          "id": "carry",
+          "name": "Carry a creature 30 feet",
+          "range_ft": 5,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "movement",
+              "applies_to": "self",
+              "distance_ft": 30
+            },
+            {
+              "type": "teleport",
+              "applies_to": "target",
+              "distance_ft": 40,
+              "beside_user": true
+            }
+          ]
+        }
+      ]
+    },
+    "insight.legacy-companion-intercession": {
+      "creature": [
+        "beast_ally",
+        "spirit"
+      ],
+      "innate_reaction": {
+        "name": "Companion Intercession",
+        "kind": "ally_attacked",
+        "range_ft": 100000,
+        "where": {
+          "on": "master",
+          "by_within_ft": 5
+        },
+        "effects": [
+          {
+            "type": "disadvantage",
+            "applies_to": "attacker",
+            "on": "that attack roll",
+            "duration": "instant",
+            "roll_target": {
+              "kind": "attack",
+              "preview": {
+                "kind": "attack",
+                "group": "attack"
+              }
+            }
+          },
+          {
+            "type": "state",
+            "name": "interceded",
+            "label": "Stood between",
+            "applies_to": "self",
+            "duration": "until_end_of_turn"
+          }
+        ]
+      },
+      "evidence": "When a creature within 5 feet of your bonded companion attacks you, your companion may use its reaction. Impose Disadvantage on the attack roll."
     },
     "insight.black-lantern-commander": {
       "creature": "grave_formation",
@@ -3230,7 +3405,10 @@
       "immune_damage": [
         "POISON",
         "PSYCHIC"
-      ]
+      ],
+      "fly_speed_ft": 30,
+      "hover": true,
+      "moves_only": true
     },
     "grandmaster_crane": {
       "size": "large",

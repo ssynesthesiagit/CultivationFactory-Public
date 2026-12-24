@@ -268,11 +268,11 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
 def false_images(engine: Any, viewer: Any, who: Any) -> bool:
     """Whether this viewer cannot tell the true body of ``who`` from the images around it: a state of ``who`` says
     {"false_images": <the mark each image is counted by>}, one is left, and neither Truesight nor Blindsight of the
-    viewer reaches it."""
+    viewer reaches it, nor does it see through illusions (rule ``sees_through_illusions``)."""
     from .typed_executor import bears_mark, condition_rules
 
     return any(bears_mark(who, who.entity_id, rule["false_images"]) for rule in condition_rules(who) if rule.get("false_images")) \
-        and not sees_true_body(engine, viewer, who)
+        and not sees_true_body(engine, viewer, who) and not any(rule.get("sees_through_illusions") for rule in condition_rules(viewer))
 
 
 def sees_true_body(engine: Any, viewer: Any, who: Any) -> bool:
@@ -456,7 +456,7 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
                sight_only: bool = False, through: bool = False) -> bool:
     # Position/footprint queries (reaction teleport destinations) copy the actor
     # and retain its id. Only the actual actor object is a self-target here.
-    if not engine._on_battlefield(viewer) or not engine._on_battlefield(seen):
+    if not engine._looks_on(viewer) or not engine._on_battlefield(seen):
         return False
     if not viewer.active or viewer is seen:
         return False
@@ -494,7 +494,9 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
     # A square the viewer cannot see into is no sight target at all: the light model says Heavily Obscured, and only a
     # sense that sees through darkness lets the creature act anyway (docs/specs/LIGHTING_SPEC.md §2.5, §4.1 step 7).
     # Darkness, smoke and fog areas keep their own route below, so this adds unlit squares rather than re-deciding them.
-    if lighting.creature_heavily_obscured(engine, viewer, seen) and not _sees_into_dark(engine, viewer, seen, available):
+    laid_bare = any(c.source_actor_id == viewer.entity_id and "obscured" in (((c.data or {}).get("rule") or {}).get("no_benefit_from") or ())
+                    for c in seen.conditions.values())
+    if not laid_bare and lighting.creature_heavily_obscured(engine, viewer, seen) and not _sees_into_dark(engine, viewer, seen, available):
         return False
 
     if locate_concealed and target_hidden:
@@ -502,7 +504,7 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
         return (not zones.hidden_from(engine, viewer, seen, sight_only=sight_only)
                 and any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds))
 
-    if zones.hidden_from(engine, viewer, seen, sight_only=sight_only):
+    if not laid_bare and zones.hidden_from(engine, viewer, seen, sight_only=sight_only):
         return False
     invisible = any(iid not in masked and c.condition_id == "condition:typed.invisible"
                     for iid, c in seen.conditions.items())
@@ -583,16 +585,21 @@ def _sight_ray(engine: Any, viewer: Any, seen: Any) -> bool:
 def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
     """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``, or it bears an effect of the viewer's
     whose rule says ``traced`` (its place is known to them within that many feet), or it stands in an area of the viewer's own
-    that a rule of its conditions listens to (``pinpoints_in``: the area's name)."""
+    that a rule of its conditions listens to (``pinpoints_in``: the area's name), or an ally that bears the
+    viewer's state ``spotter`` (named by a rule of the viewer's own conditions) sees it."""
     from .event_filters import _in_state
     from .typed_executor import condition_rule_instances, condition_rules
 
-    if not engine._on_battlefield(viewer) or not engine._on_battlefield(seen):
+    if not engine._looks_on(viewer) or not engine._on_battlefield(seen):
         return False
     if is_creature(seen) and any(rule.get("traced") and held.source_actor_id == viewer.entity_id and _within(engine, viewer, seen, rule["traced"])
                                  for held, rule in condition_rule_instances(seen)):
         return True
     if any(_in_state(engine, viewer, seen, f"inside {rule['pinpoints_in']}") for rule in condition_rules(viewer) if rule.get("pinpoints_in")):
+        return True
+    spotting = {f"condition:typed.state.{rule['spotter']}" for rule in condition_rules(viewer) if rule.get("spotter")}
+    if spotting and any(held.condition_id in spotting and held.source_actor_id == viewer.entity_id and perceives(engine, spotter, seen, sight_only=True)
+                        for spotter in engine.state.actors.values() if spotter is not seen for held in spotter.conditions.values()):
         return True
     kinds = [sense for sense in of(engine, viewer) if (_kinds().get(sense) or {}).get("pinpoints")]
     return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
@@ -703,7 +710,7 @@ def floor_seen(engine: Any, viewer: Any) -> tuple[tuple[int, int], ...]:
     from another. The walls answer first, for all squares at once; the rest is asked only where there is any."""
     from . import lighting, zones
 
-    if not viewer.active or not engine._on_battlefield(viewer):
+    if not viewer.active or not engine._looks_on(viewer):
         return ()
     elevated = viewer.position.z or engine.grid.finite_heights
     body = (engine._actor_volume if elevated else engine._actor_cells)(viewer)
@@ -920,14 +927,22 @@ def sense_while_active(ctx: Any) -> None:
 
 def gain_sense(ctx: Any, eff: dict[str, Any]) -> None:
     """A typed sense for the ability's duration, for the user or (applies_to "ally") whoever it is used on;
-    ``or_add_ft``: how much further it reaches for one who has it already; requires_condition binds it to live owner state."""
+    ``or_add_ft``: how much further it reaches for one who has it already; requires_condition binds it to live owner state.
+    The row's own ``duration`` wins over the ability's."""
+    from .typed_executor import duration_round_count
+
+    own = eff.get("duration") if isinstance(eff.get("duration"), dict) else {"kind": str(eff.get("duration") or "")}
+    if own["kind"] in ("until_end_of_your_next_turn", "until_end_of_next_turn"):  # over at the start of the turn after that one
+        own = {"kind": "rounds", "amount": 2}
+    if duration_round_count(own["kind"], own.get("amount")) is None:
+        own = dict((ctx.typed or {}).get("duration") or {})
     if eff.get("expend") == "martial_focus":
         if ctx.actor.resources.get(MARTIAL_FOCUS, 0) < 1:
             ctx.rider("No Martial Focus to expend.")
             return
         ctx.engine._spend_resource(ctx.actor, MARTIAL_FOCUS, 1, ctx.source)
     feet = _range(eff, int((ctx.numbers or {}).get("cl") or 1))
-    _grant(ctx, str(eff.get("sense") or ""), feet, duration=dict((ctx.typed or {}).get("duration") or {}),
+    _grant(ctx, str(eff.get("sense") or ""), feet, duration=own,
            requires_condition=str(eff["requires_condition"]) if eff.get("requires_condition") else None,
            requires_condition_data=eff.get("requires_condition_data"), or_add_ft=int(eff.get("or_add_ft") or 0),
            holder=ctx.target if eff.get("applies_to") == "ally" else None)

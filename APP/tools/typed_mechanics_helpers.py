@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from factory_authoring.insight_sources import ORIGIN_KIND, ORIGIN_PREFIX, catalog_insight_sources
+from factory_authoring.insight_sources import ORIGIN_KIND, ORIGIN_PREFIX, TREASURE_KIND, catalog_insight_sources
 from factory_authoring.rider_coverage import coverage as _coverage
 from factory_authoring.roll_targets import ROLL_TARGET_TYPES
 from combat.roll_mode_semantics import require_roll_target
@@ -33,9 +33,6 @@ BASE_ABILITY_SOURCES = APP / "authority/typed_mechanics/base_ability_sources.jso
 
 _FINAL_FIELDS = ("effects", "options", "modifier", "activation", "range", "area", "cost", "use_limit", "duration", "target", "after", "min_cp_cost",
                  "min_cl", "weapon_delivery")
-
-
-_OPTIONAL_SEAMS = ("weapon_delivery", "min_cl")
 
 
 def _source(provenance: dict, text: str) -> dict:
@@ -172,6 +169,13 @@ def _gather_sources() -> list[dict]:
                      "text": section.text, "aspect_id": None, "insight_selectable": True, "bible": True,
                      "source": {"path": "authority/bible/" + section.rel_path, "line": section.line_start, "end_line": section.line_end,
                                 "file_sha256": section.file_sha256, "text_sha256": section.section_sha256}})
+    treasures = json.loads((APP / "authority/Tianxia_Treasure_Catalog_Authority_R1.json").read_bytes())
+    for table, book, key in (("wondrous", "bible_treasures", "treasure_id"), ("consumables", "bible_consumables", "consumable_id")):
+        for row in treasures[table]:
+            section = bible_section_at_line(treasures["sources"][book]["path"].removeprefix("authority/bible/"), row["source"]["line_start"])
+            rows.append({"id": row[key], "name": row["name"], "kind": TREASURE_KIND, "text": section.text, "aspect_id": None, "bible": True,
+                         "source": {"path": "authority/bible/" + section.rel_path, "line": section.line_start, "end_line": section.line_end,
+                                    "file_sha256": section.file_sha256, "text_sha256": hashlib.sha256(section.text.encode("utf-8")).hexdigest()}})
     # Base abilities the catalog read from the wrong heading or left out (docket 2026-09-28: Dreamscape, the Flower Aspect's
     # Fragrance): their printed text from the compendium, with its path, line and hash.
     fixes = json.loads(BASE_ABILITY_SOURCES.read_text(encoding="utf-8")).get("abilities") or {} if BASE_ABILITY_SOURCES.is_file() else {}
@@ -322,22 +326,3 @@ def load_finals() -> dict[str, dict]:
             owners[key] = path
             finals[key] = final
     return finals
-
-
-def _typed_for_text(key: str, text_sha: str, finals: dict[str, dict]) -> bool:
-    """Only a complete reviewed_final can replace carried typing for edited text.
-
-    Proposals are unapproved and reviews/options passes replace only some fields.
-    Selecting their new hash would exclude the earlier reviewed core, costs and
-    modifier before carry runs. Keep typing the earlier text unless the final
-    explicitly supplies every required override field (including None for absent
-    fields). New optional delivery metadata does not invalidate older reviews.
-    The final application in build() then owns the entire replacement.
-    """
-    final = finals.get(key) or {}
-    # Weapon delivery and min_cl are default-inert optional seams. Reviews made
-    # before a field was added remain complete; absence means no override.
-    # Keep exact-text admission and every previously required field unchanged.
-    return final.get("text_sha256") == text_sha and all(
-        field in final for field in _FINAL_FIELDS if field not in _OPTIONAL_SEAMS)
-

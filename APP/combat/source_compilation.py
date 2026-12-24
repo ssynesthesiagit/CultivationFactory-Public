@@ -83,9 +83,9 @@ _FIELDS = {
     "forced_movement_reduction": frozenset({"kind", "distance_ft"}),
     "standing_cost": frozenset({"kind", "cost_ft"}),
     "free_crawl": frozenset({"kind"}),  # crawling costs no extra movement
-    "safe_fall": frozenset({"kind", "distance_ft"}),  # a fall of at most this deals no damage
+    "safe_fall": frozenset({"kind", "distance_ft", "first"}),  # a fall of at most this deals no damage; "first": nor do the first so many feet of a longer one
     "sees_own_areas": frozenset({"kind", "of"}),  # it sees through the areas it makes with abilities whose ids hold one of these words
-    "crosses_creatures": frozenset({"kind"}),  # it moves through any creature's space, as Difficult Terrain
+    "crosses_creatures": frozenset({"kind"}),  # it moves through any creature's space, as Difficult Terrain; "hostile": "free": at no extra cost through an enemy's
     "walk_on_liquids": frozenset({"kind"}),  # water is ground it walks on, not something it swims
     "push_farther": frozenset({"kind", "distance_ft", "of"}),  # its pushes go this much farther; "of": "path_feature" (those of its Path and Subpath features) or "any"
     "size_protection_ignored": frozenset({"kind", "larger_by"}),  # a creature at most this much larger has no protection by its size against its Grapples, Shoves and forced movement
@@ -95,6 +95,7 @@ _FIELDS = {
     "one_more": frozenset({"kind", "of", "costs"}),  # a second ability of an ``only_one`` family in one turn, at this cost
     "weapon_as_shield": frozenset({"kind"}),
     "opportunity_reach": frozenset({"kind", "ft", "group"}),
+    "turn_reach": frozenset({"kind", "ft", "group"}),  # its melee attacks with these weapons reach this much farther on its own turn
     "effective_size": frozenset({"kind", "steps", "roles", "purposes"}),
     "grapple_escape_mode": frozenset({"kind", "mode", "checks", "saves"}),
     "movement_speed_grant": frozenset({"kind", "mode", "basis", "numerator", "denominator"}),
@@ -107,7 +108,9 @@ _FIELDS = {
     }),
 }
 # "from_cl": the grant starts at this level; "hover_from_cl": from this level it also Hovers ("hover": settled when compiled).
-_OPTIONAL = {"movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"})}
+# "stops_lower_cl": once per round, what a creature of a lower Cultivation Level does moves it 0 feet; "aspects": only what techniques of these do.
+_OPTIONAL = {"forced_movement_reduction": frozenset({"stops_lower_cl", "aspects"}), "crosses_creatures": frozenset({"hostile"}),
+             "movement_speed_grant": frozenset({"from_cl", "hover_from_cl", "hover"})}
 _ROLES = frozenset({"act", "resist"})
 _PURPOSES = frozenset({"forced", "shove", "grapple", "prone", "comparison", "brutal_shove", "overrun", "carrying", "dragging", "wrestling"})
 _MODES = frozenset({"ADVANTAGE", "DISADVANTAGE"})
@@ -335,7 +338,15 @@ def forced_distance(engine: Any, mover: Any, source: Any, distance_ft: int) -> i
     if source is not None and source.team_id != mover.team_id and condition_immune(
             engine, mover, "forced_movement", cultivation_level(engine, source), source):
         return distance_ft
-    reduction = sum(row["distance_ft"] for row in _traits(engine, mover, "forced_movement_reduction"))
+    action = engine.action_catalog.get(getattr(engine, "_active_action_source_id", None))
+    aspect = ((action.parameters if action else {}).get("typed") or {}).get("aspect")
+    traits = [row for row in _traits(engine, mover, "forced_movement_reduction") if aspect in row.get("aspects", (aspect,))]
+    reduction = sum(row["distance_ft"] for row in traits)
+    if any(row.get("stops_lower_cl") for row in traits) and source is not None and source.team_id != mover.team_id \
+            and cultivation_level(engine, source) < cultivation_level(engine, mover) \
+            and mover.turn_flags.get("once_per_round:forced_stop") != engine.state.round_number:  # once per round it does not move at all
+        mover.turn_flags["once_per_round:forced_stop"] = engine.state.round_number
+        return distance_ft
     if source is None or source.team_id != mover.team_id:
         rules = condition_rules(mover)
         reduction -= sum(rule.get("forced_movement_ft") or 0 for rule in rules)
@@ -378,7 +389,9 @@ def stand_cost(engine: Any, actor: Any, normal_cost: int) -> int | None:
     from .typed_executor import condition_rules
 
     costs = [row["cost_ft"] for row in _traits(engine, actor, "standing_cost")]
-    costs += [rule["standing_cost_ft"] for rule in condition_rules(actor, engine=engine) if rule.get("standing_cost_ft") is not None]
+    rules = condition_rules(actor, engine=engine)
+    costs += [rule["standing_cost_ft"] for rule in rules if rule.get("standing_cost_ft") is not None]
+    costs += [max(0, normal_cost - rule["stands_cheaper_ft"]) for rule in rules if rule.get("stands_cheaper_ft")]
     return min(costs) if costs else None
 
 

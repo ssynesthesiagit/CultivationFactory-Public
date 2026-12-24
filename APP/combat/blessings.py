@@ -5,9 +5,10 @@ The ability that gives the blessing carries a row for each button:
   {"type": "bearer_action", "state": <the blessing's own state>, "name": "Release ...", "effects": [...],
    "release": true          it is the bearer's Reaction and ends the blessing before the effects run,
    "economy": "bonus_action"  what else it costs, when it is not a Release,
-   "target": "ally", "range_ft": 30   an ally it is aimed at (default: the bearer itself),
-   "alone_ft": 5            only while no other creature is that near,
-   "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in}
+    "target": "ally", "range_ft": 30   an ally, or "enemy", it is aimed at (default: the bearer itself),
+    "cp": "pb"               Cultivation Points of the bearer's own that it costs,
+    "alone_ft": 5            only while no other creature is that near,
+    "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in}
 
 The effects run as the bearer's, with the numbers of whoever gave the blessing ("applies_to": "owner" is that giver). A Release that changes a d20 is a rule of
 combat/d20_rewrite.py instead ("release"); one that answers an event is an "on_event" line whose effect is
@@ -39,8 +40,12 @@ def install(engine: Any) -> None:
     """One shared button for each row, offered to whoever bears its blessing (:func:`offered`); the same row under several
     options of one ability is one button."""
     made = set()
-    for action in list(engine.action_catalog.values()):
-        typed = (action.parameters or {}).get("typed") or {}
+    typed_actions = [(action, typed) for action in engine.action_catalog.values() if (typed := (action.parameters or {}).get("typed"))]
+    for owner_id, rows in engine.typed_passive_rows.items():  # a passive that answers something gives buttons too: it borrows the frame of any action of its owner's
+        frame = next(((action, typed) for action, typed in typed_actions if action.owner_id == owner_id), None)
+        typed_actions += [(frame[0].model_copy(update={"source_definition_id": row["feature_id"]}), {**frame[1], "source": row["feature_id"], "effects": row["effects"], "numbers": row["numbers"]})
+                          for row in rows if frame and row.get("effects") and "bearer_action" in {given.get("type") for given in row["effects"]}]
+    for action, typed in typed_actions:
         for index, row in enumerate(typed.get("effects") or []):
             if not isinstance(row, dict) or row.get("type") != "bearer_action" or action.owner_id == "*":
                 continue
@@ -49,11 +54,13 @@ def install(engine: Any) -> None:
             made.add(same)
             key = f"{PREFIX}{action.source_definition_id}.{index}"
             effects = [{**row, "type": "release"}] if row.get("release") else row["effects"]
-            own = {name: value for name, value in typed.items() if name != "zone_spec"}
+            if row.get("cp"):
+                effects = [{"type": "spend_resource", "applies_to": "self", "resource_id": "cp", "formula": row["cp"]}, *effects]
+            own = {name: value for name, value in typed.items() if name not in ("zone_spec", "target")}
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "display_name": row["name"], "owner_id": "*", "costs": (),
                 "economy": "NONE" if row.get("release") else row["economy"].upper(),
-                "target_kind": "ALLY_OR_SELF" if row.get("target") else "SELF", "range_ft": row.get("range_ft") or 0,
+                "target_kind": {"ally": "ALLY_OR_SELF", "enemy": "HOSTILE_ENTITY"}.get(row.get("target"), "SELF"), "range_ft": row.get("range_ft") or 0,
                 "parameters": {"typed": {**own, "giver": action.owner_id, "area": None, "effects": effects,
                                          "duration": {"kind": "instant"}, "riders": []},
                                "blessing": {**row, "giver": action.owner_id}, "expected_damage": 0, "player_only": True, "free_primary": True,
@@ -62,11 +69,16 @@ def install(engine: Any) -> None:
 
 def _usable(engine: Any, bearer: Any, row: dict[str, Any]) -> bool:
     from .event_filters import _in_state
+    from .resource_costs import of
+    from .source_expressions import numbers_of
+    from .typed_amounts import formula_value
     from .typed_reactions import _can_react
 
     if held(bearer, row["state"], row["giver"]) is None or row.get("release") and not _can_react(engine, bearer):
         return False
     if row.get("needs") and not _in_state(engine, engine.state.actors[row["giver"]], bearer, row["needs"]):
+        return False
+    if row.get("cp") and not of(bearer, at_least=formula_value(row["cp"], numbers_of(engine, engine.state.actors[row["giver"]]))[0]):
         return False
     return not row.get("alone_ft") or not any(
         other.active and other is not bearer and engine._distance_actor_to_actor(bearer, other) <= row["alone_ft"]

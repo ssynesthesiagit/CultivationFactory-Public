@@ -37,8 +37,8 @@ def _effect_text(engine, held):
 
 def read_creature(ctx, row):
     """What an ability that inspects a creature tells its user, as one line in the fight log. ``facts`` names the only ones it
-    tells: "condition_immunities", "compared_ac", "compared_attack" (higher or lower than the reader's), "ac", "wounds", "half" (whether it
-    is below half its Hit Points), "creature_type", "conditions", "body_saves" or "body" (which of them is best and which worst).
+    tells: "condition_immunities", "compared_ac", "compared_attack" (higher or lower than the reader's), "ac", "cl", "wounds", "half" (whether it
+    is below half its Hit Points), "creature_type", "conditions", "cultivation_points" (above half, at or below it, or none), "body_saves" or "body" (which of them is best and which worst).
     ``about``: "links": how it is joined to its own side; "cultivation": its Cultivation Points and what runs in it; "direction": only where
     it is from the user; "karma": what it has done to others in this fight, and to whom most."""
     from .deeds import karma
@@ -127,8 +127,24 @@ def _conditions(engine, reader, creature):
     return "under " + (", ".join(sorted({_effect_text(engine, held) for held in creature.conditions.values()})) or "no effect")
 
 
-_FACTS = {"condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
+def _level(engine, creature):
+    from .unmaking import cultivation_level
+
+    return cultivation_level(engine, creature)
+
+
+def _points(engine, reader, creature):
+    from .roll_modifiers import cp_pool
+
+    pool = cp_pool(creature)
+    now = creature.resources.get(pool, 0) if pool else 0
+    share = "at 0" if not now else "above half" if now * 2 > creature.resource_maximums.get(pool, 0) else "at or below half"
+    return f"Cultivation Points {share}"
+
+
+_FACTS = {"cultivation_points": _points, "condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
           "ac": lambda engine, reader, creature: f"Armor Class {creature.armor_class}", "body": _body,
+          "cl": lambda engine, reader, creature: f"Cultivation Level {_level(engine, creature)}",
           "half": lambda engine, reader, creature: f"{'below' if creature.current_hp * 2 < creature.maximum_hp else 'at or above'} half its Hit Points",
           "body_saves": lambda engine, reader, creature: ", ".join(f"{ability} {creature.saving_throws.get(ability, 0):+d}" for ability in ("STR", "DEX", "CON")),
           "creature_type": _creature_type, "conditions": _conditions,

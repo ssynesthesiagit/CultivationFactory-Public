@@ -56,6 +56,96 @@
        "flat": 1
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "on": "enemy",
+     "mark": "Execution Mark",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "mark": "Execution Mark",
+     "by": "self",
+     "limit": "once_per_scene",
+     "once_group": "red_execution",
+     "of": [
+      "tianxia.talent.axes.headsman_s_mandate_execution"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Red Execution",
+       "count": 1,
+       "options": [
+        {
+         "label": "Reroll one damage die if it hits",
+         "effects": [
+          {
+           "type": "state",
+           "name": "red_execution",
+           "label": "Red Execution: one damage die is rolled again",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "rule": {
+            "damage_reroll": {
+             "dice": 1
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "mark": "Execution Mark",
+     "by": "self",
+     "limit": "once_per_scene",
+     "once_group": "red_execution",
+     "modified_by": [
+      "tianxia.talent.axes.rending_hew_hew_bite"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Red Execution",
+       "count": 1,
+       "options": [
+        {
+         "label": "Reroll one damage die if it hits",
+         "effects": [
+          {
+           "type": "state",
+           "name": "red_execution",
+           "label": "Red Execution: one damage die is rolled again",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "rule": {
+            "damage_reroll": {
+             "dice": 1
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -83,20 +173,167 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "53e8f25f4631c7b211c2428a968247e76600855d9631c9f76d69f7c5e73417a6",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": null
   },
   "insight.resonance-breaker": {
-   "text_sha256": "1f40c4a2eebd36a89660e825c167c2360ad564db1c1587dc8b71eb05435c7181",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "technique_countered",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.music"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "resonance_breaker",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Resonance Breaker",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain 1 CP",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.cp",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Regain Martial Focus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.martial_focus",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "One ally within 30 feet: Temporary Hit Points",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "count": 1,
+           "range_ft": 30,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage on its next Concentration save",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "concentration",
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "pattern_unwoven",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.music"
+     ],
+     "limit": "once_per_scene",
+     "once_group": "resonance_breaker",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Resonance Breaker",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain 1 CP",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.cp",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "Regain Martial Focus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.martial_focus",
+           "flat": 1
+          }
+         ]
+        },
+        {
+         "label": "One ally within 30 feet: Temporary Hit Points",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "count": 1,
+           "range_ft": 30,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage on its next Concentration save",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "concentration",
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -108,8 +345,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "1f40c4a2eebd36a89660e825c167c2360ad564db1c1587dc8b71eb05435c7181",
+   "automation_coverage": "FULL"
   },
   "insight.qi-devourer": {
    "effects": [
@@ -194,16 +433,59 @@
    ]
   },
   "insight.road-and-wall-adept": {
-   "text_sha256": "e94cbe9b0e953980cb26018342723712ca934f5252f1d2a771a284ead0ee6e56",
+   "effects": [],
+   "modifier": {
+    "schema": "TianxiaFoundry.TypedModifier.v1",
+    "source": "reviewed",
+    "scope": "named",
+    "targets": [
+     "Humble Wall",
+     "Raise the Load-Bearing Wall",
+     "Province Road Scripture",
+     "Stone-Lung Shelter",
+     "Terraced Ascent"
+    ],
+    "when": "use",
+    "optional": true,
+    "limit": "once_per_scene",
+    "precondition": "",
+    "effects": [],
+    "options": [
+     {
+      "label": "more Hit Points",
+      "modifier": {
+       "targets": [
+        "Humble Wall",
+        "Raise the Load-Bearing Wall"
+       ],
+       "wall": {
+        "hp": "cl"
+       }
+      }
+     },
+     {
+      "label": "lasts one step longer",
+      "modifier": {
+       "duration_times": "step"
+      }
+     },
+     {
+      "label": "one more 5-foot section",
+      "modifier": {
+       "add_area_ft": 5,
+       "wall": {
+        "length_ft": 5
+       }
+      }
+     }
+    ]
+   },
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -215,8 +497,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "e94cbe9b0e953980cb26018342723712ca934f5252f1d2a771a284ead0ee6e56",
+   "automation_coverage": "FULL"
   },
   "insight.silent-foundation": {
    "effects": [],
@@ -241,19 +525,35 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "01dae51e663374585c9ac356c15b6a22227a725c79714a76d62348fc7392cf29",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.shieldhook-adept": {
-   "text_sha256": "c7025a01073a4514a3a29bcd376e1ca9e8ee360bed89ef8f890d6ca8fcfaf253",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "shieldhook_adept",
+       "label": "Shieldhook Adept",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "lends_guard_break": "tianxia.talent.axes.bearded_hook_shield_catching_beard_hook_split"
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -265,20 +565,44 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "c7025a01073a4514a3a29bcd376e1ca9e8ee360bed89ef8f890d6ca8fcfaf253",
+   "automation_coverage": "FULL"
   },
   "insight.sand-born-footwork": {
-   "text_sha256": "5c5e0be84f3a093919234327c8fd8f7d14b1f74e5e1d42bc5806afb2e2738b73",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "opportunity": true,
+     "limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "terrain_patch",
+       "terrain": "shallow sand terrain",
+       "applies_to": "self",
+       "name": "Shallow Sand",
+       "within_ft": 5,
+       "at_once": 1,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -290,8 +614,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "text_sha256": "5c5e0be84f3a093919234327c8fd8f7d14b1f74e5e1d42bc5806afb2e2738b73",
+   "automation_coverage": "FULL"
   },
   "insight.refined-golden-bell": {
    "effects": [],
@@ -698,16 +1024,14 @@
    "automation_coverage": "FULL"
   },
   "insight.qi-tempered-concentration": {
-   "text_sha256": "f56798ade8ab8516149c7f4308c190ce746608aa19528ab4f4301ce63a8b42e4",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": "When you fail a Constitution saving throw to maintain a Qi-powered feature",
     "requirement": null,
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -719,8 +1043,10 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "f56798ade8ab8516149c7f4308c190ce746608aa19528ab4f4301ce63a8b42e4",
+   "automation_coverage": "FULL"
   }
  }
 }

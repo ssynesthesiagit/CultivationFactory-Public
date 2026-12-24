@@ -37,13 +37,14 @@ def test_save_advantage(ability, condition, on_fail):
     assert foe_save(Fight([ability]), "STR", "frightened")["mode"] == "NORMAL"
 
 
-def test_mountain_core_is_pushed_10_feet_less():
+def test_mountain_core_stops_one_weaker_push_and_shortens_the_rest():
     f = Fight(["insight.mountain-core-stability"])
     start = f.me.position
     f.e.state.current_actor_id = FOE
-    script(f.e, [1, 1])
-    force_save(f.e, ME, "STR", dc=15, typed=True, forcer=FOE, on_fail=PUSH)
-    assert start.x - f.me.position.x == 1  # one 5-foot square, not three
+    for squares in (0, 1):  # a foe of a lower level cannot move it once a round; after that 15 feet are one 5-foot square, not three
+        script(f.e, [1, 1])
+        force_save(f.e, ME, "STR", dc=15, typed=True, forcer=FOE, on_fail=PUSH)
+        assert start.x - f.me.position.x == squares
 
 
 def test_breath_braced_body_adds_pb_to_one_save_a_round():

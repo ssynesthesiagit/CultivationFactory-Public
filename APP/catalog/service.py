@@ -457,25 +457,7 @@ class CoreCatalogImporter:
             ) or {}
             is_cat3 = str(((record.get("raw_record") or projected_raw)).get("compiler_version", "")).startswith("CAT3-")
             if entry:
-                merged_stage2_authority = deepcopy(entry["stage2_authority"])
-                if is_cat3 and record.get("content_type") == "talent":
-                    merged_stage2_authority["access_category"] = projected_raw.get("access_category", "Open")
-                    merged_stage2_authority["acquisition_provenance_predicate_ids"] = [
-                        p["predicate_id"]
-                        for p in projected_raw.get("typed_prerequisites", [])
-                        if isinstance(p, dict)
-                        and p.get("scope") == "acquisition"
-                        and p.get("kind") == "acquisition_provenance"
-                        and isinstance(p.get("predicate_id"), str)
-                    ]
-                    if (
-                        projected_raw.get("acquisition_provenance_required") is True
-                        and not merged_stage2_authority["acquisition_provenance_predicate_ids"]
-                    ):
-                        merged_stage2_authority["acquisition_provenance_predicate_ids"] = [
-                            f"implicit:{rid}:acquisition_provenance"
-                        ]
-                _bind_stage2_authority(record, merged_stage2_authority)
+                _bind_stage2_authority(record, deepcopy(entry["stage2_authority"]))
                 # C1A is a sealed official design-time normalization for only
                 # these exact source-bound records. Promote this bounded slice
                 # to selectable published authority without changing any other

@@ -2141,7 +2141,7 @@
      "while": "reed_in_storm"
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "no_action",
     "trigger": "When you take the Dodge action",

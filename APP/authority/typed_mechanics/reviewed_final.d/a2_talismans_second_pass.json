@@ -21,7 +21,24 @@
    }
   },
   "insight.hidden-sleeve-adept": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "limit": "once_per_scene",
+     "optional": true,
+     "name": "Ready one talisman",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.prepared_talisman",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive"
@@ -39,7 +56,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "text_sha256": "271cb424bb5e2ab17efc54a6cdd93afed3fd5758c6cced69c6b5c2cf42df57f6"
   }
  }

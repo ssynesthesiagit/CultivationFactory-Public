@@ -36,6 +36,30 @@
        "duration": "until_start_of_next_turn"
       }
      ]
+    },
+    {
+     "type": "bearer_action",
+     "state": "auspice_lone_lantern",
+     "release": true,
+     "name": "Release the Lone Lantern: hunt the isolated",
+     "effects": [
+      {
+       "type": "state",
+       "name": "lone_lantern_released",
+       "label": "Lone Lantern: Advantage against isolated enemies",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "rule": {
+        "attacks_against": {
+         "state": "not crowded 5",
+         "mode": "ADVANTAGE"
+        }
+       }
+      }
+     ]
     }
    ],
    "range": {
@@ -62,7 +86,42 @@
    },
    "modifier": null,
    "options": [],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Ledger Override: hunt the isolated",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "lone_lantern_released",
+       "label": "Lone Lantern: Advantage against isolated enemies",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "rule": {
+        "attacks_against": {
+         "state": "not crowded 5",
+         "mode": "ADVANTAGE"
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

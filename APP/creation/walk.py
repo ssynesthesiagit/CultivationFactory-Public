@@ -92,7 +92,7 @@ class Walk:
             if reason is None and len(picked) < needs and record_id not in picked:
                 picked.append(record_id)
             elif reason is not None:
-                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": known.get(record_id, {}).get("name") or self.menus.names.get(record_id, ""), "why": reason})
+                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": known.get(record_id, {}).get("name") or self.menus.names.get(record_id) or label, "why": reason})
         # An optional choice left empty on purpose stays empty.
         if self.rolls(chapter) and len(picked) < needs and not (optional and name in self.wanted):
             picked += self.dice.pick(self, name, [row for row in options if row["id"] not in picked and why(row["id"]) is None], needs - len(picked), optional)
@@ -168,7 +168,7 @@ class Walk:
         picked = self.slot("origin", "background", "Background", self.menus.backgrounds, shared="backgrounds")
         if picked:
             routes = self.menus.routes(picked[0])
-            options = [{"id": row["background_talent_choice_id"], "name": self.menus.talents[row["canonical_talent_id"]]["option"]["name"],
+            options = [{"id": row["background_talent_choice_id"], "aspect": row["canonical_aspect_id"], "name": self.menus.talents[row["canonical_talent_id"]]["option"]["name"],
                         "line": self.menus.talents[row["canonical_talent_id"]]["option"]["line"], "group": row["background_aspect_name"]} for row in routes]
             talent = self.one_or_ask("origin", "background_talent", "Talent from the Background", options)
             if talent:
@@ -414,10 +414,11 @@ class Walk:
                 if stuff:
                     self.stack("gear", "treasure_armor_enhancements", "Enhancements of the armour", treasure_rows(treasure_armor.authority()["enhancements"], "enhancement_id"), 6,
                                lambda chosen: [row["enhancement_id"] for row in treasure_armor.enhancement_options(armour[0], stuff[0], grade, chosen)], level=self.level)
-        self.stack("gear", "wondrous", "Wondrous treasures", treasure_rows(treasure_catalog.authority()["wondrous"], "treasure_id"), treasure_catalog.MAX_WONDROUS,
-                   lambda chosen: [row["treasure_id"] for row in treasure_catalog.wondrous_options(plan, chosen)], level=self.level)
+        kept = [key for key in self.wanted.get("consumables", []) if key in {row["consumable_id"] for row in treasure_catalog.consumable_options(plan, [])}]
+        wonders = self.stack("gear", "wondrous", "Wondrous treasures", treasure_rows(treasure_catalog.authority()["wondrous"], "treasure_id"), treasure_catalog.MAX_WONDROUS,
+                   lambda chosen: [row["treasure_id"] for row in treasure_catalog.wondrous_options(plan, chosen, kept)], level=self.level)
         self.stack("gear", "consumables", "Pills, talismans and other supplies", treasure_rows(treasure_catalog.authority()["consumables"], "consumable_id"), treasure_catalog.MAX_CONSUMABLE_BATCHES,
-                   lambda chosen: [row["consumable_id"] for row in treasure_catalog.consumable_options(plan, chosen)], level=self.level)
+                   lambda chosen: [row["consumable_id"] for row in treasure_catalog.consumable_options(plan, chosen, wonders)], level=self.level)
 
     # ------------------------------------------------------------------ what may be learned
 

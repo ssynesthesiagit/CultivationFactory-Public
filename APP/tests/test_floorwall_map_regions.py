@@ -59,9 +59,8 @@ def test_willow_exterior_floor_and_room_authoring_survive_map_save_reload(tmp_pa
     # Authoring alters only visual floor rows. Structural rules and roof
     # surfaces stay exactly the same through the table's sealed projection.
     before = to_battlefield(shipped)
-    del before["tabletop"]["floors"]
-    del sealed["tabletop"]["floors"]
     for document in (before, sealed):
+        del document["tabletop"]["floors"], document["grounds"]
         document["stable_id"] = "map-copy"
         document["tabletop"]["map_id"] = "map-copy"
     assert before == sealed

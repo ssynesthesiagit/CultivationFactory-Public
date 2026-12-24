@@ -5,21 +5,24 @@ events and a few ways to answer each. The player picks one or types their own, a
 """
 from __future__ import annotations
 
+import random
+import re
+
 from . import mortal
 
 EVENTS, STUMBLES = 6, 3  # the trial's length, and the failed rolls that end it
 SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
 PULLS = (
     "their own life against a stranger's", "the truth against what a lie would win them", "an order against what they know is right",
-    "waiting against striking first", "an old wrong they could repay against letting it lie", "knowing something forbidden against staying safe",
-    "their pride against getting through", "one person they owe against many they do not", "going on alone against going slower with someone",
+    "waiting against striking first", "a wrong just done to them, which they could repay, against letting it lie", "knowing something forbidden against staying safe",
+    "their pride against getting through", "one person who helped them against many who did not", "going on alone against going slower with someone",
     "a rule that protects everyone against the one person it crushes", "keeping what they have against giving it to someone in need",
     "a sure small gain against a great one that may kill them", "mercy for someone who will do it again against an end to it",
     "how they want to be seen against what they are")
 FACES = (
-    "another climber, better than them at everything", "someone old who should not be here", "someone from their own past, or who says so",
+    "another climber, better than them at everything", "someone old who should not be here", "a stranger who swears that they know each other",
     "a thing on the ground worth more than they own", "a child alone", "a beast that waits like a person", "a body with something still in its hand",
-    "two people who want opposite things from them", "a servant of the sect with a small offer", "someone whose family has a claim on theirs",
+    "two people who want opposite things from them", "a servant of the sect with a small offer", "someone who wants them to pay for what another climber did",
     "a voice, and nobody there", "a soft-spoken noble who is afraid", "someone who takes them for somebody else",
     "a few climbers who have already decided together")
 
@@ -28,7 +31,9 @@ Until the trial is over these rules outrank the ones above. {name} is "you". {na
 """
 CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 70 words at most. It was their answer, whatever it was, and it is over."
 STAY = " Stop there; you will be asked for the rest."
-NEW = """an event that pulls {pull}. Whichever way {name} goes must cost something they would feel. What stands in front of {name} and wants an answer now: {face}. Tie it to {name}'s own past, to what they did before, or to someone in the RECORDS. Dark, close and concrete, 110 words at most. Never name the two sides, and never say that it is a test. Stop at the moment before they decide."""
+NEW = """an event that pulls {pull}. Whichever way {name} goes must cost something they would feel. What stands in front of {name} and wants an answer now: {face}. It touches one of these things, which are true of {name}; take the one that fits best:
+{ties}
+Nobody knows more of their past than that, and whoever is neither in it nor in the story so far is a stranger to them. Say where they are now, who is there and what that one wants from them, so plainly that a listener could answer at once. Dark, close and concrete, 110 words at most. Never name the two sides, and never say that it is a test. Stop at the moment before they decide."""
 FIRST = "Write one line of the climb so far, and then " + NEW
 NEXT = "The climb goes on and leaves that behind. Now something else, {moved}: " + NEW + " Only if {name} turned back or gave up, write instead how they are brought down to the {gate}."
 LAST = "Now the end of it, 80 words at most: the watch is over and the light comes, and {host}, is waiting with a brush, a page and a closed face, and says nothing of how it went."
@@ -43,6 +48,14 @@ def begin(one: dict, line: int) -> None:
     one["data"].update(trial="climbing", climb={"event": 0, "stumbles": 0, "pulls": mortal.chance.sample(PULLS, EVENTS), "faces": mortal.chance.sample(FACES, EVENTS), "from": line})
 
 
+def true(scene, coming: int) -> list[str]:
+    """Three sentences that hold for whoever climbs, others for each event: out of the life they had, and out of what they did on the way here."""
+    one, start = scene.actor, scene.actor["data"]["climb"]["from"]
+    every = [each for part in ("reason", "kin", "who") for each in re.split(r"(?<=[.!?])\s+", one["data"].get(part) or "") if each]
+    every += [f"On the way here they did this: {line['text']}" for line in scene.lines if line["kind"] == "you" and line["who"] == one["id"] and line["id"] < start]
+    return (random.Random(start).sample(every, len(every)) * EVENTS)[coming * 3:][:3]
+
+
 def stage(land: dict, number: int) -> dict:
     """Where event ``number`` happens."""
     return land["trial"][(number - 1) * len(land["trial"]) // EVENTS]
@@ -55,7 +68,8 @@ def words(scene) -> dict:
     coming = min(climb["event"], EVENTS - 1)
     moved = f"still in {after['place']}" if after is spot else f"hours later, in {after['place']} ({after['about']} What it does: {after['work']})"
     return {**spot, "name": scene.actor["name"], "sect": land["sect"], "gate": land["gate"], "host": land["host"], "moved": moved,
-            "pull": climb["pulls"][coming], "face": climb["faces"][coming]}
+            "pull": climb["pulls"][coming], "face": climb["faces"][coming],
+            "ties": "\n".join(f"- {each}" for each in true(scene, coming))}
 
 
 def rule(scene, rolls: list[dict]) -> str:

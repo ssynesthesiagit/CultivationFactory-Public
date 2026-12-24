@@ -117,7 +117,7 @@ def _work(root: Path, project_id: str, lock: Any) -> None:
             with zipfile.ZipFile(root / "portable_characters" / project_id / "current.zip") as package:
                 sheet = json.loads(package.read("Tianxia_Owner_Character_Sheet_v1.json"))
             look = ButtonStore(root / "tabletop_buttons").get(project_id).get("token_look")
-        raw = portraits.anima_generate(portraits.portrait_prompt(sheet, look, "portrait"),
+        raw = portraits.anima_generate(portraits.portrait_prompt(look or portraits.described(sheet)),
                                       secrets.randbelow(2**31), framing="portrait")
         cropped = circle_token(raw)
         with lock:

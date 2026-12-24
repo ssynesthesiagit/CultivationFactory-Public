@@ -710,7 +710,8 @@
      "distance_ft": 0,
      "on": "",
      "duration": "one_minute",
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "minimum_ac": "13+key_mod"
     },
     {
      "type": "rider_damage_state",
@@ -733,7 +734,8 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "owner_chooses_type": true
       }
      ],
      "grappler_turn_start": [
@@ -751,7 +753,8 @@
        "distance_ft": 0,
        "on": "",
        "duration": "instant",
-       "origin": "model_v2"
+       "origin": "model_v2",
+       "owner_chooses_type": true
       }
      ]
     }
@@ -781,7 +784,7 @@
    },
    "target": null,
    "text_sha256": "5168aa55b933a3aef511d5f6b943f38867c387d9b77e166ef7c61ba5906e8fc4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.water.court_of_the_endless_tide_domain": {
    "effects": [

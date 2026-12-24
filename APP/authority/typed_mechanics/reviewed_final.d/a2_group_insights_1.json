@@ -60,9 +60,42 @@
   "insight.body-like-water": {
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "insight_defense",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1156"
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "body_like_water",
+       "label": "Escapes as a Bonus Action",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "quick_escape": true
+       },
+       "free_use": [
+        {
+         "of": [
+          "Escape grapple"
+         ],
+         "economy": "bonus_action",
+         "once": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "escaped",
+     "by": "self",
+     "own_turn": true,
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -86,7 +119,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a6ea4636197c21c6fa1c738a991027e0ba40703e988c736a496e91d238c52491",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

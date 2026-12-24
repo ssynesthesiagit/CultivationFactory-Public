@@ -88,16 +88,14 @@
    "automation_coverage": "FULL"
   },
   "insight.legacy-iron-bones": {
-   "text_sha256": "c6b78a59fe3657e2028d02b78b1e80b58aa0f8e5b9ebbe2d4806758e5cf82ff1",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -109,9 +107,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "c6b78a59fe3657e2028d02b78b1e80b58aa0f8e5b9ebbe2d4806758e5cf82ff1",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-soul-ward": {
    "effects": [],
@@ -177,7 +177,7 @@
    "min_cp_cost": null,
    "text_sha256": "b615554ff805beb09ed0adfa9f64ee0012a1eebc56b6d1d8911cd82cbfbe5d04",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-tempered-organs": {
    "effects": [
@@ -518,16 +518,36 @@
    ]
   },
   "insight.legacy-bone-lock": {
-   "text_sha256": "a3a14ae53864afd03fc49ca1b497c8bf0a772e2e899719f3c50746d1f59f69bc",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "bone_lock",
+       "label": "Bone Lock: whom you grapple cannot simply teleport away",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "on_grappled": {
+         "teleport_save": {
+          "ability": "CON"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "reviewed"
    },
-   "effects": [],
-   "options": [],
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -539,8 +559,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "text_sha256": "a3a14ae53864afd03fc49ca1b497c8bf0a772e2e899719f3c50746d1f59f69bc",
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "insight.legacy-titans-grip": {
    "text_sha256": "e12f88ca789d2c37c430281d6df4905e23a8e8e470337d1a013699ad7d8cccf0",
