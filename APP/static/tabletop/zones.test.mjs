@@ -15,9 +15,7 @@ test('zone labels retain shape talents and every augment', () => {
     augments: ['Directional Darkness']}}).name, 'Hungry Darkness · Directional Darkness');
 });
 import {MATERIALS, MATERIAL_TINT, darknessComposition, hashSeed, zoneList, zoneLook, zoneTooltip, cellOutline, outlinePath, hatchPath, labelAnchor, cellBounds, wallRule, wallSightCells, wallAxis, effectText} from './zones.js?v=r24';
-import {paintMaterial, paintLayer, paintTile, paintWall, materialLayers, hazeTint} from './zonepaint.js?v=r24';
 import {opacityGrid, visibleCells, lineOfSight} from './vision.js';
-import {STYLES, paintFloor} from './textures.js';
 import {createBoard, CELL} from './board.js';
 const ashfall = {
   zone_id: 'zone:typed:actor:factory.x:412', source_definition_id: 'action:typed.factory.x.ASH_BASE_ASHFALL', owner_id: 'actor:factory.x',
@@ -111,76 +109,6 @@ function paintAll(material, seed) {
   return {logs, images: base.images};
 }
 
-test('every material paints deterministically, without Math.random, and paints something', () => {
-  const original = Math.random;
-  Math.random = () => { throw new Error('Math.random used while painting'); };
-  try {
-    for (const material of MATERIALS) {
-      const first = paintAll(material, hashSeed('zone:one'));
-      const again = paintAll(material, hashSeed('zone:one'));
-      const other = paintAll(material, hashSeed('zone:two'));
-      assert.deepEqual(again.logs, first.logs, `${material} repaints identically`);
-      assert.notDeepEqual(other.logs, first.logs, `${material} differs between zones`);
-      const alpha = first.images[0].data.filter((_, index) => index % 4 === 3);
-      assert.ok(alpha.some(value => value > 0), `${material} paints some pixels`);
-    }
-  } finally {
-    Math.random = original;
-  }
-});
-
-test('the aspect terrain materials the compiler emits are known and paint as themselves', () => {
-  // Shatter Earth / Broken Ground, Falling Star, Glass Desert Judgment, the Wax aspect (2026-09-27).
-  const generic = paintAll('generic', hashSeed('zone:one')).logs;
-  for (const material of ['cracked', 'crater', 'glass', 'wax']) {
-    assert.ok(MATERIALS.includes(material), `${material} is a known material`);
-    const look = zoneLook({zone_id: 'z', trigger_profile: {kind: 'TYPED', visual: {material}}});
-    assert.equal(look.material, material);
-    assert.equal(look.color, MATERIAL_TINT[material]);
-    assert.notDeepEqual(paintAll(material, hashSeed('zone:one')).logs, generic, `${material} has a painter of its own`);
-  }
-  for (const material of MATERIALS) assert.match(MATERIAL_TINT[material] || '', /^#[0-9a-f]{6}$/, `${material} has a fallback tint`);
-  // Glass glints and wax candle flames come from the base's shared kit, so the layers draw something.
-  for (const material of ['glass', 'wax']) assert.ok(paintAll(material, hashSeed('zone:one')).logs[1].length > 20, `${material} layer paints`);
-});
-
-test('the drifting tiles and haze tints cover every kind in use', () => {
-  for (const kind of ['clouds', 'haze', 'heavy', 'caustics', 'embers', 'flakes', 'wisps', 'motes', 'sparkles', 'streaks', 'tentacles']) {
-    const a = recorder(), b = recorder();
-    paintTile(a.ctx, kind, 24, 7, [120, 120, 120]);
-    paintTile(b.ctx, kind, 24, 7, [120, 120, 120]);
-    assert.ok(a.log.length > 0, kind);
-    assert.deepEqual(a.log, b.log, kind);
-  }
-  for (const material of MATERIALS) assert.equal(hazeTint(material, [10, 20, 30]).length, 3);
-});
-
-test('the new floor styles exist under their whitelisted keys and paint', () => {
-  const added = {lava_rock: 'Volcanic rock', marsh: 'Marsh', bamboo: 'Bamboo forest floor', dirt_road: 'Dirt road', marble: 'Marble hall',
-    dark_stone: 'Dark stone', ice: 'Frozen lake', shallows: 'Shallow water', mountain: 'Mountain rock', graveyard: 'Graveyard'};
-  for (const [key, label] of Object.entries(added)) assert.equal(STYLES[key], label);
-  for (const key of ['flagstone', 'tiles', 'wood', 'grass', 'sand', 'cave', 'snow', 'plain']) assert.ok(STYLES[key], key);
-  const previous = globalThis.document;
-  const painted = [];
-  globalThis.document = {createElement: () => {
-    const canvas = {width: 0, height: 0, getContext: () => { const r = recorder(); painted.push(r); return r.ctx; }};
-    return canvas;
-  }};
-  try {
-    for (const key of Object.keys(added)) {
-      painted.length = 0;
-      paintFloor(key, 5, 6, 4);
-      const image = painted[0].images[0];
-      const pixels = new Set();
-      for (let index = 0; index < image.data.length; index += 4 * 97) pixels.add(image.data[index] * 65536 + image.data[index + 1] * 256 + image.data[index + 2]);
-      assert.ok(pixels.size > 20, `${key} is textured, not flat`);
-      assert.ok(image.data.every((value, index) => index % 4 !== 3 || value === 255), `${key} is opaque`);
-    }
-  } finally {
-    globalThis.document = previous;
-  }
-});
-
 // ---------------------------------------------------------------- walls (owner 2026-09-27)
 const line = (x0, y0, w, h) => { const out = []; for (let y = y0; y < y0 + h; y += 1) for (let x = x0; x < x0 + w; x += 1) out.push({x, y}); return out; };
 const wallZone = (id, material, cells, rule, extra = {}) => ({
@@ -231,36 +159,6 @@ test('wallAxis follows the long side', () => {
   assert.equal(wallAxis(line(2, 2, 8, 1).map(({x, y}) => [x, y])), 'x');
   assert.equal(wallAxis(line(2, 2, 2, 6).map(({x, y}) => [x, y])), 'y');
   assert.equal(wallAxis([[4, 4]]), 'x');
-});
-
-test('every wall paints deterministically, without Math.random, along either axis', () => {
-  const wallSpec = (seed, axis) => {
-    const cells = axis === 'x' ? [[3, 4], [4, 4], [5, 4], [6, 4], [3, 5], [4, 5], [5, 5], [6, 5]] : [[4, 2], [4, 3], [4, 4], [4, 5], [4, 6]];
-    return {x0: 2, y0: 1, w: 6, h: 7, ppc: 6, seed, cells, center: {x: 4, y: 4}, radius: 0, color: [154, 143, 134]};
-  };
-  const paint = (material, seed, axis, kind) => {
-    const r = recorder();
-    paintMaterial(r.ctx, material, wallSpec(seed, axis));
-    const before = r.log.length;
-    paintWall(r.ctx, material, wallSpec(seed, axis), {kind}, axis);
-    return {log: r.log, added: r.log.length - before};
-  };
-  const original = Math.random;
-  Math.random = () => { throw new Error('Math.random used while painting'); };
-  try {
-    for (const material of ['lava', 'sand', 'ice', 'glass', 'wind', 'water', 'stone', 'glyphs', 'darkness', 'smoke', 'ash', 'generic']) {
-      for (const axis of ['x', 'y']) for (const kind of ['solid', 'screen', 'low']) {
-        const first = paint(material, hashSeed('zone:one'), axis, kind);
-        assert.deepEqual(paint(material, hashSeed('zone:one'), axis, kind).log, first.log, `${material} ${axis} ${kind} repaints identically`);
-        if (kind !== 'screen' || !['ash', 'generic'].includes(material)) assert.ok(first.added > 0, `${material} ${axis} ${kind} draws a wall`);
-      }
-    }
-    for (const material of ['lava', 'sand', 'ice', 'wind', 'water', 'stone', 'glyphs', 'smoke', 'darkness']) {
-      assert.notDeepEqual(paint(material, hashSeed('zone:one'), 'x', 'solid').log, paint(material, hashSeed('zone:two'), 'x', 'solid').log, `${material} wall differs between zones`);
-    }
-  } finally {
-    Math.random = original;
-  }
 });
 
 test('see-through walls, walls that hide only from foes, and openings (owner 2026-09-27)', () => {
@@ -443,19 +341,6 @@ const settle = t => t.mock.timers.tick(FADE_MS);
 // mountBook is mountBoard with the standard four fixtures; kept separate so the tests read the same way.
 function mountBook(options = {}) { return mountBoard([scenery, technique, objectWall, legacy], options); }
 
-test('the board paints map terrain as bare ground: no outline, no hatching, no name, no haze', () => {
-  const {dom, root} = mountBoard([scenery]);
-  try {
-    assert.equal(root.findClass('tt-zone-ground').length, 1, 'the material is still painted on the ground');
-    assert.equal(root.findClass('tt-zone-edge').length, 0, 'scenery has no outline drawn over it');
-    assert.equal(root.findClass('tt-zone-hatch').length, 0, 'scenery is never hatched as difficult ground');
-    assert.equal(root.findClass('tt-zone-label').length, 0, 'scenery is not named on the map');
-    assert.equal(root.findClass('tt-zone-air').length, 0, 'scenery keeps its own obscurement: no haze is laid over it');
-  } finally {
-    dom.restore();
-  }
-});
-
 test('resting the pointer on a zone names it and says what it does, and an empty square says nothing', t => {
   t.mock.timers.enable({apis: ['setTimeout']});
   const {dom, root, viewport, tip, board} = mountBook();
@@ -497,7 +382,7 @@ test('resting the pointer on a zone names it and says what it does, and an empty
     assert.deepEqual(tip.findClass('tt-zone-tip-item').map(node => node.findTag('b')[0]?.textContent),
       ['Courtyard Wall', 'Stone Door'], 'only the independent wall gets a separate sight card');
     assert.deepEqual(tip.findTag('span').map(node => node.textContent),
-      ['The thin marked line blocks sight behind it.', 'Wall: blocks movement and sight', 'Attacks through it have Disadvantage']);
+      ['It blocks sight behind it.', 'Wall: blocks movement and sight', 'Attacks through it have Disadvantage']);
 
     board.setFog(null);
 
@@ -635,135 +520,6 @@ function floorVisible(layers) {
     ground: ground.style.opacity, air: air.style.opacity, fillAlpha,
   };
 }
-
-test('each Darkness look darkens the whole area, not just the veil over it', () => {
-  // The material on the ground on its own is what made the old look almost opaque: nothing could see the floor.
-  assert.ok(materialCoverage() > 0.9, 'the darkness material is nearly opaque by itself');
-  // The share each layer spends, and what the two together leave of the floor. The owner's brief as ranges.
-  const ranges = {veil: [0.45, 0.55], pitch: [0.08, 0.12], tentacles: [0.5, 0.62]};
-  const seen = {};
-  for (const look of ['veil', 'pitch', 'tentacles']) {
-    const drawn = floorVisible(drawZone(oneDarkness({darkness_look: look})));
-    const [low, high] = ranges[look];
-    assert.ok(drawn.visible >= low && drawn.visible <= high,
-      `${look} leaves ${(drawn.visible * 100).toFixed(1)}% of the floor showing, outside ${low}-${high}`);
-    assert.equal(drawn.ground, String(darknessComposition(look).ground), 'the ground spends its share');
-    assert.equal(drawn.air, String(darknessComposition(look).air), 'the air spends its share');
-    assert.equal(drawn.fillAlpha, 1, 'the veil inside the air box is the whole share, not more');
-    seen[look] = drawn.visible;
-  }
-  // The three are ordered as the owner described them, and no two of them are the same shade. Less showing through
-  // is a darker shade: pitch black, then the see-through veil, then the faintest one with the strands over it.
-  assert.ok(seen.pitch < seen.veil && seen.veil < seen.tentacles, `the three looks separate: ${JSON.stringify(seen)}`);
-  // What the first version of these looks did: the material at full strength under a 0.5 veil. It is nowhere near
-  // "a more transparent darkness", which is why the whole composition has to be measured, not one layer of it.
-  const oldGround = materialCoverage();
-  assert.ok((1 - oldGround) * (1 - 0.5) < 0.05, 'the material under one half-opaque veil hides all but a sliver of the floor');
-  assert.ok(seen.veil > 0.45, 'and the fixed composition does not');
-});
-
-test('a Darkness screen wall is a cloud you can still see the floor through', () => {
-  const wall = extra => ({
-    ...oneDarkness(extra), affected_cells: [{x: 6, y: 2}, {x: 6, y: 3}, {x: 6, y: 4}, {x: 6, y: 5}],
-    trigger_profile: {kind: 'TYPED', name: 'Darkness Wall', wall: {blocks_movement: false, blocks_sight: true, thick_ft: 10, length_ft: 15},
-      visual: {material: 'darkness', darkness: true, wall: true, ...extra}},
-  });  for (const look of ['veil', 'pitch', 'tentacles']) {
-    const drawn = floorVisible(drawZone(wall({darkness_look: look})));
-    const open = darknessComposition(look);
-    assert.equal(drawn.ground, String(open.ground * 0.86), 'the standing cloud is drawn lighter than the open area');
-    assert.equal(drawn.air, String(open.air * 0.5), 'and the veil in the air with it');
-    assert.ok(drawn.visible > (1 - 0.86 * open.ground * materialCoverage()) * (1 - open.air),
-      `${look} as a wall shows more of the floor than the same look on the ground`);
-  }
-});
-
-test('darkness the engine never tagged is drawn exactly as it always was', () => {
-  // Another aspect's darkness, an area saved before the looks existed, and an unreadable value: all three keep the
-  // one drawing darkness has always had, which is why the ground is not lifted and the veil is still 0.80.
-  for (const visual of [{}, {darkness_look: 'nonsense'}, {darkness: true, darkness_look: undefined}]) {
-    const layers = drawZone(oneDarkness(visual));
-    const ground = layers.find(node => /tt-zone-ground/.test(node.className));
-    const air = layers.find(node => /tt-zone-air/.test(node.className));
-    const fill = air.children.find(node => /tt-zone-fill/.test(node.className || ''));
-    assert.equal(ground.style.opacity, undefined, 'the material on the ground is untouched');
-    assert.equal(air.style.opacity, undefined, 'the veil in the air is not given a share');
-    assert.equal(fill.style.background, 'rgba(4,4,10,0.8)', 'the old flat 80% wash');
-    assert.equal(darknessComposition(zoneLook(oneDarkness(visual)).darknessLook), null, 'and no look is guessed for it');
-    // Which is nearly opaque, as it always was: this is the rendering that must not change, not one to improve.
-    const drawn = floorVisible(layers);
-    assert.ok(drawn.visible < 0.05, `still the same near-opaque darkness (${(drawn.visible * 100).toFixed(1)}% showing)`);
-  }
-  // And an untagged screen wall keeps its own two old numbers as well.
-  const wall = floorVisible(drawZone({
-    ...oneDarkness({}), affected_cells: [{x: 6, y: 2}, {x: 6, y: 3}],
-    trigger_profile: {kind: 'TYPED', name: 'Darkness Wall', wall: {blocks_movement: false, blocks_sight: true, thick_ft: 10, length_ft: 15},
-      visual: {material: 'darkness', darkness: true, wall: true}},
-  }));
-  assert.equal(wall.ground, '0.86', 'the standing cloud keeps its old opacity');
-  assert.equal(wall.air, undefined, 'and no share is given to the air box, as before');
-  assert.equal(wall.fillAlpha, 0.42, 'the veil in it is still the old 42% wash a screen wall has always had');
-});
-
-test('painted tentacle strokes contrast faintly with the veil after source-over composition', () => {
-  // Follow the real board's tile URL to its actual painting commands, rather than checking a chosen tint.
-  // At a stroke's covered pixel, source-over the opaque fill and then apply the tile and air opacities.
-  // The underlying board cancels out of the difference. This checks contrast mathematically, not rasterization.
-  const rgba = text => String(text).match(/[\d.]+/g).map(Number);
-  for (const visual of [{darkness_look: 'tentacles'}, {darkness_look: 'pitch', darkness_tentacles: true}]) {
-    const layers = drawZone(oneDarkness(visual));
-    const air = layers.find(node => /tt-zone-air/.test(node.className));
-    const fill = rgba(air.children.find(node => /tt-zone-fill/.test(node.className)).style.background);
-    assert.equal(fill[3], 1);
-    const tiles = air.children.filter(node => /\btt-zone-fx\b/.test(node.className));
-    assert.equal(tiles.length, 2);
-    for (const tile of tiles) {
-      let stroke, peak = 0, count = 0;
-      for (const row of layers.paints.get(tile.style.backgroundImage)) {
-        if (row[0] === 'set' && row[1] === 'strokeStyle') stroke = rgba(row[2]);
-        if (row[0] === 'stroke') {
-          count += 1;
-          const contrast = Math.max(...fill.slice(0, 3).map((channel, i) => Math.abs(stroke[i] - channel)))
-            * stroke[3] * Number(tile.style.opacity) * Number(air.style.opacity);
-          peak = Math.max(peak, contrast);
-        }
-      }
-      assert.ok(count > 0, 'the tile actually strokes strands');
-      assert.ok(peak > 2 && peak < 20, `${visual.darkness_look} strand contrast ${peak.toFixed(2)}/255 is visible but faint`);
-      assert.equal(tile.style.mixBlendMode, undefined, 'ordinary source-over composition');
-    }
-  }
-});
-
-test('tentacle motion is continuous at both loop boundaries', () => {
-  const css = readFileSync(new URL('./tabletop.css', import.meta.url), 'utf8');
-  for (const visual of [{darkness_look: 'tentacles'},
-                        {darkness_look: 'pitch', darkness_tentacles: true}]) {
-    const air = drawZone(oneDarkness(visual)).find(node => /tt-zone-air/.test(node.className));
-    const tiles = air.children.filter(node => /\btt-zone-fx\b/.test(node.className));
-    assert.equal(tiles.length, 2);
-    for (const tile of tiles) {
-      const animationClass = tile.className.match(/\btt-anim-\S+/)[0];
-      const rule = css.match(new RegExp(`\\.${animationClass}\\s*\\{([^}]+)\\}`))?.[1];
-      assert.ok(rule, 'the real tile animation has a CSS rule');
-      assert.match(rule, /animation:\s*tt-zone-drift ease-in-out infinite alternate\s*;/,
-        'fractional travel reverses with zero endpoint speed instead of resetting to zero');
-      assert.equal(tile.style.animationDirection, undefined, 'no inline direction overrides alternate');
-      assert.ok(parseFloat(tile.style.animationDuration) > 0);
-      assert.match(css, /@keyframes tt-zone-drift\s*\{ from \{ transform: translate3d\(0, 0, 0\); \} to \{ transform: translate3d\(var\(--tt-dx, 0px\), var\(--tt-dy, 0px\), 0\); \} \}/);
-      // CSS alternate traversal meets at 1 after the forward iteration and at 0 after the return.
-      // Check both axes of the actual rendered nodes, including their fractional-period travel.
-      for (const axis of ['--tt-dx', '--tt-dy']) {
-        const travel = parseFloat(tile.style[axis]);
-        assert.ok(Number.isFinite(travel) && travel !== 0);
-        const progress = t => { const phase = t % 2; return phase <= 1 ? phase : 2 - phase; };
-        for (const boundary of [1, 2]) {
-          assert.ok(Math.abs(travel * (progress(boundary - 1e-6) - progress(boundary + 1e-6))) < 1e-8,
-            `${axis} joins at both the forward and return boundaries`);
-        }
-      }
-    }
-  }
-});
 
 // The square card lists every zone covering the square under the pointer, perceived ones only.
 const overlapA = {zone_id: 'zone:water:a', source_definition_id: 'action:typed.water.gate', owner_id: 'actor:a',

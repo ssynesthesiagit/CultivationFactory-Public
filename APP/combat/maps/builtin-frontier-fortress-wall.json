@@ -15,12 +15,7 @@
   "style": "churned_earth",
   "seed": 35001
  },
- "display": {
-  "grid_opacity": 0.14,
-  "detail": 1.0,
-  "grid_color": "#c9bfa8",
-  "blend": 0.3
- },
+ "display": {"grid_opacity": 0.14},
  "walls": [
   {
    "id": "outer-wall-w",
@@ -157,43 +152,13 @@
    "height_ft": 30
   }
  ],
- "decor": [
-  {
-   "kind": "torn_banner",
-   "x": 14,
-   "y": 29,
-   "seed": 35101
-  },
-  {
-   "kind": "torn_banner",
-   "x": 45,
-   "y": 29,
-   "seed": 35102
-  },
-  {
-   "kind": "broken_weapons",
-   "x": 20,
-   "y": 29,
-   "seed": 35111
-  },
-  {
-   "kind": "broken_weapons",
-   "x": 39,
-   "y": 29,
-   "seed": 35112
-  },
-  {
-   "kind": "prayer_flags",
-   "x": 20,
-   "y": 10,
-   "seed": 35121
-  },
-  {
-   "kind": "prayer_flags",
-   "x": 39,
-   "y": 10,
-   "seed": 35122
-  }
+ "props": [
+  {"id": "broken_weapons", "x": 14.53, "y": 29.33, "rot": 336, "scale": 0.99, "variant": 2},
+  {"id": "broken_weapons", "x": 45.45, "y": 29.66, "rot": 311, "scale": 1.1, "variant": 1},
+  {"id": "broken_weapons", "x": 20.35, "y": 29.34, "rot": 84, "scale": 0.93, "variant": 1},
+  {"id": "broken_weapons", "x": 39.48, "y": 29.42, "rot": 64, "scale": 1.05, "variant": 7},
+  {"id": "prayer_flags", "x": 20.43, "y": 10.44, "rot": 271, "scale": 1.08, "variant": 4},
+  {"id": "prayer_flags", "x": 39.68, "y": 10.5, "rot": 271, "scale": 1.02, "variant": 2}
  ],
  "starts": {
   "team1": [

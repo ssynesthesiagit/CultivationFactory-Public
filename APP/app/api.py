@@ -5049,7 +5049,9 @@ def create_app(
         if served is not None:
             return served
         response = await call_next(request)
-        if request.url.path.startswith(("/static/tabletop/", "/tabletop", "/story")):
+        if request.url.path.startswith("/static/scene/") and request.url.query:  # the address carries the pictures' version
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        elif request.url.path.startswith(("/static/tabletop/", "/static/scene/", "/tabletop", "/story")):
             response.headers.setdefault("Cache-Control", "no-cache")
         return response
 

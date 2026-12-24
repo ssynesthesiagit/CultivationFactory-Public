@@ -144,7 +144,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
   assert.ok(pickerStart >= 0 && pickerEnd > pickerStart, 'production identity picker handlers');
   const funcs = ['currentViewer','isGMView','resetViewerPresentation','renderViewerIdentity','reconcileViewerIdentity',
     'applyViewerChange','savePlayerView','selectGMView','openViewerPicker',
-    'rememberFogView','setFogPicker','mapFromState','groveCells','loadMatch','readTableState','playsHere','menuHere','render',
+    'rememberFogView','setFogPicker','mapFromState','loadMatch','readTableState','playsHere','menuHere','render',
     'fogAudience','roofAudience','visibility','rememberedCells','squareFogDebug','tabletopUrl','fogGeometry',
     'viewerIds','unseenByViewers','tokenLabels','tokenGeometry','tokenImage','renderTokens','playEvents','playEventBatch',
     'loadSeats','play','pollTable','refresh','requestDeferredMenu','renderObservedState','eventsThroughState','resumeServerPrompt','reconcileOptionDraft','handleUnavailableFight',
@@ -156,7 +156,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
   client = new Function(...Object.keys(bindings), body)(...Object.values(bindings));
   Object.assign(client,{board,document,window,history,location,urls,calls,fogFrames,tokenFrames,messages,opens,prompts,
     nextSeats:seats,nextState:state || tableState(roster,{matchId}),
-    opacity:(index=0)=>board.element.querySelectorAll('[data-roof]')[index]?.style.opacity,
+    opacity:(index=0)=>String(board.roofs[index]),
     position:id=>{
       const nums = board.tokenNode(id)?.style.transform.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
       return nums ? {x:nums[0]/CELL,y:nums[1]/CELL} : null;

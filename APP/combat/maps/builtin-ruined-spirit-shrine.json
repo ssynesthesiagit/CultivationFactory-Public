@@ -15,12 +15,7 @@
   "style": "graveyard",
   "seed": 3704
  },
- "display": {
-  "grid_opacity": 0.23,
-  "detail": 1.0,
-  "grid_color": "#c5dddd",
-  "blend": 0.3
- },
+ "display": {"grid_opacity": 0.23},
  "walls": [
   {
    "id": "north-wall",

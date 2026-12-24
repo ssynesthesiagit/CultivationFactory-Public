@@ -3,10 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from '../../tests/objects_dom_stub.mjs';
 import {createBoard} from './board.js';
-import {objectArt} from './object-art.js';
 import {afterimageGhostArt} from './afterimage-ghost.js';
-import {wallObjectArt} from './wall-object-art.js';
-import {sky} from './sky.js';
 
 const normalArt = value => value.replace(/ttwo\d+/g, 'WALL_ID').replace(/tto\d+/g, 'OBJECT_ID');
 const prop = (extra = {}) => ({id: 'prop', object: true, kind: 'chest', name: 'Chest',
@@ -52,32 +49,6 @@ test('unchanged art keeps its mounted nodes while live state and hover data adva
   assert.match(document.querySelector('.tt-hovercard').innerHTML, /Current rules, not the old description/);
 });
 
-test('every object-art input invalidates only its mounted face, including in-place edits', () => {
-  const {board} = table();
-  const row = prop({kind: 'door', name: 'Door'}), sibling = prop({id: 'untouched', x: 7});
-  let previous, untouched, previousArt, previousShared;
-  for (const patch of [{}, {open: true}, {open: false, state: 'open'}, {state: 'closed'},
-    {door_locked: true}, {door_locked: false, door_jammed: true}, {door_jammed: false},
-    {rotation: 90}, {rotation: null, facing: 'west'}, {kind: 'chest'}, {kind: 'barrel'},
-    {shared: true}, {shared: false}]) {
-    Object.assign(row, patch);
-    board.setTokens([row, sibling]);
-    const face = board.tokenNode(row.id).querySelector('.tt-token-face');
-    const expected = objectArt(row.kind, {open: row.open || row.state === 'open', locked: row.door_locked,
-      jammed: row.door_jammed, rotation: row.rotation, facing: row.facing, skyModel: sky()});
-    assert.equal(normalArt(face.innerHTML), normalArt(expected), JSON.stringify(patch));
-    if (previous) {
-      if (previousArt !== normalArt(expected) || previousShared !== !!row.shared)
-        assert.notStrictEqual(face.firstChild, previous, JSON.stringify(patch));
-      else assert.strictEqual(face.firstChild, previous, 'equivalent door-state representations retain the same drawing');
-    }
-    assert.equal(board.tokenNode(row.id).style.pointerEvents, row.shared ? 'none' : '');
-    const stable = board.tokenNode(sibling.id).querySelector('.tt-token-face').firstChild;
-    if (untouched) assert.strictEqual(stable, untouched);
-    previous = face.firstChild; untouched = stable; previousArt = normalArt(expected); previousShared = !!row.shared;
-  }
-});
-
 test('portraits, glyphs, labels and afterimages transition without retaining old content', () => {
   const {board} = table();
   const cases = [prop({kind: 'unregistered', label: 'One'}), prop({kind: 'unregistered', label: 'Two'}),
@@ -91,62 +62,6 @@ test('portraits, glyphs, labels and afterimages transition without retaining old
     assert.equal(face.style.backgroundImage, row.image ? `url("${row.image}")` : '');
     assert.equal(token.classList.contains('is-afterimage'), !!row.afterimage);
     if (row.afterimage) assert.equal(face.innerHTML, afterimageGhostArt());
-    if (row.label && !row.image) assert.equal(face.textContent, row.label);
     if (!row.object) assert.equal(face.textContent, row.name === 'New Fighter' ? 'NF' : 'RF');
   }
-});
-
-test('ambient light rebuilds prop shadows and removed tokens release their drawing', () => {
-  const {board} = table();
-  const map = {width: 8, height: 8, background: {style: 'plain'}, objects: []};
-  const row = prop({kind: 'statue'});
-  let previous;
-  for (const time_of_day of ['day', 'night', 'dawn']) {
-    board.setMap({...map, ambient: {time_of_day}}); board.setTokens([row]);
-    const face = board.tokenNode('prop').querySelector('.tt-token-face');
-    if (previous) assert.notStrictEqual(face.firstChild, previous);
-    assert.equal(normalArt(face.innerHTML), normalArt(objectArt(row.kind, {skyModel: sky(time_of_day)})));
-    previous = face.firstChild;
-  }
-  board.setTokens([]); board.setTokens([row]);
-  assert.notStrictEqual(board.tokenNode('prop').querySelector('.tt-token-face').firstChild, previous);
-});
-
-test('retained wall art equals fresh art through all neighbour and geometry changes', () => {
-  const kept = new Map();
-  const wall = prop({kind: 'wall_section', x: 2, y: 2}), neighbour = prop({id: 'neighbour', kind: 'wall_section', x: 3, y: 2});
-  let authored = [wall, neighbour].map(row => ({...row}));
-  const normalize = art => [...art].map(([id, markup]) => [id, normalArt(markup)]);
-  const compare = rows => {
-    const cached = wallObjectArt(rows, authored, kept), fresh = wallObjectArt(rows, authored);
-    assert.deepEqual(normalize(cached), normalize(fresh));
-    assert.equal(kept.size, cached.size, 'only currently visible full-cell walls are retained');
-    return cached;
-  };
-  const first = compare([wall, neighbour]);
-  assert.equal(compare(structuredClone([wall, neighbour])).get(wall.id), first.get(wall.id), 'same wall retains unique paint IDs');
-  for (const patch of [{hidden: true}, {hidden: false, hp: 0}, {hp: 10, destroyed: true},
-    {destroyed: false, state: 'destroyed'}, {state: 'whole', x: 4}, {x: 2, y: 3},
-    {shared: true}, {shared: false, scale: 0.5}, {scale: 1, offsetX: 0.25},
-    {offsetX: 0, kind: 'sandbag_wall'}, {kind: 'wall_section', look: 'red_palace'}]) {
-    Object.assign(neighbour, patch); compare([wall, neighbour]);
-  }
-  authored = [{...wall}, {...wall, x: 2, y: 3}]; compare([wall]);
-  authored = [{...wall, rotation: 90}]; compare([wall]);
-  compare([]); assert.equal(kept.size, 0);
-});
-
-test('wall neighbour disclosure updates the mounted edge without repainting unrelated props', () => {
-  const {board} = table();
-  const rows = [prop({kind: 'wall_section', x: 1, y: 1}), prop({id: 'neighbour', kind: 'wall_section', x: 2, y: 1}),
-    prop({id: 'chest', x: 5, y: 5})];
-  board.setTokens(rows);
-  const wallFace = board.tokenNode('prop').querySelector('.tt-token-face');
-  const wallNode = wallFace.firstChild, chest = board.tokenNode('chest').querySelector('.tt-token-face').firstChild;
-  assert.doesNotMatch(wallFace.innerHTML, /data-wall-edges="[^"]*e/);
-  rows[1].hidden = true; board.setTokens(rows);
-  assert.notStrictEqual(wallFace.firstChild, wallNode);
-  assert.match(wallFace.innerHTML, /data-wall-edges="[^"]*e/);
-  assert.strictEqual(board.tokenNode('chest').querySelector('.tt-token-face').firstChild, chest);
-  assert.equal(board.tokenNode('neighbour').classList.contains('is-hidden'), true);
 });

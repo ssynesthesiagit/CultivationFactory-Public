@@ -1,25 +1,18 @@
 // Remembered fog: what a player last SAW on each square, kept per viewer and per match.
 //
-// A square the viewer can see now is recorded with what was perceived there at that moment (terrain,
-// zones, objects and enemy tokens they could see). Doors are not recorded. A square they saw before but cannot see now
+// A square the viewer can see now is recorded with what was perceived there at that moment (areas,
+// objects and enemy tokens they could see). Doors are not recorded. A square they saw before but cannot see now
 // is drawn from that record, greyed out, so things can have changed without the player knowing until
 // they look again. Nothing is recorded for squares that were never perceived, so unseen things never leak.
 //
 // Pure data and legacy storage helpers: fog_memory_store.js persists current
 // snapshots in IndexedDB, the board draws them, tabletop.js decides what counts as seen.
 
-// Version 2 added the terrain each square had. Version 3 added each zone's id and owner. Older saves lack these, so they
-// are dropped on load rather than read as a change on every remembered square.
-export const MEMORY_VERSION = 3;
+// Saves of another version are dropped on load.
+export const MEMORY_VERSION = 4;
 
-// The snapshot is JSON-safe: integers, strings and plain nested objects only (no floats, no objects with
-// methods). memory: {version, cells: {[index]: {tokens: [...], objects: [...], zones: [...],
-//   scenery: string | null, floor: {style, seed, patch} | {swatch: string} | null}}}.
-// scenery is sight-time JSON for map trees/decor/walls; objects may carry an art
-// string for their arranged face. Both are optional on older version-3 records.
-// A record with no `floor` field (saved before that field existed)
-// or an unexpected shape there is read as "no floor provenance", the same as an explicit null -- board.js
-// never substitutes today's live floor for either, so neither can leak a floor that changed while unseen.
+// The snapshot is JSON-safe. memory: {version, cells: {[index]: {tokens, objects, zones, blockers}}}; an object may carry
+// `thing`, its picture as it stood when last seen. The ground, walls and scenery never change in a fight and are not kept.
 export function emptyMemory() {
   return {version: MEMORY_VERSION, cells: {}};
 }

@@ -16,12 +16,7 @@
   "style": "mountain",
   "seed": 32001
  },
- "display": {
-  "grid_opacity": 0.15,
-  "detail": 1.0,
-  "grid_color": "#c5dddd",
-  "blend": 0.3
- },
+ "display": {"grid_opacity": 0.15},
  "walls": [
   {
    "id": "terrace-wall-a-0",
@@ -224,31 +219,11 @@
    "height_ft": 40
   }
  ],
- "decor": [
-  {
-   "kind": "broken_weapons",
-   "x": 22,
-   "y": 5,
-   "seed": 32101
-  },
-  {
-   "kind": "broken_weapons",
-   "x": 25,
-   "y": 28,
-   "seed": 32102
-  },
-  {
-   "kind": "bonsai_pot",
-   "x": 9,
-   "y": 5,
-   "seed": 32111
-  },
-  {
-   "kind": "bonsai_pot",
-   "x": 38,
-   "y": 28,
-   "seed": 32112
-  }
+ "props": [
+  {"id": "broken_weapons", "x": 22.66, "y": 5.35, "rot": 109, "scale": 1.02, "variant": 3},
+  {"id": "broken_weapons", "x": 25.63, "y": 28.38, "rot": 210, "scale": 0.98, "variant": 1},
+  {"id": "bonsai", "x": 9.59, "y": 5.44, "rot": 158, "scale": 1.07, "variant": 8},
+  {"id": "bonsai", "x": 38.55, "y": 28.58, "rot": 191, "scale": 0.96, "variant": 5}
  ],
  "starts": {
   "team1": [

@@ -80,7 +80,7 @@ export async function checkRemoteJournal({entry, replacement, localAnswer = fals
     gmNotice: rows => notices.push(...rows),
     toast: message => { throw new Error(message); }, refresh: () => { throw new Error('unexpected refresh'); },
     appendFeed: rows => feed.push(...rows), actors: () => [{entity_id: 'tabik', position: {x: 1, y: 1}}],
-    board: {floatText: (...args) => floats.push(args), animateMove: async () => {}, flashLine() {}},
+    board: {floatText: (...args) => floats.push(args), animateMove: async () => {}, strikes: () => () => {}},
   };
   app.dice = {roll: async (...args) => dice.push(args)};
   functions = new Function(...Object.keys(deps), `let refreshSequence = 0;\n${continuation}\n${poll}\n${playback}\n${eventTail}\nreturn {withReactions, resumePendingAction, pollTable, playEvents};`)(...Object.values(deps));
@@ -160,7 +160,7 @@ for (const mode of ['answered', 'superseded', 'unchanged', 'unchanged with new j
         reads.push(url);
         assert.equal(url, '/api/tabletop/matches/scratch/events?after=10');
         return {events: journal, dice: [], last_sequence: 12};
-      }, enc: String, appendFeed: rows => feed.push(...rows), actors: () => [], board: {},
+      }, enc: String, appendFeed: rows => feed.push(...rows), actors: () => [], board: {strikes: () => () => {}},
       renderObservedState: value => {
         assert.equal(app.waitingReaction?.prompt, prompt, 'rendering keeps the exact pending answer');
         assert.ok(app.mapPick, 'the map choice remains open during a same-prompt refresh');

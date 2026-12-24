@@ -22,7 +22,7 @@ function fixture(record = saved) {
 
 test('GHOSTMARK1 remembers a ghost token with a known name, not bare initials', async () => {
   const {board} = fixture();
-  const layer = board.element.querySelector('.tt-remembered-marks');
+  const layer = board.element.querySelector('.tt-remembered-layer');
   assert.equal(layer.querySelectorAll('.tt-remembered-mark').length, 0);
   const ghost = layer.querySelector('.tt-remembered-token');
   assert.ok(ghost, 'remembered creature must have a ghost token');
@@ -66,7 +66,7 @@ test('GHOSTMARK1B a saved portrait is drawn as a clipped ghost with its sight-ti
   const {board} = fixture({tokens: [{id: 'masked', name: 'A masked traveler', image: '/saved-portrait.png'}]});
   const ghost = board.element.querySelector('.tt-remembered-token');
   assert.equal(ghost.querySelector('image').getAttribute('href'), '/saved-portrait.png');
-  assert.match(ghost.querySelector('image').getAttribute('clip-path'), /^url\(#tt-remembered-token-/);
+  assert.match(ghost.querySelector('image').getAttribute('style'), /clip-path: circle/);
   assert.equal(ghost.querySelector('.tt-remembered-token-label'), null);
   assert.match(ghost.querySelector('title').textContent, /^A masked traveler was here/);
   board.setTokens([{id: 'masked', name: 'Secret true name', image: '/new-portrait.png', hidden: true, x: 0, y: 0}]);
@@ -91,7 +91,7 @@ test('GHOSTMARK1 re-sighting an empty square erases the ghost, including later f
 test('GHOSTMARK1B perceived creature outside the seen anchor clears memories without changing hidden identities', () => {
   const cells = {6: saved, 7: {tokens: [{id: 'hidden', name: 'A masked traveler'}]}};
   const seen = new Uint8Array(12);
-  const next = recordSeen({version: 3, cells}, seen, () => ({}), {visibleTokenIds: ['stranger']});
+  const next = recordSeen({version: 4, cells}, seen, () => ({}), {visibleTokenIds: ['stranger']});
   assert.deepEqual(next.cells[6].tokens, []);
   assert.equal(next.cells[7], cells[7], 'unseen creature keeps only its sight-time identity');
   assert.equal(cells[6], saved, 'previous snapshot is immutable');

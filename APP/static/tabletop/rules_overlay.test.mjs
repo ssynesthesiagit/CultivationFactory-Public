@@ -399,7 +399,6 @@ for (const page of PAGES) {
 
     // Arriving for the first time: the map shows the ground itself, not the rules written on it.
     assert.equal(surface.count('tt-zone-hatch'), 0, 'no ground is hatched as difficult yet');
-    assert.equal(surface.count('tt-zone-edge-natural'), 2, 'the technique and the legacy zone wear the soft rim');
     assert.equal(surface.button.getAttribute('aria-pressed'), 'false', 'the button reads as off');
     assert.deepEqual(surface.labels(), ['Guarded Threshold', 'Cloud Of Daggers'], 'the terrain itself is not named');
 
@@ -408,21 +407,17 @@ for (const page of PAGES) {
     settle(t);
     assert.equal(surface.stored, 'true', 'the choice is remembered for the next visit');
     assert.equal(surface.button.getAttribute('aria-pressed'), 'true', 'the button now reads as on');
-    assert.equal(surface.count('tt-zone-edge'), 3, 'the terrain is outlined like every other patch');
-    assert.equal(surface.count('tt-zone-edge-natural'), 0, 'the soft rim is gone: the overlay draws rule marks');
-    assert.equal(surface.count('tt-zone-edge-map'), 1, 'terrain keeps its own edge class so it can be told apart');
+    assert.equal(surface.count('tt-zone-outline'), 3, 'the terrain is outlined like every other patch');
     assert.equal(surface.count('tt-zone-hatch'), 3, 'each patch that slows movement is hatched');
     assert.deepEqual(surface.labels(), ['Muddy Ford', 'Guarded Threshold', 'Cloud Of Daggers'], 'every zone is named at once');
     assert.ok(surface.board.element.findClass('tt-zone-label').every(node => !node.classList.contains('tt-zone-label-hover')),
       'no name waits for a hover while the rules are shown');
-    assert.equal(surface.count('tt-zone-air'), 1, 'the overlay shows the terrain\'s own obscurement');
 
     // The same player clicks it again.
     surface.button.click();
     settle(t);
     assert.equal(surface.stored, 'false', 'turning it off is remembered too');
     assert.equal(surface.button.getAttribute('aria-pressed'), 'false', 'the button reads as off again');
-    assert.equal(surface.count('tt-zone-edge-natural'), 2, 'the technique and legacy rim come back');
     assert.equal(surface.count('tt-zone-hatch'), 0, 'hatching is dropped again');
     assert.deepEqual(surface.labels(), ['Guarded Threshold', 'Cloud Of Daggers'], 'and the names go back to waiting for a hover');
     assert.ok(surface.board.element.findClass('tt-zone-label').every(node => node.classList.contains('tt-zone-label-hover')));

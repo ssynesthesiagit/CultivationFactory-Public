@@ -16,12 +16,7 @@
   "style": "grass_meadow",
   "seed": 21206
  },
- "display": {
-  "grid_opacity": 0.12,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.42
- },
+ "display": {"grid_opacity": 0.12},
  "walls": [
   {
    "id": "compound-north",
@@ -572,61 +567,16 @@
    "occluder": "centerline"
   }
  ],
- "decor": [
-  {
-   "kind": "baskets",
-   "x": 5,
-   "y": 12,
-   "seed": 21500
-  },
-  {
-   "kind": "baskets",
-   "x": 32,
-   "y": 12,
-   "seed": 21501
-  },
-  {
-   "kind": "baskets",
-   "x": 7,
-   "y": 18,
-   "seed": 21502
-  },
-  {
-   "kind": "baskets",
-   "x": 34,
-   "y": 18,
-   "seed": 21503
-  },
-  {
-   "kind": "baskets",
-   "x": 27,
-   "y": 19,
-   "seed": 21504
-  },
-  {
-   "kind": "plum_petals",
-   "x": 17,
-   "y": 2,
-   "seed": 21505
-  },
-  {
-   "kind": "plum_petals",
-   "x": 23,
-   "y": 2,
-   "seed": 21506
-  },
-  {
-   "kind": "plum_petals",
-   "x": 2,
-   "y": 24,
-   "seed": 21507
-  },
-  {
-   "kind": "plum_petals",
-   "x": 38,
-   "y": 24,
-   "seed": 21508
-  }
+ "props": [
+  {"id": "basket", "x": 5.68, "y": 12.49, "rot": 213, "scale": 1.1, "variant": 3},
+  {"id": "basket", "x": 32.5, "y": 12.4, "rot": 267, "scale": 0.94, "variant": 3},
+  {"id": "basket", "x": 7.35, "y": 18.43, "rot": 253, "scale": 0.94, "variant": 5},
+  {"id": "basket", "x": 34.44, "y": 18.54, "rot": 225, "scale": 1.07, "variant": 5},
+  {"id": "basket", "x": 27.46, "y": 19.49, "rot": 167, "scale": 1.04, "variant": 2},
+  {"id": "periwinkle", "x": 17.66, "y": 2.45, "rot": 304, "scale": 0.98, "variant": 8},
+  {"id": "periwinkle", "x": 23.44, "y": 2.4, "rot": 60, "scale": 1.0, "variant": 6},
+  {"id": "periwinkle", "x": 2.52, "y": 24.31, "rot": 257, "scale": 0.95, "variant": 1},
+  {"id": "periwinkle", "x": 38.57, "y": 24.65, "rot": 337, "scale": 1.06, "variant": 3}
  ],
  "starts": {
   "team1": [

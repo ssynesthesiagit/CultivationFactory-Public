@@ -15,12 +15,7 @@
   "style": "mountain",
   "seed": 6301
  },
- "display": {
-  "grid_opacity": 0.22,
-  "detail": 1.0,
-  "grid_color": "#c5dddd",
-  "blend": 0.3
- },
+ "display": {"grid_opacity": 0.22},
  "walls": [
   {
    "id": "west-alcove-west",

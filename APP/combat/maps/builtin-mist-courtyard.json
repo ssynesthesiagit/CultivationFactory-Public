@@ -15,12 +15,7 @@
   "style": "flagstone",
   "seed": 2701
  },
- "display": {
-  "grid_opacity": 0.23,
-  "detail": 1.0,
-  "grid_color": "#c5dddd",
-  "blend": 0.45
- },
+ "display": {"grid_opacity": 0.23},
  "walls": [
   {
    "id": "north-wall",

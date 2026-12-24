@@ -16,12 +16,7 @@
   "style": "dunes",
   "seed": 50321
  },
- "display": {
-  "grid_opacity": 0.1,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.5
- },
+ "display": {"grid_opacity": 0.1},
  "walls": [
   {
    "id": "cara-w",
@@ -223,85 +218,20 @@
   }
  ],
  "trees": [],
- "decor": [
-  {
-   "kind": "cracked_earth",
-   "x": 14,
-   "y": 4,
-   "seed": 301
-  },
-  {
-   "kind": "cracked_earth",
-   "x": 33,
-   "y": 26,
-   "seed": 1186
-  },
-  {
-   "kind": "cracked_earth",
-   "x": 6,
-   "y": 22,
-   "seed": 719
-  },
-  {
-   "kind": "cracked_earth",
-   "x": 40,
-   "y": 5,
-   "seed": 668
-  },
-  {
-   "kind": "footprints",
-   "x": 10,
-   "y": 28,
-   "seed": 945
-  },
-  {
-   "kind": "footprints",
-   "x": 36,
-   "y": 30,
-   "seed": 1341
-  },
-  {
-   "kind": "footprints",
-   "x": 18,
-   "y": 30,
-   "seed": 1107
-  },
-  {
-   "kind": "bleached_bones",
-   "x": 30,
-   "y": 14,
-   "seed": 799
-  },
-  {
-   "kind": "bleached_bones",
-   "x": 16,
-   "y": 25,
-   "seed": 936
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 27,
-   "y": 5,
-   "seed": 499
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 20,
-   "y": 28,
-   "seed": 1075
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 37,
-   "y": 18,
-   "seed": 1006
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 12,
-   "y": 12,
-   "seed": 507
-  }
+ "props": [
+  {"id": "puddle", "x": 14.37, "y": 4.35, "rot": 191, "scale": 0.91, "variant": 8},
+  {"id": "puddle", "x": 33.42, "y": 26.39, "rot": 189, "scale": 1.05, "variant": 5},
+  {"id": "puddle", "x": 6.64, "y": 22.61, "rot": 341, "scale": 0.95, "variant": 6},
+  {"id": "puddle", "x": 40.56, "y": 5.4, "rot": 89, "scale": 0.92, "variant": 3},
+  {"id": "puddle", "x": 10.59, "y": 28.65, "rot": 308, "scale": 1.02, "variant": 6},
+  {"id": "puddle", "x": 36.45, "y": 30.38, "rot": 36, "scale": 1.05, "variant": 6},
+  {"id": "puddle", "x": 18.62, "y": 30.46, "rot": 131, "scale": 1.04, "variant": 0},
+  {"id": "bones", "x": 30.44, "y": 14.46, "rot": 358, "scale": 1.04, "variant": 6},
+  {"id": "bones", "x": 16.5, "y": 25.38, "rot": 63, "scale": 1.05, "variant": 2},
+  {"id": "thicket", "x": 27.46, "y": 5.7, "rot": 248, "scale": 1.03, "variant": 4},
+  {"id": "thicket", "x": 20.33, "y": 28.63, "rot": 292, "scale": 1.06, "variant": 5},
+  {"id": "thicket", "x": 37.31, "y": 18.33, "rot": 66, "scale": 1.04, "variant": 6},
+  {"id": "thicket", "x": 12.48, "y": 12.67, "rot": 193, "scale": 0.91, "variant": 3}
  ],
  "starts": {
   "team1": [

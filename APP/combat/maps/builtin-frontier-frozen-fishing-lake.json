@@ -15,12 +15,7 @@
   "style": "snowfield",
   "seed": 70540
  },
- "display": {
-  "grid_opacity": 0.14,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.4
- },
+ "display": {"grid_opacity": 0.14},
  "walls": [
   {
    "id": "islet-ridge",
@@ -214,73 +209,18 @@
    "height_ft": 40
   }
  ],
- "decor": [
-  {
-   "kind": "snow_tufts",
-   "x": 11,
-   "y": 5,
-   "seed": 291
-  },
-  {
-   "kind": "snow_tufts",
-   "x": 30,
-   "y": 5,
-   "seed": 538
-  },
-  {
-   "kind": "snow_tufts",
-   "x": 10,
-   "y": 24,
-   "seed": 829
-  },
-  {
-   "kind": "snow_tufts",
-   "x": 33,
-   "y": 26,
-   "seed": 1186
-  },
-  {
-   "kind": "snow_tufts",
-   "x": 15,
-   "y": 12,
-   "seed": 546
-  },
-  {
-   "kind": "snow_tufts",
-   "x": 27,
-   "y": 12,
-   "seed": 702
-  },
-  {
-   "kind": "frozen_puddle",
-   "x": 3,
-   "y": 2,
-   "seed": 100
-  },
-  {
-   "kind": "frozen_puddle",
-   "x": 41,
-   "y": 29,
-   "seed": 1377
-  },
-  {
-   "kind": "frozen_puddle",
-   "x": 13,
-   "y": 3,
-   "seed": 259
-  },
-  {
-   "kind": "cattails",
-   "x": 34,
-   "y": 12,
-   "seed": 793
-  },
-  {
-   "kind": "cattails",
-   "x": 12,
-   "y": 18,
-   "seed": 681
-  }
+ "props": [
+  {"id": "snowy_thicket", "x": 11.69, "y": 5.41, "rot": 275, "scale": 0.92, "variant": 4},
+  {"id": "snowy_thicket", "x": 30.62, "y": 5.47, "rot": 99, "scale": 1.0, "variant": 6},
+  {"id": "snowy_thicket", "x": 10.52, "y": 24.4, "rot": 171, "scale": 0.91, "variant": 8},
+  {"id": "snowy_thicket", "x": 33.42, "y": 26.39, "rot": 189, "scale": 1.05, "variant": 5},
+  {"id": "snowy_thicket", "x": 15.44, "y": 12.53, "rot": 133, "scale": 0.93, "variant": 4},
+  {"id": "snowy_thicket", "x": 27.39, "y": 12.35, "rot": 282, "scale": 0.95, "variant": 7},
+  {"id": "puddle", "x": 3.58, "y": 2.33, "rot": 275, "scale": 1.09, "variant": 6},
+  {"id": "puddle", "x": 41.53, "y": 29.38, "rot": 140, "scale": 1.05, "variant": 3},
+  {"id": "puddle", "x": 13.64, "y": 3.46, "rot": 325, "scale": 1.0, "variant": 2},
+  {"id": "cattails", "x": 34.38, "y": 12.55, "rot": 310, "scale": 1.09, "variant": 5},
+  {"id": "cattails", "x": 12.57, "y": 18.67, "rot": 304, "scale": 0.99, "variant": 5}
  ],
  "starts": {
   "team1": [

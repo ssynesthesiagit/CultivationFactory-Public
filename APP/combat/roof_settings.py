@@ -1,5 +1,14 @@
 """Authored roof heights, climbing conditions and openings for map geometry."""
+import json
+from pathlib import Path
 from typing import Any
+
+ROOF_STYLES = {name for row in json.loads((Path(__file__).resolve().parents[1] / "static" / "scene" / "catalog.json")
+                                          .read_text(encoding="utf-8"))["roofs"] for name in (row["id"], *row.get("aka", ()))}
+
+
+def _style(value: Any) -> str:
+    return value if isinstance(value, str) and value in ROOF_STYLES else "grey"
 
 
 def _height(value: Any) -> int:
@@ -18,7 +27,7 @@ def normalize_roofs(value: Any, width: int, height: int) -> dict[str, Any]:
     if not isinstance(value, dict):
         return {}
     settings = {"enabled": value.get("enabled") is not False,
-                "style": "red" if value.get("style") == "red" else "grey"}
+                "style": _style(value.get("style"))}
     if "height_ft" in value:
         settings["height_ft"] = _height(value["height_ft"])
     if "climb_check" in value:
@@ -40,7 +49,7 @@ def normalize_roofs(value: Any, width: int, height: int) -> dict[str, Any]:
         if "enabled" in row:
             override["enabled"] = row["enabled"] is not False
         if "style" in row:
-            override["style"] = "red" if row["style"] == "red" else "grey"
+            override["style"] = _style(row["style"])
         if "height_ft" in row:
             override["height_ft"] = _height(row["height_ft"])
         if "climb_check" in row:

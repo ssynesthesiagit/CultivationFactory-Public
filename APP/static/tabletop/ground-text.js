@@ -35,3 +35,11 @@ export function groundCard(cell, ctx = {}) {
   if (heading && material) lines.unshift(`Material: ${material}`);
   return lines.length ? {title: heading || material || "Ground", lines} : null;
 }
+
+// What a square of rules terrain does, in one line.
+export function terrainTooltip(type) {
+  if (type === "DIFFICULT") return {title: "Difficult terrain", line: "Each foot of movement through it costs one extra foot."};
+  if (type === "SIMPLE_COVER") return {title: "Simple cover", line: "A creature protected by this object gains +2 AC."};
+  if (type === "QI_HAZARD") return {title: "Qi hazard", line: "Follow the hazard's trigger and save rules for this map."};
+  return null;
+}

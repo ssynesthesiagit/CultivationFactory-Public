@@ -4,6 +4,7 @@ export function unsealShapes(table) {
   const featureScale = table.feature_scale || scale;
   return {
     walls: (table.walls || []).map(wall => ({...wall, points: wall.points.map(([x, y]) => [x / scale, y / scale])})),
+    props: (table.props || []).map(prop => ({...prop, x: prop.x / 100, y: prop.y / 100, scale: prop.scale / 100})),
     features: (table.features || []).map(feature => ({
       ...feature,
       ...Object.fromEntries(['area', 'path'].filter(key => feature[key])

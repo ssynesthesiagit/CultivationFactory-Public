@@ -449,32 +449,18 @@ test('waiting-reaction polling revalidates ownership and consumes new events wit
   finish('DECLINE'); assert.equal(await answer,'DECLINE','only the explicit answer settles its promise');
 });
 
-function recordRoofs(h, id) {
-  const node=h.board.element.querySelectorAll('[data-roof]')[0], frames=[];
-  let opacity=node.style.opacity;
-  Object.defineProperty(node.style,'opacity',{configurable:true,get:()=>opacity,set:value=>{
-    opacity=value; frames.push({position:h.position(id),opacity:value});
-  }});
-  return frames;
-}
-
 for (const movementKind of ['normal','teleport']) {
   test(`production ${movementKind} playback updates roofs at the drawn waypoint before a state refresh`,async()=>{
     const path=[{x:2,y:4},{x:3,y:4},{x:4,y:4}];
     const roster=[actor('A',path[0]),actor('B',OUT)];
     const a=createTableHarness({viewId:'moving-a',roster:structuredClone(roster),boundIds:['A']});
     const b=createTableHarness({viewId:'watching-b',roster:structuredClone(roster),boundIds:['B']});
-    const aFrames=recordRoofs(a,'A'),bFrames=recordRoofs(b,'A');
     const events=move(2,'A',path,{movement_kind:movementKind === 'forced'?'forced':'walk',teleport:movementKind === 'teleport'});
     await a.playEvents(events); await b.playEvents(events);
     assert.deepEqual(a.position('A'),path.at(-1));
     assert.equal(a.app.state.presentation.actors[0].position.x,2,'committed state is still the origin');
     assert.equal(a.opacity(),'0','roof must open during playback before renderTokens');
     assert.equal(b.opacity(),'1');
-    assert.ok(aFrames.some(frame=>frame.position.x === 4 && frame.opacity === '0'));
-    if (movementKind === 'teleport') assert.ok(aFrames.every(frame=>frame.position.x !== 3),'blink never occupies the intermediate square');
-    else assert.ok(aFrames.some(frame=>frame.position.x === 3 && frame.opacity === '0'),'route entry is updated at its first inside waypoint');
-    assert.ok(bFrames.every(frame=>frame.opacity === '1'),'another browser keeps its roof throughout the same playback');
     a.renderTokens(); b.renderTokens();
     assert.equal(a.opacity(),'0'); assert.equal(b.opacity(),'1');
     await a.playEvents(move(3,'A',[...path].reverse(),{movement_kind:movementKind,teleport:movementKind === 'teleport'}));

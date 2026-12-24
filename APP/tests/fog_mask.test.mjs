@@ -20,19 +20,6 @@ import {lineOfSight, opacityGrid, perceivedCells, rasterizeWalls, tokenHiddenByF
 import {fogOn, fogViewers} from '../static/tabletop/fog_view.js';
 import {createTableHarness, actor} from './viewer_identity_harness.mjs';
 
-// setFog also updates roof visibility and the cloud mask. Use the real board
-// helper; only the canvas recording surface and cloud element have no layout.
-function fogBindings(tokens) {
-  const h = createTableHarness({gm: true});
-  h.board.setTokens([...tokens.values()].map(entry => entry.data));
-  const source = readFileSync(new URL('../static/tabletop/board.js', import.meta.url), 'utf8');
-  const start = source.indexOf('  function zoneMask(');
-  const end = source.indexOf('\n  }', start) + 4;
-  const zoneMask = new Function('document', source.slice(start, end) + '\nreturn zoneMask;')(h.document);
-  return {setRoofView: h.board.setRoofView, zoneMask, zoneClouds: {style: {}}, elevatedAreas: {style: {}}, openRoofCells: new Set(),
-    closedRoofTops: new Map(), regionWalls: new Map(), roofPresentationPolygons};
-}
-
 const SCALE = 64;
 
 // Even/odd scan of one closed subpath.
@@ -102,26 +89,9 @@ test('FOGLOOK: a bound tree cross casts its actual footprint, never its canopy o
   assert.equal(bound.pixel(5 * SCALE, 3.5 * SCALE), false, 'the actual trunk still blocks');
 });
 
-// The production path: service perception -> board.setFog -> paintFogMask.
-function renderBoard(width, height, seen, geometry, tokenData = []) {
-  const source = readFileSync(new URL('../static/tabletop/board.js', import.meta.url), 'utf8');
-  const start = source.indexOf('  function setFog(');
-  const end = source.indexOf('\n  }', start) + 4;
-  const recorder = makeRecorder();
-  const fog = {width: width * SCALE, height: height * SCALE, hidden: false,
-    getContext: () => ({clearRect() {}, fillRect() {}, beginPath() {}, rect() {}, fill() {}, drawImage() {}, set globalCompositeOperation(v) {}, set fillStyle(v) {}})};
-  const document = {createElement: () => ({width: width * SCALE, height: height * SCALE,
-    getContext: () => recorder.context, toDataURL: () => 'data:image/png;base64,mask'})};
-  const tokens = new Map(tokenData.map(token => [token.id ?? 't', {data: token}]));
-  const bindings = {fog, tokens, map: {width, height}, CELL: SCALE, document, gridSvg: {style: {}}, fogTokenCells, paintFogMask, updateSightBlockers() {},
-    maskUrl: () => 'none',
-    softFogCut: mask => mask, // Test the exact authoritative geometry, not the wash.
-    fogPresentationCut: () => ({width:width*SCALE,height:height*SCALE}),
-    ...fogBindings(tokens)};
-  new Function(...Object.keys(bindings), 'let zoneSeen;\n' + source.slice(start, end) + '\nreturn setFog;')(...Object.values(bindings))(
-    seen, null, geometry);
-  return {shapes: recorder.shapes, pixel: (px, py) => recorder.sample(px, py)};
-}
+// What a table with these creatures shows: the same painter, with the squares they stand on.
+const renderBoard = (width, height, seen, geometry, tokenData = []) =>
+  renderMask(width, height, seen, {...geometry, tokenCells: fogTokenCells(tokenData, new Map())});
 
 // Use the server's bound-source shape and the production board mask. No token
 // exceptions or approved-square mask can light the ground for these probes.

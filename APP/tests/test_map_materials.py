@@ -71,18 +71,17 @@ def test_painted_terrain_is_part_of_the_fight_from_its_start_and_works_for_every
 
 def _grove() -> dict:
     return normalize_map({
-        "display_name": "Bamboo Grove", "width_squares": 20, "height_squares": 14, "display": {"blend": 0.6},
+        "display_name": "Bamboo Grove", "width_squares": 20, "height_squares": 14,
         "trees": [{"x": 5, "y": 5, "size": 1, "seed": 7}, {"x": 10, "y": 3, "size": 2}, {"x": 19, "y": 13, "size": 2}, {"x": "no"}],
         "materials": [{"material": "terrain:bamboo thicket", "cells": [[12, 8], [13, 8]]}],
         "starts": {"team1": [[3, 6]], "team2": [[14, 6]]},
     })
 
 
-def test_trees_block_with_their_trunks_and_the_table_draws_them_with_blended_floors():
-    """Trees as an option, both bamboo patches and larger trees; a way to blend the different terrains together."""
+def test_trees_block_with_their_trunks():
+    """A tree blocks movement and sight where its trunk stands, small, large or short."""
     document = _grove()
     assert [(tree["x"], tree["y"], tree["size"]) for tree in document["trees"]] == [(5, 5, 1), (10, 3, 2)]  # the 2x2 at the corner would leave the map
-    assert document["display"]["blend"] == 0.6 and normalize_map({"display_name": "Old"})["display"]["blend"] == 0.0
     arena = to_battlefield(document)
     solid = [region for region in arena["terrain_regions"] if region["terrain_type"] == "BLOCKED"]
     assert {(cell["x"], cell["y"]) for region in solid for cell in region["cells"]} == {(5, 5), (10, 3), (11, 3), (10, 4), (11, 4)}
@@ -105,7 +104,6 @@ def test_trees_block_with_their_trunks_and_the_table_draws_them_with_blended_flo
     assert (5, 5) in short_grid.blocked
     assert not any(row['segments'] for row in short_grid.sight_line_sources if (5, 5) in row['cells'])
     assert clear(short_grid, Position(x=4, y=5), Position(x=6, y=5))
-    assert arena["tabletop"]["display"]["blend_pct"] == 60
     assert [(tree["x"], tree["y"], tree["size"]) for tree in arena["tabletop"]["trees"]] == [(5, 5, 1), (10, 3, 2)]
 
 

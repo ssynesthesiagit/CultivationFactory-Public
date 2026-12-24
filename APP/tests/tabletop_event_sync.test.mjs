@@ -26,7 +26,7 @@ function harness(response, state, cursor = 436) {
     readTableState: async () => { reads++; return state; },
     renderObservedState: state => { app.state = state; displayed.push(state); },
     resumeServerPrompt() {}, handleUnavailableFight: async error => { throw error; },
-    appendFeed: rows => feed.push(...rows), actors: () => [], board: {},
+    appendFeed: rows => feed.push(...rows), actors: () => [], board: {strikes: () => () => {}},
     // This viewer used to skip the read with an idle seat and empty prose feed.
     currentViewer: () => ({status: 'gm'}), serverDriving: () => false,
     presentation: () => ({terminal: false}), isManualActor: () => true, actorById: () => ({}),

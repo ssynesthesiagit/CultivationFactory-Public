@@ -71,7 +71,7 @@ body.me-app { grid-template-rows: auto 1fr; font-size: var(--text-sm); accent-co
 /* Where a door, gate or window will snap while the pointer moves (mapeditor.js drawOpeningPreview). */
 .tt-wall.tt-opening-preview { fill: none; stroke: var(--accent); stroke-width: .22; stroke-dasharray: .22 .12; }
 .tt-wall.is-hot { stroke: var(--danger) !important; stroke-width: .16 !important; }
-.tt-wall-styled.is-hot * { stroke: var(--danger) !important; }  /* a wall with a look (wall-art.js) */
+
 /* The selected object in a shared square glows, so it is clear which one Rotate, Remove or a drag acts on. */
 .tt-token.is-object.is-selected .tt-token-face { filter: drop-shadow(0 0 2px #ffd36b) drop-shadow(0 0 5px rgba(255, 211, 107, .8)); }
 
@@ -98,3 +98,14 @@ body.me-app { grid-template-rows: auto 1fr; font-size: var(--text-sm); accent-co
   #meMaps, #meName, #meTheme { flex: 1 1 0; width: 0; }
   .me-app .tt-top-tools { justify-content: flex-start; width: 100%; }
 }
+
+/* Pictures to pick from: grounds, walls and scenery (gallery.js). */
+.me-gallery-find { width: 100%; }
+.me-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: var(--space-1); max-height: 260px; margin: var(--space-2) 0; overflow: hidden auto; }
+.me-gallery h3 { grid-column: 1 / -1; margin: var(--space-2) 0 0; color: var(--cf-muted); font-size: var(--text-xs); font-weight: 600; }
+.me-pick { aspect-ratio: 1; min-width: 0; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: var(--cf-radius); background: #8f8c78; cursor: pointer; }
+.me-pick:hover { border-color: var(--cf-line-strong); }
+.me-pick[aria-pressed="true"] { border-color: var(--cf-accent); box-shadow: 0 0 0 1px var(--cf-accent); }
+/* A picture file has the colours in its upper half: twice the height, the lower half cut off. */
+.me-pick img { display: block; width: 100%; height: 200%; clip-path: inset(0 0 calc(50% + 1px)); object-fit: contain; filter: brightness(1.45); }
+.me-pick.is-ground img { filter: none; }

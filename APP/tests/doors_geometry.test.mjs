@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {wallPieces, openingRotation, openingOffset, rotateObject} from '../static/tabletop/wall-openings.js';
 import {rasterizeWalls, mapCenterlines} from '../static/tabletop/vision.js';
-import {objectArt} from '../static/tabletop/object-art.js';
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 
 for (const axis of ['h','v']) test(`one-square ${axis} opening, flush ends and thin-occluder parity`,()=>{
@@ -27,14 +26,4 @@ test('legacy walls and unrelated placements are unchanged',()=>{
   const wall={shape:'line',points:[[0,3],[3,3],[3,6]]};
   assert.deepEqual(wallPieces(wall,[{kind:'door',x:2,y:3}]),[wall]);
   assert.deepEqual(rasterizeWalls([wall],8,8),rasterizeWalls([wall],8,8,[{kind:'door',x:2,y:3}]));
-});
-test('all drawn objects honor rotation and openings show a swung leaf',()=>{
-  // The bell is the one exception: it is drawn from a little to the south (SOL196) so it always hangs upright.
-  for(const kind of ['cart','chest','barrel','statue','door','gate','window'])
-    assert.match(objectArt(kind,{rotation:90}),/rotate\(90 32 32\)/);
-  assert.doesNotMatch(objectArt('bell',{rotation:90}),/rotate\(90 32 32\)/);
-  for(const kind of ['door','gate','window']) {
-    assert.notEqual(objectArt(kind),objectArt(kind,{open:true}));
-    assert.match(objectArt(kind,{open:true}),/tt-art-arc/);
-  }
 });

@@ -15,12 +15,7 @@
   "style": "grass_autumn",
   "seed": 6401
  },
- "display": {
-  "grid_opacity": 0.22,
-  "detail": 1.0,
-  "grid_color": "#e8d2a0",
-  "blend": 0.3
- },
+ "display": {"grid_opacity": 0.22},
  "walls": [
   {
    "id": "shrine-pillar-0",

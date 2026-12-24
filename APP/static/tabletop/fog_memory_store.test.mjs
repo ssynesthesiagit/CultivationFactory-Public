@@ -22,7 +22,7 @@ test('quota-limited storage reload preserves all accumulated captures and the ex
   const storage = quotaStorage(5 * 1024 * 1024);
   const backend = durableBackend();
   const key = memoryKey('large-map', 'viewer:on', 80, 60);
-  const old = {version: 3, cells: {0: {floor: {swatch: 'sight-time-old'}, tokens: [{id: 'goblin'}], objects: [{id: 'chest'}]}}};
+  const old = {version: 4, cells: {0: {floor: {swatch: 'sight-time-old'}, tokens: [{id: 'goblin'}], objects: [{id: 'chest'}]}}};
   assert.equal(saveMemory(storage, key, old), true);
   const store = createFogMemoryStore({storage, backend});
   await store.flush(key);
@@ -56,12 +56,12 @@ test('loading gates capture and serialized saves cannot replace a newer snapshot
   store.read('k');
   assert.equal(store.ready('k'), false);
   assert.equal(store.save('k', emptyMemory()), false);
-  release({version: 3, cells: {1: {floor: {swatch: 'old-unseen'}}}});
+  release({version: 4, cells: {1: {floor: {swatch: 'old-unseen'}}}});
   await store.flush('k');
   const writes = [];
   backend.set = (key, value) => new Promise(resolve => { writes.push({key, value, resolve}); });
-  const first = {version: 3, cells: {...store.read('k').cells, 2: {floor: {swatch: 'first'}}}};
-  const latest = {version: 3, cells: {...first.cells, 3: {floor: {swatch: 'latest'}}}};
+  const first = {version: 4, cells: {...store.read('k').cells, 2: {floor: {swatch: 'first'}}}};
+  const latest = {version: 4, cells: {...first.cells, 3: {floor: {swatch: 'latest'}}}};
   store.save('k', first);
   store.save('k', latest);
   assert.equal(writes.length, 1);

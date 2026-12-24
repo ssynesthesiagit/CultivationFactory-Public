@@ -1,9 +1,6 @@
 """SOL196 phase 6: a wall's `look` is only
 how it is drawn. The same map with and without looks gives identical squares, sight, movement and fight results,
 through the editor's store, a table fight, a committed action and a cold reload; the look reaches the table."""
-import re
-from pathlib import Path
-
 from combat.gate2_runtime_models import Position
 from combat.gate5_service import CombatService
 from combat.tabletop import MAP_PREFIX, WALL_LOOKS, normalize_map, rasterize, to_battlefield
@@ -11,7 +8,6 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT
 from tests.persistence_support import replays
 
-TABLETOP = Path(__file__).resolve().parents[1] / "static" / "tabletop"
 LOOKS = list(WALL_LOOKS)
 
 
@@ -34,12 +30,6 @@ def _map(name, looks=True):
             "terrain": [], "trees": [], "starts": {"team1": [[0, 0]], "team2": [[14, 12]]},
             "objects": [{"id": 1, "kind": "door", "x": 4, "y": 3, "mount_axis": "h", "mount_line": 300, "blocks": True,
                          "interaction": "simple_door", "door_open": 0, "door_locked": 0, "door_jammed": 0}]}
-
-
-def test_server_looks_match_the_drawn_looks():
-    source = (TABLETOP / "wall-art.js").read_text()
-    block = re.search(r"export const WALL_LOOKS = Object\.freeze\(\{(.*?)\}\);", source, re.S).group(1)
-    assert set(WALL_LOOKS) == set(re.findall(r"^\s+(\w+):", block, re.M))
 
 
 def test_a_look_is_kept_and_an_old_map_is_unchanged():

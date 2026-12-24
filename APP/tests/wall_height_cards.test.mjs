@@ -5,7 +5,7 @@ import {installDOM} from './objects_dom_stub.mjs';
 import {createBoard} from '../static/tabletop/board.js';
 import {wallHeightFt, heightInput} from '../static/tabletop/map-heights.js';
 import defaults from '../static/tabletop/map-heights.json' with {type:'json'};
-import {INDOOR_STYLES} from '../static/tabletop/floor-art-indoor.js';
+import scenery from '../static/scene/catalog.json' with {type:'json'};
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 
 function map() {
@@ -16,7 +16,8 @@ function map() {
 const text = node => [node.textContent || '', ...(node.children || []).map(text)].join(' ');
 
 test('shared defaults cover every indoor style and preserve explicit height',()=>{
-  assert.deepEqual(new Set(defaults.indoor_styles),new Set(['wood','tiles','marble','flagstone',...Object.keys(INDOOR_STYLES)]));
+  const grounds=new Set(scenery.ground.flatMap(row=>[row.id,...row.aka||[]]));
+  for (const style of defaults.indoor_styles) assert.ok(grounds.has(style),`${style} is a floor the table can paint`);
   assert.equal(wallHeightFt({kind:'building',storeys:3}),30);
   assert.equal(wallHeightFt({look:'bamboo_fence'}),5);
   assert.equal(wallHeightFt({height_ft:0}),0);
@@ -54,5 +55,5 @@ test('production board hover names wall, building and roof heights',async()=>{
   board.setMap(d);
   board.setTokens([{id:'flyer',x:4,y:4,altitude_ft:40,name:'Flying creature',hp:10,maxHp:10}]);
   board.setRoofView({gm:false,viewers:[{entity_id:'flyer',position:{x:4,y:4,z:8}}]});
-  assert.equal(board.element.querySelectorAll('[data-roof]')[0].style.opacity,'1','animated XY retains the viewer altitude above the roof');
+  assert.equal(board.roofs[0],1,'animated XY retains the viewer altitude above the roof');
 });

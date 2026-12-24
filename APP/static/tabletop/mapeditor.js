@@ -7,21 +7,17 @@ import {api, enc} from "./api.js?v=sol124-r25x2";
 import {paintAmbientCell, withTimeOfDay, indoorSelectValue, derivedIndoorName} from "./ambient_edit.js";
 import {installGlossary} from "./newcomer.js?v=olddata1";
 installGlossary();
-import {createBoard, OBJECT_FACE, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
+import {createBoard, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
+import {CATALOG as SCENE} from "./scene-view.js";
+import {gallery, pictureOf} from "./gallery.js";
+import {propRules} from "./props.js";
 import {opacityGrid, rasterizeWalls, visibleCells, bambooStands, mapCenterlines} from "./vision.js?v=rel6-2";
-import {STYLES} from "./textures.js";
-import {GROUPS as FLOOR_ART_GROUPS} from "./floor-art-indoor.js?v=son202r1f1";
 import {previewTerrainZones} from "./mapeditor-zones.js?v=ruler1";
 import {editorLightPreview} from "./mapeditor-light.js?v=lightpreview1";
 import {createObjectTokenPointerHandler} from "./object-delete.js?v=r24";
 import {createMapHistory} from "./map-history.js?v=r24";
 import {editorObjectStats, objectFacing} from "./object-presentation.js?v=rel6-2";
-import {TERRAIN_LOOKS} from "./terrain-art.js?v=sol196r1";
-import {TREE_LOOKS} from "./tree-art.js?v=sol196r1";
-import {DECOR, DECOR_BIOMES} from "./decor-art.js?v=sol196r1";
-import {placeDecor} from "./decor-place.js?v=sol196r1";
 import {arrangeObjects, layoutTokenFields, nudgeFor, squareRoom} from "./object-arrange.js?v=sol201";
-import {WALL_LOOKS} from "./wall-art.js?v=sol214";
 import {OPENING_KINDS, snapOpening, nearestOpeningSpot, rotateObject, openingRotation, openingOffset} from './wall-openings.js?v=sol195';
 import {detectRoofRegions, roofSettings, setBuildingWallHeight} from './roof-regions.js?v=rel6-2';
 import {editRoofField, writeRoofOpening, removeRoofOpening, roofOpeningKey} from './roof-editor.js?v=rel6-2';
@@ -29,8 +25,8 @@ import {wallHeightFt, roofHeightFt, heightInput, authorSceneryHeights, sceneryHe
 
 const $ = selector => document.querySelector(selector);
 const DRAW_TOOLS = new Set(["rect", "circle", "line", "freeform"]);
-const KEYS = {v: "pan", r: "rect", c: "circle", l: "line", d: "freeform", x: "erase", 1: "start1", 2: "start2", t: "terrain", m: "material", g: "tree", o: "object", k: "decor", y: "eye"};
-// Bamboo patches are this named terrain (combat/rules/terrain.json: difficult, lightly obscured), painted by the Trees tool.
+const KEYS = {v: "pan", r: "rect", c: "circle", l: "line", d: "freeform", x: "erase", 1: "start1", 2: "start2", t: "terrain", m: "material", g: "prop", o: "object", y: "eye"};
+// Bamboo patches are this named terrain (combat/rules/terrain.json: difficult, lightly obscured), painted by the Material tool.
 const BAMBOO = "terrain:bamboo thicket";
 // Named terrain a map may be painted with (GET /api/tabletop/terrains; combat/rules/terrain.json).
 let TERRAINS = [];
@@ -69,8 +65,8 @@ function blankMap() {
   return {
     map_id: null, display_name: "New map", width_squares: 24, height_squares: 16,
     background: {asset: null, opacity: 1, fit: "cover", style: "flagstone", seed: 1 + Math.floor(Math.random() * 1e6)},
-    display: {grid_opacity: 0.35, detail: 1, grid_color: "#d8c9a3", blend: 0.5},
-    walls: [], terrain: [], materials: [], trees: [], objects: [], terrain_numbers: {save_dc: 13, pb: 2},
+    display: {grid_opacity: 0.35},
+    walls: [], terrain: [], materials: [], trees: [], props: [], objects: [], terrain_numbers: {save_dc: 13, pb: 2},
     starts: {team1: [[1, 6], [1, 8], [1, 10]], team2: [[22, 6], [22, 8], [22, 10]]},
   };
 }
@@ -83,7 +79,8 @@ function cellsFromTerrain(type) {
 function render({fit = false} = {}) {
   const doc = editor.doc;
   const {width_squares: width, height_squares: height} = doc;
-  const cells = rasterizeWalls(doc.walls, width, height, doc.objects);
+  const standing = propRules(doc.props, SCENE.byName, width, height), trees = [...(doc.trees || []), ...standing.trees];
+  const cells = rasterizeWalls([...doc.walls, ...standing.walls], width, height, doc.objects);
   const selected = (doc.objects || []).find(o=>o.id===editor.selectedObject);
   $('#meObjectSelected').textContent = selected ? `Selected: ${OBJECT_KINDS[selected.kind] || 'Object'}` : 'Click a placed object to edit it.';
   $('#meObjectRotate').disabled = !selected;
@@ -93,7 +90,7 @@ function render({fit = false} = {}) {
   $('#meObjectOpen').checked = selected ? selected.door_open === 1 || selected.blocks === false : false;
   // A tree's trunk blocks movement and sight like a wall square (the server does the same: combat/tabletop.py rasterize).
   const walled = new Set(cells.blocked.map(([x, y]) => `${x},${y}`));
-  for (const cell of (doc.trees || []).filter(t => sceneryHeightFt(t, 'tree') > 0 && !t.base_altitude_ft).flatMap(treeCells)) if (!walled.has(cell.join(","))) { walled.add(cell.join(",")); cells.blocked.push(cell); }
+  for (const cell of trees.filter(t => sceneryHeightFt(t, 'tree') > 0 && !t.base_altitude_ft).flatMap(treeCells)) if (!walled.has(cell.join(","))) { walled.add(cell.join(",")); cells.blocked.push(cell); }
   // A large bamboo stand blocks sight (combat/tabletop.py rasterize does the same).
   const hidden = new Set(cells.sight.map(([x, y]) => `${x},${y}`));
   const bambooGround = new Set((doc.materials || []).filter(row => row.material === BAMBOO
@@ -105,7 +102,7 @@ function render({fit = false} = {}) {
     }
   }
   editor.cells = cells;
-  const centerlineCells = mapCenterlines(doc, OBJECT_DEFAULTS.presets || {});
+  const centerlineCells = mapCenterlines({...doc, trees, walls: [...doc.walls, ...standing.walls]}, OBJECT_DEFAULTS.presets || {});
   // Mounted closed objects fill the opening with the same full-cell barrier
   // used by objects.blocking_zones at the table; an open leaf contributes none.
   for (const object of doc.objects || []) if (object.mount_axis && object.blocks !== false && object.door_open !== 1 && !object.z && sceneryHeightFt(object, 'object') > 0) {
@@ -115,14 +112,14 @@ function render({fit = false} = {}) {
     width, height, centerlineCells, ambient: doc.ambient,
     background: doc.background?.asset ? {url: `/api/tabletop/map-assets/${doc.background.asset}`, opacity: doc.background.opacity ?? 1, fit: doc.background.fit}
       : {url: null, opacity: 1, style: doc.background?.style || "flagstone", seed: doc.background?.seed || 1},
-    display: {gridOpacity: doc.display?.grid_opacity ?? 0.35, detail: doc.display?.detail ?? 1, gridColor: doc.display?.grid_color, blend: doc.display?.blend ?? 0},
+    display: {gridOpacity: doc.display?.grid_opacity ?? 0.35},
     walls: doc.walls.map(wall => ({...wall})), openings: doc.objects || [],
     objects: doc.objects || [],
     roofs: doc.roofs,
     trees: doc.trees || [],
-    decor: doc.decor || [],
+    props: doc.props || [],
     cells: {blocked: $("#meGhost").checked ? cells.blocked : [], sight: $("#meGhost").checked ? cells.sight : [],
-            cover: cellsFromTerrain("SIMPLE_COVER"), hazard: cellsFromTerrain("QI_HAZARD"), difficult: cellsFromTerrain("DIFFICULT")},
+            cover: [...cellsFromTerrain("SIMPLE_COVER"), ...standing.terrain.flatMap(row => row.cells)], hazard: cellsFromTerrain("QI_HAZARD"), difficult: cellsFromTerrain("DIFFICULT")},
     ruleTerrain: doc.terrain || [],
     materials: doc.materials || [],
     ground: GROUND,
@@ -142,7 +139,6 @@ function render({fit = false} = {}) {
   board.setZones(previewTerrainZones(doc.materials, TERRAINS, doc.natural_haze === true));
   $("#meTerrainDC").value = doc.terrain_numbers?.save_dc ?? 13;
   $("#meTerrainPB").value = doc.terrain_numbers?.pb ?? 2;
-  if (editor.hotWall != null) board.element.querySelectorAll(".tt-walls .tt-wall")[editor.hotWall]?.classList.add("is-hot");
   const starts = [];
   for (const [team, spots] of Object.entries(doc.starts || {})) {
     spots.forEach(([sx, sy], index) => {
@@ -168,7 +164,7 @@ function render({fit = false} = {}) {
     starts.push({id: `object:${object.id}`, x: object.x, y: object.y, name: object.name || OBJECT_KINDS[object.kind] || object.kind,
       kind: object.kind, open: object.door_open === 1 || object.blocks === false, state: object.state,
       interaction: object.interaction, door_locked: object.door_locked, door_jammed: object.door_jammed,
-      rotation, ...openingOffset(object), facing, label: OBJECT_FACE[object.kind] || "▣", object: true,
+      rotation, ...openingOffset(object), facing, label: "▣", object: true,
       ...stats, color: "#a08a5c", selected: object.id === editor.selectedObject && Boolean(layout?.shared),
       height_ft: sceneryHeightFt(object, 'object'), altitude_ft: (object.z || 0) * 5,
       ...layoutTokenFields(layout, {rotation, facing})});
@@ -188,14 +184,9 @@ function render({fit = false} = {}) {
   $("#meWidth").value = width;
   $("#meHeight").value = height;
   $("#meOpacity").value = doc.background?.opacity ?? 1;
-  $("#meDetail").value = doc.display?.detail ?? 1;
   $("#meGrid").value = doc.display?.grid_opacity ?? 0.35;
-  $("#meBlend").value = doc.display?.blend ?? 0;
-  $("#meGridColor").value = doc.display?.grid_color || "#d8c9a3";
   $("#meFit2").value = doc.background?.fit || "cover";
-  $("#meStyle").value = doc.background?.style || "flagstone";
-  $("#meStyle").disabled = $("#meReseed").disabled = Boolean(doc.background?.asset);
-  $("#meStyle").title = doc.background?.asset ? "Remove the uploaded image to use a built-in floor" : "A built-in painted floor, used when no image is uploaded";
+  grounds.show(doc.background?.asset ? null : doc.background?.style || "flagstone");
   $("#meDirty").textContent = editor.dirty ? "● unsaved changes" : doc.map_id ? "saved" : "";
   $("#meDelete").disabled = !doc.map_id;
   $("#meUndo").disabled = !editor.history.length;
@@ -210,7 +201,7 @@ function renderStats() {
     ["Size", `${doc.width_squares} × ${doc.height_squares} squares (${doc.width_squares * 5} × ${doc.height_squares * 5} ft)`],
     ["Walls", doc.walls.length], ["Wall squares", editor.cells.blocked.length], ["Sight-only squares", editor.cells.sight.length],
     ["Team 1 starts", doc.starts.team1.length], ["Team 2 starts", doc.starts.team2.length],
-    ["Objects", (doc.objects || []).length], ["Trees", (doc.trees || []).length], ["Bamboo squares", (doc.materials || []).filter(row => row.material === BAMBOO).reduce((n, row) => n + row.cells.length, 0)],
+    ["Objects", (doc.objects || []).length], ["Scenery", (doc.props || []).length + (doc.trees || []).length], ["Bamboo squares", (doc.materials || []).filter(row => row.material === BAMBOO).reduce((n, row) => n + row.cells.length, 0)],
     // The server's checks when this map was last opened or saved (combat/tabletop.py map_warnings).
     ...(doc.warnings || []).map(text => ["Check", escapeHtml(text)]),
   ];
@@ -219,7 +210,7 @@ function renderStats() {
   list.replaceChildren();
   doc.walls.forEach((wall, index) => {
     const item = document.createElement("li");
-    // Each wall's look can be changed here (wall-art.js); "Plain stone" is the look walls have always had.
+    // Each wall's look can be changed here.
     item.innerHTML = `<span></span><select class="me-wall-look" aria-label="Wall look">${wallLookOptions()}</select><label>Height <input class="me-input me-num me-wall-height" type="number" min="0" step="1" aria-label="Wall height in feet"> ft</label><button class="tt-tool" type="button">Delete</button>`;
     const height = item.querySelector('input');
     height.value = wallHeightFt(wall);
@@ -228,7 +219,7 @@ function renderStats() {
       if (value === null) { toast('Wall height must be a whole number of feet, zero or more.', true); render(); return; }
       change(doc => { doc.walls[index].height_ft = value; });
     });
-    item.querySelector("select").value = wall.look || "";
+    item.querySelector("select").value = SCENE.byName.get(wall.look)?.id || "";
     item.querySelector("select").addEventListener("change", event => change(doc => {
       if (event.target.value) doc.walls[index].look = event.target.value; else delete doc.walls[index].look;
     }));
@@ -252,7 +243,7 @@ function renderSceneryHeightControls() {
     (editor.doc[key] || []).forEach((row, index) => {
       if (family === 'material' && row.material !== BAMBOO) return;
       const name = family === 'object' ? row.name || OBJECT_KINDS[row.kind] || row.kind.replaceAll('_', ' ')
-        : family === 'tree' ? `Tree (${TREE_LOOKS[row.look || 'broadleaf'] || 'broadleaf'})`
+        : family === 'tree' ? `Tree (${SCENE.byName.get(row.look || 'broadleaf')?.label})`
         : family === 'material' ? 'Bamboo thicket' : row.look?.replaceAll('_', ' ') || row.type.replaceAll('_', ' ').toLowerCase();
       const cell = [row.x, row.y];
       const count = row.cells ? new Set(row.cells.map(([x, y]) => `${x},${y}`)).size : 1;
@@ -287,18 +278,17 @@ function setTool(tool) {
   if (editor.doc && editor.openingPreview) { editor.openingPreview = null; render(); }
   for (const button of document.querySelectorAll(".me-tool")) button.classList.toggle("is-active", button.dataset.tool === tool);
   const viewport = $("#meViewport");
-  viewport.classList.toggle("tool-draw", DRAW_TOOLS.has(tool) || tool.startsWith("start") || tool === "terrain" || tool === "material" || tool === "tree" || tool === "object" || tool === "decor" || tool === "eye" || tool === "light" || tool === "ambient");
+  viewport.classList.toggle("tool-draw", DRAW_TOOLS.has(tool) || tool.startsWith("start") || tool === "terrain" || tool === "material" || tool === "prop" || tool === "object" || tool === "eye" || tool === "light" || tool === "ambient");
   viewport.classList.toggle("tool-erase", tool === "erase");
   if (tool !== "eye" && editor.eye) { editor.eye = null; render(); }
   $("#meHint").textContent = {
     pan: "Drag to pan, wheel to zoom.",
     rect: "Drag to draw a rectangle wall.", circle: "Drag from the centre outwards to draw a circle wall.",
     line: "Drag to draw a straight wall.", freeform: "Drag to draw a freeform wall.",
-    erase: "Click a wall or object to delete it.", start1: "Click squares to add or remove Team 1 start spots; drag a spot to move it. Extra fighters start next to these spots.",
+    erase: "Click a wall, scenery or a light to delete it.", start1: "Click squares to add or remove Team 1 start spots; drag a spot to move it. Extra fighters start next to these spots.",
     start2: "Click squares to add or remove Team 2 start spots; drag a spot to move it. Extra fighters start next to these spots.", terrain: "Click or drag to paint terrain squares.",
-    tree: "Click to plant or remove a tree; bamboo is painted by dragging.",
     object: "Click a square to place the chosen object (small things can share a square); a door, gate or window snaps to the straight wall edge or middle nearest your pointer, and the map shows where it will land. Click a placed object to select it, Shift+click to add beside it, drag a shared one to nudge it. Q/E rotates; X erases.",
-    decor: "Click a square to place the chosen scenery; click placed scenery to remove it.",
+    prop: "Click to place the chosen scenery where the pointer is, or click placed scenery to remove it. Q and E turn it.",
     material: "Click or drag to paint the chosen floor or terrain (one of each per square).",
     eye: "Click a square to see what a fighter standing there can see.",
     light: "Click to place a light; drag an existing light to move it. The eraser removes lights.",
@@ -337,7 +327,7 @@ function pointerDown(event, point) {
     const start = clampPoint(snap(point));
     editor.draft = {shape: tool === "freeform" ? "line" : tool, freeform: tool === "freeform", points: [start, start],
                     filled: tool === "line" || tool === "freeform" ? false : $("#meFill").value === "filled", blocks: $("#meBlocks").value,
-                    ...($("#meWallLook").value ? {look: $("#meWallLook").value} : {})};
+                    ...(masonry ? {look: masonry} : {})};
     board.viewport.setPointerCapture(event.pointerId);
     drawDraft();
     return true;
@@ -345,7 +335,7 @@ function pointerDown(event, point) {
   if (tool === "erase") {
     const index = wallAt(point);
     if (index != null) change(doc => doc.walls.splice(index, 1));
-    else { const light = (editor.doc.lights || []).findIndex(row => row.x === Math.floor(point.x) && row.y === Math.floor(point.y)); if (light >= 0) change(doc => doc.lights.splice(light, 1)); }
+    else if (!removeProp(point)) { const light = (editor.doc.lights || []).findIndex(row => row.x === Math.floor(point.x) && row.y === Math.floor(point.y)); if (light >= 0) change(doc => doc.lights.splice(light, 1)); }
     return true;
   }
   const cell = cellOf(point);
@@ -366,9 +356,8 @@ function pointerDown(event, point) {
     });
     return true;
   }
-  if (tool === "tree") return treeDown(event, cell);
+  if (tool === "prop") return propDown(point);
   if (tool === "object") return objectDown(cell, point);
-  if (tool === "decor") return decorDown(cell);
   if (tool === "terrain" || tool === "material") {
     editor.history.push(JSON.stringify(editor.doc));
     editor.future = [];
@@ -495,7 +484,7 @@ function simplify(points) {
 }
 
 // One floor and one named terrain per square: painting a square takes it from whatever of the same kind held it.
-function paintMaterial(cell, choice = $("#meMaterial").value) {
+function paintMaterial(cell, choice = brush) {
   const family = choice.startsWith("erase:") ? choice.slice(6) : choice.split(":")[0];
   const materials = editor.doc.materials || (editor.doc.materials = []);
   for (const row of materials) {
@@ -515,14 +504,12 @@ function paint(cell) {
   if (editor.painting.has(key)) return;
   editor.painting.add(key);
   if (editor.tool === "material") return paintMaterial(cell);
-  if (editor.tool === "tree") return paintBamboo(cell);
   const type = $("#meTerrainType").value;
   const terrain = editor.doc.terrain || (editor.doc.terrain = []);
   for (const row of terrain) row.cells = row.cells.filter(([x, y]) => !(x === cell[0] && y === cell[1]));
   if (type !== "ERASE") {
-    const look = $("#meTerrainLook").value || undefined;
-    let row = terrain.find(entry => entry.type === type && (entry.look || "") === (look || "") && !entry.from_features);
-    if (!row) { row = {type, ...(look ? {look} : {}), cells: []}; terrain.push(row); }
+    let row = terrain.find(entry => entry.type === type && !entry.look && !entry.from_features);
+    if (!row) { row = {type, cells: []}; terrain.push(row); }
     row.cells.push(cell);
   }
   editor.doc.terrain = terrain.filter(row => row.cells.length);
@@ -613,36 +600,32 @@ function startPointerDown(id, event) {
   board.viewport.setPointerCapture(event.pointerId);
 }
 
-// ------------------------------------------------------------------ trees: bamboo patches and larger trees.  A tree or great tree is a trunk (1 or 2x2 squares that block movement and sight)
-// under a canopy that is only the look; a bamboo patch is painted "bamboo thicket" terrain (difficult, lightly obscured).
+// ------------------------------------------------------------------ scenery: any prop of the catalog, anywhere on the map,
+// turned and sized freely. What it does in a fight (a trunk, a wall, cover) follows from the prop itself (props.js).
 function treeAt(cell) {
-  return (editor.doc.trees || []).findIndex(tree => treeCells(tree).some(([x, y]) => x === cell[0] && y === cell[1]));
+  return [...(editor.doc.trees || []), ...propRules(editor.doc.props, SCENE.byName, editor.doc.width_squares, editor.doc.height_squares).trees]
+    .some(tree => treeCells(tree).some(([x, y]) => x === cell[0] && y === cell[1]));
 }
 
-function treeDown(event, cell) {
-  const kind = $("#meTreeKind").value;
-  if (kind === "bamboo" || kind === "clear") {
-    editor.history.push(JSON.stringify(editor.doc));
-    editor.future = [];
-    editor.painting = new Set();
-    paint(cell);
-    board.viewport.setPointerCapture(event.pointerId);
-    return true;
-  }
-  const at = treeAt(cell);
-  if (at >= 0) { change(doc => doc.trees.splice(at, 1)); return true; }
-  const tree = {x: cell[0], y: cell[1], size: kind === "great" ? 2 : 1, seed: 1 + Math.floor(Math.random() * 1e6)};
-  // The kind of tree is only its look (tree-art.js); a broadleaf is saved without one, as trees always were.
-  const look = $("#meTreeLook").value;
-  if (look && look !== "broadleaf") tree.look = look;
-  const squares = treeCells(tree);
-  const {width_squares: width, height_squares: height} = editor.doc;
-  if (squares.some(([x, y]) => x >= width || y >= height)) { toast("A great tree needs two by two squares inside the map.", true); return true; }
-  const walls = new Set(rasterizeWalls(editor.doc.walls, width, height).blocked.map(([x, y]) => `${x},${y}`));
-  const spots = new Set([...editor.doc.starts.team1, ...editor.doc.starts.team2].map(([x, y]) => `${x},${y}`));
-  if (squares.some(square => walls.has(square.join(",")) || treeAt(square) >= 0)) { toast("A trunk needs open ground (no wall or other trunk).", true); return true; }
-  if (squares.some(square => spots.has(square.join(",")))) { toast("A start spot is there; move it first.", true); return true; }
-  change(doc => { doc.trees = [...(doc.trees || []), tree]; });
+// Takes away the topmost prop under the pointer (a tree is picked up by its trunk), or a tree saved before there were props.
+function removeProp({x, y}) {
+  const props = editor.doc.props || [], reach = ({id, scale = 1}) => { const p = SCENE.byName.get(id); return Math.max(.4, (p.canopy ? .5 : Math.min(p.w, p.h) / 2) * scale); };
+  const at = props.findLastIndex(prop => Math.hypot(prop.x - x, prop.y - y) <= reach(prop));
+  if (at >= 0) { change(doc => doc.props.splice(at, 1)); return true; }
+  const old = (editor.doc.trees || []).findIndex(tree => treeCells(tree).some(([u, v]) => u === Math.floor(x) && v === Math.floor(y)));
+  if (old >= 0) change(doc => doc.trees.splice(old, 1));
+  return old >= 0;
+}
+
+function propDown(point) {
+  if (removeProp(point)) return true;
+  const {width_squares: width, height_squares: height, starts, props = []} = editor.doc, round = value => Math.round(value * 100) / 100;
+  const free = $("#mePropVary").checked, look = SCENE.byName.get(scenery);
+  const prop = {id: scenery, x: round(point.x), y: round(point.y), rot: (Number($("#mePropTurn").value) + (free && !["object", "furniture", "bridge", "building_part"].includes(look.kind) ? Math.floor(Math.random() * 360) : 0)) % 360,
+    scale: round(Number($("#mePropSize").value) * (free ? .88 + Math.random() * .24 : 1)), variant: Math.floor(Math.random() * look.files.length)};
+  const rules = propRules([prop], SCENE.byName, width, height), spots = new Set([...starts.team1, ...starts.team2].map(spot => spot.join()));
+  if ([...rules.trees.flatMap(treeCells), ...rasterizeWalls(rules.walls, width, height).blocked].some(cell => spots.has(cell.join()))) { toast("A start spot is there; move it first.", true); return true; }
+  change(doc => { doc.props = [...props, prop]; });
   return true;
 }
 
@@ -731,7 +714,7 @@ function objectDown(cell, point = null) {
     placement.x = mount.x; placement.y = mount.y;
     placement.mount_axis = mount.mount_axis; placement.mount_line = mount.mount_line;
   }
-  if (treeAt([placement.x, placement.y]) >= 0 || (!mount && editor.cells.blocked.some(([x,y])=>x===cell[0]&&y===cell[1]))) {
+  if (treeAt([placement.x, placement.y]) || (!mount && editor.cells.blocked.some(([x,y])=>x===cell[0]&&y===cell[1]))) {
     toast('Objects need open ground. A door, gate or window can be placed on a straight wall.', true); return true;
   }
   const room = squareRoom(objectsAt([placement.x, placement.y]), placement, OBJECT_DEFAULTS, OBJECT_KINDS);
@@ -765,35 +748,14 @@ function previewOpening(point) {
 
 function drawOpeningPreview() {
   if (editor.draft) return;  // a wall being drawn owns the draft layer
-  const preview = editor.openingPreview;
+  const preview = editor.openingPreview, hot = editor.doc.walls[editor.hotWall];
+  if (hot) { board.setDraft((layer, {drawWall}) => drawWall(layer, hot, "is-hot")); return; }
   board.setDraft(preview ? (layer, {svg, drawWall}) => {
     const at = preview.mount_line / 100;
     const points = preview.mount_axis === 'h' ? [[preview.cell[0], at], [preview.cell[0] + 1, at]]
                                               : [[at, preview.cell[1]], [at, preview.cell[1] + 1]];
     drawWall(layer, {shape: 'line', points, blocks: 'sight_and_movement'}, 'tt-opening-preview');
   } : null);
-}
-
-// ------------------------------------------------------------------ decor (owner 2026-10-08 biome packs, decor-art.js). A
-// look-only piece goes in the map's `decor` list, which no rule reads. A piece marked (cover) or (difficult) is an ordinary
-// cover or difficult terrain square whose look is that piece, so it plays exactly like the Terrain tool's squares.
-function decorDown(cell) {
-  const {width_squares: width, height_squares: height} = editor.doc;
-  if (cell[0] < 0 || cell[1] < 0 || cell[0] >= width || cell[1] >= height) return true;
-  const kind = $("#meDecorKind").value, turn = Number($("#meDecorTurn").value), seed = 1 + Math.floor(Math.random() * 1e6);
-  change(doc => { placeDecor(doc, cell, kind, turn, seed); });
-  return true;
-}
-
-function paintBamboo(cell) {
-  if ($("#meTreeKind").value === "bamboo") return paintMaterial(cell, BAMBOO);
-  const at = treeAt(cell);  // "Remove trees and bamboo": a trunk under the brush, and bamboo on the square
-  if (at >= 0) editor.doc.trees.splice(at, 1);
-  for (const row of editor.doc.materials || []) {
-    if (row.material === BAMBOO) row.cells = row.cells.filter(([x, y]) => !(x === cell[0] && y === cell[1]));
-  }
-  editor.doc.materials = (editor.doc.materials || []).filter(entry => entry.cells.length);
-  render();
 }
 
 // ------------------------------------------------------------------ files: open, save, delete, background
@@ -812,6 +774,12 @@ function escapeHtml(text) {
   return String(text ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[char]));
 }
 
+// The document without what the server worked out from it: its squares, and what its props do.
+function ownRows({cells, ...doc}) {
+  for (const key of ["walls", "trees", "terrain"]) if (doc[key]) doc[key] = doc[key].filter(row => !row.from_props);
+  return doc;
+}
+
 async function open(value) {
   if (editor.dirty && !confirm("Discard unsaved changes to this map?")) { $("#meMaps").value = editor.doc.map_id ? `map:${editor.doc.map_id}` : "new"; return; }
   try {
@@ -821,7 +789,7 @@ async function open(value) {
       const doc = await api(`/api/tabletop/builtin-maps/${value.slice(8)}`);
       editor.doc = {...doc, map_id: null, display_name: `Copy of ${doc.display_name}`};
     }
-    delete editor.doc.cells;
+    editor.doc = ownRows(editor.doc);
     editor.doc.terrain ||= [];
     editor.doc.materials ||= [];
     editor.doc.terrain_numbers ||= {save_dc: 13, pb: 2};
@@ -838,8 +806,7 @@ async function save() {
   delete doc.warnings;
   try {
     const saved = await api("/api/tabletop/maps", {body: {map: doc}});
-    delete saved.cells;
-    editor.doc = saved;
+    editor.doc = ownRows(saved);
     editor.dirty = false;
     await loadList(`map:${saved.map_id}`);
     render();
@@ -894,17 +861,14 @@ for (const [id, key, min, max] of [["#meWidth", "width_squares", 6, 80], ["#meHe
       doc.terrain = (doc.terrain || []).map(row => ({...row, cells: row.cells.filter(([x, y]) => x < doc.width_squares && y < doc.height_squares)})).filter(row => row.cells.length);
       doc.materials = (doc.materials || []).map(row => ({...row, cells: row.cells.filter(([x, y]) => x < doc.width_squares && y < doc.height_squares)})).filter(row => row.cells.length);
       doc.trees = (doc.trees || []).filter(tree => treeCells(tree).every(([x, y]) => x < doc.width_squares && y < doc.height_squares));
-      if (doc.decor) doc.decor = doc.decor.filter(row => row.x < doc.width_squares && row.y < doc.height_squares);
+      doc.props = (doc.props || []).filter(row => row.x < doc.width_squares && row.y < doc.height_squares);
     });
     board.fit();
   });
 }
 const slider = (id, apply) => $(id).addEventListener("change", event => change(doc => apply(doc, Number(event.target.value))));
 slider("#meOpacity", (doc, value) => { doc.background = {...(doc.background || {}), opacity: value}; });
-slider("#meDetail", (doc, value) => { doc.display = {...(doc.display || {}), detail: value}; });
 slider("#meGrid", (doc, value) => { doc.display = {...(doc.display || {}), grid_opacity: value}; });
-// Blend edges: painted floors feather into each other.
-slider("#meBlend", (doc, value) => { doc.display = {...(doc.display || {}), blend: value}; });
 
 // A building is selected by an interior square; settings persist in map data,
 // while detection remains automatic for all maps that have no overrides.
@@ -917,7 +881,7 @@ function renderRoofControls() {
   const region = regions.find(r=>r.id===picker.value);
   const settings = region ? roofSettings(region, editor.doc.roofs) : editor.doc.roofs || {};
   $('#meRoofEnabled').checked = settings.enabled !== false;
-  $('#meRoofStyle').value = settings.style === 'red' ? 'red' : 'grey';
+  $('#meRoofStyle').value = ROOFS.get(settings.style)?.id;
   $('#meRoofClimbCheck').value = ['slippery', 'few_handholds'].includes(settings.climb_check) ? settings.climb_check : 'none';
   $('#meBuildingHeight').value = region?.wall_height_ft ?? 10;
   $('#meRoofHeight').value = settings.height_ft ?? roofHeightFt(settings);
@@ -988,45 +952,40 @@ $('#meRoofOpeningRemove').addEventListener('click', () => {
   const key = $('#meRoofOpening').value;
   if (key !== 'new') change(doc => removeRoofOpening(doc, key));
 });
-$('#meWallLook').addEventListener('change', () => { $('#meWallHeight').value = wallHeightFt({look: $('#meWallLook').value}); });
-$("#meGridColor").addEventListener("change", event => change(doc => { doc.display = {...(doc.display || {}), grid_color: event.target.value}; }));
 $("#meFit2").addEventListener("change", event => change(doc => { doc.background = {...(doc.background || {}), fit: event.target.value}; }));
-// Floors added by a dedicated art module (SON202: indoor floors/tiles, grass and forest variants) are grouped
-// under their own plain-named optgroups in both pickers; every floor from before keeps its old flat listing.
-const FLOOR_ART_STYLE_KEYS = new Set(FLOOR_ART_GROUPS.flatMap(group => Object.keys(group.styles)));
-const floorGroupOptgroups = (valueFor, labelFor) => FLOOR_ART_GROUPS.map(group => `<optgroup label="${group.label}">`
-  + Object.keys(group.styles).map(key => `<option value="${valueFor(key)}">${labelFor(key)}</option>`).join("") + "</optgroup>").join("");
-$("#meStyle").innerHTML = Object.entries(STYLES).filter(([value]) => !FLOOR_ART_STYLE_KEYS.has(value))
-  .map(([value, label]) => `<option value="${value}">${label}</option>`).join("")
-  + floorGroupOptgroups(value => value, value => STYLES[value]);
-// The Material brush.
+// ------------------------------------------------------------------ the picture galleries
+const ROOFS = new Map(SCENE.roofs.flatMap(row => [row.id, ...(row.aka || [])].map(name => [name, row])));
+$("#meRoofStyle").innerHTML = SCENE.roofs.map(row => `<option value="${row.id}">${escapeHtml(row.label)}</option>`).join("");
+const FAMILIES = {grass: "Grass", forest_floor: "Forest floor", dirt: "Earth", mud: "Mud", sand: "Sand", snow: "Snow and ice", rock: "Rock", water: "Water", stone_floor: "Paving", tile_floor: "Tiled floors", wood_floor: "Wooden floors"};
+const KINDS = {tree: "Trees", bamboo: "Bamboo", bush: "Bushes", plant: "Plants", rock: "Rocks", log: "Fallen wood", light: "Lamps and flags", statue: "Statues and shrines", object: "Things", furniture: "Furniture", ruin: "Ruins", bridge: "Bridges", building_part: "Buildings", debris: "Small things"};
+const floorTiles = SCENE.ground.map(row => ({value: row.id, names: row.aka, label: row.label, group: FAMILIES[row.family] || row.family, picture: pictureOf(row.file), search: row.biomes}));
+const grounds = gallery($("#meStyle"), floorTiles, value => change(doc => { doc.background = {...(doc.background || {}), asset: null, style: value}; }));
+
+// The Material brush: a floor (look only), a named terrain, or an eraser.
+let brush = "floor:grass";
+const pickBrush = value => { brush = value; $("#meMaterial").value = value.startsWith("floor:") ? "" : value; brushes.show(value.startsWith("floor:") ? value.slice(6) : null); };
+const brushes = gallery($("#meFloors"), floorTiles, value => pickBrush(`floor:${value}`));
+$("#meMaterial").addEventListener("change", event => pickBrush(event.target.value || "floor:grass"));
 function materialOptions() {
-  // A dirt road painted as a patch is plain dirt (textures.js paintFloor patch); the road itself is a map background.
-  const floors = Object.entries(STYLES).filter(([value]) => !FLOOR_ART_STYLE_KEYS.has(value))
-    .map(([value, label]) => `<option value="floor:${value}">${value === "dirt_road" ? "Dirt" : label}</option>`).join("");
-  // optgroup cannot nest, so the new floor art's own groups (Indoor, Grass, Forest floor) sit beside the
-  // original "Floor (look only)" group rather than inside it.
-  const newFloors = floorGroupOptgroups(value => `floor:${value}`, value => STYLES[value]);
-  // The terrain brush lists the ground by name; its rule is the same reading the table's hover card shows,
-  // so the option carries that reading in full rather than a shorter third wording (OC13: the brush said
-  // "lightly obscured" for Fire Terrain and never mentioned the save).
-  const terrains = TERRAINS.map(row => `<option value="terrain:${escapeHtml(row.name)}" title="${escapeHtml((row.reading || [row.does]).join(" "))}">${escapeHtml(row.label)}</option>`).join("");
-  const current = $("#meMaterial").value;
-  $("#meMaterial").innerHTML = `<optgroup label="Floor (look only)">${floors}</optgroup>${newFloors}`
-    + (terrains ? `<optgroup label="Named terrain (works in fights)">${terrains}</optgroup>` : "")
+  // The terrain brush lists the ground by name; its rule is the same reading the table's hover card shows, in full.
+  $("#meMaterial").innerHTML = `<option value="">The floor picked below (look only)</option>`
+    + (TERRAINS.length ? `<optgroup label="Named terrain (works in fights)">${TERRAINS.map(row => `<option value="terrain:${escapeHtml(row.name)}" title="${escapeHtml((row.reading || [row.does]).join(" "))}">${escapeHtml(row.label)}</option>`).join("")}</optgroup>` : "")
     + `<optgroup label="Erase"><option value="erase:floor">Erase floor patch</option><option value="erase:terrain">Erase named terrain</option></optgroup>`;
-  if (current) $("#meMaterial").value = current;
+  pickBrush(brush);
 }
-$("#meTerrainLook").innerHTML = '<option value="">Auto (based on floor)</option>' + TERRAIN_LOOKS.map(look => '<option value="' + look + '">' + look.replaceAll("_", " ") + '</option>').join("");
-$("#meDecorKind").innerHTML = Object.entries(DECOR_BIOMES).map(([biome, {name}]) => `<optgroup label="${name}">`
-  + Object.entries(DECOR).filter(([, piece]) => piece.biome === biome)
-    .map(([kind, piece]) => `<option value="${kind}">${piece.name}${piece.rule === "SIMPLE_COVER" ? " (cover)" : piece.rule === "DIFFICULT" ? " (difficult)" : ""}</option>`).join("")
-  + "</optgroup>").join("");
-function wallLookOptions() {
-  return `<option value="">Plain stone</option>` + Object.entries(WALL_LOOKS).map(([look, name]) => `<option value="${look}">${name}</option>`).join("");
-}
-$("#meWallLook").innerHTML = wallLookOptions();
-$("#meTreeLook").innerHTML = Object.entries(TREE_LOOKS).map(([look, name]) => `<option value="${look}">${name}</option>`).join("");
+
+// What a wall is made of; the height box follows the pick.
+let masonry = "";
+const wallGallery = gallery($("#meWallLook"), SCENE.walls.map(row => ({value: row.id, names: row.aka, label: row.label, picture: pictureOf(`props/${row.files[0].file}.webp`), search: row.biomes})),
+  value => { masonry = value; wallGallery.show(value); $("#meWallHeight").value = wallHeightFt({look: value}); });
+const wallLookOptions = () => `<option value="">Plain stone</option>` + SCENE.walls.map(row => `<option value="${row.id}">${escapeHtml(row.label)}</option>`).join("");
+
+// Scenery: every prop, with what it does in a fight in its hint.
+let scenery = "broadleaf";
+const does = row => ["tree", "bamboo"].includes(row.kind) && row.solid ? "its trunk blocks movement and sight" : row.sight === "blocks" && row.solid ? "blocks movement and sight" : row.sight === "low" ? "gives cover (+2 AC)" : "look only";
+const propGallery = gallery($("#meProps"), SCENE.props.map(row => ({value: row.id, names: row.aka, label: row.label, hint: `${row.label}: ${does(row)}`, group: KINDS[row.kind] || row.kind, picture: pictureOf(`props/${row.files[0].file}.webp`), search: [...row.biomes, ...(row.tags || [])]})),
+  value => { scenery = value; propGallery.show(value); $("#mePropNote").textContent = `${SCENE.byName.get(value).label}: ${does(SCENE.byName.get(value))}.`; });
+propGallery.pick(scenery);
 materialOptions();
 api("/api/tabletop/terrains").then(result => { TERRAINS = result.terrains || []; GROUND = result.ground || {}; materialOptions(); if (editor.doc) render(); })
   .catch(() => toast("Could not load the named terrains; floors still work.", true));
@@ -1035,8 +994,6 @@ const numberSetting = (id, key, low, high) => $(id).addEventListener("change", e
 }));
 numberSetting("#meTerrainDC", "save_dc", 5, 30);
 numberSetting("#meTerrainPB", "pb", 2, 9);
-$("#meStyle").addEventListener("change", event => change(doc => { doc.background = {...(doc.background || {}), style: event.target.value}; }));
-$("#meReseed").addEventListener("click", () => change(doc => { doc.background = {...(doc.background || {}), seed: 1 + Math.floor(Math.random() * 1e6)}; }));
 // The style picker changes the shared app style (Settings > Appearance; /static/appearance-boot.js).
 $("#meTheme").addEventListener("change", event => window.TianxiaAppearance?.setStyle(event.target.value));
 window.TianxiaAppearance?.onChange(prefs => { $("#meTheme").value = prefs.style; });
@@ -1079,7 +1036,10 @@ document.addEventListener("keydown", event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") { event.preventDefault(); redo(); return; }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") { event.preventDefault(); save(); return; }
   if (!event.ctrlKey && !event.metaKey && ['q','e'].includes(event.key.toLowerCase())) {
-    event.preventDefault(); rotateSelected(event.key.toLowerCase()==='q'?-90:90); return;
+    event.preventDefault();
+    const turn = event.key.toLowerCase() === 'q' ? -1 : 1;
+    if (editor.tool === 'prop') $('#mePropTurn').value = (Number($('#mePropTurn').value) + turn * 15 + 360) % 360; else rotateSelected(turn * 90);
+    return;
   }
   const tool = KEYS[event.key.toLowerCase()];
   if (tool) setTool(tool);

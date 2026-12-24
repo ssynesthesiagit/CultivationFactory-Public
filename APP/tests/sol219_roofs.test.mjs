@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {detectRoofRegions, insideRoof, roofOpacity, roofSettings} from '../static/tabletop/roof-regions.js';
-import {EAVE, roofGeometry, roofMarkup} from '../static/tabletop/roof-art.js';
 import {createBoard} from '../static/tabletop/board.js';
 import {unsealShapes} from '../static/tabletop/unseal-shapes.js';
 import {installDOM} from './objects_dom_stub.mjs';
@@ -67,11 +66,11 @@ test('authored open doors/breaches retain roofs; editor removal changes detectio
   installDOM('<body></body>');
   const board=createBoard(document.body);
   board.setMap(map);
-  const roofs=board.element.querySelectorAll('[data-roof]');
+  assert.equal(board.roofs.length,5);
   board.setTokens([]); // service can omit every destroyed section: authored roof remains
-  assert.deepEqual(board.element.querySelectorAll('[data-roof]'),roofs);
+  assert.equal(board.roofs.length,5);
   board.setMap({...map,walls:map.walls.filter(w=>!w.id.startsWith('west-home'))});
-  assert.equal(board.element.querySelectorAll('[data-roof]').length,4);
+  assert.equal(board.roofs.length,4);
 });
 test('real board layers respect fog, perceived tokens, viewer and GM switches',()=>{
   installDOM('<body></body>');
@@ -80,38 +79,20 @@ test('real board layers respect fog, perceived tokens, viewer and GM switches',(
   board.setTokens([{id:'inside',x:4,y:4,hp:10,maxHp:10}, {id:'outside',x:20,y:15,hp:10,maxHp:10},
     {id:'furniture',x:4,y:5,object:true,kind:'dining_table',hp:10,maxHp:10},
     {id:'unseen',x:5,y:5,hp:10,maxHp:10,hidden:true}]);
-  const node=board.tokenNode('inside'), roofs=board.element.querySelectorAll('[data-roof]');
+  const node=board.tokenNode('inside');
   board.setRoofView({gm:true});
-  assert.equal(roofs[0].style.opacity,'0.28');
-  assert.ok(node.parentNode.classList.contains('tt-roof-interior'));
-  assert.ok(!board.tokenNode('outside').parentNode.classList.contains('tt-roof-interior'));
+  assert.equal(board.roofs[0],.28);
+  assert.ok(!node.parentNode.classList.contains('tt-tokens-high'));
   const seen=new Uint8Array(map.width*map.height);seen[4*map.width+4]=1;
   board.setFog(seen,null,{squareFog:true});
   board.setRoofView({gm:false,viewers:[{x:20,y:15}],seen});
-  assert.equal(roofs[0].style.opacity,'1');
-  assert.ok(!node.parentNode.classList.contains('tt-roof-interior'),'perceived through an opening stays visible');
-  assert.ok(board.tokenNode('furniture').parentNode.classList.contains('tt-roof-interior'),'furniture stays under eaves');
+  assert.equal(board.roofs[0],1);
+  assert.ok(node.parentNode.classList.contains('tt-tokens-high'),'perceived through an opening stays visible');
+  assert.ok(!board.tokenNode('furniture').parentNode.classList.contains('tt-tokens-high'),'furniture stays under eaves');
   assert.ok(board.tokenNode('unseen').classList.contains('is-hidden'),'roof never un-hides an unperceived creature');
   board.setRoofView({viewers:[{x:4,y:4}]});
-  assert.equal(roofs[0].style.opacity,'0');assert.equal(roofs[1].style.opacity,'1');
-  board.setMap({...map});assert.strictEqual(board.element.querySelectorAll('[data-roof]')[0],roofs[0]);
-  board.setRoofView({gm:true,enabled:false});assert.ok(roofs.every(n=>n.style.opacity==='0'));
-  const siblings=board.element.children;
-  assert.ok(siblings.indexOf(node.parentNode)>siblings.indexOf(board.element.querySelector('.tt-fog')));
-  assert.ok(siblings.indexOf(board.element.querySelector('.tt-roofs'))<siblings.indexOf(board.element.querySelector('.tt-fog')));
-});
-test('hip ridge rotates on long axis; eaves and tile patterns are board-space geometry',()=>{
-  const region={footprint:[[3,4],[4,4],[5,4],[3,5],[4,5],[5,5]]};
-  const g=roofGeometry(region);
-  assert.equal(g.x,3-EAVE);assert.equal(g.y,4-EAVE);
-  assert.equal(g.w,3+2*EAVE);assert.equal(g.h,2+2*EAVE);
-  assert.equal(g.ridge[0][1],g.ridge[1][1]);assert.equal(g.vertical,false);
-  const rotated={footprint:region.footprint.map(([x,y])=>[y,x])};
-  const r=roofGeometry(rotated);
-  assert.equal(r.ridge[0][0],r.ridge[1][0]);assert.equal(r.vertical,true);
-  assert.match(roofMarkup(rotated,'red','test'),/patternTransform="rotate\(90\)"/);
-  assert.match(roofMarkup(region,'grey','test'),/patternUnits="userSpaceOnUse"/);
-  assert.match(roofMarkup(region,'grey','test'),/feGaussianBlur/);
+  assert.equal(board.roofs[0],0);assert.equal(board.roofs[1],1);
+  board.setRoofView({gm:true,enabled:false});assert.ok(board.roofs.every(n=>n===0));
 });
 test('separate seat audiences follow position refreshes without revealing unperceived occupants',()=>{
   installDOM('<body></body>');
@@ -134,8 +115,8 @@ test('separate seat audiences follow position refreshes without revealing unperc
   // The normal/forced/teleport render path consumes updated positions alike.
   for(const position of [{x:20,y:15},{x:4,y:4},{x:20,y:15},{x:5,y:5}]) {
     own.position=position;refresh();
-    assert.equal(boards[0].element.querySelectorAll('[data-roof]')[0].style.opacity,position.x===20?'1':'0');
-    assert.equal(boards[1].element.querySelectorAll('[data-roof]')[0].style.opacity,'1');
+    assert.equal(boards[0].roofs[0],position.x===20?1:0);
+    assert.equal(boards[1].roofs[0],1);
     assert.ok(boards.every(b=>b.tokenNode('unseen').classList.contains('is-hidden')));
     assert.equal(boards[0].tokenNode('visible').classList.contains('is-hidden'),false);
     assert.equal(boards[1].tokenNode('visible').classList.contains('is-hidden'),true);
@@ -143,13 +124,13 @@ test('separate seat audiences follow position refreshes without revealing unperc
 });
 test('table/editor production projections carry roof overrides without booting a UI',()=>{
   const source=readFileSync(new URL('../static/tabletop/tabletop.js',import.meta.url),'utf8');
-  const projection=source.slice(source.indexOf('function mapFromState(state) {'),source.indexOf('\nfunction groveCells(state)'));
-  const fromState=new Function('centerlineTerrain','groveCells','unsealShapes',`${projection};return mapFromState;`)(()=>[],()=>new Set(),unsealShapes);
+  const projection=source.slice(source.indexOf('function mapFromState(state) {'),source.indexOf('\n// ------------------------------------------------------------------ loading and rendering'));
+  const fromState=new Function('centerlineTerrain','unsealShapes',`${projection};return mapFromState;`)(()=>[],unsealShapes);
   const roofs={enabled:false,style:'red'};
   assert.deepEqual(fromState({map:{roofs},presentation:{battlefield:{width_squares:20,height_squares:20}}}).roofs,roofs);
   const editor=readFileSync(new URL('../static/tabletop/mapeditor.js',import.meta.url),'utf8');
   const expression=/board\.setMap\((\{[\s\S]*?\n  \})\);/.exec(editor)[1];
-  const projected=new Function('doc','width','height','centerlineCells','cells','$','cellsFromTerrain','GROUND',`return (${expression});`)(
-    {roofs,walls:[],materials:[]},20,20,[],{blocked:[],sight:[]},()=>({checked:false}),()=>[],{});
+  const projected=new Function('doc','width','height','centerlineCells','cells','$','cellsFromTerrain','GROUND','standing',`return (${expression});`)(
+    {roofs,walls:[],materials:[]},20,20,[],{blocked:[],sight:[]},()=>({checked:false}),()=>[],{},{terrain:[]});
   assert.deepEqual(projected.roofs,roofs);
 });
