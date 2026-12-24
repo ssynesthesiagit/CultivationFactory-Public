@@ -1,0 +1,78 @@
+"""Fights that nobody plays by hand.
+
+Each has a process of its own and a folder in memory that is gone with it: several are fought at once, on as many cores, nothing waits
+for a disk, and the game goes on beside them. The server's fork server has the rules loaded already (app/fight_preload.py).
+"""
+from __future__ import annotations
+
+from concurrent.futures import Future, ProcessPoolExecutor
+import json
+from multiprocessing import get_context
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
+from combat.tabletop_service import TabletopService
+from . import arts, fight, mortal
+
+MEMORY = "/dev/shm"
+READS = ("character_sheets", "portable_characters", "projects", "tabletop_buttons", "owner_items")  # what the board knows of its fighters
+AT_ONCE = 4
+
+
+def actor(one: dict) -> str:
+    return FACTORY_ACTOR_PREFIX + one["data"]["project"]
+
+
+def over(combat: CombatService, match: str) -> bool:
+    """From what the board writes down after every step. To load the fight would hold up whoever is playing it."""
+    return json.loads((combat._match_dir(match) / "Manifest.json").read_text(encoding="utf-8")).get("terminal_result") is not None
+
+
+def begin(combat: CombatService, sides: list[list[dict]], ground: str | None, by_hand: bool = False) -> str:
+    """Both sides on the board, a player's character as hurt and as spent as they are."""
+    ours, foes = sides
+    played = [one for one in (*ours, *foes) if one["kind"] == "player"]
+    return combat.create_factory_match(
+        project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=ground, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
+        starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand})["match_id"]
+
+
+def play(combat: CombatService, table: TabletopService, sides: list[list[dict]], match: str) -> dict:
+    """Have the game play what is left of a fight, and say how it went. Nobody watches, so nothing is drawn."""
+    everybody = [*sides[0], *sides[1]]
+    if not over(combat, match):
+        for one in everybody:
+            if one["kind"] == "player":
+                combat.set_controller_mode(match, actor_id=actor(one), controller_mode="LOCAL_AUTO")
+    while not over(combat, match):
+        combat.local_step(match, include_match=False)
+    end = combat.final_summary(match)
+    rows, winner = {row["entity_id"]: row for row in end["actors"]}, end["terminal_result"].get("winning_team_id")
+
+    def left(one: dict) -> dict:
+        row = rows[actor(one)]
+        has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
+        return {"hp": row["final_hp"]["current"], "left": has.get(f"core.{one['body']['pool'].lower()}", 0) if "body" in one else 0, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}}
+
+    return {"won": next((number for number, side in enumerate(sides) if rows[actor(side[0])]["team_id"] == winner), None), "rounds": end["rounds"],
+            "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}
+
+
+def _alone(root: Path, data: Path, sides: list[list[dict]], ground: str | None) -> dict:
+    os.nice(10)  # whoever plays on the board goes first
+    with TemporaryDirectory(prefix="story-", dir=MEMORY) as folder:
+        for name in READS:
+            (Path(folder) / name).symlink_to(data / name)
+        combat = CombatService(root, Path(folder))
+        return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground))
+
+
+class Arena:
+    def __init__(self, combat: CombatService) -> None:
+        self.folders = combat.source_root, combat.userdata_root
+        self.pool = ProcessPoolExecutor(AT_ONCE, mp_context=get_context("forkserver"), max_tasks_per_child=1)
+
+    def fight(self, sides: list[list[dict]], ground: str | None) -> Future:
+        return self.pool.submit(_alone, *self.folders, sides, ground)

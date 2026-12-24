@@ -124,8 +124,8 @@ def _kin(land: dict, home: str, reason: str) -> dict:
 
 def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:
     """Somebody nobody has met: a name, and what one sees of them and what they want."""
-    lean = dice.choice("fm")
-    name = names.generate(dice.randrange(2**40), style=dice.choice(("classic", "double", "double")), lean=lean, avoid=taken)["name"]
+    lean, kin = dice.choice("fm"), {name.split()[0] for name in taken[-12:]}  # those who come together are not all of one family
+    name = next(name for name in iter(lambda: names.generate(dice.randrange(2**40), style=dice.choice(("classic", "double", "double")), lean=lean, avoid=taken)["name"], None) if name.split()[0] not in kin)
     return name, f"{'woman' if lean == 'f' else 'man'}, aged {age}, {dice.choice(land['quirks'])}, {dice.choice(land['wants'])}"
 
 
