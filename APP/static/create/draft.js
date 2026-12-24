@@ -18,7 +18,7 @@ export function taking(slots, choices, option) {
 /** What the AI or the dice made of a draft, with everything the player keeps as it is now. */
 export function withKept(draft, made) {
   const keep = (from, own) => ({...from, ...Object.fromEntries(draft.kept.filter(key => own?.[key]).map(key => [key, own[key]]))});
-  return {...draft, name: made.name || draft.name, title: made.title || draft.title, ...keep({}, {name: draft.name, title: draft.title}), choices: keep(made.choices, draft.choices), story: keep(made.story, draft.story)};
+  return {...draft, name: made.name, title: made.title, ...keep({}, {name: draft.name, title: draft.title}), choices: keep(made.choices, draft.choices), story: keep(made.story, draft.story)};
 }
 
 /** The draft after the rules answered: without what no longer fits, and with the picks the rules made by themselves.

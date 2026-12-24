@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from collections import Counter
 from contextlib import suppress
-from copy import deepcopy
 from functools import lru_cache
 from itertools import combinations, product
 import json
@@ -28,6 +27,7 @@ from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
 from story import models
 
+from . import core
 from .dice import EXTRA, Dice
 from .rows import ABILITIES, numbers, path_level
 from .walk import POINTS, RISE_LEVELS, Walk
@@ -234,14 +234,7 @@ class Character:
         self.talk: list[str] = []
         self.second: list[str] = []  # an Aspect learned later, the first of the wishes for the arts
         self.later: list[str] = []  # those for when the arts of the first two run out
-        chapter_of = {slot["slot"]: chapter for chapter, slots in Walk(rules, rules.menus, draft).chapters.items() for slot in slots}
-        stays = lambda name, chapter: name in draft["kept"] or bool(chapters) and chapter not in chapters
-        self.draft = {
-            **deepcopy(draft),
-            "choices": {slot: picks for slot, picks in draft["choices"].items() if stays(slot, chapter_of.get(slot))},
-            "story": {part: text for part, text in draft["story"].items() if text and stays(part, "idea" if part in ("concept", "fights") else "person")},
-            **{part: draft.get(part, "") if stays(part, "person") else "" for part in ("name", "title")},
-        }
+        self.draft = core.reopened(rules, draft, chapters)
         self.fixed = frozenset(self.draft["choices"])
 
     def put(self, chapter: str, choices: dict[str, list[str]]) -> None:
