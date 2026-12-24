@@ -65,18 +65,15 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         models.choose(folder, body["id"])
         return {"chosen": body["id"]}
 
-    def taken(world: int) -> list[str]:
-        return [row["name"] for row in worlds()[world].world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
-
     @app.get("/api/story/draw")
     def draw(region: str = "empire", background: str | None = None, world: int = 0) -> dict:
-        return mortal.draw(region, background, taken(world))
+        return slip.drawn(worlds()[world].world, region, background)
 
     @app.post("/api/story/who")
     def describe(body: dict = Body()) -> dict:
         model = models.chosen(folder)
         try:
-            return slip.written(model, body["life"], body["text"], taken(body["world"]))
+            return slip.written(model, body["life"], body["text"], worlds()[body["world"]].world)
         except OSError as problem:
             raise HTTPException(503, models.silent(model)) from problem
 

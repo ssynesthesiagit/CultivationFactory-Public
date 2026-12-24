@@ -71,7 +71,8 @@ class Table:
         with world.saving():
             for kind, row, where in rows:
                 if not (found := world.named(row["name"], kind)):
-                    world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and world.named(where, "place")["id"], region=region)
+                    world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and world.named(where, "place")["id"], region=region,
+                              data={"wares": row["wares"]} if "wares" in row else {})
                 elif found["about"] != row["about"]:
                     world.change(found["id"], about=row["about"])
 
@@ -84,13 +85,14 @@ class Table:
             if not party:
                 party_id = world.add("party", life["name"], place=start["id"], region=life["region"], data={"last": world.now})
                 party = world.thing(party_id)
-            data = {key: value for key, value in life.items() if key not in ("name", "equipment")}
+            data = {key: value for key, value in life.items() if key not in ("name", "equipment", "keepsake")}
             who = world.add("player", life["name"], f"{life['background']} of {life['age']}, from {life['home']}.", place=party["place"],
                             region=life["region"], data={**data, "party": party_id, "trial": "waiting", **(souls.carried(world, old) if old else {})})
             if old:
                 souls.cross(world, old, who)
             for item in life["equipment"]:
                 world.learns([who], world.add("item", item, holder=who, region=life["region"]))
+            world.learns([who], treasures.lay(world, treasures.made({"kind": "wondrous", "item_name": life["keepsake"]["name"]}), who, life["region"]))
             world.learns([who], party["place"])
         opened = world.one("SELECT 1 FROM line WHERE party=? LIMIT 1", party_id)
         there = " and ".join(one["name"] for one in gm.Scene(world, party_id, who).living if one["id"] != who)

@@ -71,10 +71,10 @@ def test_purchases_respect_budget_signature_grade_and_attunement():
     plan = treasure_plan(18, HEIR, BODY)
     wondrous: list[str] = []
     while options := wondrous_options(plan, wondrous):
-        wondrous.append(options[-1]["treasure_id"])
+        wondrous.append(max(options, key=lambda row: row["value_gt"])["treasure_id"])  # the dearest that still fits
     consumables: list[str] = []
     while options := consumable_options(plan, consumables):
-        consumables.append(options[-1]["consumable_id"])
+        consumables.append(max(options, key=lambda row: row["batch_price_gt"])["consumable_id"])
     resolved = resolve_treasure_catalog(target_cl=18, background_id=HEIR, path_id=BODY, wondrous_ids=wondrous, consumable_ids=consumables)
     assert all(row["grade"] != "Imperial" for row in resolved["wondrous"])
     assert plan["attunement_used"] + sum(row["attunement_slots"] for row in resolved["wondrous"]) <= ATTUNEMENT_SLOTS

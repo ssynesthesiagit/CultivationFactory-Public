@@ -1,9 +1,9 @@
-"""Who a mortal is, written by the game master before the life begins: out of the drawn slip, and out of whatever the player has said about them."""
+"""The slip that a life begins with, and who the mortal on it is, written by the game master out of the slip and of whatever the player has said about them."""
 from __future__ import annotations
 
 from creation.mind import TEMPERS
 
-from . import gm, models, mortal
+from . import gm, models, mortal, treasures
 
 FORM = """A player says who they want to play, somebody who comes to climb in the trial of the {sect}:
 "{text}"
@@ -26,24 +26,30 @@ All of this is true and all of it is in what you write, in the player's own word
 """
 
 
-def _filled(model: dict, life: dict, text: str, taken: list[str]) -> dict:
+def drawn(world, region: str, background: str | None = None) -> dict:
+    """A mortal drawn at random, with the odd thing that they bring from home."""
+    taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
+    return {**mortal.draw(region, background, taken), "keepsake": treasures.keepsake(world)}
+
+
+def _filled(model: dict, life: dict, text: str, world) -> dict:
     """The drawn life as the player's words want it. Another trade brings its own training and gear."""
     land, trades = mortal.region(life["region"]), [row["name"] for row in mortal.backgrounds()]
     question = FORM.format(sect=land["sect"], text=text, trades=", ".join(trades), reason=life["reason"])
     answer = models.ask(model, gm.system(land), [question], heat=0.3, shape=SHAPE.replace("{trades}", " | ".join(f'"{trade}"' for trade in trades)))
     said = {tag.strip(): value.strip(' "') for tag, _, value in (line.partition("|") for line in answer.splitlines()) if value.strip() != "none"}
     if said.get("TRADE", life["background"]) != life["background"]:
-        life = {**mortal.draw(life["region"], said["TRADE"], taken), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age")}}
+        life = {**drawn(world, life["region"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "keepsake")}}
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
     return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"])}
 
 
-def written(model: dict, life: dict, text: str, taken: list[str]) -> dict:
+def written(model: dict, life: dict, text: str, world) -> dict:
     """The life with ``who`` written out."""
     if text:
-        life = _filled(model, life, text, taken)
-    land, woman = mortal.region(life["region"]), life["lean"] == "f"
+        life = _filled(model, life, text, world)
+    land, woman, odd = mortal.region(life["region"]), life["lean"] == "f", life["keepsake"]
     question = WHO.format(sect=land["sect"], name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], reason=life["reason"],
-                          carries=", ".join(life["equipment"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2))) + gm.PLAINLY
+                          carries=", ".join([*life["equipment"], f"{odd['name']} ({odd['text']})"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2))) + gm.PLAINLY
     return {**life, "who": models.ask(model, gm.system(land), [question], heat=0.8, shape='root ::= one (" " one)+' + gm.ONE).strip()}

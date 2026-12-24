@@ -73,6 +73,9 @@ def go_on(world: World, land: dict, embed) -> None:
         for one in new:
             world.change(one["id"], data=one["data"])
             treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], mind.level(one), one["id"], one["region"])
+        for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning
+            for _ in range(one["data"]["wares"] - len(treasures.among(world.things("kind='item' AND holder=? AND state=''", one["id"])))):
+                treasures.lay(world, treasures.draw(mortal.chance, 0, taken=treasures.there(world)), one["id"], one["region"])
         signs = world.things("kind='player'")  # what is secretly true waits for somebody to see it
         for day in since:
             if signs:
@@ -142,7 +145,7 @@ def offered(world: World, where: str, at: int, level: int) -> list[dict]:
     """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet."""
     dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
     kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
-    every = [next(one for one in iter(lambda: treasures.draw(dice, level, kind), None) if "uses" in one["data"] or one["name"] not in there) for kind in kinds[:LOTS]]
+    every = [next(one for one in iter(lambda: treasures.draw(dice, max(level, 1), kind), None) if "uses" in one["data"] or one["name"] not in there) for kind in kinds[:LOTS]]
     return sorted(every, key=lambda one: one["worth"])
 
 

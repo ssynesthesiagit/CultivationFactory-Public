@@ -27,10 +27,18 @@ _ENTRY = re.compile(
     r"(?P<body>.*?)(?=^#{1,3} |^---$|\Z)", re.M | re.S,
 )
 _FIELD = re.compile(r"\*\*([A-Za-z ]+):\*\* (.+)|\*(Aspects|Set): (.+)\*")
+_TO_A_TAEL = {"GT": 1, "ST": 10, "CC": 100}
 _ENHANCEMENT = re.compile(
     r"\*\*\+(\d+) enhancement bonus to (Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\*\*",
     re.I,
 )
+
+
+def _gold(printed: str) -> int | float:
+    """A printed price in gold taels: 8 ST is 0.8 and 5 CC is 0.05."""
+    amount, coin = printed.split()
+    number, parts = int(amount.replace(",", "")), _TO_A_TAEL[coin]
+    return number / parts if number % parts else number // parts
 
 
 def _entries(raw: bytes):
@@ -88,7 +96,7 @@ def _wondrous(name: str, fields: dict, body: str, forms: dict[str, str]) -> dict
         inferred_slot = ""
     row = {
         "item_type": item_type, "attunement_slots": slots,
-        "value_gt": int(fields["Appraisal"].removesuffix(" GT").replace(",", "")),
+        "value_gt": _gold(fields["Appraisal"]),
         "body_slot": body_slot or inferred_slot,
     }
     if match := _ENHANCEMENT.search(body):
@@ -100,11 +108,11 @@ def _wondrous(name: str, fields: dict, body: str, forms: dict[str, str]) -> dict
 
 
 def _consumable(_name: str, fields: dict, _body: str) -> dict:
-    price, batch = fields["Price"].split(" GT per ")
+    price, batch = fields["Price"].split(" per ")
     quantity, unit = batch.split(" ", 1)
     return {
         "family": fields["Family"], "activation": fields["Activation"],
-        "batch_price_gt": int(price.replace(",", "")),
+        "batch_price_gt": _gold(price),
         "batch_quantity": int(quantity), "batch_unit": unit,
     }
 
@@ -143,7 +151,7 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
     return sorted(rows, key=lambda row: row["number"])
 
 
-def build(app: Path, baseline: dict, *, expected_counts=(228, 87)) -> dict:
+def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
     """Resolve printed data against the catalog's published names and IDs."""
     wondrous = (app / WONDROUS).read_bytes()
     consumables = (app / CONSUMABLES).read_bytes()

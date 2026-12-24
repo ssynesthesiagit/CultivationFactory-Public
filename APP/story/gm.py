@@ -249,6 +249,7 @@ class Scene:
         self.place = world.thing(self.party["place"])
         self.land = mortal.region(self.party["region"])
         self.lines = self._lines()
+        self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
 
     @property
     def ids(self) -> list[int]:
@@ -319,6 +320,12 @@ class Scene:
             lines.append("Known: " + "; ".join(known))
         return "\n".join(lines)
 
+    def goods(self, one: dict) -> str:
+        """What somebody has, and what each treasure among it is worth and does. Whoever deals in such things has them for sale."""
+        sells = "wares" in one["data"]
+        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}: {item['about']})" if "treasure" in item["data"] else "") for item in self.items(one["id"])]
+        return f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else ""
+
     def person(self, one: dict, fully: bool) -> str:
         world = self.world
         text = f"- {one['name']}: {one['about']}"
@@ -332,8 +339,7 @@ class Scene:
             text += " Known: " + "; ".join(facts) + "."
         for bond in world.rows("SELECT b.*, t.name FROM bond b JOIN thing t ON t.id=b.toward WHERE person=? AND (t.kind='person' OR t.id IN (SELECT value FROM json_each(?))) ORDER BY t.kind='player' DESC, abs(score) DESC LIMIT 4", one["id"], str(self.ids)):
             text += f" Toward {bond['name']} {mortal.signed(bond['score'])}: {bond['why']}."
-        if held := self.items(one["id"]):
-            text += " Has " + ", ".join(item["name"] + (f" (a treasure: {item['about']})" if "treasure" in item["data"] else "") for item in held) + "."
+        text += self.goods(one)
         if older := one["data"].get("older"):
             text += " Their life so far, which only you know: " + " ".join(older)
         if past := world.remembers(one["id"]):
@@ -428,7 +434,7 @@ class Scene:
                 shown.add(number)
                 where = world.thing(row["place"] or row["holder"])
                 state = f", {row['state']}" if row["state"] else f", with {where['name']}" if where and row["holder"] else f", at {where['name']}" if where else ""
-                found.append(f"{row['name']} ({row['kind']}{state}): {row['about']} {' '.join(world.notes(number, 'fact', 3))}".strip())
+                found.append(f"{row['name']} ({row['kind']}{state}): {row['about']} {' '.join(world.notes(number, 'fact', 3))}{self.goods(row) if row['kind'] == 'person' else ''}".strip())
             elif kind == "n":
                 note = world.one("SELECT * FROM note WHERE id=?", number)
                 if note["thing"] not in shown:
@@ -496,6 +502,7 @@ class Scene:
 
     def save(self, records: list[list[str]]) -> list[dict]:
         """Write a passage's records, and let its time pass."""
+        self.moved = {}
         marks = self.write(records)
         if not any(row[0] in ("TIME", "REST") for row in records):
             self.on_time(marks, "10 minutes")
@@ -607,15 +614,23 @@ class Scene:
         if not found:
             real = standing.shelved(self, name) or great.snatched(self, name)
             found = world.thing(treasures.lay(world, real, holder["id"], self.party["region"]) if real else world.add("item", name, about, holder=holder["id"], region=self.party["region"]))
-        elif found["holder"] == holder["id"]:
-            return
-        else:
-            world.change(found["id"], f"Passed from {world.thing(found['holder'])['name']} to {holder['name']}", holder=holder["id"])
-            if found["holder"] in self.ids:
-                marks.append({"type": "gave", "text": f"{found['name']} went to {holder['name']}"})
-        world.learns(self.ids, found["id"])
+            world.learns(self.ids, found["id"])
+            if holder["id"] in self.ids:
+                marks.append({"type": "got", "text": f"{holder['name']} now carries: {name}"})
+        elif found["holder"] != holder["id"]:
+            if "treasure" in found["data"] and self.moved is not None:
+                self.moved[found["id"]] = holder
+            else:
+                self.hand(marks, found, holder)
+
+    def hand(self, marks, item: dict, holder: dict) -> None:
+        """This is somebody else's now, or lies there."""
+        self.world.change(item["id"], f"Passed from {self.world.thing(item['holder'])['name']} to {holder['name']}", holder=holder["id"])
+        self.world.learns(self.ids, item["id"])
+        if item["holder"] in self.ids:
+            marks.append({"type": "gave", "text": f"{item['name']} went to {holder['name']}"})
         if holder["id"] in self.ids:
-            marks.append({"type": "got", "text": f"{holder['name']} now carries: {name}"})
+            marks.append({"type": "got", "text": f"{holder['name']} now carries: {item['name']}"})
 
     def on_gone(self, marks, name, why="", *_) -> None:
         world = self.world

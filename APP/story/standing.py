@@ -108,8 +108,8 @@ def offers(scene) -> str:
     rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind) + _worth(kind, one)}): {one['about']}" for one in board(scene)]
     if "unit" in kind:
         if mine := treasures.among(scene.items(scene.actor["id"])):
-            rows.append(f"{kind['clerk']} buys what {scene.actor['name']} has, for half its price: " + ", ".join(f"{item['name']} ({_half(scene, item)} {kind['unit']})" for item in mine))
-        rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({one['cost']} {kind['unit']})" for one in shelf(scene)))
+            rows.append(f"{kind['clerk']} buys what {scene.actor['name']} has, for half its price: " + ", ".join(f"{item['name']} ({says(scene, _half(scene, item))})" for item in mine))
+        rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({says(scene, one['cost'])})" for one in shelf(scene)))
     return kind["offers"].format(**kind) + "\n" + "\n".join(rows)
 
 
@@ -243,16 +243,16 @@ def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
 
 # What merit and money buy
 
-def has(scene) -> int:
+def has(scene) -> int | float:
     """What the character can pay with here."""
     data, unit = scene.actor["data"], of(scene).get("unit")
-    return 0 if not unit else data.get("merit", 0) if unit == "merit" else data["coin"] // mortal.COINS[unit]
+    return 0 if not unit else data.get("merit", 0) if unit == "merit" else data["coin"] / mortal.COINS[unit]
 
 
-def pay(scene, marks: list[dict], amount: int, what: str) -> None:
+def pay(scene, marks: list[dict], amount: int | float, what: str) -> None:
     """Merit for a disciple, coin for anybody else; what they pay is below 0."""
     kind = of(scene)
-    (scene.on_merit if kind["unit"] == "merit" else scene.on_coin)(marks, scene.actor["name"], f"{amount:+d} {kind['unit']}", what)
+    (scene.on_merit if kind["unit"] == "merit" else scene.on_coin)(marks, scene.actor["name"], f"{amount:+g} {kind['unit']}", what)
 
 
 def swallow(scene, marks: list[dict]) -> str:
@@ -265,18 +265,24 @@ def swallow(scene, marks: list[dict]) -> str:
             f"Write what it tastes of, what it does in the body, in the image of {way['nature']}, and who has been watching.)")
 
 
-def worth(scene) -> int:
-    """How many gold taels the unit is worth that is paid with here."""
-    return 4 if of(scene)["unit"] == "merit" else 1
+def cost(scene, copper: int) -> int | float:
+    """What this much copper is in what is paid with here. One merit is worth 4 gold taels, and nothing costs less than that."""
+    return max(1, copper // 400) if of(scene)["unit"] == "merit" else copper / 100
+
+
+def says(scene, amount: int | float) -> str:
+    """12 merit, or 8 ST."""
+    return f"{amount} merit" if of(scene)["unit"] == "merit" else mortal.coins(round(100 * amount))
 
 
 def shelf(scene) -> list[dict]:
-    """What else is for sale this week: something to use up, a wonder and a weapon, each until it is sold."""
-    kind, world, unit = of(scene), scene.world, worth(scene)
+    """What else is for sale this week: something to use up, a wonder, a weapon and an old curio, each until it is sold."""
+    kind, world, level = of(scene), scene.world, scene.actor["body"]["level"]
     week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
-    every, there = [treasures.draw(week, scene.actor["body"]["level"], each) for each in treasures.KINDS], treasures.there(world)
-    every[0]["data"]["uses"] = 1  # sold one by one
-    return [{**each, "cost": each["worth"] // unit} for each in every if "uses" in each["data"] or each["name"] not in there]
+    some, wonder, weapon = (treasures.draw(week, level, each) for each in treasures.KINDS)
+    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, "wondrous", (wonder["name"],))]  # what is used up is sold one by one
+    there = treasures.there(world)
+    return [{**each, "cost": cost(scene, each["worth"])} for each in every if "uses" in each["data"] or each["name"] not in there]
 
 
 def shelved(scene, name: str) -> dict | None:
@@ -296,12 +302,12 @@ def buy(scene, marks: list[dict], name: str) -> str:
         world.learns([one["id"]], treasures.lay(world, this, one["id"], scene.land["key"]))
     marks.append({"type": "got", "text": f"{one['name']} now carries: {name}"})
     scene.on_time(marks, "20 minutes")
-    return (f"({one['name']} has bought this at {kind['at']} for {this['cost']} {kind['unit']}, and has it now: {name}. {this['about']} It is {clock_label(world.now)}. "
+    return (f"({one['name']} has bought this at {kind['at']} for {says(scene, this['cost'])}, and has it now: {name}. {this['about']} It is {clock_label(world.now)}. "
             f"Write how it changes hands, whose it was before, what it looks like up close, and who has seen that {one['name']} can pay for such a thing.)")
 
 
-def _half(scene, item: dict) -> int:
-    return treasures.price(item) // worth(scene) // 2
+def _half(scene, item: dict) -> int | float:
+    return cost(scene, treasures.price(item) // 2)
 
 
 def sell(scene, marks: list[dict], name: str) -> str:
@@ -312,7 +318,7 @@ def sell(scene, marks: list[dict], name: str) -> str:
     pay(scene, marks, paid, name)
     world.change(item["id"], f"Sold by {one['name']} to {clerk['name']}", holder=clerk["id"])
     scene.on_time(marks, "20 minutes")
-    return (f"({one['name']} has sold this to {clerk['name']} at {kind['at']} for {paid} {kind['unit']}: {name}. {item['about']} It is {clock_label(world.now)}. "
+    return (f"({one['name']} has sold this to {clerk['name']} at {kind['at']} for {says(scene, paid)}: {name}. {item['about']} It is {clock_label(world.now)}. "
             f"Write how {clerk['name']} looks it over, what is said about where it comes from, and where it goes.)")
 
 
@@ -435,5 +441,5 @@ def view(scene) -> dict | None:
             "errand": on and {"title": on["title"], "about": _open(scene)[on["title"]]["about"], "mate": scene.world.thing(on["mate"])["name"]},
             "board": [shown(errand) for errand in board(scene)] if here and not on else [], "books": kind.get("books"), "chamber": kind.get("chamber"),
             "costs": {what: {"text": f"{cost} {unit}", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
-            "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": f"{each['cost']} {unit}", "can": mine >= each["cost"]}} for each in shelf(scene)] if here and unit else [],
-            "buys": {item["name"]: f"{_half(scene, item)} {unit}" for item in treasures.among(scene.items(one["id"]))} if here and unit else {}}
+            "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": says(scene, each["cost"]), "can": mine >= each["cost"]}} for each in shelf(scene)] if here and unit else [],
+            "buys": {item["name"]: says(scene, _half(scene, item)) for item in treasures.among(scene.items(one["id"]))} if here and unit else {}}

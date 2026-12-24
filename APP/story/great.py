@@ -174,10 +174,10 @@ def _lost(scene, winner: dict) -> None:
 
 def visit(scene, marks: list[dict]) -> str:
     """The character comes to the sale. What each thing is worth to somebody else is settled before the first bid."""
-    world, one, event, unit = scene.world, scene.actor, _event(scene, "sale"), standing.worth(scene)
+    world, one, event = scene.world, scene.actor, _event(scene, "sale")
     offered, level = coming(scene)["offered"], one["body"]["level"]
     one["data"]["sale"] = sale = {**_gather(scene, event, [level] * 3, marks), "lot": 0}
-    sale["lots"] = [{**each, "asked": max(1, round(each["worth"] // unit * OPENS)), "rival": mortal.chance.choice(sale["guests"]), "limit": round(each["worth"] // unit * mortal.chance.uniform(*WANTED))} for each in offered]
+    sale["lots"] = [{**each, "asked": max(1, round(standing.cost(scene, each["worth"]) * OPENS)), "rival": mortal.chance.choice(sale["guests"]), "limit": round(standing.cost(scene, each["worth"]) * mortal.chance.uniform(*WANTED))} for each in offered]
     rivals = "; ".join(f"{world.thing(guest)['name']}, {world.thing(guest)['about']}" for guest in sale["guests"])
     return SALE.format(name=one["name"], event=event["name"], at=event["at"], clock=clock_label(world.now), about=event["about"], rivals=rivals, lot=treasures.told(sale["lots"][:1]))
 
@@ -193,7 +193,7 @@ def bids(scene, words: str, ask) -> str:
 def bid(scene, marks: list[dict], most: str) -> str:
     """One thing is sold: to the character if they go higher than anybody else, for a step more than that one; or to the other one."""
     world, one, name, sale, unit = scene.world, scene.actor, scene.actor["name"], scene.actor["data"]["sale"], standing.of(scene)["unit"]
-    lot, up_to = sale["lots"][sale["lot"]], min(int(most), standing.has(scene))
+    lot, up_to = sale["lots"][sale["lot"]], min(int(most), int(standing.has(scene)))
     rival, asked, limit, step = world.thing(lot["rival"]), lot["asked"], lot["limit"], max(1, lot["asked"] // 20)
     if up_to >= asked and up_to > limit:
         paid = max(asked, min(up_to, limit + step))
@@ -266,7 +266,7 @@ def view(scene) -> dict | None:
         return {"name": ring["event"], "won": ring["won"], "of": BOUTS, "prize": shown(ring["prize"])}
     if sale := data.get("sale"):
         lot, unit = sale["lots"][sale["lot"]], standing.of(scene)["unit"]
-        return {"name": sale["event"], "lot": shown(lot), "asked": lot["asked"], "unit": unit, "has": standing.has(scene), "number": sale["lot"] + 1, "of": len(sale["lots"])}
+        return {"name": sale["event"], "lot": shown(lot), "asked": lot["asked"], "unit": unit, "has": int(standing.has(scene)), "number": sale["lot"] + 1, "of": len(sale["lots"])}
     if not (day := coming(scene)):
         return None
     return {**{key: day[key] for key in ("what", "name", "at", "about", "left")}, "when": _when(day["left"]), "prize": day["prize"] and shown(day["prize"]),
