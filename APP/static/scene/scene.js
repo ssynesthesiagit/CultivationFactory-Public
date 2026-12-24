@@ -15,6 +15,7 @@ const LIGHTS = {   // to = towards the sun; slope = how steeply it stands
 };
 const random = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const key = (x, y) => x + y * 4096;
+const spread = (points, i) => { const v = points.map(p => p[i]); return [Math.min(...v), Math.max(...v)]; };
 const linear = hex => [1, 3, 5].map(i => (parseInt((hex.length < 7 ? hex.replace(/\w/g, "$&$&") : hex).slice(i, i + 2), 16) / 255) ** 2);
 
 export function createScene(under, over, {base = "/static/scene/", catalog, pxPerSquare = 128, budget = 11e6, lost = () => {}} = {}) {
@@ -109,7 +110,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     return t;
   }
 
-  let leaving = [], map = null, still = null, crowns = null, high = null, houses = null, sun = LIGHTS.day, areas = [], creatures = [], fades = [1], grid = .35, bursts = [];
+  let leaving = [], map = null, still = null, crowns = null, high = null, houses = null, sun = LIGHTS.day, areas = [], creatures = [], fades = [1], homes = [0, 0], grid = .35, bursts = [];
   const flat = value => { const t = texture(1, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(value)); return t; };
   const open = flat([255, 255, 255, 255]), shut = flat([0, 0, 0, 0]);
   const sight = {from: open, to: open, known: open, since: null}, lamps = {level: open, at: [0, 0, 0, 0], color: [0, 0, 0], count: 0};
@@ -174,7 +175,9 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     const fHigh = target(high);
     gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); raise(false, "massHigh", "height"); raise(true, "massHigh", "height"); paint(low, "height", HEIGHT, {uCanopy: 0}); paint(tall, "height", HEIGHT, {uCanopy: 1}); gl.blendEquation(gl.FUNC_ADD);
-    const L = sun = LIGHTS[light] || LIGHTS.day, lit = uCanopy => use("light", QUAD, LIGHT, {uColor: color, uNormal: normal, uHeight: high, uNoise: noise, uSize: size, uCanopy, uSun: L.sun, uSky: L.sky, uSlope: L.slope, uTo: L.to});
+    if (houses && houses !== shut) drop(houses);
+    houses = indexed(fields.filter(f => f.house), width, height);
+    const L = sun = LIGHTS[light] || LIGHTS.day, lit = uCanopy => use("light", QUAD, LIGHT, {uColor: color, uNormal: normal, uHeight: high, uNoise: noise, uHouse: houses, uSize: size, uCanopy, uSun: L.sun, uSky: L.sky, uSlope: L.slope, uTo: L.to});
     if (still) drop(still, crowns);
     still = texture(W, H, gl.RGBA8, {mip: true});
     gl.disable(gl.BLEND);
@@ -186,8 +189,6 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     const fCrowns = target(crowns); lit(1); quad(); mips(crowns);
     [fPaint, fHigh, fStill, fCrowns].forEach(f => gl.deleteFramebuffer(f));
     fields.forEach(f => drop(f.t));
-    if (houses && houses !== shut) drop(houses);
-    houses = indexed(fields.filter(f => f.house), width, height);
     drop(diff, relief, mask, color, normal, ...[...sheets.values()].flat());
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     map = next; fades = [1, ...fields.filter(f => f.house).map((f, i) => fades[i + 1] ?? 1)];
@@ -212,8 +213,8 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   }
 
   // The signed distance to a mass's outline, eight samples a square, positive inside.
-  function field({cells, circle}) {
-    const s = 8, xs = circle ? [circle[0] - circle[2], circle[0] + circle[2]] : [Math.min(...cells.map(c => c[0])), Math.max(...cells.map(c => c[0])) + 1], ys = circle ? [circle[1] - circle[2], circle[1] + circle[2]] : [Math.min(...cells.map(c => c[1])), Math.max(...cells.map(c => c[1])) + 1];
+  function field({cells, circle, outline}) {
+    const s = 8, xs = outline ? spread(outline, 0) : circle ? [circle[0] - circle[2], circle[0] + circle[2]] : [Math.min(...cells.map(c => c[0])), Math.max(...cells.map(c => c[0])) + 1], ys = outline ? spread(outline, 1) : circle ? [circle[1] - circle[2], circle[1] + circle[2]] : [Math.min(...cells.map(c => c[1])), Math.max(...cells.map(c => c[1])) + 1];
     const box = [xs[0] - 1, ys[0] - 1, xs[1] - xs[0] + 2, ys[1] - ys[0] + 2], w = Math.ceil(box[2] * s), h = Math.ceil(box[3] * s), data = new Float32Array(w * h), own = new Set((cells || []).map(c => key(...c))), edges = [];
     for (const [x, y] of cells || []) {
       for (const [dx, dy, ...e] of [[0, -1, x, y, x + 1, y], [0, 1, x, y + 1, x + 1, y + 1], [-1, 0, x, y, x, y + 1], [1, 0, x + 1, y, x + 1, y + 1]]) if (!own.has(key(x + dx, y + dy))) {
@@ -221,10 +222,21 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
         if (last) { last[0] = Math.min(last[0], e[0]); last[1] = Math.min(last[1], e[1]); last[2] = Math.max(last[2], e[2]); last[3] = Math.max(last[3], e[3]); } else edges.push(e);
       }
     }
+    // A line drawn there and back leads to a hole and is no edge.
+    const sides = (outline || []).map((a, k) => [...a, ...outline[(k + 1) % outline.length]]), drawn = new Set(sides.map(String)), lines = sides.filter(([ax, ay, bx, by]) => !drawn.has(String([bx, by, ax, ay])));
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
       const x = box[0] + (i + .5) / s, y = box[1] + (j + .5) / s;
       if (circle) { data[j * w + i] = circle[2] - Math.hypot(x - circle[0], y - circle[1]); continue; }
       let best = 1e9;
+      if (outline) {   // distance to the drawn line, below zero outside it
+        let inside = false;
+        lines.forEach(([ax, ay, bx, by]) => {
+          const u = bx - ax, v = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * u + (y - ay) * v) / (u * u + v * v || 1)));
+          best = Math.min(best, (x - ax - u * t) ** 2 + (y - ay - v * t) ** 2);
+          if ((ay <= y) !== (by <= y) && x < ax + (y - ay) * u / v) inside = !inside;
+        });
+        data[j * w + i] = Math.sqrt(best) * (inside ? 1 : -1); continue;
+      }
       for (const [x0, y0, x1, y1] of edges) { const dx = Math.max(x0 - x, 0, x - x1), dy = Math.max(y0 - y, 0, y - y1); best = Math.min(best, dx * dx + dy * dy); }
       data[j * w + i] = Math.sqrt(best) * (own.has(key(Math.floor(x), Math.floor(y))) ? 1 : -1);
     }
@@ -232,13 +244,13 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RED, gl.FLOAT, data);
     return {t, box, w, h, data};
   }
-  // Which roof lies over each place, so a house can open on its own.
+  // Which roof lies over each place, so a house can open on its own; +128 over its rooms, not its walls.
   function indexed(list, width, height) {
     if (!list.length) return shut;
     const s = 8, data = new Uint8Array(width * s * height * s);
-    for (const f of list) for (let j = 0; j < f.h; j++) for (let i = 0; i < f.w; i++) {
+    for (const f of list) for (let j = 0, rooms = new Set(f.m.rooms.map(c => c.join())); j < f.h; j++) for (let i = 0; i < f.w; i++) {
       const x = Math.round(f.box[0] * s) + i, y = Math.round(f.box[1] * s) + j;
-      if (f.data[j * f.w + i] > -.42 && x >= 0 && y >= 0 && x < width * s && y < height * s) data[y * width * s + x] = f.house;
+      if (f.data[j * f.w + i] > -.42 && x >= 0 && y >= 0 && x < width * s && y < height * s) data[y * width * s + x] = f.house + (rooms.has(`${Math.floor(x / s)},${Math.floor(y / s)}`) ? 128 : 0);
     }
     const t = texture(width * s, height * s, gl.R8);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -422,7 +434,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
         use("veil", AREA_V, VEIL, {...shared, uMap: still, uBox: all}); quad();
       } else {
         const near = creatures.slice(0, 32);
-        use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0], uCount: near.length, uFade: fades}); quad();
+        use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0], uCount: near.length, uFade: fades, uHome: homes}); quad();
         for (const a of shows) if (a.above) { area(a, a.look + "under", null); area(a, a.look + "over", null); if (a.edge) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 0}); }
           else if (a.edge) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 1});
         for (const b of bursts) if (time >= b.start) {
@@ -436,5 +448,5 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   return {load, draw, burst, alive, moving, setAreas, setSight, setLight, moveLamps, gl,
     shiftArea: (id, shift) => { const a = kept.get(id)?.row; if (a) a.shift = shift; },
     setThings: rows => { things = batches(rows.filter(q => props[q.look])); }, setCreatures: rows => { creatures = rows; },   // [x, y, radius] of who stands below the crowns and roofs
-    setRoofs: list => { fades = [1, ...list]; }, setGrid: v => { grid = v; }, onPicture: f => { arrived = f; }};
+    setRoofs: list => { fades = [1, ...list.map(r => r.fade)]; homes = [0, 0, ...list.flatMap(r => [+r.open, +r.known])]; }, setGrid: v => { grid = v; }, onPicture: f => { arrived = f; }};
 }

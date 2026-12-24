@@ -120,7 +120,6 @@ APP/tests/test_fight_worker_lifecycle.py	fights keep being served when worker bu
 APP/tests/test_finalsafe1_restore_scope.py	failed finalize retry succeeds; second finalize is idempotent	APP/character_creation/service.py:finalize
 APP/tests/test_flanking.py	flanking grants advantage only with eligible melee reach allies	APP/authority/bible/01_cultivators_handbook/11_combat_and_cultivation_actions.md:135
 APP/tests/test_flightsight.py	flight descent and sight lines use real height	APP/combat/flight.py:reachable
-APP/tests/test_floorwall_map_regions.py	authored room floors survive map save and reload	APP/tools/map_floor_regions.py:confine_floor_to_rooms
 APP/tests/test_fog_altitude.py	Elevated sight and roofs shape fog correctly	APP/combat/terrain_occlusion.py:sight_geometry
 APP/tests/test_fog_sight_blocks.py	Darkness blocks enemy fog; free choices listed rightly	APP/combat/senses.py:perceives_cell
 APP/tests/test_follow_zones_regressions.py	Owner auras follow caster through moves and dismounts	APP/combat/zones.py:on_moved
@@ -341,7 +340,7 @@ APP/tests/test_sol196_map_art.py	Scenery does its rule in fights; ground picture
 APP/tests/test_sol196_wall_looks.py	Wall looks change drawing only, never fight rules	owner order 2026-10-08
 APP/tests/test_sol200_insight_choice.py	Automatic builds take useful insights when they beat score increases	APP/character_creation/insight_build_policy.py:insight_use
 APP/tests/test_sol201_shared_squares.py	Objects can share a square, each keeping its own rules	owner order 2026-10-08
-APP/tests/test_sol212_new_maps.py	New shipped maps validate and run journaled fights to completion	APP/combat/gate5_service.py:create_factory_match
+APP/tests/test_sol212_new_maps.py	Twelve fighters get their own starts; a building wall broken down opens the way	APP/combat/gate5_service.py:create_factory_match
 APP/tests/test_sol56_reactions.py	Reaction chains spend one reaction and ask in order	APP/combat/typed_reactions.py:reaction_penalty
 APP/tests/test_sol69_objects.py	Map editor object defaults match table object rules	APP/combat/object_rules.py:editor_defaults
 APP/tests/test_sol84_support_service.py	Ally healing commits cleanly, hostile responses ask the player	APP/combat/tabletop_service.py:auto_step

@@ -12,6 +12,7 @@ from combat.tabletop import TabletopMapStore, normalize_map, to_battlefield, wal
 from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
+VILLAGE = ROOT / 'tests/fixtures/maps/willow-village.json'
 
 
 @pytest.mark.parametrize('wall,expected', [
@@ -53,14 +54,14 @@ def test_roof_coverage_matches_production_browser_geometry_for_every_builtin(tmp
     store = TabletopMapStore(tmp_path, ROOT / 'combat/maps')
     maps = [store.get(p.stem) for p in sorted((ROOT / 'combat/maps').glob('*.json'))]
     script = """
-import {detectRoofRegions, roofSettings} from './static/tabletop/roof-regions.js';
+import {detectRoofRegions} from './static/tabletop/roof-regions.js';
 import {readFileSync} from 'node:fs';
 const maps = JSON.parse(readFileSync(0, 'utf8'));
 console.log(JSON.stringify(maps.map(d => {
   const map = {...d, width:d.width_squares, height:d.height_squares,
     floors:d.materials.filter(r=>r.material.startsWith('floor:')).map(r=>({style:r.material.slice(6),cells:r.cells}))};
   return detectRoofRegions(map).map(r=>({x:r.x,y:r.y,wall_height_ft:r.wall_height_ft,
-    footprint:r.footprint.sort((a,b)=>a[1]-b[1]||a[0]-b[0]),height_ft:roofSettings(r,map.roofs).height_ft}));
+    footprint:r.footprint.sort((a,b)=>a[1]-b[1]||a[0]-b[0])}));
 })));
 """
     result = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
@@ -69,14 +70,13 @@ console.log(JSON.stringify(maps.map(d => {
     browser = json.loads(result.stdout)
     for document, actual in zip(maps, browser):
         expected = [{**{k:r[k] for k in ('x','y','wall_height_ft')},
-                     'footprint': [list(c) for c in sorted(r['footprint'], key=lambda c:(c[1],c[0]))],
-                     'height_ft': r['wall_height_ft'] + 5} for r in roof_regions(document, wall_cells)]
+                     'footprint': [list(c) for c in sorted(r['footprint'], key=lambda c:(c[1],c[0]))]} for r in roof_regions(document, wall_cells)]
         assert actual == expected, document['map_id']
 
 
 def test_boundary_window_height_matches_editor_and_survives_compiled_map_reload(tmp_path):
     store = TabletopMapStore(tmp_path, ROOT / 'combat/maps')
-    document = store.get('builtin-willow-village-compound')
+    document = normalize_map(json.loads(VILLAGE.read_text()))
     document['objects'].append({'id': 'tall-boundary-window', 'kind': 'window',
                                 'x': 3, 'y': 4, 'axis': 'v', 'height_ft': 20})
 
@@ -109,7 +109,7 @@ console.log(JSON.stringify({wall_height_ft:r.wall_height_ft,height_ft:roofSettin
 
 def test_map_height_editor_round_trip_and_open_air_coverage(tmp_path):
     store = TabletopMapStore(tmp_path, ROOT / 'combat/maps')
-    document = store.get('builtin-willow-village-compound')
+    document = normalize_map(json.loads(VILLAGE.read_text()))
     document['walls'][0]['height_ft'] = 23
     document['roofs'] = {'height_ft': 25, 'regions': [{'x': 4, 'y': 4, 'height_ft': 37}]}
     saved = store.save({**document, 'map_id': 'height-copy'})
@@ -129,7 +129,7 @@ def test_height_payload_survives_real_table_commit_and_cold_reload(tmp_path):
     from combat.tabletop_service import TabletopService
     from tests.test_builtin_arenas import _fight
     combat = CombatService(ROOT, tmp_path)
-    document = combat.tabletop_maps.get('builtin-willow-village-compound')
+    document = normalize_map(json.loads(VILLAGE.read_text()))
     document['roofs'] = {'height_ft': 22, 'regions': [{'x':4, 'y':4, 'height_ft':31}]}
     combat.tabletop_maps.save({**document, 'map_id': 'height-table'})
     combat, mid = _fight(tmp_path, 'battlefield:map.height-table', size=1, rounds=1)

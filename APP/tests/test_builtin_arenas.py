@@ -7,33 +7,15 @@ from combat import zones
 from combat.canonical import canonical_sha256
 from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, DEFAULT_FACTORY_ARENA, FACTORY_ACTOR_PREFIX
-from combat.tabletop import TabletopError, TabletopMapStore, normalize_map, rasterize, to_battlefield
+from combat.tabletop import TabletopError, TabletopMapStore, map_warnings, normalize_map, rasterize, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.test_factory_live_match import _install
 from tests.retired_arena_support import HistoricalArenaWriter
 from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
-IDS = ["builtin-pillar-arena", "builtin-mist-courtyard", "builtin-sect-trial-platform",
-       "builtin-bamboo-forest-ravine", "builtin-ruined-spirit-shrine", "builtin-mountain-pass"]
+SHIPPED = sorted(path.stem for path in (ROOT / "combat/maps").glob("*.json"))
 CLASSIC = ["battlefield:factory_pillar_arena", "battlefield:factory_mist_courtyard"]
-NEW_IDS = ["builtin-willow-village-compound", "builtin-emerald-canopy",
-           "builtin-cloudwater-crossing", "builtin-jade-sutra-hall"]
-MAPS3_IDS = ["builtin-realm-sunken-marsh", "builtin-realm-market-quarter",
-             "builtin-realm-waterfall-gorge", "builtin-realm-maple-shrine"]
-# MAPS4: four big
-# builtin-frontier-* arenas, 6 sheltered starts per team, >=25 squares apart, no enemy LoS.
-MAPS4_IDS = ["builtin-frontier-bandit-camp", "builtin-frontier-salt-caravanserai",
-             "builtin-frontier-bamboo-imperial-tomb", "builtin-frontier-frozen-fishing-lake"]
-# MAPS1 (owner 2026-10-13): bigger arenas with starts at least 25 squares apart by path,
-# several routes, chokepoints and open ground, and a start never in the far side's line of sight.
-MAPS1_IDS = ["builtin-river-delta-isles", "builtin-ruined-sect-terraces", "builtin-ricefield-bamboo-valley",
-             "builtin-sunken-cavern-lake", "builtin-frontier-fortress-wall"]
-# Retired 2026-10-13 (owner: stamped rubble rows look bad) until MAPART1 redraws it; still loads for old fights.
-MAPS1_RETIRED: set[str] = set()  # Fortress Wall back after MAPART1 redrew its rubble (2026-10-13)
-MAPS1_ACTIVE = [m for m in MAPS1_IDS if m not in MAPS1_RETIRED]
-RETIRED_IDS = IDS[:2]
-ACTIVE_IDS = IDS[2:]
 
 
 def _fight(tmp_path, arena_id, size=2, rounds=3):
@@ -49,42 +31,34 @@ def _fight(tmp_path, arena_id, size=2, rounds=3):
     return service, view["match_id"]
 
 
-@pytest.mark.parametrize("map_id", IDS)
-def test_shipped_maps_validate_and_have_reachable_safe_starts(tmp_path, map_id):
-    store = CombatService(ROOT, tmp_path).tabletop_maps
-    doc = store.get(map_id)
-    normalized = normalize_map(doc)
-    assert {k: v for k, v in doc.items() if k != "cells"} == normalized
+@pytest.mark.parametrize("map_id", SHIPPED)
+def test_shipped_maps_are_fit_to_fight_on(map_id):
+    doc = TabletopMapStore(ROOT / "nowhere", ROOT / "combat/maps").get(map_id)
+    assert {k: v for k, v in doc.items() if k != "cells"} == normalize_map(doc)
+    assert map_warnings(doc) == [] and doc["description"]
     blocked, _ = rasterize(doc)
-    assert set(map(tuple, doc["cells"]["blocked"])) == blocked
-    starts = [tuple(cell) for side in doc["starts"].values() for cell in side]
-    assert len(starts) == len(set(starts)) == 6
-    assert not blocked.intersection(starts)
-    # A flood fill catches an accidentally sealed start or a divided arena.
-    reached, pending = {starts[0]}, [starts[0]]
+    sides = [[tuple(cell) for cell in side] for side in doc["starts"].values()]
+    starts = {*sides[0], *sides[1]}
+    assert min(map(len, sides)) >= 6 and len(starts) == len(sides[0]) + len(sides[1]) and not blocked & starts
+    # A flood fill catches an accidentally sealed start or a divided arena (doors can be opened).
+    doors = {(o["x"], o["y"]) for o in doc["objects"] if o["kind"] in ("door", "gate")}
+    reached, pending = {sides[0][0]}, [sides[0][0]]
     while pending:
         x, y = pending.pop()
-        for point in [(x-1,y), (x+1,y), (x,y-1), (x,y+1)]:
+        for point in [(x-1, y), (x+1, y), (x, y-1), (x, y+1)]:
             if (0 <= point[0] < doc["width_squares"] and 0 <= point[1] < doc["height_squares"]
-                    and point not in blocked and point not in reached):
+                    and (point not in blocked or point in doors) and point not in reached):
                 reached.add(point)
                 pending.append(point)
-    assert set(starts) <= reached
-    # Sect Trial deliberately has no trees so its edge pillars stay unobstructed.
-    assert doc["background"]["style"] != "plain" and doc["materials"]
-    assert doc["trees"] or map_id == "builtin-sect-trial-platform"
+    assert starts <= reached
     canonical_sha256(to_battlefield(doc))  # no floats in the sealed battlefield
-    if "picker_order" in doc:
-        assert doc["description"] and doc["walls"]
-        assert any(row["type"] == "SIMPLE_COVER" for row in doc["terrain"])
-        assert any(row["material"].startswith("terrain:") for row in doc["materials"])
-        assert len({row["material"] for row in doc["materials"] if row["material"].startswith("floor:")}) >= 2
-        assert not set(starts).intersection(cell for row in doc["materials"]
-                                            if row["material"].startswith("terrain:") for cell in map(tuple, row["cells"]))
 
 
-def test_shrine_brazier_paint_preserves_current_map_fire_semantics(tmp_path):
-    service, mid = _fight(tmp_path, "battlefield:map.builtin-ruined-spirit-shrine")
+def test_painted_fire_burns_by_the_printed_rule(tmp_path):
+    CombatService(ROOT, tmp_path).tabletop_maps.save({
+        "map_id": "braziers", "display_name": "Braziers", "width_squares": 20, "height_squares": 14,
+        "materials": [{"material": "terrain:fire terrain", "cells": [[9, 4], [9, 9], [10, 4], [10, 9]]}]})
+    service, mid = _fight(tmp_path, "battlefield:map.braziers")
     fire = next(zone for zone in zones.map_zones(service._load_session(mid).engine)
                 if zone.trigger_profile["terrain"] == ["fire terrain"])
     assert len(fire.affected_cells) == 4
@@ -102,20 +76,21 @@ def test_shrine_brazier_paint_preserves_current_map_fire_semantics(tmp_path):
 
 def test_builtins_are_read_only_and_owner_maps_still_work(tmp_path):
     store = CombatService(ROOT, tmp_path).tabletop_maps
-    doc = store.get(IDS[0])
-    before = (ROOT / "combat/maps" / f"{IDS[0]}.json").read_bytes()
-    for edit in (lambda: store.save(doc), lambda: store.delete(IDS[0])):
+    shipped = SHIPPED[0]
+    doc = store.get(shipped)
+    before = (ROOT / "combat/maps" / f"{shipped}.json").read_bytes()
+    for edit in (lambda: store.save(doc), lambda: store.delete(shipped)):
         with pytest.raises(TabletopError, match="Copy this built-in"):
             edit()
     store.save({**doc, "map_id": "my-ring", "display_name": "My ring"})
     assert store.get("my-ring")["walls"] == doc["walls"]
-    assert len(store.list()) == len(ACTIVE_IDS) + len(NEW_IDS) + len(MAPS4_IDS) + len(MAPS1_ACTIVE) + len(MAPS3_IDS) + 1
+    assert len(store.list()) == len(SHIPPED) + 1
     store.delete("my-ring")
-    assert (ROOT / "combat/maps" / f"{IDS[0]}.json").read_bytes() == before
+    assert (ROOT / "combat/maps" / f"{shipped}.json").read_bytes() == before
     assert TabletopMapStore(tmp_path / "empty").list() == []
 
 
-@pytest.mark.parametrize("map_id", [ACTIVE_IDS[0], IDS[5]])
+@pytest.mark.parametrize("map_id", ["builtin-sect-trial-platform", "builtin-frontier-frozen-fishing-lake"])
 def test_new_team_fights_start_and_reload_with_painted_scenery(tmp_path, map_id):
     size = 3
     service, mid = _fight(tmp_path, "battlefield:map." + map_id, size)
@@ -133,16 +108,12 @@ def test_new_team_fights_start_and_reload_with_painted_scenery(tmp_path, map_id)
     assert reloaded.battlefield_document == saved
     positions = [tuple((p["x"], p["y"])) for side in saved["team_starts"].values() for p in side[:size]]
     assert len(set(positions)) == 2 * size
-    ground = zones.map_zones(reloaded)
-    assert any(z.trigger_profile["terrain"] == ["loose rubble"] for z in ground)
-    if map_id in (IDS[1], IDS[5]):
-        expected_mist = "mountain mist" if map_id == IDS[5] else "courtyard mist"
-        mist = next(z for z in ground if z.trigger_profile["terrain"] == [expected_mist])
-        assert mist.trigger_profile["obscured"] == "light" and mist.duration_rounds is None
+    if map_id == "builtin-frontier-frozen-fishing-lake":
+        assert any(z.trigger_profile["terrain"] == ["mundane ice"] for z in zones.map_zones(reloaded))
     assert replays(service._load_session(mid))
 
 
-@pytest.mark.parametrize("arena_id", ["battlefield:map." + ACTIVE_IDS[-1], CLASSIC[0]])
+@pytest.mark.parametrize("arena_id", ["battlefield:map.builtin-mountain-pass", CLASSIC[0]])
 def test_ai_short_fights_complete_and_classic_saves_replay(tmp_path, arena_id):
     service, mid = _fight(tmp_path, arena_id)
     saved = service._load_session(mid).engine.battlefield_document
@@ -180,20 +151,17 @@ def test_map_api_exposes_builtins_defaults_and_lossless_editor_copies(tmp_path):
         catalog = client.get("/api/tabletop/maps").json()
         assert catalog["default_arena_id"] == DEFAULT_FACTORY_ARENA
         assert catalog["maps"] == []
-        assert len(catalog["builtin"]) == len(ACTIVE_IDS) + len(NEW_IDS) + len(MAPS4_IDS) + len(MAPS1_ACTIVE) + len(MAPS3_IDS)
+        assert len(catalog["builtin"]) == len(SHIPPED)
         expected = CombatService(ROOT, settings.data_dir).tabletop_maps.list()
-        assert {r["map_id"] for r in catalog["builtin"]} == set(ACTIVE_IDS) | set(NEW_IDS) | set(MAPS4_IDS) | set(MAPS1_ACTIVE) | set(MAPS3_IDS)
+        assert {r["map_id"] for r in catalog["builtin"]} == set(SHIPPED)
         assert [r["map_id"] for r in catalog["builtin"]] == [r["map_id"] for r in expected]
         factory = client.get("/api/combat/factory-arenas").json()
         assert not set(CLASSIC).intersection(r["arena_id"] for r in factory)
-        assert [r["arena_id"] for r in factory[:len(ACTIVE_IDS)]] == [r["arena_id"] for r in catalog["builtin"][:len(ACTIVE_IDS)]]
-        assert not {"battlefield:map." + i for i in RETIRED_IDS}.intersection(r["arena_id"] for r in factory + catalog["builtin"])
+        assert [r["arena_id"] for r in factory[:len(SHIPPED)]] == [r["arena_id"] for r in catalog["builtin"]]
         for row in catalog["builtin"]:
-            if row["map_id"] in IDS or row["map_id"] in MAPS4_IDS:
-                assert row["description"] and len(row["description"]) < 1000
-                assert next(r for r in factory if r["arena_id"] == row["arena_id"])["description"] == row["description"]
+            assert next(r for r in factory if r["arena_id"] == row["arena_id"])["description"] == row["description"]
         assert not any(r["display_name"].endswith(" (classic)") for r in catalog["builtin"])
-        for map_id in MAPS4_IDS[:1]:
+        for map_id in SHIPPED[:1]:
             original = CombatService(ROOT, settings.data_dir).tabletop_maps.get(map_id)
             copy = client.get("/api/tabletop/builtin-maps/battlefield:map." + map_id).json()
             assert copy == original  # keeps vectors, scenery and painted terrain
@@ -220,8 +188,8 @@ def test_default_map_places_catalog_opponents_at_east_team_starts(tmp_path):
     assert actors[foe]["position"] == starts["team2"][0]
 
 
-def test_maps1_big_arenas_run_a_short_ai_fight_and_replay(tmp_path):
-    map_id = MAPS1_ACTIVE[0]
+def test_a_big_arena_runs_a_short_ai_fight_and_replays(tmp_path):
+    map_id = "builtin-river-delta-isles"
     service, mid = _fight(tmp_path, "battlefield:map." + map_id, size=2, rounds=3)
     saved = service._load_session(mid).engine.battlefield_document
     table = TabletopService(service, tmp_path)

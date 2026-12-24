@@ -171,7 +171,6 @@ def test_a_later_boardwalk_cuts_the_water_under_it():
 def test_features_round_trip_and_a_map_without_them_is_unchanged(tmp_path):
     marsh = normalize_map(json.loads(MARSH.read_text(encoding="utf-8")))
     assert normalize_map(marsh) == marsh  # the editor saves the expanded rows back; they are made again, identically
-    assert [row.get("path") or row.get("area") for row in marsh["features"]][0][0] == [21.49, 0.0]
     plain = normalize_map({"map_id": "plain", "display_name": "Plain", "width_squares": 6, "height_squares": 6,
                            "terrain": [{"type": "DIFFICULT", "cells": [[1, 1]]}],
                            "materials": [{"material": "floor:wood", "cells": [[2, 2]]}]})

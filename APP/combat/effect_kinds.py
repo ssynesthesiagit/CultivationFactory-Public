@@ -992,7 +992,7 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
             put_area(ctx.engine, area, here, ctx.source)
         return
     if eff.get("with"):
-        from .needle import ask
+        from .needle import ask, checkpoint_id
         me = ctx.target
         if eff["with"] == "own ally":
             from . import zones
@@ -1004,9 +1004,9 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
         else:
             beside = {who.entity_id: who for who in ctx.engine.state.actors.values() if who.active and who is not me and who.team_id == me.team_id
                       and ctx.engine._distance_actor_to_actor(who, me) <= eff["within_ft"]}
-        other = beside[ask(ctx.engine, ctx.intent, f"swap:{ctx.source}", ctx.actor, "choice:swap", list(beside),
+        other = beside[ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "swap", ctx.source, me.entity_id), ctx.actor, "choice:needle.swap", list(beside),
                            labels={key: who.display_name for key, who in beside.items()}, name=ctx.action.display_name,
-                           prompt=f"Who changes places with {me.display_name}?")[0]] if beside else None
+                           prompt=f"Who changes places with {me.display_name}?", required=True)[0]] if beside else None
         if other and eff["with"] == "own ally":
             gone.append(other.entity_id)
     else:

@@ -48,7 +48,7 @@ MAP_SCHEMA = "TianxiaTabletopMap.v1"
 BUTTONS_SCHEMA = "TianxiaSheetButtons.v1"
 MAP_PREFIX = "battlefield:map."
 MAP_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
-WALL_SHAPES = ("rect", "circle", "line")
+WALL_SHAPES = ("rect", "circle", "line", "area")
 WALL_BLOCKS = ("sight_and_movement", "sight")
 
 
@@ -99,7 +99,7 @@ TREE_LOOKS = tuple(name for name, row in PROPS.items() if row["kind"] in ("tree"
 TERRAIN_LOOKS = (*PROPS, *GROUNDS)
 MAX_PROPS = 1500
 TERRAIN_TYPES = ("SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "WATER")
-MAX_FEATURES = 60
+MAX_FEATURES = 120
 FEATURE_LINES = 16  # feature_coverage measures each square on this many horizontal lines
 MAX_OBJECTS = 200
 NUDGE_LIMIT = 40  # hundredths of a square an object may be nudged from its arranged spot
@@ -204,8 +204,8 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         if blocks not in WALL_BLOCKS:
             raise TabletopError("MAP_WALL_INVALID", "A wall blocks 'sight_and_movement' or 'sight'.")
         points = [_point(value, width, height) for value in wall.get("points") or []]
-        if len(points) < 2 or (shape != "line" and len(points) != 2):
-            raise TabletopError("MAP_WALL_INVALID", "Rectangles and circles take two points; lines take two or more.")
+        if len(points) < (3 if shape == "area" else 2) or (shape in ("rect", "circle") and len(points) != 2):
+            raise TabletopError("MAP_WALL_INVALID", "Rectangles and circles take two points; lines take two or more, outlines three.")
         points_total += len(points)
         walls.append({"id": str(wall.get("id") or f"wall-{index + 1}")[:40], "shape": shape, "points": points,
                       "filled": bool(wall.get("filled", shape != "line")), "blocks": blocks})
@@ -499,7 +499,8 @@ def _whole(value: Any, default: int, low: int, high: int) -> int:
 
 def _props(rows: Any, width: int, height: int) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     """The props of a map, and what they do there: a trunk stands like a planted tree, a tall solid thing like a round
-    wall, a low one gives cover on the squares it lies on. static/tabletop/props.js says the same in the editor."""
+    wall, a low one gives cover on the squares it lies on and never hides what is behind it (cover of 5 feet and more
+    would: combat/scenery_sight.py). static/tabletop/props.js says the same in the editor."""
     props: list[dict[str, Any]] = []
     standing: dict[str, list[dict[str, Any]]] = {"trees": [], "walls": [], "terrain": []}
     for value in (rows or [])[:MAX_PROPS]:
@@ -522,10 +523,11 @@ def _props(rows: Any, width: int, height: int) -> tuple[list[dict[str, Any]], di
                                       "filled": True, "blocks": "sight_and_movement", **base})
         elif look["sight"] == "low":
             cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-            cells = [[u, v] for v in range(height) for u in range(width)
+            reach = math.ceil(math.hypot(wide, high) / 2) + 1
+            cells = [[u, v] for v in range(max(0, int(y) - reach), min(height, int(y) + reach + 1)) for u in range(max(0, int(x) - reach), min(width, int(x) + reach + 1))
                      if abs((u + .5 - x) * cos + (v + .5 - y) * sin) <= max(.5, wide / 2)
                      and abs((v + .5 - y) * cos - (u + .5 - x) * sin) <= max(.5, high / 2)]
-            standing["terrain"].append({"type": "SIMPLE_COVER", "cells": cells or [[int(x), int(y)]], **base})
+            standing["terrain"].append({"type": "SIMPLE_COVER", "cells": cells or [[int(x), int(y)]], **base, "height_ft": min(4, base["height_ft"])})
     return props, standing
 
 
@@ -833,10 +835,9 @@ def map_warnings(document: dict[str, Any]) -> list[str]:
     width, height = document["width_squares"], document["height_squares"]
     warnings = []
     covered = feature_coverage(document.get("features") or [], width, height)
-    for index, feature in enumerate(document.get("features") or []):
-        kind = ("terrain", feature["terrain"]) if feature.get("terrain") else ("floor", feature["floor"])
-        if not covered.get(("feature", index), set()) & covered.get(kind, set()):
-            name = (feature.get('terrain') or feature['floor']).replace('_', ' ').replace('-', ' ').title()
+    for index, feature in enumerate(document.get("features") or []):   # a patch of floor may be mere decoration
+        if feature.get("terrain") and not covered.get(("feature", index), set()) & covered.get(("terrain", feature["terrain"]), set()):
+            name = feature["terrain"].replace('_', ' ').title()
             warnings.append(f"Feature {index + 1} ({name}) counts for no square "
                             "(none is more than half covered), so it is drawn but rules nothing.")
     for wall in document["walls"]:
@@ -846,6 +847,8 @@ def map_warnings(document: dict[str, Any]) -> list[str]:
     blocked, _ = rasterize(document)
     for row in [*(document.get("terrain") or []),
                 *(row for row in document.get("materials") or [] if row["material"].startswith("terrain:"))]:
+        if row.get("from_props") or row.get("from_features"):   # a painted shore may run on under a rock
+            continue
         cells = blocked & {tuple(cell) for cell in row["cells"]}
         if cells:
             name = (row.get("type") or row["material"].split(":", 1)[1]).replace('_', ' ').replace('-', ' ').title()
@@ -882,6 +885,9 @@ def wall_cells(wall: dict[str, Any], width: int, height: int) -> set[tuple[int, 
         for a, b in zip(points, points[1:]):
             cells |= _segment_cells(a, b, width, height)
         return cells
+    if wall["shape"] == "area":   # a closed outline (a cliff, a block of rock): the squares whose middle lies inside
+        return {(x, y) for y in range(height) for left, right in zip(*[iter(_crossings(points, y + 0.5))] * 2)
+                for x in range(width) if left <= x + 0.5 < right}
     (x0, y0), (x1, y1) = points
     if wall["shape"] == "rect":
         left, right, top, bottom = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)
@@ -1414,9 +1420,6 @@ class TabletopMapStore:
 
     Built-in ids are reserved; the editor must copy a built-in to a new owner id.
     Both sources use the same rasterizer and battlefield conversion.
-    A built-in with ``retired: true`` is omitted from listings and new-fight
-    arenas. ``get`` still resolves it for old references; retirement metadata
-    never enters normalized maps or sealed battlefields. Owner maps are unaffected.
     """
 
     def __init__(self, root: Path, builtin_root: Path | None = None):
@@ -1447,8 +1450,6 @@ class TabletopMapStore:
             try:
                 document = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
-                continue
-            if self.builtin_root and path.parent == self.builtin_root and document.get("retired") is True:
                 continue
             rows.append({"map_id": document.get("map_id"), "display_name": document.get("display_name"),
                          "width_squares": document.get("width_squares"), "height_squares": document.get("height_squares"),

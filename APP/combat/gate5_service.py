@@ -15,7 +15,7 @@ import time
 import zipfile
 from copy import copy
 from collections import OrderedDict
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -134,30 +134,12 @@ class CombatServiceError(Exception):
         return {"error": self.diagnostic.as_dict()}
 
 
-class _AnsweringController:
-    """The local controller, answering the Ask me prompts a player already answered (step 16) with a manual record,
-    so the committed action gets the same reactions as the probe that asked."""
-
-    def __init__(self, base: Any, answers: dict[tuple[str, str, str], ReactionDecision]):
-        self._base, self._answers = base, answers
-
-    def choose_reaction(self, context: ReactionContext) -> Any:
-        answer = self._answers.get((context.checkpoint, context.reactor_id, context.reaction_source_id))
-        if answer is None:
-            return self._base.choose_reaction(context)
-        return ManualControllerAdapter(lambda _context: ("", ()), reaction_chooser=lambda _context: answer).choose_reaction(context)
-
-    def __getattr__(self, name: str) -> Any:
-        return getattr(self._base, name)
-
-
 class _AnswerRefused(ControllerPause):
-    """A table-supplied answer failed validation while the action ran on a throwaway probe copy (preview, or an AI
-    step's ``_ask_during_ai_step``). The provider is called from inside plug-in hooks whose "a broken hook must not
+    """A table-supplied answer failed validation while the action ran. The provider is called from inside plug-in hooks whose "a broken hook must not
     end the fight" guard catches every ``Exception``: a plain refusal raised there was logged as a GM_RIDER and the
     action committed without the choice's effect (a Pass on Spool and Strand's required origin committed the paid
-    technique with no strand). As a ControllerPause it passes those guards; the probe owner turns it back into the
-    refusal, so nothing is committed."""
+    technique with no strand). As a ControllerPause it passes those guards; whoever ran the action turns it back into
+    the refusal, so nothing is committed."""
 
     def __init__(self, error: Exception):
         super().__init__(str(error))
@@ -165,13 +147,10 @@ class _AnswerRefused(ControllerPause):
 
 
 class _ReactionRequired(ControllerPause):
-    """A player's reaction came up while an action runs on a throwaway probe copy (preview, or an AI step's
-    ``_ask_during_ai_step``): the probe stops here and the table asks. A BaseException, not an error, so the
+    """A player's reaction came up while an action runs: the action is taken back and the table asks. A BaseException, not an error, so the
     engine's "a bad reaction row must never end a fight" guards (``except Exception`` in typed_reactions.py and the
-    extension hooks) cannot mistake the pause for a broken row, log it, and let the probe run on. Owner playtest
-    2026-09-30: the swallowed Flowing Response pause put one GM note into the probe's log, so the Stamina Guard
-    prompt that followed was keyed one event later than the real action's damage and the player's Use never
-    applied. Only probe engines raise it; the probe is discarded, so its skipped rollback does not matter."""
+    extension hooks) cannot mistake the pause for a broken row, log it, and let the action run on: the prompt
+    that followed was then keyed one event later than the damage it asks about, and the player's Use never applied."""
 
     def __init__(
         self,
@@ -2059,7 +2038,6 @@ class CombatService:
                 session.engine._cf_availability = self._derived_get(key, availability_key)
                 return hit
         from .action_legality import observe, remember
-        from contextlib import nullcontext
         from .candidate_knowledge import query, roster
         prepared = self._derived_get(key, query_key) if key is not None else None
         if prepared is None:
@@ -2127,7 +2105,6 @@ class CombatService:
         # ``exact`` is the chosen action as the engine itself just built it for this state (candidates_for_intent).
         # Acceptance, the journal and the play all bind to it, so it is worked out once per click. An empty-menu
         # recovery's system choice is bound as it stands: a game rule kept it out of generation.
-        from contextlib import nullcontext
 
         from .candidate_knowledge import prepared_binding
         from .gate4_engine import recovery_provenance
@@ -2296,8 +2273,12 @@ class CombatService:
             return host
 
     def _local_choice(self, session, candidates):
-        """The one place where a computer-played fighter chooses its next action."""
+        """The one place where a computer-played fighter chooses its next action; a player's answer finds the choice again."""
         from .read_queries import candidate_pass
+        key = self._state_key(session)
+        chosen = self._derived_get(key, "local_choice") if key is not None else None
+        if chosen is not None:
+            return chosen
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
             context = self.ai_decision_context(session, progress_guard=True, candidates=candidates)
             choice = self.controller.choose_primary_action(context)
@@ -2312,6 +2293,8 @@ class CombatService:
         choice = choice.model_copy(update={"record": record.model_copy(update={
             "scored_alternatives": tuple(s for s in record.scored_alternatives if (s.candidate_id, s.option_ids) in kept),
             "diagnostics": (*record.diagnostics, named, *((recovery,) if recovery else ()))})})
+        if key is not None:
+            self._derived_put(key, "local_choice", (choice, candidates, recovery))
         return choice, candidates, recovery
 
     @staticmethod
@@ -4684,37 +4667,30 @@ class CombatService:
                     "control_mode": mode,
                     "match": self._match_view(session, metadata) if include_match else None,
                 }
-            selected = next(candidate for candidate in candidates if candidate.candidate_id == choice.intent.candidate_id)
-            controller = self.controller
-            selected_action = session.engine.action_catalog.get(selected.source_definition_id)
-            needs_gm = bool(selected_action and ((selected_action.parameters or {}).get('typed') or {}).get('gm_adjudication'))
-            if getattr(session.engine, "typed_ask_reactors", None) or needs_gm:
-                answers = {(row.checkpoint, row.reactor_id, row.reaction_source_id): row
-                           for row in (ReactionDecision.model_validate(item) for item in reactions or [])}
-                needed = self._ask_during_ai_step(session, choice, answers,
-                                                  candidates=candidates if recovery is not None else None)
-                if needed is not None:
-                    # A player's Ask me reaction came up (step 16): nothing is committed; the table asks and steps again
-                    # with the answer, and the AI, deterministic from this state, makes the same choice.
-                    return {
-                        "schema": "TianxiaFactoryCombatLocalStep.v1",
-                        "status": "AWAITING_REACTION",
-                        "actor_id": actor_id,
-                        "reaction_context": needed.context_doc(),
-                        "match": self._match_view(session, metadata) if include_match else None,
-                    }
-                controller = _AnsweringController(self.controller, answers)
+            answers = {(row.checkpoint, row.reactor_id, row.reaction_source_id): row
+                       for row in (ReactionDecision.model_validate(item) for item in reactions or [])}
+            from .candidate_knowledge import prepared_binding
             try:
-                if recovery is not None:
-                    with self._execution_candidates(session.engine, candidates):
-                        session.execute_controller_choice(choice, controller=controller, policy_library=self.policies)
-                else:
-                    # Internally generated observed candidates already validate
-                    # this exact state. Reuse them only for acceptance, with a
-                    # check that nothing has happened since; execution keeps its real roster.
-                    from .candidate_knowledge import prepared_binding
-                    with prepared_binding(session.engine, candidates):
-                        session.execute_controller_choice(choice, controller=controller, policy_library=self.policies)
+                # Internally generated observed candidates already validate this exact state. Reuse them only
+                # for acceptance, with a check that nothing has happened since; execution keeps its real roster.
+                with (self._execution_candidates(session.engine, candidates) if recovery is not None
+                      else prepared_binding(session.engine, candidates)):
+                    session.submit_intent(choice.intent, primary_decision_record=choice.record,
+                                          reaction_provider=self._ai_step_provider(session.engine, answers))
+            except _ReactionRequired as needed:
+                # A player's Ask me reaction came up (step 16): the step was taken back whole; the table asks and steps
+                # again with the answer, and the AI, deterministic from this state, makes the same choice.
+                needed.menu_contexts = self._ai_step_menu(session, choice, answers, needed,
+                                                          candidates if recovery is not None else None)
+                return {
+                    "schema": "TianxiaFactoryCombatLocalStep.v1",
+                    "status": "AWAITING_REACTION",
+                    "actor_id": actor_id,
+                    "reaction_context": needed.context_doc(),
+                    "match": self._match_view(session, metadata) if include_match else None,
+                }
+            except _AnswerRefused as refused:
+                raise refused.error from None
             except CombatGate1Error as refused:
                 if ((not isinstance(refused, ActionRefused) and refused.diagnostic.phase != "INTENT_VALIDATION")
                         or refused.diagnostic.recovery != "RETRY"):
@@ -4737,65 +4713,47 @@ class CombatService:
                 "match": self._match_view(session, metadata) if include_match else None,
             }
 
-    def _ask_during_ai_step(self, session: Gate4PersistentSession, choice: Any,
-                            answers: dict[tuple[str, str, str], ReactionDecision], *,
-                            candidates: tuple[Any, ...] | None = None, _menu_probe=None) -> "_ReactionRequired | None":
-        """Run the AI's action on a copy (step 16): the first Ask me prompt it reaches that ``answers`` does not
-        cover, or None when every one is answered."""
-        probe = self._clone_engine(self.source_root, session.engine)
-
+    def _ai_step_provider(self, engine: Any, answers: dict[tuple[str, str, str], ReactionDecision], *, menu_probe=None):
+        """Who answers the reactions of an AI's action: a player's own prompt is answered from ``answers`` or asked,
+        every other one is the controller's."""
         def provider(request: dict[str, Any]):
             from .reaction_trigger import contextual_request
 
-            request = contextual_request(probe, request)
+            request = contextual_request(engine, request)
             policy, _ = self.policies.for_actor(str(request["reactor_id"]))
-            context = build_reaction_context(probe, policy, request)
-            key = (context.checkpoint, context.reactor_id, context.reaction_source_id)
-            if key in answers:
-                self._validate_supplied(context, answers[key])
-                return answers[key], None
+            context = build_reaction_context(engine, policy, request)
+            controller = self.controller
+            answer = answers.get((context.checkpoint, context.reactor_id, context.reaction_source_id))
+            if answer is not None:
+                self._validate_supplied(context, answer)
+                controller = ManualControllerAdapter(lambda _context: ("", ()), reaction_chooser=lambda _context: answer)
             # Ownership applies to plug-in choices and prepared triggers as well as typed reactions.
-            if context.reactor_id in probe.typed_ask_reactors or (request.get('choice_trigger') or {}).get('gm_adjudication'):
-                if _menu_probe is not None:
-                    return _menu_probe.answer(context, probe), None
+            elif context.reactor_id in engine.typed_ask_reactors or (request.get('choice_trigger') or {}).get('gm_adjudication'):
+                if menu_probe is not None:
+                    return menu_probe.answer(context, engine), None
                 raise _ReactionRequired(context, None)
-            return self.controller.choose_reaction(context).decision, None
+            reaction = controller.choose_reaction(context)
+            return reaction.decision, reaction.record.model_dump(mode="json", by_alias=True)
 
-        probe.set_reaction_provider(provider)
+        return provider
+
+    def _ai_step_menu(self, session: Gate4PersistentSession, choice: Any, answers: dict[tuple[str, str, str], ReactionDecision],
+                      needed: "_ReactionRequired", candidates: tuple[Any, ...] | None) -> tuple[ReactionContext, ...]:
+        """Every reaction that belongs on the same card as ``needed``, found by playing the AI's action on a copy."""
+        from .reaction_menu import ReactionMenuProbe, MenuBoundary
+        from .control_flow import OptionalFollowupTargetConflict
+
+        probe = self._clone_engine(self.source_root, session.engine)
+        discovery = ReactionMenuProbe(needed.context)
+        probe.set_reaction_provider(self._ai_step_provider(probe, answers, menu_probe=discovery))
         try:
-            if candidates is not None:
-                with self._execution_candidates(probe, candidates):
-                    probe.execute_intent(choice.intent)
-            else:
+            with self._execution_candidates(probe, candidates) if candidates is not None else nullcontext():
                 probe.execute_intent(choice.intent)
-        except _AnswerRefused as refused:
-            raise refused.error from None
-        except _ReactionRequired as needed:
-            if _menu_probe is None:
-                from .reaction_menu import ReactionMenuProbe, MenuBoundary
-                from .control_flow import OptionalFollowupTargetConflict
-                discovery = ReactionMenuProbe(needed.context)
-                try:
-                    self._ask_during_ai_step(session, choice, answers, candidates=candidates, _menu_probe=discovery)
-                except MenuBoundary:
-                    pass
-                except OptionalFollowupTargetConflict:
-                    # Best-effort enumeration on a throwaway clone (see _run_preview):
-                    # only the synthetic decline's one-owner rejection is ignored;
-                    # a real discovery error still surfaces.
-                    pass
-                needed.menu_contexts = tuple(discovery.contexts)
-            return needed
-        except CombatGate1Error as refused:
-            # This copy only discovers prompts. A retryable intent refusal is
-            # not a player decision; let the real executor handle it instead.
-            if (refused.diagnostic.phase != "INTENT_VALIDATION"
-                    or refused.diagnostic.recovery != "RETRY"):
-                raise
-            return None
-        finally:
-            probe.set_reaction_provider(None)
-        return None
+        except (MenuBoundary, OptionalFollowupTargetConflict):
+            # The second is best-effort enumeration on a throwaway clone (see _run_preview): only the synthetic
+            # decline's one-owner rejection is ignored; a real discovery error still surfaces.
+            pass
+        return tuple(discovery.contexts)
 
     def _append_provider_audit(self, match_id: str, row: dict[str, Any]) -> None:
         path = self._match_dir(match_id) / "ProviderController.ndjson"

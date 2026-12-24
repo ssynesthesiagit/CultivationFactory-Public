@@ -2,262 +2,2691 @@
  "schema": "TianxiaTabletopMap.v1",
  "map_id": "builtin-jade-sutra-hall",
  "display_name": "Jade Sutra Hall",
- "description": "A 160 by 120 foot sect hall with a broad jade assembly aisle, three north reading rooms and three south meditation rooms. Shelves stand against walls; reading tables leave room to walk around them. Six wooden doors can be opened or destroyed (18 HP, AC 15); the red walls remain solid. Bookcases and screens block their squares until destroyed. Incense stands give +2 AC cover. Rugs, mats and the floor emblem are scenery only. Both sides begin in the assembly aisle, with room to circle the central carpet.",
+ "description": "The long nave of a sutra hall with rows of pillars and shelves, and reading rooms along both sides.",
  "picker_order": 9,
  "natural_haze": false,
- "places": ["indoors"],
- "width_squares": 32,
- "height_squares": 24,
+ "places": [
+  "indoors",
+  "settlement"
+ ],
+ "width_squares": 36,
+ "height_squares": 28,
  "square_size_ft": 5,
  "background": {
   "asset": null,
   "opacity": 1.0,
   "fit": "cover",
-  "style": "sutra_hall_wood",
-  "seed": 21209
+  "style": "flagstones",
+  "seed": 2
  },
- "display": {"grid_opacity": 0.12},
+ "display": {
+  "grid_opacity": 0.12,
+  "run_ambient": false
+ },
  "walls": [
   {
-   "id": "hall-north",
-   "shape": "rect",
+   "id": "wall-1",
+   "shape": "line",
    "points": [
     [
-     0.0,
-     0.0
+     0.5,
+     0.5
     ],
     [
-     32.0,
-     1.0
+     35.5,
+     0.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 20
+  },
+  {
+   "id": "wall-2",
+   "shape": "line",
+   "points": [
+    [
+     0.5,
+     27.5
+    ],
+    [
+     35.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 20
+  },
+  {
+   "id": "wall-3",
+   "shape": "line",
+   "points": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     13.0
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 20
+  },
+  {
+   "id": "wall-4",
+   "shape": "line",
+   "points": [
+    [
+     0.5,
+     15.0
+    ],
+    [
+     0.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 20
+  },
+  {
+   "id": "wall-5",
+   "shape": "line",
+   "points": [
+    [
+     35.5,
+     0.5
+    ],
+    [
+     35.5,
+     13.0
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 20
+  },
+  {
+   "id": "wall-6",
+   "shape": "line",
+   "points": [
+    [
+     35.5,
+     15.0
+    ],
+    [
+     35.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 20
+  },
+  {
+   "id": "wall-7",
+   "shape": "line",
+   "points": [
+    [
+     7.5,
+     0.5
+    ],
+    [
+     7.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-8",
+   "shape": "line",
+   "points": [
+    [
+     0.5,
+     6.5
+    ],
+    [
+     7.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-9",
+   "shape": "line",
+   "points": [
+    [
+     17.5,
+     0.5
+    ],
+    [
+     17.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-10",
+   "shape": "line",
+   "points": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     17.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-11",
+   "shape": "line",
+   "points": [
+    [
+     26.5,
+     0.5
+    ],
+    [
+     26.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-12",
+   "shape": "line",
+   "points": [
+    [
+     26.5,
+     6.5
+    ],
+    [
+     35.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-13",
+   "shape": "line",
+   "points": [
+    [
+     10.5,
+     21.5
+    ],
+    [
+     10.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-14",
+   "shape": "line",
+   "points": [
+    [
+     0.5,
+     21.5
+    ],
+    [
+     10.5,
+     21.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-15",
+   "shape": "line",
+   "points": [
+    [
+     18.5,
+     21.5
+    ],
+    [
+     18.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-16",
+   "shape": "line",
+   "points": [
+    [
+     26.5,
+     21.5
+    ],
+    [
+     26.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-17",
+   "shape": "line",
+   "points": [
+    [
+     18.5,
+     21.5
+    ],
+    [
+     26.5,
+     21.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-18",
+   "shape": "line",
+   "points": [
+    [
+     26.5,
+     21.5
+    ],
+    [
+     35.5,
+     21.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "green_coping",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "prop-1",
+   "shape": "circle",
+   "points": [
+    [
+     1.5,
+     15.0
+    ],
+    [
+     2.2,
+     15.0
     ]
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
   },
   {
-   "id": "hall-west",
-   "shape": "rect",
+   "id": "prop-2",
+   "shape": "circle",
    "points": [
     [
-     0.0,
-     1.0
+     34.5,
+     15.0
     ],
     [
-     1.0,
-     23.0
+     35.2,
+     15.0
     ]
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
   },
   {
-   "id": "hall-east",
-   "shape": "rect",
+   "id": "prop-15",
+   "shape": "circle",
    "points": [
     [
-     31.0,
-     1.0
+     6.86,
+     5.26
     ],
     [
-     32.0,
-     23.0
+     7.36,
+     5.26
     ]
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   },
   {
-   "id": "hall-south",
-   "shape": "rect",
+   "id": "prop-16",
+   "shape": "circle",
    "points": [
     [
-     0.0,
-     23.0
+     1.14,
+     5.54
     ],
     [
-     32.0,
-     24.0
+     1.64,
+     5.54
     ]
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   },
   {
-   "id": "reading-front",
-   "shape": "line",
+   "id": "prop-33",
+   "shape": "circle",
    "points": [
     [
-     1.0,
-     8.0
+     19.5,
+     6.5
     ],
     [
-     30.0,
-     8.0
+     20.2,
+     6.5
     ]
    ],
-   "filled": false,
+   "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
   },
   {
-   "id": "reading-divider-10",
-   "shape": "line",
+   "id": "prop-34",
+   "shape": "circle",
    "points": [
     [
-     10.0,
-     1.0
+     25.5,
+     6.5
     ],
     [
-     10.0,
-     8.0
+     26.2,
+     6.5
     ]
    ],
-   "filled": false,
+   "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
   },
   {
-   "id": "reading-divider-21",
-   "shape": "line",
+   "id": "prop-44",
+   "shape": "circle",
    "points": [
     [
-     21.0,
-     1.0
+     18.14,
+     2.42
     ],
     [
-     21.0,
-     8.0
+     18.64,
+     2.42
     ]
    ],
-   "filled": false,
+   "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   },
   {
-   "id": "meditation-front",
-   "shape": "line",
+   "id": "prop-45",
+   "shape": "circle",
    "points": [
     [
-     1.0,
-     15.0
+     24.17,
+     1.16
     ],
     [
-     30.0,
-     15.0
+     24.67,
+     1.16
     ]
    ],
-   "filled": false,
+   "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   },
   {
-   "id": "meditation-divider-10",
-   "shape": "line",
+   "id": "prop-49",
+   "shape": "circle",
    "points": [
     [
-     10.0,
-     15.0
+     25.86,
+     1.54
     ],
     [
-     10.0,
-     22.0
+     26.36,
+     1.54
     ]
    ],
-   "filled": false,
+   "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   },
   {
-   "id": "meditation-divider-21",
-   "shape": "line",
+   "id": "prop-65",
+   "shape": "circle",
    "points": [
     [
-     21.0,
-     15.0
+     34.85,
+     4.18
     ],
     [
-     21.0,
-     22.0
+     35.35,
+     4.18
     ]
    ],
-   "filled": false,
+   "filled": true,
    "blocks": "sight_and_movement",
-   "look": "red_palace",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-66",
+   "shape": "circle",
+   "points": [
+    [
+     31.39,
+     1.14
+    ],
+    [
+     31.89,
+     1.14
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-70",
+   "shape": "circle",
+   "points": [
+    [
+     27.18,
+     3.15
+    ],
+    [
+     27.68,
+     3.15
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-83",
+   "shape": "circle",
+   "points": [
+    [
+     12.5,
+     21.5
+    ],
+    [
+     13.2,
+     21.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-84",
+   "shape": "circle",
+   "points": [
+    [
+     17.5,
+     21.5
+    ],
+    [
+     18.2,
+     21.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-94",
+   "shape": "circle",
+   "points": [
+    [
+     17.09,
+     26.74
+    ],
+    [
+     17.59,
+     26.74
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-95",
+   "shape": "circle",
+   "points": [
+    [
+     13.35,
+     26.76
+    ],
+    [
+     13.85,
+     26.76
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-111",
+   "shape": "circle",
+   "points": [
+    [
+     22.91,
+     26.74
+    ],
+    [
+     23.41,
+     26.74
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-112",
+   "shape": "circle",
+   "points": [
+    [
+     25.86,
+     24.42
+    ],
+    [
+     26.36,
+     24.42
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-129",
+   "shape": "circle",
+   "points": [
+    [
+     5.5,
+     9.5
+    ],
+    [
+     6.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-130",
+   "shape": "circle",
+   "points": [
+    [
+     5.5,
+     18.5
+    ],
+    [
+     6.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-131",
+   "shape": "circle",
+   "points": [
+    [
+     30.5,
+     9.5
+    ],
+    [
+     31.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-132",
+   "shape": "circle",
+   "points": [
+    [
+     30.5,
+     18.5
+    ],
+    [
+     31.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-133",
+   "shape": "circle",
+   "points": [
+    [
+     9.5,
+     9.5
+    ],
+    [
+     10.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-134",
+   "shape": "circle",
+   "points": [
+    [
+     9.5,
+     18.5
+    ],
+    [
+     10.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-135",
+   "shape": "circle",
+   "points": [
+    [
+     26.5,
+     9.5
+    ],
+    [
+     27.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-136",
+   "shape": "circle",
+   "points": [
+    [
+     26.5,
+     18.5
+    ],
+    [
+     27.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-137",
+   "shape": "circle",
+   "points": [
+    [
+     13.5,
+     9.5
+    ],
+    [
+     14.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-138",
+   "shape": "circle",
+   "points": [
+    [
+     13.5,
+     18.5
+    ],
+    [
+     14.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-139",
+   "shape": "circle",
+   "points": [
+    [
+     22.5,
+     9.5
+    ],
+    [
+     23.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-140",
+   "shape": "circle",
+   "points": [
+    [
+     22.5,
+     18.5
+    ],
+    [
+     23.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-141",
+   "shape": "circle",
+   "points": [
+    [
+     17.5,
+     9.5
+    ],
+    [
+     18.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-142",
+   "shape": "circle",
+   "points": [
+    [
+     17.5,
+     18.5
+    ],
+    [
+     18.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-143",
+   "shape": "circle",
+   "points": [
+    [
+     18.5,
+     9.5
+    ],
+    [
+     19.2,
+     9.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-144",
+   "shape": "circle",
+   "points": [
+    [
+     18.5,
+     18.5
+    ],
+    [
+     19.2,
+     18.5
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 14
+  },
+  {
+   "id": "prop-149",
+   "shape": "circle",
+   "points": [
+    [
+     10.8,
+     11.4
+    ],
+    [
+     11.475,
+     11.4
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 11
+  },
+  {
+   "id": "prop-150",
+   "shape": "circle",
+   "points": [
+    [
+     10.8,
+     16.6
+    ],
+    [
+     11.475,
+     16.6
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 11
+  },
+  {
+   "id": "prop-151",
+   "shape": "circle",
+   "points": [
+    [
+     25.2,
+     11.4
+    ],
+    [
+     25.875,
+     11.4
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 11
+  },
+  {
+   "id": "prop-152",
+   "shape": "circle",
+   "points": [
+    [
+     25.2,
+     16.6
+    ],
+    [
+     25.875,
+     16.6
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 11
   }
  ],
  "trees": [],
  "props": [
-  {"id": "cushion", "x": 6.48, "y": 18.38, "rot": 151, "scale": 0.91, "variant": 1},
-  {"id": "cushion", "x": 17.66, "y": 18.5, "rot": 5, "scale": 1.05, "variant": 5},
-  {"id": "cushion", "x": 28.32, "y": 18.64, "rot": 110, "scale": 1.07, "variant": 0},
-  {"id": "bonsai", "x": 1.62, "y": 10.33, "rot": 211, "scale": 0.93, "variant": 7},
-  {"id": "bonsai", "x": 30.6, "y": 13.46, "rot": 37, "scale": 1.06, "variant": 7}
+  {
+   "id": "red_pillar",
+   "x": 1.5,
+   "y": 15.0,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "red_pillar",
+   "x": 34.5,
+   "y": 15.0,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "round_carpet",
+   "x": 4.0,
+   "y": 3.7,
+   "rot": 0,
+   "scale": 1.6,
+   "variant": 0
+  },
+  {
+   "id": "writing_desk",
+   "x": 2.45,
+   "y": 2.3,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "cushion",
+   "x": 2.45,
+   "y": 1.35,
+   "rot": 87,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "cushion",
+   "x": 2.45,
+   "y": 3.25,
+   "rot": 155,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 2.45,
+   "y": 5.1,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 2.45,
+   "y": 4.15,
+   "rot": 40,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "cushion",
+   "x": 2.45,
+   "y": 6.05,
+   "rot": 267,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 5.55,
+   "y": 2.3,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "cushion",
+   "x": 5.55,
+   "y": 1.35,
+   "rot": 329,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "cushion",
+   "x": 5.55,
+   "y": 3.25,
+   "rot": 331,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "candle_stand",
+   "x": 6.65,
+   "y": 6.05,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 2
+  },
+  {
+   "id": "vase",
+   "x": 1.35,
+   "y": 1.35,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 7
+  },
+  {
+   "id": "bookcase",
+   "x": 6.86,
+   "y": 5.26,
+   "rot": 91,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "bookcase",
+   "x": 1.14,
+   "y": 5.54,
+   "rot": 271,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 1.12,
+   "y": 1.82,
+   "rot": 272,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 1.12,
+   "y": 4.23,
+   "rot": 272,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 6.85,
+   "y": 1.95,
+   "rot": 90,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "winged_statue",
+   "x": 12.5,
+   "y": 1.51,
+   "rot": 359,
+   "scale": 1.1,
+   "variant": 5
+  },
+  {
+   "id": "candles",
+   "x": 16.65,
+   "y": 6.05,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 1
+  },
+  {
+   "id": "incense_burner",
+   "x": 8.47,
+   "y": 1.38,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 8
+  },
+  {
+   "id": "offering_table",
+   "x": 16.8,
+   "y": 1.84,
+   "rot": 91,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "ancestor_tablets",
+   "x": 14.82,
+   "y": 1.31,
+   "rot": 2,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "burial_jars",
+   "x": 8.12,
+   "y": 3.48,
+   "rot": 268,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "stele",
+   "x": 16.74,
+   "y": 3.67,
+   "rot": 90,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "paper_money",
+   "x": 8.94,
+   "y": 3.08,
+   "rot": 32,
+   "scale": 0.97,
+   "variant": 2
+  },
+  {
+   "id": "paper_money",
+   "x": 10.81,
+   "y": 3.75,
+   "rot": 36,
+   "scale": 0.88,
+   "variant": 1
+  },
+  {
+   "id": "candles",
+   "x": 15.76,
+   "y": 2.73,
+   "rot": 80,
+   "scale": 0.97,
+   "variant": 5
+  },
+  {
+   "id": "candles",
+   "x": 9.0,
+   "y": 4.71,
+   "rot": 331,
+   "scale": 0.9,
+   "variant": 1
+  },
+  {
+   "id": "candles",
+   "x": 14.81,
+   "y": 1.91,
+   "rot": 124,
+   "scale": 0.95,
+   "variant": 8
+  },
+  {
+   "id": "vase",
+   "x": 15.35,
+   "y": 2.71,
+   "rot": 186,
+   "scale": 0.82,
+   "variant": 6
+  },
+  {
+   "id": "red_pillar",
+   "x": 19.5,
+   "y": 6.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "red_pillar",
+   "x": 25.5,
+   "y": 6.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "round_carpet",
+   "x": 22.0,
+   "y": 3.7,
+   "rot": 0,
+   "scale": 1.6,
+   "variant": 0
+  },
+  {
+   "id": "writing_desk",
+   "x": 19.27,
+   "y": 2.3,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "cushion",
+   "x": 19.27,
+   "y": 1.35,
+   "rot": 316,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "cushion",
+   "x": 19.27,
+   "y": 3.25,
+   "rot": 80,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "writing_desk",
+   "x": 24.73,
+   "y": 2.3,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "cushion",
+   "x": 24.73,
+   "y": 1.35,
+   "rot": 186,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cushion",
+   "x": 24.73,
+   "y": 3.25,
+   "rot": 308,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "vase",
+   "x": 18.35,
+   "y": 6.05,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 2
+  },
+  {
+   "id": "candle_stand",
+   "x": 18.35,
+   "y": 1.35,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 8
+  },
+  {
+   "id": "bookcase",
+   "x": 18.14,
+   "y": 2.42,
+   "rot": 269,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "bookcase",
+   "x": 24.17,
+   "y": 1.16,
+   "rot": 359,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 23.0,
+   "y": 1.12,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 18.12,
+   "y": 5.64,
+   "rot": 269,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 25.84,
+   "y": 5.03,
+   "rot": 88,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "bookcase",
+   "x": 25.86,
+   "y": 1.54,
+   "rot": 90,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "round_carpet",
+   "x": 31.0,
+   "y": 3.7,
+   "rot": 0,
+   "scale": 1.6,
+   "variant": 6
+  },
+  {
+   "id": "writing_desk",
+   "x": 28.27,
+   "y": 2.3,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 28.27,
+   "y": 1.35,
+   "rot": 9,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "cushion",
+   "x": 28.27,
+   "y": 3.25,
+   "rot": 125,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 28.27,
+   "y": 5.1,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cushion",
+   "x": 28.27,
+   "y": 4.15,
+   "rot": 70,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "cushion",
+   "x": 28.27,
+   "y": 6.05,
+   "rot": 330,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "writing_desk",
+   "x": 31.0,
+   "y": 2.3,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "cushion",
+   "x": 31.0,
+   "y": 1.35,
+   "rot": 192,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "cushion",
+   "x": 31.0,
+   "y": 3.25,
+   "rot": 346,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "writing_desk",
+   "x": 33.73,
+   "y": 5.1,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "cushion",
+   "x": 33.73,
+   "y": 4.15,
+   "rot": 359,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 33.73,
+   "y": 6.05,
+   "rot": 170,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "vase",
+   "x": 27.35,
+   "y": 6.05,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 1
+  },
+  {
+   "id": "candle_stand",
+   "x": 34.65,
+   "y": 1.35,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 4
+  },
+  {
+   "id": "bookcase",
+   "x": 34.85,
+   "y": 4.18,
+   "rot": 88,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "bookcase",
+   "x": 31.39,
+   "y": 1.14,
+   "rot": 359,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 29.1,
+   "y": 1.12,
+   "rot": 358,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 27.12,
+   "y": 5.89,
+   "rot": 269,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "writing_desk",
+   "x": 34.84,
+   "y": 5.38,
+   "rot": 92,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "bookcase",
+   "x": 27.18,
+   "y": 3.15,
+   "rot": 269,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "winged_statue",
+   "x": 5.5,
+   "y": 26.39,
+   "rot": 178,
+   "scale": 1.1,
+   "variant": 6
+  },
+  {
+   "id": "candles",
+   "x": 1.35,
+   "y": 26.55,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "offering_table",
+   "x": 1.21,
+   "y": 25.18,
+   "rot": 270,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "ancestor_tablets",
+   "x": 9.69,
+   "y": 25.68,
+   "rot": 91,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "burial_jars",
+   "x": 8.64,
+   "y": 26.77,
+   "rot": 179,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "stele",
+   "x": 9.74,
+   "y": 24.38,
+   "rot": 90,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "paper_money",
+   "x": 2.5,
+   "y": 25.76,
+   "rot": 324,
+   "scale": 0.88,
+   "variant": 3
+  },
+  {
+   "id": "paper_money",
+   "x": 2.31,
+   "y": 24.09,
+   "rot": 345,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "candles",
+   "x": 8.31,
+   "y": 21.92,
+   "rot": 4,
+   "scale": 0.89,
+   "variant": 4
+  },
+  {
+   "id": "candles",
+   "x": 8.78,
+   "y": 25.45,
+   "rot": 87,
+   "scale": 0.9,
+   "variant": 6
+  },
+  {
+   "id": "vase",
+   "x": 2.91,
+   "y": 22.37,
+   "rot": 215,
+   "scale": 0.8,
+   "variant": 6
+  },
+  {
+   "id": "vase",
+   "x": 9.43,
+   "y": 23.55,
+   "rot": 35,
+   "scale": 0.9,
+   "variant": 2
+  },
+  {
+   "id": "red_pillar",
+   "x": 12.5,
+   "y": 21.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "red_pillar",
+   "x": 17.5,
+   "y": 21.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "round_carpet",
+   "x": 14.5,
+   "y": 24.2,
+   "rot": 0,
+   "scale": 1.6,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 12.7,
+   "y": 25.6,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cushion",
+   "x": 12.7,
+   "y": 24.65,
+   "rot": 330,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cushion",
+   "x": 12.7,
+   "y": 26.55,
+   "rot": 27,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "writing_desk",
+   "x": 16.3,
+   "y": 25.6,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "cushion",
+   "x": 16.3,
+   "y": 24.65,
+   "rot": 49,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "cushion",
+   "x": 16.3,
+   "y": 26.55,
+   "rot": 90,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "vase",
+   "x": 11.35,
+   "y": 21.85,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 4
+  },
+  {
+   "id": "candle_stand",
+   "x": 11.35,
+   "y": 26.55,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "bookcase",
+   "x": 17.09,
+   "y": 26.74,
+   "rot": 182,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "bookcase",
+   "x": 13.35,
+   "y": 26.76,
+   "rot": 182,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 15.68,
+   "y": 26.78,
+   "rot": 181,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 17.88,
+   "y": 25.96,
+   "rot": 92,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 17.85,
+   "y": 24.25,
+   "rot": 92,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "round_carpet",
+   "x": 22.5,
+   "y": 24.2,
+   "rot": 0,
+   "scale": 1.6,
+   "variant": 8
+  },
+  {
+   "id": "writing_desk",
+   "x": 20.7,
+   "y": 25.6,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 20.7,
+   "y": 24.65,
+   "rot": 300,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "cushion",
+   "x": 20.7,
+   "y": 26.55,
+   "rot": 165,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "writing_desk",
+   "x": 24.3,
+   "y": 22.8,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "cushion",
+   "x": 24.3,
+   "y": 21.85,
+   "rot": 204,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "cushion",
+   "x": 24.3,
+   "y": 23.75,
+   "rot": 85,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 24.3,
+   "y": 25.6,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cushion",
+   "x": 24.3,
+   "y": 24.65,
+   "rot": 31,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "cushion",
+   "x": 24.3,
+   "y": 26.55,
+   "rot": 40,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "vase",
+   "x": 19.35,
+   "y": 21.85,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 5
+  },
+  {
+   "id": "candle_stand",
+   "x": 25.65,
+   "y": 26.55,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 5
+  },
+  {
+   "id": "bookcase",
+   "x": 22.91,
+   "y": 26.74,
+   "rot": 178,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "bookcase",
+   "x": 25.86,
+   "y": 24.42,
+   "rot": 88,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 25.88,
+   "y": 22.24,
+   "rot": 89,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 19.12,
+   "y": 22.94,
+   "rot": 270,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "writing_desk",
+   "x": 20.03,
+   "y": 26.75,
+   "rot": 179,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "winged_statue",
+   "x": 31.0,
+   "y": 26.39,
+   "rot": 182,
+   "scale": 1.1,
+   "variant": 5
+  },
+  {
+   "id": "incense_burner",
+   "x": 27.47,
+   "y": 26.52,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "candles",
+   "x": 34.65,
+   "y": 26.55,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 7
+  },
+  {
+   "id": "offering_table",
+   "x": 34.1,
+   "y": 26.7,
+   "rot": 180,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "ancestor_tablets",
+   "x": 29.15,
+   "y": 26.59,
+   "rot": 181,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "burial_jars",
+   "x": 27.12,
+   "y": 23.3,
+   "rot": 269,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "stele",
+   "x": 34.74,
+   "y": 25.11,
+   "rot": 92,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "paper_money",
+   "x": 30.72,
+   "y": 22.76,
+   "rot": 160,
+   "scale": 0.87,
+   "variant": 7
+  },
+  {
+   "id": "candles",
+   "x": 27.7,
+   "y": 23.69,
+   "rot": 31,
+   "scale": 0.92,
+   "variant": 2
+  },
+  {
+   "id": "candles",
+   "x": 27.6,
+   "y": 25.72,
+   "rot": 230,
+   "scale": 0.84,
+   "variant": 6
+  },
+  {
+   "id": "candles",
+   "x": 30.18,
+   "y": 26.5,
+   "rot": 16,
+   "scale": 0.89,
+   "variant": 7
+  },
+  {
+   "id": "vase",
+   "x": 27.72,
+   "y": 23.2,
+   "rot": 320,
+   "scale": 0.89,
+   "variant": 8
+  },
+  {
+   "id": "vase",
+   "x": 27.78,
+   "y": 24.47,
+   "rot": 138,
+   "scale": 0.95,
+   "variant": 5
+  },
+  {
+   "id": "red_pillar",
+   "x": 5.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "red_pillar",
+   "x": 5.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "red_pillar",
+   "x": 30.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "red_pillar",
+   "x": 30.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "red_pillar",
+   "x": 9.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "red_pillar",
+   "x": 9.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "red_pillar",
+   "x": 26.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "red_pillar",
+   "x": 26.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "red_pillar",
+   "x": 13.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "red_pillar",
+   "x": 13.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "red_pillar",
+   "x": 22.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "red_pillar",
+   "x": 22.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "red_pillar",
+   "x": 17.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "red_pillar",
+   "x": 17.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "red_pillar",
+   "x": 18.5,
+   "y": 9.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "red_pillar",
+   "x": 18.5,
+   "y": 18.5,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "square_dais",
+   "x": 18.0,
+   "y": 14.0,
+   "rot": 0,
+   "scale": 0.9,
+   "variant": 4
+  },
+  {
+   "id": "stone_sage",
+   "x": 18.0,
+   "y": 14.0,
+   "rot": 0,
+   "scale": 1.5,
+   "variant": 2
+  },
+  {
+   "id": "incense_burner",
+   "x": 20.4,
+   "y": 14.0,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "incense_burner",
+   "x": 15.6,
+   "y": 14.0,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "bookcase",
+   "x": 10.8,
+   "y": 11.4,
+   "rot": 0,
+   "scale": 1.35,
+   "variant": 5
+  },
+  {
+   "id": "bookcase",
+   "x": 10.8,
+   "y": 16.6,
+   "rot": 0,
+   "scale": 1.35,
+   "variant": 4
+  },
+  {
+   "id": "bookcase",
+   "x": 25.2,
+   "y": 11.4,
+   "rot": 0,
+   "scale": 1.35,
+   "variant": 7
+  },
+  {
+   "id": "bookcase",
+   "x": 25.2,
+   "y": 16.6,
+   "rot": 0,
+   "scale": 1.35,
+   "variant": 6
+  },
+  {
+   "id": "writing_desk",
+   "x": 4.32,
+   "y": 7.8,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 4.32,
+   "y": 20.2,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 31.68,
+   "y": 7.8,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "sutra_shelf",
+   "x": 31.68,
+   "y": 20.2,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "writing_desk",
+   "x": 14.4,
+   "y": 7.8,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "candle_stand",
+   "x": 13.0,
+   "y": 12.1,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "candle_stand",
+   "x": 13.0,
+   "y": 15.9,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "candle_stand",
+   "x": 20.0,
+   "y": 12.1,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "candle_stand",
+   "x": 20.0,
+   "y": 15.9,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "candle_stand",
+   "x": 27.0,
+   "y": 12.1,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "candle_stand",
+   "x": 27.0,
+   "y": 15.9,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "candles",
+   "x": 23.11,
+   "y": 11.34,
+   "rot": 89,
+   "scale": 0.9,
+   "variant": 4
+  },
+  {
+   "id": "candles",
+   "x": 23.46,
+   "y": 12.27,
+   "rot": 122,
+   "scale": 0.98,
+   "variant": 1
+  },
+  {
+   "id": "candles",
+   "x": 23.59,
+   "y": 12.65,
+   "rot": 132,
+   "scale": 0.7,
+   "variant": 4
+  },
+  {
+   "id": "stool",
+   "x": 23.52,
+   "y": 11.04,
+   "rot": 166,
+   "scale": 0.78,
+   "variant": 5
+  },
+  {
+   "id": "stool",
+   "x": 7.15,
+   "y": 24.41,
+   "rot": 155,
+   "scale": 0.79,
+   "variant": 3
+  },
+  {
+   "id": "cushion",
+   "x": 8.49,
+   "y": 24.46,
+   "rot": 101,
+   "scale": 0.99,
+   "variant": 2
+  },
+  {
+   "id": "stool",
+   "x": 6.86,
+   "y": 25.06,
+   "rot": 234,
+   "scale": 0.91,
+   "variant": 5
+  },
+  {
+   "id": "stool",
+   "x": 27.46,
+   "y": 20.86,
+   "rot": 172,
+   "scale": 0.69,
+   "variant": 2
+  },
+  {
+   "id": "candles",
+   "x": 26.81,
+   "y": 20.03,
+   "rot": 246,
+   "scale": 0.9,
+   "variant": 6
+  },
+  {
+   "id": "cushion",
+   "x": 29.17,
+   "y": 20.63,
+   "rot": 199,
+   "scale": 0.89,
+   "variant": 1
+  },
+  {
+   "id": "cushion",
+   "x": 30.26,
+   "y": 19.48,
+   "rot": 187,
+   "scale": 0.71,
+   "variant": 6
+  },
+  {
+   "id": "cushion",
+   "x": 29.14,
+   "y": 19.85,
+   "rot": 320,
+   "scale": 0.76,
+   "variant": 4
+  },
+  {
+   "id": "cushion",
+   "x": 28.85,
+   "y": 18.84,
+   "rot": 267,
+   "scale": 0.7,
+   "variant": 7
+  },
+  {
+   "id": "stool",
+   "x": 30.07,
+   "y": 19.26,
+   "rot": 183,
+   "scale": 0.68,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 11.2,
+   "y": 21.25,
+   "rot": 106,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "cushion",
+   "x": 11.93,
+   "y": 20.86,
+   "rot": 131,
+   "scale": 0.76,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 10.77,
+   "y": 20.73,
+   "rot": 98,
+   "scale": 0.85,
+   "variant": 0
+  }
  ],
  "starts": {
   "team1": [
    [
-    9,
-    11
+    4,
+    14
    ],
    [
-    9,
+    2,
+    14
+   ],
+   [
+    4,
     12
    ],
    [
-    9,
-    13
+    4,
+    16
    ],
    [
-    8,
-    11
+    6,
+    14
    ],
    [
-    8,
+    2,
     12
    ],
    [
+    2,
+    16
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    4,
+    10
+   ],
+   [
     8,
-    13
+    14
+   ],
+   [
+    3,
+    18
    ]
   ],
   "team2": [
    [
-    22,
-    11
+    31,
+    14
    ],
    [
-    22,
+    29,
+    14
+   ],
+   [
+    31,
     12
    ],
    [
-    22,
-    13
+    31,
+    16
    ],
    [
-    23,
-    11
-   ],
-   [
-    23,
+    29,
     12
    ],
    [
-    23,
-    13
+    29,
+    16
+   ],
+   [
+    33,
+    12
+   ],
+   [
+    33,
+    16
+   ],
+   [
+    27,
+    14
+   ],
+   [
+    31,
+    10
+   ],
+   [
+    31,
+    18
+   ],
+   [
+    27,
+    12
    ]
   ]
  },
@@ -266,92 +2695,676 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     3,
+     2,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     5,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     1,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     1,
+     4
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     12,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     8,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     16,
+     1
+    ],
+    [
+     16,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     16,
+     3
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     19,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     24,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     22,
+     1
+    ],
+    [
+     23,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     18,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     30,
+     2
+    ],
+    [
+     31,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     29,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     27,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     34,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     5,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     1,
+     24
+    ],
+    [
+     1,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     9,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     8,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     9,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     12,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     16,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     15,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     17,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     17,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     20,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     24,
+     22
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     24,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     25,
+     22
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     19,
+     22
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     19,
+     26
+    ],
+    [
+     20,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     30,
+     25
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     31,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     27,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     26
+    ],
+    [
+     34,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     29,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     26,
+     23
+    ],
+    [
+     27,
+     23
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     34,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     17,
      13
     ],
     [
-     11,
-     10
+     17,
+     14
     ],
+    [
+     18,
+     13
+    ],
+    [
+     18,
+     14
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
      20,
      13
     ],
     [
-     28,
-     10
+     20,
+     14
     ]
    ],
-   "look": "incense_burner"
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     15,
+     13
+    ],
+    [
+     15,
+     14
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     4,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     4,
+     20
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     31,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     31,
+     20
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
   }
  ],
  "materials": [
   {
-   "material": "floor:jade_marble",
+   "material": "floor:carpet",
    "cells": [
     [
-     1,
-     9
-    ],
-    [
-     1,
-     10
-    ],
-    [
-     1,
-     11
-    ],
-    [
-     1,
-     12
-    ],
-    [
-     1,
-     13
-    ],
-    [
-     1,
-     14
-    ],
-    [
-     2,
-     9
-    ],
-    [
-     2,
-     10
-    ],
-    [
-     2,
-     11
-    ],
-    [
-     2,
-     12
-    ],
-    [
      2,
      13
     ],
     [
      2,
      14
-    ],
-    [
-     3,
-     9
-    ],
-    [
-     3,
-     10
-    ],
-    [
-     3,
-     11
-    ],
-    [
-     3,
-     12
     ],
     [
      3,
@@ -363,22 +3376,6 @@
     ],
     [
      4,
-     9
-    ],
-    [
-     4,
-     10
-    ],
-    [
-     4,
-     11
-    ],
-    [
-     4,
-     12
-    ],
-    [
-     4,
      13
     ],
     [
@@ -387,22 +3384,6 @@
     ],
     [
      5,
-     9
-    ],
-    [
-     5,
-     10
-    ],
-    [
-     5,
-     11
-    ],
-    [
-     5,
-     12
-    ],
-    [
-     5,
      13
     ],
     [
@@ -411,22 +3392,6 @@
     ],
     [
      6,
-     9
-    ],
-    [
-     6,
-     10
-    ],
-    [
-     6,
-     11
-    ],
-    [
-     6,
-     12
-    ],
-    [
-     6,
      13
     ],
     [
@@ -435,43 +3400,11 @@
     ],
     [
      7,
-     9
-    ],
-    [
-     7,
-     10
-    ],
-    [
-     7,
-     11
-    ],
-    [
-     7,
-     12
-    ],
-    [
-     7,
      13
     ],
     [
      7,
      14
-    ],
-    [
-     8,
-     9
-    ],
-    [
-     8,
-     10
-    ],
-    [
-     8,
-     11
-    ],
-    [
-     8,
-     12
     ],
     [
      8,
@@ -483,43 +3416,11 @@
     ],
     [
      9,
-     9
-    ],
-    [
-     9,
-     10
-    ],
-    [
-     9,
-     11
-    ],
-    [
-     9,
-     12
-    ],
-    [
-     9,
      13
     ],
     [
      9,
      14
-    ],
-    [
-     10,
-     9
-    ],
-    [
-     10,
-     10
-    ],
-    [
-     10,
-     11
-    ],
-    [
-     10,
-     12
     ],
     [
      10,
@@ -531,43 +3432,11 @@
     ],
     [
      11,
-     9
-    ],
-    [
-     11,
-     10
-    ],
-    [
-     11,
-     11
-    ],
-    [
-     11,
-     12
-    ],
-    [
-     11,
      13
     ],
     [
      11,
      14
-    ],
-    [
-     12,
-     9
-    ],
-    [
-     12,
-     10
-    ],
-    [
-     12,
-     11
-    ],
-    [
-     12,
-     12
     ],
     [
      12,
@@ -579,7 +3448,7 @@
     ],
     [
      13,
-     9
+     13
     ],
     [
      13,
@@ -587,7 +3456,7 @@
     ],
     [
      14,
-     9
+     13
     ],
     [
      14,
@@ -595,7 +3464,7 @@
     ],
     [
      15,
-     9
+     13
     ],
     [
      15,
@@ -603,7 +3472,7 @@
     ],
     [
      16,
-     9
+     13
     ],
     [
      16,
@@ -611,7 +3480,7 @@
     ],
     [
      17,
-     9
+     13
     ],
     [
      17,
@@ -619,7 +3488,7 @@
     ],
     [
      18,
-     9
+     13
     ],
     [
      18,
@@ -627,22 +3496,6 @@
     ],
     [
      19,
-     9
-    ],
-    [
-     19,
-     10
-    ],
-    [
-     19,
-     11
-    ],
-    [
-     19,
-     12
-    ],
-    [
-     19,
      13
     ],
     [
@@ -651,22 +3504,6 @@
     ],
     [
      20,
-     9
-    ],
-    [
-     20,
-     10
-    ],
-    [
-     20,
-     11
-    ],
-    [
-     20,
-     12
-    ],
-    [
-     20,
      13
     ],
     [
@@ -675,22 +3512,6 @@
     ],
     [
      21,
-     9
-    ],
-    [
-     21,
-     10
-    ],
-    [
-     21,
-     11
-    ],
-    [
-     21,
-     12
-    ],
-    [
-     21,
      13
     ],
     [
@@ -699,22 +3520,6 @@
     ],
     [
      22,
-     9
-    ],
-    [
-     22,
-     10
-    ],
-    [
-     22,
-     11
-    ],
-    [
-     22,
-     12
-    ],
-    [
-     22,
      13
     ],
     [
@@ -723,22 +3528,6 @@
     ],
     [
      23,
-     9
-    ],
-    [
-     23,
-     10
-    ],
-    [
-     23,
-     11
-    ],
-    [
-     23,
-     12
-    ],
-    [
-     23,
      13
     ],
     [
@@ -747,22 +3536,6 @@
     ],
     [
      24,
-     9
-    ],
-    [
-     24,
-     10
-    ],
-    [
-     24,
-     11
-    ],
-    [
-     24,
-     12
-    ],
-    [
-     24,
      13
     ],
     [
@@ -771,43 +3544,11 @@
     ],
     [
      25,
-     9
-    ],
-    [
-     25,
-     10
-    ],
-    [
-     25,
-     11
-    ],
-    [
-     25,
-     12
-    ],
-    [
-     25,
      13
     ],
     [
      25,
      14
-    ],
-    [
-     26,
-     9
-    ],
-    [
-     26,
-     10
-    ],
-    [
-     26,
-     11
-    ],
-    [
-     26,
-     12
     ],
     [
      26,
@@ -819,43 +3560,11 @@
     ],
     [
      27,
-     9
-    ],
-    [
-     27,
-     10
-    ],
-    [
-     27,
-     11
-    ],
-    [
-     27,
-     12
-    ],
-    [
-     27,
      13
     ],
     [
      27,
      14
-    ],
-    [
-     28,
-     9
-    ],
-    [
-     28,
-     10
-    ],
-    [
-     28,
-     11
-    ],
-    [
-     28,
-     12
     ],
     [
      28,
@@ -867,22 +3576,6 @@
     ],
     [
      29,
-     9
-    ],
-    [
-     29,
-     10
-    ],
-    [
-     29,
-     11
-    ],
-    [
-     29,
-     12
-    ],
-    [
-     29,
      13
     ],
     [
@@ -891,133 +3584,747 @@
     ],
     [
      30,
-     9
-    ],
-    [
-     30,
-     10
-    ],
-    [
-     30,
-     11
-    ],
-    [
-     30,
-     12
-    ],
-    [
-     30,
      13
     ],
     [
      30,
+     14
+    ],
+    [
+     31,
+     13
+    ],
+    [
+     31,
+     14
+    ],
+    [
+     32,
+     13
+    ],
+    [
+     32,
+     14
+    ],
+    [
+     33,
+     13
+    ],
+    [
+     33,
      14
     ]
-   ]
+   ],
+   "from_features": true
   },
   {
-   "material": "floor:rug_lotus",
+   "material": "floor:dark_tiles",
    "cells": [
     [
-     13,
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
      10
     ],
     [
-     13,
+     1,
      11
     ],
     [
-     13,
+     1,
      12
     ],
     [
-     13,
+     1,
      13
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     1,
+     15
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     20
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     20
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     20
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     13,
+     20
     ],
     [
      14,
-     10
+     7
     ],
     [
      14,
-     11
-    ],
-    [
-     14,
-     12
-    ],
-    [
-     14,
-     13
+     20
     ],
     [
      15,
-     10
+     7
     ],
     [
      15,
-     11
-    ],
-    [
-     15,
-     12
-    ],
-    [
-     15,
-     13
+     20
     ],
     [
      16,
+     7
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     19,
+     7
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     7
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     21,
+     7
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     22,
+     7
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     23,
+     7
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     24,
+     7
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     25,
+     7
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     26,
+     7
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     27,
+     7
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     28,
+     7
+    ],
+    [
+     28,
+     20
+    ],
+    [
+     29,
+     7
+    ],
+    [
+     29,
+     20
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     30,
+     20
+    ],
+    [
+     31,
+     7
+    ],
+    [
+     31,
+     20
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     33,
+     7
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     34,
+     7
+    ],
+    [
+     34,
+     8
+    ],
+    [
+     34,
+     9
+    ],
+    [
+     34,
      10
     ],
     [
-     16,
+     34,
      11
     ],
     [
-     16,
+     34,
      12
     ],
     [
-     16,
+     34,
      13
     ],
     [
-     17,
-     10
+     34,
+     14
     ],
     [
-     17,
-     11
+     34,
+     15
     ],
     [
-     17,
-     12
+     34,
+     16
     ],
     [
-     17,
-     13
+     34,
+     17
     ],
     [
-     18,
-     10
+     34,
+     18
     ],
     [
-     18,
-     11
+     34,
+     19
     ],
     [
-     18,
-     12
-    ],
-    [
-     18,
-     13
+     34,
+     20
     ]
-   ]
+   ],
+   "from_features": true
   },
   {
-   "material": "floor:bamboo_slat",
+   "material": "floor:dark_wood",
+   "cells": [
+    [
+     18,
+     1
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     3
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     19,
+     1
+    ],
+    [
+     19,
+     2
+    ],
+    [
+     19,
+     3
+    ],
+    [
+     19,
+     4
+    ],
+    [
+     19,
+     5
+    ],
+    [
+     20,
+     1
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     21,
+     1
+    ],
+    [
+     21,
+     2
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     22,
+     1
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     22,
+     3
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     22,
+     5
+    ],
+    [
+     23,
+     1
+    ],
+    [
+     23,
+     2
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     23,
+     4
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     24,
+     1
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     24,
+     3
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     25,
+     1
+    ],
+    [
+     25,
+     2
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     5
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:red_wood",
+   "cells": [
+    [
+     27,
+     1
+    ],
+    [
+     27,
+     2
+    ],
+    [
+     27,
+     3
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     5
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     28,
+     2
+    ],
+    [
+     28,
+     3
+    ],
+    [
+     28,
+     4
+    ],
+    [
+     28,
+     5
+    ],
+    [
+     29,
+     1
+    ],
+    [
+     29,
+     2
+    ],
+    [
+     29,
+     3
+    ],
+    [
+     29,
+     4
+    ],
+    [
+     29,
+     5
+    ],
+    [
+     30,
+     1
+    ],
+    [
+     30,
+     2
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     30,
+     5
+    ],
+    [
+     31,
+     1
+    ],
+    [
+     31,
+     2
+    ],
+    [
+     31,
+     3
+    ],
+    [
+     31,
+     4
+    ],
+    [
+     31,
+     5
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     32,
+     2
+    ],
+    [
+     32,
+     3
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     32,
+     5
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     34,
+     1
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     34,
+     4
+    ],
+    [
+     34,
+     5
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:small_tiles",
    "cells": [
     [
      1,
@@ -1041,11 +4348,23 @@
     ],
     [
      1,
-     6
+     22
     ],
     [
      1,
-     7
+     23
+    ],
+    [
+     1,
+     24
+    ],
+    [
+     1,
+     25
+    ],
+    [
+     1,
+     26
     ],
     [
      2,
@@ -1069,11 +4388,63 @@
     ],
     [
      2,
-     6
+     8
     ],
     [
      2,
-     7
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     2,
+     19
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     2,
+     23
+    ],
+    [
+     2,
+     24
+    ],
+    [
+     2,
+     25
+    ],
+    [
+     2,
+     26
     ],
     [
      3,
@@ -1097,11 +4468,63 @@
     ],
     [
      3,
-     6
+     8
     ],
     [
      3,
-     7
+     9
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     3,
+     23
+    ],
+    [
+     3,
+     24
+    ],
+    [
+     3,
+     25
+    ],
+    [
+     3,
+     26
     ],
     [
      4,
@@ -1125,11 +4548,63 @@
     ],
     [
      4,
-     6
+     8
     ],
     [
      4,
-     7
+     9
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     17
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     4,
+     22
+    ],
+    [
+     4,
+     23
+    ],
+    [
+     4,
+     24
+    ],
+    [
+     4,
+     25
+    ],
+    [
+     4,
+     26
     ],
     [
      5,
@@ -1153,11 +4628,63 @@
     ],
     [
      5,
-     6
+     8
     ],
     [
      5,
-     7
+     9
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     5,
+     22
+    ],
+    [
+     5,
+     23
+    ],
+    [
+     5,
+     24
+    ],
+    [
+     5,
+     25
+    ],
+    [
+     5,
+     26
     ],
     [
      6,
@@ -1181,1530 +4708,2469 @@
     ],
     [
      6,
-     6
+     8
     ],
     [
      6,
-     7
+     9
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     6,
+     22
+    ],
+    [
+     6,
+     23
+    ],
+    [
+     6,
+     24
+    ],
+    [
+     6,
+     25
+    ],
+    [
+     6,
+     26
     ],
     [
      7,
-     1
+     8
     ],
     [
      7,
-     2
+     9
     ],
     [
      7,
-     3
+     10
     ],
     [
      7,
-     4
+     11
     ],
     [
      7,
-     5
+     12
     ],
     [
      7,
-     6
+     15
     ],
     [
      7,
-     7
+     16
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     7,
+     22
+    ],
+    [
+     7,
+     23
+    ],
+    [
+     7,
+     24
+    ],
+    [
+     7,
+     25
+    ],
+    [
+     7,
+     26
     ],
     [
      8,
-     1
+     8
     ],
     [
      8,
-     2
+     9
     ],
     [
      8,
-     3
+     10
     ],
     [
      8,
-     4
+     11
     ],
     [
      8,
-     5
+     12
     ],
     [
      8,
-     6
+     15
     ],
     [
      8,
-     7
+     16
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     8,
+     22
+    ],
+    [
+     8,
+     23
+    ],
+    [
+     8,
+     24
+    ],
+    [
+     8,
+     25
+    ],
+    [
+     8,
+     26
     ],
     [
      9,
-     1
+     8
     ],
     [
      9,
-     2
+     9
     ],
     [
      9,
-     3
+     10
     ],
     [
      9,
-     4
+     11
     ],
     [
      9,
-     5
+     12
     ],
     [
      9,
-     6
+     15
     ],
     [
      9,
-     7
+     16
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     9,
+     22
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     9,
+     24
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     9,
+     26
     ],
     [
      10,
-     1
+     8
     ],
     [
      10,
-     2
+     9
     ],
     [
      10,
-     3
+     10
     ],
     [
      10,
-     4
+     11
     ],
     [
      10,
-     5
+     12
     ],
     [
      10,
-     6
+     15
     ],
     [
      10,
-     7
+     16
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     10,
+     26
     ],
     [
      11,
-     1
+     8
     ],
     [
      11,
-     2
+     9
     ],
     [
      11,
-     3
+     10
     ],
     [
      11,
-     4
+     11
     ],
     [
      11,
-     5
+     12
     ],
     [
      11,
-     6
+     15
     ],
     [
      11,
-     7
+     16
+    ],
+    [
+     11,
+     17
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     11,
+     23
+    ],
+    [
+     11,
+     24
+    ],
+    [
+     11,
+     25
+    ],
+    [
+     11,
+     26
     ],
     [
      12,
-     1
+     8
     ],
     [
      12,
-     2
+     9
     ],
     [
      12,
-     3
+     10
     ],
     [
      12,
-     4
+     11
     ],
     [
      12,
-     5
+     12
     ],
     [
      12,
-     6
+     15
     ],
     [
      12,
-     7
+     16
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     12,
+     22
+    ],
+    [
+     12,
+     23
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     12,
+     26
     ],
     [
      13,
-     1
+     8
     ],
     [
      13,
-     2
+     9
     ],
     [
      13,
-     3
+     10
     ],
     [
      13,
-     4
+     11
     ],
     [
      13,
-     5
+     12
     ],
     [
      13,
-     6
+     15
     ],
     [
      13,
-     7
+     16
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     13,
+     22
+    ],
+    [
+     13,
+     23
+    ],
+    [
+     13,
+     24
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     13,
+     26
     ],
     [
      14,
-     1
+     8
     ],
     [
      14,
-     2
+     9
     ],
     [
      14,
-     3
+     10
     ],
     [
      14,
-     4
+     11
     ],
     [
      14,
-     5
+     12
     ],
     [
      14,
-     6
+     15
     ],
     [
      14,
-     7
+     16
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     14,
+     25
+    ],
+    [
+     14,
+     26
     ],
     [
      15,
-     1
+     8
     ],
     [
      15,
-     2
+     9
     ],
     [
      15,
-     3
+     10
     ],
     [
      15,
-     4
+     11
     ],
     [
      15,
-     5
+     12
     ],
     [
      15,
-     6
+     15
     ],
     [
      15,
-     7
+     16
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     15,
+     22
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     15,
+     24
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     15,
+     26
     ],
     [
      16,
-     1
+     8
     ],
     [
      16,
-     2
+     9
     ],
     [
      16,
-     3
+     10
     ],
     [
      16,
-     4
+     11
     ],
     [
      16,
-     5
+     12
     ],
     [
      16,
-     6
+     15
     ],
     [
      16,
-     7
+     16
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     16,
+     26
     ],
     [
      17,
-     1
+     8
     ],
     [
      17,
-     2
+     9
     ],
     [
      17,
-     3
+     10
     ],
     [
      17,
-     4
+     11
     ],
     [
      17,
-     5
+     12
     ],
     [
      17,
-     6
+     15
     ],
     [
      17,
-     7
+     16
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     17,
+     26
     ],
     [
      18,
-     1
+     8
     ],
     [
      18,
-     2
+     9
     ],
     [
      18,
-     3
+     10
     ],
     [
      18,
-     4
+     11
     ],
     [
      18,
-     5
+     12
     ],
     [
      18,
-     6
+     15
     ],
     [
      18,
-     7
+     16
+    ],
+    [
+     18,
+     17
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     18,
+     19
     ],
     [
      19,
-     1
+     8
     ],
     [
      19,
-     2
+     9
     ],
     [
      19,
-     3
+     10
     ],
     [
      19,
-     4
+     11
     ],
     [
      19,
-     5
+     12
     ],
     [
      19,
-     6
+     15
     ],
     [
      19,
-     7
+     16
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     19,
+     19
     ],
     [
      20,
-     1
+     8
     ],
     [
      20,
-     2
+     9
     ],
     [
      20,
-     3
+     10
     ],
     [
      20,
-     4
+     11
     ],
     [
      20,
-     5
+     12
     ],
     [
      20,
-     6
+     15
     ],
     [
      20,
-     7
+     16
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     20,
+     19
     ],
     [
      21,
-     1
+     8
     ],
     [
      21,
-     2
+     9
     ],
     [
      21,
-     3
+     10
     ],
     [
      21,
-     4
+     11
     ],
     [
      21,
-     5
+     12
     ],
     [
      21,
-     6
+     15
     ],
     [
      21,
-     7
+     16
+    ],
+    [
+     21,
+     17
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     21,
+     19
     ],
     [
      22,
-     1
+     8
     ],
     [
      22,
-     2
+     9
     ],
     [
      22,
-     3
+     10
     ],
     [
      22,
-     4
+     11
     ],
     [
      22,
-     5
+     12
     ],
     [
      22,
-     6
+     15
     ],
     [
      22,
-     7
+     16
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     22,
+     19
     ],
     [
      23,
-     1
+     8
     ],
     [
      23,
-     2
+     9
     ],
     [
      23,
-     3
+     10
     ],
     [
      23,
-     4
+     11
     ],
     [
      23,
-     5
+     12
     ],
     [
      23,
-     6
+     15
     ],
     [
      23,
-     7
+     16
+    ],
+    [
+     23,
+     17
+    ],
+    [
+     23,
+     18
+    ],
+    [
+     23,
+     19
     ],
     [
      24,
-     1
+     8
     ],
     [
      24,
-     2
+     9
     ],
     [
      24,
-     3
+     10
     ],
     [
      24,
-     4
+     11
     ],
     [
      24,
-     5
+     12
     ],
     [
      24,
-     6
+     15
     ],
     [
      24,
-     7
+     16
+    ],
+    [
+     24,
+     17
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     24,
+     19
     ],
     [
      25,
-     1
+     8
     ],
     [
      25,
-     2
+     9
     ],
     [
      25,
-     3
+     10
     ],
     [
      25,
-     4
+     11
     ],
     [
      25,
-     5
+     12
     ],
     [
      25,
-     6
+     15
     ],
     [
      25,
-     7
+     16
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     19
     ],
     [
      26,
-     1
+     8
     ],
     [
      26,
-     2
+     9
     ],
     [
      26,
-     3
+     10
     ],
     [
      26,
-     4
+     11
     ],
     [
      26,
-     5
+     12
     ],
     [
      26,
-     6
+     15
     ],
     [
      26,
-     7
+     16
+    ],
+    [
+     26,
+     17
+    ],
+    [
+     26,
+     18
+    ],
+    [
+     26,
+     19
     ],
     [
      27,
-     1
+     8
     ],
     [
      27,
-     2
+     9
     ],
     [
      27,
-     3
+     10
     ],
     [
      27,
-     4
+     11
     ],
     [
      27,
-     5
+     12
     ],
     [
      27,
-     6
+     15
     ],
     [
      27,
-     7
+     16
+    ],
+    [
+     27,
+     17
+    ],
+    [
+     27,
+     18
+    ],
+    [
+     27,
+     19
+    ],
+    [
+     27,
+     22
+    ],
+    [
+     27,
+     23
+    ],
+    [
+     27,
+     24
+    ],
+    [
+     27,
+     25
+    ],
+    [
+     27,
+     26
     ],
     [
      28,
-     1
+     8
     ],
     [
      28,
-     2
+     9
     ],
     [
      28,
-     3
+     10
     ],
     [
      28,
-     4
+     11
     ],
     [
      28,
-     5
+     12
     ],
     [
      28,
-     6
+     15
     ],
     [
      28,
-     7
+     16
+    ],
+    [
+     28,
+     17
+    ],
+    [
+     28,
+     18
+    ],
+    [
+     28,
+     19
+    ],
+    [
+     28,
+     22
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     28,
+     24
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     28,
+     26
     ],
     [
      29,
-     1
+     8
     ],
     [
      29,
-     2
+     9
     ],
     [
      29,
-     3
+     10
     ],
     [
      29,
-     4
+     11
     ],
     [
      29,
-     5
+     12
     ],
     [
      29,
-     6
+     15
     ],
     [
      29,
-     7
+     16
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     29,
+     18
+    ],
+    [
+     29,
+     19
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     29,
+     23
+    ],
+    [
+     29,
+     24
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     29,
+     26
     ],
     [
      30,
-     1
+     8
     ],
     [
      30,
-     2
+     9
     ],
     [
      30,
-     3
+     10
     ],
     [
      30,
-     4
+     11
     ],
     [
      30,
-     5
+     12
     ],
     [
      30,
-     6
+     15
     ],
     [
      30,
-     7
+     16
+    ],
+    [
+     30,
+     17
+    ],
+    [
+     30,
+     18
+    ],
+    [
+     30,
+     19
+    ],
+    [
+     30,
+     22
+    ],
+    [
+     30,
+     23
+    ],
+    [
+     30,
+     24
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     31,
+     8
+    ],
+    [
+     31,
+     9
+    ],
+    [
+     31,
+     10
+    ],
+    [
+     31,
+     11
+    ],
+    [
+     31,
+     12
+    ],
+    [
+     31,
+     15
+    ],
+    [
+     31,
+     16
+    ],
+    [
+     31,
+     17
+    ],
+    [
+     31,
+     18
+    ],
+    [
+     31,
+     19
+    ],
+    [
+     31,
+     22
+    ],
+    [
+     31,
+     23
+    ],
+    [
+     31,
+     24
+    ],
+    [
+     31,
+     25
+    ],
+    [
+     31,
+     26
+    ],
+    [
+     32,
+     8
+    ],
+    [
+     32,
+     9
+    ],
+    [
+     32,
+     10
+    ],
+    [
+     32,
+     11
+    ],
+    [
+     32,
+     12
+    ],
+    [
+     32,
+     15
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     32,
+     17
+    ],
+    [
+     32,
+     18
+    ],
+    [
+     32,
+     19
+    ],
+    [
+     32,
+     22
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     32,
+     24
+    ],
+    [
+     32,
+     25
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     33,
+     8
+    ],
+    [
+     33,
+     9
+    ],
+    [
+     33,
+     10
+    ],
+    [
+     33,
+     11
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     33,
+     15
+    ],
+    [
+     33,
+     16
+    ],
+    [
+     33,
+     17
+    ],
+    [
+     33,
+     18
+    ],
+    [
+     33,
+     19
+    ],
+    [
+     33,
+     22
+    ],
+    [
+     33,
+     23
+    ],
+    [
+     33,
+     24
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     33,
+     26
+    ],
+    [
+     34,
+     22
+    ],
+    [
+     34,
+     23
+    ],
+    [
+     34,
+     24
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     34,
+     26
     ]
-   ]
+   ],
+   "from_features": true
   },
   {
    "material": "floor:tatami",
    "cells": [
     [
-     1,
-     16
-    ],
-    [
-     1,
-     17
-    ],
-    [
-     1,
-     18
-    ],
-    [
-     1,
-     19
-    ],
-    [
-     1,
-     20
-    ],
-    [
-     1,
-     21
-    ],
-    [
-     1,
-     22
-    ],
-    [
-     2,
-     16
-    ],
-    [
-     2,
-     17
-    ],
-    [
-     2,
-     18
-    ],
-    [
-     2,
-     19
-    ],
-    [
-     2,
-     20
-    ],
-    [
-     2,
-     21
-    ],
-    [
-     2,
-     22
-    ],
-    [
-     3,
-     16
-    ],
-    [
-     3,
-     17
-    ],
-    [
-     3,
-     18
-    ],
-    [
-     3,
-     19
-    ],
-    [
-     3,
-     20
-    ],
-    [
-     3,
-     21
-    ],
-    [
-     3,
-     22
-    ],
-    [
-     4,
-     16
-    ],
-    [
-     4,
-     17
-    ],
-    [
-     4,
-     18
-    ],
-    [
-     4,
-     19
-    ],
-    [
-     4,
-     20
-    ],
-    [
-     4,
-     21
-    ],
-    [
-     4,
-     22
-    ],
-    [
-     5,
-     16
-    ],
-    [
-     5,
-     17
-    ],
-    [
-     5,
-     18
-    ],
-    [
-     5,
-     19
-    ],
-    [
-     5,
-     20
-    ],
-    [
-     5,
-     21
-    ],
-    [
-     5,
-     22
-    ],
-    [
-     6,
-     16
-    ],
-    [
-     6,
-     17
-    ],
-    [
-     6,
-     18
-    ],
-    [
-     6,
-     19
-    ],
-    [
-     6,
-     20
-    ],
-    [
-     6,
-     21
-    ],
-    [
-     6,
-     22
-    ],
-    [
-     7,
-     16
-    ],
-    [
-     7,
-     17
-    ],
-    [
-     7,
-     18
-    ],
-    [
-     7,
-     19
-    ],
-    [
-     7,
-     20
-    ],
-    [
-     7,
-     21
-    ],
-    [
-     7,
-     22
+     8,
+     1
     ],
     [
      8,
-     16
+     2
     ],
     [
      8,
-     17
+     3
     ],
     [
      8,
-     18
+     4
     ],
     [
      8,
-     19
-    ],
-    [
-     8,
-     20
-    ],
-    [
-     8,
-     21
-    ],
-    [
-     8,
-     22
+     5
     ],
     [
      9,
-     16
+     1
     ],
     [
      9,
-     17
+     2
     ],
     [
      9,
-     18
+     3
     ],
     [
      9,
-     19
+     4
     ],
     [
      9,
-     20
-    ],
-    [
-     9,
-     21
-    ],
-    [
-     9,
-     22
+     5
     ],
     [
      10,
-     16
+     1
     ],
     [
      10,
-     17
+     2
     ],
     [
      10,
-     18
+     3
     ],
     [
      10,
-     19
+     4
     ],
     [
      10,
-     20
-    ],
-    [
-     10,
-     21
-    ],
-    [
-     10,
-     22
+     5
     ],
     [
      11,
-     16
+     1
     ],
     [
      11,
-     17
+     2
     ],
     [
      11,
-     18
+     3
     ],
     [
      11,
-     19
+     4
     ],
     [
      11,
-     20
-    ],
-    [
-     11,
-     21
-    ],
-    [
-     11,
-     22
+     5
     ],
     [
      12,
-     16
+     1
     ],
     [
      12,
-     17
+     2
     ],
     [
      12,
-     18
+     3
     ],
     [
      12,
-     19
+     4
     ],
     [
      12,
-     20
-    ],
-    [
-     12,
-     21
-    ],
-    [
-     12,
-     22
+     5
     ],
     [
      13,
-     16
+     1
     ],
     [
      13,
-     17
+     2
     ],
     [
      13,
-     18
+     3
     ],
     [
      13,
-     19
+     4
     ],
     [
      13,
-     20
-    ],
-    [
-     13,
-     21
-    ],
-    [
-     13,
-     22
+     5
     ],
     [
      14,
-     16
+     1
     ],
     [
      14,
-     17
+     2
     ],
     [
      14,
-     18
+     3
     ],
     [
      14,
-     19
+     4
     ],
     [
      14,
-     20
-    ],
-    [
-     14,
-     21
-    ],
-    [
-     14,
-     22
+     5
     ],
     [
      15,
-     16
+     1
     ],
     [
      15,
-     17
+     2
     ],
     [
      15,
-     18
+     3
     ],
     [
      15,
-     19
+     4
     ],
     [
      15,
-     20
-    ],
-    [
-     15,
-     21
-    ],
-    [
-     15,
-     22
+     5
     ],
     [
      16,
-     16
+     1
     ],
     [
      16,
-     17
+     2
     ],
     [
      16,
-     18
+     3
     ],
     [
      16,
-     19
+     4
     ],
     [
      16,
-     20
-    ],
-    [
-     16,
-     21
-    ],
-    [
-     16,
-     22
-    ],
-    [
-     17,
-     16
-    ],
-    [
-     17,
-     17
-    ],
-    [
-     17,
-     18
-    ],
-    [
-     17,
-     19
-    ],
-    [
-     17,
-     20
-    ],
-    [
-     17,
-     21
-    ],
-    [
-     17,
-     22
-    ],
-    [
-     18,
-     16
-    ],
-    [
-     18,
-     17
-    ],
-    [
-     18,
-     18
-    ],
-    [
-     18,
-     19
-    ],
-    [
-     18,
-     20
-    ],
-    [
-     18,
-     21
-    ],
-    [
-     18,
-     22
-    ],
-    [
-     19,
-     16
-    ],
-    [
-     19,
-     17
-    ],
-    [
-     19,
-     18
-    ],
-    [
-     19,
-     19
-    ],
-    [
-     19,
-     20
-    ],
-    [
-     19,
-     21
+     5
     ],
     [
      19,
      22
     ],
     [
-     20,
-     16
+     19,
+     23
     ],
     [
-     20,
-     17
+     19,
+     24
     ],
     [
-     20,
-     18
+     19,
+     25
     ],
     [
-     20,
-     19
-    ],
-    [
-     20,
-     20
-    ],
-    [
-     20,
-     21
+     19,
+     26
     ],
     [
      20,
      22
     ],
     [
-     21,
-     16
+     20,
+     23
     ],
     [
-     21,
-     17
+     20,
+     24
     ],
     [
-     21,
-     18
+     20,
+     25
     ],
     [
-     21,
-     19
-    ],
-    [
-     21,
-     20
-    ],
-    [
-     21,
-     21
+     20,
+     26
     ],
     [
      21,
      22
     ],
     [
-     22,
-     16
+     21,
+     23
     ],
     [
-     22,
-     17
+     21,
+     24
     ],
     [
-     22,
-     18
+     21,
+     25
     ],
     [
-     22,
-     19
-    ],
-    [
-     22,
-     20
-    ],
-    [
-     22,
-     21
+     21,
+     26
     ],
     [
      22,
      22
     ],
     [
-     23,
-     16
+     22,
+     23
     ],
     [
-     23,
-     17
+     22,
+     24
     ],
     [
-     23,
-     18
+     22,
+     25
     ],
     [
-     23,
-     19
-    ],
-    [
-     23,
-     20
-    ],
-    [
-     23,
-     21
+     22,
+     26
     ],
     [
      23,
      22
     ],
     [
-     24,
-     16
+     23,
+     23
     ],
     [
-     24,
-     17
+     23,
+     24
     ],
     [
-     24,
-     18
+     23,
+     25
     ],
     [
-     24,
-     19
-    ],
-    [
-     24,
-     20
-    ],
-    [
-     24,
-     21
+     23,
+     26
     ],
     [
      24,
      22
     ],
     [
-     25,
-     16
+     24,
+     23
     ],
     [
-     25,
-     17
+     24,
+     24
     ],
     [
-     25,
-     18
+     24,
+     25
     ],
     [
-     25,
-     19
-    ],
-    [
-     25,
-     20
-    ],
-    [
-     25,
-     21
+     24,
+     26
     ],
     [
      25,
      22
     ],
     [
-     26,
-     16
+     25,
+     23
     ],
     [
-     26,
-     17
+     25,
+     24
     ],
     [
-     26,
-     18
+     25,
+     25
     ],
     [
-     26,
-     19
+     25,
+     26
+    ]
+   ],
+   "from_features": true
+  }
+ ],
+ "features": [
+  {
+   "floor": "dark_tiles",
+   "area": [
+    [
+     1.0,
+     7.0
     ],
     [
-     26,
-     20
+     35.0,
+     7.0
     ],
     [
-     26,
-     21
+     35.0,
+     21.0
     ],
     [
-     26,
-     22
-    ],
-    [
-     27,
-     16
-    ],
-    [
-     27,
-     17
-    ],
-    [
-     27,
-     18
-    ],
-    [
-     27,
-     19
-    ],
-    [
-     27,
-     20
-    ],
-    [
-     27,
-     21
-    ],
-    [
-     27,
-     22
-    ],
-    [
-     28,
-     16
-    ],
-    [
-     28,
-     17
-    ],
-    [
-     28,
-     18
-    ],
-    [
-     28,
-     19
-    ],
-    [
-     28,
-     20
-    ],
-    [
-     28,
-     21
-    ],
-    [
-     28,
-     22
-    ],
-    [
-     29,
-     16
-    ],
-    [
-     29,
-     17
-    ],
-    [
-     29,
-     18
-    ],
-    [
-     29,
-     19
-    ],
-    [
-     29,
-     20
-    ],
-    [
-     29,
-     21
-    ],
-    [
-     29,
-     22
-    ],
-    [
-     30,
-     16
-    ],
-    [
-     30,
-     17
-    ],
-    [
-     30,
-     18
-    ],
-    [
-     30,
-     19
-    ],
-    [
-     30,
-     20
-    ],
-    [
-     30,
-     21
-    ],
-    [
-     30,
-     22
+     1.0,
+     21.0
     ]
    ]
+  },
+  {
+   "floor": "small_tiles",
+   "area": [
+    [
+     2.0,
+     8.0
+    ],
+    [
+     34.0,
+     8.0
+    ],
+    [
+     34.0,
+     20.0
+    ],
+    [
+     2.0,
+     20.0
+    ]
+   ]
+  },
+  {
+   "floor": "carpet",
+   "area": [
+    [
+     2.0,
+     12.6
+    ],
+    [
+     34.0,
+     12.6
+    ],
+    [
+     34.0,
+     15.4
+    ],
+    [
+     2.0,
+     15.4
+    ]
+   ]
+  },
+  {
+   "floor": "small_tiles",
+   "area": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     7.5,
+     0.5
+    ],
+    [
+     7.5,
+     6.5
+    ],
+    [
+     0.5,
+     6.5
+    ]
+   ]
+  },
+  {
+   "floor": "tatami",
+   "area": [
+    [
+     7.5,
+     0.5
+    ],
+    [
+     17.5,
+     0.5
+    ],
+    [
+     17.5,
+     6.5
+    ],
+    [
+     7.5,
+     6.5
+    ]
+   ]
+  },
+  {
+   "floor": "dark_wood",
+   "area": [
+    [
+     17.5,
+     0.5
+    ],
+    [
+     26.5,
+     0.5
+    ],
+    [
+     26.5,
+     6.5
+    ],
+    [
+     17.5,
+     6.5
+    ]
+   ]
+  },
+  {
+   "floor": "red_wood",
+   "area": [
+    [
+     26.5,
+     0.5
+    ],
+    [
+     35.5,
+     0.5
+    ],
+    [
+     35.5,
+     6.5
+    ],
+    [
+     26.5,
+     6.5
+    ]
+   ]
+  },
+  {
+   "floor": "small_tiles",
+   "area": [
+    [
+     0.5,
+     21.5
+    ],
+    [
+     10.5,
+     21.5
+    ],
+    [
+     10.5,
+     27.5
+    ],
+    [
+     0.5,
+     27.5
+    ]
+   ]
+  },
+  {
+   "floor": "small_tiles",
+   "area": [
+    [
+     10.5,
+     21.5
+    ],
+    [
+     18.5,
+     21.5
+    ],
+    [
+     18.5,
+     27.5
+    ],
+    [
+     10.5,
+     27.5
+    ]
+   ]
+  },
+  {
+   "floor": "tatami",
+   "area": [
+    [
+     18.5,
+     21.5
+    ],
+    [
+     26.5,
+     21.5
+    ],
+    [
+     26.5,
+     27.5
+    ],
+    [
+     18.5,
+     27.5
+    ]
+   ]
+  },
+  {
+   "floor": "small_tiles",
+   "area": [
+    [
+     26.5,
+     21.5
+    ],
+    [
+     35.5,
+     21.5
+    ],
+    [
+     35.5,
+     27.5
+    ],
+    [
+     26.5,
+     27.5
+    ]
+   ]
+  }
+ ],
+ "roofs": {
+  "enabled": false,
+  "style": "grey"
+ },
+ "ambient": {
+  "time_of_day": "dawn",
+  "level": 1
+ },
+ "lights": [
+  {
+   "id": "light-1",
+   "name": "Light",
+   "x": 6,
+   "y": 6,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-2",
+   "name": "Light",
+   "x": 4,
+   "y": 3,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-3",
+   "name": "Light",
+   "x": 16,
+   "y": 6,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-4",
+   "name": "Light",
+   "x": 15,
+   "y": 2,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-5",
+   "name": "Light",
+   "x": 8,
+   "y": 4,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-6",
+   "name": "Light",
+   "x": 14,
+   "y": 1,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-7",
+   "name": "Light",
+   "x": 12,
+   "y": 3,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-8",
+   "name": "Light",
+   "x": 18,
+   "y": 1,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-9",
+   "name": "Light",
+   "x": 22,
+   "y": 3,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-10",
+   "name": "Light",
+   "x": 34,
+   "y": 1,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-11",
+   "name": "Light",
+   "x": 31,
+   "y": 3,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-12",
+   "name": "Light",
+   "x": 1,
+   "y": 26,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-13",
+   "name": "Light",
+   "x": 8,
+   "y": 21,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-14",
+   "name": "Light",
+   "x": 8,
+   "y": 25,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-15",
+   "name": "Light",
+   "x": 5,
+   "y": 24,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-16",
+   "name": "Light",
+   "x": 11,
+   "y": 26,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-17",
+   "name": "Light",
+   "x": 14,
+   "y": 24,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-18",
+   "name": "Light",
+   "x": 25,
+   "y": 26,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-19",
+   "name": "Light",
+   "x": 22,
+   "y": 24,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-20",
+   "name": "Light",
+   "x": 34,
+   "y": 26,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-21",
+   "name": "Light",
+   "x": 27,
+   "y": 23,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-22",
+   "name": "Light",
+   "x": 27,
+   "y": 25,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-23",
+   "name": "Light",
+   "x": 30,
+   "y": 26,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-24",
+   "name": "Light",
+   "x": 31,
+   "y": 24,
+   "bright_ft": 15,
+   "dim_ft": 30,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-25",
+   "name": "Light",
+   "x": 13,
+   "y": 12,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-26",
+   "name": "Light",
+   "x": 13,
+   "y": 15,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-27",
+   "name": "Light",
+   "x": 20,
+   "y": 12,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-28",
+   "name": "Light",
+   "x": 20,
+   "y": 15,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-29",
+   "name": "Light",
+   "x": 27,
+   "y": 12,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-30",
+   "name": "Light",
+   "x": 27,
+   "y": 15,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-31",
+   "name": "Light",
+   "x": 23,
+   "y": 11,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-32",
+   "name": "Light",
+   "x": 23,
+   "y": 12,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-33",
+   "name": "Light",
+   "x": 23,
+   "y": 12,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
+  },
+  {
+   "id": "light-34",
+   "name": "Light",
+   "x": 26,
+   "y": 20,
+   "bright_ft": 10,
+   "dim_ft": 20,
+   "magical": false,
+   "lit": true,
+   "color": "#ffc27a"
   }
  ],
  "terrain_numbers": {
@@ -2715,233 +7181,98 @@
   {
    "id": 1,
    "kind": "door",
-   "x": 6,
-   "y": 8,
-   "rotation": 0,
+   "x": 5,
+   "y": 6,
    "mount_axis": "h",
-   "mount_line": 800,
-   "name": "Reading room door",
-   "blocks": true,
+   "mount_line": 650,
+   "height_ft": 10,
+   "blocks": false,
    "interaction": "simple_door",
-   "door_open": 0,
+   "door_open": 1,
    "door_locked": 0,
-   "door_jammed": 0
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   },
   {
    "id": 2,
    "kind": "door",
-   "x": 15,
-   "y": 8,
-   "rotation": 0,
+   "x": 12,
+   "y": 6,
    "mount_axis": "h",
-   "mount_line": 800,
-   "name": "Reading room door",
-   "blocks": true,
+   "mount_line": 650,
+   "height_ft": 10,
+   "blocks": false,
    "interaction": "simple_door",
-   "door_open": 0,
+   "door_open": 1,
    "door_locked": 0,
-   "door_jammed": 0
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   },
   {
    "id": 3,
    "kind": "door",
-   "x": 25,
-   "y": 8,
-   "rotation": 0,
+   "x": 30,
+   "y": 6,
    "mount_axis": "h",
-   "mount_line": 800,
-   "name": "Reading room door",
+   "mount_line": 650,
+   "height_ft": 10,
    "blocks": true,
    "interaction": "simple_door",
    "door_open": 0,
    "door_locked": 0,
-   "door_jammed": 0
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   },
   {
    "id": 4,
    "kind": "door",
-   "x": 6,
-   "y": 15,
-   "rotation": 0,
+   "x": 7,
+   "y": 21,
    "mount_axis": "h",
-   "mount_line": 1500,
-   "name": "Meditation room door",
+   "mount_line": 2150,
+   "height_ft": 10,
    "blocks": true,
    "interaction": "simple_door",
    "door_open": 0,
    "door_locked": 0,
-   "door_jammed": 0
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   },
   {
    "id": 5,
    "kind": "door",
-   "x": 15,
-   "y": 15,
-   "rotation": 0,
+   "x": 21,
+   "y": 21,
    "mount_axis": "h",
-   "mount_line": 1500,
-   "name": "Meditation room door",
+   "mount_line": 2150,
+   "height_ft": 10,
    "blocks": true,
    "interaction": "simple_door",
    "door_open": 0,
    "door_locked": 0,
-   "door_jammed": 0
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   },
   {
    "id": 6,
    "kind": "door",
-   "x": 25,
-   "y": 15,
-   "rotation": 0,
+   "x": 32,
+   "y": 21,
    "mount_axis": "h",
-   "mount_line": 1500,
-   "name": "Meditation room door",
+   "mount_line": 2150,
+   "height_ft": 10,
    "blocks": true,
    "interaction": "simple_door",
    "door_open": 0,
    "door_locked": 0,
-   "door_jammed": 0
-  },
-  {
-   "id": 7,
-   "kind": "bookcase",
-   "x": 2,
-   "y": 1
-  },
-  {
-   "id": 8,
-   "kind": "bookcase",
-   "x": 4,
-   "y": 1
-  },
-  {
-   "id": 9,
-   "kind": "sutra_shelf",
-   "x": 7,
-   "y": 1
-  },
-  {
-   "id": 10,
-   "kind": "bookcase",
-   "x": 12,
-   "y": 1
-  },
-  {
-   "id": 11,
-   "kind": "bookcase",
-   "x": 14,
-   "y": 1
-  },
-  {
-   "id": 12,
-   "kind": "sutra_shelf",
-   "x": 17,
-   "y": 1
-  },
-  {
-   "id": 13,
-   "kind": "sutra_shelf",
-   "x": 19,
-   "y": 1
-  },
-  {
-   "id": 14,
-   "kind": "sutra_shelf",
-   "x": 23,
-   "y": 1
-  },
-  {
-   "id": 15,
-   "kind": "bookcase",
-   "x": 26,
-   "y": 1
-  },
-  {
-   "id": 16,
-   "kind": "sutra_shelf",
-   "x": 29,
-   "y": 1
-  },
-  {
-   "id": 17,
-   "kind": "dining_table",
-   "x": 4,
-   "y": 4,
-   "name": "Sutra reading table"
-  },
-  {
-   "id": 18,
-   "kind": "dining_table",
-   "x": 15,
-   "y": 4,
-   "name": "Sutra reading table"
-  },
-  {
-   "id": 19,
-   "kind": "dining_table",
-   "x": 26,
-   "y": 4,
-   "name": "Sutra reading table"
-  },
-  {
-   "id": 20,
-   "kind": "offering_table",
-   "x": 3,
-   "y": 21
-  },
-  {
-   "id": 21,
-   "kind": "offering_table",
-   "x": 13,
-   "y": 21
-  },
-  {
-   "id": 22,
-   "kind": "offering_table",
-   "x": 24,
-   "y": 21
-  },
-  {
-   "id": 23,
-   "kind": "folding_screen",
-   "x": 7,
-   "y": 20
-  },
-  {
-   "id": 24,
-   "kind": "folding_screen",
-   "x": 18,
-   "y": 20
-  },
-  {
-   "id": 25,
-   "kind": "folding_screen",
-   "x": 28,
-   "y": 20
-  },
-  {
-   "id": 26,
-   "kind": "meditation_cushion",
-   "x": 4,
-   "y": 18
-  },
-  {
-   "id": 27,
-   "kind": "meditation_cushion",
-   "x": 15,
-   "y": 18
-  },
-  {
-   "id": 28,
-   "kind": "meditation_cushion",
-   "x": 26,
-   "y": 18
-  },
-  {
-   "id": 29,
-   "kind": "temple_gong",
-   "x": 29,
-   "y": 6
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   }
  ],
  "cells": {
@@ -3000,63 +7331,83 @@
    ],
    [
     0,
-    13
+    15
    ],
    [
     0,
+    16
+   ],
+   [
+    0,
+    17
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    20
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    0,
+    22
+   ],
+   [
+    0,
+    23
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    0,
+    25
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    0,
+    27
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
     14
    ],
    [
-    0,
+    1,
     15
    ],
    [
-    0,
-    16
-   ],
-   [
-    0,
-    17
-   ],
-   [
-    0,
-    18
-   ],
-   [
-    0,
-    19
-   ],
-   [
-    0,
-    20
-   ],
-   [
-    0,
+    1,
     21
    ],
    [
-    0,
-    22
-   ],
-   [
-    0,
-    23
-   ],
-   [
     1,
-    0
-   ],
-   [
-    1,
-    8
-   ],
-   [
-    1,
-    15
-   ],
-   [
-    1,
-    23
+    27
    ],
    [
     2,
@@ -3064,635 +7415,647 @@
    ],
    [
     2,
-    8
-   ],
-   [
-    2,
-    15
-   ],
-   [
-    2,
-    23
-   ],
-   [
-    3,
-    0
-   ],
-   [
-    3,
-    8
-   ],
-   [
-    3,
-    15
-   ],
-   [
-    3,
-    23
-   ],
-   [
-    4,
-    0
-   ],
-   [
-    4,
-    8
-   ],
-   [
-    4,
-    15
-   ],
-   [
-    4,
-    23
-   ],
-   [
-    5,
-    0
-   ],
-   [
-    5,
-    8
-   ],
-   [
-    5,
-    15
-   ],
-   [
-    5,
-    23
-   ],
-   [
-    6,
-    0
-   ],
-   [
-    6,
-    23
-   ],
-   [
-    7,
-    0
-   ],
-   [
-    7,
-    8
-   ],
-   [
-    7,
-    15
-   ],
-   [
-    7,
-    23
-   ],
-   [
-    8,
-    0
-   ],
-   [
-    8,
-    8
-   ],
-   [
-    8,
-    15
-   ],
-   [
-    8,
-    23
-   ],
-   [
-    9,
-    0
-   ],
-   [
-    9,
-    8
-   ],
-   [
-    9,
-    15
-   ],
-   [
-    9,
-    23
-   ],
-   [
-    10,
-    0
-   ],
-   [
-    10,
-    1
-   ],
-   [
-    10,
-    2
-   ],
-   [
-    10,
-    3
-   ],
-   [
-    10,
-    4
-   ],
-   [
-    10,
-    5
-   ],
-   [
-    10,
     6
    ],
    [
-    10,
-    7
-   ],
-   [
-    10,
-    8
-   ],
-   [
-    10,
-    15
-   ],
-   [
-    10,
-    16
-   ],
-   [
-    10,
-    17
-   ],
-   [
-    10,
-    18
-   ],
-   [
-    10,
-    19
-   ],
-   [
-    10,
-    20
-   ],
-   [
-    10,
+    2,
     21
    ],
    [
-    10,
-    22
+    2,
+    27
    ],
    [
-    10,
-    23
-   ],
-   [
-    11,
+    3,
     0
    ],
    [
-    11,
-    8
-   ],
-   [
-    11,
-    15
-   ],
-   [
-    11,
-    23
-   ],
-   [
-    12,
-    0
-   ],
-   [
-    12,
-    8
-   ],
-   [
-    12,
-    15
-   ],
-   [
-    12,
-    23
-   ],
-   [
-    13,
-    0
-   ],
-   [
-    13,
-    8
-   ],
-   [
-    13,
-    15
-   ],
-   [
-    13,
-    23
-   ],
-   [
-    14,
-    0
-   ],
-   [
-    14,
-    8
-   ],
-   [
-    14,
-    15
-   ],
-   [
-    14,
-    23
-   ],
-   [
-    15,
-    0
-   ],
-   [
-    15,
-    23
-   ],
-   [
-    16,
-    0
-   ],
-   [
-    16,
-    8
-   ],
-   [
-    16,
-    15
-   ],
-   [
-    16,
-    23
-   ],
-   [
-    17,
-    0
-   ],
-   [
-    17,
-    8
-   ],
-   [
-    17,
-    15
-   ],
-   [
-    17,
-    23
-   ],
-   [
-    18,
-    0
-   ],
-   [
-    18,
-    8
-   ],
-   [
-    18,
-    15
-   ],
-   [
-    18,
-    23
-   ],
-   [
-    19,
-    0
-   ],
-   [
-    19,
-    8
-   ],
-   [
-    19,
-    15
-   ],
-   [
-    19,
-    23
-   ],
-   [
-    20,
-    0
-   ],
-   [
-    20,
-    8
-   ],
-   [
-    20,
-    15
-   ],
-   [
-    20,
-    23
-   ],
-   [
-    21,
-    0
-   ],
-   [
-    21,
-    1
-   ],
-   [
-    21,
-    2
-   ],
-   [
-    21,
-    3
-   ],
-   [
-    21,
-    4
-   ],
-   [
-    21,
-    5
-   ],
-   [
-    21,
+    3,
     6
    ],
    [
-    21,
-    7
-   ],
-   [
-    21,
-    8
-   ],
-   [
-    21,
-    15
-   ],
-   [
-    21,
-    16
-   ],
-   [
-    21,
-    17
-   ],
-   [
-    21,
-    18
-   ],
-   [
-    21,
-    19
-   ],
-   [
-    21,
-    20
-   ],
-   [
-    21,
+    3,
     21
    ],
    [
-    21,
-    22
+    3,
+    27
    ],
    [
-    21,
-    23
-   ],
-   [
-    22,
+    4,
     0
    ],
    [
-    22,
-    8
-   ],
-   [
-    22,
-    15
-   ],
-   [
-    22,
-    23
-   ],
-   [
-    23,
-    0
-   ],
-   [
-    23,
-    8
-   ],
-   [
-    23,
-    15
-   ],
-   [
-    23,
-    23
-   ],
-   [
-    24,
-    0
-   ],
-   [
-    24,
-    8
-   ],
-   [
-    24,
-    15
-   ],
-   [
-    24,
-    23
-   ],
-   [
-    25,
-    0
-   ],
-   [
-    25,
-    23
-   ],
-   [
-    26,
-    0
-   ],
-   [
-    26,
-    8
-   ],
-   [
-    26,
-    15
-   ],
-   [
-    26,
-    23
-   ],
-   [
-    27,
-    0
-   ],
-   [
-    27,
-    8
-   ],
-   [
-    27,
-    15
-   ],
-   [
-    27,
-    23
-   ],
-   [
-    28,
-    0
-   ],
-   [
-    28,
-    8
-   ],
-   [
-    28,
-    15
-   ],
-   [
-    28,
-    23
-   ],
-   [
-    29,
-    0
-   ],
-   [
-    29,
-    8
-   ],
-   [
-    29,
-    15
-   ],
-   [
-    29,
-    23
-   ],
-   [
-    30,
-    0
-   ],
-   [
-    30,
-    8
-   ],
-   [
-    30,
-    15
-   ],
-   [
-    30,
-    23
-   ],
-   [
-    31,
-    0
-   ],
-   [
-    31,
-    1
-   ],
-   [
-    31,
-    2
-   ],
-   [
-    31,
-    3
-   ],
-   [
-    31,
-    4
-   ],
-   [
-    31,
-    5
-   ],
-   [
-    31,
+    4,
     6
    ],
    [
-    31,
-    7
+    4,
+    21
    ],
    [
-    31,
-    8
+    4,
+    27
    ],
    [
-    31,
+    5,
+    0
+   ],
+   [
+    5,
     9
    ],
    [
-    31,
-    10
-   ],
-   [
-    31,
-    11
-   ],
-   [
-    31,
-    12
-   ],
-   [
-    31,
-    13
-   ],
-   [
-    31,
-    14
-   ],
-   [
-    31,
-    15
-   ],
-   [
-    31,
-    16
-   ],
-   [
-    31,
-    17
-   ],
-   [
-    31,
+    5,
     18
    ],
    [
-    31,
-    19
+    5,
+    21
+   ],
+   [
+    5,
+    27
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    21
+   ],
+   [
+    6,
+    27
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    7,
+    27
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    8,
+    21
+   ],
+   [
+    8,
+    27
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    9,
+    18
+   ],
+   [
+    9,
+    21
+   ],
+   [
+    9,
+    27
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    10,
+    21
+   ],
+   [
+    10,
+    22
+   ],
+   [
+    10,
+    23
+   ],
+   [
+    10,
+    24
+   ],
+   [
+    10,
+    25
+   ],
+   [
+    10,
+    26
+   ],
+   [
+    10,
+    27
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    11,
+    27
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    12,
+    21
+   ],
+   [
+    12,
+    27
+   ],
+   [
+    13,
+    0
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    9
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    13,
+    26
+   ],
+   [
+    13,
+    27
+   ],
+   [
+    14,
+    0
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    27
+   ],
+   [
+    15,
+    0
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    27
+   ],
+   [
+    16,
+    0
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    16,
+    27
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    17,
+    1
+   ],
+   [
+    17,
+    2
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    17,
+    9
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    21
+   ],
+   [
+    17,
+    26
+   ],
+   [
+    17,
+    27
+   ],
+   [
+    18,
+    0
+   ],
+   [
+    18,
+    2
+   ],
+   [
+    18,
+    9
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    18,
+    21
+   ],
+   [
+    18,
+    22
+   ],
+   [
+    18,
+    23
+   ],
+   [
+    18,
+    24
+   ],
+   [
+    18,
+    25
+   ],
+   [
+    18,
+    26
+   ],
+   [
+    18,
+    27
+   ],
+   [
+    19,
+    0
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    19,
+    21
+   ],
+   [
+    19,
+    27
+   ],
+   [
+    20,
+    0
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    21,
+    0
+   ],
+   [
+    21,
+    27
+   ],
+   [
+    22,
+    0
+   ],
+   [
+    22,
+    9
+   ],
+   [
+    22,
+    18
+   ],
+   [
+    22,
+    21
+   ],
+   [
+    22,
+    26
+   ],
+   [
+    22,
+    27
+   ],
+   [
+    23,
+    0
+   ],
+   [
+    23,
+    21
+   ],
+   [
+    23,
+    27
+   ],
+   [
+    24,
+    0
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    24,
+    21
+   ],
+   [
+    24,
+    27
+   ],
+   [
+    25,
+    0
+   ],
+   [
+    25,
+    1
+   ],
+   [
+    25,
+    6
+   ],
+   [
+    25,
+    11
+   ],
+   [
+    25,
+    16
+   ],
+   [
+    25,
+    21
+   ],
+   [
+    25,
+    24
+   ],
+   [
+    25,
+    27
+   ],
+   [
+    26,
+    0
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    26,
+    3
+   ],
+   [
+    26,
+    4
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    26,
+    6
+   ],
+   [
+    26,
+    9
+   ],
+   [
+    26,
+    18
+   ],
+   [
+    26,
+    21
+   ],
+   [
+    26,
+    22
+   ],
+   [
+    26,
+    23
+   ],
+   [
+    26,
+    24
+   ],
+   [
+    26,
+    25
+   ],
+   [
+    26,
+    26
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    27,
+    0
+   ],
+   [
+    27,
+    3
+   ],
+   [
+    27,
+    6
+   ],
+   [
+    27,
+    21
+   ],
+   [
+    27,
+    27
+   ],
+   [
+    28,
+    0
+   ],
+   [
+    28,
+    6
+   ],
+   [
+    28,
+    21
+   ],
+   [
+    28,
+    27
+   ],
+   [
+    29,
+    0
+   ],
+   [
+    29,
+    6
+   ],
+   [
+    29,
+    21
+   ],
+   [
+    29,
+    27
+   ],
+   [
+    30,
+    0
+   ],
+   [
+    30,
+    9
+   ],
+   [
+    30,
+    18
+   ],
+   [
+    30,
+    21
+   ],
+   [
+    30,
+    27
    ],
    [
     31,
-    20
+    0
+   ],
+   [
+    31,
+    1
+   ],
+   [
+    31,
+    6
    ],
    [
     31,
@@ -3700,11 +8063,167 @@
    ],
    [
     31,
+    27
+   ],
+   [
+    32,
+    0
+   ],
+   [
+    32,
+    6
+   ],
+   [
+    32,
+    27
+   ],
+   [
+    33,
+    0
+   ],
+   [
+    33,
+    6
+   ],
+   [
+    33,
+    21
+   ],
+   [
+    33,
+    27
+   ],
+   [
+    34,
+    0
+   ],
+   [
+    34,
+    4
+   ],
+   [
+    34,
+    6
+   ],
+   [
+    34,
+    14
+   ],
+   [
+    34,
+    15
+   ],
+   [
+    34,
+    21
+   ],
+   [
+    34,
+    27
+   ],
+   [
+    35,
+    0
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    35,
+    2
+   ],
+   [
+    35,
+    3
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    35,
+    5
+   ],
+   [
+    35,
+    6
+   ],
+   [
+    35,
+    7
+   ],
+   [
+    35,
+    8
+   ],
+   [
+    35,
+    9
+   ],
+   [
+    35,
+    10
+   ],
+   [
+    35,
+    11
+   ],
+   [
+    35,
+    12
+   ],
+   [
+    35,
+    15
+   ],
+   [
+    35,
+    16
+   ],
+   [
+    35,
+    17
+   ],
+   [
+    35,
+    18
+   ],
+   [
+    35,
+    19
+   ],
+   [
+    35,
+    20
+   ],
+   [
+    35,
+    21
+   ],
+   [
+    35,
     22
    ],
    [
-    31,
+    35,
     23
+   ],
+   [
+    35,
+    24
+   ],
+   [
+    35,
+    25
+   ],
+   [
+    35,
+    26
+   ],
+   [
+    35,
+    27
    ]
   ],
   "sight": []

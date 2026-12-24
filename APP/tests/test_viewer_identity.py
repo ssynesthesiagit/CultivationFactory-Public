@@ -45,7 +45,7 @@ def test_real_willow_move_reload_and_two_player_views(tmp_path):
     for project in projects:
         _install(data, project)
     combat = CombatService(ROOT, data)
-    village = combat.tabletop_maps.get("builtin-willow-village-compound")
+    village = json.loads((ROOT / "tests/fixtures/maps/willow-village.json").read_text(encoding="utf-8"))
     saved = combat.tabletop_maps.save({
         **village, "map_id": "identity-doorway", "display_name": "Identity doorway",
         "starts": {"team1": [[6, 11], [13, 15]], "team2": [[26, 15]]},

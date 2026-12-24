@@ -72,6 +72,28 @@ def region(key: str) -> dict:
     return json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=8)
+def _births(key: str) -> dict[str, dict[str, list[list[str]]]]:
+    text, out = (REGIONS / f"{key}_births.md").read_text(encoding="utf-8"), {}
+    for title, body in re.findall(r"^## (.+)\n((?:.+\n?)+)", text, re.M):
+        for line in body.splitlines():
+            part, _, words = line.partition(" | ")
+            out.setdefault(title, {}).setdefault(part, []).append(words.split(" || "))
+    return out
+
+
+def births(key: str, background: str) -> dict[str, list[list[str]]]:
+    """The homes, the reasons to climb and the families that fit a background. A home or a reason that tells of kin has them behind it."""
+    every = _births(key)
+    own, common = every.get(background, {}), every["Anybody"]
+    return {**common, **own, **({"reason": [one for one in common["reason"] if len(one) == 1]} if "kin" in own and "reason" not in own else {})}
+
+
+def plain(rows: list[list[str]]) -> str:
+    """One of them that leaves the kin open."""
+    return chance.choice([one[0] for one in rows if len(one) == 1])
+
+
 def regions() -> list[dict]:
     empire = region("empire")
     shown = {key: empire[key] for key in ("key", "name", "native", "hanzi", "line", "open", "sect")}
@@ -88,7 +110,6 @@ def signed(number: int) -> str:
 
 def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     """One random life. The same rules as normal creation: 27 points, the background's increase, its skills and gear."""
-    land = region(region_key)
     past = next((row for row in backgrounds() if row["name"] == background), None) or chance.choice(backgrounds())
     first = chance.sample(past["abilities"], 2)
     order = first + chance.sample([key for key in ABILITIES if key not in first], 4)
@@ -102,11 +123,10 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     lean = chance.choice("fm")
     name = names.generate(chance.randrange(2**40), style=chance.choice(("classic", "double", "double", "compound")), lean=lean, avoid=taken)
     count, sides, worth = PURSE[past["wealth"]]
-    home, reason = chance.choice(land["homes"]), chance.choice(land["reasons"])
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     return {
         "region": region_key, "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
-        "age": chance.randint(16, 24), "home": home, "reason": reason, **_kin(land, home, reason),
+        "age": chance.randint(16, 24), **_born(births(region_key, past["name"])),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
@@ -114,12 +134,13 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
         "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
 
 
-def _kin(land: dict, home: str, reason: str) -> dict:
-    """Everybody the mortal has, alive or dead, by name, so that nobody has to make them up later. Some reasons and homes tell of kin already."""
-    every = land["kin"]
+def _born(fits: dict) -> dict:
+    """Where they come from, why they climb, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
+    home, *here = chance.choice(fits["home"])
+    reason, *told = chance.choice([one for one in fits["reason"] if not here or len(one) == 1])
+    text = chance.choice(told or here or [one for one, in fits["kin"]])
     given = {key: names.generate(chance.randrange(2**40), style="double", lean=lean)["name"].split()[-1] for key, lean in (("man", "m"), ("woman", "f"), ("boy", "m"), ("girl", "f"))}
-    text = chance.choice(every.get(reason) or every.get(home) or every[""])
-    return {"kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text]}
+    return {"home": home, "reason": reason, "kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text]}
 
 
 def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:

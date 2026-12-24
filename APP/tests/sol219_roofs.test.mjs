@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {boardMap} from '../static/tabletop/map-doc.js';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {detectRoofRegions, insideRoof, roofOpacity, roofSettings} from '../static/tabletop/roof-regions.js';
@@ -10,43 +11,25 @@ import {perceivedCells, tokenHiddenByFog} from '../static/tabletop/vision.js';
 
 const directory = new URL('../combat/maps/', import.meta.url);
 function load(name) {
-  const d = JSON.parse(readFileSync(new URL(name+'.json', directory)));
+  const d = JSON.parse(readFileSync(name==='village' ? new URL('./fixtures/maps/willow-village.json', import.meta.url) : new URL(name+'.json', directory)));
   return {...d, width:d.width_squares, height:d.height_squares,
     floors:(d.materials||[]).filter(r=>r.material.startsWith('floor:')).map(r=>({style:r.material.slice(6),cells:r.cells}))};
 }
-const expected = {
-  'builtin-bamboo-forest-ravine':0, 'builtin-cloudwater-crossing':0, 'builtin-emerald-canopy':0,
-  'builtin-frontier-bamboo-imperial-tomb':0,
-  'builtin-frontier-bandit-camp':0,
-  'builtin-frontier-fortress-wall':0,
-  'builtin-frontier-frozen-fishing-lake':0,
-  'builtin-frontier-salt-caravanserai':0,
-  'builtin-realm-maple-shrine':0,
-  'builtin-realm-market-quarter':2,
-  'builtin-realm-sunken-marsh':2,
-  'builtin-realm-waterfall-gorge':0,
-  'builtin-ricefield-bamboo-valley':0,
-  'builtin-river-delta-isles':0,
-  'builtin-ruined-sect-terraces':0,
-  'builtin-sunken-cavern-lake':0,
-  'builtin-jade-sutra-hall':1, 'builtin-mist-courtyard':0, 'builtin-mountain-pass':0,
-  'builtin-pillar-arena':0, 'builtin-ruined-spirit-shrine':0, 'builtin-sect-trial-platform':0,
-  'builtin-willow-village-compound':5,
-};
-test('every built-in map has its expected buildings; courtyards and bridges stay open',()=>{
-  assert.deepEqual(readdirSync(directory).filter(f=>f.endsWith('.json')).sort(),Object.keys(expected).map(f=>f+'.json').sort());
-  for (const [name,count] of Object.entries(expected)) {
-    const map=load(name), before=JSON.stringify(map), regions=detectRoofRegions(map);
-    assert.equal(regions.length,count,name);
-    assert.strictEqual(detectRoofRegions({...map}),regions,'cached across table refreshes');
-    assert.equal(JSON.stringify(map),before);
+test('every house of the built-in maps gets the roof its map names, and nothing else gets one',()=>{
+  for (const file of readdirSync(directory).filter(f=>f.endsWith('.json'))) {
+    const map=load(file.slice(0,-5));
+    const named=(map.roofs.regions||[]).filter(row=>row.enabled!==false);
+    const roofs=detectRoofRegions(map).filter(region=>roofSettings(region,map.roofs).enabled);
+    const covers=(region,row)=>insideRoof(region,{position:row});
+    assert.ok(named.every(row=>roofs.some(region=>covers(region,row))),`${file}: a house without its roof`);
+    assert.ok(roofs.every(region=>named.some(row=>covers(region,row))),`${file}: a roof nobody asked for`);
   }
-  const village=detectRoofRegions(load('builtin-willow-village-compound'));
+  const village=detectRoofRegions(load('village'));
   assert.deepEqual(village.map(r=>r.cells.length),[36,60,36,28,28]);
   assert.ok(village.every(r=>r.footprint.length<150),'no courtyard-wide roof');
 });
 test('viewer-specific fade, summons/large footprints and GM transparency',()=>{
-  const [home,hall]=detectRoofRegions(load('builtin-willow-village-compound'));
+  const [home,hall]=detectRoofRegions(load('village'));
   const own={position:{x:4,y:4}}, outside={position:{x:20,y:15}};
   assert.equal(roofOpacity(home,{viewers:[own]}),0);
   assert.equal(roofOpacity(home,{viewers:[outside]}),1);
@@ -59,7 +42,7 @@ test('viewer-specific fade, summons/large footprints and GM transparency',()=>{
   assert.equal(roofSettings(home,{style:'grey',regions:[{x:4,y:4,style:'red'}]}).style,'red');
 });
 test('authored open doors/breaches retain roofs; editor removal changes detection',()=>{
-  const map=load('builtin-willow-village-compound');
+  const map=load('village');
   const regions=detectRoofRegions(map);
   const opened={...map,objects:map.objects.map(o=>o.kind==='door'?{...o,door_open:1}:o)};
   assert.deepEqual(detectRoofRegions(opened).map(r=>r.cells),regions.map(r=>r.cells));
@@ -74,7 +57,7 @@ test('authored open doors/breaches retain roofs; editor removal changes detectio
 });
 test('real board layers respect fog, perceived tokens, viewer and GM switches',()=>{
   installDOM('<body></body>');
-  const board=createBoard(document.body), map=load('builtin-willow-village-compound');
+  const board=createBoard(document.body), map=load('village');
   board.setMap(map);
   board.setTokens([{id:'inside',x:4,y:4,hp:10,maxHp:10}, {id:'outside',x:20,y:15,hp:10,maxHp:10},
     {id:'furniture',x:4,y:5,object:true,kind:'dining_table',hp:10,maxHp:10},
@@ -96,7 +79,7 @@ test('real board layers respect fog, perceived tokens, viewer and GM switches',(
 });
 test('separate seat audiences follow position refreshes without revealing unperceived occupants',()=>{
   installDOM('<body></body>');
-  const map=load('builtin-willow-village-compound');
+  const map=load('village');
   const boards=[createBoard(document.body),createBoard(document.body)];
   boards.forEach(b=>b.setMap(map));
   const own={entity_id:'own',position:{x:20,y:15},active:true};
@@ -128,9 +111,6 @@ test('table/editor production projections carry roof overrides without booting a
   const fromState=new Function('centerlineTerrain','unsealShapes',`${projection};return mapFromState;`)(()=>[],unsealShapes);
   const roofs={enabled:false,style:'red'};
   assert.deepEqual(fromState({map:{roofs},presentation:{battlefield:{width_squares:20,height_squares:20}}}).roofs,roofs);
-  const editor=readFileSync(new URL('../static/tabletop/mapeditor.js',import.meta.url),'utf8');
-  const expression=/board\.setMap\((\{[\s\S]*?\n  \})\);/.exec(editor)[1];
-  const projected=new Function('doc','width','height','centerlineCells','cells','$','cellsFromTerrain','GROUND','standing',`return (${expression});`)(
-    {roofs,walls:[],materials:[]},20,20,[],{blocked:[],sight:[]},()=>({checked:false}),()=>[],{},{terrain:[]});
+  const {map:projected}=boardMap({roofs,walls:[],materials:[],width_squares:20,height_squares:20});
   assert.deepEqual(projected.roofs,roofs);
 });

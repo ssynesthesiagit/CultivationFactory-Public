@@ -45,8 +45,10 @@ def _filled(model: dict, life: dict, text: str, world) -> dict:
         life = {**drawn(world, life["region"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "keepsake")}}
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
-    if "FAMILY" in said:  # some of the drawn homes and reasons tell of a family of their own
-        life = {**life, "kin": said["FAMILY"], "kin_names": [name.strip() for name in said.get("NAMES", "").split(",") if name], **{key: mortal.chance.choice([one for one in land[f"{key}s"] if one not in land["kin"]]) for key in ("home", "reason") if life[key] in land["kin"]}}
+    if "FAMILY" in said:  # a home or a reason that tells of a family of its own gives way to theirs
+        fits = mortal.births(life["region"], life["background"])
+        life = {**life, "kin": said["FAMILY"], "kin_names": [name.strip() for name in said.get("NAMES", "").split(",") if name],
+                **{key: mortal.plain(fits[key]) for key in ("home", "reason") if any(told and one == life[key] for one, *told in fits[key])}}
     return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"])}
 
 

@@ -16,7 +16,7 @@ import {parseSheet, hitTestable} from '../../tests/css_cascade.mjs';
 import {createBoard, initials, treeCells, CELL} from './board.js';
 import {createViewerStore, resolveViewerIdentity} from './viewer-identity.js';
 import {heightFeet, flightText, heightMovement, movesAtHeight} from './flight-ui.js';
-import {tokenSensePresentation, wallCells} from './vision.js?v=rel6-2';
+import {tokenSensePresentation, placedWallCells, wallCells} from './vision.js?v=rel6-2';
 import {blockerSegments, visibilityPolygons} from './fog_polygon.js';
 import {altitudeFogKey, altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js';
 import {wallSightCells} from './zones.js';
@@ -110,7 +110,7 @@ function harness(prompts) {
   const bindings = {
     app, document, heightFeet, flightText, heightMovement, movesAtHeight, tokenSensePresentation, highlightSink: null,
     board: {...board, setHighlights(value) { highlights.push(value); board.setHighlights(value); }},
-    initials, TEAM_HEX: ['#abcdef'], treeCells, wallCells, visibilityPolygons, altitudeVisibilityPolygons, altitudeFogKey, viewerEye, blockerSegments, wallSightCells,
+    initials, TEAM_HEX: ['#abcdef'], treeCells, placedWallCells, wallCells, visibilityPolygons, altitudeVisibilityPolygons, altitudeFogKey, viewerEye, blockerSegments, wallSightCells,
     $: selector => document.querySelector(selector),
     cleanRules: text => String(text || '').replace(/<[^>]*>/g, '').trim(),
     escapeHtml: text => String(text ?? ''), paragraph: text => text, phone: {on: false},

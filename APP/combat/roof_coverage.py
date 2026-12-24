@@ -12,7 +12,7 @@ from .map_heights import DEFAULTS, wall_height_ft
 
 def roof_regions(document, rasterizer):
     width, height = document["width_squares"], document["height_squares"]
-    walls = [(wall, rasterizer(wall, width, height)) for wall in document.get("walls", [])]
+    walls = [(wall, rasterizer(wall, width, height)) for wall in document.get("walls", []) if not wall.get("from_props") and wall_height_ft(wall) >= 5]   # furniture and railings hold up no roof
     barriers = set().union(*(cells for _, cells in walls))
     barriers.update((o["x"], o["y"]) for o in document.get("objects", [])
                     if o["kind"] in {"wall_section", "door", "gate", "portcullis"})

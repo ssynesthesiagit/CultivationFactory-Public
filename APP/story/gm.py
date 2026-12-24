@@ -57,11 +57,14 @@ FIRST = ("a sound", "a smell", "the people in the street", "the water and what i
 JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
 First, in two or three sentences, who {name} is, what they left and why they came to the trial of the {sect}.
 Then, in two or three, how {name} comes into {place} just now. {text}"""
-MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in three to five sentences, 70 words at most: {text} {name} is a stranger and can only follow what is said above or now, so say outright who these people are, what has happened and why it matters here."""
+MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in one or two paragraphs, 110 words at most: {text}
+Let it happen just as it stands there. {name} is "you" and a stranger, and can only follow what is said above or now, so say outright who these people are, what has happened, what they want of {name} and what it would cost. Stop before {name} answers."""
 
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
 Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 16 words, takes up what the passage has put before the character, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done. What is known to you alone stays out of these lines."""
+SINCE = """What stands before the line with ◇ is over and out of reach. All four are about what is before the character now:
+{text}"""
 
 RECORDS = """The passage is told and the player is reading it. Add nothing to it. Now write down what in that passage is new or has changed: one line for each thing, each beginning with one of the capital words below. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
 TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first record)
@@ -109,7 +112,7 @@ ARRIVED = """root ::= some "\\n\\n" {me} " " one (" " one)? "\\n\\n" some "\\n\\
 some ::= one " " one (" " one)?""" + ONE
 JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
-HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
+HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
     f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))

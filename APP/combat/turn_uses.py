@@ -523,8 +523,3 @@ def grant_label(grant: dict) -> str:
 # Persisted in saved fights as reaction_source_id; keep the pre-move literal
 # so recorded funding answers still match after the module move (ENGINLIVE12F1).
 CHOICE = 'choice:free_uses.funding'
-
-
-def funding_options(engine, intent, checkpoint, reactor_id, choice_id, context):
-    from .needle import option_spec
-    return option_spec(choice_id, context, CHOICE)

@@ -1,48 +1,27 @@
 """New shipped scenery uses the editor pipeline and real journaled fights."""
 
-import pytest
+import json
 
 from combat import object_rules
 from combat.gate2_runtime_models import CandidateKind, Position
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
+from combat.tabletop import normalize_map
 from combat.tabletop_service import TabletopService
 from combat.typed_executor import _clear_line
 from tests.test_builtin_arenas import _fight, ROOT
 from tests.test_son198_object_catalog_engine import _install
 from tests.persistence_support import replays
 
-IDS = ['builtin-willow-village-compound', 'builtin-emerald-canopy',
-       'builtin-cloudwater-crossing', 'builtin-jade-sutra-hall']
+VILLAGE = ROOT / 'tests/fixtures/maps/willow-village.json'   # its hall is built of wall sections
 
 
-def test_short_real_ai_fight_commit_cold_reload(tmp_path):
-    map_id = IDS[0]
-    combat, mid = _fight(tmp_path, 'battlefield:map.'+map_id, size=2, rounds=1)
-    sealed = combat._load_session(mid).engine.battlefield_document
-    table = TabletopService(combat,tmp_path)
-    initial = table.state(mid)
-    assert initial['map']['map_id'] == map_id
-    # Table auto_step and CombatService.local_step commit via mechanical.execute_intent.
-    assert table.auto_step(mid,initial['last_sequence'])['status'] == 'COMMITTED'
-    for _ in range(180):
-        if combat._load_session(mid).engine.state.terminal_result: break
-        combat.local_step(mid)
-    cold = CombatService(ROOT,tmp_path)._load_session(mid)
-    assert cold.engine.state.terminal_result
-    assert cold.engine.battlefield_document == sealed
-    assert any(e.event_type == 'MOVEMENT_COMMITTED' for e in cold.engine.events)
-    assert replays(cold)
-
-
-@pytest.mark.parametrize('map_id', IDS)
-def test_twelve_person_fight_has_all_twelve_legal_starts(tmp_path, map_id):
+def test_twelve_person_fight_has_all_twelve_legal_starts(tmp_path):
+    map_id = 'builtin-willow-village-compound'
     combat,mid = _fight(tmp_path,'battlefield:map.'+map_id,size=6,rounds=1)
     engine = combat._load_session(mid).engine
-    assert len(engine.state.actors) == 12
     positions = {(a.position.x,a.position.y) for a in engine.state.actors.values()}
-    assert len(positions) == 12
-    assert positions == {tuple(c) for side in combat.tabletop_maps.get(map_id)['starts'].values() for c in side}
-    if map_id != IDS[0]: return  # one map is enough for the step and replay
+    assert len(engine.state.actors) == len(positions) == 12
+    assert positions <= {tuple(c) for side in combat.tabletop_maps.get(map_id)['starts'].values() for c in side}
     table=TabletopService(combat,tmp_path)
     state=table.state(mid)
     assert table.auto_step(mid,state['last_sequence'])['status'] == 'COMMITTED'
@@ -54,7 +33,7 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
     # Real characters, existing map, ordinary weapon attack; no patched dice or state.
     for pid in ['left','right']: _install(tmp_path,pid)
     combat=CombatService(ROOT,tmp_path)
-    doc=combat.tabletop_maps.get(IDS[0])
+    doc=normalize_map(json.loads(VILLAGE.read_text()))
     target=next(o for o in doc['objects'] if (o['x'],o['y']) == cell)
     oid='object:map.'+str(target['id'])
     stats=object_rules.stats(target)

@@ -1010,18 +1010,6 @@ def dead_ai(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
     return None
 
 
-def _options(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str, context: dict[str, Any]) -> dict[str, Any] | None:
-    """Every life-state choice (id "choice:life.*"): the options and their bounds ride in the trigger context (as needle.py's)."""
-    if not str(choice_id).startswith("choice:life.") or not (context or {}).get("needle_options"):
-        return None
-    spec = {"option_ids": list(context["needle_options"]), "minimum_selections": int(context.get("minimum", 1)),
-            "maximum_selections": int(context.get("maximum", 1)), "allow_decline": bool(context.get("allow_decline", False)),
-            "automatic_use": bool(context.get("automatic", True))}
-    if context.get("preferred"):
-        spec["preferred_option_ids"] = list(context["preferred"])
-    return spec
-
-
 def survival_consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint: str) -> bool:
     """A compiled 0-HP substitution is optional even when it costs no Reaction.
 

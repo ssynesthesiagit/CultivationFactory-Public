@@ -385,8 +385,11 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-presets > div { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding-bottom: var(--space-1); }
 .tt-presets select { flex: 1 1 100%; min-width: 0; }
 .tt-builder-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
-.tt-builder-foot > label { display: grid; gap: var(--space-1); color: var(--cf-muted); font-size: var(--text-xs); }
-.tt-builder-foot > label > * { color: var(--cf-text); font-size: var(--text-sm); }
+.tt-map-pick { display: flex; gap: var(--space-2); align-items: end; }
+.tt-map-pick > label { flex: 1; min-width: 0; }
+.tt-map-pick select { width: 100%; }
+.tt-builder-foot label { display: grid; gap: var(--space-1); color: var(--cf-muted); font-size: var(--text-xs); }
+.tt-builder-foot label > * { color: var(--cf-text); font-size: var(--text-sm); }
 .tt-builder-foot > :is(p, .tt-answers) { grid-column: 1 / -1; margin: 0; }
 .tt-builder-foot .tt-primary { min-width: 10rem; min-height: 40px; }
 .tt-saved { display: grid; gap: var(--space-2); }

@@ -1,6 +1,5 @@
 """Shared engine seams that grew up in the Piercing Needle add-on: Martial Focus spending and regaining, the
-``choice:needle.*`` choice transport (ask / ask_movement / answered / checkpoint_id and the choice_options /
-choice_reactors hooks), actor numbers and Save DC readers, timed conditions, grid cell options and free evented
+choice transport (ask / ask_movement / answered / checkpoint_id / asked_options), actor numbers and Save DC readers, timed conditions, grid cell options and free evented
 steps and the fencer's melee weapon action.
 
 The old add-on (Exploits, Martial Domains, Parry and Riposte, Bleed Air and the other Piercing Needle talents) is kept
@@ -110,30 +109,16 @@ def timed_condition(engine: Any, actor: Any, condition_id: str, source: str, sou
 
 
 # ------------------------------------------------------------------------------------------------ the choice transport
-def option_spec(choice_id: str, context: dict[str, Any] | None, prefix: str = CHOICE) -> dict[str, Any] | None:
-    """The ExtensionChoice spec for one ``ask()`` question, for a plug-in that owns its own choice namespace.
-
-    ``ask()`` already publishes the whole question in the trigger context (``needle_options``, ``minimum``,
-    ``maximum``, ``allow_decline``, ``automatic``, ``preferred``), so a plugin whose choice ids start with
-    ``prefix`` only has to say which prefix is its own. Returns None for any other choice id, or for a
-    question nobody put (``ask()`` with no options), which is the default-inert path: the table then falls
-    back to its ordinary Use/Pass window. Used by needle's own ``choice_options`` and by
-    scoundrel_riders, whose ``choice:scoundrel.*`` menus ask for the same options by name.
-    """
-    if not str(choice_id).startswith(prefix) or not (context or {}).get("needle_options"):
+def asked_options(engine: Any, reactor_id: str, context: dict[str, Any]) -> dict[str, Any] | None:
+    """The options and bounds of a question put by ``ask()``: it wrote all of them into the trigger context."""
+    if not context.get("needle_options"):
         return None
     spec = {"option_ids": list(context["needle_options"]), "minimum_selections": int(context.get("minimum", 1)),
             "maximum_selections": int(context.get("maximum", 1)), "allow_decline": bool(context.get("allow_decline", False)),
             "automatic_use": bool(context.get("automatic", True))}
     if context.get("preferred"):
         spec["preferred_option_ids"] = list(context["preferred"])
-    return spec
-
-
-def _options(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str, context: dict[str, Any]) -> dict[str, Any] | None:
-    """Every Needle choice (id "choice:needle.*"): the options and their bounds ride in the trigger context."""
-    spec = option_spec(choice_id, context, CHOICE)
-    if spec is not None and "automatic_options" in context:
+    if "automatic_options" in context:
         actor = engine.state.actors.get(reactor_id)
         mode = (getattr(engine, "typed_control_modes", {}) or {}).get(
             getattr(actor, "owner_id", None) or reactor_id, "MANUAL")
@@ -271,6 +256,8 @@ def ask(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice_id: str,
             preferred = [option for option in (preferred or []) if option in options]
     if not options:
         return []
+    if required and len(options) <= minimum:
+        return options
     order = [*(preferred or []), *[o for o in options if o not in (preferred or [])]]
     automatic_ids = None if automatic_options is None else [key for key in options if key in automatic_options]
     fallback_order = order if automatic_ids is None else [key for key in order if key in automatic_ids]

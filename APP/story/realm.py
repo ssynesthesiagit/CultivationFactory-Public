@@ -92,11 +92,11 @@ def rule(scene, rolls: list[dict]) -> str:
     return (FRAME + (CAME + STAY if scene.actor["data"]["storm"]["part"] else OPENS) + YOU).format(**words(scene))
 
 
-def then(scene, rolls: list[dict]) -> str:
+def then(scene, rolls: list[dict]) -> tuple[str, str]:
     """What it is asked for after that, to be told as one passage."""
     if lost(scene.actor, failed(rolls)):
-        return ""
-    return ((LAST if last(scene.actor) else NEXT) + YOU).format(**words(scene))
+        return "", ""
+    return ((LAST if last(scene.actor) else NEXT) + YOU).format(**words(scene)), ""
 
 
 def lost(one: dict, stumbles: int) -> bool:

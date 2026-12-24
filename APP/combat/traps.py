@@ -180,13 +180,13 @@ def reaching(engine: Any, actor: Any, target: Any, row: dict[str, Any]) -> dict[
 
 def spring(ctx: Any, row: dict[str, Any]) -> None:
     """One of the user's armed traps goes off at the target: any that reaches it (and lies ``within_ft`` of it). The user picks."""
-    from .needle import ask
+    from .needle import ask, checkpoint_id
     from .zones import fire_trigger
 
     engine, target = ctx.engine, ctx.target
     near = reaching(engine, ctx.actor, target, row)
     if near:
-        chosen = ask(engine, ctx.intent, f"spring-trap:{ctx.source}", ctx.actor, "choice:spring_trap", list(near),
+        chosen = ask(engine, ctx.intent, checkpoint_id(engine, "spring_trap", ctx.source), ctx.actor, "choice:needle.spring_trap", list(near),
                      labels={key: zone.trigger_profile.get("name") or "Trap" for key, zone in near.items()},
                      name=ctx.action.display_name, prompt="Which trap goes off?", target_id=target.entity_id, required=True)
         fire_trigger(engine, near[chosen[0]], target, row.get("moment") or "enter")
@@ -209,12 +209,12 @@ def _built(action: Any) -> dict[str, Any] | None:
 
 def _layer(ctx: Any, trap: dict[str, Any], own: str | None, place: str) -> None:
     """The effect of one more trap the user knows is built into this one ("triggers")."""
-    from .needle import ask
+    from .needle import ask, checkpoint_id
 
     known = _kinds(ctx)
     more = [name for name in known if name != own]
     if more:
-        chosen = ask(ctx.engine, ctx.intent, f"layer-trap:{place}", ctx.actor, "choice:layer_trap", more, labels={name: name for name in more},
+        chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "layer_trap", place), ctx.actor, "choice:needle.layer_trap", more, labels={name: name for name in more},
                      name=ctx.action.display_name, prompt="Which other trap is built into it?", allow_decline=True)
         for name in chosen:
             built_in = _loaded(ctx, _built(known[name]))
@@ -239,7 +239,7 @@ def set_several(ctx: Any, row: dict[str, Any]) -> None:
     may hold a second one's effect; ``effects``: what each does besides; ``beyond_limit``: they do not count as maintained;
     ``duration``: how long they stay armed, instead of their own."""
     from .gate2_runtime_models import Position
-    from .needle import ask, cell_id, position_of
+    from .needle import ask, cell_id, checkpoint_id, position_of
     from .zones import create, free_square
 
     engine, actor, known = ctx.engine, ctx.actor, _kinds(ctx)
@@ -255,13 +255,13 @@ def set_several(ctx: Any, row: dict[str, Any]) -> None:
         return
     count = int(ctx.numbers["pb"]) if row["count"] == "pb" else int(row["count"])
     name = ctx.action.display_name
-    spaces = ask(engine, ctx.intent, f"set-traps:{ctx.source}", actor, "choice:trap_spaces", [cell_id(cell) for cell in cells],
+    spaces = ask(engine, ctx.intent, checkpoint_id(engine, "set_traps", ctx.source), actor, "choice:needle.trap_spaces", [cell_id(cell) for cell in cells],
                  labels={cell_id(cell): f"{cell.x},{cell.y}" for cell in cells}, maximum=count, default_count=count, name=name,
                  space_cells={cell_id(cell): {"x": cell.x, "y": cell.y, "z": cell.z} for cell in cells},
-                 prompt=f"Where are the traps? Up to {count} spaces.")
-    for place in spaces:
-        kind = ask(engine, ctx.intent, f"trap-kind:{place}", actor, "choice:trap_kind", list(known), labels={one: one for one in known},
-                   name=name, prompt=f"Which trap is at {place}?")[0]
+                 prompt=f"Where are the traps? Up to {count} spaces.", required=True)
+    for number, place in enumerate(spaces, 1):
+        kind = ask(engine, ctx.intent, checkpoint_id(engine, "trap_kind", place), actor, "choice:needle.trap_kind", list(known), labels={one: one for one in known},
+                   name=name, prompt=f"Which trap goes in space {number} of {len(spaces)}?", required=True)[0]
         action = known[kind]
         spec = copy.deepcopy(_built(action))
         if row.get("layered"):

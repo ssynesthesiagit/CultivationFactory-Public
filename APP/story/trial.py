@@ -1,10 +1,11 @@
 """The sect's trial: six events that show what someone is made of, and the Dao that answers what they did.
 
-The game keeps the count: what each event has to weigh, where it happens, the failed rolls. The game master writes the
-events and a few ways to answer each. The player picks one or types their own, and at the end the deeds are read as a Dao.
+The game keeps the count: what happens in each event and where, and the failed rolls. The game master tells the
+events and writes a few ways to answer each. The player picks one or types their own, and at the end the deeds are read as a Dao.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import random
 import re
 
@@ -12,30 +13,21 @@ from . import mortal
 
 EVENTS, STUMBLES = 6, 3  # the trial's length, and the failed rolls that end it
 SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
-PULLS = (
-    "their own life against a stranger's", "the truth against what a lie would win them", "an order against what they know is right",
-    "waiting against striking first", "a wrong just done to them, which they could repay, against letting it lie", "knowing something forbidden against staying safe",
-    "their pride against getting through", "one person who helped them against many who did not", "going on alone against going slower with someone",
-    "a rule that protects everyone against the one person it crushes", "keeping what they have against giving it to someone in need",
-    "a sure small gain against a great one that may kill them", "mercy for someone who will do it again against an end to it",
-    "how they want to be seen against what they are")
-FACES = (
-    "another climber, better than them at everything", "someone old who should not be here", "a stranger who swears that they know each other",
-    "a thing on the ground worth more than they own", "a child alone", "a beast that waits like a person", "a body with something still in its hand",
-    "two people who want opposite things from them", "a servant of the sect with a small offer", "someone who wants them to pay for what another climber did",
-    "a voice, and nobody there", "a soft-spoken noble who is afraid", "someone who takes them for somebody else",
-    "a few climbers who have already decided together")
 
 FRAME = """THE TRIAL of the {sect}, in {place}. {about} What it does, known to you alone: {work}
 Until the trial is over these rules outrank the ones above. {name} is "you". {name} does not rest here, and nobody comes to the rescue. A CHECK is only for a thing their body or their nerve could fail at; what they say, ask, give, refuse or walk away from simply happens.
 """
 CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 70 words at most. It was their answer, whatever it was, and it is over."
 STAY = " Stop there; you will be asked for the rest."
-NEW = """an event that pulls {pull}. Whichever way {name} goes must cost something they would feel. What stands in front of {name} and wants an answer now: {face}. It touches one of these things, which are true of {name}; take the one that fits best:
+NEW = """this:
+{event}
+Let it happen to {name}, just as it stands there, and leave out whatever else has happened here. Say where they are now, who is there, what that one wants from them and what it costs, so plainly that a listener could answer at once. {whose} Dark, close and concrete, 110 words at most. Never say that it is a test. Stop at the moment before they decide."""
+OWN = """It is about {name}'s own past. Take that from what is true of them, and from this before all:
 {ties}
-Nobody knows more of their past than that, and whoever is neither in it nor in the story so far is a stranger to them. Say where they are now, who is there and what that one wants from them, so plainly that a listener could answer at once. Dark, close and concrete, 110 words at most. Never name the two sides, and never say that it is a test. Stop at the moment before they decide."""
+"""
+OTHERS = "Everybody in it is a stranger to {name}, and it is about them, never about {name}'s family or home."
 FIRST = "Write one line of the climb so far, and then " + NEW
-NEXT = "The climb goes on and leaves that behind. {moved} Now something else: " + NEW + ""
+NEXT = "The climb goes on, and what was there just now and whoever was in it stay behind. {moved} Now something else, " + NEW
 LAST = "Now the end of it, 80 words at most: the watch is over and the light comes, and {host}, is waiting with a brush, a page and a closed face, and says nothing of how it went."
 FAILED = "THE TRIAL of the {sect} ends here, and {name} has failed it. " + CAME + " Then, in 80 words, how they are turned away and brought down to the {gate}, where it is {later} by then, and the one thing said to them there."
 ANSWERS = """You read what somebody does at one moment of a climb that tries them. What is it: DOWN, BODY or WORD?
@@ -57,9 +49,21 @@ WORD: what they say, ask, admit, lie about, promise, sign, give, take, refuse or
 OFFER = """This is the trial. Each of the four settles the moment: something done or said to someone, never a question to learn more. Each is what a different kind of person would do here, for a real reason and at a real cost, and none is hinted to be right."""
 
 
-def begin(one: dict, line: int) -> None:
-    """``line`` is where the climb starts in the story; everything after it is read at the end."""
-    one["data"].update(trial="climbing", climb={"event": 0, "stumbles": 0, "pulls": mortal.chance.sample(PULLS, EVENTS), "faces": mortal.chance.sample(FACES, EVENTS), "from": line})
+@lru_cache(maxsize=8)
+def _events(key: str) -> dict[str, list[tuple[str, str]]]:
+    """What may happen in each place of the trial, each with a mark: + if it is about the climber's own past."""
+    return {place: re.findall(r"^([-+]) (.+)$", body, re.M) for place, body in re.findall(r"^## (.+)\n((?:[-+] .+\n)+)", (mortal.REGIONS / f"{key}_trial.md").read_text(encoding="utf-8"), re.M)}
+
+
+def begin(world, one: dict, line: int, land: dict) -> None:
+    """``line`` is where the climb starts in the story; everything after it is read at the end.
+    The way up is empty: whoever others met on theirs is gone from there, and so is what was noted of it. Those who live by their fists have a life of their own."""
+    every, stages = _events(land["key"]), land["trial"]
+    for place in (found for spot in stages for found in world.things("kind='place' AND name=?", spot["place"])):
+        world.forget(place["id"])
+        for each in world.things("kind='person' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
+            world.change(each["id"], place=None)
+    one["data"].update(trial="climbing", climb={"event": 0, "stumbles": 0, "from": line, "events": [each for spot in stages for each in mortal.chance.sample(every[spot["place"]], EVENTS // len(stages))]})
 
 
 def true(scene, coming: int) -> list[str]:
@@ -79,13 +83,14 @@ def words(scene) -> dict:
     """What the prompts have to know. ``event`` is the last one written, 0 before the first."""
     land, climb = scene.land, scene.actor["data"]["climb"]
     spot, after = stage(land, max(climb["event"], 1)), stage(land, min(climb["event"] + 1, EVENTS))
-    coming = min(climb["event"], EVENTS - 1)
+    coming, name = min(climb["event"], EVENTS - 1), scene.actor["name"]
+    mark, event = climb["events"][coming]
     moved = f"They are still in {after['place']}." if after is spot else (f"Hours have gone by, and it is {after['hour']}. The way up has brought them out of {spot['place']} and into {after['place']}, the next part of the trial. "
                                                                            f"{after['about']} What it does: {after['work']} Open with how they come in there.")
     later = next((each["hour"] for each in land["trial"][land["trial"].index(spot) + 1:]), "dawn")
-    return {**spot, "later": later, "name": scene.actor["name"], "sect": land["sect"], "gate": land["gate"], "host": land["host"], "moved": moved,
-            "pull": climb["pulls"][coming], "face": climb["faces"][coming],
-            "ties": "\n".join(f"- {each}" for each in true(scene, coming))}
+    return {**spot, "later": later, "name": name, "sect": land["sect"], "gate": land["gate"], "host": land["host"], "moved": moved,
+            "event": event.format(name=name), "head": "" if after is spot else f"◇ {after['hour'].capitalize()}, {after['place']}",
+            "whose": (OWN if mark == "+" else OTHERS).format(name=name, ties="\n".join(f"- {each}" for each in true(scene, coming)))}
 
 
 def rule(scene, rolls: list[dict]) -> str:
@@ -95,12 +100,13 @@ def rule(scene, rolls: list[dict]) -> str:
     return (FRAME + (CAME + STAY if scene.actor["data"]["climb"]["event"] else FIRST)).format(**words(scene))
 
 
-def then(scene, rolls: list[dict]) -> str:
-    """What it is asked for after that, to be told as one passage. Asked for together, the second half was often left out."""
+def then(scene, rolls: list[dict]) -> tuple[str, str]:
+    """What it is asked for after that, to be told as one passage, and the line that stands between where the next part of the trial begins."""
     one = scene.actor
     if not one["data"]["climb"]["event"] or lost(one, failed(rolls)):
-        return ""
-    return (LAST if last(one) else NEXT).format(**words(scene))
+        return "", ""
+    known = words(scene)
+    return (LAST.format(**known), "◇ At dawn") if last(one) else (NEXT.format(**known), known["head"])
 
 
 def answered(scene, does: str, ask) -> bool:

@@ -194,6 +194,12 @@ class World:
         if kind == "fact":
             self._index(f"n{cursor.lastrowid}", f"{self.thing(thing_id)['name']}: {text}")
 
+    def forget(self, thing_id: int) -> None:
+        """Strike whatever was noted of a thing."""
+        for row in self.rows("SELECT id FROM note WHERE thing=? AND kind='fact'", thing_id):
+            self._drop(f"n{row['id']}")
+        self.db.execute("DELETE FROM note WHERE thing=? AND kind='fact'", (thing_id,))
+
     def notes(self, thing_id: int, kind: str, limit: int = 8) -> list[str]:
         return [row["text"] for row in self.rows(
             "SELECT text FROM (SELECT id,text FROM note WHERE thing=? AND kind=? ORDER BY id DESC LIMIT ?) ORDER BY id",
@@ -258,9 +264,12 @@ class World:
 
     # Finding old records again
 
-    def _index(self, ref: str, text: str) -> None:
+    def _drop(self, ref: str) -> None:
         self.db.execute("DELETE FROM words WHERE ref=?", (ref,))
         self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
+
+    def _index(self, ref: str, text: str) -> None:
+        self._drop(ref)
         self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
 
     def shelve(self, pages: dict[str, str]) -> None:
@@ -268,8 +277,7 @@ class World:
         kept = {row["ref"]: row["text"] for row in self.rows("SELECT ref,text FROM words WHERE ref GLOB 'p:*'")}
         with self.saving():
             for ref in kept.keys() - pages.keys():
-                self.db.execute("DELETE FROM words WHERE ref=?", (ref,))
-                self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
+                self._drop(ref)
             for ref, text in pages.items():
                 if kept.get(ref) != text:
                     self._index(ref, text)
