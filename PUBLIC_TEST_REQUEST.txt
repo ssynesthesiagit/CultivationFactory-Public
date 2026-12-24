@@ -1,0 +1,7 @@
+APP/tests/test_agent_seats.py
+APP/tests/test_bible_entries.py
+APP/tests/test_public_ci_shard_guard.py
+APP/tests/test_r6_6_7_combat_presentation_architecture.py
+APP/tests/test_reference_not_imported.py
+APP/tests/test_story_world.py
+APP/tests/test_tabletop_fight_opening_log.py

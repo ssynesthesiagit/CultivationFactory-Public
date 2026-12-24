@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, table, treasures, trial
+from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, table, treasures, trial, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -89,6 +89,13 @@ class Sheets:
 LEFT = pace.left
 
 
+def begun():
+    """What a table does by itself when it opens is over: it writes into the world, and draws from the same luck."""
+    for thread in threading.enumerate():
+        if "_wake" in thread.name:
+            thread.join()
+
+
 @pytest.fixture
 def play(tmp_path, monkeypatch):
     """A table whose game master answers from a script: one passage, then its records, for each turn."""
@@ -150,9 +157,7 @@ def play(tmp_path, monkeypatch):
                 assert not script, "the turn asked fewer times than expected"
             return out
 
-    for thread in threading.enumerate():
-        if "_wake" in thread.name:  # the table's own start is over before a test begins: it draws from the same luck
-            thread.join()
+    begun()
     return Play()
 
 
@@ -384,6 +389,7 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
     assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other
     theirs = table.Table(tmp_path / "story", Sheets(), 1).world  # a character sheet belongs to the life that woke with it, until that life is deleted
+    begun()
     keeper = theirs.things("kind='person'")[0]
     with theirs.saving():
         theirs.change(other, data=theirs.thing(other)["data"] | {"project": "theirs"})
@@ -744,7 +750,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     seen = play.act(who, *blows)
     assert "FIGHT | who" in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
-    assert sheets.fights == [(["Kuang Ren"], [my], "YARD", True)] and seen["fight"]["match"] == "MATCH-1"
+    assert sheets.fights == [(["Kuang Ren"], [my], "YARD", by_hand) for by_hand in (False, True)] and seen["fight"]["match"] == "MATCH-2"
     ren, pill = world.named("Kuang Ren", "person"), {"kind": "consumable", "item_name": "Nine-Breath Recovery Pill"}
     with world.saving():
         mine, more, his = (treasures.lay(world, treasures.made(pill, uses), holder, "empire") for uses, holder in ((1, who["player"]), (3, who["player"]), (2, ren["id"])))
@@ -756,7 +762,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     me = world.thing(who["player"])["data"]
     assert [world.thing(one)["data"]["uses"] for one in (mine, more, his)] == [0, 2, 1] and "Nine-Breath Recovery Pill: " in play.asked[-2]  # both used what they carried, and the game master is told what it does
     assert (world.thing(more)["holder"], world.thing(his)["holder"]) == (who["player"], ren["id"])  # what is left stays where it was
-    assert "Iron Palm." in play.asked[-2] and "is for" in play.asked[-2] and not seen["fight"] and len(sheets.fights) == 1
+    assert "Iron Palm." in play.asked[-2] and "is for" in play.asked[-2] and not seen["fight"] and len(sheets.fights) == 2
     assert (me["hurt"], me["spent"]) == (sheets.of(world.thing(who["player"]))["hp"] - 3, 1) and world.bond(ren["id"], who["player"]) == -2
     seen = play.act(who, "He limps away.", "TIME | 1 minute", text="I let him go.")
     assert world.bond(ren["id"], who["player"]) == 1 and seen["standing"]["attained"] == before + (50 + 25) * 2
@@ -842,6 +848,21 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert has(play.act(who, "Nobody saw.", f"TIME | 1 minute\nITEM | {wonder['name']} | from the shelf | you", text="I slip it up my sleeve.")) == [wonder["name"]]
     seen = play.act(who, "He drops.", "TIME | 1 minute\nGONE | Old Hu | killed by a falling beam")
     assert next(one["at"] for one in seen["known"] if one["name"] == blade["name"]) == seen["place"]["name"]
+    with world.saving():
+        treasures.lay(world, pill, seen["place"]["id"], "empire")  # nobody has told them what it is called
+    monkeypatch.setattr(pace, "left", LEFT)
+    scene_is(play, who, 1)
+    seen = play.act(who, f"The {blade['name']} comes free, and so does the pill.", "It rains.", f"TIME | 1 minute\nITEM | {blade['name']} | from under him | you\nITEM | {pill['name']} | from under him | you", "now in your hand | YOU", "now in your hand | YOU", text="I pull it from under him.")
+    assert set(has(seen)) == {wonder["name"], blade["name"], f"{pill['name']} (2 left)"} and "◇" in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")  # the story has gone on from there before it was written down
+
+
+def comes(play, who, what):
+    """The morning of the next such day."""
+    world = play.game.world
+    day = next(day for day in range(world.now // 1440 + 1, 999) if days.great(day * 1440) == what)
+    with world.saving():
+        world.set("clock", day * 1440 + 9 * 60)
+    return play.act(who, "Rain.", "TIME | 1 minute")["great"]
 
 
 def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, monkeypatch):
@@ -851,14 +872,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     who, world = disciple(play, merit=60)
     sheets, has = world.bodies, lambda seen: [one["name"] for one in seen["you"]["items"] if "treasure" in one][1:]
 
-    def comes(what):
-        """The morning of the next such day."""
-        day = next(day for day in range(world.now // 1440 + 1, 99) if days.great(day * 1440) == what)
-        with world.saving():
-            world.set("clock", day * 1440 + 9 * 60)
-        return play.act(who, "Rain.", "TIME | 1 minute")["great"]
-
-    held = comes("bouts")
+    held = comes(play, who, "bouts")
     assert held["open"] and held["name"] in play.asked[-2] and held["prize"]["name"] in play.asked[-2]
     my = world.thing(who["player"])["name"]
     sheets.goes = {"won": 0, my: {"hp": 1}}
@@ -873,7 +887,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert seen["standing"]["merit"] == 60 + 3 + 5 + 9
     assert has(seen) == [held["prize"]["name"]] and seen["great"]["what"] == "opening"
 
-    comes("opening")
+    comes(play, who, "opening")
     board = play.game.view(who["party"], who["player"])["standing"]["board"]
     assert len(board) == 4 and board[0]["place"] in standing.errands("empire", "openings")[board[0]["title"]]["place"]
     seen = play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=board[0]["title"])
@@ -882,7 +896,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert "In the middle of it something comes to light" in play.asked[-2] and "has come for it as well" in play.asked[-2]
     play.act(who, "You turn back.", "The way home.", "TIME | 1 hour\nLEFT | went home")
 
-    held = comes("sale")
+    held = comes(play, who, "sale")
     monkeypatch.setattr(great, "WANTED", (.5, .5))
     seen = play.act(who, "A counter.", "TIME | 1 hour", kind="sale", text="")
     first, merit = seen["great"], seen["standing"]["merit"]
@@ -902,17 +916,18 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
 
     before = world.one("SELECT max(id) m FROM event")["m"]
     with world.saving():
-        world.set("clock", world.now + days.SEASON * 1440)
+        world.set("clock", world.now + 2 * days.SEASON * 1440)
     play.act(who, "Rain.", "TIME | 1 minute")
     news = " ".join(row["text"] for row in world.rows("SELECT text FROM event WHERE id>?", before))
     assert all(words in news for words in ("won The Threshing", "at The Sleeve Sale", "from where it had opened for a day"))
+    assert any(end in news for one in war.wars("empire") for end in one["ends"])
 
     with world.saving():
         world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "sectless", "coin": 10**6}, place=world.named("The Green Lamp", "place")["id"])
         world.change(who["party"], place=world.named("The Green Lamp", "place")["id"])
-    held = comes("bouts")
-    play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="")
+    held = comes(play, who, "bouts")
     sheets.goes = {"won": 1}
+    play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="")
     for left in (2, 1, 0):  # beaten in the first round, they see the others go on
         seen = play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
         assert not left or seen["fight"]["mine"] is None and not seen["fight"]["joins"] and "is out of" in "".join(play.asked)
@@ -923,10 +938,65 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert curio["name"] in has(seen) and curio["cost"]["text"] == mortal.coins(coin - seen["you"]["coin"]) != "0 CC"
     play.act(who, "Morning.", "TIME | 8 hours")
     assert [row["text"].split(" won")[0] for row in world.rows("SELECT text FROM event WHERE text LIKE '% won Low Water %' AND at>?", world.now - 3 * 1440)] == [champion]
-    comes("bouts")
+    comes(play, who, "bouts")
     seen = play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="Watch")
     assert seen["fight"]["mine"] is None and seen["you"]["name"] not in str(seen["fight"])
     assert not play.act(who, "The street.", "TIME | 1 minute\nGO | Kiln Street | wet | Baizha")["fight"]  # and it goes on without them
+
+
+def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play, merit=60)
+    sheets, my = world.bodies, world.thing(who["player"])["name"]
+    push = lambda: play.act(who, "Blood.", "TIME | 1 minute", kind="fight", text="")
+    said = lambda: [row["text"] for row in world.rows("SELECT text FROM event WHERE at>=? ORDER BY id", world.now - 1440)]
+
+    held = comes(play, who, "war")
+    this = next(one for one in war.wars("empire") if one["event"] == held["name"])
+    assert held["open"] and held["about"] == this["about"] and f"{held['name']}, today" in play.asked[-2]
+    seen = play.act(who, "A dike.", "TIME | 1 minute", kind="war", text="")
+    assert seen["place"]["name"] == this["place"] and world.now % 1440 // 60 == this["hour"] and seen["great"]["left"] == this["strong"]
+    (_, *allies), foes = (side.replace(" and ", ", ").split(", ") for side in seen["fight"]["names"])
+    assert len(allies) == len(foes) == 3 and not seen["fight"]["bout"]
+    assert play.act(who, "They wait.", "TIME | 1 minute", text="I look at the water.")["fight"] == seen["fight"]  # whoever is next waits
+    friend = {"party": who["party"], "player": play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"]}
+    assert not play.act(friend, "She spits.", "TIME | 1 minute", text="I spit in the water.")["fight"] and play.game.view(who["party"], who["player"])["fight"] == seen["fight"]  # also while a friend does something
+    for number in (2, 3):
+        seen = push()
+        assert seen["great"]["number"] == number and seen["great"]["left"][1] < this["strong"][1] and not any(foe in seen["fight"]["names"][1] for foe in foes)
+        assert ("leads them all" in play.asked[-2]) == (number == 3) and "Further along, " in play.asked[-2]
+    seen = push()
+    assert len(sheets.fights) == 9 and seen["standing"]["merit"] == 60 + 9 and not seen["fight"] and this["ends"][1] in said()
+    others = [[one["id"] for one in map(world.named, side) if not one["state"]] for (ours, foes, *_) in sheets.fights if my not in ours for side in (ours, foes)]
+    with world.saving():  # the game master has written down that some who fought further along are here
+        for each in (sum(others[::2], [])[0], sum(others[1::2], [])[0]):
+            world.change(each, place=seen["place"]["id"])
+    assert any(why in play.asked[-2] for why in this["whys"]) and all(world.bond(world.named(ally, "person")["id"], who["player"]) > 0 for ally in allies)
+    there = lambda: {one["name"] for one in world.rows("SELECT name FROM thing WHERE kind='person' AND place=?", seen["place"]["id"])}
+    stood = there()
+    play.act(who, "The street.", "TIME | 1 minute\nGO | Merit Hall")
+    assert stood >= set(allies) and len(stood - there()) == 8  # whoever stood or lay there is gone, once nobody looks
+
+    comes(play, who, "war")
+    sheets.goes = {"won": None}
+    seen = play.act(who, "A road.", "TIME | 1 minute", kind="war", text="")
+    fights, again = len(sheets.fights), push()
+    assert again["fight"]["names"] == seen["fight"]["names"] and again["you"]["hp"] == 1 and len(sheets.fights) == fights + 3  # nobody fell, and it goes on between the same people
+    sheets.goes = {"won": 1}
+    with world.saving():  # so that what was fought ahead is fought again
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"hurt": 1})
+    seen = push()
+    assert not seen["fight"] and not seen["great"].get("strong") and seen["standing"]["merit"] == 69 and "goes over them and on" in play.asked[-2]
+    assert any(end in said() for one in war.wars("empire") for end in one["ends"])
+
+    with world.saving():
+        world.change(who["player"], data={key: value for key, value in world.thing(who["player"])["data"].items() if key not in ("dying", "hurt")}, place=world.named("Merit Hall", "place")["id"])
+    comes(play, who, "war")
+    where = play.act(who, "A wall.", "TIME | 1 minute", kind="war", text="")["place"]["name"]
+    play.act(friend, "Up the bank.", f"TIME | 1 minute\nGO | Bank above {where} | mud | Baizha")  # where one goes, both go
+    seen = play.game.view(who["party"], who["player"])
+    assert seen["place"]["name"].startswith("Bank above") and not seen["fight"] and not seen["great"].get("strong") and any(end in said() for one in war.wars("empire") for end in one["ends"])
 
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):

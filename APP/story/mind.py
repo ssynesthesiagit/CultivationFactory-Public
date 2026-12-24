@@ -103,7 +103,7 @@ def _begin_spirit(one: dict, embed, others: list[str]) -> None:
         every = dict(spirits.years(stage))
         for case in _new(every, count, others):
             own["older"].append(f"{case} {every[case][_alone(own['being'])]}")
-            lives(one, own["older"][-1:], embed)
+            lives([(one, own["older"][-1])], embed)
     others += own["older"]
 
 
@@ -178,17 +178,15 @@ def acts(scene, words: str) -> str:
     return ACTS.format(name=spoken[0]["name"], how=will(scene, spoken[0], words), player=scene.actor["name"])
 
 
-def lives(one: dict, lines: list[str], embed) -> None:
-    """This has happened to them, and they are a little different after it."""
-    for meant in meanings(lines, embed):
+def lives(happened: list[tuple[dict, str]], embed) -> None:
+    """This has happened to these people, one thing after the other, and they are a little different after it."""
+    for (one, _), meant in zip(happened, meanings([line for _, line in happened], embed)):
         one["data"]["being"] = live(one["data"]["being"], hear(meant))
 
 
 def grow(scene, passage: str, embed) -> list[dict]:
     """After a passage: whoever was in it has lived through it. Returns those who changed."""
-    changed = []
-    for one in scene.people():
-        if seen := [part for part in passage.split("\n\n") if named(one["name"], part)]:
-            lives(one, seen, embed)
-            changed.append(one)
-    return changed
+    seen = [(one, part) for one in scene.people() for part in passage.split("\n\n") if named(one["name"], part)]
+    if seen:
+        lives(seen, embed)
+    return list({one["id"]: one for one, _ in seen}.values())

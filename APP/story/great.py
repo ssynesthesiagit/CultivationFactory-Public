@@ -1,4 +1,5 @@
-"""The great days of a season, for whoever has qi: a run of bouts, and a sale. What opens for a day is an errand (standing.py).
+"""The great days of a season, for whoever has qi: a run of bouts, and a sale. What opens for a day is an errand (standing.py), and a war
+has a file of its own (war.py).
 
 The land's file says what is held for each standing, where and by whom. The game draws the prize and the lots, and who comes: the
 cultivators of the town, and strangers who stay in the world afterwards. The bouts are fought like any other (fight.py): eight go
@@ -10,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from . import days, mind, mortal, standing, treasures
+from . import days, mind, mortal, standing, treasures, war
 from .world import DAY, HOUR, clock_label
 
 ROUNDS = 3  # of eight people, one is left
@@ -57,10 +58,12 @@ def coming(scene) -> dict | None:
     for left in range(days.SEASON):
         what = days.great(at := world.now + left * DAY)
         if what == "opening" and (opens := standing.opening(scene, at)) and opens["title"] not in data.get("served", []):
-            return {"what": what, "left": left, "name": opens["title"], "at": opens["place"], "about": opens["about"], "prize": None}
+            return {"what": what, "left": left, "name": opens["title"], "at": opens["place"], "about": opens["about"], "talk": opens["about"], "prize": None}
+        if what == "war" and (world.setting("held") or {}).get((this := war.breaks(world, scene.land, at))["place"]) != at // DAY:
+            return {"what": what, "left": left, "name": this["event"], "at": this["place"], "about": this["about"], "talk": this["before" if left else "about"], "prize": None}
         if what in kind and (world.setting("held") or {}).get(kind[what]["at"]) != at // DAY:
             offered = days.offered(world, kind[what]["at"], at, scene.actor["body"]["level"])
-            return {**{key: kind[what][key] for key in ("name", "at", "about")}, "what": what, "left": left, "prize": offered[-1], "offered": offered}
+            return {**{key: kind[what][key] for key in ("name", "at", "about")}, "talk": kind[what]["about"], "what": what, "left": left, "prize": offered[-1], "offered": offered}
     return None
 
 
@@ -73,7 +76,7 @@ def page(scene) -> str:
     if busy(scene) or not standing.of(scene) or not standing.home(scene) or not (day := coming(scene)):
         return ""
     best = f" The best of what is there: {treasures.told([day['prize']])}" if day["prize"] else ""
-    return f"WHAT EVERYBODY HERE WAITS FOR\n{day['name']}, {_when(day['left'])}, at {day['at']}: {day['about']}{best}"
+    return f"WHAT EVERYBODY HERE WAITS FOR\n{day['name']}, {_when(day['left'])}, at {day['at']}: {day['talk']}{best}"
 
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:
@@ -83,31 +86,33 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
     where = f"{day['name']} {day['at']} "
     if day["what"] == "sale":
         return {day["name"]: ("sale", where + "sale auction bid", "")}
+    if day["what"] == "war":
+        return {f"Go out to {day['name']}": ("war", where + "war battle fight line out join stand", "")}
     return {f"Fight in {day['name']}": ("bouts", where + "bouts ring enter fight name", ""), f"Watch {day['name']}": ("bouts", where + "bouts ring watch look", "")}
 
 
 def busy(scene) -> dict | None:
-    return scene.actor["data"].get("ring") or scene.actor["data"].get("sale")
+    """What the character is in the middle of."""
+    data = scene.actor["data"]
+    return data.get("ring") or data.get("war") or data.get("sale")
+
+
+def waits(scene) -> dict | None:
+    """The character whose next fight, in the ring or in a war, waits for them, whatever they and their friends do before it."""
+    whose = scene.party["data"].get("fight", {}).get("who")
+    return next((one for one in scene.players if one["id"] == whose and ("ring" in one["data"] or "war" in one["data"])), None)
 
 
 # Who comes, and who leaves
 
 def _gather(scene, event: dict, levels: list[int], marks: list[dict]) -> dict:
-    """Everybody comes together. For each of these levels there is somebody from the town who is in one piece, or a stranger."""
-    world, land, one = scene.world, scene.land, scene.actor
+    """Everybody comes together."""
+    world = scene.world
     world.set("clock", max(world.now, world.now // DAY * DAY + event["hour"] * HOUR))
     days.over(world, event["at"], world.now // DAY)  # it may go on past midnight, and nobody else holds it then
     scene.on_go(marks, event["at"])
-    low = max(1, one["body"]["level"] // 5 * 5)
-    here = [each for each in days.able(world, land, scene.place["id"], low, low // 5 * 5 + 4) if world.now - each["data"].get("fought", -DAY) >= DAY]
-    mortal.chance.shuffle(here)
-    guests, homes = [], {}
-    for level in levels:
-        fit = next((each for each in here if mind.level(each) == level and each["id"] not in guests), None)
-        if not fit:
-            fit = scene.stranger(event["comer"], level, 13 + 4 * level + mortal.chance.randrange(4), world.named(standing.of(scene).get("mat") or standing.of(scene)["at"], "place")["id"])
-        guests.append(fit["id"])
-        homes[fit["id"]] = fit["place"]
+    homes = {each["id"]: each["place"] for each in standing.company(scene, levels)}
+    guests = list(homes)
     if host := world.named(event["host"], "person"):
         homes[host["id"]] = host["place"]
     for each in homes:
@@ -117,11 +122,11 @@ def _gather(scene, event: dict, levels: list[int], marks: list[dict]) -> dict:
 
 
 def _part(scene, now: dict) -> None:
-    """It is over, and whoever came goes home."""
+    """It is over, and whoever came goes home. Those who came against the town have none here."""
     world = scene.world
     for guest, home in now["homes"].items():
         if (one := world.thing(int(guest)))["place"] == now["at"] and not one["state"]:
-            world.change(one["id"], place=home)
+            world.change(one["id"], place=home) if home else war.off(world, one)
 
 
 # The bouts
@@ -137,10 +142,7 @@ def enter(scene, marks: list[dict], how: str) -> str:
     low = max(1, level // 5 * 5)
     less, more = max(low, level - 1), min(low // 5 * 5 + 4, level + 1)
     ring = {**_gather(scene, event, [level] * (not plays) + [less, level, level, less, level, more, more], marks), "round": 0, "prize": prize}
-    guests = [world.thing(guest) for guest in ring["guests"]]
-    for guest in guests:
-        world.change(guest["id"], data={**guest["data"], "level": mind.level(guest)})
-    field = [one] * plays + guests
+    field = [one] * plays + [world.thing(guest) for guest in ring["guests"]]
     one["data"]["ring"] = ring | {"field": [each["id"] for each in field], "front": field[0]["id"]}
     _next(scene, field[1])
     known = lambda each: each["name"] if each is one else f"{each['name']} ({each['about'].rstrip('.')})"
@@ -152,10 +154,15 @@ def _next(scene, foe: dict) -> None:
     scene.party["data"]["fight"] = {"who": scene.actor["id"], "sides": [[scene.actor["data"]["ring"]["front"]], [foe["id"]]], "bout": True}
 
 
-def meanwhile(scene) -> list[list[list[int]]]:
-    """Who else fights it out, round by round: of each of these groups one is left, and meets whoever has won before the player's eyes."""
-    ring = scene.actor["data"].get("ring")
-    return [[[each] for each in ring["field"][first:2 * first]] for first in (2, 4)[ring["round"]:]] if ring else []
+def meanwhile(scene) -> tuple[list, list]:
+    """Who else fights it out: those whose end is told together with what the player sees next, and those of later on.
+    Of each group in the ring one is left, and meets whoever has won before the player's eyes. In a war, whoever stands further along."""
+    whose = (waits(scene) or scene.actor)["data"]
+    if "war" in whose:
+        return whose["war"]["knots"][1:], []
+    ring = whose.get("ring")
+    groups = [[[each] for each in ring["field"][first:2 * first]] for first in (2, 4)[ring["round"]:]] if ring else []
+    return groups[:1], groups[1:]
 
 
 def fought(scene, marks: list[dict], front: dict, beside: list[dict]) -> str:
@@ -252,7 +259,9 @@ def snatched(scene, name: str) -> dict | None:
 
 def now(scene) -> str:
     """What the game master has to know of it while the player does something else."""
-    one, world = scene.actor, scene.world
+    one, world = waits(scene) or scene.actor, scene.world
+    if "war" in one["data"]:
+        return war.now(world, one)
     if ring := one["data"].get("ring"):
         front, foe = (world.thing(each)["name"] for (each,) in scene.party["data"]["fight"]["sides"])
         return (WAITS if ring["front"] == one["id"] else STANDS).format(front=front, foe=foe, event=ring["event"], name=one["name"])
@@ -266,10 +275,24 @@ def now(scene) -> str:
 
 
 def after(scene) -> list[dict]:
-    """Whoever has left the place, or let half a day go by, is out of it."""
-    if not (now := busy(scene)) or scene.place["id"] == now["at"] and scene.world.now < now["until"] and not scene.actor["state"]:
+    """Whoever has left the place, or let half a day go by, is out of it, and friends go everywhere together."""
+    mine, marks = scene.actor, []
+    for scene.actor in scene.players:
+        marks += _out(scene)
+    scene.actor = mine
+    return marks
+
+
+def _out(scene) -> list[dict]:
+    if not (now := busy(scene) or scene.actor["data"].get("field")) or scene.place["id"] == now["at"] and scene.world.now < now["until"] and not scene.actor["state"]:
         return []
-    if "ring" in scene.actor["data"]:
+    if "war" in scene.actor["data"]:
+        war.ends(scene)
+    if field := scene.actor["data"].pop("field", None):
+        _part(scene, field)
+        if field is now:  # it was over, and they have only stayed until now
+            return []
+    elif "ring" in scene.actor["data"]:
         ring, last = scene.actor["data"].pop("ring"), scene.party["data"].pop("fight")["sides"][1][0]  # whoever wins, it is not somebody who is out already
         _part(scene, ring)
         days.takes(scene.world, scene.world.thing(last), ring["prize"], "bouts", _event(scene, "bouts"), scene.world.now)
@@ -281,6 +304,8 @@ def after(scene) -> list[dict]:
 def view(scene) -> dict | None:
     """What the page shows of it."""
     data, shown = scene.actor["data"], lambda each: {"name": treasures.label(each), "text": treasures.text(each)}
+    if "war" in data:
+        return war.view(data["war"])
     if ring := data.get("ring"):
         return {"name": ring["event"], "number": ring["round"] + 1, "of": ROUNDS, "prize": shown(ring["prize"])}
     if sale := data.get("sale"):
@@ -288,5 +313,5 @@ def view(scene) -> dict | None:
         return {"name": sale["event"], "lot": shown(lot), "asked": lot["asked"], "unit": unit, "has": int(standing.has(scene)), "number": sale["lot"] + 1, "of": len(sale["lots"])}
     if not (day := coming(scene)):
         return None
-    return {**{key: day[key] for key in ("what", "name", "at", "about", "left")}, "when": _when(day["left"]), "prize": day["prize"] and shown(day["prize"]),
+    return {**{key: day[key] for key in ("what", "name", "at", "left")}, "about": day["talk"], "when": _when(day["left"]), "prize": day["prize"] and shown(day["prize"]),
             "open": not day["left"] and day["what"] != "opening" and standing.home(scene) and "errand" not in data and "storm" not in data}

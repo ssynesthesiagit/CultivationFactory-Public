@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, days, great, mind, mortal, standing, treasures
+from . import arts, days, great, mind, mortal, standing, treasures, war
 from .world import DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
@@ -72,9 +72,9 @@ What these arts are: {used}
 BY = " while {name} stood by and watched"
 ORDER = """Now tell that fight as {name} {saw}, {words} words at most, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you"{part}. It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No round is ever mentioned, and nothing happens that is not written there."""
 OVER = "{beaten} {are} down, beaten and breathing, and the bout is over. Everybody has seen it."
-MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide: stop before that."
+MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide{when}."
 HURT = "{hurt}, on the side that won, {are} on the ground too, and alive, and {winner} sees to them."
-DRAWN = "Both are spent and still on their feet. They have let go of each other, and nothing is settled."
+DRAWN = "Both sides are spent, and neither could bring the other down. They have let go of each other, and nothing is settled."
 MANY = " Among so many, tell closely what is near {name}, and of the rest what they see of it between two breaths."
 COUNTS = "two three four five six seven eight nine ten".split()
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
@@ -143,8 +143,8 @@ def strikes(scene, words: str, ask, between: dict | None = None) -> str:
 
 
 def fighters(scene, ids: list[int]) -> list[dict]:
-    """The people of one side, the player's character among them with their body."""
-    return [scene.actor if each == scene.actor["id"] else scene.world.thing(each) for each in ids]
+    """The people of one side, the players' characters among them with their bodies."""
+    return [next((one for one in scene.players if one["id"] == each), None) or scene.world.thing(each) for each in ids]
 
 
 def side(scene, words: str) -> list[dict]:
@@ -259,11 +259,14 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
         else:
             each["body"], each["data"]["fought"] = world.bodies.of(each), world.now
             world.change(each["id"], data=each["data"])
+    at_war = "war" in one["data"]
     here, what, won = [*scene.ids, *(each["id"] for each in (*scene.people(), *everybody))], "a bout" if bout else "a fight", fought["won"]
     winners, beaten = sides if won != 1 else sides[::-1]
     result = f"{listed(winners)} " + (f"beat {listed(beaten)}" if won is not None else f"and {listed(beaten)} fought and neither could beat the other")
     world.happened(f"{result} in {what} at {place['name']}.", place=place["id"], region=scene.party["region"], reach="town", about=here)
     marks.append({"type": "" if one not in everybody else "got" if won is not None and one in winners else "gone", "text": f"{result} in {fought['rounds']} round{'s' * (fought['rounds'] != 1)}"})
+    if one in everybody and not (won is not None and one in beaten) and left[one["id"]]["hp"] <= 0:
+        mortal.heal(one, 1)  # the others have seen to them
     if won is None:
         end = DRAWN
     else:
@@ -277,15 +280,13 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
                 world.feels(each["id"], winner["id"], WON[bout], f"was beaten by them in {what}")
         if one in winners:
             marks += standing.gain(one, GAIN["rival" if min(bonds) <= HATE else "fight"] * sum(each["data"]["level"] for each in beaten) // len(winners))
-            if left[one["id"]]["hp"] <= 0:
-                mortal.heal(one, 1)  # the others have seen to them
         ends = [_lost(scene, marks, winner, bout)] if one in beaten else []
         others = [each for each in beaten if each is not one]
         if bout and others:
             ends.append(OVER.format(beaten=listed(others), are="is" if len(others) == 1 else "are"))
         elif not bout and one in winners:
             one["data"]["mercy"] = [each["id"] for each in others]
-            ends.append(MERCY.format(beaten=listed(others), are="is" if len(others) == 1 else "are", name=name))
+            ends.append(MERCY.format(beaten=listed(others), are="is" if len(others) == 1 else "are", name=name, when=", and until then they lie there" if at_war else ": stop before that"))
         elif not bout:
             ends += [_fate(scene, each, winner) for each in others]
         if hurt := [each for each in winners if each is not one and left[each["id"]]["hp"] <= 0]:
@@ -295,8 +296,10 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     if "ring" in one["data"]:
         end += great.fought(scene, marks, next(each for each in (*winners, *beaten) if won is not None or each is not one), beside)
     used = {art["name"]: art["about"] for art in (*(art for each in everybody for art in (*arts.known(each), *arts.form(each))), *things)}
+    if at_war:
+        end += war.fought(scene, marks, [fought, *beside])
     in_it, many = one in everybody, len(everybody) > 2
-    scene.tells = ORDER.format(name=name, words=320 if many or beside else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many
+    scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many
     return TOLD.format(ours=listed(sides[0]), foes=listed(sides[1]), by="" if in_it else BY.format(name=name), story=fought["story"], end="How it ended: " + end,
                        used=" ".join(f"{art}: {about}" for art, about in used.items() if art in fought["story"]) or "none but their hands and weapons.")
 

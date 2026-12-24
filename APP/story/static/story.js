@@ -283,7 +283,7 @@ function choice(text, { dao, shadow }) {
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
   const { sides, names, mine, joins, bout, match, over } = view.fight, does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.of && !view.great.lot ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
     el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]));
 }
 
@@ -553,9 +553,9 @@ function standing() {
 /** What is held next, or opens. On the day itself one can go there. */
 function greatDay(free) {
   const { what, name, about, at, when, prize, open } = view.great;
-  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}: eight fight it out, two by two, with an hour in between. Every bout you win is paid. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.` }[what]),
+  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}: eight fight it out, two by two, with an hour in between. Every bout you win is paid. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.`, war: `At ${at}. Three pushes, with an hour of quiet between them. You and whoever stands beside you fight in earnest, and the others around you do as well. If you stand to the end, it is paid.` }[what]),
     prize ? el("details", {}, el("summary", {}, what === "sale" ? "The best of it: " : "For winning all three: ", el("strong", {}, prize.name)), ...lines(prize.text)) : null,
-    free && open ? button({ bouts: "Put your name down", sale: "Go to the sale" }[what], () => send(what, "")) : null, free && open && what === "bouts" ? button("Only watch", () => send(what, "Watch"), "quiet") : null);
+    free && open ? button({ bouts: "Put your name down", sale: "Go to the sale", war: "Go out with them" }[what], () => send(what, "")) : null, free && open && what === "bouts" ? button("Only watch", () => send(what, "Watch"), "quiet") : null);
 }
 
 /** What the next level lets the character choose: an art, and at some levels a school of their path, or an insight or a higher score. */
