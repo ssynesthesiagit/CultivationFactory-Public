@@ -510,7 +510,6 @@ class CombatFightCreateRequest(CombatFightPreflightRequest):
 
 
 class CombatControllerModeRequest(StrictModel):
-    ai_tier: Literal["TRICKY", "MASTERMIND"] | None = None
     actor_id: str = Field(min_length=1, max_length=240)
     controller_mode: str = Field(pattern="^(MANUAL|SUGGESTED|LOCAL_AUTO|MANUAL_AI_BRIDGE|API_AUTO)$")
 

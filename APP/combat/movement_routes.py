@@ -329,16 +329,17 @@ def routes(engine, actor, distance, *, through=(), require_through=False, edge_a
     side alternative); real terrain, dragging and posture still cost normally.
     """
     from .needle import cell_id
-    from .voluntary_movement import path_allowed
+    from .voluntary_movement import approach_bar, path_allowed
 
     if not through:
         if engine._effective_speed(actor) <= 0:
             return {}
+        bar = approach_bar(engine, actor)
         found = engine.grid.reachable(actor.position, movement_ft=distance // engine._drag_multiplier(actor),
             occupied_cells=engine._occupied_cells_except(actor.entity_id),
             difficult_cells=engine._hostile_difficult_cells(actor), footprint=engine._footprint(actor))
         return {cell_id(cell): path for cell, (path, cost) in found.items()
-                if cell != actor.position and cost > 0 and path_allowed(engine, actor, path)}
+                if cell != actor.position and cost > 0 and path_allowed(engine, actor, path, bar=bar)}
 
     from .granted_movement import routes as native_routes, CrossingConstraint
     from .gate2_runtime_models import Position

@@ -104,3 +104,6 @@
 .tt-hovercard .tc-readable .tc-num { font-weight: 650; }
 .tt-hovercard .tc-lore > summary { cursor: pointer; font-size: 11px; color: var(--muted, #b9c2bb); font-style: italic; }
 .tt-hovercard .tc-lore > p { font-style: italic; color: var(--muted, #b9c2bb); }
+.player-card table { border-collapse: collapse; margin: .5em 0; }
+.player-card td { padding: .2em .5em; border: 1px solid var(--cf-line, #5a4a4e); vertical-align: top; }
+.player-card tr:first-child td { font-weight: 600; }

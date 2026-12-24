@@ -1,7 +1,6 @@
 // node --test APP/static/tabletop/board-terrain.test.mjs
 // Terrain on the real board, not just the exported helpers: the overlay toggle must redraw the
-// rules squares, each square must land on exactly one map square, and
-// hovering overlapping rules must explain every one of them.  board.js is driven through a small
+// rules squares, and each square must land on exactly one map square.  board.js is driven through a small
 // DOM stub, the same way zones.test.mjs drives the painted materials: no browser, no canvas pixels.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -130,13 +129,6 @@ function rulesSquareClasses(group) {
   return [...group.innerHTML.matchAll(/class="(tt-cell-[a-z]+)"/g)].map(match => match[1]);
 }
 
-// The board tooltip, after the pointer has rested on a square long enough for the card to appear.
-// The shared hover card hangs off document.body, not the board viewport.
-function hoverText(viewport, board, x, y) {
-  board.viewport.dispatch("pointermove", {clientX: x * CELL + CELL / 2, clientY: y * CELL + CELL / 2, buttons: 0});
-  return document.body.byClass("tt-zone-tip")[0]?.text() || "";
-}
-
 // ---------------------------------------------------------------- the maps under test
 const sectMap = JSON.parse(readFileSync(new URL('../../combat/maps/builtin-sect-trial-platform.json', import.meta.url), 'utf8'));
 
@@ -151,30 +143,5 @@ const coverRow = {type: "SIMPLE_COVER", look: "low_wall", cells: [[6, 2], [7, 2]
 const difficultRow = {type: "DIFFICULT", look: "scree", cells: [[7, 2]]};  // overlaps the cover at 7,2
 
 test('the board paints natural scenery for rule terrain and redraws the rules squares on the overlay toggle', async t => {
-
-});
-
-test('hovering a square explains every rule that applies to it', async t => {
-  await t.test('a square with both cover and difficult ground lists both', async () => {
-    await withDom(async () => {
-      const viewport = new StubElement("div");
-      const board = createBoard(viewport);
-      board.setMap(boardMap({terrain: [coverRow, difficultRow]}));
-      const text = hoverText(viewport, board, 7, 2);
-      assert.match(text, /Simple cover.*\+2 AC/s, 'the cover benefit is explained');
-      assert.match(text, /Difficult terrain.*one extra foot/s, 'the movement cost is explained too');
-    });
-  });
-
-  await t.test('a square with a single rule still explains only that rule', async () => {
-    await withDom(async () => {
-      const viewport = new StubElement("div");
-      const board = createBoard(viewport);
-      board.setMap(boardMap({terrain: [coverRow, difficultRow]}));
-      const text = hoverText(viewport, board, 6, 2);
-      assert.match(text, /Simple cover/);
-      assert.doesNotMatch(text, /Difficult terrain/, 'the neighbouring square\'s rule is not borrowed');
-    });
-  });
 
 });

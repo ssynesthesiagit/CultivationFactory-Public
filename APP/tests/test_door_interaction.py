@@ -29,16 +29,16 @@ def execute(session, candidate):
         target_ids=candidate.target_ids, destination=candidate.destination, option_ids=candidate.option_ids))
 
 
-def setup(tmp_path, *, owner_sheet=None, other_objects=(), **door_flags):
+def setup(tmp_path, *, owner_sheet=None, other_objects=(), walls=(), start=(3, 6), **door_flags):
     sheet = owner_sheet or {**SHEET, 'aspects_and_talents': {}}
     bundles = [compile_character(sheet, actor_id=actor) for actor in (ME, FOE)]
     service = CombatService(ROOT, tmp_path)
     arena = to_battlefield(normalize_map({'display_name': 'Door yard', 'width_squares': 12,
-        'height_squares': 12, 'objects': [{'id': 1, 'kind': 'door', 'name': 'Wooden door',
+        'height_squares': 12, 'walls': list(walls), 'objects': [{'id': 1, 'kind': 'door', 'name': 'Wooden door',
             'x': 4, 'y': 6, 'interaction': 'simple_door', 'door_open': 0,
             'door_locked': 0, 'door_jammed': 0, **door_flags}, *other_objects]}))
     mid = service._finish_factory_match(bundles, [ME, FOE], {ME: 'team:a', FOE: 'team:b'},
-        {ME: {'x': 3, 'y': 6}, FOE: {'x': 6, 'y': 6}}, arena, [ME], [FOE],
+        {ME: {'x': start[0], 'y': start[1]}, FOE: {'x': 6, 'y': 6}}, arena, [ME], [FOE],
         control_modes={ME: 'MANUAL', FOE: 'MANUAL'}, match_seed='DOORACT',
         display_name='Door yard', maximum_rounds=5)['match_id']
     session = service._load_session(mid)
@@ -264,3 +264,17 @@ def test_roster_creature_gets_general_interaction_without_compiled_ability(tmp_p
     assert candidate.source_definition_id not in session.engine.state.actors[H1_FOE].action_ids
     execute(session, candidate)
     cold(tmp_path, session)
+
+
+def test_a_computer_player_opens_the_door_between_it_and_its_enemy(tmp_path):
+    walls = [{'shape': 'rect', 'points': [[4, top], [5, bottom]], 'filled': True} for top, bottom in ((0, 6), (7, 12))]
+    service, session = setup(tmp_path, walls=walls, start=(1, 2))
+    mid = session.match_id
+    service.set_controller_mode(mid, actor_id=ME, controller_mode='LOCAL_AUTO')
+    for _ in range(12):
+        if service._load_session(mid).engine.state.objects[DOOR].component['door_open']:
+            break
+        service.local_step(mid, include_match=False)
+    engine = service._load_session(mid).engine
+    assert engine.state.objects[DOOR].component['door_open'] and engine.state.round_number == 1
+    assert engine._distance_actor_to_actor(engine.state.actors[ME], engine.state.actors[FOE]) <= 20

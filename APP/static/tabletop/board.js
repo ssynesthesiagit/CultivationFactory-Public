@@ -8,7 +8,7 @@ import {strikes as strikePictures} from "./strikes.js";
 import {BAKED, thing} from "../scene/map.js";
 import {doorMarkerAboveRoof} from "./object-presentation.js?v=rel6-2";
 import {afterimageGhostArt} from "./afterimage-ghost.js";
-import {groundCard, terrainTooltip} from "./ground-text.js?v=live-b3";
+import {groundCard} from "./ground-text.js?v=live-b3";
 import {createHoverCard, HOVER_OPEN_DELAY_MS} from "./hovercard.js?v=barheight-4";
 import {cellBounds, cellXY, hatchPath, labelAnchor, normalizeLight, outlinePath, cellOutline, zoneList, zoneLook, zoneTooltip, zonePresentation} from "./zones.js?v=r25x2";
 import {fogTokenCells, paintFogMask, roofPresentationPolygons} from "./fog_polygon.js?v=foglook3f";
@@ -138,7 +138,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       if (entry.animating) moving = true;
       if (data.hidden || data.object || data.item) continue;
       const [x, y] = standing(entry), half = Math.max(1, Number(data.size) || 1) / 2;
-      creatures.push([x + half, y + half, half + .35, entry.node.parentNode === highLayer ? 1 : 0]);
+      if (!entry.above) creatures.push([x + half, y + half, half + .35]);
       if (light) lamps.push({x: x + half, y: y + half, reach: light.radiusCells, full: light.level === "dim" ? 0 : light.radiusCells * .55, color: light.color});
     }
     for (const [id, entry] of zones) {
@@ -189,6 +189,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       }
       const perceived = !data.object && !data.item && !roofView.gm && roofView.seen && !data.hidden;
       const high = !data.object && !data.item && (creatureHeightFt(displayed) >= HIGH_FT || onRoof(map, displayed));
+      entry.above = high && !under;
       const home = (under ? perceived || marker : high) ? highLayer : data.object ? objectLayer : tokenLayer;
       if (node.parentNode !== home) { node.remove(); home.appendChild(node); }
     }
@@ -1015,7 +1016,6 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       ghost ? lastRemembered.cells[cell.y * map.width + cell.x]?.blockers || [] : [])
       .filter(stroke => !stroke.zone_id || !describedZones.has(stroke.zone_id))
       .map(stroke => stroke.name).filter(Boolean))] : [];
-    const terrain = shown ? ruleTerrainAt.get(`${cell.x},${cell.y}`) : null;
     const zoneOwnerName = entry => entry.owner || entry.zone?.owner_id || entry.zone?.applied_by || null;
     const leads = [];
     if (cell && !shown) {
@@ -1030,7 +1030,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     const move = movementTooltip(cell && movement?.destinations?.[`${cell.x},${cell.y}`]);
     // Every on-board square gets a card, so it can name its coordinate; off-board there is no square to name.
     if (!cell) { hideTip(); return; }
-    const key = `${cell?.x},${cell?.y}|${event.tokenId || ""}|${(found || []).map(entry => `${entry.zone.zone_id}:${entry.zone.duration_rounds ?? ""}:${entry.zone.created_round ?? ""}`).join("|")}|${(terrain || []).map(entry => entry.type).join("|")}|${ground ? ground.title : ""}|${JSON.stringify(move)}|${JSON.stringify(structures || [])}|${leads.join("|")}|${ghost ? "ghost" : ""}|${creatureMemory || ''}|${blockerNames.join("|")}`;
+    const key = `${cell?.x},${cell?.y}|${event.tokenId || ""}|${(found || []).map(entry => `${entry.zone.zone_id}:${entry.zone.duration_rounds ?? ""}:${entry.zone.created_round ?? ""}`).join("|")}|${ground ? ground.title : ""}|${JSON.stringify(move)}|${JSON.stringify(structures || [])}|${leads.join("|")}|${ghost ? "ghost" : ""}|${creatureMemory || ''}|${blockerNames.join("|")}`;
     const build = node => {
       node.replaceChildren();
       for (const line of leads) el("span", "tt-zone-tip-item", node).textContent = line;
@@ -1049,6 +1049,11 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         heading.textContent = title;
         heading.style.setProperty("--tt-zone-team", entry.edgeColor);
         for (const line of lines) el("span", "", item).textContent = line;
+        if (entry.zone.rules) {
+          const rules = el("details", "", item);
+          el("summary", "", rules).textContent = "Full rules";
+          rules.insertAdjacentHTML("beforeend", entry.zone.rules);
+        }
       }
       for (const card of structures || []) {
         const item = el('div', 'tt-zone-tip-item', node);
@@ -1064,14 +1069,6 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         const item = el("div", "tt-zone-tip-item tt-ground-tip", node);
         el("b", "", item).textContent = ground.title;
         for (const line of ground.lines) el("span", "", item).textContent = line;
-      }
-      for (const rule of terrain || []) {
-        const info = terrainTooltip(rule.type);
-        if (info) {
-          const item = el("div", "tt-zone-tip-item", node);
-          el("b", "", item).textContent = info.title;
-          el("span", "", item).textContent = info.line;
-        }
       }
       el("div", "tt-square-coord", node).textContent = squareCoordText(cell);
     };

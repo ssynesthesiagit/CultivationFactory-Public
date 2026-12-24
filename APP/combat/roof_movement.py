@@ -392,7 +392,7 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     """
     from . import flight
     from .falling import supported
-    from .voluntary_movement import fear_sources, blocking_source
+    from .voluntary_movement import approach_bar
     if (not eligible(engine, actor)
             or (not supported(engine, actor) and not can_hold(engine, actor))):
         return {}
@@ -411,7 +411,7 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     ceiling = max((roof.walk_ft // 5 for roof in surfaces(engine, actor)), default=0)
     if virtual:
         ceiling = max(ceiling, actor.position.z + allowance // engine.grid.square_size_ft)
-    fears = fear_sources(engine, actor)
+    bar = approach_bar(engine, actor)
     # Read-only search: this mover's occupancy and passage cost are fixed for every edge, so price them once.
     from .creature_passage import geometry, volume_geometry
     from .motion import repriced
@@ -443,7 +443,7 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
             key = (cell[:3], xyz)
             if key not in edge_cache:
                 edge_cache[key] = step_allowed(engine, actor, a, b, observed=True, occupied=occupied)
-            if not edge_cache[key] or (fears and blocking_source(engine, actor, a, b, sources=fears)):
+            if not edge_cache[key] or (bar is not None and bar(a, b) is not None):
                 continue
             cost = spent + flight.step_cost(engine, actor, a, b, 'climb', difficult, passage_difficult=passage_difficult)
             if cost > edge_limit(a, b):

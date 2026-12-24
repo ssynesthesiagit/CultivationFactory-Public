@@ -267,10 +267,17 @@ export function zoneSightText(profile, rules = {}) {
   return parts.join(' ');
 }
 
+const SHAPES = {sphere: "radius sphere", cylinder: "radius cylinder", cube: "cube", square: "square", cone: "cone", line: "line"};
+function sizeText({shape, size_ft: size, width_ft: width, height_ft: height, follows_owner: follows}) {
+  if (!SHAPES[shape] || !size) return "";
+  return `${size}-foot-${SHAPES[shape]}${shape === "line" && width ? `, ${width} feet wide` : ""}${shape === "cylinder" && height ? `, ${height} feet high` : ""}`
+    + (follows ? ", moves with its creator" : "");
+}
+
+// What the area does in this fight; its complete printed rules (zone.rules) fold out in the card.
 export function zoneTooltip(zone, look, {round = 0, owner = null, foe = null} = {}) {
-  const lines = [];
-  if (zone?.detail) lines.push(zone.detail);
   const profile = zone?.trigger_profile || {};
+  const lines = [sizeText(profile), zone?.reading].filter(Boolean);
   const numbers = profile.numbers || {};
   const wall = look.wall;
   if (wall?.blocksMovement && wall.seeThrough) lines.push("Wall: blocks movement and attacks; you can see through it");
@@ -291,6 +298,7 @@ export function zoneTooltip(zone, look, {round = 0, owner = null, foe = null} = 
   if (look.terrain.length) lines.push(capitalise(look.terrain.join(", ")));
   if (look.difficult === "hostile") lines.push(foe === true ? "Difficult terrain for you" : foe === false ? "Difficult terrain for your foes (not you)" : "Difficult terrain (for foes)");
   else if (look.difficult === "all") lines.push("Difficult terrain");
+  else if (profile.difficult) lines.push(`Difficult terrain for creatures marked by the ${profile.difficult.replace("marked:", "")}`);
   for (const trigger of profile.triggers || []) {
     const moments = (trigger.on || []).map(on => ({enter: "entering it", start: "starting a turn in it", end: "ending a turn in it",
       cross: "crossing it", technique: "using a technique inside it", prone: "falling Prone inside it"})[on] || "when its stated trigger occurs").join(" or ");
@@ -317,9 +325,6 @@ export function zoneTooltip(zone, look, {round = 0, owner = null, foe = null} = 
   if (left !== null) lines.push(left === 0 ? "Ending" : `${left} round${left === 1 ? "" : "s"} left`);
   if (look.concentration) lines.push("Concentration");
   if (owner || zone.applied_by) lines.push(`From ${owner || zone.applied_by}`);
-  // Forged areas lead with their placed geometry and saved trigger effects.
-  // The primary's printed delivery is background, explicitly original rules.
-  if (zone.source_detail) lines.push(zone.source_detail);
   return {title: look.name, lines};
 }
 

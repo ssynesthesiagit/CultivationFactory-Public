@@ -4074,7 +4074,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # action is its own separately named action, not a second "Standard" choice of the source action.
     from .action_variants import settle_families
     actions = settle_families(actions)
-    from .ai_tiers import tier_for_sheet
     hp_maximum = _require_maximum_hp(stats)
     hp_bonus = hp_maximum - _require_maximum_hp(base_sheet["ability_scores_and_statistics"]) if enhanced else 0
     initial_hp = (_json(stats.get("hit_points")) or {}).get("build_state_current") if hp_bonus else None
@@ -4084,7 +4083,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     initial_hp = None if initial_hp is None else initial_hp + refined_hp
     initiative = _json(stats.get("initiative")) or {}
     template = ActorTemplate(
-        ai_tier=tier_for_sheet(owner_sheet),
         entity_id=actor_id, display_name=str(identity.get("name") or identity.get("display_name") or "Factory character"),
         creature_types=printed_creature_types(identity),
         team_id="team:factory", primary_combatant=True,

@@ -724,8 +724,6 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
         if cell not in legal:
             legal[cell] = (0 <= cell[2] <= ceiling and movement_grid.volume_legal(cell, footprint=footprint, occupied_cells=occupied))
         return legal[cell]
-    from .voluntary_movement import fear_sources, blocking_source
-    fears = fear_sources(engine, actor)
     costs, parents, predecessors = {start: 0}, {}, {}
     queue = [(0, start)]
     neighbors = tuple(offset for offset in product((-1, 0, 1), repeat=3)
@@ -793,8 +791,6 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                 # creature still cannot pass a wall or a sub-width opening.
                 if restriction is not None and not restriction(position(cell), position(nxt)):
                     continue
-                if fears and blocking_source(engine, actor, position(cell), position(nxt), sources=fears):
-                    continue
                 if costs.get(nxt) == total:
                     predecessors[nxt].add(cell)
                 else:
@@ -846,14 +842,14 @@ def _roof_walking(engine, actor, allowance, path_selector=None, crossing=None, e
     two equally short roof approaches wins here too.
     """
     from .falling import supported
-    from .voluntary_movement import fear_sources, blocking_source
+    from .voluntary_movement import approach_bar
     if not allowance or not supported(engine, actor):
         return {}
     anchor = point(actor.position)
     start = (*anchor, crossing.phase(anchor)) if crossing is not None else anchor
     costs, parents, predecessors, positions = {start: 0}, {}, {}, {start: actor.position}
     queue = [(0, start)]
-    fears = fear_sources(engine, actor)
+    bar = approach_bar(engine, actor)
     # Read-only search: this mover's occupancy and passage cost are fixed for every edge, so price them once.
     from .creature_passage import volume_geometry
     from .motion import repriced
@@ -882,7 +878,7 @@ def _roof_walking(engine, actor, allowance, path_selector=None, crossing=None, e
                 continue
             if not step_allowed(engine, actor, a, b, observed=True, occupied=occupied):
                 continue
-            if fears and blocking_source(engine, actor, a, b, sources=fears):
+            if bar is not None and bar(a, b) is not None:
                 continue
             cost = spent + step_cost(engine, actor, a, b, passage_difficult=difficult)
             if cost > (edge_limit(a, b) if edge_limit else allowance):

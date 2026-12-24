@@ -5,8 +5,7 @@ from itertools import combinations
 import pytest
 
 from combat import attack_modes, senses
-from combat.ai_plays import Situation
-from combat.ai_tactics import TurnPlan
+from combat.ai_worth import Worth
 from combat.canonical import canonical_sha256
 from combat.flanking import flanks
 from combat.footprints import ActorFootprintDefinition, standard_actor_footprint
@@ -330,12 +329,7 @@ def test_a_typed_ranged_crossing_zone_penalizes_only_long_shots_through_it(tmp_p
     assert ("DISADVANTAGE" in preview) == (expected == "DISADVANTAGE")
 
 
-@pytest.mark.parametrize("personal", [False, True])
-def test_both_ai_scorers_use_the_native_flanking_squares(trio, monkeypatch, personal):
-    if personal:
-        monkeypatch.setenv("CF_COMBAT_AI_SLICES_1_2", "1")
-    else:
-        monkeypatch.delenv("CF_COMBAT_AI_SLICES_1_2", raising=False)
+def test_the_computer_counts_the_flanking_squares_the_rules_count(trio):
     engine, actor, ally, target = trio
     actor.position, ally.position = p(3, 5), p(6, 6)
     engine.state.current_actor_id = actor.entity_id
@@ -343,12 +337,7 @@ def test_both_ai_scorers_use_the_native_flanking_squares(trio, monkeypatch, pers
     engine._system_start_turn()
     policy, _ = PolicyLibrary(ROOT).for_actor(actor.entity_id)
     context = build_decision_context(engine, policy, for_ai=True)
-    plan = TurnPlan(context)
-    situation = Situation(context, plan)
-    baseline = TurnPlan(context.model_copy(update={"tactics": {**context.tactics, "flank_positions": {}}}))
+    worth, plain = Worth(context), Worth(context.model_copy(update={"tactics": {**context.tactics, "flank_positions": {}}}))
     for destination, expected in ((p(4, 4), True), (p(4, 5), False)):
-        move = next(c for c in context.legal_candidates if c.kind == "MOVE" and c.destination == destination)
-        projected = actor.model_copy(update={"position": destination})
-        assert flanks(engine, projected, target) is expected
-        assert situation.features(move)["flank"] == 8 * expected
-        assert plan.movement_value(move) - baseline.movement_value(move) == expected * plan.weights.get("ally_support", 1)
+        assert flanks(engine, actor.model_copy(update={"position": destination}), target) is expected
+        assert (worth.place(destination)[0] > plain.place(destination)[0]) is expected

@@ -70,7 +70,7 @@ function paintName() {
 // What else the fight can change: who plays the character, and what it holds and wears.
 function paintLive() {
   const s = sheet.summary, held = actor?.equipment_state;
-  put($("char-sub"), [`CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size, actor?.ai_label || s.ai_label].filter(Boolean).join(", "));
+  put($("char-sub"), [`CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size].filter(Boolean).join(", "));
   put($("held"), held ? `In this fight: ${held.left_hand} in the left hand, ${held.right_hand} in the right hand, wearing ${held.worn?.join(", ") || "nothing"}.` : "");
 }
 

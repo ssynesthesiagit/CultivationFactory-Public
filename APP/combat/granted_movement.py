@@ -154,13 +154,14 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None)
     if not actor.active or not can_move(engine, actor):
         return {}
     drag = engine._drag_multiplier(actor)
-    from .voluntary_movement import path_allowed
+    from .voluntary_movement import approach_bar, path_allowed
     from . import flight
+    bar = approach_bar(engine, actor)
     if mode in {'fly', 'impulse'} or actor.position.z or (mode is None and _spatial(engine, actor)):
         return {cell: (tuple(path), cost, flown)
                 for cell, (path, cost, flown) in flight.reachable(engine, actor, grant_ft=feet, mode=mode,
                     crossing=crossing, edge_allowed=edge_allowed).items()
-                if cell != actor.position and path_allowed(engine, actor, path)}
+                if cell != actor.position and path_allowed(engine, actor, path, bar=bar)}
     feet, edge_limit = flight.route_limits(engine, actor, 'walk', feet)
     if not feet:
         return {}
@@ -186,7 +187,7 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None)
         **({'edge_allowed': allowed} if restriction is not None or edge_allowed is not None else {}))
     return {cell: (tuple(path), int(cost) * drag, 'walk')
             for cell, (path, cost) in sorted(reachable.items(), key=lambda item: (item[0].y, item[0].x))
-            if cell != actor.position and cost * drag <= feet and path_allowed(engine, actor, path)}
+            if cell != actor.position and cost * drag <= feet and path_allowed(engine, actor, path, bar=bar)}
 
 
 def candidates(engine, actor, feet, intent, source, *, native=False, native_modes=False):
@@ -221,14 +222,15 @@ def candidates(engine, actor, feet, intent, source, *, native=False, native_mode
     if native_modes:
         from .movement_routes import merge_modes, native_selector, traversal_routes
         from .read_queries import read_frame
-        from .voluntary_movement import path_allowed
+        from .voluntary_movement import approach_bar, path_allowed
 
+        bar = approach_bar(engine, actor)
         with read_frame(engine):
             preferred = dict(preferred)
             for incoming in traversal_routes(engine, actor, grant_ft=feet, path_selector=native_selector(engine, actor)):
                 merge_modes(preferred, {cell: route for cell, route in incoming.items()
                     if cell != actor.position
-                    and path_allowed(engine, actor, route[0])}, alternatives)
+                    and path_allowed(engine, actor, route[0], bar=bar)}, alternatives)
 
     out = {}
     for alternative, offered in ((False, preferred.items()), (True, alternatives)):

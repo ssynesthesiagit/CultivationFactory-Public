@@ -12,9 +12,8 @@ Unmeasured routes carry evaluated=False and no fall/block verdict. They are neve
 vetoed (the native menu stays complete) and the controller prices them below every
 measured move, so an unchecked route cannot beat a checked one.
 
-While a standing action (standing_cost_ft) is on offer, MASTERMIND skips its flight
-forecasts on purpose: it stands first and replans from the new posture (see
-ai_tactics.annotate_flight). Tested in test_ai_mastermind_budget_and_bench.py.
+While a standing action (standing_cost_ft) is on offer there are no flight forecasts: the
+flier stands first and plans from there (ai_tactics.annotate_flight).
 """
 from __future__ import annotations
 
@@ -752,7 +751,7 @@ def annotate(engine, candidates, actor_id, known_actors, *, budget=None):
 
     Optional work budget (see work_budget) bounds refinement, never the legal menu. Unknown
     route/expiry/attack facts earn no safety credit. None preserves native
-    ordering and all assessments for ordinary callers (including TRICKY).
+    ordering and all assessments for ordinary callers.
     """
     if not ordinary_turn(candidates):
         return candidates

@@ -21,7 +21,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   const canvas = new OffscreenCanvas(2, 2);
   canvas.addEventListener("webglcontextlost", lost, {once: true});
   const gl = canvas.getContext("webgl2", {alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: "low-power"});
-  gl.getExtension("EXT_color_buffer_float");
+  gl.getExtension("EXT_color_buffer_float"); gl.getExtension("EXT_color_buffer_half_float");   // some phones only have the second
   const show = [under, over].map(c => c.getContext("bitmaprenderer"));
   const ground = Object.fromEntries(catalog.ground.map(g => [g.id, g])), props = Object.fromEntries([...catalog.props, ...catalog.walls].map(p => [p.id, p]));
   const roofs = Object.fromEntries(catalog.roofs.map(p => [p.id, p])), corners = gl.createBuffer(), programs = new Map();
@@ -422,7 +422,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
         use("veil", AREA_V, VEIL, {...shared, uMap: still, uBox: all}); quad();
       } else {
         const near = creatures.slice(0, 32);
-        use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0, 0], uCount: near.length, uFade: fades}); quad();
+        use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0], uCount: near.length, uFade: fades}); quad();
         for (const a of shows) if (a.above) { area(a, a.look + "under", null); area(a, a.look + "over", null); if (a.edge) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 0}); }
           else if (a.edge) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 1});
         for (const b of bursts) if (time >= b.start) {
@@ -435,6 +435,6 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   }
   return {load, draw, burst, alive, moving, setAreas, setSight, setLight, moveLamps, gl,
     shiftArea: (id, shift) => { const a = kept.get(id)?.row; if (a) a.shift = shift; },
-    setThings: rows => { things = batches(rows.filter(q => props[q.look])); }, setCreatures: rows => { creatures = rows; },   // [x, y, radius, 1 = stands on or over a roof]
+    setThings: rows => { things = batches(rows.filter(q => props[q.look])); }, setCreatures: rows => { creatures = rows; },   // [x, y, radius] of who stands below the crowns and roofs
     setRoofs: list => { fades = [1, ...list]; }, setGrid: v => { grid = v; }, onPicture: f => { arrived = f; }};
 }

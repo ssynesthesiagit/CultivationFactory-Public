@@ -1,4 +1,4 @@
-"""Deterministic work budgets for MASTERMIND decisions.
+"""Deterministic work budgets for the choices of computer players.
 
 A budget counts native work checkpoints, never elapsed time. Each checkpoint
 consumes one unit. A slow or loaded host therefore walks the same checkpoints

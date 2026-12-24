@@ -85,7 +85,7 @@ def test_ground_pictures_are_only_a_look():
     floors = [{"material": f"floor:{style}", "cells": [[i % 13, i // 13]]} for i, style in enumerate(row["id"] for row in SCENE["ground"])]
     plain, painted = normalize_map(_map("plain")), normalize_map(_map("painted", materials=floors))
     assert len(painted["materials"]) == len(floors)
-    assert all(floor_reading(style)["lines"] for style in BACKGROUND_STYLES)
+    assert all(floor_reading(style)["name"] for style in BACKGROUND_STYLES)
     assert rasterize(painted) == rasterize(plain)
     assert _rule_regions(to_battlefield(painted)["terrain_regions"]) == _rule_regions(to_battlefield(plain)["terrain_regions"])
 

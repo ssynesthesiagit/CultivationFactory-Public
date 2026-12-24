@@ -34,7 +34,8 @@ def test_unknown_occupancy_changes_neither_preview_nor_ai_metadata(hidden_fight,
     combat, table, mid = hidden_fight(tmp_path, monkeypatch, left_abilities=(FIRE,), left_primary='Stamina', greater_darkness=False)
     engine = combat._load_session(mid).engine
     actor, target = engine.state.actors[LEFT], engine.state.actors[RIGHT]
-    engine.state.observations[actor.team_id].pop(RIGHT)
+    engine.state.observations[actor.team_id].pop(RIGHT)  # neither its side nor itself has ever seen the other
+    target_knowledge.write_personal_receipt(engine, {LEFT: {}})
     assert target_knowledge.knowledge(engine, actor, target) is None
     action = action_of(engine)
     destination = Position(x=11, y=11)

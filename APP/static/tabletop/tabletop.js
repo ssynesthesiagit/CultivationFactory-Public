@@ -1139,14 +1139,10 @@ function showCreature(place, actor, plate, body) {
   // Buttons, not a dropdown: a focused <select> changed on a mouse-wheel turn or a typed "a" and handed a played
   // character to the AI. Only a click on the other button changes who plays.
   const current = seat ? "MODEL" : actor.controller === "SUGGESTED" ? "SUGGESTED" : controlOf(app.seatStatus, id, isManualActor(actor));
-  const drawn = JSON.stringify([current, over, actor.ai_tier, actor.ai_label, app.providers]);
+  const drawn = JSON.stringify([current, over, app.providers]);
   if (shown.drawn === drawn) return;
   shown.drawn = drawn;
-  controls.innerHTML = `${playedByHtml(app.providers)}
-    <p>${escapeHtml(actor.ai_label || "AI: Tricky")}, in this fight only</p>
-    <span class="tt-control" role="group" aria-label="How the AI plays">
-      <button class="tt-tool" type="button" data-ai-tier="TRICKY">Tricky</button>
-      <button class="tt-tool" type="button" data-ai-tier="MASTERMIND" title="Picks a goal for the fight and checks its best plan one move ahead.">Mastermind</button></span>`;
+  controls.innerHTML = playedByHtml(app.providers);
   for (const control of controls.querySelectorAll("[data-control]")) {
     const mine = control.dataset.control === current;
     control.setAttribute("aria-pressed", String(mine));
@@ -1154,21 +1150,6 @@ function showCreature(place, actor, plate, body) {
     control.addEventListener("click", () => {
       if (control.dataset.control === "MODEL") openSeatPicker(id);
       else if (!mine) setControl(id, control.dataset.control);
-    });
-  }
-  for (const button of controls.querySelectorAll("[data-ai-tier]")) {
-    button.disabled = over;
-    button.setAttribute("aria-pressed", String(button.dataset.aiTier === actor.ai_tier));
-    button.addEventListener("click", async () => {
-      try {
-        // Presentation labels (including model seats) are not stored control modes.
-        // Read the fight's current assignment; a tier click must not change who plays.
-        const match = await api(`/api/combat/matches/${enc(app.matchId)}`);
-        const mode = match.metadata?.participant_control_modes?.[id] || "MANUAL";
-        await api(`/api/combat/matches/${enc(app.matchId)}/controller-mode`, {body: {
-          actor_id: id, controller_mode: mode, ai_tier: button.dataset.aiTier}});
-        await refresh();
-      } catch (error) { toast(error.message, true); }
     });
   }
 }

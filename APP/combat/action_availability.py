@@ -54,8 +54,7 @@ def _describe(engine, menu, actor, selected):
         source = button_action.source_definition_id
         action = engine.action_catalog[selected[source]] if source in selected else button_action
         shared_object_action = (action.owner_id == "*" and source.startswith("system:")
-                                and str(getattr(action.target_kind, "value", action.target_kind)) == "OBJECT"
-                                and (action.parameters or {}).get("player_only") is True)
+                                and str(getattr(action.target_kind, "value", action.target_kind)) == "OBJECT")
         if (not shared_object_action and action.owner_id != actor.entity_id) \
                 or (not shared_object_action and (source in available or action.source_definition_id in available)):
             continue

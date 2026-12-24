@@ -222,18 +222,6 @@ def test_a_named_terrain_the_catalog_publishes_says_what_it_does():
     assert "on a success, gains Kindled" in lines, lines
 
 
-def test_a_painted_floor_claims_nothing_about_the_square_it_is_painted_on():
-    """The reported card: a Fire Terrain square read "The material itself changes nothing"."""
-    from combat.ground_text import catalog
-
-    floor = " ".join(catalog()["floor:graveyard"]["lines"])
-    assert "changes nothing" not in floor, floor
-    assert "only the look" in floor, floor
-    # What the paint itself does is still said, and where the square's real rules come from is named.
-    assert "costs no movement, gives no cover and deals no damage" in floor, floor
-    assert "terrain" in floor, floor
-
-
 def test_the_material_brush_says_what_a_named_terrain_does(tmp_path):
     """The map editor's Material brush, over HTTP, in the same words the table's card uses."""
     from fastapi.testclient import TestClient

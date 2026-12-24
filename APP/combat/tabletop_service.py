@@ -912,10 +912,6 @@ class TabletopService:
             row["initiative"] = initiative.get(owner or row["entity_id"])
             if owner:
                 row["initiative_from"] = owner
-            if actor is not None:
-                from .ai_tiers import effective_tier, tier_label
-                row["ai_tier"] = effective_tier(actor, getattr(engine, "ai_tier_overrides", {}))
-                row["ai_label"] = tier_label(row["ai_tier"])
         if engine is not None:
             from .display_values import effective_defenses, effective_movement
 
@@ -2697,7 +2693,6 @@ class TabletopService:
         for group in library.get("groups") or []:
             for item in (group.get("aspects") or []) + (group.get("entries") or []):
                 present_entry(item)
-        from .ai_tiers import tier_label
         from .portraits import described
         return {
             "schema": "TianxiaTabletopSheet.v1",
@@ -2706,8 +2701,7 @@ class TabletopService:
             "project_id": project_id,
             "actor_id": FACTORY_PREFIX + project_id,
             "attack_modifier_rows": sheet_rows(self, project_id, bundle),
-            "summary": {**summary, "ai_label": tier_label(bundle["actor_template"].get("ai_tier")),
-                        "armor_note": armor_display["tooltip"], "armor_breakdown": armor_display["breakdown"]},
+            "summary": {**summary, "armor_note": armor_display["tooltip"], "armor_breakdown": armor_display["breakdown"]},
             "buttons": presented,
             "layout": custom.get("layout") or {"hidden": [], "pinned": []},
             # Which Path pool pays each choosable ability (owner 2026-09-25, Q19); empty "choices" for

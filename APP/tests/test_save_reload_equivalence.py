@@ -112,8 +112,17 @@ def _start_summons(root):
 
 
 def _start_zones(root):
+    """The fight begins with the area laid, whatever the computer would rather do."""
     ids, bundles = _install_factory(root, "zones", ZONE_MIDS, "Qi")
-    return _start_factory(root, "zones", ids, bundles)
+    session, match_id = _start_factory(root, "zones", ids, bundles)
+    controller, policies = LocalDeterministicController(), PolicyLibrary(ROOT)
+    while not session.engine.state.zones:
+        context = build_decision_context(session.engine, policies.for_actor(session.engine.state.current_actor_id)[0])
+        pressed = next((c for c in context.legal_candidates if c.display_name.startswith("Gravity Domain")),
+                       next(c for c in context.legal_candidates if c.kind.value == "END_TURN"))
+        choice = controller.choose_primary_action(context.model_copy(update={"legal_candidates": (pressed,)}))
+        session.submit_intent(choice.intent, primary_decision_record=choice.record, reaction_provider=None)
+    return session, match_id
 
 
 def _start_factory(root, name, ids, bundles):

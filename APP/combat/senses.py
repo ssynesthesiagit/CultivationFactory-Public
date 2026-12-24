@@ -705,8 +705,8 @@ def _line_of_sight(grid: Any, eye: Any, floor: Any) -> bool:
     return grid.line_of_sight(eye, floor)
 
 
-def floor_seen(engine: Any, viewer: Any) -> tuple[tuple[int, int], ...]:
-    """The floor squares this creature sees, row by row: ``perceives`` for every square's probe.
+def floor_seen(engine: Any, viewer: Any, *, skip: Any = ()) -> tuple[tuple[int, int], ...]:
+    """The floor squares this creature sees, row by row: ``perceives`` for every square's probe. ``skip``: not asked.
 
     A bare square has no conditions, so only the walls, the light and the areas that hide something tell one square
     from another. The walls answer first, for all squares at once; the rest is asked only where there is any."""
@@ -721,6 +721,8 @@ def floor_seen(engine: Any, viewer: Any) -> tuple[tuple[int, int], ...]:
         squares = floor_rays(engine.grid, eyes, segment_clear, screens=True)
     else:
         squares = floor_rays(engine.grid, body, _line_of_sight)
+    if skip:
+        squares = tuple(cell for cell in squares if cell not in skip)
     blinded = set(rules().get("blinded_conditions") or ())
     if (viewer.position.z or lighting.declared(engine) or zones.hides_squares(engine, viewer)
             or any(condition.condition_id in blinded for condition in viewer.conditions.values())):

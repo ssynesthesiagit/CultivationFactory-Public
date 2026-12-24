@@ -43,7 +43,7 @@ def install_doors(engine):
             display_name=f'{operation.title()} Door ({"free interaction" if payment == "free" else "Utilize action"})',
             owner_id='*', economy='NONE' if payment == 'free' else 'ACTION',
             resolution_kind='TYPED', target_kind='OBJECT', range_ft=5,
-            parameters={'door_interaction': operation, 'door_payment': payment, 'player_only': True,
+            parameters={'door_interaction': operation, 'door_payment': payment, **({'player_only': True} if operation == 'close' else {}),
                         # Match-start catalog entries bypass the compiler's owned-builder seal.
                         'free_primary': payment == 'free',
                         'description': f'{operation.title()} an unlocked, unstuck door within 5 feet. '
@@ -139,6 +139,15 @@ def door_targets(engine, actor, action):
             continue
         result.append(obj.object_id)
     return result
+
+
+def openable(engine):
+    """Floor square -> the shut door on it that anybody can simply open."""
+    from .object_geometry import target_cells
+    return {(cell.x, cell.y): obj.object_id for obj in engine.state.objects.values()
+            if (state := simple_door_state(obj.component or {})) and not obj.destroyed and not state['door_open']
+            and not state['door_locked'] and not state['door_jammed'] and not seals(engine, obj)
+            for cell in target_cells(engine, obj)}
 
 
 def interact(engine, actor, action, obj, candidate, intent):

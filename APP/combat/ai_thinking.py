@@ -12,7 +12,34 @@ _TAIL_BYTES = 4 * 1024 * 1024
 
 # A score's component, in a player's words. A component that is not here shows its own name.
 _REASONS = {
-    "tactics": "Effect, target and cost together",
+    "harm": "Damage it should do",
+    "control": "Holds an enemy back",
+    "command": "Sends the summoned creatures to fight",
+    "setup": "Makes the next moves stronger",
+    "help": "Healing and shelter",
+    "guard": "Defends itself",
+    "reach": "More can be done from there",
+    "danger": "Enemies next to it",
+    "ground": "Range, cover and light",
+    "escape": "Leaves a harmful area",
+    "risk": "Hazards and free attacks on the way",
+    "stand": "Standing up first",
+    "cost": "What it spends",
+    "step": "The walk itself",
+    "own_harm": "Hurts its user",
+    "allies": "Allies caught in it",
+    "wait": "Nothing better to do",
+    "flight_support": "Safe place to land",
+    "flight_expiry": "Flight is running out",
+    "search_unknown_opponent": "Looking for an enemy",
+    "free_preparation": "Free preparation",
+    "bystander": "Staying out of danger",
+    "bystander_safety": "Staying out of danger",
+    "no_pacing_in_contact": "Already within reach",
+    "placement_admission": "No good place for it",
+    "repeated_setting": "Already done this turn",
+    "observed_area_stay": "Stays in an area it can see",
+    # A move outside its own ordinary turn is still weighed by the controller itself.
     "target": "Choice of target",
     "position": "Range and formation",
     "tactical_position": "Cover, and enemies next to it",
@@ -27,26 +54,10 @@ _REASONS = {
     "friendly_fire": "Allies caught in it",
     "self_harm": "Hurts its user",
     "rider_utility": "Extra effect",
-    "flight_support": "Safe place to land",
-    "flight_expiry": "Flight is running out",
     "flight_position": "Height and reach in the air",
-    "search_unknown_opponent": "Looking for an enemy",
     "posture": "Standing up first",
-    "free_preparation": "Free preparation",
-    "bystander": "Staying out of danger",
-    "bystander_safety": "Staying out of danger",
-    "no_pacing_in_contact": "Already within reach",
-    "placement_admission": "No good place for it",
-    "repeated_setting": "Already done this turn",
-    "mastermind_play": "Fits the goal",
-    "move_then_self_action": "Keeps the action for afterwards",
-    "joint_turn_conflict": "Competes with another strike",
-    "walk_attack": "Attacks on the way",
-    "personal_movement": "Spends its own movement power",
-    "observed_area_stay": "Stays in an area it can see",
 }
-_MOVE_TACTICS = "A better place to fight from"
-_SENTENCE = re.compile(r"(?:Play: (?P<goal>.*?) — (?P<step>.*?) )?Dao: (?P<dao>.*?)\. Chose (?P<rest>.*)", re.S)
+_SENTENCE = re.compile(r"Dao: (?P<dao>.*?)\. Chose (?P<rest>.*)", re.S)
 _REACTION = re.compile(r"(USE|DECLINE) reaction for visible pending damage ([1-9]\d*)\.")
 
 
@@ -82,12 +93,11 @@ def _decision(record, named):
         reasons = sorted((part for part in score["components"] if part["value"]), key=lambda part: -abs(part["value"]))
         options.append({
             "name": option["name"], "targets": option["targets"], "score": score["total"], "chosen": not options,
-            "reasons": [{"text": _MOVE_TACTICS if option["move"] and part["component"] == "tactics"
-                         else _REASONS.get(part["component"]) or _capital(part["component"].replace("_", " ")),
+            "reasons": [{"text": _REASONS.get(part["component"]) or _capital(part["component"].replace("_", " ")),
                          "value": part["value"]} for part in reasons]})
     said = _SENTENCE.match(record["explanation"])
     dao = said["dao"]
-    return {"round": named["round"], "dao": "" if dao.startswith("no Aspect profile") else dao, "goal": said["goal"] or "",
+    return {"round": named["round"], "dao": "" if dao.startswith("no Aspect profile") else dao,
             "why": _capital(said["rest"].rpartition(": ")[2]), "weighed": named.get("weighed", len(scores)), "options": options}
 
 

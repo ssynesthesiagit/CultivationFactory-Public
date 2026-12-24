@@ -62,8 +62,6 @@ export async function runMovementHover(movement) {
     board.setMap({width: 10, height: 8, background: {style: 'plain'},
       ruleTerrain: [{type: 'DIFFICULT', look: 'stones', cells: [[4, 4]]}]});
     await board.viewport.dispatch('pointermove', square); advance(900); checkSquare();
-    assert.ok(texts(card).includes('Difficult terrain'));
-    assert.ok(texts(card).includes('Each foot of movement through it costs one extra foot.'));
     board.closeHoverCard();
     board.setMap({width: 10, height: 8, background: {style: 'plain'}});
     await board.viewport.dispatch('pointermove', square); advance(900); checkSquare();
