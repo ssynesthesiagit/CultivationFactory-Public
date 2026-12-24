@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
+import shutil
 import struct
 import subprocess
 import threading
@@ -25,13 +27,14 @@ import urllib.request
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator, Sequence
 
 from .busy import busy
 from .tabletop import TabletopError, _atomic_write
 
 ANIMA_URL = os.environ.get("TIANXIA_ANIMA_URL", "http://127.0.0.1:8189")
 STUDIO = Path.home() / ".local/opt/anima-character-trial"
+REFERENCE = Path.home() / ".local/opt/anima-reference"  # what paints a person again as in their own picture (README there)
 BRIEF_URL, BRIEF_UNIT = "http://127.0.0.1:8190", "tianxia-anima-once"
 _BRIEF = threading.Lock()  # it takes about 14 GB while it paints: one at a time
 CARD_ROOM = 6 * 1024 ** 3  # what Anima fills on a card: the 4 GB model and the picture it works on
@@ -150,19 +153,23 @@ def _card_has_room() -> bool:
 
 
 @contextmanager
-def _brief_studio() -> Iterator[bool]:
-    """Anima for as long as one picture takes, and whether it paints on the card."""
+def _brief_studio(processor: bool = True) -> Iterator[bool]:
+    """Anima for as long as one picture takes, and whether it paints on the card. Without ``processor`` it only starts on the card."""
     with _BRIEF:
         subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False, stderr=subprocess.DEVNULL)  # one left by a restart of the game
         on_card = _card_has_room()
+        if not (on_card or processor):
+            yield False
+            return
         subprocess.run(["systemd-run", "--user", "--quiet", "--collect", f"--unit={BRIEF_UNIT}", f"--working-directory={STUDIO / 'ComfyUI'}",
                         "--property=MemoryMax=16G", "--property=Nice=5", "--property=RuntimeMaxSec=900",
                         "--setenv=HF_HUB_OFFLINE=1", "--setenv=TRANSFORMERS_OFFLINE=1", "--setenv=OMP_NUM_THREADS=8",
                         f"--setenv=HIP_VISIBLE_DEVICES={0 if on_card else ''}",
                         str(STUDIO / "venv/bin/python"), "main.py", *([] if on_card else ["--cpu"]), "--listen", "127.0.0.1",
                         "--port", BRIEF_URL.rpartition(":")[2],
-                        "--extra-model-paths-config", str(STUDIO / "model-paths.yaml"), "--disable-api-nodes", "--disable-all-custom-nodes",
-                        "--preview-method", "none"], check=True)
+                        "--extra-model-paths-config", str(STUDIO / "model-paths.yaml"), str(REFERENCE / "paths.yaml"),
+                        "--input-directory", str(REFERENCE / "people"), "--disable-api-nodes", "--disable-all-custom-nodes",
+                        "--whitelist-custom-nodes", "anima-ref-adapter", "--preview-method", "none"], check=True)
         try:
             deadline = time.monotonic() + 60
             while not _answers(BRIEF_URL):
@@ -187,6 +194,42 @@ def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> byte
         return _painted(ANIMA_URL, full, 240.0)
     with _brief_studio() as on_card:
         return _painted(BRIEF_URL, full if on_card else _graph(prompt, seed, width * 7 // 12, height * 7 // 12, 8, prefix), 800.0)
+
+
+def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[bytes | None], None], *,
+                width: int = 1152, height: int = 768) -> None:
+    """A moment of the Story, in which up to two people look as they do in their own pictures: ``people`` are (picture, how
+    they look), from left to right. Returns at once; ``done`` gets the PNG, or None when the card has no room or Anima fails."""
+    def paint() -> None:
+        try:
+            picture = _scene(words, people[:2], width, height)
+        except (OSError, TabletopError):
+            picture = None
+        done(picture)
+    threading.Thread(target=paint, daemon=True).start()
+
+
+@busy()
+def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: int) -> bytes | None:
+    looks = [look.strip().rstrip(".") for _, look in people]
+    # One sentence for both, after the scene: "On the left: ... On the right: ..." paints two panels.
+    who = f"The person on the left is {looks[0]}, the person on the right is {looks[1]}." if len(looks) > 1 else f"The person is {looks[0]}." if looks else ""
+    cast = ("", ", solo", ", 2people, one continuous scene, detailed background behind both")[len(looks)]
+    graph = _graph(f"masterpiece, best quality, score_7, safe, anime illustration, ancient China{cast}. {words.strip()} {who}",
+                   random.getrandbits(32), width, height, 12, "tianxia_scene")
+    with _brief_studio(processor=False) as on_card:
+        if not on_card:
+            return None
+        for place, (picture, _) in enumerate(people):
+            shutil.copyfile(picture, REFERENCE / "people" / f"{place}.png")
+            graph[f"1{place}"] = {"class_type": "LoadImage", "inputs": {"image": f"{place}.png"}}
+        if people:
+            graph["12"] = {"class_type": "ImageStitch", "inputs": {"image1": ["10", 0], "direction": "right", "match_image_size": True, "spacing_width": 0,
+                                                                   "spacing_color": "white", **({"image2": ["11", 0]} if len(people) > 1 else {})}}
+            graph["13"] = {"class_type": "AnimaRefAdapter", "inputs": {"model": ["1", 0], "vae": ["3", 0], "image": ["12", 0], "ref_guidance": 1.0,
+                                                                       "lora_name": "anima_ref_adapter_v2_r64.safetensors", "correction": "apg"}}
+            graph["7"]["inputs"]["model"] = ["13", 0]
+        return _painted(BRIEF_URL, graph, 240.0)
 
 
 def _painted(base_url: str, graph: dict[str, Any], timeout: float) -> bytes:
