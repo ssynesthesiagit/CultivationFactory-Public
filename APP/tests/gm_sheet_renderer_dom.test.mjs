@@ -110,7 +110,7 @@ sandbox.globalThis = sandbox;
 sandbox.addEventListener = () => {};
 sandbox.removeEventListener = () => {};
 vm.createContext(sandbox);
-for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "character_search.js"]) {
+for (const file of ["sheet_view_model.js", "character_search.js"]) {
   vm.runInContext(readStatic(file), sandbox, {filename: file});
 }
 vm.runInContext(readStatic("app.js"), sandbox, {filename: "app.js"});

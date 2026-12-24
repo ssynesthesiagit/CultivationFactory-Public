@@ -2375,3 +2375,174 @@ __all__ = [
     "CompositeControllerAuthoring",
     "build_composite_controller_response_schema",
 ]
+
+
+def _server_action(action: Mapping[str, Any]) -> dict[str, Any]:
+    allowed = (
+        "action_id", "record_id", "name", "display_name", "action_type", "economy", "bucket",
+        "timing", "cost", "range", "target", "area", "roll_save_check", "effect", "failure",
+        "duration", "limit", "counterplay", "resource_costs", "resource_gains",
+        "resource_requirements", "requires_states", "required_states", "state_requirements",
+        "required_state_ids", "states", "state_arrays", "requirements", "full_description",
+        "description", "readiness", "classification",
+    )
+    return {key: deepcopy(action[key]) for key in allowed if key in action}
+
+
+def _server_controller_guidance(
+    prepared: Mapping[str, Any],
+    validated: Mapping[str, Any],
+    *,
+    selected_record_ids: list[str],
+) -> dict[str, Any]:
+    controller = validated.get("composite_controller")
+    actions = prepared.get("token_to_action")
+    if not isinstance(controller, Mapping) or not isinstance(actions, Mapping):
+        raise FoundryError("GM_AUTHORING_CONTROLLER_INVALID", "The validated controller authority is incomplete.")
+
+    def action_for(token: Any) -> dict[str, Any]:
+        if not isinstance(token, str) or not isinstance(actions.get(token), Mapping):
+            raise FoundryError("GM_AUTHORING_CONTROLLER_INVALID", "The validated controller references an unknown action token.")
+        return _server_action(actions[token])
+
+    def condition_for(action: Mapping[str, Any]) -> dict[str, Any]:
+        return {
+            key: deepcopy(action[key])
+            for key in (
+                "economy", "timing", "range", "target", "area", "roll_save_check", "resource_costs",
+                "resource_requirements", "required_states", "requirements", "duration", "limit",
+            )
+            if key in action
+        }
+
+    sequence: list[dict[str, Any]] = []
+    for row in controller.get("sequence") or []:
+        token = row.get("action_token") if isinstance(row, Mapping) else None
+        action = action_for(token)
+        sequence.append({
+            "step": row.get("step"),
+            "action_token": token,
+            "action_id": action.get("action_id"),
+            "record_id": action.get("record_id"),
+            "economy": action.get("economy"),
+            "round_offset": row.get("round_offset"),
+            "conditions": {
+                **condition_for(action),
+                "requires_states": deepcopy(row.get("requires_states") or []),
+            },
+        })
+    fallback = controller.get("fallback")
+    fallback_token = fallback.get("action_token") if isinstance(fallback, Mapping) else None
+    fallback_action = action_for(fallback_token)
+    conditional: list[dict[str, Any]] = []
+    for row in controller.get("conditional_options") or []:
+        token = row.get("action_token") if isinstance(row, Mapping) else None
+        action = action_for(token)
+        conditional.append({
+            "action_token": token,
+            "action_id": action.get("action_id"),
+            "record_id": action.get("record_id"),
+            "priority": row.get("priority"),
+            "conditions": condition_for(action),
+        })
+    linked_tokens = {
+        row["action_token"] for row in sequence
+    }
+    linked_tokens.add(fallback_token)
+    linked_tokens.update(row["action_token"] for row in conditional)
+    linked_actions = [action_for(token) for token in sorted(linked_tokens)]
+    resource = prepared.get("resource")
+    return {
+        "schema": "TianxiaFoundry.ServerDerivedCompositeGuidance.v1",
+        "classification": "GM_GUIDANCE_ONLY",
+        "execution_authority": False,
+        "controller_policy_registered": False,
+        "source_workspace_sha256": prepared.get("workspace_sha256"),
+        "candidate_sha256": prepared.get("candidate_sha256"),
+        "projection_id": prepared.get("projection_id"),
+        "source_record_ids": list(selected_record_ids),
+        "source_record_coverage": "All selected records remain descriptive source context; only the linked sealed action packets below are legal plan options.",
+        "resource_authority": deepcopy(dict(resource)) if isinstance(resource, Mapping) else None,
+        "resource_budget": deepcopy(dict(controller.get("resource_budget") or {})),
+        "sequence": sequence,
+        "fallback": {
+            "action_token": fallback_token,
+            "action_id": fallback_action.get("action_id"),
+            "record_id": fallback_action.get("record_id"),
+            "conditions": condition_for(fallback_action),
+        },
+        "conditional_options": conditional,
+        "linked_actions": linked_actions,
+        "model_text_admitted": False,
+    }
+
+
+def _server_theme_only_response(
+    validated: Mapping[str, Any],
+    *,
+    selected_record_ids: list[str],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Dao and I Ching without a combat plan (too few executable actions)."""
+    selected = list(selected_record_ids)
+    themes = validate_gm_themes(validated.get("gm_themes"), selected)
+    response = {
+        "dao": deepcopy(themes["dao"]),
+        "i_ching": deepcopy(themes["i_ching"]),
+        "gm_themes": deepcopy(themes),
+    }
+    return response, {"gm_themes": deepcopy(themes), "gm_theme_source_record_ids": selected}
+
+
+def server_response(
+    prepared: Mapping[str, Any],
+    validated: Mapping[str, Any],
+    *,
+    selected_record_ids: list[str],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    if prepared.get("theme_only") is True:
+        return _server_theme_only_response(validated, selected_record_ids=selected_record_ids)
+    guidance = _server_controller_guidance(
+        prepared, validated, selected_record_ids=selected_record_ids,
+    )
+    selected = list(selected_record_ids)
+
+    def fallback_theme(kind: str) -> dict[str, Any]:
+        source_names = [
+            str(row.get("display_name"))
+            for row in (prepared.get("theme_sources") or [])
+            if isinstance(row, Mapping) and row.get("display_name")
+        ]
+        source_label = ", ".join(source_names[:3]) or "the selected source records"
+        return {
+            "display_name": f"{kind} of {source_label}",
+            "core_theme": f"A descriptive {kind} reading grounded in {source_label}.",
+            "principles": ["Keep the selected source meanings intact.", "Separate descriptive guidance from executable rules."],
+            "strengths": ["The source context is explicit.", "Server-owned conditions remain inspectable."],
+            "risks": ["Narrative guidance can be overread.", "Unselected source claims remain outside this theme."],
+            "roleplay_expression": f"Express the character through the selected {kind} source context.",
+            "tactical_expression": "Use this as display guidance; resolve every action through the sealed controller.",
+            "gm_usage_notes": "This descriptive layer grants no mechanic, cost, bonus, action, or effect.",
+            "relevant_record_ids": selected,
+            "mechanical_effects": [],
+        }
+
+    themes = validated.get("gm_themes")
+    if isinstance(themes, Mapping):
+        themes = validate_gm_themes(themes, selected)
+    else:
+        if prepared.get("theme_record_ids"):
+            raise FoundryError(
+                "GM_AUTHORING_THEME_REQUIRED",
+                "A source-bound candidate GM response must include its descriptive themes.",
+            )
+        themes = {"dao": fallback_theme("Dao"), "i_ching": fallback_theme("I Ching")}
+    response = {
+        "dao": deepcopy(themes["dao"]),
+        "i_ching": deepcopy(themes["i_ching"]),
+        "gm_themes": deepcopy(themes),
+    }
+    return response, {
+        "server_validated_controller": guidance,
+        "gm_themes": deepcopy(themes),
+        "gm_theme_source_record_ids": selected,
+    }

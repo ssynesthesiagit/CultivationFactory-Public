@@ -20,7 +20,7 @@ const sandbox = {
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-for (const file of ["aspect_talent_logic.js", "sheet_view_model.js", "complete_request_save.js", "app.js"]) {
+for (const file of ["sheet_view_model.js", "app.js"]) {
   vm.runInContext(fs.readFileSync(path.join(staticRoot, file), "utf8"), sandbox, {filename: file});
 }
 const descendants = node => [node, ...(node.children || []).flatMap(descendants)];

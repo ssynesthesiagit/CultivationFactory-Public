@@ -117,16 +117,6 @@ _DETERMINISTIC_REPLAY: ContextVar[tuple[str, str] | None] = ContextVar(
 )
 
 
-@contextmanager
-def deterministic_replay(created_at: str, approval_seed: str) -> Iterator[None]:
-    """Bind replay content to this execution, without changing other builds."""
-    token = _DETERMINISTIC_REPLAY.set((created_at, approval_seed))
-    try:
-        yield
-    finally:
-        _DETERMINISTIC_REPLAY.reset(token)
-
-
 def deterministic_utc() -> str | None:
     replay = _DETERMINISTIC_REPLAY.get()
     return replay[0] if replay is not None else os.environ.get("TIANXIA_DETERMINISTIC_UTC")

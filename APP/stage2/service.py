@@ -1,26 +1,19 @@
 from __future__ import annotations
 
-import hashlib
 import json
-import math
 import re
 import threading
-import time
 import traceback
 import uuid
-from contextlib import contextmanager
-from contextvars import ContextVar
 from copy import deepcopy
-from dataclasses import dataclass
-from typing import Any, Collection, Iterator, Mapping
+from typing import Any, Mapping
 
 from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json, utcnow
 import path_keys
-from character_creation.path_attainment import equal_initial_path_attainment, initial_path_attainment_vector, native_path_progressions
+from character_creation.path_attainment import native_path_progressions
 from contracts.canonical import ZERO_HASH, canonical_event_hash, canonical_project_document, canonical_project_hash, canonical_record_hash
 from contracts.registry import SchemaRegistry
 from project_store.service import ProjectStore
-from catalog_choice_authority import committed_catalog_grant_plan
 from catalog_authority.aspect_identity import aspect_display_label
 from security.approval_challenges import ApprovalChallengeService
 from security.integrity import IntegrityService
@@ -36,18 +29,14 @@ from stage2.formulas import FormulaError, evaluate_formula
 from stage2.insight_authority import insight_occurrence_index, insight_resources
 from aspect_component_authority import attach_aspect_automatic_component_receipt, normalize_aspect_automatic_components
 from creation_training_authority import (
-    CREATION_TRAINING_CONTRACT_SCHEMA,
     CREATION_TRAINING_MAX_PER_CL,
     required_choices,
     CREATION_TRAINING_ASPECT_KIND,
     CREATION_TRAINING_TALENT_KIND,
-    CREATION_TRAINING_ASPECT_CHANNEL,
-    CREATION_TRAINING_TALENT_CHANNEL,
     constructed_outcome,
     constructed_source,
     canonical_trained_choice,
     creation_route_legality_errors,
-    validate_creation_training_contract,
     validate_trained_choice_shape,
 )
 from proficiency_bonus import proficiency_bonus
@@ -191,128 +180,12 @@ def _validate_training_source_access_calculation(event: dict[str, Any]) -> None:
             details={"event_id": event.get("event_id"), "access_mode": inputs["access_mode"]},
         )
 
-# CharacterCreationExecutionService binds the owner-selected output profile
-# inside the request while also binding that profile back to the request hash.
-# Keep Stage 2's durable revalidation on the same cycle-free projection.  This
-# is intentionally local: importing character_creation.service here would
-# create an import cycle during application bootstrap.
-_SERVER_OUTPUT_PROFILE_SCHEMA = "TianxiaFoundry.ServerOwnedOutputProfileTarget.v1"
-
-
-def _delegated_request_sha256(request: dict[str, Any]) -> str:
-    """Digest of the covered request payload, once per request object per scope.
-
-    Every private proof re-derives this digest from the same parsed request
-    (a 10 MB document); inside one operation scope the digest is memoized on
-    the object's identity, guarded by the object itself so a recycled id can
-    never alias another request.  Outside a scope it is computed afresh.
-    """
-
-    cache = _STAGE2_COMPILED_VALIDATION_CACHE.get()
-    key = ("delegated_request_sha256", id(request))
-    if cache is not None:
-        hit = cache.get(key)
-        if hit is not None and hit[0] is request:
-            return hit[1]
-    digest = sha256_json(_canonical_delegated_request_payload(request))
-    if cache is not None:
-        cache[key] = (request, digest)
-    return digest
-
-
-_UNREAD = object()
-
-
-def _digest_without(document: dict[str, Any], excluded_key: str) -> str:
-    """Digest of ``document`` minus one self-hash key, once per object per scope."""
-
-    cache = _STAGE2_COMPILED_VALIDATION_CACHE.get()
-    key = ("digest_without", excluded_key, id(document))
-    if cache is not None:
-        hit = cache.get(key)
-        if hit is not None and hit[0] is document:
-            return hit[1]
-    digest = sha256_json({key_: value for key_, value in document.items() if key_ != excluded_key})
-    if cache is not None:
-        cache[key] = (document, digest)
-    return digest
-
-
-def _parsed_run_request(conn, run_id: Any, project_id: Any, raw_request: Any = _UNREAD) -> dict[str, Any] | None:
-    """Read and parse a run's request; identical bytes reuse the parse in a scope."""
-
-    cache = _STAGE2_COMPILED_VALIDATION_CACHE.get()
-    key = ("parsed_run_request", str(run_id), str(project_id))
-    hit = cache.get(key) if cache is not None else None
-    if raw_request is _UNREAD:
-        # The bytes are re-read and compared whole once per connection: a
-        # connection that already proved its bytes identical to the scope's
-        # parsed copy reuses that parse without re-reading a 10 MB document.
-        if hit is not None and id(conn) in hit["connections"]:
-            return hit["request"]
-        row = conn.execute(
-            "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
-            (run_id, project_id),
-        ).fetchone()
-        if row is None:
-            return None
-        raw_request = row["request_json"]
-    if raw_request is None:
-        return None
-    if hit is not None and hit["raw"] == raw_request:
-        hit["connections"].add(id(conn))
-        return hit["request"]
-    try:
-        request = json.loads(raw_request)
-    except (TypeError, json.JSONDecodeError):
-        return None
-    if not isinstance(request, dict):
-        return None
-    if cache is not None:
-        cache[key] = {"raw": raw_request, "request": request, "connections": {id(conn)}}
-    return request
-
-
-def _canonical_delegated_request_payload(request: dict[str, Any]) -> dict[str, Any]:
-    """Return the exact request projection covered by ``request_sha256``.
-
-    The two top-level transport commitments are outside the request payload.
-    For the server-owned output-profile target, only its nested request hash is
-    excluded because it necessarily points back to this digest; every other
-    nested target value remains covered and therefore tamper-evident.
-    """
-    # Copy only the path that changes: the caller serializes the result, and the
-    # request is a 10 MB document.
-    payload = dict(request)
-    payload.pop("request_sha256", None)
-    payload.pop("idempotency_binding_sha256", None)
-    server_authority = payload.get("server_owned_authority")
-    output_profile = (
-        server_authority.get("output_profile")
-        if isinstance(server_authority, dict)
-        else None
-    )
-    if (
-        isinstance(output_profile, dict)
-        and output_profile.get("schema") == _SERVER_OUTPUT_PROFILE_SCHEMA
-    ):
-        binding = output_profile.get("binding")
-        if isinstance(binding, dict) and "request_sha256" in binding:
-            binding = {key: value for key, value in binding.items() if key != "request_sha256"}
-            payload["server_owned_authority"] = {
-                **server_authority, "output_profile": {**output_profile, "binding": binding},
-            }
-    return payload
-
 _COMMIT_DIAGNOSTIC_TRACEBACK_LIMIT = 8
 _COMMIT_DIAGNOSTIC_REPR_LIMIT = 512
 _COMMIT_DIAGNOSTIC_IDENTIFIER_LIMIT = 160
 
 _COMMIT_LOCKS_GUARD = threading.Lock()
 _COMMIT_LOCKS: dict[str, threading.RLock] = {}
-_TRUSTED_CHARACTER_CREATION_EXECUTION = object()
-
-
 def _bounded_commit_diagnostic_identifier(value: Any) -> str | None:
     if not isinstance(value, str):
         return None
@@ -370,297 +243,6 @@ def _stage2_non_foundry_diagnostics(
     if record_id is not None:
         diagnostics["record_id"] = record_id
     return diagnostics
-
-
-# Exact request text hash + bound request hash -> validated training contract.
-_CREATION_TRAINING_CONTRACT_MEMO: dict[tuple[str, str | None], dict[str, Any] | None] = {}
-
-
-@dataclass(frozen=True, slots=True)
-class _InitialCreationExecutionContext:
-    run_id: str
-    project_id: str
-    starting_revision: int
-    content_lock_hash: str
-    typed_choice_snapshot_sha256: str
-    request_sha256: str | None
-    authorized_delegated_path_ids: tuple[str, ...]
-
-
-_INITIAL_CREATION_EXECUTION: ContextVar[_InitialCreationExecutionContext | None] = ContextVar(
-    "tianxia_stage2_initial_creation_execution", default=None,
-)
-
-# A single Stage 2 proposal compilation reads one SQLite transaction snapshot.
-# Keep the expensive request-bound delegated-Path proof local to that
-# compilation only; the token is reset by ``compile_proposal`` before any
-# later validation/approval transaction can reuse it.
-_STAGE2_COMPILE_AUTHORITY_CACHE: ContextVar[
-    dict[tuple[Any, ...], frozenset[str]] | None
-] = ContextVar("tianxia_stage2_compile_authority_cache", default=None)
-
-# A compiled validation is reusable only while one authenticated owner action
-# is in flight.  It is deliberately separate from the transaction-local
-# authority cache above: every cache lookup derives a fresh binding from the
-# durable proposal/project/event/run/lock bytes before reusing the result.
-_STAGE2_COMPILED_VALIDATION_CACHE: ContextVar[
-    dict[tuple[Any, ...], dict[str, Any]] | None
-] = ContextVar("tianxia_stage2_compiled_validation_cache", default=None)
-
-# The atomic commit transaction performs additional Path resolution and
-# assertion after the approved proposal has already been compiled.  Keep only
-# the immutable delegated-Path ID proof in this exact connection's operation
-# scope; resolved record bytes and individual binding assertions are never
-# cached.  The scope is entered only by ``commit_proposal`` after its separate
-# attempt-preparation transaction has completed.
-_STAGE2_COMMIT_AUTHORITY_PROOF_CACHE: ContextVar[
-    tuple[int, dict[tuple[Any, ...], frozenset[str]]] | None
-] = ContextVar("tianxia_stage2_commit_authority_proof_cache", default=None)
-
-_STAGE2_COMMIT_TIMING_SINK: ContextVar[dict[str, Any] | None] = ContextVar(
-    "tianxia_stage2_commit_timing_sink", default=None,
-)
-_STAGE2_COMMIT_TIMING_PHASES = frozenset({
-    "prepare_commit_attempt",
-    "approval_revalidation_binding",
-    "base_replay",
-    "event_insert_authority",
-    "terminal_replay",
-    "project_update",
-    "terminal_receipt_sign_verify",
-})
-_STAGE2_COMMIT_TIMING_PHASE_MAP = {
-    "approval_check": "approval_revalidation_binding",
-    "revalidation": "approval_revalidation_binding",
-    "approval_binding_check": "approval_revalidation_binding",
-    "attempt_binding_check": "approval_revalidation_binding",
-    "base_replay": "base_replay",
-    "event_insert": "event_insert_authority",
-    "authority_binding_receipt_insert": "event_insert_authority",
-    "authority_binding_resolution": "event_insert_authority",
-    "authority_binding_assertion": "event_insert_authority",
-    "training_transaction_insert": "event_insert_authority",
-    "terminal_replay": "terminal_replay",
-    "project_update": "project_update",
-    "proposal_status_update": "terminal_receipt_sign_verify",
-    "attempt_result_construction": "terminal_receipt_sign_verify",
-    "attempt_result_persistence": "terminal_receipt_sign_verify",
-    "terminal_receipt_construction": "terminal_receipt_sign_verify",
-    "terminal_receipt_signing": "terminal_receipt_sign_verify",
-    "terminal_receipt_insert": "terminal_receipt_sign_verify",
-    "committed_result_verification": "terminal_receipt_sign_verify",
-}
-
-_STAGE2_PROPOSAL_BINDING_FIELDS = (
-    "proposal_id",
-    "project_id",
-    "idempotency_key",
-    "expected_project_revision",
-    "expected_content_lock_hash",
-    "target_cl",
-    "proposal_json",
-    "proposal_hash",
-)
-_STAGE2_CHILD_BINDING_FIELDS = (
-    "ordinal",
-    "event_request_json",
-    "event_request_hash",
-)
-_STAGE2_PROJECT_BINDING_FIELDS = (
-    "project_id",
-    "revision",
-    "project_json",
-    "canonical_project_hash",
-)
-_STAGE2_EVENT_BINDING_FIELDS = (
-    "project_id",
-    "sequence_no",
-    "event_id",
-    "event_hash",
-    "previous_event_hash",
-    "created_at",
-    "event_json",
-    "legacy_event_json",
-    "legacy_event_hash",
-    "canonical_schema_version",
-    "contract_status",
-)
-_STAGE2_RUN_BINDING_FIELDS = (
-    "project_id",
-    "starting_revision",
-    "request_json",
-    "status",
-)
-
-
-@contextmanager
-def stage2_compiled_validation_cache_scope() -> Iterator[None]:
-    """Scope compiled Stage 2 validation reuse to one owner action."""
-    token = _STAGE2_COMPILED_VALIDATION_CACHE.set({})
-    try:
-        yield
-    finally:
-        _STAGE2_COMPILED_VALIDATION_CACHE.reset(token)
-
-
-@contextmanager
-def stage2_commit_authority_proof_cache_scope(conn: Any) -> Iterator[None]:
-    """Scope delegated-Path proof reuse to one atomic commit connection."""
-    token = _STAGE2_COMMIT_AUTHORITY_PROOF_CACHE.set((id(conn), {}))
-    try:
-        yield
-    finally:
-        _STAGE2_COMMIT_AUTHORITY_PROOF_CACHE.reset(token)
-
-
-@contextmanager
-def stage2_commit_timing_scope(sink: dict[str, Any] | None) -> Iterator[None]:
-    """Scope private Stage 2 commit timing aggregation to one owner action."""
-    value = sink if isinstance(sink, dict) else None
-    token = _STAGE2_COMMIT_TIMING_SINK.set(value)
-    try:
-        yield
-    finally:
-        _STAGE2_COMMIT_TIMING_SINK.reset(token)
-
-
-def _stage2_commit_timing_clock() -> float | None:
-    """Read the monotonic clock only when a private timing sink is active."""
-    if not isinstance(_STAGE2_COMMIT_TIMING_SINK.get(), dict):
-        return None
-    try:
-        return time.perf_counter()
-    except Exception:
-        return None
-
-
-def _record_stage2_commit_timing(
-    phase: str,
-    started: float | None,
-    ended: float | None,
-) -> None:
-    """Best-effort bounded phase total/count accumulation for one commit."""
-    sink = _STAGE2_COMMIT_TIMING_SINK.get()
-    if phase not in _STAGE2_COMMIT_TIMING_PHASES or not isinstance(sink, dict):
-        return
-    try:
-        if not isinstance(started, (int, float)) or not isinstance(ended, (int, float)):
-            return
-        elapsed = (float(ended) - float(started)) * 1000
-        if not math.isfinite(elapsed) or elapsed < 0 or elapsed > 1_000_000_000_000:
-            return
-        total_key = f"stage2.commit.{phase}"
-        count_key = f"{total_key}.count"
-        previous_total = sink.get(total_key)
-        previous_count = sink.get(count_key)
-        previous_total = (
-            float(previous_total)
-            if isinstance(previous_total, (int, float)) and not isinstance(previous_total, bool)
-            else 0.0
-        )
-        previous_count = (
-            int(previous_count)
-            if isinstance(previous_count, int) and not isinstance(previous_count, bool) and previous_count >= 0
-            else 0
-        )
-        total = previous_total + elapsed
-        if not math.isfinite(total) or total < 0 or total > 1_000_000_000_000:
-            return
-        sink[total_key] = round(total, 6)
-        sink[count_key] = min(previous_count + 1, 1_000_000_000)
-    except Exception:
-        # Timing is diagnostic only; it must never affect a commit outcome.
-        return
-
-
-def _stage2_row_value(row: Any, key: str) -> Any:
-    if isinstance(row, dict):
-        return row.get(key)
-    try:
-        return row[key]
-    except (KeyError, IndexError, TypeError):
-        return None
-
-
-def _stage2_digest_length_prefixed(digest: Any, value: bytes) -> None:
-    """Hash one value without JSON escaping or an aggregate byte copy."""
-    digest.update(len(value).to_bytes(8, "big"))
-    digest.update(value)
-
-
-def _stage2_digest_update(digest: Any, value: Any) -> None:
-    """Hash small structured values and raw persisted scalars with type tags."""
-    if value is None:
-        digest.update(b"N")
-        return
-    if isinstance(value, bool):
-        digest.update(b"T" if value else b"F")
-        return
-    if isinstance(value, bytes):
-        digest.update(b"B")
-        _stage2_digest_length_prefixed(digest, value)
-        return
-    if isinstance(value, str):
-        digest.update(b"S")
-        _stage2_digest_length_prefixed(digest, value.encode("utf-8"))
-        return
-    if isinstance(value, int):
-        digest.update(b"I")
-        _stage2_digest_length_prefixed(digest, str(value).encode("ascii"))
-        return
-    if isinstance(value, float):
-        digest.update(b"D")
-        _stage2_digest_length_prefixed(digest, repr(value).encode("ascii"))
-        return
-    if isinstance(value, dict):
-        digest.update(b"M")
-        items = sorted(value.items(), key=lambda item: str(item[0]))
-        _stage2_digest_length_prefixed(digest, str(len(items)).encode("ascii"))
-        for key, item in items:
-            _stage2_digest_update(digest, str(key))
-            _stage2_digest_update(digest, item)
-        return
-    if isinstance(value, (list, tuple)):
-        digest.update(b"L")
-        _stage2_digest_length_prefixed(digest, str(len(value)).encode("ascii"))
-        for item in value:
-            _stage2_digest_update(digest, item)
-        return
-    digest.update(b"R")
-    _stage2_digest_length_prefixed(
-        digest,
-        repr(value).encode("utf-8", errors="backslashreplace"),
-    )
-
-
-def _stage2_digest_value(value: Any) -> str:
-    digest = hashlib.sha256()
-    _stage2_digest_update(digest, value)
-    return digest.hexdigest()
-
-
-def _stage2_digest_fields(row: Any, fields: tuple[str, ...]) -> str:
-    digest = hashlib.sha256()
-    digest.update(b"stage2-fields")
-    digest.update(b"present" if row is not None else b"missing")
-    _stage2_digest_length_prefixed(digest, str(len(fields)).encode("ascii"))
-    for field in fields:
-        _stage2_digest_update(digest, field)
-        _stage2_digest_update(digest, _stage2_row_value(row, field))
-    return digest.hexdigest()
-
-
-def _stage2_digest_rows(rows: Any, fields: tuple[str, ...]) -> str:
-    digest = hashlib.sha256()
-    digest.update(b"stage2-rows")
-    _stage2_digest_length_prefixed(digest, str(len(fields)).encode("ascii"))
-    for row in rows:
-        digest.update(b"row")
-        for field in fields:
-            _stage2_digest_update(digest, field)
-            _stage2_digest_update(digest, _stage2_row_value(row, field))
-    digest.update(b"end")
-    return digest.hexdigest()
 
 
 def _commit_lock(proposal_id: str) -> threading.RLock:
@@ -741,7 +323,7 @@ KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "new_aspect_bonus_talent_acquisition": frozenset({"entitlement_event_id", "entitlement_attempt_id"}),
     "equipment_acquisition": frozenset(),
     "printed_rule_grant": frozenset(),
-    "forged_technique_creation": frozenset({"prewritten_record_id", "forging_acquisition"}),
+    "forged_technique_creation": frozenset({"prewritten_record_id"}),
     RECORDED_ART_CONSTRUCTION_KIND: frozenset({"study_ability", "outcome"}),
     "immortal_art_creation": frozenset({"immortal_refinement"}),
     "typed_none": frozenset({"target", "reason_code", "reason"}),
@@ -1097,247 +679,9 @@ class RulesCausalStage2Service:
         self.principal_provider = principal_provider or ProcessPrincipalProvider()
         self.challenges = ApprovalChallengeService(db, self.principal_provider, self.integrity)
 
-    @contextmanager
-    def _trusted_character_creation_scope(
-        self,
-        *,
-        run_id: str,
-        project_id: str,
-        starting_revision: int,
-        content_lock_hash: str,
-        typed_choice_snapshot_sha256: str,
-        request_sha256: str | None = None,
-        authorized_delegated_path_ids: Collection[str] | None = None,
-        _server_authority: object | None = None,
-    ) -> Iterator[None]:
-        """Bind a private server execution scope without creating provenance.
-
-        The scope is process-local, cannot be serialized into a proposal or event,
-        and is revalidated against the persisted creation run on every Stage 2
-        compilation.  Only the finalization service can later issue evidence.
-        """
-        if _server_authority is not _TRUSTED_CHARACTER_CREATION_EXECUTION:
-            raise FoundryError(
-                "STAGE2_INITIAL_CREATION_SCOPE_FORBIDDEN",
-                "Initial creation evaluation requires the private server execution boundary.",
-                status_code=403,
-            )
-        raw_path_ids = tuple(authorized_delegated_path_ids or ())
-        if any(
-            not isinstance(path_id, str)
-            or not path_id.startswith("tianxia.path.")
-            or ".feature." in path_id
-            for path_id in raw_path_ids
-        ) or len(raw_path_ids) != len(set(raw_path_ids)):
-            raise FoundryError(
-                "STAGE2_INITIAL_CREATION_SCOPE_INVALID",
-                "The private creation scope may carry only unique top-level delegated Path IDs.",
-                status_code=409,
-            )
-        context = _InitialCreationExecutionContext(
-            run_id=run_id,
-            project_id=project_id,
-            starting_revision=int(starting_revision),
-            content_lock_hash=content_lock_hash,
-            typed_choice_snapshot_sha256=typed_choice_snapshot_sha256,
-            request_sha256=request_sha256,
-            authorized_delegated_path_ids=tuple(sorted(raw_path_ids)),
-        )
-        reset = _INITIAL_CREATION_EXECUTION.set(context)
-        try:
-            yield
-        finally:
-            _INITIAL_CREATION_EXECUTION.reset(reset)
-
-    def _validated_initial_creation_delegated_path_ids(
-        self,
-        conn,
-        project_id: str,
-        record_id: str | None,
-    ) -> frozenset[str] | None:
-        """Return delegated Path authority only for the bound private scope.
-
-        The context is deliberately process-local, but its authority is still
-        checked against the durable run/request/project boundary every time a
-        Stage 2 record is resolved.  A failed check returns ``None`` so the
-        ordinary ProjectStore resolver remains owner-lock-only.
-        """
-        if not isinstance(record_id, str) or not record_id.startswith("tianxia.path."):
-            return None
-        context = _INITIAL_CREATION_EXECUTION.get()
-        if (
-            context is None
-            or context.project_id != project_id
-            or not context.authorized_delegated_path_ids
-            or not context.request_sha256
-        ):
-            return None
-        proof_cache = _STAGE2_COMPILE_AUTHORITY_CACHE.get()
-        commit_cache_state = _STAGE2_COMMIT_AUTHORITY_PROOF_CACHE.get()
-        commit_proof_cache = (
-            commit_cache_state[1]
-            if commit_cache_state is not None and commit_cache_state[0] == id(conn)
-            else None
-        )
-        proof_cache_key = (
-            id(conn),
-            context.run_id,
-            context.project_id,
-            context.starting_revision,
-            context.content_lock_hash,
-            context.typed_choice_snapshot_sha256,
-            context.request_sha256,
-            context.authorized_delegated_path_ids,
-        )
-        for cache in (commit_proof_cache, proof_cache):
-            if cache is not None and proof_cache_key in cache:
-                # The commit cache is bound to this exact atomic transaction
-                # connection.  The compile cache remains scoped to one
-                # compile and is reset before a later transaction can reuse it.
-                return cache[proof_cache_key]
-        run_row = conn.execute(
-            "SELECT * FROM character_creation_runs WHERE run_id=? AND project_id=?",
-            (context.run_id, context.project_id),
-        ).fetchone()
-        project_row = conn.execute(
-            "SELECT revision,project_json FROM projects WHERE project_id=?",
-            (context.project_id,),
-        ).fetchone()
-        if run_row is None or project_row is None:
-            return None
-        try:
-            request = _parsed_run_request(conn, context.run_id, project_id, raw_request=run_row["request_json"])
-            if request is None:
-                request = {}
-            project = json.loads(project_row["project_json"] or "{}")
-        except (TypeError, json.JSONDecodeError):
-            return None
-        if not isinstance(request, dict) or not isinstance(project, dict):
-            return None
-        snapshot = request.get("typed_choice_snapshot") or {}
-        envelope = request.get("delegated_choice_envelope") or {}
-        if not isinstance(snapshot, dict) or not isinstance(envelope, dict):
-            return None
-        project_content_lock = project.get("content_lock") or {}
-        if not isinstance(project_content_lock, dict):
-            return None
-        try:
-            run_starting_revision = int(run_row["starting_revision"])
-        except (TypeError, ValueError):
-            return None
-        if (
-            run_row["project_id"] != context.project_id
-            or run_starting_revision != context.starting_revision
-            or request.get("request_sha256") != context.request_sha256
-            or request.get("project_id") != context.project_id
-            or request.get("project_revision") != context.starting_revision
-            or request.get("content_lock_hash") != context.content_lock_hash
-            or snapshot.get("canonical_project_id") != context.project_id
-            or snapshot.get("project_revision") != context.starting_revision
-            or snapshot.get("content_lock_hash") != context.content_lock_hash
-            or snapshot.get("snapshot_sha256") != context.typed_choice_snapshot_sha256
-            or project.get("project_id") != context.project_id
-            or project_content_lock.get("lock_hash") != context.content_lock_hash
-        ):
-            return None
-        if _delegated_request_sha256(request) != context.request_sha256:
-            return None
-        binding = envelope.get("binding") or {}
-        prompt = request.get("stage1_prompt") or {}
-        if (
-            snapshot.get("schema") != "TianxiaFoundry.TypedProjectChoiceSnapshot.v1"
-            or _digest_without(snapshot, "snapshot_sha256") != snapshot.get("snapshot_sha256")
-            or envelope.get("schema") != "TianxiaFoundry.DelegatedChoiceAuthorityEnvelope.v1"
-            or not isinstance(binding, dict)
-            or not isinstance(prompt, dict)
-        ):
-            return None
-        content_lock = project_content_lock
-        if (
-            _digest_without(envelope, "envelope_sha256") != envelope.get("envelope_sha256")
-            or binding.get("project_id") != context.project_id
-            or binding.get("project_revision") != context.starting_revision
-            or binding.get("catalog_build_id") != content_lock.get("catalog_build_id")
-            or binding.get("content_lock_hash") != context.content_lock_hash
-            or binding.get("stage1_prompt_id") != prompt.get("prompt_id")
-            or binding.get("stage1_prompt_sha256") != prompt.get("prompt_sha256")
-        ):
-            return None
-        allowed_paths = (envelope.get("allowed_choice_ids_by_slot") or {}).get("path_choice")
-        path_choices = (envelope.get("choices_by_slot") or {}).get("path_choice")
-        if not isinstance(allowed_paths, list) or not isinstance(path_choices, dict):
-            return None
-        authorized = frozenset(context.authorized_delegated_path_ids)
-        if any(path_id not in allowed_paths or path_id not in path_choices for path_id in authorized):
-            return None
-        if commit_proof_cache is not None:
-            commit_proof_cache[proof_cache_key] = authorized
-        if proof_cache is not None:
-            proof_cache[proof_cache_key] = authorized
-        return authorized
-
     def _equal_initial_path_records(self, conn, project_id: str, state: dict[str, Any]) -> list[dict[str, Any]] | None:
-        """Resolve equal native progression only within durable creation authority."""
-        context = _INITIAL_CREATION_EXECUTION.get()
-        if context is None or context.project_id != project_id:
-            return None
-        request = _parsed_run_request(conn, context.run_id, project_id)
-        if request is None:
-            return None
-        if not equal_initial_path_attainment(request):
-            return None
-        selected = state.get("paths") or []
-        if not selected:
-            return []
-        authorized = self._validated_initial_creation_delegated_path_ids(conn, project_id, selected[0])
-        if (
-            authorized is None or not set(selected).issubset(authorized)
-            or request.get("request_sha256") != context.request_sha256
-            or _delegated_request_sha256(request) != context.request_sha256
-        ):
-            raise FoundryError("CG1_PATH_ATTAINMENT_AUTHORITY_INVALID", "Equal Path progression requires the authenticated frozen creation request.")
-        initial_path_attainment_vector(selected, 1)
-        records = [self._resolve_record_after_proof(conn, project_id, path_id) for path_id in sorted(selected)]
-        if any(record is None for record in records):
-            raise FoundryError("PATH_PROGRESSION_ENTRY_MISSING", "A selected native Path lacks locked authority.")
-        return records
-
-    def _validated_initial_method_version(self, conn, project_id: str, record_id: str) -> str | None:
-        """Authorize Method version selection through the complete private proof."""
-        from non_aspect_authority.method_mechanics import initial_method_record_version
-        return self._validated_initial_record_version(conn, project_id, record_id, "method_choice", initial_method_record_version)
-
-    def _validated_initial_record_version(self, conn, project_id, record_id, slot, version_reader):
-        """Share the private proof for source-versioned initial acquisitions."""
-
-        context = _INITIAL_CREATION_EXECUTION.get()
-        if context is None or not context.authorized_delegated_path_ids:
-            return None
-        # This verifies run, request hash, frozen envelope and project/revision.
-        authorized = self._validated_initial_creation_delegated_path_ids(
-            conn, project_id, context.authorized_delegated_path_ids[0],
-        )
-        if authorized is None:
-            return None
-        # A cached private Path proof cannot authenticate changed request
-        # bytes read afterwards, even if those bytes carry a new self-hash.
-        # The bytes are therefore re-read on every call and compared whole
-        # against the bytes that were parsed; the canonical re-verification
-        # of that identical parsed object is memoized within one scope.
-        request = _parsed_run_request(conn, context.run_id, project_id)
-        if request is None:
-            return None
-        if (
-            request.get("request_sha256") != context.request_sha256
-            or _delegated_request_sha256(request) != context.request_sha256
-        ):
-            return None
-        envelope = request.get("delegated_choice_envelope") or {}
-        offered = (envelope.get("allowed_choice_ids_by_slot") or {}).get(slot) or []
-        choices = (envelope.get("choices_by_slot") or {}).get(slot) or {}
-        if record_id not in offered or record_id not in choices:
-            return None
-        return version_reader(request)
+        """Only a character being built advances every Path at once; see ``creation.make``."""
+        return None
 
     def _resolve_record_after_proof(
         self,
@@ -1347,23 +691,23 @@ class RulesCausalStage2Service:
         *,
         authority_service: Any | None = None,
     ) -> dict[str, Any] | None:
-        """Resolve records through private request or committed event authority."""
+        """Resolve records through committed event authority, else the project's locks."""
+
+        def event_bindings() -> list[Any]:
+            return [json.loads(row[0]).get("content_binding") for row in conn.execute(
+                "SELECT event_json FROM events WHERE project_id=? AND json_extract(event_json, '$.subject.record_id')=? ORDER BY sequence_no",
+                (project_id, record_id),
+            )]
+
+        if isinstance(record_id, str) and record_id.startswith("METHOD-"):
+            bindings = event_bindings()
+            if bindings:
+                return self.projects._resolve_event_bound_method_after_proof(
+                    conn, project_id, record_id, bindings, authority_service=authority_service,
+                )
         kwargs: dict[str, Any] = {}
         if authority_service is not None:
             kwargs["authority_service"] = authority_service
-        if isinstance(record_id, str) and record_id.startswith("METHOD-"):
-            version = self._validated_initial_method_version(conn, project_id, record_id)
-            if version is not None:
-                kwargs["method_version"] = version
-            elif _INITIAL_CREATION_EXECUTION.get() is None:
-                bindings = [json.loads(row[0]).get("content_binding") for row in conn.execute(
-                    "SELECT event_json FROM events WHERE project_id=? AND json_extract(event_json, '$.subject.record_id')=? ORDER BY sequence_no",
-                    (project_id, record_id),
-                )]
-                if bindings:
-                    return self.projects._resolve_event_bound_method_after_proof(
-                        conn, project_id, record_id, bindings, authority_service=authority_service,
-                    )
         record = self.projects._resolve_locked_record_after_proof(
             conn,
             project_id,
@@ -1371,23 +715,11 @@ class RulesCausalStage2Service:
             **kwargs,
         ) if record_id else None
         if isinstance(record, dict) and record.get("content_type") == "foundation":
-            from non_aspect_authority.foundation_mechanics import initial_foundation_record_version
-            version = self._validated_initial_record_version(
-                conn, project_id, record_id, "foundation_choice", initial_foundation_record_version,
-            )
-            if version is not None:
-                return self.projects._resolve_project_locked_foundation_after_proof(
-                    conn, project_id, record_id, authority_service=authority_service, version=version,
+            bindings = event_bindings()
+            if bindings:
+                return self.projects._resolve_event_bound_foundation_after_proof(
+                    conn, project_id, record_id, bindings, authority_service=authority_service,
                 )
-            if _INITIAL_CREATION_EXECUTION.get() is None:
-                bindings = [json.loads(row[0]).get("content_binding") for row in conn.execute(
-                    "SELECT event_json FROM events WHERE project_id=? AND json_extract(event_json, '$.subject.record_id')=? ORDER BY sequence_no",
-                    (project_id, record_id),
-                )]
-                if bindings:
-                    return self.projects._resolve_event_bound_foundation_after_proof(
-                        conn, project_id, record_id, bindings, authority_service=authority_service,
-                    )
         return record
 
     def _trusted_initial_talent_selection(
@@ -1398,42 +730,8 @@ class RulesCausalStage2Service:
         record: dict[str, Any],
         predicate_ids: list[str],
     ) -> bool:
-        context = _INITIAL_CREATION_EXECUTION.get()
-        if context is None or context.project_id != row["project_id"]:
-            return False
-        run_row = conn.execute(
-            "SELECT * FROM character_creation_runs WHERE run_id=? AND project_id=?",
-            (context.run_id, context.project_id),
-        ).fetchone()
-        if run_row is None or int(run_row["starting_revision"]) != context.starting_revision:
-            return False
-        request = json.loads(run_row["request_json"] or "{}")
-        snapshot = request.get("typed_choice_snapshot") or {}
-        if (
-            request.get("project_revision") != context.starting_revision
-            or request.get("content_lock_hash") != context.content_lock_hash
-            or snapshot.get("canonical_project_id") != context.project_id
-            or snapshot.get("project_revision") != context.starting_revision
-            or snapshot.get("content_lock_hash") != context.content_lock_hash
-            or snapshot.get("snapshot_sha256") != context.typed_choice_snapshot_sha256
-            or project.get("content_lock", {}).get("lock_hash") != context.content_lock_hash
-        ):
-            return False
-        grant_plan = committed_catalog_grant_plan(project)
-        if not isinstance(grant_plan, dict) or grant_plan.get("schema") != "TianxiaFactory.CanonicalGrantPlan.v1":
-            return False
-        disposition = next((
-            item for item in grant_plan.get("selected_talent_dispositions", [])
-            if isinstance(item, dict) and item.get("canonical_talent_id") == record["record_id"]
-        ), None)
-        provenance = (disposition or {}).get("acquisition_provenance") or {}
-        return bool(
-            disposition
-            and disposition.get("acquisition_provenance_required") is True
-            and provenance.get("source") == "pending-trusted-initial-finalization"
-            and provenance.get("recorded") is False
-            and sorted(provenance.get("predicate_ids") or []) == sorted(predicate_ids)
-        )
+        """Only a character being built takes a Talent on trust; see ``creation.make``."""
+        return False
 
     @staticmethod
     def _project_uses_ai_bootstrap(project: dict[str, Any]) -> bool:
@@ -1443,51 +741,8 @@ class RulesCausalStage2Service:
         return False
 
     def _creation_training_contract_for_execution(self, conn, project_id: str) -> dict[str, Any] | None:
-        """Return the sealed R4 contract only inside trusted initial creation."""
-
-        context = _INITIAL_CREATION_EXECUTION.get()
-        if context is None or context.project_id != project_id:
-            return None
-        row = conn.execute(
-            "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
-            (context.run_id, project_id),
-        ).fetchone()
-        if row is None:
-            return None
-        # One compile asks for this contract ~50 times; parsing the 60 MB
-        # request and re-hashing its envelope each time cost ~40 s per retry.
-        # The result is a pure function of the stored request bytes and the
-        # bound request hash, so it is memoized on exactly those.
-        text = row["request_json"] or "{}"
-        memo_key = (hashlib.sha256(text.encode("utf-8")).hexdigest(), context.request_sha256)
-        if memo_key in _CREATION_TRAINING_CONTRACT_MEMO:
-            cached = _CREATION_TRAINING_CONTRACT_MEMO[memo_key]
-            return deepcopy(cached) if cached is not None else None
-        contract = self._creation_training_contract_from_request_text(text, context.request_sha256)
-        if len(_CREATION_TRAINING_CONTRACT_MEMO) >= 8:
-            _CREATION_TRAINING_CONTRACT_MEMO.pop(next(iter(_CREATION_TRAINING_CONTRACT_MEMO)))
-        _CREATION_TRAINING_CONTRACT_MEMO[memo_key] = deepcopy(contract) if contract is not None else None
-        return contract
-
-    @staticmethod
-    def _creation_training_contract_from_request_text(text: str, request_sha256: str | None) -> dict[str, Any] | None:
-        try:
-            request = json.loads(text)
-        except (TypeError, json.JSONDecodeError):
-            return None
-        if not isinstance(request, dict):
-            return None
-        if request_sha256 and request.get("request_sha256") != request_sha256:
-            return None
-        envelope = request.get("delegated_choice_envelope")
-        if not isinstance(envelope, dict):
-            return None
-        if sha256_json({key: value for key, value in envelope.items() if key != "envelope_sha256"}) != envelope.get("envelope_sha256"):
-            return None
-        contract = envelope.get("creation_training_contract")
-        if validate_creation_training_contract(contract):
-            return None
-        return deepcopy(contract)
+        """The starting training contract, which only a character being built has."""
+        return None
 
     # ---------- common persistence ----------
     def _project_row(self, conn, project_id: str):
@@ -2403,8 +1658,6 @@ class RulesCausalStage2Service:
         pointer: str,
         cl: int,
         *,
-        parameters: Mapping[str, Any] | None = None,
-        event_id: str | None = None,
         record_cache: dict[str, dict[str, Any] | None] | None = None,
     ) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]]]:
         """Compile a Factory-constructed Forged Technique from the sealed Core §11 tables.
@@ -2416,8 +1669,6 @@ class RulesCausalStage2Service:
         """
         from character_creation.constructed_arts.forged_technique import (
             compile_forged_technique,
-            forged_technique_acquisition_authority,
-            validate_forged_technique_acquisition,
         )
         from character_creation.constructed_arts.forging_authority import load_forging_authority
         from character_creation.constructed_arts.records import forged_technique_of, published_source_text
@@ -2459,89 +1710,6 @@ class RulesCausalStage2Service:
         if blockers:
             return blockers, {}, []
 
-        # New creator requests must carry a server-derived, source-bound
-        # acquisition proof.  The private creation scope is the authority for
-        # the creator-history lane; a caller-created payload cannot authorize
-        # a live gameplay acquisition.  Legacy sealed events retain their
-        # historical no-proof representation and are never retrofitted here.
-        acquisition_input = (parameters or {}).get("forging_acquisition") if isinstance(parameters, Mapping) else None
-        creation_context = _INITIAL_CREATION_EXECUTION.get()
-        creator_policy_active = False
-        if creation_context is not None and creation_context.project_id == project_id and conn is not None:
-            try:
-                run_row = conn.execute(
-                    "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
-                    (creation_context.run_id, project_id),
-                ).fetchone()
-                request_doc = json.loads(run_row["request_json"] or "{}") if run_row is not None else {}
-                marker = (
-                    (request_doc.get("server_owned_authority") or {}).get("manual_collection")
-                    if isinstance(request_doc, dict)
-                    else None
-                )
-                creator_policy_active = isinstance(marker, Mapping) and marker.get("authority_version") == "server_owned_pre_provider.v2"
-            except (TypeError, ValueError, json.JSONDecodeError):
-                creator_policy_active = False
-        if acquisition_input is not None and not creator_policy_active:
-            blockers.append(_block("FORGING_CREATOR_SCOPE_REQUIRED", pointer, "Creator-generated Forged Technique history requires the authenticated initial-creation scope."))
-            return blockers, {}, []
-        if creator_policy_active:
-            if not isinstance(acquisition_input, Mapping):
-                blockers.append(_block("FORGING_ACQUISITION_EVIDENCE_MISSING", pointer, "A new creator Forged Technique must carry server-derived research, material, location and check evidence."))
-                return blockers, {}, []
-
-        needs_acquisition_authority = creator_policy_active or isinstance(acquisition_input, Mapping)
-        powering_path_id = technique.get("powering_path_id")
-        path_record = None
-        expected_key_ability = technique.get("key_ability")
-        ability_modifier = state.get("ability_modifiers", {}).get(expected_key_ability)
-        expected_pb = proficiency_bonus(cl)
-        if needs_acquisition_authority:
-            if not isinstance(powering_path_id, str) or powering_path_id not in state.get("paths", []):
-                blockers.append(_block("FORGING_POWERING_PATH_NOT_KNOWN", pointer, "The Forged Technique must use an actually acquired Powering Path."))
-            path_issues: list[dict[str, Any]] = []
-            if isinstance(powering_path_id, str):
-                path_record, path_issues = self._record(conn, project_id, powering_path_id, pointer + "/powering_path_id", record_cache=record_cache)
-                blockers.extend(path_issues)
-            expected_key_ability = state["path_key_abilities"].get(powering_path_id)
-            if expected_key_ability not in {"STR", "DEX", "CON", "INT", "WIS", "CHA"}:
-                blockers.append(_block("FORGING_POWERING_PATH_AUTHORITY_INVALID", pointer, "The acquired Powering Path has no valid key ability."))
-            elif technique.get("key_ability") != expected_key_ability:
-                blockers.append(_block("FORGING_POWERING_PATH_ABILITY_MISMATCH", pointer, "The Forged Technique key ability must match the acquired Powering Path.", expected=expected_key_ability, supplied=technique.get("key_ability")))
-            ability_modifier = state.get("ability_modifiers", {}).get(expected_key_ability)
-            if type(ability_modifier) is not int:
-                blockers.append(_block("FORGING_POWERING_PATH_ABILITY_STATE_MISSING", pointer, "The causal ability-bearing state does not provide the Powering Path modifier."))
-            if state.get("pb") not in {None, expected_pb}:
-                blockers.append(_block("FORGING_PB_STATE_MISMATCH", pointer, "The Forged Technique check must use the causal level's Proficiency Bonus.", expected=expected_pb, supplied=state.get("pb")))
-            if not isinstance(state.get("record_event_ids", {}).get(powering_path_id), str):
-                blockers.append(_block("FORGING_POWERING_PATH_CAUSAL_EVENT_MISSING", pointer, "The Forged Technique Powering Path must have an exact prior acquisition event."))
-            if blockers:
-                return blockers, {}, []
-
-        acquisition = None
-        if isinstance(acquisition_input, Mapping):
-            if not isinstance(event_id, str) or not event_id:
-                blockers.append(_block("FORGING_EVENT_BINDING_MISSING", pointer, "Forging acquisition evidence must bind to the canonical event identity."))
-                return blockers, {}, []
-            try:
-                acquisition = validate_forged_technique_acquisition(
-                    acquisition_input,
-                    event_id=event_id,
-                    record_id=record["record_id"],
-                    record_hash=record["record_hash"],
-                    cl=cl,
-                    path_id=powering_path_id,
-                    key_ability=expected_key_ability,
-                    ability_modifier=ability_modifier,
-                    pb=expected_pb,
-                    dc=compiled["technique_forging_dc"],
-                    research_days=compiled["research_days"],
-                    material_cost_gp=compiled["material_cost_gp"],
-                    require_authority_binding=creator_policy_active,
-                )
-            except FoundryError as exc:
-                blockers.append(_block(exc.code, pointer + "/parameters/forging_acquisition", exc.message, **(exc.details or {})))
-                return blockers, {}, []
         bindings: list[dict[str, Any]] = []
         effects = [technique["primary_aspect_effect"], *technique.get("secondary_aspect_effects", [])]
         factory_root = self.db.settings.root_dir
@@ -2576,8 +1744,6 @@ class RulesCausalStage2Service:
                 if aspect_id not in state["known_aspects"]:
                     blockers.append(_block("FORGING_ASPECT_NOT_KNOWN", pointer, "A Forged Technique cannot draw on an Aspect the character does not know.", aspect_id=aspect_id))
                 bindings.append(_binding(aspect, "forged_technique_source_aspect", state["record_event_ids"].get(aspect_id)))
-        if path_record is not None:
-            bindings.append(_binding(path_record, "forged_technique_powering_path", state["record_event_ids"].get(powering_path_id)))
         if blockers:
             return blockers, {}, []
         outputs = {
@@ -2604,14 +1770,6 @@ class RulesCausalStage2Service:
                 "learned_at_cl": cl,
             },
         }
-        if acquisition is not None:
-            outputs["forging_acquisition"] = acquisition
-            if creator_policy_active:
-                # Keep the proof-required policy on the immutable event
-                # payload as well as in the private creation request.  The
-                # projector can therefore reject omission of both proof
-                # copies instead of selecting the historical no-proof lane.
-                outputs["forged_technique"]["forging_acquisition_authority"] = forged_technique_acquisition_authority()
         return [], outputs, bindings
 
     def _immortal_art_compile(
@@ -2642,7 +1800,7 @@ class RulesCausalStage2Service:
             validate_constructed_art_record,
         )
         from character_creation.constructed_arts.sources import published_section
-        from character_creation.service import _IMMORTAL_FEATURE_SOURCE_ADAPTERS, _authenticated_immortal_feature_action
+        from character_creation.constructed_arts.immortal_features import _IMMORTAL_FEATURE_SOURCE_ADAPTERS, _authenticated_immortal_feature_action
         from character_creation.constructed_arts.native_immortal_sources import (
             NATIVE_COMMITMENT_KIND, native_feature_hash, native_feature_snapshot, validate_native_source,
         )
@@ -2967,8 +2125,8 @@ class RulesCausalStage2Service:
             return blockers, empty, bindings, {}
         # Opening rules 4-6: a new creator Art is known only after a server-
         # derived Refinement Check with its research and material history.
-        # The private creation scope is the authority for that lane; legacy
-        # sealed events keep their historical no-proof representation.
+        # Only the character builder may author that history; legacy sealed
+        # events keep their historical no-proof representation.
         from character_creation.constructed_arts.immortal_art import (
             immortal_art_refinement_authority,
             validate_immortal_art_refinement,
@@ -3057,24 +2215,8 @@ class RulesCausalStage2Service:
         return blockers, outputs, bindings, inputs
 
     def _creator_proof_policy_active(self, conn, project_id: str) -> bool:
-        """True inside a trusted creation compile whose request carries the v2 server nonce."""
-        creation_context = _INITIAL_CREATION_EXECUTION.get()
-        if creation_context is None or creation_context.project_id != project_id or conn is None:
-            return False
-        try:
-            run_row = conn.execute(
-                "SELECT request_json FROM character_creation_runs WHERE run_id=? AND project_id=?",
-                (creation_context.run_id, project_id),
-            ).fetchone()
-            request_doc = json.loads(run_row["request_json"] or "{}") if run_row is not None else {}
-            marker = (
-                (request_doc.get("server_owned_authority") or {}).get("manual_collection")
-                if isinstance(request_doc, dict)
-                else None
-            )
-            return isinstance(marker, Mapping) and marker.get("authority_version") == "server_owned_pre_provider.v2"
-        except (TypeError, ValueError, json.JSONDecodeError):
-            return False
+        """Only a character being built may carry new refinement history; see ``creation.make``."""
+        return False
 
 
     def _manual_entry(
@@ -4495,8 +3637,6 @@ class RulesCausalStage2Service:
                 state,
                 pointer,
                 cl,
-                parameters=parameters,
-                event_id=event_id,
                 record_cache=record_cache,
             )
             blockers.extend(forged_blockers)
@@ -4510,12 +3650,6 @@ class RulesCausalStage2Service:
                     "known_forged_technique_count": forged_outputs["known_after"] - 1,
                     "known_talent_record_ids": sorted(state["known_talents"]),
                 }
-                if "forging_acquisition" in forged_outputs:
-                    calculation["inputs"]["forging_acquisition"] = deepcopy(forged_outputs["forging_acquisition"])
-                if "forging_acquisition_authority" in forged_outputs["forged_technique"]:
-                    calculation["inputs"]["forging_acquisition_authority"] = deepcopy(
-                        forged_outputs["forged_technique"]["forging_acquisition_authority"]
-                    )
                 calculation["outputs"] = forged_outputs
                 created_records = [record["record_id"]]
         elif kind == "typed_none":
@@ -5018,69 +4152,6 @@ class RulesCausalStage2Service:
             "mechanical_state_hash": validation["mechanical_state_hash"],
         }
 
-    def _compile_proposal_binding_key(
-        self,
-        conn,
-        row,
-    ) -> tuple[Any, ...]:
-        """Bind compiled validation to the exact current owner-action inputs.
-
-        The key deliberately hashes raw persisted JSON/text columns as well as
-        their derived hashes.  It is only used by the operation-scoped cache
-        entered by ``CharacterCreationExecutionService._stage2_commit``; a
-        caller outside that scope retains the uncached validation behavior.
-        """
-        project_id = str(_stage2_row_value(row, "project_id"))
-        proposal_id = _stage2_row_value(row, "proposal_id")
-        children = conn.execute(
-            """SELECT ordinal,event_request_json,event_request_hash
-               FROM stage2_proposal_events WHERE proposal_id=? ORDER BY ordinal""",
-            (proposal_id,),
-        )
-        project_row = conn.execute(
-            "SELECT project_id,revision,project_json,canonical_project_hash "
-            "FROM projects WHERE project_id=?",
-            (project_id,),
-        ).fetchone()
-        event_rows = conn.execute(
-            "SELECT project_id,sequence_no,event_id,event_hash,previous_event_hash,"
-            "created_at,event_json,legacy_event_json,legacy_event_hash,"
-            "canonical_schema_version,contract_status "
-            "FROM events WHERE project_id=? ORDER BY sequence_no",
-            (project_id,),
-        )
-        context = _INITIAL_CREATION_EXECUTION.get()
-        context_material: Any = None
-        run_row = None
-        run_fields: tuple[str, ...] | None = None
-        if context is not None:
-            context_material = (
-                ("run_id", context.run_id),
-                ("project_id", context.project_id),
-                ("starting_revision", context.starting_revision),
-                ("content_lock_hash", context.content_lock_hash),
-                ("typed_choice_snapshot_sha256", context.typed_choice_snapshot_sha256),
-                ("request_sha256", context.request_sha256),
-                ("authorized_delegated_path_ids", context.authorized_delegated_path_ids),
-            )
-            run_fields = _STAGE2_RUN_BINDING_FIELDS
-            run_row = conn.execute(
-                "SELECT " + ",".join(run_fields) +
-                " FROM character_creation_runs WHERE run_id=? AND project_id=?",
-                (context.run_id, context.project_id),
-            ).fetchone()
-
-        return (
-            id(self.db),
-            project_id,
-            _stage2_digest_fields(row, _STAGE2_PROPOSAL_BINDING_FIELDS),
-            _stage2_digest_rows(children, _STAGE2_CHILD_BINDING_FIELDS),
-            _stage2_digest_fields(project_row, _STAGE2_PROJECT_BINDING_FIELDS),
-            _stage2_digest_rows(event_rows, _STAGE2_EVENT_BINDING_FIELDS),
-            _stage2_digest_value(context_material),
-            _stage2_digest_fields(run_row, run_fields or ()),
-        )
-
     def _assert_approved_binding(self, row, validation: dict[str, Any], conn=None) -> dict[str, Any]:
         required_columns = {
             "approved_proposal_hash": row["approved_proposal_hash"],
@@ -5134,26 +4205,6 @@ class RulesCausalStage2Service:
         return evidence
 
     def compile_proposal(self, conn, row) -> dict[str, Any]:
-        """Compile one proposal with operation-scoped exact-state reuse."""
-        compiled_cache = _STAGE2_COMPILED_VALIDATION_CACHE.get()
-        cache_key = None
-        if compiled_cache:
-            cache_key = self._compile_proposal_binding_key(conn, row)
-            cached = compiled_cache.get(cache_key)
-            if cached is not None:
-                return deepcopy(cached)
-        token = _STAGE2_COMPILE_AUTHORITY_CACHE.set({})
-        try:
-            validation = self._compile_proposal_uncached(conn, row)
-        finally:
-            _STAGE2_COMPILE_AUTHORITY_CACHE.reset(token)
-        if compiled_cache is not None:
-            if cache_key is None:
-                cache_key = self._compile_proposal_binding_key(conn, row)
-            compiled_cache[cache_key] = deepcopy(validation)
-        return validation
-
-    def _compile_proposal_uncached(self, conn, row) -> dict[str, Any]:
         proposal, choices, child_hashes = self._proposal_integrity(conn, row)
         project_row, project = self._project_row(conn, row["project_id"])
         blockers: list[dict[str, Any]] = []
@@ -5711,45 +4762,15 @@ class RulesCausalStage2Service:
 
     def commit_proposal(self, proposal_id: str, *, simulate_crash_after: int | None = None) -> dict[str, Any]:
         with _commit_lock(proposal_id):
-            prepare_started = _stage2_commit_timing_clock()
-            try:
-                committed, attempt = self._prepare_commit_attempt(proposal_id)
-            finally:
-                _record_stage2_commit_timing(
-                    "prepare_commit_attempt",
-                    prepare_started,
-                    _stage2_commit_timing_clock(),
-                )
+            committed, attempt = self._prepare_commit_attempt(proposal_id)
             if committed is not None:
-                terminal_started = _stage2_commit_timing_clock()
-                try:
-                    return self._committed_result(committed, idempotent=True)
-                finally:
-                    _record_stage2_commit_timing(
-                        "terminal_receipt_sign_verify",
-                        terminal_started,
-                        _stage2_commit_timing_clock(),
-                    )
+                return self._committed_result(committed, idempotent=True)
             assert attempt is not None
             attempt_id = attempt["attempt_id"]
             phase = "transaction_setup"
             event_index: int | None = None
             authority_role: str | None = None
             record_id: str | None = None
-            commit_timing_phase: str | None = None
-            commit_timing_started: float | None = None
-
-            def finish_commit_timing(ended: float | None = None) -> None:
-                nonlocal commit_timing_phase, commit_timing_started
-                if commit_timing_phase is not None:
-                    _record_stage2_commit_timing(
-                        commit_timing_phase,
-                        commit_timing_started,
-                        ended if ended is not None else _stage2_commit_timing_clock(),
-                    )
-                commit_timing_phase = None
-                commit_timing_started = None
-
             def set_commit_phase(
                 name: str,
                 *,
@@ -5762,14 +4783,9 @@ class RulesCausalStage2Service:
                 event_index = event_number
                 authority_role = _bounded_commit_diagnostic_identifier(role)
                 record_id = _bounded_commit_diagnostic_identifier(record)
-                nonlocal commit_timing_phase, commit_timing_started
-                now = _stage2_commit_timing_clock()
-                finish_commit_timing(now)
-                commit_timing_phase = _STAGE2_COMMIT_TIMING_PHASE_MAP.get(name)
-                commit_timing_started = now
 
             try:
-                with self.db.transaction() as conn, stage2_commit_authority_proof_cache_scope(conn):
+                with self.db.transaction() as conn:
                     set_commit_phase("approval_check")
                     row = self._proposal_row(conn, proposal_id)
                     if row["status"] != "approved" or not row["approved_by"]:
@@ -5876,10 +4892,8 @@ class RulesCausalStage2Service:
                 with self.db.connection() as conn:
                     receipt = conn.execute("SELECT * FROM stage2_commit_receipts WHERE proposal_id=?", (proposal_id,)).fetchone()
                 result = self._committed_result(receipt, idempotent=False)
-                finish_commit_timing(_stage2_commit_timing_clock())
                 return result
             except Exception as exc:
-                finish_commit_timing(_stage2_commit_timing_clock())
                 retryable = not isinstance(exc, FoundryError)
                 terminal_status = "rolled_back" if retryable else "terminal_failed"
                 if isinstance(exc, FoundryError):
@@ -8178,10 +7192,6 @@ class Stage2AdvancementService(LegacyStage2AdvancementService):
         version = body.get("schema_version")
         self._require_writable_proposal_version(version)
         return self.hf1.create_proposal(body)
-
-    def _trusted_character_creation_scope(self, **kwargs: Any):
-        return self.hf1._trusted_character_creation_scope(**kwargs)
-
 
     def _resolve_record_after_proof(
         self,

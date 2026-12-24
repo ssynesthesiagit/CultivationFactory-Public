@@ -3571,9 +3571,7 @@ class CharacterSheetService:
             # Owner request 2026-09-13 (plan B3): a cached or sealed snapshot
             # may carry the catalog's first line as a rules text.  The printed
             # rules paragraph is attached to a separate display copy; the sealed
-            # snapshot itself is never rewritten, because the GM staging path
-            # requires the returned owner_character_sheet to equal the sealed
-            # artifact bytes exactly (candidate_gm._sheet_snapshot).
+            # snapshot itself is never rewritten.
             display_snapshot = self._with_starting_loadout(
                 self._with_foundation_method_text(overlay_owner_current_rules(snapshot)))
             if not compact:

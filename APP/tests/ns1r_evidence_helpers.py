@@ -236,7 +236,13 @@ def lock_authority_test_pack(db, project_id: str, target_cl: int) -> None:
             created_at=utcnow(),
             updated_at=utcnow(),
             catalog_build_id="catalog.test.ns1r",
-            pack_locks=[seal.lock_row()],
+            pack_locks=[{
+                key: getattr(seal, key)
+                for key in (
+                    "pack_id", "version", "pack_hash", "record_set_hash", "payload_files_hash",
+                    "install_receipt_hash", "membership_snapshot_hash",
+                )
+            }],
             user_locks=[{"field": "target_cl", "value": target_cl}],
         )
         conn.execute(
@@ -247,18 +253,22 @@ def lock_authority_test_pack(db, project_id: str, target_cl: int) -> None:
                 project["schema_version"], project_id,
             ),
         )
-    # Production freezes the offered initial Methods as server-locked
-    # authenticated projections when a creation request is sealed
-    # (ProjectStore.add_server_locked_records); give the synthetic project the
-    # same exact snapshots for every registry Method.
+    # A built character carries its initial Methods as the project's own records;
+    # give the synthetic project the same exact snapshots for every registry Method.
     from non_aspect_authority import NonAspectAuthorityService
-    from project_store.service import ProjectStore
 
     authority = NonAspectAuthorityService(db)
-    ProjectStore(db).add_server_locked_records(
-        project_id,
-        [authority.project_locked_method_catalog_record(method_id) for method_id in sorted(authority.methods)],
-    )
+    records = [authority.project_locked_method_catalog_record(method_id) for method_id in sorted(authority.methods)]
+    with db.transaction() as conn:
+        conn.executemany(
+            "INSERT OR REPLACE INTO project_own_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
+            [
+                (project_id, record["record_id"], record["content_binding"]["pack_id"],
+                 record["content_binding"]["pack_version"], record["record_hash"], canonical_json(record))
+                for record in records
+            ],
+        )
+
 
 def commit_authority_event(db, service, project_id: str, authority_type: str, targets: dict, amount_awarded: int|None=None, creation_authority: str='TEST_COMMITTED_EVENT') -> str:
     targets = dict(targets)

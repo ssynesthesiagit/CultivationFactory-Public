@@ -31,7 +31,7 @@
   var FONTS = ["cinzel", "cormorant", "marcellus"];
   var SIZES = ["normal", "large", "xlarge"];
   var DERIVED = [
-    "--cf-accent", "--cf-accent-hover", "--cf-accent-text", "--cf-on-accent", "--cf-on-accent-soft", "--cf-chip",
+    "--cf-accent", "--cf-accent-hover", "--cf-accent-text", "--cf-on-accent", "--cf-chip",
     "--cf-chip-text", "--cf-link", "--cf-link-hover", "--cf-focus", "--cf-rail", "--cf-rail-deep",
     "--cf-bg", "--cf-bg-deep", "--cf-deep-bg",
     "--cf-panel", "--cf-panel-2", "--cf-tile", "--cf-input", "--cf-line", "--cf-line-strong",
@@ -156,8 +156,6 @@
       t["--cf-accent-hover"] = mix(onAccent, c.accent, 0.12);
       t["--cf-accent-text"] = accentText;
       t["--cf-on-accent"] = onAccent;
-      // Small hints on an accent fill (the active builder step): softer than button text but still 4.5:1.
-      t["--cf-on-accent-soft"] = readable(mix(onAccent, c.accent, 0.75), c.accent, onAccent, 4.5);
       t["--cf-chip"] = mix(c.accent, c.bg, 0.22);
       t["--cf-chip-text"] = readable(accentText, t["--cf-chip"], c.text, 4.5);
       t["--cf-link"] = accentText;
@@ -224,7 +222,7 @@
   function tokens() {
     var cs = getComputedStyle(root), out = {};
     ["bg", "panel", "panel-2", "tile", "line", "text", "muted", "faint", "accent", "accent-text", "on-accent",
-      "on-accent-soft", "chip", "chip-text", "link", "debuff", "debuff-bg", "debuff-text", "buff", "buff-bg", "buff-text",
+      "chip", "chip-text", "link", "debuff", "debuff-bg", "debuff-text", "buff", "buff-bg", "buff-text",
       "deep-panel", "deep-text"].forEach(function (k) { out[k] = cs.getPropertyValue("--cf-" + k).trim(); });
     return out;
   }

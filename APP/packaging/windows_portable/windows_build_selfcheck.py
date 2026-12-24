@@ -12,8 +12,6 @@ CATALOG_AUTHORITY_SOURCE = Path("catalog_authority/cat3/generated/catalog_author
 CATALOG_AUTHORITY_RUNTIME = Path("Runtime/catalog_authority/cat3/generated/catalog_authority.v1.json")
 TYPED_AUTHORITY_SOURCE = Path("catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json")
 TYPED_AUTHORITY_RUNTIME = Path("Runtime/catalog/typed_authority/C1A_Canonical_Typed_Authority_Pack_v1.json")
-ASPECT_TALENT_UI_SOURCE = Path("static/aspect_talent_logic.js")
-ASPECT_TALENT_UI_RUNTIME = Path("Runtime/static/aspect_talent_logic.js")
 CATALOG_SPEC_MAPPING = '(str(ROOT / "catalog_authority" / "cat3" / "generated"), "catalog_authority/cat3/generated")'
 
 
@@ -52,7 +50,6 @@ def main() -> None:
         "app/runtime.py",
         str(CATALOG_AUTHORITY_SOURCE),
         str(TYPED_AUTHORITY_SOURCE),
-        str(ASPECT_TALENT_UI_SOURCE),
         "static/index.html",
         "static/app.js",
         "static/combat_visuals/manifest.json",
@@ -135,7 +132,6 @@ def main() -> None:
             portable / "Runtime" / "authority" / "Tianxia_Core_Character_Baseline_Authority_Pack_R1.json",
             portable / "Runtime" / "R6_6_9_2_C3B_STATUS.json",
             portable / "Runtime" / "app" / "core.py",
-            portable / ASPECT_TALENT_UI_RUNTIME,
             portable / "Runtime" / "static" / "combat_visuals" / "manifest.json",
             portable / "Runtime" / "combat_gate1" / "generated" / "Battlefield.json",
             portable / "Runtime" / "combat_gate1" / "generated" / "Encounter.json",
@@ -154,11 +150,6 @@ def main() -> None:
 
         if digest(portable / TYPED_AUTHORITY_RUNTIME) != digest(root / TYPED_AUTHORITY_SOURCE):
             fail("packaged typed authority identity differs from the sealed source")
-
-        packaged_ui_logic = portable / ASPECT_TALENT_UI_RUNTIME
-        source_ui_logic = root / ASPECT_TALENT_UI_SOURCE
-        if digest(packaged_ui_logic) != digest(source_ui_logic):
-            fail("packaged Aspect/Talent UI logic identity differs from the sealed source")
 
         names = {path.name.casefold() for path in portable.rglob("*") if path.is_file()}
         required_webview_files = {

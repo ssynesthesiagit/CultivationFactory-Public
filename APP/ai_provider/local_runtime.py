@@ -18,7 +18,7 @@ import threading
 import time
 from ctypes import wintypes
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable
 from urllib.parse import urlsplit
 
 import httpx
@@ -28,7 +28,6 @@ from app.core import FoundryError, utcnow
 
 DEFAULT_LOCAL_MODEL = "Qwen3-4B-GGUF"
 DEFAULT_RECIPE = "llamacpp"
-KNOWN_LOCAL_PORTS: tuple[int, ...] = (1234, 8187, 13305, 8080, *range(11434, 11451))  # 8187: the Story game master
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 LOCAL_HTTP_TIMEOUT_SECONDS = 120
 SETUP_DOWNLOAD_TIMEOUT_SECONDS = 1800
@@ -144,164 +143,6 @@ def _bounded_json(response: httpx.Response) -> dict[str, Any] | list[Any] | None
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None
     return value if isinstance(value, (dict, list)) else None
-
-
-def _model_rows(value: Any) -> list[dict[str, Any]]:
-    """Normalize common OpenAI and Lemonade model-list shapes."""
-
-    if not isinstance(value, dict):
-        return []
-    rows = value.get("data")
-    if rows is None:
-        rows = value.get("models")
-    if rows is None:
-        rows = value.get("items")
-    if not isinstance(rows, list):
-        return []
-    result: list[dict[str, Any]] = []
-    for row in rows:
-        if isinstance(row, str):
-            result.append({"id": row})
-        elif isinstance(row, dict):
-            model_id = row.get("id") or row.get("model") or row.get("name")
-            if model_id is not None:
-                result.append({**row, "id": str(model_id)})
-    return result
-
-
-def _health_is_ready(value: Any, status_code: int | None) -> bool:
-    if status_code != 200:
-        return False
-    if not isinstance(value, dict):
-        return True
-    state = str(value.get("status") or value.get("state") or "").strip().lower()
-    return state not in {"loading", "starting", "initializing", "unready", "not_ready", "error"}
-
-
-def _human_runtime(*, lemonade: bool, health: Any, model: dict[str, Any] | None = None) -> str:
-    if isinstance(model, dict):
-        for key in ("runtime", "backend", "owned_by"):
-            value = model.get(key)
-            if isinstance(value, str) and value.strip():
-                return value.strip()
-    if isinstance(health, dict):
-        for key in ("runtime", "backend", "server"):
-            value = health.get(key)
-            if isinstance(value, str) and value.strip():
-                return value.strip()
-    return "Lemonade" if lemonade else "llama.cpp / OpenAI-compatible"
-
-
-def detect_local_models(
-    *,
-    transport: httpx.BaseTransport | None = None,
-    ports: Iterable[int] | None = None,
-    timeout_seconds: float = 0.35,
-) -> list[dict[str, Any]]:
-    """Probe only the documented local ports and return model-centric rows.
-
-    ``ports`` is an injection point for tests, but values outside
-    ``KNOWN_LOCAL_PORTS`` are ignored.  The function never scans arbitrary
-    networks or consults process names.
-    """
-
-    selected = [int(port) for port in (ports if ports is not None else KNOWN_LOCAL_PORTS) if int(port) in KNOWN_LOCAL_PORTS]
-    candidates: dict[tuple[str, str | None], dict[str, Any]] = {}
-    timeout = httpx.Timeout(max(0.05, float(timeout_seconds)))
-    try:
-        client = httpx.Client(transport=transport, timeout=timeout, follow_redirects=False, trust_env=False)
-    except TypeError:
-        client = httpx.Client(transport=transport, timeout=timeout, follow_redirects=False)
-    with client:
-        for port in selected:
-            health_results: list[tuple[str, httpx.Response, Any]] = []
-            model_results: list[tuple[str, httpx.Response, Any]] = []
-            for path in ("/health", "/v1/health", "/api/v1/health"):
-                try:
-                    response = client.get(f"http://127.0.0.1:{port}{path}")
-                except httpx.HTTPError:
-                    continue
-                if 100 <= response.status_code < 600:
-                    health_results.append((path, response, _bounded_json(response)))
-            for path in ("/v1/models", "/api/v1/models"):
-                try:
-                    response = client.get(f"http://127.0.0.1:{port}{path}")
-                except httpx.HTTPError:
-                    continue
-                if 100 <= response.status_code < 600:
-                    model_results.append((path, response, _bounded_json(response)))
-
-            if not health_results and not model_results:
-                continue
-            lemonade = port == 13305 or any(path.startswith("/api/v1/") for path, _, _ in model_results)
-            health_value = next((value for _, _, value in health_results if value is not None), None)
-            health_ready = any(_health_is_ready(value, response.status_code) for _, response, value in health_results)
-            model_rows: list[dict[str, Any]] = []
-            model_path = "/api/v1/models" if lemonade else "/v1/models"
-            for path, response, value in model_results:
-                if path == model_path and response.status_code == 200:
-                    model_rows.extend(_model_rows(value))
-            # If an implementation answered only the alternate route, retain
-            # its models while still labeling the endpoint correctly.
-            if not model_rows:
-                for _, response, value in model_results:
-                    if response.status_code == 200:
-                        model_rows.extend(_model_rows(value))
-            # Health/model aliases identify the server, but externally
-            # detected selections use the standard OpenAI-compatible route.
-            # The managed Lemonade process is the only caller that uses the
-            # /api/v1 completion endpoint (see _prepare_once).
-            endpoint = _endpoint_for(port, lemonade=False)
-            for model in model_rows:
-                model_id = str(model.get("id") or "").strip()
-                if not model_id:
-                    continue
-                ready = health_ready and bool(model.get("ready", model.get("loaded", True)))
-                state = "READY" if ready else "LOADING"
-                row = {
-                    "candidate_id": f"{'lemonade' if lemonade else 'local'}:{port}:{model_id}",
-                    "display_name": model_id,
-                    "model": model_id,
-                    "endpoint": endpoint,
-                    "base_url": endpoint.rsplit("/chat/completions", 1)[0],
-                    "port": port,
-                    "runtime": _human_runtime(lemonade=lemonade, health=health_value, model=model),
-                    # A running external Lemonade server is still a detected
-                    # local endpoint.  Reserve ``lemonade`` for the bundled
-                    # manager-owned profile so it cannot be mistaken for the
-                    # process this application supervises.
-                    "provider_id": "local",
-                    "ready": ready,
-                    "status": state,
-                    "loading": not ready,
-                    "server_reachable": True,
-                    "health_path": next((path for path, _, _ in health_results if path.startswith("/api/v1/") == lemonade), health_results[0][0] if health_results else None),
-                    "model_path": next((path for path, _, _ in model_results if path.startswith("/api/v1/") == lemonade), model_results[0][0] if model_results else None),
-                }
-                candidates[(endpoint, model_id)] = row
-            if not model_rows or not health_ready:
-                # A live but still-loading server is useful to the UI even
-                # before it publishes a model list. Keep that server row in
-                # addition to model rows whose loading state is explicit.
-                state = "READY" if health_ready else "LOADING"
-                row = {
-                    "candidate_id": f"{'lemonade' if lemonade else 'local'}:{port}:server",
-                    "display_name": "Loading available models" if not health_ready else "Local server (no model list)",
-                    "model": None,
-                    "endpoint": endpoint,
-                    "base_url": endpoint.rsplit("/chat/completions", 1)[0],
-                    "port": port,
-                    "runtime": _human_runtime(lemonade=lemonade, health=health_value),
-                    "provider_id": "local",
-                    "ready": False,
-                    "status": state,
-                    "loading": True,
-                    "server_reachable": True,
-                    "health_path": health_results[0][0] if health_results else None,
-                    "model_path": model_results[0][0] if model_results else None,
-                }
-                candidates[(endpoint, None)] = row
-    return sorted(candidates.values(), key=lambda row: (not row["ready"], row["provider_id"], row["port"], row["display_name"]))
 
 
 class _WindowsJob:
@@ -744,47 +585,20 @@ class ManagedLemonadeRuntime:
 
 
 class LocalAIManager:
-    """Combined detector and managed-runtime facade used by FastAPI."""
+    """The managed local runtime, as FastAPI uses it."""
 
     def __init__(
         self,
         vendor_dir: Path,
         *,
         transport: httpx.BaseTransport | None = None,
-        detector_ports: Iterable[int] | None = None,
         on_managed_ready: Callable[[str, str, str], None] | None = None,
     ):
         self.transport = transport
-        self.detector_ports = tuple(detector_ports) if detector_ports is not None else None
-        self.last_detection: list[dict[str, Any]] = []
         self.managed = ManagedLemonadeRuntime(vendor_dir, transport=transport, on_ready=on_managed_ready)
 
-    def detect(self, *, ports: Iterable[int] | None = None) -> dict[str, Any]:
-        probe_ports = self.detector_ports if ports is None else tuple(ports)
-        self.last_detection = detect_local_models(transport=self.transport, ports=probe_ports)
-        bundled = {
-            "candidate_id": "lemonade:bundled",
-            "display_name": "Built-in Local AI (Lemonade)",
-            "model": DEFAULT_LOCAL_MODEL,
-            "endpoint": self.managed.endpoint,
-            "base_url": self.managed.endpoint.rsplit("/chat/completions", 1)[0] if self.managed.endpoint else None,
-            "port": self.managed.status().get("port"),
-            "runtime": "Lemonade 11.x bundled",
-            "provider_id": "lemonade",
-            "ready": bool(self.managed.status().get("ready")),
-            "status": "READY" if self.managed.status().get("ready") else "NOT_STARTED",
-            "loading": bool(self.managed.status().get("loading")),
-            "server_reachable": bool(self.managed.status().get("process_live")),
-            "managed": True,
-        }
-        return {"candidates": [bundled, *self.last_detection], "known_ports": list(KNOWN_LOCAL_PORTS), "managed": self.managed.status()}
-
     def status(self) -> dict[str, Any]:
-        return {
-            "candidates": [dict(row) for row in self.last_detection],
-            "known_ports": list(KNOWN_LOCAL_PORTS),
-            "managed": self.managed.status(),
-        }
+        return {"managed": self.managed.status()}
 
     def stop(self) -> None:
         self.managed.stop()

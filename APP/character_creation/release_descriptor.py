@@ -15,10 +15,8 @@ from functools import lru_cache
 from hashlib import sha256
 from io import BytesIO
 import json
-import os
 from pathlib import Path, PurePosixPath
 import re
-import tempfile
 from types import MappingProxyType
 from typing import Mapping
 import zipfile
@@ -95,29 +93,6 @@ class Descriptor:
         return Release(self, key, self.data["releases"][key])
 
 
-def load_descriptor(trust):
-    data = json.loads(Path(trust.descriptor_path).read_bytes())
-    if data.get("format") != 1 or set(data.get("releases", {})) != {"base", "methods", "foundations"}:
-        raise invalid("The Method/Foundation release descriptor has an unknown format.")
-    for key, row in data["releases"].items():
-        if key != "base":
-            for field in ("source_path", "registry_path"):
-                if field in row:
-                    relative_path(trust.app_root, row[field])
-            for value in [row.get("source_member", row.get("member_prefix"))]:
-                if value is not None:
-                    relative_path(trust.app_root, value)
-        for member in row.get("members", {}):
-            for nested in member.split("::"):
-                relative_path(trust.app_root, nested)
-    relative_path(trust.app_root, data["compiler"]["corpus_relative_path"])
-    return Descriptor(trust, freeze(data))
-
-
-PRODUCTION_TRUST = TrustRoot(APP_ROOT, APP_ROOT / "character_creation/method_foundation_release.json")
-DESCRIPTOR = load_descriptor(PRODUCTION_TRUST)
-
-
 @dataclass(frozen=True)
 class Release:
     descriptor: Descriptor
@@ -160,37 +135,6 @@ class Release:
 
     def source_path(self, field):
         return relative_path(self.descriptor.trust.app_root, self.data[field])
-
-
-def select_release(*, key=None, schema=None, corpus_sha256=None, corpus_path=None,
-                   vendor_dir=None, base_corpus=None, descriptor=None, consumer=None):
-    """One closed-world selector for snapshot, receipt and production path identities.
-
-    Multiple supplied identities must agree. This does not authenticate corpus
-    bytes: verify_release does that before exposing any record or projection.
-    """
-    descriptor = descriptor or DESCRIPTOR
-    accepted = descriptor.data["consumers"][consumer] if consumer else None
-    if accepted and all(v is None for v in (key, schema, corpus_sha256, corpus_path)):
-        key = accepted["default"]
-    matches = []
-    for candidate in descriptor.data["releases"]:
-        if accepted and candidate not in accepted["accepted"]:
-            continue
-        release = descriptor.release(candidate)
-        row = release.data
-        if key is not None and key != candidate:
-            continue
-        if schema is not None and schema != row["schema"]:
-            continue
-        if corpus_sha256 is not None and corpus_sha256 != row["corpus_sha256"]:
-            continue
-        if corpus_path is not None and Path(corpus_path).absolute() != release.path(vendor_dir, base_corpus):
-            continue
-        matches.append(release)
-    if len(matches) != 1:
-        raise invalid("The rules corpus is not an exact accepted release identity.")
-    return matches[0]
 
 
 def foundation_sections():
@@ -355,101 +299,7 @@ def project(release, payload, method_records, foundation_records):
             "compiler_backed_foundation_ids_sha256": sha256_json(slots["foundation_choice"]["compiler_backed_ids"])}}
 
 
-@dataclass(frozen=True)
-class VerifiedRelease:
-    release: Release
-    corpus_bytes: bytes
-    members: Mapping
-    sources: Mapping
-    projected: Mapping
-
-    def record(self, slot, identity):
-        return self.projected[slot]["records"][identity]
-
-    def project_catalog(self, method_records, foundation_records):
-        method_records, foundation_records = list(method_records), list(foundation_records)
-        for slot, records, id_key, name_key in (
-            ("method_choice", method_records, "method_id", "name"),
-            ("foundation_choice", foundation_records, "foundation_id", "display_name"),
-        ):
-            requested = projection._records_by_id(records, id_key=id_key, name_key=name_key)
-            expected = sorted((identity, row["canonical_name"]) for identity, row in self.projected[slot]["records"].items())
-            if requested != expected:
-                # Preserve the established rejection diagnostics for altered catalogs.
-                return project(self.release, self.corpus_bytes, method_records, foundation_records)
-        return thaw(self.projected)
-
-
 def record_commitments(records):
     # Artifact identity is provenance, not the semantic identity of every section.
     return {identity: sha256_json({k: thaw(v) for k, v in row.items() if k != "source"})
             for identity, row in records.items()}
-
-
-def verify_release(release, payload, **source_paths):
-    """The authenticated boundary: return only immutable verified bytes/records."""
-    row = release.data
-    if sha256(payload).hexdigest() != row["corpus_sha256"]:
-        raise invalid("A fixed Method release source has changed.")
-    members = zip_members(payload)
-    sources = {}
-    for key in ("methods", "foundations"):
-        spec = release.descriptor.release(key)
-        sources[key] = verified_sources(spec, **(source_paths if key == release.key else {}))
-        if "records" in spec.data and record_commitments(sources[key]["records"]) != thaw(spec.data["records"]):
-            raise invalid("A release record commitment does not match its accepted registry.", kind=key)
-        if key == "methods" and release.key == "base" or key == "foundations" and release.key != "foundations":
-            continue
-        if any(members.get(k) != v for k, v in sources[key]["members"].items()):
-            raise invalid("A corpus member differs from its accepted source.", kind=key)
-    projected = project(release, payload, list(thaw(sources["methods"]["records"]).values()),
-                        list(thaw(sources["foundations"]["records"]).values()))
-    source = projected["source_authority"]
-    if source["manifest_sha256"] != row["manifest_sha256"] or source["active_source_index_sha256"] != row["active_source_index_sha256"]:
-        raise invalid("The corpus manifest or active member commitments changed.", kind=release.key)
-    if projected["projection"] != thaw(row["projection"]):
-        raise invalid("The complete Method/Foundation projection changed.", kind=release.key)
-    if "members" in row and {k: sha256(v).hexdigest() for k, v in members.items()} != thaw(row["members"]):
-        raise invalid("The corpus member inventory changed.", kind=release.key)
-    return VerifiedRelease(release, payload, freeze(members), freeze(sources), freeze(projected))
-
-
-def _derived_payload(release, **source_paths):
-    """Derive this release's corpus bytes in memory from the Bible sources."""
-    if release.key == "base":
-        return derive_base_corpus_bytes(release.descriptor)
-    parent = release.descriptor.release(release.data["parent"])
-    return derive_corpus_bytes(release, _derived_payload(parent), **source_paths)
-
-
-def ensure_release(release, vendor_dir, base_corpus=None, **source_paths):
-    """Derive, verify and cache the release corpus; never reads a Factory zip.
-
-    ``base_corpus`` is accepted for caller compatibility and ignored. Cache hits
-    are re-derived and re-verified; a cached file with wrong bytes is rejected.
-    """
-    target = release.path(vendor_dir)
-    regular_path(target)
-    payload = _derived_payload(release, **source_paths)
-    view = verify_release(release, payload, **source_paths)
-    if target.exists():
-        read_pinned(target, release.data["corpus_sha256"])
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        regular_path(target)
-        fd, temporary_name = tempfile.mkstemp(prefix=".corpus-release-", dir=target.parent)
-        temporary = Path(temporary_name)
-        try:
-            with os.fdopen(fd, "wb") as stream:
-                stream.write(payload)
-                stream.flush()
-                os.fsync(stream.fileno())
-            regular_path(target)
-            try:
-                os.link(temporary, target)
-            except FileExistsError:
-                pass
-            read_pinned(target, release.data["corpus_sha256"])
-        finally:
-            temporary.unlink(missing_ok=True)
-    return target, view

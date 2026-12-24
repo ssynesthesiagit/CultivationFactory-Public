@@ -11,14 +11,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 from copy import deepcopy
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, NamedTuple, Sequence
 
 from app.core import FoundryError
-from factory_authoring.owner_text import without_owner_exclusions
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 KIT_AUTHORITY_PATH = "authority/Tianxia_Starting_Kit_Authority_R1.json"
@@ -111,11 +109,6 @@ def path_kit_item_ids(path_id: str) -> set[str]:
             result.add(entry["item_id"])
         entries.extend(entry.get("options") or [])
     return result
-
-
-def has_starting_kit(background_id: str, path_id: str) -> bool:
-    kits = _authorities().kits
-    return background_id in kits["background_kits"] and path_id in kits["path_kits"]
 
 
 def background_kit(background_id: str) -> dict[str, Any]:
@@ -298,13 +291,13 @@ def ammunition_choice_indices(background_id, path_id, path_option, *, picks=None
 
 
 def choice_menus(background_id: str, path_id: str, path_option: str = "option_a", *,
-                 requirements=(), picks=None, purchases=()) -> list[dict[str, Any]]:
+                 requirements=(), picks=None) -> list[dict[str, Any]]:
     """Closed menus for every choice in the kit, for the local model to pick from."""
 
     catalog = _authorities().catalog
     menus = []
-    allowed = weapon_choice_indices(background_id, path_id, path_option, requirements, picks=picks, purchases=purchases)
-    allowed.update(ammunition_choice_indices(background_id, path_id, path_option, picks=picks, purchases=purchases))
+    allowed = weapon_choice_indices(background_id, path_id, path_option, requirements, picks=picks)
+    allowed.update(ammunition_choice_indices(background_id, path_id, path_option, picks=picks))
     for source, entries in _kit_entries(background_id, path_id, path_option):
         for index, entry in enumerate(entries):
             if entry["kind"] == "choice":
@@ -465,220 +458,9 @@ def resolve_starting_kit(
     return resolved
 
 
-GEAR_CATEGORIES = ("weapon", "armor", "shield")
-
-# Irregular gear nouns need explicit forms, rather than trimming a trailing s.
-_GEAR_SINGULARS = {"knives": "knife", "staves": "staff", "quarterstaves": "quarterstaff"}
-
-_GEAR_NOUN = re.compile(
-    r"\b(?:" + "|".join(_GEAR_SINGULARS) + r"|(?:battleaxe|battle axe|dagger|glaive|greataxe|great axe|greatsword|great sword|"
-    r"hammer|halberd|longbow|long sword|longsword|maul|mace|meteor hammer|morningstar|"
-    r"quarterstaff|rapier|scimitar|scythe|shortbow|short sword|shortsword|spear|staff|sword|"
-    r"trident|warhammer|war hammer|whip|shield|armor|armour|crossbow|pike|lance|flail|club|knife)s?)\b",
-    re.IGNORECASE,
-)
-
-
-@lru_cache(maxsize=None)
-def _printed_knife_aliases(name: str) -> frozenset[str]:
-    """Use the pinned starting-kit catalog mappings for printed knife names."""
-    kits, catalog, _ = _authorities()
-    return frozenset(
-        re.sub(r"^(?:a|an|the)\s+", "", entry["printed"], flags=re.IGNORECASE)
-        for kit in kits["background_kits"].values()
-        for entry in kit["entries"]
-        if catalog.get(entry.get("item_id"), {}).get("name") == name
-        and str(entry.get("printed", "")).casefold().endswith(" knife")
-    )
-
-
-def gear_name_forms(name: str) -> set[str]:
-    """Printed gear name, individual parenthetical aliases and plurals.
-
-    Shared by owner_named_gear and the optional concept index so a resolved
-    name cannot become unrelated equipment requirements in semantic advice.
-    """
-    forms = {name.strip()}
-    for parenthetical in re.findall(r"\(([^()]*)\)", name):
-        forms.update(part.strip() for part in parenthetical.split("/") if part.strip())
-    forms.update(_printed_knife_aliases(name))
-    if "Dagger" in forms:
-        forms.add("Knife")
-    for form in tuple(forms):
-        words = form.split()
-        if words:
-            last = words[-1]
-            if last.casefold() in _GEAR_SINGULARS:
-                forms.add(" ".join([*words[:-1], _GEAR_SINGULARS[last.casefold()]]))
-                continue
-            irregular_plural = next((plural for plural, singular in _GEAR_SINGULARS.items() if singular == last.casefold()), None)
-            if irregular_plural:
-                forms.add(" ".join([*words[:-1], irregular_plural]))
-                continue
-            singular = last[:-1] if last.casefold().endswith("s") and not last.casefold().endswith("ss") else last
-            if singular != last:
-                forms.add(" ".join([*words[:-1], singular]))
-            elif last.casefold().endswith(("s", "x", "ch", "sh")):
-                forms.add(" ".join([*words[:-1], last + "es"]))
-            else:
-                forms.add(" ".join([*words[:-1], last + "s"]))
-    return forms
-
-
-def owner_named_gear(concept: Any, title: Any = None) -> dict[str, Any]:
-    """Resolve concrete gear named in owner text against the mundane catalog.
-
-    Canonical catalog names and parenthetical aliases are matched case-insensitively
-    at word boundaries. Only one copy of an unambiguous catalog item is mandatory;
-    explicit larger quantities produce non-blocking advice for manual additions.
-    Explicit or/either/slash choices outside a catalog name are advisory,
-    as are ambiguous aliases;
-    ordinary conjunctions keep independently named items mandatory.
-    Unknown weapon-shaped phrases
-    become plain owner warnings, never invented catalog IDs.
-    """
-    texts = [without_owner_exclusions(value.strip()) for value in (concept, title) if isinstance(value, str) and value.strip()]
-    if not texts:
-        return {"item_ids": [], "items": [], "warnings": []}
-    rows = [row for row in gear_catalog() if row.get("category") in GEAR_CATEGORIES]
-    candidates: list[tuple[str, str, str]] = []
-    for row in rows:
-        for form in gear_name_forms(str(row.get("name") or "")):
-            candidates.append((row["item_id"], row["name"], form))
-    candidates.sort(key=lambda item: (-len(item[2]), item[0], item[2].casefold()))
-    matched: dict[str, str] = {}
-    spans_by_text: dict[str, list[tuple[int, int]]] = {text: [] for text in texts}
-    accepted_by_text: dict[str, list[tuple[int, int, set[str]]]] = {text: [] for text in texts}
-    # Select longest, non-overlapping catalog phrases in source order after
-    # the shared phrase filter has removed whole exclusion clauses.
-    raw_by_text: dict[str, list[tuple[int, int, str, str]]] = {text: [] for text in texts}
-    for item_id, name, form in candidates:
-        pattern = re.compile(r"(?<![\w])" + re.escape(form) + r"(?![\w])", re.IGNORECASE)
-        for text in texts:
-            raw_by_text[text].extend((m.start(), m.end(), item_id, name) for m in pattern.finditer(text))
-    matches_by_text: dict[str, list[tuple[int, int, set[str]]]] = {}
-    for text, raw in raw_by_text.items():
-        selected: list[tuple[int, int, set[str]]] = []
-        for start, end, item_id, _name in sorted(raw, key=lambda row: (row[0], -(row[1] - row[0]), row[2])):
-            overlap = next((row for row in selected if start < row[1] and row[0] < end), None)
-            if overlap:
-                if (start, end) == overlap[:2]:
-                    overlap[2].add(item_id)
-                continue
-            selected.append((start, end, {item_id}))
-        matches_by_text[text] = sorted(selected, key=lambda row: row[0])
-    for text in texts:
-        for start, end, item_ids in matches_by_text[text]:
-            match_start, match_end = start, end
-            if len(text[match_start:match_end].split()) == 1:
-                prefix = text[:match_start].rstrip()
-                previous = re.search(r"([\w'-]+)$", prefix)
-                if previous and previous.group(1).casefold() not in {
-                    "a", "an", "the", "his", "her", "their", "my", "our", "this", "that",
-                    "with", "using", "use", "uses", "wield", "wields", "wielding", "carry", "carries", "carrying",
-                    "named", "called", "weapon", "weapons", "one", "two", "three", "four", "five", "six",
-                    "seven", "eight", "nine", "ten", "and", "or", "either",
-                } and not previous.group(1).isdigit() and not re.search(r"\b(?:a\s+)?pair\s+of$", prefix, re.IGNORECASE) and not prefix.endswith("-" + previous.group(1).split("-")[-1]):
-                    continue
-            spans = spans_by_text[text]
-            # A shorter catalog alias such as "hammer" must not turn the
-            # owner's explicit "meteor hammer" into two requirements.
-            if any(span_start <= match_start and match_end <= span_end and span_end - span_start > match_end - match_start for span_start, span_end in spans):
-                continue
-            for item_id in item_ids:
-                name = next(row[1] for row in candidates if row[0] == item_id)
-                matched.setdefault(item_id, name)
-            spans.append((match_start, match_end))
-            accepted_by_text[text].append((match_start, match_end, item_ids))
-    required: dict[str, str] = {}
-    warnings: list[str] = []
-    advisories: list[str] = []
-    advisory_by_text: dict[str, list[tuple[int, int]]] = {text: [] for text in texts}
-    for text in texts:
-        # A conjunction separates independently named gear. Inside a choice
-        # clause, even unmatched or unusually worded options stay advisory.
-        for phrase in re.finditer(r"[^;.!?\n]+", text):
-            clauses = r"(?:^|\band\b|\bbut\b)(.*?)(?=\band\b|\bbut\b|$)"
-            if re.search(r"\beither\b", phrase.group(), re.IGNORECASE) and not re.search(r"\bor\b|/", phrase.group(), re.IGNORECASE):
-                clauses = r"(.*)"
-            for clause in re.finditer(clauses, phrase.group(), re.IGNORECASE):
-                start, end = phrase.start() + clause.start(1), phrase.start() + clause.end(1)
-                matches = [(a, b, ids) for a, b, ids in accepted_by_text[text] if start <= a < end]
-                wording = text[start:end].strip(" ,")
-                choice = any(
-                    not any(a <= start + marker.start() and start + marker.end() <= b and len(ids) == 1
-                            for a, b, ids in matches)
-                    for marker in re.finditer(r"\bor\b|\beither\b|/", text[start:end], re.IGNORECASE)
-                )
-                if choice and (matches or _GEAR_NOUN.search(wording)):
-                    advisory_by_text[text].append((start, end))
-                    warnings.append(f"Optional gear suggestion: {wording}. Choose any legal starting gear; this suggestion does not require a starting kit or limit its choices.")
-                    continue
-                for a, b, ids in matches:
-                    if len(ids) == 1:
-                        item_id = next(iter(ids))
-                        required.setdefault(item_id, matched[item_id])
-                        quantity = re.search(
-                            r"\b(?:two|three|four|five|six|seven|eight|nine|ten|\d+|(?:a\s+)?pair\s+of)\s+$",
-                            text[:a], re.IGNORECASE,
-                        )
-                        if quantity and (not quantity.group().strip().isdigit() or int(quantity.group()) > 1):
-                            wording = text[quantity.start():b]
-                            advisories.append(f"Your concept asks for {wording}; one is required. The quantity isn't enforced automatically, so only the required copy is guaranteed.")
-                    else:
-                        advisory_by_text[text].append((a, b))
-                        options = " or ".join(matched[item_id] for item_id in sorted(ids))
-                        warnings.append(f"Optional gear suggestion: {options}. Name one specific catalog item if you want it required; this suggestion does not limit starting-kit choices.")
-    # A name such as "stormglass glaive" should not disappear silently merely
-    # because the catalog has no matching weapon row.
-    unknown_phrases: set[str] = set()
-    for text in texts:
-        for match in _GEAR_NOUN.finditer(text):
-            if any(start <= match.start() < end for start, end in advisory_by_text[text]):
-                continue
-            if any(start <= match.start() and match.end() <= end for start, end in spans_by_text[text]):
-                continue
-            if any(
-                0 <= match.start() - end <= 2
-                and text[end:match.start()].strip() == ""
-                for _start, end in spans_by_text[text]
-            ):
-                # Catalog armor names commonly omit the category word that
-                # owners naturally append (for example, "Lacquered Leather armor").
-                continue
-            words = text[max(0, match.start() - 48):match.end()].split()
-            tail = words[-3:]
-            if tail and tail[0].casefold() in {"a", "an", "the", "his", "her", "their", "my", "our"}:
-                tail = tail[1:]
-            phrase = " ".join(tail).strip(" ,.;:!?()[]{}\"'")
-            if phrase and phrase.casefold() not in {name.casefold() for name in matched.values()}:
-                unknown_phrases.add(phrase)
-    warnings.extend(
-        f"We couldn't match '{phrase}' to catalog gear, so it wasn't added to the starting gear. Name a catalog item in the brief to add it, or leave this gear out."
-        for phrase in sorted(unknown_phrases, key=str.casefold)
-    )
-    return {
-        "item_ids": list(required),
-        "items": [{"item_id": item_id, "name": name} for item_id, name in required.items()],
-        "warnings": list(dict.fromkeys(warnings)),
-        "advisories": list(dict.fromkeys(advisories)),
-    }
-
-
 def mundane_goods() -> list[dict[str, Any]]:
     """Everything the printed price lists sell."""
     return list(_authorities().catalog.values())
-
-
-def gear_catalog() -> list[dict[str, Any]]:
-    """Weapons, armour and shields an owner may name as preferred gear."""
-
-    catalog = _authorities().catalog
-    return [
-        {"item_id": row["item_id"], "name": row["name"], "category": row["category"], "price_cc": row["price_cc"]}
-        for row in sorted(catalog.values(), key=lambda item: (GEAR_CATEGORIES.index(item["category"]) if item["category"] in GEAR_CATEGORIES else 9, item["name"]))
-        if row["category"] in GEAR_CATEGORIES
-    ]
 
 
 def _option_item_ids(option: Mapping[str, Any]) -> set[str]:
@@ -730,53 +512,6 @@ def feasible_kit_item_ids(background_id: str, path_id: str, seed: str) -> set[st
     )
 
 
-def owner_gear_requirements_affordable(
-    background_id: str,
-    path_id: str,
-    path_option: str,
-    required_item_ids: Sequence[str],
-    *,
-    remaining_coin_cc: int,
-    retained_item_ids: Sequence[str] = (),
-) -> bool:
-    """Check mandatory catalog items against one legal kit choice and budget.
-
-    Choice menus are mutually exclusive, so each legal menu combination is
-    considered as a whole before the remaining requirements are priced.
-    ``remaining_coin_cc`` is the shared unspent guaranteed coin, supplied by
-    ``deterministic_kit_coin_cc`` minus purchases already paid for.
-    ``retained_item_ids`` are purchases and treasure chassis retained when
-    replanning menus. Purchases are already paid from the remaining coin;
-    treasure chassis use the separate treasure budget.
-    Include satisfied items too, since replacement menus may lose their gear.
-    Charge each distinct missing purchase once, even if named more than once.
-    """
-    catalog = _authorities().catalog
-    background_entries = background_kit(background_id)["entries"]
-    path_entries, _ = _path_entries(path_id, path_option)
-    fixed: set[str] = set(retained_item_ids)
-    choices: list[list[set[str]]] = []
-    for entries in (background_entries, path_entries):
-        for entry in entries:
-            if entry["kind"] == "choice":
-                choices.append([_option_item_ids(option) for option in _options(entry)])
-            elif entry["kind"] in {"item", "bundle"}:
-                fixed |= _option_item_ids(entry)
-
-    def affordable(available: set[str]) -> bool:
-        missing = set(required_item_ids) - available
-        return missing <= catalog.keys() and sum(
-            int(catalog[item_id]["price_cc"]) for item_id in missing
-        ) <= remaining_coin_cc
-
-    def visit(index: int, available: set[str]) -> bool:
-        if index == len(choices):
-            return affordable(available)
-        return any(visit(index + 1, available | option_ids) for option_ids in choices[index])
-
-    return visit(0, fixed)
-
-
 def deterministic_kit_coin_cc(
     background_id: str, path_id: str, path_option: str, *, picks: Mapping[str, int] | None = None,
 ) -> int:
@@ -805,61 +540,3 @@ def deterministic_kit_coin_cc(
         else:
             total += coin(entry)
     return total
-
-
-def preferred_kit_plan(background_id: str, path_id: str, preferred_ids: Sequence[str], *, picks: Mapping[str, int] | None = None,
-                       requirements=()) -> dict[str, Any] | None:
-    """Honour the owner's preferred weapons and armour.
-
-    Option A is kept when its fixed items and choice menus already supply
-    every preferred item (the menus are pinned to them).  Otherwise Option B's
-    coin buys the preferred items the kit does not supply, in the owner's
-    order, using guaranteed coin only. ``None`` leaves both kits open when
-    there is no preference or the preferences cannot all be guaranteed.
-    """
-
-    wanted = [item_id for item_id in dict.fromkeys(preferred_ids or ()) if isinstance(item_id, str)]
-    if not wanted:
-        return None
-    catalog = _authorities().catalog
-    background_entries = background_kit(background_id)["entries"]
-
-    def supplied(path_option: str) -> tuple[set[str], dict[str, int]]:
-        found: set[str] = set()
-        selected_picks: dict[str, int] = {}
-        allowed = weapon_choice_indices(background_id, path_id, path_option, requirements, picks=picks)
-        for source, entries in (("background", background_entries), ("path", _path_entries(path_id, path_option)[0])):
-            for index, entry in enumerate(entries):
-                if entry["kind"] != "choice":
-                    found |= _option_item_ids(entry) if entry["kind"] in {"item", "bundle"} else set()
-                    continue
-                choice_id = f"{source}:{index}"
-                options = _options(entry)
-                pinned = (picks or {}).get(choice_id)
-                if type(pinned) is int and 0 <= pinned < len(options):
-                    selected_picks[choice_id] = pinned
-                    found |= _option_item_ids(options[pinned])
-                    continue
-                for option_index, option in enumerate(options):
-                    hit = (_option_item_ids(option) & set(wanted)) - found
-                    if hit and choice_id not in selected_picks and option_index in allowed.get(choice_id, range(len(options))):
-                        selected_picks[choice_id] = option_index
-                        found |= hit
-        return found, selected_picks
-
-    found_a, picks_a = supplied("option_a")
-    if set(wanted) <= found_a:
-        return {"path_option": "option_a", "picks": picks_a}
-    found_b, picks_b = supplied("option_b")
-    coin = deterministic_kit_coin_cc(background_id, path_id, "option_b", picks=picks)
-    purchases: list[str] = []
-    for item_id in wanted:
-        if item_id in found_b or item_id not in catalog:
-            continue
-        price = catalog[item_id]["price_cc"]
-        if price <= coin:
-            purchases.append(item_id)
-            coin -= price
-    if not set(wanted) <= found_b | set(purchases):
-        return None
-    return {"path_option": "option_b", "picks": picks_b, "purchases": purchases}

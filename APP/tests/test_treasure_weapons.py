@@ -3,8 +3,6 @@
 import pytest
 
 from app.core import FoundryError
-from character_creation.constructed_arts.records import build_starting_kit_record, construct_starting_kit, validate_starting_kit_record
-from character_creation.response_materialization import canonical_starting_kit
 from factory_authoring.treasure_weapons import enchantment_options, material_options, resolve_treasure_weapon, weapon_grade
 
 ORPHAN = "tianxia.background.abandoned_orphan"
@@ -35,19 +33,6 @@ def test_enchantments_fill_but_never_exceed_capacity():
     assert resolved["total_enchantment_value"] <= resolved["enchantment_capacity"]
     with pytest.raises(FoundryError):
         resolve_treasure_weapon(target_cl=18, background_id=ORPHAN, **weapon)
-
-
-def test_kit_record_carries_and_rederives_the_weapon():
-    decision = canonical_starting_kit({"path_option": "option_b", "picks": {}, "treasure_weapon": _full_weapon(ORPHAN, 18)})
-    kit = construct_starting_kit(
-        background_id=ORPHAN, path_id="tianxia.path.body_refining", path_option="option_b", picks={},
-        seed="a" * 64, treasure_weapon={**decision["treasure_weapon"], "target_cl": 18},
-    )
-    record = build_starting_kit_record(kit)
-    assert validate_starting_kit_record(record)["resolved"]["treasure_weapon"]["grade"] == "Sovereign"
-    assert "Treasure weapon:" in record["display_projection"]["full_description"]
-    with pytest.raises(FoundryError):
-        canonical_starting_kit({"path_option": "option_b", "picks": {}, "treasure_weapon": {"chassis_id": JIAN}})
 
 
 BODY = "tianxia.path.body_refining"

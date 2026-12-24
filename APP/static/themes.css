@@ -17,7 +17,7 @@
  *   lines      line, line-strong
  *   text       text, muted (secondary), faint (labels, hints)
  *   accent     accent (buttons, selection), accent-hover, accent-text (accent used as text on panels),
- *              on-accent (text on an accent fill), on-accent-soft (small secondary text on an accent fill, still 4.5:1),
+ *              on-accent (text on an accent fill),
  *              chip / chip-text (accent-tinted pill), link, link-hover, focus (keyboard focus ring)
  *   brass      gold, gold-text (decorative frames and section numbers)
  *   status     info, ok, warn, danger - each with -bg (pill/banner fill) and -text (text on that fill)
@@ -81,7 +81,6 @@
   --cf-accent-hover: #b9e2e2;
   --cf-accent-text: #a9d8d9;
   --cf-on-accent: #12211f;
-  --cf-on-accent-soft: #25403f;
   --cf-chip: #274246;
   --cf-chip-text: #c4e6e6;
   --cf-link: #a9d8d9;
@@ -151,7 +150,6 @@
   --cf-accent-hover: #edd7a5;
   --cf-accent-text: #e6cf98;
   --cf-on-accent: #211b0c;
-  --cf-on-accent-soft: #45391b;
   --cf-chip: #443d36;
   --cf-chip-text: #f2e1b4;
   --cf-link: #e6cf98;
@@ -221,7 +219,6 @@
   --cf-accent-hover: #f8c29c;
   --cf-accent-text: #f3b58a;
   --cf-on-accent: #2a1408;
-  --cf-on-accent-soft: #54301a;
   --cf-chip: #4a3122;
   --cf-chip-text: #fbd4b6;
   --cf-link: #f3b58a;
@@ -291,7 +288,6 @@
   --cf-accent-hover: #0f4c3a;
   --cf-accent-text: #17604a;
   --cf-on-accent: #f7fbf9;
-  --cf-on-accent-soft: #d3e6de;
   --cf-chip: #d3e7de;
   --cf-chip-text: #11503d;
   --cf-link: #17604a;

@@ -111,7 +111,7 @@ def insight_windows(records: list[dict], *, project: dict, effective_by_id: dict
     seeded permutation. No relevance score can exclude an eligible row.
     """
     locks = {row.get("field"): row.get("value") for row in project.get("user_locks", [])}
-    seed = locks.get("character_creation.autogen_seed") or project["project_id"]
+    seed = project["project_id"]
     context = [locks.get(key, "") for key in ("concept", "character.identity.concept", "owner_descriptive_fields.concept")]
     for ids in (locks.get("character_sheet.locked_choices") or {}).values():
         for record_id in ids if isinstance(ids, list) else [ids]:

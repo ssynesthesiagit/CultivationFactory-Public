@@ -194,13 +194,9 @@ foreach ($JavaScriptFile in $JavaScriptFiles) {
 # in fresh pytest processes because the exact live-seed fixture is intentionally
 # large and must not inherit memory from the in-process API fixture.
 $FocusedTestNodes = @(
-  "tests/test_cg1_character_creation_modes.py",
-  "tests/test_w5_p1r_primary_character_creation.py",
   "tests/test_w5_production_receipt_identity.py",
   "tests/test_w1_owner_workflow.py",
   "tests/test_r6_6_7_character_builder_intake_catalog.py",
-  "tests/test_r6_6_7_1_character_builder_owner_feedback.py",
-  "tests/test_character_sheet_builder.py",
   "tests/test_combat_battle_history.py",
   "tests/test_windows_portable_packaging.py",
   "tests/test_combat_gate5_1_correction.py::test_controller_prefers_end_turn_and_suppresses_repeated_hold"

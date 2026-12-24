@@ -130,16 +130,3 @@ def load_forged_action_binding(db: Database, project_id: str, record_id: str) ->
         "source_text_sha256": sha256_bytes(projection["full_description"].encode("utf-8")),
         "grants_acquisition": False,
     }
-
-
-def validate_forged_action_candidate(db: Database, project_id: str, candidate: Mapping[str, Any]) -> dict[str, Any] | None:
-    supplied = candidate.get("constructed_forged_source_binding")
-    if supplied is None:
-        return None
-    record_id = candidate.get("record_id")
-    if not isinstance(record_id, str):
-        raise _unresolved("The Forge candidate has no exact record identity.")
-    expected = load_forged_action_binding(db, project_id, record_id)
-    if expected is None or supplied != expected or any(candidate.get(key) != expected[key] for key in ("record_hash", "source", "name", "full_description")):
-        raise _unresolved("The Forge candidate differs from its independently recompiled project record and Bible source profile.")
-    return expected

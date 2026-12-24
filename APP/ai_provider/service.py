@@ -32,7 +32,6 @@ from ai_provider.agent_bridge import (
     AgentRequestBridge,
     response_text_ceiling,
 )
-from ai_provider.identity import derive_provider_identity
 from ai_provider.secrets import APIProviderSecretStore, SecretStore
 from ai_provider.local_runtime import DEFAULT_LOCAL_MODEL, LOCAL_HTTP_TIMEOUT_SECONDS, LocalAIManager, validate_local_endpoint
 from app.core import Database, FoundryError, canonical_json, sha256_bytes, utcnow
@@ -268,53 +267,6 @@ def _safe_finish_reason(value: Any) -> str | None:
     if isinstance(value, str) and value in _SAFE_FINISH_REASONS:
         return value
     return "other"
-
-
-def _safe_connection_usage(value: Any) -> dict[str, int | None]:
-    """Project complete-json usage into the bounded connection-test receipt."""
-
-    source = deepcopy(value) if isinstance(value, dict) else {}
-    result: dict[str, int | None] = {}
-    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
-        token_count = source.get(key)
-        result[key] = (
-            token_count
-            if type(token_count) is int and 0 <= token_count <= 1_000_000_000_000
-            else None
-        )
-    return result
-
-
-def _safe_connection_performance(value: Any) -> dict[str, int | float | None]:
-    """Project only bounded numeric performance fields for the probe result."""
-
-    source = deepcopy(value) if isinstance(value, dict) else {}
-    return {
-        key: _safe_provider_timing_value(source.get(key))
-        for key in (
-            "duration_ms",
-            "duration_seconds",
-            "completion_tokens_per_second",
-        )
-    }
-
-
-def _safe_connection_timings(value: Any) -> dict[str, Any]:
-    """Project the private timing receipt without provider payload fields."""
-
-    source = deepcopy(value) if isinstance(value, dict) else {}
-    raw_phases = source.get("phases_ms")
-    phases: dict[str, int | float] = {}
-    if isinstance(raw_phases, dict):
-        for key in ("request_preparation", "provider_transport", "response_body_parse"):
-            safe_value = _safe_provider_timing_value(raw_phases.get(key))
-            if safe_value is not None:
-                phases[key] = safe_value
-    return {
-        "schema": AI_PROVIDER_TIMING_SCHEMA,
-        "phases_ms": phases,
-        "provider_reported": _safe_provider_timings(source.get("provider_reported")),
-    }
 
 
 def _elapsed_ms(start: float, end: float) -> int:
@@ -691,58 +643,6 @@ class AIProviderService:
         document = self.agent_bridge.get(request_id)
         schema = document.get("schema") if isinstance(document.get("schema"), dict) else None
         return self._agent_schema_errors(schema, parsed)
-
-    def selected_ai_identity(self) -> dict[str, Any]:
-        """Read the saved AI selection without status, transport, or generation.
-
-        The DCC route uses this narrow seam to freeze provider/model identity at
-        run creation.  Hosted identities bind only the saved service label;
-        local identities bind the exact serving artifacts behind the saved
-        loopback listener.  This seam deliberately excludes endpoints, keys,
-        readiness probes, and provider transport.
-        """
-
-        settings = self._settings()
-        provider_id = settings.get("provider_id")
-        model = settings.get("model")
-        if (
-            not bool(settings.get("enabled"))
-            or not isinstance(provider_id, str)
-            or provider_id not in PROVIDER_PROFILES
-            or not isinstance(model, str)
-            or MODEL_PATTERN.fullmatch(model) is None
-        ):
-            return {
-                "selected_ai_identity_sha256": None,
-                "selected_ai_identity_state": "UNAVAILABLE_WITHOUT_PROVIDER_INVOCATION",
-            }
-        try:
-            identity = derive_provider_identity(
-                provider_id,
-                model,
-                endpoint=settings.get("endpoint"),
-            )
-        except Exception:
-            # Identity is an admission gate.  Any unreadable, unsupported, or
-            # otherwise unproven local state must remain unavailable.
-            return {
-                "selected_ai_identity_sha256": None,
-                "selected_ai_identity_state": "UNAVAILABLE_WITHOUT_PROVIDER_INVOCATION",
-            }
-        identity_sha256 = identity.get("identity_sha256") if isinstance(identity, dict) else None
-        if not isinstance(identity_sha256, str) or SHA256_LOWERHEX_PATTERN.fullmatch(identity_sha256) is None:
-            return {
-                "selected_ai_identity_sha256": None,
-                "selected_ai_identity_state": "UNAVAILABLE_WITHOUT_PROVIDER_INVOCATION",
-            }
-        result: dict[str, Any] = {
-            "selected_ai_identity_sha256": identity_sha256,
-            "selected_ai_identity_state": "AVAILABLE_STATIC",
-        }
-        assurance = identity.get("identity_assurance") if isinstance(identity, dict) else None
-        if isinstance(assurance, str) and assurance:
-            result["identity_assurance"] = assurance
-        return result
 
     @staticmethod
     def _restart_probe_result(
@@ -1283,82 +1183,6 @@ class AIProviderService:
         self._connection_test = _ConnectionTest("Saved provider settings changed; run the explicit connection test.")
         return self.status()
 
-    def local_ai_status(self) -> dict[str, Any]:
-        """Return runtime discovery plus the selected provider readiness."""
-        result = self.local_runtime.status()
-        result["provider"] = self.status() if self._selected_provider_id() in LOCAL_PROVIDER_IDS else None
-        return result
-
-    def detect_local_ai(self, *, ports: list[int] | None = None) -> dict[str, Any]:
-        result = self.local_runtime.detect(ports=ports)
-        result["provider"] = self.status() if self._selected_provider_id() in LOCAL_PROVIDER_IDS else None
-        return result
-
-    def select_local_ai(self, *, endpoint: str, model: str, provider_id: str = "local") -> dict[str, Any]:
-        provider_id = str(provider_id or "local").strip().lower()
-        if provider_id not in LOCAL_PROVIDER_IDS:
-            raise FoundryError("LOCAL_AI_PROFILE_INVALID", "Local AI selection must use the detected local or built-in Lemonade profile.")
-        if provider_id == "lemonade" and endpoint != self.local_runtime.managed.endpoint:
-            raise FoundryError("LOCAL_AI_MANAGED_SELECTION_INVALID", "Built-in Local AI selections must use the managed loopback endpoint currently owned by Lemonade.")
-        if provider_id == "local":
-            # A DCC run binds the frozen request to a model identity it can
-            # prove belongs to this user.  Detection lists anything answering on
-            # the loopback ports, so a model served by another user (for example
-            # from inside a container running as root) appears here and passes a
-            # plain connection test, then fails the run with
-            # DCC_SELECTED_AI_UNAVAILABLE.  Refuse it at the point of choosing so
-            # the owner is not offered a model that cannot build.
-            try:
-                derive_provider_identity(provider_id, model, endpoint=endpoint)
-            except Exception as exc:
-                raise FoundryError(
-                    "DCC_SELECTED_AI_UNAVAILABLE",
-                    "The selected AI is unavailable without invoking provider status or transport.",
-                    details={"endpoint": endpoint, "model": model, "reason": str(exc)},
-                    status_code=409,
-                ) from exc
-        result = self.configure(
-            enabled=True,
-            provider_id=provider_id,
-            endpoint=endpoint,
-            model=model,
-            thinking_mode="disabled",
-            max_output_tokens=16384,
-            timeout_seconds=LOCAL_HTTP_TIMEOUT_SECONDS,
-            data_sharing_acknowledged=False,
-            acknowledged_by=None,
-        )
-        try:
-            test = self.test_connection()
-        except FoundryError as exc:
-            result = self.status()
-            result["selection_test"] = {"status": "FAILED", "message": exc.message, "code": exc.code}
-            return result
-        result = self.status()
-        result["selection_test"] = test
-        return result
-
-    def select_managed_local_ai(self, *, model: str = DEFAULT_LOCAL_MODEL) -> dict[str, Any]:
-        selected = self.local_runtime.managed.select(model)
-        endpoint = self.local_runtime.managed.endpoint or "http://127.0.0.1:13305/api/v1/chat/completions"
-        result = self.configure(
-            enabled=True,
-            provider_id="lemonade",
-            endpoint=endpoint,
-            model=selected["model"],
-            thinking_mode="disabled",
-            max_output_tokens=16384,
-            timeout_seconds=LOCAL_HTTP_TIMEOUT_SECONDS,
-            data_sharing_acknowledged=False,
-            acknowledged_by=None,
-        )
-        return {"selection": result, "managed": self.local_runtime.managed.status()}
-
-    def prepare_managed_local_ai(self, *, model: str = DEFAULT_LOCAL_MODEL) -> dict[str, Any]:
-        self.select_managed_local_ai(model=model)
-        managed = self.local_runtime.managed.prepare(model)
-        return {"managed": managed, "provider": self.status()}
-
     def stop_local_runtime(self) -> None:
         self.local_runtime.stop()
 
@@ -1386,58 +1210,6 @@ class AIProviderService:
         removed = self.secrets.delete(self._selected_provider_id())
         self._connection_test = _ConnectionTest("No protected key is stored.")
         return {"removed": removed, **self.status()}
-
-    def test_connection(self) -> dict[str, Any]:
-        """Run one explicit, owner-triggered, non-authoritative API Provider probe."""
-        connection_test = self._connection_test
-        settings = self._settings()
-        profile = provider_profile(settings["provider_id"])
-        if settings["provider_id"] == AGENT_PROVIDER_ID:
-            # There is no endpoint to probe.  The bridge is exercised by the
-            # explicit agent routes, never by a network connection test.
-            connection_test.record(settings, {
-                "status": "PASS",
-                "message": "The Agent bridge has no endpoint; readiness is the named acknowledgement and the mailbox counters.",
-            })
-            bridge = self.agent_bridge_status()
-            return {
-                "provider_id": settings["provider_id"],
-                "status": "PASS",
-                "model": settings["model"],
-                "agent_bridge": bridge,
-                "network_request_made": False,
-                "secret_returned": False,
-            }
-        try:
-            result = self.complete_json(
-                prompt_text='Return exactly {"connection":"ok"}.',
-                system_message="Return one JSON object for a local connection test. No tools and no mechanical authority.",
-                purpose="owner_connection_test",
-                substantive=False,
-                _settings_snapshot=settings,
-            )
-        except FoundryError as exc:
-            connection_test.record(settings, {"status": "FAILED", "message": exc.message})
-            raise
-        try:
-            connection_value = json.loads(result["response_text"])
-        except (KeyError, TypeError, json.JSONDecodeError):
-            connection_value = None
-        if connection_value != {"connection": "ok"}:
-            connection_test.record(settings, {"status": "FAILED", "message": f"{profile['display_name']} responded, but the connection-test JSON contract failed."})
-            raise FoundryError("AI_PROVIDER_CONNECTION_TEST_INVALID", "The selected API Provider answered, but the connection-test contract was not satisfied.", status_code=502)
-        connection_test.record(settings, {"status": "PASS", "message": f"The explicit {profile['display_name']} connection test passed."})
-        return {
-            "provider_id": settings["provider_id"],
-            "status": "PASS",
-            "model": result["model"],
-            "request_sha256": result["request_sha256"],
-            "response_sha256": result["response_sha256"],
-            "secret_returned": False,
-            "usage": _safe_connection_usage(result.get("usage")),
-            "performance": _safe_connection_performance(result.get("performance")),
-            "timings": _safe_connection_timings(result.get("timings")),
-        }
 
     @staticmethod
     def _max_output_tokens(
@@ -1694,7 +1466,6 @@ class AIProviderService:
         timeout_seconds: int | None = None,
         idempotency_key: str | None = None,
         project_id: str | None = None,
-        _settings_snapshot: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Return one provider JSON object without granting it mechanical authority.
 
@@ -1743,7 +1514,7 @@ class AIProviderService:
                 "AI_PROVIDER_TEMPERATURE_INVALID",
                 "The optional generation temperature must be a finite number between 0 and 2.",
             )
-        settings = self._settings() if _settings_snapshot is None else _settings_snapshot
+        settings = self._settings()
         if expected_provider_selection is not None and (
             expected_provider_selection.get("provider_id") != settings["provider_id"]
             or expected_provider_selection.get("account_cli_preset_id") != settings.get("account_cli_preset_id")

@@ -250,7 +250,6 @@ def test_real_http_add_factory_sheet_cold_reload_remove_and_override(tmp_path, m
     monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
         "owner_character_sheet": installed_sheet(), "display_owner_character_sheet": installed_sheet(),
         "sections": {"abilities_statistics": {"data": installed_sheet()["ability_scores_and_statistics"]}}})
-    monkeypatch.setattr(app.state.character_creation, "recovery", lambda _: {})
     # Catalog-independent menu projection for this synthetic character.
     monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {})
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: [])

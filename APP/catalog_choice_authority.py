@@ -7,9 +7,6 @@ from typing import Any
 COMMITTED_CATALOG_CHOICE_FIELD = "character_creation.committed_catalog_choice_plan"
 LEGACY_CATALOG_GRANT_FIELD = "character_sheet.canonical_grant_plan"
 DELEGATED_FINAL_CATALOG_GRANT_FIELD = "character_creation.delegated_final_catalog_grant_plan"
-CATALOG_GRANT_ORIGIN_FIELD = "character_sheet.canonical_grant_plan_origin"
-CATALOG_GRANT_ORIGIN_EXPLICIT = "explicit_submission"
-CATALOG_GRANT_ORIGIN_PROJECTION = "compatibility_projection"
 
 
 def committed_catalog_grant_plan(project: dict[str, Any]) -> dict[str, Any] | None:

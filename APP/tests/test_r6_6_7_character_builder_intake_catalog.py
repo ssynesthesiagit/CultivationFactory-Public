@@ -1,31 +1,17 @@
 from __future__ import annotations
 
-import json
 import uuid
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.api import create_app
-from app.core import Database, FoundryError
-from character_builder.service import CharacterBuilderService
+from app.core import Database
 from tests.catalog_clone_support import _clone_catalog_db
 from project_store.service import ProjectStore
-from stage1.service import Stage1ClipboardService
 
 
-
-def _create_guided(service: CharacterBuilderService, *, name: str = "Temporary Character", selections=None):
-    return service.create_project(
-        working_name=name,
-        concept="Focused R6.6.7 regression character",
-        target_cl=5,
-        power_band="rival/boss",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections=selections or {},
-    )
+def _temporary_project(db: Database, name: str) -> dict:
+    return ProjectStore(db).create_project(working_name=name, builder_persistence_state="temporary")
 
 
 def _project_exists(db: Database, project_id: str) -> bool:
@@ -49,154 +35,18 @@ def _clone_project_row(db: Database, source_project_id: str, *, working_name: st
     return project_id
 
 
-def test_more_than_eight_talent_priorities_round_trip_without_new_cap(catalog_environment, tmp_path):
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "unlimited talents")
-    service = CharacterBuilderService(db)
-    options = service.options()
-    categories = {row["slot_id"]: row for row in options["categories"]}
-    talent_choices = categories["advancement_skeleton"]["choices"]
-    legal_by_aspect: dict[str, list[dict]] = {}
-    for row in talent_choices:
-        if row["planning_priority_available"]:
-            legal_by_aspect.setdefault(row["owning_canonical_aspect_id"], []).append(row)
-    aspect_id, legal_choices = next(
-        (aspect_id, rows) for aspect_id, rows in legal_by_aspect.items() if len(rows) >= 12
-    )
-    talents = [row["choice_id"] for row in legal_choices[:12]]
-    legacy_non_talent_id = "TAL_FLOWERS_ALLIES"
-    assert len(talents) == 12
-    assert categories["advancement_skeleton"]["max"] is None
-
-    with db.connection() as conn:
-        projects_before_rejection = conn.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
-    with pytest.raises(FoundryError) as rejected:
-        _create_guided(
-            service,
-            selections={
-                "aspect_priorities": [aspect_id],
-                "advancement_skeleton": [legacy_non_talent_id],
-            },
-        )
-    assert rejected.value.code == "CHARACTER_PLANNING_TALENT_NOT_AVAILABLE"
-    assert rejected.value.details["talents"][0]["talent_id"] == legacy_non_talent_id
-    with db.connection() as conn:
-        assert conn.execute("SELECT COUNT(*) FROM projects").fetchone()[0] == projects_before_rejection
-
-    created = _create_guided(
-        service,
-        selections={"aspect_priorities": [aspect_id], "advancement_skeleton": talents},
-    )
-    assert created["character_sheet"]["planning_preferences"] == {
-        "aspect_priority_ids": [aspect_id],
-        "talent_priority_ids": talents,
-    }
-    assert "advancement_skeleton" not in created["character_sheet"]["locked_choices"]
-    saved = ProjectStore(db).get_project(created["project_id"])
-    locks = {row["field"]: row["value"] for row in saved["project"]["user_locks"]}
-    assert locks["character_sheet.planning_preferences"] == created["character_sheet"]["planning_preferences"]
-    assert "advancement_skeleton" not in locks["character_sheet.locked_choices"]
-
-    prompt = Stage1ClipboardService(db).generate_prompt(created["project_id"])
-    slot = next(row for row in prompt["envelope"]["decision_slots"] if row["slot_id"] == "advancement_skeleton")
-    assert slot["max_selections"] is None
-    assert "required_choice_ids" not in slot
-    assert [row["choice_id"] for row in slot["choices"][:len(talents)]] == talents
-    assert len(slot["choices"]) > 8
-    assert '"max_selections":null' in prompt["prompt_text"]
-
-
-def test_temporary_project_cleanup_is_explicit_project_scoped_and_repeat_safe(catalog_environment, tmp_path):
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "lifecycle direct")
-    service = CharacterBuilderService(db)
-    store = ProjectStore(db)
-    # This clone inherits whatever the session-scoped catalog database already
-    # holds, so the pre-existing temporary rows are not necessarily plain
-    # leftovers: ProjectStore.cleanup_temporary_projects deliberately keeps a
-    # temporary character that still has an unfinished build, one whose build
-    # left immutable attempt history, and one whose permanent deletion is
-    # already queued or failed. Read the exact expectation from those same rows
-    # so this asserts cleanup's rules rather than what another test file left in
-    # the shared database. The seeded rows below are the test's own subject.
-    with db.connection() as conn:
-        baseline_temporary_ids = {
-            row["project_id"]
-            for row in conn.execute(
-                "SELECT project_id FROM character_builder_project_lifecycle WHERE persistence_state = 'temporary'"
-            ).fetchall()
-        }
-        deferred_deletion_ids = {
-            row["project_id"]
-            for row in conn.execute(
-                "SELECT project_id FROM project_deletion_requests WHERE status IN ('queued','failed')"
-            ).fetchall()
-        }
-        active_run_ids = {
-            row["project_id"]
-            for row in conn.execute(
-                """SELECT DISTINCT project_id FROM character_creation_runs
-                   WHERE status IN ('PREPARING_REQUEST','WAITING_FOR_RESPONSE','READY_FOR_REVIEW','NEEDS_REVIEW')"""
-            ).fetchall()
-        }
-        attempt_history_ids = {
-            row["project_id"]
-            for row in conn.execute(
-                "SELECT DISTINCT project_id FROM character_creation_attempt_history"
-            ).fetchall()
-        }
-    current = _create_guided(service, name="Current Temporary")
-    other_id = _clone_project_row(db, current["project_id"], working_name="Other Temporary")
-    saved_id = _clone_project_row(db, current["project_id"], working_name="Saved Draft")
-    completed_id = _clone_project_row(db, current["project_id"], working_name="Completed Character")
-    legacy_id = _clone_project_row(db, current["project_id"], working_name="Legacy Existing")
-    with db.transaction() as conn:
-        store._set_builder_lifecycle(conn, other_id, "temporary", source="test_fixture")
-        store._set_builder_lifecycle(conn, saved_id, "saved_draft", source="owner_save_draft")
-        store._set_builder_lifecycle(conn, completed_id, "completed", source="character_build_completed")
-
-    # other_id is a fresh temporary character with no build and no deletion
-    # request, so it joins the pre-existing rows in the candidate set.
-    cleanup_candidates = (baseline_temporary_ids | {other_id}) - deferred_deletion_ids
-    expected_removed = sorted(cleanup_candidates - active_run_ids - attempt_history_ids)
-    expected_skipped = sorted(cleanup_candidates & active_run_ids)
-    expected_retained = sorted((cleanup_candidates - active_run_ids) & attempt_history_ids)
-
-    result = store.discard_temporary_project(current["project_id"], reason="starting_over")
-    assert result["discarded"] is True
-    # The current character holds owner input (name, concept, locks), so Start
-    # Over keeps it as a Saved Draft instead of deleting it.
-    assert result["retention"] == "owner_input"
-    assert _project_exists(db, current["project_id"])
-    assert store.builder_lifecycle(current["project_id"])["persistence_state"] == "saved_draft"
-    for project_id in (other_id, saved_id, completed_id, legacy_id):
-        assert _project_exists(db, project_id)
-
-    cleanup = store.cleanup_temporary_projects(reason="simulated_restart")
-    assert cleanup["removed_project_ids"] == expected_removed
-    assert sorted(cleanup["skipped_active_project_ids"]) == expected_skipped
-    assert sorted(cleanup["retained_history_project_ids"]) == expected_retained
-    assert other_id in cleanup["removed_project_ids"] and not _project_exists(db, other_id)
-    assert store.cleanup_temporary_projects(reason="repeat")["removed_count"] == 0
-    for project_id in (saved_id, completed_id, legacy_id):
-        assert _project_exists(db, project_id)
-    assert store.builder_lifecycle(saved_id)["persistence_state"] == "saved_draft"
-    assert store.builder_lifecycle(completed_id)["persistence_state"] == "completed"
-    assert store.builder_lifecycle(legacy_id)["persistence_state"] == "legacy_persistent"
-
-
 def test_temporary_cleanup_keeps_unfinished_builds_evidence_and_queued_deletions(catalog_environment, tmp_path):
     """Cleanup removes only plain abandoned temporaries, whatever else the database holds.
 
-    The case above reads its expectation from the rows already in the database.
-    This one seeds each documented keep-reason explicitly, so the split between
-    removed, skipped and retained is pinned instead of inherited: an unfinished
+    Each documented keep-reason is seeded explicitly, so the split between
+    removed, skipped and retained is pinned: an unfinished
     build is skipped, immutable attempt history is retained as a draft, a
     permanent deletion already in flight is left to that queue, and a plain
     abandoned temporary character is still removed.
     """
     _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "cleanup keep reasons")
-    service = CharacterBuilderService(db)
     store = ProjectStore(db)
-    current = _create_guided(service, name="Cleanup Keep Reasons")
+    current = _temporary_project(db, "Cleanup Keep Reasons")
     plain_id = _clone_project_row(db, current["project_id"], working_name="Abandoned Temporary")
     building_id = _clone_project_row(db, current["project_id"], working_name="Build In Progress")
     history_id = _clone_project_row(db, current["project_id"], working_name="Build Evidence Kept")
@@ -257,25 +107,16 @@ def test_temporary_cleanup_keeps_unfinished_builds_evidence_and_queued_deletions
 
 def test_normal_shutdown_removes_only_unsaved_temporary_character(catalog_environment, tmp_path):
     settings, db = _clone_catalog_db(catalog_environment, tmp_path / "shutdown cleanup")
-    with TestClient(create_app(settings)) as client:
-        token = client.get("/api/session").json()["token"]
-        response = client.post(
-            "/api/character-builder/projects",
-            headers={"x-foundry-token": token},
-            json={"working_name": "Shutdown Temporary", "concept": "Temporary lifecycle test"},
-        )
-        assert response.status_code == 200, response.text
-        project_id = response.json()["project_id"]
-        assert response.json()["builder_lifecycle"]["persistence_state"] == "temporary"
+    with TestClient(create_app(settings)):
+        project_id = _temporary_project(db, "Shutdown Temporary")["project_id"]
         assert _project_exists(db, project_id)
     assert not _project_exists(db, project_id)
 
 
 def test_startup_cleans_crash_left_temporary_but_saved_and_completed_survive(catalog_environment, tmp_path):
     settings, db = _clone_catalog_db(catalog_environment, tmp_path / "startup cleanup")
-    service = CharacterBuilderService(db)
     store = ProjectStore(db)
-    abandoned = _create_guided(service, name="Crash Left Temporary")
+    abandoned = _temporary_project(db, "Crash Left Temporary")
     saved_id = _clone_project_row(db, abandoned["project_id"], working_name="Saved Before Crash")
     completed_id = _clone_project_row(db, abandoned["project_id"], working_name="Completed Before Crash")
     with db.transaction() as conn:
@@ -291,122 +132,3 @@ def test_startup_cleans_crash_left_temporary_but_saved_and_completed_survive(cat
     assert not _project_exists(db, abandoned["project_id"])
     assert _project_exists(db, saved_id)
     assert _project_exists(db, completed_id)
-
-def test_save_draft_action_prevents_normal_shutdown_cleanup(catalog_environment, tmp_path):
-    settings, db = _clone_catalog_db(catalog_environment, tmp_path / "save draft shutdown")
-    with TestClient(create_app(settings)) as client:
-        token = client.get("/api/session").json()["token"]
-        created = client.post(
-            "/api/character-builder/projects",
-            headers={"x-foundry-token": token},
-            json={"working_name": "Explicit Saved Draft", "concept": "Save Draft lifecycle test"},
-        )
-        assert created.status_code == 200, created.text
-        project_id = created.json()["project_id"]
-        saved = client.post(
-            f"/api/character-builder/projects/{project_id}/save-draft",
-            headers={"x-foundry-token": token},
-            json={},
-        )
-        assert saved.status_code == 200, saved.text
-        assert saved.json()["persistence_state"] == "saved_draft"
-    assert _project_exists(db, project_id)
-    assert ProjectStore(db).builder_lifecycle(project_id)["display_label"] == "Saved Draft"
-
-
-def _set_project_user_locks(db: Database, project_id: str, user_locks: list[dict]) -> None:
-    with db.transaction() as conn:
-        row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
-        project = json.loads(row["project_json"])
-        project["user_locks"] = user_locks
-        conn.execute("UPDATE projects SET project_json=? WHERE project_id=?", (json.dumps(project, sort_keys=True), project_id))
-
-
-def test_start_over_keeps_a_temporary_character_with_owner_input_as_saved_draft(catalog_environment, tmp_path):
-    """Start Over after a failed build must not delete the owner's concept, name or locks.
-
-    Owner report 2026-10-24: a guided build stopped on a lock error, Start Over
-    deleted the whole character. The temporary project is now kept as a Saved
-    Draft, and its inputs are still there when it is read back.
-    """
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "start over keeps input")
-    service = CharacterBuilderService(db)
-    store = ProjectStore(db)
-    current = _create_guided(service, name="Lock Error Character")
-    project_id = current["project_id"]
-    assert store.builder_lifecycle(project_id)["persistence_state"] == "temporary"
-
-    result = store.discard_temporary_project(project_id, reason="owner_abandoned_or_started_over")
-
-    assert result == {
-        "project_id": project_id,
-        "discarded": True,
-        "retained": True,
-        "reason": "owner_abandoned_or_started_over",
-        "retention": "owner_input",
-    }
-    assert _project_exists(db, project_id)
-    assert store.builder_lifecycle(project_id)["persistence_state"] == "saved_draft"
-    assert store.builder_lifecycle(project_id)["display_label"] == "Saved Draft"
-    locks = {lock["field"]: lock["value"] for lock in store.get_project(project_id)["project"]["user_locks"]}
-    assert locks["concept"] == "Focused R6.6.7 regression character"
-    assert locks["character.identity.display_name"] == "Lock Error Character"
-
-
-def test_start_over_deletes_a_blank_character_made_by_the_builder(catalog_environment, tmp_path):
-    """Start Over on a blank guided character deletes it.
-
-    Built through the real builder create path with the wizard's own defaults
-    (level 15, supporting, quick) and no name, concept, choices, ability scores,
-    runs or brief edits. The builder's default locks are not owner input, so the
-    character must be deleted, not kept as a draft.
-    """
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "start over builder blank")
-    store = ProjectStore(db)
-    blank = CharacterBuilderService(db).create_project(
-        working_name="",
-        concept="",
-        target_cl=15,
-        power_band="supporting",
-        source_reference=None,
-        creation_mode="quick",
-        ability_scores={},
-        selections={},
-    )
-    blank_id = blank["project_id"]
-    assert store.builder_lifecycle(blank_id)["persistence_state"] == "temporary"
-
-    result = store.discard_temporary_project(blank_id, reason="owner_abandoned_or_started_over")
-
-    assert result.get("retained") is not True
-    assert not _project_exists(db, blank_id)
-
-
-def test_start_over_still_retains_attempt_history_as_before(catalog_environment, tmp_path):
-    _settings, db = _clone_catalog_db(catalog_environment, tmp_path / "start over history")
-    store = ProjectStore(db)
-    history_id = _clone_project_row(db, _create_guided(CharacterBuilderService(db))["project_id"], working_name="History")
-    _set_project_user_locks(db, history_id, [])
-    with db.transaction() as conn:
-        store._set_builder_lifecycle(conn, history_id, "temporary", source="test_fixture")
-        conn.execute(
-            """INSERT INTO character_creation_runs(
-               run_id,project_id,starting_revision,execution_mode,idempotency_key,request_json,
-               status,created_at,updated_at)
-               VALUES(?,?,?,?,?,?,?,?,?)""",
-            ("run.start.over.history", history_id, 0, "MANUAL_CHAT", "idem.start.over.history", "{}",
-             "COMPLETED", "2026-10-03T00:00:00Z", "2026-10-03T00:00:00Z"),
-        )
-        conn.execute(
-            """INSERT INTO character_creation_attempt_history(
-               attempt_id,run_id,project_id,ordinal,action_type,status,created_at)
-               VALUES(?,?,?,?,?,?,?)""",
-            ("attempt.start.over.history", "run.start.over.history", history_id, 1, "REQUEST_CREATED",
-             "APPLIED", "2026-10-03T00:00:00Z"),
-        )
-
-    result = store.discard_temporary_project(history_id, reason="owner_abandoned_or_started_over")
-
-    assert result["retained"] is True and result["retention"] == "attempt_history"
-    assert _project_exists(db, history_id)
-    assert store.builder_lifecycle(history_id)["persistence_state"] == "saved_draft"

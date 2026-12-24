@@ -109,53 +109,6 @@ def _invalid(reason: str, **details: Any) -> FoundryError:
     )
 
 
-def initial_foundation_record_version(request: dict[str, Any]) -> str | None:
-    """Historical absence retains P2A; only this exact policy opts in."""
-    authority = request.get("server_owned_authority") or {}
-    if not isinstance(authority, dict):
-        raise _invalid("server_authority_shape")
-    if "initial_foundation_mechanics_policy" not in authority:
-        return None
-    if canonical_json(authority["initial_foundation_mechanics_policy"]) != canonical_json(INITIAL_FOUNDATION_MECHANICS_POLICY):
-        raise _invalid("unsupported_frozen_policy")
-    return FOUNDATION_MECHANICS_PACK_VERSION
-
-
-def foundation_initial_stage_contract() -> dict[str, Any]:
-    """Freeze all published alternatives before asking for a selection."""
-    return {
-        "type": "published_foundation_initial_stage",
-        "options_by_foundation_id": {
-            identity: record["stage"].split(" or ")
-            for identity, record in sorted(verified_foundation_records().items())
-        },
-        "registry_sha256": foundation_registry_sha256(),
-        "default_only_when_unique": True,
-    }
-
-
-def validate_foundation_initial_stage(request: dict[str, Any], by_slot: dict[str, Any], bounded: dict[str, Any]) -> None:
-    if initial_foundation_record_version(request) is None:
-        return
-    contract = ((request.get("bounded_choice_contract") or {}).get("fields") or {}).get("foundation_initial_stage")
-    if canonical_json(contract) != canonical_json(foundation_initial_stage_contract()):
-        raise _invalid("frozen_stage_contract_mismatch")
-    selected = by_slot.get("foundation_choice") or []
-    selected = [selected] if isinstance(selected, str) else selected
-    stage = bounded.get("foundation_initial_stage")
-    if not selected:
-        if stage is not None:
-            raise _invalid("stage_without_foundation")
-        return
-    if not isinstance(selected, list) or len(selected) != 1 or not isinstance(selected[0], str):
-        raise _invalid("selected_foundation_shape")
-    options = contract["options_by_foundation_id"].get(selected[0], [])
-    if stage is None and len(options) != 1:
-        raise FoundryError("CG1_FOUNDATION_INITIAL_STAGE_REQUIRED", "Choose an exact published initial Foundation stage.", details={"foundation_id": selected[0], "stage_options": options}, status_code=409)
-    if stage is not None and (not isinstance(stage, str) or stage not in options):
-        raise _invalid("unpublished_initial_stage", stage=stage, stage_options=options)
-
-
 def verified_foundation_records() -> dict[str, dict[str, Any]]:
     """The 30 orthodox Foundation records, from the runtime registry."""
     return dict(_ORTHODOX_RECORDS)

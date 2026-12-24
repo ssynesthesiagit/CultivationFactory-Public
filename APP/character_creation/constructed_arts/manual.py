@@ -13,7 +13,7 @@ import re
 from copy import deepcopy
 from typing import Any, Mapping
 
-from app.core import FoundryError, canonical_json, sha256_bytes, sha256_json
+from app.core import FoundryError, sha256_bytes, sha256_json
 
 MANUAL_SCHEMA = "TianxiaFoundry.LineageManual.v1"
 MANUAL_REQUEST_SCHEMA = "TianxiaFoundry.LineageManualRequest.v1"
@@ -21,7 +21,6 @@ RECORDED_ART_SCHEMA = "TianxiaFoundry.RecordedArt.v1"
 from recorded_art_authority import (
     MANUAL_ACCESS_MODE,
     MANUAL_CHANNEL,
-    MANUAL_OUTCOME,
     MANUAL_OUTCOME_SCHEMA,
     MANUAL_PACK_ID,
     MANUAL_PACK_VERSION,
@@ -94,38 +93,6 @@ def validate_manual_collection_roll(roll: Mapping[str, Any], *, cl: int) -> dict
     if type(total) is not int or total != sum(faces) or not expected["dice_count"] <= total <= expected["dice_count"] * 6:
         raise _invalid("Manual collection total does not match its persisted die faces.", field="manual_collection.total")
     return {**expected, "faces": list(faces), "total": total}
-
-
-def roll_manual_collection_count(
-    cl: int,
-    *,
-    seed: str,
-    dice_faces: list[int] | None = None,
-) -> dict[str, Any]:
-    """Roll one deterministic, replayable collection count for a new intent."""
-    expected = manual_collection_band(cl)
-    if not isinstance(seed, str) or not seed.strip():
-        raise _invalid("A Manual collection roll requires a non-empty intent seed.", field="seed")
-    if dice_faces is None:
-        # A byte modulo six is biased because 256 is not divisible by six.
-        # Rejection sampling keeps every d6 face equally likely while the
-        # policy/seed/counter makes the accepted faces replay-stable.
-        faces: list[int] = []
-        counter = 0
-        while len(faces) < expected["dice_count"]:
-            digest = hashlib.sha256(
-                f"{seed}:{MANUAL_COLLECTION_POLICY_ID}:{counter}".encode("utf-8")
-            ).digest()
-            counter += 1
-            for byte in digest:
-                if byte >= 252:
-                    continue
-                faces.append((byte % 6) + 1)
-                if len(faces) == expected["dice_count"]:
-                    break
-    else:
-        faces = list(dice_faces)
-    return validate_manual_collection_roll({**expected, "faces": faces, "total": sum(faces)}, cl=cl)
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:
@@ -533,55 +500,6 @@ def construct_lineage_manual(request: Mapping[str, Any]) -> dict[str, Any]:
     return {"manual": manual, "recorded_arts": arts}
 
 
-def construct_lineage_manual_collection(
-    request: Mapping[str, Any],
-    *,
-    roll: Mapping[str, Any],
-    source_talent_ids: list[str] | None = None,
-    manual_contents: list[list[Mapping[str, Any]]] | None = None,
-    collection_ids: list[str] | None = None,
-) -> list[dict[str, Any]]:
-    """Construct one distinct Manual bundle per authenticated collection entry.
-
-    ``manual_contents`` is the new possession path: its rows are already
-    authenticated by the caller against the locked catalog and are copied as
-    printed contents.  ``source_talent_ids`` remains only for old direct
-    constructor callers and does not define the new authority contract.
-    """
-    if not isinstance(request, Mapping):
-        raise _invalid("The Manual collection request must be an object.")
-    normalized = normalize_lineage_manual_request({key: value for key, value in request.items() if key != "manual_collection"})
-    checked_roll = validate_manual_collection_roll(roll, cl=normalized["cl"])
-    count = checked_roll["total"]
-    if manual_contents is not None:
-        if len(manual_contents) != count:
-            raise _invalid("Manual collection contents must contain one entry per persisted collection count.", field="manual_contents")
-        if collection_ids is not None and len(collection_ids) != count:
-            raise _invalid("Manual collection IDs must contain one entry per persisted collection count.", field="collection_ids")
-    else:
-        talents = [row["talent_id"] for row in normalized["known_talents"]]
-        chosen = list(source_talent_ids) if source_talent_ids is not None else talents[:count]
-        if len(chosen) != count or len(set(chosen)) != count or any(source_id not in talents for source_id in chosen):
-            raise _invalid("Legacy Manual collection source identities must be distinct authenticated Talents.", field="source_talent_ids")
-    bundles: list[dict[str, Any]] = []
-    for index in range(count):
-        entry_request = dict(request)
-        entry_collection: dict[str, Any] = {
-            "roll": deepcopy(dict(roll)),
-            "count": count,
-            "index": index,
-        }
-        if collection_ids is not None:
-            entry_collection["collection_id"] = collection_ids[index]
-        if manual_contents is not None:
-            entry_collection["content_talents"] = [deepcopy(dict(row)) for row in manual_contents[index]]
-        else:
-            entry_collection["source_talent_id"] = chosen[index]
-        entry_request["manual_collection"] = entry_collection
-        bundles.append(construct_lineage_manual(entry_request))
-    return bundles
-
-
 def reconstruct_lineage_manual_from_record(record: Mapping[str, Any]) -> dict[str, Any]:
     """Rebuild the semantic bundle from any Manual/Recorded Art record."""
     contract = ((record.get("compatibility") or {}).get("factory") or {}).get("constructed_art") if isinstance(record, Mapping) else None
@@ -620,10 +538,8 @@ __all__ = [
     "RECORDED_ART_PACK_ID",
     "RECORDED_ART_SCHEMA",
     "construct_lineage_manual",
-    "construct_lineage_manual_collection",
     "manual_outcome",
     "manual_collection_band",
-    "roll_manual_collection_count",
     "validate_manual_collection_roll",
     "normalize_lineage_manual_request",
     "recorded_art_id",

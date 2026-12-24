@@ -22,7 +22,6 @@ from typing import Any, Iterable
 
 from app.core import FoundryError
 from character_creation import feature_choices
-from character_builder.service import CharacterBuilderService, POINT_BUY_BUDGET, POINT_BUY_COSTS
 from stage2 import ability_changes
 from stage2.ability_changes import ability_change_rule, published_path_records, published_records
 from stage2.formulas import evaluate_formula
@@ -42,7 +41,8 @@ SCHEMA = "TianxiaTableAdvancement.v1"
 
 
 REASONS = ("gm_respec", "level_increase")
-POINT_BUY_COST = POINT_BUY_COSTS
+POINT_BUY_COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+POINT_BUY_BUDGET = 27
 
 
 @lru_cache(maxsize=1)
@@ -120,6 +120,52 @@ def default_spread(key_ability: str) -> dict[str, int]:
     return dict(zip(order, (15, 14, 13, 12, 10, 8)))
 
 
+def validate_point_buy(scores: dict[str, int | None] | None) -> dict[str, Any]:
+    supplied = scores or {}
+    extra = sorted(set(supplied) - set(ABILITIES))
+    if extra:
+        raise FoundryError(
+            "CHARACTER_SHEET_ABILITY_UNKNOWN",
+            "The character sheet contains an unknown ability.",
+            details={"unknown_abilities": extra},
+        )
+    fixed: dict[str, int] = {}
+    automatic: list[str] = []
+    for ability in ABILITIES:
+        value = supplied.get(ability)
+        if value is None:
+            automatic.append(ability)
+            continue
+        if isinstance(value, bool) or value not in POINT_BUY_COST:
+            raise FoundryError(
+                "CHARACTER_SHEET_POINT_BUY_SCORE_INVALID",
+                "Ability scores must be Auto or a legal 27-point-buy value from 8 through 15.",
+                details={"ability": ability, "value": value},
+            )
+        fixed[ability] = int(value)
+    spent = sum(POINT_BUY_COST[value] for value in fixed.values())
+    if spent > POINT_BUY_BUDGET:
+        raise FoundryError(
+            "CHARACTER_SHEET_POINT_BUY_OVER_BUDGET",
+            "The chosen ability scores cost more than the 27-point-buy budget.",
+            details={"points_spent": spent, "budget": POINT_BUY_BUDGET},
+        )
+    if not automatic and spent != POINT_BUY_BUDGET:
+        raise FoundryError(
+            "CHARACTER_SHEET_POINT_BUY_INCOMPLETE",
+            "When every ability is fixed, the scores must use exactly 27 points. Leave at least one ability on Auto to let the Factory finish the allocation.",
+            details={"points_spent": spent, "points_remaining": POINT_BUY_BUDGET - spent},
+        )
+    return {
+        "budget": POINT_BUY_BUDGET,
+        "fixed_scores": fixed,
+        "auto_abilities": automatic,
+        "points_spent": spent,
+        "points_remaining": POINT_BUY_BUDGET - spent,
+        "completion": "owner_complete" if not automatic else "factory_to_complete",
+    }
+
+
 def ability_status(entry: dict[str, Any], sheet: dict[str, Any], *,
                    earned_bonuses: dict[str, int] | None = None,
                    require_current_cl: bool = True) -> dict[str, Any]:
@@ -139,7 +185,7 @@ def ability_status(entry: dict[str, Any], sheet: dict[str, Any], *,
             reasons.append("a respec sets all six scores")
         else:
             try:
-                CharacterBuilderService.validate_point_buy(changes)
+                validate_point_buy(changes)
             except FoundryError as exc:
                 reasons.append(str(exc))
             if any(not isinstance(value, int) or isinstance(value, bool) or not 8 <= value <= 15 for value in changes.values()):
