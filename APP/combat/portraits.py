@@ -203,7 +203,7 @@ def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[
     def paint() -> None:
         try:
             picture = _scene(words, people[:2], width, height)
-        except (OSError, TabletopError):
+        except (OSError, subprocess.SubprocessError, TabletopError):
             picture = None
         done(picture)
     threading.Thread(target=paint, daemon=True).start()

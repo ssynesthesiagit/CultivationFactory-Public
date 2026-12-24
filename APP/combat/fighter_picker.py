@@ -42,9 +42,9 @@ def card_fields(sheet: dict[str, Any]) -> dict[str, Any]:
             "aspects": [aspect_name(aspect) for aspect in aspects]}
 
 
-def edited_at(*paths: Path) -> str | None:
-    """The latest change to any of these files (the installed package, the table's overlay) as a UTC ISO string."""
-    times = [path.stat().st_mtime for path in paths if path.is_file()]
-    if not times:
-        return None
-    return datetime.fromtimestamp(max(times), timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+def edited_at(changed: str | None, overlay: Path) -> str | None:
+    """The latest change to a character, on its sheet or at the table (its overlay file), as a UTC ISO string."""
+    if not overlay.is_file():
+        return changed
+    table = datetime.fromtimestamp(overlay.stat().st_mtime, timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return max(changed or "", table)

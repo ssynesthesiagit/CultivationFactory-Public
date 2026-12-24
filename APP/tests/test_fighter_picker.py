@@ -9,10 +9,8 @@
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
-import time
 from pathlib import Path
 
 import pytest
@@ -36,15 +34,13 @@ def _install(userdata: Path, project_id: str, sheet: dict) -> Path:
 
 
 def test_character_rows_carry_the_card_fields_and_fights_their_dates(tmp_path):
-    package = _install(tmp_path, PID, SUBPATH_SHEET)
-    old = time.time() - 3600
-    os.utime(package, (old, old))
+    _install(tmp_path, PID, {**SUBPATH_SHEET, "changed_at": "2026-10-01T10:00:00Z"})
     service = CombatService(ROOT, tmp_path)
     [row] = service.factory_characters()
     assert row["subpath"] == "Iron Body Disciple"
     assert row["aspects"] == ["Way of the Brute", "Way of the Saber"]  # the rules' names, not record ids
-    assert row["edited_at"] and row["edited_at"].endswith("Z")
     first = row["edited_at"]
+    assert first == "2026-10-01T10:00:00Z"  # the character's own date, not the file's
     # A change made at the table (here a rename) counts as an edit, and the cached row follows it.
     ButtonStore(tmp_path / "tabletop_buttons").save_display_name(PID, "Renamed Hero")
     [row] = service.factory_characters()

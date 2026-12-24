@@ -85,6 +85,7 @@ class CharacterSheetService:
         project = self.projects.get_project(project_id)["project"]
         sheet = self._build_snapshot(project, built.ledger, built.rules_selection_packets, built.project_display_contract)
         sheet["installed_rules_sha256"] = self.projects.installed_rules_sha256()
+        sheet["changed_at"] = project["updated_at"]  # the file is also rewritten when the rules change
         self.write(project_id, sheet)
         return sheet
 
