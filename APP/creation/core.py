@@ -32,9 +32,23 @@ def _sheet(rules: Rules, walk: Walk) -> dict[str, Any]:
     return sheet.show(rules, {**walk.draft, "choices": {**walk.assumed, **walk.choices}})
 
 
+def reopened(rules: Rules, draft: dict[str, Any], chapters: list[str] | None = None) -> dict[str, Any]:
+    """The draft with these chapters (or all) open again, to be chosen anew: what the player keeps stays."""
+    chapter_of = {slot["slot"]: chapter for chapter, slots in Walk(rules, rules.menus, draft).chapters.items() for slot in slots}
+    stays = lambda name, chapter: name in draft["kept"] or bool(chapters) and chapter not in chapters
+    return {
+        **draft,
+        "choices": {slot: list(picks) for slot, picks in draft["choices"].items() if stays(slot, chapter_of.get(slot))},
+        "story": {part: text for part, text in draft["story"].items() if text and stays(part, "idea" if part in ("concept", "fights") else "person")},
+        **{part: draft.get(part, "") if stays(part, "person") else "" for part in ("name", "title")},
+    }
+
+
 def fill(rules: Rules, draft: dict[str, Any], chapters: list[str] | None = None, seed: Any = None) -> dict[str, Any]:
-    """The draft with every open choice taken by dice; what is chosen already stays."""
+    """The dice choose the listed chapters anew; without a list they take what is open and leave the rest."""
     dice = Dice(seed)
+    if chapters:
+        draft = reopened(rules, draft, chapters)
     walk = Walk(rules, rules.menus, dice.start(rules, draft), dice, chapters)
     filled = {**draft, "choices": walk.choices, "story": dict(draft.get("story") or {})}
     if not chapters or "person" in chapters:

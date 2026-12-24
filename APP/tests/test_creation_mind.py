@@ -87,3 +87,14 @@ def test_a_rolled_fighter_leaves_at_home_what_it_cannot_carry(catalog_environmen
     home = table.buttons.get(made)["left_behind"]
     assert carried["over"] and "treasure_armor" in home and not table.sheet(made)["carrying"]["over"]
     assert all(row["key"] not in home for row in carried["items"] if row["worn"] or ".weapon." in row["item_id"])
+
+
+def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(catalog_environment):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    first = core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": {}, "kept": ["path"]}, seed=1)
+    assert core.fill(rules, first, seed=2) == first
+    again = core.fill(rules, first, ["path", "dao", "origin", "body", "arts", "gear", "person"], seed=2)
+    assert again["choices"]["path"] == first["choices"]["path"] and again["name"] != first["name"]
+    assert again["choices"]["aspect"] != first["choices"]["aspect"] and not Walk(rules, rules.menus, again).missing
+    gear = core.fill(rules, first, ["gear"], seed=3)
+    assert gear["name"] == first["name"] and gear["choices"]["aspect"] == first["choices"]["aspect"]
