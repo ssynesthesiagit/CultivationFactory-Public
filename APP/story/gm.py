@@ -76,7 +76,7 @@ REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
 
-ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now: read the answer off them, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
+ASIDE = """That is said to you, outside the story. Answer it in one to three sentences, as a fair game master talks to a friend at the table. The RECORDS say how things stand now, and the purse holds {purse}: read the answer off them, and give the answer alone, without sums and without how you found it. If something in it is wrong, tell them how it is. If they have caught a real mistake of yours, begin with "You're right", own it in that one sentence, and put it right with the one record line that does it:
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
 GONE | person or item | what became of it
@@ -231,6 +231,10 @@ def ago(minutes_past: int) -> str:
     return f"{minutes_past // HOUR} hours ago" if minutes_past < DAY else f"{minutes_past // DAY} days ago"
 
 
+def system(land: dict) -> str:
+    return "\n\n".join([RULES, f"THE LAND: {land['name']}, {land['native']}", *land["primer"], "Money: " + land["money"]])
+
+
 class Scene:
     """What the game master needs to know this turn, read from the world."""
 
@@ -300,6 +304,7 @@ class Scene:
         lines = [f"{one['name']}, {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  f"From {data['home']}. {data['reason']}",
+                 *([f"In the player's own words, which are true wherever the lines above say otherwise: {data['who']}"] if data.get("who") else []),
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         if rare := treasures.among(things):
@@ -469,7 +474,7 @@ class Scene:
         return out
 
     def system(self) -> str:
-        return "\n\n".join([RULES, f"THE LAND: {self.land['name']}, {self.land['native']}", *self.land["primer"], "Money: " + self.land["money"]])
+        return system(self.land)
 
     # Saving what the game master recorded
 

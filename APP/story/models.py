@@ -56,6 +56,10 @@ def ready(row: dict) -> bool:
         return False
 
 
+def silent(row: dict) -> str:
+    return f"{row['name']} is not answering. Start it, or choose another game master."
+
+
 def ahead(row: dict, system: str, page: str) -> None:
     """Let a local model read the page the next question begins with, so that the next answer starts at once."""
     if "url" in row:

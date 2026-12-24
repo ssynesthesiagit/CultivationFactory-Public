@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, realm, routes, souls, standing, table, treasures, trial
+from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, realm, routes, slip, souls, standing, table, treasures, trial
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -141,6 +141,19 @@ def test_every_background_draws_a_complete_mortal():
         assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == life["rise"]
         assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and life["coin"] > 0
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
+
+
+def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game_master(play):
+    drawn = {**mortal.draw("empire", "River Child"), "lean": "f"}
+    play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none", "Thin."])
+    assert slip.written({}, drawn, "Thin.", []) == {**drawn, "who": "Thin."}  # the rest of the slip stays, and nobody called her Meilin
+    play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.", "One of his eyes is white."])
+    bao = slip.written({}, drawn, "An old deserter called Bao Three-Fingers.", [])
+    assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1]
+    assert (bao["name"], bao["lean"], bao["age"], bao["background"], bao["home"]) == ("Bao Three-Fingers", "m", 61, "War Refugee", "Iron Ferry")
+    assert {"Survival", "Perception"} <= set(bao["trained"]) and bao["rise"] in bao["rises"]
+    began, seen = play._run(("A gate.", "A cart.", "TIME | 5 minutes"), lambda: play.game.begin(bao)), len(play.asked)
+    assert "One of his eyes is white." in play.asked[seen - 3] and play.game.view(began["party"], began["player"])["you"]["who"] == "One of his eyes is white."
 
 
 def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
