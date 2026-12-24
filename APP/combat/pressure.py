@@ -30,15 +30,17 @@ def _clock(engine: Any, actor: Any) -> dict[str, Any]:
 
 def generate(engine: Any, actor: Any, row: dict[str, Any], event: dict[str, Any]) -> None:
     """Gain, or for a ``refresh`` row renew, the pool when the event is one of the row's."""
-    from .event_filters import fits
+    from .event_filters import _in_state, fits
 
     resource = row["resource_id"]
     entry = _clock(engine, actor).get(resource) or {}
     now = f"{engine.state.round_number}:{engine.state.current_actor_id}" if row["per"] == "turn" else engine.state.round_number
-    if resource not in actor.resources or actor.current_hp <= 0 or entry.get("round") == now:
+    clock = "round" + row.get("own_clock", "")  # "from each trigger no more than once per round"
+    if resource not in actor.resources or actor.current_hp <= 0 or entry.get(clock) == now \
+            or row.get("unless") and _in_state(engine, actor, actor, row["unless"]):
         return
-    held = actor.resources[resource] >= row["max"]
-    if held and not row["refresh"] or not any(line["event"] == event["kind"] and fits(engine, actor, line, event) for line in row["on"]):
+    held = actor.resources[resource] >= (row["max"] or actor.resource_maximums[resource])
+    if held and not row["refresh"] and not row.get("overflow") or not any(line["event"] == event["kind"] and fits(engine, actor, line, event) for line in row["on"]):
         return
     if row.get("exclude_own_spend"):
         from .paid_relocation import current_activation
@@ -49,12 +51,12 @@ def generate(engine: Any, actor: Any, row: dict[str, Any], event: dict[str, Any]
     if not held:
         engine._gain_resource(actor, resource, 1, f"passive:{row['feature_id']}")
     schedule_expiry(engine, actor, resource, row["expires"])
-    _clock(engine, actor).setdefault(resource, {})["round"] = now
-    if not held:
+    _clock(engine, actor).setdefault(resource, {})[clock] = now
+    if not held or row.get("overflow"):  # "when you would gain it at maximum"
         from .typed_reactions import on_event
 
         cause = next((who for who in (event.get("subject"), event.get("actor")) if who is not None and who is not actor), actor)
-        on_event(engine, {"kind": "pool_gained", "gained_by": event["kind"], "actor": actor, "subject": cause, "source_id": row["feature_id"]})
+        on_event(engine, {"kind": "pool_full" if held else "pool_gained", "pool": resource, "gained_by": event["kind"], "actor": actor, "subject": cause, "source_id": row["feature_id"]})
 
 
 def schedule_expiry(engine: Any, actor: Any, resource: str, expires: str | None,
@@ -124,14 +126,15 @@ def after_damage(engine: Any, event: Any) -> None:
 
 def save_advantage(engine: Any, actor: Any, ability: str, against: set[str]) -> bool:
     """Always-on Advantage on a save against these conditions (Tempered Flesh, Meridian Reinforcement: "defense" rows of kind
-    "save_advantage"; an empty ``abilities`` list is any save)."""
+    "save_advantage"; an empty ``abilities`` list is any save; "forced_movement+mind" is a save against both)."""
     from . import typed_reactions
 
     wanted = {value.lower() for value in against}
-    from . import effect_eligibility
+    from .event_filters import _in_state
 
     return any(row.get("kind") == "save_advantage" and (not row.get("abilities") or str(ability or "").upper()[:3] in row["abilities"])
-               and set(row.get("against") or []) & wanted and effect_eligibility.holds(actor, row.get("requires_self"))
+               and any(set(words.split("+")) <= wanted for words in row.get("against") or [])
+               and (not row.get("requires_self") or _in_state(engine, actor, actor, row["requires_self"]))
                for row in typed_reactions._rows(engine, actor.entity_id, "defense"))
 
 

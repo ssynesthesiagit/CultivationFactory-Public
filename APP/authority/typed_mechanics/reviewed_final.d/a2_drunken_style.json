@@ -140,10 +140,10 @@
    "effects": [],
    "activation": {
     "economy": "passive",
-    "modifies": "Broken-Rhythm Strike",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When you use Broken-Rhythm Strike with an Unarmed Strike, improvised melee weapon, or melee weapon without the Heavy property"
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -151,7 +151,22 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+     ],
+     "set": {
+      "weapon_delivery": {
+       "kind": "melee",
+       "special_attack": true,
+       "unarmed": true,
+       "ability": "DEX"
+      }
+     }
+    }
+   ]
   }
  }
 }

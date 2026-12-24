@@ -466,6 +466,7 @@
      "of": [
       "WEATHER_BASE_SKY_MANTLE"
      ],
+     "pick": "wind",
      "by_label": {
       "Wind": {
        "effects": [
@@ -497,7 +498,15 @@
          "duration": "concentration"
         }
        ]
-      },
+      }
+     }
+    },
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "pick": "rain",
+     "by_label": {
       "Rain": {
        "effects": [
         {
@@ -509,7 +518,15 @@
          "duration": "concentration"
         }
        ]
-      },
+      }
+     }
+    },
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "pick": "heat",
+     "by_label": {
       "Heat": {
        "effects": [
         {
@@ -521,7 +538,15 @@
          "duration": "concentration"
         }
        ]
-      },
+      }
+     }
+    },
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "pick": "cold",
+     "by_label": {
       "Cold": {
        "effects": [
         {
@@ -533,7 +558,15 @@
          "duration": "concentration"
         }
        ]
-      },
+      }
+     }
+    },
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "pick": "dry",
+     "by_label": {
       "Dry": {
        "effects": [
         {
@@ -546,7 +579,15 @@
          "duration": "concentration"
         }
        ]
-      },
+      }
+     }
+    },
+    {
+     "of": [
+      "WEATHER_BASE_SKY_MANTLE"
+     ],
+     "pick": "thunder",
+     "by_label": {
       "Thunder": {
        "effects": [
         {
@@ -805,15 +846,15 @@
          "distance_ft": 5
         },
         {
-         "type": "disadvantage",
+         "type": "ongoing",
+         "condition": "state.storm_tossed",
          "applies_to": "target",
-         "on": "ranged attacks",
          "duration": "until_start_of_your_next_turn",
-         "roll_target": {
-          "kind": "attack",
-          "attack_kinds": [
-           "ranged"
-          ]
+         "rule": {
+          "ranged_attacks_have": "DISADVANTAGE"
+         },
+         "condition_data": {
+          "label": "Storm-tossed: Disadvantage on ranged attacks"
          }
         }
        ],
@@ -1227,15 +1268,15 @@
          "distance_ft": 5
         },
         {
-         "type": "disadvantage",
+         "type": "ongoing",
+         "condition": "state.storm_tossed",
          "applies_to": "target",
-         "on": "ranged attacks",
          "duration": "until_start_of_your_next_turn",
-         "roll_target": {
-          "kind": "attack",
-          "attack_kinds": [
-           "ranged"
-          ]
+         "rule": {
+          "ranged_attacks_have": "DISADVANTAGE"
+         },
+         "condition_data": {
+          "label": "Storm-tossed: Disadvantage on ranged attacks"
          }
         }
        ],
@@ -1300,15 +1341,15 @@
            "distance_ft": 5
           },
           {
-           "type": "disadvantage",
+           "type": "ongoing",
+           "condition": "state.storm_tossed",
            "applies_to": "target",
-           "on": "ranged attacks",
            "duration": "until_start_of_your_next_turn",
-           "roll_target": {
-            "kind": "attack",
-            "attack_kinds": [
-             "ranged"
-            ]
+           "rule": {
+            "ranged_attacks_have": "DISADVANTAGE"
+           },
+           "condition_data": {
+            "label": "Storm-tossed: Disadvantage on ranged attacks"
            }
           }
          ],

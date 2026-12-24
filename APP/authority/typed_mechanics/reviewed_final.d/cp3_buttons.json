@@ -594,7 +594,7 @@
      "triggers": [
       {
        "on": [
-        "turn_start"
+        "start"
        ],
        "who": "ally",
        "effects": [
@@ -1072,7 +1072,8 @@
            "duration": {
             "kind": "minutes",
             "amount": 1
-           }
+           },
+           "two_if_large": true
           }
          ]
         }
@@ -1140,14 +1141,15 @@
          "duration": {
           "kind": "minutes",
           "amount": 1
-         }
+         },
+         "two_if_large": true
         }
        }
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#severing_silk": {
    "text_sha256": "54ce3ed9f2fb0cc2a83fc7cb1f033f878a27c2bf7b82231faf1fd8cd3718d2ea",
@@ -1209,7 +1211,8 @@
          "applies_to": "target",
          "select": "beneficial",
          "choose_instance": true,
-         "on_success": "end"
+         "on_success": "end",
+         "spares_secret": true
         }
        ]
       }
@@ -1379,7 +1382,7 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace": {
    "text_sha256": "3443f940f82fca88f5ff2f3a4bb7b359195e25aec150ca8b792187d8d4f55c93",
@@ -1429,7 +1432,7 @@
      "triggers": [
       {
        "on": [
-        "turn_start"
+        "start"
        ],
        "who": "ally",
        "effects": [

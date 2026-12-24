@@ -19,7 +19,7 @@
    "target": {
     "text": "Yourself and one bonded companion or ally within 60 ft"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "bonus_action",
     "button": true
@@ -31,6 +31,39 @@
      "label": "Beast-Echo Marrow State",
      "applies_to": "self",
      "duration": "one_minute"
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": 1,
+     "range_ft": 60,
+     "exclude_self": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "Beast-Echo Pair",
+       "label": "Beast-Echo Pair",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "forced_movement",
+          "dominated",
+          "charmed"
+         ],
+         "kinds": [
+          "beast",
+          "monstrosity",
+          "spirit beast",
+          "demon beast"
+         ]
+        }
+       }
+      }
+     ]
     },
     {
      "type": "on_event",
@@ -183,7 +216,7 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2431",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2435",
      "origin": "model_v2"
     }
    ],
@@ -242,6 +275,23 @@
      "type": "damage_modifier",
      "applies_to": "ally",
      "formula": "pb+key"
+    },
+    {
+     "type": "if_creature_kind",
+     "kinds": [
+      "beast",
+      "monstrosity",
+      "spirit beast",
+      "demon beast"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "ally",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "activation": {
@@ -275,7 +325,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.beast_echo_marrow_v0_2A.companion_echo": {
    "text_sha256": "0e5fc311a4c1c1f72c650abeb0eabea0e3e81036d8cf91943c5e813fe0cd2ade",
@@ -296,7 +346,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "modifier": null,
    "upgrades": [
     {

@@ -1,16 +1,30 @@
 {
   "features": {
     "tianxia.talent.air.breath_braced_body_sleeve_fan_method_breath_current": {
-      "block": "save_bonus",
-      "abilities": [
-        "STR",
-        "DEX"
-      ],
-      "against": [
-        "forced_movement",
-        "prone"
-      ],
-      "bonus": "pb"
+      "block": "d20_rewrite",
+      "keeps_compiling": true,
+      "rules": [
+        {
+          "name": "Breath-Braced Body",
+          "rolls": [
+            "save"
+          ],
+          "abilities": [
+            "STR",
+            "DEX"
+          ],
+          "against": [
+            "forced_movement",
+            "prone",
+            "aspect:air"
+          ],
+          "op": "bonus",
+          "bonus": [
+            "pb"
+          ],
+          "limit": "round"
+        }
+      ]
     }
   }
 }

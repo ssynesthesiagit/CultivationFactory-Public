@@ -3852,40 +3852,7 @@
      }
     ]
    },
-   "effects": [
-    {
-     "ability": "str",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:76",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model",
-     "type": "save"
-    },
-    {
-     "ability": "str",
-     "applies_to": "creatures_in_area",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:76",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model",
-     "type": "save"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Soft Spread",

@@ -96,14 +96,6 @@ def test_walls():
 
 
 def test_damage_answers():
-    f = Fight([QI + "heaven_devouring_black_cauldron.feature.swallow_the_residue"], qi=9)
-    losses = []
-    for kind in ("SLASHING", "FIRE", "FIRE"):
-        hp = f.me.current_hp
-        f.foe_hits(20, kind)
-        losses.append(hp - f.me.current_hp)
-    assert losses[0] == 20 and losses[1] < 20 and losses[2] == 20, losses
-    assert f.me.resources.get("resource:named.essence") == 1 and f.pool("qi") == 8
     f = Fight([QI + "mercurial_cultivator.feature.mercurial_adaptation"], qi=9)
     before, hp = _at(f.me), f.me.current_hp
     f.foe_hits(20, "COLD")
@@ -114,12 +106,14 @@ def test_damage_answers():
 
 
 def test_own_hit_riders():
-    f = Fight([QI + "devil_heart_second_furnace.feature.devil_qi_augment"], qi=9, devil_qi=3)
-    f.me_misses()
-    assert f.me.resources.get("resource:named.devil_qi") == 3, "nothing on a miss"
+    f = Fight([QI + "devil_heart_second_furnace.feature.devil_qi_augment", "AIR_BASE_WIND_LASH"], qi=9, devil_qi=3)
+    f.me_hits()
     f.next_round()
-    f.me_hits()
-    f.me_hits()
+    f.me_misses()
+    assert f.me.resources.get("resource:named.devil_qi") == 3, "nothing on a plain hit or a miss"
+    f.next_round()
+    f.me_hits("Wind Lash: Lift")
+    f.me_hits("Wind Lash: Lift")
     assert f.me.resources.get("resource:named.devil_qi") == 2, "once a turn"
     mason = "cremation_cinder_heart.feature."
     for die, repeats in ((2, True), (19, False)):

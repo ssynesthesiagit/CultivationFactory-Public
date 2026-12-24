@@ -77,10 +77,11 @@ def face_cover(engine, attacker, target):
                for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) if raised else 0
 
 
-def granted(target):
-    """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters)."""
+def granted(target, ranged=False):
+    """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters), or
+    against ranged attacks only ("cover_vs_ranged")."""
     from .typed_executor import condition_rules
-    return max((row.get('cover') or 0 for row in condition_rules(target)), default=0)
+    return max((max(row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0) for row in condition_rules(target)), default=0)
 
 
 def reduction(engine, attacker, target, cover, mode=None):
@@ -112,8 +113,9 @@ def covered_levels(attacker, target, current, cover):
     if any((condition.data.get('rule') or {}).get('cover_ignored') and condition.source_actor_id == attacker.entity_id
            for condition in attacker.conditions.values()):
         return 2
-    # or it looks past Half Cover, whoever gave it that ("allies ignore Half Cover")
-    if cover == 2 and any((condition.data.get('rule') or {}).get('half_cover_ignored') for condition in attacker.conditions.values()):
+    # or it looks past Half Cover, whoever gave it that ("allies ignore Half Cover"), or its target cannot use Half Cover
+    if cover == 2 and any((condition.data.get('rule') or {}).get('half_cover_ignored')
+                          for who in (attacker, target) for condition in who.conditions.values()):
         return 2
     # or against a creature laid open to everyone (Sovereign Fault: "ignoring all Resistance, Cover ..."), or whose cover is suppressed
     if any((condition.data.get('rule') or {}).get(word) for condition in target.conditions.values() for word in ('laid_open', 'loses_cover')):
@@ -177,7 +179,10 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
     for a, b, ray in selected:
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
         values.append(max(ray_bonus(engine, ray, deep=True), body, behind_face(raised, a, b) if raised else 0))
-    bonus = max(min(values, default=0), granted(target))
+    bonus = max(min(values, default=0), granted(target, purpose == 'attack'))
+    if source is not None and purpose == 'effect' and point(source.position) in origins:  # an effect that comes from its user over an area's edge
+        from .attack_modes import crossing_cover
+        bonus = max(bonus, crossing_cover(engine, source, target)[0])
     # Aura cover is attack-only protection; do not silently broaden it to saves.
     if purpose == 'attack' and source is not None:
         from .terrain_materials import aura_cover
@@ -241,10 +246,20 @@ def stats(zone: Any) -> dict[str, Any] | None:
     ac, hp = _formula(rule.get("ac"), numbers), _formula(rule.get("hp"), numbers)
     if ac is None or hp is None:
         return None
+    hp = max(1, hp - int(zone.trigger_profile.get("weakened_by") or 0))
     return {"ac": ac, "hp": hp, "scope": rule.get("scope") or "section", "threshold": _formula(rule.get("threshold"), numbers) or 0, "immune": [str(kind).upper() for kind in rule.get("immune") or []],
+            "panel_ft": rule.get("panel_ft"),
+            "holds_once": bool(rule.get("holds_once")),  # the first time it would be destroyed it stands at 1 instead
             "vulnerable": [str(kind).upper() for kind in rule.get("vulnerable") or []],
             "resist_mundane": [str(kind).upper() for kind in rule.get("resist_mundane") or []],
             **({"resist": [str(kind).upper() for kind in rule["resist"]]} if rule.get("resist") else {})}  # plain Resistance (Force Wall; rider lane 10)
+
+
+def panel(zone: Any, section: Any) -> tuple[Any, ...]:
+    """The squares that share this section's hit points: its own, or its whole panel ("panel_ft": 10, laid in the wall's order)."""
+    wide = int((stats(zone) or {}).get("panel_ft") or 5) // 5
+    at = zone.affected_cells.index(section) // wide * wide if wide > 1 else 0
+    return zone.affected_cells[at:at + wide] if wide > 1 else (section,)
 
 
 WALL_TAGS = {"structure": True, "barrier": True, "temporary_barrier": True}  # what an ability's words call a raised wall
@@ -296,11 +311,23 @@ def section_at(engine: Any, cell: Any) -> tuple[Any, Any] | None:
     return None
 
 
+def weaken_barrier(ctx: Any, eff: dict[str, Any]) -> None:
+    """The barrier the target has just raised stands with this many Hit Points fewer."""
+    from .event_filters import raised_barrier
+    from .typed_amounts import effect_flat
+    from .typed_executor import _effect_dice, _roll
+
+    zone = raised_barrier(ctx.engine, ctx.target)
+    less = _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers), formula=eff.get("formula")), "DAMAGE")
+    zone.trigger_profile = {**zone.trigger_profile, "weakened_by": less}
+
+
 def hit_points_left(zone: Any, section: Any) -> int:
     row = stats(zone) or {"hp": 0, "scope": "section"}
     if row["scope"] == "wall":
         return row["hp"] - int(zone.trigger_profile.get(WALL_KEY) or 0)
-    return row["hp"] - int((zone.trigger_profile.get(SECTION_KEY) or {}).get(f"{section.x},{section.y}") or 0)
+    first = panel(zone, section)[0]
+    return row["hp"] - int((zone.trigger_profile.get(SECTION_KEY) or {}).get(f"{first.x},{first.y}") or 0)
 
 
 # ------------------------------------------------------------------------------------------------ the actions
@@ -490,8 +517,10 @@ def wall_attack(ctx: Any, eff: dict[str, Any]) -> None:
 def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind: str) -> None:
     from . import zones
 
+    amount = withstands(engine, zone, section, amount, source)
     row = stats(zone)
-    key = f"{section.x},{section.y}"
+    squares = (section,) if row["scope"] == "wall" else panel(zone, section)
+    key = f"{squares[0].x},{squares[0].y}"
     if row["scope"] == "wall":
         taken = int(zone.trigger_profile.get(WALL_KEY) or 0) + amount
         zone.trigger_profile = {**zone.trigger_profile, WALL_KEY: taken}
@@ -500,37 +529,150 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         taken = sections[key] = int(sections.get(key) or 0) + amount
         zone.trigger_profile = {**zone.trigger_profile, SECTION_KEY: sections}
     left = row["hp"] - taken
-    owner, breaker = engine.state.actors.get(zone.owner_id), engine.state.actors.get(engine.state.current_actor_id)
-    told = {"actor": breaker, "subject": owner, "source_id": zone.source_definition_id}
-
-    def tell(kind: str) -> None:
-        """Its owner's answers to this wall being struck, or broken (at ``section``)."""
-        from .typed_reactions import dispatch_creature_reactions, on_event
-
-        if owner is None or breaker is None:
-            return
-        engine._broken_at = section
-        on_event(engine, {"kind": kind, **told})
-        dispatch_creature_reactions(engine, breaker, kind, source_id=zone.source_definition_id, event=told)
+    kept = "wall" if row["scope"] == "wall" else key
+    if left <= 0 and row["holds_once"] and kept not in (zone.trigger_profile.get("held") or []):
+        left = 1
+        zone.trigger_profile = {**zone.trigger_profile, "held": [*(zone.trigger_profile.get("held") or []), kept],
+                                **({WALL_KEY: row["hp"] - 1} if row["scope"] == "wall" else {SECTION_KEY: {**sections, key: row["hp"] - 1}})}
 
     engine._append_event("GM_RIDER", source, actor_id=engine.state.current_actor_id,
                          payload={"rider": f"{zone.trigger_profile.get('name') or 'Wall'}: {amount} {kind.lower()} damage to the "
                                            f"{'thing' if zone.trigger_profile.get('centre_object') else 'wall' if row['scope'] == 'wall' else 'section'} at ({section.x},{section.y}); "
                                            f"{max(0, left)} of {row['hp']} hit points left."})
     if amount:
-        tell("structure_damaged")
+        engine._struck = (zone, amount)
+        _tell(engine, zone, section, "structure_damaged", source)
     if left > 0:
         engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
     elif row["scope"] == "wall":
         zones.remove(engine, zone, "DESTROYED")
     else:
-        zone.affected_cells = tuple(cell for cell in zone.affected_cells if (cell.x, cell.y) != (section.x, section.y))
+        zone.affected_cells = tuple(cell for cell in zone.affected_cells if cell not in squares)
         engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
         if not zone.affected_cells:
             zones.remove(engine, zone, "DESTROYED")
         zones.sync_walls(engine)
     if left <= 0:
-        tell("structure_destroyed")
+        _tell(engine, zone, section, "structure_destroyed", source)
+
+
+def _tell(engine: Any, zone: Any, section: Any, kind: str, blow: str | None = None) -> None:
+    """The answers to this wall being struck, about to break, or broken (at ``section``); ``blow`` is the action that struck it."""
+    from .typed_reactions import dispatch_creature_reactions, on_event
+
+    owner, breaker = engine.state.actors.get(zone.owner_id), engine.state.actors.get(engine.state.current_actor_id)
+    if owner is None or breaker is None:
+        return
+    told = {"actor": breaker, "subject": owner, "source_id": zone.source_definition_id, "struck_with": blow}
+    engine._broken_at = section
+    on_event(engine, {"kind": kind, **told})
+    dispatch_creature_reactions(engine, breaker, kind, source_id=zone.source_definition_id, event=told)
+
+
+def withstands(engine: Any, zone: Any, section: Any, amount: int, source: str) -> int:
+    """What this wall takes of a blow: nothing while its owner's Barriers are unbreakable; and a blow that would break it is
+    first answered (structure_would_break), by mending it (``repair``) or by turning the blow."""
+    from .typed_executor import condition_rules
+
+    owner = engine.state.actors.get(zone.owner_id)
+    if owner is not None and any(rule.get("unbreakable_barriers") for rule in condition_rules(owner)):
+        _tell(engine, zone, section, "structure_damaged")
+        return 0
+    if amount < hit_points_left(zone, section) or amount <= 0:
+        return amount
+    engine._breaking = blow = {"zone": zone, "section": section, "amount": amount}
+    try:
+        _tell(engine, zone, section, "structure_would_break")
+    finally:
+        engine._breaking = None
+    return int(blow["amount"])
+
+
+def mend(engine: Any, zone: Any, amount: int, section: Any = None) -> int:
+    """Give a wall back up to ``amount`` hit points, the worst section first (``section``: that one before the others)."""
+    row, before = stats(zone), amount
+    if row["scope"] == "wall":
+        taken = int(zone.trigger_profile.get(WALL_KEY) or 0)
+        zone.trigger_profile = {**zone.trigger_profile, WALL_KEY: max(0, taken - amount)}
+        amount -= min(taken, amount)
+    else:
+        sections = dict(zone.trigger_profile.get(SECTION_KEY) or {})
+        first = f"{section.x},{section.y}" if section is not None else ""
+        for key in sorted(standing(zone), key=lambda key: (key != first, -sections[key], key)):
+            back = min(amount, sections[key])
+            sections[key] -= back
+            amount -= back
+        zone.trigger_profile = {**zone.trigger_profile, SECTION_KEY: sections}
+    engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
+    return before - amount
+
+
+def standing(zone: Any) -> dict[str, int]:
+    """The damage each section that has not fallen carries."""
+    cells = {f"{cell.x},{cell.y}" for cell in zone.affected_cells}
+    return {key: taken for key, taken in (zone.trigger_profile.get(SECTION_KEY) or {}).items() if key in cells}
+
+
+def _hurt(zone: Any) -> int:
+    row = stats(zone)
+    if row is None:
+        return 0
+    return int(zone.trigger_profile.get(WALL_KEY) or 0) if row["scope"] == "wall" else sum(standing(zone).values())
+
+
+def repair(ctx: Any, eff: dict[str, Any]) -> None:
+    """Hit points for a structure: the one about to break when this answers that moment, else a damaged one in reach that the
+    user picks (``of``: "barrier" only walls raised by powers, "own" only the user's). ``blow``: "none" turns the breaking
+    blow, "half" halves it, and with ``higher_realm`` a higher Realm's blow is only halved unless a Cultivation Check beats it. ``hold_at``: the structure keeps that many hit points of it."""
+    from . import object_rules, zones
+    from .gate2_runtime_models import RuntimeObjectState
+    from .needle import ask, checkpoint_id
+    from .typed_amounts import effect_flat
+    from .typed_executor import _effect_dice, _roll
+    from .typed_reactions import outmatches
+
+    engine = ctx.engine
+    amount = 0 if eff.get("hold_at") or eff.get("blow") else _roll(
+        ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers), formula=eff.get("formula")), "HEALING")
+    blow = getattr(engine, "_breaking", None)
+    if blow is not None:
+        if eff.get("blow"):
+            held = eff["blow"] == "none" and (not eff.get("higher_realm") or outmatches(ctx, engine.state.actors.get(engine.state.current_actor_id)))
+            blow["amount"] = 0 if held else blow["amount"] // 2
+        elif eff.get("hold_at"):
+            blow["amount"] = max(0, hit_points_left(blow["zone"], blow["section"]) - int(eff["hold_at"]))
+        else:
+            back = mend(engine, blow["zone"], amount, blow["section"])
+            blow["amount"] = max(0, blow["amount"] - (amount - back))  # what a nearly whole wall cannot hold meets the blow
+            zones.note(engine, ctx.source, ctx.actor, f"{blow['zone'].trigger_profile.get('name') or 'The wall'} regains {back} hit points.")
+        return
+    if not amount:
+        return
+    reach, found = int(eff.get("within_ft") or ctx.typed.get("range_ft") or 5), {}
+    for zone in zones.typed_zones(engine):
+        owner = engine.state.actors.get(zone.owner_id)
+        if _hurt(zone) and (owner is ctx.actor if eff.get("of") == "own" else owner is None or owner.team_id == ctx.actor.team_id) \
+                and min(engine._distance_actor_to_cell(ctx.actor, cell) for cell in zone.affected_cells) <= reach:
+            found[zone.zone_id] = (zone, _hurt(zone), zone.trigger_profile.get("name") or "Wall")
+    if not eff.get("of"):
+        for obj in engine.state.objects.values():
+            if not obj.destroyed and obj.current_hp is not None and obj.maximum_hp and obj.current_hp < obj.maximum_hp \
+                    and engine._distance_actor_to_cell(ctx.actor, obj.position) <= reach and not object_rules.has_tag(obj, "artifact"):
+                found[obj.object_id] = (obj, obj.maximum_hp - obj.current_hp, (obj.component or {}).get("name") or obj.object_kind)
+    if not found:
+        ctx.rider("Nothing damaged is within reach to mend.")
+        return
+    worst = sorted(found, key=lambda key: (-found[key][1], key))
+    for key in ask(engine, ctx.intent, checkpoint_id(engine, "repair", ctx.source), ctx.actor, "choice:needle.repair", worst,
+                   labels={key: f"{name} ({hurt} damage)" for key, (_, hurt, name) in found.items()}, prompt="What do you mend?",
+                   name=ctx.action.display_name) if len(found) > 1 else worst:
+        thing, hurt, name = found[key]
+        if hasattr(thing, "zone_id"):
+            mend(engine, thing, amount)
+        else:
+            engine._update_object(RuntimeObjectState.model_validate(thing.model_copy(update={
+                "current_hp": min(thing.maximum_hp, thing.current_hp + amount)}).model_dump(mode="json")), ctx.source, ctx.actor.entity_id)
+        zones.note(engine, ctx.source, ctx.actor, f"{name} regains {min(hurt, amount)} hit points.")
 
 
 # ------------------------------------------------------------------------------------------------ the AI raises a wall

@@ -208,10 +208,23 @@
     {
      "type": "negate_attack",
      "contest": "attack",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:88"
+     "technique": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "next": true,
+       "dice": {
+        "count": 2,
+        "sides": 4,
+        "weapon": true
+       },
+       "formula": "pb",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

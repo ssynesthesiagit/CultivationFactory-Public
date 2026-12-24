@@ -27,7 +27,8 @@
             "sides": 8
            },
            "damage_types": [
-            "radiant"
+            "radiant",
+            "force"
            ],
            "formula": "none"
           }

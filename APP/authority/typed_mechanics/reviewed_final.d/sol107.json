@@ -320,7 +320,703 @@
    "min_cl": 15
   },
   "tianxia.subpath.qi.incense_cultivator.feature.foundational_incenses": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.scent_calming"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.scent_camphor"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.scent_bitter"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.scent_lotus"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.scent_jasmine"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.scent_myrrh"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.smoke_spirit"
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.layered"
+    },
+    {
+     "type": "state",
+     "name": "incense",
+     "label": "Incense Cloud",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Formula",
+     "count": 1,
+     "options": [
+      {
+       "label": "Calming Sandalwood: allies resist charm and fear, foes falter",
+       "effects": [
+        {
+         "type": "state",
+         "name": "scent_calming",
+         "label": "Calming Sandalwood",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Revealing Camphor: what hides leaves a trace",
+       "effects": [
+        {
+         "type": "state",
+         "name": "scent_camphor",
+         "label": "Revealing Camphor",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Bitter Smoke: poison and slow foes",
+       "effects": [
+        {
+         "type": "state",
+         "name": "scent_bitter",
+         "label": "Bitter Smoke",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Lotus Focus: allies concentrate better",
+       "effects": [
+        {
+         "type": "state",
+         "name": "scent_lotus",
+         "label": "Lotus Focus",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Dreaming Jasmine: foes daydream: no Reactions",
+       "effects": [
+        {
+         "type": "state",
+         "name": "scent_jasmine",
+         "label": "Dreaming Jasmine",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Mourning Myrrh: against spirits and the dead",
+       "effects": [
+        {
+         "type": "state",
+         "name": "scent_myrrh",
+         "label": "Mourning Myrrh",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ],
+     "applies_to": "self"
+    },
+    {
+     "type": "zone",
+     "name": "Incense Cloud",
+     "at_once": 1,
+     "obscured": "light",
+     "triggers": [
+      {
+       "id": "calming",
+       "name": "Calming Sandalwood",
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "while": "scent_calming",
+       "effects": [
+        {
+         "type": "if_state",
+         "names": [
+          "smoke_spirit"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "attack"
+             ],
+             "amount": "-1d4",
+             "consume": "next",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "on_success": [],
+           "unless_kind": {
+            "kinds": [
+             "construct"
+            ]
+           }
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "attack"
+             ],
+             "amount": "-1d4",
+             "consume": "next",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "on_success": [],
+           "unless_kind": {
+            "kinds": [
+             "construct",
+             "undead"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "camphor",
+       "name": "Revealing Camphor",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "while": "scent_camphor",
+       "effects": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "invisible|hidden"
+         ],
+         "effects": [
+          {
+           "type": "if_lower_cl",
+           "by": 1,
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "camphor_traced",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Outlined by camphor smoke: neither Invisible nor hidden",
+              "rule": {
+               "no_benefit_from": [
+                "invisible",
+                "hidden"
+               ]
+              }
+             },
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          },
+          {
+           "type": "if_lower_cl",
+           "by": 1,
+           "unless": true,
+           "effects": [
+            {
+             "type": "contest_against",
+             "applies_to": "target",
+             "actor_check": {
+              "kind": "cultivation",
+              "label": "Cultivation Check"
+             },
+             "target_check": {
+              "kind": "dc",
+              "label": "its Save DC"
+             },
+             "on_success": [
+              {
+               "type": "condition",
+               "condition": "camphor_traced",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Outlined by camphor smoke: neither Invisible nor hidden",
+                "rule": {
+                 "no_benefit_from": [
+                  "invisible",
+                  "hidden"
+                 ]
+                }
+               },
+               "duration": "until_start_of_next_turn"
+              }
+             ],
+             "on_fail": []
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "once_per_creature": "turn"
+      },
+      {
+       "id": "bitter",
+       "name": "Bitter Smoke",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "while": "scent_bitter",
+       "effects": [
+        {
+         "type": "if_state",
+         "names": [
+          "smoke_spirit"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 6
+             },
+             "damage_types": [
+              "poison"
+             ],
+             "dice_by_cl": [
+              [
+               3,
+               10,
+               2,
+               6
+              ],
+              [
+               11,
+               16,
+               3,
+               6
+              ],
+              [
+               17,
+               20,
+               4,
+               6
+              ]
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "unless_kind": {
+            "kinds": [
+             "construct"
+            ]
+           }
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "save",
+           "ability": "con",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 6
+             },
+             "damage_types": [
+              "poison"
+             ],
+             "dice_by_cl": [
+              [
+               3,
+               10,
+               2,
+               6
+              ],
+              [
+               11,
+               16,
+               3,
+               6
+              ],
+              [
+               17,
+               20,
+               4,
+               6
+              ]
+             ]
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "unless_kind": {
+            "kinds": [
+             "construct",
+             "undead",
+             "incorporeal",
+             "spirit"
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "once_per_creature": "turn"
+      },
+      {
+       "id": "jasmine",
+       "name": "Dreaming Jasmine",
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "while": "scent_jasmine",
+       "effects": [
+        {
+         "type": "if_state",
+         "names": [
+          "smoke_spirit"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "attack",
+              "check"
+             ],
+             "checks": [
+              "Cultivation Check"
+             ],
+             "amount": "-1d6",
+             "consume": "next",
+             "duration": "until_start_of_next_turn"
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "attack"
+             ],
+             "amount": "-1d4",
+             "consume": "next",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "unless_kind": {
+            "kinds": [
+             "construct"
+            ]
+           }
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "attack",
+              "check"
+             ],
+             "checks": [
+              "Cultivation Check"
+             ],
+             "amount": "-1d6",
+             "consume": "next",
+             "duration": "until_start_of_next_turn"
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "attack"
+             ],
+             "amount": "-1d4",
+             "consume": "next",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "unless_kind": {
+            "kinds": [
+             "construct",
+             "undead",
+             "mindless"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "myrrh",
+       "name": "Mourning Myrrh",
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "while": "scent_myrrh",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "damage_types": [
+            "radiant",
+            "psychic"
+           ],
+           "owner_chooses_type": true
+          },
+          {
+           "type": "condition",
+           "condition": "myrrh_barred",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Cannot possess another creature",
+            "rule": {
+             "bars_named": [
+              "possess"
+             ]
+            }
+           },
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ],
+       "requires_kind": [
+        "daemonic",
+        "demon",
+        "fiend",
+        "incorporeal",
+        "undead",
+        "possession entity",
+        "hostile spirit",
+        "spirit"
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "calming_ally",
+       "who": "ally",
+       "name": "Calming Sandalwood",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened"
+         ]
+        }
+       },
+       "while": "scent_calming"
+      },
+      {
+       "id": "lotus_ally",
+       "who": "ally",
+       "name": "Lotus Focus",
+       "rule": {
+        "check_bonus": {
+         "Cultivation Check": 1
+        },
+        "save_bonus": {
+         "against": [
+          "concentration"
+         ],
+         "bonus": 1
+        }
+       },
+       "while": "scent_lotus"
+      },
+      {
+       "id": "myrrh_ally",
+       "who": "ally",
+       "name": "Mourning Myrrh",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "possession",
+          "soul displacement",
+          "soul"
+         ]
+        }
+       },
+       "while": "scent_myrrh"
+      },
+      {
+       "id": "myrrh_fear",
+       "who": "ally",
+       "name": "Mourning Myrrh: no fear of the dead",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ],
+         "by_kinds": [
+          "spirit",
+          "undead",
+          "incorporeal",
+          "ghost"
+         ]
+        }
+       },
+       "while": "scent_myrrh"
+      },
+      {
+       "id": "camphor_hide",
+       "who": "any",
+       "name": "Revealing Camphor: hard to Hide",
+       "rule": {
+        "check_bonus": {
+         "Stealth": "-1d4"
+        }
+       },
+       "while": "scent_camphor"
+      },
+      {
+       "id": "camphor_spirit",
+       "who": "hostile",
+       "kinds": [
+        "spirit",
+        "incorporeal",
+        "ghost",
+        "possession entity"
+       ],
+       "name": "Revealing Camphor: outlined",
+       "rule": {
+        "no_benefit_from": [
+         "invisible"
+        ]
+       },
+       "while": "scent_camphor"
+      }
+     ]
+    }
+   ],
    "text_sha256": "2094a3afa080b26495059f85be35a94fefb4fab318999a43339ad4ad440cfc8d",
    "duration": {
     "kind": "minutes",
@@ -339,7 +1035,6 @@
     "kind": "feet"
    },
    "area": {
-    "centered_on_self": false,
     "shape": "sphere",
     "size_ft": 10
    },
@@ -351,879 +1046,9 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "options": [
-    {
-     "label": "Calming Sandalwood",
-     "effects": [
-      {
-       "type": "state",
-       "name": "incense",
-       "applies_to": "self",
-       "duration": "concentration",
-       "label": "Incense Cloud"
-      },
-      {
-       "type": "state",
-       "name": "scent_calming",
-       "applies_to": "self",
-       "duration": "concentration",
-       "label": "Calming Sandalwood",
-       "ends": [
-        "scent_bitter",
-        "scent_lotus",
-        "scent_jasmine",
-        "scent_myrrh",
-        "scent_camphor"
-       ]
-      },
-      {
-       "type": "zone",
-       "triggers": [
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "wis",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d4",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": []
-          }
-         ],
-         "id": "calming",
-         "while": "scent_calming"
-        },
-        {
-         "on": [
-          "enter",
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "poison"
-             ],
-             "dice_by_cl": [
-              [
-               3,
-               10,
-               2,
-               6
-              ],
-              [
-               11,
-               16,
-               3,
-               6
-              ],
-              [
-               17,
-               20,
-               4,
-               6
-              ]
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 6
-             }
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -5,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ],
-         "id": "bitter",
-         "first_each_round": false,
-         "while": "scent_bitter"
-        },
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "wis",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d6",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            },
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d4",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ],
-         "id": "jasmine",
-         "while": "scent_jasmine"
-        },
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "cha",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "radiant",
-              "psychic"
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 6
-             },
-             "owner_chooses_type": true
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage"
-            }
-           ]
-          }
-         ],
-         "id": "myrrh",
-         "requires_kind": [
-          "daemonic",
-          "demon",
-          "fiend",
-          "incorporeal",
-          "undead",
-          "possession entity",
-          "hostile spirit",
-          "spirit"
-         ],
-         "while": "scent_myrrh"
-        }
-       ],
-       "inside": [
-        {
-         "id": "calming_ally",
-         "who": "ally",
-         "name": "Calming Sandalwood",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "charmed",
-            "frightened"
-           ]
-          }
-         },
-         "while": "scent_calming"
-        },
-        {
-         "id": "lotus_ally",
-         "who": "ally",
-         "name": "Lotus Focus",
-         "rule": {
-          "check_bonus": {
-           "checks": [
-            "cultivation"
-           ],
-           "amount": 1
-          },
-          "save_bonus": {
-           "against": [
-            "concentration"
-           ],
-           "amount": 1
-          }
-         },
-         "while": "scent_lotus"
-        },
-        {
-         "id": "myrrh_ally",
-         "who": "ally",
-         "name": "Mourning Myrrh",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "possession"
-           ]
-          }
-         },
-         "while": "scent_myrrh"
-        },
-        {
-         "id": "camphor_foe",
-         "who": "hostile",
-         "name": "Revealing Camphor: cannot benefit from being Invisible",
-         "rule": {
-          "no_benefit_from": [
-           "invisible"
-          ]
-         },
-         "while": "scent_camphor"
-        }
-       ],
-       "name": "Incense Cloud",
-       "at_once": 1,
-       "obscured": "light"
-      }
-     ]
-    },
-    {
-     "label": "Bitter Smoke",
-     "effects": [
-      {
-       "type": "state",
-       "name": "incense",
-       "applies_to": "self",
-       "duration": "concentration",
-       "label": "Incense Cloud"
-      },
-      {
-       "type": "state",
-       "name": "scent_bitter",
-       "applies_to": "self",
-       "duration": "concentration",
-       "label": "Bitter Smoke",
-       "ends": [
-        "scent_calming",
-        "scent_lotus",
-        "scent_jasmine",
-        "scent_myrrh",
-        "scent_camphor"
-       ]
-      },
-      {
-       "type": "zone",
-       "triggers": [
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "wis",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d4",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": []
-          }
-         ],
-         "id": "calming",
-         "while": "scent_calming"
-        },
-        {
-         "on": [
-          "enter",
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "poison"
-             ],
-             "dice_by_cl": [
-              [
-               3,
-               10,
-               2,
-               6
-              ],
-              [
-               11,
-               16,
-               3,
-               6
-              ],
-              [
-               17,
-               20,
-               4,
-               6
-              ]
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 6
-             }
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -5,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ],
-         "id": "bitter",
-         "first_each_round": false,
-         "while": "scent_bitter"
-        },
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "wis",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d6",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            },
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d4",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ],
-         "id": "jasmine",
-         "while": "scent_jasmine"
-        },
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "cha",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "radiant",
-              "psychic"
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 6
-             },
-             "owner_chooses_type": true
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage"
-            }
-           ]
-          }
-         ],
-         "id": "myrrh",
-         "requires_kind": [
-          "daemonic",
-          "demon",
-          "fiend",
-          "incorporeal",
-          "undead",
-          "possession entity",
-          "hostile spirit",
-          "spirit"
-         ],
-         "while": "scent_myrrh"
-        }
-       ],
-       "inside": [
-        {
-         "id": "calming_ally",
-         "who": "ally",
-         "name": "Calming Sandalwood",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "charmed",
-            "frightened"
-           ]
-          }
-         },
-         "while": "scent_calming"
-        },
-        {
-         "id": "lotus_ally",
-         "who": "ally",
-         "name": "Lotus Focus",
-         "rule": {
-          "check_bonus": {
-           "checks": [
-            "cultivation"
-           ],
-           "amount": 1
-          },
-          "save_bonus": {
-           "against": [
-            "concentration"
-           ],
-           "amount": 1
-          }
-         },
-         "while": "scent_lotus"
-        },
-        {
-         "id": "myrrh_ally",
-         "who": "ally",
-         "name": "Mourning Myrrh",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "possession"
-           ]
-          }
-         },
-         "while": "scent_myrrh"
-        },
-        {
-         "id": "camphor_foe",
-         "who": "hostile",
-         "name": "Revealing Camphor: cannot benefit from being Invisible",
-         "rule": {
-          "no_benefit_from": [
-           "invisible"
-          ]
-         },
-         "while": "scent_camphor"
-        }
-       ],
-       "name": "Incense Cloud",
-       "at_once": 1,
-       "obscured": "light"
-      }
-     ]
-    },
-    {
-     "label": "Lotus Focus",
-     "effects": [
-      {
-       "type": "state",
-       "name": "incense",
-       "applies_to": "self",
-       "duration": "concentration",
-       "label": "Incense Cloud"
-      },
-      {
-       "type": "state",
-       "name": "scent_lotus",
-       "applies_to": "self",
-       "duration": "concentration",
-       "label": "Lotus Focus",
-       "ends": [
-        "scent_calming",
-        "scent_bitter",
-        "scent_jasmine",
-        "scent_myrrh",
-        "scent_camphor"
-       ]
-      },
-      {
-       "type": "zone",
-       "triggers": [
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "wis",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d4",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": []
-          }
-         ],
-         "id": "calming",
-         "while": "scent_calming"
-        },
-        {
-         "on": [
-          "enter",
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "poison"
-             ],
-             "dice_by_cl": [
-              [
-               3,
-               10,
-               2,
-               6
-              ],
-              [
-               11,
-               16,
-               3,
-               6
-              ],
-              [
-               17,
-               20,
-               4,
-               6
-              ]
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 6
-             }
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -5,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ],
-         "id": "bitter",
-         "first_each_round": false,
-         "while": "scent_bitter"
-        },
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "wis",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d6",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            },
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "roll_modifier",
-             "applies_to": "target",
-             "rolls": [
-              "attack"
-             ],
-             "amount": "-1d4",
-             "consume": "next",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
-         ],
-         "id": "jasmine",
-         "while": "scent_jasmine"
-        },
-        {
-         "on": [
-          "start"
-         ],
-         "who": "hostile",
-         "effects": [
-          {
-           "type": "save",
-           "ability": "cha",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "radiant",
-              "psychic"
-             ],
-             "dice": {
-              "count": 2,
-              "sides": 6
-             },
-             "owner_chooses_type": true
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage"
-            }
-           ]
-          }
-         ],
-         "id": "myrrh",
-         "requires_kind": [
-          "daemonic",
-          "demon",
-          "fiend",
-          "incorporeal",
-          "undead",
-          "possession entity",
-          "hostile spirit",
-          "spirit"
-         ],
-         "while": "scent_myrrh"
-        }
-       ],
-       "inside": [
-        {
-         "id": "calming_ally",
-         "who": "ally",
-         "name": "Calming Sandalwood",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "charmed",
-            "frightened"
-           ]
-          }
-         },
-         "while": "scent_calming"
-        },
-        {
-         "id": "lotus_ally",
-         "who": "ally",
-         "name": "Lotus Focus",
-         "rule": {
-          "check_bonus": {
-           "checks": [
-            "cultivation"
-           ],
-           "amount": 1
-          },
-          "save_bonus": {
-           "against": [
-            "concentration"
-           ],
-           "amount": 1
-          }
-         },
-         "while": "scent_lotus"
-        },
-        {
-         "id": "myrrh_ally",
-         "who": "ally",
-         "name": "Mourning Myrrh",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "possession"
-           ]
-          }
-         },
-         "while": "scent_myrrh"
-        },
-        {
-         "id": "camphor_foe",
-         "who": "hostile",
-         "name": "Revealing Camphor: cannot benefit from being Invisible",
-         "rule": {
-          "no_benefit_from": [
-           "invisible"
-          ]
-         },
-         "while": "scent_camphor"
-        }
-       ],
-       "name": "Incense Cloud",
-       "at_once": 1,
-       "obscured": "light"
-      }
-     ]
-    }
-   ]
+   "automation_coverage": "FULL",
+   "options": null,
+   "modifier": null
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.true_reflection": {
    "text_sha256": "7076816094ea3d522ecf2ce38bbc0af434930c84f2c3be0388619c27cfde308c",
@@ -1344,6 +1169,29 @@
      "applies_to": "enemies_in_area",
      "on_fail": [
       {
+       "type": "end_effect",
+       "applies_to": "target",
+       "harmful": true,
+       "select": "beneficial",
+       "count": "all",
+       "spares_secret": true,
+       "each": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "acid",
+          "fire"
+         ]
+        }
+       ],
+       "most": 2
+      },
+      {
        "type": "damage",
        "applies_to": "target",
        "dice": {
@@ -1354,14 +1202,6 @@
         "acid",
         "fire"
        ]
-      },
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "harmful": true,
-       "select": "beneficial",
-       "count": "all",
-       "spares_secret": true
       }
      ],
      "on_success": [
@@ -1390,7 +1230,7 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "preparation_time": null,
    "range": {
     "kind": "self"

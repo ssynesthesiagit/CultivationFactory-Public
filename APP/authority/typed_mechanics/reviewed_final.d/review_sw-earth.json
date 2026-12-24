@@ -43,39 +43,11 @@
    "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#earth_carries_the_fallen": {
-   "effects": [
-    {
-     "type": "hold_at_1hp",
-     "keep": "4*cl",
-     "applies_to": "ally"
-    },
-    {
-     "type": "movement",
-     "applies_to": "ally",
-     "distance_ft": 15
-    },
-    {
-     "type": "zone",
-     "applies_to": "ally",
-     "zone_spec": {
-      "name": "Set Foundation",
-      "shape": "cube",
-      "size_ft": 5,
-      "difficult": "hostile",
-      "duration": {
-       "kind": "minutes",
-       "amount": 1
-      },
-      "visual": {
-       "material": "stone"
-      }
-     }
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "trigger": "When a grounded ally (or you) would drop to 0 HP",
     "requirement": null,
     "source": "model_v2",
@@ -96,22 +68,24 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "trigger_reading": [
+     {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30
+     },
+     {
+      "kind": "drop_to_zero"
+     }
+    ]
    },
    "range": {
     "kind": "feet",
     "feet": 30
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5
-     }
-    ]
-   ],
-   "use_limit": "once_per_long_rest",
+   "cost": [],
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -119,113 +93,117 @@
    },
    "target": null,
    "text_sha256": "b6b3b9ec24fdb91c87a553d8fa9c7ecfac6f1b84a3cdb613ee4d6c8e0fdf1207",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Earth Carries the Fallen",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
+     ],
+     "use_limit": "once_per_long_rest",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You would drop to 0 HP on the ground",
+      "trigger_reading": {
+       "kind": "drop_to_zero",
+       "where": {
+        "self": "on_foot"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "keep": "4*cl",
+       "applies_to": "self"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 15
+      },
+      {
+       "type": "zone",
+       "applies_to": "self",
+       "zone_spec": {
+        "name": "Set Foundation",
+        "shape": "cube",
+        "size_ft": 5,
+        "difficult": "hostile",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "visual": {
+         "material": "stone"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Earth Carries the Fallen (ally)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
+     ],
+     "use_limit": "once_per_long_rest",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A grounded ally within 30 feet would drop to 0 HP",
+      "trigger_reading": {
+       "kind": "ally_drop_to_zero",
+       "range_ft": 30,
+       "where": {
+        "subject": "on_foot"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "keep": "4*cl",
+       "applies_to": "ally"
+      },
+      {
+       "type": "movement",
+       "applies_to": "ally",
+       "distance_ft": 15
+      },
+      {
+       "type": "zone",
+       "applies_to": "ally",
+       "zone_spec": {
+        "name": "Set Foundation",
+        "shape": "cube",
+        "size_ft": 5,
+        "difficult": "hostile",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "visual": {
+         "material": "stone"
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures": {
-   "effects": [
-    {
-     "type": "rider",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "being moved or knocked Prone",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:81",
-     "origin": "model"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:81",
-     "origin": "model"
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 5,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:81",
-     "origin": "model",
-     "deferred": true
-    }
-   ],
+   "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Deep Root Stance"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "rider",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 5,
-      "on": "being moved or knocked Prone",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:81",
-      "origin": "model_v2"
-     },
-     {
-      "type": "damage_modifier",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "pb",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:81",
-      "origin": "model_v2"
-     },
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 5,
-      "on": "",
-      "duration": "special",
-      "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:81",
-      "origin": "model_v2",
-      "deferred": true
-     }
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -249,7 +227,8 @@
     "Not typed in this row: Stone-Lung Shelter (Action, 10 min, 1 CP) (authority/bible/02_aspects_of_the_dao/22_earth.md:83).",
     "Not typed in this row: Terraced Ascent (Action, 60 ft, 10 min, 1 CP) (authority/bible/02_aspects_of_the_dao/22_earth.md:84).",
     "Not typed in this row: Doorstone Seal (Action, Touch, 1 hour, 1 CP) (authority/bible/02_aspects_of_the_dao/22_earth.md:85)."
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#raise_the_load_bearing_wall": {
    "effects": [
@@ -948,7 +927,8 @@
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "action"
+    "economy": "passive",
+    "modifies": "Tremor-Listening Palm"
    },
    "range": null,
    "area": null,
@@ -961,7 +941,28 @@
    },
    "target": null,
    "text_sha256": "bf60f4fca31b8c6e22571ff94d39a5723807b135562c8047ac9e31b5195f5685",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.earth.tremor_listening_palm_bonus_action"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "tremor_court_hearing",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "label": "Tremor Court Hearing: knows where every creature on your Foundation is",
+        "rule": {
+         "pinpoints_in": "set foundation"
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.earth.tremor_listening_palm_bonus_action": {
    "effects": [
@@ -999,7 +1000,7 @@
     "text": "Self"
    },
    "text_sha256": "20a7e8ffd52263f4dbd0878cf469e59cbe993c8ec4551995cd353491eec2c90a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture": {
    "effects": [
@@ -1098,7 +1099,8 @@
       "where": {
        "from_save": [
         "DEX"
-       ]
+       ],
+       "area": true
       }
      }
     ],

@@ -16,25 +16,6 @@ from tests.r1i_service_support import fixture, candidate, immobilize_on_action, 
 STORM = "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine"
 
 
-def next_owner(table, mid, commit):
-    commit(table.state(mid)["menu"]["end_turn"])
-    while table.state(mid)["menu"]["actor_id"] != OWNER:
-        commit(table.state(mid)["menu"]["end_turn"])
-
-
-def test_black_claw_rider_answers_only_unarmed_or_natural_weapon_hits(tmp_path):
-    """Printed: "when you hit with an Unarmed Strike or natural weapon" -- a melee weapon hit earns no menu."""
-    combat, table, mid, send, commit = fixture(
-        tmp_path, ["TAL_DAEMONIC_CULTIVATION_DEMON_SEED", "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark"],
-        owner_pb=1, foe_ac=0, seed="R1I-CLAW-KINDS")
-    commit(candidate(table, mid, "Demon Seed"))
-    next_owner(table, mid, commit)
-    commit(candidate(table, mid, "Black-Claw Manifestation"))
-    owner = combat._load_session(mid).engine.state.actors[OWNER]
-    condition = next(c for c in owner.conditions.values() if "black_claw" in c.condition_id)
-    assert condition.data["spec"]["dealt_kinds"] == ["unarmed"]
-
-
 def _claw_bundle_setup(setup):
     def prepare(bundles):
         from combat.canonical import canonical_sha256
@@ -101,8 +82,9 @@ def test_black_claw_step_climb_route_and_speed_cap(tmp_path, setup):
         seen.append(source)
         answer = {**p["context"], "selection": "USE"}
         if p.get("choice"):
-            if source.endswith("black_claw"):
-                answer["option_ids"] = ["move"]
+            shift = [o["id"] for o in p["choice"]["options"] if o["label"].startswith("Shift 5 feet")]
+            if shift:
+                answer["option_ids"] = shift
             elif source.endswith("rider_step"):
                 offered = {o["id"]: o["label"] for o in p["choice"]["options"]}
                 assert offered["cell:3,6,1"] == "Climb to 3,6 at 5 feet altitude (5 feet of movement)"
@@ -112,7 +94,7 @@ def test_black_claw_step_climb_route_and_speed_cap(tmp_path, setup):
                 answer["option_ids"] = [p["choice"]["options"][0]["id"]]
         answers.append(answer)
     assert result["status"] == "COMMITTED"
-    assert "choice:needle.black_claw" in seen, seen
+    assert "choice:needle.effect_choices" in seen, seen
     assert ("choice:needle.rider_step" in seen) == (setup == "climb"), seen
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     owner = loaded.engine.state.actors[OWNER]

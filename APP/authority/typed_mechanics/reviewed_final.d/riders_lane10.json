@@ -1046,7 +1046,8 @@
        "applies_to": "target",
        "select": "beneficial",
        "defensive_only": true,
-       "count": "all"
+       "count": "all",
+       "spares_secret": true
       },
       {
        "type": "save",
@@ -1277,6 +1278,17 @@
       40,
       85
      ]
+    ],
+    "row_set": [
+     {
+      "type": "damage",
+      "set": {
+       "damage_types": [
+        "piercing",
+        "force"
+       ]
+      }
+     }
     ]
    },
    "activation": {
@@ -1679,7 +1691,8 @@
         "POISON",
         "PSYCHIC"
        ]
-      }
+      },
+      "stops_incorporeal": true
      }
     }
    ],
@@ -2601,8 +2614,7 @@
      "types": [
       "bludgeoning",
       "piercing",
-      "slashing",
-      "force"
+      "slashing"
      ],
      "to": "actor",
      "while": "ten_thousand_rebounds",
@@ -5040,12 +5052,18 @@
    "text_sha256": "ae16696c7fd545a0a2f4a1783f82bac7039afbff28bd64b893e10e0955f900e6",
    "effects": [
     {
+     "type": "state",
+     "name": "court_of_the_last_impact",
+     "label": "Court of the Last Impact",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "distance_ft": 60,
      "duration": "concentration",
      "follows_owner": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:127",
      "triggers": [
       {
        "on": [
@@ -5075,7 +5093,6 @@
             "force"
            ],
            "duration": "instant",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:126",
            "origin": "reviewed"
           }
          ],
@@ -5085,30 +5102,21 @@
            "origin": "reviewed"
           }
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:126",
          "origin": "reviewed"
         }
        ]
       }
-     ]
+     ],
+     "profile": {
+      "double_damage": [
+       "structure",
+       "barrier"
+      ]
+     }
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Destructive Blast"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "Domain",
-    "precondition": "",
-    "add_range_ft": 60,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -5140,7 +5148,27 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_types#crushing_break",
+      "tianxia.talent.destruction.blast_types#fracturing_break",
+      "tianxia.talent.destruction.blast_types#scouring_break",
+      "tianxia.talent.destruction.blast_types#staggering_break",
+      "tianxia.talent.destruction.blast_types#withering_break",
+      "tianxia.talent.destruction.unmaking_pressure_blast_type"
+     ],
+     "paired_while": "court_of_the_last_impact"
+    },
+    {
+     "of": [
+      "TAL_DESTRUCTION_DESTRUCTIVE_BLAST"
+     ],
+     "while": "court_of_the_last_impact",
+     "plus_range_ft": 60
+    }
+   ]
   },
   "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain": {
    "text_sha256": "a6ca384ccd35fd72dc7c3c0f357fe391ddaa0a2cb8d7b0fe34f8814d9936df36",
@@ -6382,7 +6410,9 @@
    "effects": [
     {
      "type": "swap_places",
-     "applies_to": "ally"
+     "applies_to": "ally",
+     "with": "ally",
+     "within_ft": 30
     }
    ],
    "options": null,

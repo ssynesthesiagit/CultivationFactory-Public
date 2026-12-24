@@ -126,7 +126,7 @@ def prepare(table, match_id, payload, *, session=None):
     execute_batch(probe, intent, binding)
     from . import loadout
     family = next((row for base, row in loadout.families(probe).get(actor_id, []) if base == source), None)
-    active = loadout.active_action(source, family, loadout.chosen(probe.state.actors[actor_id], source)) if family else None
+    active = loadout.active_action(source, family, loadout.in_use(probe, probe.state.actors[actor_id], source, family)) if family else None
     wanted = {active or source}
     # Targeting variants are legal alternatives of the selected ability, too.
     wanted.update(a.source_definition_id for a in probe.action_catalog.values()

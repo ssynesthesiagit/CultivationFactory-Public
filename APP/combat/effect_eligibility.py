@@ -140,6 +140,8 @@ def eligible(ctx, effect, *, include_deferred=False):
     if effect.get('menu') and effect.get('option') and effect.get('type') not in ('menu', 'menu_pick'):
         if not picked(ctx, effect):
             return False
+        if str(effect["menu"]).startswith("spiritual_pressure") and _taken_over(ctx, effect):
+            return False
     # What this use of the technique is: paid for with CP ("a 1+ CP blast"), shaped as an area, aimed at an object, with or without these augments, in this state of its user.
     if effect.get('paid_cp') and not (ctx.typed.get('numbers') or {}).get('_cp_cost'):
         return False
@@ -179,8 +181,30 @@ CONDITION = "condition:typed.denied_effects"
 
 def denied_types(actor: Any) -> set[str]:
     """Union independent, still-active source instances without consuming them."""
-    return {kind for state in actor.conditions.values() if state.condition_id == CONDITION
+    return {kind for state in actor.conditions.values() if state.condition_id == CONDITION and not state.data.get("lets_use")
             for kind in (state.data or {}).get("effect_types", [])}
+
+
+def stopped(engine: Any, actor: Any, kind: str, delivered: bool = False, damage_type: str = "") -> bool:
+    """Whether an ability this creature may still use brings about nothing of this kind (``deny_effects`` with ``lets_use``).
+
+    ``next``: only the first activation it spoils (``done_after`` ends it); ``delivered``: only abilities carried by a weapon;
+    ``kinds``: only damage of these types."""
+    found = False
+    for state in actor.conditions.values():
+        data = state.data or {}
+        if state.condition_id != CONDITION or not data.get("lets_use") or kind not in data["effect_types"] or data.get("delivered") and not delivered \
+                or data.get("kinds") and damage_type not in data["kinds"]:
+            continue
+        found = True
+        if data.get("next"):
+            state.data = {**data, "spoiled": True}
+    return found
+
+
+def done_after(engine: Any, actor: Any) -> None:
+    for state in [s for s in actor.conditions.values() if s.condition_id == CONDITION and (s.data or {}).get("spoiled")]:
+        engine._remove_condition_instance(actor, state.instance_id, state.source_definition_id)
 
 
 def contains_denied(value: Any, denied: set[str]) -> bool:
@@ -201,7 +225,7 @@ def apply(ctx: Any, eff: dict) -> None:
         parent = parent_instance_id(target, eff["parent_condition"], ctx.source, ctx.actor.entity_id) if eff.get("parent_condition") else None
         ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, eff, target, condition=True),
-            data={"effect_types": list(eff["effect_types"]), "label": str(eff.get("evidence") or ctx.action.display_name),
+            data={"effect_types": list(eff["effect_types"]), **{key: eff[key] for key in ("lets_use", "next", "delivered", "kinds") if eff.get(key)}, "label": str(eff.get("evidence") or ctx.action.display_name),
                   **({"ends_with_instance": parent} if parent else {})})
 
 
@@ -213,6 +237,29 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
     return None
 
 
+def open_to(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A rule's ``closed_to``: whoever is in these states cannot aim at the creature directly."""
+    from .event_filters import _in_state
+    from .typed_executor import condition_rules
+
+    for target in (engine.state.actors.get(key) for key in candidate.target_ids or ()):
+        if target is not None and target is not actor and any(
+                _in_state(engine, target, actor, rule["closed_to"]) for rule in condition_rules(target) if rule.get("closed_to")):
+            return False
+    return None
+
+
+def fresh(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A rule's ``no_repeats``: no action, attack or technique that the creature used on its previous turn."""
+    from .event_filters import last_turn
+    from .typed_executor import condition_rules
+
+    if action is None or action.economy == "NONE" or (action.parameters or {}).get("blessing") or not any(
+            rule.get("no_repeats") for rule in condition_rules(actor)):
+        return None
+    return False if action.source_definition_id in last_turn(engine, actor) else None
+
+
 def reaction_allowed(engine: Any, reactor: Any, other: Any, row: dict) -> bool | None:
     denied = denied_types(reactor)
     if denied and contains_denied(row, denied):
@@ -221,7 +268,7 @@ def reaction_allowed(engine: Any, reactor: Any, other: Any, row: dict) -> bool |
 
 
 def effect_allowed(ctx: Any, eff: dict) -> bool | None:
-    if eff.get("type") in denied_types(ctx.actor):
+    if eff.get("type") in denied_types(ctx.actor) or stopped(ctx.engine, ctx.actor, eff.get("type"), bool(ctx.typed.get("delivered_by"))):
         return False
     return None
 
@@ -371,7 +418,7 @@ def _walk(effects: Any):
     for row in effects or []:
         if isinstance(row, dict):
             yield row
-            for key in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
+            for key in ("on_hit", "on_miss", "on_fail", "on_success", "otherwise", "ended", "failed", "options", "effects"):
                 yield from _walk(row.get(key))
 
 
@@ -387,6 +434,12 @@ def catalog(engine: Any) -> dict[str, dict[str, Any]]:
             row = (action.parameters or {}).get("menu_row")  # a menu of a passive feature, carried by its own buttons (combat/ext/mantles.py)
             if row and row.get("id"):
                 cached.setdefault(str(row["id"]), row)
+        for name in ("typed_passive_rows", "typed_reaction_rows"):  # a menu inside what a passive or a Reaction does
+            for held_row in (one for rows in (getattr(engine, name, None) or {}).values() for one in rows):
+                for effects in (held_row.get("effects"), *(held_row.get("then") or {}).values()):
+                    for row in _walk(effects):
+                        if row.get("type") == "menu" and row.get("id"):
+                            cached.setdefault(str(row["id"]), row)
         engine.__dict__["_menu_catalog"] = cached
     return cached
 
@@ -412,6 +465,15 @@ def picks(engine: Any, actor: Any, menu_id: str) -> list[str]:
     options = [str(label) for label in menu.get("options") or []]
     chosen = [label for label in stored if label in options] if stored is not None else default_picks(menu)
     return list(dict.fromkeys(chosen))[: int(menu.get("count") or len(options))]
+
+
+def _taken_over(ctx: Any, effect: dict[str, Any]) -> bool:
+    """A Spiritual Pressure about to land on a foe can be answered, as a condition can ("take that effect instead")."""
+    from .typed_reactions import offer_condition_gained
+
+    target = ctx.target
+    return bool(effect.get("applies_to") == "target" and target is not None and target.team_id != ctx.actor.team_id
+                and offer_condition_gained(ctx.engine, target, ctx.actor, "spiritual_pressure"))
 
 
 def picked(ctx: Any, row: dict[str, Any]) -> bool:
@@ -502,7 +564,7 @@ def toggles(info: dict[str, Any]) -> list[Any] | None:
     for mechanic_id in info["owned_ids"]:
         mechanic = info["mechanics"].get(mechanic_id) or {}
         rows = [*(mechanic.get("effects") or []), *((mechanic.get("modifier") or {}).get("effects") or []),
-                *[row for option in mechanic.get("options") or [] for row in option.get("effects") or []]]  # a Talent's own menu (Bell-Ringing Body Shot)
+                *[row for option in (*(mechanic.get("options") or []), *(mechanic.get("answers") or [])) for row in option.get("effects") or []]]  # a Talent's own menu (Bell-Ringing Body Shot)
         for row in _walk(rows):
             if row.get("type") != "menu" or not row.get("id") or row["id"] in seen:
                 continue

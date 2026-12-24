@@ -29,7 +29,12 @@
      "abilities": [],
      "against": [
       "frightened",
-      "charmed"
+      "charmed",
+      "silenced",
+      "command",
+      "commanded",
+      "compelled",
+      "false_authority"
      ]
     }
    ]

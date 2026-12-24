@@ -195,41 +195,13 @@
   "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
    "text_sha256": "2d0a43d82a9505fae4858a473068a644ef92458708f3d72fc9b519a65a443481",
    "modifier": null,
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
-     "flat": -1,
-     "formula": "none",
-     "on": "",
-     "type": "spend_resource"
-    },
-    {
-     "ability": "int",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:133",
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "on": "",
-     "on_hit_bonus": null,
-     "type": "extra_damage"
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
-    "trigger": "When you or an ally rolls damage with a marked weapon"
+    "source": "printed",
+    "trigger": null
    },
    "cost": [],
    "duration": {
@@ -237,11 +209,28 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
-    "kind": "feet",
-    "feet": 30
-   }
+    "kind": "self"
+   },
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_SET_EDGE"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "tempered_today",
+       "applies_to": "target",
+       "duration": "until_removed",
+       "condition_data": {
+        "label": "Weapon tempered today"
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

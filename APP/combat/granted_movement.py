@@ -11,6 +11,7 @@ ordinary movement. Actual occupancy is checked only by native step execution,
 which records unseen contact. Neither query mutates state or grants information.
 """
 from contextlib import contextmanager
+from types import SimpleNamespace
 from typing import Any
 from dataclasses import dataclass
 from collections.abc import Callable, Sequence
@@ -164,6 +165,7 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None)
     if not feet:
         return {}
     from .voluntary_movement import edge_predicate
+    from . import phasing
     from .movement_costs import surcharge, walk_edge_surcharge
     from .posture import walking_extra
     from .creature_passage import geometry
@@ -172,7 +174,7 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None)
     def allowed(a, b):
         return ((restriction is None or restriction(a, b))
                 and (edge_allowed is None or edge_allowed(a, b)))
-    reachable = engine.grid.reachable(actor.position, movement_ft=feet // drag,
+    reachable = phasing.grid(engine, actor).reachable(actor.position, movement_ft=feet // drag,
         edge_limit=(lambda a, b: edge_limit(a, b) // drag) if edge_limit else None,
         extra_step_cost_ft=surcharge(engine, actor),
         edge_surcharge=walk_edge_surcharge(engine, actor),
@@ -485,11 +487,74 @@ def _route(engine: Any, actor: Any, aim: Any, distance: int) -> list[Any] | None
     return min(paths.values(), key=lambda path: (engine.grid.distance_ft(path[-1], aim), len(path), path[-1].y, path[-1].x))
 
 
+def _rush(ctx: Any, row: dict[str, Any]) -> None:
+    """"straight": the user crosses its own line to the aimed square, through creatures, liquids and open air, and stops in the
+    last free space of it. What it does to objects comes first; something solid that still stands there ends the way, and
+    the "stopped" effects follow. "barrier": what it does to each object or raised wall in its way before going on; each one
+    counts against the most targets it may choose. "beside_ft": the creatures that near the way it went become the targets."""
+    from .gate2_runtime_models import Position
+    from .objects import technique_used
+    from .movement_routes import step
+    from .typed_executor import run_effects
+
+    engine, actor, grid = ctx.engine, ctx.actor, ctx.engine.grid
+    if row.get("barrier"):
+        ctx.damage_cache["_targets_used"] = 0
+    technique_used(ctx)
+    ctx.damage_cache["_objects_struck"] = True
+    here, aim = actor.position, ctx.damage_cache["_checkpoint_aim"]
+    ways = [getattr(aim, axis) - getattr(here, axis) for axis in "xyz"]
+    steps = max(map(abs, ways))
+    path, free, stopped = [here], 1, False
+    shape, taken = engine._footprint(actor), engine._occupied_volumes_except(actor.entity_id)
+    for number in range(1, steps + 1):
+        cell = Position(**{axis: round(getattr(here, axis) + way * number / steps) for axis, way in zip("xyz", ways)})
+        if grid.distance_ft(here, cell) > row["distance_ft"]:
+            break
+        if row.get("barrier") and not grid.volume_step_legal(path[-1], cell, footprint=shape):
+            _strike_barrier(ctx, cell, row["barrier"])
+            grid = engine.grid
+        if not grid.volume_step_legal(path[-1], cell, footprint=shape):
+            stopped = True
+            break
+        path.append(cell)
+        if grid.volume_legal(cell, footprint=shape, occupied_cells=taken):
+            free = len(path)
+    if free > 1:
+        step(engine, actor, path[:free], ctx.source)
+    if stopped:
+        run_effects(ctx, row.get("stopped") or [])
+    if row.get("beside_ft") is not None:
+        ctx.typed.pop("_area_recipients_preselected", None)
+        ctx.targets = [other for other in sorted(engine.state.actors.values(), key=lambda a: a.entity_id)
+                       if other.active and other is not actor
+                       and min(engine._distance_actor_to_cell(other, cell) for cell in path[:free]) <= row["beside_ft"]]
+        ctx.target = None
+
+
+def _strike_barrier(ctx: Any, cell: Any, effects: list[dict[str, Any]]) -> None:
+    from .effect_cover import WallSection, section_at
+    from .objects import blocker_at
+    from .typed_executor import run_effects
+
+    wall = blocker_at(ctx.engine, cell)
+    if wall is None:
+        found = section_at(ctx.engine, cell)
+        wall = WallSection(*found) if found else None
+    if wall is not None:
+        ctx.damage_cache["_object"] = wall
+        run_effects(ctx, effects)
+        del ctx.damage_cache["_object"]
+        ctx.damage_cache["_targets_used"] += 1
+
+
 def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
     from .history_feed import note
     from .movement_routes import step
 
     engine, actor = ctx.engine, ctx.actor
+    if row.get("straight"):
+        return _rush(ctx, row)
     aim = ctx.damage_cache.get("_checkpoint_aim")
     if aim is not None and aim != actor.position:
         path = _route(engine, actor, aim, int(row.get("distance_ft") or 0))
@@ -522,7 +587,7 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
 
     ``exempt_from: "nobody"`` is a plain granted walk up to ``distance_ft`` feet (``"speed"``
     for up to the creature's Speed): nobody's opportunity attack is skipped, so the walk
-    provokes normally.
+    provokes normally.  ``through_target``: only ways that cross the target's space, as Difficult Terrain, and end beyond it.
     """
     from . import needle
 
@@ -533,7 +598,14 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
     intent = ctx.intent or getattr(engine, "_active_intent", None)
     if feet <= 0 or intent is None:
         return
-    moves = candidates(engine, actor, feet, intent, ctx.source)
+    if spec.get("through_target"):
+        from .movement_routes import crossing, routes as ways
+
+        with crossing(engine, actor, ctx.target.entity_id):
+            moves = {key: SimpleNamespace(destination=path[-1], canonical_path=path, movement_cost_ft=path_cost(engine, actor, path))
+                     for key, path in ways(engine, actor, feet, through=(ctx.target.entity_id,), require_through=True).items()}
+    else:
+        moves = candidates(engine, actor, feet, intent, ctx.source)
     if not moves:
         ctx.rider(f"{ctx.action.display_name}: {actor.display_name} has no legal {feet}-foot step, so it does not move.")
         return
@@ -551,12 +623,27 @@ def move_without_provoking(ctx: Any, spec: dict[str, Any]) -> None:
                         name=ctx.action.display_name, feature_id=ctx.source)
     if not picked:
         return
-    resolve_path(engine, actor, moves[picked[0]].canonical_path, ctx.source, feet=feet,
-                                  intent=intent, provokes=True, ignore_oa_from=tuple(exempt))
+    from .movement_routes import checkpoint_step
+
+    checkpoint_step(engine, actor, moves[picked[0]].canonical_path, ctx.source, distance=feet,
+                    intent=intent, provokes=True, ignore_oa_from=tuple(exempt))
 
 
 from dataclasses import replace
 from typing import Any
+
+
+def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
+    """"It uses its movement to move toward you by the safest available route" (``direction`` "toward" or "away"): the creature
+    walks with its own movement, never into a danger it can see, and has no movement left afterwards."""
+    engine, walker, aim = ctx.engine, ctx.target, ctx.actor.position
+    toward = row["direction"] == "toward"
+    gap = lambda square: max(5, engine.grid.distance_ft(square, aim)) if toward else -engine.grid.distance_ft(square, aim)  # noqa: E731
+    routes = [move for move in engine._movement_candidates(walker) if gap(move.destination) < gap(walker.position) and not move.metadata["hazard_exposure"]]
+    if routes:
+        best = min(routes, key=lambda move: (gap(move.destination), len(move.metadata["reaction_exposure"]), move.movement_cost_ft))
+        engine._resolve_movement(walker, best, ctx.intent or engine._active_intent)
+    walker.movement_remaining_ft = 0
 
 
 def pull_self(ctx: Any, row: dict[str, Any]) -> None:
@@ -655,8 +742,9 @@ def reposition(ctx, row):
     if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
-    from .typed_executor import _declared_subjects, teleport_blocked, teleport_subject
+    from .typed_executor import _declared_subjects, condition_immune, teleport_blocked, teleport_subject
     from .movement_paths import resolve
+    from .movement_steps import measured_from
     from .choice_checkpoints import InvalidChoiceOptions
     from . import zones
     from .paid_relocation import destinations, payment_text
@@ -664,19 +752,17 @@ def reposition(ctx, row):
 
     engine, controller = ctx.engine, ctx.actor
     token = row.get("distance_ft")
-    feet = (engine._effective_speed(controller) if token == "speed" else
-            engine._effective_speed(controller) // 2 if token == "half_speed" else int(token or 0))
-    for low, high, value in row.get("distance_ft_by_cl") or []:
-        if low <= int(ctx.numbers.get("cl") or 1) <= high:
-            feet = int(value)
-            break
+    by_cl = next((int(value) for low, high, value in row.get("distance_ft_by_cl") or [] if low <= int(ctx.numbers.get("cl") or 1) <= high), None)
     for subject in _declared_subjects(ctx, row, harmful=False):
+        feet = by_cl if by_cl is not None else engine._effective_speed(subject) // (1 if token == "speed" else 2) if token in ("speed", "half_speed") else int(token or 0)
         if not subject.active or feet <= 0:
             continue
         hop = f"subject:{subject.entity_id}:{ctx.source}:{feet}:{'teleport' if teleport else 'move'}"
         if hop in ctx.hop_completed:
             continue
-        if teleport and teleport_blocked(subject, unwilling=bool(row.get("unwilling", row.get("applies_to") == "target"))):
+        unwilling = bool(row.get("unwilling", row.get("applies_to") == "target"))
+        if teleport and (teleport_blocked(subject, unwilling=unwilling) or unwilling and subject.team_id != controller.team_id
+                         and condition_immune(engine, subject, "teleport", int(ctx.numbers.get("cl") or 1))):
             ctx.rider(f"{ctx.action.display_name}: {subject.display_name} cannot teleport while sealed.")
             continue
         # Only the explicit air-displacement row (destination_requires_sight=false) opens
@@ -688,6 +774,10 @@ def reposition(ctx, row):
                              include_altitude=altitude)
         if row.get("beside_user"):  # pulled or carried to the user's side
             cells = [cell for cell in cells if engine.grid.distance_ft(controller.position, cell) <= 5]
+        if row.get("heading"):  # "away"/"toward": it ends farther from / nearer to the user (``anchor`` "chosen": a creature the user points out)
+            origin = measured_from(ctx, row).position
+            began = engine.grid.distance_ft(origin, subject.position)
+            cells = [cell for cell in cells if (engine.grid.distance_ft(origin, cell) - began) * (1 if row["heading"] == "away" else -1) > 0]
         # A physical reposition needs a legal continuous path, unlike a teleport.
         routes = {}
         if not teleport and altitude:
@@ -833,20 +923,41 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
     if not actor.active or intent is None:
         return
     cl = int(ctx.numbers.get('cl') or 1)
+    from .typed_executor import movement_distance_ft
+
+    printed = row.get('distance_ft')
     feet = next((int(value) for low, high, value in row.get('distance_by_cl') or [] if low <= cl <= high),
-                int(row.get('distance_ft') or 0))
+                movement_distance_ft(engine, actor, printed, ctx.numbers))
     if row.get('after_bite_ft') and ctx.target is not None and ctx.damage_cache.get('_rider_bite_consumed') == ctx.target.entity_id:
         feet = int(row['after_bite_ft'])
-    # Extra movement cannot override effective Speed.
-    feet = min(max(0, feet), engine._effective_speed(actor))
+    if not isinstance(printed, str):  # extra movement cannot override effective Speed; "2*speed" already counts it
+        feet = min(max(0, feet), engine._effective_speed(actor))
     if feet < engine.grid.square_size_ft:
         return
+    smooth = actor.turn_flags.get('ignore_difficult_ft')
+    if row.get('ignore_difficult_terrain'):
+        actor.turn_flags['ignore_difficult_ft'] = feet
     routes = candidates(engine, actor, feet, intent, ctx.source, native_modes=True)
     options = {key.replace('step:', 'cell:', 1): c for key, c in routes.items()
                if c.destination != actor.position and not vetoed(engine, actor, c, None)}
+    if row.get('beside_area'):  # it ends next to the area this activation laid
+        from .typed_executor import area_cells
+        cells = area_cells(engine, actor.position, ctx.damage_cache['_checkpoint_aim'], ctx.typed['area'])
+        options = {key: c for key, c in options.items()
+                   if min(engine.grid.distance_ft(c.destination, cell) for cell in cells) == engine.grid.square_size_ft}
     toward_id = str(row.get('toward_id') or '')
     if toward_id and options:
         options = {key: candidate for key, candidate in options.items() if ends_no_farther(engine, actor, candidate, toward_id)}
+    if row.get('toward_mark'):  # nearer to a creature or place that bears the user's mark
+        from .action_geometry import mark_cells
+
+        cells = mark_cells(engine, actor, row['toward_mark'])
+        options = {key: candidate for key, candidate in options.items()
+                   if any(engine.grid.distance_ft(candidate.destination, cell) < engine.grid.distance_ft(actor.position, cell) for cell in cells)}
+    if row.get('way') and ctx.target is not None:  # approached, orbited or departed: this step goes that way around the target
+        from .movement_history import goes
+        options = {key: candidate for key, candidate in options.items()
+                   if goes(engine, row['way'], actor.position, candidate.destination, ctx.target.position)}
     if not options:
         return
     stay = needle.cell_id(actor.position)
@@ -872,8 +983,12 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
     exempt = (' No opportunity attacks are provoked.' if row.get('no_oa')
               else (f" {ctx.target.display_name} cannot make an Opportunity Attack against you because of this step."
                     if row.get('no_oa_from_target') and ctx.target else ''))
+    # Nobody asked: it stays, unless the walk leads through foes (a technique that lets it pass creatures).
+    foes = {other.position for other in engine.state.actors.values() if other.active and other.team_id != actor.team_id}
+    best = max(options, key=lambda key: len(foes.intersection(options[key].canonical_path)))
+    preferred = best if foes.intersection(options[best].canonical_path) else stay
     chosen = needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
-        'choice:needle.rider_step', list(labels), labels=labels, preferred=[stay], allow_decline=True,
+        'choice:needle.rider_step', list(labels), labels=labels, preferred=[preferred], allow_decline=True,
         prompt=f"{row.get('label') or ctx.action.display_name}: after {trigger}"
                f" against {ctx.target.display_name if ctx.target else actor.display_name},"
                f" {actor.display_name} may move up to {feet} feet ({feet // 5} square{'' if feet // 5 == 1 else 's'})"
@@ -889,6 +1004,8 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
         engine._resolve_movement(actor, options[chosen[0]], intent, granted_ft=feet, ignore_oa_from=ignored)
         from .typed_reactions import on_event
         on_event(engine, {"kind": "shifted", "actor": actor, "subject": actor, "source_id": ctx.source})
+    if row.get('ignore_difficult_terrain'):
+        actor.turn_flags['ignore_difficult_ft'] = smooth or 0
 
 
 def after_riders(ctx: Any) -> None:

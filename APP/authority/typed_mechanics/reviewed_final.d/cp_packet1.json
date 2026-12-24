@@ -1165,7 +1165,8 @@
        "applies_to": "target",
        "select": "beneficial",
        "defensive_only": true,
-       "count": "all"
+       "count": "all",
+       "spares_secret": true
       }
      ],
      "on_success": []
@@ -1581,11 +1582,17 @@
      "condition": "harvester_stride",
      "duration": "one_minute",
      "condition_data": {
-      "swim_speed_ft": 50,
       "passive_traits": [
        {
         "kind": "movement_speed_grant",
         "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       },
+       {
+        "kind": "movement_speed_grant",
+        "mode": "swim",
         "basis": "walk",
         "numerator": 1,
         "denominator": 1

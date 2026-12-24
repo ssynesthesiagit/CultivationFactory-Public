@@ -112,7 +112,7 @@
     {
      "label": "Lingering Conflagration",
      "activation": {
-      "economy": "free_action"
+      "economy": "no_action"
      },
      "cost": [
       [
@@ -1130,7 +1130,10 @@
       "trigger_reading": {
        "kind": "own_kill",
        "where": {
-        "while": "fire_sovereign_form"
+        "while": "fire_sovereign_form",
+        "types": [
+         "fire"
+        ]
        }
       }
      },
@@ -1420,18 +1423,21 @@
      ]
     },
     {
-     "roll_target": null,
      "type": "advantage",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
      "on": "saving throws against extreme cold",
      "duration": "concentration",
-     "origin": "model_v2"
+     "roll_target": {
+      "kind": "save",
+      "next": false,
+      "against": [
+       "damage:cold"
+      ],
+      "preview": {
+       "kind": "save",
+       "group": "saves against cold"
+      }
+     }
     }
    ],
    "activation": {

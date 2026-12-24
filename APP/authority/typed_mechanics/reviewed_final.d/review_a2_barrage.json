@@ -144,25 +144,39 @@
   },
   "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal": {
    "text_sha256": "e2a074d3b8c36fc5b0ec21edbefee8cb6e3af239f86a500218560090e26d8927",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "While holding Martial Focus",
-    "effects": []
-   },
+   "effects": [
+    {
+     "type": "attack",
+     "attack_kind": "weapon_ranged",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true
+      }
+     ],
+     "strike_with": "ranged"
+    }
+   ],
+   "modifier": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "reaction",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "While holding Martial Focus"
+    "trigger": "An enemy moves within 15 feet of you",
+    "trigger_reading": {
+     "kind": "moved",
+     "at_step": true,
+     "min_move_ft": 5,
+     "range_ft": 15,
+     "requires_sight": true,
+     "where": {
+      "by": "enemy",
+      "provoking": true,
+      "self": "focused"
+     }
+    }
    },
    "cost": [],
    "duration": {
@@ -171,7 +185,10 @@
     "kind": "instant"
    },
    "target": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 15
+   },
    "area": null,
    "use_limit": null,
    "name": "Vigilant Sharpshooter & Quick-Draw Arsenal *(Arsenal)*",
@@ -179,7 +196,8 @@
     "Merged from sub-bullet rows (one key per pin card).",
     "Not typed in this row: Vigilant Sharpshooter (authority/bible/02_aspects_of_the_dao/06_barrage.md:61).",
     "Not typed in this row: Quick-Draw Arsenal & Scavenger (authority/bible/02_aspects_of_the_dao/06_barrage.md:62)."
-   ]
+   ],
+   "automation_coverage": "FULL"
   }
  }
 }

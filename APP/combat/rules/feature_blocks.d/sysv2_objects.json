@@ -44,7 +44,8 @@
      1
     ]
    ],
-   "label": "Gate-Splitting Blow"
+   "label": "Gate-Splitting Blow",
+   "keeps_compiling": true
   },
   "tianxia.talent.berserker.great_destroyer_ruin": {
    "block": "object_damage",
@@ -65,6 +66,16 @@
     "Domains;",
     "Secret Inheritances;",
     "Realm-defining structures."
+   ],
+   "also": [
+    {
+     "block": "attack_mode_removal",
+     "remove": [
+      "DISADVANTAGE"
+     ],
+     "while": "the_blow",
+     "keeps_compiling": true
+    }
    ]
   },
   "tianxia.talent.iron_fist.iron_meridian_body_automatic_realm_evolution_at_cl_5": {
@@ -293,13 +304,9 @@
   "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.hundred_hammer_meteor_foundry": {
    "block": "object_damage",
    "on": "technique",
-   "double": true,
    "ignore_threshold": true,
-   "covers": [
-    "Deals double damage to objects, structures, vehicles, Formation Anchors, and Cultivation Assets.",
-    "Treats ordinary Damage Threshold as 0."
-   ],
-   "label": "Hundred-Hammer Meteor Foundry"
+   "label": "Hundred-Hammer Meteor Foundry",
+   "double": true
   },
   "TAL_VOID_VOID_NEEDLE": {
    "block": "object_damage",

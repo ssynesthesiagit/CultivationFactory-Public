@@ -94,6 +94,12 @@ def on_event(engine, event):
             expire(engine, engine.state.actors[aid], event.payload.get('instance_id'))
 
 
+def lost(target, condition_id):
+    """What the state of this id already takes from the creature's maximum."""
+    return max((-row.amount for key, row in target.maximum_hp_adjustments.items()
+                if key in target.conditions and target.conditions[key].condition_id == condition_id), default=0)
+
+
 def bind(engine, target, condition, amount, *, label, current_delta=0, expiry_current_delta=0, current_floor=0):
     """Attach an adjustment to an already-recorded condition's exact lifetime.
 
@@ -103,3 +109,17 @@ def bind(engine, target, condition, amount, *, label, current_delta=0, expiry_cu
     return change(engine, target, condition.instance_id, amount, condition.source_definition_id,
                   condition.source_actor_id, label=label, current_delta=current_delta,
                   expiry_current_delta=expiry_current_delta, current_floor=current_floor)
+
+
+def max_hp(ctx, row):
+    """"Its Hit Point maximum increases by twice your PB, and its current Hit Points by the same": both leave with the effect."""
+    from .typed_executor import CONDITION_PREFIX, default_subjects, effect_expiry
+
+    amount, name = ctx.formula(row["formula"]), CONDITION_PREFIX + "max_hp." + ctx.source.rsplit(".", 1)[-1]
+    label = row.get("label") or f"{ctx.action.display_name}: Hit Point maximum +{amount}"
+    for subject in default_subjects(ctx, row, harmful=False):
+        ctx.engine._remove_condition(subject, name, ctx.source)
+        ctx.engine._apply_condition(subject, name, ctx.source, ctx.actor.entity_id,
+                                    expires_on=effect_expiry(ctx, row, subject, condition=True), data={"label": label})
+        held = next(held for held in subject.conditions.values() if held.condition_id == name)
+        bind(ctx.engine, subject, held, amount, label=label, current_delta=amount, expiry_current_delta=-amount, current_floor=1)

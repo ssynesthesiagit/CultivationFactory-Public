@@ -84,7 +84,7 @@ def test_heaven_crushing_pays_only_on_a_battered_foe():
         f = fight(["TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION", "TAL_BERSERKER_BATTER"], cl=20)
         if battered:
             press(f, "Unarmed Strike: Batter", FOE, (15, 3))
-        hurt.append(press(f, "Heaven-Crushing Exertion", None, (15,) + (3,) * 9))
+        hurt.append(press(f, "Unarmed Strike: Heaven-Crushing Exertion", FOE, (15,) + (3,) * 9))
         assert bears_mark(f.foe, ME, "Battered")
     assert hurt[1] == hurt[0] + 24
 

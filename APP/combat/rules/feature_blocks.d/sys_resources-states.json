@@ -25,6 +25,7 @@
         "type": "mark",
         "mark": "Mercy Scar",
         "applies_to": "self",
+        "stacking": "PB",
         "duration": {
          "kind": "until_removed"
         }
@@ -68,10 +69,62 @@
      "then": {
       "always": [
        {
-        "type": "speed",
-        "applies_to": "self",
-        "flat": -10,
-        "duration": "until_end_of_next_turn"
+        "type": "choose_effects",
+        "name": "Carry the Echo",
+        "count": 1,
+        "options": [
+         {
+          "label": "Speed reduced by 10 feet",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "self",
+            "flat": -10,
+            "on": "walk",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Unable to take Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "self",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Frightened",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "self",
+            "condition": "frightened",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Disadvantage on your next attack",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "self",
+            "roll_target": {
+             "kind": "attack",
+             "next": true,
+             "preview": {
+              "kind": "attack",
+              "group": "attack"
+             }
+            },
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ]
+         }
+        ]
        }
       ]
      }

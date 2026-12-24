@@ -34,6 +34,24 @@
        "severance_edge": 1
       }
      ]
+    },
+    {
+     "name": "Severing Clarity",
+     "rolls": [
+      "attack"
+     ],
+     "of": [
+      "weapon"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "costs": [
+      {
+       "severance_edge": 1
+      }
+     ]
     }
    ]
   }

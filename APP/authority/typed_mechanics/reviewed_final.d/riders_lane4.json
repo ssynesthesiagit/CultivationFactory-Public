@@ -392,13 +392,22 @@
     ],
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
+    "scope": "attack_or_aspect_technique",
     "source": "model_v2",
-    "targets": [
-     "melee weapon attack",
-     "Unarmed Strike"
-    ],
-    "when": "hit"
+    "targets": [],
+    "when": "hit",
+    "scope_filter": {
+     "attack_flags": [
+      "weapon",
+      "unarmed",
+      "melee"
+     ],
+     "delivery": "melee",
+     "aspect_ids": [
+      "tianxia.aspect.thread"
+     ],
+     "attacks_only": true
+    }
    },
    "activation": {
     "economy": "linked_modifier",

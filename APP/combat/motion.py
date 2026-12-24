@@ -235,6 +235,12 @@ def speed_bonus(engine: Any, actor: Any) -> int:
     return sum(actor.speed_ft if row["ft"] == "speed" else row["ft"] for row in _active(engine, actor, "speed_bonus"))  # "speed": doubled
 
 
+def firm_ground(engine: Any, actor: Any, material: str | None) -> bool:
+    """A condition rule's ``firm_ground``: the materials the creature crosses as stable ground during its own turn."""
+    return engine.state.current_actor_id == actor.entity_id and any(
+        material in (row.get("firm_ground") or ()) for row in typed_executor.condition_rules(actor, engine=engine))
+
+
 def ignores_difficult(engine: Any, actor: Any) -> bool:
     if _active(engine, actor, "ignore_difficult"):
         return True
@@ -490,9 +496,12 @@ def hide_mode(engine: Any, actor: Any) -> str | None:
 
 
 def allows_opportunity_attack(engine: Any, reactor: Any, mover: Any) -> bool:
+    from . import senses
     from .typed_executor import bears_mark
 
     if any(bears_mark(reactor, mover.entity_id, row["mark"]) for row in _rows(engine, mover, "no_oa_marked")):
+        return False
+    if senses.false_images(engine, reactor, mover):
         return False
     if not _rows(engine, mover, "no_oa_unseen"):
         return True

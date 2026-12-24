@@ -3,27 +3,14 @@
  "mechanics": {
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.second_furnace_core": {
    "text_sha256": "a0335ce96ccb82eb9348d80c174e91f762abe4bb21596218bd571bea1d76a347",
-   "effects": [],
-   "modifier": null,
-   "options": [
+   "effects": [
     {
-     "label": "Second Furnace pays 1 Qi",
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:named.devil_qi",
+     "name": "Furnace Motion",
      "effects": [
-      {
-       "type": "condition",
-       "condition": "next_cost_less",
-       "applies_to": "self",
-       "duration": "until_end_of_turn",
-       "condition_data": {
-        "label": "Second Furnace: the next technique costs 1 less Qi",
-        "rule": {
-         "cost_plus": {
-          "amount": -1,
-          "only": "next"
-         }
-        }
-       }
-      },
       {
        "type": "choose_effects",
        "name": "Furnace Motion",
@@ -33,11 +20,34 @@
          "label": "Temporary Hit Points",
          "effects": [
           {
-           "type": "temp_hp",
+           "type": "if_state",
+           "names": [
+            "second_engine"
+           ],
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "double_pb"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "pb"
+            }
+           ]
+          },
+          {
+           "type": "state",
+           "name": "motion_hp",
            "applies_to": "self",
-           "formula": "pb"
+           "duration": "until_end_of_current_turn",
+           "label": "Furnace Motion used: Temporary Hit Points"
           }
-         ]
+         ],
+         "while": "not motion_hp"
         },
         {
          "label": "Move 10 feet",
@@ -47,8 +57,16 @@
            "applies_to": "self",
            "distance_ft": 10,
            "no_opportunity_attacks": true
+          },
+          {
+           "type": "state",
+           "name": "motion_step",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "label": "Furnace Motion used: Move 10 feet"
           }
-         ]
+         ],
+         "while": "not motion_step"
         },
         {
          "label": "Move your Domain Armament 20 feet",
@@ -60,31 +78,122 @@
            "distance_ft": 20,
            "choice": "domain_armament",
            "label": "Move your Domain Armament"
+          },
+          {
+           "type": "state",
+           "name": "motion_arm",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "label": "Furnace Motion used: Move your Domain Armament 20 feet"
           }
-         ]
+         ],
+         "while": "not motion_arm"
+        },
+        {
+         "label": "Add your Proficiency Bonus to your next Cultivation Check",
+         "effects": [
+          {
+           "type": "state",
+           "name": "furnace_insight",
+           "applies_to": "self",
+           "duration": "until_end_of_your_next_turn",
+           "label": "Furnace Motion: your next Cultivation Check adds your Proficiency Bonus"
+          },
+          {
+           "type": "state",
+           "name": "motion_insight",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "label": "Furnace Motion used: Add your Proficiency Bonus to your next Cultivation Check"
+          }
+         ],
+         "while": "not motion_insight"
         },
         {
          "label": "Stand up",
          "effects": [
           {
-           "type": "end_effect",
+           "type": "remove_condition",
            "applies_to": "self",
            "conditions": [
             "prone"
-           ],
-           "select": "hostile",
-           "choose_instance": true,
-           "by_cl_gap": [
-            [
-             0,
-             "end"
-            ]
-           ],
-           "else_save": true
+           ]
+          },
+          {
+           "type": "state",
+           "name": "motion_stand",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "label": "Furnace Motion used: Stand up"
           }
-         ]
+         ],
+         "while": "not motion_stand"
         }
-       ]
+       ],
+       "allow_decline": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "self": "standing domain armament",
+     "spent": "resource:named.devil_qi",
+     "limit": "once_per_turn",
+     "once_group": "furnace_link",
+     "name": "Domain Armament Furnace Link",
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 10,
+       "choice": "domain_armament",
+       "label": "Move your Domain Armament"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:named.devil_qi",
+     "limit": "once_per_turn",
+     "once_group": "unstable_furnace",
+     "name": "Unstable furnace",
+     "while": "furnace_unstable",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "damage_types": [
+        "force"
+       ],
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "options": [
+    {
+     "label": "Second Furnace pays 1 Qi",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "next_cost_less",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Second Furnace: the next technique costs 1 less Qi",
+        "rule": {
+         "cost_plus": {
+          "amount": -1,
+          "only": "next"
+         }
+        }
+       }
       }
      ],
      "cost": [
@@ -103,7 +212,7 @@
        "type": "condition",
        "condition": "next_cost_less",
        "applies_to": "self",
-       "duration": "until_end_of_turn",
+       "duration": "until_end_of_current_turn",
        "condition_data": {
         "label": "Second Furnace: the next technique costs 2 less Qi",
         "rule": {
@@ -113,68 +222,6 @@
          }
         }
        }
-      },
-      {
-       "type": "choose_effects",
-       "name": "Furnace Motion",
-       "count": 1,
-       "options": [
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Stand up",
-         "effects": [
-          {
-           "type": "end_effect",
-           "applies_to": "self",
-           "conditions": [
-            "prone"
-           ],
-           "select": "hostile",
-           "choose_instance": true,
-           "by_cl_gap": [
-            [
-             0,
-             "end"
-            ]
-           ],
-           "else_save": true
-          }
-         ]
-        }
-       ]
       }
      ],
      "cost": [
@@ -193,7 +240,7 @@
        "type": "condition",
        "condition": "next_cost_less",
        "applies_to": "self",
-       "duration": "until_end_of_turn",
+       "duration": "until_end_of_current_turn",
        "condition_data": {
         "label": "Second Furnace: the next technique costs 3 less Qi",
         "rule": {
@@ -203,68 +250,6 @@
          }
         }
        }
-      },
-      {
-       "type": "choose_effects",
-       "name": "Furnace Motion",
-       "count": 1,
-       "options": [
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Stand up",
-         "effects": [
-          {
-           "type": "end_effect",
-           "applies_to": "self",
-           "conditions": [
-            "prone"
-           ],
-           "select": "hostile",
-           "choose_instance": true,
-           "by_cl_gap": [
-            [
-             0,
-             "end"
-            ]
-           ],
-           "else_save": true
-          }
-         ]
-        }
-       ]
       }
      ],
      "cost": [
@@ -283,7 +268,7 @@
        "type": "condition",
        "condition": "next_cost_less",
        "applies_to": "self",
-       "duration": "until_end_of_turn",
+       "duration": "until_end_of_current_turn",
        "condition_data": {
         "label": "Second Furnace: the next technique costs 4 less Qi",
         "rule": {
@@ -293,68 +278,6 @@
          }
         }
        }
-      },
-      {
-       "type": "choose_effects",
-       "name": "Furnace Motion",
-       "count": 1,
-       "options": [
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Stand up",
-         "effects": [
-          {
-           "type": "end_effect",
-           "applies_to": "self",
-           "conditions": [
-            "prone"
-           ],
-           "select": "hostile",
-           "choose_instance": true,
-           "by_cl_gap": [
-            [
-             0,
-             "end"
-            ]
-           ],
-           "else_save": true
-          }
-         ]
-        }
-       ]
       }
      ],
      "cost": [
@@ -373,7 +296,7 @@
        "type": "condition",
        "condition": "next_cost_less",
        "applies_to": "self",
-       "duration": "until_end_of_turn",
+       "duration": "until_end_of_current_turn",
        "condition_data": {
         "label": "Second Furnace: the next technique costs 5 less Qi",
         "rule": {
@@ -383,68 +306,6 @@
          }
         }
        }
-      },
-      {
-       "type": "choose_effects",
-       "name": "Furnace Motion",
-       "count": 1,
-       "options": [
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Stand up",
-         "effects": [
-          {
-           "type": "end_effect",
-           "applies_to": "self",
-           "conditions": [
-            "prone"
-           ],
-           "select": "hostile",
-           "choose_instance": true,
-           "by_cl_gap": [
-            [
-             0,
-             "end"
-            ]
-           ],
-           "else_save": true
-          }
-         ]
-        }
-       ]
       }
      ],
      "cost": [
@@ -463,7 +324,7 @@
        "type": "condition",
        "condition": "next_cost_less",
        "applies_to": "self",
-       "duration": "until_end_of_turn",
+       "duration": "until_end_of_current_turn",
        "condition_data": {
         "label": "Second Furnace: the next technique costs 6 less Qi",
         "rule": {
@@ -473,68 +334,6 @@
          }
         }
        }
-      },
-      {
-       "type": "choose_effects",
-       "name": "Furnace Motion",
-       "count": 1,
-       "options": [
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Stand up",
-         "effects": [
-          {
-           "type": "end_effect",
-           "applies_to": "self",
-           "conditions": [
-            "prone"
-           ],
-           "select": "hostile",
-           "choose_instance": true,
-           "by_cl_gap": [
-            [
-             0,
-             "end"
-            ]
-           ],
-           "else_save": true
-          }
-         ]
-        }
-       ]
       }
      ],
      "cost": [
@@ -545,6 +344,93 @@
        }
       ]
      ]
+    },
+    {
+     "label": "Second Furnace pays 7 Qi",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "next_cost_less",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Second Furnace: the next technique costs 7 less Qi",
+        "rule": {
+         "cost_plus": {
+          "amount": -7,
+          "only": "next"
+         }
+        }
+       }
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "devil_qi",
+        "amount": 7
+       }
+      ]
+     ],
+     "needs": "second_engine"
+    },
+    {
+     "label": "Second Furnace pays 8 Qi",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "next_cost_less",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Second Furnace: the next technique costs 8 less Qi",
+        "rule": {
+         "cost_plus": {
+          "amount": -8,
+          "only": "next"
+         }
+        }
+       }
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "devil_qi",
+        "amount": 8
+       }
+      ]
+     ],
+     "needs": "second_engine"
+    },
+    {
+     "label": "Second Furnace pays 9 Qi",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "next_cost_less",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Second Furnace: the next technique costs 9 less Qi",
+        "rule": {
+         "cost_plus": {
+          "amount": -9,
+          "only": "next"
+         }
+        }
+       }
+      }
+     ],
+     "cost": [
+      [
+       {
+        "resource": "devil_qi",
+        "amount": 9
+       }
+      ]
+     ],
+     "needs": "second_engine"
     }
    ],
    "activation": {
@@ -561,14 +447,14 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "target": {
     "kind": "self"
    },
-   "use_limit": "once_per_turn"
+   "use_limit": null
   },
   "tianxia.subpath.qi.shugenja.feature.elemental_prayer": {
    "text_sha256": "6cea838ae08d72b044cf0f7f97e5c2495de2194cac919d1e89df1a57958a32e2",

@@ -82,6 +82,29 @@ def willing_distance(engine,actor):
     return total
 
 
+def latest_start(engine, who):
+    """Where its latest movement began."""
+    return next((Position.model_validate(event.payload['path'][0]) for event in reversed(engine.events)
+                 if event.event_type == 'MOVEMENT_COMMITTED' and event.actor_id == who.entity_id and event.payload.get('path')), who.position)
+
+
+def turn_start_cell(engine, who):
+    """Where it stood when its latest turn began, or before the first thing that has moved it since."""
+    cell = who.position
+    for event in reversed(engine.events):
+        if event.event_type == 'TURN_STARTED' and event.actor_id == who.entity_id:
+            break
+        if event.event_type == 'MOVEMENT_COMMITTED' and event.actor_id == who.entity_id and event.payload.get('path'):
+            cell = Position.model_validate(event.payload['path'][0])
+    return cell
+
+
+def goes(engine, way, start, end, point):
+    """Whether going from start to end is an approach, orbit or departure around a point (5 feet either way still orbits)."""
+    gain = engine.grid.distance_ft(end, point) - engine.grid.distance_ft(start, point)
+    return {'approached': gain <= -5, 'orbited': abs(gain) <= 5, 'departed': gain >= 5}[way]
+
+
 def willing_squares(payload):
     """Squares of willing movement in a MOVEMENT_COMMITTED receipt (the forced separation leg is not counted)."""
     return max(0, len(willing_route(payload or {})) - 1)

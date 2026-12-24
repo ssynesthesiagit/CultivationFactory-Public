@@ -4,7 +4,110 @@
   "tianxia.talent.axes.francisca_opening_bark_splitting_cast_cast": {
    "text_sha256": "a6ef2ccf4f5df0921b47e91392cdd501ddc0350b79ac860ea5d730fe66eb2c67",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Francisca Opening: a second Cast effect",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lodge",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Bite",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Shock Cast",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Halt Cast",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Turning Cast",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "of": [
+      "TAL_AXES_CAST_AXE"
+     ],
+     "subject": "unacted|moved 10"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Francisca Opening: even on a miss",
+       "count": 1,
+       "options": [
+        {
+         "label": "Shock Cast",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Halt Cast",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "TAL_AXES_CAST_AXE"
+     ],
+     "subject": "unacted|moved 10"
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": "Cast Axe",
@@ -21,6 +124,36 @@
    "notes": [
     "Not typed in this row: Francisca Opening (authority/bible/02_aspects_of_the_dao/05_axes.md:72).",
     "Not typed in this row: Bark-Splitting Cast (authority/bible/02_aspects_of_the_dao/05_axes.md:73)."
+   ],
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_AXES_CAST_AXE"
+     ],
+     "options": [
+      {
+       "label": "Bark-Splitting Cast: cut an ally free",
+       "min_cl": 5,
+       "target": {
+        "kind": "ally"
+       },
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "ally",
+         "conditions": [
+          "restrained",
+          "grappled"
+         ],
+         "select": "any",
+         "count": "all",
+         "on_success": "end"
+        }
+       ]
+      }
+     ]
+    }
    ]
   },
   "ALCHEMY_BASE_REAGENT_STOCK": {
@@ -114,7 +247,7 @@
     {
      "label": "Lingering Ashfall",
      "activation": {
-      "economy": "free_action"
+      "economy": "no_action"
      },
      "cost": [
       [
@@ -196,30 +329,106 @@
     "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
    },
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
    },
    "header_economy": false,
    "cost": [],
-   "use_limit": null,
-   "range": null,
+   "use_limit": "once_per_long_rest",
+   "range": {
+    "kind": "touch",
+    "feet": 5
+   },
    "area": null,
-   "target": null,
+   "target": {
+    "kind": "ally",
+    "lent": true
+   },
    "duration": {
     "kind": "instant",
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Sealed Dose",
+     "count": 1,
+     "options": [
+      {
+       "label": "Medicinal Smoke",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           19,
+           4,
+           8
+          ],
+          [
+           20,
+           20,
+           5,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "repeat_save",
+         "applies_to": "target",
+         "conditions": [
+          "poisoned",
+          "diseased"
+         ],
+         "count": "1",
+         "advantage": true,
+         "optional": true
+        }
+       ]
+      }
+     ],
+     "owned": [
+      "tianxia.talent.alchemy.healing_pill_common_bonus_action",
+      "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill",
+      "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill"
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -300,23 +509,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Barrage"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "martial_focus": true,
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "68025caa1349a633e2b358a3e8160206c7f0b1f7a1cc636ceb547dd3dec50ccf",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -713,10 +908,10 @@
    },
    "activation": {
     "economy": "passive",
-    "trigger": "When you would make your Paired Strike",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Paired Strike"
+    "modifies": null
    },
    "header_economy": false,
    "cost": [],
@@ -735,22 +930,9 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Paired Strike"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

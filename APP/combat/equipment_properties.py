@@ -191,7 +191,12 @@ def _available_stack(engine: Any, actor: Any, ammo: dict[str, Any]) -> dict[str,
 
 
 def _ceaseless(engine: Any, actor: Any, ammo: dict[str, Any]) -> bool:
-    """Apply the owned ten-piece exception to ordinary, nonmagical ammunition."""
+    """Apply the owned ten-piece exception to ordinary, nonmagical ammunition, and the state that never runs dry (rule
+    "endless_ammunition")."""
+    from .typed_executor import condition_rules
+
+    if any(rule.get("endless_ammunition") for rule in condition_rules(actor)):
+        return True
     if not ammo.get("ceaseless"):
         return False
     stock = _stock(engine, actor, ammo)

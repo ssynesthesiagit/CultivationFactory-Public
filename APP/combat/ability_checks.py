@@ -65,12 +65,16 @@ def roll_skill_proficiency(engine: Any, actor: Any, roll: Any) -> int | None:
     """
     context = engine.d20_context(roll) or {}
     skill = context.get("skill")
-    bundle = next((row for row in getattr(engine, "typed_bundle_documents", ()) or ()
-                   if row.get("actor_id") == actor.entity_id), {})
-    ranks = bundle.get("skill_proficiency") or {}
     if not skill and str(roll.reason).startswith("CHECK:"):
         skill = str(roll.reason).rpartition(":")[2]
-    return ranks.get(canonical_skill_name(skill))
+    return skill_rank(engine, actor, skill)
+
+
+def skill_rank(engine: Any, actor: Any, skill: Any) -> int | None:
+    """How proficient its sheet says it is in this skill."""
+    bundle = next((row for row in getattr(engine, "typed_bundle_documents", ()) or ()
+                   if row.get("actor_id") == actor.entity_id), {})
+    return (bundle.get("skill_proficiency") or {}).get(canonical_skill_name(skill))
 
 
 def _listed_skill_bonus(engine: Any, actor: Any, name: str) -> int | None:
@@ -372,7 +376,10 @@ def _theft_mode(ctx: Any, target: Any, check: dict[str, Any]) -> str | None:
 def contest_against(ctx: Any, row: dict[str, Any]) -> None:
     """The user's check against each target's; with ``one_roll`` its first check is applied to every one of them.
     A row about the user itself (``applies_to`` "self") is its check against a printed DC. ``unaware_check`` is what a
-    creature that cannot see the user answers with instead."""
+    creature that cannot see the user answers with instead. A user's side that is a DC (``actor_check`` kind "dc") rolls
+    nothing: the target makes its check against that number, and reaching it is the row's ``on_fail``.
+    ``master_answers``: whoever commands a summoned target rolls for it."""
+    from .needle import numbers_of
     from .target_knowledge import can_see
     from .typed_executor import effect_subjects, resolve_opposed_check, run_effects
 
@@ -381,12 +388,20 @@ def contest_against(ctx: Any, row: dict[str, Any]) -> None:
         if target is ctx.actor and row.get("applies_to") != "self" or not target.active:
             continue
         sub = replace(ctx, targets=[target], target=target)
+        rival = ctx.engine.state.actors[target.summon["owner"]] if row.get("master_answers") else target
         defence = row["target_check"] if not row.get("unaware_check") or can_see(ctx.engine, target, ctx.actor) else row["unaware_check"]
+        if row["actor_check"].get("kind") == "dc":
+            theirs = replace(sub, actor=target, targets=[ctx.actor], target=ctx.actor,
+                             typed={**ctx.typed, "numbers": numbers_of(ctx.engine, target)})
+            reached = resolve_opposed_check(theirs, ctx.actor, select_check(theirs, target, ctx.actor, defence, "actor"),
+                                            row["actor_check"]).success
+            run_effects(sub, [dict(e) for e in row.get("on_fail" if reached else "on_success") or []])
+            continue
         ours = first or select_check(sub, ctx.actor, target, row["actor_check"], "actor", opposing=defence)
         if not first and (ours.get("picked") or ours.get("opening")):
             ours = {**ours, "mode": _theft_mode(sub, target, ours)}
-        theirs = select_check(sub, target, ctx.actor, defence, "target", opposing=ours)
-        result = resolve_opposed_check(sub, target, ours, theirs,
+        theirs = select_check(sub, rival, ctx.actor, defence, "target", opposing=ours)
+        result = resolve_opposed_check(sub, rival, ours, theirs,
                                       save_fail_effects=row.get("on_success") or [],
                                       save_success_effects=row.get("on_fail") or [])
         if row.get("one_roll"):
@@ -403,6 +418,11 @@ def contest_against(ctx: Any, row: dict[str, Any]) -> None:
         for rider in () if result.success else row.get("fail_by") or []:
             if -result.margin >= int(rider["margin"]):
                 run_effects(sub, [dict(e) for e in rider["effects"]])
+        winner, loser, lost = (ctx.actor, target, theirs) if result.success else (target, ctx.actor, ours)
+        if lost.get("ability") == "STR" and lost.get("kind") != "save":
+            from .typed_reactions import on_own_event
+
+            on_own_event(ctx.engine, winner, loser, "strength_contest_failed")
 
 # --- Folded from APP/combat/ext/tabik_scoundrel.py (ENGINEIN2D).
 
@@ -421,13 +441,13 @@ def skill(engine: Any, creature: Any, name: str, fallback: int) -> int:
 
 # ---- folded from combat/ext/escape_checks.py (ENGINEIN4B): Escape check resolver shared by grapples, bindings and granted escape options. ----
 def resolve_escape_save(engine: Any, escaper: Any, ability: str, dc: int, source: str,
-                        grips: list[Any]) -> bool:
+                        grips: list[Any], extra_mode: str | None = None) -> bool:
     """Roll a hold's printed escape save, then notify its settled escape outcome once."""
     from .source_compilation import escape_save_advantage, escape_save_disadvantage
 
     modes = {mode for mode in (escape_save_advantage(engine, escaper, grips),
                                escape_save_disadvantage(engine, escaper, grips))
-             if mode in ("ADVANTAGE", "DISADVANTAGE")}
+             if mode in ("ADVANTAGE", "DISADVANTAGE")} | ({extra_mode} if extra_mode else set())
     result = engine._roll_save(escaper, str(ability).upper(), int(dc), source,
                                extra_mode=next(iter(modes)) if len(modes) == 1 else None)
     success = result.total >= int(dc)

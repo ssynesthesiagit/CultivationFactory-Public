@@ -224,7 +224,22 @@
     "shape": "line",
     "size_ft": 30,
     "width_ft": 5,
-    "centered_on_self": true
+    "centered_on_self": true,
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "c363fff425ba25d27de17d64a10ab2a4402398f84671564bbef5fd1b69a5616e": "hostile"
+     },
+     "cues": {
+      "enemy": false,
+      "allies": false,
+      "choice": false,
+      "in_area": false,
+      "self": false
+     }
+    }
    },
    "text_sha256": "80a4c3225ce6bf11b57feff8a2f9413296a701791e805f4e24b7d8d7fb291498",
    "effects": [
@@ -311,10 +326,12 @@
      "origin": "model_v2"
     },
     {
-     "type": "movement",
+     "type": "rider_step",
      "applies_to": "self",
      "distance_ft": "half_speed",
-     "no_opportunity_attacks": true
+     "no_oa": true,
+     "beside_area": true,
+     "label": "One Breath, Three Horizons"
     }
    ],
    "modifier": null,
@@ -340,7 +357,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "replaces_attack": 2
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_reaping_circle": {
    "text_sha256": "ba7b31fe9ac5a64fd0692cf46edb9dc2ec79c75ad22ef47eb18671607cd1c727",

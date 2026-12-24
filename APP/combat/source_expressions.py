@@ -217,7 +217,7 @@ def cultivation_check_detail(engine: Any, actor: Any, numbers: dict[str, Any], d
     action = engine.action_catalog.get(source) or next(iter(engine.action_catalog.values()))
     ctx = Context(engine, actor, action, None, {"numbers": dict(numbers)}, [actor], actor, {})
     modifier = int(numbers.get("pb") or 0) + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
-    roll = engine.roll_check(modifier=modifier, actor_id=actor.entity_id, reason=f"CHECK:{source}", modes=modes or ())
+    roll = engine.roll_check(modifier=modifier, actor_id=actor.entity_id, reason=f"CHECK:{source}", skill=check_name, modes=modes or ())
     engine._record_roll(roll)
     roll = floored(engine, actor, roll, dc)
     success = roll.total >= dc

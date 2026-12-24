@@ -35,8 +35,8 @@ def test_shots_that_ignore_cover():
     """Both take 2 off a covered target's AC, cost what is printed, and Redirection's CP form waits for CL 5."""
     rows = (
         (SNIPER + "qi_line_sight_supernatural_trajectories#through_the_wrong_door", "Through the Wrong Door", "focus", 5, True),
-        (BARRAGE + "redirection_blitz", "Redirection", "cp", 5, True),
-        (BARRAGE + "redirection_blitz", "Redirection", "cp", 3, False),
+        (BARRAGE + "redirection_blitz", "Redirection: For 1 CP", "cp", 5, True),
+        (BARRAGE + "redirection_blitz", "Redirection: For 1 CP", "cp", 3, False),
     )
     for ability, button, pool, cl, offered in rows:
         f = Fight([ability], cl=cl, kit=kit("gong_jian"), focus=1, cp=3)
@@ -46,7 +46,11 @@ def test_shots_that_ignore_cover():
         if not offered:
             continue
         had = amount(f.e, ME, pool)
-        [roll] = press(f, button, FOE, [12])
+        if button.startswith("Redirection"):  # it bends the next shot
+            use(f.e, button)
+            [roll] = press(f, "Gong Jian (Bow and Arrow) attack", FOE, [12])
+        else:
+            [roll] = press(f, button, FOE, [12])
         assert (roll["target_ac"], roll["cover_bonus"]) == (f.foe.armor_class, 0), button
         assert had - amount(f.e, ME, pool) == 1, button
 

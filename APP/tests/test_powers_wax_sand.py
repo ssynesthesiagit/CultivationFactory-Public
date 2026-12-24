@@ -237,12 +237,12 @@ def test_consume_fear(monkeypatch, talents, gained):
         f = Fight(ids, cl=9, qi=9)
         f.me.resource_maximums.setdefault(ESSENCE, 9)
         f.me.resources[ESSENCE] = 2
-        press(f, "Dread Appetite: Frighten", dice=[1] * 8)
+        press(f, "Dread Appetite", dice=[1] * 8)
         return f
 
     plain, f = essence_after_frighten([DREAD]), essence_after_frighten([DREAD, *talents])
     assert f.me.resources[ESSENCE] - plain.me.resources[ESSENCE] == gained
     f.next_round()
     f.foe.reaction_available = True
-    press(f, "Dread Appetite: Press the Fear (already Frightened)", dice=[1] * 8)
+    press(f, "Dread Appetite", dice=[1] * 8)
     assert marked(f.foe, "reaction_denied") == bool(talents)

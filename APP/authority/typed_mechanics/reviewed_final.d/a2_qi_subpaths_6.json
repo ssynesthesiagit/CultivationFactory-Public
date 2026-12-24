@@ -16,7 +16,7 @@
    "text_sha256": "0f862a1c9b2d668dd2072b522a8dabc8b5cde0646e419e8db888811faeb28188",
    "cost": null,
    "duration": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "range": null,
@@ -82,7 +82,7 @@
         "diseased"
        ],
        "count": 1,
-       "advantage": true
+       "advantage": "no_higher"
       }
      ],
      "target": {
@@ -99,7 +99,7 @@
         "frightened"
        ],
        "count": 1,
-       "advantage": true
+       "advantage": "no_higher"
       }
      ],
      "target": {
@@ -138,9 +138,8 @@
       {
        "type": "advantage",
        "applies_to": "self",
-       "on": "its next Strength, Constitution or death saving throw",
+       "on": "the next Strength or Constitution saving throw",
        "duration": "until_end_of_next_turn",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
        "roll_target": {
         "kind": "save",
         "next": true,
@@ -148,6 +147,16 @@
          "STR",
          "CON"
         ]
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "the next death saving throw",
+       "duration": "until_end_of_next_turn",
+       "roll_target": {
+        "kind": "death_save",
+        "next": true
        }
       }
      ],
@@ -214,7 +223,7 @@
         "diseased"
        ],
        "count": 1,
-       "advantage": true
+       "advantage": "no_higher"
       }
      ],
      "activation": {
@@ -238,7 +247,7 @@
         "frightened"
        ],
        "count": 1,
-       "advantage": true
+       "advantage": "no_higher"
       }
      ],
      "activation": {
@@ -291,9 +300,8 @@
       {
        "type": "advantage",
        "applies_to": "target",
-       "on": "its next Strength, Constitution or death saving throw",
+       "on": "the next Strength or Constitution saving throw",
        "duration": "until_end_of_next_turn",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN",
        "roll_target": {
         "kind": "save",
         "next": true,
@@ -301,6 +309,16 @@
          "STR",
          "CON"
         ]
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "the next death saving throw",
+       "duration": "until_end_of_next_turn",
+       "roll_target": {
+        "kind": "death_save",
+        "next": true
        }
       }
      ],
@@ -330,11 +348,799 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
-   "use_limit": "once_per_turn"
+   "use_limit": "once_per_turn",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.culinary_cultivator.feature.body_tempering_meal"
+     ],
+     "options": [
+      {
+       "label": "Iron-Bone Stew",
+       "effects": [
+        {
+         "type": "max_hp",
+         "applies_to": "self",
+         "formula": "2*pb",
+         "duration": "until_removed"
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "double_pb",
+         "choose": true,
+         "prefer": "all",
+         "automatic_recipients": "allies_and_self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Meal Course",
+           "count": 1,
+           "options": [
+            {
+             "label": "Iron-Bone Stew",
+             "effects": [
+              {
+               "type": "max_hp",
+               "applies_to": "target",
+               "formula": "2*pb",
+               "duration": "until_removed"
+              }
+             ]
+            },
+            {
+             "label": "Long-March Rice",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 5,
+               "duration": "until_removed"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against Exhaustion",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Bitter-Herb Broth",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against poison and disease",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "poison",
+                 "poisoned",
+                 "disease",
+                 "diseased"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Furnace-Spice Skewers",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              },
+              {
+               "type": "state",
+               "name": "furnace_spice",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+              }
+             ]
+            },
+            {
+             "label": "Clear-Fish Soup",
+             "effects": [
+              {
+               "type": "state",
+               "name": "clear_fish",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+              }
+             ]
+            },
+            {
+             "label": "Festival Dumplings",
+             "effects": [
+              {
+               "type": "state",
+               "name": "festival_dumplings",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "range_ft": 30
+        }
+       ],
+       "pick": "iron"
+      },
+      {
+       "label": "Long-March Rice",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "self",
+         "flat": 5,
+         "duration": "until_removed"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against Exhaustion",
+         "duration": "until_removed",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "exhaustion"
+          ]
+         }
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "double_pb",
+         "choose": true,
+         "prefer": "all",
+         "automatic_recipients": "allies_and_self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Meal Course",
+           "count": 1,
+           "options": [
+            {
+             "label": "Long-March Rice",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 5,
+               "duration": "until_removed"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against Exhaustion",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Iron-Bone Stew",
+             "effects": [
+              {
+               "type": "max_hp",
+               "applies_to": "target",
+               "formula": "2*pb",
+               "duration": "until_removed"
+              }
+             ]
+            },
+            {
+             "label": "Bitter-Herb Broth",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against poison and disease",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "poison",
+                 "poisoned",
+                 "disease",
+                 "diseased"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Furnace-Spice Skewers",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              },
+              {
+               "type": "state",
+               "name": "furnace_spice",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+              }
+             ]
+            },
+            {
+             "label": "Clear-Fish Soup",
+             "effects": [
+              {
+               "type": "state",
+               "name": "clear_fish",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+              }
+             ]
+            },
+            {
+             "label": "Festival Dumplings",
+             "effects": [
+              {
+               "type": "state",
+               "name": "festival_dumplings",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "range_ft": 30
+        }
+       ],
+       "pick": "march"
+      },
+      {
+       "label": "Bitter-Herb Broth",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "saving throws against poison and disease",
+         "duration": "until_removed",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "poison",
+           "poisoned",
+           "disease",
+           "diseased"
+          ]
+         }
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "double_pb",
+         "choose": true,
+         "prefer": "all",
+         "automatic_recipients": "allies_and_self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Meal Course",
+           "count": 1,
+           "options": [
+            {
+             "label": "Bitter-Herb Broth",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against poison and disease",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "poison",
+                 "poisoned",
+                 "disease",
+                 "diseased"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Iron-Bone Stew",
+             "effects": [
+              {
+               "type": "max_hp",
+               "applies_to": "target",
+               "formula": "2*pb",
+               "duration": "until_removed"
+              }
+             ]
+            },
+            {
+             "label": "Long-March Rice",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 5,
+               "duration": "until_removed"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against Exhaustion",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Furnace-Spice Skewers",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              },
+              {
+               "type": "state",
+               "name": "furnace_spice",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+              }
+             ]
+            },
+            {
+             "label": "Clear-Fish Soup",
+             "effects": [
+              {
+               "type": "state",
+               "name": "clear_fish",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+              }
+             ]
+            },
+            {
+             "label": "Festival Dumplings",
+             "effects": [
+              {
+               "type": "state",
+               "name": "festival_dumplings",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "range_ft": 30
+        }
+       ],
+       "pick": "herb"
+      },
+      {
+       "label": "Furnace-Spice Skewers",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "2*pb"
+        },
+        {
+         "type": "state",
+         "name": "furnace_spice",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "double_pb",
+         "choose": true,
+         "prefer": "all",
+         "automatic_recipients": "allies_and_self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Meal Course",
+           "count": 1,
+           "options": [
+            {
+             "label": "Furnace-Spice Skewers",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              },
+              {
+               "type": "state",
+               "name": "furnace_spice",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+              }
+             ]
+            },
+            {
+             "label": "Iron-Bone Stew",
+             "effects": [
+              {
+               "type": "max_hp",
+               "applies_to": "target",
+               "formula": "2*pb",
+               "duration": "until_removed"
+              }
+             ]
+            },
+            {
+             "label": "Long-March Rice",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 5,
+               "duration": "until_removed"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against Exhaustion",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Bitter-Herb Broth",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against poison and disease",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "poison",
+                 "poisoned",
+                 "disease",
+                 "diseased"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Clear-Fish Soup",
+             "effects": [
+              {
+               "type": "state",
+               "name": "clear_fish",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+              }
+             ]
+            },
+            {
+             "label": "Festival Dumplings",
+             "effects": [
+              {
+               "type": "state",
+               "name": "festival_dumplings",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "range_ft": 30
+        }
+       ],
+       "pick": "spice"
+      },
+      {
+       "label": "Clear-Fish Soup",
+       "effects": [
+        {
+         "type": "state",
+         "name": "clear_fish",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "double_pb",
+         "choose": true,
+         "prefer": "all",
+         "automatic_recipients": "allies_and_self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Meal Course",
+           "count": 1,
+           "options": [
+            {
+             "label": "Clear-Fish Soup",
+             "effects": [
+              {
+               "type": "state",
+               "name": "clear_fish",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+              }
+             ]
+            },
+            {
+             "label": "Iron-Bone Stew",
+             "effects": [
+              {
+               "type": "max_hp",
+               "applies_to": "target",
+               "formula": "2*pb",
+               "duration": "until_removed"
+              }
+             ]
+            },
+            {
+             "label": "Long-March Rice",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 5,
+               "duration": "until_removed"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against Exhaustion",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Bitter-Herb Broth",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against poison and disease",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "poison",
+                 "poisoned",
+                 "disease",
+                 "diseased"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Furnace-Spice Skewers",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              },
+              {
+               "type": "state",
+               "name": "furnace_spice",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+              }
+             ]
+            },
+            {
+             "label": "Festival Dumplings",
+             "effects": [
+              {
+               "type": "state",
+               "name": "festival_dumplings",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "range_ft": 30
+        }
+       ],
+       "pick": "fish"
+      },
+      {
+       "label": "Festival Dumplings",
+       "effects": [
+        {
+         "type": "state",
+         "name": "festival_dumplings",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "double_pb",
+         "choose": true,
+         "prefer": "all",
+         "automatic_recipients": "allies_and_self",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Meal Course",
+           "count": 1,
+           "options": [
+            {
+             "label": "Festival Dumplings",
+             "effects": [
+              {
+               "type": "state",
+               "name": "festival_dumplings",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Festival Dumplings: Advantage on the first save against Charmed or Frightened"
+              }
+             ]
+            },
+            {
+             "label": "Iron-Bone Stew",
+             "effects": [
+              {
+               "type": "max_hp",
+               "applies_to": "target",
+               "formula": "2*pb",
+               "duration": "until_removed"
+              }
+             ]
+            },
+            {
+             "label": "Long-March Rice",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 5,
+               "duration": "until_removed"
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against Exhaustion",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "exhaustion"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Bitter-Herb Broth",
+             "effects": [
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "on": "saving throws against poison and disease",
+               "duration": "until_removed",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "poison",
+                 "poisoned",
+                 "disease",
+                 "diseased"
+                ]
+               }
+              }
+             ]
+            },
+            {
+             "label": "Furnace-Spice Skewers",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              },
+              {
+               "type": "state",
+               "name": "furnace_spice",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Furnace-Spice Skewers: once, add the Proficiency Bonus to a Strength or Constitution check"
+              }
+             ]
+            },
+            {
+             "label": "Clear-Fish Soup",
+             "effects": [
+              {
+               "type": "state",
+               "name": "clear_fish",
+               "applies_to": "target",
+               "duration": "until_removed",
+               "label": "Clear-Fish Soup: +2 to Perception, Survival and Medicine checks"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "range_ft": 30
+        }
+       ],
+       "pick": "dumpling"
+      }
+     ]
+    }
+   ]
   }
  }
 }

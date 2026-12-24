@@ -35,15 +35,15 @@ NEUTRAL = "neutral"        # grey: a note for play, not a change to the creature
 # The three kinds of rule field, because "Advantage" means opposite things depending on who rolls.
 # Being set is itself the loss: no actions, Speed 0, no Reactions, halved healing and so on.
 # combat/effect_endings.py keeps its own list of the same names.
-_SELF_LOSS = ("speed_zero", "no_actions", "no_reactions", "no_dash", "no_teleport", "teleport_save", "flight_disabled", "no_cp_regain",
-              "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage_against_source",
-              "no_cp_reactions", "cant_hear", "no_save_advantage", "no_disengage", "healing_halved", "healing_to_half")
+_SELF_LOSS = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_dash", "no_teleport", "teleport_save", "flight_disabled", "no_cp_regain",
+              "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "blind_to_source", "loses_senses", "no_advantage_against_source",
+              "no_cp_reactions", "cant_hear", "no_save_advantage", "no_disengage", "held_to_nearest_foe", "bars_named", "bars_system", "no_harm_to", "no_crossing", "mistakes", "healing_halved", "healing_to_half")
 # Modes on the bearer's own rolls: Disadvantage (or an automatic failure) costs it, Advantage helps it.
-_SELF_MODE = ("attacks_have", "attacks_others_have", "save_mode", "check_mode", "save_against",
+_SELF_MODE = ("attacks_have", "ranged_attacks_have", "attacks_others_have", "save_mode", "check_mode", "save_against",
               "check_against", "concentration_mode", "death_save_mode")
 # Modes on rolls made AGAINST the bearer, which read the other way round: attacks against it having
 # Advantage costs it, attacks against it having Disadvantage helps it (Hidden, Invisible).
-_AGAINST_MODE = ("attacked_with", "attacked_within_5ft", "attacked_beyond_5ft")
+_AGAINST_MODE = ("attacked_with", "ranged_attacked_with", "attacked_within_5ft", "attacked_beyond_5ft")
 
 # A rule field that, when set, hands the creature something.
 GRANTS = ("ignore_difficult", "damage_resistance", "damage_immunity", "damage_reduction", "ac_bonus",

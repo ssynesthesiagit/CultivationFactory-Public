@@ -51,7 +51,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2653",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2657",
      "flat": 1,
      "formula": "none",
      "on": "",
@@ -65,7 +65,7 @@
      "damage_types": [],
      "distance_ft": 0,
      "duration": "instant",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2653",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2657",
      "flat": 0,
      "formula": "pb",
      "on": "",
@@ -105,24 +105,36 @@
   "foundation.mud_lotus_dantian_v0_2A.refined_pond_shelter_aura": {
    "text_sha256": "27fb3a5c3d8fea75f0416158917abe70283f84fbf375bb9f287792ede2dc5488",
    "automation_coverage": "FULL",
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "ally",
+     "allow_decline": true,
+     "range_ft": 30,
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "special",
+    "economy": "ritual",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You conduct shared food, medicine, treatment, or living-water rest with willing creatures."
+    "trigger": null
    },
    "range": {
-    "feet": null,
-    "kind": "special",
-    "text": "Short rest group"
+    "kind": "feet",
+    "feet": 5
    },
    "cost": [],
    "use_limit": "once_per_short_rest",
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "until_long_rest"
    },
    "target": {
     "text": "Up to PB willing creatures who rest with you"
@@ -170,7 +182,7 @@
   },
   "foundation.mud_lotus_dantian_v0_2A.lotus_recovery_field": {
    "text_sha256": "3730167e058458358c18f21376de875365a11aa5aeb10506ada46704ae8658ce",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "state",

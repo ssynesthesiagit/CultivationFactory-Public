@@ -1338,7 +1338,9 @@
      "type": "immunity",
      "conditions": [
       "forced_movement"
-     ]
+     ],
+     "applies_to": "self",
+     "duration": "one_minute"
     },
     {
      "type": "condition",
@@ -2270,7 +2272,6 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "name": "Wind Wall",
-     "distance_ft": 40,
      "duration": "concentration",
      "profile": {
       "counts_as": "air current"
@@ -2344,7 +2345,16 @@
         }
        ]
       }
-     ]
+     ],
+     "wall": {
+      "length_ft": 40,
+      "height_ft": 15,
+      "thick_ft": 5,
+      "see_through": true,
+      "blocks_movement": false,
+      "material": "air",
+      "cover": "three_quarters"
+     }
     }
    ],
    "activation": {
@@ -3701,12 +3711,13 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "touch",
     "feet": 5
    },
-   "target": null
+   "target": null,
+   "use_limit": "text:PB times per creature per long rest"
   },
   "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4787,7 +4798,16 @@
         "no_regeneration": true
        }
       }
-     ]
+     ],
+     "profile": {
+      "double_damage": [
+       "temporary_barrier"
+      ],
+      "no_rising": true
+     }
+    },
+    {
+     "type": "put_out_lights"
     }
    ],
    "activation": {
@@ -4836,7 +4856,7 @@
     "kind": "minutes"
    },
    "min_cl": 17,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "ASH_TAL_CREMATION_PRISON": {
    "text_sha256": "1cb15fe5a78bd77aa3bd3b7a8350232d30365e7ac77dbd7e5f2dc63a828564b3",

@@ -53,7 +53,7 @@ def test_a_mark_is_earned_and_then_pays_for_a_benefit():
     use(f.e, "Read the Flaw", FOE)
     again(f)
     f.e.state.actors[ALLY].current_hp = 10
-    use(f.e, "Close the Crack", ALLY)
+    use(f.e, "Close the Crack: A Construct", ALLY)
     assert 10 + 4 + 2 + 4 <= f.e.state.actors[ALLY].current_hp <= 10 + 32 + 2 + 4
 
 
@@ -154,14 +154,14 @@ def test_plain_buttons_now_do_their_one_thing():
     f.e.state.objects["wall"] = RuntimeObjectState(object_id="wall", object_kind="wall", position=Position(x=3, y=5),
                                                    unattended=True, flammable=False, component={}, ac=10, current_hp=100, maximum_hp=100)
     again(f)
-    use(f.e, offers(f, "Terrain Trasher")[0].display_name)
+    use(f.e, next(c.display_name for c in offers(f, "Terrain Trasher") if c.target_ids == ("wall",)))
     assert 100 - 80 <= f.e.state.objects["wall"].current_hp <= 100 - 8
     chill = T + "death.grave_chill_mark_for_the_grave_withering#grave_chill"
     f = Fight([T + "death.throne_of_borrowed_bones_black_procession_road_soul_treasury", chill, CORPSE, "TAL_METAL_NEEDLE_FLICK"], cl=15)
     servant = next(a for a in f.e.state.actors.values() if a.summon)
     servant.position, f.foe.position = Position(x=14, y=6), Position(x=19, y=6)  # 80 ft from me, 25 ft from the servant
     again(f)
-    use(f.e, offers(f, "Throne")[0].display_name)
+    use(f.e, next(c.display_name for c in offers(f, "Throne") if "Treasury: Throne" in c.display_name))
     again(f)
     reach = lambda name: any(FOE in c.target_ids for c in offers(f, name))
     assert reach("Grave Chill") and not reach("Needle Flick")  # both 60 ft; only Death leaves the servant's hands

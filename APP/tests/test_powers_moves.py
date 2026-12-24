@@ -30,6 +30,7 @@ def steps(monkeypatch):
 
 def test_shield_skate_is_faster_over_difficult_ground():
     f = Fight([T + "shield.shield_skate_bonus_action_when_dashing_or_moving_downhill"])
+    f.me_uses("Dash")
     f.me_uses("Shield Skate")
     assert motion.ignores_difficult(f.e, f.me) and f.e._effective_speed(f.me) == 50
 

@@ -38,7 +38,10 @@
      "type": "on_event",
      "event": "own_action",
      "action": "dodge",
-     "self": "shieldless",
+     "self": [
+      "shieldless",
+      "paired"
+     ],
      "effects": [
       {
        "type": "ac_bonus",
@@ -107,12 +110,20 @@
      ],
      "effects": [
       {
+       "type": "response_use",
+       "group": "pair_talent",
+       "name": "Pair talent",
+       "per": "turn",
+       "second_while": "court_of_twin_moons"
+      },
+      {
        "type": "condition",
        "applies_to": "target",
        "condition": "no_opportunity_attacks",
        "expires_on": "END_OF_CURRENT_TURN"
       }
-     ]
+     ],
+     "optional": true
     }
    ],
    "provenance": {
@@ -187,6 +198,13 @@
      ],
      "effects": [
       {
+       "type": "response_use",
+       "group": "pair_talent",
+       "name": "Pair talent",
+       "per": "turn",
+       "second_while": "court_of_twin_moons"
+      },
+      {
        "type": "save",
        "applies_to": "target",
        "ability": "dex",
@@ -204,7 +222,8 @@
         }
        ]
       }
-     ]
+     ],
+     "optional": true
     }
    ],
    "provenance": {

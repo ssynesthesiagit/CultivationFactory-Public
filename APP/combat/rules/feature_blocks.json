@@ -289,6 +289,14 @@
      "damage_types": [
       "COLD"
      ]
+    },
+    {
+     "kind": "save_advantage",
+     "against": [
+      "forced_movement",
+      "damage:fire"
+     ],
+     "requires_self": "in_water"
     }
    ]
   },
@@ -374,6 +382,45 @@
      "damage_types": [
       "THUNDER",
       "FORCE"
+     ]
+    }
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "generate",
+     "resource": "resource:named.body_beat",
+     "max": "pb+2",
+     "expires": null,
+     "keeps_compiling": true,
+     "on": [
+      {
+       "event": "own_hit",
+       "by": "self",
+       "of": [
+        "unarmed"
+       ],
+       "walked_ft": 10
+      },
+      {
+       "event": "damaged",
+       "by": "enemy",
+       "on": "self",
+       "least": 1
+      },
+      {
+       "event": "damage_reduced",
+       "by": "self",
+       "cause": "stamina_guard"
+      },
+      {
+       "event": "paid",
+       "by": "self",
+       "spent": "resource:core.stamina",
+       "of": [
+        "path_feature"
+       ]
+      }
      ]
     }
    ]
@@ -511,6 +558,24 @@
      ],
      "melee_only": true
     }
+   ],
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "needs_any": [
+      "unattended",
+      "temporary_barrier",
+      "cart",
+      "structure",
+      "formation_anchor"
+     ],
+     "multiplier": 2,
+     "once_per_turn": true,
+     "needs_condition": "condition:typed.state.edge_form",
+     "label": "Folded Edge"
+    }
    ]
   },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch": {
@@ -592,7 +657,8 @@
       "POISON"
      ]
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "tianxia.subpath.qi.poison_cultivator.feature.venomous_qi": {
    "block": "defense",
@@ -603,7 +669,8 @@
       "POISON"
      ]
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "tianxia.talent.athletics.swift_movement_unimpeded_positioning_focus": {
    "block": "motion",
@@ -825,6 +892,25 @@
     },
     {
      "kind": "no_oa_unseen"
+    }
+   ],
+   "also": [
+    {
+     "block": "passive_traits",
+     "keeps_compiling": true,
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1,
+       "self": [
+        "obscured",
+        "free_hand"
+       ]
+      }
+     ]
     }
    ]
   }

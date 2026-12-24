@@ -355,23 +355,7 @@
   },
   "tianxia.talent.gravity.field_arts#gravity_sense": {
    "text_sha256": "29b3cb52afc420da2bf303a9b823a4587550491ac3e622b855d16be01733ad0d",
-   "effects": [
-    {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:62",
-     "flat": 2,
-     "formula": "none",
-     "on": "Cultivation Checks made to identify or resist Gravity effects",
-     "origin": "model",
-     "roll_target": null,
-     "type": "attack_modifier"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": null,

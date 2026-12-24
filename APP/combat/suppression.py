@@ -7,7 +7,8 @@ inside go quiet. Areas of those kinds go quiet on the squares both share, and wi
 and the properties of magic items. Everything comes back when it leaves the area or the area ends.
 ``check``: the owner rolls it when something new is inside, against that effect's own DC; a technique started inside, or
 aimed at a creature inside, needs its user's Cultivation Check against the area's DC. Without a check everything ordinary
-stops, and only a Secret technique or a higher Realm answers, with an opposed Cultivation Check.
+stops, and only a Secret technique or a higher Realm answers, with an opposed Cultivation Check. Its "lower_cl": true: what
+has a lower Cultivation Level goes quiet without a roll. ``areas_only``: areas go quiet, creatures and new techniques do not.
 The zone's ``inside`` row with id "suppressed" marks who is inside; each suppression is bound to that mark.
 """
 from __future__ import annotations
@@ -71,11 +72,13 @@ class _Judge:
         self.owner = engine.state.actors[zone.owner_id]
         self.withstood, self.total = list(self.row.get("withstood") or ()), None
 
-    def stops(self, key: str, dc: int, superior: bool, maker: Any) -> bool:
+    def stops(self, key: str, dc: int, superior: bool, maker: Any, cl: int | None = None) -> bool:
         if key in self.withstood:
             return False
         numbers, source = self.zone.trigger_profile["numbers"], self.zone.source_definition_id
-        if self.row.get("check"):
+        if (self.row.get("check") or {}).get("lower_cl") and cl is not None and cl < int(numbers.get("cl") or 1):
+            stopped = True
+        elif self.row.get("check"):
             if self.total is None:
                 self.total = _roll(self.engine, self.owner, numbers, dc, source)
             stopped = self.total >= dc
@@ -101,7 +104,7 @@ def standing(engine: Any) -> None:
     _release(engine, {zone.zone_id for zone in areas})
     for zone in areas:
         judge = _Judge(engine, zone)
-        for creature in engine.state.actors.values():
+        for creature in () if judge.row.get("areas_only") else engine.state.actors.values():
             mark = _inside_mark(zone, creature)
             if mark is not None:
                 _creature(judge, creature, mark)
@@ -175,8 +178,8 @@ def _overlaps(judge: _Judge) -> None:
         if zone.zone_id == area.zone_id or maker is None or not cells or not area_safety._stored(engine, zone) \
                 or not _covers(row, _typed(action)) or (row["select"] != "any" and maker.team_id == judge.owner.team_id):
             continue
-        if judge.stops(f"zone|{zone.zone_id}", area_safety.save_dc(engine, zone),
-                       _superior(area, action, int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1)), maker):
+        cl = int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1)
+        if judge.stops(f"zone|{zone.zone_id}", area_safety.save_dc(engine, zone), _superior(area, action, cl), maker, cl):
             area_safety.suppress(engine, judge.owner, zone, _token(area.zone_id), area.source_definition_id, cells)
             note(engine, area.source_definition_id, judge.owner, f"{area_safety._label(engine, zone)} does nothing inside {area_safety._label(engine, area)}.")
 
@@ -189,7 +192,7 @@ def barred(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
         return None
     reached = [actor, *(engine.state.actors.get(target_id) for target_id in candidate.target_ids)]
     for zone in _areas(engine):
-        if not zone.trigger_profile[KEY].get("check") and _covers(zone.trigger_profile[KEY], typed) \
+        if not (zone.trigger_profile[KEY].get("check") or zone.trigger_profile[KEY].get("areas_only")) and _covers(zone.trigger_profile[KEY], typed) \
                 and not _superior(zone, action, int((typed.get("numbers") or {}).get("cl") or 1)) \
                 and any(who is not None and zones.actor_inside_zone(engine, who, zone) for who in reached):
             return False
@@ -211,7 +214,7 @@ def technique_starts(engine: Any, caster: Any, targets: list[Any], typed: dict[s
     action = engine.action_catalog.get(getattr(engine, "_active_action_source_id", None))
     for zone in _areas(engine):
         row, owner = zone.trigger_profile[KEY], engine.state.actors[zone.owner_id]
-        if not _covers(row, typed) or (row.get("check") and caster is owner) or zone.source_definition_id == getattr(engine, "_active_action_source_id", None):
+        if row.get("areas_only") or not _covers(row, typed) or (row.get("check") and caster is owner) or zone.source_definition_id == getattr(engine, "_active_action_source_id", None):
             continue
         reached = [t for t in targets if t is not None and zones.actor_inside_zone(engine, t, zone)]
         inside = zones.actor_inside_zone(engine, caster, zone)

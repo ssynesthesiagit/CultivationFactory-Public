@@ -54,50 +54,46 @@
   "tianxia.talent.air.arrow_turning_breath_guard": {
    "effects": [
     {
-     "type": "damage_modifier",
-     "applies_to": "ally",
-     "dice": {
-      "count": 1,
-      "count_formula": null,
-      "sides": 10,
-      "bonus": null,
-      "bonus_formula": null
-     },
-     "flat": 0,
-     "formula": "key_ability_modifier",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:65",
-     "origin": "model_v2",
-     "dice_by_cl": [
-      [
-       1,
-       4,
-       1,
-       10
-      ],
-      [
-       5,
-       9,
-       2,
-       10
-      ],
-      [
-       10,
-       14,
-       3,
-       10
-      ],
-      [
-       15,
-       20,
-       4,
-       10
-      ]
+     "type": "negate_attack",
+     "contest": "check",
+     "by": 5,
+     "on_less": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 10
+       },
+       "formula": "key_ability_modifier",
+       "duration": "instant",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         10
+        ],
+        [
+         5,
+         9,
+         2,
+         10
+        ],
+        [
+         10,
+         14,
+         3,
+         10
+        ],
+        [
+         15,
+         20,
+         4,
+         10
+        ]
+       ]
+      }
      ]
     }
    ],
@@ -108,13 +104,19 @@
     "trigger": "You or an ally within 30 ft is hit by a ranged attack",
     "requirement": null,
     "source": "printed_action_type",
-    "classification": {
-     "kinds": [
-      "ally_hit"
-     ],
-     "ranged_only": true,
-     "includes_self": true
-    }
+    "classification": null,
+    "trigger_reading": [
+     {
+      "kind": "ally_hit",
+      "includes_self": true,
+      "allies": true,
+      "range_ft": 30,
+      "where": {
+       "melee": false,
+       "powered": false
+      }
+     }
+    ]
    },
    "range": {
     "kind": "feet",
@@ -129,7 +131,87 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "7905735a41f0dc5d1ee3a144bc1793daa4627c9d2a9da05315d2095a79295d34"
+   "text_sha256": "7905735a41f0dc5d1ee3a144bc1793daa4627c9d2a9da05315d2095a79295d34",
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Arrow-Turning Breath: a supernatural projectile",
+     "min_cl": 5,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You or an ally within 30 ft is hit by a supernatural projectile",
+      "trigger_reading": [
+       {
+        "kind": "ally_hit",
+        "includes_self": true,
+        "allies": true,
+        "range_ft": 30,
+        "where": {
+         "melee": false,
+         "powered": true
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "effects": [
+      {
+       "type": "negate_attack",
+       "contest": "check",
+       "by": 5,
+       "on_less": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           20,
+           4,
+           10
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.air.breath_braced_body_sleeve_fan_method_breath_current": {
    "effects": [],

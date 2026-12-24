@@ -3,13 +3,10 @@
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#command_the_unquiet": {
    "text_sha256": "76e51ed855c112c8fa97342e77849c0f8626b4139c9e688d13dc961290a46084",
    "target": {
-    "text": "One undead creature or ghost within range",
+    "kind": "any_creature",
     "creature_types_any": [
      [
       "undead"
-     ],
-     [
-      "undead creature"
      ],
      [
       "ghost"
@@ -18,27 +15,73 @@
    },
    "effects": [
     {
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "if_target_state",
+     "states": [
+      "summoned"
+     ],
+     "effects": [
       {
-       "ability": "none",
+       "type": "contest_against",
        "applies_to": "target",
-       "condition": "charmed",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "one_minute",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:118",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "condition"
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation"
+       },
+       "target_check": {
+        "kind": "cultivation",
+        "label": "Cultivation"
+       },
+       "master_answers": true,
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "charmed",
+         "applies_to": "target",
+         "duration": "concentration"
+        },
+        {
+         "type": "condition",
+         "condition": "commanded_unquiet",
+         "applies_to": "target",
+         "duration": "concentration",
+         "condition_data": {
+          "bar": {
+           "joins_side": true
+          },
+          "label": "Commanded: it obeys whoever stilled it"
+         }
+        }
+       ]
       }
      ],
-     "on_success": [],
-     "origin": "model_v2",
-     "type": "save"
+     "otherwise": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "charmed",
+         "applies_to": "target",
+         "duration": "concentration"
+        },
+        {
+         "type": "condition",
+         "condition": "commanded_unquiet",
+         "applies_to": "target",
+         "duration": "concentration",
+         "condition_data": {
+          "bar": {
+           "joins_side": true
+          },
+          "label": "Commanded: it obeys whoever stilled it"
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -65,7 +108,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.beastmastery.accomplice_bonus_action": {
    "text_sha256": "e4f2e3bebfe1320c8bf372d29afa6aac39b7bbdb70ac9aa0554ed02e871eea19",

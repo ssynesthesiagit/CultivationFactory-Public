@@ -306,19 +306,68 @@
     {
      "type": "on_event",
      "event": "condition_gained",
-     "condition": "grappled",
-     "watcher": "target",
+     "by": "self",
+     "on": "enemy",
+     "conditions": [
+      "grappled"
+     ],
      "limit": "once_per_turn",
+     "once_group": "wrestling_body",
      "effects": [
       {
        "type": "damage",
        "applies_to": "target",
-       "flat": 0,
        "formula": "pb",
        "damage_types": [
         "bludgeoning"
        ]
       }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.wrestling"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "wrestling_body",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "on": "enemy",
+     "aspects": [
+      "tianxia.aspect.wrestling"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "wrestling_body",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ]
+      }
+     ],
+     "conditions": [
+      "restrained",
+      "prone"
      ]
     }
    ],
@@ -464,8 +513,11 @@
           "conditions": [
            "sickened",
            "poisoned",
+           "diseased",
            "disease_parasite",
-           "dao_disease"
+           "dao_disease",
+           "weakening_sickness",
+           "symptom_cascade"
           ],
           "count": "1"
          }
@@ -477,14 +529,14 @@
          {
           "type": "spend_mark",
           "mark": "Contagion Token",
-          "stacking": "PB",
-          "applies_to": "target"
+          "applies_to": "target",
+          "anyone": true
          },
          {
           "type": "spend_mark",
           "mark": "Contagion Token",
-          "stacking": "PB",
-          "applies_to": "target"
+          "applies_to": "target",
+          "anyone": true
          }
         ]
        },
@@ -492,18 +544,22 @@
         "label": "Advantage vs Disease",
         "effects": [
          {
-          "roll_target": null,
           "type": "advantage",
           "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "the next Disease save before Short Rest",
-          "duration": "special",
-          "origin": "model_options"
+          "on": "the next save against disease",
+          "roll_target": {
+           "kind": "save",
+           "against": [
+            "disease",
+            "diseased"
+           ],
+           "next": true,
+           "preview": {
+            "kind": "save",
+            "group": "the next save against disease"
+           }
+          },
+          "duration": "special"
          }
         ]
        },

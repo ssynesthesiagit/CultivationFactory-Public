@@ -212,6 +212,7 @@
     {
      "type": "state",
      "name": "silken_whip",
+     "label": "Silken Whip",
      "applies_to": "self",
      "duration": {
       "kind": "hours",
@@ -240,42 +241,8 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "while_active": [
-    {
-     "name": "Silken Whip attack",
-     "state": "silken_whip",
-     "economy": "action",
-     "range": {
-      "kind": "reach",
-      "feet": 15
-     },
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "bludgeoning",
-          "slashing",
-          "force"
-         ]
-        }
-       ],
-       "on_miss": []
-      }
-     ]
-    }
-   ]
+   "automation_coverage": "FULL",
+   "while_active": null
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_dragon": {
    "text_sha256": "e3f13d73b8c866029337b420cafe0589706465ebbf3135d607983a90d9a593a4",
@@ -294,6 +261,13 @@
      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:8929",
      "origin": "reviewed",
      "group": "paper_dragon"
+    },
+    {
+     "type": "state",
+     "name": "paper_dragon",
+     "label": "Paper Dragon",
+     "applies_to": "self",
+     "duration": "one_minute"
     }
    ],
    "duration": {
@@ -319,6 +293,38 @@
       "resource": "qi"
      }
     ]
+   ],
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "economy": "no_action",
+     "name": "Restore the Dragon's Wingbeat",
+     "state": "paper_dragon",
+     "range": {
+      "kind": "self"
+     },
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "paper_dragon",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.wingbeat_spent"
+        }
+       ]
+      }
+     ]
+    }
    ]
   }
  }

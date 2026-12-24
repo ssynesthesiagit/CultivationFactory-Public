@@ -1873,7 +1873,8 @@
           "choose_instance": true,
           "on_success": "suppress",
           "until": "holder",
-          "origin": "model_v2"
+          "origin": "model_v2",
+          "spares_secret": true
          },
          {
           "type": "damage",

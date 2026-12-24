@@ -74,7 +74,10 @@
    "double": true,
    "double_for": [
     "unattended",
-    "structure"
+    "temporary_barrier",
+    "cart",
+    "structure",
+    "formation_anchor"
    ],
    "covers": [
     "vehicles, structures, and Formation Anchors take double damage."
@@ -139,7 +142,16 @@
    "on": "attack",
    "weapon": "unarmed",
    "ignore_threshold": true,
-   "label": "Body Beyond the Hammer"
+   "label": "Body Beyond the Hammer",
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "melee",
+     "ignore_threshold": true,
+     "label": "Body Beyond the Hammer"
+    }
+   ]
   },
   "tianxia.subpath.body.yamabushi.feature.stone_skin": {
    "block": "defense",

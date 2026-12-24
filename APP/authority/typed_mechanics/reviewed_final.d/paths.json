@@ -15,18 +15,7 @@
      "type": "creature_passage",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
-     "no_oa": "crossed"
-    },
-    {
-     "type": "general_flight",
-     "applies_to": "self",
-     "speed_ft": "walk",
-     "hover": true,
-     "state": "hollow_step",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     }
+     "no_oa": false
     },
     {
      "type": "state",
@@ -34,23 +23,17 @@
      "label": "Hollow Step",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
+     "rule": {
+      "phases": true
+     },
      "on_expire": [
       {
        "type": "state",
        "name": "hollow_return",
        "label": "Returned from the Hollow",
        "applies_to": "self",
-       "duration": "until_end_of_turn"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "aimed",
-     "on": "enemy",
-     "while": "hollow_return",
-     "unless": "hollow_aimed",
-     "effects": [
+       "duration": "until_end_of_your_next_turn"
+      },
       {
        "type": "advantage",
        "applies_to": "self",
@@ -58,27 +41,25 @@
         "kind": "attack",
         "next": true
        },
-       "on": "this attack",
-       "duration": "until_end_of_turn"
-      },
-      {
-       "type": "state",
-       "name": "hollow_aimed",
-       "label": "Hollow Step spent",
-       "applies_to": "self",
-       "duration": "until_end_of_turn"
+       "on": "your first attack",
+       "duration": "until_end_of_your_next_turn"
       }
      ]
     },
     {
+     "type": "general_flight",
+     "applies_to": "self",
+     "speed_ft": "walk",
+     "hover": true,
+     "state": "hollow_step",
+     "duration": "until_start_of_next_turn"
+    },
+    {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "while": "hollow_return",
      "effects": [
       {
        "type": "extra_damage",
-       "applies_to": "target",
        "dice": {
         "count": 2,
         "sides": 8
@@ -93,7 +74,9 @@
        "applies_to": "self",
        "condition": "state.hollow_return"
       }
-     ]
+     ],
+     "by": "self",
+     "while": "hollow_return"
     }
    ],
    "options": null,
@@ -118,7 +101,7 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.black_thorn_demon_body.feature.calamity_briar_incarnation": {
    "text_sha256": "57fbcdd2c969ed2d7637d68d81353bf8e18718043e7c6cae0cd3bb9d10c203ea",
@@ -141,7 +124,11 @@
      "name": "calamity_briar_incarnation",
      "label": "Calamity Briar Incarnation",
      "applies_to": "self",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "unarmed_die": {
+      "count": 1,
+      "sides": 12
+     }
     },
     {
      "type": "size_change",
@@ -216,7 +203,8 @@
        "damage_types": [
         "piercing",
         "slashing"
-       ]
+       ],
+       "on_hit_bonus": null
       }
      ],
      "of": [
@@ -241,7 +229,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Forest of Impalement",
@@ -273,7 +261,6 @@
        "on_fail": [
         {
          "type": "damage",
-         "applies_to": "target",
          "dice": {
           "count": 8,
           "sides": 8
@@ -283,8 +270,21 @@
          ]
         },
         {
+         "type": "forced_movement",
+         "distance_ft": 10,
+         "direction": "up"
+        },
+        {
          "type": "condition",
-         "applies_to": "target",
+         "condition": "timed_trait",
+         "condition_data": {
+          "label": "Lifted on the thorns",
+          "flight_suspended": 1
+         },
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "condition",
          "condition": "restrained",
          "duration": "until_removed",
          "repeat_save": {
@@ -294,7 +294,6 @@
         },
         {
          "type": "condition",
-         "applies_to": "target",
          "condition": "bleeding"
         }
        ],
@@ -752,6 +751,13 @@
    "modifier": null,
    "effects": [
     {
+     "type": "path_passive",
+     "kind": "condition_immunity",
+     "conditions": [
+      "disarmed"
+     ]
+    },
+    {
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
@@ -777,7 +783,8 @@
            "damage_types": [
             "slashing",
             "force"
-           ]
+           ],
+           "on_hit_bonus": null
           },
           {
            "type": "ac_bonus",
@@ -803,15 +810,10 @@
            "duration": "until_start_of_next_turn",
            "rule": {
             "condition_immunities": [
-             "prone"
+             "prone",
+             "forced_movement"
             ]
-           },
-           "passive_traits": [
-            {
-             "kind": "forced_movement_reduction",
-             "distance_ft": 1000
-            }
-           ]
+           }
           }
          ]
         },
@@ -819,10 +821,21 @@
          "label": "Perfect Reed: move 20 feet",
          "effects": [
           {
-           "type": "movement",
+           "type": "creature_passage",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          },
+          {
+           "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 20,
-           "no_opportunity_attacks": true
+           "no_oa": true,
+           "label": "Perfect Reed"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "creature_passage"
           }
          ]
         }
@@ -843,7 +856,118 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.body.thousand_fold_steel_body.feature.quench_the_impact"
+     ],
+     "from_cl": 18,
+     "set": {
+      "options": [
+       {
+        "label": "Edge Quench",
+        "effects": [
+         {
+          "type": "state",
+          "name": "edge_form",
+          "label": "Edge Form",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "state",
+          "name": "edge_quench",
+          "label": "Edge Quench",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "on_event",
+          "event": "own_hit",
+          "by": "self",
+          "once_group": "edge_quench",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "damage_types": [
+             "slashing",
+             "force"
+            ],
+            "on_hit_bonus": null
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.edge_quench"
+           }
+          ],
+          "melee": true,
+          "while": "edge_quench",
+          "limit": "once_per_turn"
+         }
+        ]
+       },
+       {
+        "label": "Spine Quench",
+        "effects": [
+         {
+          "type": "damage_modifier",
+          "applies_to": "self",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier"
+         },
+         {
+          "type": "state",
+          "name": "spine_form",
+          "label": "Spine Form",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "rule": {
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "prone"
+            ],
+            "abilities": []
+           }
+          }
+         }
+        ]
+       },
+       {
+        "label": "Reed Quench",
+        "effects": [
+         {
+          "type": "state",
+          "name": "reed_form",
+          "label": "Reed Form",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "rule": {
+           "escape_checks": "ADVANTAGE"
+          }
+         },
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "no_opportunity_attacks": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.body.yamabushi.feature.ascetic_body": {
    "text_sha256": "180ddde6ae070b5d732f2dc459bb84f36ef9a4b20966510ad39811d35683b05f",
@@ -857,6 +981,38 @@
       "possession",
       "forced_transformation"
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "state",
+       "name": "still_as_the_peak",
+       "label": "Still as the Peak",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "cost_cut": {
+         "sources": [
+          "tianxia.path.body_refining.",
+          "tianxia.subpath.body."
+         ],
+         "pools": [
+          "resource:core.stamina"
+         ],
+         "amount": 1,
+         "minimum": 1
+        }
+       }
+      }
+     ],
+     "by": "self",
+     "self": [
+      "still",
+      "not flying"
+     ],
+     "limit": "once_per_round"
     }
    ],
    "activation": {
@@ -871,12 +1027,16 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.abyssal_maw": {
    "text_sha256": "0f65feb87c7ddc1066f39f864a58d7db14d053eaaad568816013045364a70850",
    "modifier": null,
    "effects": [
+    {
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+    },
     {
      "type": "save",
      "ability": "str",
@@ -929,28 +1089,350 @@
      "by": "self",
      "on": "enemy",
      "powered": true,
-     "limit": "once_per_turn",
      "while": "swallowed_current",
-     "once_group": "b4.6",
      "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "cold",
-        "force"
+       "type": "choose_effects",
+       "name": "Release the Swallowed Current",
+       "count": 1,
+       "options": [
+        {
+         "label": "Add 3d8 damage of the stored type",
+         "effects": [
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_acid"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "acid"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_acid"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_bludgeoning"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_bludgeoning"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_cold"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "cold"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_cold"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_fire"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "fire"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_fire"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_force"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_force"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_lightning"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_lightning"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_necrotic"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "necrotic"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_necrotic"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_piercing"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "piercing"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_piercing"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_poison"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "poison"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_poison"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_psychic"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "psychic"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_psychic"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_radiant"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "radiant"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_radiant"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_slashing"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "slashing"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_slashing"
+            }
+           ]
+          },
+          {
+           "type": "if_state",
+           "applies_to": "self",
+           "names": [
+            "swallowed_thunder"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "thunder"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.swallowed_thunder"
+            }
+           ]
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.swallowed_current"
+          }
+         ]
+        }
        ],
-       "dice": {
-        "count": 3,
-        "sides": 8
-       }
-      },
-      {
-       "type": "end_effect",
-       "applies_to": "self",
-       "conditions": [
-        "state.swallowed_current"
-       ]
+       "allow_decline": true
       }
      ]
     }
@@ -984,7 +1466,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Swallow the Current",
@@ -1030,7 +1512,29 @@
          "name": "swallowed_current",
          "applies_to": "self",
          "duration": "until_end_of_your_next_turn",
-         "label": "Swallowed Current: +3d8 to your next damaging Qi technique"
+         "label": "Swallowed Current: +3d8 to your next damaging Qi technique",
+         "ends": [
+          "swallowed_acid",
+          "swallowed_bludgeoning",
+          "swallowed_cold",
+          "swallowed_fire",
+          "swallowed_force",
+          "swallowed_lightning",
+          "swallowed_necrotic",
+          "swallowed_piercing",
+          "swallowed_poison",
+          "swallowed_psychic",
+          "swallowed_radiant",
+          "swallowed_slashing",
+          "swallowed_thunder"
+         ]
+        },
+        {
+         "type": "state",
+         "name": "swallowed_$triggering_type",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn",
+         "label": "Swallowed Current ($triggering_type)"
         }
        ]
       }
@@ -1080,7 +1584,29 @@
          "name": "swallowed_current",
          "applies_to": "self",
          "duration": "until_end_of_your_next_turn",
-         "label": "Swallowed Current: +3d8 to your next damaging Qi technique"
+         "label": "Swallowed Current: +3d8 to your next damaging Qi technique",
+         "ends": [
+          "swallowed_acid",
+          "swallowed_bludgeoning",
+          "swallowed_cold",
+          "swallowed_fire",
+          "swallowed_force",
+          "swallowed_lightning",
+          "swallowed_necrotic",
+          "swallowed_piercing",
+          "swallowed_poison",
+          "swallowed_psychic",
+          "swallowed_radiant",
+          "swallowed_slashing",
+          "swallowed_thunder"
+         ]
+        },
+        {
+         "type": "state",
+         "name": "swallowed_$triggering_type",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn",
+         "label": "Swallowed Current ($triggering_type)"
         }
        ]
       }
@@ -1105,47 +1631,42 @@
        "SLASHING",
        "THUNDER"
       ],
-      "save_against": {
-       "mode": "ADVANTAGE",
-       "against": [
-        "forced_movement",
-        "prone",
-        "teleport"
-       ],
-       "next": false
-      }
+      "condition_immunities_below": [
+       "forced_movement",
+       "prone",
+       "teleport"
+      ]
      }
+    },
+    {
+     "type": "size_change",
+     "applies_to": "self",
+     "size": "Large",
+     "duration": "one_minute"
     },
     {
      "type": "gain_sense",
      "sense": "tremorsense",
-     "range_ft": 60
+     "range_ft": 60,
+     "duration": "one_minute"
     },
     {
-     "type": "stance",
-     "name": "Atlas Ascension",
-     "rounds": 10,
-     "hit_riders": [
+     "type": "on_summon",
+     "summon": "stone_guardian",
+     "all": true,
+     "effects": [
       {
-       "attack_kinds": [
-        "any"
-       ],
-       "once_per_turn": true,
-       "label": "once per turn a hit deals 3d8 more Bludgeoning or Force damage",
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "damage_types": [
-          "bludgeoning",
-          "force"
-         ],
-         "dice": {
-          "count": 3,
-          "sides": 8
-         }
-        }
-       ]
+       "type": "state",
+       "name": "atlas_guardian",
+       "label": "Atlas Guardian",
+       "applies_to": "target",
+       "duration": "one_minute"
+      },
+      {
+       "type": "size_change",
+       "applies_to": "target",
+       "size": "Large",
+       "duration": "one_minute"
       }
      ]
     },
@@ -1167,7 +1688,33 @@
          ],
          "next": false
         },
-        "ignore_difficult": true
+        "ignore_difficult": true,
+        "armor_class_vs_ranged": 2,
+        "forced_movement_ft": -10
+       }
+      }
+     ],
+     "name": "Mountain Court"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "while": "atlas_ascension",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning",
+        "force"
+       ],
+       "dice": {
+        "count": 3,
+        "sides": 8
        }
       }
      ]
@@ -1194,7 +1741,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -1214,6 +1761,22 @@
         {
          "resource": "qi",
          "amount": 2
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.subpath.qi.mountain_core_cultivator.feature.mountain_s_aegis+stone_guardian"
+     ],
+     "while": "atlas_ascension",
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "qi",
+         "amount": 3
         }
        ]
       ]
@@ -1527,49 +2090,48 @@
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.heart_soul_gate": {
    "text_sha256": "8527c6db961c7cbd0bdd9babaa120936fd63b8e7c0551d50258f4993c22352fe",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "End Charmed",
-     "effects": [
-      {
-       "type": "remove_condition",
-       "condition": "charmed",
-       "applies_to": "target"
-      }
-     ]
-    },
-    {
-     "label": "End Frightened",
-     "effects": [
-      {
-       "type": "remove_condition",
-       "condition": "frightened",
-       "applies_to": "target"
-      }
-     ]
-    },
-    {
-     "label": "End another harmful effect",
-     "effects": [
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "select": "hostile",
-       "kinds": [
-        "any"
-       ],
-       "count": 1,
-       "choose_instance": true,
-       "check": {
-        "name": "Cultivation Check"
-       },
-       "on_success": "end",
-       "on_failure": "none"
-      }
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [
+      "charmed",
+      "frightened",
+      "madness",
+      "emotional_corruption",
+      "possession",
+      "possessed",
+      "identity_fracture",
+      "dream",
+      "dream_sleep",
+      "captivated",
+      "grief",
+      "despair"
+     ],
+     "select": "hostile",
+     "choose_instance": true,
+     "by_cl_gap": [
+      [
+       1,
+       "end"
+      ],
+      [
+       -99,
+       {
+        "own_save": true,
+        "check": {
+         "name": "Cultivation Check"
+        },
+        "on_success": "end",
+        "on_failure": "suppress",
+        "failure_rounds": 1,
+        "until": "actor_start"
+       }
+      ]
      ]
     }
    ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1596,11 +2158,14 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "ally",
+    "text": "Yourself or one willing creature you touch"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Heart Opening",
@@ -1618,6 +2183,91 @@
      },
      "effects": [
       {
+       "type": "if_state",
+       "names": [
+        "crown_opening"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "states": [
+          "with 1000 soul_fragment"
+         ],
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Gate Mirror: your Soul Fragment holds one other opening",
+           "count": 1,
+           "options": [
+            {
+             "label": "Keep Root Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.sacral_opening",
+                "state.solar_opening",
+                "creature_passage"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            },
+            {
+             "label": "Keep Sacral Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.root_opening",
+                "state.solar_opening"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            },
+            {
+             "label": "Keep Solar Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.root_opening",
+                "state.sacral_opening",
+                "creature_passage"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "end_effect",
+           "applies_to": "self",
+           "conditions": [
+            "state.root_opening",
+            "state.sacral_opening",
+            "state.solar_opening",
+            "creature_passage"
+           ],
+           "select": "any",
+           "count": "all"
+          }
+         ]
+        }
+       ]
+      },
+      {
        "type": "state",
        "name": "heart_opening",
        "label": "Heart Opening",
@@ -1625,27 +2275,6 @@
        "duration": {
         "kind": "scene"
        }
-      },
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "until_end_of_scene",
-       "inside": [
-        {
-         "id": "heart_opening",
-         "who": "ally",
-         "name": "Heart Opening",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "charmed",
-            "frightened"
-           ]
-          }
-         }
-        }
-       ]
       },
       {
        "type": "on_event",
@@ -1668,32 +2297,13 @@
         }
        ]
       }
-     ],
-     "area": {
-      "shape": "emanation",
-      "size_ft": 10,
-      "follows_owner": true,
-      "centered_on_self": true
-     }
+     ]
     }
    ]
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass": {
    "text_sha256": "518098e8203491d9eed1c23da0419d79b4eb1d3de9284dda15d1dae743a6708d",
    "effects": [
-    {
-     "type": "state",
-     "name": "world_behind_the_glass",
-     "label": "World Behind the Glass",
-     "applies_to": "self",
-     "duration": "special"
-    },
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "difficult": false,
-     "follows_owner": false
-    },
     {
      "type": "on_event",
      "event": "creature_save_failed",
@@ -1776,14 +2386,54 @@
        ],
        "effects": [
         {
-         "type": "spatial_absence",
-         "applies_to": "target",
-         "incapacitated": true,
-         "repeat_save": {
-          "ability": "CHA",
-          "when": "end"
-         },
-         "duration": "until_end_of_your_next_turn"
+         "type": "if_lower_cl",
+         "by": 5,
+         "effects": [
+          {
+           "type": "spatial_absence",
+           "applies_to": "target",
+           "incapacitated": true,
+           "label": "Reflection Cell",
+           "repeat_save": {
+            "ability": "CHA",
+            "when": "end"
+           },
+           "duration": "special"
+          },
+          {
+           "type": "bound_object",
+           "name": "Mirror Gate Anchor",
+           "kind": "anchor",
+           "material": "spirit",
+           "ac": "save_dc",
+           "hp": "8*pb",
+           "resist": [
+            "PSYCHIC"
+           ],
+           "at": "self",
+           "guards": [
+            "spatial_absence"
+           ]
+          }
+         ]
+        },
+        {
+         "type": "if_lower_cl",
+         "by": 5,
+         "unless": true,
+         "effects": [
+          {
+           "type": "spatial_absence",
+           "applies_to": "target",
+           "incapacitated": true,
+           "label": "Reflection Cell",
+           "repeat_save": {
+            "ability": "CHA",
+            "when": "end"
+           },
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
         }
        ],
        "limit": "once_per_scene"
@@ -1791,9 +2441,171 @@
      ],
      "limit": "once_per_scene",
      "once_group": "world_behind_the_glass.1"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "by": "enemy",
+     "on": "team",
+     "to": "actor",
+     "actor": "marked reflection trace",
+     "subject": "inside world behind the glass",
+     "limit": "once_per_round",
+     "while": "world_behind_the_glass",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "The Reflected Blow",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Its attack has Disadvantage",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "attack"
+           },
+           "on": "its attacks",
+           "harmful": true,
+           "duration": "triggering_attack"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "enemy",
+     "actor": [
+      "marked reflection trace",
+      "inside world behind the glass"
+     ],
+     "to": "actor",
+     "while": "world_behind_the_glass",
+     "effects": [
+      {
+       "type": "ongoing",
+       "applies_to": "target",
+       "condition": "reflection_exposed",
+       "condition_label": "Its reflection stays in sight",
+       "rule": {
+        "no_invisible": true,
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ]
+       },
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
+     ]
     }
    ],
-   "options": null,
+   "options": [
+    {
+     "label": "Centered on you",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "difficult": false,
+       "follows_owner": false,
+       "name": "World Behind the Glass"
+      },
+      {
+       "type": "state",
+       "name": "world_behind_the_glass",
+       "label": "World Behind the Glass",
+       "applies_to": "self",
+       "duration": "special",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area_source": "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass",
+        "of": [
+         "path_feature"
+        ]
+       }
+      }
+     ],
+     "area": {
+      "shape": "sphere",
+      "size_ft": 30,
+      "centered_on_self": true
+     }
+    },
+    {
+     "label": "Around a reflective surface",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "difficult": false,
+       "follows_owner": false,
+       "name": "World Behind the Glass"
+      },
+      {
+       "type": "state",
+       "name": "world_behind_the_glass",
+       "label": "World Behind the Glass",
+       "applies_to": "self",
+       "duration": "special",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area_source": "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass",
+        "of": [
+         "path_feature"
+        ]
+       }
+      }
+     ],
+     "area": {
+      "shape": "sphere",
+      "size_ft": 30,
+      "centered_on_self": false
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    },
+    {
+     "label": "Around your Reflection Double",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "difficult": false,
+       "follows_owner": false,
+       "name": "World Behind the Glass",
+       "anchor_id": "summon:reflection_double"
+      },
+      {
+       "type": "state",
+       "name": "world_behind_the_glass",
+       "label": "World Behind the Glass",
+       "applies_to": "self",
+       "duration": "special",
+       "lends_origin": {
+        "type": "origin_choice",
+        "area_source": "tianxia.tradition.spirit.mirror_speaker.feature.world_behind_the_glass",
+        "of": [
+         "path_feature"
+        ]
+       }
+      }
+     ],
+     "area": {
+      "shape": "emanation",
+      "size_ft": 30,
+      "centered_on_self": true
+     }
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1802,11 +2614,7 @@
     "source": "model_v2"
    },
    "range": null,
-   "area": {
-    "shape": "emanation",
-    "size_ft": 30,
-    "centered_on_self": true
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -1826,37 +2634,8 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "answers": [
-    {
-     "name": "The Reflection Turns",
-     "activation": {
-      "economy": "no_action",
-      "trigger_reading": {
-       "kind": "attacked",
-       "range_ft": 60,
-       "requires_mark": "Reflection Trace"
-      },
-      "trigger": "A traced creature attacks you or an ally in the Domain"
-     },
-     "cost": [],
-     "effects": [
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "attack"
-       },
-       "on": "its attacks",
-       "harmful": true,
-       "duration": "triggering_attack"
-      }
-     ],
-     "free": true,
-     "requires_state": "world_behind_the_glass",
-     "use_limit": "once_per_round"
-    }
-   ]
+   "automation_coverage": "FULL",
+   "answers": null
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.concept_of_the_missing_footstep": {
    "text_sha256": "9d2701cb5de7af9046e0a9000ef69fc047fd505260a48b575292c93402bc8be4",
@@ -1875,12 +2654,24 @@
      "follows_owner": true
     },
     {
+     "type": "ongoing",
+     "applies_to": "self",
+     "condition": "unwritten_procession",
+     "condition_label": "Your steps provoke nobody",
+     "rule": {
+      "unprovoking": true
+     },
+     "duration": "concentration"
+    },
+    {
      "type": "on_event",
      "event": "moved",
      "by": "self",
      "on": "self",
      "least": 5,
      "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "unrecorded",
      "while": "missing_footstep",
      "effects": [
       {
@@ -1888,70 +2679,303 @@
        "count": "any",
        "who": "hostile",
        "range_ft": 40,
+       "choice_name": "Unrecorded Movement",
        "effects": [
         {
          "type": "save",
          "ability": "wis",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "save_categories": [
+          "spirit_feature"
+         ],
          "on_fail": [
           {
            "type": "condition",
-           "applies_to": "target",
            "condition": "unwritten",
            "condition_label": "Unwritten",
-           "expires_on": "END_OF_CURRENT_TURN"
+           "condition_data": {
+            "bar": {
+             "attack": "source",
+             "aimed": true,
+             "fragile": "source"
+            }
+           },
+           "expires_on": "UNTIL_REMOVED",
+           "applies_to": "target"
+          },
+          {
+           "type": "mark",
+           "mark": "Witness",
+           "duration": {
+            "kind": "until_start_of_next_turn"
+           },
+           "harmful": true,
+           "applies_to": "target"
           }
          ],
-         "on_success": []
+         "applies_to": "target"
         }
        ]
       }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "by": "self",
+     "self": [
+      "not sheltered",
+      "not hidden",
+      "not obscured"
      ],
-     "limit": "once_per_turn",
-     "once_group": "concept_of_the_missing_footstep.1"
+     "while": "missing_footstep",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "choose": false,
+       "who": "hostile",
+       "range_ft": 600,
+       "requires_state": [
+        "unwritten"
+       ],
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "unwritten"
+         ],
+         "select": "any"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "on_event",
      "event": "damaged",
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "cut_action",
+     "while": "missing_footstep",
      "by": "self",
      "on": "enemy",
-     "subject": "unwritten",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "range_ft": 40,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Cut Action From Witness",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Unwritten Trace and no Reactions",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Unwritten Trace",
+             "duration": {
+              "kind": "until_removed"
+             },
+             "applies_to": "target"
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "It does not know who did it",
+           "effects": []
+          },
+          {
+           "label": "It does not know how",
+           "effects": []
+          },
+          {
+           "label": "It cannot tell anyone until your next turn",
+           "effects": []
+          }
+         ]
+        }
+       ],
+       "bearing_mark": "Witness",
+       "choice_name": "Cut Action From Witness"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
      "own_turn": true,
+     "limit": "once_per_turn",
+     "once_group": "cut_action",
+     "while": "missing_footstep",
+     "by": "self",
+     "of": [
+      "tianxia.path.spirit_awakening.feature.mind_spike"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "range_ft": 40,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Cut Action From Witness",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Unwritten Trace and no Reactions",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Unwritten Trace",
+             "duration": {
+              "kind": "until_removed"
+             },
+             "applies_to": "target"
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "It does not know who did it",
+           "effects": []
+          },
+          {
+           "label": "It does not know how",
+           "effects": []
+          },
+          {
+           "label": "It cannot tell anyone until your next turn",
+           "effects": []
+          }
+         ]
+        }
+       ],
+       "bearing_mark": "Witness",
+       "choice_name": "Cut Action From Witness"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "path_feature"
+     ],
+     "subject": "marked assassinated",
      "while": "missing_footstep",
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Cut Action From Witness",
-       "count": 1,
-       "options": [
-        {
-         "label": "Unwritten Trace and no Reactions",
-         "effects": [
-          {
-           "type": "mark",
-           "mark": "Unwritten Trace",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_removed"
-           }
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "label": "It forgets who did it",
-         "effects": []
-        }
-       ]
+       "type": "damage",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "applies_to": "target"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Assassinated",
+       "applies_to": "target"
       }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "on": "enemy",
+     "by": "self",
+     "of": [
+      "path_feature"
      ],
-     "limit": "once_per_turn",
-     "once_group": "concept_of_the_missing_footstep.2"
+     "subject": "marked assassinated",
+     "while": "missing_footstep",
+     "effects": [
+      {
+       "type": "damage",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "half": true,
+       "applies_to": "target"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "unwritten"
+       ],
+       "select": "any"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Assassinated",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "on": "enemy",
+     "by": "self",
+     "subject": "marked assassinated",
+     "while": "missing_footstep",
+     "effects": [
+      {
+       "type": "damage",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 6,
+        "sides": 8
+       },
+       "applies_to": "target"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Assassinated",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "options": null,
@@ -1987,7 +3011,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Empty Space Assassination: weapon",
@@ -2001,32 +3025,26 @@
        "optional": true
       },
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
+       "type": "granted_weapon_attack",
+       "at": "target",
        "on_hit": [
         {
          "type": "damage",
-         "weapon_damage": true
-        },
-        {
-         "type": "damage",
-         "applies_to": "target",
          "damage_types": [
           "psychic"
          ],
          "dice": {
           "count": 6,
           "sides": 8
-         }
+         },
+         "applies_to": "target"
         },
         {
          "type": "reaction_denied",
          "applies_to": "target",
          "expires_on": "END_OF_HOLDER_NEXT_TURN"
         }
-       ],
-       "on_miss": []
+       ]
       }
      ],
      "duration": {
@@ -2036,16 +3054,26 @@
      "use_limit": "once per scene",
      "once_group": "assassination",
      "range": {
-      "weapon_delivery": {
-       "kind": "any",
-       "unarmed": true
-      }
+      "kind": "feet",
+      "feet": 40
+     },
+     "target": {
+      "text": "A creature that does not notice you",
+      "requires_condition": "unwritten",
+      "kind": "enemy"
      }
     },
     {
      "name": "Empty Space Assassination: Mind Spike",
      "economy": "action",
      "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "no_opportunity_attacks": true,
+       "optional": true
+      },
       {
        "type": "save",
        "ability": "wis",
@@ -2118,6 +3146,61 @@
       "text": "A creature that does not notice you",
       "requires_condition": "unwritten"
      }
+    },
+    {
+     "name": "Empty Space Assassination: another technique",
+     "economy": "action",
+     "duration": {
+      "kind": "instant"
+     },
+     "state": "missing_footstep",
+     "use_limit": "once per scene",
+     "range": {
+      "kind": "feet",
+      "feet": 40
+     },
+     "once_group": "assassination",
+     "target": {
+      "text": "A creature that does not notice you",
+      "requires_condition": "unwritten"
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "no_opportunity_attacks": true,
+       "optional": true
+      },
+      {
+       "type": "mark",
+       "mark": "Assassinated",
+       "duration": {
+        "kind": "until_end_of_turn"
+       },
+       "harmful": true,
+       "applies_to": "target"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Empty Space Assassination",
+       "count": 1,
+       "applies_to": "self",
+       "options": [],
+       "options_from": {
+        "own": [
+         "path_feature"
+        ],
+        "cost_at_most": 5,
+        "effects": [
+         {
+          "type": "use_now",
+          "of": "$used"
+         }
+        ]
+       }
+      }
+     ]
     }
    ]
   },
@@ -2234,22 +3317,66 @@
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "modifies": "Stamina Guard"
+    "modifies": null
    },
    "text_sha256": "6d0c9d88df5445cad4c1b275aa23b37eda6e2fc3e549b9fa9741f2311894314c",
    "effects": [
     {
      "type": "path_passive",
-     "kind": "gilded_guard",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1200"
+     "kind": "guard_dice",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     }
     },
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "effects that crush, fracture, or break your bones",
-     "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:1200"
+     "type": "path_passive",
+     "kind": "safe_fall",
+     "distance_ft": 60
+    },
+    {
+     "type": "path_passive",
+     "kind": "save_advantage",
+     "against": [
+      "damage:bludgeoning"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "effects": [
+      {
+       "type": "state",
+       "name": "gilded_guard",
+       "label": "Gilded Guard",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ],
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": false,
+     "limit": "once_per_round",
+     "once_group": "gilded_bones"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.gilded_guard"
+      }
+     ],
+     "on": "self",
+     "by": "any",
+     "while": "gilded_guard"
     }
    ],
    "modifier": null,
@@ -2259,7 +3386,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.goruden.feature.radiant_fist": {
    "text_sha256": "aaab5b4ace06e1ac250635a6ce9734eb7df3cf08c1700de2a714921dc775fa5e",
@@ -2411,6 +3538,25 @@
        "formula": "pb"
       }
      ]
+    },
+    {
+     "label": "Advantage on your next Read the Treasure",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "on": "ability checks",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "roll_target": {
+        "kind": "check",
+        "next": true,
+        "checks": [
+         "Cultivation"
+        ]
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -2442,8 +3588,7 @@
     {
      "type": "ac_bonus",
      "amount": 2,
-     "duration": "triggering_attack",
-     "origin": "paths-review"
+     "duration": "triggering_attack"
     },
     {
      "type": "on_event",
@@ -2459,52 +3604,61 @@
        "type": "choose_effects",
        "name": "Reflection",
        "count": 1,
-       "result": "missed because of Qi Mirror",
        "options": [
         {
          "label": "Rebound Ray",
          "effects": [
           {
-           "type": "attack",
-           "attack_kind": "cultivation_ranged",
+           "type": "extra_targets",
+           "applies_to": "self",
+           "who": "hostile",
            "count": 1,
-           "on_hit": [
+           "range_ft": 30,
+           "effects": [
             {
-             "type": "damage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "dice_by_cl": [
-              [
-               1,
-               10,
-               2,
-               8
-              ],
-              [
-               11,
-               16,
-               3,
-               8
-              ],
-              [
-               17,
-               20,
-               4,
-               8
-              ]
-             ],
-             "formula": "key_ability_modifier",
-             "origin": "paths-review",
-             "damage_types": [
-              "force"
+             "type": "attack",
+             "attack_kind": "cultivation_ranged",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 2,
+                "sides": 8
+               },
+               "dice_by_cl": [
+                [
+                 1,
+                 10,
+                 2,
+                 8
+                ],
+                [
+                 11,
+                 16,
+                 3,
+                 8
+                ],
+                [
+                 17,
+                 20,
+                 4,
+                 8
+                ]
+               ],
+               "formula": "key_ability_modifier",
+               "damage_types": [
+                "force"
+               ],
+               "types_from": "attack",
+               "source_name": "Rebound Ray",
+               "physical_or": "force",
+               "owner_chooses_type": true
+              }
              ]
             }
-           ],
-           "on_miss": [],
-           "origin": "paths-review"
+           ]
           }
          ]
         },
@@ -2514,11 +3668,8 @@
           {
            "type": "movement",
            "applies_to": "self",
-           "flat": 0,
            "distance_ft": 5,
-           "duration": "instant",
-           "no_opportunity_attacks": true,
-           "origin": "paths-review"
+           "no_opportunity_attacks": true
           }
          ]
         },
@@ -2528,16 +3679,24 @@
           {
            "type": "temp_hp",
            "applies_to": "self",
-           "flat": 0,
-           "formula": "pb",
-           "origin": "paths-review"
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Read the Angle",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "what": "attack"
           }
          ]
         }
-       ]
+       ],
+       "result": "missed because of Qi Mirror"
       }
-     ],
-     "origin": "paths-review"
+     ]
     }
    ],
    "activation": {
@@ -2550,6 +3709,13 @@
       "attacked"
      ],
      "ranged_only": true
+    },
+    "trigger_reading": {
+     "kind": "attacked",
+     "ranged_only": true,
+     "where": {
+      "unless": "hall_of_mirrors"
+     }
     }
    },
    "cost": [
@@ -2568,7 +3734,8 @@
     "kind": "instant"
    },
    "after": "roll",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "once_group": "qi_mirror"
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.reflective_skin": {
    "text_sha256": "f1091bab318dd9cde06adf9d42b2b0b94da4b61e888c07bb6feabf295c963d9c",
@@ -2685,17 +3852,7 @@
      "duration": "concentration",
      "rule": {
       "ac": 1
-     },
-     "free_use": [
-      {
-       "of": [
-        "Qi Mirror"
-       ],
-       "once": "round",
-       "costless": true,
-       "keep_economy": true
-      }
-     ]
+     }
     },
     {
      "type": "zone",
@@ -2722,6 +3879,233 @@
        "rule": {
         "no_invisible": true
        }
+      },
+      {
+       "id": "hall_of_mirrors_lower",
+       "who": "hostile",
+       "is": "lower_cl",
+       "rule": {
+        "hiding_denied": [
+         "self"
+        ]
+       }
+      }
+     ],
+     "name": "Hall of Mirrors"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "ally",
+     "by": "enemy",
+     "margin": 2,
+     "answered_with": [
+      "tianxia.subpath.qi.mirror_cultivator.feature.hall_of_mirrors"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Reflection",
+       "count": 1,
+       "options": [
+        {
+         "label": "Rebound Ray",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "applies_to": "self",
+           "who": "hostile",
+           "count": 1,
+           "range_ft": 30,
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "cultivation_ranged",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 2,
+                "sides": 8
+               },
+               "dice_by_cl": [
+                [
+                 1,
+                 10,
+                 2,
+                 8
+                ],
+                [
+                 11,
+                 16,
+                 3,
+                 8
+                ],
+                [
+                 17,
+                 20,
+                 4,
+                 8
+                ]
+               ],
+               "formula": "key_ability_modifier",
+               "damage_types": [
+                "force"
+               ],
+               "types_from": "attack",
+               "source_name": "Rebound Ray",
+               "physical_or": "force",
+               "owner_chooses_type": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Slip Between Reflections",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Silvered Guard",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Read the Angle",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "what": "attack"
+          }
+         ]
+        }
+       ],
+       "result": "missed because of Qi Mirror"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "on": "self",
+     "by": "enemy",
+     "margin": 2,
+     "answered_with": [
+      "tianxia.subpath.qi.mirror_cultivator.feature.hall_of_mirrors"
+     ],
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Reflection",
+       "count": 1,
+       "options": [
+        {
+         "label": "Rebound Ray",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "applies_to": "self",
+           "who": "hostile",
+           "count": 1,
+           "range_ft": 30,
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "cultivation_ranged",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "dice": {
+                "count": 2,
+                "sides": 8
+               },
+               "dice_by_cl": [
+                [
+                 1,
+                 10,
+                 2,
+                 8
+                ],
+                [
+                 11,
+                 16,
+                 3,
+                 8
+                ],
+                [
+                 17,
+                 20,
+                 4,
+                 8
+                ]
+               ],
+               "formula": "key_ability_modifier",
+               "damage_types": [
+                "force"
+               ],
+               "types_from": "attack",
+               "source_name": "Rebound Ray",
+               "physical_or": "force",
+               "owner_chooses_type": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Slip Between Reflections",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Silvered Guard",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Read the Angle",
+         "effects": [
+          {
+           "type": "read_creature",
+           "applies_to": "target",
+           "what": "attack"
+          }
+         ]
+        }
+       ],
+       "result": "missed because of Qi Mirror"
       }
      ]
     }
@@ -2746,7 +4130,7 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2768,33 +4152,31 @@
        "type": "movement",
        "applies_to": "target",
        "distance_ft": 5,
-       "no_opportunity_attacks": true
+       "no_opportunity_attacks": true,
+       "where": "hall of mirrors"
       }
-     ]
+     ],
+     "activation": {
+      "needs_target": "inside hall of mirrors"
+     }
     }
    ],
    "answers": [
     {
      "activation": {
       "economy": "reaction",
-      "trigger": "A ranged attack roll targets a willing ally inside the field",
+      "trigger": "A ranged attack roll targets a willing ally inside your Hall of Mirrors",
       "trigger_reading": {
        "kind": "ally_attacked",
        "ranged_only": true,
-       "range_ft": 40,
+       "range_ft": 80,
        "where": {
-        "while": "hall_of_mirrors"
+        "while": "hall_of_mirrors",
+        "subject": "inside hall of mirrors"
        }
       }
      },
-     "cost": [
-      [
-       {
-        "resource": "qi",
-        "amount": 2
-       }
-      ]
-     ],
+     "cost": [],
      "use_limit": "once_per_round",
      "effects": [
       {
@@ -2804,7 +4186,34 @@
        "duration": "triggering_attack"
       }
      ],
-     "name": "Shared Qi Mirror"
+     "name": "Shared Qi Mirror",
+     "once_group": "qi_mirror",
+     "after": "roll"
+    },
+    {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A ranged attack roll targets you while your Hall of Mirrors stands",
+      "trigger_reading": {
+       "kind": "attacked",
+       "ranged_only": true,
+       "where": {
+        "while": "hall_of_mirrors"
+       }
+      }
+     },
+     "cost": [],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "amount": 2,
+       "duration": "triggering_attack"
+      }
+     ],
+     "name": "Field Reflection",
+     "once_group": "qi_mirror",
+     "after": "roll"
     }
    ]
   },
@@ -2880,7 +4289,6 @@
         {
          "type": "if_marked",
          "mark": "Reflection Trace",
-         "applies_to": "target",
          "effects": [
           {
            "type": "menu",
@@ -2905,14 +4313,14 @@
            "applies_to": "target",
            "flat": -10,
            "on": "walk",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Heavy Soul",
            "menu": "spiritual_pressure"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Stilled Intent",
            "menu": "spiritual_pressure"
           },
@@ -2927,7 +4335,7 @@
             }
            },
            "on": "its next attack roll",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Shaken Purpose",
            "menu": "spiritual_pressure"
           },
@@ -2935,7 +4343,7 @@
            "type": "held_at_distance",
            "applies_to": "target",
            "mode": "closer",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Repelled Heart",
            "menu": "spiritual_pressure"
           },
@@ -2955,7 +4363,7 @@
             ]
            },
            "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Opened Spirit",
            "menu": "spiritual_pressure"
           }
@@ -2964,21 +4372,21 @@
         {
          "type": "if_not_marked",
          "mark": "Reflection Trace",
-         "applies_to": "target",
          "effects": [
           {
            "type": "mark",
            "mark": "Reflection Trace",
-           "applies_to": "target",
            "duration": {
             "kind": "until_removed"
-           }
+           },
+           "applies_to": "target"
           }
          ]
         }
        ]
       }
-     ]
+     ],
+     "on": "team"
     }
    ],
    "options": null,
@@ -2988,10 +4396,17 @@
     "trigger": "A creature you can perceive targets you or an ally within 30 feet with an attack",
     "requirement": "The triggering creature or protected creature has a valid reflection you can perceive",
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "attacked",
-     "range_ft": 30
-    }
+    "trigger_reading": [
+     {
+      "kind": "attacked",
+      "range_ft": 300
+     },
+     {
+      "kind": "ally_attacked",
+      "range_ft": 30
+     }
+    ],
+    "trigger_events": null
    },
    "range": null,
    "area": null,
@@ -3014,11 +4429,109 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection": {
    "text_sha256": "c14b5d33ba937588899ac8a9b92f036e34840593fa03c449a5945902b2ce1fbb",
-   "effects": [],
+   "effects": [
+    {
+     "type": "summon",
+     "applies_to": "self",
+     "creature": "reflection_double",
+     "group": "reflection_double",
+     "count": 1,
+     "duration": "one_minute"
+    },
+    {
+     "type": "state",
+     "name": "reflection_double",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Reflection Double: your techniques may start from it",
+     "lends_origin": {
+      "type": "origin_choice",
+      "summon": "reflection_double",
+      "of": [
+       "path_feature"
+      ]
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "of": [
+      "path_feature"
+     ],
+     "near_summon": {
+      "summon": "reflection_double"
+     },
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "state",
+       "name": "image_ready",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "label": "Exchange With the Image ready"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "watcher": "any_creature",
+     "own_summon": "reflection_double",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "any",
+       "range_from_user": false,
+       "within_ft_of_first": 5,
+       "exclude_first": true,
+       "exclude_self": false,
+       "sight": false,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "save_categories": [
+          "spirit_feature"
+         ],
+         "on_fail": [
+          {
+           "type": "damage",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_types": [
+            "psychic"
+           ],
+           "applies_to": "target"
+          },
+          {
+           "type": "reaction_denied",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "applies_to": "target"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ],
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "options": null,
    "modifier": null,
    "activation": {
@@ -3051,7 +4564,101 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Move the Reflection Double",
+     "economy": "no_action",
+     "state": "reflection_double",
+     "use_limit": "once per turn",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "reflection_double",
+       "within_ft": 300,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 30
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Exchange With the Image",
+     "economy": "no_action",
+     "state": "image_ready",
+     "use_limit": "once per turn",
+     "cost": [
+      [
+       {
+        "resource": "resonance",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "swap_places",
+       "summon": "reflection_double",
+       "within_ft": 60,
+       "applies_to": "target"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.image_ready"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "name": "Dismiss the Reflection Double",
+     "economy": "no_action",
+     "state": "reflection_double",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "reflection_double",
+       "within_ft": 300,
+       "effects": [],
+       "ends": true
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.reflection_double"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.rising_tide_falling_tide": {
    "text_sha256": "217a11366d6e7731e0d62293c6477f62861349f894a6118db65175427d53a8cb",
@@ -3526,7 +5133,8 @@
          "damage_types": [
           "bludgeoning",
           "force"
-         ]
+         ],
+         "on_hit_bonus": null
         },
         {
          "type": "forced_movement",
@@ -3565,7 +5173,8 @@
          "damage_types": [
           "bludgeoning",
           "force"
-         ]
+         ],
+         "on_hit_bonus": null
         },
         {
          "type": "movement",
@@ -3576,7 +5185,7 @@
        ]
       },
       {
-       "label": "+1 AC",
+       "label": "+1 AC against it",
        "effects": [
         {
          "type": "extra_damage",
@@ -3604,17 +5213,81 @@
          "damage_types": [
           "bludgeoning",
           "force"
-         ]
+         ],
+         "on_hit_bonus": null
         },
         {
-         "type": "ac_bonus",
+         "type": "mark",
+         "mark": "Gather and Return",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Your next push goes 5 feet farther",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           1,
+           8
+          ],
+          [
+           11,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "state",
+         "name": "gather_push",
+         "label": "Next forced movement goes 5 feet farther",
          "applies_to": "self",
-         "flat": 1,
-         "duration": "until_start_of_next_turn"
+         "duration": "until_end_of_turn",
+         "passive_traits": [
+          {
+           "kind": "push_farther",
+           "distance_ft": 5,
+           "of": "any"
+          }
+         ]
         }
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.gather_push"
+      }
+     ],
+     "by": "self",
+     "on": "any",
+     "while": "gather_push"
     }
    ],
    "activation": {
@@ -3631,7 +5304,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.divination_cultivator.feature.predictive_step": {
    "text_sha256": "afb75019767e2bbee369a6a38236e5d3f5c9a14133e76c9bcb19e96b0aa17aab",
@@ -3650,7 +5323,7 @@
      "no_opportunity_attacks": true
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Warn Another",
@@ -3691,9 +5364,11 @@
      "range": {
       "kind": "feet",
       "feet": 30
-     }
+     },
+     "once_group": "predictive_step"
     }
-   ]
+   ],
+   "once_group": "predictive_step"
   }
  }
 }

@@ -39,9 +39,25 @@ def maximum(engine, actor, action, *, base=None, opportunity=False):
             base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
         elif typed.get('weapon') and int(typed.get('range_ft') or 0) > 5:
             base = max([int(base)] + [int(row['ranged_range_ft']) for row in rows if row.get('ranged_range_ft')])
+            base += farther(engine, actor)
+        elif rows and melee(action) and any(row.get('melee_plus_ft') for row in rows):
+            base = int(base) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
+        elif int(base) > 5 and suits(typed, {'reach'}) and any('reach' in (row.get('weapon_loses') or ()) for row in rows):
+            base = int(base) - 5
         if not opportunity and any(isinstance(e, dict) and e.get('shield_disc') for e in typed.get('effects') or []):
             base = int(base) + sum(int(row.get('shield_throw_ft') or 0) for row in rows)
+        if str(action.target_kind).startswith('HOSTILE'):  # "every other creature counts as 30 feet farther away from it"
+            for row in rows:
+                if row.get('farther_ft') and not row.get('farther_from'):
+                    base = max(int(base) - int(row['farther_ft']), min(int(base), int(row.get('farther_least_ft') or 0)))
     return None if base is None else int(base)
+
+
+def farther(engine, actor):
+    """The feet a condition adds to the ranges of its ranged weapon attacks (rule "ranged_plus_ft")."""
+    from .typed_executor import condition_rules
+
+    return sum(int(row.get('ranged_plus_ft') or 0) for row in condition_rules(actor, engine=engine))
 
 
 def spec_maximum(engine, actor, source, spec):
@@ -185,10 +201,10 @@ def _matches(action: Any, attacks: Any) -> bool:
         return unarmed
     if attacks == "melee":
         return True
-    if isinstance(attacks, dict) and attacks.get("groups"):
-        from .factory_compiler import in_group
+    if isinstance(attacks, dict) and attacks.get("groups"):  # weapon groups or weapon properties
+        from .event_filters import suits
 
-        return any(in_group(typed, str(group)) for group in attacks["groups"])
+        return suits(typed, set(attacks["groups"]))
     if isinstance(attacks, dict) and attacks.get("group"):
         from .factory_compiler import in_group
 
@@ -300,6 +316,13 @@ def melee_reach(engine: Any, actor: Any, *, opportunity: bool = False) -> int:
 
 
 def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if actor.conditions and len(candidate.target_ids) == 1 and candidate.target_ids[0] in engine.state.actors:
+        from .typed_executor import condition_rule_instances
+
+        for held, row in condition_rule_instances(actor):  # one creature alone counts as farther away
+            if row.get("farther_from") == "source" and held.source_actor_id == candidate.target_ids[0] and engine._distance_actor_to_actor(
+                    actor, engine.state.actors[held.source_actor_id]) + row["farther_ft"] > (maximum(engine, actor, action) or 5):
+                return False
     rule = (getattr(action, "parameters", None) or {}).get(MARK)
     if not rule:
         return None

@@ -1,13 +1,184 @@
 {
   "pack_id": "tianxia.official.c1a.canonical_typed_authority",
   "records": {
+    "FIRE_TAL_BURNING_WEAPON": {
+      "canonical_record_id": "FIRE_TAL_BURNING_WEAPON",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:65",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "level-choice"
+        ],
+        "allowed_kinds": [
+          "level_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 1,
+        "rule_id": "c1a.FIRE_TAL_BURNING_WEAPON.v1",
+        "aspect_id": "tianxia.aspect.fire"
+      }
+    },
+    "FIRE_TAL_COMBUSTIVE_STEP": {
+      "canonical_record_id": "FIRE_TAL_COMBUSTIVE_STEP",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:80",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "level-choice"
+        ],
+        "allowed_kinds": [
+          "level_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 3,
+        "rule_id": "c1a.FIRE_TAL_COMBUSTIVE_STEP.v1",
+        "aspect_id": "tianxia.aspect.fire"
+      },
+      "supplemental_record": {
+        "content_type": "talent",
+        "dependencies": [
+          "tianxia.aspect.fire"
+        ],
+        "display_name": "Combustive Step",
+        "minimum_cl": 3
+      }
+    },
+    "FIRE_TAL_FIREBALL_ART": {
+      "canonical_record_id": "FIRE_TAL_FIREBALL_ART",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:111",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "level-choice"
+        ],
+        "allowed_kinds": [
+          "level_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 5,
+        "rule_id": "c1a.FIRE_TAL_FIREBALL_ART.v1",
+        "aspect_id": "tianxia.aspect.fire"
+      }
+    },
+    "FIRE_TAL_FIRE_WARD": {
+      "canonical_record_id": "FIRE_TAL_FIRE_WARD",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:69",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "level-choice"
+        ],
+        "allowed_kinds": [
+          "level_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 2,
+        "rule_id": "c1a.FIRE_TAL_FIRE_WARD.v1",
+        "aspect_id": "tianxia.aspect.fire"
+      },
+      "supplemental_record": {
+        "content_type": "talent",
+        "dependencies": [
+          "tianxia.aspect.fire"
+        ],
+        "display_name": "Fire Ward",
+        "minimum_cl": 2
+      }
+    },
+    "FIRE_TAL_FLAME_LASH": {
+      "canonical_record_id": "FIRE_TAL_FLAME_LASH",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:60",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "ai-bootstrap-free-cl1-talent"
+        ],
+        "allowed_kinds": [
+          "ai_bootstrap_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 1,
+        "rule_id": "c1a.FIRE_TAL_FLAME_LASH.v1",
+        "aspect_id": "tianxia.aspect.fire"
+      }
+    },
+    "FIRE_TAL_HEAT_HAZE": {
+      "canonical_record_id": "FIRE_TAL_HEAT_HAZE",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:95",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "level-choice"
+        ],
+        "allowed_kinds": [
+          "level_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 4,
+        "rule_id": "c1a.FIRE_TAL_HEAT_HAZE.v1",
+        "aspect_id": "tianxia.aspect.fire"
+      },
+      "supplemental_record": {
+        "content_type": "talent",
+        "dependencies": [
+          "tianxia.aspect.fire"
+        ],
+        "display_name": "Heat Haze",
+        "minimum_cl": 4
+      }
+    },
+    "TAL_SWORD_SWORD_QI_STEP": {
+      "canonical_record_id": "TAL_SWORD_SWORD_QI_STEP",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:69",
+        "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+        "source_hash": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "level-choice"
+        ],
+        "allowed_kinds": [
+          "level_talent_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 5,
+        "rule_id": "c1a.TAL_SWORD_SWORD_QI_STEP.v1",
+        "aspect_id": "tianxia.aspect.sword"
+      }
+    },
     "tianxia.background.abandoned_orphan": {
       "canonical_record_id": "tianxia.background.abandoned_orphan",
       "publication_override": "published",
       "source": {
         "anchor": "line:14",
         "path": "authority/bible/01_cultivators_handbook/13_backgrounds.md",
-        "source_hash": "f0caa81e4e1d34219e49185aea09b0931ea098a4122a132b7cd4fcf6a4842ac2"
+        "source_hash": "9fd90d8d79dbfc93e71e1fc495c5e827b5f42749c777283237f13130918156bd"
       },
       "stage2_authority": {
         "ability_adjustment": {
@@ -451,6 +622,68 @@
         "rule_id": "c1a.tianxia.source.canon.authority.manifest.p2a.json.v1"
       }
     },
+    "tianxia.aspect.fire": {
+      "canonical_record_id": "tianxia.aspect.fire",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:1",
+        "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+        "source_hash": "22f4417b9a6456aca783103d0e2a57cf5abaffad6e97a738f74b115e4ec1de1c"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "ai-bootstrap-free-cl1-aspect",
+          "sect-trial"
+        ],
+        "allowed_kinds": [
+          "ai_bootstrap_aspect_acquisition",
+          "sect_trial_aspect_acquisition"
+        ],
+        "authority_complete": true,
+        "minimum_cl": 1,
+        "rule_id": "c1a.tianxia.aspect.fire.v1"
+      }
+    },
+    "tianxia.aspect.scoundrel": {
+      "canonical_record_id": "tianxia.aspect.scoundrel",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:1",
+        "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
+        "source_hash": "8d8bee7d58ae561d6b0656105a133e1b0bd00e263f8f9c685843e77d0099c69b"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "background-grant"
+        ],
+        "allowed_kinds": [
+          "background_aspect_acquisition"
+        ],
+        "authority_complete": true,
+        "rule_id": "c1a.tianxia.aspect.scoundrel.v1"
+      }
+    },
+    "tianxia.aspect.sword": {
+      "canonical_record_id": "tianxia.aspect.sword",
+      "publication_override": "published",
+      "source": {
+        "anchor": "line:1",
+        "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
+        "source_hash": "4ac01584014c99454e229b64cb20182325f2a2c432a7d6d97c83642292197fe7"
+      },
+      "stage2_authority": {
+        "allowed_channels": [
+          "ai-bootstrap-free-cl1-aspect",
+          "sect-trial"
+        ],
+        "allowed_kinds": [
+          "ai_bootstrap_aspect_acquisition",
+          "sect_trial_aspect_acquisition"
+        ],
+        "authority_complete": true,
+        "rule_id": "c1a.tianxia.aspect.sword.v1"
+      }
+    },
     "tianxia.subpath.qi.cinder_heart_cultivator": {
       "canonical_record_id": "tianxia.subpath.qi.cinder_heart_cultivator",
       "publication_override": "published",
@@ -503,7 +736,7 @@
   },
   "schema_version": "TianxiaFactory.TypedAuthorityPack.v1",
   "scope": "Exact C1A proof vertical slice only",
-  "seal_sha256": "82c62bb426f84fc776e517ff89be1231413a432f6b02a82ab245275951831aaa",
+  "seal_sha256": "9d1ae21e051fc12f2b83a790793baf769dbb01bbf7f7076418e100bb35d30b8e",
   "source_factory_sha256": "799d1f781067bed5b2743cc12fb7cfa81fac592e8af3d098e9572ca130766b8f",
   "version": "1.0.0"
 }

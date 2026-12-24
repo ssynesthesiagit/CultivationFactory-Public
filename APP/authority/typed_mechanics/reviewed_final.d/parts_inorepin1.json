@@ -308,7 +308,7 @@
     "concentration": false
    },
    "effects": [],
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD": {
    "text_sha256": "3ea45a235a98febae322ef984eac3ed116af82dc38c7de72a2605bcbc3ac0f64",

@@ -2,42 +2,72 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.perfect_counter_evolution": {
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Return the Lesson"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "damage_type": "force",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "0144eb5a2cd4eeab040d57b8fa05ecc312ea9270d1dcabd52f5e4b54434b7898",
    "effects": [
     {
-     "type": "path_passive",
-     "dice": {
-      "count": 4,
-      "sides": 8
-     },
+     "type": "resistance",
+     "applies_to": "self",
+     "inherit_damage_type": true,
      "damage_types": [
-      "force"
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "radiant",
+      "slashing",
+      "thunder"
      ],
-     "kind": "adaptation",
-     "role": "counter",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3272"
+     "duration": "this_attack"
+    },
+    {
+     "type": "state",
+     "name": "adapted_$triggering_type",
+     "label": "Adapted: $triggering_type",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "expires_on": "END_OF_SCENE",
+     "kept": 3,
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "damage_types": [
+         "$triggering_type"
+        ],
+        "kind": "resistance"
+       }
+      ]
+     }
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "You take a valid unadapted damage type or fail a save imposing an eligible condition."
+    "trigger": "You take a valid unadapted damage type or fail a save imposing an eligible condition.",
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "type_state": "not adapted",
+      "types": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "radiant",
+       "slashing",
+       "thunder"
+      ]
+     }
+    }
    },
    "cost": [
     [
@@ -54,7 +84,175 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Perfect Counter-Evolution: Force or Psychic",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "You take a valid unadapted damage type or fail a save imposing an eligible condition.",
+      "trigger_reading": {
+       "kind": "damaged",
+       "where": {
+        "type_state": "not adapted",
+        "types": [
+         "force",
+         "psychic"
+        ]
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "amount": 2,
+        "amount_formula": null,
+        "resource": "stamina"
+       }
+      ]
+     ],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "2*pb"
+      },
+      {
+       "type": "state",
+       "name": "adapted_$triggering_type",
+       "label": "Adapted: $triggering_type",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "expires_on": "END_OF_SCENE",
+       "kept": 3,
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "damage_types": [
+           "$triggering_type"
+          ],
+          "kind": "reduction",
+          "amount": "2*pb",
+          "once_per_round": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.body.heaven_answering_adaptive_body.feature.return_the_lesson"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "by": "self",
+        "once_group": "return_the_lesson",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ],
+          "on_hit_bonus": null
+         },
+         {
+          "type": "choose_effects",
+          "name": "Return the Lesson",
+          "count": 1,
+          "options": [
+           {
+            "label": "Push 10 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 10,
+              "direction": "away"
+             }
+            ]
+           },
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Speed 0",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "becomes": 0,
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Disadvantage on its next save",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "lesson_returned",
+              "rule": {
+               "label": "Disadvantage on its next save against Body Refining",
+               "save_against": {
+                "mode": "DISADVANTAGE",
+                "of_source": true,
+                "path_feature": true,
+                "against": [],
+                "abilities": [],
+                "next": true
+               }
+              },
+              "expires_on": "END_OF_SOURCE_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Move 10 feet",
+            "effects": [
+             {
+              "type": "movement",
+              "applies_to": "self",
+              "distance_ft": 10,
+              "no_opportunity_attacks": true
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "costs": [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        "subject": "dealt adapted|dealt remembered",
+        "limit": "once_per_turn",
+        "optional": true
+       }
+      ]
+     }
+    }
+   ]
   }
  }
 }

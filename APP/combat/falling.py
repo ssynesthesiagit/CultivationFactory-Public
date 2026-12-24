@@ -24,7 +24,7 @@ class Fall:
 
 
 def supported(engine, actor, position=None):
-    """The ground or the top of an explicitly finite solid terrain column.
+    """The ground, a raised structure one can walk on, or the top of an explicitly finite solid terrain column.
 
     Support is a pure query over one projected creature and one square. A
     read-only frame shares it between the route check and every later quote that
@@ -39,6 +39,9 @@ def supported(engine, actor, position=None):
 def _supported(engine, actor, position):
     position = position or actor.position
     if position.z == 0:
+        return True
+    from .roof_movement import on_walkway
+    if on_walkway(engine, position):
         return True
     from .terrain_materials import supported as material_support
     if material_support(engine, actor, position):
@@ -146,18 +149,23 @@ def settings(actor):
             any(data.get("fall_lands_upright") for data in held))
 
 
-def cushion(engine, actor):
+def cushion(engine, actor, distance):
     """(feet of a fall that do not count, damage taken off it): the rules ``fall_ignored_ft`` and ``fall_damage_less``
-    (a number or a formula of whoever grants it) of its conditions and the areas it is in."""
+    (a number or a formula of whoever grants it) of its conditions and the areas it is in. A fall its trait ``safe_fall``
+    covers does not count at all."""
     from .needle import numbers_of
+    from .source_compilation import _traits
     from .typed_executor import condition_rule_instances, formula_value
+    from .unmaking import cultivation_level
 
     feet, less = 0, 0
     for held, rule in condition_rule_instances(actor):
         rule = {**(held.data or {}), **rule}
-        feet = max(feet, rule.get("fall_ignored_ft") or 0)
-        if rule.get("fall_damage_less"):
-            less += formula_value(rule["fall_damage_less"], numbers_of(engine, engine.state.actors[held.source_actor_id]))[0]
+        value = lambda key: formula_value(rule[key], numbers_of(engine, engine.state.actors[held.source_actor_id]))[0] if rule.get(key) else 0  # noqa: E731
+        feet, less = max(feet, value("fall_ignored_ft")), less + value("fall_damage_less")
+    if any(distance <= row["distance_ft"] for row in _traits(engine, actor, "safe_fall")):
+        feet = distance
+    less += sum(row["per_cl"] * cultivation_level(engine, actor) for row in _traits(engine, actor, "fall_damage_less"))
     return feet, less
 
 
@@ -307,13 +315,14 @@ def _fall(engine, actor, cause, intent, dice=None):
     destination = actor.position
     amount = 0
     if not immune:
-        ignored, less = cushion(engine, actor)
+        from .typed_executor import condition_rules
+        ignored, less = cushion(engine, actor, distance)
         counted = distance - ignored
         if counted >= 10:
             roll = engine.roller.roll(DiceSpec(count=dice[0], sides=dice[1]) if dice else DiceSpec(count=min(20, counted//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
             engine._record_roll(roll)
             engine._append_event("DAMAGE_ROLLED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload=roll.model_dump(mode="json"))
-            amount = max(0, roll.total - less)
+            amount = max(0, roll.total - less) // (2 if any(rule.get("fall_damage_half") for rule in condition_rules(actor)) else 1)
     prior = (getattr(engine, "_fall_packet", None), getattr(engine, "_fall_land_prone", True), getattr(engine, "_fall_damage_taken", 0))
     engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = Fall(actor.entity_id, distance, cause), not upright, amount
     # A fall commits its damage outside the typed executor, so it opens the same transient frames a

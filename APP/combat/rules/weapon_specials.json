@@ -263,15 +263,20 @@
     "chang_qiang",
     "gang_cha"
    ],
+   "greatblade": [
+    "zhan_ma_dao"
+   ],
    "sword": [
     "jian",
     "duan_jian",
-    "zhan_ma_dao"
+    "zhan_ma_dao",
+    "dao"
    ],
    "saber": [
     "dao",
     "duan_dao",
-    "hu_die_dao"
+    "hu_die_dao",
+    "liu_ye_dao"
    ],
    "staff": [
     "gun",

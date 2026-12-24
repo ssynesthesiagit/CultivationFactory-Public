@@ -401,7 +401,7 @@ def _paid(engine, owner):
     if owner.actor is not None and owner.payments:
         from .typed_reactions import on_event
         on_event(engine, {"kind": "paid", "actor": owner.actor, "subject": owner.actor, "source_id": owner.source_id,
-                          "spent": tuple(sorted(owner.payments))})
+                          "spent": tuple(sorted(owner.payments)), "amounts": dict(owner.payments)})
 
 
 @contextmanager
@@ -511,7 +511,7 @@ def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: A
     ys = range(max(0, actor.position.y - reach), min(engine.grid.height, actor.position.y + reach + 1))
     xs = range(max(0, actor.position.x - reach), min(engine.grid.width, actor.position.x + reach + 1))
     heights = range(max(0, actor.position.z - reach), actor.position.z + reach + 1) if include_altitude else standing_levels(engine)
-    anchors = landing_cells(engine, actor, action)
+    anchors = landing_cells(engine, actor, action, where)
     if anchors is None:
         spots = ((x, y, z) for y in ys for x in xs for z in heights)
     else:  # a printed anchor rule: walk only its cells, in the same (y, x, z) order
@@ -538,20 +538,26 @@ def _areas_named(engine: Any, actor: Any, name: str) -> list[Any]:
     return [zone for owner in engine.state.actors.values() if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, name)]
 
 
-def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
+def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None) -> frozenset | None:
     """The finite set of (x, y, z) cells printed anchor rules allow this teleport to land in, or None (no anchor rule).
 
     A ``teleport_landing_cells`` provider answers for its own ability ("lands only next to a creature bearing your
     Blood Thread") with the (x, y, z) cells that rule allows, or None; cells past the map edge are dropped here, once. The landing queries then walk only those cells instead
     of every square in reach; several answers intersect.
     """
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    where = where or teleport_requirement(typed) or ""
+    if not isinstance(where, str):  # a list of places: landing_allowed reads each square against it
+        return None
+    if "|" in where:  # any of these places
+        return frozenset().union(*(_landing_cells(engine, actor, action, one) or () for one in where.split("|")))
+    return _landing_cells(engine, actor, action, where)
+
+
+def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozenset | None:
     from . import zones
     from .gate2_runtime_models import Position
 
-    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
-    where = teleport_requirement(typed) or ""
-    if not isinstance(where, str):  # a list of places: landing_allowed reads each square against it
-        return None
     if where.startswith("next_to:"):  # "a space adjacent to any Bloodied creature": next to one in any of these states
         from .event_filters import _in_state
         from .target_knowledge import can_see
@@ -567,12 +573,15 @@ def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
 
         return frozenset((cell.x + dx, cell.y + dy, cell.z) for cell in mark_cells(engine, actor, where[len("marked:"):])
                          for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+    if where == "origin":  # where the technique or attack in flight starts from
+        from .action_geometry import point
+
+        start = point(engine, actor)
+        return frozenset({(start.x, start.y, start.z)})
     if where == "remains":  # next to any of them
-        from .area_safety import remains
-        from .spatial_areas import actor_positions
-        return frozenset((at.x + dx, at.y + dy, at.z) for other in remains(engine, actor) for at in actor_positions(engine, other)
-                         for dx in (-1, 0, 1) for dy in (-1, 0, 1))
-    if where and where not in ("beside_ally", "darkness", "shadowed") and not where.startswith(("beside:", "within_5:")):
+        from .area_safety import beside_remains
+        return beside_remains(engine, actor)
+    if where and where not in ("beside_ally", "darkness", "shadowed", "across a threshold") and not where.startswith(("beside:", "within_5:")):
         return frozenset((c.x, c.y, z) for zone in _areas_named(engine, actor, where) for c in zone.affected_cells
                          for z in standing_levels(engine) if zones._inside(engine, actor, zone, position=Position(x=c.x, y=c.y, z=z)))
     if not where.startswith(("beside:", "within_5:")):
@@ -591,16 +600,29 @@ def landing_cells(engine: Any, actor: Any, action: Any) -> frozenset | None:
     # From beside one of the mover's own anchors to beside another. The row's reach is the printed distance between
     # the two anchors plus the 5 feet allowed at each end.
     from .typed_executor import teleport_reach
-    named = where[7:].replace("_", " ")
+    team, named = where[7:].startswith("allied "), where[7:].removeprefix("allied ").replace("_", " ")  # "between their ally's anchors"
     # An area (or a summoned creature) that counts as one of the anchors is an anchor in each of its squares.
-    anchors = [cell for zone in zones.owned(engine, actor, named)
+    anchors = [cell for zone in (_areas_named if team else zones.owned)(engine, actor, named)
                for cell in (zone.affected_cells if (zone.trigger_profile.get("profile") or {}).get("counts_as") else (zone.center,))]
     anchors += [creature.position for creature in summons.counted_as(engine, actor, named)]
     from .event_filters import _in_state
     anchors += [holder.position for holder in engine.state.actors.values() if holder.active and _in_state(engine, actor, holder, where[7:])]
     between = (teleport_reach(engine, actor, action) or 0) - 10
-    ends = [second for second in anchors for first in anchors
-            if first != second and engine.grid.distance_ft(actor.position, first) <= 5 and engine.grid.distance_ft(first, second) <= between]
+    apart = engine.grid.distance_ft
+    links = next((row["links"] for row in action.parameters["typed"].get("effects") or [] if row.get("links")), None)  # "Connected": [[state of the mover, feet], ...]
+
+    def linked(first: Any) -> list[Any]:
+        """The anchors a chain of links, none longer than the printed distance, joins to this one."""
+        if not links:
+            return anchors
+        hop = next(feet for state, feet in links if not state or _in_state(engine, actor, actor, state))
+        chain = [first]
+        for at in chain:
+            chain += [cell for cell in anchors if cell not in chain and apart(at, cell) <= hop]
+        return chain
+
+    ends = [second for first in anchors if apart(actor.position, first) <= 5 for second in linked(first)
+            if first != second and apart(first, second) <= between]
     return frozenset((end.x + dx, end.y + dy, end.z) for end in ends for dx in (-1, 0, 1) for dy in (-1, 0, 1))
 
 
@@ -633,7 +655,7 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     from . import falling, senses, zones, motion
     if cell is None or cell == actor.position or engine.grid.distance_ft(actor.position, cell) > feet:
         return False
-    if not anchors_checked and (anchors := landing_cells(engine, actor, action)) is not None \
+    if not anchors_checked and (anchors := landing_cells(engine, actor, action, where)) is not None \
             and (cell.x, cell.y, cell.z) not in anchors:
         return False
     if not volume_checked:
@@ -688,7 +710,9 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         return motion.obscured(engine, actor) and motion.obscured_at(engine, cell)
     if where == "shadowed":
         return motion.obscured_at(engine, cell)
-    if where and (where == "remains" or where.startswith(("beside:", "next_to:", "marked:"))):
+    if where == "across a threshold":
+        return zones.crosses_threshold(engine, actor, actor.position, cell)
+    if where and (where in ("remains", "origin") or where.startswith(("beside:", "next_to:", "marked:"))):
         return True  # the anchor cells above are the whole rule
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
@@ -868,7 +892,7 @@ def map_pick(engine: Any, choice: dict, context: dict) -> dict | None:
 
 
 def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter: Any = None,
-                    payment_on_accept: bool = False) -> "Destination":
+                    payment_on_accept: bool = False, where: Any = None) -> "Destination":
     """Ask who is asking where to land; ``Destination`` says the square and whether anyone was asked.
 
     Shared by every self-teleport: combat/typed_executor.py ``block_movement`` calls it when a self-scoped
@@ -879,7 +903,7 @@ def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter:
     caller's own behaviour, so saved fights replay unchanged. Declining stays put; payment_on_accept says the
     caller pays only if the destination is accepted, rather than spending the cost either way.
     ``asked`` tells the caller which of the two happened, so it can word its line for the case that really occurred.
-    One hop is asked once, however many rows spell it out (see ``hop_key``).
+    One hop is asked once, however many rows spell it out (see ``hop_key``). ``where``: the row's own place.
     """
     from .needle import CHOICE, answered, ask, cell_id, checkpoint_id, position_of
 
@@ -896,7 +920,7 @@ def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter:
     # fights replay unchanged. Same test combat/gate2_engine.py uses for "explicit player movement".
     if not player_controls(engine, actor):
         return nothing
-    cells = destinations(engine, actor, int(reach), where=teleport_requirement(ctx.typed), action=ctx.action)
+    cells = destinations(engine, actor, int(reach), where=where or teleport_requirement(ctx.typed), action=ctx.action)
     if destination_filter is not None:
         cells = [cell for cell in cells if destination_filter(cell)]
     if not cells:
@@ -968,7 +992,7 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
                  name=name, prompt=f"{opening} {actor.display_name} may teleport up to {feet} feet to a square it can see (or stay where it is).")
     if not chosen:
         return False
-    moved = replace(ctx, destination=position_of(chosen[0]))
+    moved = replace(ctx, destination=position_of(chosen[0]), hop_destination={}, hop_completed=set())  # asked for on its own: a hop of its own
     if player_controls(ctx.engine, actor):
         moved.hop_destination[hop_key(moved, feet)] = Destination(moved.destination, True)
     run_effects(moved, [{"type": "teleport", "applies_to": "self", "distance_ft": feet, "evidence": row.get("evidence") or f"teleport up to {feet} feet"}])

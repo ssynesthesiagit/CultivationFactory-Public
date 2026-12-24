@@ -137,7 +137,7 @@ def restore_encounter_death_saves(actor: Any, record: dict[str, int]) -> None:
 def reduce_to_dying(engine: Any, target: Any, source_id: str, actor_id: str, *, failures: int = 0) -> None:
     """Printed HP reduction (not damage), with explicit severe-dying progress.
 
-    Used by Cultivation Severance and Final Sentence: Death. No mitigation,
+    The typed effect ``reduce_to_zero``. No mitigation,
     Temporary HP absorption or damage riders apply to a direct HP reduction.
     Native HP and lifecycle receipts survive continuation and mechanical replay.
     Without an explicit source caller this helper has no effect.
@@ -209,11 +209,17 @@ def wants_dying(engine: Any, target: Any) -> bool:
 
 
 def _can_rise(engine: Any, actor: Any) -> dict[str, Any] | None:
-    """The "rises" row (spend a resource at 0 Hit Points to get up, once a fight) while it can still be used."""
-    row = rows(engine, actor).get("rises")
-    if not row or actor.turn_flags.get(ROSE) or is_dead(actor) or actor.resources.get(row["resource_id"], 0) < row["amount"]:
+    """A "rises" row (spend a resource at 0 Hit Points to get up, once a fight) that can still be used. ``while``: only in that state."""
+    if is_dead(actor):
         return None
-    return row
+    return next((row for row in _rises(engine, actor) if not actor.turn_flags.get(f"{ROSE}:{row['feature_id']}")
+                 and actor.resources.get(row.get("resource_id"), 0) >= row.get("amount", 0)
+                 and (not row.get("while") or typed_executor.active(engine, actor, row["while"]))), None)
+
+
+def _rises(engine: Any, actor: Any) -> list[dict[str, Any]]:
+    return [row for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, [])
+            if row.get("block") == BLOCK and row.get("kind") == "rises"]
 
 
 def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
@@ -227,10 +233,15 @@ def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
                       labels={"rise": f"Use {name} to get back up"}, prompt=f"{name}: get back up from 0 HP?",
                       name=name, feature_id=source, allow_decline=True, automatic=automatic, target_id=actor.entity_id):
         return False
-    actor.turn_flags[ROSE] = True
+    actor.turn_flags[f"{ROSE}:{source}"] = True
     with activation(engine, actor, source):
-        engine._spend_resource(actor, row["resource_id"], row["amount"], source)
-        heal_to(engine, actor, row["heal"], source, actor.entity_id)
+        if row.get("amount"):
+            engine._spend_resource(actor, row["resource_id"], row["amount"], source)
+        if row.get("heal"):
+            heal_to(engine, actor, row["heal"], source, actor.entity_id)
+        if row.get("effects"):  # what this way of getting up does besides, or in place of, a fixed amount
+            from .typed_reactions import _run_generic_effects
+            _run_generic_effects(engine, actor, None, row, row["effects"])
     if not actor.active or is_dead(actor) or actor.current_hp <= 0:
         return True  # healing was prevented or spent: the price stays paid
     actor.action_available = actor.bonus_action_available = actor.reaction_available = True
@@ -241,12 +252,13 @@ def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 
 def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None:
-    if not wants_dying(engine, target):
+    stable = any(rule.get("stable") for rule in typed_executor.condition_rules(target))  # an effect on it keeps it stable
+    if not stable and not wants_dying(engine, target):
         return None
     _set_record(target, 0, 0)
     engine._apply_condition(target, UNCONSCIOUS, source_id, target.entity_id, expires_on="UNTIL_REMOVED",
                             data={"label": "Unconscious at 0 HP"})
-    return "DYING"
+    return "STABLE" if stable else "DYING"
 
 
 def fall_unconscious(engine: Any, target: Any, source_id: str) -> None:
@@ -352,7 +364,8 @@ def die(engine: Any, target: Any, cause: str, source_id: str) -> None:
     keeps its soul for a soul-return talent gets the first word; else it leaves the map."""
     if not target.active or is_dead(target):
         return
-    for _, rule in _HANDLERS:
+    held = any(rule.get("soul_held") for rule in typed_executor.condition_rules(target, engine=engine))  # its soul is caught: nothing calls it back
+    for _, rule in _HANDLERS if not held else ():
         if rule(engine, target, cause, source_id):
             _prevented(engine, target, cause)
             return
@@ -654,7 +667,9 @@ def _roll_save(engine: Any, target: Any, source_id: str):
     modes = _modes(target, engine)
     advantage, disadvantage = any(m == "ADVANTAGE" for m, _ in modes), any(m == "DISADVANTAGE" for m, _ in modes)
     mode = "ADVANTAGE" if advantage and not disadvantage else "DISADVANTAGE" if disadvantage and not advantage else "NORMAL"
-    roll = engine.roller.d20(modifier=0, actor_id=target.entity_id, reason="SAVE:death", mode=mode)
+    with engine.d20_scope({"kind": "save", "actor_id": target.entity_id, "target_id": target.entity_id, "source_id": source_id, "ability": "",
+                           "dc": DC, "reason": "SAVE:death"}):
+        roll = engine.roller.d20(modifier=0, actor_id=target.entity_id, reason="SAVE:death", mode=mode)
     engine._record_roll(roll)
     natural = int(roll.natural_result or 0)
     success = natural == 20 or (natural != 1 and roll.total >= DC)
@@ -709,6 +724,9 @@ def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -
         note(engine, source_id, target, f"{target.display_name} is dying: death saving throw 1d20 [{natural}] — failure ({ok} successes, {min(bad, FAILURES)} failures){'; a natural 1 counts as two failures' if natural == 1 else ''}.")
     else:
         note(engine, source_id, target, f"{target.display_name} fails a death saving throw ({min(bad, FAILURES)}/{FAILURES}).")
+    from . import typed_reactions
+
+    typed_reactions.on_creature_event(engine, target, "death_save_failed")
     _settle(engine, target, source_id)
 
 
@@ -750,12 +768,12 @@ def _turn_start(engine: Any, actor: Any) -> None:
         if actor.active and not is_dead(actor) and actor.current_hp > 0:
             actor.action_available = actor.bonus_action_available = actor.reaction_available = True
             actor.movement_remaining_ft = engine._effective_speed(actor)
-    own = rows(engine, actor).get("rises")
-    if own and actor.active and not is_dead(actor):
+    if actor.active and not is_dead(actor):
         if actor.current_hp > 0:  # up at the start of its turn: it regenerates; at 0 it may pay to rise instead
-            if own.get("regain") and actor.current_hp < actor.maximum_hp:
-                heal_to(engine, actor, own["regain"], own["feature_id"], actor.entity_id)
-        elif actor.life_state in ("DYING", "STABLE") and _can_rise(engine, actor) and _rise(engine, actor, own):
+            for own in _rises(engine, actor):
+                if own.get("regain") and actor.current_hp < actor.maximum_hp:
+                    heal_to(engine, actor, own["regain"], own["feature_id"], actor.entity_id)
+        elif actor.life_state in ("DYING", "STABLE") and (own := _can_rise(engine, actor)) and _rise(engine, actor, own):
             return
     if actor.active and actor.life_state == "DYING" and not is_dead(actor):
         death_save(engine, actor, "system:death_save")
@@ -860,6 +878,8 @@ def _on_damage(engine: Any, kwargs: dict[str, Any]) -> None:
                     # yet, so its own settlement keeps the flag.
                     _settle(engine, target, "system:damage")
             continue
+        if any(rule.get("death_saves_held") for rule in typed_executor.condition_rules(target)):
+            continue
         if target.life_state is None:
             # It has just gone to 0: the damage left over decides whether that is an outright death (2024: at least its maximum).
             if target.current_hp == 0 and before is not None and wants_dying(engine, target) and hp_damage - int(before) >= massive(engine, target):
@@ -867,7 +887,7 @@ def _on_damage(engine: Any, kwargs: dict[str, Any]) -> None:
             continue
         if damage_taken >= massive(engine, target):
             target.turn_flags[DOOMED] = "massive damage"
-        else:
+        elif not any(rule.get("stable") for rule in typed_executor.condition_rules(target)):
             record = _record(target)
             if target.life_state == "STABLE":
                 engine._remove_condition(target, RECOVERY, "system:damage")
@@ -1073,6 +1093,14 @@ def stabilize_effect(ctx: Any, eff: dict[str, Any]) -> None:
             ctx.rider(f"{subject.display_name} is stable.")
 
 
+def unstable(ctx: Any, eff: dict[str, Any]) -> None:
+    """Whoever is Stable is Dying again and rolls its death saves anew."""
+    for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+        if subject.life_state == "STABLE":
+            ctx.engine._remove_condition(subject, RECOVERY, ctx.source)
+            ctx.engine._set_life_state(subject, "DYING", ctx.source)
+
+
 def soul_seal(ctx: Any, eff: dict[str, Any]) -> None:
     """Yellow-Spring Refusal Seal: "A creature can benefit from only one Yellow-Spring Refusal Seal at a time"; it lasts until the
     target finishes a long rest, so for the fight."""
@@ -1089,13 +1117,31 @@ def soul_seal(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
-    """Quiet Burial: "let one dying creature within reach immediately make a death saving throw with Advantage"."""
+    """Quiet Burial: "let one dying creature within reach immediately make a death saving throw with Advantage". ``result``:
+    "failure": it fails one without a roll; "erase": its latest failure is ignored."""
     for subject in typed_executor._default_subject(ctx, eff, harmful=False):
+        if subject is not None and eff.get("result"):
+            if eff["result"] == "failure":
+                add_failed_death_save(ctx.engine, subject, ctx.source)
+            else:
+                erase_failed_death_save(ctx.engine, subject, ctx.source, ctx.actor.entity_id)
+            continue
         if subject is None or subject.life_state != "DYING" or is_dead(subject):
             continue
         ctx.engine._apply_condition(subject, MODE, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
                                     data={"rule": {"death_save_mode": {"mode": "ADVANTAGE", "first": True}}, "label": "Advantage on the next death saving throw"})
         death_save(ctx.engine, subject, ctx.source)
+
+
+def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
+    """"It is reduced to 0 Hit Points and suffers two failed death saves" (``failures``), or ``dies`` outright."""
+    for subject in typed_executor._default_subject(ctx, eff, harmful=True):
+        if subject is None or not subject.active or is_dead(subject):
+            continue
+        if eff.get("dies") or not wants_dying(ctx.engine, subject):
+            die(ctx.engine, subject, ctx.action.display_name, ctx.source)
+        else:
+            reduce_to_dying(ctx.engine, subject, ctx.source, ctx.actor.entity_id, failures=int(eff.get("failures") or 0))
 
 
 def give_death_save_mode(ctx: Any, effect_row: dict[str, Any], mode: str, first: bool) -> None:

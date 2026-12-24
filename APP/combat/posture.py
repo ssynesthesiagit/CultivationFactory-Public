@@ -39,7 +39,10 @@ def prone_conditions(actor):
 
 def walking_extra(engine, actor):
     """Condition-defined extra feet per foot walked; duplicate conditions do not stack."""
+    from .source_compilation import has_trait
     from .typed_executor import condition_rules
+    if has_trait(engine, actor, 'free_crawl'):
+        return 0
     return max((int(row.get('walking_extra_cost', 0)) for row in condition_rules(actor)), default=0)
 
 
@@ -117,6 +120,9 @@ def stand_up(engine, actor, *, source_id=SOURCE, cost=None, ignore_speed=False):
     engine._append_event('STOOD_UP', source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
         payload={'movement_before': before, 'movement_after': actor.movement_remaining_ft, 'cost_ft': cost,
                  'log': f'{actor.display_name} stands up, spending {cost} feet of movement.'})
+    from .typed_reactions import on_creature_event
+
+    on_creature_event(engine, actor, "stood_up", source_id=source_id)
     return True
 
 

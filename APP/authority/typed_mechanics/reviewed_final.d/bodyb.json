@@ -121,7 +121,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique": {
    "text_sha256": "51cf05515651b8f64f65547738c1e3713424840cb8a89a4887127eafa5d5ec3e",
@@ -183,7 +183,7 @@
    "notes": [
     "Not typed in this row: Wall Stunt (authority/bible/02_aspects_of_the_dao/04_athletics.md:61)."
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -443,14 +443,34 @@
        "applies_to": "self",
        "distance_ft": 15
       }
+     ],
+     "actor": "larger 0"
+    },
+    {
+     "type": "target_reaction",
+     "applies_to": "target",
+     "options": [
+      {
+       "label": "Boost 15 feet",
+       "of_user": true,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 15
+        }
+       ]
+      }
      ]
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "free_action",
     "trigger": null,
     "modifies": null,
-    "trigger_reading": null
+    "trigger_reading": null,
+    "source": "reviewed",
+    "button": true
    },
    "cost": [],
    "duration": {
@@ -458,7 +478,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Unwilling Boost",
@@ -467,7 +487,10 @@
       "trigger": "An Opportunity Attack misses you",
       "trigger_reading": {
        "kind": "missed",
-       "opportunity": true
+       "where": {
+        "opportunity": true,
+        "actor": "larger 0"
+       }
       }
      },
      "effects": [
@@ -478,7 +501,16 @@
       }
      ]
     }
-   ]
+   ],
+   "range": {
+    "kind": "feet",
+    "feet": 5
+   },
+   "target": {
+    "kind": "ally",
+    "count": 1
+   },
+   "options": null
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#whirlwind_flip": {
    "text_sha256": "bc138ac5dc7383ad19bf4506f89b5d0ec78522d90103eee1032a98d93f1ec807",
@@ -690,13 +722,21 @@
   "TAL_FLOWING_RIVER_LOW_RIVER_STANCE": {
    "text_sha256": "10ee23b5d28b404bb07cbba68deaee86fd2fa0488cdfa931cf3e81e22ad1a00e",
    "modifier": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "prone",
+     "applies_to": "self",
+     "duration": "until_removed"
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "cost": [],
    "duration": {
@@ -704,7 +744,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#river_crossing_step": {
    "text_sha256": "ddf42eb19f206f8392619aee10d9e8778136eaa1104e189d6efe42a856976a7f",
@@ -1829,24 +1872,46 @@
        ]
       },
       {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "attack",
-        "next": true
-       },
-       "on": "its next attack",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "concentration",
-        "next": true
-       },
-       "on": "its next concentration",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "type": "choose_effects",
+       "name": "Disruptive Harmony",
+       "count": 1,
+       "result": "is thrown off",
+       "options": [
+        {
+         "label": "Disadvantage on its attack or Concentration roll",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "attack",
+            "next": true
+           },
+           "on": "its next attack",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "concentration",
+            "next": true
+           },
+           "on": "its next concentration",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Your side has Advantage on saves against that technique",
+         "effects": [
+          {
+           "type": "lessen_technique",
+           "save_mode": "ADVANTAGE"
+          }
+         ]
+        }
+       ]
       }
      ],
      "on_success": []
@@ -2598,7 +2663,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
    "text_sha256": "a1c9c07048e005edd0b654b39040d627f795f8ac4235255784357c9471da134e",

@@ -505,9 +505,6 @@
      "type": "on_event",
      "event": "damaged",
      "by": "self",
-     "of": [
-      "SAND_BASE_SCOURING_HAND"
-     ],
      "subject": "buried",
      "effects": [
       {
@@ -1538,7 +1535,8 @@
        "buff",
        "invisible",
        "teleport",
-       "swap_places"
+       "swap_places",
+       "cost_reduction"
       ]
      }
     },
@@ -1781,7 +1779,7 @@
         "save_against": {
          "mode": "ADVANTAGE",
          "against": [
-          "teleportation",
+          "unwilling_spatial_transport",
           "banishment",
           "forced_transformation",
           "possession"
@@ -2009,7 +2007,7 @@
              "save_against": {
               "mode": "ADVANTAGE",
               "against": [
-               "teleportation",
+               "unwilling_spatial_transport",
                "banishment",
                "forced_transformation",
                "possession"
@@ -2208,7 +2206,7 @@
              "save_against": {
               "mode": "ADVANTAGE",
               "against": [
-               "teleportation",
+               "unwilling_spatial_transport",
                "banishment",
                "forced_transformation",
                "possession"
@@ -3627,7 +3625,8 @@
      "type": "state",
      "name": "sovereign_weight_incarnation",
      "applies_to": "self",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "leap_ft": 40
     },
     {
      "type": "size_change",
@@ -3703,7 +3702,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "7067140a2c85b82cef201d3c670fef85a21f1a1f7e027be824c895292e238f22",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4166,7 +4165,113 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c47bf33068b948cab131d315817ca21a2c1aa70185dd82351140e37ce16cfcd3",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_BRUTE_DOMINOES"
+     ],
+     "from_cl": 7,
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "collided",
+        "effects": [
+         {
+          "type": "contest_against",
+          "applies_to": "target",
+          "harmful": true,
+          "actor_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "target_check": {
+           "options": [
+            {
+             "kind": "check",
+             "ability": "STR",
+             "skill": "Athletics",
+             "label": "Strength (Athletics)"
+            },
+            {
+             "kind": "check",
+             "ability": "DEX",
+             "skill": "Acrobatics",
+             "label": "Dexterity (Acrobatics)"
+            }
+           ]
+          },
+          "on_success": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           },
+           {
+            "type": "extra_targets",
+            "applies_to": "target",
+            "chain": true,
+            "stops_unless": "prone",
+            "who": "hostile",
+            "count": 20,
+            "range_from_user": false,
+            "sight": false,
+            "within_ft_of_first": 5,
+            "choose": false,
+            "effects": [
+             {
+              "type": "contest_against",
+              "applies_to": "target",
+              "harmful": true,
+              "actor_check": {
+               "kind": "check",
+               "ability": "STR",
+               "skill": "Athletics",
+               "label": "Strength (Athletics)"
+              },
+              "target_check": {
+               "options": [
+                {
+                 "kind": "check",
+                 "ability": "STR",
+                 "skill": "Athletics",
+                 "label": "Strength (Athletics)"
+                },
+                {
+                 "kind": "check",
+                 "ability": "DEX",
+                 "skill": "Acrobatics",
+                 "label": "Dexterity (Acrobatics)"
+                }
+               ]
+              },
+              "on_success": [
+               {
+                "type": "condition",
+                "condition": "prone",
+                "applies_to": "target"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "by": "self",
+        "of": [
+         "shove"
+        ],
+        "about": "struck",
+        "limit": "none"
+       }
+      ]
+     }
+    }
+   ]
   },
   "TAL_BRUTE_FOLLOW_THROUGH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -5636,56 +5741,6 @@
          "type": "remove_condition",
          "applies_to": "target",
          "condition": "restrained"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "any",
-         "count": "all",
-         "categories": [
-          "ongoing_damage_or_forced_movement"
-         ],
-         "on_success": "end"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "any",
-         "count": "all",
-         "categories": [
-          "ongoing_damage_or_forced_movement"
-         ],
-         "on_success": "end"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "any",
-         "count": "all",
-         "categories": [
-          "ongoing_damage_or_forced_movement"
-         ],
-         "on_success": "end"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "any",
-         "count": "all",
-         "categories": [
-          "ongoing_damage_or_forced_movement"
-         ],
-         "on_success": "end"
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "any",
-         "count": "all",
-         "categories": [
-          "ongoing_damage_or_forced_movement"
-         ],
-         "on_success": "end"
         },
         {
          "type": "end_effect",
