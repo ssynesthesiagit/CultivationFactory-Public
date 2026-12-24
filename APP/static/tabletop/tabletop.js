@@ -105,7 +105,7 @@ const preferenceStorage = browserStorage("localStorage");
 const fogMemoryStore = createFogMemoryStore({
   storage: preferenceStorage,
   backend: indexedMemoryBackend(browserStorage("indexedDB")),
-  onReady: () => { if (app.state) render(app.state); },
+  onReady: () => { app.explored = null; if (app.state) render(app.state); },  // paint the saved squares, not the empty first answer
   onError: () => toast("Remembered squares could not be saved on this device. Keep this tab open; reloading may lose recent memories. Free browser storage to save them.", true),
 });
 function readPreference(key) {

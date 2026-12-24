@@ -674,7 +674,7 @@ def check_against(ctx: Any, eff: dict[str, Any]) -> None:
         data={"rule": {"check_against": {"abilities": list(eff.get("abilities") or []),
               **({"skills": list(eff["skills"])} if eff.get("skills") else {}),
               "against": list(eff.get("against") or []), "mode": str(eff.get("mode") or "ADVANTAGE")}},
-              "label": str(eff.get("evidence") or "Scoped check mode")})
+              "label": ctx.action.display_name})
 
 
 def escape_skill_metadata(eff: dict[str, Any]) -> dict[str, Any]:
