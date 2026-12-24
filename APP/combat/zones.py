@@ -922,7 +922,7 @@ def _current_inside_grants(engine: Any, actor: ActorState) -> dict[str, tuple[Zo
             rows = [row for row in rows if within or row.get("beside") and touches(engine, actor, [zone])]
             if not rows:
                 continue
-            if not subject_allowed(engine, zone, actor) or cut_off(engine, zone, actor):
+            if cut_off(engine, zone, actor):
                 continue
             order =int(zone.zone_id.rsplit(":", 1)[-1]) if zone.zone_id.rsplit(":", 1)[-1].isdigit() else 0
             technique = concentration.technique_of(engine, zone.source_definition_id)
@@ -1565,13 +1565,13 @@ def _turn_key(engine: Any) -> int:
     return engine.state.round_number * 1000 + engine.state.current_slot_index
 
 
-def subject_allowed(engine: Any, zone: ZoneState, creature: ActorState) -> bool:
+def subject_allowed(engine: Any, zone: ZoneState, creature: ActorState, rule: dict[str, Any] | None = None) -> bool:
     """Pure eligibility for a map/typed zone's triggered and continuous effects.
 
     Three rules may veto before rolls, trigger accounting or effects: a creature (or
     the area's owner) away from the battlefield (combat/ext/spatial_absence.zones),
     a surface-bound area's recipient off its surface (combat/spatial_areas.surface_recipient), and one its owner made
-    immune to it (unharmed_by).
+    immune to it (unharmed_by); that protection may itself be a continuous ``rule`` of the area, which it does not refuse.
     Zone ownership stays explicit even when map terrain uses its recipient as a
     synthetic caster for typed arithmetic. sync_inside reconciles its owned
     conditions/modifiers through this same query.
@@ -1582,7 +1582,8 @@ def subject_allowed(engine: Any, zone: ZoneState, creature: ActorState) -> bool:
     if creature.entity_id in (zone.trigger_profile.get("spared_ids") or ()):  # an ally its maker left out (recipient_choices)
         return False
     answers = (absent_veto(engine, zone, creature), surface_recipient(engine, zone, creature))
-    return not any(answer is False for answer in answers) and not unharmed_by(zone, creature)
+    return not any(answer is False for answer in answers) and bool(
+        ((rule or {}).get("rule") or {}).get("unharmed_by") or not unharmed_by(zone, creature))
 
 
 def unharmed_by(zone: ZoneState, creature: ActorState) -> bool:
@@ -1854,7 +1855,7 @@ def continuous_rule_applies(engine: Any, zone: ZoneState, creature: ActorState, 
         from .creature_types import matches
         if not matches(creature, rule["kinds"]):
             return False
-    return subject_allowed(engine, zone, creature) and _applies(engine, zone, creature, rule, default_who="any")
+    return subject_allowed(engine, zone, creature, rule) and _applies(engine, zone, creature, rule, default_who="any")
 
 
 def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str) -> None:

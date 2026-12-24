@@ -323,6 +323,7 @@ function applyViewerChange() {
     renderPip();
     showThinking();
     resumeServerPrompt(app.state);
+    scheduleAutoPlay();
   } else renderViewerIdentity();
 }
 
@@ -616,12 +617,12 @@ function render(state, {fit = false} = {}) {
   // expandSource, retainMenuInspection); a reference would drift from the next poll and every poll would redraw the table.
   const received = JSON.parse(JSON.stringify(state));
   if (state.menu?.movement_grid) state = {...state, menu: expandMovementGrid(state.menu)};
-  // A state read can precede the events read that follows it. Never redraw an older
-  // snapshot over movement we have already played; the next normal refresh catches up.
+  // A state read can precede the events already played. It is drawn while it is newer than what the table shows
+  // (movePositions keeps every fighter where it has walked since); one that brings nothing new is dropped.
   // The ended snapshot is different: nothing moves after MATCH_ENDED, and it is the
   // one that carries the summary, so draw it even when its cursor trails events.
   if (state.presentation?.match_id === app.matchId && state.last_sequence < (app.playedSequence || 0)
-      && !state.presentation?.terminal) return;
+      && state.last_sequence <= app.state?.last_sequence && !state.presentation?.terminal) return;
   retainMenuInspection(app.state, state);
   app.state = state;
   app.receivedState = {shown: state, received};
@@ -745,7 +746,7 @@ function requestDeferredMenu(state = app.state) {
         const rolls = new Set(prefix.map(row => row.roll_id).filter(Boolean));
         await playEvents({...complete, events: prefix,
           dice: (complete.dice || []).filter(roll => rolls.has(roll.roll_id)),
-          last_sequence: fetched.last_sequence}, {fast: true});
+          last_sequence: fetched.last_sequence});
         if (!isCurrent()) return;
       }
       if (app.waitingReaction?.changed(fetched)) app.waitingReaction.stop(fetched);
@@ -3230,7 +3231,7 @@ async function play() {
 }
 
 // In a fight with a fighter you play, AI turns run by themselves; Pause holds them until your next turn.
-// All-AI fights still wait for Play, so opening a saved fight just shows it.
+// An all-AI fight starts by itself when it is created; opening a saved one just shows it until Play.
 function hasManualFighter() {
   return (presentation()?.actors || []).some(actor => actor.active !== false && isManualActor(actor));
 }
@@ -3244,10 +3245,10 @@ function scheduleAutoPlay() {
   if (serverDriving(app.seatStatus)) return;  // the server honours this fight's persisted Pause
   if (app.menu) app.userPaused = false;
   setTimeout(() => {
-    if (!serverDriving(app.seatStatus) && !app.userPaused && !app.playing && !app.busy && app.matchId && app.state && !app.state.pending_action && !app.menu
+    if (!serverDriving(app.seatStatus) && currentViewer().ready && !app.userPaused && !app.playing && !app.busy && app.matchId && app.state && !app.state.pending_action && !app.menu
         && !presentation()?.terminal && ((automaticSlot(actorById(presentation()?.current_actor_id))
           && isManualActor(actorById(presentation()?.current_actor_id)))
-          || (!isManualActor(actorById(presentation()?.current_actor_id)) && hasManualFighter()))) play();
+          || (!isManualActor(actorById(presentation()?.current_actor_id)) && (hasManualFighter() || app.newFight === app.matchId)))) play();
   }, 60);
 }
 
@@ -3355,7 +3356,7 @@ async function refresh({observe = false, choiceRead = null} = {}) {
     if (!isCurrent()) return;
     const complete = await eventsThroughState(events, state, matchId);
     if (!isCurrent()) return;
-    await playEvents(complete, {fast: true});
+    await playEvents(complete);
     if (!isCurrent()) return;
     if (app.waitingReaction?.changed(state)) {
       app.waitingReaction.stop(state);
@@ -3679,16 +3680,18 @@ function playEvents(result, options = {}) {
   return next;
 }
 
-async function playEventBatch(result, {fast = false, finalizePause = false} = {}) {
+async function playEventBatch(result, {finalizePause = false} = {}) {
   if (!result) return;
   const matchId = app.matchId;
   const events = (result.events || []).filter(row => row.event_sequence == null || row.event_sequence > app.lastSequence);
   appendFeed(events);
   const dice = new Map((result.dice || []).map(row => [row.roll_id, row]));
   const positions = new Map(actors().map(actor => [actor.entity_id, actor.position]));
-  let rolled = 0;
+  // Every step plays at the one pace, also when several arrive together: each shows its walk and its first four rolls.
+  let rolled = 0, step = null;
   for (const row of events) {
     if (app.matchId !== matchId) return;
+    if (row.raw?.transaction_id !== step) { step = row.raw?.transaction_id; rolled = 0; }
     const payload = row.raw?.payload || {};
     if (row.event_type === "MOVEMENT_COMMITTED" && Array.isArray(payload.path)) {
       // The fight has committed this move, so it is drawn once along the path it recorded: a steady walk, or a blink
@@ -3710,9 +3713,10 @@ async function playEventBatch(result, {fast = false, finalizePause = false} = {}
         ? payload.path.slice(cursor.path_index) : payload.path;
       app.movePositions.set(row.actor_id, {position: payload.destination || payload.path.at(-1),
         sequence: row.event_sequence ?? result.last_sequence});
-      await board.animateMove(row.actor_id, path, {stepMs: fast ? Math.round(60 * (app.speed ?? 0.7) / 0.7) : 110, teleport: Boolean(payload.teleport)});
+      // A page nobody is looking at takes the step in at once, so there is nothing to catch up on when it is shown again.
+      if (!document.hidden) await board.animateMove(row.actor_id, path, {stepMs: Math.round(110 * (app.speed ?? 0.7) / 0.7), teleport: Boolean(payload.teleport)});
       if (payload.destination) positions.set(row.actor_id, payload.destination);
-    } else if (row.roll_id && dice.has(row.roll_id) && app.dice && app.diceOn && rolled < (fast ? 2 : 4)) {
+    } else if (row.roll_id && dice.has(row.roll_id) && app.dice && app.diceOn && !document.hidden && rolled < 4) {
       const roll = dice.get(row.roll_id);
       dice.delete(row.roll_id);
       rolled += 1;
@@ -3724,8 +3728,7 @@ async function playEventBatch(result, {fast = false, finalizePause = false} = {}
         const from = positions.get(row.actor_id), to = positions.get(row.target_ids?.[0]);
         if (from && to) board.flashLine(from, to, "attack");
       }
-      const rolling = app.dice.roll(roll.groups, meta);
-      if (!fast) await rolling;
+      await app.dice.roll(roll.groups, meta);
       if (row.event_type === "ATTACK_ROLLED" && payload.provisional_hit === false) {
         const to = positions.get(row.target_ids?.[0]);
         if (to) board.floatText(to.x, to.y, "Miss", "miss");
@@ -4297,6 +4300,7 @@ async function buildFightBuilder() {
         setup.resolved.add(seat.actor_id);
       }
       if (setup.modelSeats.length) await api(`${matchUrl}/playback`, {body: {paused: false}});
+      app.newFight = setup.matchId;  // starts by itself once somebody watches it (scheduleAutoPlay)
       $("#ttLobby").close();
       if (!await loadMatch(setup.matchId)) throw Error("Could not open the created fight.");
       openCreated.hidden = true;
@@ -4623,7 +4627,7 @@ async function pollTable({readSeats = true} = {}) {
           const rolls = new Set(prefix.map(row => row.roll_id).filter(Boolean));
           await playEvents({...complete, events: prefix,
             dice: (complete.dice || []).filter(roll => rolls.has(roll.roll_id)),
-            last_sequence: state.last_sequence}, {fast: true});
+            last_sequence: state.last_sequence});
           if (!isCurrent()) return;
         }
         renderObservedState(state);
@@ -4655,7 +4659,7 @@ async function pollTable({readSeats = true} = {}) {
     if (!isCurrent()) return;
     const complete = await eventsThroughState(events, state, matchId);
     if (!isCurrent()) return;
-    await playEvents(complete, {fast: true});
+    await playEvents(complete);
     if (!isCurrent()) return;
     renderObservedState(state);
     resumeServerPrompt(state);
@@ -4666,14 +4670,36 @@ async function pollTable({readSeats = true} = {}) {
 async function showAutomaticStep() {
   const matchId = app.matchId, fog = app.fog;
   const isCurrent = () => app.matchId === matchId && app.fog === fog;
-  if (app.busy || document.hidden || !app.state || app.loadingMatch) return;
+  if (app.busy || !app.state || app.loadingMatch) return;
   const events = await api(`/api/tabletop/matches/${enc(matchId)}/events?after=${app.lastSequence}`);
   if (!isCurrent() || !(events.events || []).length) return;
-  const state = await readTableState(matchId, fog, false);
-  const complete = await eventsThroughState(events, state, matchId);
-  if (!isCurrent()) return;
-  await playEvents(complete, {fast: true});
-  if (isCurrent()) render(state);
+  void drawAutomaticSteps();
+  await playEvents(events);
+}
+// The table behind the steps being played, one read at a time: a step that lands during a read asks for one more.
+// It is drawn in the playback queue, so never in the middle of a walk or a roll.
+const stepDrawing = {wanted: false, reading: false};
+async function drawAutomaticSteps() {
+  stepDrawing.wanted = true;
+  if (stepDrawing.reading) return;
+  stepDrawing.reading = true;
+  let matchId;
+  try {
+    while (stepDrawing.wanted) {
+      stepDrawing.wanted = false;
+      matchId = app.matchId;
+      const fog = app.fog;
+      const state = await readTableState(matchId, fog, false);
+      const unplayed = await eventsThroughState({events: [], last_sequence: app.lastSequence}, state, matchId);
+      if (app.matchId !== matchId) continue;
+      await playEvents(unplayed);
+      app.eventPlayback = app.eventPlayback.then(() => {
+        if (app.matchId === matchId && app.fog === fog && state.last_sequence > app.state.last_sequence) render(state);
+      });
+      await app.eventPlayback;
+    }
+  } catch (error) { if (!await handleUnavailableFight(error, matchId)) toast(error.message, true); }
+  finally { stepDrawing.reading = false; }
 }
 const fightStream = createFightStream({
   poll: pollTable,

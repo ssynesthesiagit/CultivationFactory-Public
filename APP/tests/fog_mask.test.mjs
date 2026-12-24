@@ -114,6 +114,7 @@ function renderBoard(width, height, seen, geometry, tokenData = []) {
     getContext: () => recorder.context, toDataURL: () => 'data:image/png;base64,mask'})};
   const tokens = new Map(tokenData.map(token => [token.id ?? 't', {data: token}]));
   const bindings = {fog, tokens, map: {width, height}, CELL: SCALE, document, gridSvg: {style: {}}, fogTokenCells, paintFogMask, updateSightBlockers() {},
+    maskUrl: () => 'none',
     softFogCut: mask => mask, // Test the exact authoritative geometry, not the wash.
     fogPresentationCut: () => ({width:width*SCALE,height:height*SCALE}),
     ...fogBindings(tokens)};

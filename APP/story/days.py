@@ -65,8 +65,9 @@ def go_on(world: World, land: dict, embed) -> None:
         for day in since:
             spirits.arrive(world, land, day)
     new = [one for one in people(world, land) if "being" not in one["data"]]
+    others = mind.lived(world)
     for one in new:
-        mind.begin(one, embed)
+        mind.begin(one, embed, others)
     with world.saving():
         for one in new:
             world.change(one["id"], data=one["data"])

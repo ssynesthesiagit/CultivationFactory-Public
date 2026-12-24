@@ -21,16 +21,16 @@ STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultiva
 LIES = 1 / 6  # a place nobody has been to before has one that nobody knows of
 FOUND = {1: 0.1, 2: 0.25, 3: 0.5}  # an errand leads to one, by how dangerous it is
 YES = 'root ::= "YES" | "NO"'
-USED = """You read what a player says their character does and answer one question about something that can be used only once: is it used in this, YES or NO?
+USED = """You read what a player says their character does, and which things the character has that can be used only once. Which one do they use here? Swallowing, burning, breaking, throwing and putting on somebody is use. Showing, giving away, selling, holding ready and asking about it is none. Answer with its name, or NOTHING.
 
-""" + "\n\n".join(f"The thing: {thing}\nWhat they do: {does}\nAnswer: {answer}" for thing, does, answer in (
-    ("Nine-Breath Recovery Pill", "I swallow the Nine-Breath Recovery Pill and wait for my hands to stop shaking", "YES"),
-    ("Nine-Breath Recovery Pill", "I show him the Recovery Pill and ask what it is worth", "NO"),
-    ("Smoke-Step Escape Bead", "I crush the bead and run for the stair", "YES"),
-    ("Smoke-Step Escape Bead", "I keep my thumb on the bead, ready", "NO"),
-    ("Water-Breathing Talisman", "I stick the talisman on Hu Lan's back before she goes under", "YES"),
-    ("Water-Breathing Talisman", "I give Hu Lan the talisman to keep", "NO"),
-    ("Moon-Dew Clarity Tea", "I pour us both a cup of the clarity tea", "YES")))
+""" + "\n\n".join(f"The things: {things}\nWhat they do: {does}\nAnswer: {answer}" for things, does, answer in (
+    ("Nine-Breath Recovery Pill", "I swallow the Nine-Breath Recovery Pill and wait for my hands to stop shaking", "Nine-Breath Recovery Pill"),
+    ("Nine-Breath Recovery Pill", "I show him the Recovery Pill and ask what it is worth", "NOTHING"),
+    ("Smoke-Step Escape Bead", "I crush the bead and run for the stair", "Smoke-Step Escape Bead"),
+    ("Smoke-Step Escape Bead", "I keep my thumb on the bead, ready", "NOTHING"),
+    ("Water-Breathing Talisman", "I stick the talisman on Hu Lan's back before she goes under", "Water-Breathing Talisman"),
+    ("Water-Breathing Talisman", "I give Hu Lan the talisman to keep", "NOTHING"),
+    ("Smoke-Step Escape Bead; Moon-Dew Clarity Tea", "I pour us both a cup of the clarity tea and leave the bead with Hu Lan", "Moon-Dew Clarity Tea")))
 SEARCHES = """You read what a player says their character does and answer one question: do they search the place they are in, or look into, under or behind something there, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
@@ -188,11 +188,13 @@ def called(scene, words: str, ask) -> tuple[str, dict | None]:
     one, said = scene.actor, set(re.findall(r"\w+", words.lower()))
     if not (mine := [item for item in among(scene.items(one["id"])) if spoken(item, words)]):
         return "", None
-    item = max(mine, key=lambda item: len(said & set(re.findall(r"\w+", item["name"].lower()))))
+    once = {item["name"]: item for item in mine if "uses" in item["data"]}
+    used = ask(USED, f"The things: {'; '.join(once)}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(name, ensure_ascii=False) for name in (*once, "NOTHING"))) if once else ""
+    item = once.get(used) or max(mine, key=lambda item: len(said & set(re.findall(r"\w+", item["name"].lower()))))
     says = text(item)
-    if "uses" not in item["data"] or ask(USED, f"The thing: {item['name']}\nWhat they do: {words}\nAnswer:", YES) != "YES":
+    if used != item["name"]:
         return f"({one['name']} has the {item['name']}. What it does, and no more: {says})", None
-    use = {"item": item["id"], "heals": 0, "returns": 0}
+    use = {"item": item["id"], "name": item["name"], "heals": 0, "returns": 0}
     if heals := HEALS.search(says):
         use["heals"] = mortal.roll(heals[1].replace(" ", ""))[0]
     if returns := RETURNS.search(says):
@@ -233,14 +235,14 @@ def spend(scene, use: dict) -> list[dict]:
     return marks
 
 
-def passed(scene, passage: str, ask, counted: bool) -> list[dict]:
+def passed(scene, passage: str, ask, counted) -> list[dict]:
     """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so.
     A pill or charm that has just been used comes up because of that, and what is left of it is counted already."""
     marks: list[dict] = []
     before = scene.before()[1]
     around = [scene.place, *scene.living, *scene.people()]
     called = lambda one: {scene.place["id"]: ["NOBODY"], scene.actor["id"]: ["YOU"]}.get(one["id"]) or [one["name"], one["name"].split()[-1]]
-    near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not (counted and "uses" in item["data"])]
+    near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not counted(item)]
     hidden = {item["id"] for item in unknown(scene, near)}
     for item in near:
         if item["id"] not in hidden and (item["id"] in scene.moved or spoken(item, passage)):

@@ -12,6 +12,7 @@ Players who go together have as many for each of them, and what they say to each
 from __future__ import annotations
 
 import re
+from itertools import takewhile
 
 from . import days, great, mind, mortal
 from .world import DAY, HOUR, named
@@ -92,7 +93,7 @@ LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 
 BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among those who have come to climb. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start up. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
 LAST = """That is over as well. The others have gone up, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 70 words at most, in one paragraph. Stop before {name}, who is "you", answers."""
-ANSWERS = """It is {name}'s turn now, whose player reads this too. "I" is {name} in all four lines, and each is something that {name} says or does in answer."""
+ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. One of the CHOICE lines is that they start the climb."
 
 AFTER = {"open": 3, "sleep": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
@@ -129,16 +130,24 @@ def others(scene) -> list[dict]:
     return [one for one in scene.living if one["id"] != scene.actor["id"]]
 
 
+def absent(scene, words: str) -> str:
+    """The characters of other players who have just left, or whom these words name although they are somewhere else."""
+    since = [line["text"] for line in takewhile(lambda line: line["kind"] != "gm", reversed(scene.lines)) if line["kind"] == "note"]
+    where = lambda one: (f"Since that passage {one['name']} has gone, and what they held went with them." if any(text.startswith(one["name"]) for text in since)
+                         else f"{one['name']} is not here but at {scene.world.thing(one['place'])['name']}." if named(one["name"], words.title()) else "")
+    return "\n".join(f"({text} Tell this passage without them.)" for one in scene.world.things("kind='player' AND state=''") if one["id"] not in scene.ids and (text := where(one)))
+
+
 def _turned(scene, words: str, ask) -> dict | None:
     """The other player's character that these words are meant for."""
     if not (there := others(scene)):
         return None
-    stands, before = scene.last.rpartition("\n")[2], next((line["who"] for line in reversed(scene.lines) if line["kind"] == "you"), None)
+    stands, told = next(((line["text"], line["who"]) for line in reversed(scene.lines) if line["kind"] == "gm"), ("", None))
     for one in there:
-        if one["id"] == before:  # the last passage was told to them
+        if one["id"] == told:
             stands = re.sub(r"\byou(r?)\b", lambda found: one["name"] + "'s" * bool(found[1]), stands, flags=re.I)
     who = " ".join(f"{one['name']}, {'woman' if one['data']['lean'] == 'f' else 'man'} of {one['data']['age']}, {one['data']['background']}. {one['data'].get('who', '')}".strip() for one in there)
-    whom = ask(TURNS_TO, MEANT.format(there=who, stands=stands, does=words), "root ::= [a-zA-Z] [a-zA-Z' -]+")
+    whom = ask(TURNS_TO, MEANT.format(there=who, stands=stands, does=words), "root ::= [a-zA-Z] [a-zA-Z' -]{1,60}")
     return next((one for one in there if named(one["name"], whom)), None)
 
 

@@ -377,7 +377,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       const requestedUrl = background.url;
       bgImage.onload = () => {
         if (map.background?.url !== requestedUrl || bgImage.getAttribute('src') !== requestedUrl || !bgImage.naturalWidth) return;
-        backgroundComposed = null;
+        seenGround = null;
         // Table uses its latest visibility mask; never backfill an unseen square.
         handlers.onFloorReady?.();
       };
@@ -393,7 +393,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         drawFeatures(floor.getContext("2d"), pps);
         floor.dataset.key = overlayKey;
       }
-      backgroundComposed = null;
+      seenGround = null;
       inexactFloorCells = new Set(); // uploaded ground is captured as a composition
     } else {
       bgImage.hidden = true;
@@ -972,9 +972,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     entry.node.setAttribute('aria-label', altitude.hidden ? base : `${base}, ${roof ? `on the roof (${height} ft)` : `height ${height} feet above the battlefield floor`}`);
   }
 
+  const tokenTransform = (x, y) => `translate(${x * CELL}px, ${y * CELL}px)`;
   function placeToken(entry, x, y, z = creatureHeightFt(entry.data) / 5, refreshRoof = true) {
     const dx = Number(entry.data?.offsetX) || 0, dy = Number(entry.data?.offsetY) || 0;  // a rider is drawn over its mount's centre
-    entry.node.style.transform = `translate(${(x + dx) * CELL}px, ${(y + dy) * CELL}px)`;
+    entry.node.style.transform = tokenTransform(x + dx, y + dy);
     // Where the token is actually drawn, kept apart from entry.data (the last state the fight sent). A move
     // animation walks the token to the square the fight committed to before that state arrives, and this is what
     // lets the arriving state see it has nothing left to move.
@@ -1035,6 +1036,22 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     timer = setTimeout(finish, 100);
   });
 
+  // A walk is one glide along its whole path, which the browser moves by itself: a slide per square would start and
+  // stop on every square, and wait for the page whenever it is busy. The waypoints below still say which square the
+  // creature is on (its height, the roofs), and the glide is let go of once it stands on the last one.
+  function startGlide(entry, frames) {
+    if (!entry.node.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const {offsetX, offsetY} = entry.drawn, places = [entry.drawn, ...frames.map(frame => frame.to)];
+    const timing = {duration: frames.length * frames[0].delayMs, easing: "linear", fill: "forwards"};
+    const along = place => places.map(({x, y}) => ({transform: place(x + offsetX, y + offsetY)}));
+    entry.glides = [entry.node.animate(along(tokenTransform), timing)];
+    if (entry.light) entry.glides.push(entry.light.animate(along(lightTransform), timing));
+  }
+  function endGlide(entry) {
+    for (const glide of entry.glides || []) glide.cancel();
+    entry.glides = null;
+  }
+
   // A committed move is played once, at a steady pace, along the path the fight recorded, and it stops on the square
   // the fight committed to. The state that arrives afterwards asks for that same square, so there is nothing
   // left to move and nothing is replayed. Human moves, AI moves and forced moves all arrive here the same way.
@@ -1051,18 +1068,21 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     entry.node.classList.add("is-moving");
     // The replacement owns visibility immediately; do not wait for the old fade timer to wake up.
     setBlink(entry, false);
+    endGlide(entry);
     if (teleport) {
       // A blink must not slide: clearing the inline duration lets the is-blinking rule's transform 0s win.
       entry.node.style.transitionDuration = "";
       if (entry.light) entry.light.style.transitionDuration = "";
     } else {
-      entry.node.style.transitionDuration = `${stepMs}ms`;
-      if (entry.light) entry.light.style.transitionDuration = `${stepMs}ms`;
+      entry.node.style.transitionDuration = "0s";
+      if (entry.light) entry.light.style.transitionDuration = "0s";
+      startGlide(entry, frames);
     }
     // Being overtaken is checked after every await, not only before it: a move that starts during a blink's fade out
     // must not put the creature back on the square it was leaving, or clear a newer blink (the superseded run returns
     // and lets go of its own blink, so the move that replaced it is drawn from the beginning).
     const overtaken = () => setBlink(entry, false, run);
+    let due = performance.now();
     for (const frame of frames) {
       if (entry.animationRun !== run) { overtaken(); return; }  // a newer move owns the token now
       if (frame.kind === "blink") {
@@ -1088,11 +1108,13 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         continue;                                                        // otherwise restart the 0.18s slide
       }
       placeToken(entry, frame.to.x, frame.to.y, frame.to.z);
-      await new Promise(resolve => setTimeout(resolve, frame.delayMs));
+      due += frame.delayMs;  // from the start of the walk, so the waypoints keep up with the glide
+      await new Promise(resolve => setTimeout(resolve, due - performance.now()));
     }
     if (entry.animationRun !== run) { overtaken(); return; }
     entry.animating = false;
     placeToken(entry, landing.x, landing.y, landing.z);
+    endGlide(entry);
     entry.node.classList.remove("is-moving");
     setBlink(entry, false, run);
     entry.node.style.transitionDuration = "";
@@ -1144,6 +1166,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function resizeFog() {
     fog.width = map.width * CELL;
     fog.height = map.height * CELL;
+    fog.litCut = null;  // a new size empties the canvas: paint it again
     lightField.width = map.width * CELL;
     lightField.height = map.height * CELL;
   }
@@ -1232,21 +1255,35 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     zoneSeen = seen;
     updateSightBlockers(geometry);
     const context = fog.getContext("2d");
-    context.clearRect(0, 0, fog.width, fog.height);
     fog.hidden = !seen;
-    if (!seen) gridSvg.style.maskImage = gridSvg.style.webkitMaskImage = 'none';
-    fog.exploredMask = null;
+    if (!seen) {
+      context.clearRect(0, 0, fog.width, fog.height);
+      gridSvg.style.maskImage = gridSvg.style.webkitMaskImage = 'none';
+      fog.exploredMask = fog.litCut = null;
+    }
     const cells = [];
     if (seen) for (let i = 0; i < seen.length; i++) if (seen[i]) cells.push([i % map.width, Math.floor(i / map.width)]);
-    const airMask = seen ? zoneMask(cells, 0, 0, map.width, map.height, 0) : "none";
-    // zoneMask is 16 px per square; stretch once over the 64 px/square board.
-    for (const layer of [zoneClouds, elevatedAreas]) Object.assign(layer.style, {maskImage: airMask, webkitMaskImage: airMask,
-      maskSize: "100% 100%", webkitMaskSize: "100% 100%",
-      maskRepeat: "no-repeat", webkitMaskRepeat: "no-repeat",
-      maskPosition: "0 0", webkitMaskPosition: "0 0"});
+    const airKey = seen && `${map.width}:${cells.join(" ")}`;
+    if (fog.airKey !== airKey) {
+      fog.airKey = airKey;
+      const airMask = seen ? zoneMask(cells, 0, 0, map.width, map.height, 0) : "none";
+      // zoneMask is 16 px per square; stretch once over the 64 px/square board.
+      for (const layer of [zoneClouds, elevatedAreas]) Object.assign(layer.style, {maskImage: airMask, webkitMaskImage: airMask,
+        maskSize: "100% 100%", webkitMaskSize: "100% 100%",
+        maskRepeat: "no-repeat", webkitMaskRepeat: "no-repeat",
+        maskPosition: "0 0", webkitMaskPosition: "0 0"});
+    }
     if (!seen) return;
     const scale = CELL;
     const sight = {...geometry, polygons: roofPresentationPolygons(geometry.polygons || [], openRoofCells)};
+    const shown = {...sight, tokenCells: fogTokenCells([...tokens.values()].map(entry => entry.data), closedRoofTops)};
+    const cut = fogPresentationCut(shown, map.width, map.height, seen, scale, fog);
+    // The cut is kept while the sight stays the same, and so is all that is painted here from that same sight.
+    if (fog.litCut === cut && fog.explored === explored) return;
+    fog.litCut = cut;
+    fog.explored = explored;
+    fog.exploredMask = null;
+    context.clearRect(0, 0, fog.width, fog.height);
     // Simplify geometry and soften only the wash, at half resolution. Exact masks
     // continue to isolate remembered art and govern everything interactive.
     // Never-seen ground gets the full wash. Explored ground gets the dim wash: the full wash is cut out where the
@@ -1287,8 +1324,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     }
     if (explored) {
       const acc = exploredMask();
-      paintFogMask(acc.getContext("2d"), map.width, map.height, seen, {...sight,
-        tokenCells: fogTokenCells([...tokens.values()].map(entry => entry.data), closedRoofTops)}, scale);
+      paintFogMask(acc.getContext("2d"), map.width, map.height, seen, shown, scale);
       // Feather the one ground wash at the accumulated explored frontier. Saved
       // artwork below it is opaque, so no per-tile frontier alpha changes its tone.
       fog.exploredMask = acc;
@@ -1324,21 +1360,30 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       context.drawImage(relief, 0, 0);
       context.globalCompositeOperation = 'source-over';
     }
+    context.globalCompositeOperation = "destination-out";
+    context.drawImage(cut, 0, 0, fog.width, fog.height);
+    context.globalCompositeOperation = "source-over";
     const mask = document.createElement("canvas");
     mask.width = fog.width; mask.height = fog.height;
-    const m = mask.getContext("2d");
-    paintFogMask(m, map.width, map.height, seen, {
-      ...sight, tokenCells: fogTokenCells([...tokens.values()].map(entry => entry.data), closedRoofTops),
-    }, scale);
-    context.globalCompositeOperation = "destination-out";
-    context.drawImage(fogPresentationCut({...sight,
-      tokenCells: fogTokenCells([...tokens.values()].map(entry => entry.data), closedRoofTops)},
-      map.width, map.height, seen, scale, fog), 0, 0, fog.width, fog.height);
-    context.globalCompositeOperation = "source-over";
+    paintFogMask(mask.getContext("2d"), map.width, map.height, seen, shown, scale);
     fog.litMask = mask;
     // A countable grid belongs to current sight, never the remembered picture.
-    const gridCut = `url(${mask.toDataURL()})`;
+    const gridCut = maskUrl(mask);
     Object.assign(gridSvg.style, {maskImage: gridCut, webkitMaskImage: gridCut, maskSize: '100% 100%', webkitMaskSize: '100% 100%'});
+  }
+  // A mask for the whole board as a picture the styles can use. Half the board's own pixels: saving every one of
+  // them as a picture held the page still for a tenth of a second.
+  function maskUrl(mask, inverse = false) {
+    const canvas = document.createElement("canvas");
+    canvas.width = mask.width / 2; canvas.height = mask.height / 2;
+    const context = canvas.getContext("2d");
+    if (inverse) {
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.globalCompositeOperation = "destination-out";
+    }
+    context.drawImage(mask, 0, 0, mask.width, mask.height, 0, 0, canvas.width, canvas.height);
+    return `url(${canvas.toDataURL()})`;
   }
 
   // Remembered fog (fog_memory.js): squares seen before and not seen now. The live map art under them is kept, dimmed
@@ -1365,17 +1410,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       rememberedSvg.style.maskImage = rememberedSvg.style.webkitMaskImage = "none";
       return;
     }
-    const inverse = document.createElement("canvas");
-    inverse.width = litMask.width; inverse.height = litMask.height;
-    const context = inverse.getContext("2d");
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, inverse.width, inverse.height);
-    context.globalCompositeOperation = "destination-out";
-    context.drawImage(litMask, 0, 0);
     // Keep saved pixels opaque outside live sight, including fractional explored
     // coverage. The single fog wash above this layer feathers the frontier;
     // feathering saved artwork would mix in today's unseen replacement ground.
-    const url = `url(${inverse.toDataURL()})`;
+    const url = litMask.inverseUrl ||= maskUrl(litMask, true);
     Object.assign(rememberedSvg.style, {maskImage: url, webkitMaskImage: url, maskSize: "100% 100%", webkitMaskSize: "100% 100%"});
   }
   function setRemembered(next) {
@@ -1567,31 +1605,42 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   // REMEMBERART2: fixed, not map-scaled, so a captured record stays small and bounded regardless of map size
   // (worst case -- every remembered square under an uploaded background -- is still only width*height small crops).
   const SWATCH_PX = 16;
-  function captureSwatch(source, sx, sy, sw, sh) {
-    const crop = document.createElement("canvas");
-    crop.width = crop.height = SWATCH_PX;
-    crop.getContext("2d").drawImage(source, sx, sy, sw, sh, 0, 0, SWATCH_PX, SWATCH_PX);
-    return crop.toDataURL();
+  // One square's picture, cut from the ground copy the first time the square is seen: the ground stays as it is until
+  // setMap paints it again and drops the copy. The copy and the cuts stay in main memory (willReadFrequently), because
+  // reading a picture back from the graphics card once per square stops the whole page.
+  function captureSwatch(x, y) {
+    const ground = groundCopy();
+    if (!ground) return null;
+    const index = y * map.width + x;
+    if (!ground.swatches.has(index)) {
+      const crop = document.createElement("canvas");
+      crop.width = crop.height = SWATCH_PX;
+      crop.getContext("2d", {willReadFrequently: true})
+        .drawImage(ground.canvas, x * SWATCH_PX, y * SWATCH_PX, SWATCH_PX, SWATCH_PX, 0, 0, SWATCH_PX, SWATCH_PX);
+      ground.swatches.set(index, crop.toDataURL());
+    }
+    return ground.swatches.get(index);
   }
 
-  // The one offscreen render of an uploaded background at swatch resolution, replicating the live bgImage's own
-  // CSS object-fit (set above: "cover" scales up to fill the board, centred, and crops the overflow; "stretch" is
+  // The one offscreen copy of the ground at swatch resolution: the painted floor, or an uploaded background,
+  // replicating the live bgImage's own CSS object-fit (set above: "cover" scales up to fill the board, centred, and crops the overflow; "stretch" is
   // object-fit: fill, each axis scaled independently with no crop) so a per-square capture matches what the
   // viewer actually saw, including the themed backdrop visible through uploaded alpha. Cached by
   // url/fit/size/natural-size/resolved-backdrop: decoding and redrawing the whole image for every
   // captured square would be wasteful. Returns null while the image has not finished loading (no naturalWidth yet)
   // -- onFloorReady refreshes only the table's currently visible squares once it loads.
-  function backgroundComposition() {
+  function groundCopy() {
     const background = map.background || {};
-    if (!background.url || bgImage.complete === false || !bgImage.naturalWidth || !bgImage.naturalHeight) return null;
+    if (background.url && (bgImage.complete === false || !bgImage.naturalWidth || !bgImage.naturalHeight)) return null;
     const destW = map.width * SWATCH_PX, destH = map.height * SWATCH_PX;
-    const backdrop = plainGroundPalette(bg).base;
-    const key = `${background.url}:${background.fit || "cover"}:${destW}x${destH}:${bgImage.naturalWidth}x${bgImage.naturalHeight}:${backdrop.join(',')}`;
-    if (!backgroundComposed || backgroundComposed.key !== key) {
-      const canvas = document.createElement("canvas");
-      canvas.width = destW;
-      canvas.height = destH;
-      const context = canvas.getContext("2d");
+    const backdrop = background.url ? plainGroundPalette(bg).base : [];
+    const key = background.url ? `${background.url}:${background.fit || "cover"}:${destW}x${destH}:${bgImage.naturalWidth}x${bgImage.naturalHeight}:${backdrop.join(',')}` : floor.dataset.key;
+    if (seenGround?.key === key) return seenGround;
+    const canvas = document.createElement("canvas");
+    canvas.width = destW;
+    canvas.height = destH;
+    const context = canvas.getContext("2d", {willReadFrequently: true});
+    if (background.url) {
       // Freeze the sight-time --floor-1 underneath PNG/WebP transparency;
       // remembered reconstruction must not substitute its dark base or a later theme.
       context.fillStyle = `rgb(${backdrop.join(',')})`;
@@ -1604,10 +1653,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         const dw = iw * scale, dh = ih * scale;
         context.drawImage(bgImage, 0, 0, iw, ih, (destW - dw) / 2, (destH - dh) / 2, dw, dh);
       }
-      if (!floor.hidden) context.drawImage(floor, 0, 0, destW, destH);
-      backgroundComposed = {key, canvas};
     }
-    return backgroundComposed.canvas;
+    if (!floor.hidden) context.drawImage(floor, 0, 0, floor.width, floor.height, 0, 0, destW, destH);
+    seenGround = {key, canvas, swatches: new Map()};
+    return seenGround;
   }
 
   // The best record of a square's ground for the remembered-fog snapshot (REMEMBERART2): floorAt()'s cheap
@@ -1618,17 +1667,11 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   // moment's pixels, so calling it again later from a changed-square redraw would leak whatever is on screen then.
   function floorRecordAt(x, y) {
     const background = map.background || {};
-    if (background.url) {
-      const composed = backgroundComposition();
-      return composed ? {swatch: captureSwatch(composed, x * SWATCH_PX, y * SWATCH_PX, SWATCH_PX, SWATCH_PX)} : null;
+    if (background.url || background.style === 'plain' || inexactFloorCells.has(`${x},${y}`)) {
+      const swatch = captureSwatch(x, y);
+      return swatch ? {swatch} : null;
     }
-    if (background.style === 'plain' || inexactFloorCells.has(`${x},${y}`)) {
-      const pps = floor.width / map.width;
-      return {swatch: captureSwatch(floor, x * pps, y * pps, pps, pps)};
-    }
-    const provenance = floorAt(x, y);
-    if (provenance) return provenance;
-    return null;
+    return floorAt(x, y);
   }
 
 
@@ -1636,7 +1679,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   // presentation.zones -> painted materials, haze, darkness, light, edges, names and a tooltip.
   // A zone is rebuilt only when its squares or look change (a zone that follows its owner moves),
   // and fades in and out between refreshes.
-  const zones = new Map();    // zone_id -> {signature, nodes, zone, look, owner, cells}
+  const zones = new Map();    // zone_id:radius -> {signature, nodes, zone, look, owner, cells}
   const mapTerrain = zone => zonePresentation(zone, rulesOverlay).mapTerrain;
   let rulesOverlay = false;
   try { rulesOverlay = localStorage.getItem("tt-rules-overlay") === "true"; } catch (_error) { /* storage off */ }
@@ -1649,13 +1692,11 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   // seam or a crisp border line paints extra pixels there (REMEMBERART2). floorRecordAt captures these instead
   // of replaying provenance, so a changed remembered square shows the boundary it actually had, not a flat tile.
   let inexactFloorCells = new Set();
-  // The one offscreen render of an uploaded background (REMEMBERART2), built lazily and cached by its url/fit/
-  // size/natural-size so a remembered-fog capture can crop the exact on-screen look without re-fetching or
-  // re-decoding the image per square.
-  let backgroundComposed = null;
+  // The ground copy the remembered squares are cut from (groundCopy), and the cuts made so far.
+  let seenGround = null;
   const tileCache = new Map();
   let zoneRound = 0;
-  let areaOccluderKey = '', areaOccluders = [];
+  let areaOccluderMap = null, areaOccluderKey = '', areaOccluders = [];
   const areaMasks = new Map();
   const raisedPlanes = new Map();
 
@@ -1669,10 +1710,11 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       return;
     }
     const objectEntries = [...tokens.values()].filter(entry => entry.data.object && !entry.data.hidden);
-    const key = JSON.stringify([roofKey, roofNodes.map(node => node.style.opacity), map.walls, map.openings,
-      map.trees, map.materials, map.terrain, map.ruleTerrain,
+    // setMap puts a new map in place, so the map itself says whether its walls, trees and ground are still the same.
+    const key = JSON.stringify([roofNodes.map(node => node.style.opacity),
       objectEntries.map(entry => [entry.data, objectArtRecordAt(entry.data.id)])]);
-    if (key !== areaOccluderKey) {
+    if (map !== areaOccluderMap || key !== areaOccluderKey) {
+      areaOccluderMap = map;
       areaOccluderKey = key;
       areaMasks.clear();
       areaOccluders = roofRegions.map((region, i) => ({
@@ -1724,9 +1766,14 @@ export function createBoard(viewport, handlers = {}, options = {}) {
           markup: wallSilhouette(piece, map.walls)});
       }
     }
-    const maskStyle = mask => ({maskImage: mask, webkitMaskImage: mask,
-      maskSize: '100% 100%', webkitMaskSize: '100% 100%',
-      maskRepeat: 'no-repeat', webkitMaskRepeat: 'no-repeat'});
+    // The mask is a long picture text the browser reads again each time it is set, so it is set only when it changes.
+    const cutBy = (node, mask) => {
+      if (node.areaMask === mask) return;
+      node.areaMask = mask;
+      Object.assign(node.style, {maskImage: mask, webkitMaskImage: mask,
+        maskSize: '100% 100%', webkitMaskSize: '100% 100%',
+        maskRepeat: 'no-repeat', webkitMaskRepeat: 'no-repeat'});
+    };
     const move = (node, parent) => {
       if (node.parentNode !== parent) { node.remove(); parent.appendChild(node); }
     };
@@ -1758,7 +1805,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         usedPlanes.add(height);
         plane.node.dataset.heightFt = String(height);
         plane.node.style.zIndex = String(height);
-        Object.assign(plane.node.style, maskStyle(mask));
+        cutBy(plane.node, mask);
         plane.lines.setAttribute('viewBox', `0 0 ${map.width} ${map.height}`);
       }
       for (const [node, home] of entry.homes) {
@@ -1769,7 +1816,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
             entry.cloud = el('div', 'tt-zones tt-area-cloud', zoneClouds);
             entry.containers.push(entry.cloud);
           }
-          Object.assign(entry.cloud.style, maskStyle(height > 0 ? 'none' : mask));
+          cutBy(entry.cloud, height > 0 ? 'none' : mask);
           move(entry.cloud, height > 0 ? plane.homes.get(zoneClouds) : zoneClouds);
           move(node, entry.cloud);
         } else if (home !== lightLayer) {
@@ -2055,7 +2102,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     zoneRound = Number(round) || 0;
     const seen = new Set();
     for (const zone of zoneList(list)) {
-      seen.add(zone.zone_id);
+      // One ability can send out several rings under one id (a near aura and a far one): each is an area of its own.
+      const id = `${zone.zone_id}:${zone.radius_cells}`;
+      seen.add(id);
       const look = zoneLook(zone);
       const team = teamOf ? teamOf(zone.owner_id) : null;
       const teamColor = typeof team === "string" ? team : team?.color || null;
@@ -2063,13 +2112,13 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         .filter(([x, y]) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < map.width && y < map.height);
       if (!cells.length) continue;
       const signature = JSON.stringify([cells, look, teamColor, zone.center, zone.radius_cells, map.ambient?.time_of_day]);
-      let entry = zones.get(zone.zone_id);
+      let entry = zones.get(id);
       if (entry && entry.signature !== signature) { retireZone(entry); entry = null; }
       if (!entry) {
         entry = {signature, edgeColor: teamColor || look.color, nodes: buildZone(zone, look, cells, teamColor)};
         entry.homes = entry.nodes.map(node => [node, node.parentNode]);
         entry.containers = [];
-        zones.set(zone.zone_id, entry);
+        zones.set(id, entry);
         fadeIn(entry.nodes);
       }
       Object.assign(entry, {zone, look, cells, owner: typeof team === "object" && team ? team.owner || null : null,

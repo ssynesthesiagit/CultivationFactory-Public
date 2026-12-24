@@ -9,7 +9,7 @@ import threading
 from combat.busy import busy
 
 from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, souls, standing, treasures, trial
-from .world import DAY, GONE, HOUR, SPAN, World, clock_label
+from .world import DAY, GONE, HOUR, SPAN, World, clock_label, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
 SETTLED = {
@@ -17,6 +17,8 @@ SETTLED = {
     "sleep": ["TIME", "REST", "HEAL", "GO"],
     "open": ["COIN", "GO"],
     "errand": ["GO"],
+    "join": ["COIN", "GO"],
+    "part": ["COIN"],
     "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
     "vow": ["COIN", "GO", "ITEM"],
     "practise": ["TIME", "REST", "HEAL"],
@@ -27,6 +29,10 @@ SETTLED = {
     "rise": ["TIME", "REST", "GO", "COIN", "HEAL"],
     "settle": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
+
+COMES = """({name} has come over to {place} to find {there}, {known}. Until now {name} was at {left}, and this was the last of it, which stays behind:
+"{last}"
+Tell how {name} comes in and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
 
 def ordeal(one: dict):
@@ -81,8 +87,6 @@ class Table:
     def begin(self, life: dict, party_id: int | None = None, past_id: int | None = None) -> dict:
         """Bring a drawn mortal into the world, alone or beside another character. ``past_id`` is the dead one whose soul wakes in them."""
         world, old = self.world, past_id and self.world.thing(past_id)
-        with self.changed:  # whoever joins the others walks in when the passage being told has ended
-            self.changed.wait_for(lambda: not (self.live.get(party_id) or {}).get("busy"))
         with world.saving():
             start = world.named(mortal.region(life["region"])["start"], "place")
             party = world.thing(party_id) if party_id else None
@@ -126,15 +130,18 @@ class Table:
 
     def play(self, party_id: int, player_id: int, text: str, kind: str = "you") -> None:
         """Start a turn. It finishes on its own even if the browser is closed."""
-        if kind == "climb":
+        if kind in ("climb", "part", "join"):
             with self.world.turn:  # what the others did last is written down first
-                party_id = self._apart(party_id, player_id)
+                party_id = self._beside(party_id, player_id, int(text)) if kind == "join" else self._apart(party_id, player_id)
         with self.changed:
-            if (self.live.get(party_id) or {}).get("busy"):
+            telling = lambda: (self.live.get(party_id) or {}).get("busy")
+            if kind in ("open", "join"):  # whoever comes to others walks in when the passage being told has ended
+                self.changed.wait_for(lambda: not telling())
+            elif telling():
                 raise ValueError("The game master is still answering.")
             self.live[party_id] = {"busy": True, "who": player_id, "you": text if kind in ("you", "ask") else "", "kind": kind, "text": "", "rolls": [], "turn": self._tick(party_id)}
             self.changed.notify_all()
-        if kind in ("open", "you", "ask"):
+        if kind in ("open", "you", "ask", "join", "part"):
             with self.world.saving():
                 self._playing(party_id, [player_id, text, kind])
         threading.Thread(target=self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
@@ -145,11 +152,25 @@ class Table:
         if len(scene.living) == 1:
             return party_id
         with world.saving():
-            alone = world.add("party", scene.actor["name"], place=scene.place["id"], region=scene.party["region"], data={"last": world.now})
-            world.db.execute("INSERT INTO summary(party,upto,at,text) SELECT ?,0,at,text FROM summary WHERE party=? ORDER BY id", (alone, party_id))
-            world.db.executemany("INSERT INTO line(party,at,kind,who,text,data) SELECT ?,at,kind,who,text,data FROM line WHERE id=?", [(alone, line["id"]) for line in scene.lines])
-            world.change(player_id, data={**scene.actor["data"], "party": alone})
+            told = self._leaves(scene.actor, "goes on alone")
+            alone = world.add("party", scene.actor["name"], place=scene.place["id"], region=scene.party["region"], data={"last": world.now, "before": told})
+            world.change(player_id, data={**scene.actor["data"], "before": told, "since": 0, "party": alone})
         return alone
+
+    def _beside(self, party_id: int, player_id: int, friend_id: int) -> int:
+        """Whoever goes over to another player's character goes on in that one's party, and in the story that is told there."""
+        world, one, friend = self.world, self.world.thing(player_id), self.world.thing(friend_id)
+        there = friend["data"]["party"]
+        if there != party_id:
+            with world.saving():
+                told = self._leaves(one, f"goes to {friend['name']}")
+                world.change(player_id, data={**one["data"], "before": told, "since": told[-1][2] + 1, "party": there})
+        return there
+
+    def _leaves(self, one: dict, how: str) -> list[list[int]]:
+        """Somebody goes on without the others, who read of it. Returns what has been told of them until now, stretch by stretch."""
+        data = one["data"]
+        return [*data.get("before", []), [data["party"], data.get("since", -1), self._line(data["party"], "note", None, f"{one['name']} {how}", {"type": "go"}) - 1]]
 
     def _playing(self, party_id: int, turn: list | None = None) -> None:
         """Keep the turn being played, so that a restart of the game goes on with it."""
@@ -217,7 +238,7 @@ class Table:
                 art, paid = arts.called(scene.actor, text) if kind == "you" else ("", None)
                 thing, used = treasures.called(scene, text, self._judge) if kind == "you" else ("", None)
                 found = treasures.found(scene, text, self._judge) if kind == "you" else ""
-                asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (acts, art, thing, found) if told), beat)
+                asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (acts, art, thing, found, pace.absent(scene, text)) if told), beat)
                 with world.saving():
                     if scene.actor["data"].get("dao"):
                         dao.lean(scene.actor, scene.offered(), text)
@@ -227,7 +248,9 @@ class Table:
                         self._line(party_id, "roll", player_id, roll["text"], roll)
                         if roll["left"] == "dead":
                             scene.dies(scene.actor, roll["stake"])
-                    line = self._line(party_id, "aside" if kind == "ask" else "gm", None, passage)
+                    if kind in ("open", "join") and (there := pace.others(scene)):  # "you" is somebody else from here on
+                        self._line(party_id, "note", None, f"{scene.actor['name']} comes to {' and '.join(one['name'] for one in there)}", {"type": "go"})
+                    line = self._line(party_id, "aside" if kind == "ask" else "gm", player_id, passage)  # they are the "you" in it
                     self._meet(scene, passage)
                     if paid and "fight" not in scene.party["data"]:  # in a fight it is paid for on the board
                         self._marks(party_id, arts.spend(scene.actor, paid))
@@ -243,7 +266,7 @@ class Table:
                         settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] if leap else SETTLED.get(kind, [])
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
                         scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": mercy,
-                                                              "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL", "USES"] if used else [])}
+                                                              "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL"] if used else []), "used": used and used["name"]}
                     scene.keep()
                     self._playing(party_id)
             except Exception as problem:  # the browser gets its text back and the reason
@@ -288,8 +311,11 @@ class Table:
                     world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": one["id"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
                 self._show(party_id, offered=len(offered))
 
-        four, shape = dao.four(one, not (tried or owed["errand"] or great.busy(scene)))
-        question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + ("\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene) else "\n" + pace.ANSWERS.format(name=one["name"]) if one["id"] != owed["who"] else "")
+        asker = world.thing(owed["who"]) if one["id"] != owed["who"] else None  # their friend has just turned to them
+        four, shape = dao.four(one, not (asker or tried or owed["errand"] or great.busy(scene)))
+        question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
+            "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene)
+            else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "")
         show(models.ask(model, scene.system(), [*self._told(owed), question], show, heat=0.5, shape=shape) + "\n")
 
     def _record(self, party_id: int, model: dict) -> None:
@@ -321,7 +347,7 @@ class Table:
         scene.present(told[1], self._judge)
         scene.ranks(told[1], self._judge)
         settled = owed.get("settled", ())
-        changed = ([] if "COIN" in settled else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge, "USES" in settled)
+        changed = ([] if "COIN" in settled else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge, lambda item: "USES" in settled and "uses" in item["data"] or item["name"] == owed.get("used"))
         with world.saving():
             self._marks(party_id, changed)
             scene.keep()
@@ -486,6 +512,8 @@ class Table:
     def _cling(self, party_id: int, scene: gm.Scene, _) -> str:
         """One death saving throw. Nothing is told until it is decided."""
         one, world = scene.actor, self.world
+        if "dying" not in one["data"]:
+            return ""  # the passage before has helped them already
         cast = mortal.cling(one)
         words = {"awake": "opens their eyes", "stable": "stops bleeding and lives", "dead": "dies", "": "holds on" if cast["die"] >= 10 else "slips further"}
         self._line(party_id, "mark", one["id"], f"{one['name']} {words[cast['end']]}", {"type": "death", **cast})
@@ -516,6 +544,19 @@ class Table:
         self._rested(party_id, scene, "long")
         return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now{', and have sat with their qi for two hours since' * sits}. It is {clock_label(self.world.now)}. Write the waking in a sentence.{dreamt} "
                 f"{pace.wakes(scene)})")
+
+    def _join(self, party_id: int, scene: gm.Scene, friend: str) -> str:
+        """Somebody comes in who is known to the others from an earlier road together, or a stranger to them."""
+        one, world = scene.actor, self.world
+        been = lambda who: {party for party, *_ in who["data"].get("before", [])}
+        old = been(one) & {party_id, *been(world.thing(int(friend)))}
+        last = world.one(f"SELECT text FROM line WHERE {tale(one)} AND id<=? AND kind='gm' ORDER BY id DESC LIMIT 1", one["data"]["since"])
+        return COMES.format(name=one["name"], left=world.thing(one["place"])["name"], last=last["text"], place=scene.place["name"],
+                            there=" and ".join(other["name"] for other in pace.others(scene)), known="whom they know well from before" if old else "whom they have never met before")
+
+    def _part(self, party_id: int, scene: gm.Scene, _) -> str:
+        """Whoever goes their own way walks off, and what comes next is theirs."""
+        return f"({scene.actor['name']} takes leave of the others and goes on alone. Tell how they walk off, where they come out, and what is going on there.)"
 
     def _climb(self, party_id: int, scene: gm.Scene, _) -> str:
         """At the trial's gate, wait for the bell and take the first step."""
@@ -675,8 +716,8 @@ class Table:
     def view(self, party_id: int, player_id: int, before: int | None = None) -> dict:
         world = self.world
         scene = gm.Scene(world, party_id, player_id)
-        one, place = scene.actor, scene.place
-        rows = world.rows("SELECT * FROM (SELECT * FROM line WHERE party=? AND id<? ORDER BY id DESC LIMIT 60) ORDER BY id", party_id, before or 2**62)
+        one, place, free = scene.actor, scene.place, not self._held(scene.actor)
+        rows = world.rows(f"SELECT * FROM (SELECT *, (SELECT name FROM thing WHERE id=who) AS by FROM line WHERE {tale(one)} AND id<? ORDER BY id DESC LIMIT 60) ORDER BY id", before or 2**62)
         lines = [{**row, "data": json.loads(row["data"] or "null")} for row in rows]
         if before:
             return {"lines": lines}
@@ -706,9 +747,18 @@ class Table:
                     "items": [card(item) for item in scene.items(one["id"])]},
             "others": [{"id": other["id"], "name": other["name"], "state": other["state"], "hp": mortal.hp(other), "max_hp": other["body"]["hp"]}
                        for other in scene.players if other["id"] != one["id"]],
+            "elsewhere": [{"id": other["id"], "name": other["name"], "place": ", ".join(world.thing(spot)["name"] for spot in dict.fromkeys((other["place"], world.town(other["place"])))),
+                           "near": free and world.town(other["place"]) == world.town(place["id"]) and not self._held(other)}
+                          for other in world.things("kind='player' AND state='' AND region=? ORDER BY id", scene.party["region"]) if other["data"]["party"] != party_id],
+            "free": free,
             "known": [card(row) for row in known], "promises": [{"name": row["name"], "about": row["about"], "state": row["state"]} for row in
                       world.things("kind='promise' AND holder=? ORDER BY state!='', id DESC LIMIT 30", one["id"])],
             "news": heard, "lines": lines, "more": len(lines) == 60, "live": self.live.get(party_id) or {"busy": False, "turn": 0}}
+
+    def _held(self, one: dict) -> bool:
+        """Whether a character is in the middle of something that nobody walks into or out of: a trial, a waking, a storm, a fight or a great day."""
+        data = one["data"]
+        return data["trial"] in ("climbing", "weighing", "offered") or bool({"storm", "open", "ring", "sale"} & data.keys()) or "fight" in self.world.thing(data["party"])["data"]
 
     def _offered(self, data: dict) -> dict:
         """Everything that somebody chooses when they wake."""
@@ -733,7 +783,7 @@ class Table:
         world, out = self.world, []
         for row in world.things("kind='player' AND state!='gone' ORDER BY id DESC"):
             place = world.thing(row["place"])
-            last = world.one("SELECT text FROM line WHERE party=? AND kind='gm' ORDER BY id DESC LIMIT 1", row["data"]["party"])
+            last = world.one(f"SELECT text FROM line WHERE {tale(row)} AND kind='gm' ORDER BY id DESC LIMIT 1")
             out.append({"id": row["id"], "world": self.number, "party": row["data"]["party"], "name": row["name"], "hanzi": row["data"]["hanzi"], "about": row["about"],
                         "background": row["data"]["background"], "state": row["state"], "place": place and place["name"], "region": row["region"],
                         "once": row["data"].get("past", {}).get("name"), "returns": row["state"] == "dead" and souls.free({**row, "body": world.bodies.of(row)}),

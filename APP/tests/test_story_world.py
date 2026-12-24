@@ -89,12 +89,13 @@ def play(tmp_path, monkeypatch):
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
         for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
-                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "YES", "NO"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
+                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "Nine-Breath", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
         if system == pace.TURNS_TO:
-            return talk[-1].removeprefix("Also there: ").partition(",")[0] if "I ask her" in talk[-1] else "nobody"
+            other = talk[-1].removeprefix("Also there: ").partition(",")[0]
+            return other if "I ask her" in talk[-1] or f"How it stands: {other} find them" in talk[-1] else "nobody"
         if system == standing.TAKES:  # whoever names it takes it
             things, does = talk[-1].split("\n")[:2]
             return next((one for thing in things.removeprefix("The things: ").split("; ") if (one := thing.partition(" (")[0]) in does), "NOTHING")
@@ -201,8 +202,13 @@ def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
 
 
 def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
-    who = play.born()
+    who, world = play.born(), play.game.world
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1 if high == 20 else high)
+    play.act(who, "She binds the wound.", OSError())
+    with world.saving():
+        world.change(who["player"], data={**world.thing(who["player"])["data"], "dying": {"good": 0, "bad": 0}})
+    seen = play.act(who, "TIME | 1 minute\nHEAL | you | 1d4 | a bandage", kind="cling")  # written down only now, and there is nothing left to hold on to
+    assert "dying" not in world.thing(who["player"])["data"] and "error" not in seen["live"]
     call = "CHECK | Athletics | 13 | the jump | plain | 2d6, the drop"
     seen = play.act(who, call.replace("2d6", "9d6"), OSError())  # the game master falls silent after a killing roll
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
@@ -218,7 +224,7 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
 
 def test_one_characters_deed_reaches_another_later(play):
     first = play.born()
-    play.act(first, "The granary burns.", "TIME | 5 minutes\nGO | West Granary | silos | Baizha\nEVENT | A mortal burned the west granary of Baizha | town\nFACT | Cai Mo | counts coins by touch")
+    play.act(first, "The granary burns.", "TIME | 5 minutes\nGO | West Granary | silos | Baizha\nEVENT | A mortal burned the west granary of Baizha | town\nFACT | Cai Mo | counts coins by touch\nFACT | Cai Mo | owes for a coat")
     soon = play.born()
     assert "burned the west granary" not in play.asked[-2]
     with play.game.world.saving():
@@ -226,7 +232,9 @@ def test_one_characters_deed_reaches_another_later(play):
     assert play.act(soon, "People talk.", "TIME | 5 minutes\nGO | Cai Mo's lane | narrow | Baizha")["place"]["name"] == "Cai Mo's lane"  # not what is known of Cai Mo
     assert "burned the west granary" in play.asked[-2] and "elsewhere right now: " + play.game.world.thing(first["player"])["name"] in play.asked[-2]
     play.game.delete(first["player"])
-    play.act(soon, "People still talk.", "TIME | 5 minutes")
+    play.act(soon, "People still talk.", "TIME | 5 minutes", text="I ask what Cai Mo owes, and whether he counts his coins.")
+    more = play.asked[-2].partition("MORE RECORDS")[2].partition("\n\n")[0]
+    assert all(more.count(text) == 1 for text in ("Cai Mo (rumour)", "counts coins by touch", "owes for a coat"))  # one record, with all that is known of him
     assert "elsewhere right now" not in play.asked[-2] and [one["id"] for one in play.game.lives()] == [soon["player"]]
 
 
@@ -277,8 +285,29 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert left() == 6 and (name := play.game.world.thing(friend)["name"])
     seen = play.act(who, "The others look round.", "CHOICE | I nod.", "TIME | 1 minute", text="I ask her who she is.")
     assert seen["lines"][-1]["data"] == {"who": friend, "choices": ["I nod."]} and f"Stop before {name} has answered" in play.asked[-3] and left() == 6
+    assert "I ask her who she is." in (four := play.asked[-2].rpartition("What could the character do next?")[2]) and "AWAY" not in four
     play.act(who, "The clerk yawns.", "TIME | 1 minute")
     assert f"leave it to their player what {name} says" in play.asked[-2] and left() == 5
+
+    world = play.game.world  # each may go their own way and come back, and has read what they were there for
+    now, told = lambda: {"party": world.thing(friend)["data"]["party"], "player": friend}, lambda one: " ".join(line["text"] for line in play.game.view(**{f"{key}_id": each for key, each in one.items()})["lines"])
+    play.act(now(), "You come out at the river.", "TIME | 5 minutes", kind="part")
+    assert now()["party"] != who["party"] and f"{name} goes on alone" in told(who) and "at the river" not in told(who) and "goes on alone" not in told(now())
+    play.act(who, "The clerk sleeps.", "TIME | 1 minute")
+    assert f"Since that passage {name} has gone" in play.asked[-2]
+    seen = play.act(now(), "The ferry leaves.", "TIME | 1 minute", text="I wait.")
+    assert "The clerk yawns." in play.asked[-2] and "The clerk yawns." in told(now()) and "The clerk sleeps." not in play.asked[-2] and not seen["others"]
+    assert [(one["id"], one["near"]) for one in seen["elsewhere"]] == [(who["player"], True)]
+    play._run(("You find them asleep.", "TIME | 1 minute"), lambda: play.game.play(now()["party"], friend, str(who["player"]), "join"))
+    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The clerk sleeps.", "The ferry leaves.", "whom they know well"))
+    assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
+    assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and f"{name} comes to " in mine and theirs.count(f"{name} comes to ") == 2
+    with monkeypatch.context() as soon:
+        soon.setattr(gm, "ENOUGH", 9), soon.setattr(gm, "KEEP", 1)
+        play.act(who, "They sit up.", "TIME | 1 minute", "The clerk slept until a friend came.", text="I wake her.")  # the "you" of the last passage is whoever it was told to
+    assert f"Stop before {name} has answered" in play.asked[-3]
+    play.act(now(), "The river once more.", "TIME | 1 minute", kind="part")  # a summary of what they were not there for does not go with them, and what it covers is not lost to them
+    assert "The clerk slept until" not in play.asked[-2] and all(text in play.asked[-2] for text in ("The ferry leaves.", "You find them asleep."))
 
 
 def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):
@@ -390,6 +419,8 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
     before = play.game.world.named("Old Shen", "person")["data"]
     assert len(before["older"]) == 6  # sixty: two years as a child, one young, two grown, and something lately
+    lately = [one["data"]["older"][-1].partition(",")[0] for one in play.game.world.things("kind='person' AND json_extract(data,'$.older') IS NOT NULL")]
+    assert len(set(lately)) == len(lately) > 20  # and to each of them something else
     assert [mind.aged(about) for about in ("a girl of twelve, quick", "a smith for ten years, twenty-eight", "a thief with nine fingers, around 9")] == [12, 28, 9]
     monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4, [0.0, 0.0, 0.0, 99.0], [0.0] * 4])  # stubborn, before the weak
     play.act(who, "Old Shen sits down in the boat.", "TIME | 1 minute", text="I wave to Shen.")
@@ -739,10 +770,14 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert "Hidden here" in play.asked[-2] and pill["name"] not in str(seen)
     seen = play.act(who, "YES", "Under the third mat lies a Nine-Breath Recovery Pill.", "TIME | 1 minute", "now in your hand | YOU", text="I look under the mats.")
     assert "searches and finds it" in play.asked[-3] and has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
-    swallow = lambda: play.act(who, "YES", "It is bitter.", "TIME | 1 minute\nHEAL | you | 1d1 | the pill\nGONE | recovery pill | swallowed", text="I swallow one of the pills.")
-    seen = swallow()
-    assert has(seen) == ["Nine-Breath Recovery Pill (1 left)"] and "It gives back" in play.asked[-2] and seen["you"]["hurt"] <= 1  # the game counts both, and once
-    assert not has(swallow())
+    swallow = lambda: play.act(who, "Nine-Breath Recovery Pill", "It is bitter.", "TIME | 1 minute\nHEAL | you | 1d1 | the pill\nGONE | recovery pill | swallowed", text="I swallow one of the pills.")
+    with world.saving():
+        for name, left in (("Firebolt Talisman", 2), (pill["name"], 1)):  # the pill is one of another lot
+            world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "consumable", "item_name": name}, left), who["player"], "empire"))
+    seen = play.act(who, "Nine-Breath Recovery Pill", "The pill burns away. Old Hu tucks the talisman into his belt.", "TIME | 1 minute\nHEAL | you | 1d1 | the pill\nGONE | recovery pill | swallowed\nPERSON | Old Hu | a porter, sixty | | here\nITEM | Firebolt Talisman | | Old Hu",
+                    "now in his belt | Hu", text="I swallow one of the pills and give Old Hu the talisman.")
+    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"] and "It gives back" in play.asked[-2] and seen["you"]["hurt"] <= 1  # the game counts both, and once
+    assert len(has(swallow())) == 1 and not has(swallow())
     wonder, blade, curio = seen["standing"]["shelf"][1:]
     seen = play.act(who, "It is cold, for nine merit.", "TIME | 1 minute", text=f"I pay for the {blade['name']}.")
     assert blade["cost"] == {"text": "50 merit", "can": True} and curio["cost"]["text"] == "1 merit" and seen["standing"]["merit"] == 10

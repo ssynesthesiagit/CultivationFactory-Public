@@ -142,13 +142,13 @@ def test_iron_fist_parts(ability):
         press(f, strike)
         assert f.me.position == start  # the foe was not Opened yet
         mark = len(f.e.events)
-        press(f, strike)
+        press(f, strike + " + Palm Feint")
         assert any(x.event_type == "MODIFIER_APPLIED" for x in f.e.events[mark:])
     elif ability == "iron_elbow":
         f = Fight([OG, FORM + "iron_elbow_clinch"], cl=5)
         press(f, strike, (15, 4, 1, 4, 4))
         assert not has(f.foe, "grappled")  # not Opened yet when the first hit landed
-        press(f, strike, (15, 4, 1, 1, 4))
+        press(f, strike + " + Iron Elbow Clinch", (15, 4, 1, 1, 4))
         assert has(f.foe, "grappled")
     elif ability == "empty_palm":
         f = Fight([OG, IF + "iron_forearm_guard_reaction_0_cp", IF + ability + "_stops_the_blade_guard_prereq_iron_forearm_guard_expend_focus"], focus=1)

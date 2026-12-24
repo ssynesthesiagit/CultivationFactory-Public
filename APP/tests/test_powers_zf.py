@@ -202,6 +202,16 @@ def test_a_terrain_that_spares_a_creature():
     assert (before, zones.unharmed_by(ground, f.ally)) == (False, True)
 
 
+def test_an_area_that_spares_its_makers_side_comes_to_rest():
+    """The area itself gives the protection from what else it does: two allies in it keep that, and nothing flickers."""
+    f = fight(extra=["tianxia.talent.dark.court_of_endless_night_darkness_domain#domain"])
+    f.ally.position = f.me.position.model_copy(update={"y": f.me.position.y + 2})
+    f.me_uses("Court of Endless Night")
+    zones.sync_inside(f.e)
+    held = [sorted(str((c.data or {}).get("name")) for c in who.conditions.values() if c.condition_id == zones.ZONE_EFFECT) for who in (f.me, f.ally)]
+    assert held == [["Clearsight"], ["Clearsight"]], held
+
+
 @pytest.mark.parametrize("row, ability", [({"type": "forced_movement", "distance_ft": 10}, "WIS"), ({"type": "condition", "condition": "prone"}, "WIS"),
                                           ({"type": "condition", "condition": "blinded"}, "STR")])
 def test_another_save_against_named_harm(row, ability):
@@ -231,8 +241,10 @@ def test_the_lowest_soak_die_counts_as_its_highest():
 
 
 def test_whoever_is_moved_by_an_enemy_goes_back():
-    """The event "teleported_another" and a teleport to the "cell" where it began."""
-    f = fight("anchored-soul")
+    """The event "teleported_another" and a teleport to the "cell" where it began, past an area that has no rule against it."""
+    f = fight("anchored-soul", extra=["tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp"])
+    f.me_uses("Keep the Measure: March")
+    assert any("rule" not in row for zone in zones.typed_zones(f.e) for row in zone.trigger_profile["inside"])
     f.e.typed_ask_reactors = set()
     start = f.me.position
     told(f, "teleported_another", f.foe, f.me, **{"from": start.model_copy(update={"y": start.y + 3})})
