@@ -1,6 +1,5 @@
 """Small persisted table fixtures for hunt 28; no owner data or browsers."""
 import json
-import zipfile
 
 from tests.persistence_support import replays
 from combat.factory_compiler import compile_character
@@ -26,10 +25,9 @@ def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_p
     bundles = []
     for actor, doc in zip((OWNER, ALLY, FOE), docs):
         pid = actor.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder = tmp_path / 'portable_characters' / pid
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{pid}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         compiled = compile_character(doc, actor_id=actor, reaction_plan={'ask': True})
         if setup_mark and actor == setup_mark[0]:
             # A test-only generic mark action supplies the prerequisite through a

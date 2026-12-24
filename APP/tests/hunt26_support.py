@@ -1,6 +1,5 @@
 """Hunt 26: real table requests, transactional choices and fresh-service reloads."""
 import json
-import zipfile
 
 import pytest
 
@@ -27,10 +26,9 @@ def fight(tmp_path, talents, *, auto=False, foe_talents=(), skilled=False, foe_a
                 row.update(score=50, modifier=20)
     for pid, name, document in zip(("fix26-player", "fix26-foe"), ("You", "Enemy"), documents):
         document["identity"]["display_name"] = name
-        folder = tmp_path / "portable_characters" / pid
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{pid}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     bundles = [compile_character(documents[0], actor_id=ME, reaction_plan={"ask": True}),
                compile_character(documents[1], actor_id=FOE)]
     if legacy_choices:

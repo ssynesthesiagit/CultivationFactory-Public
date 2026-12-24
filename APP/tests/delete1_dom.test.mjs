@@ -20,20 +20,18 @@ const sandbox = {
 sandbox.window = sandbox;
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-for (const file of ["sheet_view_model.js", "app.js"]) {
-  vm.runInContext(fs.readFileSync(path.join(staticRoot, file), "utf8"), sandbox, {filename: file});
-}
+vm.runInContext(fs.readFileSync(path.join(staticRoot, "app.js"), "utf8"), sandbox, {filename: "app.js"});
 const descendants = node => [node, ...(node.children || []).flatMap(descendants)];
 const pid = "00000000-0000-4000-8000-000000000001";
 
 test("delete cards name the character, cancel safely and send exact confirmation", async () => {
-  for (const lifecycle of ["temporary", "saved_draft", "completed"]) {
-    sandbox.gmRenderCharacterLibraryRows([{project_id: pid, name: "Unwanted Test", lifecycle: {persistence_state: lifecycle}, workflow: {}}]);
+  for (const has_sheet of [false, true]) {
+    sandbox.renderCharacterCards([{project_id: pid, name: "Unwanted Test", has_sheet}]);
     const button = descendants(registry.get("characterCardList")).find(node => node.textContent === "Delete");
     assert.ok(button);
     let dialog = "";
     let posted = null;
-    sandbox.api = async (url, options) => { posted = {url, options}; return {}; };
+    sandbox.api = async (url, options) => { if (options) posted = {url, options}; return []; };
     sandbox.confirm = message => { dialog = message; return false; };
     button.click();
     await Promise.resolve();
@@ -41,7 +39,6 @@ test("delete cards name the character, cancel safely and send exact confirmation
     assert.match(dialog, /Show deleted characters/);
     assert.equal(posted, null);
     sandbox.confirm = () => true;
-    sandbox.loadProjects = async () => {};
     button.click();
     await Promise.resolve();
     assert.equal(posted.url, `/api/character-library/${pid}/delete-permanently`);
@@ -52,15 +49,15 @@ test("delete cards name the character, cancel safely and send exact confirmation
 
 test("queued and failed hidden cards explain deletion and offer undo without open", async () => {
   for (const status of ["queued", "failed"]) {
-    sandbox.gmRenderCharacterLibraryRows([{project_id: pid, working_name: "Hidden Test", deletion_status: status,
+    sandbox.renderCharacterCards([{project_id: pid, name: "Hidden Test", deletion_status: status,
       deletion_reason: status === "failed" ? "Finish this character's saved fight before deleting it permanently." : null}]);
     const elements = descendants(registry.get("characterCardList"));
     assert.ok(elements.some(node => node.textContent === (status === "queued"
       ? "Will be deleted when the Factory next restarts" : "Deletion could not finish")));
-    assert.ok(elements.some(node => node.textContent.includes(status === "failed" ? "saved fight" : "complete backup")));
+    assert.ok(elements.some(node => node.textContent.includes(status === "failed" ? "saved fight" : "backups folder")));
     assert.equal(elements.some(node => node.textContent === "Delete" || node.textContent === "Open"), false);
     let posted;
-    sandbox.api = async (url, options) => { posted = {url, options}; return {}; };
+    sandbox.api = async (url, options) => { if (options) posted = {url, options}; return []; };
     const undo = elements.find(node => node.textContent === "Undo delete");
     assert.ok(undo);
     undo.click();
@@ -72,7 +69,7 @@ test("queued and failed hidden cards explain deletion and offer undo without ope
 
 test("archive filter makes archived names and deletion reachable", async () => {
   sandbox.api = async url => {
-    if (url === "/api/character-library/archived") return [{project_id: pid, working_name: "Archived Test", archived_at: "2026-10-01", builder_lifecycle: {persistence_state: "completed"}}];
+    if (url === "/api/character-library/archived") return [{project_id: pid, working_name: "Archived Test", archived_at: "2026-10-01"}];
     return [];
   };
   await registry.get("showArchivedCharacters").onclick();

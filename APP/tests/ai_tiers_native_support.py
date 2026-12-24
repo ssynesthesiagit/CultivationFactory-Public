@@ -5,7 +5,6 @@ separate from the public, dependency-free sheet builder so public fixture tests
 do not import the compiler, plug-ins, table service, or engine-heavy h1 harness.
 """
 import json
-import zipfile
 from pathlib import Path
 
 from combat.factory_compiler import compile_character, TYPED_AUTHORITY
@@ -37,10 +36,9 @@ def fight(tmp_path, talents=(), *, band=None, flight=False, foe_at=None, equal=F
         docs[0]["advancement_history"] = {"levels": [], "all_owner_locks": [{"field": "power_band", "value": band}]}
     bundles = []
     for aid, doc in zip((OWNER, FOE), docs):
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         bundle = compile_character(doc, actor_id=aid)
         if flight:
             bundle["actor_template"].update(fly_speed_ft=30, hover=True)

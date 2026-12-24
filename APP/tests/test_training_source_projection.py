@@ -489,7 +489,7 @@ def test_projection_inputs_load_all_source_access_targets_without_acquisition_ev
     projector = object.__new__(ProjectionService)
     projector.db = DatabaseStub()
     projector.projects = ProjectsStub()
-    _project, _events, records, _input_hash = projector._inputs(project_id)
+    _project, _events, records = projector._inputs(project_id)
 
     assert records[first_target["record_id"]] == first_target
     assert records[second_target["record_id"]] == second_target

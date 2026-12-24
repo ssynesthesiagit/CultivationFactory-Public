@@ -9,7 +9,6 @@ table is driven through its menu exactly as a player's click would be.
 import json
 from copy import deepcopy
 from types import SimpleNamespace as NS
-import zipfile
 import pytest
 
 from combat import summons, typed_executor
@@ -31,10 +30,9 @@ def table_fight(tmp_path, talents, *, cl=15, kit=None, ask=False, ally_talents=N
         owned = [] if name == "right" else ally_talents if name == "ally" and ally_talents is not None else talents
         document = sheet(owned, cl=cl, kit=(kits or {}).get(name, kit), **({"primary": primary} if primary is not None else {}))
         document["identity"]["display_name"] = name.title()
-        folder = tmp_path / "portable_characters" / PROJECTS[name]
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{PROJECTS[name]}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     if ask:
         from combat.tabletop import ButtonStore
         ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS["left"], {"mode": "ask"}, {"opportunity_attack"})

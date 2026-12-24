@@ -120,17 +120,6 @@ def tree_files(root: Path) -> tuple:
     return tuple(sorted(rows, key=repr))
 
 
-def project_files(install_root: Path | None) -> tuple | None:
-    """The files of every installed character package (``<install root>/<project>/current.zip`` and its neighbours)."""
-    if install_root is None:
-        return None
-    try:
-        projects = sorted(entry.path for entry in os.scandir(install_root) if entry.is_dir())
-    except OSError:
-        return None
-    return tuple((path, folder_files(Path(path), content=False)) for path in projects)
-
-
 def switches() -> tuple:
     return tuple(sorted((key, value) for key, value in os.environ.items() if key.startswith("CF_")))
 

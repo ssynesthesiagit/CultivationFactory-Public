@@ -1,7 +1,6 @@
 """A finished Factory character fights a saved live match through the combat service (owner 2026-09-24)."""
 
 import json
-import zipfile
 from pathlib import Path
 
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
@@ -13,12 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _install(userdata: Path, project_id: str, hit_points: int = 120) -> None:
-    folder = userdata / "portable_characters" / project_id
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        stats = {**SHEET["ability_scores_and_statistics"], "hit_points": json.dumps({"maximum": hit_points})}
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json",
-                         json.dumps({**SHEET, "ability_scores_and_statistics": stats}))
+    folder = userdata / "character_sheets"
+    folder.mkdir(parents=True, exist_ok=True)
+    stats = {**SHEET["ability_scores_and_statistics"], "hit_points": json.dumps({"maximum": hit_points})}
+    (folder / f"{project_id}.json").write_text(json.dumps({**SHEET, "ability_scores_and_statistics": stats}))
 
 
 def test_two_factory_characters_fight_each_other(tmp_path):

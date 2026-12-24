@@ -15,7 +15,6 @@ import sys
 import tempfile
 import time
 from unittest.mock import patch
-import zipfile
 
 from tools.table_speed_probe import ROOT, sheet
 
@@ -58,10 +57,9 @@ def build(data, *, actors=7, records=300):
         doc['aspects_and_talents'] = {
             'aspect_record_ids': ['tianxia.aspect.brute', 'tianxia.aspect.sabers'] + (['tianxia.aspect.ash'] if i == 0 else []),
             'learned_talent_record_ids': ['TAL_BERSERKER_BERSERK'] + (['ASH_BASE_ASHFALL'] if i == 0 else [])}
-        path = data / 'portable_characters' / pid / 'current.zip'
-        path.parent.mkdir(parents=True)
-        with zipfile.ZipFile(path, 'w') as out:
-            out.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(doc))
+        path = data / 'character_sheets' / f'{pid}.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc))
     combat = CombatService(ROOT, data)
     walls = [{'id': str(i), 'shape': 'line', 'points': points,
               'blocks': 'sight_and_movement', 'height_ft': 10}

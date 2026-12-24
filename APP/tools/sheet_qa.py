@@ -16,14 +16,11 @@ from pathlib import Path
 import re
 import sys
 import subprocess
-import zipfile
 
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP))
 from character_sheet.build_provenance import ACQUISITION, component_purpose
 
-SHEET = "Tianxia_Owner_Character_Sheet_v1.json"
-LEDGER = "Character_Master_Ledger.json"
 AUTHORING = re.compile(r"Factory (?:Routing|Combat Bucket|Realization)|Canonical Action Type:|Split (?:Review|Candidate)|source_record|NOT_IMPLEMENTED|\b(?:TAL_[A-Z0-9_]+|[A-Z]+_BASE_[A-Z0-9_]+|tianxia\.[a-z_]+\.[\w.]+)\b")
 MARKDOWN = re.compile(r"(?m)^#{1,6}\s|\*\*|```|\[[^]]+\]\([^)]+\)")
 
@@ -81,7 +78,7 @@ def library_entries(library):
                 yield group["key"], row
 
 
-def audit_character(sheet, ledger, library, *, display=None):
+def audit_character(sheet, library, *, display=None):
     """Audit effective presentation separately from historical causal receipts.
 
     Join current display cards by record ID, not automatic-component receipts:
@@ -96,8 +93,6 @@ def audit_character(sheet, ledger, library, *, display=None):
     current_rows = {r.get("record_id"): r
                     for rows in ((display or {}).get("selected_record_sections") or {}).values()
                     for r in rows if isinstance(r, dict)}
-    owned = set((sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids") or [])
-    owned.add((sheet.get("aspects_and_talents") or {}).get("background_talent_record_id"))
     components = (sheet.get("aspects_and_talents") or {}).get("automatic_aspect_components") or []
     for component in components:
         rid = component.get("component_id")
@@ -113,21 +108,6 @@ def audit_character(sheet, ledger, library, *, display=None):
             flag("misleading_not_automated_badge", rid, visible[rid].get("name"))
         if ACQUISITION.search(text or "") and purpose == "ability":
             flag("mixed_grant_requires_review", rid, "Acquisition prose shares a row with ongoing rules; preserve the ongoing ability.")
-    # Verify the exact granted choice, not merely any Talent from the Aspect.
-    aspect_names = {r.get("aspect_id"): r.get("name") for r in ledger.get("aspects") or []}
-    for aspect in ledger.get("aspects") or []:
-        sid = aspect.get("aspect_id")
-        grant_type = "background_talent" if aspect.get("acquisition_type") == "background_aspect" else "new_aspect_bonus"
-        candidates = [r for r in ledger.get("talents") or [] if r.get("aspect") == aspect_names.get(sid)
-                      and r.get("gained_at_cl") == aspect.get("gained_at_cl")
-                      and r.get("acquisition_type") == grant_type]
-        if not candidates:
-            flag("unresolved_free_talent", sid, "No causal same-Aspect free Talent receipt at acquisition CL.",
-                 "Review original acquisition choices and prerequisites; propose one legal free Talent, then rebuild through the verified builder. Do not append to the sheet.")
-        for choice in candidates:
-            if choice.get("talent_id") not in owned or choice.get("talent_id") not in visible:
-                flag("granted_talent_missing", choice.get("talent_id"), "Recorded free Talent is absent from the owned IDs or displayed library.",
-                     "Restore this recorded choice through the verified builder after checking the original source receipt.")
     seen = {}
     for section, row in library_entries(library):
         text = "\n".join(str(row.get(k) or "") for k in ("name", "summary", "text", "automation"))
@@ -213,21 +193,17 @@ def main(argv=None, *, render_sheet=None):
     parser.add_argument("--browser-url", help="Lead-only actual sheet URL containing {character_id}; SHEETQA_BROWSER=1 required")
     parser.add_argument("--character-id", action="append", help="Audit only these copied character IDs (repeatable)")
     args = parser.parse_args(argv)
-    paths = sorted(args.input.glob(f"*/{SHEET}")) + sorted(args.input.glob("*.zip")) + sorted(args.input.glob("*/current.zip"))
+    paths = sorted(args.input.glob("*.json"))
     if args.character_id:
-        paths = [p for p in paths if (p.parent.name if p.name in {SHEET, 'current.zip'} else p.stem) in args.character_id]
+        paths = [p for p in paths if p.stem in args.character_id]
     reports = []
     for path in paths:
         library = {}
-        if path.suffix == ".zip":
-            with zipfile.ZipFile(path) as archive:
-                sheet = json.loads(archive.read(SHEET)); ledger = json.loads(archive.read(LEDGER))
-        else:
-            sheet = json.loads(path.read_text()); ledger = json.loads((path.parent / LEDGER).read_text())
-        cid = path.parent.name if path.name in {SHEET, "current.zip"} else path.stem
+        sheet = json.loads(path.read_text())
+        cid = path.stem
         try:
             display, library = (render_sheet or table_library)(sheet)
-            findings = audit_character(sheet, ledger, library, display=display)
+            findings = audit_character(sheet, library, display=display)
         except Exception as exc:
             findings = [{"code": "render_error", "evidence": f"{type(exc).__name__}: {exc}"}]
         reports.append({"character_id": cid, "name": sheet.get("identity", {}).get("display_name"),
@@ -235,7 +211,7 @@ def main(argv=None, *, render_sheet=None):
                         "compiled_bundle_sha256": library.get("qa_compile_sha256")})
         print(f"Audited {len(reports)}/{len(paths)}: {len(findings)} findings", flush=True)
     if not reports:
-        parser.error("No copied portable sheets found")
+        parser.error("No copied sheets found")
     args.output.mkdir(parents=True, exist_ok=True)
     browser = browser_capture(args.browser_url, reports, args.output / "screenshots")
     result = write_reports(reports, args.output, browser)

@@ -1,7 +1,6 @@
 """Synthetic sheet and armour helpers shared by the AC tests: real sheets, real fights and the table path."""
 import json
 from pathlib import Path
-from zipfile import ZipFile
 
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
@@ -14,11 +13,10 @@ from tests.equipment_sheet_support import (
 
 
 def install_sheet(tmp_path, sheet, pid="hero"):
-    """Install a synthetic sheet as a portable character package."""
-    folder = tmp_path / "portable_characters" / pid
-    folder.mkdir(parents=True)
-    with ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    """Install a synthetic sheet as a finished character."""
+    folder = tmp_path / "character_sheets"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{pid}.json").write_text(json.dumps(sheet))
 
 
 def projected_sheet(feature, *, armor=None, dex=14):

@@ -3,18 +3,10 @@ from __future__ import annotations
 from typing import Any, Literal
 from pydantic import BaseModel, Field, ConfigDict, StrictInt, StrictBool
 from combat.limits import MAX_FIGHTERS_PER_SIDE
-from app.power_band import DEFAULT_POWER_BAND
 
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
-
-class CreateProjectRequest(StrictModel):
-    working_name: str = Field(min_length=1, max_length=240)
-    quality_target: str = DEFAULT_POWER_BAND
-    user_locks: list[dict[str, Any]] = Field(default_factory=list)
-    source_evidence: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class OwnerItemSpecRequest(StrictModel):
@@ -46,69 +38,6 @@ class OwnerItemChoicesRequest(StrictModel):
     chosen_ids: list[str] = Field(default_factory=list, max_length=12)
 
 
-class NS1RStateUpdateRequest(StrictModel):
-    state: dict[str, Any]
-
-
-class NS1RPrimaryMethodRequest(StrictModel):
-    method_id: str = Field(min_length=1, max_length=100)
-    evidence_ids: list[str] = Field(default_factory=list)
-
-
-class NS1RTargetCLRequest(StrictModel):
-    target_cl: int = Field(ge=1, le=20)
-
-
-class NS1RAccessSourcesRequest(StrictModel):
-    evidence_ids: list[str] = Field(default_factory=list)
-
-
-class NS1RPathAttainmentRequest(StrictModel):
-    path_id: str = Field(min_length=1, max_length=200)
-    attainment: int = Field(ge=0, le=20)
-    operation_mode: str = Field(pattern="^(ADMINISTRATIVE_PRESERVATION|MIGRATION_PRESERVATION)$")
-    source_record_id: str = Field(min_length=1, max_length=500)
-
-
-class NS1RAPAllocationRequest(StrictModel):
-    allocations: dict[str, int] = Field(min_length=1)
-    evidence_id: str = Field(min_length=1, max_length=200)
-    idempotency_key: str = Field(min_length=1, max_length=500)
-
-
-class NS1RResourceRequest(StrictModel):
-    path_id: str = Field(min_length=1, max_length=200)
-    current: int | None = Field(default=None, ge=0)
-    maximum: int | None = Field(default=None, ge=0)
-
-
-class NS1RSubpathRequest(StrictModel):
-    path_id: str = Field(min_length=1, max_length=200)
-    selection_id: str = Field(min_length=1, max_length=240)
-    evidence_ids: list[str] = Field(default_factory=list)
-    acquisition_choices: dict[str, str] = Field(default_factory=dict)
-    aspects: list[str] = Field(default_factory=list)
-
-
-class NS1RFoundationRequest(StrictModel):
-    foundation_id: str | None = Field(default=None, max_length=240)
-
-
-class NS1RCompatibilityRequest(StrictModel):
-    method_id: str = Field(min_length=1, max_length=100)
-    foundation_id: str = Field(min_length=1, max_length=240)
-    active_path_ids: list[str] = Field(default_factory=list)
-
-
-class NS1RBackgroundValidationRequest(StrictModel):
-    background_id: str = Field(min_length=1, max_length=240)
-    selected_route_ids: dict[str, Any] = Field(default_factory=dict)
-
-
-class NS1RMigrationPreviewRequest(StrictModel):
-    legacy: dict[str, Any] = Field(default_factory=dict)
-
-
 class CanonicalCreatorProjectionRequest(StrictModel):
     target_cl: int = Field(default=1, ge=1, le=20)
     acquired_aspect_ids: list[str] = Field(default_factory=list)
@@ -126,25 +55,6 @@ class CanonicalCreatorProjectionRequest(StrictModel):
     acquisition_evidence_ids: list[str] = Field(default_factory=list)
     project_id: str | None = None
     character_id: str | None = None
-
-
-class DraftEventRequest(StrictModel):
-    event_type: str
-    effective_point: dict[str, Any]
-    actor_type: str = "human"
-    actor_identifier: str | None = None
-    content_pack_references: list[dict[str, Any]] = Field(default_factory=list)
-    stable_rule_ids: list[str] = Field(default_factory=list)
-    acquisition_channel: str | None = None
-    prerequisite_evidence: list[dict[str, Any]] = Field(default_factory=list)
-    payload: dict[str, Any] = Field(default_factory=dict)
-    superseded_event_reference: str | None = None
-    rationale: str = ""
-    planner_response_id: str | None = None
-
-
-class ApproveRequest(StrictModel):
-    approved_by: str = Field(min_length=1, max_length=200)
 
 
 class HumanTrustApproval(StrictModel):
@@ -171,24 +81,6 @@ class FoundationHandoffPrepareRequest(StrictModel):
     authorize_stage_repairs: bool = False
 
 
-class ExportRequest(StrictModel):
-    filename: str | None = None
-
-
-class OwnerArtifactStageRequest(StrictModel):
-    artifact_kind: str = Field(pattern="^(chat_request|project_backup|completed_character|gm_character|combat_package)$")
-    project_id: str | None = Field(default=None, max_length=240)
-    prompt_id: str | None = Field(default=None, max_length=240)
-    match_id: str | None = Field(default=None, max_length=240)
-    filename: str | None = Field(default=None, max_length=240)
-
-
-class OwnerArtifactSaveAsRequest(StrictModel):
-    artifact_id: str = Field(min_length=8, max_length=160)
-    destination_path: str = Field(min_length=1, max_length=4096)
-    overwrite: bool = False
-
-
 class PackStateRequest(StrictModel):
     actor: str | None = Field(default=None, max_length=200)
     superseded_by: str | None = None
@@ -200,23 +92,6 @@ class PackStateChallengeRequest(StrictModel):
     state: str = Field(pattern="^(published|superseded|retired|uninstalled)$")
     superseded_by: str | None = None
     ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class ProjectionBuildRequest(StrictModel):
-    force: bool = False
-
-
-class Stage1UserLocksRequest(StrictModel):
-    locks: list[dict[str, Any]] = Field(min_length=1, max_length=50)
-
-
-class Stage1ResponseRequest(StrictModel):
-    response_text: str = Field(min_length=1, max_length=2_000_000)
-    prior_attempt_id: str | None = None
-
-
-class Stage1ApproveCommitRequest(StrictModel):
-    approved_by: str = Field(min_length=1, max_length=200)
 
 
 class AIProviderConfigureRequest(StrictModel):
@@ -254,81 +129,6 @@ class AIAgentRejectRequest(StrictModel):
 
 class AIProviderKeyRequest(StrictModel):
     api_key: str = Field(min_length=8, max_length=512)
-
-
-class AIProviderRunRequest(StrictModel):
-    idempotency_key: str = Field(min_length=8, max_length=160, pattern=r"^[A-Za-z0-9._:-]+$")
-
-
-class Stage2ChoiceRequest(StrictModel):
-    kind: str
-    effective_cl: int = Field(ge=0, le=20)
-    record_id: str | None = None
-    acquisition_channel: str = Field(min_length=1, max_length=200)
-    parameters: dict[str, Any] = Field(default_factory=dict)
-    reason_code: str | None = None
-    reason: str | None = None
-
-
-class Stage2ProposalRequest(StrictModel):
-    schema_version: str = "TianxiaFoundry.Stage2AdvancementProposal.v2"
-    expected_project_revision: int = Field(ge=0)
-    expected_content_lock_hash: str = Field(pattern="^[a-f0-9]{64}$")
-    target_cl: int = Field(ge=1, le=20)
-    idempotency_key: str = Field(min_length=8, max_length=200, pattern=r"^[A-Za-z0-9._:-]+$")
-    choices: list[Stage2ChoiceRequest] = Field(min_length=1, max_length=300)
-
-
-class Stage2ApproveRequest(StrictModel):
-    approved_by: str | None = Field(default=None, max_length=200)
-    challenge_id: str | None = None
-    nonce: str | None = None
-
-
-class ApprovalChallengeRequest(StrictModel):
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class GMAuthoringRatificationChallengeRequest(StrictModel):
-    """Issue an exact-byte owner challenge for the current GM receipt."""
-
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class GMAuthoringRatificationRequest(StrictModel):
-    """Consume a server-issued GM ratification challenge."""
-
-    receipt_id: str = Field(min_length=1, max_length=240, pattern=r"^gm-receipt\.[0-9a-f]{64}$")
-    challenge_id: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-    nonce: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-
-
-class Stage2CommitRequest(StrictModel):
-    confirm_atomic_commit: bool = True
-
-
-class CombatResourceInitializationRequest(StrictModel):
-    qi_current: int | None = None
-    martial_focus_current: int | None = None
-    provenance_kind: str | None = Field(default=None, max_length=80)
-    provenance_id: str | None = Field(default=None, max_length=240)
-
-
-class CombatDraftParticipantRequest(CombatResourceInitializationRequest):
-    candidate_entry_id: str = Field(min_length=1, max_length=500)
-    team_id: str | None = Field(default=None, max_length=240)
-
-
-class CombatPreEncounterDraftPreviewRequest(StrictModel):
-    participants: list[CombatDraftParticipantRequest] = Field(default_factory=list, max_length=32)
-    battlefield_id: str | None = Field(default=None, max_length=500)
-    battlefield_provenance_kind: str | None = Field(default=None, max_length=80)
-    battlefield_provenance_id: str | None = Field(default=None, max_length=240)
-
-
-class CombatPreEncounterDraftDiscardRequest(StrictModel):
-    draft_id: str = Field(min_length=1, max_length=500)
-
 
 
 class JourneyCreateRequest(StrictModel):
@@ -388,67 +188,9 @@ class CombatFactoryLineupRequest(StrictModel):
     project_ids: list[str] = Field(min_length=1, max_length=2 * MAX_FIGHTERS_PER_SIDE)
 
 
-class CombatFightParticipantRequest(StrictModel):
-    actor_id: str = Field(min_length=1, max_length=240)
-    team_id: str = Field(min_length=1, max_length=240)
-    qi_current: int = Field(default=0, ge=0, le=10000)
-    martial_focus_current: int | None = Field(default=None, ge=0, le=10000)
-    stamina_current: int = Field(default=0, ge=0, le=10000)
-    resonance_current: int = Field(default=0, ge=0, le=10000)
-    controller_mode: str = Field(default="MANUAL", pattern="^(MANUAL|SUGGESTED|LOCAL_AUTO|MANUAL_AI_BRIDGE|API_AUTO)$")
-    token_asset_id: str | None = Field(default=None, max_length=500)
-    footprint_width: int = Field(default=1, ge=1, le=20)
-    footprint_height: int = Field(default=1, ge=1, le=20)
-    placement: dict[str, int] | None = None
-
-
-class CombatFightPreflightRequest(StrictModel):
-    encounter_id: str = "encounter:mvp.cl5_2v2"
-    display_name: str | None = Field(default=None, max_length=240)
-    match_seed: str | None = Field(default=None, max_length=200)
-    maximum_rounds: int = Field(default=20, ge=1, le=100)
-    battlefield_id: str = Field(min_length=1, max_length=500)
-    initiative_method: str = Field(default="DETERMINISTIC_ACCEPTED", pattern="^(DETERMINISTIC_ACCEPTED)$")
-    grid_calibration: dict[str, Any] = Field(default_factory=dict)
-    participants: list[CombatFightParticipantRequest] = Field(min_length=1, max_length=2 * MAX_FIGHTERS_PER_SIDE)
-    team_names: dict[str, str] = Field(default_factory=dict)
-
-
-class CombatFightCreateRequest(CombatFightPreflightRequest):
-    preflight_commitment: str = Field(min_length=64, max_length=64)
-    idempotency_key: str = Field(min_length=8, max_length=200)
-    owner_confirmed: bool
-
-
 class CombatControllerModeRequest(StrictModel):
     actor_id: str = Field(min_length=1, max_length=240)
     controller_mode: str = Field(pattern="^(MANUAL|SUGGESTED|LOCAL_AUTO|MANUAL_AI_BRIDGE|API_AUTO)$")
-
-
-class CombatCreateMatchRequest(StrictModel):
-    encounter_id: str = "encounter:mvp.cl5_2v2"
-    display_name: str | None = Field(default=None, max_length=240)
-    match_seed: str | None = Field(default=None, max_length=200)
-    control_modes: dict[str, str] = Field(default_factory=dict)
-    maximum_rounds: int = Field(default=20, ge=1, le=100)
-
-
-class CombatPixelRectRequest(StrictModel):
-    x: int = Field(ge=0, le=100_000)
-    y: int = Field(ge=0, le=100_000)
-    width: int = Field(ge=1, le=100_000)
-    height: int = Field(ge=1, le=100_000)
-
-
-class CombatVisualUploadRequest(StrictModel):
-    original_filename: str = Field(default="combat-image", max_length=240)
-    media_type: str = Field(default="", max_length=100)
-    data_base64: str = Field(min_length=1, max_length=17_000_000)
-    calibration_mode: str = Field(
-        default="COVER_DECORATIVE",
-        pattern="^(EXACT_PLAYABLE_RECT|COVER_DECORATIVE|CONTAIN_DECORATIVE)$",
-    )
-    playable_rect_pixels: CombatPixelRectRequest | None = None
 
 
 class CombatPositionRequest(StrictModel):

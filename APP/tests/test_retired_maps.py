@@ -1,6 +1,5 @@
 """SOL213: retirement affects selection, never historical sealed arenas."""
 import json
-import zipfile
 
 import pytest
 
@@ -14,10 +13,9 @@ from tests.persistence_support import replays
 
 
 def _install(userdata, project_id):
-    folder = userdata / "portable_characters" / project_id
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
+    sheet_file = userdata / "character_sheets" / f"{project_id}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(SHEET))
 
 
 def test_retired_classic_arena_rejected_for_new_fight_but_sealed_save_replays(tmp_path):

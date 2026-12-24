@@ -1,14 +1,11 @@
 """Turn a draft whose every slot is filled into a finished character."""
 from __future__ import annotations
 
-import tempfile
 import uuid
-from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError, canonical_json, sha256_json
 from character_creation import acquisition_choices
-from character_creation.choice_snapshot import materialize_choice_snapshot
 from character_creation.constructed_arts.records import build_starting_kit_record
 from character_creation.starting_proficiency_authority import (
     build_starting_proficiency_choice_contract,
@@ -189,7 +186,6 @@ def make(app_state: Any, rules: Rules, draft: dict[str, Any]) -> str:
 def _build(app_state: Any, rules: Rules, draft: dict[str, Any], project: dict[str, Any], access: dict[str, Any]) -> None:
     choices, projects, project_id = draft["choices"], app_state.projects, project["project_id"]
     projects.materialize_server_derived_user_lock(project_id, **proficiencies(rules, project["project"], choices))
-    snapshot = materialize_choice_snapshot(projects.get_project(project_id)["project"])
     kit = build_starting_kit_record(starting_kit(draft, project_id))
     events = Events(rules, choices)
     events.own = {kit["record_id"]: kit}
@@ -204,9 +200,7 @@ def _build(app_state: Any, rules: Rules, draft: dict[str, Any], project: dict[st
     with rules.db.transaction() as conn:
         projects.insert_constructed_art_records(conn, project_id, [kit])
         events.write(conn, project_id, creation_rows.build(rules, choices, kit))
-    app_state.projections._build_for_character_creation(project_id, stage2_service=events, choice_snapshot=snapshot, force=True)
-    with tempfile.TemporaryDirectory(prefix="creation-") as output:
-        app_state.production_release.compile(project_id, output_root=Path(output), register=True)
+    app_state.character_sheets.make(project_id, path_record=events._resolve_record_after_proof)
     table = app_state.agent_seats.table
     table.buttons.save_advancement(project_id, grown(rules, draft, project_id)[1])
     _pack(table, project_id)

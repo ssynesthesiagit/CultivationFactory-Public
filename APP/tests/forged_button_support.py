@@ -6,7 +6,6 @@ test can ask what the player actually reads on a forged ability's button.
 from __future__ import annotations
 
 import json
-import zipfile
 
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
@@ -39,10 +38,9 @@ def _fight(tmp_path, *, talents, forged, kit=None, starts=None):
         doc["identity"]["display_name"] = name.title()
         if forged and name == "left":
             doc["forged_techniques"] = forged
-        folder = tmp_path / "portable_characters" / PROJECTS[name]
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{PROJECTS[name]}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     combat = CombatService(ROOT, tmp_path)
     combat.tabletop_maps.save({"display_name": "MMX107 yard", "width_squares": 16, "height_squares": 12,
                                "walls": [], "starts": starts or {"team1": [[4, 4], [4, 7]], "team2": [[7, 4]]}})

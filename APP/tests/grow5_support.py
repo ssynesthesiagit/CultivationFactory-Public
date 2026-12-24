@@ -1,6 +1,5 @@
 """Synthetic Foundation growth fixtures, without imports of private test modules."""
 import json
-import zipfile
 from copy import deepcopy
 from pathlib import Path
 
@@ -58,11 +57,10 @@ def baseline(path):
 
 
 def service(root, path=QI):
-    archive = root / "portable_characters" / PID / "current.zip"
+    archive = root / "character_sheets" / f"{PID}.json"
     if not archive.exists():
-        archive.parent.mkdir(parents=True)
-        with zipfile.ZipFile(archive, "w") as z:
-            z.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(baseline(path)))
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_text(json.dumps(baseline(path)))
     result = TabletopService(CombatService(ROOT, root), root)
     result._talents_cache = deepcopy(TALENTS)
     result._aspects_cache = {ASPECT: "Water"}
@@ -107,7 +105,6 @@ def _reach(s, cl):
 
 
 def install(root, sheet):
-    path = root / "portable_characters" / PID / "current.zip"
+    path = root / "character_sheets" / f"{PID}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    path.write_text(json.dumps(sheet))

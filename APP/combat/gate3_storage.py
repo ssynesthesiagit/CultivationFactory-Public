@@ -23,7 +23,6 @@ from .gate3_models import (
     Gate3Snapshot,
 )
 from .gate3_reducer import Gate3EventReducer, canonical_state_document, enrich_committed_events
-from .portable_runtime_authority import PortableRuntimeAuthority, RUNTIME_AUTHORITY_FILE, SOURCE_PACKAGE_FILE
 from .saved_fight_format import UNSUPPORTED_MESSAGE, UnsupportedSavedFight, read_saved_json, read_saved_model
 
 # Compiled Factory characters (combat/factory_compiler.py) saved with the match.
@@ -33,7 +32,7 @@ ARENA_FILE = "Arena_Battlefield.json"
 
 
 def saved_engine_inputs(match_dir: Path) -> dict[str, Any]:
-    """What a fight was started with beside its state: its characters, its map and a portable character's rules."""
+    """What a fight was started with beside its state: its characters and its map."""
     def optional(name):
         path = Path(match_dir) / name
         return read_saved_json(path) if path.is_file() else None
@@ -41,7 +40,6 @@ def saved_engine_inputs(match_dir: Path) -> dict[str, Any]:
     return {
         "typed_bundles": tuple(optional(TYPED_BUNDLES_FILE) or ()),
         "battlefield": optional(ARENA_FILE),
-        "runtime_authority": optional(RUNTIME_AUTHORITY_FILE),
     }
 
 
@@ -306,17 +304,12 @@ class Gate3Persistence:
         self, *, match_seed: str, maximum_rounds: int = 20,
         genesis_setup: dict[str, dict[str, object]] | None = None,
         roster_setup: dict[str, object] | None = None,
-        runtime_authority: dict[str, Any] | None = None,
-        source_package: Path | None = None,
         typed_bundles: tuple[dict[str, Any], ...] = (),
         battlefield: dict[str, Any] | None = None,
     ) -> "PersistentMatchSession":
-        authority = PortableRuntimeAuthority.model_validate(runtime_authority) if runtime_authority else None
-        runtime_document = authority.model_dump(mode="json", by_alias=True) if authority else None
         engine = self.engine_type(
             self.source_root, match_seed=match_seed, maximum_rounds=maximum_rounds,
             genesis_setup=genesis_setup, roster_setup=roster_setup,
-            runtime_authority=runtime_document,
             typed_bundles=tuple(typed_bundles), battlefield=battlefield,
         )
         store = Gate3MatchStore(self.userdata_root, engine.state.match_id)
@@ -339,10 +332,7 @@ class Gate3Persistence:
                 actor_ids=tuple(sorted(engine.state.actors)),
                 created_at_display=datetime.now(timezone.utc).isoformat(),
             )
-            if runtime_document is not None:
-                atomic_write_bytes(store.match_dir / SOURCE_PACKAGE_FILE, Path(source_package).read_bytes())
             for name, document in (
-                (RUNTIME_AUTHORITY_FILE, runtime_document),
                 (TYPED_BUNDLES_FILE, list(typed_bundles)),
                 (ARENA_FILE, battlefield),
                 (store.genesis_path.name, genesis.model_dump(mode="json", by_alias=True)),

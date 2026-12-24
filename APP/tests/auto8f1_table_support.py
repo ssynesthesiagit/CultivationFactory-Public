@@ -9,7 +9,6 @@ saved-fight compatibility is checked rather than asserted.
 from __future__ import annotations
 
 import json
-import zipfile
 from pathlib import Path
 from typing import Any, Callable
 
@@ -105,10 +104,9 @@ def fixture(tmp_path: Path, talents: list[str], *, seed: str, kit: dict[str, Any
         documents.append(document)
     bundles = []
     for actor_id, document in zip(IDS, documents):
-        folder = tmp_path / "portable_characters" / actor_id.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{actor_id.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         bundles.append(compile_character(document, actor_id=actor_id,
                                          reaction_plan={"ask": True} if actor_id == OWNER or actor_id in ask_actors else None))
     if bundle_transform:

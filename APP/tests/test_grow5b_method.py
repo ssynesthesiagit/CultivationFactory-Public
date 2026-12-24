@@ -259,9 +259,6 @@ def test_http_preview_commit_sheet_reload_and_undo(tmp_path, monkeypatch):
     app = create_app(Settings.from_env(ROOT, tmp_path))
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: deepcopy(TALENTS))
     monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {ASPECT: "Water"})
-    monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
-        "owner_character_sheet": method_sheet(), "display_owner_character_sheet": method_sheet(),
-        "sections": {"abilities_statistics": {"data": method_sheet()["ability_scores_and_statistics"]}}})
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         headers = {"X-Foundry-Token": client.get("/api/session").json()["token"]}
@@ -272,10 +269,9 @@ def test_http_preview_commit_sheet_reload_and_undo(tmp_path, monkeypatch):
         response = client.post(prefix + "/method", json=payload(save=True), headers=headers)
         assert response.status_code == 200, response.text
         assert response.json()["level_up"]["primary_method"]["id"] == "METHOD-004"
-        sheet = client.get(f"/api/characters/{PID}/sheet").json()
-        for field in ("owner_character_sheet", "display_owner_character_sheet"):
-            assert sheet[field]["method"]["record_id"] == "METHOD-004"
-            assert sheet[field]["known_methods"][0]["state"] == "inactive"
+        shown = app.state.combat._factory_owner_sheet(PID)
+        assert shown["method"]["record_id"] == "METHOD-004"
+        assert shown["known_methods"][0]["state"] == "inactive"
         response = client.post(prefix + "/method/undo", json={}, headers=headers)
         assert response.status_code == 200, response.text
         assert response.json()["method_change"]["primary"]["id"] == "METHOD-002"

@@ -1,6 +1,5 @@
 """Printed reaction Range measures the affected creature, through real tables."""
 import json
-import zipfile
 
 import pytest
 
@@ -84,10 +83,9 @@ def _table(tmp_path, feature, *, victim_ft, attacker_ft, dc=60):
         doc = sheet(talents, cl=5, dc=dc)
         doc["identity"]["display_name"] = {PROJECTS[0]: "Protector", PROJECTS[1]: "Traveler", PROJECTS[2]: "Attacker"}[project]
         doc["ability_scores_and_statistics"]["technique_attack_bonus"] = 60
-        folder = tmp_path / "portable_characters" / project
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{project}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS[0], {"mode": "ask"}, {feature})
     service = CombatService(ROOT, tmp_path)
     service.tabletop_maps.save({"display_name": "Range reference yard", "width_squares": 25,

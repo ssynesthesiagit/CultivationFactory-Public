@@ -1,6 +1,5 @@
 """Printed Explosive Pill formulas through table commits and cold replay."""
 import json
-import zipfile
 import pytest
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
@@ -22,10 +21,9 @@ def fight(tmp_path, *, dc=30, cl=16, nonbreather=False, automatic=False, foe_pos
         doc['ability_scores_and_statistics']['hit_points']['maximum'] = 400
         if who == FOE and nonbreather:
             doc['identity']['physiology'] = {'breath_dependent':False}
-        folder = tmp_path/'portable_characters'/who.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder/'current.zip','w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{who.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     bundles = [compile_character(docs[who],actor_id=who,reaction_plan={'ask':True}) for who in ids]
     svc = CombatService(ROOT,tmp_path)
     table = TabletopService(svc,tmp_path)

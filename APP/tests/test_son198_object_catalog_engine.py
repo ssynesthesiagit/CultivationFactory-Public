@@ -24,7 +24,6 @@ reinvented."""
 from __future__ import annotations
 
 import json
-import zipfile
 from pathlib import Path
 
 
@@ -52,10 +51,9 @@ OBJECTS = [
 
 
 def _install(userdata: Path, project_id: str) -> None:
-    folder = userdata / "portable_characters" / project_id
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(SHEET))
+    sheet_file = userdata / "character_sheets" / f"{project_id}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(SHEET))
 
 
 def start_fight(tmp_path):

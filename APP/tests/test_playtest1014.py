@@ -30,7 +30,6 @@ def cold(data, mid):
 CANOPY_CASES = [  # resolver, delivery, attacker square, target square, expected roll
     ('native', 'ranged', (10, 4), (3, 4), 'DISADVANTAGE'),
     ('typed', 'ranged', (10, 4), (3, 4), 'DISADVANTAGE'),
-    ('portable', 'ranged', (10, 4), (3, 4), 'DISADVANTAGE'),
     ('native', 'ranged', (2, 4), (3, 4), 'NORMAL'),  # both inside
     ('native', 'ranged', (10, 4, 1), (3, 4, 1), 'DISADVANTAGE'),
     ('native', 'ranged', (2, 4, 1), (3, 4, 1), 'NORMAL'),  # both inside above aim plane
@@ -65,10 +64,6 @@ def test_canopy_ranged_crossing_table_cold_reload(monkeypatch, tmp_path):
                 typed['numbers'] = {**typed['numbers'], 'attack_bonus': -100}
                 ctx = te.Context(e, attacker, action, e._active_intent, typed, [target], target, {})
                 te.run_effects(ctx, typed['effects'])
-            elif resolver == 'portable':
-                from combat.character_runtime_adapter import CharacterCombatRuntimeEngine
-                CharacterCombatRuntimeEngine._resolve_character_attack(e, attacker, target, source_id='test:canopy-path', attack_bonus=-100,
-                    damage=None, damage_type='UNTYPED', intent=e._active_intent, ranged=True)
             else:
                 e._resolve_attack_spec(attacker, target, {'attack_profile': 'cultivation_' + delivery,
                     'range_ft': 100, 'attack_bonus': -100}, e._active_intent, source_definition_id='test:canopy-path')

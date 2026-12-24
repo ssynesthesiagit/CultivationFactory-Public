@@ -1,6 +1,5 @@
 """Worker 2 service fixtures: genuine compiled characters, table commits and reloads."""
 import json
-import zipfile
 from hashlib import sha256
 
 from combat.factory_compiler import compile_character
@@ -64,10 +63,9 @@ def fixture(tmp_path, talents, *, ally_talents=(), cl=15, seed="WORKER2", ask=Tr
         ids.append(f"actor:factory.worker2-ally{len(ids)}")
     for aid, document in zip(ids, documents):
         document['ability_scores_and_statistics']['primary_resource']['maximum'] = 100
-        folder = tmp_path / 'portable_characters' / aid.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / 'current.zip', 'w') as z:
-            z.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     bundles = [compile_character(doc, actor_id=aid, reaction_plan={'ask': ask},
                **({'summon_plan': owner_plan} if aid == OWNER and owner_plan else {}))
                for aid, doc in zip(ids, documents)]

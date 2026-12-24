@@ -11,14 +11,12 @@ APP = Path(__file__).resolve().parents[1]
 RULES_TEXT_SECTIONS = ("talents", "background_talent", "aspect_automatic_components", "aspects", "background_origin", "insights")
 
 
-def overlay_constructed_art_display(
-    snapshot: dict[str, Any], *, locked_displays: dict[str, dict[str, Any]] | None = None,
-) -> dict[str, Any]:
-    """Update display copies, never the projection or installed sheet bytes."""
+def overlay_constructed_art_display(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Update display copies, never the installed sheet."""
     from character_creation.constructed_arts.forged_technique import FORGED_TECHNIQUE_SCHEMA
     from character_creation.constructed_arts.records import render_constructed_art_display
 
-    displays = dict(locked_displays or {})
+    displays: dict[str, dict[str, Any]] = {}
     result = snapshot
     for section, kind in (("forged_techniques", "forged_technique"), ("immortal_arts", "immortal_art")):
         rows = snapshot.get(section)
@@ -32,8 +30,7 @@ def overlay_constructed_art_display(
                 continue
             display = displays.get(record_id)
             if display is None:
-                # A creation projection omits the design policy. Without its
-                # locked record, don't redraw it as if it were a legacy design.
+                # A sheet omits the design policy; don't redraw such a row as if it were a legacy design.
                 if kind == "forged_technique" and row.get("schema") != FORGED_TECHNIQUE_SCHEMA:
                     continue
                 display = render_constructed_art_display(row, projected_kind=kind)["display_projection"]

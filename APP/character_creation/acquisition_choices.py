@@ -10,7 +10,6 @@ import json
 from pathlib import Path
 
 from app.core import FoundryError
-from character_creation.choice_snapshot import valid_choice_snapshot
 
 FIELD = "character.choices.acquisition"
 DEFINITIONS = Path(__file__).resolve().parents[1] / "combat/rules/acquisition_choices.json"
@@ -46,38 +45,6 @@ def validate(selected_record_ids, selections, *, require_complete=True) -> dict[
                                "Choose one of the printed options.",
                                details={"choice": offered[key]})
     return dict(supplied)
-
-
-def from_sheet(sheet: dict) -> dict[str, str]:
-    """Read choices only from a valid sealed builder snapshot, not loose metadata."""
-    snapshot = (sheet.get("advancement_history") or {}).get("typed_choice_snapshot") or {}
-    if not valid_choice_snapshot(snapshot):
-        return {}
-    rows = [row.get("value") for row in snapshot.get("typed_locks", []) if row.get("field") == FIELD]
-    if len(rows) != 1 or not isinstance(rows[0], dict):
-        return {}
-    return validate({row["parent_id"] for row in definitions().values()}, rows[0],
-                    require_complete=False)
-
-
-def recorded(sheet: dict, parent_id: str) -> dict[str, str]:
-    """The choices recorded for one native acquisition on a compiled combat sheet.
-
-    A native projection writes the persisted row onto ``path_and_subpath``; a
-    builder-created character carries its sealed snapshot instead. Loose
-    top-level metadata never counts as acquisition.
-    """
-    paths = sheet.get("path_and_subpath") or {}
-    direct = (paths.get("acquisition_choices") or {}).get(parent_id)
-    if isinstance(direct, dict):
-        return validate([parent_id], direct, require_complete=False)
-    for row in paths.get("paths") or []:
-        if not isinstance(row, dict) or row.get("subpath_or_tradition_id") != parent_id:
-            continue
-        provenance = row.get("subpath_or_tradition_acquisition_provenance") or {}
-        if provenance.get("recorded") is True and provenance.get("canonical_content_id") == parent_id:
-            return validate([parent_id], row.get("acquisition_choices"), require_complete=False)
-    return validate([parent_id], from_sheet(sheet), require_complete=False)
 
 
 def for_acquisition(project: dict, parent_id: str) -> dict[str, str]:

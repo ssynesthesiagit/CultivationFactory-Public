@@ -1,7 +1,6 @@
 """Spark-Instrument Method at the table: the uncharged Flash variant applies no spark."""
 
 import json
-import zipfile
 
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -39,10 +38,9 @@ def _fixture(tmp_path):
         stats["hit_points"]["maximum"] = 500
         stats["technique_attack_bonus"] = 100
         stats["skills"] = [{"skill": "Stealth", "bonus": 50}, {"skill": "Perception", "bonus": 0}]
-        folder = tmp_path / "portable_characters" / aid.removeprefix(FACTORY_ACTOR_PREFIX)
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         bundles.append(compile_character(doc, actor_id=aid, reaction_plan={"ask": True}))
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

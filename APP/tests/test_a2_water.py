@@ -89,7 +89,7 @@ def test_lash_preserves_remaining_printed_extra_attacks(tmp_path):
 
 def footwork_fixture(tmp_path, *, owned=True, ally_start=(4,6), foe_start=(6,6), owner_start=None,
                      large_foe=False, flying_ally=False, liquid_body=False, foe_reacts=True, foe_ally=False):
-    import json, zipfile
+    import json
     from combat.gate5_service import CombatService
     from combat.tabletop_service import TabletopService
     from tests.h1_support import ROOT
@@ -106,10 +106,9 @@ def footwork_fixture(tmp_path, *, owned=True, ally_start=(4,6), foe_start=(6,6),
         doc['ability_scores_and_statistics']['speed']['walking_ft']=120 if wide and aid==ALLY else 60
         if aid==OWNER and owned:
             doc['aspects_and_talents']['cultivation_insight_record_ids']=['insight.tide-court-footwork']
-        folder=tmp_path/'portable_characters'/aid.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder/'current.zip','w') as z:
-            z.writestr('Tianxia_Owner_Character_Sheet_v1.json',json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         documents[aid]=doc
     combat=CombatService(ROOT,tmp_path)
     width,height=(32,32) if wide else (12,14)

@@ -51,7 +51,7 @@ def cell_send(table, mid, label, xy):
 def triple_fight(tmp_path, talents, *, aspects=(), cause_stun=False, third_ally=False,
                  left_score=14, bundle_edit=None):
     """Three independently compiled sheets, sealed before constructing the table."""
-    import json, zipfile
+    import json
     from combat.canonical import canonical_sha256
     from combat.factory_compiler import compile_character
     from combat.gate5_service import CombatService
@@ -69,10 +69,9 @@ def triple_fight(tmp_path, talents, *, aspects=(), cause_stun=False, third_ally=
         stats["technique_attack_bonus"] = 100
         stats["primary_resource"]["maximum"] = 100
         stats["hit_points"]["maximum"] = 1000
-        folder = tmp_path / "portable_characters" / aid.removeprefix("actor:factory.")
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as z:
-            z.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
         b = compile_character(doc, actor_id=aid, reaction_plan={"ask": True})
         if cause_stun and aid == RIGHT:
             sid = "action:test.tether_stun"

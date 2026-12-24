@@ -15,17 +15,11 @@ import pytest
 
 from app.api import create_app
 from app.core import sha256_json
-from character_creation.choice_snapshot import materialize_choice_snapshot
-from character_sheet.service import (
-    CharacterSheetService,
-    _COMPLETE_CHARACTER_PATH_NESTED_FIELDS,
-)
 from non_aspect_authority import NonAspectAuthorityService
 from project_store.service import ProjectStore
 from projector.v3_bridge import (
     _authenticated_path_feature_payload,
     _build_earned_feature_occurrences,
-    _dynamic_display_contract,
     _record_feature_source,
 )
 
@@ -377,104 +371,6 @@ def occurrence_cases(catalog_environment) -> dict[str, dict[str, Any]]:
     }
 
 
-def _display_payload(case: dict[str, Any], occurrences: list[dict[str, Any]], history: dict[str, Any]) -> dict[str, Any]:
-    project = case["project"]
-    records = case["records"]
-    snapshot = materialize_choice_snapshot(project)
-    parent_packet_id = next(
-        (
-            packet["packet_id"]
-            for packet in history["packets"]
-            if packet["record_id"] == case["subpath_id"]
-        ),
-        None,
-    )
-    level_feature_sources: dict[str, list[dict[str, Any]]] = {}
-    for event in history["level_events"]:
-        packet_id = history["packet_by_event"][event["event_id"]]
-        outputs = (event.get("advancement") or {}).get("calculation", {}).get("outputs") or {}
-        automatic_ids = [
-            value
-            for value in outputs.get("automatic_feature_record_ids") or []
-            if isinstance(value, str) and value
-        ]
-        for feature_id in automatic_ids:
-            level_feature_sources.setdefault(feature_id, []).append(
-                {
-                    "event_id": event["event_id"],
-                    "packet_id": packet_id,
-                    "target_cl": event["advancement"]["target_cl"],
-                }
-            )
-    contract = _dynamic_display_contract(
-        project,
-        snapshot,
-        records,
-        history["packets"],
-        [],
-        parent_packet_id,
-        level_feature_sources=level_feature_sources,
-        earned_feature_occurrences=occurrences,
-    )
-    path_level_by_id = {
-        path_id: max(
-            (
-                int((event.get("advancement") or {}).get("calculation", {}).get("outputs", {})
-                    .get("path_progression_authority", {}).get("cl"))
-                for event in history["level_events"]
-                if (event.get("advancement") or {}).get("calculation", {}).get("outputs", {})
-                .get("path_progression_authority", {}).get("path_id") == path_id
-            ),
-            default=0,
-        )
-        for path_id in (BODY_PATH, QI_PATH)
-    }
-    path_rows = [
-        {
-            "path_id": path_id,
-            "display_name": records[path_id]["display_name"],
-            "effective_cl": path_level_by_id[path_id],
-        }
-        for path_id in (BODY_PATH, QI_PATH)
-    ]
-    subpath_rows = [
-        {
-            "subpath_id": case["subpath_id"],
-            "name": records[case["subpath_id"]]["display_name"],
-            "owning_path_id": BODY_PATH,
-            "selected_at_cl": 3,
-            "source_packet_ids": [parent_packet_id],
-        }
-    ] if parent_packet_id else []
-    level_rows = [
-        {
-            "event_id": event["event_id"],
-            "cl": event["advancement"]["target_cl"],
-            "feature_record_id": event["subject"]["record_id"],
-        }
-        for event in history["level_events"]
-    ]
-    ledger = {
-        "character": {"cl": 10},
-        "advancement": {
-            "event_count": len(history["events"]),
-            "event_head_hash": history["events"][-1]["event_hash"],
-            "levels": level_rows,
-        },
-        "path_selections": path_rows,
-        "subpaths": subpath_rows,
-        "earned_feature_occurrences": deepcopy(occurrences),
-    }
-    return {
-        "contract": contract,
-        "ledger": ledger,
-        "packets": {"packets": deepcopy(history["packets"])},
-        "provenance": history["provenance"],
-        "path_rows": path_rows,
-        "subpath_rows": subpath_rows,
-    }
-
-
 def test_body3_qi10_uses_owning_path_levels_and_keeps_all_automatic_ids(occurrence_cases):
     case = occurrence_cases["oni"]
     occurrences, _history_rows = _occurrences(case, body_level=3, qi_level=10)
@@ -632,16 +528,3 @@ def test_occurrences_bind_repeated_choices_to_real_events_and_consumer(occurrenc
     iron_fist_raw = _authenticated_path_feature_payload(iron_fist)
     assert isinstance(iron_fist_raw, dict)
     assert "1d8 + Strength, Dexterity, or Constitution modifier" in iron_fist_source["source_text"]
-
-    payload = _display_payload(case, occurrences, history)
-    validated = CharacterSheetService._validate_earned_feature_occurrences(**payload, factory_root=case["factory_root"])
-    assert validated == occurrences
-
-    filtered = CharacterSheetService._complete_character_project_value(
-        {"earned_feature_occurrences": occurrences, "selection": selected[0]["selection"]},
-        _COMPLETE_CHARACTER_PATH_NESTED_FIELDS,
-    )
-    assert filtered["earned_feature_occurrences"][0]["source_text"]
-    choice = next(row for row in filtered["earned_feature_occurrences"] if row.get("selection"))
-    assert choice["selection"]["deltas"] == {"CHA": 1, "CON": 1}
-    assert choice["selection"]["ability_scores_after"]["CHA"] == 11

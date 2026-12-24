@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import zipfile
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -19,10 +18,9 @@ FINISHED_PROJECT_IDS = ('left', 'right')
 
 
 def _install_finished_character(userdata: Path, project_id: str) -> None:
-    folder = userdata / 'portable_characters' / project_id
-    folder.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:
-        archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(SHEET))
+    sheet_file = userdata / "character_sheets" / f"{project_id}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(SHEET))
 
 
 def _create_service_match(tmp_path: Path, *, seed: str = 'R667-PRESENTATION-ARCHITECTURE'):
@@ -93,9 +91,6 @@ def test_typed_geometry_drives_cover_independently_of_overlay_visibility(tmp_pat
                 arena_cover.add((cell['x'], cell['y']))
     assert projected_cover == arena_cover
     assert projected_cover, 'accepted battlefield must expose at least one mechanically covered cell'
-    # Decorative art is optional; typed cover remains authoritative without it.
-    map_visual = projection['map_visual']
-    assert map_visual is None or map_visual.get('mechanical_authority') is False
 
 
 def test_presentation_and_character_authority_api_routes(tmp_path: Path) -> None:

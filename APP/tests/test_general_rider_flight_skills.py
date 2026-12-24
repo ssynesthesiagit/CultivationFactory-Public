@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import copy
 import json
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -81,10 +80,9 @@ def context(engine, actor_id, name=None):
 
 
 def portable(root, project, value):
-    folder = root / "portable_characters" / project
-    folder.mkdir(parents=True)
-    with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(value))
+    sheet_file = root / "character_sheets" / f"{project}.json"
+    sheet_file.parent.mkdir(parents=True, exist_ok=True)
+    sheet_file.write_text(json.dumps(value))
 
 
 def service_match(root, left_sheet):

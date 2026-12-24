@@ -1,7 +1,6 @@
 """Items tab (owner 2026-09-24): make treasures from the rules and give them to characters."""
 
 import json
-import zipfile
 
 import pytest
 

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -190,10 +189,9 @@ def test_grow_added_body_records_its_pick_and_is_refused_without_one():
 
 # ------------------------------------------------------------------ cold table
 def _install(root, sheet, pid):
-    path = root / "portable_characters" / pid / "current.zip"
+    path = root / "character_sheets" / f"{pid}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    path.write_text(json.dumps(sheet))
 
 
 def _cold_sheet(tmp_path, sheet, pid):

@@ -220,12 +220,7 @@ def test_factory_grow_and_table_sheet_name_starting_weapon():
     from combat.tabletop import sheet_summary
     doc = owner([W + "gun", W + "qiang"], primary_weapon="action:typed.previous_actor.weapon.gun")
     original = deepcopy(doc)
-    sealed = doc
-    service = object.__new__(CharacterSheetService)
-    doc = service._with_starting_loadout(doc)
-    assert doc is not sealed
-    assert sealed == original
-    assert "starting_loadout" not in original
+    object.__new__(CharacterSheetService)._publish_starting_loadout(doc)
     assert doc["equipment"] == original["equipment"]
     assert "Gun" in doc["starting_loadout"]["note"]
     compiled = bundle(doc)

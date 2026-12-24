@@ -1,7 +1,6 @@
 """Table level regressions for summon lifetime, owner saves and data driven size."""
 
 import json
-import zipfile
 
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
@@ -30,10 +29,9 @@ def _fight(tmp_path, source, *, battlefield=None):
             document["ability_scores_and_statistics"]["primary_resource"] = {"name": "Resonance", "maximum": 30}
             for index, row in enumerate(document["ability_scores_and_statistics"]["abilities"]):
                 row.update(score=16 + index * 2, modifier=3 + index)
-        folder = tmp_path / "portable_characters" / project
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{project}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
         documents[project] = document
     combat = CombatService(ROOT, tmp_path)
     if source == SPECTER or battlefield is not None:

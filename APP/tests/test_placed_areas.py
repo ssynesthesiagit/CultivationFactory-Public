@@ -14,7 +14,6 @@ candidates, the AI's scoring, the preview a player sees, and a persistent line a
 from __future__ import annotations
 
 import json
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -166,10 +165,9 @@ def _service(tmp_path, talent, aspect, *, foes, seed):
     """A real fight on open ground, 20x14: the caster and ``foes`` opponents, all under manual control."""
     sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent]}}
     for project in ("left", "right", "foe2"):
-        folder = tmp_path / "portable_characters" / project
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+        sheet_file = tmp_path / "character_sheets" / f"{project}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(sheet))
     from combat.gate5_service import CombatService
 
     service = CombatService(ROOT, tmp_path)

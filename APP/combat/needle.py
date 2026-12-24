@@ -435,7 +435,7 @@ def melee_weapon_action(engine: Any, actor: Any) -> Any | None:
     from . import typed_reactions
 
     row, action, _ = typed_reactions.opportunity_profile(engine, actor)
-    if row is None or row.get("native_spec") is not None:
+    if row is None:
         return None
     return engine.action_catalog.get(str((action.parameters.get("typed") or {}).get("opportunity_of") or "")) or action
 

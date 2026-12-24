@@ -1,7 +1,6 @@
 """Public synthetic installs: table level acquisition, projection and LIFO undo."""
 import hashlib
 import json
-import zipfile
 from copy import deepcopy
 from pathlib import Path
 
@@ -63,11 +62,10 @@ def baseline(path):
 
 
 def service(root, path=QI):
-    archive = root / "portable_characters" / PID / "current.zip"
+    archive = root / "character_sheets" / f"{PID}.json"
     if not archive.exists():
-        archive.parent.mkdir(parents=True)
-        with zipfile.ZipFile(archive, "w") as z:
-            z.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(baseline(path)))
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_text(json.dumps(baseline(path)))
     result = TabletopService(CombatService(ROOT, root), root)
     result._talents_cache = deepcopy(TALENTS)
     result._aspects_cache = {ASPECT: "Water"}
@@ -87,7 +85,7 @@ def choices(view, index=0):
 @pytest.mark.parametrize("path", [BODY, QI])
 def test_levels_one_two_three_reload_combat_and_exact_undo(tmp_path, path):
     s = service(tmp_path, path)
-    package = tmp_path / "portable_characters" / PID / "current.zip"
+    package = tmp_path / "character_sheets" / f"{PID}.json"
     digest = hashlib.sha256(package.read_bytes()).hexdigest()
     one = s.combat._factory_owner_sheet(PID)
     view = s.advancement(PID)
@@ -212,9 +210,6 @@ def test_http_level_contract_reload_and_undo(tmp_path, monkeypatch):
     app = create_app(Settings.from_env(ROOT, tmp_path))
     monkeypatch.setattr(TabletopService, "_catalog_talents", lambda self: deepcopy(TALENTS))
     monkeypatch.setattr(TabletopService, "_aspect_names", lambda self: {ASPECT: "Water"})
-    monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
-        "owner_character_sheet": baseline(QI), "display_owner_character_sheet": baseline(QI),
-        "sections": {"abilities_statistics": {"data": baseline(QI)["ability_scores_and_statistics"]}}})
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         token = {"X-Foundry-Token": client.get("/api/session").json()["token"]}
@@ -222,8 +217,6 @@ def test_http_level_contract_reload_and_undo(tmp_path, monkeypatch):
         assert client.post(prefix + "/level", json={**payload, "hp_total": 999}, headers=token).status_code == 422
         response = client.post(prefix + "/level", json=payload, headers=token)
         assert response.status_code == 200, response.text
-        view = client.get(f"/api/characters/{PID}/sheet").json()
-        for key in ("owner_character_sheet", "display_owner_character_sheet"):
-            assert view[key]["identity"]["cultivation_level"] == 2
+        assert app.state.combat._factory_owner_sheet(PID)["identity"]["cultivation_level"] == 2
         assert client.post(prefix + "/level/undo", json={}, headers=token).status_code == 200
     assert service(tmp_path).combat._factory_owner_sheet(PID) == s.combat._factory_owner_sheet(PID, apply_table=False)

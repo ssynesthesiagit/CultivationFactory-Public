@@ -149,7 +149,6 @@ def test_generic_starting_lock_projects_complete_skills_and_numeric_bonuses():
         path_events=path_events,
         background_event=background,
         origin_event=origin,
-        choice_snapshot=None,
     )
     result = _project_starting_proficiency_skills(
         authority["normalized_mechanics"],

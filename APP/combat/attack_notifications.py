@@ -66,10 +66,6 @@ def notify(engine, actor, target, spec, intent, source_id, hit, attack_index=1):
     """
     from .typed_executor import Context
 
-    if spec.get("portable_declaration"):
-        from .attack_provenance import finish_portable_declaration
-
-        finish_portable_declaration(engine, actor, source_id, attack_index)
     action = engine.action_catalog.get(source_id) or engine.action_catalog.get(spec.get('source_definition_id'))
     if action is None:
         action = ActionDefinition(source_definition_id=source_id, display_name='Attack', owner_id=actor.entity_id,

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 import shutil
 import sqlite3
 from pathlib import Path
@@ -39,17 +40,8 @@ def test_clean_save_reopen_and_export_import(catalog_environment, tmp_path: Path
     # Save, close, and reopen through a fresh Database/ProjectStore instance.
     reopened_source_store = ProjectStore(Database(source_db.settings))
     reopened_source = reopened_source_store.get_project(project_id)
-    export = reopened_source_store.export_project(project_id, "persistence-proof.tianxia-project.zip")
-    assert export["exported"] is True
-    package = Path(export["path"])
-    assert package.is_file()
-
-    imported = ProjectStore(target_db).import_project(package)
-    assert imported["imported"] is True
-    assert imported["project_id"] == project_id
-    assert imported["project_hash"] == export["project_hash"]
-    assert imported["state_hash"] == export["state_hash"]
-    assert imported["event_count"] == export["event_count"]
+    package = reopened_source_store.export_project(project_id)
+    assert ProjectStore(target_db).import_project(io.BytesIO(package))["project_id"] == project_id
 
     # Close and reopen the clean target after import.
     reopened_target_db = Database(target_settings)

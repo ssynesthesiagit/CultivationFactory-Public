@@ -42,7 +42,6 @@ Printed text (authority/typed_mechanics/rules_text.json):
 from __future__ import annotations
 
 import json
-import zipfile
 
 import pytest
 from combat.canonical import canonical_sha256
@@ -172,10 +171,9 @@ def _fight(tmp_path, foundation, resource_name, *, stage='Awakened', held=0,
         bundle.pop('bundle_sha256', None)
         bundle['bundle_sha256'] = canonical_sha256(bundle)
     for aid, document in zip(ids, documents):
-        folder = tmp_path / 'portable_characters' / aid.removeprefix('actor:factory.')
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / 'current.zip', 'w') as archive:
-            archive.writestr('Tianxia_Owner_Character_Sheet_v1.json', json.dumps(document))
+        sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(document))
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     places = places or {OWNER: {'x': 3, 'y': 6}, ALLY: {'x': 2, 'y': 6}, FOE: {'x': 4, 'y': 6}}

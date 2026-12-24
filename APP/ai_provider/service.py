@@ -37,7 +37,6 @@ from ai_provider.local_runtime import DEFAULT_LOCAL_MODEL, LOCAL_HTTP_TIMEOUT_SE
 from app.core import Database, FoundryError, canonical_json, sha256_bytes, utcnow
 import provider_transport
 from provider_transport import bounded_response
-from stage1.service import Stage1ClipboardService
 
 
 PROVIDER_ID = "deepseek"
@@ -128,43 +127,14 @@ LOCAL_FIRST_RESPONSE_TIMEOUT_SECONDS = 2400
 LOCAL_PROBE_MAX_OUTPUT_TOKENS = 128
 LOCAL_SCHEMA_MAX_OUTPUT_TOKENS = 128
 LOCAL_SUBSTANTIVE_MAX_OUTPUT_TOKENS = 6144
-LOCAL_COMMAND4_MAX_OUTPUT_TOKENS = 16384
-LOCAL_GM_AUTHORING_MAX_OUTPUT_TOKENS = 16384
-COMMAND4_ACTION_AUTHORING_PURPOSE = "factory_command4_action_authoring"
-GM_TACTICAL_AUTHORING_PURPOSE = "factory_gm_tactical_authoring"
-COMPOSITE_CONTROLLER_AUTHORING_PURPOSE = "factory_composite_controller"
 DCC_LINEAR_STEP_PURPOSE = "dcc_linear_step"
 LOCAL_RESTART_READINESS_TIMEOUT_SECONDS = 5.0
 MAX_LOCAL_MODEL_LIST_RESPONSE_BYTES = 512 * 1024
 LOCAL_CORRECTION_SCHEMA_NAME = "TianxiaFoundry_LocalMethodPathCorrection_v1"
-BUILD_DEBRIEF_SCHEMA_NAME = "TianxiaFoundry_BuildDebrief_v1"
-BUILD_DEBRIEF_SCHEMA_MAX_OUTPUT_TOKENS = 768
-BUILD_DEBRIEF_RESPONSE_SCHEMA: dict[str, Any] = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "additionalProperties": False,
-    "required": [
-        "friction_redundancy",
-        "choice_bias_flavor_context",
-        "helpful_deterministic_tools",
-        "creativity_within_rules",
-        "modular_future_content",
-        "summary",
-    ],
-    "properties": {
-        "friction_redundancy": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 3},
-        "choice_bias_flavor_context": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 3},
-        "helpful_deterministic_tools": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 3},
-        "creativity_within_rules": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 3},
-        "modular_future_content": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 3},
-        "summary": {"type": "string", "minLength": 1, "maxLength": 320},
-    },
-}
 MAX_LOCAL_RESPONSE_SCHEMA_BYTES = 64 * 1024
 MODEL_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$")
 SHA256_LOWERHEX_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 MAX_PROVIDER_RESPONSE_BYTES = 4 * 1024 * 1024
-MAX_STAGE1_RESPONSE_BYTES = 2_000_000
 _CARRIER_GRADE_NAT = ipaddress.ip_network("100.64.0.0/10")
 _CLOUD_METADATA_HOSTNAMES = {
     "metadata",
@@ -446,7 +416,6 @@ class AIProviderService:
         agent_bridge: AgentRequestBridge | None = None,
     ):
         self.db = db
-        self.stage1 = Stage1ClipboardService(db)
         self.transport = transport
         self.secrets = secret_store or APIProviderSecretStore(db.settings.data_dir)
         self.agent_bridge = agent_bridge or AgentRequestBridge(db)
@@ -1216,7 +1185,6 @@ class AIProviderService:
         settings: dict[str, Any],
         *,
         substantive: bool,
-        purpose: str | None = None,
     ) -> int:
         # The agent bridge shares the bounded ceilings: its request must carry
         # exactly the wire bytes the caller authorized, and every answer body is
@@ -1227,78 +1195,9 @@ class AIProviderService:
             ceiling = 8192
         elif not substantive:
             ceiling = LOCAL_PROBE_MAX_OUTPUT_TOKENS
-        elif purpose == COMMAND4_ACTION_AUTHORING_PURPOSE:
-            ceiling = LOCAL_COMMAND4_MAX_OUTPUT_TOKENS
-        elif purpose == GM_TACTICAL_AUTHORING_PURPOSE:
-            ceiling = LOCAL_GM_AUTHORING_MAX_OUTPUT_TOKENS
         else:
             ceiling = LOCAL_SUBSTANTIVE_MAX_OUTPUT_TOKENS
         return min(int(settings["max_output_tokens"]), ceiling)
-
-    @staticmethod
-    def _request_payload(
-        prompt_text: str,
-        settings: dict[str, Any],
-        *,
-        substantive: bool = True,
-    ) -> dict[str, Any]:
-        is_local = settings["provider_id"] in LOCAL_PROVIDER_IDS
-        payload = {
-            "model": settings["model"],
-            "messages": [
-                {"role": "system", "content": SYSTEM_MESSAGE},
-                {"role": "user", "content": prompt_text},
-            ],
-            "response_format": {"type": "json_object"},
-            "max_tokens": AIProviderService._max_output_tokens(settings, substantive=substantive),
-            "stream": False,
-        }
-        if is_local:
-            # llama.cpp-compatible local servers expose this nested knob for
-            # Qwen/Gemma; keep the provider in direct JSON mode and avoid
-            # spending the bounded completion budget on hidden reasoning.
-            payload["chat_template_kwargs"] = {"enable_thinking": False}
-        if settings["provider_id"] == "deepseek":
-            payload["thinking"] = {"type": settings["thinking_mode"]}
-        return payload
-
-    def _insert_started_run(
-        self,
-        *,
-        run_id: str,
-        idempotency_key: str,
-        prompt: dict[str, Any],
-        settings: dict[str, Any],
-        request_bytes: bytes,
-        started_at: str,
-    ) -> None:
-        try:
-            with self.db.transaction() as conn:
-                conn.execute(
-                    """INSERT INTO ai_provider_runs(
-                       run_id,provider_id,project_id,prompt_id,idempotency_key,prompt_sha256,
-                       model,endpoint,request_bytes,request_sha256,started_at,status)
-                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    (
-                        run_id,
-                        settings["provider_id"],
-                        prompt["project_id"],
-                        prompt["prompt_id"],
-                        idempotency_key,
-                        prompt["prompt_sha256"],
-                        settings["model"],
-                        settings["endpoint"],
-                        request_bytes,
-                        sha256_bytes(request_bytes),
-                        started_at,
-                        "started",
-                    ),
-                )
-        except sqlite3.IntegrityError as exc:
-            raise FoundryError(
-                "AI_PROVIDER_IDEMPOTENCY_CONFLICT",
-                "That provider request key is already bound to another run.",
-            ) from exc
 
     def _update_run(self, run_id: str, *, conn: sqlite3.Connection | None = None, **values: Any) -> None:
         allowed = {
@@ -1557,13 +1456,7 @@ class AIProviderService:
         # callers size the wire with these same ceilings.
         bounded_provider = is_local or is_agent
         response_schema_token_ceiling = (
-            LOCAL_COMMAND4_MAX_OUTPUT_TOKENS
-            if bounded_provider and purpose == COMMAND4_ACTION_AUTHORING_PURPOSE
-            else LOCAL_GM_AUTHORING_MAX_OUTPUT_TOKENS
-            if bounded_provider and purpose == GM_TACTICAL_AUTHORING_PURPOSE
-            else LOCAL_SUBSTANTIVE_MAX_OUTPUT_TOKENS
-            if bounded_provider and purpose == COMPOSITE_CONTROLLER_AUTHORING_PURPOSE
-            else 256
+            256
             if bounded_provider and purpose == DCC_LINEAR_STEP_PURPOSE
             else 1024
         )
@@ -1611,17 +1504,9 @@ class AIProviderService:
                 },
             }
         if is_agent:
-            # Exact wire parity with each caller's canonical helper: composite
-            # and GM authoring authorize the 6144 bounded wire, while Command 4
-            # authoring authorizes its own 16384 ceiling.  The answer body is
-            # bounded from this same value.
-            max_output_tokens = (
-                LOCAL_COMMAND4_MAX_OUTPUT_TOKENS
-                if purpose == COMMAND4_ACTION_AUTHORING_PURPOSE
-                else LOCAL_SUBSTANTIVE_MAX_OUTPUT_TOKENS
-            )
+            max_output_tokens = LOCAL_SUBSTANTIVE_MAX_OUTPUT_TOKENS
         else:
-            max_output_tokens = self._max_output_tokens(settings, substantive=substantive, purpose=purpose)
+            max_output_tokens = self._max_output_tokens(settings, substantive=substantive)
             if schema_copy is not None:
                 max_output_tokens = min(
                     max_output_tokens,
@@ -2415,50 +2300,8 @@ class AIProviderService:
             max_output_tokens=int(request_payload.get("max_tokens") or AGENT_DEFAULT_MAX_OUTPUT_TOKENS),
         )
 
-    def build_debrief(
-        self,
-        *,
-        prompt_text: str,
-        system_message: str | None = None,
-    ) -> dict[str, Any]:
-        """Request an optional structured, non-authoritative build debrief.
-
-        This is deliberately an explicit caller action; no build path invokes
-        it automatically.  ``complete_json`` remains the single transport
-        call and enforces visible ``message.content`` plus the bounded schema.
-        In particular, a provider's ``reasoning_content`` can never stand in
-        for the visible answer.
-        """
-        if not isinstance(prompt_text, str) or not prompt_text.strip():
-            raise FoundryError(
-                "AI_PROVIDER_DEBRIEF_PROMPT_INVALID",
-                "A non-empty debrief prompt is required.",
-            )
-        if len(prompt_text.encode("utf-8")) > 64 * 1024:
-            raise FoundryError(
-                "AI_PROVIDER_DEBRIEF_PROMPT_INVALID",
-                "The debrief prompt exceeded the bounded size limit.",
-                details={"max_bytes": 64 * 1024},
-            )
-        return self.complete_json(
-            prompt_text=prompt_text,
-            system_message=system_message
-            or (
-                "Return exactly one visible JSON object following the supplied debrief schema. "
-                "Keep feedback concise, descriptive, and non-authoritative. Do not place the answer in reasoning_content."
-            ),
-            purpose="build_debrief",
-            substantive=True,
-            response_schema=deepcopy(BUILD_DEBRIEF_RESPONSE_SCHEMA),
-            response_schema_name=BUILD_DEBRIEF_SCHEMA_NAME,
-            response_schema_max_output_tokens=BUILD_DEBRIEF_SCHEMA_MAX_OUTPUT_TOKENS,
-        )
-
     # Keep a descriptive alias for callers that name explicit provider
     # completion actions rather than the resulting debrief artifact.
-    def complete_build_debrief(self, **kwargs: Any) -> dict[str, Any]:
-        return self.build_debrief(**kwargs)
-
     def _existing_idempotent_run(
         self,
         prompt_id: str,
@@ -2512,212 +2355,3 @@ class AIProviderService:
             status_code=409,
         )
 
-    def run_stage1(self, prompt_id: str, *, idempotency_key: str) -> dict[str, Any]:
-        idempotency_key = str(idempotency_key or "").strip()
-        if not re.fullmatch(r"[A-Za-z0-9._:-]{8,160}", idempotency_key):
-            raise FoundryError(
-                "AI_PROVIDER_IDEMPOTENCY_KEY_INVALID",
-                "The request key must be 8-160 portable identifier characters.",
-            )
-        existing = self._existing_idempotent_run(prompt_id, idempotency_key)
-        if existing is not None:
-            return existing
-
-        settings = self._settings()
-        profile = provider_profile(settings["provider_id"])
-        is_local = settings["provider_id"] in LOCAL_PROVIDER_IDS
-        if not settings["enabled"]:
-            raise FoundryError("AI_PROVIDER_DISABLED", "The optional API Provider is disabled.")
-        if not is_local and not settings["data_sharing_acknowledged"]:
-            raise FoundryError(
-                "AI_PROVIDER_DATA_SHARING_ACKNOWLEDGEMENT_REQUIRED",
-                "Prompt transmission has not been acknowledged by a named user.",
-            )
-        key = self.local_runtime.managed.auth_key if settings["provider_id"] == "lemonade" else None if is_local else self.secrets.get(settings["provider_id"])
-        if not is_local and key is None:
-            raise FoundryError("AI_PROVIDER_API_KEY_MISSING", "No API Provider key is available.")
-        if is_local and (not settings.get("endpoint") or not settings.get("model")):
-            raise FoundryError("LOCAL_AI_NOT_SELECTED", "Select a detected local model or prepare built-in Local AI before building.")
-        if settings["provider_id"] == "lemonade" and not key:
-            raise FoundryError("LOCAL_AI_NOT_READY", "Built-in Local AI is still preparing; wait for the ready status before building.")
-        prompt = self.stage1.get_prompt(prompt_id)
-        request_payload = self._request_payload(prompt["prompt_text"], settings)
-        request_bytes = canonical_json(request_payload).encode("utf-8")
-        run_id = "ai.run." + uuid.uuid4().hex
-        started_at = utcnow()
-        try:
-            self._insert_started_run(
-                run_id=run_id,
-                idempotency_key=idempotency_key,
-                prompt=prompt,
-                settings=settings,
-                request_bytes=request_bytes,
-                started_at=started_at,
-            )
-        except FoundryError as exc:
-            if exc.code != "AI_PROVIDER_IDEMPOTENCY_CONFLICT":
-                raise
-            existing = self._existing_idempotent_run(prompt_id, idempotency_key)
-            if existing is not None:
-                return existing
-            raise
-
-        try:
-            http_status, response_bytes = self._provider_call(
-                endpoint=settings["endpoint"],
-                key=key,
-                request_bytes=request_bytes,
-                timeout_seconds=_provider_timeout_seconds(settings, substantive=True),
-            )
-        except FoundryError as exc:
-            self._update_run(
-                run_id,
-                completed_at=utcnow(),
-                status="provider_error",
-                error_code=exc.code,
-                error_message=exc.message,
-            )
-            raise
-
-        response_hash = sha256_bytes(response_bytes)
-        response_common = {
-            "completed_at": utcnow(),
-            "http_status": http_status,
-            "provider_response_bytes": response_bytes,
-            "provider_response_sha256": response_hash,
-            "provider_response_bytes_count": len(response_bytes),
-        }
-        if http_status != 200:
-            self._update_run(
-                run_id,
-                **response_common,
-                status="provider_error",
-                error_code="AI_PROVIDER_HTTP_ERROR",
-                error_message=f"{profile['display_name']} returned HTTP {http_status}.",
-            )
-            raise FoundryError(
-                "AI_PROVIDER_HTTP_ERROR",
-                f"{profile['display_name']} rejected the request.",
-                details={"run_id": run_id, "http_status": http_status, "response_sha256": response_hash},
-                status_code=502,
-            )
-
-        try:
-            provider_value = json.loads(response_bytes.decode("utf-8"))
-            choices = provider_value.get("choices")
-            choice = choices[0] if isinstance(choices, list) and len(choices) == 1 else None
-            message = choice.get("message") if isinstance(choice, dict) else None
-            content = message.get("content") if isinstance(message, dict) else None
-            finish_reason = choice.get("finish_reason") if isinstance(choice, dict) else None
-            if not isinstance(content, str) or not content.strip():
-                raise ValueError("Provider completion content is empty or missing.")
-            if isinstance(message.get("tool_calls"), list) and message["tool_calls"]:
-                raise ValueError("Provider returned tool calls even though tools were not offered.")
-            content_bytes = content.encode("utf-8")
-            if len(content_bytes) > MAX_STAGE1_RESPONSE_BYTES:
-                raise ValueError("Provider completion exceeds the Stage 1 response size limit.")
-            if finish_reason != "stop":
-                raise ValueError(f"Provider finish_reason is {finish_reason!r}, not 'stop'.")
-        except (UnicodeDecodeError, json.JSONDecodeError, AttributeError, IndexError, ValueError) as exc:
-            self._update_run(
-                run_id,
-                **response_common,
-                status="response_rejected",
-                finish_reason=(locals().get("choice") or {}).get("finish_reason") if isinstance(locals().get("choice"), dict) else None,
-                error_code="AI_PROVIDER_RESPONSE_CONTRACT_INVALID",
-                error_message=str(exc)[:500],
-            )
-            raise FoundryError(
-                "AI_PROVIDER_RESPONSE_CONTRACT_INVALID",
-                f"{profile['display_name']} returned a response that cannot enter the Stage 1 validator.",
-                details={"run_id": run_id, "response_sha256": response_hash},
-                status_code=502,
-            ) from exc
-
-        prompt_tokens, completion_tokens, total_tokens = self._usage(provider_value.get("usage"))
-        try:
-            attempt = self.stage1.validate_response(prompt_id, content)
-        except FoundryError as exc:
-            self._update_run(
-                run_id,
-                **response_common,
-                status="response_rejected",
-                completion_content_sha256=sha256_bytes(content_bytes),
-                finish_reason=finish_reason,
-                prompt_tokens=prompt_tokens,
-                completion_tokens=completion_tokens,
-                total_tokens=total_tokens,
-                error_code=exc.code,
-                error_message=exc.message[:500],
-            )
-            raise
-        valid = bool(attempt["validation"]["valid"])
-        self._update_run(
-            run_id,
-            **response_common,
-            status="validated" if valid else "response_rejected",
-            completion_content_sha256=sha256_bytes(content_bytes),
-            finish_reason=finish_reason,
-            prompt_tokens=prompt_tokens,
-            completion_tokens=completion_tokens,
-            total_tokens=total_tokens,
-            stage1_attempt_id=attempt["attempt_id"],
-            error_code=None if valid else "STAGE1_RESPONSE_REJECTED",
-            error_message=None if valid else "Provider output failed the unchanged Stage 1 validation gate.",
-        )
-        result = self.get_run(run_id)
-        result["attempt"] = attempt
-        result["idempotent"] = False
-        return result
-
-    @staticmethod
-    def _public_run(row: sqlite3.Row) -> dict[str, Any]:
-        return {
-            "run_id": row["run_id"],
-            "provider_id": row["provider_id"],
-            "project_id": row["project_id"],
-            "prompt_id": row["prompt_id"],
-            "idempotency_key": row["idempotency_key"],
-            "prompt_sha256": row["prompt_sha256"],
-            "model": row["model"],
-            "endpoint": row["endpoint"],
-            "request_sha256": row["request_sha256"],
-            "request_bytes_count": len(bytes(row["request_bytes"])),
-            "started_at": row["started_at"],
-            "completed_at": row["completed_at"],
-            "status": row["status"],
-            "http_status": row["http_status"],
-            "provider_response_sha256": row["provider_response_sha256"],
-            "provider_response_bytes_count": row["provider_response_bytes_count"],
-            "completion_content_sha256": row["completion_content_sha256"],
-            "completion_content_sha256": row["completion_content_sha256"],
-            "finish_reason": row["finish_reason"],
-            "usage": {
-                "prompt_tokens": row["prompt_tokens"],
-                "completion_tokens": row["completion_tokens"],
-                "total_tokens": row["total_tokens"],
-            },
-            "stage1_attempt_id": row["stage1_attempt_id"],
-            "error_code": row["error_code"],
-            "error_message": row["error_message"],
-            "secret_persisted_in_run": False,
-            "direct_commit_performed": False,
-            "mechanical_authority": False,
-        }
-
-    def get_run(self, run_id: str) -> dict[str, Any]:
-        with self.db.connection() as conn:
-            row = conn.execute("SELECT * FROM ai_provider_runs WHERE run_id=?", (run_id,)).fetchone()
-        if row is None:
-            raise FoundryError("AI_PROVIDER_RUN_NOT_FOUND", "No AI provider run has that ID.", status_code=404)
-        return self._public_run(row)
-
-    def list_runs(self, project_id: str, *, limit: int = 50) -> list[dict[str, Any]]:
-        limit = max(1, min(int(limit), 200))
-        with self.db.connection() as conn:
-            rows = conn.execute(
-                """SELECT * FROM ai_provider_runs WHERE project_id=?
-                   ORDER BY started_at DESC,run_id DESC LIMIT ?""",
-                (project_id, limit),
-            ).fetchall()
-        return [self._public_run(row) for row in rows]

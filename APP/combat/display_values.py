@@ -74,20 +74,19 @@ def armor_class_display(owner_sheet: dict[str, Any], bundle: dict[str, Any]) -> 
 
 
 def compiled_armor_class(project_id: str, tabletop: Any) -> dict[str, Any]:
-    """Return compiled AC for a Factory character, cached by its installed package and table inputs.
+    """Return compiled AC for a Factory character, cached by its sheet and table inputs.
 
-    The package digest plus owner item/button inputs form the character revision key. The
+    The sheet's digest plus owner item/button inputs form the character revision key. The
     full combat bundle is compiled only on a cache miss; this display seam is safe for sheet GETs.
     """
     from app.core import sha256_file, sha256_json
 
-    package = tabletop.combat.combatant_library.install_root / project_id / "current.zip"
-    package_hash = sha256_file(package)
+    sheet_hash = sha256_file(tabletop.combat.characters_root / f"{project_id}.json")
     buttons = tabletop.buttons.get(project_id)
     from factory_authoring.owner_items import OwnerItemStore
 
     items = OwnerItemStore(tabletop.combat.userdata_root / "owner_items").items(project_id)
-    revision = sha256_json({"package": package_hash, "buttons": buttons, "owner_items": items})
+    revision = sha256_json({"sheet": sheet_hash, "buttons": buttons, "owner_items": items})
     cache_key = (project_id, revision)
     with _AC_CACHE_LOCK:
         cached = _AC_CACHE.get(cache_key)

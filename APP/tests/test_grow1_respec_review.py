@@ -7,7 +7,6 @@ import hashlib
 import json
 import shutil
 import subprocess
-import zipfile
 
 import pytest
 
@@ -19,10 +18,9 @@ from tests.test_grow1_abilities import ROOT, PID, growth_service, installed_shee
 
 
 def seal(root, sheet):
-    package = root / "portable_characters" / PID / "current.zip"
+    package = root / "character_sheets" / f"{PID}.json"
     package.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(package, "w") as archive:
-        archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(sheet))
+    package.write_text(json.dumps(sheet))
     return package
 
 

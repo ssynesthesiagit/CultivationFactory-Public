@@ -1,6 +1,5 @@
 """Synthetic Anchor/Wind Lash table fixtures; no owner sheets or engine patches."""
 import json
-import zipfile
 
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop import ButtonStore
@@ -21,10 +20,9 @@ def fight(tmp_path, *, ally=False, feet=5, ai=False, auto_owner=False, legacy_ra
         if project == PROJECTS[2]:
             doc["ability_scores_and_statistics"]["technique_attack_bonus"] = 60
         doc["identity"]["display_name"] = name
-        folder = tmp_path / "portable_characters" / project
-        folder.mkdir(parents=True)
-        with zipfile.ZipFile(folder / "current.zip", "w") as archive:
-            archive.writestr("Tianxia_Owner_Character_Sheet_v1.json", json.dumps(doc))
+        sheet_file = tmp_path / "character_sheets" / f"{project}.json"
+        sheet_file.parent.mkdir(parents=True, exist_ok=True)
+        sheet_file.write_text(json.dumps(doc))
     ButtonStore(tmp_path / "tabletop_buttons").save_reactions(
         PROJECTS[0], {"mode": "auto" if auto_owner else "ask"}, {ANCHOR})
     service = CombatService(ROOT, tmp_path)

@@ -196,24 +196,6 @@ def test_forging_refuses_mortal_realm_known_limit_and_unknown_talents(authority)
     assert unknown.value.code == "FORGING_TALENT_NOT_KNOWN"
     assert unknown.value.details["talent_name"] == technique["primary_aspect_effect"]["talent_name"]
     assert unknown.value.details["technique_name"] == technique["name"]
-    # Exercise the actual player-facing formatter, including the missing-name fallback.
-    import json
-    import subprocess
-
-    source = (ROOT / "static/app.js").read_text(encoding="utf-8")
-    formatter = source[source.index("function ownerDiagnosticMessage("):source.index("function plainAPIError(")]
-    diagnostic = {"code": unknown.value.code, "details": unknown.value.details}
-    script = formatter + """
-const diagnostic = JSON.parse(process.argv[1]);
-console.log(ownerDiagnosticMessage(diagnostic));
-console.log(ownerDiagnosticMessage({code: diagnostic.code, details: {technique_id: "tianxia.technique.id", talent_id: "tianxia.talent.id"}}));
-"""
-    messages = subprocess.run(["node", "-e", script, json.dumps(diagnostic)], check=True, capture_output=True, text=True).stdout.splitlines()
-    assert technique["name"] in messages[0]
-    assert technique["primary_aspect_effect"]["talent_name"] in messages[0]
-    assert unknown.value.details["talent_id"] not in messages[0]
-    assert unknown.value.details["technique_id"] not in messages[0]
-    assert "tianxia." not in messages[1]
 
 
 def _manual_request(

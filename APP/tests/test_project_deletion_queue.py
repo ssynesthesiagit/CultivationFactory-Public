@@ -211,8 +211,6 @@ def test_hidden_card_api_and_undo_no_duplicate_archive(fresh_db, monkeypatch, pe
     (match / "Manifest.json").write_text(json.dumps({"status": "ACTIVE"}))
     monkeypatch.setattr(app.state.combat, "list_matches", lambda: [{"match_id": "scratch-fight"}, {"match_id": "other-fight"}])
     endpoints["/api/character-library/{project_id}/delete-permanently"](PID, {"confirm_project_id": PID})
-    assert endpoints["/api/projects"]() == []
-    assert endpoints["/api/characters"]() == []
     assert endpoints["/api/character-library"]() == []
     assert endpoints["/api/combat/factory-characters"]() == [{"project_id": OTHER}]
     assert len(endpoints["/api/combat/matches"]()) == 2  # the deletion waits until this fight is finished
