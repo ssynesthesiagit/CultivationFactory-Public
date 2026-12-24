@@ -55,9 +55,8 @@ def _add(total: dict, part: dict) -> None:
 def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
     """Project recorded events and final actor snapshots into JSON-safe metrics.
 
-    Source ownership in the sealed action catalogue attributes native saves that
-    did not record a source actor. A missing source stays unattributed. Downings
-    mean transitions from positive HP to zero, not attacks on an already dying
+    A save counts for whoever its event names as the cause; a hazard's save has
+    nobody. Downings mean transitions from positive HP to zero, not attacks on an already dying
     creature. Overkill remains the journal's hp_damage, rather than a new roll or
     a guessed HP loss. Temporary HP granted means the increase in the pool.
     """
@@ -88,7 +87,6 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
         state = SimpleNamespace(relations=relations)
         return relation(state, SimpleNamespace(entity_id=left, team_id=teams[left]),
                         SimpleNamespace(entity_id=right, team_id=teams[right])) == ENEMY
-    sources = {key: action.owner_id for key, action in engine.action_catalog.items()}
     # Native auto-failure emits a marker before the resolved SAVE_ROLLED (with
     # possible reaction events between them). Keep unpaired historical markers.
     pending_auto: dict[tuple, list[int]] = {}
@@ -108,7 +106,6 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
     for index, event in enumerate(engine.events):
         kind, p = event.event_type, event.payload
         actor_id, targets = event.actor_id, event.target_ids
-        source = event.source_definition_id
         own = totals.get(actor_id)
         if kind == "ACTOR_SIDE_CHANGED" and actor_id in teams:
             teams[actor_id] = p["team_id"]
@@ -119,10 +116,6 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
             for target in targets:
                 if target in rows:
                     rows[target]["summoner"] = actor_id
-        if kind == "INTENT_ACCEPTED" and actor_id and source:
-            # Only action ownership, never END_TURN/system or a save's victim.
-            if p.get("kind") in {"ACTION", "BONUS_ACTION"}:
-                sources[source] = actor_id
         if kind == "DAMAGE_COMMITTED":
             hp = _number(p.get("hp_damage"))
             absorbed = _number(p.get("temporary_hp_absorbed"))
@@ -210,12 +203,10 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
             success = p.get("success") if kind == "SAVE_ROLLED" else False
             if type(success) is bool:
                 own["saves_made"]["passed" if success else "failed"] += 1
-                caster = p.get("source_actor_id") or sources.get(source)
+                caster = p.get("source_actor_id")
                 if caster in totals and caster != actor_id:
                     totals[caster]["saves_forced"]["total"] += 1
                     totals[caster]["saves_forced"]["failed"] += int(not success)
-                elif caster is None:
-                    limitations.add("Some saving throws did not record whose ability caused them, so they are not credited to anyone.")
             else:
                 limitations.add("Some saving throws did not record whether they passed, so they are left out of the save counts.")
         elif kind == "RESOURCE_SPENT" and own is not None:

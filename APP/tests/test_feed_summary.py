@@ -134,6 +134,9 @@ def _talent_events():
            "data": {"amount": 8, "label": "Its next attack roll deals 8 less damage", "name": "Test Weakness"}})
     ev("CONDITION_APPLIED", "b", ["g"], source=MERCY, condition_id="condition:typed.prone", instance_id="prone",
        expires_on="STAND_UP")
+    ev("CONDITION_APPLIED", "b", ["b"], source=CORE, condition_id="condition:typed.response_round", instance_id="used",
+       expires_on="UNTIL_REMOVED", gate3_condition_after={"condition_id": "condition:typed.response_round", "data": {
+           "group": "core", "label": "Test Core Passive: already used this round"}})
     ev("PASSIVE_TRIGGERED", "b", ["x"], trigger="an Arc from Test Foe")
     rolls = [{"roll_id": "v-hit", "actor_id": "b", "reason": "ATTACK", "expression": "1d20+7", "dice": [16],
               "modifier": 7, "total": 23, "mode": "NORMAL"},

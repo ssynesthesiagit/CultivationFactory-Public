@@ -1159,9 +1159,14 @@ def _pass_failed_save(engine: Any, actor: Any, source: str) -> None:
 
 
 def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
-    """"It is reduced to 0 Hit Points and suffers two failed death saves" (``failures``), or ``dies`` outright."""
+    """"It is reduced to 0 Hit Points and suffers two failed death saves" (``failures``), or ``dies`` outright (what answers a
+    condition may refuse it: "slain")."""
+    from . import typed_reactions
+
     for subject in typed_executor._default_subject(ctx, eff, harmful=True):
         if subject is None or not subject.active or is_dead(subject):
+            continue
+        if eff.get("dies") and typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, "slain"):
             continue
         if eff.get("dies") or not wants_dying(ctx.engine, subject):
             die(ctx.engine, subject, ctx.action.display_name, ctx.source)

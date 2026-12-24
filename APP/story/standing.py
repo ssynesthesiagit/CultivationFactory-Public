@@ -72,6 +72,7 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "Open it. All the way through", "Cut on"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I take the nine silver", "Sell it to Fat Qian"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING")))
+TILL = 100_000  # copper cash: more than that nobody pays out over a counter in this land
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
@@ -83,10 +84,21 @@ def of(scene) -> dict | None:
     return {**KINDS[trial], **scene.land["standing"][trial]} if trial in KINDS else None
 
 
+def rungs(scene) -> range:
+    """The levels of the character's realm. Nobody stands against a whole realm, so they meet their like in it, from its first level to its last."""
+    low = scene.actor["body"]["level"] // 5 * 5
+    return range(max(1, low), low + 5)
+
+
+def levels(scene, many: int) -> list[int]:
+    """How far as many people have come as one happens to meet there: the further, the fewer, whatever the character's own level."""
+    return mortal.chance.choices(rungs(scene), range(len(rungs(scene)), 0, -1), k=many)
+
+
 def company(scene, levels: list[int], but=(), friends: bool = False) -> list[dict]:
     """For each of these levels somebody from where such people live who is in one piece, or a stranger. ``friends`` of the character come first, whatever their level."""
-    world, one, kind, low = scene.world, scene.actor, of(scene), max(1, scene.actor["body"]["level"] // 5 * 5)
-    here = [each for each in days.able(world, scene.land, world.named(kind["at"], "place")["id"], low, low // 5 * 5 + 4) if each["id"] not in but and world.now - each["data"].get("fought", -DAY) >= DAY]
+    world, one, kind = scene.world, scene.actor, of(scene)
+    here = [each for each in days.able(world, scene.land, world.named(kind["at"], "place")["id"], rungs(scene)[0], rungs(scene)[-1]) if each["id"] not in but and world.now - each["data"].get("fought", -DAY) >= DAY]
     mortal.chance.shuffle(here)
     likes = {each["id"]: friends and world.bond(each["id"], one["id"]) for each in here}
     here, out = sorted(here, key=lambda each: -likes[each["id"]]), []
@@ -184,7 +196,7 @@ def take(scene, marks: list[dict], title: str) -> str:
     world.change(mate["id"], place=scene.place["id"])
     if opens := title in errands(scene.land["key"], "openings"):
         days.over(world, kind["sale"]["at"], world.now // DAY)
-    one["data"]["errand"]["find"] = treasures.perhaps(world, 1 if opens else treasures.FOUND[errand["danger"]], one["body"]["level"], scene.place["id"], scene.land["key"])
+    one["data"]["errand"]["find"] = treasures.perhaps(world, *((1, 1) if opens else treasures.FOUND[errand["danger"]]), scene.place["id"], scene.land["key"])
     if opens and (others := [other for other in days.able(world, scene.land, scene.place["id"]) if other["id"] != mate["id"]]):
         one["data"]["errand"]["rival"] = mortal.chance.choice(others)["id"]
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
@@ -315,11 +327,12 @@ def says(scene, amount: int | float) -> str:
 
 
 def shelf(scene) -> list[dict]:
-    """What else is for sale this week: something to use up, a wonder, a weapon and an old curio or a strange thing, each until it is sold."""
-    kind, world, level = of(scene), scene.world, scene.actor["body"]["level"]
+    """What else is for sale this week: something to use up, a wonder, a weapon, an old curio or a strange thing, and one that hardly anybody can pay for, each until it is sold."""
+    kind, world = of(scene), scene.world
     week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
-    some, wonder, weapon = (treasures.draw(week, level, each) for each in ("consumable", "wondrous", "weapon"))
-    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"],))]  # what is used up is sold one by one
+    some, wonder, weapon = (treasures.draw(week, 1, each) for each in ("consumable", "wondrous", "weapon"))
+    far = treasures.draw(week, 2, week.choice(("wondrous", "weapon")), (wonder["name"],))
+    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"], far["name"])), far]  # what is used up is sold one by one
     there = treasures.there(world)
     return [{**each, "cost": cost(scene, each["worth"])} for each in every if "uses" in each["data"] or each["name"] not in there]
 
@@ -346,7 +359,8 @@ def buy(scene, marks: list[dict], name: str) -> str:
 
 
 def _half(scene, item: dict) -> int | float:
-    return cost(scene, treasures.price(item) // 2)
+    """Half of what it is worth, as far as the money in the house goes."""
+    return cost(scene, min(TILL, treasures.price(item) // 2))
 
 
 def sell(scene, marks: list[dict], name: str) -> str:
@@ -354,10 +368,11 @@ def sell(scene, marks: list[dict], name: str) -> str:
     world, one, kind = scene.world, scene.actor, of(scene)
     item = next(each for each in treasures.among(scene.items(one["id"])) if each["name"] == name)
     paid, clerk = _half(scene, item), world.named(kind["clerk"], "person")
+    short = " It is worth many times as much, everybody in the room knows it, and there is no more money in the house." * (treasures.price(item) // 2 > TILL)
     pay(scene, marks, paid, name)
     world.change(item["id"], f"Sold by {one['name']} to {clerk['name']}", holder=clerk["id"])
     scene.on_time(marks, "20 minutes")
-    return (f"({one['name']} has sold this to {clerk['name']} at {kind['at']} for {says(scene, paid)}: {name}. {item['about']} It is {clock_label(world.now)}. "
+    return (f"({one['name']} has sold this to {clerk['name']} at {kind['at']} for {says(scene, paid)}: {name}. {item['about']}{short} It is {clock_label(world.now)}. "
             f"Write how {clerk['name']} looks it over, what is said about where it comes from, and where it goes.)")
 
 

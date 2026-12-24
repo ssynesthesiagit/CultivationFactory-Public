@@ -58,7 +58,7 @@ from .movement_routes import merge_modes, native_selector, threat_metadata, trav
 from .movement_speeds import can_move, speed as mode_speed
 from .object_geometry import target_cells
 from .passage_routes import reachable as receipt_routes
-from .placement_menu import axes, representative
+from .placement_menu import axes, foes_only, representative
 from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
@@ -620,14 +620,15 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
         block_healing(ctx, {"type": "healing", "applies_to": "target", "flat": lost * int(eff["restore_times"])})
 
 
-def dealt_since(engine: Any, actor: Any, target: Any, roll: str, roller: Any, source: str | None = None) -> int:
-    """The damage the actor dealt the target since this creature's latest roll of this kind; ``source``: this ability's alone."""
+def dealt_since(engine: Any, actor: Any, target: Any, roll: str, roller: Any, source: str | None = None, kinds: Any = None) -> int:
+    """The damage the actor dealt the target since this creature's latest roll of this kind; ``source``: this ability's alone;
+    ``kinds``: only of these damage types."""
     dealt = 0
     for event in reversed(engine.events):
         if event.event_type == roll and event.actor_id == roller.entity_id:
             return dealt
         if event.event_type == "DAMAGE_COMMITTED" and target.entity_id in (event.target_ids or ()) and event.actor_id == actor.entity_id \
-                and source in (None, event.source_definition_id):
+                and source in (None, event.source_definition_id) and (not kinds or str(event.payload.get("damage_type")).lower() in kinds):
             dealt += int(event.payload.get("hp_damage") or 0) + int(event.payload.get("temporary_hp_absorbed") or 0)
     return 0
 
@@ -2279,7 +2280,7 @@ class Gate2Engine:
                                 # Counted in the shape it lands in (owner 2026-09-26, step 13): a line or cone
                                 # runs from the caster through this square, not a circle around it.
 
-                                caught, safety, warning = preview(self, actor, action, pos,
+                                caught, safety, warning = preview(self, actor, action, pos, foes_only=foes_only(),
                                                                   actors=candidate_knowledge.roster(self))
                             else:
                                 caught = self._typed_hostiles_within(actor, pos, action.radius_ft or 0)
@@ -2785,6 +2786,8 @@ class Gate2Engine:
                           grant_source: str | None = None, interrupt_after: int | None = None,
                           movement_context: dict | None = None) -> None:
         from .movement_sequences import sequence
+        from .voluntary_movement import turned_back
+        candidate = turned_back(self, actor, candidate)
         with sequence(self, actor, context=movement_context):
             self._resolve_movement_sequence(actor, candidate, intent, granted_ft=granted_ft,
                 ignore_oa_from=ignore_oa_from, grant_source=grant_source, interrupt_after=interrupt_after)
@@ -3193,6 +3196,10 @@ class Gate2Engine:
             if origin:
                 self._append_event("PASSIVE_TRIGGERED", action.source_definition_id, actor_id=actor.entity_id,
                     payload={'effect_origin': origin, 'log': f"{actor.display_name} uses {action.display_name} from {origin['label']}. No extra movement is used."})
+            if origin and origin.get('moves_ft') and (action.parameters.get('typed') or {}).get('weapon') \
+                    and (struck := self.state.actors.get((candidate.target_ids or ("",))[0])):
+                from .action_geometry import travel
+                travel(self, actor, struck, action.source_definition_id)  # a weapon that hovers flies to what it strikes
             done = self._resolve_action_at_origin(actor, action, candidate, intent)
             if origin and origin.get('lent') in actor.conditions:
                 spend_lent(self, actor, action, origin, intent)
@@ -4089,6 +4096,9 @@ class Gate2Engine:
         from .paid_relocation import payment
         payment(self, actor, resource_id, amount, source_id)
         self._append_event("RESOURCE_SPENT",source_id,actor_id=actor.entity_id,payload={"resource_id":resource_id,"amount":amount,"remaining":actor.resources[resource_id]})
+        from .typed_executor import empties_pool, pool_emptied
+        if empties_pool(resource_id, current, current - amount):
+            pool_emptied(self, actor, source_id)
 
     def _set_resource_maximum(self, actor: ActorState, resource_id: str, maximum: int, source_id: str,
                               *, retain_excess: bool = False) -> None:
@@ -4134,6 +4144,9 @@ class Gate2Engine:
             refund(self, actor, resource_id, gained, cost_source_id)
         self._append_event("RESOURCE_GAINED",source_id,actor_id=actor.entity_id,payload={"resource_id":resource_id,"requested":amount,"gained":gained,"current":actor.resources[resource_id],
             **({"cost_source_id": cost_source_id} if cost_source_id is not None else {}),**({"by":by} if by else {})})
+        if gained and resource_id.startswith("resource:named."):
+            from .typed_reactions import on_event
+            on_event(self,{"kind":"pool_raised","pool":resource_id,"amount":gained,"actor":actor,"subject":actor,"source_id":source_id})
         if gained<amount:
             from .typed_reactions import on_event
             on_event(self,{"kind":"pool_full","pool":resource_id,"actor":actor,"subject":actor,"source_id":source_id})
@@ -4589,6 +4602,9 @@ class Gate2Engine:
         source_action = self.action_catalog.get(source_id)
         source_actor_id = ((roll_context or {}).get("source_actor_id") or (checkpoint_context or {}).get("actor_id")
                            or (source_action.owner_id if source_action is not None else None))
+        if causer := self.state.actors.get(source_actor_id):  # "its save DCs are reduced by 2"
+            from .typed_executor import condition_rules
+            dc += sum(row.get("save_dc") or 0 for row in condition_rules(causer))
         with self.d20_scope({**(roll_context or {}), "kind": "save", "actor_id": target.entity_id,
                              "target_id": target.entity_id, "ability": ability, "dc": dc, "source_id": source_id,
                              "source_actor_id": source_actor_id}):
@@ -4662,7 +4678,7 @@ class Gate2Engine:
             failed = settled == "failure" if settled in ("success", "failure") else roll.total < dc
             if outcome_receipt is not None:
                 outcome_receipt["total_before_outcome"] = roll.total
-            self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"
+            self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"source_actor_id":source_actor_id,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"
                 if self._typed_roll_outcome.get(target.entity_id) in ("success", "failure") else roll.total>=dc),
                 **({'save_bonus_contributions': contributions} if contributions else {}),
                 **({'original_save_source_id': source_id} if receipt_source_id else {})})

@@ -62,7 +62,7 @@ def test_two_recorded_disciplines_respect_save_proficiency_after_reload(tmp_path
     me = engine.state.actors[OWNER]
     row = next(r for r in engine.typed_reaction_rows[OWNER] if r.get("feature_id") == TEMPERED)
     assert set(row["abilities"]) == {"DEX", "CON"}
-    me.resources[STAMINA] = 10
+    me.resource_maximums[STAMINA] = me.resources[STAMINA] = 10  # this Qi sheet has no Stamina pool of its own
     engine.typed_ask_reactors = frozenset()
     for ability, applies in (("DEX", not proficient), ("CON", True), ("STR", False)):
         me.turn_flags.clear()

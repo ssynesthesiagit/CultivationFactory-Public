@@ -106,7 +106,7 @@ def play(tmp_path, monkeypatch):
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
         for judge, said, otherwise in ((fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
-                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
+                                       (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
@@ -228,6 +228,9 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
         world.change(who["player"], data={**world.thing(who["player"])["data"], "dying": {"good": 0, "bad": 0}})
     seen = play.act(who, "TIME | 1 minute\nHEAL | you | 1d4 | a bandage", kind="cling")  # written down only now, and there is nothing left to hold on to
     assert "dying" not in world.thing(who["player"])["data"] and "error" not in seen["live"]
+    play.act(who, "Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Kuang Ren | an outer disciple, twenty-two | | here")
+    seen = play.act(who, "CHECK | Athletics | 13 | Throw Kuang Ren off the step | plain | none", "He yawns.", "TIME | 1 minute")
+    assert " against 21: failure" in seen["lines"][-2]["text"]  # a mortal lays hands on a cultivator
     call = "CHECK | Athletics | 13 | the jump | plain | 2d6, the drop"
     seen = play.act(who, call.replace("2d6", "9d6"), OSError())  # the game master falls silent after a killing roll
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
@@ -836,7 +839,7 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
         treasures.lay(world, pill, world.thing(who["player"])["place"], "empire")
     seen = play.act(who, "A mat.", "TIME | 1 minute")
     assert "Hidden here" in play.asked[-2] and pill["name"] not in str(seen)
-    seen = play.act(who, "YES", "Under the third mat lies a Nine-Breath Recovery Pill.", "TIME | 1 minute", "now in your hand | YOU", text="I look under the mats.")
+    seen = play.act(who, "THE PLACE", "Under the third mat lies a Nine-Breath Recovery Pill.", "TIME | 1 minute", "now in your hand | YOU", text="I look under the mats.")
     assert "searches and finds it" in play.asked[-3] and has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
     swallow = lambda: play.act(who, "Nine-Breath Recovery Pill", "It is bitter.", "TIME | 1 minute\nHEAL | you | 1d1 | the pill\nGONE | recovery pill | swallowed", text="I swallow one of the pills.")
     with world.saving():
@@ -853,9 +856,9 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert len(has(play.act(who, f"{pill['name']} | {friend['name']}", "She swallows.", "TIME | 1 minute", text="I put the last pill on her tongue."))) == 1
     assert not has(play.act(who, "Minor Qi-Returning Pill | Old Hu", "He swallows.", "TIME | 1 minute", text="I give Old Hu the other pill."))  # he has no Qi that the game counts
     assert "dying" not in world.thing(friend["id"])["data"]  # it works on whoever gets it
-    wonder, blade, curio = seen["standing"]["shelf"][1:]
+    wonder, blade, curio, far = seen["standing"]["shelf"][1:]
     seen = play.act(who, "It is cold, for nine merit.", "TIME | 1 minute", text=f"I pay for the {blade['name']}.")
-    assert blade["cost"] == {"text": "50 merit", "can": True} and curio["cost"]["text"] == "1 merit" and seen["standing"]["merit"] == 10
+    assert blade["cost"] == {"text": "50 merit", "can": True} and curio["cost"]["text"] == "1 merit" and far["cost"] == {"text": "500 merit", "can": False} and seen["standing"]["merit"] == 10
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
     looks = "TIME | 1 minute\nPERSON | Old Hu | a porter, sixty | | here\nITEM | " + blade["name"] + " | | Old Hu"
     assert has(play.act(who, "He turns it over and gives it back.", looks, "now back in your hand | YOU", text="I show Old Hu the blade.")) == [blade["name"]]  # a record alone moves no treasure
@@ -864,6 +867,11 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert has(play.act(who, "Nobody saw.", f"TIME | 1 minute\nITEM | {wonder['name']} | from the shelf | you", text="I slip it up my sleeve.")) == [wonder["name"]]
     seen = play.act(who, "He drops.", "TIME | 1 minute\nGONE | Old Hu | killed by a falling beam")
     assert next(one["at"] for one in seen["known"] if one["name"] == blade["name"]) == seen["place"]["name"]
+    monkeypatch.setattr(treasures, "OWNED", {False: 1})
+    lying = lambda: [item["name"] for item in world.things("kind='item' AND holder=? ORDER BY id", seen["place"]["id"])]
+    for _ in range(2):  # it is asked only once what somebody had in their boots
+        play.act(who, "Old Hu", "In the left one.", "TIME | 1 minute", text="I pull off his boots.")
+        assert "searches Old Hu and finds it" in play.asked[-2] and len(lying()) == 3 and lying()[-1] in play.asked[-2]
     with world.saving():
         treasures.lay(world, pill, seen["place"]["id"], "empire")  # nobody has told them what it is called
     monkeypatch.setattr(pace, "left", LEFT)
@@ -942,6 +950,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     sheets.goes = {"won": 0, my: {"hp": 1}}
     seen = play.act(who, "A rope.", "TIME | 1 hour", text=f"Fight in {held['name']}")
     assert seen["place"]["name"] == held["at"] and seen["fight"]["bout"] and world.now % 1440 // 60 == 12
+    assert [world.thing(one)["data"]["level"] for one in world.thing(who["player"])["data"]["ring"]["field"][1:]] == [1, 1, 2, 2, 3, 3, 4]  # nobody has been chosen to suit a beginner
     assert play.act(who, "They nod.", "TIME | 1 minute", text="I greet them.")["fight"] == seen["fight"]  # whoever is next waits
     for left in (2, 1, 0):
         seen = play.act(who, "Down, for nine merit.", "TIME | 1 minute", kind="fight", text="")
@@ -979,11 +988,12 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert won["name"] not in has(seen) and seen["standing"]["merit"] == merit + treasures.price(won) // 2 // 400
 
     before = world.one("SELECT max(id) m FROM event")["m"]
+    monkeypatch.setattr(days, "GROWS", 1)
     with world.saving():
         world.set("clock", world.now + 2 * days.SEASON * 1440)
     play.act(who, "Rain.", "TIME | 1 minute")
     news = " ".join(row["text"] for row in world.rows("SELECT text FROM event WHERE id>?", before))
-    assert all(words in news for words in ("won The Threshing", "at The Sleeve Sale", "from where it had opened for a day"))
+    assert all(words in news for words in ("won The Threshing", "at The Sleeve Sale", "from where it had opened for a day", "has come through to the "))
     assert any(end in news for one in war.wars("empire") for end in one["ends"])
 
     with world.saving():
@@ -997,7 +1007,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
         assert not left or seen["fight"]["mine"] is None and not seen["fight"]["joins"] and "is out of" in "".join(play.asked)
     champion = world.thing(world.named(held["prize"]["name"], "item")["holder"])["name"]
     assert world.now % 1440 < 12 * 60 and champion != my and champion in play.asked[-2]  # it went on past midnight
-    curio, coin = seen["standing"]["shelf"][-1], seen["you"]["coin"]  # the old curio, or the weapon if somebody in this world has that curio already
+    curio, coin = seen["standing"]["shelf"][-2], seen["you"]["coin"]  # the old curio, or the weapon if somebody in this world has that curio already
     seen = play.act(who, "It is odd.", "TIME | 1 minute", kind="buy", text=curio["name"])  # paid for in silver or copper, to the coin
     assert curio["name"] in has(seen) and curio["cost"]["text"] == mortal.coins(coin - seen["you"]["coin"]) != "0 CC"
     play.act(who, "Morning.", "TIME | 8 hours")

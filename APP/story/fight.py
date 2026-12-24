@@ -93,7 +93,6 @@ PLAIN = {"dropped and is dying": "goes down", "made the save": "withstood it", "
          r"Damage reduced by \d+": "it hurts less", r" \d+ ft(?= by force)| \([^()]*\d[^()]*\)| with (?:Dis)?[Aa]dvantage": ""}  # numbers and rules of the board; whoever has them before them writes them down
 WON = {True: -1, False: -2}  # what the beaten feel, after a bout and after blood
 HATE = -3  # how somebody feels about the character who may well come to blows with them
-WEEK = 7 * DAY
 GAIN = {"rival": 150, "fight": 50, "mercy": 25}  # attainment points by the Bible, times the level
 
 
@@ -203,7 +202,7 @@ def level(one: dict) -> int:
 
 
 def begins(scene, sides: list[list[dict]], kind: str, first: bool = False) -> str:
-    """Blows are about to fall. Whoever a player meets again after a week has not been idle in between.
+    """Blows are about to fall, and everybody is as strong as they are, whoever they fight.
     Returns what the game master is told if the player struck ``first``, and nothing if it was at a mortal: that is left to the dice."""
     world, one = scene.world, scene.actor
     rested = lambda each: world.now - each["data"].get("fought", world.now - DAY)
@@ -223,7 +222,7 @@ def begins(scene, sides: list[list[dict]], kind: str, first: bool = False) -> st
             names = {"name": names["foe"], "foe": names["name"]}
         return FAR.format(**names)
     for each in (each for side in fresh for each in side if "body" not in each):
-        each["data"]["level"] = max(level(each), one["body"]["level"] if ours and each not in ours and rested(each) >= WEEK else 0)
+        each["data"]["level"] = level(each)
         world.change(each["id"], data=each["data"])
     scene.party["data"]["fight"] = {"who": one["id"], "sides": [[each["id"] for each in side] for side in fresh], "bout": kind == "bout"}
     return BEGUN.format(**names, new="" if ours else "".join(f" {each['name']}: {each['about'].rstrip('.')}." for side in fresh for each in side))

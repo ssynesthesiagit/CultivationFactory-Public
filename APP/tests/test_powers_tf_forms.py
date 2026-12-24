@@ -119,6 +119,6 @@ def test_a_form_changes_a_reaction_only_while_it_runs():
 @pytest.mark.parametrize("way, left", [("Hall of Returning Breath", 0), ("Sovereign Sanctuary", 4)])
 def test_the_sovereign_sanctuary_keeps_an_ally_standing(way, left):
     fight = _fight(LIFE)
-    use(fight.e, next(row.display_name for row in fight.e.legal_candidates() if f": {way} —" in row.display_name))
+    use(fight.e, next(row.display_name for row in fight.e.legal_candidates() if row.display_name.endswith(f": {way}")))
     fight.foe_hits(fight.ally.current_hp + 5, "SLASHING", who=ALLY)
     assert fight.ally.current_hp == left

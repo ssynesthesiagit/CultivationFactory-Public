@@ -154,7 +154,7 @@ def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> 
 def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     """Whether this effect of ``actor`` on ``subject`` can change nothing now: it ends something the subject does not bear, takes
     a weapon from an empty hand, moves a summoned creature that is not there, changes places with oneself, gives one's own Hit
-    Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, or needs a Reaction that is spent. A save counts with what it leads to."""
+    Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, is for another kind of creature, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, or needs a Reaction that is spent. A save counts with what it leads to."""
     from .chosen_system import _choices
     from .effect_endings import _FILTER_KEYS, eligibility, found
     from .paid_relocation import paid
@@ -179,8 +179,21 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         if effect.get("refund") and paid(engine, actor).get(pool, 0) < 2:
             return True
         return actor.resources.get(pool, 0) >= actor.resource_maximums.get(pool, 0)
+    if kind == "if_target_state" and subject is actor and not effect.get("of"):  # what it does to another creature
+        return all(idle(engine, actor, subject, row) for row in effect.get("effects") or [])
     if kind == "if_marked" and effect.get("applies_to", "target") == "target":
         return not bears_mark(subject, actor.entity_id, effect["mark"]) or all(idle(engine, actor, subject, row) for row in effect["effects"])
+    if kind == "if_lower_cl":
+        return all(idle(engine, actor, subject, row) for row in [*effect["effects"], *(effect.get("otherwise") or [])])
+    if kind == "if_creature_kind":
+        from .creature_types import matches
+        rows = effect.get("effects" if matches(subject, effect["kinds"], actor) else "else") or []
+        return all(idle(engine, actor, subject, row) for row in rows)
+    if kind == "remove_condition" and effect.get("applies_to") == "target":
+        return not any(engine._has_condition(subject, f"condition:typed.{name}") for name in effect.get("conditions") or [effect["condition"]])
+    if kind == "exhaustion" and effect.get("applies_to") == "target":
+        from .typed_executor import level
+        return effect["amount"] < 0 and not level(subject)
     if kind == "choose_effects":
         return effect.get("options") == [] and not effect.get("options_from")
     if kind == "deliver":
@@ -227,9 +240,10 @@ def offered_when_it_does_something(engine: Any, actor: Any, candidate: Any, acti
     if not rows:
         return None
     paid = {resource for resource, _ in action.costs}
-    subjects = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors]
-    if not subjects:  # an area is offered while it can change something for anyone in the fight
-        subjects = [other for other in engine.state.actors.values() if other.active] if candidate.area is not None else [actor]
+    if candidate.area is not None or (typed.get("area") or {}).get("centered_on_self"):  # an area is offered while it can change something for anyone in the fight
+        subjects = [other for other in engine.state.actors.values() if other.active]
+    else:
+        subjects = [engine.state.actors[t] for t in candidate.target_ids or () if t in engine.state.actors] or [actor]
     return False if all(row.get("resource_id") not in paid and all(idle(engine, actor, subject, row) for subject in subjects)
                         for row in rows) else None
 

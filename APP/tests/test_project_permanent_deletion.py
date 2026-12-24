@@ -11,7 +11,7 @@ import pytest
 
 from app.core import FoundryError
 from character_library_archive import CharacterLibraryArchiveService
-from project_store.permanent_deletion import PermanentProjectDeletion, PROJECT_FOLDERS, PROJECT_FILES, RUN_FOLDERS, RUN_ID_FOLDERS
+from project_store.permanent_deletion import PermanentProjectDeletion, PROJECT_FOLDERS, PROJECT_FILES, RUN_FOLDERS
 from project_store.service import ProjectStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,10 +61,6 @@ def seed(db, pid="00000000-0000-4000-8000-000000000001", state="temporary", run_
         directory = root / folder / digest[:length]
         directory.mkdir(parents=True)
         (directory / "run.json").write_text(json.dumps({"project_id": pid}))
-    for folder in RUN_ID_FOLDERS:
-        directory = root / folder / run_id
-        directory.mkdir(parents=True)
-        (directory / "data.json").write_text("{}")
     diagnostic = root / "diagnostics/character_creation" / f"{digest[:32]}.jsonl"
     diagnostic.parent.mkdir(parents=True, exist_ok=True)
     diagnostic.write_text("{}\n")

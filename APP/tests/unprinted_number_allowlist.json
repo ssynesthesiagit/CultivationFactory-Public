@@ -474,7 +474,7 @@
  {"id": "insight.battle-musician", "numbers": [30], "reason": "30: Opening Phrase's own printed reach"},
  {"id": "insight.borrowed-golden-form", "numbers": [5, 10, 15], "reason": "5, 10, 15: the numbers the Golden Core forms print"},
  {"id": "insight.chain-walking-immortal", "numbers": [30], "reason": "30: climbing at a whole ordinary Speed"},
- {"id": "insight.compressed-golden-core", "numbers": [5, 10], "reason": "5, 10: areas shrink by whole map spaces, so the smallest one that can is 10 feet"},
+ {"id": "insight.compressed-golden-core", "numbers": [10], "reason": "10: areas shrink by whole map spaces, so the smallest one that can is 10 feet"},
  {"id": "insight.conceptual-edge", "numbers": [10], "reason": "10: one minute is ten rounds"},
  {"id": "insight.crescent-projection-student", "numbers": [10], "reason": "10: the printed +10 feet of 57_sabers.md:136"},
  {"id": "insight.ensemble-leader", "numbers": [60], "reason": "60: Shared Measure's own printed reach"},
@@ -587,5 +587,7 @@
  {"id": "tianxia.treasure.wondrous.418.barefoot_stepping_stones", "numbers": [5], "reason": "each stone is one 5-foot square"},
  {"id": "tianxia.treasure.wondrous.431.stone_lion_without_a_partner", "numbers": [5], "reason": "one 5-foot square, set down beside you"},
  {"id": "tianxia.treasure.wondrous.436.frying_pan_of_the_ninth_abbot", "numbers": [5], "reason": "5 feet: the reach of the swing"},
- {"id": "tianxia.treasure.wondrous.173.sect_guardian_heaven_bell", "numbers": [52800], "reason": "the 10-mile-radius domain in feet"}
+ {"id": "tianxia.treasure.wondrous.173.sect_guardian_heaven_bell", "numbers": [52800], "reason": "the 10-mile-radius domain in feet"},
+ {"id": "insight.ruin-without-hatred", "numbers": [10], "reason": "one minute = 10 rounds"},
+ {"id": "tianxia.treasure.consumable.001.nine_breath_recovery_pill", "numbers": [5], "reason": "5 feet: given by hand"}
 ]

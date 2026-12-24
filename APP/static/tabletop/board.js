@@ -552,9 +552,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function drawThings() {
     if (!scene.catalog) return;
     const rows = [], shown = new Set();
-    for (const [id, {data}] of tokens) if (data.object && !data.hidden) { shown.add(id); if (!data.afterimage) rows.push(thingRow(data)); }
+    for (const [id, {data}] of tokens) if (data.object && !data.hidden) { shown.add(id); if (!data.afterimage) rows.push({id, ...thingRow(data)}); }
     for (const index of lastRemembered?.ghosts || []) for (const object of lastRemembered.cells[index]?.objects || [])
-      if (!shown.has(object.id)) rows.push(object.thing || thingRow(object));
+      if (!shown.has(object.id)) rows.push({id: object.id, ...object.thing || thingRow(object)});
     scene.setThings(rows);
   }
 
@@ -1114,7 +1114,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function strikes(events) {
     const pictures = strikePictures(events, id => {
       const entry = tokens.get(id), size = entry?.data.size || 1, at = entry && (entry.drawn || entry.data);
-      return entry && !entry.data.hidden ? {x: at.x + (size - 1) / 2, y: at.y + (size - 1) / 2, size} : undefined;
+      return entry && !entry.data.hidden ? {x: at.x + (size - 1) / 2, y: at.y + (size - 1) / 2, size, flesh: !entry.data.object && !entry.data.summoned} : undefined;
     });
     const shown = at => !zoneSeen || zoneSeen[Math.floor(at.y) * map.width + Math.floor(at.x)], middle = at => [at.x + .5, at.y + .5];
     return row => {
@@ -1309,7 +1309,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   applyView();
   return {
     element: board, viewport, setMap, setTokens, setRoofView, closeHoverCard, setZones, setRulesOverlay, setMovementExplanation, animateMove, setHighlights, setFog, setLight, setRemembered, showTip, hideTip, zonesAt, blockersAt, thingAt, strikes, glide, floatText, setDraft,
-    firstMap: scene.first, zoomBy, fit, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
+    wipe: scene.wipe, firstMap: scene.first, zoomBy, fit, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
     tokenNode: id => tokens.get(id)?.node,
   };
 }

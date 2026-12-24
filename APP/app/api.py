@@ -2906,7 +2906,12 @@ def create_app(
     def _warm_list_caches() -> None:
         # Fill the per-project list caches once at startup so the first visit to the
         # builder or Character Sheets after a restart is not a multi-minute wait.
-        for warm in (app.state.creation.warm, character_library, characters_list):
+        def fighters() -> None:
+            # Brings every finished character up to the installed rules and loads what a fighter is compiled from.
+            for row in combat.factory_characters():
+                combat.factory_prefight_options(row["project_id"])
+
+        for warm in (app.state.creation.warm, character_library, characters_list, fighters):
             try:
                 warm()
             except Exception:  # noqa: BLE001 - a warm-up only; the request path reports real errors

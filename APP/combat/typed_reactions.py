@@ -132,6 +132,13 @@ def _block_number(spec: dict[str, Any], field: str, default: Any, record: dict[s
     return _number(value, pb=pb, key_mod=key_mod)
 
 
+def block_specs(record: Any, primary: Any) -> Any:
+    """One ability's feature blocks: those it brings itself (an item part bound to its item), else the rules file's row and its "also"."""
+    if record and "blocks" in record:
+        return record["blocks"]
+    return (primary, *(primary.get("also") or ())) if isinstance(primary, dict) else ()
+
+
 def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dict[str, int], resource_ids: dict[str, str], cl: int = 1,
                    armor: str | None = None, shield: bool = False, mechanics: dict[str, dict[str, Any]] | None = None,
                    build_choices: dict[str, Any] | None = None,
@@ -160,13 +167,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
     automated: list[str] = []
     defended: list[str] = []
     default_pb, default_key_mod, default_cl = pb, key_mod, cl
-    expanded = []
-    for mechanic_id in dict.fromkeys(mechanic_ids):
-        primary = features.get(mechanic_id)
-        if not isinstance(primary, dict):
-            continue
-        expanded.extend((mechanic_id, spec) for spec in (primary, *(primary.get("also") or ()))
-                        if isinstance(spec, dict))
+    expanded = [(mechanic_id, spec) for mechanic_id in dict.fromkeys(mechanic_ids)
+                for spec in block_specs(mechanics.get(mechanic_id), features.get(mechanic_id)) if isinstance(spec, dict)]
     for mechanic_id, spec in expanded:
         source_numbers = (numbers_by_source or {}).get(mechanic_id, {})
         pb = int(source_numbers.get("pb", default_pb))
@@ -290,6 +292,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                                  "immune_below_cl": cl if entry.get("immune_below_source_cl") else 0,
                                  "attack_kinds": list(entry.get("attack_kinds") or []), "melee_only": bool(entry.get("melee_only")),
                                  "once_per_round": bool(entry.get("once_per_round")), "beside_resistance": bool(entry.get("beside_resistance")),
+                                 "floor": int(entry.get("floor") or 0),  # "cannot reduce damage below 1"
                                  # An alternate Armor Class calculation -- a feature that prints "your Armor Class
                                  # equals 10 + your Dexterity modifier + ...", which replaces a calculation instead of
                                  # adding to it (owner amendment R1) -- carries the constant it starts from and the
@@ -1112,7 +1115,8 @@ def attack_defenses(engine: Any, source: Any, target: Any, kind: str, typed: dic
     return [row for row in _rows(engine, source.entity_id, "defense") if row["kind"] == kind
             and (not row["attack_kinds"] or kinds & set(row["attack_kinds"])) and not (row.get("melee_only") and typed.get("range_ft"))
             and (not row.get("requires_condition") or any(c.condition_id == row["requires_condition"] for c in source.conditions.values()))
-            and (not row.get("where") or fits(engine, source, row["where"], {"actor": source, "subject": target, "source_id": source_id, "mode": mode}))]
+            and (not row.get("where") or fits(engine, source, row["where"], {"actor": source, "subject": target, "source_id": source_id, "typed": typed, "mode": mode,
+                                                                    "ranged": (typed.get("range_ft") or 0) > 5}))]
 
 
 def _walk_effects(effects: list[Any]) -> list[dict[str, Any]]:
@@ -1247,6 +1251,7 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
     cut = sum(max(reductions, default=0) if row.get("largest") else int(row.get("amount") or 0)
               for row in rows if row.get("kind") == "reduction_cut")  # what an enemy's condition takes off it: an amount, or one whole reduction
     reduction = max(0, sum(reductions) - cut)
+    floored = min(reduction, sum(int(row.get("amount") or 0) for row in rows if row.get("kind") == "reduction" and row.get("floor")))
     reduction_sources = {}
     pre_reduction_sources = {}
     for index,row in enumerate(rows):
@@ -1262,7 +1267,7 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
     return {"immune": immune, "resist": resist, "resistance_suppressed": bool(suppressed), "resistance_ordinary": ordinary, "vulnerable": vulnerable, "once": once,
             "resistance_next": [mid for mid, m in modifiers if m.target_field == "damage_resistance_next"
                                 and (m.source_definition_id, m.source_actor_id) in next_groups],
-            "reduction": reduction, "pre_reduction": pre_reduction,
+            "reduction": reduction, "floored": floored, "pre_reduction": pre_reduction,
             "reduction_sources": reduction_sources, "pre_reduction_sources": pre_reduction_sources,
             "per_round": [row["feature_id"] for row in rows
                           if row.get("kind") in ("reduction", "reduction_before_resistance") and row.get("once_per_round")],
@@ -1756,7 +1761,9 @@ def defend(engine: Any, target: Any, amount: int, damage_type: str, source_defin
     # Settle one-instance Resistance after the defense set was read.
     if consume_resistance_next:
         _consume_resistance_next(engine, target, found["resistance_next"])
-    return max(0, amount - found["reduction"])
+    floored = found.get("floored", 0)
+    left = max(0, amount - (found["reduction"] - floored))
+    return max(1, left - floored) if floored and left else left
 
 
 def _consume_resistance_next(engine: Any, target: Any, modifier_ids: list[str]) -> None:
@@ -2197,6 +2204,8 @@ def _generic_in_range(engine: Any, reactor: Any, other: Any | None, row: dict[st
     contract without mutation. Explicit-trigger rows retain ``other``.
     Single-creature hooks already pass the triggering subject as ``other``.
     """
+    if row.get("includes_self") and subject is reactor and str(row.get("kind")).startswith("ally_"):
+        return True  # "you or an ally within 5 feet": the distance is to who is harmed, and that is the reactor
     if row.get("subject_relation") == "beast_ally_or_self":
         # The printed range is the reactor's Beast Ally within that beast's
         # reach, not a fixed distance to the subject or the attacker. Callers
@@ -5967,7 +5976,8 @@ def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, 
         if not _subject_ok(engine, subject, source_actor, row):
             continue  # not answerable (denied, Silenced, mark, reach), or kept for a marked creature (step 15)
         try:
-            if not _can_trigger(engine, subject, row) or not _generic_affordable(engine, subject, row) or not _generic_condition_ok(row, condition_name):
+            if not _can_trigger(engine, subject, row) or not _generic_affordable(engine, subject, row) or not _generic_condition_ok(row, condition_name) \
+                    or row.get("where") and not fits(engine, subject, row["where"], {"actor": source_actor, "subject": subject}):
                 continue
             effects = _of_event(row.get("effects") or [], {"condition": condition_name.removeprefix("condition:typed.")})
             prevents = any(isinstance(e, dict) and e.get("type") == "prevent_condition" for e in effects)
@@ -6181,6 +6191,8 @@ def defend_components(engine, target, components, source_definition_id, source_a
     # One accounting pass, above: each source spends its own amount across the
     # components it covers and every source shares that component's capacity,
     # so a second capped recompute here would count the same reduction twice.
+    if not any(remaining.values()) and any(found.get('floored') and value>0 for _,value,found,_ in defended):
+        remaining[next(kind for kind,value,_,_ in defended if value>0)]=1  # a reduction that "cannot reduce damage below 1"
     pending=max(0,sum(remaining.values()))
     for kind,value,found,positive in defended:
         if value>0 and (found['reduction'] or found.get('pre_reduction')):

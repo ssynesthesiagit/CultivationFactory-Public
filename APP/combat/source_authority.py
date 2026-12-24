@@ -207,6 +207,9 @@ def scene_conditions_end(engine):
             data = condition.data or {}
             original = next((data[k] for k in ("condition", "model") if isinstance(data.get(k), dict)), {})
             if data.get("ends_with_scene") == 1 or (original.get("data") or {}).get("ends_with_scene") == 1:
+                if data.get("on_expire"):  # a state that lasts the scene does what it delayed when the scene ends
+                    from .typed_executor import expired
+                    expired(engine, holder, condition)
                 engine._remove_condition_instance(holder, key, "system:scene_end", expected=condition)
 
 

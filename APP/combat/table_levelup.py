@@ -19,6 +19,7 @@ from non_aspect_authority.subpath_excerpts import resolve_bible, subpath_excerpt
 from stage2.ability_changes import published_path_records, published_records
 from stage2.formulas import evaluate_formula
 from proficiency_bonus import proficiency_bonus
+from rule_files import rule_json
 from character_creation.feature_choices import feature_name, menu as feature_menu, owed, resolve as resolve_feature_choices
 from character_creation import feature_choices as build_choices
 from . import table_advance as ta
@@ -363,9 +364,8 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]], *, previe
         if isinstance(armor, dict):
             # Existing AC alternatives and newly acquired passive AC features
             # are resolved by the same typed projector used during creation.
-            import json
             from projector.path_feature_statistics import resolve_armor_class
-            pack = json.loads((ROOT / "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json").read_text())
+            pack = rule_json(ROOT / "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json")
             baseline = next(row for row in pack["rules"] if row["rule_id"] == UNARMORED_AC_RULE["rule_id"])
             result = evaluate_formula(baseline["formula"]["root"], context)
             resolved = resolve_armor_class(ta._path_statistic_formulas(), feature_ids,
@@ -569,8 +569,7 @@ def planning_menu(sheet: dict[str, Any], talents: list[dict[str, Any]], saved: d
     have = _published_known(sheet)
     result["planning"] = templates
     result["ac_rules"] = ta._path_statistic_formulas()["rules"]
-    import json
-    pack = json.loads((ROOT / "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json").read_text())
+    pack = rule_json(ROOT / "authority/Tianxia_Core_Character_Baseline_Authority_Pack_R1.json")
     result["ac_baseline"] = next(r["formula"]["root"] for r in pack["rules"] if r["rule_id"] == UNARMORED_AC_RULE["rule_id"])
     result["known"] = {key: sorted(have[key]) for key in KNOWN_KEYS}
     # Candidate Paths are included so a pending add's Subpath keeps its later-level rows in every planned level.

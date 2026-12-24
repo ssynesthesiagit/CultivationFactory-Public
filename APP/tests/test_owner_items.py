@@ -9,11 +9,15 @@ from app.core import FoundryError
 from combat.factory_compiler import compile_character
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from factory_authoring import owner_items as O
+from combat.gate2_runtime_models import ActionIntent, DiceSpec
+from combat.tabletop import damage_text
+from tests import h1_support as H
 from tests.factory_character_support import SHEET
 from tests.test_factory_live_match import ROOT, _install
 
 DAGGER = "tianxia.mortal.weapon.bi_shou"
 HARNESS = "tianxia.mortal.armor.beast_hide_harness"
+SHIELD = "tianxia.mortal.armor.shield"
 FROST = "tianxia.treasure.enchantment.frost_meridian_inscription"
 
 
@@ -58,11 +62,6 @@ def test_given_items_are_kept_per_character_and_one_armour_is_worn(tmp_path):
 
 def test_given_weapons_and_armour_fight(tmp_path):
     weapon = O.make_item(_frost_dagger())
-    # The printed clause is this test's own fixture, not the authority's prose: the public copy scrambles the book
-    # text, so a test that reads it fails there for nothing (the scramble keeps ids, numbers and structure only).
-    weapon["record"]["enchantments"][0]["text"] = (
-        "Whenever you hit a creature with the weapon, it takes an additional 1d4 cold damage, and its Speed is "
-        "reduced by 5 feet until the start of your next turn.")
     items = [{"kind": "weapon", **weapon}]
     choices = O.armour_choices(HARNESS, "Saint", None, [])
     items.append({"kind": "armour", "equipped": True, **O.make_item({"kind": "armour", "chassis_id": HARNESS, "grade": "Saint", "material_id": choices["material_id"]})})
@@ -70,13 +69,20 @@ def test_given_weapons_and_armour_fight(tmp_path):
     armed = compile_character(SHEET, actor_id="actor:factory.t", owner_items=items)
     dagger = next(row for row in armed["action_catalog"] if row["display_name"] == weapon["name"] + " attack")
     on_hit = dagger["parameters"]["typed"]["effects"][0]["on_hit"]
-    # Frost-Meridian's printed 1d4 cold and Speed -5 are compiled from its own text (combat/factory_compiler.py
-    # _enchantment_effects), not from a per-enchantment add-on.
     assert any(row.get("type") == "damage" and row.get("dice") == {"count": 1, "sides": 4} and row.get("damage_types") == ["cold"] for row in on_hit)
     assert any(row.get("type") == "speed" and row.get("flat") == -5 for row in on_hit)
     assert dagger["parameters"]["typed"]["weapon"]["damage"]["modifier"] >= 2
     assert armed["actor_template"]["armor_class"] != plain["actor_template"]["armor_class"] or armed["actor_template"]["armor_class"] >= 16
 
+    # The sheet prints what a material or an enchantment adds, and does not call it a thing for outside fights.
+    thunder = _given("weapon", DAGGER, "tianxia.treasure.enchantment.thunder_conducting_inscription", "enchantment_ids")
+    held = compile_character(SHEET, actor_id="actor:factory.t", owner_items=[thunder])
+    stab = next(row for row in held["action_catalog"] if row["display_name"] == thunder["name"] + " attack")
+    assert damage_text(stab["parameters"]["typed"], 10).endswith("+ 1d4 lightning")
+    assert not any("Thunder-Conducting" in str(names) for names in held["diagnostics"]["skipped"].values())
+
+    worn = [row["key"] for row in armed["carrying"]["items"] if row["name"] == items[1]["name"]]
+    assert worn == ["given.1"]  # listed and weighed once, under its own key
     # A test fight picks up what the owner gave.
     _install(tmp_path, "left")
     _install(tmp_path, "right")
@@ -87,6 +93,44 @@ def test_given_weapons_and_armour_fight(tmp_path):
     left = next(row for row in bundles if row["actor_id"] == FACTORY_ACTOR_PREFIX + "left")
     assert any(row["display_name"] == given["name"] + " attack" for row in left["action_catalog"])
     assert view["match_id"]
+
+
+def _given(kind, chassis, part, column):
+    grade = "Saint"
+    choices = (O.weapon_choices if kind == "weapon" else O.armour_choices)(chassis, grade, None, [])
+    spec = {"kind": kind, "chassis_id": chassis, "grade": grade, "material_id": choices["material_id"]}
+    spec.update({column: part} if column == "material_id" else {column: [part]})
+    return {"kind": kind, **O.make_item(spec)}
+
+
+def _struck(engine, damage_type):
+    """The foe beside me hits for 10: (what I lost, what it lost)."""
+    me, foe = engine.state.actors[H.ME], engine.state.actors[H.FOE]
+    before = me.current_hp, foe.current_hp
+    engine.state.current_actor_id = H.FOE
+    H.script(engine, [19, 4])
+    spec = {"attack_bonus": 40, "damage": DiceSpec(count=1, sides=4, modifier=6), "damage_type": damage_type, "reach_ft": 5, "source_definition_id": "test:attack"}
+    engine._active_intent = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=engine.state.state_version, actor_id=H.FOE, target_ids=(H.ME,))
+    engine._resolve_attack_spec(foe, me, spec, engine._active_intent, source_definition_id="test:attack", attack_index=1)
+    engine._active_intent = None
+    H.ready(engine)
+    return before[0] - me.current_hp, before[1] - foe.current_hp
+
+
+@pytest.mark.parametrize(("given", "put_down", "works", "held", "gone"), [
+    pytest.param(("weapon", DAGGER, "tianxia.treasure.enchantment.thousand_needle_division", "enchantment_ids"), "Stow",
+                 lambda e: any(c.display_name == "Thousand-Needle Division" for c in e.legal_candidates()), True, False, id="enchantment"),
+    pytest.param(("armour", SHIELD, "tianxia.treasure.armor_enhancement.thorn_retaliation_plates", "enhancement_ids"), "Drop",
+                 lambda e: _struck(e, "SLASHING")[1], 4, 0, id="enhancement"),
+    pytest.param(("armour", SHIELD, "tianxia.treasure.armor_material.frost_jade_segments", "material_id"), "Drop",
+                 lambda e: _struck(e, "FIRE")[0], 9, 10, id="material"),
+])
+def test_an_item_part_works_only_while_its_item_is_borne(given, put_down, works, held, gone):
+    item = _given(*given)
+    engine = H.duel([], owner_items=[item])
+    assert works(engine) == held
+    H.use(engine, next(c.display_name for c in engine.legal_candidates() if c.display_name.startswith(f"{put_down} {item['name']}")))
+    assert works(engine) == gone
 
 
 def test_bought_and_given_consumables_are_uses_of_one_button():
@@ -130,3 +174,39 @@ def test_custom_items_can_be_made_or_imported_and_given(tmp_path):
     assert given["name"] == "Cloud-Step Anklet" and given["record"]["text"].startswith("Once per short rest")
     library.remove(added[0]["custom_id"])
     assert store.items("hero")[0]["name"] == "Cloud-Step Anklet"  # a given copy stays with the character
+
+
+def test_a_treasure_has_no_button_where_it_would_do_nothing():
+    """Salt binds the dead only, the cabinet ends what somebody bears, and nobody changes places with themselves."""
+    from tests.foundation_fight import ALLY, FOE, Fight
+    from tests.h1_support import ready
+
+    owned = {"consumables": [O.pick_listed("consumable", name) for name in ("Salt That Must Be Counted", "Talisman of Exchanged Places")],
+             "wondrous": [O.pick_listed("wondrous", "Imperial Medicine King's Cabinet")]}
+    f = Fight([], cl=15, allies=[], kit={"starting_kit": {"items": [], "resolved_treasure_purchases": owned}})
+
+    def aimed(name):
+        ready(f.e)
+        return {who for row in f.e.legal_candidates() if row.display_name == name for who in row.target_ids}
+
+    charmed = "Imperial Medicine King's Cabinet: End Charmed"
+    assert (aimed("Salt That Must Be Counted"), aimed(charmed), aimed("Talisman of Exchanged Places")) == (set(), set(), {ALLY, FOE})
+    f.foe.creature_types = ("Undead",)
+    f.e._apply_condition(f.ally, "condition:typed.charmed", "test", FOE, expires_on="FIGHT_END")
+    assert (aimed("Salt That Must Be Counted"), aimed(charmed)) == ({FOE}, {ALLY})
+
+
+def test_a_hovering_weapon_lends_its_place_to_its_own_attacks_only():
+    """Flying Sword Command: the attack can originate from the weapon's space, and the weapon moves to what it strikes."""
+    material = next(m["material_id"] for m in O.weapon_choices(DAGGER, "Imperial", "", [])["materials"])
+    item = O.make_item({"kind": "weapon", "chassis_id": DAGGER, "grade": "Imperial", "material_id": material,
+                        "enchantment_ids": ["tianxia.treasure.enchantment.flying_sword_command"]})
+    engine = H.duel([], cl=17, owner_items=[item])
+    foe = engine.state.actors[H.FOE]
+    foe.position = foe.position.model_copy(update={"x": 9, "y": 6})
+    H.use(engine, "Flying Sword Command at 4,6")
+    H.ready(engine)
+    lent = [c.display_name for c in engine.legal_candidates() if " from Flying Sword" in c.display_name]
+    assert lent and all("attack from" in name or "thrown from" in name for name in lent)
+    H.use(engine, next(name for name in lent if "attack from" in name), H.FOE)
+    assert next(z.center.x for z in engine.state.zones.values() if z.active) == 8

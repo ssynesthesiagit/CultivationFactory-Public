@@ -1,18 +1,21 @@
 // The fight table's picture. One WebGL2 context paints two canvases: the scene under the creatures (ground, props,
 // areas) and the sky above them (smoke, crowns, roofs). The still map is painted once into two textures; a frame is
 // then one quad per canvas plus the areas that move.
-import {QUAD, GROUND, SPRITE_V, SPRITE, HEIGHT, LIGHT, NOISE, MASS, SHOW, VEIL, CANOPY, THING, THING_V} from "./bake.js";
-import {AREA_V, LOOKS, MATERIALS, EDGE, BURST, BURSTS, program as look} from "./effects.js";
+import {QUAD, GROUND, SPRITE_V, SPRITE, HEIGHT, LIGHT, NOISE, MASS, SHOW, VEIL, CANOPY, WEATHER, THING, THING_V} from "./bake.js";
+import {AREA_V, LOOKS, MATERIALS, EDGE, MARK, MARKS, BURST, BURSTS, program as look} from "./effects.js";
 
 const KIND = {circle: 0, cone: 1, line: 2, square: 3, ring: 4, cells: 5};
 const HARD = /^(stone|wood|tile)_floor$/;   // laid stone and boards keep their pattern and a crisp edge
-const LIGHTS = {   // to = towards the sun; slope = how steeply it stands
+const LIGHTS = {   // to = towards the sun; slope = how steeply it stands; lamp = how much brighter lamps look in it
   dawn: {sun: [2.1, 1.35, .85], sky: [.72, .74, .92], slope: .8, to: [.93, -.37]},
   day: {sun: [2.0, 1.80, 1.44], sky: [.92, 1.03, 1.16], slope: 1.5, to: [-.78, -.63]},
   dusk: {sun: [2.3, 1.25, .62], sky: [.62, .60, .86], slope: .8, to: [-.93, -.37]},
-  night: {sun: [.62, .78, 1.10], sky: [.42, .50, .74], slope: 1.2, to: [-.78, -.63]},
+  night: {sun: [.34, .50, .86], sky: [.23, .31, .56], lamp: 2.4, slope: 1.2, to: [-.78, -.63]},
   underground: {sun: [.70, .62, .52], sky: [.86, .84, .86], slope: 2.6, to: [-.78, -.63]},
 };
+const WEATHERS = {mist: 1, rain: 2, snow: 3};
+const BIRTH = .7, DEATH = .9, EASE = .28;   // seconds: an area spreads, an area goes out, a thing swings, slides or breaks
+const pace = look => look === "aim" ? .15 : 1;   // where a power would land answers at once
 const random = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const key = (x, y) => x + y * 4096;
 const spread = (points, i) => { const v = points.map(p => p[i]); return [Math.min(...v), Math.max(...v)]; };
@@ -91,7 +94,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   const mips = t => { gl.bindTexture(t.kind, t.tex); gl.generateMipmap(t.kind); };
   const drop = (...ts) => ts.forEach(t => gl.deleteTexture(t.tex));
 
-  for (const [name, ...text] of [["sprite", SPRITE_V, SPRITE], ["height", SPRITE_V, HEIGHT], ["light", QUAD, LIGHT], ["show", AREA_V, SHOW], ["veil", AREA_V, VEIL], ["canopy", AREA_V, CANOPY], ["thing", THING_V, THING],
+  for (const [name, ...text] of [["mark", AREA_V, MARK], ["sprite", SPRITE_V, SPRITE], ["height", SPRITE_V, HEIGHT], ["light", QUAD, LIGHT], ["show", AREA_V, SHOW], ["veil", AREA_V, VEIL], ["canopy", AREA_V, CANOPY], ["thing", THING_V, THING],
     ["mass", SPRITE_V, MASS("paint")], ["massHigh", SPRITE_V, MASS("height")]]) warm(name, ...text);
   const noise = texture(512, 512, gl.RGBA16F, {mip: true, wrap: gl.REPEAT});
   gl.deleteFramebuffer((() => { const f = target(noise); use("noise", QUAD, NOISE, {uSize: [1, 1]}); quad(); mips(noise); return f; })());
@@ -113,6 +116,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   let leaving = [], map = null, still = null, crowns = null, high = null, houses = null, sun = LIGHTS.day, areas = [], creatures = [], fades = [1], homes = [0, 0], grid = .35, bursts = [];
   const flat = value => { const t = texture(1, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(value)); return t; };
   const open = flat([255, 255, 255, 255]), shut = flat([0, 0, 0, 0]);
+  let marks = shut;   // what the fight has left on the ground, as one picture of the map
   const sight = {from: open, to: open, known: open, since: null}, lamps = {level: open, at: [0, 0, 0, 0], color: [0, 0, 0], count: 0};
 
   async function load(next, light = "day") {
@@ -191,9 +195,25 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     fields.forEach(f => drop(f.t));
     drop(diff, relief, mask, color, normal, ...[...sheets.values()].flat());
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (!map || marks === shut || map.width !== width || map.height !== height || map.ground !== next.ground) wipe(next);
     map = next; fades = [1, ...fields.filter(f => f.house).map((f, i) => fades[i + 1] ?? 1)];
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     return {px, fetched: t1 - t0, painted: performance.now() - t1, bytes: W * H * 4 * 2 * 4 / 3};
+  }
+
+  function wipe({width, height}) {
+    if (marks !== shut) drop(marks);
+    const s = Math.min(48, Math.sqrt(budget / 6 / (width * height)));
+    marks = texture(Math.ceil(width * s), Math.ceil(height * s));
+    const f = target(marks);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f);
+  }
+  // Paints one mark, once. shape: the uniforms and box of an area, or of a round spot {uA, uB}.
+  function stamp(name, box, shape, {rays = 0, drops = 0} = {}) {
+    const {stain, cover, grain} = MARKS[name], f = target(marks);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    use("mark", AREA_V, MARK, {uNoise: noise, uHigh: high, uSize: [map.width, map.height], uView: [0, map.height, 1 / map.width, -1 / map.height], uBox: box, ...shape, uStain: stain, uMark: [cover, rays, drops, grain]});
+    quad(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f);
   }
 
   // Every picture to lay down, lowest first.
@@ -312,7 +332,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     return pictures.get(file);
   }
   const instances = gl.createBuffer();
-  let things = [], bits = [];
+  let things = [], stood = null, easing = 0;
   // rows: {look, x, y, rot, scale, variant, show, tone}; grouped by picture, each group is one draw.
   function batches(rows) {
     const by = new Map();
@@ -323,17 +343,42 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     }
     return [...by.values()].map(b => ({...b, data: new Float32Array(b.data)}));
   }
-  function lay(groups, shared) {
+  function lay(groups, shared, more) {
     gl.bindBuffer(gl.ARRAY_BUFFER, instances);
     for (const b of groups) {
       const sheets = pictures.get(b.file);
       if (!sheets) continue;
-      use("thing", THING_V, THING, {...shared, uPic: sheets[0], uSurf: sheets[1], uTo: sun.to, uSun: sun.sun, uSky: sun.sky, uSpan: b.span});
+      use("thing", THING_V, THING, {...shared, uPic: sheets[0], uSurf: sheets[1], uTo: sun.to, uSun: sun.sun, uSky: sun.sky, uSpan: b.span, uShown: 1, ...more});
       gl.bufferData(gl.ARRAY_BUFFER, b.data, gl.DYNAMIC_DRAW);
       for (const k of [1, 2]) { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, 4, gl.FLOAT, false, 32, (k - 1) * 16); gl.vertexAttribDivisor(k, 1); }
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, b.data.length / 8);
     }
     gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2);
+  }
+
+  // rows: {id, look, x, y, rot, scale, broken ...}. What swings, slides or breaks does so before the eye.
+  function setThings(rows) {
+    const now = performance.now() / 1000, next = new Map();
+    for (const row of rows.filter(q => props[q.look])) {
+      const had = stood?.get(row.id), same = had && ["x", "y", "rot", "look"].every(k => had.row[k] === row[k]);
+      next.set(row.id, same ? {...had, row} : {row, from: had && at(had, now), since: stood ? now : -9});
+      if (stood && !same) easing = now + EASE;
+      if (had && row.broken && !had.row.broken) burst({kind: "fall", to: [row.x, row.y], size: 1.1, ms: 700, mark: {kind: "dust", size: 1.1, rays: 1}});
+    }
+    stood = next; things = null;
+  }
+  function at({row, from, since}, now) {
+    const t = Math.min((now - since) / EASE, 1), k = t * t * (3 - 2 * t);
+    if (t >= 1) return row;
+    if (!from || from.look !== row.look) return {...row, show: k};
+    const turn = ((row.rot - from.rot + 540) % 360 + 360) % 360 - 180;
+    return {...row, x: from.x + (row.x - from.x) * k, y: from.y + (row.y - from.y) * k, rot: from.rot + turn * k};
+  }
+  function standing() {
+    if (things) return things;
+    const now = performance.now() / 1000, rows = batches([...(stood?.values() || [])].flatMap(q => q.from && q.from.look !== q.row.look && now - q.since < EASE ? [{...q.from, show: 1 - (now - q.since) / EASE}, at(q, now)] : [at(q, now)]));
+    if (now > easing) things = rows;
+    return rows;
   }
 
   // Areas, in squares: {id, material, tone, amount, shape: {kind, x, y, dir, r, half, inner}, cells, out, solid, known, shown, top, above, edge, show, seed, shift}.
@@ -342,22 +387,25 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
   function setAreas(rows) {
     const live = new Set();
     areas = rows.map(a => {
-      const want = JSON.stringify([a.material, a.shape, a.cells, a.out, a.known, a.solid]);
+      const want = JSON.stringify([a.material, a.shape, a.cells, a.out, a.known, a.solid]), M = MATERIALS[a.material] || MATERIALS.generic;
       live.add(a.id);
       let had = kept.get(a.id);
       if (had?.want !== want) { const born = had?.born; if (had) drop(had.out); kept.set(a.id, had = {want, born, ...plan(a)}); }
-      const M = MATERIALS[a.material] || MATERIALS.generic, tone = M.tone && !a.tone ? M.tone : linear(a.tone || "#8f97a3").map(v => v * (M.self ? 1.5 : 1));
+      const tone = M.tone && !a.tone ? M.tone : linear(a.tone || "#8f97a3").map(v => v * (M.self ? 1.5 : 1));
       const k = a.k || M.k;
-      return had.row = {id: a.id, look: M.look, had, above: a.above, edge: a.edge, shift: a.shift || [0, 0], shown: a.shown || a.cells, bits: M.bits, seed: a.seed || 0,
+      return had.row = {id: a.id, look: M.look, had, above: a.above, edge: a.edge, shift: a.shift || [0, 0], leaves: M.leaves, bits: pieces(a, M),
         values: {uKind: KIND[a.shape.kind], uA: [a.shape.x || 0, a.shape.y || 0, ...(a.shape.dir || [1, 0])], uB: [a.shape.r || 0, a.shape.half || 0, a.shape.inner || 0, a.top ?? 99], uSeed: a.seed || 0, uShow: a.show ?? 1, uTone: tone, uDeep: M.deep, uK: k, uSelf: M.self ? 1 : 0}};
     });
     for (const [id, had] of kept) if (!live.has(id)) { kept.delete(id); leaving.push(had); }
     for (const a of areas) for (const side of ["under", "over"]) warm(a.look + side, AREA_V, look(a.look, side));
     if (areas.length) warm("edge", AREA_V, EDGE);
-    bits = batches(areas.flatMap(a => (a.bits || []).flatMap(([id, share, scale], n) => a.shown.flatMap(([x, y], i) => {
-      const r = k => random(x * 31.7 + y * 17.3 + a.seed * 91 + n * 7.9 + k);
-      return props[id] && r(1) < share ? [{look: id, x: x + .5 + (r(2) - .5) * .55, y: y + .5 + (r(3) - .5) * .55, rot: r(4) * 360, scale: scale * (.75 + r(5) * .5), variant: Math.floor(r(6) * 9), tone: .8 + r(7) * .4}] : [];
-    }))));
+  }
+  // What lies in an area. In a wall the first kind stands close together, square by square.
+  function pieces(a, {bits = []}) {
+    return batches(bits.flatMap(([id, share, scale], n) => (a.shown || a.cells).flatMap(([x, y]) => {
+      const r = k => random(x * 31.7 + y * 17.3 + (a.seed || 0) * 91 + n * 7.9 + k), body = a.wall && !n, away = body ? .22 : .55;
+      return body || r(1) < share ? [{look: id, x: x + .5 + (r(2) - .5) * away, y: y + .5 + (r(3) - .5) * away, rot: r(4) * 360, scale: (body ? 1.05 / Math.max(props[id].w, props[id].h) : scale) * (.8 + r(5) * .45), variant: Math.floor(r(6) * 9), tone: .8 + r(7) * .4}] : [];
+    })));
   }
   function plan(a) {
     const s = a.shape, reach = Math.max(LOOKS[(MATERIALS[a.material] || MATERIALS.generic).look].reach, s.kind === "cells" || a.out?.length ? 1.5 : 0), d = s.dir || [1, 0];
@@ -366,7 +414,8 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     else if (s.kind === "line") { wide(s.x, s.y, s.half); wide(s.x + d[0] * s.r, s.y + d[1] * s.r, s.half); }
     else wide(s.x, s.y, s.r);
     const box = [Math.max(Math.min(...xs) - reach, -reach), Math.max(Math.min(...ys) - reach, -reach), Math.min(Math.max(...xs), map.width) + reach, Math.min(Math.max(...ys), map.height) + reach];
-    return {box, out: bounds(a, box), outBox: [box[0], box[1], box[2] - box[0], box[3] - box[1]]};
+    const from = s.kind === "cells" ? [a.cells[0][0] + .5, a.cells[0][1] + .5] : [s.x, s.y], far = Math.hypot(Math.max(from[0] - box[0], box[2] - from[0]), Math.max(from[1] - box[1], box[3] - from[1]));
+    return {box, from: [...from, far], out: bounds(a, box), outBox: [box[0], box[1], box[2] - box[0], box[3] - box[1]]};
   }
   // Four samples a square: red = depth inside squares the rules took out, blue = distance to the area's own squares, green = remembered.
   // Inside a solid square both sides meet halfway, so an area lies right against a thin wall and does not leak behind it.
@@ -390,9 +439,22 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
         const was = field.slice();
         for (let l = 0; l < lines; l++) for (let i = 0; i < size; i++) { let sum = 0, n = 0; for (let k = Math.max(0, i - 2); k < Math.min(size, i + 3); k++) { sum += was[l * line + k * step]; n++; } field[l * line + i * step] = sum / n; }
       }
+      // A row one square wide stays one band: from the middle of each square to the middle of the next, straight or aslant.
+      const line = (x, y, a, b, c, d) => { const p = c - a, q = d - b, t = Math.max(0, Math.min(1, ((x - a) * p + (y - b) * q) / (p * p + q * q))); return Math.hypot(x - a - p * t, y - b - q * t); };
+      const band = (x, y, u, v) => {
+        const is = (a, b) => mark[(v + b - Y) * W + u + a - X] & 1, own = is(0, 0);
+        let best = own ? Math.hypot(x, y) : 9;
+        for (const a of [-1, 1]) {
+          if (own && is(a, 0)) best = Math.min(best, line(x, y, 0, 0, a, 0));
+          if (own && is(0, a)) best = Math.min(best, line(x, y, 0, 0, 0, a));
+          for (const b of [-1, 1]) if (own && is(a, b)) best = Math.min(best, line(x, y, 0, 0, a, b)); else if (!own && is(a, 0) && is(0, b)) best = Math.min(best, line(x, y, a, 0, 0, b));
+        }
+        return best - .38;
+      };
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
         const x = box[0] + (i + .5) / s, y = box[1] + (j + .5) / s, u = Math.floor(x), v = Math.floor(y), k = mark[(v - Y) * W + u - X], off = Math.hypot(x - u - .5, y - v - .5), at = j * w + i;
-        if (k & 1) field[at] = Math.min(field[at], off - .34); else if (taken(k)) field[at] = Math.max(field[at], .3 - off);
+        if (!(k & 4)) field[at] = Math.min(field[at], band(x - u - .5, y - v - .5, u, v));
+        if (!(k & 1) && taken(k)) field[at] = Math.max(field[at], .3 - off);
       }
     };
     if (cuts) round(cut, k => k & 2);
@@ -403,10 +465,14 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     return t;
   }
 
-  // {kind, from, to, size, tint: "#rrggbb", ms, wait}
+  // {kind, from, to, size, tint: "#rrggbb", ms, wait, mark: {kind, size, rays, drops}}: mark = what it leaves on the ground (effects.js MARKS)
   function burst(row) { bursts.push({size: 1.2, ms: 600, wait: 0, tint: "#ffd9a0", ...row, from: row.from || row.to, seed: Math.random(), start: null}); warm("burst", AREA_V, BURST); }
-  const alive = time => bursts.length > 0 || leaving.length > 0 || areas.some(a => !(time - a.had.born > .5)) || sight.from !== sight.to && (sight.since === null || time - sight.since < .28);
-  const moving = () => areas.length > 0;
+  function spot({from, to, mark: {kind, size, rays, drops}}) {
+    const x = to[0] - from[0], y = to[1] - from[1], d = Math.hypot(x, y), m = size * 1.8 + .4, turn = Math.random() * 6.28;
+    stamp(kind, [to[0] - m, to[1] - m, to[0] + m, to[1] + m], {uKind: 0, uA: [...to, ...d > .1 ? [x / d, y / d] : [Math.cos(turn), Math.sin(turn)]], uB: [size * .75, 0, 0, 99], uSeed: Math.random(), uOut: open, uOutBox: [0, 0, 1, 1]}, {rays, drops});
+  }
+  const alive = time => bursts.length > 0 || leaving.length > 0 || areas.some(a => !(time - a.had.born > BIRTH * pace(a.look))) || performance.now() / 1000 < easing + .1 || sight.from !== sight.to && (sight.since === null || time - sight.since < .28);
+  const moving = () => areas.length > 0 || Boolean(WEATHERS[map?.weather]);
 
   // view = {x, y, w, h}: the squares the canvases show; pixels = [w, h] of both canvases; time in seconds.
   function draw(view, pixels, time) {
@@ -414,39 +480,41 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     const [w, h] = pixels, size = [map.width, map.height], uView = [view.x, view.y, 1 / view.w, 1 / view.h], all = [0, 0, ...size];
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     sight.since ??= time;
-    const flow = Math.min((time - sight.since) / .26, 1), shared = {uNoise: noise, uSize: size, uView, uSeenA: sight.from, uSeenB: sight.to, uSeenMix: flow * flow * (3 - 2 * flow), uKnown: sight.known, uLevel: lamps.level, uLamp: lamps.at, uLampC: lamps.color, uLamps: lamps.count};
-    leaving = leaving.filter(had => { had.gone ??= time; if (time - had.gone < .5) return true; drop(had.out); return false; });
+    const flow = Math.min((time - sight.since) / .26, 1), shared = {uNoise: noise, uSize: size, uView, uSeenA: sight.from, uSeenB: sight.to, uSeenMix: flow * flow * (3 - 2 * flow), uKnown: sight.known, uLevel: lamps.level, uLamp: lamps.at, uLampC: lamps.color.map(v => v * (sun.lamp || 1)), uLamps: lamps.count};
+    leaving = leaving.filter(had => { if (!had.gone) { had.gone = time; const {row} = had; if (row.leaves) stamp(row.leaves, had.box.map((v, i) => v + row.shift[i % 2]), {uOut: had.out, uOutBox: had.outBox.map((v, i) => v + (row.shift[i] || 0)), ...row.values, uA: row.values.uA.map((v, i) => v + (row.shift[i] || 0))}); } if (time - had.gone < DEATH * pace(had.row.look)) return true; drop(had.out); return false; });
     for (const a of areas) a.had.born ??= time;
-    const shows = [...leaving.map(had => ({...had.row, had, fade: 1 - (time - had.gone) / .5})), ...areas.map(a => ({...a, fade: Math.min((time - a.had.born) / .5, 1)}))].map(a => ({...a, box: a.had.box.map((v, i) => v + a.shift[i % 2])})).filter(a => a.box[0] < view.x + view.w && a.box[2] > view.x && a.box[1] < view.y + view.h && a.box[3] > view.y);
+    const shows = [...leaving.map(had => ({...had.row, had, fade: 1 - (time - had.gone) / DEATH / pace(had.row.look), grow: -1 + (time - had.gone) / DEATH / pace(had.row.look)})), ...areas.map(a => ({...a, fade: Math.min((time - a.had.born) / BIRTH / pace(a.look), 1), grow: Math.min((time - a.had.born) / BIRTH / pace(a.look), 1)}))].map(a => ({...a, box: a.had.box.map((v, i) => v + a.shift[i % 2])})).filter(a => a.box[0] < view.x + view.w && a.box[2] > view.x && a.box[1] < view.y + view.h && a.box[3] > view.y);
     const area = (a, name, text, more) => {
       const [sx, sy] = a.shift, v = a.values;
-      use(name, AREA_V, text, {...shared, uScene: still, uOut: a.had.out, uHigh: high, uCrown: crowns, uTime: time, uBox: a.box, uOutBox: [a.had.outBox[0] + sx, a.had.outBox[1] + sy, a.had.outBox[2], a.had.outBox[3]], ...v, uShow: v.uShow * a.fade, uA: [v.uA[0] + sx, v.uA[1] + sy, v.uA[2], v.uA[3]], ...more});
+      use(name, AREA_V, text, {...shared, uScene: still, uOut: a.had.out, uHigh: high, uCrown: crowns, uTime: time, uBox: a.box, uOutBox: [a.had.outBox[0] + sx, a.had.outBox[1] + sy, a.had.outBox[2], a.had.outBox[3]], ...v, uGrow: [a.had.from[0] + sx, a.had.from[1] + sy, a.had.from[2], a.grow], uA: [v.uA[0] + sx, v.uA[1] + sy, v.uA[2], v.uA[3]], ...more});
       quad();
     };
-    bursts = bursts.filter(b => { b.start ??= time + b.wait / 1000; return time < b.start + b.ms / 1000; });
+    bursts = bursts.filter(b => { b.start ??= time + b.wait / 1000; if (b.mark && time >= b.start) { spot(b); delete b.mark; } return time < b.start + b.ms / 1000; });
     ["under", "over"].forEach((side, k) => {
       gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      if (!k) { use("show", AREA_V, SHOW, {...shared, uMap: still, uBox: all, uGrid: grid}); quad(); }
+      if (!k) { use("show", AREA_V, SHOW, {...shared, uMap: still, uMarks: marks, uBox: all, uGrid: grid}); quad(); }
       for (const a of shows) if (!a.above) area(a, a.look + side, null);
       if (!k) {
-        for (const a of shows) if (a.edge && !a.above) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 0});
-        lay(bits, shared); lay(things, shared);
+        for (const a of shows) if (a.edge && !a.above) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 0});
+        for (const a of shows) lay(a.bits, shared, {uShown: a.fade}); lay(standing(), shared);
         use("veil", AREA_V, VEIL, {...shared, uMap: still, uBox: all}); quad();
       } else {
         const near = creatures.slice(0, 32);
         use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0], uCount: near.length, uFade: fades, uHome: homes}); quad();
-        for (const a of shows) if (a.above) { area(a, a.look + "under", null); area(a, a.look + "over", null); if (a.edge) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 0}); }
-          else if (a.edge) area(a, "edge", EDGE, {uEdge: [a.edge[0], a.edge[1], a.edge[2], a.edge[3] * a.fade], uAbove: 1});
+        for (const a of shows) if (a.above) { area(a, a.look + "under", null); area(a, a.look + "over", null); if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 0}); }
+          else if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 1});
         for (const b of bursts) if (time >= b.start) {
           const m = b.size * 1.7 + .5, box = [Math.min(b.from[0], b.to[0]) - m, Math.min(b.from[1], b.to[1]) - m, Math.max(b.from[0], b.to[0]) + m, Math.max(b.from[1], b.to[1]) + m];
           use("burst", AREA_V, BURST, {uNoise: noise, uView, uBox: box, uA: [...b.from, ...b.to], uB: [(time - b.start) / b.ms * 1000, b.size, b.seed, 0], uTint: linear(b.tint).map(v => v * 1.4), uBurst: BURSTS[b.kind], uTime: time}); quad();
         }
       }
+      if (k && WEATHERS[map.weather]) { use("weather", AREA_V, WEATHER, {...shared, uHouse: houses, uFade: fades, uBox: all, uTime: time, uWeather: WEATHERS[map.weather]}); quad(); }
       show[k].transferFromImageBitmap(canvas.transferToImageBitmap());
     });
   }
   return {load, draw, burst, alive, moving, setAreas, setSight, setLight, moveLamps, gl,
     shiftArea: (id, shift) => { const a = kept.get(id)?.row; if (a) a.shift = shift; },
-    setThings: rows => { things = batches(rows.filter(q => props[q.look])); }, setCreatures: rows => { creatures = rows; },   // [x, y, radius] of who stands below the crowns and roofs
+    setThings, wipe() { if (map) wipe(map); stood = null; },   // another fight: no marks, and nothing slides into place
+    setCreatures: rows => { creatures = rows; },   // [x, y, radius] of who stands below the crowns and roofs
     setRoofs: list => { fades = [1, ...list.map(r => r.fade)]; homes = [0, 0, ...list.flatMap(r => [+r.open, +r.known])]; }, setGrid: v => { grid = v; }, onPicture: f => { arrived = f; }};
 }

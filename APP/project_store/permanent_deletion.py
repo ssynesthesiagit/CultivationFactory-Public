@@ -25,7 +25,6 @@ PROJECT_FOLDERS = (
     "workspaces", "logs/gm_exports",
 )
 PROJECT_FILES = ("owner_items", "tabletop_buttons")
-RUN_ID_FOLDERS = ("logs/cg1_release",)
 RUN_FOLDERS = {
     "character_creation_gm_candidates/runs": 32,
     "character_creation_gm_authoring/runs": 32,
@@ -215,7 +214,6 @@ class PermanentProjectDeletion:
         for row in rows.get("character_creation_runs", []):
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", row["run_id"]):
                 refuse("A build run has an unsafe filesystem ID.")
-            paths += [f"{folder}/{row['run_id']}" for folder in RUN_ID_FOLDERS]
             digest = hashlib.sha256(row["run_id"].encode("utf-8")).hexdigest()
             paths += [f"{folder}/{digest[:length]}" for folder, length in RUN_FOLDERS.items()]
             paths += [f"diagnostics/character_creation/{digest[:32]}.jsonl"]

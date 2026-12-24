@@ -114,6 +114,7 @@ JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?]
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
 HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
+HOPELESS = "21"
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
     f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
@@ -301,6 +302,11 @@ class Scene:
 
     def people(self, place: dict | None = None) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
+
+    def against(self, skill: str, difficulty: str, stake: str) -> str:
+        """How hard a thing is. A mortal who lays hands on a cultivator, or would slip past one, has next to no chance, whatever the game master makes of it."""
+        beneath = not self.actor["body"]["level"] and self.actor["data"]["trial"] != "climbing" and skill in BODILY
+        return HOPELESS if beneath and any(mind.level(one) and named(one["name"], stake) for one in self.people()) else difficulty
 
     def hands(self) -> list[dict]:
         """Whoever a thing in a passage can be with, and the places where it can lie."""
@@ -568,7 +574,7 @@ class Scene:
                 parent = world.thing(world.add("place", inside, region=self.party["region"]))
             parent_id = parent["id"] if parent else world.town(self.place["id"])
             found = world.thing(world.add("place", name, about, place=parent_id, region=self.party["region"]))
-            treasures.perhaps(world, treasures.LIES, self.actor["body"]["level"], found["id"], self.party["region"])
+            treasures.perhaps(world, treasures.LIES, int(world.town(found["id"]) != world.town(world.named(self.land["start"], "place")["id"])), found["id"], self.party["region"])  # what lies about in the town is mortal
         elif about and not found["about"]:
             world.change(found["id"], about=about)
         if found["id"] != self.place["id"]:
@@ -689,7 +695,7 @@ class Scene:
         found = world.named(name, "person", near=self.place["id"]) or self._item(name)
         if found and "uses" not in found["data"]:  # those the game counts by itself
             dead = found["kind"] == "person" and re.search(r"dead|died|kill|slain|drown|execut", why.lower())
-            world.change(found["id"], why or "gone", state="dead" if dead else "gone")
+            world.change(found["id"], why or "gone", state="dead" if dead else "gone", data={**found["data"], **({"lies": world.now + DAY} if dead else {})})
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
             if dead:

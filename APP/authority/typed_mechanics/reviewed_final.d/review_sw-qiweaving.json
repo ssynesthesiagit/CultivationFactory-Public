@@ -32,7 +32,8 @@
     "any_aspect": true,
     "target_requires": {
      "min_range_ft": 10
-    }
+    },
+    "one_a_turn": "apply_modulation"
    },
    "activation": {
     "economy": "passive",
@@ -242,7 +243,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "one_a_turn": "apply_modulation"
    },
    "text_sha256": "598c99833b24fc3802e92bcb581010c61a38305b44ddbcc693d937dd7cf1fe08",
    "automation_coverage": "FULL",

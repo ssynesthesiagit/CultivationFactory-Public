@@ -14,15 +14,16 @@ import random
 import re
 
 from factory_authoring import owner_items
-from . import arts, book, mortal
+from . import arts, book, mind, mortal
 
-SAINT = 5  # the level from which on what is found is of the second grade
+GRADES = ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial")
+LUCK, FURTHER = 1 / 25, 1 / 5  # that something is a grade better than its like, wherever it is, and then still a grade better
 KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2, "strange": 2}
 OWNED = {True: 1 / 3, False: 1 / 4}  # whether somebody new has one: with qi, and without
+RARE = " It is of the {grade} grade: people here know such things from stories, and there are some who would kill for one."
 STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultivator some old curio
 LIES = 1 / 6  # a place nobody has been to before has one that nobody knows of
-FOUND = {1: 0.1, 2: 0.25, 3: 0.5}  # an errand leads to one, by how dangerous it is
-YES = 'root ::= "YES" | "NO"'
+FOUND = {1: (0.1, 0), 2: (0.25, 1), 3: (0.5, 1)}  # an errand leads to one, and of which grade, by how dangerous it is
 USED = """You read what a player says their character does, and which things the character has that can be used only once. Which one do they use here, and on whom: on "me", or on somebody who is there? Taking or swallowing a pill, burning, breaking, throwing, putting on somebody and giving to somebody who needs it now is use. Showing, giving to keep, selling, holding ready and asking about it is none. Answer with its name and theirs, or NOTHING.
 
 """ + "\n\n".join(f"There: {there}\nThe things: {things}\nBefore: {before}\nWhat they do: {does}\nAnswer: {answer}" for there, things, before, does, answer in (
@@ -34,17 +35,21 @@ USED = """You read what a player says their character does, and which things the
     ("Old Fei; Hu Lan", "Water-Breathing Talisman", "The rope creaks. Hu Lan is already up to her knees in the well.", "I stick the talisman on her back before she goes under", "Water-Breathing Talisman | Hu Lan"),
     ("Old Fei; Hu Lan", "Water-Breathing Talisman", "\"And if I have to go down there again?\" says Hu Lan.", "I give her the talisman to keep", "NOTHING"),
     ("Hu Lan", "Smoke-Step Escape Bead; Moon-Dew Clarity Tea", "Hu Lan puts the kettle back on the coals.", "I pour myself a cup of the clarity tea and leave the bead with Hu Lan", "Moon-Dew Clarity Tea | me")))
-SEARCHES = """You read what a player says their character does and answer one question: do they search the place they are in, or look into, under or behind something there, YES or NO?
+SEARCHES = """You read what a player says their character does and answer one question: what do they search? THE PLACE, if they look around it for something, or into, under or behind something there. The name of somebody who lies there, if they go through the clothes or the things of that one. NO, if they do neither.
 
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I look under the floorboards", "YES"),
-    ("I ask Hu Lan what she is looking for", "NO"),
-    ("I go through his room while he sleeps", "YES"),
-    ("I look at the clerk and wait", "NO"),
-    ("I search the captain I have beaten and take what he carries", "NO"),
-    ("I run my hand along the wall behind the shelf", "YES"),
-    ("I read the notice on the board", "NO"),
-    ("I look around for anything that has been left here", "YES")))
+""" + "\n\n".join(f"Lying there: {lie}\nWhat they do: {does}\nAnswer: {answer}" for lie, does, answer in (
+    ("nobody", "I look under the floorboards", "THE PLACE"),
+    ("nobody", "I ask Hu Lan what she is looking for", "NO"),
+    ("nobody", "I go through his room while he sleeps", "THE PLACE"),
+    ("Captain Ru (a gate captain); Ma Shi (a hired knife)", "I turn the captain over and go through his coat", "Captain Ru"),
+    ("Captain Ru (a gate captain)", "I look at the captain and wait until he can speak", "NO"),
+    ("Captain Ru (a gate captain)", "I let him live and walk away", "NO"),
+    ("Deng (an old porter)", "I check whether he had anything on him worth dying for", "Deng"),
+    ("Deng (an old porter)", "I run my hand along the wall behind the shelf", "THE PLACE"),
+    ("Deng (an old porter)", "I close his eyes and say a few words over him", "NO"),
+    ("Captain Ru (a gate captain); Ma Shi (a hired knife)", "I end it. Then I take whatever the woman with the knife has in her boots", "Ma Shi"),
+    ("nobody", "I read the notice on the board", "NO"),
+    ("Deng (an old porter)", "I look around for anything that has been left here", "THE PLACE")))
 REST = re.compile(r" (?:of|for|that|who|you|with|without|on|in|from|off|to|the|nobody|everyone|heard|looking|fed|cut|signed|dated|broken in)\b.*", re.I)
 WHOSE = """You read a passage of a story that is told to "you" and answer one question about a thing in it: does it pass into other hands? Say in a few words where it still is or where it is now, when the passage ends, and then who has it. That is NO if nothing has changed: as long as it is only touched, shown, offered, named or priced, as long as it lies where it lay, and if the passage is about another thing. It is NOBODY if it is left behind.
 
@@ -70,7 +75,7 @@ RETURNS = re.compile(r"Regain expended CP, Stamina, or Resonance equal to (twice
 def strange() -> dict[str, dict]:
     """The strange things by name: what one looks like, what it does, and its price."""
     every = (title.split(" | ") + [" ".join(says)] for _, title, says in book.cases(Path(__file__).with_name("strange.md")))
-    return {name: {"name": name, "text": says, "value_gt": int(worth.removesuffix(" GT"))} for name, worth, says in every}
+    return {name: {"name": name, "text": says, "value_gt": int(worth.removesuffix(" ST")) / 10} for name, worth, says in every}
 
 
 @lru_cache(maxsize=None)
@@ -86,10 +91,12 @@ def record(item: dict) -> dict:
 def text(item: dict) -> str:
     """Everything that it does, in the Bible's words."""
     has = record(item)
+    if "grade" not in has:
+        return has["text"]
     if "chassis" not in has:
-        return arts.plain(has["text"])
+        return arts.plain(f"{has['grade']} grade. {has['text']}")
     parts = [has["material"]["property_text"], *(f"{one['name']}. {one['text']}" for one in has["enchantments"])]
-    return arts.plain("\n".join([f"+{has['refinement_bonus']} to hit and to damage, {has['chassis']['damage']}. {has['chassis']['properties']}.", *parts]))
+    return arts.plain("\n".join([f"{has['grade']} grade. +{has['refinement_bonus']} to hit and to damage, {has['chassis']['damage']}. {has['chassis']['properties']}.", *parts]))
 
 
 def _english(weapon: dict) -> str:
@@ -113,9 +120,10 @@ def _about(spec: dict) -> str:
     has = _record(json.dumps(spec))
     if spec["kind"] == "strange":
         return has["text"]
+    rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:
-        return arts.short(arts.plain(has["text"]), has["name"])
-    return f"A weapon, made of {has['material']['name']}. " + " ".join(arts.short(arts.plain(one["text"]), one["name"]) for one in has["enchantments"])
+        return arts.short(arts.plain(has["text"]), has["name"]) + rare
+    return f"A weapon, made of {has['material']['name']}. " + " ".join(arts.short(arts.plain(one["text"]), one["name"]) for one in has["enchantments"]) + rare
 
 
 def there(world) -> set[str]:
@@ -129,10 +137,18 @@ def made(spec: dict, uses: int = 0) -> dict:
     return {"name": _record(json.dumps(spec))["name"], "about": _about(spec), "worth": price({"data": data}), "data": data}
 
 
-def draw(dice: random.Random, level: int, kind: str = "", taken=()) -> dict:
-    """Any one of them, sooner one that is not ``taken``. Mortals come by what mortals make and dread, and nobody forges a weapon of that grade."""
-    kind = kind or dice.choices(list(KINDS), (KINDS if level else {**KINDS, "weapon": 0}).values())[0]
-    grade = "Saint" if level >= SAINT else "Spiritual" if level or kind == "weapon" else "Mortal"
+def carried(level: int) -> int:
+    """The grade of what somebody at this level comes by in their life: mortals what mortals make and dread, and every realm its own."""
+    return min(4, level // 5 + (level > 0))
+
+
+def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float = LUCK) -> dict:
+    """Any one of them, sooner one that is not ``taken``. The ``grade`` is that of the place or the person it comes from, whoever finds it, and
+    once in a long while it is far better. Nobody forges a weapon of the Mortal grade."""
+    while grade < 4 and dice.random() < luck:
+        grade, luck = grade + 1, FURTHER
+    kind = kind or dice.choices(list(KINDS), (KINDS if grade else {**KINDS, "weapon": 0}).values())[0]
+    grade = GRADES[max(grade, kind == "weapon")]
     if kind == "weapon":
         weapon = dice.choice(owner_items.catalog()["weapon"]["chassis"])["item_id"]
         stuff = dice.choice([row for row in owner_items.weapon_choices(weapon, grade, None, [])["materials"] if row["grade"] in ("Mortal", grade)])["material_id"]
@@ -162,11 +178,11 @@ def lay(world, one: dict, holder: int, region: str) -> int:
     return world.add("item", one["name"], one["about"], holder=holder, region=region, data=one["data"])
 
 
-def perhaps(world, chance: float, level: int, holder: int, region: str) -> int | None:
+def perhaps(world, chance: float, grade: int, holder: int, region: str) -> int | None:
     """Somebody new, or a new place, may have one."""
     if mortal.chance.random() >= chance:
         return None
-    return lay(world, draw(mortal.chance, int(not level) if mortal.chance.random() < STRAY else level, taken=there(world)), holder, region)
+    return lay(world, draw(mortal.chance, int(not grade) if mortal.chance.random() < STRAY else grade, taken=there(world)), holder, region)
 
 
 def label(item: dict) -> str:
@@ -189,10 +205,22 @@ def unknown(scene, items: list[dict]) -> list[dict]:
 
 
 def found(scene, words: str, ask) -> str:
-    """What the character's search brings to light, where something is hidden."""
-    if not (here := unknown(scene, among(scene.items(scene.place["id"])))) or ask(SEARCHES, f"What they do: {words}\nAnswer:", YES) != "YES":
+    """What the character's search brings to light: where something is hidden, or on somebody who lies there beaten or dead. Of a passer-by nobody has asked until now what they had on them."""
+    world, place, hidden = scene.world, scene.place["id"], lambda holder: unknown(scene, among(scene.items(holder)))
+    lie = {one["name"]: one for one in world.things("kind='person' AND place=? AND state IN ('','dead') AND json_extract(data,'$.lies')>?", place, world.now)}
+    if not lie and not hidden(place):
         return ""
-    return f"({scene.actor['name']} searches and finds it, and there is nothing to roll for. Show where it was and what it looks like up close, and call it by its name. {told(here[:1])})"
+    where = ask(SEARCHES, f"Lying there: {'; '.join(f'{name} ({one['about'].rstrip('.')})' for name, one in lie.items()) or 'nobody'}\nWhat they do: {words}\nAnswer:",
+                "root ::= " + " | ".join(json.dumps(name, ensure_ascii=False) for name in ("NO", "THE PLACE", *lie)))
+    one = lie.get(where)
+    holder = one["id"] if one and not one["state"] else place  # what the dead had lies beside them
+    if one and not {"being", "searched"} & one["data"].keys():
+        with world.saving():
+            world.change(one["id"], data={**one["data"], "searched": True})
+            perhaps(world, OWNED[mind.level(one) > 0], carried(mind.level(one)), holder, one["region"])
+    if where == "NO" or not (here := hidden(holder)):
+        return ""
+    return f"({scene.actor['name']} searches{f' {where}' * bool(one)} and finds it, and there is nothing to roll for. Show where it was and what it looks like up close, and call it by its name. {told(here[:1])})"
 
 
 # Using them

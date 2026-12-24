@@ -108,7 +108,7 @@ def test_recorded_metrics_and_corrections_without_engine_calls():
     record("HEALING_APPLIED", targets=("a",), before=20, after=30, offered=99)
     record("TEMP_HP_GRANTED", targets=("a",), before=5, after=8, offered=8)
     record("TEMP_HP_GRANTED", targets=("a",), before=8, after=8, offered=3)
-    record("SAVE_ROLLED", actor="b", targets=(), source="area", success=False)
+    record("SAVE_ROLLED", actor="b", targets=(), source="area", source_actor_id="a", success=False)
     record("SAVE_ROLLED", actor="a", targets=(), source="hazard", success=True)
     record("RESOURCE_SPENT", resource_id="Stamina", amount=2)
     record("RESOURCE_SPENT", resource_id="CP", amount=3)
@@ -124,8 +124,7 @@ def test_recorded_metrics_and_corrections_without_engine_calls():
     record("ATTACK_ROLLED", roll_id="r4", provisional_hit=True, natural_result=20)
     record("ATTACK_FORCED_MISS", roll_id="r4")
     record("PASSIVE_TRIGGERED", miss_chance_percent=50, missed=True)
-    engine = NS(state=NS(actors=actors, terminal_result="DONE"), events=events,
-                action_catalog={"area": NS(owner_id="a")})
+    engine = NS(state=NS(actors=actors, terminal_result="DONE"), events=events)
     before = deepcopy(events)
     result = build_summary(engine, "test")
     assert events == before
@@ -328,7 +327,7 @@ def test_defensive_event_conventions_only_correct_the_protected_attack(kind, rea
     events = [event("ATTACK_ROLLED", "b", ("a",), 1, roll_id="earlier", provisional_hit=True, natural_result=10),
               event("ATTACK_ROLLED", "a", ("b",), 2, roll_id="current", provisional_hit=True, natural_result=10),
               event(kind, reactor, targets, 3, hit_after_recheck=False, **payload)]
-    result = build_summary(NS(state=NS(actors=actors, terminal_result=None), events=events, action_catalog={}), "test")
+    result = build_summary(NS(state=NS(actors=actors, terminal_result=None), events=events), "test")
     rows = {row["entity_id"]: row["metrics"]["attacks"] for row in result["actors"]}
     assert rows["a"]["misses"] == 1 and rows["a"]["hits"] == 0
     assert rows["b"]["hits"] == 1 and rows["b"]["misses"] == 0
@@ -346,7 +345,7 @@ def test_passive_and_carried_receipts_are_not_counted_as_reactions():
     record("REACTION_RESOLVED", checkpoint="DAMAGE_APPLICATION", reduction=4, pending_before=9, pending_after=5)
     record("REACTION_RESOLVED", passive=True, checkpoint="DAMAGE_APPLICATION", reduction=3, damage_type="FIRE")
     record("REACTION_RESOLVED", carried_budget=True, checkpoint="DAMAGE_APPLICATION", reduction=2)
-    engine = NS(state=NS(actors=actors, terminal_result="DONE"), events=events, action_catalog={})
+    engine = NS(state=NS(actors=actors, terminal_result="DONE"), events=events)
     result = build_summary(engine, "test")
     a = result["actors"][0]["metrics"]  # actors are reported in the order given (a, b)
     assert a["reactions_used"] == 1

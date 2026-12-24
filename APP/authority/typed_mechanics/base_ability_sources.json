@@ -87,6 +87,19 @@
     "line": 20,
     "file_sha256": "b8f945ca88f5cee70c27a8dc73baf778d682e4569dfecd2ad77a0204c2cc6e63"
    }
+  },
+  "tianxia.treasure.set.eight_trigram_boundary_formation_set": {
+   "name": "Eight-Trigram Boundary Formation Set",
+   "kind": "treasure",
+   "aspect_id": null,
+   "source": {
+    "path": "authority/bible/06_treasury_and_armory/04_treasures_and_artifacts.md",
+    "line": 2965,
+    "file_sha256": "dcf1d29685a75997ce193a938a9955a399aaefd68ed41d083d7aec28bcd383bb"
+   },
+   "granted_with": [
+    "tianxia.treasure.wondrous.224.rotating_trigram_command_board"
+   ]
   }
  }
 }

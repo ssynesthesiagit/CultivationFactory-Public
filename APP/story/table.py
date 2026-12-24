@@ -485,7 +485,7 @@ class Table:
                 raise ValueError("the game master lost the thread. Send it again.")
             talk.append(" | ".join(call))
             _, skill, difficulty, stake, edge, harm = (call + [""] * 6)[:6]
-            roll = mortal.check(one, skill, difficulty, edge)
+            roll = mortal.check(one, skill, scene.against(skill, difficulty, stake), edge)
             roll["left"], roll["stake"] = "", stake
             roll["text"] = f"{roll['skill']} {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {stake}"
             if not roll["passed"] and (dice := mortal.dice(harm)):

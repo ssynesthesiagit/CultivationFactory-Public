@@ -257,6 +257,7 @@ class CombatService:
         self._pictures: OrderedDict[str, tuple] = OrderedDict()  # each open fight's last saved step, for drawing
         self._derived_lock = threading.Lock()
         self._lineup_lock = threading.Lock()
+        self._wanted_lineup: list[str] = []  # the fighters asked for last; an older line-up stops being built
         self._fight_host_guard = threading.Lock()
         self._fight_host_ref = None
         self._standalone_fights = None
@@ -460,7 +461,6 @@ class CombatService:
         players to place a carried party rather than silently relocating anyone.
         """
         from .journey import require
-        from .canonical import canonical_sha256
         from copy import deepcopy
         with self.journeys.locked(journey_id):
             session = self.journeys.load(journey_id)
@@ -483,8 +483,6 @@ class CombatService:
                 # Journey effects still active on the creature travel into the fight bundle.
                 from .journey import export as export_journey_effects
                 bundle = export_journey_effects(bundle, session, aid) or bundle
-                bundle.pop('bundle_sha256', None)
-                bundle['bundle_sha256'] = canonical_sha256(bundle)
                 bundles.append(bundle)
             # Validate lifecycle mutations before creating any persisted match.
             # The cold session is only saved after match creation succeeds.
@@ -3004,9 +3002,9 @@ class CombatService:
 
     def prepare_factory_match(self, project_ids: list[str]) -> None:
         """Build the chosen fighters while the player is still on the setup page, so Start finds them ready."""
-        self._lineup([FACTORY_ACTOR_PREFIX + pid for pid in project_ids])
+        self._lineup([FACTORY_ACTOR_PREFIX + pid for pid in project_ids], preparing=True)
 
-    def _lineup(self, actor_ids: list[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    def _lineup(self, actor_ids: list[str], *, preparing: bool = False) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         """Every fighter's sheet and compiled bundle, each knowing the others' weapons (it may take one up)."""
         from factory_authoring.owner_items import OwnerItemStore
 
@@ -3016,6 +3014,7 @@ class CombatService:
         given = OwnerItemStore(self.userdata_root / "owner_items")  # items the owner gave (Items tab)
         buttons = ButtonStore(self.userdata_root / "tabletop_buttons")
         sheets, equipment, choices, bundles = {}, {}, {}, []
+        self._wanted_lineup = actor_ids
         with self._lineup_lock:  # Start waits for a line-up still being prepared instead of building it beside it
             for aid in actor_ids:
                 pid = aid[len(FACTORY_ACTOR_PREFIX):]
@@ -3031,6 +3030,8 @@ class CombatService:
                     attuned=attuned if isinstance(attuned, list) else None,
                 )
             for aid, kit in equipment.items():
+                if preparing and self._wanted_lineup != actor_ids:
+                    break  # the line-up changed meanwhile: these bundles know the wrong opponents
                 settings = choices[aid]
                 others = [weapon for owner, other_kit in equipment.items() if owner != aid for weapon in other_kit.weapons]
                 bundles.append(self._compile_factory(
@@ -3233,7 +3234,6 @@ class CombatService:
         """Its buffs cast before the fight (owner 2026-09-29, combat/prefight.py): the player's picks (by actor or project
         id), else the AI's best two. The Meld it would otherwise have started with gives way to the chosen ones."""
         from . import concentration, prefight
-        from .canonical import canonical_sha256
 
         offered = (bundle.get("prefight") or {}).get("options") or []
         # Match combat admission: sealed rules, or the original CL ceiling for
@@ -3269,10 +3269,7 @@ class CombatService:
             raise self._error("COMBAT_UI_DATA_INVALID", "A pre-fight setup choice is not available for this fighter.",
                               subsystem="combat.factory", retry_safe=True,
                               recommended_action="Choose the fighter again to refresh the available setup choices.")
-        out = {key: value for key, value in bundle.items() if key != "bundle_sha256"}
-        out["prefight"] = {**(bundle.get("prefight") or {"options": []}), "picks": picks, "chosen": True}
-        out["bundle_sha256"] = canonical_sha256(out)
-        return out
+        return {**bundle, "prefight": {**(bundle.get("prefight") or {"options": []}), "picks": picks, "chosen": True}}
 
     def factory_prefight_options(self, project_id: str) -> dict[str, Any]:
         """What a character may start a fight with, and what the AI would pick (the fight setup's checklist)."""
@@ -3333,8 +3330,8 @@ class CombatService:
             "visual_assets": self._snapshot_match_visuals(session.match_id),
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],
-                "bundles": [{"actor_id": b["actor_id"], "bundle_sha256": b["bundle_sha256"],
-                             "typed_authority_sha256": b["typed_authority_sha256"], "diagnostics": b["diagnostics"]} for b in bundles],
+                "bundles": [{"actor_id": b["actor_id"], "typed_authority_sha256": b["typed_authority_sha256"],
+                             "diagnostics": b["diagnostics"]} for b in bundles],
             },
             "created_at": _utcnow(),
             "updated_at": _utcnow(),

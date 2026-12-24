@@ -10,6 +10,7 @@ from dataclasses import replace
 from .effect_harm import rows, classify_effect
 from .read_queries import pure
 from . import zones
+from .creature_types import matches
 from .area_recipients import delayed_area_context, harmful_effect_scope
 from .factory_compiler import _expected_damage
 from .relations import ALLY, ENEMY, relation
@@ -51,12 +52,16 @@ def _risk(ctx, effects, *, self_only=False, saving_throw=False):
             continue
         if kind == 'extra_targets' and row.get('who') == 'hostile':  # it picks its own creatures, foes only
             continue
+        if row.get('applies_to') == 'allies_in_area':  # printed for its own side
+            continue
         own = self_only or row.get('applies_to') == 'self'
         # Match execution's transient parent permission without mutating the
         # caller or leaking an inclusive container's scope into its siblings.
         inherited = getattr(ctx, 'area_harmful_scope', None)
         scope = harmful_effect_scope(ctx.typed.get('area') or {}, row, inherited=inherited)
         row_ctx = replace(ctx, area_harmful_scope=scope) if scope != inherited else ctx
+        if kind == 'if_creature_kind':
+            row_ctx = replace(row_ctx, targets=[one for one in row_ctx.targets if matches(one, row['kinds'], ctx.actor)])
         if kind in {'save', 'attack'}:
             subjects = save_subjects(row_ctx, row) if kind == 'save' else effect_subjects(row_ctx, row, harmful=True)
             keys = ('on_fail', 'on_success') if kind == 'save' else ('on_hit', 'on_miss')
@@ -79,12 +84,13 @@ def _risk(ctx, effects, *, self_only=False, saving_throw=False):
 
 
 @pure
-def preview(engine, actor, action, destination, *, actors=None):
+def preview(engine, actor, action, destination, *, actors=None, foes_only=False):
     """Placement estimate; an explicit roster projects knowledge without changing execution.
 
     hostile_damage_by_id carries per-recipient immediate damage estimates for
     AI focus/finishing comparisons. It excludes later zone exposure and explicit
     self costs, and grants no targeting or execution authority.
+    ``foes_only``: the caller has no use for a square that catches no enemy, so its risk is not worked out.
     """
     from .area_knowledge import preview_engine
     typed = action.parameters.get('typed') or {}
@@ -94,11 +100,11 @@ def preview(engine, actor, action, destination, *, actors=None):
     projection = preview_engine(engine, actor)
     from .read_queries import projected_pass
     with projected_pass(engine, projection):
-        return _preview(projection, actor, action, destination, actors=actors)
+        return _preview(projection, actor, action, destination, actors=actors, foes_only=foes_only)
 
 
 @pure
-def _preview(engine, actor, action, destination, *, actors=None):
+def _preview(engine, actor, action, destination, *, actors=None, foes_only=False):
     """Scope all membership/risk queries to the actual knowledge projection.
 
     A copied engine has a different identity from the caller's read frame.
@@ -114,6 +120,9 @@ def _preview(engine, actor, action, destination, *, actors=None):
     targets = _area_targets(engine, actor, destination, area, typed=typed, actors=roster)
     if typed.get('requires_hearing'):
         targets = [target for target in targets if can_hear_from(engine, actor, target, action.source_definition_id)]
+    caught = sum(relation(engine, actor, target) == ENEMY for target in targets)
+    if foes_only and not caught:
+        return 0, {}, ''
     ctx = Context(engine, actor, action, None, typed, targets, targets[0] if len(targets) == 1 else None)
     risk = _risk(ctx, typed.get('effects'))
     direct_risk = dict(risk)
@@ -159,7 +168,7 @@ def _preview(engine, actor, action, destination, *, actors=None):
                         sum(risk[(a.entity_id, False)] for a in allies),
                     'unavoidable_allies_in_area': 0 if automatic_spares else len(allies)})
     label = ('Allies you can choose: ' if choice else 'Hits allies too: ') + ', '.join(a.display_name for a in allies) if allies else ''
-    return sum(relation(engine, actor, target) == ENEMY for target in targets), metadata, label
+    return caught, metadata, label
 
 
 def harmful_recipients(ctx, effects):
@@ -611,6 +620,8 @@ def _open_to(engine: Any, actor: Any, row: dict[str, Any], cell: Any) -> list[An
 
 def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
     from . import effect_endings, on_hit_data, typed_executor
+    from .typed_reactions import _of_event
+    from .zones import ground_names
     from .observer_information import is_secret_inheritance
 
     engine, actor = ctx.engine, ctx.actor
@@ -672,6 +683,8 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
         zone = next((z for z in found if picked and z.zone_id == picked[0]), zone)
     cells = _section(row, cell)
     key = f"suppress_area:{zone.zone_id}"
+    for then in ("on_success", "on_success_by_5"):  # "$event:area": the name of the area that was cut
+        row = {**row, then: _of_event(row.get(then) or [], {"area": str(zone.trigger_profile.get("name") or "").lower()})}
     ctx.damage_cache[key] = {"zone": zone.zone_id, "cells": None if cells is None else [[c.x, c.y] for c in cells]}
     check, maker = row.get("check"), engine.state.actors.get(zone.owner_id)
     gap = ctx.numbers["cl"] - numbers_of(engine, maker).get("cl", 0) if maker is not None else 0
@@ -685,7 +698,7 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
     if (check or {}).get("pattern"):
         dc = effect_endings.pattern_dc(engine, engine.action_catalog.get(zone.source_definition_id),
                                        int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1), save_dc(engine, zone))
-        if effect_endings.beats_pattern(ctx, row["check"], dc):
+        if effect_endings.beats_pattern(ctx, {**check, "area": sorted(ground_names(zone))}, dc):
             typed_executor.run_effects(ctx, [apply])
             effect_endings.unwoven(ctx, None, engine.state.actors.get(zone.owner_id))
         else:
@@ -699,9 +712,10 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
             ctx.rider(f"{ctx.action.display_name}: {_label(engine, zone)} holds.")
     elif check:
         dc = save_dc(engine, zone)
-        on_hit_data.aspect_check(ctx, {"name": check.get("name") or "Check", "dc": dc, "check": check,
+        on_hit_data.aspect_check(ctx, {"name": check.get("name") or "Check", "dc": dc, "check": {**check, "area": sorted(ground_names(zone))},
                                          "on_success": [*hurt, {**apply, "until": row.get("until")}, *copy.deepcopy(row.get("on_success") or [])],
-                                         "on_success_by_5": [{**apply, "until": row["until_by_5"], "extend": True}] if row.get("until_by_5") else [],
+                                         "on_success_by_5": [*([{**apply, "until": row["until_by_5"], "extend": True}] if row.get("until_by_5") else []),
+                                                             *copy.deepcopy(row.get("on_success_by_5") or [])],
                                          "on_failure": [*([{"type": "suppress_area_damage", "key": key, "dice": row["failed_damage"]}] if row.get("failed_damage") else []),
                                                         *([{"type": "weak_seam", "key": key}] if row.get("seam") else []),
                                                         *([{"type": "suppress_area_apply", "key": key, "until": row["until_on_failure"]}] if row.get("until_on_failure") else []),
@@ -857,6 +871,10 @@ def suppress_area_damage(ctx: Any, row: dict[str, Any]) -> None:
 # areas of the user's own side, and ``one`` stops after the first. ``own`` takes down the user's own areas of that name;
 # with ``touching`` one of them, that the creature stands in; with ``one`` any one; with ``until`` they are only held quiet.
 # ``inside`` (a name): what touches the user's own areas of that name; ``weaken``: one that withstands the check deals less damage.
+# ``failed`` is how long an area is held quiet when the check fails, and ``by_cl_gap`` [[least the user's Cultivation Level is
+# above the owner's, {"check", "until", "failed"}], ...] says it by level.
+# A ``check`` with ``maker`` (a DC, or "save_dc") is the maker's own, asked once for each area, and only its failure ends or quiets the area
+# (``until`` "its_next_turn" is then the maker's).
 # A ``check`` with ``ordinary_below_cl`` is rolled only against an area whose owner's Cultivation Level is not lower.
 def _is_kind(engine: Any, zone: Any, wanted: Any) -> bool:
     dark = (zone.trigger_profile.get("visual") or {}).get("darkness")
@@ -895,7 +913,7 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), o
 
     from .source_expressions import numbers_of
 
-    engine, here, check, held = ctx.engine, {(c.x, c.y) for c in cells or ()}, row.get("check"), []
+    engine, here, tiers, held = ctx.engine, {(c.x, c.y) for c in cells or ()}, row.get("by_cl_gap"), []
     for zone in zones.typed_zones(engine):
         covered = [c for c in zone.affected_cells if cells is None or (c.x, c.y) in here]
         if not covered or not _stored(engine, zone) or zone.zone_id in withstood or owner_id not in (None, zone.owner_id) or not _is_kind(engine, zone, row["kinds"]):
@@ -909,14 +927,26 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), o
         if row.get("spares_secret") and _secret(engine, zone):
             continue
         dc = save_dc(engine, zone)
+        if tiers:
+            gap = ctx.numbers["cl"] - (numbers_of(engine, owner).get("cl", 0) if owner else 0)
+            row = {**row, "check": None, "failed": None, **next(tier for least, tier in tiers if gap >= least)}
+        check = row.get("check")
+        if check and check.get("maker"):
+            held.append(zone.zone_id)
+            least = ctx.numbers["save_dc"] if check["maker"] == "save_dc" else check["maker"]
+            if roll_aspect(replace(ctx, actor=owner, typed={**ctx.typed, "numbers": numbers_of(engine, owner)}), check["name"], least).total >= least:
+                continue
+            check = None
         lower = check and check.get("ordinary_below_cl") and numbers_of(engine, owner).get("cl", 0) < ctx.numbers["cl"]
         if check and not lower and roll_aspect(ctx, check["name"], dc).total < dc:
             held.append(zone.zone_id)
+            if row.get("failed"):
+                suppress(engine, ctx.actor, zone, _until(engine, ctx.actor, row["failed"])[0], ctx.source, covered)
             if row.get("weaken"):
                 weaken(ctx, zone)
             continue
         if row.get("until"):
-            suppress(engine, ctx.actor, zone, _until(engine, ctx.actor, row["until"])[0], ctx.source, covered)
+            suppress(engine, ctx.actor, zone, _until(engine, owner if row["until"] == "its_next_turn" else ctx.actor, row["until"])[0], ctx.source, covered)
         else:
             end_area(engine, zone)
             note(engine, ctx.source, ctx.actor, f"{ctx.action.display_name} dispels {_label(engine, zone)}.")

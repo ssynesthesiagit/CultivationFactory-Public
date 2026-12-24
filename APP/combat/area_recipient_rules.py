@@ -5,7 +5,6 @@ Names never classify abilities: Aspect ids resolve through catalogue metadata.
 Body Refining traditions are martial schools. Qi and Spirit traditions require
 exclusively martial Aspect synergies or leans.
 """
-import json
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -21,7 +20,7 @@ OVERRIDES = APP / "combat/rules/area_recipient_overrides.json"
 @lru_cache(maxsize=1)
 def martial_catalogue():
     """Return Aspect metadata, aliases and unambiguously martial feature ids."""
-    catalogue = json.loads((APP / "catalog_authority/cat3/generated/catalog_authority.v1.json").read_text())
+    catalogue = rule_json(APP / "catalog_authority/cat3/generated/catalog_authority.v1.json")
     aspects, aliases = {}, {}
     path_access = access()
     for row in catalogue["aspects"]:

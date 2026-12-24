@@ -33,7 +33,7 @@ from . import (
     path_numbers, penalty_instances, portals, posture, prepared_actions, prepared_attack, recipient_choices as rider_outcomes, recipients,
     recovery_admission, relation_link, relations, resource_costs, roll_checkpoints, roll_modifiers, save_adjustments,
     save_context, senses, source_authority, spatial_areas, speech, stealth, targeting, technique_interception,
-    technique_interception as pending_technique, terrain_materials, terrain_patches, treasure_equipment,
+    technique_interception as pending_technique, terrain_materials, terrain_patches,
     theft, traps, turn_uses, typed_executor, typed_executor as damage_declaration, typed_executor as flowers_aspect,
     typed_executor as restraint_riders, typed_executor as spatial_absence, voluntary_movement, zones,
     zones as lingering_areas, unmaking,
@@ -494,11 +494,12 @@ def persist(ctx: Any, eff: dict[str, Any]) -> None:
 
 def end_concentration(ctx: Any, eff: dict[str, Any]) -> None:
     """The user lets go of what it concentrates on; ``of``: of its earlier copies of these techniques only ("activating
-    either again ends your previous activation")."""
+    either again ends your previous activation"); ``applies_to`` "owner": whoever gave the user this button lets go."""
     from . import concentration
+    from .typed_executor import effect_subjects
 
     if not eff.get("of"):
-        ctx.engine._end_concentration(ctx.actor, "ENDED")
+        ctx.engine._end_concentration(effect_subjects(ctx, {"applies_to": eff.get("applies_to") or "self"}, harmful=False)[0], "ENDED")
     now = ctx.actor.concentration
     held = [*concentration.held(ctx.actor), *([("", now)] if now else [])]
     for _iid, state in held[:-1] if held and concentration.technique_of(ctx.engine, held[-1][1].source_definition_id) == concentration.technique_of(ctx.engine, ctx.source) else held:
@@ -1508,7 +1509,8 @@ def slide_spaces(ctx: Any, eff: dict[str, Any]) -> None:
 def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     """The creature's ability check with a skill against the area maker's Cultivation Save DC (Shadow Slick: "a Dexterity
     (Acrobatics) check"), or its Cultivation Check (``kind`` "cultivation"); ``on_fail`` or ``on_success`` runs on it, and
-    in its place the first of ``success_by`` it reaches ({"margin", "effects"}); ``modes``: Advantage or Disadvantage. Every actual
+    in its place the first of ``success_by`` it reaches ({"margin", "effects"}); ``modes``: Advantage or Disadvantage,
+    ``modes_in``: only while the creature is in that state ({"ADVANTAGE": "puzzle_insight"}). Every actual
     check publishes its ability/skill in the native d20 scope, even without a
     tool, so finalized next-check riders can consume the roll they modify."""
     from dataclasses import replace
@@ -1518,6 +1520,7 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     if creature is None or not creature.active:
         return
     from .ability_checks import modifier, printed_modifier, skill
+    from .event_filters import _in_state
 
     ability = str(eff.get("ability") or "DEX").upper()[:3]
     from .ability_checks import ability_modifier
@@ -1529,6 +1532,8 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
         from .needle import numbers_of
         bonus = printed_modifier(ctx.engine, creature, eff, numbers=numbers_of(ctx.engine, creature))
     dc = int(eff["dc"]) if "dc" in eff else int(ctx.numbers.get("save_dc") or 10)
+    if pool := eff.get("dc_plus_held"):  # "DC 12 + your current Corruption", as it stood before the gain that is answered
+        dc += creature.resources.get(pool, 0) - ctx.formula("trigger_damage")
     from .typed_executor import check_modes
 
     # Preserve independent sources until all contextual benefits/penalties are
@@ -1536,6 +1541,7 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     skill_name = str(eff.get("skill") or "") or None
     modes = check_modes(creature, ability, skill_name, engine=ctx.engine, against_creature=ctx.actor,
                         metadata=ctx.check_metadata) | set(eff.get("modes") or ())
+    modes |= {mode for mode, state in (eff.get("modes_in") or {}).items() if _in_state(ctx.engine, creature, creature, state)}
     mode = next(iter(modes)) if len(modes) == 1 else "NORMAL"
 
     # General, explicit inventory provenance. A skill label alone never names
@@ -1599,6 +1605,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "launch": prepared_attack.launch,
     "ability_lockout": action_availability.ability_lockout,
     "suppress_system": action_availability.suppress_system,
+    "open_system": action_availability.open_system,
     "affliction": condition_text.run_affliction,
     "after_technique": defer,
     "spend_projectiles": ammunition.spend_projectiles,
@@ -1672,7 +1679,6 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "extra_targets": extra_targets.extra_targets,
     "damage_recipient_effects": flowers_aspect.damage_recipient_effects,
     "exhaustion": typed_executor._apply_exhaustion_effect,
-    "conditional_damage": treasure_equipment._conditional_damage,
     "speed_based_step": movement_costs.speed_based_step,
     "standing_burden": movement_costs.standing_burden,
     "directed_forced_movement": movement_costs.directed_forced_movement,
@@ -1879,6 +1885,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "if_aspect": typed_executor.if_aspect,
     "if_answering": typed_executor.if_answering,
     "fades": effect_endings.fades,
+    "unseal": effect_endings.unseal,
     "stop_movement": movement_steps.stop_movement,
     "loop_back": movement_steps.loop_back,
     "surface_translation": spatial_areas.move_surface,

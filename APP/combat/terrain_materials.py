@@ -320,6 +320,7 @@ def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
     from . import zones
     from .gate2_engine import MOVE_QUESTION, _legal_center
     from .needle import cell_id
+    from .object_interaction import bound
     from .save_context import pick
 
     engine, owner = ctx.engine, ctx.actor
@@ -328,6 +329,7 @@ def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
     if eff.get("beside_user"):
         known = [cell for cell in known if engine.grid.distance_ft(owner.position, cell) <= 5]
     filled = {cell for other in engine.state.actors.values() if other.active for cell in engine._actor_cells(other)}
+    filled |= {(obj.position.x, obj.position.y) for obj in engine.state.objects.values() if bound(obj) and not obj.destroyed}
     mine = {(cell.x, cell.y) for zone in zones.owned(engine, owner, str(eff["name"]).lower()) for cell in zone.affected_cells}
     free = {cell_id(cell): cell for cell in known if (cell.x, cell.y) not in filled | mine
             and ((cell.x, cell.y) in engine.grid.blocked if eff.get("of_wall") else _legal_center(engine, cell))}
@@ -448,7 +450,7 @@ def aura_zones(engine: Any) -> list[Any]:
 
     cache = engine.__dict__.setdefault("_aura_zone_cache", {})
     out = []
-    for actor_id, row in rows:
+    for n, (actor_id, row) in enumerate(rows):  # one feature may carry two rings
         owner = engine.state.actors.get(actor_id)
         if owner is None or not _on(engine, owner, row) or stilled(owner, str(row.get("feature_id"))):
             continue
@@ -463,7 +465,7 @@ def aura_zones(engine: Any) -> list[Any]:
                 cells = around.affected_cells if around else tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
                                                                    if engine._distance_actor_to_cell(seat, Position(x=x, y=y)) <= reach)
                 zone = ZoneState(
-                    zone_id=f"zone:aura:{seat.entity_id}:{row.get('feature_id')}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
+                    zone_id=f"zone:aura:{seat.entity_id}:{row.get('feature_id')}:{n}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
                     center=around.center if around else seat.position, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,
                     duration_rounds=None, created_round=0,
                     trigger_profile={"kind": zones.KIND, "name": str(row.get("name") or "Aura"), "terrain": [], "difficult": row.get("difficult"),

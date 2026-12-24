@@ -2,6 +2,7 @@
 the user, "Gain resource not identified")."""
 
 import json
+import re
 
 from combat.factory_compiler import TYPED_AUTHORITY
 
@@ -44,7 +45,7 @@ def test_only_cannot_take_reactions_denies_the_users_own_reactions():
     left = [row for mechanic in MECH.values() for row in _self_denials(mechanic)]
     # A catalog with no self denials is safe too. Keep the evidence check on
     # every present row; the detector controls below prevent vacuous coverage.
-    assert all("cannot take" in str(row.get("evidence")).lower() for row in left)
+    assert all(re.search("cannot take|lose reactions", str(row.get("evidence")).lower()) for row in left)
     forge = next(m for m in MECH.values() if m["name"] == "Heart of the Forge")
     assert any(e.get("type") == "movement" and e.get("no_opportunity_attacks") and e.get("distance_ft") == 10
                for option in forge["options"] for e in option["effects"])

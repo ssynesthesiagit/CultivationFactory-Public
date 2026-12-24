@@ -228,6 +228,11 @@ def opened_cells(zone: Any) -> set[tuple[int, int]]:
     return {(cell.x, cell.y) for cell in zone.affected_cells} if opens is True else {tuple(cell) for cell in opens or ()}
 
 
+def _copied(table: dict[str, dict[tuple[int, int], Any]]) -> dict[str, dict[tuple[int, int], Any]]:
+    """A grid's spans (a list for each square) or heights (one number) by kind, free to change."""
+    return {kind: {cell: [*value] if isinstance(value, list) else value for cell, value in cells.items()} for kind, cells in table.items()}
+
+
 def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
     """Lay the active walls onto the battle grid: a solid wall's squares are impassable and hide what is behind them,
     a wall of smoke or darkness only hides, a wall of wind or sand gives cover, a dune or a low wall costs extra
@@ -242,10 +247,9 @@ def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
     engine._bare_grid = None if walls or opened else grid
     from .sight_lines import bind, source, cross_segments
     line_sources = []
-    from copy import deepcopy
     if closing := engine.__dict__.pop("_wall_opened", None):  # the map's walls stand again before this time's openings are cut
         grid.blocked = {*grid.blocked, *closing["blocked"]}
-        grid.terrain_spans, grid.terrain_heights = deepcopy(grid.terrain_spans), deepcopy(grid.terrain_heights)
+        grid.terrain_spans, grid.terrain_heights = _copied(grid.terrain_spans), _copied(grid.terrain_heights)
         for name in ("terrain_spans", "terrain_heights"):
             for kind, cell, value in closing[name]:
                 getattr(grid, name).setdefault(kind, {})[cell] = value
@@ -253,10 +257,10 @@ def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
     if base is None:
         base = (frozenset(grid.blocked), frozenset(grid.opaque), frozenset(grid.cover), dict(grid.base_movement_cost))
         engine._wall_base = base
-        engine._wall_base_heights = deepcopy(grid.terrain_heights)
-        engine._wall_base_spans = deepcopy(grid.terrain_spans)
-        heights = deepcopy(engine._wall_base_heights)
-        spans = deepcopy(engine._wall_base_spans)
+        engine._wall_base_heights = _copied(grid.terrain_heights)
+        engine._wall_base_spans = _copied(grid.terrain_spans)
+        heights = _copied(engine._wall_base_heights)
+        spans = _copied(engine._wall_base_spans)
     else:
         # Only the cells this function laid down last time are its own to take back: terrain
         # added to the grid since then (a test arena, a runtime map change) stays, instead of
@@ -266,22 +270,22 @@ def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
         applied = frozenset(getattr(engine, "_wall_applied_blocked", ()))
         base = (frozenset(set(grid.blocked) - applied), base[1], base[2], base[3])
         engine._wall_base = base
-        heights = deepcopy(grid.terrain_heights)
+        heights = _copied(grid.terrain_heights)
         for kind, cell in getattr(engine, "_wall_applied_heights", ()):
             snapshot = getattr(engine, "_wall_base_heights", {})
             if cell in snapshot.get(kind, {}):
                 heights.setdefault(kind, {})[cell] = snapshot[kind][cell]
             elif kind in heights:
                 heights[kind].pop(cell, None)
-        spans = deepcopy(grid.terrain_spans)
+        spans = _copied(grid.terrain_spans)
         for kind, cell, span in getattr(engine, "_wall_applied_spans", ()):
             rows = spans.get(kind, {}).get(cell)
             if rows and span in rows:
                 rows.remove(span)
                 if not rows:
                     del spans[kind][cell]
-        engine._wall_base_heights = deepcopy(heights)
-        engine._wall_base_spans = deepcopy(spans)
+        engine._wall_base_heights = _copied(heights)
+        engine._wall_base_spans = _copied(spans)
     blocked, opaque, cover, cost = set(base[0]), set(base[1]), set(base[2]), dict(base[3])
     if opened:
         cut = {name: [(kind, cell, of[kind].pop(cell)) for kind in ("BLOCKED", "SIGHT_BLOCKED") for cell in opened & set(of.get(kind) or ())]
@@ -1596,11 +1600,12 @@ def subject_allowed(engine: Any, zone: ZoneState, creature: ActorState, rule: di
 
 
 def unharmed_by(zone: ZoneState, creature: ActorState) -> bool:
-    """A condition from the area's owner with the rule ``unharmed_by`` naming this area or its terrain: nothing it does touches the bearer."""
+    """A condition from the area's owner with the rule ``unharmed_by`` naming this area or its terrain: nothing it does touches the bearer.
+    With ``anyones`` the condition may come from somebody else (an opening an ally cut)."""
     from .typed_executor import condition_rule_instances
 
     names = {str(zone.trigger_profile.get("name") or "").lower(), *(zone.trigger_profile.get("terrain") or ())}
-    return any(held.source_actor_id == zone.owner_id and names & set(rule.get("unharmed_by") or ()) for held, rule in condition_rule_instances(creature))
+    return any(names & set(rule.get("unharmed_by") or ()) and (rule.get("anyones") or held.source_actor_id == zone.owner_id) for held, rule in condition_rule_instances(creature))
 
 
 def _runtime_marks(zone: ZoneState, creature: ActorState) -> dict[str, int]:

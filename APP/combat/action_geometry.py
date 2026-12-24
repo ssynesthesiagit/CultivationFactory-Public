@@ -161,7 +161,7 @@ def _lent(actor, action):
     return [{**row, 'by': held.source_actor_id, **({'lent': key} if row.get('uses_up') or (held.expires_on or '').startswith('END_OF_') else {})}
             for key, held in actor.conditions.items()
             if (row := (held.data or {}).get('lends_origin')) and row.get('area_source') != typed.get('source') and _lent_to(row, action, typed)
-            and not any(mine.get('only') or all(mine.get(place) == row.get(place) for place in ('area_source', 'summon', 'mark')) for mine in own)]
+            and not any(mine.get('only') or all(mine.get(place) == row.get(place) for place in ('area_source', 'area', 'summon', 'mark')) for mine in own)]
 
 
 def _lent_to(row, action, typed):
@@ -172,18 +172,19 @@ def _lent_to(row, action, typed):
     if {*_names(typed), typed.get('option_of')} & set(row.get('of') or ()):
         return True
     if typed.get('weapon'):  # a weapon only from where its own row says: by name ("of"), or as a weapon group ("weapons")
-        from .factory_compiler import in_group
+        from .event_filters import suits
 
-        return bool(row.get('weapons')) and in_group(typed, row['weapons'])
+        return bool(row.get('weapons')) and suits(typed, {row['weapons']}) \
+            and any(effect.get('type') == 'attack' for effect in typed.get('effects') or ())  # a group or one item, and its attacks
     wanted = [row['aspect']] if isinstance(row.get('aspect'), str) else row.get('aspect') or ()
     names = (str(typed.get('aspect') or ''), str(typed.get('source') or ''))
-    return not (wanted or row.get('of')) or any(name.startswith(word) for name in names for word in wanted)
+    return not (wanted or row.get('of') or row.get('weapons')) or any(name.startswith(word) for name in names for word in wanted)
 
 
 def origins(engine, actor, action):
     """Other places this action may start from: each "origin_choice" row offers every creature or place bearing the user's
     mark, or every creature of its "summon" group or kin (combat/summons.py) within the reach of the user's command, or every area of the
-    user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target; "anywhere": any point of
+    user's own that "area_source" made or that is called "area" (its centre; with "linked_ft" only one with another of them that near), which may first move "moves_ft" toward its target; "anywhere": any point of
     the area, so the one nearest the target; "another": only one that has made no attack this turn. "ground_ft": a point of the ground within that reach; with "natural",
     only of such ground of the map itself ("water")."""
     from .typed_executor import condition_rules
@@ -197,14 +198,17 @@ def origins(engine, actor, action):
         if row.get('ground_ft'):
             out.extend(record for record in _ground_points(engine, actor, action, row['ground_ft'], row.get('natural')) if record not in out)
             continue
-        if row.get('area_source'):
+        if row.get('area_source') or row.get('area'):
             from . import zones
             from .event_filters import arms_used
             from .gate2_engine import _areas_of, in_leash
 
+            maker = engine.state.actors.get(row.get('by'), actor)
+            areas = _areas_of(engine, maker, row['area_source']) if row.get('area_source') else zones.owned(engine, maker, row['area'])
             struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
-            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, engine.state.actors.get(row.get('by'), actor), row['area_source'])
-                       if in_leash(engine, zone, zone.center) and not (row.get('another') and zone.zone_id in struck))
+            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in areas
+                       if in_leash(engine, zone, zone.center) and not (row.get('another') and zone.zone_id in struck)
+                       and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue
         lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}
         out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out)

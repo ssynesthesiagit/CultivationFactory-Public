@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 from .history_text import reaction_words
+from .turn_uses import CONDITION as USED_THIS_ROUND
 
 _MODE = {"ADVANTAGE": " with Advantage", "DISADVANTAGE": " with Disadvantage"}
 # The outcomes a clause names its cause for (with a plainly named condition): damage, healing, temporary HP.
@@ -141,6 +142,8 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
         if type(after) is int and after != before:
             return f"{targets or actor} now has {after} temporary HP"
     if event_type in {"CONDITION_APPLIED", "CONDITION_REMOVED"}:
+        if payload.get("condition_id") == USED_THIS_ROUND:
+            return ""  # The game's own count of uses, shown on the fighter's sheet; nothing happened to anybody.
         if condition_line:
             return condition_line
         if condition:

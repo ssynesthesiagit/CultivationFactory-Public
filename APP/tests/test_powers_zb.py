@@ -175,6 +175,40 @@ def test_a_division_stops_what_it_divides(monkeypatch, divided, stopped):
     assert any("Scorching Ray" in name for name in names(f, ALLY, ME)) != stopped
 
 
+# Why: a field's edge must stop what is shot in from outside by a weaker enemy only, and a cut through a field must open
+# that strip of it and leave the rest standing.
+def test_the_edge_of_a_field_and_a_cut_through_it(monkeypatch):
+    real, level = source_authority.effective_level, {}
+    monkeypatch.setattr(source_authority, "effective_level", lambda engine, actor: level.get(actor.entity_id) or real(engine, actor))
+    greatblade = own("mountain_cleaving_greatblade_cultivator", "divide_mountain_and_river")
+    f = against([*greatblade, RAY], own("orbiting_shield_warden", "nine_shields_seal_heaven"), at=(8, 12))
+    f.me.position = Position(x=0, y=0)
+    f.e.state.current_actor_id, f.ally.action_available = ALLY, True
+    use(f.e, "Nine Shields Seal Heaven: Formation of the Sheltered Heaven at 9,9", actor_id=ALLY)
+    field = next(iter(f.e.state.zones.values()))
+    for mine, offered_now in ((10, False), (18, True), (20, True)):
+        level[ME] = mine
+        assert any("Scorching Ray" in name for name in names(f, ME, ALLY)) == offered_now
+    ready(f.e)
+    whole = len(field.affected_cells)
+    script(f.e, [20] + [1] * 40)  # an equal who fails the check still opens the strip for a turn
+    press(f, "Divide Mountain and River", at=" 9,9")
+    assert field.active and 0 < len(field.affected_cells) < whole
+
+
+# Why: helping somebody against what holds it hurts that object; one good check must not remove 108 Hit Points of it, and the
+# button for it must be there for a helper even when the held one's own techniques are sealed.
+def test_a_check_that_damages_the_object_leaves_it_standing():
+    f = fight(own("cultivator_of_seals", "heaven_sealing_edict"))
+    press(f, "Heaven-Sealing Edict", [1], target=FOE)
+    pillars = lambda: [one for one in f.e.state.objects.values() if "Pillar" in str((one.component or {}).get("name"))]
+    assert len({(one.position.x, one.position.y) for one in pillars()}) == 3
+    f.e.state.current_actor_id, f.foe.action_available = FOE, True
+    script(f.e, [20])
+    use(f.e, "Break free", actor_id=FOE)
+    assert sorted(one.current_hp for one in pillars()) == [98, 108, 108]
+
+
 # Why: harm answered with harm must hurt the one who did it, once, and never the creature it was done to.
 def test_a_ripened_deed_returns_to_the_one_who_did_it():
     f = fight(KARMA)

@@ -131,7 +131,8 @@ def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: st
     else:
         conflict = next((key for key in picked
                          if key in _excludes(loadout, augment) or augment in _excludes(loadout, key)), None)
-        if conflict is not None and not (len(_clashes(loadout, [*picked, augment])) == 1 and _joined(engine, actor, loadout, augment)):
+        if conflict is not None and not (len(_clashes(loadout, [*picked, augment])) == 1
+                                         and (_augment_row(loadout, augment).get("paired_joined") or _joined(engine, actor, loadout, augment))):
             reason = (_augment_row(loadout, augment).get("exclude_reason")
                       or _augment_row(loadout, conflict).get("exclude_reason")
                       or "These ability improvements cannot be combined.")
@@ -337,9 +338,7 @@ def traits(info):
     weapon = info["weapon"]
     if not re.search(r"\bThrown\b", str(weapon.get("properties") or ""), re.I):
         return None
-    returning = any(row.get("enchantment_id") == "tianxia.treasure.enchantment.returning_inscription"
-                    for row in weapon.get("enchantments") or [])
-    return {"thrown_equipment": {"returning_inscription": returning}, "inventory_key": weapon.get("inventory_key")}
+    return {"thrown_equipment": {"returning_inscription": bool(info.get("returns"))}, "inventory_key": weapon.get("inventory_key")}
 
 
 def equipment(ctx):

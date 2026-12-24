@@ -25,7 +25,8 @@
     "target_requires": {
      "has_area": true
     },
-    "all_targets": true
+    "all_targets": true,
+    "one_a_turn": "apply_modulation"
    },
    "activation": {
     "economy": "passive",

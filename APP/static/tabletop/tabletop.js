@@ -382,7 +382,7 @@ function mapFromState(state) {
   const background = table.background || {};
   return {
     width: battlefield.width_squares, height: battlefield.height_squares,
-    ambient: Object.values(state.light || {})[0]?.ambient || table.ambient,
+    ambient: {...table.ambient, ...Object.values(state.light || {})[0]?.ambient},
     background: background.asset ? {url: `/api/tabletop/map-assets/${background.asset}`, opacity: (background.opacity_pct ?? 100) / 100, fit: background.fit}
       : {url: null, opacity: 1, style: background.style || "flagstone", seed: background.seed || 1},
     display: {gridOpacity: (table.display?.grid_opacity_pct ?? 35) / 100},
@@ -535,6 +535,7 @@ function closeLoadedFight() {
   app.docks.clear();
   document.body.classList.remove("is-working", "is-map-pick");
   hint(null);
+  board.wipe();
   board.setTokens([]);
   board.setZones([]);
   board.setHighlights({});
@@ -983,7 +984,7 @@ function renderTokens() {
       current: actor.entity_id === p.current_actor_id && !p.terminal, selected: app.selected.has(actor.entity_id),
       targetable: targetable.has(actor.entity_id), down: !actor.active, hidden: hiddenByFog, yours: isOwnedActor(actor),
       ...tokenSensePresentation(actor, fogAudience(), app.state?.fog_perception || {}, !isGMView()),
-      lifeStatus: actor.life_status_text || "",
+      lifeStatus: actor.life_status_text || "", summoned: Boolean(actor.summon_status),
       unseen: (actor.conditions || []).some(row => ["condition:typed.invisible", "condition:typed.hidden"].includes(row.condition_id)),
       badge: actor.life_status_text === "Dead" ? "Dead" : actor.life_state === "DYING" ? "Dying" : actor.life_state === "STABLE" ? "Stable" : actor.life_state === "CONSCIOUS" ? "Conscious at 0 HP" : "",
       size: geometry.width, height: geometry.height, scale: geometry.scale,

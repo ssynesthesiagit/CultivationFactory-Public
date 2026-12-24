@@ -54,7 +54,8 @@ def _inside(effect: dict[str, Any]) -> list[dict[str, Any]] | None:
 
 def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     """What a talent does to the creature it affects: its attack's on-hit effects, or its save's failure effects
-    (``half``: half damage on a success), or its other effects on a target; ``own``: what it does for its user.
+    (``half``: half damage on a success), or its other effects on a target; ``own``: what it does for its user; ``weapon``:
+    it deals its weapon's own damage, which the Base Form replaces.
     Portable zone saves additionally expose ``success`` for non-damage success outcomes; delivery must preserve
     both branches or reject the selection. Source mechanics are never mutated."""
     # "Choose one effect" (ch. 18): of a talent that is only a menu, its first entry.
@@ -64,7 +65,7 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
         if effect.get("type") == "attack":
             hits = [hit for hit in effect.get("on_hit") or [] if isinstance(hit, dict)
                     and not (hit.get("type") == "damage" and hit.get("weapon_damage"))]
-            return {"effects": copy.deepcopy(hits), "ability": None, "half": False, "own": own}
+            return {"effects": copy.deepcopy(hits), "ability": None, "half": False, "own": own, "weapon": len(hits) < len(effect.get("on_hit") or [])}
         if effect.get("type") == "save":
             return {"effects": copy.deepcopy(effect.get("on_fail") or []), "ability": str(effect.get("ability") or "").upper() or None,
                     "half": any(row.get("type") == "half_damage" for row in effect.get("on_success") or [] if isinstance(row, dict)), "own": own}
@@ -264,8 +265,8 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     elif delivery == "ward":
         damage = _damage(hits)
         effects = [{"type": "temp_hp", "applies_to": "target", "formula": form.get("temp_hp_formula") or "pb"},
-                   *([{"type": "resistance", "applies_to": "target", "damage_types": list(damage.get("damage_types") or []),
-                       "duration": "until_start_of_next_turn"}] if damage else []),
+                   *([{"type": "resistance", "applies_to": "target", "damage_types": list((damage or {}).get("damage_types") or []),
+                       **({"types_from": "weapon"} if base.get("weapon") else {}), "duration": "until_start_of_next_turn"}] if damage or base.get("weapon") else []),
                    *[{**effect, "applies_to": "target"} for effect in base["own"]]]
         reach = {"kind": "feet", "feet": int(form["range_ft"]) * (int(rule["extended_range"]["multiplier"]) if "extended_range" in augments else 1)}
     elif delivery == "movement":
@@ -311,6 +312,8 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         "range": reach, "area": area, "target": None, "duration": duration, "effects": effects, "options": [],
         "riders": riders, "description": text, "typing_status": "forged", "coverage": "CORE" if riders else "FULL",
         "forged_from": primary_id, "base_form": form_id,
+        "joins_aspects": any((mechanics.get(str(row.get("talent_id") or "")) or {}).get("aspect_id") not in (None, primary.get("aspect_id"))
+                             for row in technique.get("secondary_aspect_effects") or []),
     }
     if weapon_delivery:
         mechanic["weapon_delivery"] = weapon_delivery

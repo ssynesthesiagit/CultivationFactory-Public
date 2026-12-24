@@ -57,11 +57,13 @@ export function createSceneView(under, over, {cell, live, ready = () => {}}) {
   const set = (name, method) => (...values) => { now[name] = name === "sight" || name === "light" ? values : values[0]; if (scene && !loading) { scene[method](...values); request(); } };
 
   function request() { dirty = true; frame ||= globalThis.requestAnimationFrame?.(tick) || 0; }
+  // The board has just moved: the picture moves with it in the same frame.
+  function follow() { globalThis.cancelAnimationFrame?.(frame); dirty = true; tick(performance.now()); }
   function tick(time) {
     frame = 0;
     if (!scene || loading || document.hidden) return;
     const state = live(), seconds = time / 1000, quick = state.moving || scene.alive(seconds), slow = scene.moving() && !still();
-    if (dirty || quick || slow && time - last > 30) {
+    if (dirty || quick && time > last || slow && time - last > 30) {
       dirty = false; last = time;
       const [w, h] = size, square = cell * view.zoom, sharp = Math.min(globalThis.devicePixelRatio || 1, 2, Math.sqrt(5.5e6 / Math.max(w * h, 1)));
       for (const canvas of [under, over]) Object.assign(canvas.style, {width: `${w}px`, height: `${h}px`, transform: `scale(${1 / view.zoom}) translate(${-view.x}px, ${-view.y}px)`});
@@ -77,9 +79,10 @@ export function createSceneView(under, over, {cell, live, ready = () => {}}) {
   return {
     request, first,
     setMap(map, terrain) { wanted = {map, terrain}; shown(); },
-    setView(next, w, h) { view = next; size = [w, h]; request(); },
+    setView(next, w, h) { view = next; size = [w, h]; follow(); },
     setAreas: set("areas", "setAreas"), setThings: set("things", "setThings"), setRoofs: set("roofs", "setRoofs"), setGrid: set("grid", "setGrid"),
     setSight: set("sight", "setSight"), setLight: set("light", "setLight"),
+    wipe() { scene?.wipe(); },
     burst(row) { if (scene && !loading && !document.hidden && !still()) { scene.burst(row); request(); } },
     get catalog() { return CATALOG; },
   };

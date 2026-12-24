@@ -78,7 +78,8 @@
      "psychic",
      "radiant",
      "thunder"
-    ]
+    ],
+    "one_a_turn": "apply_modulation"
    },
    "text_sha256": "79f05bdcfd2e1d07b70d2f4bb7d66a1abe3946f83d5a3526fd10c2226a3d158d",
    "automation_coverage": "FULL"

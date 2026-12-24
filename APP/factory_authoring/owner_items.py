@@ -129,7 +129,7 @@ def make_armour(*, chassis_id: str, grade: str, material_id: str, enhancement_id
         "name": (name or "").strip() or f"{lead} {chassis['name']} +{refinement}",
         "grade": grade,
         "grade_label": f"{grade} Treasure",
-        "chassis": {key: chassis[key] for key in ("item_id", "name", "armor_category", "armor_class", "strength", "stealth", "weight", "construction_tags")},
+        "chassis": armour_rules.chassis_of(chassis, material_id, chosen), **armour_rules.protections(chosen),
         "material": {key: material[key] for key in ("material_id", "name", "grade", "affinities", "property_name", "property_text")},
         "refinement_bonus": refinement,
         "enchantment_capacity": data["grades"][grade]["enchantment_capacity"] + armour_rules.material_capacity_bonus(material_id, 2),

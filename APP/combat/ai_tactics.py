@@ -112,7 +112,7 @@ _AGAINST = frozenset({"attack", "save", "damage", "forced_movement"})  # what is
 # expected_damage price for the planner without striking at all (Pick up the
 # disarmed weapon is priced at the weapon's damage), so the damage number alone
 # cannot decide whether a row is an attack.
-STRIKE_KINDS = frozenset({"attack", "save", "damage", "conditional_damage",
+STRIKE_KINDS = frozenset({"attack", "save", "damage",
                           "extra_damage", "half_damage", "arc_damage"})
 # A plug-in damaging action whose handler delivers damage through its own effect
 # kind (not in STRIKE_KINDS) declares that fact on its compiled parameters with

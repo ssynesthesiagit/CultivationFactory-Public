@@ -5496,7 +5496,8 @@
  },
  "ambient": {
   "time_of_day": "dawn",
-  "level": 1
+  "level": 1,
+  "weather": "mist"
  },
  "terrain_numbers": {
   "save_dc": 13,

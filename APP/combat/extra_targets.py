@@ -18,7 +18,7 @@ own effects either way.  ``within_ft_of_first_by_cl`` replaces that distance in 
 take half.  ``chain``: one after the other, each measured from the one before ("leap to up to PB targets, each within 30 feet
 of the previous"); ``stops_unless``: no further than the first that is not in this state now.  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
 The pool first goes through the one selector (combat/target_selection.py) for ``who``/``requires_mark``/
-``requires_condition``; ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one;
+``requires_condition``; ``affected`` (the user, or one the use that raised the event is aimed at); ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one;
 "ended <area name>": where that area lay when it ended), ``held`` (it is in the user's own space away from the fight),
 ``beside_departure`` (next to where the user stood before this teleport; "or_arrival": or to where it stands now),
 ``reached_on_the_way`` (it came within ``range_ft`` as the user walked this turn; "reach" there is the user's melee reach), ``beside_the_way``
@@ -178,6 +178,10 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
             return False
         if row.get("after_protected") and other.entity_id == ctx.typed["protects"]:
             return False
+        if row.get("affected") and other is not actor:  # "you or one affected ally": whom the triggering use is aimed at
+            pending = (getattr(engine, "_typed_pending_technique", None) or {}).get("context")
+            if pending is None or other not in pending.targets:
+                return False
         if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first or other in reached \
                 or row.get("exclude_doer") and other.entity_id == getattr(engine, "_event_doer", None):  # "a different ally" than the one who acted
             return False

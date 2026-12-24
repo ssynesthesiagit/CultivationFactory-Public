@@ -11,7 +11,7 @@ const HEAD = `#version 300 es
 precision highp float;
 in vec2 at; out vec4 o;
 uniform sampler2D uScene, uNoise, uOut; uniform vec2 uSize; uniform float uTime, uSeed, uShow; uniform int uKind;
-uniform vec4 uA, uB; uniform vec4 uOutBox; uniform vec3 uTone, uDeep; uniform vec4 uK; uniform float uSelf, uAbove; uniform sampler2D uHigh, uCrown;
+uniform vec4 uA, uB; uniform vec4 uOutBox; uniform vec3 uTone, uDeep; uniform vec4 uK; uniform float uSelf, uAbove; uniform sampler2D uHigh, uCrown; uniform vec4 uGrow;
 ${LIT}
 float n(vec2 p){ return texture(uNoise,p).r; } float n2(vec2 p){ return texture(uNoise,p).g; }
 float sm(vec2 p){ return textureLod(uNoise,p,3.2).r; } float md(vec2 p){ return textureLod(uNoise,p,1.6).g; }   // the same noise without its fine grain
@@ -29,6 +29,8 @@ float shape(vec2 p){ if(uKind==5) return texture(uOut,(p-uOutBox.xy)/uOutBox.zw)
 float barred(vec2 p){ return 2.-texture(uOut,(p-uOutBox.xy)/uOutBox.zw).r*5.; }   // depth inside squares a wall or a rule took out
 float dist(vec2 p){ return max(shape(p),barred(p)); }
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+// An area spreads from where it began and goes out in patches. uGrow = where it began x,y, its reach, how far it is (below 0: how much is left)
+float grown(vec2 p){ float w=uGrow.w; return w>=1.?1.:w<0.?smoothstep(.0,.35,-w*1.5-sm(p*.45+uSeed)):smoothstep(.0,.9,w*(uGrow.z+1.6)-length(p-uGrow.xy)-sm(p*.33+uSeed)*1.4); }
 // Rolling clouds: round puffs that swell, drift and fade, lit from the upper left. xy = tone and thickness.
 vec2 puffs(vec2 p, float t, float size, float grain){
   vec2 w=(vec2(md(p*.21+t*.012),md(p*.21+vec2(.5,-t*.010)))-.5)*1.5*grain; float tone=0., sum=.0001, thick=0.;
@@ -42,16 +44,25 @@ vec4 lay(vec4 a, vec4 b){ return b+a*(1.-b.a); }
 // Looks are worked out in straight light; the pictures are stored bent. What is added is what changes the ground.
 // An area ends where a taller solid thing stands in it, and shows only on squares that are seen or remembered.
 const TAIL = kind => `
-void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard; float keep=max(seen(at),texture(uOut,(at-uOutBox.xy)/uOutBox.zw).g)*uShow; if(uB.w<50.) keep*=1.-smoothstep(uB.w-.06,uB.w+.10,textureLod(uHigh,at/uSize,0.).r); if(keep<.004) discard;
+void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard; float keep=max(seen(at),texture(uOut,(at-uOutBox.xy)/uOutBox.zw).g)*uShow; if(uB.w<50.) keep*=1.-smoothstep(uB.w-.06,uB.w+.10,textureLod(uHigh,at/uSize,0.).r); if(keep>.004) keep*=grown(at); if(keep<.004) discard;
   vec4 c=${kind}(at,dist(at),uTime)*keep; float a=clamp(c.a,0.,1.); vec3 r=max(c.rgb,0.); if(uSelf<.5&&a>.003){ vec3 k=r/a; r*=clamp(shine(vec3(.6),at)/.6,0.,2.); }
   vec3 b=${kind === "over" ? "vec3(.35)" : "shine(texture(uScene,at/uSize).rgb,at)"}*(1.-a);
   r=r/(1.+r*.10); o=vec4(sqrt(b*b+r)-b,a); }`;
 // The true border: a fine bright line with a soft glow inside it. Over crowns and roofs it is drawn once more.
 export const EDGE = HEAD + `uniform vec4 uEdge;
-void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard; float d=dist(at), w=max(fwidth(d),.012), keep=max(seen(at),texture(uOut,(at-uOutBox.xy)/uOutBox.zw).g); if(uB.w<50.) keep*=1.-smoothstep(uB.w-.06,uB.w+.10,textureLod(uHigh,at/uSize,0.).r); if(d>.3||d<-1.4) discard;
+void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard; float d=dist(at), w=max(fwidth(d),.012), keep=max(seen(at),texture(uOut,(at-uOutBox.xy)/uOutBox.zw).g); if(uB.w<50.) keep*=1.-smoothstep(uB.w-.06,uB.w+.10,textureLod(uHigh,at/uSize,0.).r); if(d>.3||d<-1.4) discard; keep*=grown(at)*(uGrow.w<0.?uGrow.w*uGrow.w:1.);
   float line=smoothstep(w*1.0+.012,.008,abs(d+.02)), glow=exp(min(d,0.)*3.6)*step(d,.0)*.20, dark=smoothstep(.13,.02,abs(d+.02))*.30; if(uAbove>.5) keep*=smoothstep(.05,.5,texture(uCrown,at/uSize).a);
   if(barred(at)>shape(at)) keep*=.5;   // where a wall or a tree cuts it off, the border is quieter
   float a=max(line*.85,max(glow,dark))*uEdge.a*keep; vec3 c=uEdge.rgb*max(line*.85,glow)*uEdge.a*keep; o=vec4(c,a); }`;
+
+// What stays on the ground when an area has gone or a blow has landed: painted once into the map's picture of marks.
+// uMark = cover, rays (a blast), drops (thrown along uA.zw), grain
+export const MARK = HEAD + `uniform vec4 uMark; uniform vec3 uStain;
+void main(){ vec2 q=at-uA.xy; float r=length(q), R=max(uB.x,.3), a=0.;
+  if(uMark.z>0.){ a=smoothstep(R*.55,R*.30,r+(n(at*1.1+uSeed)-.5)*.5*R); for(int i=0;i<16;i++){ float f=float(i), h=hash(vec2(f,uSeed)), h2=fract(h*37.), far=(.25+1.05*h2)*R*1.25, w=(.11-.065*h2)*sqrt(R); vec2 u=rot((h-.5)*2.1)*uA.zw, z=vec2(dot(q,u)-far,dot(q,vec2(-u.y,u.x))); a=max(a,smoothstep(1.1,.65,length(z/vec2(w*(1.+1.8*h2),w)))); } }
+  else if(uMark.y>0.){ float e=.35+1.15*n(vec2(atan(q.y,q.x)*.4775,uSeed))-r/R+(n(at*.9+uSeed)-.5)*.8; a=smoothstep(.0,.75,e); }
+  else { float e=-dist(at)+(sm(at*.30+uSeed)-.5)*1.1+(n(at*.8+uSeed)-.5)*.5; a=smoothstep(-.30,1.0,e)*(.35+.65*smoothstep(.32,.60,md(at*.19+uSeed)*.6+sm(at*.11+uSeed)*.4)); }
+  a=clamp(a*mix(1.,smoothstep(.38,.62,n(at*1.9+uSeed)),uMark.w)*uMark.x*(1.-.75*smoothstep(.25,.9,textureLod(uHigh,at/uSize,0.).r)),0.,1.); o=vec4(uStain*a,a); }`;   // what stands tall stays clean
 
 export const LOOKS = {
   fire: {reach: 3.2, under: `
@@ -74,7 +85,7 @@ export const LOOKS = {
       c=lay(c,vec4(flame(heat)*al*flick,al*.90));
       c.rgb+=ground(p)*vec3(2.0,.68,.17)*(1.-char_)*1.05*exp(-max(d,0.)*1.05)*flick; return c; }`,
     over: `vec4 over(vec2 p, float d, float t){ if(d>.6) return vec4(0.);
-      float edge=-d+(sm(p*.24+uSeed)-.5)*.9, h=tongues(p+vec2(.7,.5),t*1.1+4.,edge)*smoothstep(-.1,.5,edge); h*=smoothstep(.45,.95,h); vec4 c=vec4(flame(h)*h*.6,h*.42);
+      float edge=-d+(sm(p*.24+uSeed)-.5)*.9, h=tongues(p+vec2(.7,.5),t*1.1+4.,edge)*smoothstep(-.1,.5,edge); h*=smoothstep(.55,1.05,h); vec4 c=vec4(flame(h)*h*.5,h*.32);
       vec2 g=p*1.9+vec2(sin(t+p.y*2.)*.12,t*1.1); vec2 id=floor(g), w=fract(g)-.5; float s=hash(id);
       float sp=smoothstep(.075,.0,length(w-vec2(s-.5,fract(s*7.)-.5)*.6))*step(.78,s)*smoothstep(-.6,.3,edge)*(.5+.5*sin(t*11.+s*40.));
       c.rgb+=vec3(2.6,1.0,.2)*sp; return c; }`},
@@ -166,16 +177,16 @@ export const LOOKS = {
   // Forces without a body: soft light in the ground. uK = drawing (0 wisps, 1 rays, 2 signs, 3 stars, 4 waves, 5 shifting colours), strength, darkening
   qi: {reach: 1.4, under: `
     vec4 under(vec2 p, float d, float t){ vec2 q=p-uA.xy; float R=max(uB.x,1.), r=length(q), a=atan(q.y,q.x), e=-d, in_=smoothstep(-.05,.25,e); int k=int(uK.x+.5); vec3 c=ground(p)*uTone*exp(-max(d,0.)*2.2)*.9; if(d>.6) return vec4(c*uK.y,0.);
-      float fog=smoothstep(.35,.80,sm(p*.16+vec2(t*.013,uSeed))*.6+md(p*.27-vec2(t*.017,t*.01))*.45), v=fog*.55, rim=exp(-pow((e-.10)*3.2,2.))*.55; vec3 tone=uTone;
+      float fog=smoothstep(.35,.80,sm(p*.16+vec2(t*.013,uSeed))*.6+md(p*.27-vec2(t*.017,t*.01))*.45), v=fog*(k==0?.42:k==1?.22:k==2?.10:.40), rim=exp(-pow((e-.10)*3.2,2.))*.55; vec3 tone=uTone;
       if(k==0){ for(int i=0;i<3;i++){ float f=float(i); vec2 s=rot(2.2*(1.-exp(-r*.14))-t*(.10+.03*f)+f*2.1)*q; v+=smoothstep(.10,.0,abs(sm(s*.11+f*.31+vec2(t*.006))-.5))*.42; } }
       if(k==1){ float ray=md(vec2(a*.95,t*.025+uSeed))*.6+sm(vec2(a*2.6,-t*.02))*.5; v+=smoothstep(.45,.85,ray)*.9*smoothstep(R,.2*R,r)+exp(-r*r*.5)*.8; }
       if(k==2){ for(int i=0;i<2;i++){ float f=float(i), rad=R*(i==0?.86:.52), dir=i==0?1.:-1., wide=i==0?.62:.5, N=floor(6.283*rad/.72), u=(a+dir*t*.07)/6.283*N, id=floor(u); vec2 g=vec2(fract(u)-.5,(r-rad)/wide); float h=hash(vec2(id,f*7.)), h2=fract(h*17.), s=0.;
           s=max(s,smoothstep(.055,.02,abs(g.x-(h-.5)*.2))*step(abs(g.y),.32)); s=max(s,smoothstep(.07,.02,abs(g.y-(h2-.5)*.4+g.x*(h-.5)))*step(abs(g.x),.30)); s=max(s,smoothstep(.07,.02,abs(g.y+.27*sign(h-.5)))*step(abs(g.x),.22)*step(.3,h2)); s=max(s,smoothstep(.06,.02,abs(length(g-vec2(0.,(h2-.5)*.3))-.16))*step(.6,h));
-          v+=s*(.75+.35*sin(t*1.4+h*20.)); v+=smoothstep(.035,.008,abs(abs(r-rad)-wide*.55))*.75; } }
+          v+=s*(1.7+.7*sin(t*1.4+h*20.)); v+=smoothstep(.040,.008,abs(abs(r-rad)-wide*.55))*1.5; } v+=smoothstep(.05,.01,abs(r-R*.30))*.9; }
       if(k==3){ v*=.5; for(int l=0;l<2;l++){ vec2 g=p*(l==0?1.1:2.6)+float(l)*3.1; vec2 id=floor(g); float h=hash(id), s=length(fract(g)-.5-vec2(h-.5,fract(h*9.)-.5)*.7); v+=step(.45,h)*(smoothstep(.05,.0,s)*2.6+.0035/(s*s+.004))*(.35+.65*pow(.5+.5*sin(t*(1.+h)+h*50.),2.)); } }
       if(k==4){ float z=r*1.55-t*1.15; v=v*.35+pow(.5+.5*sin(z*6.283*.5),7.)*.85*smoothstep(R,.0,r)+pow(.5+.5*sin(z*3.14159+a*0.+1.2),16.)*.4; }
       if(k==5){ float z=sm(p*.14+t*.010)*7.+md(p*.25-t*.008)*3.; tone=mix(uTone,.5+.5*cos(z+vec3(0.,2.1,4.2)),.62); v=v*.7+smoothstep(.35,.0,abs(fract(z*.5)-.5))*.6; }
-      vec4 o_=vec4(ground(p)*(1.-uK.z),1.)*in_*step(.01,uK.z)*uK.z; o_.rgb+=c*(1.-in_)*uK.y; o_.rgb+=tone*(v+rim+.10)*in_*uK.y; return o_; }`,
+      vec4 o_=vec4(ground(p)*(1.-uK.z),1.)*in_*step(.01,uK.z)*uK.z; o_.rgb+=c*(1.-in_)*uK.y; o_.rgb+=tone*(v+rim+.04)*in_*uK.y; return o_; }`,
     over: `vec4 over(vec2 p, float d, float t){ if(d>.1) return vec4(0.); vec2 g=p*1.05+vec2(sin(t*.6+p.y)*.2,t*.28); vec2 id=floor(g); float s=hash(id), r=length(fract(g)-.5-vec2(s-.5,fract(s*7.)-.5)*.6); return vec4(uTone*(smoothstep(.05,.0,r)*2.2+.0016/(r*r+.004))*step(.72,s)*(.5+.5*sin(t*2.+s*40.))*uK.y*smoothstep(.1,-.4,d),0.); }`},
   wind: {reach: .8, under: `
     float gust(vec2 p, float t){ vec2 q=p-uA.xy; bool round_=uKind==0||uKind==4||uKind>4||uKind==3; float x, y; if(round_){ float r=length(q); x=atan(q.y,q.x)*2.2-t*1.1+r*.35; y=r; } else { x=dot(q,uA.zw)-t*3.2; y=dot(q,vec2(-uA.w,uA.z)); }
@@ -199,36 +210,41 @@ const shared = text => text.slice(0, text.lastIndexOf("vec4 under("));
 const m = (look, tone, deep = [.02, .02, .02], k = [1, 0, 0, 0], more = {}) => ({look, tone, deep, k, ...more});
 export const MATERIALS = {
   aim: m("aim", [.86, .20, .10], undefined, undefined, {self: 1}),
-  fire: m("fire", [2.1, .7, .07], undefined, undefined, {self: 1}), lava: m("lava", [2, .5, .05], undefined, undefined, {self: 1}),
-  ice: m("ice", [1, 1, 1], undefined, undefined, {bits: [["ice_block", .10, .55]]}), frost: m("ice", [1.12, 1.10, 1.06]), glass: m("ice", [.86, 1.06, .94], undefined, undefined, {bits: [["crystals", .10, .5]]}),
-  water: m("liquid", [.075, .20, .235], [.018, .070, .105], [1, 1, .85, 0]), mud: m("liquid", [.115, .072, .036], [.045, .028, .015], [.25, .28, .97, .8]), blood: m("liquid", [.26, .010, .012], [.085, .003, .006], [.4, .75, .98, .3]), wax: m("liquid", [.74, .62, .40], [.55, .42, .24], [.1, .35, 1, 0]),
+  fire: m("fire", [2.1, .7, .07], undefined, undefined, {self: 1, leaves: "soot"}), lava: m("lava", [2, .5, .05], undefined, undefined, {self: 1, leaves: "soot"}),
+  ice: m("ice", [1, 1, 1], undefined, undefined, {bits: [["ice_block", .10, .55]], leaves: "wet"}), frost: m("ice", [1.12, 1.10, 1.06], undefined, undefined, {leaves: "rime"}), glass: m("ice", [.86, 1.06, .94], undefined, undefined, {bits: [["crystals", .10, .5]]}),
+  water: m("liquid", [.075, .20, .235], [.018, .070, .105], [1, 1, .85, 0], {leaves: "wet"}), mud: m("liquid", [.115, .072, .036], [.045, .028, .015], [.25, .28, .97, .8], {leaves: "mud"}), blood: m("liquid", [.26, .010, .012], [.085, .003, .006], [.4, .75, .98, .3], {leaves: "blood"}), wax: m("liquid", [.74, .62, .40], [.55, .42, .24], [.1, .35, 1, 0]),
   smoke: m("cloud", [.46, .45, .44], [.030, .032, .040]), fog: m("cloud", [.86, .90, .94], [.22, .26, .31], [.80, 0, 0, 0]), dust: m("cloud", [.72, .54, .30], [.14, .090, .045], [.86, 0, 0, 0]),
-  poison: m("poison", [.50, .68, .12], [.006, .022, .012]), miasma: m("poison", [.42, .30, .50], [.022, .012, .030]),
-  lightning: m("lightning", [.4, .6, 2], undefined, undefined, {self: 1}), darkness: m("darkness", [.1, .05, .25], undefined, [1, 0, 1, 0], {self: 1}),
-  ash: m("earth", [.34, .32, .30], [.060, .056, .054], [.95, .25, 0, .22]), stone: m("earth", [.36, .34, .31], [.10, .095, .088], [.85, .7, 0, 0], {bits: [["mossy_stone", .10, .55], ["stones", .10, .6]]}),
-  rubble: m("earth", [.34, .30, .25], [.09, .080, .068], [.75, .5, 0, 0], {bits: [["stones", .26, .6], ["rubble", .10, .45]]}), thorns: m("earth", [.13, .15, .045], [.030, .036, .014], [.85, 0, 0, 0], {bits: [["briar", .55, .55]]}),
+  poison: m("poison", [.50, .68, .12], [.006, .022, .012], undefined, {leaves: "etch"}), miasma: m("poison", [.42, .30, .50], [.022, .012, .030], undefined, {leaves: "blight"}),
+  lightning: m("lightning", [.4, .6, 2], undefined, undefined, {self: 1, leaves: "soot"}), darkness: m("darkness", [.1, .05, .25], undefined, [1, 0, 1, 0], {self: 1}),
+  ash: m("earth", [.34, .32, .30], [.060, .056, .054], [.95, .25, 0, .22], {leaves: "ash"}), stone: m("earth", [.36, .34, .31], [.10, .095, .088], [.85, .7, 0, 0], {bits: [["mossy_stone", .10, .55], ["stones", .10, .6]], leaves: "dust"}),
+  rubble: m("earth", [.34, .30, .25], [.09, .080, .068], [.75, .5, 0, 0], {bits: [["stones", .26, .6], ["rubble", .10, .45]], leaves: "dust"}), thorns: m("earth", [.13, .15, .045], [.030, .036, .014], [.85, 0, 0, 0], {bits: [["briar", .55, .55]]}),
   vines: m("earth", [.10, .20, .045], [.020, .045, .012], [.70, 0, 0, 0], {bits: [["creeper", .50, .6], ["fern", .10, .5]]}), bamboo: m("earth", [.26, .24, .10], [.070, .068, .028], [.70, 0, 0, 0], {bits: [["bamboo_shoots", .40, .7]]}),
-  sand: m("earth", [.62, .46, .25], [.30, .20, .10], [1, 0, 0, 0]), grave: m("earth", [.30, .29, .26], [.050, .046, .042], [.85, .4, 0, .34], {bits: [["bones", .12, .5]]}), metal: m("earth", [.34, .37, .41], [.075, .083, .096], [.55, .3, 0, 0], {bits: [["blades", .40, .5]]}),
-  cracked: m("earth", [.26, .20, .14], [.080, .060, .042], [.45, 1.6, 0, 0]), crater: m("earth", [.18, .15, .13], [.040, .034, .030], [.85, .7, 1, 0], {bits: [["stones", .10, .5]]}),
+  sand: m("earth", [.62, .46, .25], [.30, .20, .10], [1, 0, 0, 0], {leaves: "dust"}), grave: m("earth", [.30, .29, .26], [.050, .046, .042], [.85, .4, 0, .34], {bits: [["bones", .12, .5]]}), metal: m("earth", [.34, .37, .41], [.075, .083, .096], [.55, .3, 0, 0], {bits: [["blades", .40, .5]]}),
+  cracked: m("earth", [.26, .20, .14], [.080, .060, .042], [.45, 1.6, 0, 0], {leaves: "dust"}), crater: m("earth", [.18, .15, .13], [.040, .034, .030], [.85, .7, 1, 0], {bits: [["stones", .10, .5]], leaves: "dust"}),
   web: m("web", [.86, .86, .80]), wind: m("wind", [.80, .88, .92], [.20, .24, .10]),
-  radiance: m("qi", [1.5, 1.05, .42], undefined, [1, .85, 0, 0], {self: 1}), glyphs: m("qi", [1.5, .98, .28], undefined, [2, .85, .22, 0], {self: 1}), spirit: m("qi", [.36, 1.15, .92], undefined, [0, .70, .10, 0], {self: 1}),
-  illusion: m("qi", [.80, .42, 1.3], undefined, [5, .60, .12, 0], {self: 1}), stars: m("qi", [.60, .66, 1.6], [0, 0, 0], [3, .95, .72, 0], {self: 1}), sound: m("qi", [.62, .58, 1.1], undefined, [4, .60, .06, 0], {self: 1}), generic: m("qi", null, undefined, [0, .55, .10, 0], {self: 1}),
+  radiance: m("qi", [1.5, 1.05, .42], undefined, [1, .85, .10, 0], {self: 1}), glyphs: m("qi", [1.5, .98, .28], undefined, [2, 1, .42, 0], {self: 1}), spirit: m("qi", [.36, 1.15, .92], undefined, [0, .70, .24, 0], {self: 1}),
+  illusion: m("qi", [.80, .42, 1.3], undefined, [5, .60, .12, 0], {self: 1}), stars: m("qi", [.60, .66, 1.6], [0, 0, 0], [3, .95, .72, 0], {self: 1}), sound: m("qi", [.62, .58, 1.1], undefined, [4, .70, .20, 0], {self: 1}), generic: m("qi", null, undefined, [0, .55, .16, 0], {self: 1}),
 };
+
+// Marks an area or a blow leaves: colour as pictures store it, cover, grain.
+export const MARKS = {soot: {stain: [.075, .062, .055], cover: .74, grain: .15}, wet: {stain: [.10, .11, .11], cover: .30, grain: 0}, rime: {stain: [.80, .87, .92], cover: .50, grain: .55}, mud: {stain: [.25, .19, .13], cover: .65, grain: .1},
+  blood: {stain: [.33, .035, .035], cover: .82, grain: 0}, ash: {stain: [.42, .40, .38], cover: .60, grain: .4}, dust: {stain: [.56, .50, .41], cover: .50, grain: .6}, etch: {stain: [.47, .49, .22], cover: .55, grain: .75}, blight: {stain: [.17, .13, .19], cover: .55, grain: .4}};
 
 // Things that last a moment: one quad each, drawn above everything. uA = from, to; uB = progress, size, seed.
 export const BURSTS = {hit: 0, slash: 1, heal: 2, cast: 3, beam: 4, bolt: 5, blast: 6, fall: 7, miss: 8, guard: 9};
 export const BURST = `#version 300 es
 precision highp float; in vec2 at; out vec4 o; uniform sampler2D uNoise; uniform vec4 uA, uB; uniform vec3 uTint; uniform int uBurst; uniform float uTime;
 float n(vec2 p){ return texture(uNoise,p).r; } float hash(float x){ return fract(sin(x*127.1+uB.z*311.7)*43758.5453); }
-void main(){ float t=uB.x, S=uB.y, fade=1.-t; vec2 q=at-uA.zw, dir=uA.zw-uA.xy; float L=max(length(dir),.001); dir/=L; float r=length(q), a=atan(q.y,q.x); vec3 c=vec3(0.); float al=0.; vec3 hot=mix(uTint,vec3(1.6),.55);
+void main(){ float t=uB.x, S=uB.y, fade=1.-t; vec2 q=at-uA.zw, dir=uA.zw-uA.xy; float L=max(length(dir),.001); dir/=L; float r=length(q), a=atan(q.y,q.x); vec3 c=vec3(0.); float al=0.; vec3 hot=uTint*1.55+vec3(.26,.22,.17);
   if(uBurst==0){ c+=hot*exp(-r*r*7./(S*S))*fade*fade*1.8; for(int i=0;i<12;i++){ float f=float(i), h=hash(f), an=f*.5236+h*.7, far=(1.-pow(fade,2.4))*S*(.45+.75*hash(f+20.)); vec2 u=vec2(cos(an),sin(an)); float x=dot(q,u), y=dot(q,vec2(-u.y,u.x)), len=.28*fade*S; c+=hot*smoothstep(.045*fade+.006,.0,abs(y))*smoothstep(far-len,far,x)*smoothstep(far+.03,far,x)*fade*1.7; } }
   else if(uBurst==1){ float base=atan(dir.y,dir.x), da=mod(a-base+3.14159,6.28318)-3.14159, sweep=mix(-1.5,1.5,smoothstep(0.,.55,t)), rr=S*.85; float band=smoothstep(.20*S,.0,abs(r-rr+.10*da*da))*smoothstep(sweep+.05,sweep-.05,da)*smoothstep(sweep-2.0,sweep-.1,da); c+=hot*band*band*fade*2.2; }
   else if(uBurst==2){ c+=uTint*exp(-pow((r-S*(.35+.5*t))*4.,2.))*fade*.7+uTint*exp(-r*r*1.6/(S*S))*fade*.45; for(int i=0;i<14;i++){ float f=float(i), h=hash(f), k=fract(t*1.1+h*.5); vec2 m=q-vec2((hash(f+7.)-.5)*S*1.5+sin(t*6.+f)*.06,(hash(f+3.)-.3)*S*.9-k*S*1.25); float g=length(m); c+=uTint*(smoothstep(.06,.0,g)*2.+.0022/(g*g+.003))*sin(3.1416*k)*fade; } }
-  else if(uBurst==3){ float R=S*(1.25-.45*smoothstep(0.,1.,t)), k=sin(3.1416*t); c+=uTint*k*(smoothstep(.05,.0,abs(r-R))*1.3+smoothstep(.02,.0,abs(r-R*.72))*.8+smoothstep(.16,.0,abs(r-R))*.4*n(vec2(a*.6,t))*2.); c+=uTint*k*smoothstep(.62,.8,n(vec2(a*.955,.2)))*smoothstep(R,R*.72,r)*smoothstep(R*.6,R*.74,r)*1.1; for(int i=0;i<12;i++){ float f=float(i), h=hash(f), z=fract(t*1.5+h), an=f*.5236+h+t*1.4; float g=length(q-vec2(cos(an),sin(an))*R*1.3*(1.-z)); c+=uTint*.004/(g*g+.004)*k*z; } }
+  else if(uBurst==3){ float R=S*(1.25-.5*smoothstep(0.,1.,t)), k=sin(3.1416*t), turn=a*.15915+t*.35+uB.z; for(int i=0;i<2;i++){ float f=float(i), brush=n(vec2(turn*(2.+f),.31+f*.37)), rr=R*(1.-.24*f)+(n(vec2(turn*2.,.71+f*.2))-.5)*.34*S; c+=uTint*k*smoothstep((.05+.16*brush)*S*.55,.0,abs(r-rr))*smoothstep(.36,.62,brush)*(1.5-.6*f); } c+=uTint*k*exp(-r*r*2.6/(S*S))*.35; for(int i=0;i<12;i++){ float f=float(i), h=hash(f), z=fract(t*1.5+h), an=f*.5236+h+t*1.4; float g=length(q-vec2(cos(an),sin(an))*R*1.3*(1.-z)); c+=uTint*.004/(g*g+.004)*k*z; } }
   else if(uBurst==4||uBurst==5){ vec2 p=at-uA.xy; float x=dot(p,dir), y=dot(p,vec2(-dir.y,dir.x)); if(uBurst==4){ float w=S*(.10+.05*sin(uTime*30.))*sin(3.1416*min(t*1.15,1.)); y+=(n(vec2(x*.12-uTime*.9,uB.z))-.5)*.35; float in_=smoothstep(-.1,.2,x)*smoothstep(L+.12,L-.1,x); c+=(hot*smoothstep(w,.0,abs(y))*2.+uTint*w*w*.6/(y*y+w*w*.6))*in_*(.8+.4*n(vec2(x*.3-uTime*2.,.5)))+hot*exp(-dot(q,q)*5.)*fade*1.2; }
     else { float k=min(t/.72,1.), h=k*L; vec2 m=vec2(x-h,y); float tail=smoothstep(h-1.7*S,h,x)*step(x,h); if(t<.74) c+=hot*exp(-dot(m,m)*38./(S*S))*2.4+uTint*tail*tail*smoothstep(.16*S*tail+.01,.0,abs(y+(n(vec2(x*.4,uTime))-.5)*.10))*1.3+uTint*exp(-dot(m,m)*5.)*.5; else { float z=(t-.74)/.26; c+=hot*exp(-r*r*9.)*(1.-z)*2.+uTint*smoothstep(.10,.0,abs(r-z*S*.9))*(1.-z)*1.2; } } }
-  else if(uBurst==6){ float R=S*(1.-pow(fade,3.)); float in_=smoothstep(R,R*.35,r)*fade*fade; c+=hot*smoothstep(.30,.0,abs(r-R))*fade*1.3+uTint*in_*(.5+1.2*n(vec2(a*.8,r*.2-t*.5)))+hot*exp(-r*r*3.)*pow(fade,4.)*2.; }
+  else if(uBurst==6){ float m=n(vec2(a*.4775,uB.z+r*.10)), R=S*(1.-pow(fade,3.))*(.72+.56*m), in_=smoothstep(R,R*.25,r)*fade*fade; c+=hot*smoothstep(.22+.16*fade,.0,abs(r-R))*fade*fade*(.6+1.9*m)+uTint*in_*(.3+1.6*n(at*.45+uB.z-dir*t*.3))+hot*exp(-r*r*5./(S*S))*pow(fade,3.)*1.8; }
   else if(uBurst==7){ float R=S*(.35+.75*(1.-fade*fade)), k=n(vec2(a*.9,r*.3-t*.2)+uB.z); al=smoothstep(.42*S,.0,abs(r-R))*smoothstep(.25,.7,k)*fade*.75; c=vec3(.42,.36,.28)*al; }
   else if(uBurst==9){ float R=S*.95, cellx=abs(fract(a/6.28318*14.+floor(r*7.)*.5)-.5); c+=uTint*(smoothstep(.07,.0,abs(r-R))*1.4+smoothstep(R,R*.6,r)*smoothstep(R*.35,R,r)*(.25+.5*smoothstep(.1,.0,cellx)))*fade; }
   else { float x=dot(q,dir), y=dot(q,vec2(-dir.y,dir.x)); y+=x*x*.25; c+=vec3(.55,.6,.65)*smoothstep(.05,.0,abs(y-.25))*smoothstep(.8,.0,abs(x-mix(-.8,1.,t)))*fade; }
-  float b=.35*(1.-al); o=vec4(sqrt(b*b+max(c,0.))-b,al); }`;
+  c=max(c,0.); al=max(al,1.-exp(-max(c.r,max(c.g,c.b))*1.1)); c/=1.+c*.22;   // what shines brightly also covers, so its colour holds in daylight
+  float b=.35*(1.-al); o=vec4(sqrt(b*b+c)-b,al); }`;

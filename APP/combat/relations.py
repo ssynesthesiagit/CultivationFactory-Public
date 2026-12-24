@@ -252,9 +252,10 @@ A condition (or the ``creature_bar`` effect's own condition) carries a ``bar`` i
 THE DECLARATION SAVE.  A bar's ``declare_save`` keys, all optional: ``ability`` (default "wis"), ``dc`` (the applier's
 Cultivation Save DC; rows omit it and ``declare_dc`` below stamps the caster's own onto the bar when the condition lands, as
 ``repeat_save`` does), ``vs`` ("others", the default, for a creature other than the applier; "source" for the applier itself),
-``perception`` (the attacker must be able to perceive the applier when it declares), ``on_success`` ("end_condition" ends the
+"anyone" for whomever the bar's bearer aims at), ``perception`` (the attacker must be able to perceive the applier when it declares), ``on_success`` ("end_condition" ends the
 bar), ``immune_until`` ("start_of_source_next_turn"), ``resists`` (the ability name immunity is keyed to, when it differs from
-the bar's own source) and ``passes`` (how many successful declarations make the attacker immune).  Which side carries the bar
+the bar's own source), ``beyond_ft`` (only what is aimed farther than this), ``techniques`` (also an ability without an
+attack roll that is used on one enemy alone, ``declare_technique``) and ``passes`` (how many successful declarations make the attacker immune).  Which side carries the bar
 decides where it is read: a ``vs: "others"`` bar is that creature's own rule about what it declares and is read only when it is
 the attacker; a ``vs: "source"`` bar (Awe Before Violence's self aura) is a rule about the creature being attacked and is read
 only on the defender.  ``turn_flags`` are the once-each-turn clock.
@@ -621,6 +622,8 @@ def _declarations(engine: Any, attacker: Any, defender: Any) -> list[tuple[Any, 
                     continue
             elif aimed or holder is not attacker:
                 continue
+            if rule.get("beyond_ft") and engine._distance_actor_to_actor(attacker, defender) <= rule["beyond_ft"]:
+                continue
             if resists(held.source_actor_id, attacker, source_ability(engine, held.source_definition_id), "immune"):
                 continue
             out.append((holder, instance_id, held, rule))
@@ -779,6 +782,20 @@ def declaration_redirect(engine: Any, attacker: Any, defender: Any, intent: Any,
             _tally(engine, attacker, held, rule, label)
         break
     return None
+
+
+def declare_technique(ctx: Any) -> bool:
+    """The declaration save of a rule with ``techniques``, for an ability used on one enemy without an attack roll: it goes to the
+    creature the failure turns it to, or is lost (False)."""
+    engine, actor = ctx.engine, ctx.actor
+    asked = {iid: rule for iid, _, bar in bars(actor) if (rule := bar.get(DECLARE)) and rule.get("techniques")}
+    if not asked or len(ctx.targets) != 1 or ctx.targets[0] is None or ctx.targets[0].team_id == actor.team_id:
+        return True
+    source = ctx.action.source_definition_id
+    turned = declaration_redirect(engine, actor, ctx.targets[0], ctx.intent, {"source_id": source, "range_ft": ctx.action.range_ft})
+    if turned:
+        ctx.targets = [engine.state.actors[turned["target_id"]]]
+    return not any(actor.turn_flags.pop(_pending(iid), None) for iid in asked)
 
 
 def _owed_loss(attacker: Any, defender: Any, key: str) -> tuple[str, Any, dict[str, Any]] | None:

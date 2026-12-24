@@ -4,7 +4,7 @@ The ability's own data is the whole rule (combat/rules/feature_blocks.d, block "
 each printed option). Nothing here knows an ability by name. An entry says:
 
   name             the printed option, shown in the question
-  rolls            "save", "attack", "check" (default: saves)
+  rolls            "save", "attack", "check" (default: saves); "death_save": only death saving throws
   who              whose roll: self, ally, team (self or ally), enemy, any, or a group of the owner's creatures
                    ("beast_ally", "spirit"); for another creature also range_ft and see
                    (or_mark: the range also counts from whatever bears this mark of the owner)
@@ -516,7 +516,8 @@ def rewrite(engine: Any, roll: Any) -> Any:
     roller = engine.state.actors.get(roll.actor_id)
     if context is None or roller is None or roll.natural_result is None or context["auto_fail"]:
         return roll
-    rows = sorted((pair for pair in rows if context["kind"] in pair[1]["rolls"]),
+    kinds = {context["kind"], "death_save" if roll.reason == "SAVE:death" else None}
+    rows = sorted((pair for pair in rows if kinds & {*pair[1]["rolls"]}),
                   key=lambda pair: (pair[1]["when"] != "before", _ORDER.get(pair[1]["op"], 1), bool(pair[1].get("dice")), _paid(pair[1]), pair[0].entity_id, pair[1]["key"]))
     done, rerolled = set(), False
     while True:

@@ -17,7 +17,7 @@ from .world import DAY, HOUR, clock_label, listed
 
 PUSHES = 3
 STAYS = 4 * HOUR  # how long the next push waits for somebody who has other things to do
-NEAR = ((0, 0, -1), (0, -1), (0, -1))  # who fights in each knot, on either side, by how far they are from the character's level
+NEAR = (3, 2, 2)  # how many fight in each knot, on either side
 COSTS = (.1, .2)  # for each of the others who comes at them, so much of one goes down in a push
 WITHOUT = (-.4, .8)  # how it goes near a character who is not there, from -1 to 1
 DIES = (1 / 3, 1 / 2)  # of those who go down further along, on this side and on the other
@@ -58,29 +58,22 @@ def breaks(world, land: dict, at: int) -> dict:
 
 # The ranks
 
-def _near(scene, step: int) -> int:
-    """A level near the character's own, in the same realm: nobody stands against a whole realm."""
-    level = scene.actor["body"]["level"]
-    low = max(1, level // 5 * 5)
-    return min(low // 5 * 5 + 4, max(low, level + step))
-
-
 def _close(scene, war: dict) -> list[dict]:
     """Whoever has gone down is replaced, on both sides, as long as somebody is left. Returns who is new near the character. In the last push the one who leads the others comes too."""
     world, one, new = scene.world, scene.actor, []
     knots = war["knots"] = war["knots"] + [[[], []] for _ in NEAR[len(war["knots"]):]]
     there = lambda side: sum((knot[side] for knot in knots), [])
-    for number, steps in enumerate(NEAR):
+    for number, many in enumerate(NEAR):
         ours, foes = knots[number]
-        if len(ours) - (not number) < len(steps):
-            for each in _beside(scene, war, [_near(scene, step) for step in steps[len(ours) - (not number):]][:max(0, war["left"][0] - len(there(0)))], there(0)):
+        if (short := min(many + (not number) - len(ours), war["left"][0] - len(there(0)))) > 0:
+            for each in _beside(scene, war, standing.levels(scene, short), there(0)):
                 ours.append(each["id"])
                 war["homes"][str(each["id"])] = each["place"]
                 new += [each] * (not number)
-        if ours and len(foes) < len(steps):
+        if ours and len(foes) < many:
             leads = not number and not foes and war["push"] == PUSHES - 1
-            for at, step in enumerate(steps[len(foes):][:max(not foes, war["left"][1] - len(there(1)))]):
-                each = _leader(scene, war) if leads and not at else _come(scene, war["kind"], _near(scene, step))
+            for at, level in enumerate(standing.levels(scene, max(not foes, min(many - len(foes), war["left"][1] - len(there(1)))))):
+                each = _leader(scene, war) if leads and not at else _come(scene, war["kind"], level)
                 foes.append(each["id"])
                 war["homes"].setdefault(str(each["id"]), None)
                 new += [each] * (not number)
@@ -107,12 +100,12 @@ def _come(scene, what: str, level: int) -> dict:
 
 
 def _leader(scene, war: dict) -> dict:
-    """The one who leads the others, and carries something."""
-    world, level = scene.world, _near(scene, 1)
+    """The one who leads the others, as far as anybody comes in this realm, and carries something."""
+    world, level = scene.world, standing.rungs(scene)[-1]
     each = world.thing(war["leader"]) if "leader" in war else _come(scene, war["leads"], level)
     war["leader"] = each["id"]
     if not treasures.among(scene.items(each["id"])):
-        treasures.lay(world, treasures.draw(mortal.chance, level, taken=treasures.there(world)), each["id"], scene.land["key"])
+        treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), each["id"], scene.land["key"])
     return each
 
 

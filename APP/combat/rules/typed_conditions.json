@@ -444,6 +444,7 @@
   "one_minute": 10,
   "hours": 600,
   "one_hour": 600,
+  "ten_minutes": 100,
   "days": 14400,
   "lasts_the_fight": ["until_end_of_scene"]
  },

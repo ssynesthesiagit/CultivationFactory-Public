@@ -462,7 +462,9 @@
    "rules": [
     {
      "name": "Lightning-God Reflex: reroll",
-     "rolls": "save",
+     "rolls": [
+      "save"
+     ],
      "who": "self",
      "abilities": [
       "DEX"
@@ -4003,6 +4005,7 @@
   },
   "tianxia.subpath.qi.meridian_physician.feature.extract_and_redirect_affliction": {
    "block": "d20_rewrite",
+   "keeps_compiling": true,
    "rules": [
     {
      "name": "Physician Bears the Pain",
@@ -4011,17 +4014,22 @@
      ],
      "who": "ally",
      "range_ft": 30,
-     "see": true,
      "against": [
-      "poisoned",
-      "diseased",
+      "bleeding",
       "blinded",
       "deafened",
+      "diseased",
+      "poisoned",
       "paralyzed",
-      "stunned",
-      "bleeding"
+      "slowed",
+      "numb",
+      "weakened",
+      "crippled",
+      "disease",
+      "poison",
+      "bleed",
+      "speed"
      ],
-     "when": "failed",
      "op": "bonus",
      "bonus": [
       "pb"
@@ -4031,8 +4039,7 @@
        "qi": 2
       }
      ],
-     "reaction": true,
-     "limit": "round"
+     "reaction": true
     }
    ]
   },
@@ -12800,14 +12807,6 @@
    ],
    "label": "Fortress-Line Breaker"
   },
-  "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": {
-   "kind": "ac",
-   "amount": 1,
-   "requires": [
-    "unarmored"
-   ],
-   "while": "monster_hide"
-  },
   "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven": {
    "block": "d20_rewrite",
    "rules": [
@@ -13314,141 +13313,184 @@
    "keeps_compiling": true
   },
   "tianxia.subpath.qi.culinary_cultivator.feature.body_tempering_meal": {
-   "d20_rewrite": {
-    "rules": [
-     {
-      "name": "Furnace-Spice Skewers",
-      "rolls": [
-       "check"
-      ],
-      "who": "team",
-      "roller": "furnace_spice",
-      "abilities": [
-       "STR",
-       "CON"
-      ],
-      "op": "bonus",
-      "bonus": [
-       "pb"
-      ],
-      "then": {
-       "always": [
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "conditions": [
-          "state.furnace_spice"
-         ]
-        }
-       ]
-      }
-     },
-     {
-      "name": "Clear-Fish Soup",
-      "rolls": [
-       "check"
-      ],
-      "who": "team",
-      "roller": "clear_fish",
-      "skills": [
-       "perception",
-       "survival",
-       "medicine"
-      ],
-      "op": "bonus",
-      "bonus": [
-       2
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Furnace-Spice Skewers",
+     "rolls": [
+      "check"
+     ],
+     "who": "team",
+     "roller": "furnace_spice",
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "conditions": [
+         "state.furnace_spice"
+        ]
+       }
       ]
-     },
-     {
-      "name": "Festival Dumplings",
-      "rolls": [
-       "save"
-      ],
-      "who": "team",
-      "roller": "festival_dumplings",
-      "against": [
-       "charmed",
-       "frightened"
-      ],
-      "op": "advantage",
-      "then": {
-       "success": [
-        {
-         "type": "temp_hp",
-         "applies_to": "target",
-         "formula": "pb"
-        }
-       ],
-       "always": [
-        {
-         "type": "remove_condition",
-         "applies_to": "target",
-         "conditions": [
-          "state.festival_dumplings"
-         ]
-        }
-       ]
-      }
      }
-    ]
-   }
+    },
+    {
+     "name": "Clear-Fish Soup",
+     "rolls": [
+      "check"
+     ],
+     "who": "team",
+     "roller": "clear_fish",
+     "skills": [
+      "perception",
+      "survival",
+      "medicine"
+     ],
+     "op": "bonus",
+     "bonus": [
+      2
+     ]
+    },
+    {
+     "name": "Festival Dumplings",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "roller": "festival_dumplings",
+     "against": [
+      "charmed",
+      "frightened"
+     ],
+     "op": "advantage",
+     "then": {
+      "success": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ],
+      "always": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "conditions": [
+         "state.festival_dumplings"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "keeps_compiling": true
   },
   "tianxia.subpath.qi.culinary_cultivator.feature.banquet_of_ten_thousand_tables": {
-   "d20_rewrite": {
-    "rules": [
-     {
-      "name": "Heavenly Ration: the save succeeds",
-      "rolls": [
-       "save"
-      ],
-      "who": "team",
-      "abilities": [
-       "STR",
-       "DEX",
-       "CON"
-      ],
-      "roller": "marked heavenly ration",
-      "other": "lower 0",
-      "op": "succeed",
-      "then": {
-       "always": [
-        {
-         "type": "spend_mark",
-         "mark": "Heavenly Ration",
-         "applies_to": "target",
-         "count": 1
-        }
-       ]
-      }
-     },
-     {
-      "name": "Heavenly Ration: roll the save again",
-      "rolls": [
-       "save"
-      ],
-      "who": "team",
-      "abilities": [
-       "STR",
-       "DEX",
-       "CON"
-      ],
-      "roller": "marked heavenly ration",
-      "other": "higher 1",
-      "op": "better",
-      "then": {
-       "always": [
-        {
-         "type": "spend_mark",
-         "mark": "Heavenly Ration",
-         "applies_to": "target",
-         "count": 1
-        }
-       ]
-      }
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Heavenly Ration: the save succeeds",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "roller": "marked heavenly ration",
+     "other": "lower 0",
+     "op": "succeed",
+     "then": {
+      "always": [
+       {
+        "type": "spend_mark",
+        "mark": "Heavenly Ration",
+        "applies_to": "target",
+        "count": 1
+       }
+      ]
      }
-    ]
-   }
+    },
+    {
+     "name": "Heavenly Ration: roll the save again",
+     "rolls": [
+      "save"
+     ],
+     "who": "team",
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "roller": "marked heavenly ration",
+     "other": "higher 1",
+     "op": "better",
+     "then": {
+      "always": [
+       {
+        "type": "spend_mark",
+        "mark": "Heavenly Ration",
+        "applies_to": "target",
+        "count": 1
+       }
+      ]
+     }
+    },
+    {
+     "name": "Heavenly Ration: stand again",
+     "rolls": [
+      "death_save"
+     ],
+     "who": "team",
+     "roller": "marked heavenly ration",
+     "op": "succeed",
+     "then": {
+      "always": [
+       {
+        "type": "spend_mark",
+        "mark": "Heavenly Ration",
+        "applies_to": "target",
+        "count": 1
+       },
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "prone"
+        ],
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "conditions": [
+           "prone"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "keeps_compiling": true
   },
   "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.demon_king_behind_the_seal": {
    "block": "d20_rewrite",
@@ -15298,7 +15340,7 @@
    "keeps_compiling": true,
    "radius_ft": 60,
    "while": "not hidden",
-   "name": "Gate Pressure",
+   "name": "Gate Pressure: Four Gates",
    "inside": [
     {
      "id": "gate_pressure_4",
@@ -15314,7 +15356,7 @@
     {
      "block": "aura",
      "radius_ft": 300,
-     "name": "Gate Pressure",
+     "name": "Gate Pressure: Two and Three Gates",
      "inside": [
       {
        "id": "gate_pressure_2",
@@ -16518,15 +16560,6 @@
     "lightning"
    ]
   },
-  "tianxia.treasure.wondrous.012.river_crossing_reed_sandals": {
-   "block": "passive_traits",
-   "keeps_compiling": true,
-   "passive_traits": [
-    {
-     "kind": "walk_on_liquids"
-    }
-   ]
-  },
   "tianxia.treasure.wondrous.032.heart_demon_warning_mirror": {
    "block": "d20_rewrite",
    "rules": [
@@ -16662,6 +16695,92 @@
      ],
      "uses": 3,
      "limit": "fight"
+    }
+   ]
+  },
+  "tianxia.treasure.consumable.011.dragon_furnace_explosive_pellet": {
+   "block": "object_damage",
+   "on": "technique",
+   "ignites": true,
+   "label": "Dragon-Furnace Explosive Pellet"
+  },
+  "tianxia.treasure.consumable.015.bone_melting_corrosive_pellet": {
+   "block": "object_damage",
+   "on": "direct",
+   "maximum": true,
+   "label": "Bone-Melting Corrosive Pellet"
+  },
+  "tianxia.treasure.consumable.019.calamity_star_pellet": {
+   "block": "object_damage",
+   "on": "technique",
+   "formula": "48",
+   "damage_type": "force",
+   "label": "Calamity-Star Pellet"
+  },
+  "tianxia.treasure.consumable.087.formation_breaking_arrowheads": {
+   "block": "object_damage",
+   "on": "attack",
+   "weapon": "ranged_or_thrown",
+   "needs_condition": "condition:typed.state.formation_breaking",
+   "needs_any": [
+    "formation_anchor",
+    "barrier",
+    "temporary_barrier",
+    "created"
+   ],
+   "add_dice": {
+    "count": 5,
+    "sides": 6
+   },
+   "damage_type": "force",
+   "ignore_resistance": true,
+   "once_per_turn": true,
+   "label": "Formation-Breaking Arrowhead"
+  },
+  "insight.formation-piercer": {
+   "block": "object_damage",
+   "on": "attack",
+   "thrown": true,
+   "add_pb": 1,
+   "once_per_turn": true,
+   "needs_any": [
+    "formation_anchor"
+   ],
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "rules": [
+      {
+       "name": "Formation Piercer",
+       "who": "self",
+       "op": "bonus",
+       "bonus": [
+        "pb"
+       ],
+       "rolls": [
+        "check"
+       ],
+       "of": [
+        "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#formation_anchor_shot"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.set.eight_trigram_boundary_formation_set": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Eight-Trigram Grand Boundary",
+     "who": "enemy",
+     "op": "disadvantage",
+     "when": "before",
+     "aspect": "tianxia.aspect.formations",
+     "self": "standing Eight-Trigram Grand Boundary",
+     "roller": "inside Eight-Trigram Grand Boundary"
     }
    ]
   }

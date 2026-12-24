@@ -119,7 +119,7 @@ class JourneySession:
                 'Not enough resource for this journey action.')
         before = actor['resources'][resource]
         actor['resources'][resource] = before - amount
-        stamina_to_zero(self, actor_id, resource, before, before - amount, source)
+        pool_to_zero(self, actor_id, resource, before, before - amount, source)
 
     def pending_decision(self):
         """True while any creature owes a player decision (checks, choices, prompts)."""
@@ -148,7 +148,6 @@ class JourneySession:
                           for a in actors.values()], sort_keys=True)
         if getattr(self, '_movement_projection_key', None) != key:
             from .gate4_engine import Gate4ControllerEngine
-            from .canonical import canonical_sha256
             bundles = []
             for aid, actor in actors.items():
                 bundle = copy.deepcopy(actor['bundle'])
@@ -158,8 +157,6 @@ class JourneySession:
                                            'exhaustion': actor['exhaustion']}
                 if 'encounter_snapshot' in actor:
                     bundle['journey_setup']['encounter_snapshot'] = actor['encounter_snapshot']
-                bundle.pop('bundle_sha256', None)
-                bundle['bundle_sha256'] = canonical_sha256(bundle)
                 bundles.append(bundle)
             self._movement_projection = Gate4ControllerEngine(Path(__file__).resolve().parents[1],
                 match_seed='journey-movement', typed_bundles=tuple(bundles),
@@ -1560,12 +1557,12 @@ roll_view = view
 
 
 # Native Path resource consequences, moved from ext/journey_path_resources.py.
-def stamina_to_zero(session,aid,resource,before,after,source):
-    if resource!='resource:core.stamina' or before<=0 or after!=0:return
-    from .typed_executor import MAX_LEVEL
+def pool_to_zero(session,aid,resource,before,after,source):
+    from .typed_executor import MAX_LEVEL,empties_pool
+    if not empties_pool(resource,before,after):return
     actor=session.state['actors'][aid]
     actor['exhaustion']=min(MAX_LEVEL,actor['exhaustion']+1)
-    session.emit('STAMINA_ZERO_EXHAUSTION',aid,source=source,level=actor['exhaustion'])
+    session.emit('CP_ZERO_EXHAUSTION',aid,source=source,level=actor['exhaustion'])
     if actor['exhaustion']>=MAX_LEVEL:
         # Six actual levels are lethal, never a fresh healthy combat actor.
         from .gate2_runtime_models import ConditionInstance
@@ -1575,7 +1572,7 @@ def stamina_to_zero(session,aid,resource,before,after,source):
             'maximum_hp':template['maximum_hp'],'temporary_hp':0,'active':1,'life_state':'',
             'conditions':{},'death_saves':{'ok':0,'bad':0}})
         snapshot['current_hp']=0;snapshot['active']=0;snapshot['life_state']=''
-        key='journey:stamina_zero_death'
+        key='journey:cp_zero_death'
         condition=ConditionInstance(instance_id=key,condition_id=DEAD,source_definition_id=source,
             source_actor_id=aid,target_id=aid,applied_sequence=len(session.state['events']),expires_on='UNTIL_REMOVED',
             data={'label':'Death from six levels of Exhaustion'})

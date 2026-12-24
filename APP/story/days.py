@@ -23,7 +23,7 @@ SELDOM = 1 / 4  # how often a spirit has to do with somebody, next to a person
 GRUDGE = -6  # from here on, force means a killing
 GRACE = 3 * DAY  # how long a promise may be late before it is broken
 GREAT = {3: "sale", 8: "bouts", 13: "opening", 18: "sale", 23: "war", 28: "opening"}  # the days of two seasons on which something is held, or opens, or breaks out
-LOTS = 4  # things in a sale
+GROWS = 1 / 20  # how often on a day somebody in the land comes a level further
 
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
 
@@ -62,7 +62,7 @@ def born(world: World, everybody: list[dict], embed) -> None:
     with world.saving():
         for one in new:
             world.change(one["id"], data=one["data"])
-            treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], mind.level(one), one["id"], one["region"])
+            treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
 
 
 def go_on(world: World, land: dict, embed) -> None:
@@ -86,6 +86,7 @@ def go_on(world: World, land: dict, embed) -> None:
                 _signs(world, land, day)
             for _ in range(MEETINGS):
                 _meeting(world, land, day * DAY, told)
+            _grows(world, land, day * DAY)
             if signs:
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
@@ -140,16 +141,26 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
         told.setdefault(who["id"], []).append(text)
 
 
+def _grows(world: World, land: dict, at: int) -> None:
+    """Now and then somebody has come a level further by their own work, and it gets harder every time. Nobody waits for a player, and nobody keeps up with one."""
+    there = [one for one in people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and 0 < mind.level(one) < 4]
+    if there and mortal.chance.random() < GROWS:
+        one = mortal.chance.choices(there, [1 / mind.level(each) for each in there])[0]
+        level = mind.level(one) + 1
+        world.change(one["id"], data={**one["data"], "level": level})
+        world.happened(f"{one['name']} has come through to {mortal.rung(level)}.", place=one["place"], region=land["key"], reach="town", about=(one["id"],), at=at)
+
+
 def able(world: World, land: dict, near: int, low: int = 1, top: int = 4) -> list[dict]:
     """The cultivators of a town, between these levels, who may turn up where something is held. No spirit does."""
     return [one for one in people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and low <= mind.level(one) <= top and world.town(one["place"]) == world.town(near)]
 
 
-def offered(world: World, where: str, at: int, level: int) -> list[dict]:
-    """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet."""
+def offered(world: World, what: str, where: str, at: int) -> list[dict]:
+    """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet. A sale has one thing that hardly anybody there can pay for."""
     dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
-    kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon", "strange"))]
-    every = [next(one for one in iter(lambda: treasures.draw(dice, max(level, 1), kind), None) if "uses" in one["data"] or one["name"] not in there) for kind in kinds[:LOTS]]
+    kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
+    every = [next(one for one in iter(lambda: treasures.draw(dice, grade, kind), None) if "uses" in one["data"] or one["name"] not in there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))]
     return sorted(every, key=lambda one: one["worth"])
 
 
@@ -173,7 +184,7 @@ def _held(world: World, land: dict, day: int) -> None:
         place = world.named(event["at"], "place")
         if there := able(world, land, place["id"]):
             one = mortal.chance.choices(there, [mind.level(each) for each in there])[0]
-            takes(world, one, offered(world, event["at"], day * DAY, mind.level(one))[-1], what, event, day * DAY)
+            takes(world, one, offered(world, what, event["at"], day * DAY)[-2 if what == "sale" else -1], what, event, day * DAY)  # the dearest leaves the town again
         over(world, event["at"], day)
 
 

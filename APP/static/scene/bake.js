@@ -198,9 +198,9 @@ vec4 veil(vec2 p, float cliff){ float s=seen(p), k=texture(uKnown,p/uSize).a; fl
 const FRAME = `#version 300 es
 precision highp float; in vec2 at; out vec4 o; uniform vec2 uSize; uniform sampler2D uNoise;`;
 
-// The still picture as one quad, with the grid on it.
-export const SHOW = `${FRAME} uniform sampler2D uMap; uniform float uGrid; ${LIT}
-void main(){ vec3 c=shine(texture(uMap,at/uSize).rgb,at); vec2 w=fwidth(at), g=abs(fract(at-.5)-.5)/w; float l=1.-smoothstep(.35,1.15,min(g.x,g.y));
+// The still picture as one quad, with what the fight has left on the ground and the grid on it.
+export const SHOW = `${FRAME} uniform sampler2D uMap, uMarks; uniform float uGrid; ${LIT}
+void main(){ vec3 c=texture(uMap,at/uSize).rgb; vec4 m=texture(uMarks,at/uSize); c=shine(c*(1.-m.a)+m.rgb*(.45+1.1*dot(c,vec3(.3,.59,.11))),at); vec2 w=fwidth(at), g=abs(fract(at-.5)-.5)/w; float l=1.-smoothstep(.35,1.15,min(g.x,g.y));
   c=mix(c,mix(c+.09,c*.50,smoothstep(.10,.30,dot(c,vec3(.33)))),l*uGrid); o=vec4(c,1.); }`;
 export const VEIL = `${FRAME} uniform sampler2D uMap; ${LIT}
 void main(){ o=veil(at,smoothstep(.97,.6,texture(uMap,at/uSize).a)); }`;
@@ -218,10 +218,21 @@ in vec2 corner; in vec4 iBox, iMore; out vec2 uv, at, turn; out float tone, show
 void main(){ vec2 half_=iBox.zw*.5+.35, q=(corner*2.-1.)*half_; turn=iMore.xy; tone=iMore.z; show=fract(iMore.w)*1.0001; far=floor(iMore.w)/16.;
   at=iBox.xy+vec2(q.x*turn.x-q.y*turn.y,q.x*turn.y+q.y*turn.x); uv=q/iBox.zw+.5; vec2 c=(at-uView.xy)*uView.zw; gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0.,1.); }`;
 export const THING = `#version 300 es
-precision highp float; in vec2 uv, at, turn; in float tone, show, far; out vec4 o; uniform sampler2D uPic, uSurf, uNoise; uniform vec2 uSize, uTo, uSpan; uniform vec3 uSun, uSky; ${LIT}
+precision highp float; in vec2 uv, at, turn; in float tone, show, far; out vec4 o; uniform sampler2D uPic, uSurf, uNoise; uniform vec2 uSize, uTo, uSpan; uniform vec3 uSun, uSky; uniform float uShown; ${LIT}
 void main(){ vec2 e=smoothstep(vec2(-.001),vec2(.001),uv)*smoothstep(vec2(1.001),vec2(.999),uv); vec4 c=texture(uPic,uv)*e.x*e.y; vec3 s=texture(uSurf,uv).rgb;
   vec2 n=(s.xy-.5)*vec2(1.,-1.); n=vec2(n.x*turn.x-n.y*turn.y,n.x*turn.y+n.y*turn.x)*2.; vec3 N=normalize(vec3(n,sqrt(max(.06,1.-dot(n,n))))), L=normalize(vec3(uTo,1.5));
   vec2 off=uTo*(.07+far*.18); off=vec2(off.x*turn.x+off.y*turn.y,-off.x*turn.y+off.y*turn.x)/uSpan; vec2 v=uv+off; float sh=0.; 
   for(int i=0;i<6;i++){ float a=float(i)*1.047; vec2 w=v+vec2(cos(a),sin(a))*.075/uSpan; vec2 k=step(vec2(0.),w)*step(w,vec2(1.)); sh+=textureLod(uPic,w,2.).a*k.x*k.y; } sh=sh/6.*.55;
   vec3 b=c.rgb/max(c.a,.001); b=b*b*tone*(uSky*(.72+.28*N.z)+uSun*max(dot(N,L),0.)/L.z); b*=.8; b=sqrt(b/(1.+b*.40)*1.22); b=mix(b,b*b*(3.-2.*b),.26); b=shine(b,at);
-  o=vec4(b*c.a,c.a+sh*(1.-c.a))*show; }`;
+  o=vec4(b*c.a,c.a+sh*(1.-c.a))*show*uShown; }`;
+
+// Weather over everything: 1 mist, 2 rain, 3 snow. It moves with the map, lies in its light, and stays out of rooms whose roof is off.
+export const WEATHER = `${FRAME} uniform sampler2D uHouse; uniform float uTime, uFade[32]; uniform int uWeather; ${LIT}
+float rnd(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+void main(){ int place=int(texture(uHouse,at/uSize).r*255.+.5); float k=(place>127?uFade[place&127]:1.)*(.35+.65*seen(at)), a=0., w=fwidth(at.x), t=uTime; vec3 c=vec3(.93,.96,1.); if(k<.01) discard;
+  if(uWeather==1){ a=smoothstep(.40,.72,textureLod(uNoise,at*.026+vec2(t*.004,t*.0015),2.).r*.62+textureLod(uNoise,at*.068-vec2(t*.006,-t*.002),2.).g*.42)*.36+.06; c=vec3(.80,.84,.87); }
+  else for(int l=0;l<3;l++){ float f=float(l), s=uWeather==3?.75+f*.65:1.2+f*.8;
+    if(uWeather==3){ vec2 q=at*s+vec2(t*(.34-.06*f)+sin(t*.5+at.y*.4+f)*.16,-t*(.62-.08*f))+f*7.3; vec2 id=floor(q); float h=rnd(id+f*3.), h2=fract(h*57.), r=.022+.050*h2*h2; vec2 o2=fract(q)-.5-vec2(h-.5+sin(t*.9+h*40.)*.10,h2-.5)*.72; float soft=max(w*s,.012); a=max(a,smoothstep(r*1.5+soft,r*.2,length(o2*vec2(1.,1.+.35*sin(t+h*30.))))*(.85-.15*f)*step(.12,h)*min(1.,r/soft*1.6)); }
+    else { vec2 q=vec2(at.x+at.y*.22,at.y)*vec2(3.1,.62)*s; float col=floor(q.x), h=rnd(vec2(col,f)); q.y-=t*(5.2+2.*h)+h*9.; float h2=rnd(vec2(col,floor(q.y)+f*9.)); vec2 z=vec2(fract(q.x)-.5-(h2-.5)*.6,fract(q.y)); a=max(a,smoothstep(.045+w*2.*s,.0,abs(z.x))*smoothstep(.35,.95,z.y)*smoothstep(1.,.95,z.y)*step(.45,h2)*.38);
+      vec2 p=at*(.9+f*.5)+f*4.1, id=floor(p); float n=floor(t*1.4+rnd(id+f)), h3=rnd(id+n*.37), life=fract(t*1.4+rnd(id+f)); vec2 d=fract(p)-.5-vec2(h3-.5,fract(h3*31.)-.5)*.6; a=max(a,smoothstep(.022+w,.0,abs(length(d)-life*.16))*(1.-life)*step(.5,h3)*.42); c=vec3(.74,.82,.90); } }
+  a*=k; c=shine(c,at); o=vec4(c*a,a); }`;

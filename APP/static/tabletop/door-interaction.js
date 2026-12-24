@@ -40,7 +40,7 @@ export function doorMenu(object, menu, state = {}) {
     const current = state.presentation?.actors?.find(actor =>
       actor.entity_id === state.presentation.current_actor_id);
     if (current?.display_name) message += ` It is ${current.display_name}'s turn.`;
-    message += ` To ${operation.toLowerCase()} this door, the current fighter must be within 5 feet and have a free object interaction or an Action available.`;
+    message += ` To ${operation.toLowerCase()} this door, the current fighter must be within 5 feet, with no wall between, and have a free object interaction or an Action available.`;
     if (object.open) message += ' The opening must be clear of creatures and objects.';
   }
   return {message, options};

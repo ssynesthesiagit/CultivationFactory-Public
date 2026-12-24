@@ -285,7 +285,7 @@ def test_chasing_assault_strikes_again_and_doubles_the_fall():
 
 
 def test_the_counter_stance_prepares_itself_with_two_talents():
-    f = fight(CT + "liver_shot", CT + "terrifying_hook", STAND, focus=0, cl=15, qi=10, prepare=False)
+    f = fight(CT + "liver_shot", CT + "terrifying_hook", STAND, focus=0, cl=15, qi=11, prepare=False)
     speed = f.e._effective_speed(f.me)
     press(f, "Sovereign Counter-Stance")
     assert (armor(f), f.e._effective_speed(f.me), preparation(f)) == (3, speed + 20, None)

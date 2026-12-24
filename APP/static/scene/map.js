@@ -122,14 +122,14 @@ export function sceneMap(map, catalog, terrainZones = []) {
     const set = roofSettings(region, map.roofs), wall = region.wall_height_ft / 5;
     masses.push({kind: "roof", canopy: true, look: (roofs.get(set.style) || roofs.get("grey")).id, rooms: region.cells, cells: region.footprint.filter(c => !open.has(c.join())), base: wall, high: Math.max(set.height_ft / 5 - wall, .6)});
   }
-  return {width, height, ground: base.id, features, props: out, masses, houses, flow: [1, .25],
+  return {width, height, weather: map.ambient?.weather, ground: base.id, features, props: out, masses, houses, flow: [1, .25],
     walls: strips.map(s => ({id: (walls.get(s.look) || walls.get("grey_brick") || catalog.walls[0]).id, from: s.from, to: s.to}))};
 }
 
 // The prop that stands for a placed object, turned and sized for its own squares.
 export function thing(object, props) {
   const whole = props.get(object.kind) || props.get("crate"), p = object.destroyed ? props.get(whole.broken || "rubble") : whole, long = Math.max(p.w, p.h), width = object.width || 1, height = object.height || 1;
-  const row = {look: p.id, x: object.x + width / 2 + (object.offsetX || 0), y: object.y + height / 2 + (object.offsetY || 0), rot: object.rotation || 0,
+  const row = {look: p.id, broken: Boolean(object.destroyed), x: object.x + width / 2 + (object.offsetX || 0), y: object.y + height / 2 + (object.offsetY || 0), rot: object.rotation || 0,
     variant: Math.floor(random(object.x, object.y, 9) * 9), scale: object.natural ? 1 : Math.min(1.35, Math.max(width, height) * (/door|gate|window/.test(p.id) ? 1 : 1.12) / long) * (object.objectScale || 1)};
   if (object.open && /door|gate/.test(p.id)) {   // the leaf swings a quarter turn about its hinge
     const turn = row.rot * Math.PI / 180, half = long * row.scale / 2, c = Math.cos(turn), s = Math.sin(turn);

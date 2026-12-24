@@ -2665,6 +2665,21 @@
         "grants": {}
       },
       {
+        "id": "flowing+air",
+        "name": "Flowing Air",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+air",
+        "name": "Sheltering Air",
+        "grants": {}
+      },
+      {
+        "id": "expansive+air",
+        "name": "Expansive Air",
+        "grants": {}
+      },
+      {
         "id": "resistant+earth+bludgeoning",
         "name": "Resistant Earth: Bludgeoning",
         "grants": {}
@@ -2685,6 +2700,21 @@
         "grants": {}
       },
       {
+        "id": "flowing+earth",
+        "name": "Flowing Earth",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+earth",
+        "name": "Sheltering Earth",
+        "grants": {}
+      },
+      {
+        "id": "expansive+earth",
+        "name": "Expansive Earth",
+        "grants": {}
+      },
+      {
         "id": "resistant+fire+fire",
         "name": "Resistant Fire: Fire",
         "grants": {}
@@ -2697,6 +2727,21 @@
       {
         "id": "driving+fire",
         "name": "Driving Fire",
+        "grants": {}
+      },
+      {
+        "id": "flowing+fire",
+        "name": "Flowing Fire",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+fire",
+        "name": "Sheltering Fire",
+        "grants": {}
+      },
+      {
+        "id": "expansive+fire",
+        "name": "Expansive Fire",
         "grants": {}
       },
       {
@@ -2720,6 +2765,21 @@
         "grants": {}
       },
       {
+        "id": "flowing+ice",
+        "name": "Flowing Ice",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+ice",
+        "name": "Sheltering Ice",
+        "grants": {}
+      },
+      {
+        "id": "expansive+ice",
+        "name": "Expansive Ice",
+        "grants": {}
+      },
+      {
         "id": "resistant+lightning+lightning",
         "name": "Resistant Lightning: Lightning",
         "grants": {}
@@ -2737,6 +2797,21 @@
       {
         "id": "driving+lightning",
         "name": "Driving Lightning",
+        "grants": {}
+      },
+      {
+        "id": "flowing+lightning",
+        "name": "Flowing Lightning",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+lightning",
+        "name": "Sheltering Lightning",
+        "grants": {}
+      },
+      {
+        "id": "expansive+lightning",
+        "name": "Expansive Lightning",
         "grants": {}
       },
       {
@@ -2760,6 +2835,21 @@
         "grants": {}
       },
       {
+        "id": "flowing+magma",
+        "name": "Flowing Magma",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+magma",
+        "name": "Sheltering Magma",
+        "grants": {}
+      },
+      {
+        "id": "expansive+magma",
+        "name": "Expansive Magma",
+        "grants": {}
+      },
+      {
         "id": "resistant+metal+slashing",
         "name": "Resistant Metal: Slashing",
         "grants": {}
@@ -2780,6 +2870,21 @@
         "grants": {}
       },
       {
+        "id": "flowing+metal",
+        "name": "Flowing Metal",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+metal",
+        "name": "Sheltering Metal",
+        "grants": {}
+      },
+      {
+        "id": "expansive+metal",
+        "name": "Expansive Metal",
+        "grants": {}
+      },
+      {
         "id": "resistant+water+bludgeoning",
         "name": "Resistant Water: Bludgeoning",
         "grants": {}
@@ -2797,6 +2902,21 @@
       {
         "id": "driving+water",
         "name": "Driving Water",
+        "grants": {}
+      },
+      {
+        "id": "flowing+water",
+        "name": "Flowing Water",
+        "grants": {}
+      },
+      {
+        "id": "sheltering+water",
+        "name": "Sheltering Water",
+        "grants": {}
+      },
+      {
+        "id": "expansive+water",
+        "name": "Expansive Water",
         "grants": {}
       }
     ]
@@ -5255,5 +5375,21 @@
       "field": "spirit_natures"
     },
     "options_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+  },
+  "insight.field-refinement-doctrine": {
+    "source_id": "insight.field-refinement-doctrine",
+    "name": "Field Refinement Doctrine",
+    "options": [
+      {
+        "id": "movement",
+        "name": "Refined Domain Armament: moves 10 feet farther",
+        "grants": {}
+      },
+      {
+        "id": "range",
+        "name": "Refined Domain Armament: 10 feet more range",
+        "grants": {}
+      }
+    ]
   }
 }

@@ -81,7 +81,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
     loadConditionInfo: async () => {}, closeChoice() {}, history: {replaceState() {}}, tabletopUrl: mid => mid,
     loadSeats: async () => {}, render(state) { ctx.app.state = state; ctx.app.menu = state.menu || null; },
     rememberFogView: () => true, clearTimeout() {}, hint() {}, squareFogDebug: () => false,
-    board: {setTokens() {}, setZones() {}, setHighlights() {}, setMovementExplanation() {}, setFog() {}},
+    board: {wipe() {}, setTokens() {}, setZones() {}, setHighlights() {}, setMovementExplanation() {}, setFog() {}},
     ...renderBindings,
     appendTableLine() {}, appendFeed() {}, scheduleAutoPlay: () => calls.push('autoplay'),
     eventsThroughState: async events => events, playEvents: async () => {},

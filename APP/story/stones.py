@@ -19,12 +19,13 @@ from . import book, great, mortal, pace, treasures
 from .world import DAY, clock_label
 
 INSIDE = ("thing", "alive", "light", "grey")
-ODDS = ((.04, .05), (.06, .05), (.1, .06), (.14, .07), (.18, .08), (.22, .1))  # of a thing and of something alive, from the cheapest bed to the dearest
+BEDS = ((.04, .05, 0), (.06, .05, 0), (.1, .06, 0), (.14, .07, 0), (.18, .08, 0), (.22, .1, 1))  # from the cheapest to the dearest: how often there is a thing in a stone, how often something alive, and the grade of the things
 LIGHT = .3
 TRUE = 2 / 3  # how often a sign or the listener is right
-VEIN = 1 / 12  # one light in twelve is a vein that makes its owner rich
-OFFERED = (.55, .85)  # of what the first cut makes of a stone, for whoever does not dare to go on
-MADE = 4 / 5  # what somebody made is from before, most of the time
+VEIN = 1 / 20  # one light in twenty is a vein that makes its owner rich
+OFFERED = (.5, .8)  # of what the first cut makes of a stone, for whoever does not dare to go on
+MADE = 9 / 10  # what somebody made is from before, most of the time; the rest is of the Bible's kinds, and may be anything
+LUCK = 1 / 10  # that it is a grade better than what else comes from there
 FEE = "1 ST"
 HEARS = {"thing": "something that has edges", "alive": "something that holds its breath", "light": "water, far off", "grey": "gravel"}
 
@@ -68,12 +69,12 @@ def bench(scene) -> list[dict]:
     """The stones on the blocks today, dearer and dearer, without those that have been sold."""
     world, has, today = scene.world, _written(scene.land["key"]), scene.world.now // DAY
     dice, signs, out = random.Random(f"{world.reign} stones {today}"), has["Signs"], []
-    for skin, bed, (thing, alive) in zip(dice.sample(list(has["Skins"]), len(ODDS)), has["Beds"], ODDS):
+    for skin, bed, (thing, alive, grade) in zip(dice.sample(list(has["Skins"]), len(BEDS)), has["Beds"], BEDS):
         inside = dice.choices(INSIDE, (thing, alive, LIGHT, 1 - thing - alive - LIGHT))[0]
         others = [each for each in INSIDE if each != inside]
         true, lies, (name, cost) = dice.sample(signs[inside], 3), dice.sample([sign for each in others for sign in signs[each]], 2), bed.split(" | ")
         seen = [sign if dice.random() < TRUE else lie for sign, lie in zip(true, lies)]
-        out.append({"name": skin, "look": has["Skins"][skin][0], "bed": name, "about": has["Beds"][bed][0], "inside": inside, "price": int(float(f"{int(cost) * dice.uniform(.8, 1.3):.1g}")),
+        out.append({"name": skin, "look": has["Skins"][skin][0], "bed": name, "about": has["Beds"][bed][0], "inside": inside, "grade": grade, "price": int(float(f"{int(cost) * dice.uniform(.8, 1.3):.1g}")),
                     "seen": ". ".join(sign[0].upper() + sign[1:] for sign in seen), "hidden": true[2], "hears": HEARS[inside if dice.random() < TRUE else dice.choice(others)]})
     return [stone for stone in out if stone["name"] not in _sold(world, today)]
 
@@ -204,12 +205,12 @@ def cut(scene, marks: list[dict], sold: bool = False) -> str:
         world.feels(by["id"], one["id"], -1, f"bought {name} from them at {land['at']}, and it was gravel")
     if inside == "light":
         inside = "vein" if mortal.chance.random() < VEIN else inside
-        worth = max(1, int(float(f"{stone['price'] * mortal.chance.uniform(*((12, 25) if inside == 'vein' else (.4, 2))):.2g}")))
+        worth = max(1, int(float(f"{stone['price'] * mortal.chance.uniform(*((12, 25) if inside == 'vein' else (.3, 1.6))):.2g}")))
         if not sold:
             scene.on_coin(marks, one["name"], f"+{worth} CC", f"for the crystal in {name}")
     if inside == "thing":
         there = treasures.there(world)
-        what = treasures.draw(mortal.chance, 0, "strange", there) if mortal.chance.random() < MADE else treasures.draw(mortal.chance, one["body"]["level"], taken=there)
+        what = treasures.draw(mortal.chance, 0, "strange", there) if mortal.chance.random() < MADE else treasures.draw(mortal.chance, stone["grade"], taken=there, luck=LUCK)
         world.learns(scene.ids, treasures.lay(world, what, owner["id"], scene.land["key"]))
         if not sold:
             marks.append({"type": "got", "text": f"{one['name']} now carries: {what['name']}"})

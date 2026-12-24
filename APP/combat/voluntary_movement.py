@@ -14,6 +14,8 @@ require sight.
 
 from typing import Any
 
+from .history_feed import note
+
 
 def _blocking_conditions():
     """Condition name -> whether its rule also needs that source in sight."""
@@ -22,6 +24,29 @@ def _blocking_conditions():
     return {name: bool(rule.get("no_approach_requires_source_visible"))
             for name, rule in (rules()["conditions"] or {}).items()
             if isinstance(rule, dict) and rule.get("no_approach")}
+
+
+def turned_back(engine, actor, candidate):
+    """The walk it really takes: under a rule ``turns_back_ft`` its first of each turn leads up to that far the opposite way instead."""
+    from .gate2_runtime_models import Position
+    from .typed_executor import condition_rules
+
+    feet = max((int(rule["turns_back_ft"]) for rule in condition_rules(actor) if rule.get("turns_back_ft")), default=0)
+    path = candidate.canonical_path
+    if not feet or len(path) < 2 or actor.turn_flags.get("turned_back"):
+        return candidate
+    actor.turn_flags["turned_back"] = True
+    start, end = path[0], path[-1]
+    step_x, step_y = (start.x > end.x) - (start.x < end.x), (start.y > end.y) - (start.y < end.y)
+    back, size = [start], engine.grid.square_size_ft
+    while len(back) * size <= feet and back[-1].x + step_x >= 0 and back[-1].y + step_y >= 0:
+        square = Position(x=back[-1].x + step_x, y=back[-1].y + step_y, z=start.z)
+        if not engine.grid.volume_step_legal(back[-1], square, occupied_cells=engine._occupied_volumes_except(actor.entity_id),
+                                             footprint=engine._footprint(actor)):
+            break
+        back.append(square)
+    note(engine, "RULE:TURNED_BACK", actor, f"{actor.display_name} is turned around and walks {(len(back) - 1) * size} feet the other way.", ())
+    return candidate.model_copy(update={"canonical_path": tuple(back), "destination": back[-1], "movement_cost_ft": (len(back) - 1) * size})
 
 
 def nearest_foes(engine, actor, at=None):

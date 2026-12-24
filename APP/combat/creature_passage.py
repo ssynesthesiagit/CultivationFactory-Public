@@ -11,6 +11,8 @@ grant covers the whole footprint outright, and a voxel several grants cover
 keeps the cheapest cost.
 """
 from .motion import passage
+from .relations import ALLY, relation
+from .source_compilation import has_trait
 from .movement_passage import free_through, passable
 from .movement_routes import route_permission
 
@@ -27,6 +29,8 @@ def grants(engine, mover, occupant, *, preview=False):
     A None scope means the whole occupied footprint. Order carries no meaning:
     grants union rather than compete. ``preview`` no longer adds grants.
     """
+    if solid(mover) and relation(engine, mover, occupant) != ALLY and has_trait(engine, occupant, 'bars_incorporeal'):
+        return []
     out = []
     if passable(engine, mover, occupant):
         out.append(('free' if free_through(engine, mover, occupant) else 'difficult', None))

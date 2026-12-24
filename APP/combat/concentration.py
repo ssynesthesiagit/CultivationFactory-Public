@@ -200,10 +200,12 @@ def _made_by(sequence: int | None, ending: int | None, starts: list[int]) -> boo
 def end_conditions(engine: Any, actor: Any, source: str, ending: int | None, reason: str) -> None:
     """Take off the conditions that last as long as this copy does (expires_on CONCENTRATION_END), wherever they are filed;
     another copy of the same technique keeps its own."""
-    starts = copies(actor, source, ending)
+    from .blessings import PREFIX
+
+    starts, button = copies(actor, source, ending), f"{PREFIX}{source}."  # a button of the technique makes them too
     for other in list(engine.state.actors.values()):
         for iid, row in list(other.conditions.items()):
-            if row.source_definition_id == source and row.expires_on == "CONCENTRATION_END" and _made_by(made_at(iid, row), ending, starts):
+            if (row.source_definition_id == source or row.source_definition_id.startswith(button)) and row.expires_on == "CONCENTRATION_END" and _made_by(made_at(iid, row), ending, starts):
                 engine._remove_condition_instance(other, iid, source, actor_id=actor.entity_id,
                     payload={"instance_id": iid, "reason": reason}, expected=row)
 

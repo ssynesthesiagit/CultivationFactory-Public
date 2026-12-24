@@ -11185,20 +11185,43 @@
       "diseased",
       "poisoned",
       "paralyzed",
-      "slowed"
+      "slowed",
+      "numb",
+      "weakened",
+      "crippled",
+      "system_sealed_*"
+     ],
+     "categories": [
+      "speed"
      ],
      "choose_instance": true,
-     "check": {
-      "name": "Cultivation Check"
-     },
+     "spares_secret": true,
+     "seal_as": "sealed_affliction",
      "by_cl_gap": [
       [
        1,
        "end"
       ],
       [
+       0,
+       {
+        "check": {
+         "name": "Cultivation Check"
+        },
+        "on_failure": "suppress",
+        "until": "actor_start"
+       }
+      ],
+      [
        -20,
-       1
+       {
+        "check": {
+         "name": "Cultivation Check"
+        },
+        "on_success": "suppress",
+        "success_rounds": 10,
+        "on_failure": "suppress"
+       }
       ]
      ]
     }
@@ -11214,7 +11237,7 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -11223,7 +11246,138 @@
     "text": "One willing creature"
    },
    "modifier": null,
-   "answers": []
+   "answers": [
+    {
+     "name": "Physician Bears the Pain",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 2
+       }
+      ]
+     ],
+     "after": "condition_applied",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally within 30 feet gains a bodily condition",
+      "trigger_reading": {
+       "kind": "ally_condition_gained",
+       "range_ft": 30,
+       "conditions": [
+        "bleeding",
+        "blinded",
+        "deafened",
+        "diseased",
+        "poisoned",
+        "paralyzed",
+        "slowed",
+        "numb",
+        "weakened",
+        "crippled"
+       ]
+      }
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Physician Bears the Pain",
+       "count": 1,
+       "options": [
+        {
+         "label": "Take the condition on yourself",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "latest": true,
+           "on_success": "take",
+           "whole": true
+          }
+         ]
+        },
+        {
+         "label": "It ends with the ally's next turn (lower Source CL)",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "latest": true,
+           "by_cl_gap": [
+            [
+             1,
+             {
+              "on_success": "shorten"
+             }
+            ],
+            [
+             -20,
+             0
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Redirect Affliction",
+     "economy": "action",
+     "state": "sealed_affliction",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "any_creature",
+      "text": "One creature",
+      "requires_state": "team|hit this turn"
+     },
+     "effects": [
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "states": [
+        "enemy"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "unseal",
+           "state": "sealed_affliction"
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "unseal",
+         "state": "sealed_affliction"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.meridian_physician.feature.nine_needle_diagnosis": {
    "text_sha256": "161757406e5c6e0c6ee0b0b453c3a4dc3e8c2033fc0c42d2b068d50062d8ff4d",
@@ -11573,11 +11727,88 @@
        ]
       },
       {
-       "type": "gain_resource",
+       "type": "if_target_state",
        "applies_to": "target",
-       "flat": 1,
-       "resource_id": "cp",
-       "once_per_scene": true
+       "conditions": [
+        "state.spark_restored"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "gain_resource",
+         "applies_to": "target",
+         "flat": 1,
+         "resource_id": "cp"
+        },
+        {
+         "type": "state",
+         "name": "spark_restored",
+         "label": "Spark already restored this scene",
+         "applies_to": "target",
+         "duration": "until_end_of_scene"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Stabilize Circulation",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "if_target_state",
+       "applies_to": "target",
+       "conditions": [
+        "state.circulation_treated"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "state",
+         "name": "steady_circulation",
+         "label": "Stabilize Circulation",
+         "applies_to": "target",
+         "duration": "until_end_of_scene",
+         "rule": {
+          "spares_empty_pool": true
+         }
+        },
+        {
+         "type": "state",
+         "name": "circulation_treated",
+         "label": "Circulation already stabilized this scene",
+         "applies_to": "target",
+         "duration": "until_end_of_scene"
+        }
+       ]
       }
      ]
     }
@@ -11595,7 +11826,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -11618,8 +11849,31 @@
      },
      "effects": [
       {
-       "type": "read_creature",
-       "applies_to": "target"
+       "type": "if_target_state",
+       "applies_to": "target",
+       "states": [
+        "enemy"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "read_creature",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "read_creature",
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     }
@@ -12334,9 +12588,9 @@
            "condition_data": {
             "label": "Wandering Sword-Saint",
             "rule": {
-             "speed_delta": 10,
              "attacked_with_opportunity": "DISADVANTAGE"
-            }
+            },
+            "speed_delta": 10
            }
           },
           {
@@ -13164,9 +13418,9 @@
              "condition_data": {
               "label": "Wandering Sword-Saint",
               "rule": {
-               "speed_delta": 10,
                "attacked_with_opportunity": "DISADVANTAGE"
-              }
+              },
+              "speed_delta": 10
              }
             },
             {
@@ -14218,10 +14472,10 @@
          "condition_data": {
           "label": "Wandering Sword-Saint",
           "rule": {
-           "speed_delta": 10,
            "attacked_with_opportunity": "DISADVANTAGE"
           },
-          "lasts_while": "ten_thousand_lives_domain"
+          "lasts_while": "ten_thousand_lives_domain",
+          "speed_delta": 10
          }
         },
         {
@@ -15294,9 +15548,9 @@
          "condition_data": {
           "label": "Wandering Sword-Saint",
           "rule": {
-           "speed_delta": 10,
            "attacked_with_opportunity": "DISADVANTAGE"
-          }
+          },
+          "speed_delta": 10
          }
         },
         {
@@ -16545,9 +16799,9 @@
            "condition_data": {
             "label": "Wandering Sword-Saint",
             "rule": {
-             "speed_delta": 10,
              "attacked_with_opportunity": "DISADVANTAGE"
-            }
+            },
+            "speed_delta": 10
            }
           },
           {

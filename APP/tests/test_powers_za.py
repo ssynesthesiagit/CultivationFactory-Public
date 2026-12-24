@@ -1,9 +1,10 @@
 """Domains, seals, furnaces, fate and dragon veins: the general rules they share, each checked once through a real ability."""
 import pytest
 
-from combat import zones
+from combat import typed_executor, zones
 from combat.effect_endings import remove_instance
 from combat.gate2_runtime_models import Position
+from combat.on_hit_data import roll_aspect
 from tests.foundation_fight import ALLY, FOE, ME, Fight, mechanics, ready, script, use
 from tests.test_powers_points_masks import choose
 
@@ -120,6 +121,24 @@ def test_a_field_that_ends_still_knows_who_stood_in_it(monkeypatch):
     script(f.e, [1] * 80)
     f.e._end_concentration(f.me, "FAILED_DAMAGE_CHECK")
     assert hurt(f.e.events[start:], FOE)
+
+
+def test_two_areas_that_weaken_checks_against_themselves_count_once():
+    """check_bonus keyed by an area's name: read only for a check against that area, and one name counts once where two overlap."""
+    f = fight("dragon_vein_geomancer")
+    press(f, "Read the Dragon Vein: Earth Circuit at 5,7")
+    press(f, "Imperial Dragon Vein at 6,8")
+    f.foe.position = Position(x=5, y=7)
+    ready(f.e)
+    f.e.legal_candidates()
+    any_action = next(iter(f.e.action_catalog.values()))
+    claimed = [c for c in f.foe.conditions.values() if c.data.get("name") == "Claimed Ground"]
+    bonuses = []
+    for area in (["imperial anchor"], ()):
+        context = typed_executor.Context(f.e, f.foe, any_action, None, {"source": "test:probe", "numbers": {"pb": 4, "key_mod": 2}}, [], None, {})
+        script(f.e, [10, 3, 3])
+        bonuses.append(roll_aspect(context, "Cultivation Check", 15, {"area": area}).total)
+    assert (len(claimed) > 1, bonuses) == (True, [13, 16])
 
 
 def test_flight_goes_to_whoever_the_ability_is_used_on():

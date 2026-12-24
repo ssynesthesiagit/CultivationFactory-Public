@@ -6,7 +6,6 @@ import subprocess
 import pytest
 
 from combat import effect_cover, targeting
-from combat.canonical import canonical_sha256
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate5_service import CombatService
 from combat.map_heights import DEFAULTS, scenery_height_ft
@@ -57,8 +56,6 @@ def yard(tmp_path, key, altitude):
     assert saved == reloaded
     for bundle in bundles:
         bundle['actor_template'].update(fly_speed_ft=30, hover=True)
-        bundle.pop('bundle_sha256')
-        bundle['bundle_sha256'] = canonical_sha256(bundle)
     mid = combat._finish_factory_match(bundles, ids, {ids[0]: 'team:a', ids[1]: 'team:b'},
         {ids[0]: {'x': 2, 'y': 3, 'z': altitude // 5}, ids[1]: {'x': 5, 'y': 3, 'z': altitude // 5}},
         to_battlefield(reloaded), [ids[0]], [ids[1]], control_modes={aid: 'MANUAL' for aid in ids},

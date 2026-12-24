@@ -2068,11 +2068,6 @@
             {
              "type": "remove_condition",
              "applies_to": "self",
-             "condition": "state.monster_hide"
-            },
-            {
-             "type": "remove_condition",
-             "applies_to": "self",
              "condition": "state.monster_eyes"
             },
             {
@@ -2114,11 +2109,6 @@
              "type": "remove_condition",
              "applies_to": "self",
              "condition": "state.monster_climb"
-            },
-            {
-             "type": "remove_condition",
-             "applies_to": "self",
-             "condition": "state.monster_hide"
             },
             {
              "type": "remove_condition",
@@ -2191,11 +2181,22 @@
              "condition": "state.monster_horns"
             },
             {
-             "type": "state",
-             "name": "monster_hide",
-             "label": "Borrow the Monster's Shape: +1 AC without armor",
-             "applies_to": "self",
-             "duration": "until_long_rest"
+             "type": "if_target_state",
+             "states": [
+              "not armored"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "monster_shape",
+               "applies_to": "self",
+               "duration": "until_long_rest",
+               "condition_data": {
+                "label": "Borrow the Monster's Shape: +1 AC without armor",
+                "ac": 1
+               }
+              }
+             ]
             }
            ]
           },
@@ -2216,11 +2217,6 @@
              "type": "remove_condition",
              "applies_to": "self",
              "condition": "state.monster_swim"
-            },
-            {
-             "type": "remove_condition",
-             "applies_to": "self",
-             "condition": "state.monster_hide"
             },
             {
              "type": "remove_condition",
@@ -2274,11 +2270,6 @@
             {
              "type": "remove_condition",
              "applies_to": "self",
-             "condition": "state.monster_hide"
-            },
-            {
-             "type": "remove_condition",
-             "applies_to": "self",
              "condition": "state.monster_eyes"
             },
             {
@@ -2328,11 +2319,6 @@
             {
              "type": "remove_condition",
              "applies_to": "self",
-             "condition": "state.monster_hide"
-            },
-            {
-             "type": "remove_condition",
-             "applies_to": "self",
              "condition": "state.monster_eyes"
             },
             {
@@ -2371,11 +2357,6 @@
              "type": "remove_condition",
              "applies_to": "self",
              "condition": "state.monster_swim"
-            },
-            {
-             "type": "remove_condition",
-             "applies_to": "self",
-             "condition": "state.monster_hide"
             },
             {
              "type": "remove_condition",

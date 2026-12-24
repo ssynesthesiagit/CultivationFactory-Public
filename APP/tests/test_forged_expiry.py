@@ -153,3 +153,16 @@ def test_ignore_resistance_leaves_nothing_on_the_target(form, primary):
     _end_turn(engine)
     _end_turn(engine)
     assert _committed(engine, foe, 20, "FIRE", "src.palm", ME) == 10
+
+
+def test_a_ward_forged_from_a_weapon_talent_resists_that_weapons_kinds():
+    """Catches: a Ward whose Primary deals its weapon's own damage and that resists nothing."""
+    from tests.foundation_fight import Fight
+    from tests.h1_support import mechanics
+    primary = "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#circle_cleaving_saber"
+    technique = {**_technique("ward"), "primary_aspect_effect": {"talent_id": primary}}
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao", "name": "Dao", "quantity": 1}]}}
+    f = Fight([], cl=5, kit=kit)
+    typed_executor.run_effects(_ctx(f.e, f.me, f.ally), forged.mechanic_for(technique, mechanics())["effects"])
+    f.ally.temporary_hp = 0
+    assert [_committed(f.e, f.ally, 20, kind) for kind in ("SLASHING", "FIRE")] == [10, 20]

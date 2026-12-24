@@ -95,7 +95,8 @@
   "condition:typed.blinded"
  ],
  "grants": {
-    "tianxia.treasure.wondrous.301.spectacles_of_the_late_magistrate": {"when": "always", "senses": [{"sense": "truesight", "range_ft": 30, "against_kinds": ["ghost"]}]},
+    "tianxia.treasure.armor_enhancement.dark_sight_visor": {"when": "always", "senses": [{"sense": "darkvision", "range_ft": 60, "or_add_ft": 30}]},
+  "tianxia.treasure.wondrous.301.spectacles_of_the_late_magistrate": {"when": "always", "senses": [{"sense": "truesight", "range_ft": 30, "against_kinds": ["ghost"]}]},
   "BLOOD_BASE_BLOODSENSE": {
    "when": "always",
    "senses": [

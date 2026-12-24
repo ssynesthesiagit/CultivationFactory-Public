@@ -75,6 +75,7 @@ RUNNABLE_KINDS = frozenset({
     "turn_start", "turn_end", "mark_applied", "effect_ended",
     # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
     "pool_gained",
+    "pool_raised",  # a named pool went up, however ("when you would gain Corruption"); "amount" is what it gained. on_event rows only.
     "save_forced",  # it makes a creature save, before the roll
     "pool_full",  # it would gain a point of a pool that is at its maximum
     "delivered",  # an attack carried a technique to its target ("conducts"). on_event rows only.

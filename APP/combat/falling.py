@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from . import damage_context
 from .flight import profile
 from .gate2_runtime_models import DiceSpec, Position
+from .movement_passage import incapacitated
 from .read_queries import shared_query
 from .space import point
 
@@ -173,7 +174,8 @@ def cushion(engine, actor, distance, less_by="fall_damage_less"):
         feet, less = max(feet, value("fall_ignored_ft")), less + value(less_by)
     for row in _traits(engine, actor, "safe_fall"):
         feet = max(feet, row["distance_ft"] if row.get("first") else distance if distance <= row["distance_ft"] else 0)
-    less += sum(row["per_cl"] * cultivation_level(engine, actor) for row in _traits(engine, actor, less_by))
+    for row in _traits(engine, actor, less_by):
+        less += row.get("per_cl", 0) * cultivation_level(engine, actor) + formula_value(row.get("amount", 0), numbers_of(engine, actor))[0]
     return feet, less
 
 
@@ -333,6 +335,8 @@ def _fall(engine, actor, cause, intent, dice=None):
     destination = actor.position
     came_down(engine, actor, distance)
     _, immune, upright = settings(actor)
+    from .source_compilation import _traits
+    upright = upright or any(_traits(engine, actor, "lands_upright")) and not incapacitated(actor)
     amount = 0
     if not immune:
         from .typed_executor import condition_rules

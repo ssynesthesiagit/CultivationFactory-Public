@@ -34,10 +34,13 @@ def fill(row, pick, grants=None):
     for name, value in grants.items():
         text = text.replace(f"${name}", value)
 
+    def stays(item):
+        return not isinstance(item, dict) or not item.get("pick") or made & {*item["pick"].split()}
+
     def kept(value):
         if isinstance(value, list):
-            return [kept(item) for item in value if not isinstance(item, dict) or not item.get("pick") or made & {*item["pick"].split()}]
-        return {key: kept(item) for key, item in value.items()} if isinstance(value, dict) else value
+            return [kept(item) for item in value if stays(item)]
+        return {key: kept(item) for key, item in value.items() if stays(item)} if isinstance(value, dict) else value
 
     return kept(json.loads(text.replace("$pick", pick).replace("$PICK", pick.upper())))
 
