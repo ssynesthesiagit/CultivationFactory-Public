@@ -27,7 +27,7 @@ def pytest_configure(config):
 # the connection immediately -- a caller that already handles a refused
 # connection (that one does) degrades gracefully; nothing should rely on
 # reaching it.
-_BLOCKED_LIVE_MODEL_PORTS = {11448, 11434, 8187, 8188}  # the last two are the Story's
+_BLOCKED_LIVE_MODEL_PORTS = {11448, 11434, 11449, 8187, 8188}  # Qwen on Tabik and here, the embeddings
 _real_socket_connect = socket.socket.connect
 _real_socket_connect_ex = socket.socket.connect_ex
 

@@ -17,7 +17,7 @@ export function sessionToken() {
 
 export class ApiError extends Error {
   constructor(message, code, status, validationErrors = null, requestBody = null, path = "") {
-    super(playerError({code, status, validationErrors, requestBody, path}));
+    super(playerError({code, status, validationErrors, requestBody, path, message}));
     this.diagnosticMessage = message;
     this.code = code;
     this.status = status;

@@ -117,7 +117,6 @@ APP/tests/test_grow1_abilities.py	Ability changes recompute every derived score	
 APP/tests/test_grow1_respec_review.py	Respec preserves earned score increases through reloads	APP/combat/tabletop_service.py:add_ability
 APP/tests/test_grow2_campaign.py	Campaign insights and arts persist and leave the character file as it was	APP/combat/tabletop_service.py:add_insight
 APP/tests/test_grow3_levelup.py	Level ups persist, project and undo exactly	APP/combat/tabletop_service.py:level_up
-APP/tests/test_grow4a_multipath.py	Second Path added at current level with source	APP/combat/table_levelup.py:prepare
 APP/tests/test_grow5b_cinder_touch.py	Cinder Touch adds PB fire damage once per turn	APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:1505
 APP/tests/test_grow5b_method.py	Method switch previews, commits and undoes cleanly	APP/combat/tabletop_service.py:change_method
 APP/tests/test_grow5_foundation.py	Foundation acquired at level five through table	APP/combat/table_levelup.py:prepare
@@ -570,7 +569,7 @@ APP/tests/test_powers_yb.py	Hiding, traps, theft, climbing on a bigger foe, Init
 APP/tests/test_powers_yf.py	Darkness, death, sleep, illusion and star powers: hiding in the dark, sleep that ends on damage, halved techniques	APP/authority/bible/02_aspects_of_the_dao/15_dark.md
 APP/tests/test_powers_yd.py	Ground, made walls, metal and wax things, Smoke and Glass answers act as printed, one test per shared rule	APP/combat/terrain_patches.py; APP/combat/zones.py; APP/combat/carry.py; APP/combat/technique_interception.py
 APP/tests/create_draft.test.mjs	The new character page: an art takes the lowest place it fits, AI and dice leave what the player keeps, dropped picks free their place	APP/static/create/draft.js
-APP/tests/test_creation_mind.py	Whatever the local AI writes inside the shape it is given becomes a whole, legal draft; silver buys only what it can pay for; a finished fighter leaves at home what it cannot carry into a fight	APP/creation/mind.py; APP/creation/walk.py; APP/creation/make.py
+APP/tests/test_creation_mind.py	Whatever the local AI writes inside the shape it is given becomes a whole, legal draft; silver buys only what it can pay for; a finished fighter leaves at home what it cannot carry into a fight; levels are gained by the same walk and taken back whole	APP/creation/mind.py; APP/creation/walk.py; APP/creation/make.py; APP/creation/climb.py
 APP/tests/test_powers_zf.py	Shared rules behind the Insights, each checked once: a death put off, a place held against named things, a spotter, a paid Concentration, cheaper techniques, options only for rolls	APP/combat/typed_executor.py; APP/combat/typed_reactions.py; APP/combat/factory_compiler.py; APP/combat/life_state.py; APP/combat/cost_reductions.py
 APP/tests/test_powers_zg.py	Barriers saved as they break, servants of the dead, solid ground, answered shots, a leap's shove, an option that needs a shield: each shared rule once	APP/combat/effect_cover.py; APP/combat/summons.py; APP/combat/creature_passage.py; APP/combat/typed_executor.py
 APP/tests/test_powers_za.py	Areas that grow, rolls decided beforehand, counted marks, full pools, fields that remember who stood in them, answers that wait for a form: each shared rule once	APP/combat/zones.py; APP/combat/d20_rewrite.py; APP/combat/effect_endings.py; APP/combat/typed_reactions.py

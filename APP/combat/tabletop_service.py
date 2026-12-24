@@ -2912,9 +2912,8 @@ class TabletopService:
             "body_refining_key_abilities": key_choices,
             "pending_feature_choices": feature_choices.acquisition_menu(sheet),
             "known_feature_choices": feature_choices.known_acquisitions(sheet),
-            "level_up": {**table_levelup.planning_menu(sheet, talents, saved, self._catalog_insights(),
-                                                       primary_method_id=primary_method_id),
-                         "built": table_levelup.built_levels(base)},
+            "level_up": {"pending_feature_choices": table_levelup.pending_feature_choices(sheet),
+                         "history": table_levelup.gained_levels(saved), "built": table_levelup.built_levels(base)},
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
             "source_learning": [],
@@ -3157,21 +3156,14 @@ class TabletopService:
         return self.advancement(project_id, primary_method_id=restored_method_id)
 
     @serialized_write
-    def level_up(self, project_id: str, choices: dict[str, Any], *, primary_method_id: str = "") -> dict[str, Any]:
-        """Validate all choices and calculations before one growth-record commit."""
+    def level_up(self, project_id: str, choices: dict[str, Any]) -> dict[str, Any]:
+        """The next level of somebody in the Story: every choice is checked before the one growth record is saved."""
         from . import table_advance, table_levelup
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-        base = self.combat._factory_owner_sheet(project_id, apply_table=False)
-        sheet = self.combat._factory_owner_sheet(project_id)
-        proposed = saved
-        levels = choices.get("levels") or [choices]
-        if levels[0].get("cl") != choices.get("cl"):
-            table_levelup.reject("The first level must match the level you reviewed.")
-        for choice in levels:
-            proposed = table_levelup.prepare(sheet, proposed, choice, self._catalog_talents(), self._catalog_insights(), primary_method_id=primary_method_id)
-            sheet = table_advance.memorized(table_advance.apply(base, proposed))
+        proposed = table_levelup.prepare(self.combat._factory_owner_sheet(project_id), saved, choices, self._catalog_talents(), self._catalog_insights())
+        table_advance.apply(self.combat._factory_owner_sheet(project_id, apply_table=False), proposed)
         self.buttons.save_advancement(project_id, proposed)
-        return self.advancement(project_id, primary_method_id=primary_method_id)
+        return self.advancement(project_id)
 
     @serialized_write
     def set_feature_picks(self, project_id: str, picks: dict[str, str], *, primary_method_id: str = "") -> dict[str, Any]:

@@ -14,7 +14,9 @@ export function sheetLoadMessage(error) {
   return `Could not load this character (${error?.message || "unknown error"}). Choose another:`;
 }
 
-export function playerError({code = "", status = 0, validationErrors = null, requestBody = null, path = ""} = {}) {
+export function playerError({code = "", status = 0, validationErrors = null, requestBody = null, path = "", message = ""} = {}) {
+  // What a character may learn is refused in words written for the player: they name what is missing.
+  if (message && path.includes("/advancement/") && [400, 404, 409].includes(status)) return message;
   if (status === 422 && path === "/api/combat/factory-matches" && Array.isArray(validationErrors)) {
     for (const issue of validationErrors) {
       const field = issue?.loc?.at(-1);

@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from tests.test_grow3_levelup import BODY, PID, QI, ROOT, choices, service
+from tests.test_grow3_levelup import BODY, PID, QI, ROOT, ahead, choices, service
 
 
 @pytest.mark.parametrize("path,parent,feature", [
@@ -19,15 +19,12 @@ def test_subpath_rules_in_level_up_and_reopened_sheet(tmp_path, path, parent, fe
     assert expected.startswith("#### CL3") and "\n" in expected
 
     table = service(tmp_path, path)
-    table.level_up(PID, choices(table.advancement(PID)))
-    view = table.advancement(PID)
-    menu = view["level_up"]
+    table.level_up(PID, choices(ahead(table)))
+    menu = ahead(table)
     group = next(group for group in menu["subpaths"] if group["path_id"] == path)
     option = next(option for option in group["options"] if option["id"] == parent)
     assert next(row["text"] for row in option["feature_rows"] if row["id"] == feature_id) == expected
-    plan = next(row for row in menu["subpath_progressions"][parent] if row["cl"] == 3)
-    assert next(row["text"] for row in plan["features"] if row["id"] == feature_id) == expected
-    selected = choices(view, 1)
+    selected = choices(menu, 1)
     selected["subpaths"] = {path: parent}
     selected["feature_choices"] = {
         row["feature_id"]: row["options"][0]["id"] for row in option["build_choices"]

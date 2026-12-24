@@ -117,6 +117,11 @@ def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any
            "cl": ta.known(sheet)["cl"], "source": source if source in SOURCES else "starting sect replacement",
            "note": note, "opportunity": choices["opportunity"], "completed": True,
            "free_replacement": free, "gm": gm, "reasons": check["reasons"], "at": ta.now()}
+    return recorded(saved, row)
+
+
+def recorded(saved: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:
+    """The growth record with this change of Method added."""
     out = copy.deepcopy(saved)
     row["before"] = {k: copy.deepcopy(v) for k, v in saved.items() if k not in ("method_changes", "notes")}
     out["method_changes"].append(row)

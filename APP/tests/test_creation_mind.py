@@ -7,7 +7,8 @@ import pytest
 
 from app.api import create_app
 from combat.factory_compiler import equipment_list
-from creation import core, mind, sheet
+from creation import advice, core, mind, sheet
+from creation.leveling import Leveling
 from creation.walk import Walk
 
 
@@ -109,3 +110,33 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     poor = {"id": "x", "level": 8, "power": "heroic", "choices": {"background": ["tianxia.background.abandoned_orphan"], "consumables": news}, "kept": ["background", "consumables"]}
     orphan = core.fill(rules, poor, seed=4)
     assert orphan["choices"]["consumables"] == news and orphan["choices"]["wondrous"] and not Walk(rules, rules.menus, orphan).dropped
+
+
+def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_down(catalog_environment, monkeypatch):
+    state = create_app(catalog_environment["settings"]).state
+    qi, body = "tianxia.path.qi_cultivation", "tianxia.path.body_refining"
+    rules, table, leveling = state.creation.rules(), state.agent_seats.table, Leveling(state.creation)
+    made = state.creation.make(core.fill(rules, {"id": "x", "level": 4, "power": "heroic", "choices": {"path": [qi]}}, seed=3))
+    stood, record = leveling.stand(made)["sheet"], table.buttons.get(made).get("advancement")
+    asked = leveling.look(made, 5, {"second_path": [body]})
+    assert not any("key:" in step["slot"] for step in leveling.look(made, 5, {})["steps"])
+    assert "rise:8" in leveling.look(made, 8, {"rise:8": ["CON:1"]})["missing"]  # one +1 waits for its second
+    # The model may pick only what the screen offers; while it works for somebody else the rules of thumb answer.
+    step = next(step for step in asked["steps"] if step["slot"] == "talent:5")
+    monkeypatch.setattr(advice, "state", lambda qwen: "ready")
+    monkeypatch.setattr(advice.models, "ask", lambda row, system, talk, *, limit, shape: writer(random.Random(1))(row, system, talk, lambda _: None, limit=limit, shape=shape))
+    told = leveling.suggest(made, 5, asked["choices"], "talent:5")
+    assert set(told["picks"]) <= {option["id"] for option in step["options"]} and told["why"]
+    monkeypatch.setattr(advice, "state", lambda qwen: "busy")
+    assert leveling.suggest(made, 5, asked["choices"], "talent:5") == {"picks": step["best"], "why": "", "ai": "busy"}
+
+    whole = leveling.look(made, 6, asked["choices"], fill=True)
+    assert not whole["missing"] and not whole["dropped"] and leveling.look(made)["choices"] == whole["choices"]  # the draft is kept
+    leveling.rise(made, 6, whole["choices"])
+    grown = leveling.stand(made)["sheet"]
+    assert grown["identity"]["path_levels"] == {qi: 6, body: 6}
+    assert table.sheet(made)["summary"]["path_summary"].count(" + ") == 1
+    assert set(whole["choices"]["talent:6"]) <= set(grown["aspects_and_talents"]["learned_talent_record_ids"])
+    table.undo_level(made)
+    table.undo_level(made)
+    assert leveling.stand(made)["sheet"] == stood and table.buttons.get(made)["advancement"]["talents"] == record["talents"]

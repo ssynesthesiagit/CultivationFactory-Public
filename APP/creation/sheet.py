@@ -8,7 +8,7 @@ from character_creation.constructed_arts.forged_technique import construct_forge
 from character_creation.constructed_arts.forging_authority import load_forging_authority
 from character_creation.constructed_arts.records import construct_starting_kit
 from character_creation.feature_choices import contracts, creation_features
-from combat import table_advance, table_growth
+from combat import table_advance, table_growth, table_method
 from combat.armour import UNARMORED_AC_RULE
 from combat.factory_compiler import compile_character
 from combat.resource_labels import resource_name
@@ -180,7 +180,10 @@ def crafted(rules: Any, draft: dict[str, Any], sheet: dict[str, Any], owner: str
         design = {"name": name, "primary_talent_id": effect_id, "base_form": form_id}
         request = table_advance.forge_request(sheet, design, known, project_id=owner)
         forged.append({"technique": construct_forged_technique(load_forging_authority(ROOT), request, generator_version=3), "gm": False, "source": "campaign", "cl": draft["level"], "at": at})
-    for cl, choice in enumerate(choices.get("immortal", []), 15):
+    # One comes with each level from 15 on.
+    made = choices.get("immortal", [])
+    for due, choice in enumerate(made, draft["level"] + 1 - len(made)):
+        cl = max(15, draft.get("from", 0) + 1, due)
         source_id, dao_id, factor_id = choice.split("|")
         art = table_growth.construct_art(sheet, {"source_record_id": source_id, "aspect_id": dao_id, "factor_ids": [factor_id]}, owner)
         arts.append({"art": art, "name": art["name"], "note": "", "refinement": {}, "cl": cl, "at": at})
@@ -189,10 +192,15 @@ def crafted(rules: Any, draft: dict[str, Any], sheet: dict[str, Any], owner: str
 
 def grown(rules: Any, draft: dict[str, Any], owner: str) -> tuple[dict[str, Any], dict[str, Any]]:
     """The finished sheet of a draft and its growth record."""
-    start, table = level_one(rules, draft), growth(rules, draft)
+    return with_own_arts(rules, draft, owner, level_one(rules, draft), lambda own: growth(rules, draft, own))
+
+
+def with_own_arts(rules: Any, draft: dict[str, Any], owner: str, start: dict[str, Any], record: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The arts a character makes itself are built from the sheet that has everything else."""
+    table = record({})
     sheet = table_advance.apply(start, table)
     if draft["choices"].get("forged") or draft["choices"].get("immortal"):
-        table = growth(rules, draft, crafted(rules, draft, sheet, owner))
+        table = record(crafted(rules, draft, sheet, owner))
         sheet = table_advance.apply(start, table)
     return sheet, table
 
@@ -200,36 +208,65 @@ def grown(rules: Any, draft: dict[str, Any], owner: str) -> tuple[dict[str, Any]
 def growth(rules: Any, draft: dict[str, Any], own: dict[str, list[dict[str, Any]]] = {}) -> dict[str, Any]:
     """Everything after level 1 and every lasting pick, in the shape of growth gained at the table: that is where sheet,
     fight and level-up read them, and each level can be taken back there. ``own``: the arts the character made itself."""
-    menus, choices = rules.menus, draft["choices"]
-    names, at, levels = menus.names, table_advance.now(), []
+    return levels(rules, table_advance.empty(), draft["choices"], range(2, draft["level"] + 1), {}, own)
+
+
+def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], span: range, subpaths: dict[str, str],
+           own: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """The growth record with these levels added. ``subpaths``: those entered before, by Path."""
+    menus = rules.menus
+    names, at, rows = menus.names, table_advance.now(), []
     picks = {slot[5:]: picked[0] for slot, picked in choices.items() if slot.startswith("pick:")}
-    learned = {key for key in picks if contracts()[key].get("acquisition")}
-    table = {**table_advance.empty(), "feature_picks": {key: pick for key, pick in picks.items() if key not in learned},
-             "feature_choices": [{"feature_id": key, "choice": picks[key]} for key in picks if key in learned]}
-    subpaths = {path_id: choices[f"subpath:{path_id}"][0] for path_id in choices["path"] if choices.get(f"subpath:{path_id}")}
-    for cl in range(2, draft["level"] + 1):
+    # What was learned with an art goes where the art goes, so that taking the level back takes both.
+    answers: dict[str, list[dict[str, str]]] = {}
+    for key, choice in picks.items():
+        if asks := contracts()[key].get("acquisition"):
+            answers.setdefault(asks.get("aspect_id") or asks["talent_id"], []).append({"feature_id": key, "choice": choice})
+    gained = {cl: trained(menus, choices, cl) for cl in span}
+    now = {key for lists in gained.values() for ids in lists for key in ids}
+    table = {**saved, "levels": [], "feature_picks": {**saved["feature_picks"], **{key: pick for key, pick in picks.items() if not contracts()[key].get("acquisition")}},
+             "feature_choices": [*saved["feature_choices"], *(row for key, given in answers.items() if key not in now for row in given)]}
+
+    def learned(record_id: str, cl: int, **more: Any) -> dict[str, Any]:
+        return {"id": record_id, "cl": cl, "source": "level", **more, "at": at, **({"feature_choices": answers[record_id]} if record_id in answers else {})}
+
+    paths = list(choices["path"])
+    for cl in span:
         before = {key: list(value) if isinstance(value, list) else value for key, value in table.items() if key not in ("levels", "notes")}
-        row: dict[str, Any] = {"cl": cl, "subpaths": subpaths if cl == 3 else {}, "feature_choices": {}, "at": at, "source": "level"}
-        if cl == 5 and choices.get("foundation") and choices.get("foundation_stage"):
+        row: dict[str, Any] = {"cl": cl, "feature_choices": {}, "at": at, "source": "level"}
+        joined = choices.get("second_path", []) if cl == span[0] else []
+        for path_id in joined:
+            paths.append(path_id)
+            method_id = choices["method"][0]
+            row["add_path"] = {"path_id": path_id, "access": "primary_method", "source_id": method_id, "confirmed": False, "method_id": method_id, "key_ability": choices[f"key:{path_id}"][0]}
+            if "old_method" in choices:
+                table = table_method.recorded(table, {
+                    "from_method_id": choices["old_method"][0], "method_id": method_id, "name": names[method_id], "cl": cl, "source": "teacher", "note": "It teaches the new Path too.",
+                    "opportunity": "breakthrough preparation", "completed": True, "free_replacement": False, "gm": False, "reasons": [], "at": at})
+        row["subpaths"] = {path_id: choices[f"subpath:{path_id}"][0] for path_id in paths if cl >= 3 and path_id not in subpaths and choices.get(f"subpath:{path_id}")}
+        subpaths = {**subpaths, **row["subpaths"]}
+        if cl == max(5, span[0]) and choices.get("foundation") and choices.get("foundation_stage"):
             foundation_id = choices["foundation"][0]
             row["foundation"] = {"id": foundation_id, "stage": choices["foundation_stage"][0], "name": names.get(foundation_id), "method_id": (choices.get("method") or [""])[0]}
         rise = choices.get(f"rise:{cl}") or []
-        if rise and ":" in rise[0]:
-            table["abilities"].append({"type": "ability", "reason": "level_increase", "cl": cl, "changes": numbers(rise), "at": at})
-        elif rise:
-            table["insights"].append({"id": rise[0], "name": names[rise[0]], "text": insight_text(menus.insights[rise[0]]["record"]), "cl": cl, "source": "level",
-                                      "note": "", "choice": "", "parameters": {}, "gm": False, "at": at})
+        gains = numbers(rise) if rise and ":" in rise[0] else {}
+        if sum(gains.values()) == 2:  # a lone +1 waits for its second
+            table["abilities"] = [*table["abilities"], {"type": "ability", "reason": "level_increase", "cl": cl, "changes": gains, "at": at}]
+        elif rise and not gains:
+            table["insights"] = [*table["insights"], {"id": rise[0], "name": names[rise[0]], "text": insight_text(menus.insights[rise[0]]["record"]), "cl": cl, "source": "level",
+                                                      "note": "", "choice": "", "parameters": {}, "gm": False, "at": at}]
             if choices.get(f"rise_ability:{cl}"):
-                table["abilities"].append({"type": "ability", "reason": "insight_selection", "cl": cl, "changes": numbers(choices[f"rise_ability:{cl}"]), "insight_rule": menus.insight_rise(rise[0]), "at": at})
+                table["abilities"] = [*table["abilities"], {"type": "ability", "reason": "insight_selection", "cl": cl, "changes": numbers(choices[f"rise_ability:{cl}"]), "insight_rule": menus.insight_rise(rise[0]), "at": at}]
         for kind, made in own.items():
             table[kind] = table[kind] + [each for each in made if each["cl"] == cl]
-        aspects, talents = trained(menus, choices, cl)
-        table["aspects"] += [{"id": record_id, "cl": cl, "source": "level", "at": at} for record_id in aspects]
-        table["talents"] += [{"id": record_id, "cl": cl, "source": "level", "gm": False, "at": at} for record_id in talents]
-        row["features"] = [{"id": each["canonical_id"], "name": each["display_name"]} for each in level_features(rules, choices["path"], list(subpaths.values()) if cl >= 3 else [], cl)]
+        aspects, talents = gained[cl]
+        table["aspects"] = table["aspects"] + [learned(record_id, cl) for record_id in aspects]
+        table["talents"] = table["talents"] + [learned(record_id, cl, gm=False) for record_id in talents]
+        caught_up = [each for earlier in range(1, cl) for each in level_features(rules, joined, [subpaths[key] for key in joined if key in subpaths], earlier)] if joined else []
+        row["features"] = [{"id": each["canonical_id"], "name": each["display_name"]} for each in [*caught_up, *level_features(rules, paths, list(subpaths.values()), cl)]]
         row["talents"] = [{"id": record_id, "name": names[record_id]} for record_id in [*aspects, *talents]]
-        levels.append({**row, "before": before, "after_key": table_advance.overlay_key(table)})
-    return {**table, "levels": levels}
+        rows.append({**row, "before": before, "after_key": table_advance.overlay_key(table)})
+    return {**table, "levels": [*saved["levels"], *rows]}
 
 
 def show(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
@@ -240,5 +277,9 @@ def show(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
     sheet, _ = grown(rules, draft, draft.get("id") or "draft")
     bundle = compile_character(sheet, actor_id="draft")
     summary = sheet_summary(sheet, bundle=bundle)
-    summary["armor_class"] = bundle["actor_template"]["armor_class"]
     return {"summary": summary, "buttons": collapse_weapon_copies(auto_buttons(bundle, summary))}
+
+
+def summed(sheet: dict[str, Any]) -> dict[str, Any]:
+    """The numbers of a finished character, as compiled."""
+    return sheet_summary(sheet, bundle=compile_character(sheet, actor_id="draft"))

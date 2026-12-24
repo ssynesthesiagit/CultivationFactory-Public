@@ -1,9 +1,8 @@
 """Stage 2 enforces the Immortal Art lane rules on the final state.
 
-The Bible's Immortal Art construction, Step 7 "Default thresholds" (owner ruling
-2026-09-11): a Nascent Soul character (CL 15-19) may hold at most 3 refined
-Immortal Arts and an Immortal-tier character (CL 20) at most 6.  The lane is
-resolved by an Art or a causal typed-none, never filled to a fixed count.
+The Bible's character creation chapter: one Immortal Art at CL 15 and one more
+at each CL after it, so three at CL 17 and six at CL 20.  The lane is resolved
+by an Art or a causal typed-none, never filled to a fixed count.
 """
 from __future__ import annotations
 
@@ -49,10 +48,10 @@ def test_an_immortal_tier_character_may_hold_at_most_six_arts(catalog_environmen
     assert [row["code"] for row in rows] == ["IMMORTAL_ARTS_COUNT_EXCEEDS_TIER_CEILING"]
     payload = json.dumps(rows[0])
     assert '"tier": "Immortal"' in payload and '"ceiling": 6' in payload and '"actual": 7' in payload
-    assert "Default thresholds" in payload
+    assert "02_character_creation.md" in payload
 
 
-def test_a_nascent_soul_character_may_hold_at_most_three_arts(catalog_environment):
+def test_a_character_of_level_seventeen_may_hold_at_most_three_arts(catalog_environment):
     service = RulesCausalStage2Service(catalog_environment["db"])
     assert _immortal_rows(service, _probe_state(17, 3), 17) == []
     rows = _immortal_rows(service, _probe_state(17, 4), 17)

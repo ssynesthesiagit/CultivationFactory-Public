@@ -1,0 +1,44 @@
+/* Levelling up (level.html): the look of character creation, one choice on a screen. Everything not here comes from create.css. */
+[data-view="level"] { grid-template-columns: 232px minmax(0, 1fr); }
+[data-view="level"] #chapters { flex: 1; align-content: start; overflow-y: auto; scrollbar-width: none; }
+#count { padding: 0 var(--space-3); font-weight: 600; }
+.screen { flex: 1; width: 100%; max-width: 880px; padding: var(--space-6) var(--space-6) var(--space-6); }
+.screen > * + * { margin-top: var(--space-4); }
+.screen .purpose { margin-top: var(--space-1); color: var(--cf-muted); font-size: var(--text-md); }
+.screen .choice > header h2, .screen .choice > .hint { display: none; } /* the screen is the choice: its name is the heading */
+.screen .choice > header { min-height: 0; }
+.screen-rest { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.screen-rest > .text-btn { justify-self: start; margin-block: calc(-1 * var(--space-3)); }
+.lines > p { display: block; }
+.steer .btn:disabled { opacity: .45; }
+.screen h2 + * { margin-top: var(--space-2); }
+.advice { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--cf-gold); background: var(--cf-panel); font-size: var(--text-md); }
+.advice:empty { display: none; }
+.up-to { display: flex; gap: var(--space-3); align-items: center; }
+.up-to .stepper output { width: auto; min-width: 2.2ch; }
+.brings { display: grid; gap: var(--space-2); }
+.brings .option { display: block; }
+.brings .option-head { width: 100%; padding-left: var(--space-3); }
+.brings .option-more { padding-left: var(--space-3); }
+.lines { display: grid; }
+.lines > * { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); align-items: center; width: 100%; min-height: 48px; padding: var(--space-2) var(--space-3); border: 0; border-top: 1px solid var(--cf-line); background: none; color: var(--cf-text); text-align: left; }
+.lines > button:hover { background: var(--cf-panel); }
+.lines .was { color: var(--cf-muted); }
+.lines .now { font-weight: 700; }
+.lines .is-open { color: var(--cf-gold-text); }
+.steer { position: sticky; bottom: 0; z-index: 4; display: flex; gap: var(--space-2); width: 100%; max-width: 880px; padding: var(--space-3) var(--space-6) calc(var(--space-4) + env(safe-area-inset-bottom)); border-top: 1px solid var(--cf-line); background: var(--cf-bg); }
+.steer .btn { min-height: 48px; padding-inline: var(--space-5); font-size: var(--text-md); }
+.steer .btn-accent { margin-left: auto; min-width: 9rem; }
+#trouble { position: fixed; inset: auto 0 5.5rem; z-index: 5; width: fit-content; max-width: 90%; margin: 0 auto; padding: var(--space-3) var(--space-4); border-radius: var(--cf-radius); background: var(--cf-chip); color: var(--cf-chip-text); }
+#trouble:empty { display: none; }
+.text-btn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--cf-link); text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  [data-view="level"] { padding-bottom: 0; }
+  [data-view="level"] #chapters { display: none; }
+  [data-view="level"] .brand span:last-child { display: inline; margin-left: var(--space-2); }
+  #count { margin-left: auto; }
+  main { min-height: calc(100dvh - 52px); }
+  .screen { padding: var(--space-5) var(--space-4); }
+  .steer { padding-inline: var(--space-3); }
+  .steer .btn { flex: 1; min-width: 0; padding-inline: var(--space-2); }
+}

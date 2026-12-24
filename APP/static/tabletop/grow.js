@@ -11,7 +11,6 @@ let busy = false;
 let learning = {};
 let featureDraft = {};
 let learningSource = "campaign";
-let levelDraft = {target: null, rows: {}, filters: {}, addPath: {path_id: "", access: "", source_id: "", confirmed: false}};
 let insightDraft = { query: "", note: "From play", choice: "" };
 let artDraft = { name: "", source_record_id: "", aspect_id: "", factor_ids: [], burdens: [] };
 let artProof = { die: 1, research_hours: 0, materials_gp: 0 };
@@ -385,272 +384,9 @@ function methodBlock() {
     info.history.length ? h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{methodAction:"undo"},title:"Undo later levels or remove later gains first."},"Undo last Method change") : null);
 }
 
-// Draft choices stay local until one atomic save. No request per pick.
-function levelMenus() {
-  const info = data.level_up || {};
-  return info.planning || (info.cl ? [info] : []);
-}
-
-function abilityAllocations(info, scores) {
-  const rule = info.ability_rule || {};
-  const order = [info.key_ability, ...ABILITY_ORDER].filter((a,i,all) => a && all.indexOf(a) === i);
-  const result = [];
-  function visit(at, left, changes) {
-    if (!left) {
-      result.push({id:JSON.stringify(changes), name:Object.entries(changes).map(([a,n]) => ABILITY_NAMES[a]+" +"+n).join(", "),
-        summary:"Permanent increase; maximum score "+rule.cap+".", legal:true, changes:{...changes}});
-      return;
-    }
-    for (let i=at; i<order.length; i++) for (const n of [...(rule.allowed_deltas || [])].sort((a,b) => b-a)) {
-      const a=order[i];
-      if (n<=left && scores[a]+n<=rule.cap) visit(i+1,left-n,{...changes,[a]:n});
-    }
-  }
-  if (rule.budget) visit(0,rule.budget,{});
-  return result;
-}
-
-function talentLegal(row, known, cl) {
-  if ((known.has(row.id) && !row.repeatable) || row.unresolved || (row.feature_choices || []).some((r) => !r.options.length)) return false;
-  const holds = (r) => {
-    if (r.kind === "minimum_cl") return cl>=Number(r.value);
-    if (["talent","aspect","owning_aspect","path"].includes(r.kind)) return known.has(r.target_id);
-    if (r.kind === "realm") {
-      const realms=["mortal","foundation","core formation","nascent soul","immortal"];
-      const mine=cl>=20 ? 4 : cl>=15 ? 3 : cl>=10 ? 2 : cl>=5 ? 1 : 0;
-      const want=String(r.value || r.target_id || "").toLowerCase().replaceAll("_"," ");
-      const index=realms.findIndex((name) => want.includes(name));
-      return index>=0 && mine>=index;
-    }
-    return false;
-  };
-  const rules=(row.constraints || []).filter((r) => !r.scope || r.scope === "acquisition");
-  if (!rules.length) return row.legal;
-  if (!rules.filter((r) => !r.alternative_id).every(holds)) return false;
-  return (row.clauses || []).filter((r) => !r.scope || r.scope === "acquisition").every((c) =>
-    (c.alternatives || []).some((a) => {
-      const rs=rules.filter((r) => r.alternative_id === a.alternative_id);
-      return rs.length && rs.every(holds);
-    }));
-}
-
-// Read-only arithmetic over the server's SafeFormula AST, never expression strings.
-function levelFormula(n, cl, pb, scores, keys = {}) {
-  // "path_key": the character's recorded key ability for n.path_id (the server's path_key_abilities).
-  const ability=n.ability === "path_key" ? keys[n.path_id] : n.ability;
-  if (n.op === "constant") return n.value;
-  if (n.op === "cl") return cl;
-  if (n.op === "pb") return pb;
-  if (n.op === "ability_score") return scores[ability];
-  if (n.op === "ability_modifier") return modOf(scores[ability]);
-  const f=(x) => levelFormula(x,cl,pb,scores,keys);
-  if (n.op === "subtract") return f(n.left)-f(n.right);
-  if (n.op === "clamp") return Math.min(n.maximum ?? Infinity,Math.max(n.minimum ?? -Infinity,f(n.value)));
-  const values=(n.terms || []).map(f);
-  if (n.op === "add") return values.reduce((a,b) => a+b,0);
-  if (n.op === "multiply") return values.reduce((a,b) => a*b,1);
-  if (n.op === "minimum") return Math.min(...values);
-  if (n.op === "maximum") return Math.max(...values);
-  throw Error("The level preview contains an unsupported formula.");
-}
-
-function levelStatistics(menu,scores,owned) {
-  const stat=JSON.parse(JSON.stringify(menu.statistics || {})), cl=menu.cl, pb=stat.pb;
-  const baseline=menu.scores || scores, f=(root,s) => levelFormula(root,cl,pb,s,menu.path_key_abilities || {});
-  if (stat.hp && Number.isInteger(scores.CON) && Number.isInteger(baseline.CON)) stat.hp.maximum+=cl*(modOf(scores.CON)-modOf(baseline.CON));
-  if (stat.resource) stat.resource.maximum+=(menu.resource_formulas || []).reduce((sum,r) => sum+f(r,scores)-f(r,baseline),0);
-  const info=data.level_up || {};
-  if (info.ac_baseline) {
-    const rules=(info.ac_rules || []).filter((r) => owned.has(r.feature_id));
-    const options=[{feature_id:null,value:f(info.ac_baseline,scores)},...rules.filter((r) => r.kind === "base_ac_calculation")
-      .map((r) => ({feature_id:r.feature_id,value:f(r.formula.root,scores)}))];
-    const chosen=options.reduce((a,b) => b.value>a.value ? b : a);
-    const bonus=rules.filter((r) => r.kind === "ac_bonus" && (!r.requires_base_calculation_feature_id || r.requires_base_calculation_feature_id === chosen.feature_id))
-      .reduce((sum,r) => sum+(r.bonus || 0),0);
-    stat.ac={base_value:chosen.value,value:chosen.value+bonus+(menu.ac_residual || 0)};
-  }
-  return stat;
-}
-
-function draftInsights(menu,known,counts) {
-  return (menu.insights || []).map((r) => {
-    const grouped=new Set((r.requirements || []).filter((p) => p.kind === "any_of").flatMap((p) => p.value || []));
-    const required=(r.requirements || []).every((p) => p.kind === "any_of" ? (p.value || []).some((id) => known.has(id)) :
-      grouped.has(p.target_id) || !["aspect","path","talent","insight","subpath_or_tradition"].includes(p.kind) || known.has(p.target_id));
-    const count=(r.known_count || 0)+(counts[r.id] || 0);
-    const blockers=(r.reasons || []).filter((v) => !v.startsWith("Needs ") && !v.startsWith("GM confirmation needed:")
-      && !v.startsWith("Record the choice required") && !(r.needs_choice && v.includes("Available:")));
-    const allowed=r.selectable !== false && required && menu.cl>=r.minimum_cl && (r.maximum == null || count<r.maximum) && !blockers.length;
-    return {...r,legal:allowed,requires_confirmation:r.gm || (r.reasons || []).some((v) => v.startsWith("GM confirmation needed:"))};
-  });
-}
-
-function levelPlan() {
-  const info=data.level_up || {}, a=levelDraft.addPath || {}, tmpl=a.path_id ? info.add_templates?.[a.path_id] : null;
-  // The pending Path's Subpath and feature choices apply at the first level being planned.
-  // The template lists every held Path's rows too; keep one row per Path Subpath group and per feature choice.
-  const all=levelMenus().map((m,i) => {
-    if (!tmpl) return m;
-    if (i !== 0) return {...m, foundation:m.foundation ? tmpl.foundation_options : null};
-    const groups=new Set((m.subpaths || []).map((g) => g.path_id)), picks=new Set((m.feature_choices || []).map((r) => r.feature_id));
-    return {...m, foundation:m.foundation ? tmpl.foundation_options : null, subpaths:[...(m.subpaths || []), ...(tmpl.subpaths || []).filter((g) => !groups.has(g.path_id))],
-      feature_choices:[...(m.feature_choices || []), ...(tmpl.feature_choices || []).filter((r) => !picks.has(r.feature_id))]};
-  });
-  const target=Math.max(info.cl || 2,Math.min(20,levelDraft.target || info.cl || 2));
-  levelDraft.rows ||= {};
-  const known=new Set(Object.values(info.known || {}).flat()), selectedSubpaths={}, owned=new Set(), counts={};
-  const scores={...(all[0]?.scores || {})}, result=[];
-  let previous=all[0]?.before_statistics || {}, acquiredFoundation=null;
-  const plannedGrants = {};
-  for (const menu of all.filter((m) => m.cl<=target)) {
-    Object.values(menu.known || {}).flat().forEach((id) => known.add(id));
-    const d=levelDraft.rows[menu.cl] ||= {cl:menu.cl,talent_ids:[],subpaths:{},feature_choices:{},changes:{}};
-    const talents=(menu.talents || []).map((row) => {
-      const feature_choices=(row.feature_choices || []).map((r) => ({...r,
-        options:r.options.filter((o) => !(o.grants[r.acquisition.field] || []).some((v) => plannedGrants[r.acquisition.field]?.has(v)))}));
-      const reasons=[...(row.reasons || []), ...feature_choices.filter((r) => !r.options.length).map((r) => r.exhausted_reason)];
-      const talent={...row,feature_choices,reasons};
-      return {...talent,legal:talentLegal(talent,known,menu.cl)};
-    });
-    if (!d.talent_ids.length) d.talent_ids=talents.filter((r) => r.legal).slice(0,menu.talent_count).map((r) => r.id);
-    for (const group of menu.subpaths || []) {
-      d.subpaths[group.path_id] ??= group.options.find((r) => r.legal && !r.requires_confirmation)?.id || "";
-      if (d.subpaths[group.path_id]) selectedSubpaths[group.path_id]=d.subpaths[group.path_id];
-    }
-    let features=[...(menu.features || [])], build=[...(menu.feature_choices || [])];
-    for (const id of Object.values(selectedSubpaths)) {
-      const prog=(info.subpath_progressions?.[id] || []).find((p) => p.cl === menu.cl);
-      if (prog) {features.push(...prog.features);build.push(...prog.build_choices);}
-      else {
-        const opt=(menu.subpaths || []).flatMap((g) => g.options).find((r) => r.id === id);
-        if (opt) {features.push(...(opt.feature_rows || []));build.push(...(opt.build_choices || []));}
-      }
-    }
-    for (const talent of talents.filter((r) => d.talent_ids.includes(r.id))) {
-      build.push(...(talent.feature_choices || []).filter((r) => r.options.length));
-    }
-    features=features.filter((r,i,a) => a.findIndex((v) => v.id === r.id) === i);
-    build=build.filter((r,i,a) => a.findIndex((v) => v.feature_id === r.feature_id) === i);
-    const required=new Set(build.map((r) => r.feature_id));
-    for (const id of Object.keys(d.feature_choices)) if (!required.has(id)) delete d.feature_choices[id];
-    for (const r of build) {
-      if (!r.options.some((o) => o.id === d.feature_choices[r.feature_id])) d.feature_choices[r.feature_id]=r.options[0]?.id || "";
-      if (r.acquisition) {
-        const field=r.acquisition.field, option=r.options.find((o) => o.id === d.feature_choices[r.feature_id]);
-        for (const value of option?.grants[field] || []) (plannedGrants[field] ||= new Set()).add(value);
-      }
-    }
-    Object.values(selectedSubpaths).forEach((id) => known.add(id));
-    d.talent_ids.forEach((id) => known.add(id));
-    const insights=draftInsights(menu,known,counts);
-    const allocations=abilityAllocations(menu,scores);
-    let insightAbilities=[];
-    if (menu.advancement_choice) {
-      d.advancement ||= "ability";
-      if (d.advancement === "ability") {
-        if (!Object.keys(d.changes).length) d.changes={...(allocations[0]?.changes || {})};
-        for (const [a,n] of Object.entries(d.changes)) scores[a]+=n;
-      } else {
-        d.insight_id ||= insights.find((r) => r.legal)?.id || "";
-        const rule=insights.find((r) => r.id === d.insight_id)?.ability_rule;
-        insightAbilities=(rule?.allowed_abilities || []).map((a) => ({id:a,name:ABILITY_NAMES[a]+" +"+rule.amount,
-          summary:"Permanent ability increase from this Insight.",legal:scores[a]+rule.amount<=rule.cap}));
-        d.insight_ability ||= insightAbilities.find((r) => r.legal)?.id || "";
-        if (d.insight_ability && rule) scores[d.insight_ability]+=rule.amount;
-      }
-    }
-    [...(menu.owned_features || []),...features.map((r) => r.id)].forEach((id) => owned.add(id));
-    const foundationOffered=Boolean(menu.foundation && !acquiredFoundation);
-    if (!foundationOffered) {delete d.foundation_id;delete d.foundation_initial_stage;}
-    else if (d.foundation_id) {
-      const chosen=menu.foundation.options.find((r) => r.id === d.foundation_id);
-      if (!chosen?.legal) {delete d.foundation_id;delete d.foundation_initial_stage;}
-      else {
-        if (chosen.stage_options.length === 1) d.foundation_initial_stage=chosen.stage_options[0];
-        acquiredFoundation={row:chosen,stage:d.foundation_initial_stage};
-      }
-    }
-    const statistics=levelStatistics(menu,scores,owned);
-    const extra=acquiredFoundation?.row.preview_by_stage?.[acquiredFoundation.stage];
-    if (extra) for (const field of ["hp","resource"]) {
-      if (statistics[field]) statistics[field].maximum+=(extra[field] || []).reduce((n,r) => n+levelFormula(r,menu.cl,statistics.pb,scores,menu.path_key_abilities || {}),0);
-    }
-    result.push({menu,d,foundationOffered,talents,features,build,allocations,insights,insightAbilities,statistics,previous});
-    previous=statistics;
-    d.talent_ids.forEach((id) => known.add(id));
-    if (d.advancement === "insight" && d.insight_id) {known.add(d.insight_id);counts[d.insight_id]=(counts[d.insight_id] || 0)+1;}
-  }
-  return result;
-}
-
-function levelPicker(cl,key,title,rows,selected,multiple=false) {
-  const {h}=deps, id="level-"+cl+"-"+key;
-  const filter=levelDraft.filters?.[id] || {q:"",legal:true};
-  return h("fieldset",{id,class:"def-block"},h("legend",null,title),
-    h("input",{type:"search",class:"input",id:id+"-q",placeholder:"Search by name or Aspect…",value:filter.q,dataset:{levelFilter:id}}),
-    h("label",null,h("input",{type:"checkbox",checked:filter.legal || null,dataset:{levelLegal:id}})," legal only"),
-    h("div",{class:"grow-list"},...rows.map((r) => {
-      const legal=r.legal !== false, text=(r.name+" "+(r.aspect || "")).toLowerCase();
-      const checked=multiple ? selected.includes(r.id) : selected === r.id;
-      return h("label",{id:id+"-"+r.id,class:"grow-row",title:r.summary || (r.reasons || []).join("; "),
-        hidden:((!legal && filter.legal && !checked) || !text.includes(filter.q.toLowerCase())) || null,
-        dataset:{levelSearch:text,levelIsLegal:legal ? "1" : "0"}},
-        h("input",{type:multiple ? "checkbox" : "radio",name:id,value:r.id,checked:checked || null,disabled:(!legal && !checked) || null,
-          dataset:{levelPick:key,levelCl:String(cl)}}),
-        r.name,r.aspect ? " · "+r.aspect : "",!legal ? " — "+((r.reasons || []).join("; ") || "Not available") : "");
-    })));
-}
-
-function addPathBlock(info) {
-  const {h}=deps, a=levelDraft.addPath, candidates=info.add_candidates || [];
-  const template=info.add_templates?.[a.path_id] || null;
-  const method=info.primary_method || null;
-  const accessNames={...(method ? {primary_method:"Primary Method grant"} : {}),phb:"Cultivator's Handbook source",gm:"GM override"};
-  const notes=(info.duplicate_notes || []).map((n) => h("p",{class:"def-note"},n));
-  return h("fieldset",{id:"level-add-path",class:"def-block"},h("legend",null,"Add a Path"),
-    h("p",{class:"def-note"},"A second Path advances at this character's cultivation level. Its core features are gained through this level; the Path's mandatory choices and any Subpath are asked here."),
-    h("label",null,"Path ",h("select",{id:"level-add-path-id",dataset:{levelAddPath:"path_id"}},
-      h("option",{value:""},"Choose a Path to add"),
-      ...candidates.map((c) => h("option",{value:c.id,selected:a.path_id === c.id || null},c.name)))),
-    (template?.key_options || []).length > 1
-      ? h("label",null,"Key ability ",h("select",{id:"level-add-key",dataset:{levelAddPath:"key_ability"}},
-          h("option",{value:""},"Choose this Path's permanent key ability"),
-          ...template.key_options.map((o) => h("option",{value:o.id,selected:a.key_ability === o.id || null},o.name))))
-      : null,
-    h("label",null,"Access source ",h("select",{id:"level-add-access",dataset:{levelAddPath:"access"}},
-      h("option",{value:""},"Choose the access source"),
-      ...Object.entries(accessNames).map(([k,v]) => h("option",{value:k,selected:a.access === k || null},v)))),
-    a.access === "primary_method"
-      ? h("p",{class:"def-note",id:"level-add-method-source"},method
-          ? ["Access source: ",h("strong",null,method.name),", your recorded Primary Method."]
-          : "This character has no recorded Primary Method; choose another access source.")
-      : h("label",null,"Source name ",h("input",{class:"input",id:"level-add-source",maxlength:200,value:a.source_id,placeholder:"Teacher, manual, bloodline awakening, spirit event, bodily transformation, cultivation accident, or other",dataset:{levelAddPath:"source_id"}})),
-    a.access === "gm" ? h("label",null,h("input",{type:"checkbox",checked:a.confirmed || null,dataset:{levelAddPath:"confirmed"}})," The Game Master confirms this override.") : null,
-    template ? h("p",{class:"def-note"},"Its Subpath and mandatory choices are asked in the level rows below.") : null,
-    info.add_error ? h("p",{class:"def-note",role:"alert"},info.add_error) : null,
-    ...notes);
-}
-
-function foundationBlock(menu,d) {
-  const {h}=deps, chosen=menu.foundation.options.find((r) => r.id === d.foundation_id);
-  return h("fieldset",{id:"level-"+menu.cl+"-foundation",class:"def-block"},
-    h("legend",null,"Choose an Orthodox Foundation, or Not yet"),
-    h("p",{class:"def-note"},"A Foundation is your deep cultivation structure, not another Path. You gain its published initial-stage benefits; spent points are not refilled. Undoing this level removes the choice."),
-    ...[{id:"",name:"Not yet — offer this again at a later Level up",legal:true},...menu.foundation.options].map((r) =>
-      h("label",{class:"grow-row",title:r.summary || ""},
-        h("input",{type:"radio",name:"foundation-"+menu.cl,value:r.id,checked:(d.foundation_id || "") === r.id || null,
-          disabled:!r.legal || null,dataset:{levelPick:"foundation",levelCl:String(menu.cl)}}),
-        r.name,r.legal ? "" : " — "+r.reasons.join("; "))),
-    chosen ? h("p",{class:"def-note"},chosen.summary) : null,
-    chosen?.stage_options.length > 1 ? h("fieldset",null,h("legend",null,"Choose "+chosen.name+"'s initial stage"),
-      ...chosen.stage_options.map((stage) => h("label",{class:"grow-row"},
-        h("input",{type:"radio",name:"foundation-stage-"+menu.cl,value:stage,checked:d.foundation_initial_stage === stage || null,
-          dataset:{levelPick:"foundationStage",levelCl:String(menu.cl)}}),stage)))
-      : chosen ? h("p",null,"Initial stage: "+chosen.stage_options[0]) : null);
-}
-
+// Levels are gained on a page of their own (static/level); here stand those the character has, and the way back.
 function levelBlock() {
-  const {h}=deps, info=data.level_up || {}, content=[];
+  const {h}=deps, info=data.level_up || {};
   // The levels the character was built with, then those gained at the table.
   const review=[...(info.built || []),...(info.history || [])].map((r) => h("details",{id:"level-history-"+r.cl},
     h("summary",null,"Cultivation level "+r.cl),
@@ -658,67 +394,15 @@ function levelBlock() {
     r.scores?.length ? h("p",null,"Ability scores: "+r.scores.join(", ")) : null,
     r.hit_points ? h("p",null,"Hit Points: "+r.hit_points) : null,
     r.foundation ? h("p",null,"Foundation: "+r.foundation.name+" — "+r.foundation.stage) : null));
-  if (info.available) {
-    content.push(h("label",null,"Level up to CL ",
-      h("input",{id:"level-target",type:"number",min:info.cl,max:20,value:levelDraft.target || info.cl})));
-    for (const {menu:m,d,foundationOffered,talents,features,build,allocations,insights,insightAbilities,statistics,previous} of levelPlan()) {
-      const rows=[h("h4",null,"Cultivation level "+m.cl),h("p",null,"Path and Subpath features gained automatically:"),
-        ...features.map((r) => h("details",{id:"level-feature-"+m.cl+"-"+r.id},h("summary",null,r.name+" — gained"),h("p",{style:"white-space:pre-wrap"},r.text)))];
-      if (foundationOffered) rows.push(foundationBlock(m,d));
-      for (const b of build) rows.push(levelPicker(m.cl,"feature:"+b.feature_id,b.prompt,b.options,d.feature_choices[b.feature_id]));
-      rows.push(levelPicker(m.cl,"talent","Free Aspect talent — choose "+m.talent_count+" from an Aspect you know",talents,m.talent_count === 1 ? d.talent_ids[0] : d.talent_ids,m.talent_count !== 1));
-      if (m.advancement_choice) {
-        rows.push(levelPicker(m.cl,"advancement","Choose ability scores or a Cultivation Insight",[
-          {id:"ability",name:"Improve ability scores",summary:"Choose the published increase to one or two abilities."},
-          {id:"insight",name:"Learn a Cultivation Insight",summary:"Gain its cultivation benefit and its listed +1 ability increase."}],d.advancement));
-        if (d.advancement === "ability") rows.push(levelPicker(m.cl,"ability","Ability increase",allocations,JSON.stringify(d.changes)));
-        else {
-          rows.push(levelPicker(m.cl,"insight","Cultivation Insight",insights,d.insight_id));
-          rows.push(levelPicker(m.cl,"insightAbility","Insight ability increase",insightAbilities,d.insight_ability));
-          const options=insights.find((r) => r.id === d.insight_id)?.choice_options || [];
-          if (options.length) {
-            d.insight_choice ||= options[0].id;
-            rows.push(levelPicker(m.cl,"insightChoice","Choose the Insight's resource",options,d.insight_choice));
-          } else rows.push(h("label",null,"Choice required by the Insight (if any) ",
-            h("input",{class:"input",value:d.insight_choice || "",maxlength:240,dataset:{levelText:"insight_choice",levelCl:String(m.cl)}})));
-        }
-      }
-      for (const group of m.subpaths || []) rows.push(levelPicker(m.cl,"subpath:"+group.path_id,"Cultivation level "+m.cl+" Subpath — "+group.name,
-        group.options.map((r) => ({...r,summary:[r.access,...(r.features || [])].join("; ")})),d.subpaths[group.path_id]));
-      if ((m.subpaths || []).some((g) => g.options.find((r) => r.id === d.subpaths[g.path_id])?.requires_confirmation)
-          || (d.advancement === "insight" && insights.find((r) => r.id === d.insight_id)?.requires_confirmation))
-        rows.push(h("label",null,h("input",{type:"checkbox",checked:d.access_confirmed || null,
-          dataset:{levelText:"access_confirmed",levelCl:String(m.cl)}})," The Game Master confirms the printed access and choice requirements."));
-      const stat=statistics;
-      rows.push(h("p",null,"Maximum HP: "+(previous.hp?.maximum ?? "—")+" → "+stat.hp?.maximum+". Armor Class: "+(previous.ac?.value ?? "—")+" → "+(stat.ac?.value ?? "—")+". Proficiency bonus: +"+stat.pb+"."));
-      if (stat.resource) rows.push(h("p",null,stat.resource.name+" maximum: "+(previous.resource?.maximum ?? "—")+" → "+stat.resource.maximum+". These points pay for your Path's abilities."));
-
-      content.push(h("section",{id:"level-row-"+m.cl,class:"def-block"},...rows));
-    }
-    content.push(addPathBlock(info));
-    content.push(h("button",{type:"button",class:"btn btn-accent",disabled:busy || null,dataset:{levelSave:"1"}},"Level up"));
-  } else content.push(h("p",null,info.reason || "Level up is unavailable."));
-  if (info.history?.length) content.push(h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
-    title:"Undo one level at a time; remove any later campaign gains first."},"Undo last level"));
   return h("section",{id:"grow-level-panel",class:"def-block"},h("h3",null,"Level up"),
-    h("p",{class:"def-note"},"Choose benefits below, then apply them together. New fights use the updated sheet; fights already under way and the character you built in the Factory stay as they were."),
-    ...content,...review);
-}
-
-function filterLevelList(id) {
-  const filter=levelDraft.filters[id], block=deps.$(id);
-  for (const row of block?.querySelectorAll("[data-level-search]") || []) {
-    row.hidden=(filter.legal && row.dataset.levelIsLegal !== "1" && !row.querySelector("input")?.checked)
-      || !row.dataset.levelSearch.includes(filter.q.toLowerCase());
-  }
+    h("div",{class:"powering-row"},
+      data.cl < 20 ? h("a",{class:"btn btn-accent",href:"/static/level/level.html?project="+encodeURIComponent(deps.projectId())},"Level up") : h("p",null,"Cultivation level 20 is the highest."),
+      info.history?.length ? h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
+        title:"Undo one level at a time; remove any later campaign gains first."},"Undo last level") : null),
+    ...review);
 }
 
 // Re-mark keyed panel nodes in place: retain focus, scroll and open sections.
-function patchLevelPanel() {
-  const current=deps.$("grow-level-panel");
-  if (current) patchGrowNode(current,levelBlock());
-}
-
 function patchGrowNode(current,next) {
   function patch(old,fresh) {
     if (old.nodeType !== fresh.nodeType || old.nodeName !== fresh.nodeName) {old.replaceWith(fresh);return;}
@@ -1084,34 +768,17 @@ function onClick(event) {
         if (methodAction === "preview") methodPreview=result;
         else {
           data=result;methodPreview=null;methodDraft={method_id:"",source:"",note:"",opportunity:"",completed:false};
-          levelDraft={target:null,rows:{},filters:{},addPath:{path_id:"",access:"",source_id:"",confirmed:false}};
-          await deps.refreshSheet();deps.invalidateLibrary();
+          await deps.reloadSheet();
         }
       });
     return;
   }
-  if (t.closest("[data-level-save]") || t.closest("[data-level-undo]")) {
-    const undo=Boolean(t.closest("[data-level-undo]"));
-    const a=levelDraft.addPath;
-    const levels=levelPlan().map(({d}) => ({...d, changes:d.advancement === "insight" ? {} : d.changes}));
-    if (a.path_id && levels.length) {
-      const first=levels[0];
-      // The recorded Method is the only legal Primary Method source, so fill its id here even if the draft was stale.
-      if (a.access === "primary_method") a.source_id=data.level_up?.primary_method?.id || "";
-      Object.assign(first,{add_path_id:a.path_id,add_access:a.access,add_source_id:a.source_id,add_confirmed:Boolean(a.confirmed),add_key_ability:a.key_ability || ""});
-    }
-    busy=true; patchLevelPanel();
-    void (async () => {
-      let applied=false;
-      try {
-        data=await post(undo ? "advancement/level/undo" : "advancement/level",undo ? {} : {cl:levels[0].cl,levels});
-        levelDraft={target:null,rows:{},filters:{},addPath:{path_id:"",access:"",source_id:"",confirmed:false}};
-        await deps.reloadSheet();
-        applied=true;
-        deps.toast("ok",undo ? "Last level undone" : "Level up recorded","The sheet and new fights use this growth record.",2600);
-      } catch (error) {deps.toast("error","Level not recorded",error.message,4200);}
-      finally {busy=false;if (applied) render(true);else patchLevelPanel();}
-    })();
+  if (t.closest("[data-level-undo]")) {
+    void run("Level not undone", () => post("advancement/level/undo", {}), async (result) => {
+      data = result;
+      await deps.reloadSheet();
+      deps.toast("ok", "Last level undone", "The sheet and new fights use this growth record.", 2600);
+    });
     return;
   }
   const insight = t.closest("[data-grow-insight]");
@@ -1275,40 +942,6 @@ function onChange(event) {
     return;
   }
   if (t.id === "grow-source") { learningSource = t.value; return; }
-  if (t.id === "level-target") {levelDraft.target=Number(t.value);patchLevelPanel();return;}
-  if (t.dataset.levelAddPath) {
-    const key=t.dataset.levelAddPath;
-    levelDraft.addPath[key]=key === "confirmed" ? t.checked : t.value;
-    // A Primary Method grant is the recorded Method itself: send its id automatically, never a typed one.
-    if (key === "access") levelDraft.addPath.source_id=t.value === "primary_method" ? (data.level_up?.primary_method?.id || "") : "";
-    // A key ability belongs to one Path: picking another Path asks for its key again.
-    if (key === "path_id") levelDraft.addPath.key_ability="";
-    patchLevelPanel();return;
-  }
-  if (t.dataset.levelLegal) {
-    const id=t.dataset.levelLegal;
-    levelDraft.filters[id] ||= {q:"",legal:true};
-    levelDraft.filters[id].legal=t.checked;
-    filterLevelList(id);return;
-  }
-  if (t.dataset.levelPick) {
-    const d=levelDraft.rows[t.dataset.levelCl], key=t.dataset.levelPick;
-    if (key === "talent") d.talent_ids=t.type === "radio" ? [t.value] : t.checked ? [...new Set([...d.talent_ids,t.value])] : d.talent_ids.filter((id) => id !== t.value);
-    else if (key.startsWith("subpath:")) d.subpaths[key.slice(8)]=t.value;
-    else if (key.startsWith("feature:")) d.feature_choices[key.slice(8)]=t.value;
-    else if (key === "foundation") {d.foundation_id=t.value;delete d.foundation_initial_stage;}
-    else if (key === "foundationStage") d.foundation_initial_stage=t.value;
-    else if (key === "ability") d.changes=JSON.parse(t.value);
-    else if (key === "insight") {d.insight_id=t.value;d.insight_ability="";d.insight_choice="";}
-    else if (key === "insightAbility") d.insight_ability=t.value;
-    else if (key === "insightChoice") d.insight_choice=t.value;
-    else if (key === "advancement") d.advancement=t.value;
-    patchLevelPanel();return;
-  }
-  if (t.dataset.levelText) {
-    levelDraft.rows[t.dataset.levelCl][t.dataset.levelText]=t.type === "checkbox" ? t.checked : t.value;
-    return;
-  }
   if (t.id === "grow-gm") { methodPreview=null;render(); return; }
   if (t.id === "grow-art-source" || t.id === "grow-art-aspect") {
     artDraft[t.id === "grow-art-source" ? "source_record_id" : "aspect_id"] = t.value;
@@ -1360,17 +993,6 @@ function onInput(event) {
   if (event.target.dataset.methodField) {
     methodDraft[event.target.dataset.methodField]=event.target.value;methodPreview=null;
     const panel=deps.$("grow-method");if(panel) patchGrowNode(panel,methodBlock());return;
-  }
-  if (event.target.dataset.levelFilter) {
-    const t=event.target,id=t.dataset.levelFilter;
-    levelDraft.filters[id] ||= {q:"",legal:true};
-    levelDraft.filters[id].q=t.value;filterLevelList(id);return;
-  }
-  if (event.target.dataset.levelText) {
-    levelDraft.rows[event.target.dataset.levelCl][event.target.dataset.levelText]=event.target.value;return;
-  }
-  if (event.target.dataset.levelAddPath === "source_id") {
-    levelDraft.addPath.source_id=event.target.value;return;
   }
   const ab = event.target.dataset && event.target.dataset.growAbility;
   if (ab) {

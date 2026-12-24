@@ -181,9 +181,8 @@ def test_grow_added_body_records_its_pick_and_is_refused_without_one():
     assert "Strength, Dexterity or Constitution" in problem
     add["key_ability"] = "STR"
     assert table_levelup._add_problem(sheet, add, 3) == ""
-    assert table_levelup._add_record(add)["key_ability"] == "STR"
     table_levelup._grant_path(sheet, BODY, 3, table_levelup._add_key(add))
-    assert {"path_id": BODY, "effective_cl": 3, "key_ability": "STR"} in sheet["identity"]["paths"]
+    assert {"path_id": BODY, "display_name": "Body Refining", "effective_cl": 3, "key_ability": "STR"} in sheet["identity"]["paths"]
     assert path_keys.sheet_key(sheet, BODY) == "STR" and path_keys.sheet_key(sheet) == "INT"
 
 

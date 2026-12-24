@@ -23,6 +23,9 @@ export function h(tag, attrs, ...kids) {
   return el;
 }
 
+/** The Factory answers only its own computer. A phone reaches it through a relay, which passes less: do not offer the rest there. */
+export const relayed = () => !["127.0.0.1", "localhost"].includes(location.hostname);
+
 const ICONS = {
   up: "M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z",
   down: "M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z",

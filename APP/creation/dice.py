@@ -31,7 +31,7 @@ class Dice:
     def pick(self, walk: Any, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> list[str]:
         """``needs`` different options for this slot, the fitting ones more often."""
         if optional:
-            needs = {"forged": self.forged(walk.level), "wielded": 0}.get(name, 1)
+            needs = {"forged": max(0, self.forged(walk.level) - walk.made["forged"]), "wielded": 0, "second_path": 0}.get(name, 1)
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -97,9 +97,12 @@ class Dice:
         near = max(4 if row["canonical_aspect_id"] == main else beside[main][row["canonical_aspect_id"]] for row in walk.menus.routes(option["id"]))
         return (4.0 if keys & set(walk.menus.background_abilities(option["id"])) else 1.0) * (1.0 + 2 * near)
 
-    def _background_ability(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+    def _ability(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """The key ability, then Constitution or Dexterity; a score the character does not use only when nothing else is offered."""
         keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
-        return 20.0 if option["id"][:3] in keys else 3.0 if option["id"][:3] in ("CON", "DEX") else 1.0
+        return 1000.0 if option["id"][:3] in keys else 60.0 if option["id"][:3] in ("CON", "DEX") else 1e-6
+
+    _background_ability = _rise_ability = _ability
 
     @staticmethod
     def hand(walk: Any, properties: str) -> int:
@@ -150,12 +153,7 @@ class Dice:
         if ":" not in option["id"]:
             keys = {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]}
             return 5.0 if keys & set((walk.menus.insight_rise(option["id"]) or {}).get("allowed_abilities", ())) else 1.0
-        ability, plus = option["id"].split(":")
-        keys = [walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]]
-        return 1000.0 if ability in keys else 60.0 if ability in ("CON", "DEX") else 5.0
-
-    def _rise_ability(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        return self._background_ability(walk, name, option)
+        return self._ability(walk, name, option)
 
     def _talent(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """Mostly the first Aspect's; higher arts first, attacks until there are a few, and what the character lacks; few that take turns with each other."""
