@@ -33,12 +33,17 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
     Mode-only readers never select or spend numeric bonuses. Actual typed saves
     may also collect their provider receipts before next-save grants disappear.
     ``of_source`` in the rule: only saves the condition's own source forces ("saves against your abilities"),
-    and with ``aspect`` only those of that Aspect ("against your Yang").
+    and with ``aspect`` only those of that Aspect ("against your Yang"), with ``of`` only those of abilities with one of
+    these words in their id, with ``while_source`` only while the source is in this state; ``kinds``: only saves these creature kinds force.
     """
     code = str(ability or "").upper()[:3]
     wanted = {str(value).lower() for value in named or ()} | {f"from:{forced_by}"}
+    from .creature_types import matches
+    from .event_filters import _in_state
+    from .source_expressions import is_path_or_subpath_feature
     from .typed_reactions import _typed
 
+    in_state = lambda engine, who, state: _in_state(engine, who, who, state)
     modes, used, bonus = [], [], 0
     support_sources = []
     for instance_id, condition in subject.conditions.items():
@@ -47,10 +52,16 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
         rule = ((condition.data or {}).get("rule") or {}).get("save_against") or {}
         against, abilities = set(rule.get("against") or []), list(rule.get("abilities") or [])
         if rule.get("of_source") and (condition.source_actor_id != forced_by or rule.get("aspect") not in (
-                None, _typed(engine, source_id).get("aspect"))):
+                None, _typed(engine, source_id).get("aspect")) or rule.get("path_feature") and not is_path_or_subpath_feature(source_id)
+                or rule.get("of") and not any(word in source_id for word in rule["of"])
+                or rule.get("while_source") and not _in_state(engine, engine.state.actors[condition.source_actor_id], engine.state.actors[condition.source_actor_id], rule["while_source"])):
             continue
+        if rule.get("by_kinds") and not matches(engine.state.actors.get(forced_by), rule["by_kinds"]):
+            continue  # only what a creature of these kinds does to it
         if rule.get("while_held") and not any(f"condition:typed.{name}" == c.condition_id for name in against for c in subject.conditions.values()):
             continue  # "saves to escape": not the save that would first hold the creature
+        if rule.get("kinds") and not matches(engine.state.actors.get(forced_by), rule["kinds"]):
+            continue
         if not rule or (abilities and code not in abilities) or (against and not against & wanted):
             continue
         mode = str(rule.get("mode") or "ADVANTAGE")
@@ -104,7 +115,6 @@ from typing import Any
 
 
 SAVE_BONUS_CONDITION = "condition:typed.save_bonus"
-ZONE_EFFECT = "condition:typed.zone_effect"  # combat/zones.py
 
 
 def _label(amount: int, abilities: list[str], against: list[str]) -> str:
@@ -167,9 +177,10 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
     code = str(ability or "").upper()[:3]
     wanted = {str(value).lower() for value in named or ()}
     from .save_proficiencies import base
+    from .typed_executor import is_active_typed_condition
     total, proficiency_bonus = 0, 0
     for condition in subject.conditions.values():
-        if condition.condition_id not in (SAVE_BONUS_CONDITION, ZONE_EFFECT):  # an aura carries it too
+        if not is_active_typed_condition(condition):
             continue
         rule = ((condition.data or {}).get("rule") or {}).get("save_bonus") or {}
         if rule.get("proficiency"):
@@ -266,15 +277,23 @@ def _row(action: Any) -> dict[str, Any] | None:
 def _answerable(subject: Any, row: dict[str, Any]) -> list[tuple[str, Any]]:
     """What this row can do something about: with ``suppress``, an effect that allows no repeated save only if it is one of those."""
     quiet = row.get("suppress")
+    if row.get("ongoing"):  # an effect that goes on dealing one of these damage types
+        return sorted(((iid, c) for iid, c in subject.conditions.items() if save_of(c) is not None and any(
+            kind in row["ongoing"] for tick in (c.data or {}).get("ongoing_effects") or [] for kind in tick.get("damage_types") or [])),
+            key=lambda pair: (int(save_of(pair[1])["dc"]), pair[0]))
     return [(iid, c) for iid, c in _repeatable(subject, _names(row))
             if not quiet or (c.data or {}).get("repeat_save") or c.condition_id[len(PREFIX):] in quiet]
 
 
 def repeat_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     row = _row(action)
-    if row is None or any(other is not row for other in (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or [])):
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    if row is None or any(other is not row for other in typed.get("effects") or []):
         return None  # vetoed only as the sole effect: Antidote Pill's Advantage keeps the action offered
     reach = int(getattr(action, "range_ft", None) or 30)
+    if (typed.get("area") or {}).get("centered_on_self"):
+        return any(_in_reach(engine, actor, subject, int(typed["area"]["size_ft"])) and _answerable(subject, row)
+                   for subject in engine.state.actors.values())
     if row.get("choose_targets"):
         return any(_in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, row)
                    for subject in engine.state.actors.values())
@@ -321,6 +340,10 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
     others = [] if zone else sorted((other for other in engine.state.actors.values() if other is not aimed and _in_reach(engine, actor, other, reach)),
                     key=lambda other: (engine._distance_actor_to_actor(actor, other), other.entity_id))
     chosen = [subject for subject in [aimed, *others] if _in_reach(engine, actor, subject, reach) and _answerable(subject, eff)][:count]
+    if (ctx.typed.get("area") or {}).get("centered_on_self"):  # everyone the area holds, not only the nearest
+        from .typed_executor import default_subjects
+
+        chosen = [subject for subject in default_subjects(ctx, eff, harmful=False) if _answerable(subject, eff)]
     if eff.get("choose_targets"):
         available = sorted((subject for subject in ([aimed] if zone else engine.state.actors.values())
                             if _in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, eff)),
@@ -352,14 +375,18 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
             iid, condition = repeatable[0]
         save = _save_of(condition)
         dc = int(save["dc"])
-        if eff.get("suppress") and not (condition.data or {}).get("repeat_save"):
-            # An effect that allows no repeated save: a Constitution save only quiets it until the end of its next turn.
+        aided = eff.get("advantage")  # "no_higher": only against a source whose level is no higher than the user's
+        if aided == "no_higher":
+            from .effect_endings import source_cl
+            aided = source_cl(ctx, condition) <= int(ctx.numbers.get("cl") or 0)
+        if eff.get("suppress") and (eff.get("rounds") or not (condition.data or {}).get("repeat_save")):
+            # An effect that allows no repeated save: a Constitution save only quiets it until the end of its next turn, or for "rounds".
             if engine._roll_save(subject, "CON", dc, ctx.source,
-                                 extra_mode="ADVANTAGE" if eff.get("advantage") else None).total >= dc:
+                                 extra_mode="ADVANTAGE" if aided else None).total >= dc:
                 from .effect_endings import suppress
-                suppress(subject, "condition", iid, condition, engine=engine)
+                suppress(subject, "condition", iid, condition, engine=engine, rounds=eff.get("rounds") or 1)
             continue
-        roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, ctx.source, extra_mode="ADVANTAGE" if eff.get("advantage") else None,
+        roll = engine._roll_save(subject, str(save["ability"]).upper(), dc, ctx.source, extra_mode="ADVANTAGE" if aided else None,
             roll_context={'source_actor_id': condition.source_actor_id,
                           'named': [condition.condition_id[len(PREFIX):]]})
         if roll.total >= dc and iid in subject.conditions:
@@ -372,6 +399,13 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
                 from .typed_executor import block_damage
 
                 block_damage(replace(ctx, targets=[controller], target=controller), {"type": "damage", "applies_to": "target", **eff["source_damage"]})
+        elif roll.total < dc and eff.get("failed") == "suppress":  # quiet until the start of the user's next turn
+            from .effect_endings import suppress
+            suppress(subject, "condition", iid, condition, engine=engine, by=actor, at="start")
+        elif roll.total < dc and eff.get("less_next"):  # what it deals next is less by this
+            from .typed_executor import _effect_dice, _roll
+            condition.data["less_next"] = _roll(ctx, ctx.dice(_effect_dice(ctx, eff["less_next"]), formula=eff["less_next"].get("formula")), "DAMAGE_REDUCTION")
+
 
 
 def on_repeat_success(engine: Any, record: dict[str, Any]) -> None:

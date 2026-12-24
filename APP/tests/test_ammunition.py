@@ -8,6 +8,7 @@ from combat.equipment_properties import _CEASELESS, _ammunition_record, _ceasele
 from combat.gate5_service import CombatService
 from combat.tabletop import engine_button_description
 from tests.tabletop_support import ALLY, LEFT, RIGHT, answer_action, table_fight
+from tests.persistence_support import replays
 
 BOW = "tianxia.mortal.weapon.gong_jian"
 CROSSBOW = "tianxia.mortal.weapon.nu_gong"
@@ -84,7 +85,7 @@ def test_actual_strike_spends_one_arrow_across_table_reload_and_replay(tmp_path)
     spent_key = "_round_ammunition_spent:" + ARROWS + ":" + ARROWS
     assert actor.turn_flags[spent_key] == 3
     assert type(actor.turn_flags[spent_key]) is int
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_unlisted_arrows_fire_repeatedly_through_table_reload_and_replay(tmp_path):
@@ -97,7 +98,7 @@ def test_unlisted_arrows_fire_repeatedly_through_table_reload_and_replay(tmp_pat
              and event.actor_id == LEFT and event.source_definition_id.endswith(".weapon.gong_jian")]
     assert len(rolls) >= 2
     assert not any(key.startswith("_round_ammunition_spent:") for key in loaded.engine.state.actors[LEFT].turn_flags)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_ceaseless_ammunition_requires_ten_pieces_and_does_not_spend():
@@ -128,7 +129,7 @@ def test_ceaseless_owner_keeps_twenty_arrows_unspent_in_a_saved_fight(tmp_path):
     spent_prefix = "_round_ammunition_spent:" + ARROWS + ":"
     assert not any(key.startswith(spent_prefix) for key in actor.turn_flags)
     assert _stock(loaded.engine, actor, action.parameters["typed"]["ammunition"]) == 20
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_delivery_technique_is_hidden_when_its_bow_has_explicitly_zero_arrows(tmp_path):
@@ -146,7 +147,7 @@ def test_delivery_technique_is_hidden_when_its_bow_has_explicitly_zero_arrows(tm
     loaded = combat._load_session(match_id)
     assert not any(event.source_definition_id == technique.source_definition_id
                    and event.event_type in {"RESOURCE_SPENT", "ACTION_DECLARED"} for event in loaded.engine.events)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("talents", [[], [_CEASELESS]])
@@ -162,7 +163,7 @@ def test_dropped_arrows_do_not_supply_attacks_or_ceaseless(tmp_path, talents):
     assert _stock(loaded.engine, actor, {"item_id": ARROWS, "tracked": True}) == 0
     assert not any("gong_jian" in group["source_definition_id"] for group in table.state(match_id)["menu"]["actions"])
     assert not _ceaseless(loaded.engine, actor, {"item_id": ARROWS, "tracked": True, "ceaseless": True})
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_pack_piece_count_uses_ammunition_identity_not_display_name():
@@ -186,7 +187,7 @@ def test_extra_attack_spends_one_projectile_per_strike_and_stops_at_zero(tmp_pat
              and event.actor_id == LEFT and event.source_definition_id.endswith(".weapon.gong_jian")]
     assert len(rolls) == 2
     assert not any("gong_jian" in group["source_definition_id"] for group in table.state(match_id)["menu"]["actions"])
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_weapon_delivered_technique_spends_stock_and_exhausts(tmp_path, monkeypatch):
@@ -203,7 +204,7 @@ def test_weapon_delivered_technique_spends_stock_and_exhausts(tmp_path, monkeypa
                for event in loaded.engine.events)
     assert not any("thousand_spark_volley" in group["source_definition_id"].lower()
                    for group in table.state(match_id)["menu"]["actions"])
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_ai_turn_spends_tracked_ammunition(tmp_path, monkeypatch):
@@ -239,7 +240,7 @@ def test_ai_turn_spends_tracked_ammunition(tmp_path, monkeypatch):
     assert rolls
     assert any(key.startswith("_round_ammunition_spent:" + ARROWS + ":")
                for key in loaded.engine.state.actors[ALLY].turn_flags)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_dropping_spent_stack_between_turns_keeps_fresh_stack_available(tmp_path, monkeypatch):
@@ -273,4 +274,4 @@ def test_dropping_spent_stack_between_turns_keeps_fresh_stack_available(tmp_path
     loaded = combat._load_session(match_id)
     assert _stock(loaded.engine, loaded.engine.state.actors[LEFT], {"item_id": ARROWS, "tracked": True}) == 1
     assert any("gong_jian" in group["source_definition_id"] for group in table.state(match_id)["menu"]["actions"])
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

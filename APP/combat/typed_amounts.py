@@ -80,6 +80,8 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return int(numbers.get('key_mod', 0)), None
     if name == 'half_trigger_damage':
         return min(int(trigger_damage or 0) // 2, 5 * int(numbers.get('cl', 1) or 1)), None
+    if name == 'half_trigger':  # half of whatever the event brought: damage, healing, feet
+        return int(trigger_damage or 0) // 2, None
     if name == 'trigger_damage_to_double_pb':
         return min(int(trigger_damage or 0), 2 * int(numbers.get('pb', 0))), None
     if name in {'trigger_damage', 'trigger_damage_to_cl_x3', 'trigger_damage_to_cl_x10'}:

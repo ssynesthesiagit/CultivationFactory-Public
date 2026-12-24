@@ -5,7 +5,7 @@
    "text_sha256": "7f3b6e1c69f982c6f3b111da68b0109c1c9c049babcd919af10bdf6eae77a5fa",
    "effects": [],
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -129,23 +129,23 @@
           "count": 1,
           "options": [
            {
-            "label": "Pull 10 feet",
+            "label": "Pull it",
             "effects": [
              {
               "type": "forced_movement",
               "applies_to": "target",
-              "distance_ft": 10,
+              "distance_ft": 5,
               "direction": "toward"
              }
             ]
            },
            {
-            "label": "Push 10 feet",
+            "label": "Push it",
             "effects": [
              {
               "type": "forced_movement",
               "applies_to": "target",
-              "distance_ft": 10,
+              "distance_ft": 5,
               "direction": "away"
              }
             ]
@@ -160,7 +160,7 @@
    ],
    "while_active": [
     {
-     "name": "Resonant Chanting",
+     "name": "Change your Foundation Mantra",
      "economy": "no_action",
      "use_limit": "once_per_turn",
      "range": {

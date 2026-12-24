@@ -34,6 +34,11 @@ def relation(engine, a, b):
     if a.entity_id == b.entity_id:
         return ALLY
     state = getattr(engine, 'state', engine)
+    actors = getattr(state, 'actors', None)
+    if isinstance(actors, dict) and a.entity_id in actors:  # the fight itself; the computer player's view of it carries no rules
+        for held in actors[a.entity_id].conditions.values():  # a deluded creature's own view: the rule "mistakes" {creature id: "ENEMY"}
+            if mistaken := ((held.data or {}).get("rule") or {}).get("mistakes", {}).get(b.entity_id):
+                return mistaken
     table = getattr(state, 'relations', None)
     if table is not None:
         left, right = sorted((a.entity_id, b.entity_id))
@@ -220,10 +225,13 @@ A condition (or the ``creature_bar`` effect's own condition) carries a ``bar`` i
 
   attack            "source": may not attack the source (its attack candidates aimed at it are not offered, nor an opportunity attack against it)
                     "any": may not make attacks at all ("cannot willingly make attacks")
+                    "others": may not attack or harm anyone but the source while the source is within reach of that ability
+  mark              with attack "source" or "others": the nearest other bearer of this mark of the source's stands for the source
   damaging_saves    with attack "any": nor an ability that forces a saving throw that deals damage
+  aimed             true: nor anything else aimed at a single creature
   unless            lifts an additional ban: "harmed_since_turn" -- it or one of its allies was damaged since the end of its last turn
   fragile           ends the condition when damaged: "source" (by the source), "source_side" (by the source or one of the source's allies), "any" (by
-                    anyone); "repeat": it repeats its save instead, whoever damages it
+                    anyone); "repeat": it repeats its save instead, whoever damages it; "repeat_source": only when the source does
   penalty           {"mode": "DISADVANTAGE", "vs": "others", "first": "turn" | "once"}: Disadvantage on its attack rolls against every creature but the
                     source -- all of them, the first each of its turns ("turn"), or only the first before the condition ends ("once")
   captivated        true (every Captivated carries it, ``captivate``): Disadvantage on its Perception checks to search for a hidden creature other than
@@ -232,6 +240,7 @@ A condition (or the ``creature_bar`` effect's own condition) carries a ``bar`` i
   repeat_on_ally_harm  repeats its original save when the source's side damages its ally (Tears Like Pearls)
   immune_on_save    grants immunity to this source ability after a successful repeated save (Beauty That Ends War)
   joins_side       true: the creature fights on the source's side, as one of its Beast Allies, until the condition ends
+  ability          the id of one ability it cannot use (choose_effects ``options_from: {"used": ...}`` picks it)
   one_activity     only move OR Action OR Bonus Action on its turn (Overwhelmed by Splendor)
   declare_save     {"ability", "dc", "vs", "perception", "on_success", "immune_until", "passes", "resists", "remedy"}: the first
                     time each turn it targets you with an attack it saves or loses that attack; ``remedy`` "new_target":
@@ -265,7 +274,7 @@ Resistance, Temporary HP, Concentration check and defeat -- and because it is no
 downstream damage riders still see it.
 
 ``creature_bar`` {"applies_to": "target", "bar": {...}, "duration": ..., "label": "..."} puts a bar on a creature that has no Charmed to carry it
-("cannot willingly attack you until the start of its next turn").  ``if_perceives`` {"effects": [...]} runs the nested effects only for the targets that
+("cannot willingly attack you until the start of its next turn"); with ``attack`` "any", ``saves`` also bars every ability that forces a save.  ``if_perceives`` {"effects": [...]} runs the nested effects only for the targets that
 can see the creature using the ability ("when a hostile creature starts its turn in the aura and can perceive you, it must make a Wisdom saving throw").  Hooks: ``candidate_allowed``, ``opportunity_allowed``, ``attack_mode``,
 ``stealth_search_mode``, ``event`` (fragile; a spent "once"), ``turn_start``; nothing new in the framework.
 """
@@ -340,7 +349,34 @@ def _forces_damaging_save(action: Any) -> bool:
     return any(row.get("type") == "save" for row in rows) and has_damage(typed.get("effects"))
 
 
+def _spares(engine: Any, actor: Any, source_id: str, candidate: Any, action: Any) -> bool:
+    """Whether it is aimed at an enemy, and not at the source although the source is within its reach."""
+    aimed = [engine.state.actors.get(target) for target in candidate.target_ids or ()]
+    source = engine.state.actors.get(source_id)
+    return (source is not None and source.active and source not in aimed and any(who is not None and who.team_id != actor.team_id for who in aimed)
+            and engine._distance_actor_to_actor(actor, source) <= max(5, action.range_ft or 0))
+
+
+def silenced(engine: Any, actor: Any, source: str) -> bool:
+    """Whether a bar's ``ability`` keeps the creature from using this ability."""
+    from .effect_eligibility import source_ability
+
+    return any(bar.get("ability") == source_ability(engine, source) for _, _, bar in bars(actor))
+
+
+def _spared(engine: Any, holder: Any, held: Any, bar: dict[str, Any]) -> str | None:
+    """The creature the bar is about: whoever laid it, or the other bearer of its mark."""
+    if not bar.get("mark"):
+        return held.source_actor_id
+    from .action_geometry import marked_partner
+
+    partner = marked_partner(engine, held.source_actor_id, bar["mark"], holder)
+    return partner.entity_id if partner is not None else None
+
+
 def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if action is not None and silenced(engine, actor, action.source_definition_id):
+        return False
     for _, held, bar in bars(actor):
         if bar.get("one_activity"):
             from .hold_position import moved_ft
@@ -353,8 +389,13 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
                 return False
         if not bar.get("attack") or _lifted(engine, actor, held, bar):
             continue
-        aimed = bar["attack"] == "any" or held.source_actor_id in (candidate.target_ids or ())
-        if aimed and (_attacks(action) or (bar.get("damaging_saves") and _forces_damaging_save(action))):
+        if bar["attack"] == "others":
+            if _spares(engine, actor, _spared(engine, actor, held, bar), candidate, action):
+                return False
+            continue
+        aimed = bar["attack"] == "any" or _spared(engine, actor, held, bar) in (candidate.target_ids or ())
+        if aimed and (_attacks(action) or (bar.get("damaging_saves") and _forces_damaging_save(action)) or
+                      bar.get("saves") and any(row.get("type") == "save" for row in _rows(action)) or bar.get("aimed") and len(candidate.target_ids) == 1):
             return False
     return None
 
@@ -363,7 +404,8 @@ def opportunity(engine: Any, reactor: Any, mover: Any) -> bool | None:
     for _, held, bar in bars(reactor):
         if bar.get("captivated") and mover.entity_id != held.source_actor_id:
             return False  # "it cannot make Opportunity Attacks against creatures other than you"
-        if bar.get("attack") and not _lifted(engine, reactor, held, bar) and (bar["attack"] == "any" or mover.entity_id == held.source_actor_id):
+        if bar.get("attack") in ("any", "source") and not _lifted(engine, reactor, held, bar) and (
+                bar["attack"] == "any" or mover.entity_id == _spared(engine, reactor, held, bar)):
             return False
     return None
 
@@ -480,7 +522,7 @@ def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
             for instance_id, held, bar in list(bars(holder)) if holder is not None else ():
                 fragile = bar.get("fragile")
                 source = engine.state.actors.get(held.source_actor_id)
-                if fragile == "repeat":
+                if fragile == "repeat" or fragile == "repeat_source" and damager is source:
                     _repeat(engine, holder, instance_id, held)
                 elif fragile == "any" or (fragile == "source" and damager is not None and damager.entity_id == held.source_actor_id) or (
                         fragile == "source_side" and damager is not None and source is not None and damager.team_id == source.team_id):
@@ -571,7 +613,10 @@ def _declarations(engine: Any, attacker: Any, defender: Any) -> list[tuple[Any, 
             if not isinstance(rule, dict) or held.source_actor_id not in engine.state.actors:
                 continue
             aimed = defender is not None and defender.entity_id == held.source_actor_id
-            if str(rule.get("vs") or "others").lower() == "source":
+            if rule.get("vs") == "anyone":
+                if holder is not attacker:
+                    continue
+            elif str(rule.get("vs") or "others").lower() == "source":
                 if not aimed or holder is not defender:
                     continue
             elif aimed or holder is not attacker:
@@ -595,6 +640,8 @@ def _ability_name(engine: Any, held: Any) -> str:
 
 def _roll(engine: Any, attacker: Any, held: Any, rule: dict[str, Any]) -> bool:
     """The printed saving throw, rolled the way every other save on this table is (modes, bonuses, immunity apply)."""
+    if not rule.get("ability"):  # it already failed the save that put this on it
+        return True
     dc = int(rule.get("dc") or 10)
     roll = engine._roll_save(attacker, str(rule.get("ability") or "WIS").upper(), dc, held.source_definition_id)
     return roll is None or roll.total < dc
@@ -645,6 +692,16 @@ def _new_target(engine: Any, attacker: Any, defender: Any, held: Any, intent: An
     from .choice_checkpoints import dynamic_choice
 
     action = engine.action_catalog.get(attack) if attack else None
+    if (held.data["bar"][DECLARE]).get("pick") == "random":  # friend or foe, as a die falls
+        from .gate2_runtime_models import DiceSpec
+
+        others = sorted((other for other in engine.state.actors.values() if other is not defender and legal_target(engine, attacker, other, reach)),
+                        key=lambda other: other.entity_id)
+        if len(others) < 2:
+            return others[0] if others else None
+        roll = engine.roller.roll(DiceSpec(count=1, sides=len(others)), actor_id=attacker.entity_id, reason=f"RANDOM_TARGET:{held.source_definition_id}")
+        engine._record_roll(roll)
+        return others[roll.total - 1]
     others = [other for other in engine.state.actors.values()
               if other is not defender and relation(engine, attacker, other) == ENEMY and legal_target(engine, attacker, other, reach)
               and attack and can_target(engine, attacker, other, attack, action=action, range_ft=reach)]
@@ -695,12 +752,14 @@ def declaration_redirect(engine: Any, attacker: Any, defender: Any, intent: Any,
         label = _ability_name(engine, held)
         if _roll(engine, attacker, held, rule):
             other = _new_target(engine, attacker, defender, held, intent, label, attack, reach) if rule.get("remedy") == "new_target" else None
+            if other is None and rule.get("pick") == "random":
+                continue  # nobody else in reach: the attack goes where it was aimed
             attacker.turn_flags[_flag(instance_id)] = f"{'new_target' if other else 'lost'}@{key}"
             if other is not None:
                 engine._append_event("PASSIVE_TRIGGERED", held.source_definition_id, actor_id=attacker.entity_id,
                                      target_ids=(defender.entity_id,),
                                      payload={"declaration_save": True, "target_id": other.entity_id, "remedy": "new_target",
-                                              "log": f"{label}: {attacker.display_name} fails the saving throw and "
+                                              "log": f"{label}: {attacker.display_name} "
                                                      f"aims that attack at {other.display_name} instead of {defender.display_name}."})
                 return {"source_id": held.source_definition_id, "target_id": other.entity_id, "cover_bonus": 0}
             attacker.turn_flags[_pending(instance_id)] = key

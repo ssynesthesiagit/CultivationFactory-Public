@@ -5,6 +5,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.auto_worker1_support import LEFT, RIGHT, fight, act, settle, cell_send, turn
 from tests.h1_support import ROOT
+from tests.persistence_support import replays
 MAGMA='tianxia.aspect.magma'
 SLAG='tianxia.talent.magma.slag_grasp_1_cp_on_magma_hit_or_action_60_ft_for_1_cp_against_a_grounded_foe'
 GROUND='tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp'
@@ -17,8 +18,7 @@ def cold(c,m):
     c=CombatService(ROOT,c.userdata_root)
     session=c._load_session(m)
     assert session.engine.state.model_dump(mode='json')==expected
-    assert session.verify()['status']=='PASS'
-    assert session.mechanical.replay()['status']=='PASS'
+    assert replays(session)
     assert not any(v.event_type=='GM_RIDER' and any(key in v.source_definition_id for key in [GROUND, FLOW]) for v in session.engine.events)
     return c,TabletopService(c,c.userdata_root),session.engine
 

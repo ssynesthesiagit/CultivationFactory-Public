@@ -5,17 +5,18 @@ enter team observations, targeting, public events or the underlying actor roster
 """
 
 
+def _direction(here, there):
+    dx, dy, dz = [(value > 0) - (value < 0) for value in (there.x - here.x, there.y - here.y, there.z - here.z)]
+    horizontal = ({-1: "north", 0: "", 1: "south"}[dy] + {-1: "west", 0: "", 1: "east"}[dx]) or "this space"
+    return (dx, dy, dz), horizontal + (" above" if dz > 0 else " below" if dz < 0 else "")
+
+
 def reveal(ctx, row):
     from .action_geometry import point
     target = ctx.target
     if target is None:
         return
-    origin = point(ctx.engine, ctx.actor)
-    delta = [origin.x - target.position.x, origin.y - target.position.y, origin.z - target.position.z]
-    dx, dy, dz = [(value > 0) - (value < 0) for value in delta]
-    horizontal = ({-1: "north", 0: "", 1: "south"}[dy]
-                  + {-1: "west", 0: "", 1: "east"}[dx]) or "this space"
-    direction = horizontal + (" above" if dz > 0 else " below" if dz < 0 else "")
+    (dx, dy, dz), direction = _direction(target.position, point(ctx.engine, ctx.actor))
     ctx.engine._remove_condition(target, "condition:typed.attack_direction", ctx.source)
     ctx.engine._apply_condition(target, "condition:typed.attack_direction", ctx.source,
         ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
@@ -24,26 +25,150 @@ def reveal(ctx, row):
               "reading": "You know the direction of that attack, not the attacker's hidden location."})
 
 
-def read_creature(ctx, row):
-    """What an ability that inspects a creature tells its user, as one line in the fight log."""
+def _effect_text(engine, held):
+    """One effect on a creature: its name, its source's Cultivation Level, and whether the creature's next turn ends it."""
     from .condition_names import condition_label
     from .unmaking import cultivation_level
 
+    source = engine.state.actors.get(held.source_actor_id or "")
+    soon = str(held.expires_on or "").endswith("TARGET_NEXT_TURN")
+    return condition_label(held.condition_id) + (f" (CL {cultivation_level(engine, source)}{', ends on its next turn' if soon else ''})" if source else "")
+
+
+def read_creature(ctx, row):
+    """What an ability that inspects a creature tells its user, as one line in the fight log. ``facts`` names the only ones it
+    tells: "condition_immunities", "compared_ac", "compared_attack" (higher or lower than the reader's), "ac", "wounds", "half" (whether it
+    is below half its Hit Points), "creature_type", "conditions", "body_saves" or "body" (which of them is best and which worst).
+    ``about``: "links": how it is joined to its own side; "cultivation": its Cultivation Points and what runs in it; "direction": only where
+    it is from the user; "karma": what it has done to others in this fight, and to whom most."""
+    from .deeds import karma
+    from .roll_modifiers import cp_pool
+    from .unmaking import cultivation_level
+
     engine, own = ctx.engine, cultivation_level(ctx.engine, ctx.actor)
+    if row.get("facts"):
+        for creature in ctx.targets:
+            _tell(ctx, creature, [_FACTS[fact](engine, ctx.actor, creature) for fact in row["facts"]])
+        return
+    if row.get("what") == "attack":  # the attack being answered
+        spec, creature = ctx.typed["triggering_attack_spec"], ctx.target
+        action = engine.action_catalog.get(spec["source_definition_id"])
+        kinds = " and ".join(str(kind).title() for kind in spec.get("damage_types") or [spec["damage_type"]])
+        engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(creature.entity_id,),
+                             payload={"log": f"{action.display_name if action else 'The attack'}: {kinds} damage, Source CL {cultivation_level(engine, creature)}."})
+        return
     for creature in ctx.targets:
+        points = cp_pool(creature)
         cl = cultivation_level(engine, creature)
         named = lambda values: ", ".join(sorted({str(value).title() for value in values or ()})) or "none"
         held = lambda kind: [m.value for m in creature.modifiers.values() if m.target_field.startswith(kind)]
         saves = ", ".join(f"{ability} {bonus:+d}" for ability, bonus in creature.saving_throws.items())
         facts = [f"{creature.current_hp} of {creature.maximum_hp} HP", f"Armor Class {creature.armor_class}",
-                 f"creature type {named(creature.creature_types)}",
+                 _creature_type(engine, ctx.actor, creature),
                  f"Cultivation Level {'equal to' if cl == own else 'higher than' if cl > own else 'lower than'} yours",
                  f"Resistances {named([*creature.damage_resistances, *held('damage_resistance')])}", f"Immunities {named(held('damage_immunity'))}",
                  f"Vulnerabilities {named(held('damage_vulnerability'))}",
                  f"saves {saves}",
-                 "under " + (", ".join(sorted({condition_label(c.condition_id) for c in creature.conditions.values()})) or "no effect")]
-        engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(creature.entity_id,),
+                 *([f"{creature.resources.get(points, 0)} of {creature.resource_maximums.get(points, 0)} Cultivation Points"] if points else []),
+                 "concentrating" if creature.concentration else "not concentrating",
+                 "can take a Reaction" if creature.reaction_available else "cannot take a Reaction",
+                 _conditions(engine, ctx.actor, creature)]
+        if row.get("about") == "cultivation":
+            facts = _cultivation(engine, creature)
+        if row.get("about") == "direction":
+            facts = ["to the " + _direction(ctx.actor.position, creature.position)[1] + " of you"]
+        if row.get("about") == "karma":
+            facts = karma(engine, ctx.actor, creature)
+        if row.get("about") == "links":
+            facts = _links(engine, ctx.actor, creature, facts[3], int(row["range_ft"]))
+        _tell(ctx, creature, facts)
+
+
+def _tell(ctx, creature, facts):
+    ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(creature.entity_id,),
                              payload={"log": f"{creature.display_name}: " + "; ".join(facts) + "."})
+
+
+_CONDITIONS = ("blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled", "incapacitated", "paralyzed", "petrified",
+               "poisoned", "prone", "restrained", "stunned", "unconscious")
+
+
+def _compared(name, theirs, own):
+    return f"{name} {'equal to' if theirs == own else 'higher than' if theirs > own else 'lower than'} yours"
+
+
+def _condition_immunities(engine, reader, creature):
+    from .typed_executor import condition_immune
+
+    return "Condition Immunities " + (", ".join(name.title() for name in _CONDITIONS if condition_immune(engine, creature, name)) or "none")
+
+
+def _compared_attack(engine, reader, creature):
+    from .source_expressions import numbers_of
+
+    return _compared("attack bonus", *(int(numbers_of(engine, who).get("attack_bonus") or 0) for who in (creature, reader)))
+
+
+def _wounds(engine, reader, creature):
+    share = creature.current_hp / creature.maximum_hp
+    return "more than half its HP" if share > .5 else "half its HP or less" if share > .25 else "close to death"
+
+
+def _body(engine, reader, creature):
+    saves = sorted(("STR", "DEX", "CON"), key=lambda ability: creature.saving_throws.get(ability, 0))
+    return f"its best body save is {saves[-1]}, its worst {saves[0]}"
+
+
+def _creature_type(engine, reader, creature):
+    return "creature type " + (", ".join(sorted(str(kind).title() for kind in creature.creature_types)) or "none")
+
+
+def _conditions(engine, reader, creature):
+    return "under " + (", ".join(sorted({_effect_text(engine, held) for held in creature.conditions.values()})) or "no effect")
+
+
+_FACTS = {"condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
+          "ac": lambda engine, reader, creature: f"Armor Class {creature.armor_class}", "body": _body,
+          "half": lambda engine, reader, creature: f"{'below' if creature.current_hp * 2 < creature.maximum_hp else 'at or above'} half its Hit Points",
+          "body_saves": lambda engine, reader, creature: ", ".join(f"{ability} {creature.saving_throws.get(ability, 0):+d}" for ability in ("STR", "DEX", "CON")),
+          "creature_type": _creature_type, "conditions": _conditions,
+          "compared_ac": lambda engine, reader, creature: _compared("Armor Class", creature.armor_class, reader.armor_class)}
+
+
+def _cultivation(engine, creature):
+    from .chosen_system import _used, label
+    from .condition_names import condition_label
+    from .resource_labels import resource_name
+
+    points = [f"{amount} of {creature.resource_maximums.get(pool, amount)} {resource_name(pool)}"
+              for pool, amount in creature.resources.items() if pool.startswith("resource:core.")]
+    running = sorted({str((held.data or {}).get("label") or condition_label(held.condition_id)) for held in creature.conditions.values()
+                      if held.source_actor_id == creature.entity_id})
+    return [*(points or ["no Cultivation Points"]), "cultivates " + (", ".join(label(system) for system in _used(engine, creature)) or "nothing you can name"),
+            "running: " + (", ".join(running) or "nothing")]
+
+
+def _links(engine, reader, creature, level, range_ft):
+    from .condition_names import condition_label
+    from .event_filters import linked
+    from .zones import _inside, follows_now, typed_zones
+
+    def label(zone):
+        return str(getattr(engine.action_catalog.get(zone.source_definition_id), "display_name", "") or "an area")
+
+    side = [a for a in engine.state.actors.values() if a.active and a is not creature and a.team_id == creature.team_id]
+    ids = {a.entity_id for a in side}
+    joined = [a for a in side if linked(engine, a) and engine.grid.distance_ft(reader.position, a.position) <= range_ft]
+    shares = lambda names: ", ".join(sorted(names)) or "nothing"
+    gets = {condition_label(c.condition_id) for c in creature.conditions.values() if c.source_actor_id in ids}
+    gives = {condition_label(c.condition_id) for a in side for c in a.conditions.values() if c.source_actor_id == creature.entity_id}
+    for zone in typed_zones(engine):
+        if zone.owner_id in ids and _inside(engine, creature, zone):
+            gets.add(label(zone))
+        if zone.owner_id == creature.entity_id and (follows_now(engine, zone) or any(_inside(engine, a, zone) for a in side)):
+            gives.add(label(zone))
+    return ["linked to its side" if gets or gives else "not linked to its side", f"{len(joined)} other linked creatures within {range_ft} feet",
+            f"receives {shares(gets)}", f"grants {shares(gives)}", level]
 
 
 def record_private(engine, observer, source, feature, kind, key, public, *, identity=None):

@@ -42,7 +42,15 @@
     "feet": 30,
     "text": "Touch or 30 ft"
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "read_creature",
+     "applies_to": "target",
+     "facts": [
+      "conditions"
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -56,7 +64,7 @@
     "kind": "instant"
    },
    "target": {
-    "text": "a creature, corpse, wound, room, or sample"
+    "kind": "any_creature"
    },
    "automation_coverage": "FULL"
   },
@@ -301,7 +309,7 @@
    "modifier": null,
    "activation": {
     "economy": "reaction",
-    "trigger": "A meaningful creature dies within 30 feet, an undead or spirit is destroyed within 30 feet, or a willing spirit within 30 feet deliberately gives you a fragment",
+    "trigger": "A creature dies or is destroyed within 30 feet",
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
@@ -330,10 +338,10 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
-     "name": "Spend a Soul Fragment",
+     "name": "Soul Fragment: recover Resonance",
      "economy": "bonus_action",
      "cost": [
       [
@@ -346,99 +354,157 @@
      "range": {
       "kind": "self"
      },
+     "target": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Soul Fragment",
-       "count": 1,
-       "options": [
-        {
-         "label": "Regain Resonance",
-         "effects": [
-          {
-           "type": "gain_resource",
-           "applies_to": "self",
-           "resource_id": "resource:core.resonance",
-           "formula": "half_pb_up"
-          }
-         ]
-        },
-        {
-         "label": "A creature within 30 feet cannot turn Invisible",
-         "effects": [
-          {
-           "type": "extra_targets",
-           "count": 1,
-           "who": "hostile",
-           "range_ft": 30,
-           "effects": [
-            {
-             "type": "deny_invisible",
-             "applies_to": "target",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "allow_decline": false
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.resonance",
+       "formula": "half_pb_up"
       }
-     ]
+     ],
+     "use_limit": "once per scene"
+    },
+    {
+     "name": "Soul Fragment: mend a Specter",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "soul_fragment",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "predatory_specter",
+       "within_ft": 300,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "5*pb"
+        }
+       ]
+      },
+      {
+       "type": "on_summon",
+       "summon": "warden_wraith",
+       "within_ft": 300,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "5*pb"
+        }
+       ]
+      }
+     ],
+     "activation": {
+      "economy": "bonus_action",
+      "needs": "my predatory_specter|my warden_wraith"
+     }
+    },
+    {
+     "name": "Soul Fragment: deny a spirit concealment",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "soul_fragment",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "kind": "enemy"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "if_lower_cl",
+       "by": 1,
+       "effects": [
+        {
+         "type": "state",
+         "name": "soul_unveiled",
+         "label": "It cannot be spiritually concealed",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "rule": {
+          "no_invisible": true,
+          "hiding_denied": [
+           "visual_concealment",
+           "sound_reliance"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "if_lower_cl",
+       "by": 1,
+       "unless": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "save_categories": [
+          "spirit_feature"
+         ],
+         "on_fail": [
+          {
+           "type": "state",
+           "name": "soul_unveiled",
+           "label": "It cannot be spiritually concealed",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "rule": {
+            "no_invisible": true,
+            "hiding_denied": [
+             "visual_concealment",
+             "sound_reliance"
+            ]
+           }
+          }
+         ],
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "activation": {
+      "economy": "bonus_action"
+     }
     }
    ]
   },
   "tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation": {
    "text_sha256": "f4ab549a947025be5ef30be082b79cd27d9c50188c24678520d398a19269987a",
-   "effects": [
-    {
-     "attack_kind": "cultivation_melee",
-     "count": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:887",
-     "on_hit": [
-      {
-       "ability": "con",
-       "applies_to": "target",
-       "condition": "none",
-       "damage_types": [
-        "piercing",
-        "bludgeoning"
-       ],
-       "dice": {
-        "bonus": null,
-        "bonus_formula": null,
-        "count": 2,
-        "count_formula": null,
-        "sides": 8
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:887",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model",
-       "type": "damage"
-      }
-     ],
-     "on_miss": [],
-     "origin": "structure",
-     "type": "attack"
-    },
-    {
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:887",
-     "on": "that attack roll",
-     "origin": "parser",
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
-      }
-     },
-     "type": "disadvantage"
-    }
-   ],
+   "effects": null,
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -463,7 +529,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.raise_specter": {
    "text_sha256": "2d34b8035830729bca04a2e8f802a670aad7e4f3b4108512a27d967a83ec10ff",
@@ -476,6 +542,16 @@
        "type": "summon",
        "applies_to": "self",
        "group": "predatory_specter"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.warden_specter",
+        "state.predatory_specter_form"
+       ],
+       "select": "any",
+       "count": "all"
       },
       {
        "type": "state",
@@ -493,6 +569,16 @@
        "type": "summon",
        "applies_to": "self",
        "group": "predatory_specter"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.warden_specter",
+        "state.predatory_specter_form"
+       ],
+       "select": "any",
+       "count": "all"
       },
       {
        "type": "state",
@@ -540,11 +626,25 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Specter: Guard the Threshold",
      "economy": "bonus_action",
+     "state": "warden_specter",
+     "range": {
+      "kind": "feet",
+      "feet": 10
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "kind": "ally"
+     },
+     "activation": {
+      "economy": "bonus_action"
+     },
      "effects": [
       {
        "type": "origin_choice",
@@ -552,90 +652,203 @@
        "only": true
       },
       {
-       "type": "ac_bonus",
-       "applies_to": "target",
-       "flat": 2,
-       "duration": "until_start_of_your_next_turn"
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only": true
+      },
+      {
+       "type": "condition",
+       "condition": "threshold_guarded",
+       "condition_label": "The Specter's guard: Half Cover",
+       "applies_to": "ally",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "rule": {
+         "cover": 2
+        }
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "ally",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "possessed",
+         "possession",
+         "displacement"
+        ]
+       },
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
+     ]
+    },
+    {
+     "name": "Specter: Seize Intruder",
+     "economy": "bonus_action",
      "state": "warden_specter",
      "range": {
       "kind": "feet",
       "feet": 10
      },
+     "duration": {
+      "kind": "instant"
+     },
      "target": {
-      "text": "One ally within 10 feet of the specter",
-      "kind": "ally"
-     }
-    },
-    {
-     "name": "Specter: Seize Intruder",
-     "economy": "bonus_action",
+      "kind": "enemy"
+     },
+     "activation": {
+      "economy": "bonus_action",
+      "needs_target": [
+       "kind spirit|kind undead|possessed|marked Resonance"
+      ]
+     },
      "effects": [
       {
        "type": "origin_choice",
        "summon": "predatory_specter",
+       "only": true
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
        "only": true
       },
       {
        "type": "save",
        "ability": "cha",
        "dc": "technique_save_dc",
-       "applies_to": "target",
+       "save_categories": [
+        "spirit_feature"
+       ],
        "on_fail": [
         {
          "type": "speed",
-         "applies_to": "target",
          "becomes": 0,
+         "applies_to": "target",
          "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
-       "on_success": []
+       "applies_to": "target"
       }
-     ],
+     ]
+    },
+    {
+     "name": "Specter: Spectral Strike",
+     "economy": "bonus_action",
+     "state": "predatory_specter_form",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
      "duration": {
       "kind": "instant"
      },
-     "state": "warden_specter",
-     "range": {
-      "kind": "feet",
-      "feet": 10
-     },
      "target": {
-      "text": "A creature with your Resonance mark",
-      "requires_mark": "Resonance"
-     }
-    },
-    {
-     "name": "Specter: Harrier of the Living",
-     "economy": "bonus_action",
+      "kind": "enemy"
+     },
+     "activation": {
+      "economy": "bonus_action"
+     },
      "effects": [
       {
        "type": "origin_choice",
        "summon": "predatory_specter",
+       "only": true
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only": true
+      },
+      {
+       "type": "attack",
+       "applies_to": "target",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "damage_types": [
+          "necrotic",
+          "psychic"
+         ],
+         "dice": {
+          "count": 2,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Specter: Harrier of the Living",
+     "economy": "bonus_action",
+     "state": "predatory_specter_form",
+     "range": {
+      "kind": "feet",
+      "feet": 10
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "kind": "enemy"
+     },
+     "activation": {
+      "economy": "bonus_action"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "predatory_specter",
+       "only": true
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
        "only": true
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "death_save",
+        "first": true
+       },
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
-     "state": "predatory_specter_form",
-     "range": {
-      "kind": "feet",
-      "feet": 10
-     }
+     ]
     },
     {
      "name": "Specter: Drink Fear",
      "economy": "bonus_action",
+     "state": "predatory_specter_form",
+     "range": {
+      "kind": "feet",
+      "feet": 10
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "target": {
+      "kind": "enemy"
+     },
+     "activation": {
+      "economy": "bonus_action",
+      "needs_target": [
+       "frightened|marked Resonance"
+      ]
+     },
      "effects": [
       {
        "type": "origin_choice",
@@ -643,21 +856,28 @@
        "only": true
       },
       {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only": true
+      },
+      {
        "type": "save",
        "ability": "wis",
        "dc": "technique_save_dc",
-       "applies_to": "target",
+       "save_categories": [
+        "spirit_feature"
+       ],
        "on_fail": [
         {
          "type": "damage",
-         "applies_to": "target",
          "damage_types": [
           "psychic"
          ],
          "dice": {
           "count": 2,
           "sides": 8
-         }
+         },
+         "applies_to": "target"
         },
         {
          "type": "temp_hp",
@@ -665,22 +885,9 @@
          "formula": "pb"
         }
        ],
-       "on_success": []
+       "applies_to": "target"
       }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
-     "state": "predatory_specter_form",
-     "range": {
-      "kind": "feet",
-      "feet": 10
-     },
-     "target": {
-      "text": "A creature with your Resonance mark, or frightened",
-      "requires_mark": "Resonance",
-      "requires_condition": "frightened"
-     }
+     ]
     }
    ]
   },
@@ -750,11 +957,18 @@
       ]
      ],
      "flat": 0,
-     "formula": "key_ability_modifier",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:62"
+     "formula": "key_ability_modifier"
+    },
+    {
+     "type": "damage_modifier",
+     "applies_to": "ally",
+     "formula": "pb",
+     "protected_if": {
+      "state": "corpse 10"
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#grave_chill": {
    "modifier": null,
@@ -1661,18 +1875,153 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true,
-   "upgrades": null
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "actor_check": {
+         "kind": "cultivation",
+         "label": "Cultivation Check"
+        },
+        "target_check": {
+         "kind": "dc",
+         "basis": "save_dc",
+         "label": "the caster's Save DC"
+        },
+        "on_success": [
+         {
+          "type": "choose_effects",
+          "name": "Demonic Technique Theft",
+          "count": 1,
+          "options": [
+           {
+            "label": "Resistance to its damage type",
+            "effects": [
+             {
+              "type": "resistance",
+              "applies_to": "self",
+              "damage_types": [
+               "$triggering_type"
+              ],
+              "duration": "until_end_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Add 1d8 of its element to your next hit",
+            "effects": [
+             {
+              "type": "stance",
+              "name": "Stolen Echo",
+              "rounds": 2,
+              "hit_riders": [
+               {
+                "attack_kinds": [
+                 "any"
+                ],
+                "once_per_turn": true,
+                "label": "Demonic Technique Theft",
+                "effects": [
+                 {
+                  "type": "extra_damage",
+                  "applies_to": "target",
+                  "damage_types": [
+                   "$triggering_type"
+                  ],
+                  "dice": {
+                   "count": 1,
+                   "sides": 8
+                  },
+                  "on_hit_bonus": null
+                 },
+                 {
+                  "type": "remove_condition",
+                  "applies_to": "self",
+                  "condition": "stance.stolen_echo"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Step 15 feet",
+            "effects": [
+             {
+              "type": "rider_step",
+              "applies_to": "self",
+              "distance_ft": 15
+             }
+            ]
+           },
+           {
+            "label": "Devour the Scripture Fragment: use the technique yourself once",
+            "cost": [
+             [
+              {
+               "resource": "devoured_essence",
+               "amount": 3
+              }
+             ]
+            ],
+            "effects": [
+             {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "resource_id": "resource:named.corruption",
+              "flat": 1
+             },
+             {
+              "type": "take_ability",
+              "applies_to": "self",
+              "duration": "until_end_of_your_next_turn"
+             }
+            ]
+           }
+          ],
+          "applies_to": "self"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": {
    "text_sha256": "86970e8098d52602e8c0c6f7424bd4a6a7691079a64a02f47aba79ee0776423f",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "poison"
+       ],
+       "formula": "pb"
+      }
+     ],
+     "limit": "once_per_turn",
+     "while": "monster_venom"
+    }
+   ],
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
-    "source": "model_v2",
+    "source": "printed",
     "trigger": "after devouring a beast/monstrosity/fiend"
    },
    "cost": [],
@@ -1681,7 +2030,386 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": null,
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE",
+      "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring"
+     ],
+     "effects": [
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "beast",
+        "monstrosity",
+        "fiend"
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Borrow the Monster's Shape",
+         "count": 1,
+         "options": [
+          {
+           "label": "Climb at half Speed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_swim"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_hide"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_eyes"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_nose"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_venom"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_horns"
+            },
+            {
+             "type": "condition",
+             "condition": "monster_shape",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "condition_data": {
+              "label": "Borrow the Monster's Shape: Climb Speed equal to half your Speed",
+              "climb_speed_ft": "half_walk"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Swim at half Speed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_climb"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_hide"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_eyes"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_nose"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_venom"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_horns"
+            },
+            {
+             "type": "condition",
+             "condition": "monster_shape",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "condition_data": {
+              "label": "Borrow the Monster's Shape: Swim Speed equal to half your Speed",
+              "swim_speed_ft": "half_walk"
+             }
+            }
+           ]
+          },
+          {
+           "label": "+1 AC without armor",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_climb"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_swim"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_eyes"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_nose"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_venom"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_horns"
+            },
+            {
+             "type": "state",
+             "name": "monster_hide",
+             "label": "Borrow the Monster's Shape: +1 AC without armor",
+             "applies_to": "self",
+             "duration": "until_long_rest"
+            }
+           ]
+          },
+          {
+           "label": "Darkvision 60 feet",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_climb"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_swim"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_hide"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_nose"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_venom"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_horns"
+            },
+            {
+             "type": "state",
+             "name": "monster_eyes",
+             "label": "Borrow the Monster's Shape: Darkvision 60 feet",
+             "applies_to": "self",
+             "duration": "until_long_rest"
+            },
+            {
+             "type": "gain_sense",
+             "applies_to": "self",
+             "sense": "darkvision",
+             "range_ft": 60,
+             "requires_condition": "condition:typed.state.monster_eyes"
+            }
+           ]
+          },
+          {
+           "label": "Keen Smell",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_climb"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_swim"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_hide"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_eyes"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_venom"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_horns"
+            },
+            {
+             "type": "condition",
+             "condition": "monster_shape",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "condition_data": {
+              "label": "Keen Smell",
+              "rule": {
+               "check_mode": {
+                "Perception": "ADVANTAGE"
+               }
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Venom glands: Poison damage once per turn",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_climb"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_swim"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_hide"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_eyes"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_nose"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_horns"
+            },
+            {
+             "type": "state",
+             "name": "monster_venom",
+             "label": "Borrow the Monster's Shape: your proficiency bonus as Poison damage once per turn on a hit",
+             "applies_to": "self",
+             "duration": "until_long_rest"
+            }
+           ]
+          },
+          {
+           "label": "Horns or fangs: a larger unarmed die",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "monster_shape"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_climb"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_swim"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_hide"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_eyes"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_nose"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.monster_venom"
+            },
+            {
+             "type": "state",
+             "name": "monster_horns",
+             "label": "Borrow the Monster's Shape: your unarmed die is one step larger, up to a d10",
+             "applies_to": "self",
+             "duration": "until_long_rest",
+             "unarmed_step_to": 10
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "WARLEADER_BASE_FIERCE_SHOUT": {
    "text_sha256": "031e391b326e88d33224f34ee2f82f33283decfc9e4ba532521c9e793e1d8f77",

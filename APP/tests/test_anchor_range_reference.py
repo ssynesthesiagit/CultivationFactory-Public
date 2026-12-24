@@ -11,6 +11,7 @@ from combat.tabletop_service import TabletopService
 from tests.anchor_support import ME, FRIEND, FOE, PROJECTS
 from tests.h1_support import ROOT, sheet
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 GRACE = "tianxia.talent.beauty.grace_that_shames_the_cruel"
 
@@ -138,7 +139,7 @@ def test_grace_range_measures_marked_attacker_at_table(tmp_path, attacker_ft, vi
          if e.event_type in {"ATTACK_ROLLED", "DAMAGE_COMMITTED", "REACTION_RESOLVED"}][-8:])
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert any(e.event_type == "REACTION_RESOLVED" and e.source_definition_id == GRACE for e in loaded.engine.events) == offered
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     assert (service._match_dir(mid) / TYPED_BUNDLES_FILE).read_bytes() == sealed
 
 
@@ -151,4 +152,4 @@ def test_iron_link_guard_self_range_measures_protected_creature(tmp_path):
     assert any(p["reaction"] == "Iron Link Guard" for p in prompts)
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert any(e.event_type == "REACTION_RESOLVED" and e.source_definition_id == feature for e in loaded.engine.events)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

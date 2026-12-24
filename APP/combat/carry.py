@@ -339,10 +339,17 @@ def quantity_exhausted(engine: Any, actor: Any, item: dict[str, Any]) -> bool:
     return type(recorded) is int and recorded > 0 and remaining_quantity(engine, actor, item) <= 0
 
 
+def barred_from_picking_up(actor: Any) -> bool:
+    """"It cannot pick them up until ..." (a condition's rule "no_pick_up")."""
+    from .typed_executor import condition_rules
+
+    return any(rule.get("no_pick_up") for rule in condition_rules(actor))
+
+
 def can_pick_up(engine: Any, actor: Any, key: str) -> bool:
     from .item_uses import is_destroyed
     iid = dropped(actor, key)
-    if iid is None or is_destroyed(actor, key=key):
+    if iid is None or is_destroyed(actor, key=key) or barred_from_picking_up(actor):
         return False
     spot = actor.conditions[iid].data.get("dropped_at") or {}
     from .gate2_runtime_models import Position
@@ -1280,6 +1287,10 @@ def transfer_object(ctx: Any, eff: dict[str, Any]) -> None:
         who_creature = engine.state.actors.get(who)
         if who_creature is not None:
             carry.refresh(engine, who_creature, ctx.source)
+    if victim is not actor:
+        from .typed_reactions import on_event
+
+        on_event(engine, {"kind": "stole", "actor": actor, "subject": victim, "source_id": ctx.source})
 
 
 def _carried_location(ctx: Any, target: Any, item: dict[str, Any], *, requested: str | None = None) -> str | None:

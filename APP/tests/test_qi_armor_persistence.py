@@ -11,6 +11,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet, script
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 QI_ARMOR = "tianxia.path.qi_cultivation.feature.qi_armor"
 QI = "resource:core.qi"
@@ -93,6 +94,6 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
     assert not [m for m in defender.modifiers.values() if m.source_definition_id == QI_ARMOR]
     assert expired.engine._ac_modifier(defender) == 0 and defender.reaction_available
     assert defender.resources[QI] == qi - cost
-    assert expired.mechanical.replay()["status"] == "PASS"
+    assert replays(expired)
 
 

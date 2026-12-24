@@ -129,6 +129,16 @@ def _zone_columns(engine, zone):
     return shared_query(engine, ('zone_columns', id(zone)), build, refs=(zone,))
 
 
+def _grown(zone):
+    """The zone's stored profile at the size it has now (zones.spec_size_ft)."""
+    spec = zone.trigger_profile
+    if not spec.get('size_delta_ft'):
+        return spec
+    from .zones import spec_size_ft
+
+    return {**spec, 'size_ft': spec_size_ft(spec)}
+
+
 def positions_inside_zone(engine, positions, zone):
     """Public point-volume query shared by actor membership and attack paths.
 
@@ -136,7 +146,7 @@ def positions_inside_zone(engine, positions, zone):
     authoritative footprints and suppressed columns determine membership.
     This pure query neither widens a footprint nor changes saved zone state.
     """
-    spec = zone.trigger_profile
+    spec = _grown(zone)
     # Some zones use affected_cells as an authoritative, deliberately reduced
     # footprint (for example after a physical section is removed). Keep the
     # native height/volume rules below, but do not let the original radius
@@ -206,7 +216,7 @@ def zone_volume_cells(engine, zone):
     Unbounded walls have unknown complete volume and yield no proof. The
     iterator is resolution-local, never persisted, and allows early rejection.
     """
-    spec = zone.trigger_profile
+    spec = _grown(zone)
     columns = sorted({(p.x, p.y) for p in zone.affected_cells})
     square = engine.grid.square_size_ft
     height = spec.get('footprint_height_ft')

@@ -62,15 +62,15 @@ def annotate_reactions(prompts, contexts, engine):
         amount = None
         quantified = []
         if block == "damage_soak" and int(row.get("die") or 0) > 1:
-            from .typed_reactions import soak_die
+            from .typed_reactions import soak_dice
 
-            die = soak_die(engine.state.actors[context["reactor_id"]], row)
+            count, die = soak_dice(engine, engine.state.actors[context["reactor_id"]], row)
             options = (prompt.get("choice") or {}).get("options") or []
             spends = [int(option["id"]) for option in options if str(option["id"]).isdigit()]
             spend = max(spends, default=1)
-            amount = spend * (die + 1)
+            amount = spend * count * (die + 1)
             resource = resource_name(str(row.get("resource_id") or "resource point"))
-            effect = f"Reduce {str(pending) + ' ' if pending is not None else ''}damage by 1d{die} per {resource} (base avg {_half(die + 1)} each)."
+            effect = f"Reduce {str(pending) + ' ' if pending is not None else ''}damage by {count}d{die} per {resource} (base avg {_half(count * (die + 1))} each)."
         elif block == "damage_reduction":
             dice = row.get("dice") or {}
             if isinstance(dice, str):

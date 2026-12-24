@@ -256,7 +256,8 @@ def test_paid_damage_row_does_not_break_attack_declaration(tmp_path):
              'effects': [{'type': 'temp_hp', 'flat': 1, 'applies_to': 'self'}]},
         ])
         add_action(bundles[2], 'Attack probe',
-                   [{'type': 'attack', 'attack_kind': 'unarmed', 'count': 1}],
+                   [{'type': 'attack', 'attack_kind': 'cultivation_ranged', 'count': 1,
+                     'on_hit': [{'type': 'damage', 'flat': 1, 'damage_types': ['force']}]}],
                    typed={'attack_bonus': 100})
         for bundle in bundles:
             seal(bundle)

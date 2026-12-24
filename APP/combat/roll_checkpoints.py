@@ -20,11 +20,29 @@ def rewrite_d20(engine, roll):
         return roll
     engine._rewriting_d20 = True
     try:
-        roll = rewrite(engine, roll)
+        roll = rewrite(engine, check_bonus(engine, roll))
     finally:
         engine._rewriting_d20 = False
     consume_next_mode(engine, roll)
     return roll
+
+
+def check_bonus(engine, roll):
+    """What the creature's states add to its check: a condition rule's ``check_bonus`` {a skill, a named check or "ALL": a number, dice
+    ("-1d4"), "pb" or "proficiency" (its Proficiency Bonus, or 2 where it is proficient already)}, named the way ``check_mode`` names them."""
+    from .ability_checks import skill_rank
+    from .roll_modifiers import _amount
+    from .typed_executor import condition_rule_instances
+
+    actor = engine.state.actors.get(roll.actor_id)
+    tables = [(held, rule["check_bonus"]) for held, rule in condition_rule_instances(actor, engine=engine) if rule.get("check_bonus")] if actor else []
+    context = engine.d20_context(roll) if tables else None
+    if context is None or context["kind"] != "check":
+        return roll
+    name = str(context["skill"] or ("Cultivation Check" if context.get("check_kind") == "cultivation" else ""))
+    amount = sum(_amount(engine, actor, held, (2 if skill_rank(engine, actor, name) else "pb") if value == "proficiency" else value)
+                 for held, table in tables for key, value in table.items() if key == "ALL" or key.lower() == name.lower())
+    return roll.model_copy(update={"modifier": roll.modifier + amount, "total": roll.total + amount}) if amount else roll
 
 
 NEXT = 'condition:typed.next_d20_mode'

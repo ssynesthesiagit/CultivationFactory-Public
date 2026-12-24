@@ -15,6 +15,7 @@ from combat.embedding_rank import EmbeddingError
 from combat.gate4_models import CandidateScore
 from combat.gate4_controller import LocalDeterministicController
 from tests.ai_tiers_native_support import OWNER, context_for, fight
+from tests.persistence_support import played_again, replays, stopped_halfway
 
 
 class Offline:
@@ -112,7 +113,6 @@ def test_expired_preview_refinement_keeps_all_roots_and_exact_aims(tmp_path, mon
 
 
 def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_path, monkeypatch):
-    from combat.gate3_storage import Gate3InjectedCrash
     from combat.gate5_service import CombatService
     from tests.ai_tiers_native_support import ROOT
 
@@ -130,10 +130,6 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
             patch.setattr(ai_lookahead, "verify", verify)
             yield
 
-    def crash(stage, context):
-        if stage == "after_prepare_flush":
-            raise Gate3InjectedCrash(stage)
-
     with mode(-10000):
         choice = combat._local_choice(session)[0]
         assert any(p.component == "mastermind_lookahead"
@@ -145,9 +141,8 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
         normal = normal_service._load_session(mid)
         normal.execute_controller_choice(choice, controller=normal_service.controller,
                                          policy_library=normal_service.policies)
-        with pytest.raises(Gate3InjectedCrash):
-            session.execute_controller_choice(choice, controller=combat.controller,
-                policy_library=combat.policies, failure_injector=crash)
+        with stopped_halfway():
+            session.execute_controller_choice(choice, controller=combat.controller, policy_library=combat.policies)
 
     journal = session.controller_journal_path
     rows = [json.loads(line) for line in journal.read_text().splitlines()]
@@ -161,12 +156,11 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
         verify_count = len(verifications)
         fresh = CombatService(ROOT, data)
         recovered = fresh._load_session(mid)
-        assert recovered.verify()["controller_open_transactions"] == []
-        assert recovered.mechanical.replay() == normal.mechanical.replay()
+        assert replays(recovered) and played_again(recovered) == played_again(normal)
         recovered_rows = [json.loads(line) for line in journal.read_text().splitlines()]
         assert recovered_rows[-2] == prepared
         assert recovered_rows[-1]["record_type"] == "CONTROLLER_COMMIT"
         assert recovered_rows[-1]["recovered_from_incomplete_prepare"] is True
-        assert fresh._load_session(mid).mechanical.replay() == normal.mechanical.replay()
+        assert played_again(fresh._load_session(mid)) == played_again(normal)
         # It does not think again.
         assert len(verifications) == verify_count

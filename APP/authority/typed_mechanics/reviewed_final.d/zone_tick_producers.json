@@ -7,37 +7,43 @@
     {
      "type": "state",
      "name": "cavalry_front",
+     "label": "Iron Cavalry Front",
      "applies_to": "self",
-     "duration": "one_minute",
-     "label": "Iron Cavalry Front"
+     "duration": "one_minute"
     },
     {
      "type": "zone",
+     "name": "Iron Cavalry Front",
+     "follows_owner": true,
+     "difficult": "hostile",
+     "profile": {
+      "center_impact": 1
+     },
      "triggers": [
       {
        "on": [
         "center_approach"
        ],
        "who": "hostile",
+       "id": "impact",
        "effects": [
         {
          "type": "save",
          "ability": "str",
-         "dc": "technique_save_dc",
          "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
            "damage_types": [
             "bludgeoning",
             "slashing",
             "force"
            ],
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
            "owner_chooses_type": true
           },
           {
@@ -49,8 +55,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -65,24 +70,25 @@
           }
          ]
         }
-       ],
-       "id": "impact"
+       ]
       },
       {
        "on": [
         "start"
        ],
        "who": "ally",
+       "id": "ride",
        "effects": [
         {
          "type": "movement",
          "applies_to": "target",
          "distance_ft": 5,
          "no_opportunity_attacks": true,
-         "optional": true
+         "optional": true,
+         "choose_subject_destination": true
         }
        ],
-       "id": "ride"
+       "exclude_owner": true
       }
      ],
      "inside": [
@@ -91,16 +97,52 @@
        "who": "ally",
        "name": "Iron Cavalry Front",
        "rule": {
-        "ignore_difficult": true
+        "ignore_difficult": true,
+        "shares_opportunity": true
        }
       }
+     ]
+    },
+    {
+     "type": "anchor_area",
+     "area": "Iron Cavalry Front",
+     "or_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "within_ft": 30
+    },
+    {
+     "type": "on_event",
+     "event": "pool_gained",
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.iron_rain_advance"
      ],
-     "name": "Iron Cavalry Front",
-     "follows_owner": true,
-     "difficult": "hostile",
-     "profile": {
-      "center_impact": 1
-     }
+     "limit": "once_per_turn",
+     "name": "The Front gathers",
+     "while": "cavalry_front",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.charge_momentum",
+       "flat": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "least": 10,
+     "while": "cavalry_front",
+     "effects": [
+      {
+       "type": "state",
+       "name": "charging",
+       "label": "Moved at least 10 feet",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
     }
    ],
    "area": {
@@ -127,14 +169,33 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": null,
    "range": {
     "kind": "self"
    },
    "target": {
     "kind": "self"
-   }
+   },
+   "while_active": [
+    {
+     "name": "Center the Front elsewhere",
+     "state": "cavalry_front",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "use_limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "anchor_area",
+       "area": "Iron Cavalry Front",
+       "or_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "within_ft": 30
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.shugenja.feature.avatar_of_the_element": {
    "text_sha256": "2001939f511c24362a75632811e2e06c2025317e0720f5790e516fb4bdcfd1e8",

@@ -234,7 +234,8 @@ def rank(engine, actor, role, purposes):
 
 def grow(ctx, row):
     from .typed_executor import effect_expiry
-    base = base_category(ctx.engine, ctx.actor)
+    who = ctx.target if row.get("applies_to") == "target" and ctx.target is not None else ctx.actor
+    base = base_category(ctx.engine, who)
     rank_ = CATEGORIES.index(base)
     if row.get("size"):
         wanted = row["size"]
@@ -244,10 +245,10 @@ def grow(ctx, row):
             raise ValueError("Growth requires nonnegative whole size steps.")
         cap = CATEGORIES.index(row.get("maximum_size", "Gargantuan"))
         wanted = CATEGORIES[min(cap, rank_ + steps_)]
-    expiry = effect_expiry(ctx, row, ctx.actor, condition=True)
+    expiry = effect_expiry(ctx, row, who, condition=True)
     if expiry is None:
         raise ValueError("A size change must have a recognized duration.")
-    apply_growth(ctx.engine, ctx.actor, wanted, ctx.source,
+    apply_growth(ctx.engine, who, wanted, ctx.source,
         source_actor_id=ctx.actor.entity_id, expires_on=expiry,
         functional_steps=row.get("functional_steps", 0))
 

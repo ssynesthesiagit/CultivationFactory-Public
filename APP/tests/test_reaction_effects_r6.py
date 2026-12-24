@@ -61,14 +61,14 @@ def _use(engine: Gate2Engine, actor_id: str, action: ActionDefinition, target_id
 
 def test_sniper_intercepting_shot_negates_the_triggering_attack():
     # ENGPUSH218: Sniper Intercepting Shot was typed as the dead intercepting_shot effect (its ext
-    # handler was stripped), so the Martial Focus Reaction only filed a GM rider and negated nothing.
+    # handler was stripped), so the Reaction only filed a GM rider and negated nothing.
     # The printed Reaction now rides the general negate_attack contest row (as Barrage Intercepting
-    # Shot and Retribution Intercepting Strike do); the Ready preparation stays a rider.
+    # Shot and Retribution Intercepting Strike do); it is Readied with an Action and costs nothing else.
     record = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"][
         "tianxia.talent.sniper.intercepting_shot_reaction_via_ready"]
     assert [effect["type"] for effect in record["effects"]] == ["negate_attack"]
     assert record["effects"][0]["contest"] == "attack"
-    assert record["cost"] == [[{"resource": "martial_focus", "amount": 1}]]
+    assert not record["cost"]
     assert not any("combat/ext" in rider for rider in record["riders"])
     # The reactor's contest roll carries the row's attack_bonus 40, so the negation always lands;
     # a dead effect type would fall back to a rider and the triggering attack would be rolled.

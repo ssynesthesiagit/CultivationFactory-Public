@@ -221,7 +221,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -233,6 +233,21 @@
        "applies_to": "ally",
        "distance_ft": 5,
        "no_opportunity_attacks": true
+      }
+     ]
+    },
+    {
+     "of": [
+      "foundation.divine_king_body_v0_2B.moon_disc_descent"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Moon-Disc Weight",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
       }
      ]
     }

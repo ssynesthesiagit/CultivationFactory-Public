@@ -233,6 +233,7 @@ from typing import Any
 def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
     from .typed_executor import CONDITION_PREFIX, _default_subject, condition_immune, effect_expiry, mark_condition_id, rules
     from . import typed_reactions
+    from .cost_reductions import seal_cap
 
     for subject in _default_subject(ctx, effect, harmful=True):
         name = str(effect.get("base_condition") or effect.get("condition") or "")
@@ -248,6 +249,7 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
                 "damage_save_mode": effect.get("damage_save_mode") or "ADVANTAGE",
                 "damage_save_exclude_source": effect.get("damage_save_exclude_source"),
                 "damage_save_exclude_summons": list(effect.get("damage_save_exclude_summons") or [])}
+        seal_cap(data["rule"], ctx.numbers)
         if effect.get("ac"):  # "its AC is reduced by 2 until it succeeds on a save" (condition_text.ac)
             data["ac"] = int(effect["ac"])
         if effect.get("weapon"):  # the one weapon it is about (effect_kinds.chosen_weapon)
@@ -284,6 +286,7 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
 
 def ongoing_turn_start(engine: Any, actor: Any) -> None:
     from .typed_executor import Context, is_active_typed_condition, run_effects
+    from .typed_reactions import _generic_context
     from .damage_context import lasting
 
     for condition in list(actor.conditions.values()):
@@ -292,9 +295,14 @@ def ongoing_turn_start(engine: Any, actor: Any) -> None:
         data = condition.data or {}
         effects = data.get("ongoing_effects")
         source = engine.state.actors.get(condition.source_actor_id)
-        action = engine.action_catalog.get(condition.source_definition_id)
-        if not effects or source is None or action is None or not actor.active:
+        if not effects or source is None or not actor.active:
             continue
+        if data.get("less_next"):  # Refine the Impure: its next damage is reduced
+            less = data.pop("less_next")
+            effects = [{**effect, "flat": int(effect.get("flat") or 0) - less} if effect.get("type") == "damage" else effect for effect in effects]
+        action = engine.action_catalog.get(condition.source_definition_id)
+        if action is None:  # placed by something that happened, not by a button
+            action = _generic_context(engine, source, actor, {"feature_id": condition.source_definition_id}).action
         typed = {"numbers": data["numbers"], "duration": {"kind": "instant"}, "effects": effects}
         # An accepted turn boundary can offer the same damage reactions as an action.
         with lasting(engine, condition.source_definition_id):
@@ -364,7 +372,7 @@ def group(ctx: Any, spec: dict[str, Any]) -> None:
         before_c, before_m = set(subject.conditions), set(subject.modifiers)
         te.run_effects(replace(ctx, targets=[subject], target=subject), spec.get("effects") or [])
         conditions = sorted(set(subject.conditions) - before_c)
-        anchors = [iid for iid in conditions if subject.conditions[iid].data.get("repeat_save")]
+        anchors = [iid for iid in conditions if subject.conditions[iid].data.get("repeat_save") or subject.conditions[iid].data.get("anchor")]
         if anchors:
             conc = ctx.actor.concentration
             ctx.engine._apply_condition(subject, PREFIX + te._mark_slug(spec["name"]), ctx.source, ctx.actor.entity_id,

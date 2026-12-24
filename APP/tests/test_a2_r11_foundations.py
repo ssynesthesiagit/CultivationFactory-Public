@@ -107,7 +107,7 @@ def _typed_action(name, owner, effects, *, economy='NONE', target_kind='HOSTILE_
 def _strike(name, owner, *, damage=6, damage_type='FIRE', attack_bonus=100,
                source=None, range_ft=10):
     return _typed_action(name, owner, [
-        {'type': 'attack', 'attack_kind': 'unarmed', 'count': 1,
+        {'type': 'attack', 'attack_kind': 'cultivation_melee', 'count': 1,
          'on_hit': [{'type': 'damage', 'flat': damage, 'damage_types': [damage_type]}]}],
         economy='ACTION', source=source, range_ft=range_ft,
         numbers={'pb': 4, 'key_mod': 3, 'save_dc': 14, 'cl': 15,

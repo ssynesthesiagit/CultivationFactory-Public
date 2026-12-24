@@ -11,20 +11,20 @@
   },
   "files": {
     "Background_Core_Authority_v1.json": {
-      "sha256": "b205454321b4defcfa6a925c4c3c3a0f5a69f8b7485bf779c314da638832a9d6",
-      "size": 56482
+      "sha256": "7fc03fc7b11df60660de745cdd053e81010a3e94031350a5a10b0d4f3e948e51",
+      "size": 56486
     },
     "Exact_Named_Method_Foundation_Overrides_v0_6.json": {
       "sha256": "c4c631bc29aba414b5a60d098edfee995b121667f8e8cc486168664c4491de7b",
       "size": 37349
     },
     "Foundation_Runtime_Authority_v0_4C.json": {
-      "sha256": "8a5c50617fa136e4387071e64d01e26ce4d9ee49ec35b1d5acf90931dd5fdd89",
+      "sha256": "1d13bce5b0a32a80532e53ec75f8d08dbdc7690a7dd806f226b413896e04279a",
       "size": 509908
     },
     "Foundation_Trait_Reference_v0_6.json": {
-      "sha256": "ec216fbc74aafbbb272c5988966433e7f28ec3c5246509bcfb400a4e05ec83b8",
-      "size": 694940
+      "sha256": "84aa7220056f0be59073f7eee485241789bd630a2e9b45d287a4f14d6cff1371",
+      "size": 695185
     },
     "Tianxia_Compatibility_Result_v0_6.schema.json": {
       "sha256": "70faa29f349a360cb4e010252bf01ca527b78ef670de11fdc6ea08ced191e963",

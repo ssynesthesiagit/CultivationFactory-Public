@@ -286,10 +286,10 @@
      "kind": "own_hit",
      "where": {
       "weapon": true,
-      "with": [
-       "slashing"
-      ],
-      "walked_ft": 20
+      "walked_ft": 20,
+      "aspects": [
+       "tianxia.aspect.sabers"
+      ]
      }
     }
    },
@@ -873,14 +873,11 @@
        "id": "dune_haze",
        "who": "ally",
        "name": "Court of Ten Thousand Dunes: drifting haze",
-       "modifiers": [
-        {
-         "field": "armor_class",
-         "operation": "ADD",
-         "value": 2
-        }
-       ],
-       "reading": "You and allies inside have Half Cover."
+       "reading": "You and allies inside have Half Cover and ignore Difficult Terrain.",
+       "rule": {
+        "cover": 2,
+        "ignore_difficult": true
+       }
       }
      ]
     },
@@ -892,23 +889,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Scouring Hand",
-     "Sand Drag",
-     "Dust Veil",
-     "Dune Bank"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,

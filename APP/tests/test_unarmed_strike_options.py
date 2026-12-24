@@ -24,6 +24,7 @@ from tests import h1_support
 from tests.h1_support import ROOT
 from tests.hunt12_support import FOE, ME, candidate, hit_dice, reload, send
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 # A dao in hand: this fighter is not trained with a martial blade, so the blade's own to-hit is Strength only
 # (+4) and deliberately different from the unarmed bonus (+8). Every other number is the default synthetic
@@ -150,7 +151,7 @@ def test_remaining_unarmed_attacks_commit_fixed_strength_damage_and_replay(tmp_p
     assert [event.payload["hp_damage"] for event in committed] == [1 + STR_MOD] * (ORDINARY_ATTACKS - 1)
     assert engine.state.actors[FOE].current_hp == before - (1 + STR_MOD) * (ORDINARY_ATTACKS - 1)
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_the_attacks_after_a_shove_are_rolled_exactly_as_many_as_the_attack_action_leaves(tmp_path, monkeypatch):

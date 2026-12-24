@@ -6,6 +6,7 @@ from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import sheet
+from tests.persistence_support import replays
 
 IDS = ["actor:factory.luna38-a", "actor:factory.luna38-b", "actor:factory.luna38-c", "actor:factory.luna38-d"]
 NAMES = {IDS[0]: "First Grappler", IDS[1]: "Second Grappler", IDS[2]: "Held Fighter", IDS[3]: "Heavenquake User"}
@@ -128,8 +129,7 @@ def grapple(target):
 
 def verify_reloaded(user, service, match):
     fresh = CombatService(Path(__file__).resolve().parents[1], user)._load_session(match)
-    assert fresh.verify()["status"] == "PASS"
-    assert fresh.mechanical.replay()["status"] == "PASS"
+    assert replays(fresh)
     assert fresh.engine.state.model_dump(mode="json") == service._load_session(match).engine.state.model_dump(mode="json")
 
 

@@ -16,6 +16,7 @@ from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
 from tests.test_factory_live_match import _install
 from tests.tabletop_support import MAP
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,8 +147,7 @@ def test_manual_answer_reuses_its_engine_without_changing_the_feed(tmp_path, mon
     assert counter.loads == 0
     assert canonical_bytes(session.engine.state.model_dump(mode="json", by_alias=True)) == engine_before
     assert _tree_hashes(session.mechanical.store.match_dir) == storage_before
-    assert fresh.verify(match_id)["status"] == "PASS"
-    assert fresh.replay(match_id)["status"] == "PASS"
+    assert replays(fresh._load_session(match_id))
 
 
 def test_a_commit_moves_the_cache_on_and_a_stale_decision_is_still_refused(tmp_path):

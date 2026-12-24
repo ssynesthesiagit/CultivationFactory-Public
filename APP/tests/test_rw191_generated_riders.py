@@ -117,6 +117,7 @@ def _edict_perfect_witness(ability, action, tmp_path=None):
 DARKLANDS_CRY = "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry"
 HAMMER_REBUKE = "tianxia.talent.blacksmith.hammer_rebuke_flaw_quench"
 FOURFOLD = "tianxia.subpath.qi.banner_cultivator.feature.fourfold_formation"
+STANDARD = "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard"  # its ally must begin the turn in the aura
 # The reviewed Officer's Command option order: Best fit, Reposition, Seize the Opening, Brace, Rise,
 # Remember Courage, Shift the Standard.
 _ORDER_INDEX = {name: index for index, name in enumerate(
@@ -151,10 +152,19 @@ def _hammer_rebuke_success_no_oa(ability, action, tmp_path):
                for condition in target.conditions.values())
 
 
+def _raise_the_standard(t, m):
+    def choose(prompt):  # the ally's square, then the first stances
+        ids = [option["id"] for option in prompt["choice"]["options"]]
+        return ["cell:3,5,0"] if "cell:3,5,0" in ids else ids[:prompt["choice"]["minimum"]]
+
+    aw1.settle(lambda answers: aw1.act(t, m, "Raise the Standard: Projected Command Banner", answers), choose=choose)
+
+
 def _fourfold_brace_save_advantage(ability, action, tmp_path):
     # Bible (02_qi_cultivation_subpaths.md:2327): Brace gives Advantage on the ally's next saving throw.
-    c, t, m = aw1.fight(tmp_path, [ability], ally={}, reaction_ask=False,
+    c, t, m = aw1.fight(tmp_path, [STANDARD, ability], ally={}, reaction_ask=False,
                         reaction_options={ability: _ORDER_INDEX[action]})
+    _raise_the_standard(t, m)
     aw1.turn(t, m, aw1.ALLY)
     ally = aw1.reload(c, m).state.actors[aw1.ALLY]
     row = next(condition for condition in ally.conditions.values()
@@ -165,8 +175,9 @@ def _fourfold_brace_save_advantage(ability, action, tmp_path):
 def _fourfold_rise_prone(ability, action, tmp_path):
     # Bible (02_qi_cultivation_subpaths.md:2328): Rise stands a Prone ally up.
     prone = {"type": "condition", "condition": "prone", "applies_to": "target"}
-    c, t, m = aw1.fight(tmp_path, [ability], ally={}, prepare=[prone], prepare_target="ANY_CREATURE",
+    c, t, m = aw1.fight(tmp_path, [STANDARD, ability], ally={}, prepare=[prone], prepare_target="ANY_CREATURE",
                         reaction_ask=False, reaction_options={ability: _ORDER_INDEX[action]})
+    _raise_the_standard(t, m)
     aw1.settle(lambda answers: aw1.act(t, m, "Prepare", answers, target_id=aw1.ALLY))
     assert any(condition.condition_id.endswith(".prone")
                for condition in aw1.reload(c, m).state.actors[aw1.ALLY].conditions.values())

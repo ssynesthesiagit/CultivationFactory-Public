@@ -108,34 +108,47 @@
    "text_sha256": "d79b92b2eb37c41185b6f36f3e1e8a2a4101faa85f2da218566e9e1c4533ba9b",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 10,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:167",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "movement"
+     "type": "state",
+     "name": "wind_gate",
+     "label": "Wind Gate",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "effects": [
+      {
+       "type": "through_portal",
+       "area": "air current",
+       "within_ft": 120,
+       "cost_ft": 10,
+       "applies_to": "target"
+      }
+     ],
+     "by": "team",
+     "about": "actor",
+     "subject": "inside air current",
+     "while": "wind_gate"
     }
    ],
    "activation": {
-    "economy": "passive",
-    "modifies": "none",
+    "economy": "action",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Link two of your active Air Currents within 120 feet"
+    "trigger": null
    },
    "cost": [],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "minutes",
+    "amount": 10,
+    "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   }
   }
  }
 }

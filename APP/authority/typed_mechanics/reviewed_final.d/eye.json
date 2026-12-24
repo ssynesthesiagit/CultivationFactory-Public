@@ -109,7 +109,7 @@
       "activation": {
        "economy": "bonus_action"
       },
-      "cost": null
+      "cost": []
      }
     }
    ],

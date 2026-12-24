@@ -3,6 +3,7 @@ import pytest
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests import auto11_service_support as S
+from tests.persistence_support import replays
 
 ABILITY = 'tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place'
 LABEL = 'Everything in the Wrong Place'
@@ -11,7 +12,7 @@ TALENTS = ['TAL_SCOUNDREL_STEAL', 'TAL_SCOUNDREL_DIRTY_TRICK', ABILITY]
 
 def cold(combat, mid):
     svc = CombatService(combat.source_root, combat.userdata_root)
-    assert svc.replay(mid)['status'] == 'PASS'
+    assert replays(svc._load_session(mid))
     return S.engine(svc, mid)
 
 

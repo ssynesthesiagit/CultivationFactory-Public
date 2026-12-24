@@ -46,10 +46,14 @@ def test_mountain_core_is_pushed_10_feet_less():
     assert start.x - f.me.position.x == 1  # one 5-foot square, not three
 
 
-def test_breath_braced_body_takes_pb_off_the_save_once_a_round():
+def test_breath_braced_body_adds_pb_to_one_save_a_round():
     f = Fight(["tianxia.talent.air.breath_braced_body_sleeve_fan_method_breath_current"])
-    assert foe_save(f, "STR", "prone")["dc"] == 11
-    assert foe_save(f, "DEX", "prone")["dc"] == 15
+    f.e.state.current_actor_id = FOE
+    made = []
+    for _ in range(2):  # 10 + 2 misses DC 15 by less than Proficiency Bonus
+        script(f.e, [10])
+        made.append(force_save(f.e, ME, "STR", dc=15, typed=True, condition="prone", forcer=FOE).payload["success"])
+    assert made == [True, False]
 
 
 def test_far_shot_removes_long_range_disadvantage():

@@ -5,6 +5,7 @@ from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, ME, FOE, sheet
+from tests.persistence_support import replays
 
 QIANG = "tianxia.mortal.weapon.qiang"
 TALENTS = ["TAL_BERSERKER_BATTER", "TAL_BERSERKER_MERIDIAN_RENDING_BLOW",
@@ -84,7 +85,7 @@ def test_qiang_pin_and_trip_use_ten_foot_reach_after_commit_and_cold_reload(tmp_
     # A legal weapon range never waives Advancing Carnage's critical/kill trigger.
     assert source + ".advancing_carnage" not in groups
     assert_no_silent_refusals(state)
-    assert cold._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(cold._load_session(mid))
 
 
 def test_two_readied_weapons_explain_the_second_hand_and_stowing_fixes_it(tmp_path):

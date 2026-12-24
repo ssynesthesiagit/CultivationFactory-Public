@@ -430,7 +430,10 @@ def _record_matches(data: dict[str, Any], source: str | None, target: str | None
     scope = data.get("scope") if isinstance(data.get("scope"), dict) else {}
     if not _name_matches(scope.get("source"), source) or not _name_matches(scope.get("target"), target):
         return False
-    if scope.get("weapon") and (weapon is None if scope["weapon"] is True else scope["weapon"] != weapon):
+    if scope.get("weapon") == "none":  # only a roll made without one: a Cultivation Attack
+        if weapon is not None:
+            return False
+    elif scope.get("weapon") and (weapon is None if scope["weapon"] is True else scope["weapon"] != weapon):
         return False  # tied to one weapon: only a roll made with that weapon counts; true: any weapon attack
     categories = {str(item) for item in (against or ())}
     named = _names(data.get("against")) + _names(scope.get("against"))
@@ -474,7 +477,7 @@ def _record(row: dict[str, Any]) -> dict[str, Any]:
               "scope": dict(row.get("scope") or {}), "expires": str(row.get("expires") or "")}
     if rolls:
         record["rolls"] = rolls
-    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest"):
+    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks"):
         if row.get(key) is not None:
             record[key] = row[key]
     return record
@@ -502,9 +505,11 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("flat_by_cl"):
         row = {**row, "amount": effect_flat(row, ctx.numbers)}
     record = _record(row)
-    if row.get("vs"):  # "the next attack roll it makes against you"
-        record["scope"]["target"] = ctx.actor.entity_id
+    if row.get("vs"):  # "the next attack roll it makes against you"; "first": against the creature an extra_targets row measures from
+        record["scope"]["target"] = ctx.damage_cache["_first_target"] if row["vs"] == "first" else ctx.actor.entity_id
     for subject in _default_subject(ctx, row, harmful=_harmful(row)):
+        if row.get("vs"):  # only between these two: "the next attack roll it makes against you", "one save you make against it"
+            record["scope"]["target"] = (ctx.target if subject is ctx.actor else ctx.actor).entity_id
         expires = effect_expiry(ctx, row, subject, condition=True)
         ctx.engine._apply_condition(subject, ROLL_RECORD, ctx.source, ctx.actor.entity_id,
                                     expires_on=expires, data={**record, "expires": record["expires"] or expires or ""})
@@ -517,7 +522,7 @@ def critical_ranges(attacker: Any, weapon: str | None) -> list[int]:
 
 
 def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = None, *, target: str | None = None,
-                   against: Any = None, damage_type: str | None = None, weapon: str | None = None) -> list[dict[str, Any]]:
+                   against: Any = None, damage_type: str | None = None, weapon: str | None = None, check: str | None = None) -> list[dict[str, Any]]:
     """The applicable records on ``creature`` for one ``roll``, consuming the "next" ones.
 
     Each answer is ``{"amount": int, "mode": str | None, "source_id": str | None}``.
@@ -529,6 +534,8 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     stays while its condition is held and ends with it; "until_expiry" is never spent by
     a roll; "next" is removed here, exactly once.
     """
+    from .creature_types import matches
+
     answers: list[dict[str, Any]] = []
     if creature is None or roll not in ROLLS:
         return answers
@@ -539,6 +546,12 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     for held, data in records:
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
         if roll not in kinds or not _record_matches(data, source, target, against, damage_type, weapon):
+            continue
+        if roll == "save_dc" and (target is None) == bool(data.get("kinds")):
+            continue  # the DC is raised for everyone at once, or ("kinds") for each creature of these kinds
+        if roll == "check" and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")
+            continue
+        if data.get("kinds") and not matches(engine.state.actors[target], data["kinds"]):
             continue
         if data.get("facing"):  # only against a creature in this state ("hemmed"), as whoever granted this sees it
             from .event_filters import _in_state
@@ -563,6 +576,16 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     return answers
 
 
+def shape_check(engine: Any, actor: Any, name: str | None, request: dict[str, Any]) -> None:
+    """Add to a check about to be rolled what the records its roller holds were printed for."""
+    from .source_expressions import combine_modes
+
+    records = roll_modifiers(engine, actor, "check", check=name)
+    request["modifier"] += sum(held["amount"] for held in records)
+    if modes := {held["mode"] for held in records if held["mode"]}:
+        request["mode"] = combine_modes({request["mode"], *modes} - {"NORMAL"})
+
+
 DEFENSE_RECORD = "condition:typed.held_defense"
 
 
@@ -574,7 +597,8 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     ``ctx.formula()``'s vocabulary, form N7; ``dice`` are rolled as it is granted). Several held reductions coexist;
     nothing is refreshed away, so different abilities stack. ``next``: only the
     first instance of damage, then this grant is spent. ``before_resistance``
-    lands the reduction in typed_reactions' pre-Resistance bucket.
+    lands the reduction in typed_reactions' pre-Resistance bucket. ``duration: "triggering_attack"`` protects against the
+    attack being answered only.
     """
     from .typed_executor import _default_subject, _effect_dice, _roll, effect_expiry
 
@@ -589,8 +613,12 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
             "damage_types": types, "before_resistance": bool(row.get("before_resistance")),
             "label": label}
     for subject in _default_subject(ctx, row, harmful=False):
+        before = set(subject.conditions)
         ctx.engine._apply_condition(subject, DEFENSE_RECORD, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True), data=data)
+        if row.get("duration") == "triggering_attack":  # gone when that attack is over (attack_provenance.resolving_defenses)
+            ctx.typed["triggering_attack_spec"].setdefault("attack_only_held", []).extend(
+                (subject.entity_id, key) for key in set(subject.conditions) - before)
 
 
 def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:

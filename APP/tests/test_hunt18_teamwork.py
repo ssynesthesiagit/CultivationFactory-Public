@@ -8,6 +8,7 @@ from tests.lock2_support import act
 from tests.h1_support import sheet
 from tests.test_carry import KIT
 from tests.r10_fixup_support import cast_sender
+from tests.persistence_support import replays
 
 TEAMWORK = "tianxia.talent.beastmastery.defensive_teamwork_reaction"
 TAMER = "BEASTMASTERY_BASE_TAMER_PACKAGE"
@@ -60,7 +61,7 @@ def test_extended_beast_reach_after_spending_reaction_at_table(tmp_path, monkeyp
     loaded = CombatService(combat.source_root, tmp_path)._load_session(mid)
     assert not loaded.engine.state.actors[beast_id].reaction_available
     assert loaded.engine.state.actors[LEFT].reaction_available
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     prompts = commit(cast_sender(combat, table, mid, "Bi Shou (Dagger) thrown", target=beast_id))
     loaded = CombatService(combat.source_root, tmp_path)._load_session(mid)
     engine = loaded.engine
@@ -79,7 +80,7 @@ def test_extended_beast_reach_after_spending_reaction_at_table(tmp_path, monkeyp
         assert engine.state.actors[LEFT].reaction_available
     assert not any(m.source_definition_id == TEAMWORK for a in engine.state.actors.values()
                    for m in a.modifiers.values())
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def commit(send, *, use_teamwork=True, opportunity_actor=None):
@@ -149,7 +150,7 @@ def test_teamwork_recipient_and_single_attack_lifetime(tmp_path, monkeypatch, au
                        for m in a.modifiers.values())
         if not automatic:
             assert any(p["reaction"] == "Defensive Teamwork" for p in prompts)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_attack_ac_scopes_suspend_parents_and_unwind_on_error():
@@ -210,4 +211,4 @@ def test_teamwork_names_opportunity_attack_during_movement(tmp_path):
     assert "opportunity" in teamwork["trigger"].lower()
     assert "Hold position" not in teamwork["trigger"]
     assert "Left" in teamwork["trigger"] and "Right" in teamwork["trigger"]
-    assert CombatService(combat.source_root, tmp_path)._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(CombatService(combat.source_root, tmp_path)._load_session(mid))

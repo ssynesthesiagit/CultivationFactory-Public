@@ -69,6 +69,7 @@ from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 # ---------------------------------------------------------------- the fights
 
@@ -193,7 +194,7 @@ def _play(root, start, cut=None):
     # Read the finished fight back out of storage, so both arms are compared as a
     # restart sees them rather than as a still-running engine sees them.
     stored = CombatService(ROOT, root)._load_session(match_id)
-    assert stored.verify()["status"] == stored.mechanical.replay()["status"] == "PASS"
+    assert replays(stored)
     rows = [json.loads(line) for line in (stored.store.match_dir / "Journal.ndjson").read_text().splitlines()]
     commits = [row for row in rows if row["record_type"] == "COMMIT"]
     state = stored.engine.state.model_dump(mode="json")

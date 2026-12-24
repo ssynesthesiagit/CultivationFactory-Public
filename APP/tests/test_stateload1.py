@@ -15,6 +15,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.async_support import run_asgi
 from tests.test_stateload1_core import setup
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,14 +32,8 @@ def test_http_snapshot_has_zero_candidate_generation_and_full_menu_is_unchanged(
     generated = []
     original = CombatService._legal_candidates
     replayed = []
-    original_replay = table.combat.persistence._replay_from
-
-    def suffix_only(state, commits):
-        commits = list(commits)
-        replayed.append(len(commits))
-        return original_replay(state, commits)
-
-    monkeypatch.setattr(table.combat.persistence, '_replay_from', suffix_only)
+    play = table.combat.persistence._apply_commit
+    monkeypatch.setattr(table.combat.persistence, '_apply_commit', lambda *step: (replayed.append(1), play(*step)))
 
     def counted(self, *args, **kwargs):
         generated.append(1)
@@ -54,7 +49,7 @@ def test_http_snapshot_has_zero_candidate_generation_and_full_menu_is_unchanged(
                 assert response.status_code == 200, response.text
                 snapshot = response.json()
                 assert generated == [], 'state read generated legal choices before showing the fight'
-                assert replayed and all(count == 0 for count in replayed), 'state read replayed checkpoint history'
+                assert not replayed, 'state read replayed checkpoint history'
                 assert snapshot['menu'] is None
                 assert snapshot['shapes'] == snapshot['button_states'] == {}
                 assert snapshot['menu_pending']['state_version'] == session.engine.state.state_version
@@ -67,7 +62,7 @@ def test_http_snapshot_has_zero_candidate_generation_and_full_menu_is_unchanged(
             assert 'menu_pending' not in response.json()
     run_asgi(exercise())
     loaded = combat._load_session(mid)
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
     assert loaded.engine.state.model_dump(mode='json') == session.engine.state.model_dump(mode='json')
 
 

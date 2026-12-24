@@ -17,6 +17,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from tests.factory_character_support import factory_match
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.h1_support import sheet
+from tests.persistence_support import replays
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,10 +138,10 @@ def test_opening_actor_receives_turn_start_once(tmp_path, monkeypatch, pending_s
 
     assert calls == [(match_id, opener)]
     reopened = CombatService(ROOT, tmp_path)
-    state = reopened.persistence.load_match(match_id).engine.state
-    replay = reopened.replay(match_id)
-    assert state.actors[opener].turn_flags[MARK] == replay["state"]["actors"][opener]["turn_flags"][MARK] == 1
-    assert [e["actor_id"] for e in replay["events"] if e["event_type"] == "TURN_STARTED"] == [opener]
+    loaded = reopened.persistence.load_match(match_id)
+    assert replays(loaded)
+    assert loaded.engine.state.actors[opener].turn_flags[MARK] == 1
+    assert [e.actor_id for e in loaded.engine.events if e.event_type == "TURN_STARTED"] == [opener]
     assert calls == [(match_id, opener)]
 
 

@@ -19,6 +19,28 @@ def surcharge(engine, actor, mode="walk"):
     return value + max((rule.get("step_extra_ft", 0) for rule in condition_rules(actor)), default=0)
 
 
+def approach_surcharge(engine, actor, previous, destination):
+    """The extra feet of a step that brings it nearer to the creature a condition holds it far from (``approach_to`` "source", else
+    whichever creature is nearest), or that takes it farther from the creature behind a condition with ``away_extra_ft``."""
+    if not actor.conditions:
+        return 0
+    from .typed_executor import condition_rule_instances
+
+    extra = 0
+    for held, rule in condition_rule_instances(actor):
+        if rule.get("approach_extra_ft"):
+            others = [engine.state.actors[held.source_actor_id]] if rule.get("approach_to") == "source" else [
+                other for other in engine.state.actors.values() if other is not actor and other.active]
+            gap = lambda cell: min((engine.grid.distance_ft(cell, other.position) for other in others), default=0)  # noqa: E731
+            if gap(destination) < gap(previous):
+                extra = max(extra, int(rule["approach_extra_ft"]))
+        if rule.get("away_extra_ft"):
+            source = engine.state.actors[held.source_actor_id].position
+            if engine.grid.distance_ft(destination, source) > engine.grid.distance_ft(previous, source):
+                extra = max(extra, int(rule["away_extra_ft"]))
+    return extra
+
+
 def elevation_surcharge(engine, actor, previous, destination, mode):
     """Pure additional price for a segment that changes height; level is inert."""
     if previous.z == destination.z:
@@ -39,7 +61,7 @@ def walk_edge_surcharge(engine, actor):
     loop needs no callable: it prices each committed edge with flight.step_cost, which already includes the same
     swimming term. Forced displacements charge no movement and do not pass it."""
     def price(previous, destination):
-        return swimming_surcharge(engine, actor, previous, destination, 'walk')
+        return swimming_surcharge(engine, actor, previous, destination, 'walk') + approach_surcharge(engine, actor, previous, destination)
     return price
 
 

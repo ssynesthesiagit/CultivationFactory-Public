@@ -14,6 +14,7 @@ from combat.tabletop_service import TabletopService
 from combat.terrain_occlusion import sight_geometry, bind_roofs
 from tests.test_flightsight import table_yard
 from tests.lighting_darkness_support import darkness_rules  # noqa: F401 (fixture)
+from tests.persistence_support import replays
 
 APP = Path(__file__).resolve().parents[1]
 
@@ -298,7 +299,7 @@ def test_exposed_invisible_target_is_seen_by_its_owner_after_commit_and_reload(t
         assert senses.sees_hidden(engine, owner, target)
         assert FOE in current.state(mid, fog=True)["fog_perception"][OWNER]["creatures"]
         assert canonical_sha256(engine.state.model_dump(mode="json")) == before
-    assert combat._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(combat._load_session(mid))
 
 
 # Folded from test_tabletop_fog_blinded.py (SDMERGE39): a blinded viewer has

@@ -43,9 +43,9 @@ def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], number
     if block != "mark_caps":
         return None
     caps, more = ({str(name).lower(): _resolve(value, numbers) for name, value in (spec.get(key) or {}).items()} for key in ("caps", "more"))
-    if not caps and not more:
+    if not caps and not more and not spec.get("grows"):
         return None
-    return [{**row, "caps": caps, "more": more, "while": spec.get("while"), "within_ft": spec.get("within_ft"), **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
+    return [{**row, "caps": caps, "more": more, "grows": {name.lower(): steps for name, steps in (spec.get("grows") or {}).items()}, "while": spec.get("while"), "within_ft": spec.get("within_ft"), **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
 
 
 def raised(engine: Any, owner: Any, subject: Any, name: str) -> int:
@@ -152,13 +152,28 @@ def count(engine: Any, owner: Any, subject: Any, name: str) -> int:
     return max(1, int((mark.data or {}).get("count") or owner.turn_flags.get(_key(name, subject)) or 1))
 
 
+def _grown(engine: Any, owner: Any, name: str, number: int) -> dict[str, Any] | None:
+    """What this many of the mark do to their bearer: ``grows`` of a mark_caps block, {<mark>: [[2, {"speed_delta": -10}], [4,
+    {"rule": {...}}]]}, each step on top of the ones before. None when nothing makes this mark grow."""
+    from .typed_reactions import _rows
+
+    steps = [step for row in _rows(engine, owner.entity_id, "mark_caps") for step in (row.get("grows") or {}).get(name.lower(), ())]
+    if not steps:
+        return None
+    held: dict[str, Any] = {"rule": {}, "speed_delta": 0}
+    for least, data in steps:
+        if number >= least:
+            held = {"rule": {**held["rule"], **data.get("rule", {})}, "speed_delta": held["speed_delta"] + data.get("speed_delta", 0)}
+    return held
+
+
 def _set(engine: Any, owner: Any, subject: Any, name: str, number: int, source: str,
          *, expires: str | None = None, data: dict[str, Any] | None = None) -> None:
     from .roll_modifiers import remove_instance
 
     old = _mark(owner, subject, name)
     lifetime = expires if expires is not None else old.expires_on if old else "UNTIL_REMOVED"
-    kept = dict(data if data is not None else (old.data or {}) if old else {})
+    kept = {**(data if data is not None else (old.data or {}) if old else {}), **(_grown(engine, owner, name, number) or {})}
     if old is not None:
         remove_instance(engine, subject, old.instance_id, source)
     owner.turn_flags.pop(_key(name, subject), None)
@@ -219,8 +234,9 @@ def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: d
     cap = _cap(ctx, cap_value) + raised(ctx.engine, ctx.actor, subject, name)
     if isinstance(stacking, dict) and stacking.get("most"):  # one, and more with the talents that say so, up to this many
         cap = min(cap, int(stacking["most"]))
-    # "count": "max" places every mark the maximum allows at once.
-    number = cap if effect.get("count") == "max" else count(ctx.engine, ctx.actor, subject, name) + 1
+    # "count": 2 places two marks at once, "PB" that many, "max" every mark the maximum allows.
+    placing = effect.get("count") or 1
+    number = cap if placing == "max" else count(ctx.engine, ctx.actor, subject, name) + (_cap(ctx, placing) if placing == "PB" else int(placing))
     if cap:
         number = min(number, cap)
     if shared is None:
@@ -249,8 +265,9 @@ def spent(ctx: Any, effect: dict[str, Any], subject: Any) -> bool | None:
 
 
 def _walk(rows: Any):
+    """What an ability does to its own target: not what it does to others, or later when something happens."""
     for row in rows or []:
-        if isinstance(row, dict):
+        if isinstance(row, dict) and row.get("type") not in ("on_event", "extra_targets"):
             yield row
             for key in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
                 yield from _walk(row.get(key))
@@ -296,7 +313,8 @@ def pay_from_anywhere(ctx: Any, row: dict[str, Any]) -> list[Any]:
 def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """An action whose own effect spends a mark is aimed only at a creature that holds it; of several marks one will do."""
     effects = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
-    rows = [r for r in _walk(effects) if r.get("type") == "spend_mark" and not r.get("anyone")]
+    now = [r for r in effects if r.get("type") != "on_event"]  # what an event brings later is no part of this use
+    rows = [r for r in _walk(now) if r.get("type") == "spend_mark" and not r.get("anyone")]
     paid_here = [r for r in rows if r.get("within_ft") or r.get("applies_to") == "self"]
     if any(not payable(engine, actor, r) for r in paid_here):
         return False

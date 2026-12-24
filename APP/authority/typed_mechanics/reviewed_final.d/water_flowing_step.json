@@ -32,9 +32,25 @@
        },
        "effects": [
         {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": "any",
+         "range_ft": 60,
+         "requires_condition": "soaked",
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "no_opportunity_attacks",
+           "applies_to": "target",
+           "on": "against you",
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        },
+        {
          "type": "movement",
          "distance_ft": 10,
-         "no_opportunity_attacks": true,
          "applies_to": "self"
         }
        ]

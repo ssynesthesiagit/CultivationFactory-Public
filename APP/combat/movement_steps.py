@@ -68,11 +68,13 @@ def _step_replies(point, engine, mover, previous, nxt, intent):
     is entered. ``forced_movement_attempt`` has no engine rule.
     """
     if point == 'movement_attempt':
+        from . import phasing
         from .zones import edge_save
         yield stop_at_the_line(engine, mover, previous, nxt, intent)
         from .prepared_attack import leaving_space
         yield leaving_space(engine, mover, previous, nxt)
         yield edge_save(engine, mover, previous, nxt)
+        yield phasing.attempt(engine, mover, nxt)
     elif point == 'movement_step':
         from .zones import center_approach
         yield landed(engine, mover, previous, nxt, intent)
@@ -197,7 +199,12 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
         if row.get("crosses"):
             from . import zones
 
-            areas = zones.owned(engine, watcher, row["crosses"])
+            if row["crosses"] == "a threshold":
+                return _feet(engine, nxt, watcher.position) <= radius_ft and zones.crosses_threshold(engine, mover, previous, nxt)
+            edge = row["crosses"].removeprefix("the edge of ")
+            areas = zones.owned(engine, watcher, edge)
+            if edge != row["crosses"]:
+                return _feet(engine, nxt, watcher.position) <= radius_ft and zones.crosses_threshold(engine, mover, previous, nxt, areas)
 
             def feet(steps: list) -> int:
                 return sum(_feet(engine, a, b) for a, b in zip(steps, steps[1:])
@@ -227,25 +234,47 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
 
 
 def stop_movement(ctx, row: dict) -> None:
-    """The creature's current move ends where it stands (a failed save against a trap on its path)."""
+    """The creature's current move ends where it stands (a failed save against a trap on its path); ``back``: in the
+    space it came from (it is stopped before it crosses a line)."""
     for target in ctx.targets or ([ctx.target] if ctx.target is not None else []):
         if target is None or not target.active or not context(ctx.engine, target):
             continue
         target.turn_flags["movement_interrupted_sequence"] = ctx.engine.state.event_sequence + 1
+        path = list((route(ctx.engine, target) or {}).get("path") or ()) if row.get("back") else []
+        if target.position in path[1:]:
+            from . import zones
+
+            here, target.position = target.position, path[path.index(target.position) - 1]
+            zones.on_moved(ctx.engine, target, here, target.position, forced=True)
         ctx.engine._append_event("PASSIVE_TRIGGERED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(target.entity_id,),
                                  payload={"log": f"{target.display_name}'s movement ends here."})
 
 
 def loop_back(ctx, row: dict) -> None:
-    """The creature's current move ends, and it stands again where that move began."""
-    from . import zones
+    """The creature's current move ends, and it stands again where that move began; ``to``: "previous": in the square it came
+    from; "halfway": no farther than half of the way; "inside": in the nearest free space of the user's area ``area``. After a
+    teleport: where that began, or the free space nearest to that point."""
+    from . import needle, zones
+    from .movement_history import latest_start
 
     engine, target = ctx.engine, ctx.target
-    route = getattr(engine, "_movement_route_context", None)
-    if target is None or not target.active or not context(engine, target) or route is None:
+    if target is None or not target.active:
         return
-    stop_movement(ctx, row)
-    here, start = target.position, route["path"][0]
+    here = target.position
+    if context(engine, target):
+        path = engine._movement_route_context["path"]
+        came = max(path.index(here) - 1, 0)
+        start = path[{"previous": came, "inside": came, "halfway": min(came, (len(path) - 1) // 2)}.get(row.get("to"), 0)]
+        stop_movement(ctx, row)
+    else:
+        start = latest_start(engine, target)
+        goal = here if row.get("to") == "inside" else start if row.get("to") != "halfway" else start.model_copy(
+            update={axis: (getattr(start, axis) + getattr(here, axis)) // 2 for axis in ("x", "y", "z")})
+        if goal != start:
+            within = [zone.affected_cells for zone in zones.owned(engine, ctx.actor, row["area"])] if row.get("area") else None
+            free = [cell for cell in (here, *needle.free_cells(engine, target, engine.grid.distance_ft(start, here)))
+                    if within is None or any(cell in cells for cells in within)]
+            start = min(free, key=lambda cell: engine.grid.distance_ft(cell, goal), default=start)
     target.position = start
     zones.note(engine, ctx.source, target, f"The way loops {target.display_name} back to where it started.")
     zones.on_moved(engine, target, here, start, forced=True)
@@ -268,7 +297,7 @@ def spend(engine, actor, feet):
 
 # ---- folded from combat/ext/approach_lock.py (ENGINLIVE9) ----
 CONDITION = "condition:typed.held_at_distance"
-MODES = ("closer", "farther", "both")
+MODES = ("closer", "farther", "both", "threshold")  # "threshold": across an area's edge, a door, a gate or a window
 
 #: One plain clause per mode, reused by the condition pill and the refusal line so a newcomer reads the same words
 #: in both places.  ``{who}`` is the creature that placed the lock, ``{name}`` the creature it holds.
@@ -276,11 +305,13 @@ _CLAUSE = {
     "closer": "{who} holds {name} at arm's length: it cannot willingly walk closer to {who}",
     "farther": "{who} keeps {name} at arm's length: it cannot willingly walk farther away from {who}",
     "both": "{who} pins {name} in place: it cannot willingly move closer to or farther from {who}",
+    "threshold": "{name} cannot willingly cross a threshold: the edge of an area, a door, a gate or a window",
 }
 _STEP = {
     "closer": "{name} stops: it cannot willingly move closer to {who}.",
     "farther": "{name} stops: it cannot willingly move farther from {who}.",
     "both": "{name} stops: it cannot willingly move closer to or farther from {who}.",
+    "threshold": "{name} stops: it cannot willingly cross a threshold.",
 }
 
 
@@ -306,6 +337,9 @@ def _locked(record: dict[str, Any], engine: Any, mover: Any, previous: Any, nxt:
     anchor = engine.state.actors.get(str(record.get("anchor_id") or ""))
     if anchor is None or mover is None or mover.entity_id == anchor.entity_id or previous is None or nxt is None:
         return False
+    if record.get("mode") == "threshold":
+        from . import zones
+        return zones.crosses_threshold(engine, mover, previous, nxt)
     was = engine.grid.distance_ft(previous, anchor.position)
     now = engine.grid.distance_ft(nxt, anchor.position)
     if now == was or now <= int(record.get("within_ft") or 0):
@@ -323,20 +357,36 @@ def _names(record: dict[str, Any], engine: Any, mover: Any) -> tuple[str, str]:
     return str(record.get("label") or "Held at distance"), who
 
 
+def measured_from(ctx: Any, row: dict[str, Any]) -> Any:
+    """The creature "closer" and "farther" are measured from: the user, or with ``anchor`` "chosen" one the user points out."""
+    if row.get("anchor") != "chosen":
+        return ctx.actor
+    from . import needle
+
+    seen = {who.entity_id: who.display_name for who in (ctx.actor, *ctx.engine.state.actors.values()) if who.active}
+    return ctx.engine.state.actors[needle.ask(
+        ctx.engine, ctx.intent, needle.checkpoint_id(ctx.engine, "MEASURED_FROM", ctx.source), ctx.actor, "choice:needle.measured_from",
+        list(seen), labels=seen, required=True, name=ctx.action.display_name,
+        prompt=f"{ctx.action.display_name}: from which creature is the distance measured?")[0]]
+
+
 def held_at_distance(ctx: Any, effect_row: dict[str, Any]) -> None:
-    """Put the printed hold on every declared subject.  No subject, no condition and no rider."""
-    from .typed_executor import effect_subjects, stated_expiry
+    """Put the printed hold on every declared subject.  No subject, no condition and no rider. See measured_from."""
+    from .typed_executor import effect_expiry, effect_subjects
 
     mode = str(effect_row.get("mode") or "closer").lower()
     if mode not in MODES:
         mode = "closer"
+    anchor = measured_from(ctx, effect_row)
     for subject in effect_subjects(ctx, effect_row, harmful=True):
+        if subject is anchor:
+            continue
         label = "Held at distance"
-        who = ctx.actor.display_name
-        expires = stated_expiry(ctx, effect_row, subject, condition=True) or ctx.expires_on()
+        who = anchor.display_name
+        expires = effect_expiry(ctx, effect_row, subject, condition=True)
         from .status_text import until_words
         until = until_words(ctx.engine, expires, actor=ctx.actor, holder=subject)
-        data = {"anchor_id": ctx.actor.entity_id, "mode": mode, "label": label, "until": until,
+        data = {"anchor_id": anchor.entity_id, "mode": mode, "label": label, "until": until,
                 **({"within_ft": effect_row["within_ft"]} if effect_row.get("within_ft") else {}),  # free to move this near
                 "reading": _sentence(mode, who, subject.display_name, until)}
         ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id, expires_on=expires, data=data)

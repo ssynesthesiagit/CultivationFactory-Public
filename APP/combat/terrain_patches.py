@@ -15,7 +15,8 @@ from .gate2_runtime_models import ZoneState
 
 
 def ground_profile(zone_id: str, effect: dict[str, Any]) -> dict[str, Any]:
-    """What a named terrain does to whoever is on it, as an area's fields; the effect's own words come before the terrain's.
+    """What a named terrain does to whoever is on it, as an area's fields; the effect's own words come before the terrain's,
+    its own ``triggers`` after them.
     ``light``: it sheds that ability's printed light."""
     from . import zones
     from .light_sources import light
@@ -26,7 +27,7 @@ def ground_profile(zone_id: str, effect: dict[str, Any]) -> dict[str, Any]:
     return {"name": label, "terrain": [name] if terrain else [],
             "difficult": effect.get("difficult") or terrain.get("difficult"), "obscured": effect.get("obscured") or terrain.get("obscured"),
             "color": terrain.get("color") or zones.terrain_rules().get("default_color"),
-            "triggers": terrain_triggers(zone_id, label, terrain), "move_through": copy.deepcopy(terrain.get("move_through")),
+            "triggers": [*terrain_triggers(zone_id, label, terrain), *copy.deepcopy(effect.get("triggers") or [])], "move_through": copy.deepcopy(terrain.get("move_through")),
             "inside": [], "visual": {"material": terrain.get("material") or "cracked", **({"light": light(effect["light"])} if effect.get("light") else {})}}
 
 
@@ -40,21 +41,28 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
         "kind": zones.KIND, **ground_profile(zone_id, effect), "follows_owner": False, "shape": "sphere" if radius_ft else "square",
         "size_ft": radius_ft or 5, "talents": [], "numbers": dict(numbers),
     }
+    if effect.get("opens_walls"):
+        profile["opens_walls"] = effect["opens_walls"]
     if effect.get("becomes"):
         profile["becomes"] = copy.deepcopy(effect["becomes"])
     duration = effect.get("duration") or {}
+    duration = {} if duration == "concentration" else duration
     if duration.get("kind") == "until_end_of_your_next_turn":
         profile["end_after_owner_turn"] = engine.state.actors[owner_id].turns_started + 1
     zone = ZoneState(
         zone_id=zone_id, source_definition_id=source, owner_id=owner_id,
         center=center, radius_cells=radius_ft // engine.grid.square_size_ft,
-        affected_cells=tuple(cells), concentration_link=False,
+        affected_cells=tuple(cells), concentration_link=effect.get("duration") == "concentration",
         duration_rounds=zones._duration_rounds(duration) if duration else None,
         created_round=engine.state.round_number, trigger_profile=profile,
     )
     engine.state.zones[zone_id] = zone
+    if zone.concentration_link:
+        engine.state.actors[owner_id].concentration.zone_id = zone_id
     engine._append_event("ZONE_CREATED", source, actor_id=owner_id,
                          payload={"zone": zone.model_dump(mode="json")})
+    if effect.get("opens_walls"):
+        zones.sync_walls(engine)
     zones.sync_inside(engine, source)
     return zone
 

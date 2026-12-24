@@ -13,6 +13,7 @@ import pytest
 from combat.decision_text import trigger_text
 from tests.lock2_support import act
 from tests.tabletop_support import table_fight, on_hold, LEFT, ALLY, RIGHT, HOLD
+from tests.persistence_support import replays
 
 
 def ask(moment, *, target="Left", actor="", action="", reactor="Left", said=None, named_target=True):
@@ -310,7 +311,7 @@ def test_failed_grapple_save_at_the_table_never_names_the_defender_as_doer(tmp_p
     assert reloaded.engine.state.actors[LEFT].temporary_hp == 3
     assert not any(c.condition_id == "condition:typed.grappled"
                    for c in reloaded.engine.state.actors[LEFT].conditions.values())
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
 
 
 def ask_row(kind, **extra):
@@ -352,7 +353,7 @@ def test_multi_damage_prompt_at_the_table_names_the_damager_and_commits(tmp_path
     assert answer(table, mid, result)["status"] == "COMMITTED"
     reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert reloaded.engine.state.actors[LEFT].temporary_hp == 3
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
 
 
 def test_an_ally_grapple_prompt_at_the_table_names_both_creatures_and_commits(tmp_path, monkeypatch):
@@ -378,7 +379,7 @@ def test_an_ally_grapple_prompt_at_the_table_names_both_creatures_and_commits(tm
     assert answer(table, mid, result)["status"] == "COMMITTED"
     reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert reloaded.engine.state.actors[LEFT].temporary_hp == 3
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
 
 
 def test_unbroken_pursuit_moves_reactor_closer_without_opportunity_attack(tmp_path, monkeypatch):
@@ -420,4 +421,4 @@ def test_unbroken_pursuit_moves_reactor_closer_without_opportunity_attack(tmp_pa
     # tie-break (combat/typed_executor.py block_reaction_move), so only the eastward move is pinned.
     assert left.position.x > 2
     assert not any(event.event_type == "OPPORTUNITY_ATTACK" for event in engine.events)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

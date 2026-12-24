@@ -91,7 +91,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null,
    "answers": [
     {
@@ -102,8 +102,17 @@
       "trigger_reading": [
        {
         "kind": "ally_damaged",
+        "includes_self": true,
         "where": {
-         "subject": "inside kindled hearth"
+         "subject": "inside kindled hearth",
+         "unless": "hearth_carried"
+        }
+       },
+       {
+        "kind": "ally_damaged",
+        "includes_self": true,
+        "where": {
+         "subject": "inside carried hearth"
         }
        }
       ]
@@ -155,10 +164,65 @@
    "text_sha256": "2089a829dbc30ba9548e34cc04941723c02bb3605f2950a1c4e6adac42d0c14b",
    "effects": [
     {
+     "type": "state",
+     "name": "hearth_carried",
+     "label": "The Hearth is carried",
+     "applies_to": "self",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
      "type": "zone",
-     "applies_to": "creatures_in_area",
+     "name": "Carried Hearth",
+     "area": {
+      "shape": "emanation",
+      "size_ft": 20
+     },
+     "anchor_id": "target",
+     "at_once": 1,
+     "inside": [
+      {
+       "id": "kindled_hearth",
+       "who": "ally",
+       "name": "Kindled Hearth",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened"
+         ]
+        }
+       }
+      },
+      {
+       "id": "pavilion",
+       "who": "ally",
+       "name": "Hearthward Pavilion",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened"
+         ]
+        },
+        "weather_shelter": 1
+       },
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1
+        }
+       ],
+       "while": "pavilion_up"
+      }
+     ],
      "triggers": [
       {
+       "id": "renewed",
        "on": [
         "start"
        ],
@@ -173,6 +237,7 @@
        ]
       },
       {
+       "id": "defensive_flame",
        "on": [
         "enter",
         "start"
@@ -182,7 +247,7 @@
         {
          "type": "save",
          "ability": "dex",
-         "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
@@ -194,13 +259,13 @@
            "damage_types": [
             "fire",
             "radiant"
-           ]
+           ],
+           "owner_chooses_type": true
           }
          ],
          "on_success": [
           {
-           "type": "half_damage",
-           "applies_to": "target"
+           "type": "half_damage"
           }
          ]
         }
@@ -230,15 +295,14 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 5
    },
-   "area": {
-    "shape": "emanation",
-    "size_ft": 20,
-    "follows_owner": true,
-    "centered_on_self": true
+   "area": null,
+   "target": {
+    "kind": "ally_or_self"
    }
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_heaven": {
@@ -295,6 +359,22 @@
         }
        ]
       }
+     ],
+     "applies_to": "creatures_in_area",
+     "duration": "concentration",
+     "name": "Paper Heaven",
+     "inside": [
+      {
+       "id": "paper_assets",
+       "who": "ally",
+       "is": "my paper",
+       "name": "Paper Heaven",
+       "rule": {
+        "no_vulnerability": [
+         "FIRE"
+        ]
+       }
+      }
      ]
     },
     {
@@ -303,15 +383,19 @@
      "label": "Paper Heaven",
      "applies_to": "self",
      "duration": "concentration",
-     "rule": {
-      "ac": 1
-     },
-     "fly_speed_ft": 20
+     "free_use": [
+      {
+       "of": [
+        "Paper Exchange"
+       ],
+       "once": "round"
+      }
+     ]
     },
     {
      "type": "state",
-     "name": "folded_arsenal",
-     "label": "Folded Arsenal",
+     "name": "written_sky",
+     "label": "Dragon of the Written Sky",
      "applies_to": "self",
      "duration": "concentration"
     },
@@ -321,6 +405,24 @@
      "label": "Paper Blades",
      "applies_to": "self",
      "duration": "concentration"
+    },
+    {
+     "type": "state",
+     "name": "paper_shield",
+     "label": "Paper Shield",
+     "applies_to": "self",
+     "duration": "concentration",
+     "rule": {
+      "ac": 1
+     }
+    },
+    {
+     "type": "state",
+     "name": "paper_wings",
+     "label": "Paper Wings",
+     "applies_to": "self",
+     "duration": "concentration",
+     "fly_speed_ft": 20
     },
     {
      "type": "state",
@@ -355,7 +457,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Folded Aid",
@@ -364,21 +466,29 @@
      "use_limit": "once_per_turn",
      "range": {
       "kind": "feet",
-      "feet": 120
+      "feet": 300
      },
      "target": {
-      "text": "One willing ally inside the field"
+      "kind": "ally",
+      "count": 1,
+      "text": "One ally inside the field",
+      "requires_state": "inside paper heaven"
      },
      "options": [
       {
        "label": "Half Cover",
        "effects": [
         {
-         "type": "ac_bonus",
+         "type": "state",
+         "name": "folded_cover",
+         "label": "Folded Aid: Half Cover",
          "applies_to": "target",
-         "flat": 2,
          "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "expires_on": "START_OF_SOURCE_NEXT_TURN",
+         "harmful": false,
+         "rule": {
+          "cover": 2
+         }
         }
        ]
       },
@@ -424,7 +534,92 @@
        ]
       }
      ],
-     "effects": []
+     "effects": [],
+     "once_group": "folded_aid"
+    },
+    {
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "state": "paper_heaven",
+     "once_group": "folded_aid",
+     "name": "Folded Aid: Paper Bridge",
+     "range": {
+      "kind": "feet",
+      "feet": 150
+     },
+     "area": {
+      "shape": "special",
+      "text": "20-foot bridge, stair or platform"
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "name": "Paper Bridge",
+       "wall": {
+        "blocks_movement": false,
+        "see_through": true,
+        "height_ft": 10,
+        "length_ft": 20,
+        "thick_ft": 5,
+        "walk_ft": 10
+       }
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "state": "paper_heaven",
+     "once_group": "folded_aid",
+     "name": "Folded Aid: Move your Domain Armament",
+     "activation": {
+      "needs": "domain_armament"
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 20,
+       "choice": "domain_armament",
+       "label": "Move your Domain Armament"
+      }
+     ]
+    },
+    {
+     "economy": "no_action",
+     "name": "Dragon of the Written Sky",
+     "state": "written_sky",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "effects": [
+      {
+       "type": "summon",
+       "applies_to": "self",
+       "group": "paper_dragon",
+       "held_by": "paper_heaven"
+      },
+      {
+       "type": "state",
+       "name": "paper_dragon",
+       "label": "Paper Dragon",
+       "applies_to": "self",
+       "duration": "one_minute"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.written_sky"
+      }
+     ]
     }
    ],
    "upgrades": [
@@ -441,6 +636,26 @@
          "amount": 2
         }
        ]
+      ],
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "effects": [
+       {
+        "type": "summon",
+        "applies_to": "self",
+        "group": "paper_dragon",
+        "held_by": "paper_heaven"
+       },
+       {
+        "type": "state",
+        "name": "paper_dragon",
+        "label": "Paper Dragon",
+        "applies_to": "self",
+        "duration": "one_minute"
+       }
       ]
      }
     },
@@ -457,6 +672,13 @@
          "amount": 2
         }
        ]
+      ],
+      "effects": [
+       {
+        "type": "summon",
+        "applies_to": "self",
+        "group": "paper_clone"
+       }
       ]
      }
     }

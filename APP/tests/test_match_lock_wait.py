@@ -13,7 +13,7 @@ class _Persistence:
     def __init__(self, busy_times, error=_Busy, message="Another local process currently owns this match directory."):
         self.calls, self.busy_times, self.error, self.message = 0, busy_times, error, message
 
-    def load_match(self, match_id, recover=True):
+    def load_match(self, match_id):
         self.calls += 1
         if self.calls <= self.busy_times:
             raise self.error(self.message)

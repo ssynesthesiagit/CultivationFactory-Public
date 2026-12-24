@@ -9,6 +9,7 @@ import pytest
 from combat.map_heights import wall_height_ft
 from combat.roof_coverage import roof_regions
 from combat.tabletop import TabletopMapStore, normalize_map, to_battlefield, wall_cells
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -141,7 +142,7 @@ def test_height_payload_survives_real_table_commit_and_cold_reload(tmp_path):
     cold = CombatService(ROOT, tmp_path)
     assert cold._load_session(mid).engine.battlefield_document == before
     assert TabletopService(cold, tmp_path).state(mid)['map']['roofs'] == normalize_map(document)['roofs']
-    assert cold._load_session(mid).mechanical.replay()['status'] == 'PASS'
+    assert replays(cold._load_session(mid))
 
 
 def test_production_hover_and_editor_node_checks():

@@ -72,58 +72,39 @@
    }
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.saint_body_frame": {
-   "block": "save_bonus",
-   "abilities": [
-    "STR",
-    "CON"
-   ],
-   "against": [
-    "forced_movement",
-    "prone",
-    "grappled",
-    "restrained",
-    "poisoned",
-    "exhaustion",
-    "paralyzed",
-    "stunned",
-    "incapacitated"
-   ],
-   "bonus": "pb",
-   "also": [
+   "block": "d20_rewrite",
+   "rules": [
     {
-     "block": "d20_rewrite",
-     "rules": [
-      {
-       "name": "Saint-Body Frame",
-       "rolls": [
-        "check"
-       ],
-       "abilities": [
-        "STR",
-        "CON"
-       ],
-       "against": [
-        "forced_movement",
-        "prone",
-        "grappled",
-        "restrained",
-        "poisoned",
-        "exhaustion",
-        "paralyzed",
-        "stunned",
-        "incapacitated",
-        "possessed",
-        "cursed"
-       ],
-       "op": "bonus",
-       "bonus": [
-        "pb"
-       ],
-       "limit": "round"
-      }
-     ]
+     "name": "Saint-Body Frame",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "abilities": [
+      "STR",
+      "CON"
+     ],
+     "against": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained",
+      "poisoned",
+      "exhaustion",
+      "paralyzed",
+      "stunned",
+      "incapacitated",
+      "possessed",
+      "cursed"
+     ],
+     "op": "bonus",
+     "bonus": [
+      "pb"
+     ],
+     "limit": "round"
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "foundation.ancient_desolate_sacred_body_v0_2C.refuse_heaven_lock": {
    "block": "d20_rewrite",

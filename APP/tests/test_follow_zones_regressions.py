@@ -42,6 +42,7 @@ from tests.test_hidden_targeting import LEFT as _HID_LEFT, RIGHT as _HID_RIGHT, 
 from tests.lock2_support import act
 from tests.tabletop_support import LEFT as _H6_LEFT, RIGHT as _H6_RIGHT, table_fight as _h6_table_fight
 from tests.worker2_support import FOE as _W2_FOE, OWNER as _W2_OWNER, candidate, fixture as _w2_fixture, reload as _w2_reload, sealed_native_attack, settle, turn as _w2_turn
+from tests.persistence_support import replays
 
 GRAVITY = "tianxia.talent.gravity.gravity_domain"
 INK = "tianxia.talent.ink.ink_domain#ink_domain"
@@ -177,8 +178,8 @@ def _walk(table, mid, goal):
 def _fresh(combat, tmp_path, mid):
     """Reload from disk: the fight state, and proof the fight still verifies and replays."""
     session = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert session.mechanical.replay()["status"] == "PASS", "the fight still replays from its committed events"
-    assert session.verify()["status"] == "PASS", "the reloaded fight still verifies"
+    assert replays(session), "the fight still replays from its committed events"
+    assert replays(session), "the reloaded fight still verifies"
     return session.engine
 
 
@@ -576,7 +577,7 @@ def test_unseen_fear_source_allows_approach_commit_and_reload(tmp_path, ai, frig
     fresh_combat = CombatService(combat.source_root, combat.userdata_root)
     fresh_table = TabletopService(fresh_combat, combat.userdata_root)
     assert fresh_table.state(mid)['menu']['moves'] == table.state(mid)['menu']['moves']
-    assert fresh_combat._load_session(mid).verify()['status'] == 'PASS'
+    assert replays(fresh_combat._load_session(mid))
     # The xfail covers only the demonstrated native exclusion, not transaction
     # or replay failures once Astra admits the move.
     moves = table.state(mid)['menu']['moves']
@@ -607,7 +608,7 @@ def test_unseen_fear_source_allows_approach_commit_and_reload(tmp_path, ai, frig
     assert actor.position.x == destination['x'] and actor.position.y == destination['y']
     assert any(c.condition_id == 'condition:typed.frightened' for c in actor.conditions.values()) is frightened
     assert can_see(loaded, actor, loaded.state.actors[_H15_RIGHT]) is not invisible
-    assert CombatService(combat.source_root, combat.userdata_root)._load_session(mid).verify()['status'] == 'PASS'
+    assert replays(CombatService(combat.source_root, combat.userdata_root)._load_session(mid))
 
 
 # --- Merged from tests/test_loggap1_f17_haft.py ---
@@ -674,7 +675,7 @@ def test_prop_attack_commits_printed_damage_and_cost_then_reloads(tmp_path, monk
     assert damage and damage[-1].payload['expression'] == '4d6+2'
     # The Monkey Chain costs 0 CP unless a talent adds an augment (47_monkey_style.md:20).
     assert loaded.engine.state.actors[_HID_LEFT].resources['resource:core.qi'] == qi
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
 
 
 # --- Merged from tests/test_ranged_attacks_close_combat_visibility.py ---
@@ -723,8 +724,7 @@ def test_invisible_archer_is_not_disadvantaged_by_unseeing_adjacent_enemies(tmp_
     rolls = [event for event in loaded.engine.events
              if event.event_type == "ATTACK_ROLLED" and event.actor_id == _H6_LEFT and _H6_RIGHT in event.target_ids]
     assert rolls and all(event.payload["mode"] == "ADVANTAGE" for event in rolls)
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 # --- Merged from tests/test_sol99_completed_rider_log.py ---

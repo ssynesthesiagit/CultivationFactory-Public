@@ -76,18 +76,18 @@ def test_water_whip_knocks_prone_and_never_grapples(tmp_path):
 
 
 @pytest.mark.parametrize('success',[False,True])
-def test_wave_burst_is_its_own_action_and_pushes_once_from_the_center(tmp_path,success):
+def test_wave_burst_is_its_own_action_and_pushes_once_away_from_you(tmp_path,success):
     # "Wave Burst (Action, 15-ft cone or 10-ft radius around a Basin, 0 CP): Str save (... half on save) + pushed 10 feet
     # + Soaked" (79_water.md:47): its own Action, and no recipient choice is printed, so an ally in the area saves too.
     combat,table,mid=fixture(tmp_path,[WAVE],bundle_transform=lambda b:prepare(b,save=100 if success else -100))
     before=reload(tmp_path,mid)
     assert not any('Flowing Current + Wave Burst' in a.display_name for a in before.action_catalog.values())
     qi=before.state.actors[OWNER].resources['resource:core.qi']
-    prompts=settle(table,mid,candidate(combat,mid,'Wave Burst: Around a Basin',at=(5,5)).candidate_id)
+    prompts=settle(table,mid,candidate(combat,mid,'Wave Burst: 15-Foot Cone',at=(6,6)).candidate_id)
     assert not any(p['context']['reaction_source_id']=='choice:needle.area_recipients' for p in prompts)
     e=reload(tmp_path,mid); foe,owner=e.state.actors[FOE],e.state.actors[OWNER]
     assert soaked(foe)==(not success) and foe.current_hp<foe.maximum_hp
-    assert (foe.position.x,foe.position.y)==((6,6) if success else (8,8))
+    assert (foe.position.x,foe.position.y)==((6,6) if success else (8,6))
     assert not owner.action_available and owner.resources['resource:core.qi']==qi
     assert [len([v for v in e.events if v.event_type=='SAVE_ROLLED' and v.actor_id==who]) for who in (FOE,ALLY)]==[1,1]
     turn(table,mid,FOE)

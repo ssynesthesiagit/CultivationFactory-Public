@@ -138,7 +138,8 @@
              "STR": "Athletics",
              "DEX": "Acrobatics"
             },
-            "name": "Snagging Darkness"
+            "name": "Snagging Darkness",
+            "bonus": true
            }
           ],
           "on_success": []
@@ -251,69 +252,7 @@
   "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness": {
    "text_sha256": "9328e44c315cbdbef618ceeeed387421360fad2497c6d5b521d76db7c857cb7d",
    "modifier": null,
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "creeping_lethargy",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:98"
-    },
-    {
-     "type": "save",
-     "ability": "int",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "rider",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
-      }
-     ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
-    },
-    {
-     "type": "zone",
-     "shape_spec": {
-      "zone": "DARK_BASE_DARKNESS",
-      "triggers": [
-       {
-        "id": "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness",
-        "name": "Disorienting Darkness",
-        "on": [
-         "enter",
-         "traverse",
-         "leave"
-        ],
-        "who": "any",
-        "effects": [
-         {
-          "type": "save",
-          "ability": "int",
-          "dc": "technique_save_dc",
-          "on_fail": [
-           {
-            "type": "rider",
-            "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
-           }
-          ],
-          "on_success": [],
-          "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
-         }
-        ]
-       }
-      ]
-     },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/15_dark.md:99"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "passive",
     "modifies": "Darkness",
@@ -2505,11 +2444,24 @@
      "expires_on": "END_OF_CURRENT_TURN"
     },
     {
-     "type": "state",
-     "name": "shadow_stepped",
-     "label": "Shadow Stepped",
+     "type": "disadvantage",
      "applies_to": "self",
-     "duration": "until_start_of_your_next_turn"
+     "on": "the first Opportunity Attack against you",
+     "roll_target": {
+      "kind": "opportunity_attack",
+      "side": "target",
+      "next": true
+     },
+     "duration": "until_start_of_next_turn",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "state",
+     "name": "from_the_shadow",
+     "label": "Stepped from the shadow",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "expires_on": "END_OF_CURRENT_TURN"
     }
    ],
    "activation": {
@@ -2537,7 +2489,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil": {
    "text_sha256": "b6efeadc42ffa2ad864d0f8b1d094d56dbb84bc3f93140712d99c2a7ee8dec44",
@@ -2546,8 +2498,40 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
+     "name": "Smoke Veil",
      "obscured": "heavy",
-     "owner_sees": true
+     "owner_sees": true,
+     "leash_ft": 60,
+     "visual": {
+      "material": "smoke"
+     },
+     "triggers": [
+      {
+       "who": "self",
+       "on": [
+        "enter"
+       ],
+       "name": "Veil Escape",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true,
+         "optional": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "choose_zone_viewers",
+     "applies_to": "self",
+     "preselect": {
+      "field": "lightly_obscured_viewer_ids",
+      "pool": "any",
+      "max": "pb"
+     }
     },
     {
      "type": "state",
@@ -2586,7 +2570,7 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Smoke Veil",
@@ -2604,23 +2588,6 @@
        "distance_ft": 15,
        "choice": "smoke_veil",
        "label": "Move your Smoke Veil"
-      }
-     ]
-    },
-    {
-     "name": "Veil Escape",
-     "economy": "no_action",
-     "state": "smoke_veil",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     },
-     "effects": [
-      {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": 5,
-       "no_opportunity_attacks": true
       }
      ]
     }
@@ -2663,7 +2630,7 @@
       {
        "type": "if_state",
        "names": [
-        "shadow_clone_array"
+        "marked shadow clone"
        ],
        "applies_to": "self",
        "effects": [
@@ -2759,7 +2726,8 @@
         }
        ]
       }
-     ]
+     ],
+     "or_self": "from_the_shadow"
     }
    ],
    "activation": {

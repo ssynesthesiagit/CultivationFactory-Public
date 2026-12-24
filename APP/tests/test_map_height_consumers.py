@@ -13,6 +13,7 @@ from combat.map_heights import DEFAULTS, scenery_height_ft
 from combat.tabletop import DECOR_RULE_LOOKS, TREE_LOOKS, normalize_map, rasterize, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.test_save_reload_equivalence import _install_factory
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -141,7 +142,7 @@ def test_family_consumers_and_cold_table_reload(tmp_path, key, sample):
         decision_id=end.decision_id, state_version=end.state_version, actor_id=end.actor_id))
     cold = CombatService(ROOT, tmp_path)
     session = check(cold, TabletopService(cold, tmp_path))
-    assert session.verify()['status'] == session.mechanical.replay()['status'] == 'PASS'
+    assert replays(session)
 
 
 def test_catalog_is_complete_and_python_js_defaults_agree():

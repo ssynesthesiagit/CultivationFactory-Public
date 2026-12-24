@@ -89,7 +89,7 @@ def test_seals_spend_the_point(talent, choice, failed, damage, monkeypatch):
 
 
 @pytest.mark.parametrize("talent,proposition,gains,damage", [
-    ("honored_guest", "Come Closer", "prone", 6),
+    ("after_you_honored_guest", "Come Closer", "prone", 6),
     ("excellent_idea", "Show Your Hand", "flustered", 0),
 ])
 def test_punchline_needs_its_proposition(talent, proposition, gains, damage):
@@ -98,7 +98,7 @@ def test_punchline_needs_its_proposition(talent, proposition, gains, damage):
         does(f, "Set the Scene: " + said, FOE, [])
         f.e.state.current_actor_id, hp, start = FOE, f.foe.current_hp, Position(x=9, y=6)
         script(f.e, [1, 4])
-        if talent == "honored_guest":
+        if talent == "after_you_honored_guest":
             f.foe.position = Position(x=6, y=6)
             typed_reactions.on_moved_geometry(f.e, f.foe, start, f.foe.position)
         else:

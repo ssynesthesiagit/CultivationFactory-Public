@@ -9,7 +9,18 @@
      "type": "state",
      "name": "flowing_blade_stance",
      "label": "Flowing Blade Stance",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "applies_to": "self",
+     "unarmed_types": [
+      "force",
+      "slashing"
+     ],
+     "weapon_types": {
+      "blade": [
+       "force",
+       "slashing"
+      ]
+     }
     },
     {
      "type": "ac_bonus",
@@ -41,14 +52,43 @@
        "type": "with_reaction",
        "effects": [
         {
-         "type": "attack",
-         "attack_kind": "cultivation_melee",
-         "strike_with": "weapon",
+         "type": "choose_effects",
+         "name": "Flowing Blade Stance",
          "count": 1,
-         "on_hit": [
+         "options": [
           {
-           "type": "damage",
-           "weapon_damage": true
+           "label": "Unarmed Strike",
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "unarmed",
+             "strike_with": "unarmed",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "weapon_damage": true
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Your blade",
+           "effects": [
+            {
+             "type": "attack",
+             "attack_kind": "cultivation_melee",
+             "strike_with": "blade",
+             "count": 1,
+             "on_hit": [
+              {
+               "type": "damage",
+               "weapon_damage": true
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -59,6 +99,7 @@
      "on": "self",
      "melee": true,
      "to": "actor",
+     "by_within_ft": "reach",
      "while": "flowing_blade_stance"
     }
    ],
@@ -83,7 +124,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -231,16 +231,93 @@
        "who": "ally",
        "effects": [
         {
-         "type": "temp_hp",
-         "applies_to": "target",
-         "formula": "pb"
+         "type": "if_target_state",
+         "states": [
+          "marked court favor"
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ]
         }
        ],
        "id": "court_favor"
       }
      ],
      "name": "Calamity Court",
-     "follows_owner": false
+     "follows_owner": false,
+     "anchor_id": "area:Calamity Banner",
+     "inside": [
+      {
+       "id": "court_favor",
+       "who": "ally",
+       "is": "marked court favor",
+       "name": "Court Favor",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "forced_movement"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "calamity_court",
+     "applies_to": "self",
+     "duration": "concentration",
+     "label": "Calamity Court Field"
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "key_mod",
+     "choose": true,
+     "prefer": "all",
+     "automatic_recipients": "allies_and_self",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Court Favor",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ],
+     "range_ft": 95,
+     "choice_name": "Court Favor"
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "by": "team",
+     "on": "enemy",
+     "mark": "Demon-Mark",
+     "actor": [
+      "marked court favor",
+      "inside calamity court"
+     ],
+     "to": "actor",
+     "while": "calamity_court",
+     "effects": [
+      {
+       "type": "attack_modifier",
+       "applies_to": "actor",
+       "flat": 1,
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "duration": "until_end_of_current_turn"
+      }
+     ]
     }
    ],
    "activation": {
@@ -248,7 +325,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "needs": "standing calamity banner"
    },
    "area": {
     "shape": "cylinder",
@@ -267,11 +345,12 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
-   }
+   },
+   "target": {}
   },
   "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.heaven_devouring_cauldron": {
    "text_sha256": "935e7f71776a656cca3967c8f63dfbabb80569d1e0708834ca8d9f7c8b5f56e4",
@@ -279,12 +358,18 @@
     {
      "type": "state",
      "name": "heaven_devouring_cauldron",
+     "label": "Heaven-Devouring Cauldron",
      "applies_to": "self",
      "duration": "concentration",
-     "label": "Heaven-Devouring Cauldron"
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.heaven_devouring_cauldron"
+     }
     },
     {
      "type": "zone",
+     "name": "Heaven-Devouring Cauldron",
+     "difficult": "hostile",
      "triggers": [
       {
        "on": [
@@ -292,43 +377,75 @@
         "start"
        ],
        "who": "hostile",
+       "id": "cauldron",
        "effects": [
         {
          "type": "save",
          "ability": "con",
-         "dc": "technique_save_dc",
          "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
-           "damage_types": [
-            "necrotic",
-            "force"
-           ],
            "dice": {
             "count": 5,
             "sides": 8
            },
+           "damage_types": [
+            "necrotic",
+            "force"
+           ],
            "owner_chooses_type": true
           },
           {
-           "type": "spend_resource",
-           "applies_to": "target",
-           "flat": 1
+           "type": "if_state",
+           "target_states": [
+            "no_cp"
+           ],
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "force"
+             ],
+             "owner_chooses_type": true
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "spend_resource",
+             "applies_to": "target",
+             "resource_id": "resource:core.qi",
+             "flat": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Cauldron Fed",
+             "applies_to": "self",
+             "duration": {
+              "kind": "end_of_scene"
+             },
+             "stacking": 6
+            }
+           ]
           },
           {
            "type": "condition",
            "condition": "no_regain",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "condition_data": {
             "label": "Cannot regain Cultivation Points",
             "rule": {
              "no_cp_regain": true
             }
-           }
+           },
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -337,32 +454,9 @@
           }
          ]
         }
-       ],
-       "id": "cauldron",
-       "first_each_round": false
-      },
-      {
-       "on": [
-        "cp_spent"
-       ],
-       "who": "hostile",
-       "effects": [
-        {
-         "type": "gain_resource",
-         "applies_to": "self",
-         "resource_id": "resource:named.essence",
-         "flat": 1
-        }
-       ],
-       "id": "feed_on_expenditure",
-       "per_round": true
+       ]
       }
-     ],
-     "difficult": "hostile",
-     "name": "Heaven-Devouring Cauldron",
-     "profile": {
-      "cp_spent_tick": 1
-     }
+     ]
     },
     {
      "type": "bound_object",
@@ -375,18 +469,85 @@
       "PIERCING",
       "SLASHING"
      ],
+     "immune": [
+      "poison",
+      "psychic"
+     ],
      "on_destroyed": [
       {
        "type": "damage",
        "applies_to": "self",
-       "damage_types": [
-        "force"
-       ],
        "dice": {
         "count": 4,
         "sides": 10
-       }
+       },
+       "damage_types": [
+        "force"
+       ]
       },
+      {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.essence",
+       "count": "all"
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.essence",
+       "flat": 99
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.corruption",
+       "flat": 1
+      },
+      {
+       "type": "end_concentration",
+       "applies_to": "self"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "enemy",
+     "actor": "inside heaven-devouring cauldron",
+     "limit": "once_per_round",
+     "once_group": "feed_on_expenditure",
+     "while": "heaven_devouring_cauldron",
+     "effects": [
+      {
+       "type": "keep_kind",
+       "applies_to": "self",
+       "resource_id": "resource:named.essence",
+       "count": 1,
+       "from": "technique",
+       "among": [
+        "acid",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "poison",
+        "psychic",
+        "radiant",
+        "thunder"
+       ],
+       "source_id": "$event",
+       "or": "force"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "by": "self",
+     "condition": "state.heaven_devouring_cauldron",
+     "self": "marked 6 cauldron fed",
+     "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
@@ -443,7 +604,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": null,
    "while_active": [
     {
@@ -469,6 +630,95 @@
      },
      "area": null
     }
+   ],
+   "answers": [
+    {
+     "name": "Devour the Lesser Art",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A hostile creature in the field uses a much weaker Qi effect",
+      "trigger_reading": [
+       {
+        "kind": "technique_used",
+        "min_cp_cost": 1,
+        "where": {
+         "by": "enemy",
+         "while": "heaven_devouring_cauldron",
+         "actor": [
+          "inside heaven-devouring cauldron",
+          "cl below 6"
+         ],
+         "cost_most": "pb"
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "essence",
+        "amount": 2
+       }
+      ]
+     ],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "use_kept",
+       "applies_to": "self",
+       "resource_id": "resource:named.essence",
+       "count": 2
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "technique"
+        },
+        {
+         "type": "keep_kind",
+         "applies_to": "self",
+         "resource_id": "resource:named.essence",
+         "count": 1,
+         "from": "technique",
+         "among": [
+          "acid",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "poison",
+          "psychic",
+          "radiant",
+          "thunder"
+         ],
+         "or": "force"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "any",
+         "in_my_zone": true,
+         "effects": [
+          {
+           "type": "damage_reduction",
+           "applies_to": "target",
+           "formula": "pb",
+           "next": true,
+           "duration": "until_end_of_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
    ]
   },
   "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.heavenly_cavalry_procession": {
@@ -481,13 +731,13 @@
     {
      "type": "state",
      "name": "cavalry_procession",
+     "label": "Heavenly Cavalry Procession",
      "applies_to": "self",
      "duration": "one_minute",
-     "label": "Heavenly Cavalry Procession",
      "free_use": [
       {
        "of": [
-        "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line"
+        "Break the Infantry Line"
        ],
        "once": "turn",
        "costless": true
@@ -497,9 +747,9 @@
     {
      "type": "state",
      "name": "cavalry_front",
+     "label": "Iron Cavalry Front",
      "applies_to": "self",
-     "duration": "one_minute",
-     "label": "Iron Cavalry Front"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
@@ -519,37 +769,48 @@
      "hover": true,
      "duration": {
       "kind": "minutes",
-      "amount": 1,
-      "concentration": false
+      "amount": 1
      }
     },
     {
+     "type": "end_areas",
+     "own": "Iron Cavalry Front"
+    },
+    {
      "type": "zone",
+     "name": "Iron Cavalry Front",
+     "follows_owner": true,
+     "difficult": "hostile",
+     "profile": {
+      "center_impact": 1,
+      "impact_reach_ft": 10,
+      "impact_pass_within": 1
+     },
      "triggers": [
       {
        "on": [
         "center_approach"
        ],
        "who": "hostile",
+       "id": "impact",
        "effects": [
         {
          "type": "save",
          "ability": "str",
-         "dc": "technique_save_dc",
          "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "sides": 8
+           },
            "damage_types": [
             "bludgeoning",
             "slashing",
             "force"
            ],
-           "dice": {
-            "count": 5,
-            "sides": 8
-           },
            "owner_chooses_type": true
           },
           {
@@ -566,8 +827,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -582,24 +842,25 @@
           }
          ]
         }
-       ],
-       "id": "impact"
+       ]
       },
       {
        "on": [
         "start"
        ],
        "who": "ally",
+       "id": "ride",
        "effects": [
         {
          "type": "movement",
          "applies_to": "target",
          "distance_ft": 5,
          "no_opportunity_attacks": true,
-         "optional": true
+         "optional": true,
+         "choose_subject_destination": true
         }
        ],
-       "id": "ride"
+       "exclude_owner": true
       }
      ],
      "inside": [
@@ -608,19 +869,22 @@
        "who": "ally",
        "name": "Iron Cavalry Front",
        "rule": {
-        "ignore_difficult": true
+        "ignore_difficult": true,
+        "condition_immunities_by_cl": {
+         "conditions": [
+          "prone"
+         ]
+        },
+        "shares_opportunity": true
        }
       }
-     ],
-     "name": "Iron Cavalry Front",
-     "follows_owner": true,
-     "difficult": "hostile",
-     "profile": {
-      "center_impact": 1,
-      "impact_min_ft": 0,
-      "impact_reach_ft": 10,
-      "impact_pass_within": 1
-     }
+     ]
+    },
+    {
+     "type": "anchor_area",
+     "area": "Iron Cavalry Front",
+     "or_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "within_ft": 30
     },
     {
      "type": "on_event",
@@ -657,6 +921,799 @@
        "flat": 1
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "cavalry_procession",
+     "effects": [
+      {
+       "type": "state",
+       "name": "unhalted",
+       "label": "The Procession cannot be halted",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "anchored": true,
+       "rule": {
+        "condition_immunities_by_cl": {
+         "conditions": [
+          "prone",
+          "grappled",
+          "restrained"
+         ]
+        },
+        "forced_movement_ft": -30
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "by": null,
+     "on": "self",
+     "while": "unhalted",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.unhalted"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.heavenly_cavalry_procession"
+     ],
+     "answers_own": true,
+     "limit": "once_per_turn",
+     "once_group": "trample",
+     "name": "Trample the Cultivation Line",
+     "while": "cavalry_procession",
+     "effects": [
+      {
+       "type": "if_lower_cl",
+       "by": 6,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con_or_cha",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Trample the Cultivation Line",
+           "count": 1,
+           "options": [
+            {
+             "label": "Domain Armament",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_armament",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Domain Armament suppressed",
+                "rule": {
+                 "bars_named": [
+                  "armament"
+                 ]
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              }
+             ]
+            },
+            {
+             "label": "Flight or movement technique",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_motion",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its flight and movement techniques are suppressed",
+                "rule": {
+                 "bars_techniques": [
+                  "movement",
+                  "teleport",
+                  "swap_places",
+                  "general_flight",
+                  "reaction_move"
+                 ],
+                 "no_willing_teleport": true,
+                 "flight_disabled": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Guard Mode or shield",
+             "effects": [
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              },
+              {
+               "type": "condition",
+               "condition": "guard_broken",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot raise a guard, and its shield gives no protection",
+                "rule": {
+                 "bars_named": [
+                  "guard",
+                  "ward"
+                 ],
+                 "shield_useless": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Formation link or command aura",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_link",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Severed from its formation",
+                "rule": {
+                 "cut_off": true,
+                 "no_ally_help": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Concentration",
+             "effects": [
+              {
+               "type": "lose_concentration",
+               "applies_to": "target"
+              },
+              {
+               "type": "condition",
+               "condition": "no_concentration",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot concentrate",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Weapon delivery",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_delivery",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot carry a technique through a weapon",
+                "rule": {
+                 "bars_techniques": [
+                  "weapon"
+                 ]
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "condition",
+           "condition": "next_cost_dearer",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Its next technique costs 2 more CP",
+            "rule": {
+             "cost_plus": {
+              "amount": 2,
+              "only": "next"
+             }
+            }
+           },
+           "duration": "until_end_of_next_turn"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_lower_cl",
+       "by": 6,
+       "unless": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con_or_cha",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Trample the Cultivation Line",
+           "count": 1,
+           "options": [
+            {
+             "label": "Domain Armament",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_armament",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Domain Armament suppressed",
+                "rule": {
+                 "bars_named": [
+                  "armament"
+                 ]
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              }
+             ]
+            },
+            {
+             "label": "Flight or movement technique",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_motion",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its flight and movement techniques are suppressed",
+                "rule": {
+                 "bars_techniques": [
+                  "movement",
+                  "teleport",
+                  "swap_places",
+                  "general_flight",
+                  "reaction_move"
+                 ],
+                 "no_willing_teleport": true,
+                 "flight_disabled": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Guard Mode or shield",
+             "effects": [
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              },
+              {
+               "type": "condition",
+               "condition": "guard_broken",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot raise a guard, and its shield gives no protection",
+                "rule": {
+                 "bars_named": [
+                  "guard",
+                  "ward"
+                 ],
+                 "shield_useless": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Formation link or command aura",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_link",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Severed from its formation",
+                "rule": {
+                 "cut_off": true,
+                 "no_ally_help": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Concentration",
+             "effects": [
+              {
+               "type": "lose_concentration",
+               "applies_to": "target"
+              },
+              {
+               "type": "condition",
+               "condition": "no_concentration",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot concentrate",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Weapon delivery",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_delivery",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot carry a technique through a weapon",
+                "rule": {
+                 "bars_techniques": [
+                  "weapon"
+                 ]
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "condition",
+           "condition": "next_cost_dearer",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Its next technique costs 2 more CP",
+            "rule": {
+             "cost_plus": {
+              "amount": 2,
+              "only": "next"
+             }
+            }
+           },
+           "duration": "until_end_of_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "of": [
+      "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "trample",
+     "name": "Trample the Cultivation Line",
+     "while": "cavalry_procession",
+     "effects": [
+      {
+       "type": "if_lower_cl",
+       "by": 6,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con_or_cha",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Trample the Cultivation Line",
+           "count": 1,
+           "options": [
+            {
+             "label": "Domain Armament",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_armament",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Domain Armament suppressed",
+                "rule": {
+                 "bars_named": [
+                  "armament"
+                 ]
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              }
+             ]
+            },
+            {
+             "label": "Flight or movement technique",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_motion",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its flight and movement techniques are suppressed",
+                "rule": {
+                 "bars_techniques": [
+                  "movement",
+                  "teleport",
+                  "swap_places",
+                  "general_flight",
+                  "reaction_move"
+                 ],
+                 "no_willing_teleport": true,
+                 "flight_disabled": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Guard Mode or shield",
+             "effects": [
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              },
+              {
+               "type": "condition",
+               "condition": "guard_broken",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot raise a guard, and its shield gives no protection",
+                "rule": {
+                 "bars_named": [
+                  "guard",
+                  "ward"
+                 ],
+                 "shield_useless": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Formation link or command aura",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_link",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Severed from its formation",
+                "rule": {
+                 "cut_off": true,
+                 "no_ally_help": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Concentration",
+             "effects": [
+              {
+               "type": "lose_concentration",
+               "applies_to": "target"
+              },
+              {
+               "type": "condition",
+               "condition": "no_concentration",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot concentrate",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Weapon delivery",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_delivery",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot carry a technique through a weapon",
+                "rule": {
+                 "bars_techniques": [
+                  "weapon"
+                 ]
+                }
+               },
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "condition",
+           "condition": "next_cost_dearer",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Its next technique costs 2 more CP",
+            "rule": {
+             "cost_plus": {
+              "amount": 2,
+              "only": "next"
+             }
+            }
+           },
+           "duration": "until_end_of_next_turn"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "if_lower_cl",
+       "by": 6,
+       "unless": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con_or_cha",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Trample the Cultivation Line",
+           "count": 1,
+           "options": [
+            {
+             "label": "Domain Armament",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_armament",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Domain Armament suppressed",
+                "rule": {
+                 "bars_named": [
+                  "armament"
+                 ]
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              }
+             ]
+            },
+            {
+             "label": "Flight or movement technique",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_motion",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its flight and movement techniques are suppressed",
+                "rule": {
+                 "bars_techniques": [
+                  "movement",
+                  "teleport",
+                  "swap_places",
+                  "general_flight",
+                  "reaction_move"
+                 ],
+                 "no_willing_teleport": true,
+                 "flight_disabled": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Guard Mode or shield",
+             "effects": [
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_guard"
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "state.armament_ward"
+              },
+              {
+               "type": "condition",
+               "condition": "guard_broken",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot raise a guard, and its shield gives no protection",
+                "rule": {
+                 "bars_named": [
+                  "guard",
+                  "ward"
+                 ],
+                 "shield_useless": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Formation link or command aura",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_link",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Severed from its formation",
+                "rule": {
+                 "cut_off": true,
+                 "no_ally_help": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Concentration",
+             "effects": [
+              {
+               "type": "lose_concentration",
+               "applies_to": "target"
+              },
+              {
+               "type": "condition",
+               "condition": "no_concentration",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot concentrate",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Weapon delivery",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "severed_delivery",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot carry a technique through a weapon",
+                "rule": {
+                 "bars_techniques": [
+                  "weapon"
+                 ]
+                }
+               },
+               "duration": "until_start_of_your_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "condition",
+           "condition": "next_cost_dearer",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Its next technique costs 2 more CP",
+            "rule": {
+             "cost_plus": {
+              "amount": 2,
+              "only": "next"
+             }
+            }
+           },
+           "duration": "until_end_of_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -680,7 +1737,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": null,
    "range": {
     "kind": "self"
@@ -701,11 +1758,11 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "concentration",
+     "name": "Dream Harvest Field",
      "inside": [
       {
        "id": "dream_harvest",
        "who": "hostile",
-       "name": "Dream Harvest Field",
        "rule": {
         "difficult": true
        }
@@ -737,193 +1794,267 @@
            }
           },
           {
-           "type": "if_target_state",
-           "states": [
+           "type": "if_state",
+           "target_states": [
             "nightmare_seed"
            ],
-           "applies_to": "target",
            "effects": [
             {
-             "type": "condition",
-             "condition": "dazed",
+             "type": "state",
+             "name": "drowsing",
+             "label": "Drowsing: an Action or a Bonus Action, no Reactions",
              "applies_to": "target",
              "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            },
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "rule": {
+              "one_act": true,
+              "no_reactions": true
+             }
             }
-           ]
-          },
-          {
-           "type": "ongoing",
-           "condition": "nightmare_seed",
-           "applies_to": "target",
-           "duration": "one_minute",
-           "turn_start_effects": [
-            {
-             "type": "save",
-             "ability": "wis",
-             "dc": "technique_save_dc",
-             "applies_to": "target",
-             "on_fail": [
-              {
-               "type": "choose_effects",
-               "name": "Nightmare Manifestation",
-               "count": 1,
-               "options": [
-                {
-                 "label": "Falling: Speed halved, no Fly Speed",
-                 "effects": [
-                  {
-                   "type": "speed",
-                   "applies_to": "target",
-                   "halved": true,
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  },
-                  {
-                   "type": "condition",
-                   "condition": "nightmare_falling",
-                   "applies_to": "target",
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN",
-                   "condition_data": {
-                    "label": "Falling",
-                    "rule": {
-                     "flight_disabled": true
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "label": "Voicelessness",
-                 "effects": [
-                  {
-                   "type": "condition",
-                   "condition": "silenced",
-                   "applies_to": "target",
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  }
-                 ]
-                },
-                {
-                 "label": "Helpless Witness",
-                 "effects": [
-                  {
-                   "type": "reaction_denied",
-                   "applies_to": "target",
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  },
-                  {
-                   "type": "disadvantage",
-                   "applies_to": "target",
-                   "on": "the next saving throw",
-                   "roll_target": {
-                    "kind": "save",
-                    "next": true,
-                    "abilities": [],
-                    "against": []
-                   },
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  }
-                 ]
-                },
-                {
-                 "label": "Teeth in the Dark",
-                 "effects": [
-                  {
-                   "type": "damage",
-                   "applies_to": "target",
-                   "damage_types": [
-                    "psychic"
-                   ],
-                   "dice": {
-                    "count": 2,
-                    "sides": 8
-                   }
-                  }
-                 ]
-                }
-               ],
-               "result": "failed its Wisdom saving throw"
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "type": "paid_option",
-           "name": "Feed the Field",
-           "limit": "once_per_round",
-           "ways": [
-            []
            ],
-           "effects": [
+           "otherwise": [
             {
-             "type": "choose_effects",
-             "name": "Feed the Field",
-             "count": 1,
-             "options": [
+             "type": "if_target_state",
+             "applies_to": "target",
+             "states": [
+              "not nightmare_seed"
+             ],
+             "harmful": true,
+             "effects": [
               {
-               "label": "Gain one Nightmare Essence",
+               "type": "if_lower_cl",
+               "by": 6,
                "effects": [
                 {
-                 "type": "gain_resource",
-                 "applies_to": "self",
-                 "flat": 1,
-                 "resource_id": "resource:named.nightmare_essence"
+                 "type": "disadvantage",
+                 "applies_to": "target",
+                 "on": "its first save against the Seed",
+                 "roll_target": {
+                  "kind": "save",
+                  "next": true,
+                  "against": [
+                   "nightmare_seed"
+                  ]
+                 },
+                 "duration": "one_minute"
                 }
                ]
               },
               {
-               "label": "Regain 2 Qi",
-               "effects": [
+               "type": "ongoing",
+               "condition": "nightmare_seed",
+               "applies_to": "target",
+               "condition_label": "Nightmare Seed",
+               "duration": "one_minute",
+               "turn_start_effects": [
                 {
-                 "type": "gain_resource",
-                 "applies_to": "self",
-                 "flat": 2,
-                 "resource_id": "resource:core.qi"
-                }
-               ]
-              },
-              {
-               "label": "Temporary Hit Points for yourself",
-               "effects": [
-                {
-                 "type": "temp_hp",
-                 "applies_to": "self",
-                 "formula": "double_pb"
-                }
-               ]
-              },
-              {
-               "label": "Temporary Hit Points for one ally",
-               "effects": [
-                {
-                 "type": "extra_targets",
-                 "count": 1,
-                 "effects": [
+                 "type": "save",
+                 "ability": "wis",
+                 "dc": "technique_save_dc",
+                 "applies_to": "target",
+                 "on_fail": [
                   {
-                   "type": "temp_hp",
-                   "applies_to": "target",
-                   "formula": "double_pb"
+                   "type": "choose_effects",
+                   "name": "Nightmare Manifestation",
+                   "count": 1,
+                   "options": [
+                    {
+                     "label": "Pursuit: it cannot move closer to a creature you choose",
+                     "effects": [
+                      {
+                       "type": "movement_bar",
+                       "applies_to": "target",
+                       "avoid": "any",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Falling: Speed halved and no flight",
+                     "effects": [
+                      {
+                       "type": "speed",
+                       "applies_to": "target",
+                       "halved": true,
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      },
+                      {
+                       "type": "state",
+                       "name": "nightmare_falling",
+                       "label": "Falling",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN",
+                       "rule": {
+                        "flight_disabled": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Voicelessness: no audible techniques",
+                     "effects": [
+                      {
+                       "type": "condition",
+                       "condition": "silenced",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Helpless Witness: no Reactions, Disadvantage on its next save",
+                     "effects": [
+                      {
+                       "type": "reaction_denied",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      },
+                      {
+                       "type": "disadvantage",
+                       "applies_to": "target",
+                       "on": "the next saving throw",
+                       "roll_target": {
+                        "kind": "save",
+                        "next": true
+                       },
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "False Awakening: its next Action or Bonus Action waits until the end of the turn",
+                     "effects": [
+                      {
+                       "type": "state",
+                       "name": "false_awakening",
+                       "label": "False Awakening",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN",
+                       "rule": {
+                        "puts_off": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Teeth in the Dark: 2d8 Psychic",
+                     "effects": [
+                      {
+                       "type": "damage",
+                       "applies_to": "target",
+                       "damage_types": [
+                        "psychic"
+                       ],
+                       "dice": {
+                        "count": 2,
+                        "sides": 8
+                       }
+                      }
+                     ]
+                    }
+                   ],
+                   "result": "failed its Wisdom saving throw"
                   }
                  ],
-                 "who": "ally",
-                 "range_ft": 90
+                 "on_success": [
+                  {
+                   "type": "mark",
+                   "mark": "Seed Waking",
+                   "applies_to": "target",
+                   "stacking": 4,
+                   "duration": {}
+                  },
+                  {
+                   "type": "if_lower_cl",
+                   "by": 6,
+                   "effects": [
+                    {
+                     "type": "if_marked",
+                     "mark": "Seed Waking",
+                     "least": 4,
+                     "applies_to": "target",
+                     "effects": [
+                      {
+                       "type": "remove_condition",
+                       "applies_to": "target",
+                       "condition": "nightmare_seed"
+                      },
+                      {
+                       "type": "spend_mark",
+                       "mark": "Seed Waking",
+                       "applies_to": "target",
+                       "all": true
+                      }
+                     ]
+                    }
+                   ],
+                   "otherwise": [
+                    {
+                     "type": "if_state",
+                     "applies_to": "self",
+                     "names": [
+                      "nightmare_sovereign"
+                     ],
+                     "effects": [
+                      {
+                       "type": "if_marked",
+                       "mark": "Seed Waking",
+                       "least": 4,
+                       "applies_to": "target",
+                       "effects": [
+                        {
+                         "type": "remove_condition",
+                         "applies_to": "target",
+                         "condition": "nightmare_seed"
+                        },
+                        {
+                         "type": "spend_mark",
+                         "mark": "Seed Waking",
+                         "applies_to": "target",
+                         "all": true
+                        }
+                       ]
+                      }
+                     ],
+                     "otherwise": [
+                      {
+                       "type": "if_marked",
+                       "mark": "Seed Waking",
+                       "least": 3,
+                       "applies_to": "target",
+                       "effects": [
+                        {
+                         "type": "remove_condition",
+                         "applies_to": "target",
+                         "condition": "nightmare_seed"
+                        },
+                        {
+                         "type": "spend_mark",
+                         "mark": "Seed Waking",
+                         "applies_to": "target",
+                         "all": true
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "save_categories": [
+                  "nightmare_seed"
+                 ]
                 }
                ]
               }
-             ],
-             "result": "failed its saving throw"
+             ]
             }
            ]
           }
@@ -933,10 +2064,91 @@
            "type": "half_damage",
            "applies_to": "target"
           }
+         ],
+         "save_categories": [
+          "dream"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "on": "any",
+     "against": [
+      "dream",
+      "illusion",
+      "charmed",
+      "frightened",
+      "sleep",
+      "unconscious",
+      "emotion",
+      "nightmare_seed",
+      "dream_prison"
+     ],
+     "subject": "inside Dream Harvest Field",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Feed the Field",
+       "count": 1,
+       "options": [
+        {
+         "label": "Gain one Nightmare Essence",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.nightmare_essence"
+          }
+         ]
+        },
+        {
+         "label": "Regain 2 Qi",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 2,
+           "resource_id": "resource:core.qi"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points for yourself",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points for one ally",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "ally",
+           "range_ft": 90,
+           "exclude_self": true,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "double_pb"
+            }
+           ]
+          }
          ]
         }
        ],
-       "per_round": true
+       "result": "failed its saving throw"
       }
      ]
     }
@@ -1781,6 +2993,19 @@
            }
           },
           {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack"
+           },
+           "shared_next_attack": true,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "ignore_oa_from_target",
+           "applies_to": "target"
+          },
+          {
            "type": "damage",
            "applies_to": "target",
            "damage_types": [
@@ -1847,58 +3072,8 @@
    "text_sha256": "e5a593316b91aeefd75d4834ca07ad0a2e191193ae6c9b23ecd7f133db9f6174",
    "effects": [
     {
-     "applies_to": "enemies_in_area",
-     "recipient_text": "Hostile Daemonic, Demon, Fiend, Hostile Spirit, Incorporeal, Possessing Entity, or Undead creatures in the area make Charisma saves.",
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 5,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "radiant",
-        "thunder"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989"
-      },
-      {
-       "type": "reaction_denied",
-       "applies_to": "enemies_in_area",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_start_of_next_turn",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
-       "origin": "model_v2",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "origin": "model_v2"
-      }
-     ],
-     "origin": "model_v2"
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
     },
     {
      "type": "rider_targets",
@@ -1908,41 +3083,112 @@
      "prompt": "Purifying Peal: choose any number of allies",
      "effects": [
       {
-       "type": "rider_menu",
-       "id": "purifying_peal",
+       "type": "choose_effects",
+       "name": "Purifying Peal",
        "count": 1,
-       "label": "Purifying Peal",
        "options": [
         {
-         "id": "charmed",
          "label": "End Charmed",
          "effects": [
           {
-           "type": "remove_condition",
+           "type": "end_effect",
            "applies_to": "target",
-           "condition": "charmed"
+           "conditions": [
+            "charmed"
+           ],
+           "select": "hostile",
+           "choose_instance": true,
+           "by_cl_gap": [
+            [
+             0,
+             "end"
+            ]
+           ],
+           "else_save": true
           }
          ]
         },
         {
-         "id": "frightened",
          "label": "End Frightened",
          "effects": [
           {
-           "type": "remove_condition",
+           "type": "end_effect",
            "applies_to": "target",
-           "condition": "frightened"
+           "conditions": [
+            "frightened"
+           ],
+           "select": "hostile",
+           "choose_instance": true,
+           "by_cl_gap": [
+            [
+             0,
+             "end"
+            ]
+           ],
+           "else_save": true
           }
          ]
         },
         {
-         "id": "deafened",
          "label": "End Deafened",
          "effects": [
           {
-           "type": "remove_condition",
+           "type": "end_effect",
            "applies_to": "target",
-           "condition": "deafened"
+           "conditions": [
+            "deafened"
+           ],
+           "select": "hostile",
+           "choose_instance": true,
+           "by_cl_gap": [
+            [
+             0,
+             "end"
+            ]
+           ],
+           "else_save": true
+          }
+         ]
+        },
+        {
+         "label": "End an Illusion",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "conditions": [
+            "illusion"
+           ],
+           "select": "hostile",
+           "choose_instance": true,
+           "by_cl_gap": [
+            [
+             0,
+             "end"
+            ]
+           ],
+           "else_save": true
+          }
+         ]
+        },
+        {
+         "label": "End a possession attempt",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "conditions": [
+            "possessed"
+           ],
+           "select": "hostile",
+           "choose_instance": true,
+           "by_cl_gap": [
+            [
+             0,
+             "end"
+            ]
+           ],
+           "else_save": true
           }
          ]
         }
@@ -1951,19 +3197,75 @@
      ]
     },
     {
-     "roll_target": null,
-     "type": "advantage",
-     "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "a higher-CL effect's relevant save",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:2989",
-     "origin": "model"
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": "any",
+     "in_area": true,
+     "choose": false,
+     "effects": [
+      {
+       "type": "if_creature_kind",
+       "kinds": [
+        "daemonic",
+        "demon",
+        "fiend",
+        "incorporeal",
+        "undead",
+        "possessing entity",
+        "possession entity",
+        "hostile spirit",
+        "spirit"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant",
+            "thunder"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 8
+           }
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "cannot_possess",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "condition_data": {
+          "label": "Cannot possess a creature",
+          "rule": {
+           "bars_techniques": [
+            "possession"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -1974,26 +3276,23 @@
    },
    "area": {
     "centered_on_self": false,
+    "shape": "sphere",
+    "size_ft": 20,
     "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": true,
-      "choice": false,
-      "enemy": false,
-      "in_area": true,
-      "self": false
-     },
      "inclusive": false,
      "other_creatures": false,
+     "chosen": false,
      "payload_scopes": {
-      "43a735db4f440414b54b018dd6ffc82969a1b4b926b7a3a0581c44381c3e8193": "allies",
-      "724a8b8ae062e4c1e6b47afa3b0730e47f3cff54b9ff52fd0aac70f8fd532634": "hostile",
-      "961c8803ea5a59053977a2943717495878ef1b228e91fc36ca3002814699cf90": "allies",
-      "e961b044c5a3b7b268105c9688482e60090c65f63d539952640eb541fd7729ba": "allies"
+      "f4881415b33f2a63c28ad1035669e2e0abcdf3e8ab0faba250a44b47df70517a": "hostile"
+     },
+     "cues": {
+      "enemy": false,
+      "allies": true,
+      "choice": false,
+      "in_area": true,
+      "self": false
      }
-    },
-    "shape": "sphere",
-    "size_ft": 20
+    }
    },
    "cost": [
     [
@@ -2009,7 +3308,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

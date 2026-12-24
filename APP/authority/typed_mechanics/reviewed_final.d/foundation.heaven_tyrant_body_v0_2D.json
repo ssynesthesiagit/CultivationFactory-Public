@@ -34,7 +34,25 @@
      "type": "extra_damage",
      "applies_to": "target",
      "formula": "pb+key",
-     "inherit_damage_type": true
+     "inherit_damage_type": true,
+     "on_hit_bonus": null
+    },
+    {
+     "type": "condition",
+     "condition": "tyrant_form_crush",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "condition_data": {
+      "label": "Tyrant Form Crush: cannot move, topple or hold the one who struck it",
+      "rule": {
+       "cannot_on_you": [
+        "forced_movement",
+        "prone",
+        "grappled",
+        "restrained"
+       ]
+      }
+     }
     }
    ],
    "activation": {
@@ -70,7 +88,7 @@
    "target": {
     "text": "One hostile creature you hit within reach"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.heaven_tyrant_body_v0_2D.imperial_shoulder_gate": {

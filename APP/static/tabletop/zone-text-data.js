@@ -568,6 +568,9 @@ export const CONDITION_READINGS = {
   "speech_knot": [
     "Con save when target next tries to speak/use a Verbal component before your next turn—on fail, speech stutters and the Verbal ability fails (action/CP not wasted, must switch action or stop)."
   ],
+  "star_scraper_line": [
+    "Its ranged attack rolls have Disadvantage."
+  ],
   "starpath_step": [
     "Starpath Step (Bonus Action, 20 ft, +10 ft Aligned, 1 CP): Glide rapidly along starlight (no Opportunity Attacks, ignores Difficult Terrain, climbs 10 ft vertically)."
   ],

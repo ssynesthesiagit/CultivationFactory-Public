@@ -9,6 +9,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.h1_support import sheet, ROOT
 from tests.table_menu_support import act
+from tests.persistence_support import replays
 
 PROJECTS = {"left": "11111111", "ally": "22222222", "right": "33333333"}
 LEFT, ALLY, RIGHT = [FACTORY_ACTOR_PREFIX + PROJECTS[name] for name in ("left", "ally", "right")]
@@ -72,7 +73,7 @@ def test_lingering_soul_commits_and_reloads_through_table(monkeypatch, tmp_path,
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     soul = life_state.soul_of(loaded.engine.state.actors[ALLY])
     assert soul is not None and type(soul.data["window"]) is int and soul.data["window"] == window
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def answer_action(table, mid, source, pick=None):
@@ -129,7 +130,7 @@ def test_spear_infusion_waits_for_a_weapon_hit_and_scales(monkeypatch, tmp_path,
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     damage = [e for e in loaded.engine.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith(source)]
     assert len(damage) == 1 and damage[0].target_ids == (RIGHT,) and damage[0].payload["hp_damage"] == count
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("cl,count", [(17, 3)])
@@ -169,7 +170,7 @@ def test_sword_qi_infusion_waits_for_a_sword_hit_and_scales(monkeypatch, tmp_pat
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     damage = [e for e in loaded.engine.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith(source)]
     assert len(damage) == 1 and damage[0].target_ids == (RIGHT,) and damage[0].payload["hp_damage"] == count
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("owns_infusion", [False, True])
@@ -194,4 +195,4 @@ def test_inactive_infusion_does_not_change_weapon_hits(monkeypatch, tmp_path, ow
     assert not any(m.target_field == "typed_on_hit" for m in loaded.engine.state.actors[LEFT].modifiers.values())
     assert not any(e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith(source)
                    for e in loaded.engine.events)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

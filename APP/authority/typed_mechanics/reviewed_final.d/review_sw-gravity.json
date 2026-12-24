@@ -981,7 +981,7 @@
       {
        "type": "speed",
        "applies_to": "target",
-       "duration": "one_minute",
+       "duration": "until_end_of_current_turn",
        "movement_mode": "fly",
        "flat": -999
       }
@@ -1529,11 +1529,18 @@
     "trigger": "When a visible foe moves, teleports, or is displaced",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger_reading": {
-     "kind": "moved",
-     "range_ft": 30,
-     "requires_sight": true
-    }
+    "trigger_reading": [
+     {
+      "kind": "moved",
+      "range_ft": 30,
+      "requires_sight": true
+     },
+     {
+      "kind": "teleported",
+      "range_ft": 30,
+      "requires_sight": true
+     }
+    ]
    },
    "range": null,
    "area": null,

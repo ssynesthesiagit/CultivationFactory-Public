@@ -6,6 +6,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.ac_sheet_support import AXE, HEAVY, SHIELD, _kit, _sheet
 from tests.ac_sheet_support import ROOT, scratch_sheet_payload, install_sheet
+from tests.persistence_support import replays
 
 
 def test_real_sheet_api_keeps_formula_and_conditional_bonus(tmp_path):
@@ -40,7 +41,7 @@ def test_live_ac_projection_survives_table_commit_reload(tmp_path):
         assert row["armor_base"] == 20
         assert next(d["value"] for d in row["defenses"] if d["defense_id"] == "defense:armor_class") == 18
         assert isinstance(row["armor_modifiers"], list)
-    assert fresh.combat._load_session(match).mechanical.replay()["status"] == "PASS"
+    assert replays(fresh.combat._load_session(match))
 
 
 def test_armor_dexterity_cap_terms_and_no_result_change():

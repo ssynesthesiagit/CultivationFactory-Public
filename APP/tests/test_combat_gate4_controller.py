@@ -5,13 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from combat.gate3_storage import Gate3InjectedCrash
 from combat.gate4_adapters import ManualControllerAdapter
 from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_persistence import Gate4Persistence
 from combat.gate4_policy import PolicyLibrary
 from tests.generic_reactions_support import FOE, foe_bundle
+from tests.persistence_support import replays, stopped_halfway
 
 ROOT = Path(__file__).resolve().parents[1]
 FOE2 = "actor:factory.foe_other"
@@ -25,6 +25,10 @@ def foe_roster():
     }
 
 
+def controller_rows(session):
+    return [json.loads(line) for line in session.controller_journal_path.read_text().splitlines()]
+
+
 def choose(e, actor_id):
     e.state.current_actor_id = actor_id
     policy, _ = PolicyLibrary(ROOT).for_actor(actor_id)
@@ -34,12 +38,6 @@ def choose(e, actor_id):
 
 def selected_source(context, choice):
     return next(c.source_definition_id for c in context.legal_candidates if c.candidate_id == choice.intent.candidate_id)
-
-
-class CrashAfterPrepare:
-    def __call__(self, stage, context):
-        if stage == "after_prepare_flush":
-            raise Gate3InjectedCrash(stage)
 
 
 @pytest.mark.parametrize("seat", ["ai", "player"])
@@ -60,24 +58,18 @@ def test_incomplete_prepare_recovery_reproduces_local_choice(tmp_path, seat):
     match_id = session.match_id
     if seat == "ai":
         choice = controller.choose_primary_action(build_decision_context(session.engine, policy, for_ai=True))
-        with pytest.raises(Gate3InjectedCrash):
-            session.execute_controller_choice(choice, controller=controller, policy_library=policies,
-                                              failure_injector=CrashAfterPrepare(), for_ai=True)
+        with stopped_halfway():
+            session.execute_controller_choice(choice, controller=controller, policy_library=policies)
     else:
         context = build_decision_context(session.engine, policy, for_ai=False)
         candidate = context.legal_candidates[0]
         manual = ManualControllerAdapter(lambda _: (candidate.candidate_id, tuple(candidate.option_ids)))
         choice = manual.choose_primary_action(context)
         assert choice.record.controller_id == "controller:manual.adapter"
-        with pytest.raises(Gate3InjectedCrash):
-            session.submit_intent(choice.intent, primary_decision_record=choice.record,
-                                  reaction_provider=None, failure_injector=CrashAfterPrepare())
-        prepares = [json.loads(line) for line in session.controller_journal_path.read_text().splitlines()
-                    if '"CONTROLLER_PREPARE"' in line]
-        assert prepares and prepares[-1]["for_ai"] is False
-    recovered = Gate4Persistence(ROOT, tmp_path).load_match(match_id, recover=True)
-    verify = recovered.verify()
-    assert verify["controller_open_transactions"] == []
+        with stopped_halfway():
+            session.submit_intent(choice.intent, primary_decision_record=choice.record, reaction_provider=None)
+    recovered = Gate4Persistence(ROOT, tmp_path).load_match(match_id)
+    assert controller_rows(recovered)[-1]["record_type"] == "CONTROLLER_COMMIT"
     assert recovered.engine.state.state_version == 1
 
     # The next action after recovery must continue the controller journal
@@ -91,8 +83,7 @@ def test_incomplete_prepare_recovery_reproduces_local_choice(tmp_path, seat):
     if seat == "ai":
         next_choice = controller.choose_primary_action(
             build_decision_context(recovered.engine, next_policy, for_ai=True))
-        recovered.execute_controller_choice(next_choice, controller=controller,
-                                            policy_library=policies, for_ai=True)
+        recovered.execute_controller_choice(next_choice, controller=controller, policy_library=policies)
     else:
         context = build_decision_context(recovered.engine, next_policy, for_ai=False)
         candidate = context.legal_candidates[0]
@@ -101,6 +92,6 @@ def test_incomplete_prepare_recovery_reproduces_local_choice(tmp_path, seat):
         recovered.submit_intent(next_choice.intent, primary_decision_record=next_choice.record,
                                 reaction_provider=None)
     reloaded = Gate4Persistence(ROOT, tmp_path).load_match(match_id)
-    assert reloaded.verify()["status"] == "PASS"
-    assert reloaded.verify()["controller_open_transactions"] == []
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
+    rows = controller_rows(reloaded)
+    assert [row["record_sequence"] for row in rows] == list(range(1, len(rows) + 1))

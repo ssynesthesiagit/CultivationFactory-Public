@@ -13,6 +13,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from combat.target_knowledge import located
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 AI_ACTOR = "actor:factory.playstall3-ai"
 ALLY_ACTOR = "actor:factory.playstall3-ally"
@@ -127,4 +128,4 @@ def test_seat_runner_advances_and_ends_mastermind_turn_past_unseen_ally(tmp_path
     assert after["menu"]["manual"] is True
 
     cold = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert cold.verify()["status"] == cold.mechanical.replay()["status"] == "PASS"
+    assert replays(cold)

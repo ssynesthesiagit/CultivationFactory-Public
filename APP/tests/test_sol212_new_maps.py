@@ -4,12 +4,12 @@ import pytest
 
 from combat import object_rules
 from combat.gate2_runtime_models import CandidateKind, Position
-from combat.gate3_reducer import canonical_state_sha256
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from combat.typed_executor import _clear_line
 from tests.test_builtin_arenas import _fight, ROOT
 from tests.test_son198_object_catalog_engine import _install
+from tests.persistence_support import replays
 
 IDS = ['builtin-willow-village-compound', 'builtin-emerald-canopy',
        'builtin-cloudwater-crossing', 'builtin-jade-sutra-hall']
@@ -31,8 +31,7 @@ def test_short_real_ai_fight_commit_cold_reload(tmp_path):
     assert cold.engine.state.terminal_result
     assert cold.engine.battlefield_document == sealed
     assert any(e.event_type == 'MOVEMENT_COMMITTED' for e in cold.engine.events)
-    assert cold.mechanical.replay()['status'] == 'PASS'
-    assert cold.mechanical.replay()['canonical_state_sha256'] == canonical_state_sha256(cold.engine.state)
+    assert replays(cold)
 
 
 @pytest.mark.parametrize('map_id', IDS)
@@ -47,7 +46,7 @@ def test_twelve_person_fight_has_all_twelve_legal_starts(tmp_path, map_id):
     table=TabletopService(combat,tmp_path)
     state=table.state(mid)
     assert table.auto_step(mid,state['last_sequence'])['status'] == 'COMMITTED'
-    assert CombatService(ROOT,tmp_path)._load_session(mid).mechanical.replay()['status']=='PASS'
+    assert replays(CombatService(ROOT,tmp_path)._load_session(mid))
 
 
 def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
@@ -112,4 +111,4 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
     assert cold_table.act(mid,move.candidate_id,menu['decision_id'],menu['state_version'],state['last_sequence'])['status']=='COMMITTED'
     final=CombatService(ROOT,tmp_path)._load_session(mid)
     assert final.engine.state.actors[left].position==Position(x=cell[0],y=cell[1])
-    assert final.mechanical.replay()['status']=='PASS'
+    assert replays(final)

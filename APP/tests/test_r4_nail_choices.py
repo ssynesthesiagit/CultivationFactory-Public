@@ -10,6 +10,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from combat.typed_executor import condition_rules
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 P, F = [FACTORY_ACTOR_PREFIX + "r4-" + name for name in ("player", "foe")]
 
@@ -87,7 +88,7 @@ def test_nail_pins_a_creature_that_fails_and_only_halves_on_a_success(tmp_path, 
     assert before[F].current_hp - target.current_hp == (rolled["total"] if failed else rolled["total"] // 2)
     pinned = {f"condition:typed.{name}" for name in ("restrained", "cannot_teleport", "escape_option")} if failed else set()
     assert {c.condition_id for c in target.conditions.values()} == pinned
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     reach(table, mid, F)
     reach(table, mid, P)
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)

@@ -2,7 +2,51 @@
   "features": {
     "tianxia.subpath.qi.abyssal_depths_cultivator.feature.deep_s_embrace": {
       "block": "defense",
-      "defenses": [{"kind": "resistance", "damage_types": ["bludgeoning", "piercing", "slashing"], "attack_kinds": ["weapon"], "requires_condition": "condition:typed.abyssal_liquid_body"}]
+      "defenses": [
+        {
+          "kind": "resistance",
+          "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ],
+          "attack_kinds": [
+            "weapon"
+          ],
+          "requires_condition": "condition:typed.liquid_body"
+        }
+      ],
+      "also": [
+        {
+          "block": "passive_traits",
+          "passive_traits": [
+            {
+              "kind": "movement_speed_grant",
+              "mode": "swim",
+              "basis": "walk",
+              "numerator": 1,
+              "denominator": 1
+            }
+          ]
+        },
+        {
+          "block": "aura",
+          "radius_ft": 0,
+          "while": "in_water|leviathan_s_womb",
+          "name": "Pressure Mantle",
+          "inside": [
+            {
+              "id": "pressure_mantle",
+              "who": "self",
+              "name": "Pressure Mantle",
+              "rule": {
+                "ac": 1,
+                "concentration_mode": "ADVANTAGE"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -72,24 +72,10 @@
      ],
      "effects": [
       {
-       "type": "damage",
+       "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "damage_types": [
-        "force",
-        "acid",
-        "cold",
-        "fire",
-        "lightning",
-        "thunder",
-        "poison",
-        "necrotic",
-        "radiant",
-        "psychic",
-        "slashing",
-        "piercing",
-        "bludgeoning"
-       ]
+       "inherit_damage_type": true
       }
      ]
     }

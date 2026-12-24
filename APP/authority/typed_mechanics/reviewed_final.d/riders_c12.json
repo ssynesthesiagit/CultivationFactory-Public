@@ -1544,7 +1544,7 @@
     },
     {
      "label": "Neutral Weight",
-     "economy": "free_action",
+     "economy": "no_action",
      "effects": [
       {
        "type": "singleton_benefit",
@@ -1652,7 +1652,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "own_hit",
      "by": "self",
      "of": [
       "unarmed"
@@ -1664,7 +1664,9 @@
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "inherit_damage_type": true
+       "damage_types": [
+        "bludgeoning"
+       ]
       }
      ]
     },

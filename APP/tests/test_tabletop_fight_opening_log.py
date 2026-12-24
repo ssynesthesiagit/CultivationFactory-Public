@@ -3,7 +3,7 @@
 Hunt 73 finding 1 / MMX24: the genesis block -- the match record, the initiative rolls, the first
 round and the first turn -- is written once into ``GenesisState.json`` and never into the journal, and
 the log streamed the genesis only for a continued fight. A brand new fight therefore answered
-``GET /events?after=0`` with nothing at all while ``CombatService.replay()`` held the whole opening,
+``GET /events?after=0`` with nothing at all while the fight's journal held the whole opening,
 so the player's log opened at the first commit and the fight appeared to begin mid-way.
 """
 import json
@@ -85,14 +85,14 @@ def test_events_after_zero_shows_the_opening_of_a_new_fight(tmp_path):
     assert not {"RESOURCE_SPENT", "GM_RIDER"} & HIDDEN_LOG_EVENT_TYPES
     assert not [row for row in rows if row["event_type"] in HIDDEN_LOG_EVENT_TYPES]
     # ...while the record itself is untouched: the replay still holds every event, bookkeeping included.
-    replayed = {event["event_type"] for event in combat.replay(mid)["events"]}
+    replayed = {event.event_type for event in combat._load_session(mid).engine.events}
     assert "MATCH_CREATED" in replayed and "INITIATIVE_ROLLED" in replayed
 
     # The cursor covers the opening, so the next poll neither repeats it nor skips past it.
     sequences = [row["event_sequence"] for row in rows]
     assert sequences == sorted(sequences) and len(set(sequences)) == len(sequences)
     assert served["last_sequence"] >= max(sequences)
-    assert served["last_sequence"] == max(event["sequence"] for event in combat.replay(mid)["events"])
+    assert served["last_sequence"] == max(event.sequence for event in combat._load_session(mid).engine.events)
     assert table.events(mid, served["last_sequence"])["events"] == []
 
 
@@ -193,7 +193,7 @@ def test_a_buff_cast_before_the_fight_still_says_what_it_cost_and_whether_it_wor
                              r"|INITIATIVE_ROLLED|GM_RIDER|RESOURCE_SPENT", row["summary"])
 
     # The record itself is untouched: the replay still holds every event, bookkeeping included.
-    replayed = {event["event_type"] for event in combat.replay(mid)["events"]}
+    replayed = {event.event_type for event in combat._load_session(mid).engine.events}
     assert {"MATCH_CREATED", "RESOURCE_SPENT", "GM_RIDER"} <= replayed
 
 

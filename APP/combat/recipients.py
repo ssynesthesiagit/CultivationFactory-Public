@@ -69,6 +69,8 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                        for c in actor.conditions.values()):
         return reject('CHARMED', 'You cannot use this harmful action against the creature charming you.')
     from .condition_requirements import condition_rules
+    if harmful and any(target.entity_id in rule.get('no_harm_to', ()) for rule in condition_rules(actor)):
+        return reject('NO_HARM', 'You cannot aim a hostile action at this creature for now.')
     reach = min((rule['target_within_ft'] for rule in condition_rules(actor) if 'target_within_ft' in rule), default=None)
     if reach is not None and engine._distance_actor_to_actor(actor, target) > reach:
         return reject('TARGET_RANGE', f'While held, you can affect only creatures within {reach} feet of you.')

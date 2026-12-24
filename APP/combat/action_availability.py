@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from .alternative_payments import shortfall
 from .resource_labels import exhausted_uses_reason, resource_name
-from . import loadout
+from . import chosen_system, loadout
 
 
 UNKNOWN_REASON = "Unavailable now: this action has no legal option under the current combat rules."
@@ -165,12 +165,15 @@ Typed effect:
    "excludes": ["domain", "path"]}
 "triggering": the ability the creature is using right now (a Reaction to its technique); "last_used": the latest named ability it
 used this fight; "seen": one it used this fight -- the user picks (the AI: the latest). "mode": "choose" only picks (before a save:
-Technique-Closing Point's "Choose one ... you have seen the target use"), and the save's branches lock it with "pick": "chosen". "excludes": "domain" (an ability named a
+Technique-Closing Point's "Choose one ... you have seen the target use"), and the save's branches lock it with "pick": "chosen". "whole": true: all of its Aspect or Subpath; "all": true: with "any", every power that fits;
+"while": it holds only while the creature is in this named state. "excludes": "domain" (an ability named a
 Domain) and "path" (a Path, Subpath or Foundation feature) are never chosen. Nothing to pick: a plain log line, no record.
 Inert: with no record on a creature, the hooks return at once.
 """
 
 import copy
+from dataclasses import replace
+import re
 from typing import Any
 
 from .history_feed import note
@@ -264,7 +267,7 @@ def lock(ctx: Any, creature: Any, key: str, action_id: str, row: dict[str, Any])
     label = label_text + f" ({_until_words(engine, expires, ctx.actor, creature)})"
     engine._apply_condition(creature, LOCKOUT, ctx.source, ctx.actor.entity_id, expires_on=expires,
                             data={"ability": key, "name": name, "mode": mode, "when": "before" if row.get("when") == "before" else "after",
-                                  "on_reuse": copy.deepcopy(row.get("on_reuse") or []), "source": ctx.source, "label": label,
+                                  "on_reuse": copy.deepcopy(row.get("on_reuse") or []), "source": ctx.source, "while": row.get("while"), "label": label,
                                   "label_text": label_text, "source_name": source_name})
     note(engine, ctx.source, ctx.actor, label + ".", (creature,))
 
@@ -305,16 +308,22 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
         elif pick == "triggering":
             found = triggering(ctx.engine, creature)
             found = found if found and not _excluded(ctx.engine, ctx.engine.action_catalog.get(found[1]), row.get("excludes")) else None
-        elif pick == "seen":
-            options = used(ctx.engine, creature, row.get("excludes"))
+        elif pick in ("seen", "any"):  # "any": whatever it has; "only": of these powers, by their printed names
+            options = used(ctx.engine, creature, row.get("excludes")) if pick == "seen" else [
+                (key_of(ctx.engine.action_catalog[one]), one) for one in creature.action_ids if key_of(ctx.engine.action_catalog.get(one))
+                and any(word in f"{ctx.engine.action_catalog[one].display_name} {key_of(ctx.engine.action_catalog[one])}".lower() for word in row["only"])]
+            if row.get("all"):  # every one of them, without a question
+                for key, action_id in options:
+                    lock(ctx, creature, key, action_id, row)
+                continue
             found = options[0] if options else None
             if len(options) > 1:
                 labels = {key: str(ctx.engine.action_catalog[action_id].display_name) for key, action_id in options}
                 picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "ability_lockout", creature.entity_id), ctx.actor,
                              CHOICE + "ability_lockout", list(labels), labels=labels, preferred=[options[0][0]], target_id=creature.entity_id,
                              name=_effect_name(ctx),
-                             prompt=f"{_effect_name(ctx)}, delivered by {ctx.action.display_name}: choose one ability you have seen "
-                                    f"{creature.display_name} use this fight. This choice costs no extra action or resource.")
+                             prompt=f"{_effect_name(ctx)}, delivered by {ctx.action.display_name}: choose one ability "
+                                    f"{'you have seen ' if pick == 'seen' else 'of '}{creature.display_name}{' use this fight' if pick == 'seen' else ''}. This choice costs no extra action or resource.")
                 found = next((row_ for row_ in options if picked and row_[0] == picked[0]), found)
         else:
             found = last_used(ctx.engine, creature, row.get("excludes"))
@@ -326,17 +335,138 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
                      "it could lock.", (creature,))
             continue
         if row.get("mode") != "choose":
-            lock(ctx, creature, found[0], tuple(found)[1], row)
+            key = found[0]
+            if row.get("whole"):  # its whole family: the Subpath's features, or the Aspect's talents
+                key = key.split(".feature.")[0] if ".feature." in key else ".".join(key.split(".")[:3])
+            lock(ctx, creature, key, tuple(found)[1], row)
+
+
+# ------------------------------------------------------------------------------------------------ a whole system
+SEALED = "system_sealed_"
+_CORE_SYSTEMS = {"golden_core": "Golden Core", "nascent_soul": "Nascent Soul", "domain_armament": "Domain Armament"}
+
+
+def system_of(mechanic: str, aspect: Any = None) -> str:
+    """The cultivation system an ability belongs to: "aspect:<id>", "subpath", "foundation", "golden_core", "nascent_soul",
+    "domain_armament", "path" (its other Path features), or "" for what belongs to none."""
+    from .source_expressions import is_path_or_subpath_feature
+    from .typed_reactions import _aspect
+
+    if is_path_or_subpath_feature(mechanic):
+        return next((key for key in _CORE_SYSTEMS if key in mechanic), "path") if ".path." in mechanic else "subpath"
+    if mechanic.startswith("foundation."):
+        return "foundation"
+    aspect = "" if mechanic.startswith(("insight.", "tianxia.origin_insight.")) else aspect or _aspect(mechanic)
+    return f"aspect:{aspect}" if aspect else ""
+
+
+def is_sealed(creature: Any, mechanic: str, aspect: Any = None) -> bool:
+    """Whether a ``suppress_system`` effect, or a condition whose rule ``suppresses`` it (["aspect", "domain_armament"]: every one of
+    these), has closed the system this ability belongs to."""
+    closed = {c.condition_id.removeprefix("condition:typed." + SEALED) for c in creature.conditions.values()
+              if c.condition_id.startswith("condition:typed." + SEALED)}
+    closed.update(word for c in creature.conditions.values() for word in ((c.data or {}).get("rule") or {}).get("suppresses") or ())
+    if not closed:
+        return False
+    system = system_of(mechanic, aspect)
+    return bool(system and not closed.isdisjoint({"all", _slug(system), system.split(":")[0]}))
+
+
+def _slug(system: str) -> str:
+    return system.rsplit(".", 1)[-1]
+
+
+def _systems(engine: Any, creature: Any) -> dict[str, str]:
+    """What the creature has to close, by system: its buttons, its standing features, its pool, its flight."""
+    from .fighter_picker import aspect_name
+    from .movement_speeds import speed
+    from .roll_modifiers import cp_pool
+    from .typed_reactions import _rows
+
+    own = [(key_of(a), ((a.parameters or {}).get("typed") or {}).get("aspect")) for a in engine.action_catalog.values()
+           if a.owner_id == creature.entity_id and key_of(a)]
+    own += [(str(row.get("feature_id") or ""), None) for row in _rows(engine, creature.entity_id, "on_event")]
+    words = {**_CORE_SYSTEMS, "subpath": "Subpath", "foundation": "Foundation", "path": "Path features"}
+    found = {system: words.get(system) or aspect_name(system[7:]) for system in sorted({system_of(*row) for row in own} - {""})}
+    if cp_pool(creature):
+        found["resource"] = "Path resource: no CP regained"
+    if speed(engine, creature, "fly"):
+        found["flight"] = "Flight"
+    return found
+
+
+def suppress_system(ctx: Any, row: dict[str, Any]) -> None:
+    """The user closes one of the creature's cultivation systems for the row's duration ("Suppress one Aspect and all its talents").
+
+      {"type": "suppress_system", "applies_to": "target", "of": ["aspect", "golden_core", ...], "duration": ..., "repeat_save": ...}
+
+    ``of`` limits the choice (absent: any system it has); ["all"]: its whole cultivation, CP and all, without a choice. Its
+    buttons, Reactions and standing features stop; the condition carries the duration and any repeated save.
+    """
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import _default_subject, run_effects
+
+    for creature in _default_subject(ctx, row, harmful=True):
+        if creature is None or not creature.active:
+            continue
+        wanted = row.get("of")
+        if wanted == ["all"]:
+            chosen, label = "all", "Its whole cultivation"
+        else:
+            options = {key: text for key, text in _systems(ctx.engine, creature).items() if not wanted or key.split(":")[0] in wanted}
+            if not options:
+                note(ctx.engine, ctx.source, ctx.actor, f"{_effect_name(ctx)}: {creature.display_name} has no such cultivation system.", (creature,))
+                continue
+            picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "suppress_system", creature.entity_id), ctx.actor,
+                         CHOICE + "suppress_system", list(options), labels=options, target_id=creature.entity_id, name=_effect_name(ctx),
+                         prompt=f"{_effect_name(ctx)}: choose the cultivation system of {creature.display_name} to suppress.")
+            chosen = picked[0] if picked else next(iter(options))
+            label = options[chosen]
+        rule = {"all": {"no_cp_spend": True, "no_cp_regain": True}, "resource": {"no_cp_regain": True},
+                "flight": {"flight_disabled": True}}.get(chosen, {})
+        keep = {key: row[key] for key in ("duration", "expires_on", "repeat_save") if key in row}
+        run_effects(replace(ctx, target=creature, targets=[creature]),
+                    [{"type": "condition", "applies_to": "target", "condition": SEALED + _slug(chosen), **keep,
+                      "condition_data": {"label": f"Suppressed: {label}", "rule": rule}}])
 
 
 # ------------------------------------------------------------------------------------------------ enforcing it
 def _technique_barred(actor: Any, action: Any) -> bool:
-    """Condition or area rule ``bars_techniques``: true for every Aspect technique, or the effect kinds it keeps from being used."""
+    """Condition or area rules: ``bars_techniques`` is true for every Aspect technique, or names the effect kinds it keeps from being
+    used ("weapon": delivered with one); ``bars_system``: whole systems (combat/chosen_system.py); ``bars_named``: abilities of any kind
+    with one of these words in their name or tags ("rage"); ``bars_damage_types`` stops a technique whose only damage type is one of these.
+    ``bars_features`` stops any feature that is one of these: "any" (of a cultivation system),
+    "harmful", "field" (it lays an area), or has an effect of this kind."""
+    from .area_safety import builtin_harmful_effect
     from .typed_executor import condition_rules, walk_effects
 
     typed = (action.parameters or {}).get("typed") or {}
-    bars = [row["bars_techniques"] for row in condition_rules(actor) if row.get("bars_techniques")] if typed.get("aspect") else []
-    return any(bar is True or any(row.get("type") in bar for row in walk_effects(typed.get("effects"))) for bar in bars)
+    if is_sealed(actor, key_of(action), typed.get("aspect")):
+        return True
+    if (closed := chosen_system.barred(actor)) and typed.get("source") and chosen_system.closes(closed, typed["source"]):
+        return True
+    words = [word for rule in condition_rules(actor) for word in rule.get("bars_named") or ()]
+    named = " ".join([action.display_name, *(typed.get("tags") or ())]).lower() if words else ""
+    if any(re.search(rf"\b{word}\b", named) for word in words):
+        return True
+    bars = {word for rule in condition_rules(actor) for word in rule.get("bars_features") or ()}
+    if bars:
+        whole = list(walk_effects(typed.get("effects")))
+        if "any" in bars and system_of(key_of(action), typed.get("aspect")) or "field" in bars and (typed.get("zone_spec") or any(row.get("type") == "zone" for row in whole)) \
+                or "harmful" in bars and any(builtin_harmful_effect(row) for row in whole) or any(row.get("type") in bars for row in whole):
+            return True
+    if not typed.get("aspect"):
+        return False
+    rules = [rule for rule in condition_rules(actor) if rule.get("bars_techniques") or rule.get("bars_damage_types")]
+    rows = list(walk_effects(typed.get("effects"))) if rules else []
+    types = {str(kind).lower() for row in rows if row.get("type") == "damage" for kind in row.get("damage_types") or ()}
+    for rule in rules:
+        bar = rule.get("bars_techniques")
+        if bar is True or bar and ("weapon" in bar and typed.get("delivered_by") or any(row.get("type") in bar or "weapon" in bar and row.get("strike_with") == "weapon" for row in rows)):
+            return True
+        if len(types) == 1 and types <= set(rule.get("bars_damage_types") or ()):
+            return True
+    return False
 
 
 def barred(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -345,8 +475,11 @@ def barred(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     rows = records(actor)
     if not rows or action is None:
         return None
+    from .typed_executor import active
+
     key = key_of(action)
-    if key and any((c.data or {}).get("mode") == "barred" and (c.data or {}).get("ability") == key for c in rows):
+    if key and any(c.data["mode"] == "barred" and (key == c.data["ability"] or key.startswith(c.data["ability"] + "."))
+                   and (not c.data.get("while") or active(engine, actor, c.data["while"])) for c in rows):
         return False
     return None
 
@@ -410,7 +543,10 @@ def reused_before(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
 def reused_after(engine: Any, actor: Any, action: Any, candidate: Any, intent: Any) -> None:
     """A watched ability used again: "after" rows run once it has resolved."""
     if actor is not None:
+        from .effect_eligibility import done_after
+
         _finish_activation(engine, actor, intent)
+        done_after(engine, actor)
     if actor is None or not records(actor):
         return
     key = key_of(action)

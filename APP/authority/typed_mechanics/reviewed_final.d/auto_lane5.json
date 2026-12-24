@@ -216,7 +216,29 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_SET_EDGE"
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "keen_edge",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "label": "Edge Before Blood: the first hit ignores Resistance",
+        "rule": {
+         "ignores_resistance": true,
+         "until_hit": true
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis": {
    "text_sha256": "9c65581b8f9869846c68726080c7a2a198db669248ccc9ca07f6a9b538074715",

@@ -5,6 +5,7 @@ import pytest
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
+from tests.persistence_support import replays
 
 
 def _commit_area_action(table, mid, group_name, destination, reactions=()):
@@ -42,7 +43,7 @@ def test_generic_creature_aspect_hits_ally_and_replays_after_reload(tmp_path):
              if event.event_type == "SAVE_ROLLED" and "tianxia.talent.stars.core_stellar_arts" in (event.source_definition_id or "")]
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
     assert set(saves) == {LEFT, ALLY, RIGHT}
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_path):
@@ -60,7 +61,7 @@ def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_pa
     saves = [event.actor_id for event in loaded.engine.events
              if event.event_type == "SAVE_ROLLED" and "burial_of_the_nameless_army" in (event.source_definition_id or "")]
     assert saves == [RIGHT]  # Printed text: “Hostile creatures of your choice in the area make a Strength saving throw.”
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path):
@@ -94,7 +95,7 @@ def test_creatures_you_choose_area_asks_and_shows_allies_before_reload(tmp_path)
     saves = [event.actor_id for event in loaded.engine.events
              if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
     assert saves == [RIGHT]  # Printed text: “pull chosen creatures 20 feet to center”
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("ability,label,destination,phrases", [
@@ -153,7 +154,7 @@ def test_chosen_recipients_are_the_roster_seen_by_target_reactions(tmp_path, mon
     saves = [event.actor_id for event in loaded.engine.events
              if event.event_type == "SAVE_ROLLED" and "collapsing_gap" in (event.source_definition_id or "")]
     assert saves == [ALLY]
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
@@ -174,7 +175,7 @@ def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert not [event for event in loaded.engine.events
                 if event.event_type == "SAVE_ROLLED" and "world_devouring_maw" in (event.source_definition_id or "")]
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("ability,label,destination,expected", [
@@ -226,7 +227,7 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
     if ability.endswith("sandstorm_field"):
         assert loaded.engine.state.actors[ALLY].current_hp == loaded.engine.state.actors[ALLY].maximum_hp
         assert any(event.event_type == "DAMAGE_COMMITTED" and event.target_ids == (RIGHT,) and ability in event.source_definition_id for event in loaded.engine.events)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("ask,automatic", [(False, True), (True, False)])
@@ -276,7 +277,7 @@ def test_chosen_area_real_ai_turn_and_ask_me_commit_reload_replay(tmp_path, ask,
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id]
     assert saves == ([RIGHT] if automatic else [ALLY])
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("phrase,expected", [

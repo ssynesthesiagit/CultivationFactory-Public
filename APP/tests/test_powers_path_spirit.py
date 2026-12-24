@@ -39,6 +39,10 @@ def save(f, who, ability, dc, die, source_cl=None, on_fail=(), on_success=()):
     action = next(a for a in f.e.action_catalog.values() if a.owner_id == ME)
     ctx = typed_executor.Context(f.e, f.foe, action, None, {"numbers": {"pb": 4, "save_dc": dc, "cl": source_cl}},
                                  [f.e.state.actors[who]], f.e.state.actors[who], {})
+    if source_cl:
+        own = f.e.action_catalog[f.foe.action_ids[0]]
+        f.e.action_catalog[f.foe.action_ids[0]] = own.model_copy(update={"parameters": {**own.parameters, "typed": {
+            **(own.parameters.get("typed") or {}), "numbers": {"save_dc": dc, "cl": source_cl}}}})
     typed_executor.BLOCKS["save"](ctx, {"type": "save", "ability": ability, "on_fail": list(on_fail), "on_success": list(on_success)})
 
 
@@ -177,7 +181,7 @@ def test_spiritual_pressure():
     real = typed_executor.condition_immune
     try:
         for immune, frightened, pressures in ((False, True, 0), (True, False, 2)):
-            typed_executor.condition_immune = lambda e, a, name, cl=None, on=immune: (on and name == "frightened") or real(e, a, name, cl)
+            typed_executor.condition_immune = lambda e, a, name, cl=None, on=immune, **kw: (on and name == "frightened") or real(e, a, name, cl, **kw)
             f = spirit()
             press(f, "Domain Pressure at 5,6", dice=(2, 2))
             assert has(f, FOE, "condition:typed.frightened") == frightened, immune

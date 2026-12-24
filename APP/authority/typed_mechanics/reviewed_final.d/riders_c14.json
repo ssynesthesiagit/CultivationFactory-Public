@@ -798,6 +798,163 @@
        "to_half": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Bone General",
+       "count": 2,
+       "options": [
+        {
+         "label": "+2 AC",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "corpse_servant",
+           "all": true,
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "+3 x CL Hit Points",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "corpse_servant",
+           "all": true,
+           "effects": [
+            {
+             "type": "raise_maximum_hp",
+             "formula": "cl",
+             "times": 3
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Climb and Swim Speed",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "corpse_servant",
+           "all": true,
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "bone_general_climb",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "Climbs and swims as fast as it walks",
+              "climb_speed_ft": 30,
+              "swim_speed_ft": 30
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "+5 ft reach",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "corpse_servant",
+           "all": true,
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "bone_general_reach",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "+5 feet of reach",
+              "rule": {
+               "melee_plus_ft": 5
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Large size",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "corpse_servant",
+           "all": true,
+           "effects": [
+            {
+             "type": "size_change",
+             "applies_to": "target",
+             "size": "Large",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "+1d8 Necrotic damage",
+         "effects": [
+          {
+           "type": "on_summon",
+           "summon": "corpse_servant",
+           "all": true,
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "bone_general_necrotic",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "+1d8 Necrotic damage"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self"
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ],
+     "on": "enemy",
+     "by": "corpse_servant",
+     "actor": [
+      "bone_general_necrotic"
+     ]
     }
    ],
    "provenance": {
@@ -807,7 +964,7 @@
    "structure_source": "model_v2",
    "text_sha256": "f43e58de62915e197078430fa95a6e6709529fb78522f5296fb5e78a1801adb0",
    "preparation_time": "1 hour",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Bone General (authority/bible/02_aspects_of_the_dao/16_death.md:112)."
    ]

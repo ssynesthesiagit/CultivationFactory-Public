@@ -36,6 +36,15 @@ def chosen(actor: Any, family: str) -> list[str] | None:
     return None
 
 
+def in_use(engine: Any, actor: Any, family: str, loadout: dict[str, Any]) -> list[str] | None:
+    """The chosen augments that go together now: of a pair only a state joined, the first alone once that state has ended."""
+    picked = chosen(actor, family)
+    for _one, other in _clashes(loadout, picked or []):
+        if not _joined(engine, actor, loadout, other):
+            picked.remove(other)
+    return picked
+
+
 def active_action(family: str, loadout: dict[str, Any], picked: list[str] | None) -> str | None:
     """The action a use of the ability runs with the chosen augments (None: not chosen)."""
     if picked is None:
@@ -50,7 +59,7 @@ def button_action_sources(engine: Any, actor: Any) -> dict[str, str]:
     """
     selected = {}
     for family, config in families(engine).get(actor.entity_id, []):
-        source = active_action(family, config, chosen(actor, family))
+        source = active_action(family, config, in_use(engine, actor, family, config))
         if source is not None and source != family:
             selected[family] = source
     return selected
@@ -62,7 +71,7 @@ def hidden(engine: Any, actor: Any) -> set[str]:
     for family, loadout in families(engine).get(actor.entity_id, []):
         combos = loadout.get("combos") or {}
         every = {family, *combos.values()}
-        picked = chosen(actor, family)
+        picked = in_use(engine, actor, family, loadout)
         if picked is None:
             allowed = {family, *(combos[row["key"]] for row in loadout.get("augments") or [] if row["key"] in combos)}
         else:
@@ -81,6 +90,19 @@ def _augment_row(loadout: dict[str, Any], key: str) -> dict[str, Any]:
 
 def _excludes(loadout: dict[str, Any], key: str) -> set[str]:
     return set(_augment_row(loadout, key).get("excludes") or ())
+
+
+def _clashes(loadout: dict[str, Any], picked: list[str]) -> list[tuple[str, str]]:
+    return [(one, other) for number, one in enumerate(picked) for other in picked[number + 1:]
+            if other in _excludes(loadout, one) or one in _excludes(loadout, other)]
+
+
+def _joined(engine: Any, actor: Any, loadout: dict[str, Any], key: str) -> bool:
+    """Whether the actor is in the state that lets this augment share a use with one it excludes (``paired_while``)."""
+    from .event_filters import _holds_state
+
+    state = _augment_row(loadout, key).get("paired_while")
+    return bool(state) and _holds_state(engine, actor, state)
 
 
 def _needed(loadout: dict[str, Any], key: str, picked: list[str]) -> bool:
@@ -109,7 +131,7 @@ def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: st
     else:
         conflict = next((key for key in picked
                          if key in _excludes(loadout, augment) or augment in _excludes(loadout, key)), None)
-        if conflict is not None:
+        if conflict is not None and not (len(_clashes(loadout, [*picked, augment])) == 1 and _joined(engine, actor, loadout, augment)):
             reason = (_augment_row(loadout, augment).get("exclude_reason")
                       or _augment_row(loadout, conflict).get("exclude_reason")
                       or "These ability improvements cannot be combined.")
@@ -117,6 +139,8 @@ def toggle(engine: Any, actor: Any, family: str, augment: str | None, source: st
         if not _needed(loadout, augment, picked):
             raise ValueError(f"{_augment_row(loadout, augment)['name']} adds to another improvement: choose that one first.")
         picked = [*picked, augment]
+        if len(picked) > 1 and "|".join(sorted(picked)) not in loadout["combos"]:
+            raise ValueError("No more of these ability improvements fit on one use.")
     names = {row["key"]: row["name"] for row in loadout.get("augments") or []}
     for iid, condition in list(actor.conditions.items()):
         if condition.condition_id == AUGMENTS and (condition.data or {}).get("family") == family:

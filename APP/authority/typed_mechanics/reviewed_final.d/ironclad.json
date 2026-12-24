@@ -275,8 +275,8 @@
     "effects": [
      {
       "type": "if_target_state",
-      "conditions": [
-       "grappled"
+      "states": [
+       "held"
       ],
       "effects": [
        {
@@ -300,6 +300,40 @@
           "applies_to": "target",
           "flat": -10,
           "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "grappling"
+        ],
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 6
+          },
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "on_hit_bonus": null
+         },
+         {
+          "type": "if_marked",
+          "mark": "Opened",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn"
+           }
+          ]
          }
         ]
        }

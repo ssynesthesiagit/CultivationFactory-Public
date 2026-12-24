@@ -13,6 +13,7 @@ from tests.h1_support import ROOT
 from tests.test_agent_seats import runner_for, raw_state
 from tests.test_hunt5_player_choices import fixture, PLAYER, FOE
 from tests.seat_compact_support import large_fight
+from tests.persistence_support import replays
 
 
 def configure(runner, profile="choices", **settings):
@@ -211,7 +212,7 @@ def test_ranked_staged_plans_execute_across_pages_and_reload(tmp_path, monkeypat
     assert any("Plan so far:" in prompt and "L) More" in prompt for prompt in prompts)
     reopened = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
     session = reopened.combat._load_session(mid)
-    assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     actor = session.engine.state.actors[PLAYER]
     assert not actor.action_available
     if steps[0] == "Move":
@@ -376,7 +377,7 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
     reopened = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
     assert reopened.state(mid)["last_sequence"] > state["last_sequence"]
     session = reopened.combat._load_session(mid)
-    assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
 
 
 @pytest.mark.parametrize("automatic,repair", [(False, True), (True, False)])
@@ -408,7 +409,7 @@ def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
     assert all("(3,6)" in p and "(4,6)" in p and "Threat:" in p for p in prompts)
     assert not runner.decisions(mid)[0]["fallback"]
     saved = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert saved.verify()["status"] == saved.mechanical.replay()["status"] == "PASS"
+    assert replays(saved)
 
 
 @pytest.mark.parametrize("kind,second", [("REACTION", "B"), ("TURN", "A) attack; actually choose B")])
@@ -456,4 +457,4 @@ def test_real_turn_model_selects_safe_end_instead_of_builtin_attack(tmp_path):
     assert after["menu"]["actor_id"] == PLAYER
     assert [a["hit_points"] for a in before["presentation"]["actors"]] == [a["hit_points"] for a in after["presentation"]["actors"]]
     saved = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert saved.mechanical.replay()["status"] == "PASS"
+    assert replays(saved)

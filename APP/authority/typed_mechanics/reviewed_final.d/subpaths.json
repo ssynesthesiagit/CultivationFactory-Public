@@ -61,7 +61,8 @@
        "damage_types": [
         "piercing",
         "slashing"
-       ]
+       ],
+       "on_hit_bonus": null
       },
       {
        "type": "save",
@@ -151,6 +152,26 @@
        "condition": "bleeding"
       }
      ]
+    },
+    {
+     "type": "path_passive",
+     "kind": "less_healing",
+     "formula": "pb",
+     "pool_from": {
+      "resource_id": "resource:named.demon_spine",
+      "than": 3
+     },
+     "unless": "calamity_briar_incarnation"
+    },
+    {
+     "type": "path_passive",
+     "kind": "less_healing",
+     "formula": "pb",
+     "pool_from": {
+      "resource_id": "resource:named.demon_spine",
+      "than": 6
+     },
+     "while": "calamity_briar_incarnation"
     }
    ],
    "modifier": null,
@@ -918,7 +939,11 @@
        "count": 1,
        "cast_only": true,
        "options": [
-        "Heavy Soul"
+        "Heavy Soul",
+        "Stilled Intent",
+        "Shaken Purpose",
+        "Repelled Heart",
+        "Opened Spirit"
        ],
        "default": [
         "Heavy Soul"
@@ -931,6 +956,56 @@
        "on": "walk",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
        "option": "Heavy Soul",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Stilled Intent",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack",
+        "preview": {
+         "kind": "attack",
+         "group": "attack"
+        }
+       },
+       "on": "its next attack roll",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Shaken Purpose",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "held_at_distance",
+       "applies_to": "target",
+       "mode": "closer",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Repelled Heart",
+       "menu": "spiritual_pressure"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "abilities": [
+         "INT",
+         "WIS",
+         "CHA"
+        ],
+        "against": [
+         "category:spirit_feature"
+        ]
+       },
+       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Opened Spirit",
        "menu": "spiritual_pressure"
       }
      ],
@@ -1175,373 +1250,7 @@
      ]
     }
    ],
-   "options": [
-    {
-     "label": "Reduce Speed",
-     "effects": [
-      {
-       "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "wis",
-       "condition": "none",
-       "distance_ft": 60,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "exposed",
-         "applies_to": "target",
-         "benefits": "invisible",
-         "against": "you",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "if_marked",
-         "mark": "Resonance",
-         "applies_to": "target",
-         "effects": [
-          {
-           "type": "menu",
-           "id": "spiritual_pressure",
-           "name": "Spiritual Pressure",
-           "label": "Choose one Spiritual Pressure effect",
-           "count": 1,
-           "cast_only": true,
-           "options": [
-            "Heavy Soul",
-            "Stilled Intent",
-            "Shaken Purpose",
-            "Repelled Heart"
-           ],
-           "default": [
-            "Heavy Soul"
-           ],
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "formula": "none",
-           "on": "walk",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Heavy Soul",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Stilled Intent",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          },
-          {
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "its next attack roll",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Shaken Purpose",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          },
-          {
-           "type": "held_at_distance",
-           "applies_to": "target",
-           "mode": "closer",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Repelled Heart",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          }
-         ]
-        },
-        {
-         "type": "condition",
-         "condition": "hymn_of_stillness",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Prevent Reactions",
-     "effects": [
-      {
-       "type": "save",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "wis",
-       "condition": "none",
-       "distance_ft": 60,
-       "on": "",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "flat": 0,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "formula": "none",
-         "damage_types": [],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "exposed",
-         "applies_to": "target",
-         "benefits": "invisible",
-         "against": "you",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "if_marked",
-         "mark": "Resonance",
-         "applies_to": "target",
-         "effects": [
-          {
-           "type": "menu",
-           "id": "spiritual_pressure",
-           "name": "Spiritual Pressure",
-           "label": "Choose one Spiritual Pressure effect",
-           "count": 1,
-           "cast_only": true,
-           "options": [
-            "Heavy Soul",
-            "Stilled Intent",
-            "Shaken Purpose",
-            "Repelled Heart"
-           ],
-           "default": [
-            "Heavy Soul"
-           ],
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -10,
-           "formula": "none",
-           "on": "walk",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Heavy Soul",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Stilled Intent",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          },
-          {
-           "roll_target": {
-            "kind": "attack",
-            "preview": {
-             "kind": "attack",
-             "group": "attack"
-            }
-           },
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "its next attack roll",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Shaken Purpose",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          },
-          {
-           "type": "held_at_distance",
-           "applies_to": "target",
-           "mode": "closer",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
-           "option": "Repelled Heart",
-           "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387",
-           "menu": "spiritual_pressure"
-          }
-         ]
-        },
-        {
-         "type": "condition",
-         "condition": "hymn_of_stillness",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "count_formula": null,
-          "sides": 8,
-          "bonus": null,
-          "bonus_formula": null
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "psychic"
-         ],
-         "ability": "wis",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        },
-        {
-         "type": "reaction_denied",
-         "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:2387"
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1828,10 +1537,34 @@
        "requires_mark": "Resonance"
       },
       {
-       "type": "movement",
+       "type": "state",
+       "name": "soulwake",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "label": "Its path is recorded as a Soulwake",
+       "trail": {
+        "name": "Soulwake",
+        "terrain": "soulwake",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      },
+      {
+       "type": "rider_step",
        "applies_to": "self",
        "distance_ft": 15,
-       "no_opportunity_attacks": true
+       "no_oa": true,
+       "label": "Flow After the Strike"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.soulwake"
+       ],
+       "select": "any",
+       "count": "all"
       }
      ]
     },
@@ -1840,10 +1573,98 @@
      "mark": "Resonance",
      "effects": [
       {
-       "type": "movement",
+       "type": "state",
+       "name": "soulwake",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "label": "Its path is recorded as a Soulwake",
+       "trail": {
+        "name": "Soulwake",
+        "terrain": "soulwake",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      },
+      {
+       "type": "rider_step",
        "applies_to": "self",
        "distance_ft": 10,
-       "no_opportunity_attacks": true
+       "no_oa": true,
+       "label": "Flow After the Strike"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.soulwake"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "passed_through",
+     "by": "self",
+     "on": "enemy",
+     "while": "soulwake",
+     "limit": "once_per_turn_per_target",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Wake Mark",
+       "count": 1,
+       "allow_decline": true,
+       "result": "is passed through",
+       "options": [
+        {
+         "label": "Wake Mark (1 Resonance)",
+         "costs": [
+          [
+           "resource:core.resonance",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "save_categories": [
+            "spirit_feature"
+           ],
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Resonance",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             },
+             "applies_to": "target"
+            },
+            {
+             "type": "condition",
+             "condition": "no_opportunity_attacks",
+             "expires_on": "END_OF_SOURCE_NEXT_TURN",
+             "applies_to": "target"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "flat": -5,
+             "on": "walk",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "applies_to": "target"
+            }
+           ],
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -1897,215 +1718,163 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.tradition.spirit.black_current_walker.feature.river_cut_passage": {
    "text_sha256": "3a0b2a84caf4042548f65b548c3bbb8d262c8ffe21dadcc7f55b19abfba8f6fa",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Psychic",
+     "type": "state",
+     "name": "soulwake",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "Its path is recorded as a Soulwake",
+     "trail": {
+      "name": "Soulwake",
+      "terrain": "soulwake",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    },
+    {
+     "type": "creature_passage",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "no_oa": "none"
+    },
+    {
+     "type": "condition",
+     "condition": "ignore_difficult",
+     "applies_to": "self",
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "state",
+     "name": "river_cut",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "label": "River-Cut Passage"
+    },
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": "speed",
+     "no_oa": true,
+     "label": "River-Cut Passage"
+    },
+    {
+     "type": "end_effect",
+     "applies_to": "self",
+     "conditions": [
+      "state.river_cut",
+      "state.soulwake"
+     ],
+     "select": "any",
+     "count": "all"
+    },
+    {
+     "type": "extra_targets",
+     "count": 1,
+     "who": "ally",
+     "exclude_self": true,
+     "range_ft": 300,
+     "bearing_mark": "River's Edge",
+     "sight": false,
+     "prefer": "hostile_or_decline",
+     "choice_name": "Moonlit Extraction",
+     "choice_prompt": "Moonlit Extraction: carry one willing creature you passed",
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": "speed",
-       "no_opportunity_attacks": true,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-      },
-      {
-       "type": "condition",
-       "condition": "ignore_difficult",
-       "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-      },
-      {
-       "type": "save",
+       "type": "teleport",
        "applies_to": "target",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 5,
-          "sides": 8
-         },
-         "damage_types": [
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        },
-        {
-         "type": "mark",
-         "mark": "Resonance",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        },
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 5,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "damage_types": [
-          "psychic"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        }
-       ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+       "distance_ft": 300,
+       "beside_user": true
       }
      ]
     },
     {
-     "label": "Slashing",
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "hostile",
+     "range_ft": 300,
+     "bearing_mark": "River's Edge",
+     "sight": false,
+     "prefer": "all_hostile",
+     "choice_name": "River-Cut Passage",
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": "speed",
-       "no_opportunity_attacks": true,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-      },
-      {
-       "type": "condition",
-       "condition": "ignore_difficult",
-       "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-      },
-      {
        "type": "save",
-       "applies_to": "target",
        "ability": "dex",
        "dc": "technique_save_dc",
+       "save_categories": [
+        "spirit_feature"
+       ],
        "on_fail": [
         {
          "type": "damage",
-         "applies_to": "target",
          "dice": {
           "count": 5,
           "sides": 8
          },
          "damage_types": [
-          "slashing"
+          "psychic",
+          "slashing",
+          "cold"
          ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+         "applies_to": "target"
         },
         {
          "type": "mark",
          "mark": "Resonance",
-         "applies_to": "target",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+         "applies_to": "target"
         },
         {
-         "type": "movement",
-         "applies_to": "target",
+         "type": "forced_movement",
+         "direction": "perpendicular",
          "distance_ft": 5,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+         "applies_to": "target"
         }
        ],
        "on_success": [
         {
          "type": "half_damage",
-         "applies_to": "target",
          "damage_types": [
-          "slashing"
+          "psychic",
+          "slashing",
+          "cold"
          ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+         "applies_to": "target"
         }
        ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+       "applies_to": "target"
       }
      ]
     },
     {
-     "label": "Cold",
+     "type": "on_event",
+     "event": "passed",
+     "by": "self",
+     "on": "other",
+     "subject": "not marked River's Edge",
+     "while": "river_cut",
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": "speed",
-       "no_opportunity_attacks": true,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-      },
-      {
-       "type": "condition",
-       "condition": "ignore_difficult",
-       "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-      },
-      {
-       "type": "save",
-       "applies_to": "target",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 5,
-          "sides": 8
-         },
-         "damage_types": [
-          "cold"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        },
-        {
-         "type": "mark",
-         "mark": "Resonance",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         },
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        },
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 5,
-         "duration": "instant",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target",
-         "damage_types": [
-          "cold"
-         ],
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
-        }
-       ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5532"
+       "type": "mark",
+       "mark": "River's Edge",
+       "duration": {
+        "kind": "until_end_of_turn"
+       },
+       "applies_to": "target"
       }
      ]
     }
    ],
+   "options": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -2113,7 +1882,9 @@
     "requirement": null,
     "source": "model_v2"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [
     [
@@ -2130,11 +1901,13 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.heartbinder.feature.vow_mark": {
    "text_sha256": "78872e155330d1f70416ac769e67c3d949eb4231631d2aa042df8cd0c45f8b94",
@@ -2218,20 +1991,7 @@
      "once_group": "vow_mark.1"
     }
    ],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "once_per_round",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Resonance Mark"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.dream_qi_cultivator.feature.dreamer_s_rest": {
@@ -2444,19 +2204,18 @@
     {
      "type": "save",
      "ability": "wis",
-     "dc": "technique_save_dc",
      "applies_to": "target",
      "on_fail": [
       {
        "type": "damage",
        "applies_to": "target",
-       "damage_types": [
-        "psychic"
-       ],
        "dice": {
         "count": 6,
         "sides": 8
-       }
+       },
+       "damage_types": [
+        "psychic"
+       ]
       },
       {
        "type": "choose_effects",
@@ -2469,8 +2228,9 @@
           {
            "type": "gain_resource",
            "applies_to": "self",
-           "resource_id": "resource:core.qi",
-           "flat": 2
+           "resource_id": "qi",
+           "flat": 2,
+           "paid_cp": true
           }
          ]
         },
@@ -2481,6 +2241,23 @@
            "type": "temp_hp",
            "applies_to": "self",
            "formula": "3*pb"
+          }
+         ]
+        },
+        {
+         "label": "End one Distortion or Dream condition you made",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "of": [
+            "tianxia.subpath.qi.dream_qi_cultivator.feature.lucid_strike",
+            "tianxia.subpath.qi.dream_qi_cultivator.feature.shared_dream_concordance",
+            "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_ascension"
+           ],
+           "count": 1,
+           "choose_instance": true
           }
          ]
         }
@@ -2510,10 +2287,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "kind": "one_creature",
-    "requires_mark": "Dream-touched"
+    "requires_state": "marked dream-touched|charmed|frightened|unconscious|dream_sleep|asleep|inside dream ascension"
    }
   },
   "tianxia.subpath.qi.dream_qi_cultivator.feature.shared_dream_concordance": {
@@ -2526,107 +2303,284 @@
    "effects": [
     {
      "type": "state",
-     "name": "dream_bound",
+     "name": "shared_dream",
+     "label": "Shared Dream Concordance",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "mark",
+     "mark": "Lucid-Linked",
+     "applies_to": "self",
+     "stance": "helpful",
+     "duration": {
+      "kind": "concentration"
+     }
+    },
+    {
+     "type": "condition",
+     "condition": "lucid_link",
+     "applies_to": "self",
+     "condition_data": {
+      "label": "Lucid-Linked: Advantage against fear, Illusions, Dream effects and sleep",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "frightened",
+         "illusion",
+         "dream",
+         "dream_sleep",
+         "asleep",
+         "sleep"
+        ]
+       }
+      }
+     },
+     "duration": "concentration"
+    },
+    {
+     "type": "state",
+     "name": "lucid_origin",
+     "label": "Lucid-Linked: Dream and Illusion techniques may start from a linked creature",
      "applies_to": "self",
      "duration": "concentration",
-     "label": "Shared Dream Concordance"
+     "lends_origin": {
+      "type": "origin_choice",
+      "mark": "Lucid-Linked",
+      "reach_ft": 120,
+      "aspect": [
+       "tianxia.aspect.dreams",
+       "tianxia.aspect.illusion"
+      ],
+      "of": [
+       "tianxia.subpath.qi.dream_qi_cultivator.feature.lucid_strike",
+       "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement"
+      ]
+     }
     },
     {
      "type": "extra_targets",
-     "who": "hostile",
-     "prefer": "all_hostile",
-     "automatic_recipients": "enemies",
+     "who": "any",
      "count": "pb",
      "range_ft": 30,
      "effects": [
       {
-       "type": "save",
-       "ability": "wis",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
+       "type": "if_target_state",
+       "states": [
+        "friend"
+       ],
+       "effects": [
         {
-         "type": "condition",
-         "condition": "restrained",
+         "type": "mark",
+         "mark": "Lucid-Linked",
          "applies_to": "target",
-         "duration": "concentration",
-         "repeat_save": {
-          "ability": "wis",
-          "when": "end",
-          "by_gap": [
-           [
-            3,
-            2
-           ],
-           [
-            6,
-            0
-           ]
-          ]
+         "stance": "helpful",
+         "duration": {
+          "kind": "concentration"
          }
         },
         {
-         "type": "reaction_denied",
+         "type": "condition",
+         "condition": "lucid_link",
          "applies_to": "target",
+         "condition_data": {
+          "label": "Lucid-Linked: Advantage against fear, Illusions, Dream effects and sleep",
+          "rule": {
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "frightened",
+             "illusion",
+             "dream",
+             "dream_sleep",
+             "asleep",
+             "sleep"
+            ]
+           }
+          }
+         },
          "duration": "concentration"
         },
         {
-         "type": "condition",
-         "condition": "no_teleport_0",
+         "type": "state",
+         "name": "lucid_origin",
+         "label": "Lucid-Linked: Dream and Illusion techniques may start from a linked creature",
          "applies_to": "target",
          "duration": "concentration",
-         "condition_data": {
-          "label": "Dream-Bound: cannot willingly teleport",
-          "rule": {
-           "no_willing_teleport": true
-          }
+         "lends_origin": {
+          "type": "origin_choice",
+          "mark": "Lucid-Linked",
+          "reach_ft": 120,
+          "aspect": [
+           "tianxia.aspect.dreams",
+           "tianxia.aspect.illusion"
+          ],
+          "of": [
+           "tianxia.subpath.qi.dream_qi_cultivator.feature.lucid_strike",
+           "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement"
+          ]
          }
-        },
-        {
-         "type": "disadvantage",
-         "applies_to": "target",
-         "on": "Concentration saving throws",
-         "duration": "concentration",
-         "roll_target": {
-          "kind": "concentration"
-         }
-        },
-        {
-         "type": "mark",
-         "mark": "Dream-touched",
-         "applies_to": "target",
-         "duration": {
-          "kind": "concentration"
-         },
-         "harmful": true
         }
        ],
-       "on_success": [
+       "otherwise": [
         {
-         "type": "reaction_denied",
+         "type": "save",
+         "ability": "wis",
          "applies_to": "target",
-         "duration": "until_start_of_your_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        },
-        {
-         "type": "speed",
-         "applies_to": "target",
-         "flat": -10,
-         "duration": "until_start_of_your_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "on_fail": [
+          {
+           "type": "rider_repeat_group",
+           "name": "Dream-Bound",
+           "duration": "concentration",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "restrained",
+             "applies_to": "target",
+             "repeat_save": {
+              "ability": "wis",
+              "when": "end",
+              "by_gap": [
+               [
+                3,
+                2
+               ],
+               [
+                6,
+                0
+               ]
+              ]
+             },
+             "duration": "concentration"
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "concentration"
+            },
+            {
+             "type": "condition",
+             "condition": "no_teleport_0",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Dream-Bound: cannot willingly teleport",
+              "rule": {
+               "no_willing_teleport": true
+              }
+             },
+             "duration": "concentration"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "concentration"
+             },
+             "duration": "concentration"
+            },
+            {
+             "type": "mark",
+             "mark": "Dream-touched",
+             "applies_to": "target",
+             "harmful": true,
+             "duration": {
+              "kind": "concentration"
+             }
+            }
+           ]
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "restrained"
+           ],
+           "kind": "check",
+           "abilities": [
+            "WIS",
+            "INT"
+           ],
+           "cultivation": "or",
+           "frees_another_by": 5,
+           "name": "Dream-Bound"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
         }
        ]
       }
-     ]
+     ],
+     "choice_name": "Shared Dream Concordance",
+     "exclude_self": true
     },
     {
      "type": "bound_object",
      "name": "Dream Anchor",
      "ac": "save_dc",
      "hp": "4*cl",
-     "guards_zone": false,
-     "resist": [],
-     "at": "self"
+     "at": "self",
+     "applies_to": "self",
+     "guards": [
+      "state.shared_dream"
+     ],
+     "immune": [
+      "poison",
+      "psychic"
+     ],
+     "on_destroyed": [
+      {
+       "type": "end_concentration",
+       "of": [
+        "tianxia.subpath.qi.dream_qi_cultivator.feature.shared_dream_concordance"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "self",
+     "on": "ally",
+     "subject": "marked lucid-linked",
+     "name": "Lucid-Linked",
+     "while": "shared_dream",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "name": "Lucid-Linked",
+     "while": "shared_dream",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
     }
    ],
    "options": null,
@@ -2649,15 +2603,22 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "kind": "self"
    },
    "while_active": [
     {
      "name": "Walk the Shared Dream",
-     "state": "dream_bound",
+     "state": "shared_dream",
      "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
      "effects": [
       {
        "type": "choose_effects",
@@ -2665,13 +2626,36 @@
        "count": 1,
        "options": [
         {
+         "label": "Move a linked creature 5 feet",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": 1,
+           "range_ft": 120,
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "no_opportunity_attacks": true,
+             "optional": true
+            }
+           ],
+           "choice_name": "Walk the Shared Dream",
+           "requires_mark": "Lucid-Linked"
+          }
+         ]
+        },
+        {
          "label": "Move yourself 10 feet",
          "effects": [
           {
            "type": "movement",
            "applies_to": "self",
            "distance_ft": 10,
-           "no_opportunity_attacks": true
+           "no_opportunity_attacks": true,
+           "optional": true
           }
          ]
         },
@@ -2689,22 +2673,23 @@
          ]
         },
         {
-         "label": "Temporary Hit Points for a linked ally",
+         "label": "Temporary Hit Points",
          "effects": [
           {
            "type": "extra_targets",
            "who": "ally",
            "count": 1,
            "range_ft": 120,
-           "prefer": "all",
-           "automatic_recipients": "allies_and_self",
            "effects": [
             {
              "type": "temp_hp",
              "applies_to": "target",
              "formula": "double_pb"
             }
-           ]
+           ],
+           "choice_name": "Walk the Shared Dream",
+           "requires_mark": "Lucid-Linked",
+           "automatic_recipients": "allies_and_self"
           }
          ]
         },
@@ -2716,32 +2701,51 @@
            "who": "hostile",
            "count": 1,
            "range_ft": 120,
-           "prefer": "all_hostile",
-           "automatic_recipients": "enemies",
            "effects": [
             {
              "type": "disadvantage",
              "applies_to": "target",
-             "on": "its next attack roll",
-             "duration": "until_end_of_next_turn",
-             "expires_on": "END_OF_HOLDER_NEXT_TURN",
              "roll_target": {
               "kind": "attack",
               "next": true
-             }
+             },
+             "duration": "until_end_of_next_turn"
             }
            ],
+           "choice_name": "Walk the Shared Dream",
            "requires_mark": "Dream-touched"
+          }
+         ]
+        },
+        {
+         "label": "A linked ally repeats a save with Advantage",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": 1,
+           "range_ft": 120,
+           "effects": [
+            {
+             "type": "repeat_save",
+             "applies_to": "target",
+             "conditions": [
+              "frightened",
+              "dream_sleep",
+              "asleep"
+             ],
+             "count": 1,
+             "advantage": true
+            }
+           ],
+           "choice_name": "Walk the Shared Dream",
+           "requires_mark": "Lucid-Linked"
           }
          ]
         }
        ]
       }
-     ],
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     }
+     ]
     }
    ]
   },
@@ -2770,7 +2774,15 @@
        "costless": true,
        "keep_economy": true
       }
-     ]
+     ],
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_ascension",
+      "anywhere": true,
+      "of": [
+       "tianxia.subpath.qi.dream_qi_cultivator.feature.lucid_strike"
+      ]
+     }
     },
     {
      "type": "general_flight",
@@ -2782,14 +2794,6 @@
       "amount": 1,
       "concentration": true
      }
-    },
-    {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "psychic"
-     ],
-     "duration": "concentration"
     },
     {
      "type": "zone",
@@ -2935,6 +2939,50 @@
            "type": "half_damage"
           }
          ]
+        },
+        {
+         "type": "mark",
+         "mark": "Dreamscape",
+         "applies_to": "target",
+         "harmful": true,
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         }
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "mark:Dreamscape"
+         ],
+         "kind": "check",
+         "abilities": [
+          "WIS"
+         ],
+         "cultivation": "or",
+         "name": "Wake by Force",
+         "on_success": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "any",
+           "of": [
+            "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_ascension"
+           ],
+           "count": "all"
+          },
+          {
+           "type": "condition",
+           "condition": "awake",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Awake: ignores this field's ground",
+            "rule": {
+             "ignore_difficult": true
+            }
+           },
+           "duration": "until_start_of_next_turn"
+          }
+         ]
         }
        ],
        "id": "unreliable_ground"
@@ -2956,7 +3004,20 @@
       }
      ],
      "name": "Dream Ascension",
-     "difficult": "hostile"
+     "difficult": "hostile",
+     "owner_sees": true,
+     "inside": [
+      {
+       "id": "ascendant",
+       "who": "self",
+       "name": "Ascendant Dreamer",
+       "rule": {
+        "damage_resistances": [
+         "PSYCHIC"
+        ]
+       }
+      }
+     ]
     },
     {
      "type": "on_event",
@@ -3018,11 +3079,29 @@
            ]
           }
          ]
+        },
+        {
+         "label": "Change the dream around it",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "check",
+            "checks": [
+             "Perception"
+            ],
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
         }
        ]
       }
      ],
-     "answers_own": true
+     "answers_own": true,
+     "subject": "inside dream ascension"
     }
    ],
    "activation": {
@@ -3066,7 +3145,7 @@
     ]
    ],
    "use_limit": "once_per_scene",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3111,6 +3190,321 @@
          "amount": 3
         }
        ]
+      ],
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "effects": [
+       {
+        "type": "state",
+        "name": "shared_dream",
+        "label": "Shared Dream Concordance",
+        "applies_to": "self",
+        "duration": "one_minute"
+       },
+       {
+        "type": "mark",
+        "mark": "Lucid-Linked",
+        "applies_to": "self",
+        "stance": "helpful",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "lucid_link",
+        "applies_to": "self",
+        "condition_data": {
+         "label": "Lucid-Linked: Advantage against fear, Illusions, Dream effects and sleep",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "illusion",
+            "dream",
+            "dream_sleep",
+            "asleep",
+            "sleep"
+           ]
+          }
+         }
+        },
+        "duration": "one_minute"
+       },
+       {
+        "type": "state",
+        "name": "lucid_origin",
+        "label": "Lucid-Linked: Dream and Illusion techniques may start from a linked creature",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "lends_origin": {
+         "type": "origin_choice",
+         "mark": "Lucid-Linked",
+         "reach_ft": 120,
+         "aspect": [
+          "tianxia.aspect.dreams",
+          "tianxia.aspect.illusion"
+         ],
+         "of": [
+          "tianxia.subpath.qi.dream_qi_cultivator.feature.lucid_strike",
+          "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement"
+         ]
+        }
+       },
+       {
+        "type": "extra_targets",
+        "who": "any",
+        "count": "pb",
+        "range_ft": 30,
+        "effects": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "friend"
+          ],
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Lucid-Linked",
+            "applies_to": "target",
+            "stance": "helpful",
+            "duration": {
+             "kind": "one_minute"
+            }
+           },
+           {
+            "type": "condition",
+            "condition": "lucid_link",
+            "applies_to": "target",
+            "condition_data": {
+             "label": "Lucid-Linked: Advantage against fear, Illusions, Dream effects and sleep",
+             "rule": {
+              "save_against": {
+               "mode": "ADVANTAGE",
+               "against": [
+                "frightened",
+                "illusion",
+                "dream",
+                "dream_sleep",
+                "asleep",
+                "sleep"
+               ]
+              }
+             }
+            },
+            "duration": "one_minute"
+           },
+           {
+            "type": "state",
+            "name": "lucid_origin",
+            "label": "Lucid-Linked: Dream and Illusion techniques may start from a linked creature",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "lends_origin": {
+             "type": "origin_choice",
+             "mark": "Lucid-Linked",
+             "reach_ft": 120,
+             "aspect": [
+              "tianxia.aspect.dreams",
+              "tianxia.aspect.illusion"
+             ],
+             "of": [
+              "tianxia.subpath.qi.dream_qi_cultivator.feature.lucid_strike",
+              "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement"
+             ]
+            }
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "save",
+            "ability": "wis",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "rider_repeat_group",
+              "name": "Dream-Bound",
+              "duration": "one_minute",
+              "effects": [
+               {
+                "type": "condition",
+                "condition": "restrained",
+                "applies_to": "target",
+                "repeat_save": {
+                 "ability": "wis",
+                 "when": "end",
+                 "by_gap": [
+                  [
+                   3,
+                   2
+                  ],
+                  [
+                   6,
+                   0
+                  ]
+                 ]
+                },
+                "duration": "one_minute"
+               },
+               {
+                "type": "reaction_denied",
+                "applies_to": "target",
+                "duration": "one_minute"
+               },
+               {
+                "type": "condition",
+                "condition": "no_teleport_0",
+                "applies_to": "target",
+                "condition_data": {
+                 "label": "Dream-Bound: cannot willingly teleport",
+                 "rule": {
+                  "no_willing_teleport": true
+                 }
+                },
+                "duration": "one_minute"
+               },
+               {
+                "type": "disadvantage",
+                "applies_to": "target",
+                "roll_target": {
+                 "kind": "concentration"
+                },
+                "duration": "one_minute"
+               },
+               {
+                "type": "mark",
+                "mark": "Dream-touched",
+                "applies_to": "target",
+                "harmful": true,
+                "duration": {
+                 "kind": "one_minute"
+                }
+               }
+              ]
+             },
+             {
+              "type": "escape_option",
+              "guards": [
+               "restrained"
+              ],
+              "kind": "check",
+              "abilities": [
+               "WIS",
+               "INT"
+              ],
+              "cultivation": "or",
+              "frees_another_by": 5,
+              "name": "Dream-Bound"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "choice_name": "Shared Dream Concordance",
+        "exclude_self": true
+       },
+       {
+        "type": "bound_object",
+        "name": "Dream Anchor",
+        "ac": "save_dc",
+        "hp": "4*cl",
+        "at": "self",
+        "applies_to": "self",
+        "guards": [
+         "state.shared_dream"
+        ],
+        "immune": [
+         "poison",
+         "psychic"
+        ],
+        "on_destroyed": [
+         {
+          "type": "end_concentration",
+          "of": [
+           "tianxia.subpath.qi.dream_qi_cultivator.feature.shared_dream_concordance"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "creature_turn_start",
+        "by": "self",
+        "on": "ally",
+        "subject": "marked lucid-linked",
+        "name": "Lucid-Linked",
+        "while": "shared_dream",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "no_opportunity_attacks": true,
+          "optional": true
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "own_turn_start",
+        "by": "self",
+        "name": "Lucid-Linked",
+        "while": "shared_dream",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_opportunity_attacks": true,
+          "optional": true
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "effect_ended",
+        "by": "self",
+        "condition": "state.dream_ascension",
+        "while": "shared_dream",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "count": "9",
+          "range_ft": 300,
+          "effects": [
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "any",
+            "of": [
+             "tianxia.subpath.qi.dream_qi_cultivator.feature.shared_dream_concordance"
+            ],
+            "count": "all"
+           }
+          ],
+          "automatic_recipients": "allies_and_self",
+          "choose": false
+         }
+        ]
+       }
       ]
      }
     }
@@ -3140,7 +3534,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.unmasking": {
    "text_sha256": "97e4d5c6a9c3c473e67dd41276ef4af14afcb39541832f33766da50a7e565f85",
@@ -3148,311 +3542,391 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
-     "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kitsune_natural_weapon",
-      "tianxia.path.spirit_awakening.feature.mind_spike"
-     ],
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune",
      "while": "unmasked_kitsune",
+     "limit": "once_per_turn",
+     "of": [
+      "tianxia.path.spirit_awakening.feature.mind_spike",
+      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kitsune_natural_weapon"
+     ],
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "psychic",
         "fire"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       },
       {
-       "type": "ongoing",
+       "type": "state",
+       "name": "foxfire_double",
        "applies_to": "self",
-       "condition": "foxfire_double",
-       "condition_label": "Foxfire Double",
+       "duration": "until_start_of_your_next_turn",
+       "label": "Foxfire Double",
        "rule": {
         "attacked_with": "disadvantage"
-       },
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "first": true
+       }
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "creature_save_failed",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
+     "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune",
+     "while": "unmasked_kitsune",
+     "limit": "once_per_turn",
      "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kitsune_natural_weapon",
       "tianxia.path.spirit_awakening.feature.mind_spike"
      ],
-     "own_turn": true,
-     "while": "unmasked_kitsune",
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "psychic",
         "fire"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       },
       {
-       "type": "ongoing",
+       "type": "state",
+       "name": "foxfire_double",
        "applies_to": "self",
-       "condition": "foxfire_double",
-       "condition_label": "Foxfire Double",
+       "duration": "until_start_of_your_next_turn",
+       "label": "Foxfire Double",
        "rule": {
         "attacked_with": "disadvantage"
-       },
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "first": true
+       }
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
-     "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+tengu_natural_weapon",
-      "tianxia.path.spirit_awakening.feature.mind_spike"
-     ],
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu",
      "while": "unmasked_tengu",
+     "limit": "once_per_turn",
+     "of": [
+      "tianxia.path.spirit_awakening.feature.mind_spike",
+      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+tengu_natural_weapon"
+     ],
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "thunder",
         "force"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "creature_save_failed",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
+     "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu",
+     "while": "unmasked_tengu",
+     "limit": "once_per_turn",
      "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+tengu_natural_weapon",
       "tianxia.path.spirit_awakening.feature.mind_spike"
      ],
-     "own_turn": true,
-     "while": "unmasked_tengu",
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "thunder",
         "force"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
-     "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kappa_natural_weapon",
-      "tianxia.path.spirit_awakening.feature.mind_spike"
-     ],
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa",
      "while": "unmasked_kappa",
+     "limit": "once_per_turn",
+     "of": [
+      "tianxia.path.spirit_awakening.feature.mind_spike",
+      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kappa_natural_weapon"
+     ],
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "cold",
         "bludgeoning"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "creature_save_failed",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
+     "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa",
+     "while": "unmasked_kappa",
+     "limit": "once_per_turn",
      "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kappa_natural_weapon",
       "tianxia.path.spirit_awakening.feature.mind_spike"
      ],
-     "own_turn": true,
-     "while": "unmasked_kappa",
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "cold",
         "bludgeoning"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
-     "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+jorogumo_natural_weapon",
-      "tianxia.path.spirit_awakening.feature.mind_spike"
-     ],
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo",
      "while": "unmasked_jorogumo",
+     "limit": "once_per_turn",
+     "of": [
+      "tianxia.path.spirit_awakening.feature.mind_spike",
+      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+jorogumo_natural_weapon"
+     ],
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "poison",
         "psychic"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn"
+     ]
     },
     {
      "type": "on_event",
      "event": "creature_save_failed",
-     "once_group": "lineage_bite",
      "by": "self",
      "on": "enemy",
+     "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo",
+     "while": "unmasked_jorogumo",
+     "limit": "once_per_turn",
      "of": [
-      "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+jorogumo_natural_weapon",
       "tianxia.path.spirit_awakening.feature.mind_spike"
      ],
-     "own_turn": true,
-     "while": "unmasked_jorogumo",
+     "once_group": "lineage_bite",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "poison",
         "psychic"
        ],
-       "formula": "pb"
+       "formula": "pb",
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "on": "self",
+     "while": "foxfire_double",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.foxfire_double"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "enemy",
+     "on": "self",
+     "while": "foxfire_double",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.foxfire_double"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "on": "enemy",
+     "straight_ft": 15,
      "of": [
       "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+tengu_natural_weapon"
      ],
-     "walked_ft": 15,
+     "once_group": "gust",
+     "by": "self",
+     "on": "enemy",
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu",
      "while": "unmasked_tengu",
+     "limit": "once_per_turn",
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
        "damage_types": [
         "thunder"
        ],
        "dice": {
         "count": 1,
         "sides": 8
-       }
+       },
+       "applies_to": "target"
       },
       {
        "type": "forced_movement",
-       "applies_to": "target",
        "direction": "away",
        "distance_ft": 10,
-       "optional": true
+       "optional": true,
+       "applies_to": "target"
       }
-     ],
-     "limit": "once_per_turn",
-     "once_group": "unmasking.1"
+     ]
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "on": "enemy",
      "of": [
       "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+kappa_natural_weapon"
      ],
+     "once_group": "river_grip",
+     "by": "self",
+     "on": "enemy",
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa",
      "while": "unmasked_kappa",
+     "limit": "once_per_turn",
      "effects": [
       {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "grappled"
+       "type": "choose_effects",
+       "name": "River grip: grapple it",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Grapple",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str_or_dex",
+           "dc": "technique_save_dc",
+           "save_categories": [
+            "grapple"
+           ],
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "grappled",
+             "until_escape": true,
+             "applies_to": "target"
+            }
+           ],
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
       }
-     ],
-     "limit": "once_per_turn",
-     "once_group": "unmasking.2"
+     ]
     },
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "on": "enemy",
      "of": [
       "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+jorogumo_natural_weapon"
      ],
+     "once_group": "silk",
+     "by": "self",
+     "on": "enemy",
      "own_turn": true,
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo",
      "while": "unmasked_jorogumo",
+     "limit": "once_per_turn",
      "effects": [
       {
        "type": "mark",
        "mark": "Silk Thread",
-       "applies_to": "target",
        "duration": {
         "kind": "until_end_of_your_next_turn"
-       }
+       },
+       "applies_to": "target"
       },
       {
        "type": "ongoing",
-       "applies_to": "target",
        "condition": "silk_thread",
        "condition_label": "Silk Thread",
        "rule": {
-        "no_invisible": true
+        "no_invisible": true,
+        "escape_checks": "DISADVANTAGE",
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "grappled",
+          "restrained",
+          "speed_zero"
+         ]
+        }
        },
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
       }
-     ],
-     "limit": "once_per_turn",
-     "once_group": "unmasking.3"
+     ]
     }
    ],
    "options": [
@@ -3462,11 +3936,12 @@
       {
        "type": "state",
        "name": "unmasked_kitsune",
-       "label": "Unmasked: Kitsune",
        "applies_to": "self",
-       "duration": "special"
+       "duration": "special",
+       "label": "Unmasked: Kitsune"
       }
-     ]
+     ],
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune"
     },
     {
      "label": "Tengu",
@@ -3474,11 +3949,12 @@
       {
        "type": "state",
        "name": "unmasked_tengu",
-       "label": "Unmasked: Tengu",
        "applies_to": "self",
-       "duration": "special"
+       "duration": "special",
+       "label": "Unmasked: Tengu"
       }
-     ]
+     ],
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu"
     },
     {
      "label": "Kappa",
@@ -3486,26 +3962,22 @@
       {
        "type": "state",
        "name": "unmasked_kappa",
+       "applies_to": "self",
+       "duration": "special",
        "label": "Unmasked: Kappa",
-       "applies_to": "self",
-       "duration": "special"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "against": [
-         "grappled",
-         "restrained"
-        ],
-        "abilities": [],
-        "next": false
-       },
-       "on": "your saves",
-       "duration": "special"
+       "rule": {
+        "escape_checks": "ADVANTAGE",
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "grappled",
+          "restrained"
+         ]
+        }
+       }
       }
-     ]
+     ],
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa"
     },
     {
      "label": "Jorogumo",
@@ -3513,11 +3985,12 @@
       {
        "type": "state",
        "name": "unmasked_jorogumo",
-       "label": "Unmasked: Jorogumo",
        "applies_to": "self",
-       "duration": "special"
+       "duration": "special",
+       "label": "Unmasked: Jorogumo"
       }
-     ]
+     ],
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo"
     }
    ],
    "modifier": null,
@@ -3548,48 +4021,20 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Kitsune Natural Weapon",
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune",
      "economy": "action",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "psychic",
-          "fire",
-          "slashing"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        }
-       ],
-       "on_miss": []
-      }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
      "state": "unmasked_kitsune",
      "range": {
       "kind": "feet",
       "feet": 5
      },
-     "once_group": "natural_Kitsune"
-    },
-    {
-     "name": "Tengu Natural Weapon",
-     "economy": "action",
+     "duration": {
+      "kind": "instant"
+     },
      "effects": [
       {
        "type": "attack",
@@ -3597,36 +4042,69 @@
        "count": 1,
        "on_hit": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "thunder",
-          "force",
-          "slashing"
+         "type": "if_state",
+         "names": [
+          "true_yokai_form"
          ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
+         "effects": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "psychic",
+            "fire",
+            "slashing",
+            "piercing",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "psychic",
+            "fire",
+            "slashing",
+            "piercing",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ]
         }
        ],
-       "on_miss": []
+       "applies_to": "target"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord"
       }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
+     ]
+    },
+    {
+     "name": "Tengu Natural Weapon",
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu",
+     "economy": "action",
      "state": "unmasked_tengu",
      "range": {
       "kind": "feet",
       "feet": 5
      },
-     "once_group": "natural_Tengu"
-    },
-    {
-     "name": "Kappa Natural Weapon",
-     "economy": "action",
+     "duration": {
+      "kind": "instant"
+     },
      "effects": [
       {
        "type": "attack",
@@ -3634,36 +4112,69 @@
        "count": 1,
        "on_hit": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "cold",
-          "bludgeoning",
-          "slashing"
+         "type": "if_state",
+         "names": [
+          "true_yokai_form"
          ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
+         "effects": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "thunder",
+            "force",
+            "slashing",
+            "piercing",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "thunder",
+            "force",
+            "slashing",
+            "piercing",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ]
         }
        ],
-       "on_miss": []
+       "applies_to": "target"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord"
       }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
+     ]
+    },
+    {
+     "name": "Kappa Natural Weapon",
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa",
+     "economy": "action",
      "state": "unmasked_kappa",
      "range": {
       "kind": "feet",
       "feet": 5
      },
-     "once_group": "natural_Kappa"
-    },
-    {
-     "name": "Jorogumo Natural Weapon",
-     "economy": "action",
+     "duration": {
+      "kind": "instant"
+     },
      "effects": [
       {
        "type": "attack",
@@ -3671,48 +4182,483 @@
        "count": 1,
        "on_hit": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "poison",
-          "psychic",
-          "slashing"
+         "type": "if_state",
+         "names": [
+          "true_yokai_form"
          ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
+         "effects": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "cold",
+            "bludgeoning",
+            "slashing",
+            "piercing"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "cold",
+            "bludgeoning",
+            "slashing",
+            "piercing"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ]
         }
        ],
-       "on_miss": []
+       "applies_to": "target"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord"
       }
-     ],
-     "duration": {
-      "kind": "instant"
-     },
+     ]
+    },
+    {
+     "name": "Jorogumo Natural Weapon",
+     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo",
+     "economy": "action",
      "state": "unmasked_jorogumo",
      "range": {
       "kind": "feet",
       "feet": 5
      },
-     "once_group": "natural_Jorogumo"
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "if_state",
+         "names": [
+          "true_yokai_form"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "poison",
+            "psychic",
+            "slashing",
+            "piercing",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "poison",
+            "psychic",
+            "slashing",
+            "piercing",
+            "bludgeoning"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "applies_to": "target"
+      },
+      {
+       "type": "origin_choice",
+       "summon": "soul_fragment",
+       "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord"
+      }
+     ]
     }
    ]
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.yokai_s_bargain": {
    "text_sha256": "59f3ea1a3c637588198bedb3f408d5302a1dd842ef89edcd232a0f70bccc652f",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "mark",
-     "mark": "Bargain Mark",
-     "applies_to": "ally",
-     "duration": {
-      "kind": "until_removed"
+     "label": "With an ally",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "The bargain's Claim",
+       "count": 1,
+       "options": [
+        {
+         "label": "Open Claim",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Bargain Mark",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          },
+          {
+           "type": "mark",
+           "mark": "Open Claim",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Declared Claim: Disadvantage",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Bargain Mark",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          },
+          {
+           "type": "mark",
+           "mark": "Declared Claim: Disadvantage",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Declared Claim: Advantage on a save",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Bargain Mark",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          },
+          {
+           "type": "mark",
+           "mark": "Declared Claim: Advantage on a save",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Declared Claim: 4d10 Psychic",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Bargain Mark",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          },
+          {
+           "type": "mark",
+           "mark": "Declared Claim: 4d10 Psychic",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Your benefit",
+       "count": 1,
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "2*pb"
+          }
+         ]
+        },
+        {
+         "label": "10 feet more walking Speed toward the goal",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "self",
+           "flat": 10,
+           "on": "walk",
+           "duration": "special"
+          }
+         ]
+        },
+        {
+         "label": "A benefit outside the fight (a skill, telepathy, a passage)",
+         "effects": []
+        }
+       ],
+       "applies_to": "self"
+      },
+      {
+       "type": "choose_effects",
+       "name": "The other party's benefit",
+       "count": 1,
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "2*pb"
+          }
+         ]
+        },
+        {
+         "label": "10 feet more walking Speed toward the goal",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": 10,
+           "on": "walk",
+           "duration": "special"
+          }
+         ]
+        },
+        {
+         "label": "A benefit outside the fight (a skill, telepathy, a passage)",
+         "effects": []
+        }
+       ]
+      }
+     ],
+     "target": {
+      "kind": "ally",
+      "text": "An ally that accepts"
+     }
+    },
+    {
+     "label": "Offered to an enemy",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Do you accept the bargain?",
+       "count": 1,
+       "options": [
+        {
+         "label": "Refuse",
+         "effects": []
+        },
+        {
+         "label": "Accept",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "The bargain's Claim",
+           "count": 1,
+           "options": [
+            {
+             "label": "Open Claim",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Bargain Mark",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              },
+              {
+               "type": "mark",
+               "mark": "Open Claim",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Declared Claim: Disadvantage",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Bargain Mark",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              },
+              {
+               "type": "mark",
+               "mark": "Declared Claim: Disadvantage",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Declared Claim: Advantage on a save",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Bargain Mark",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              },
+              {
+               "type": "mark",
+               "mark": "Declared Claim: Advantage on a save",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Declared Claim: 4d10 Psychic",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Bargain Mark",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              },
+              {
+               "type": "mark",
+               "mark": "Declared Claim: 4d10 Psychic",
+               "duration": {
+                "kind": "until_removed"
+               },
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "choose_effects",
+           "name": "Your benefit",
+           "count": 1,
+           "options": [
+            {
+             "label": "Temporary Hit Points",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "self",
+               "formula": "2*pb"
+              }
+             ]
+            },
+            {
+             "label": "10 feet more walking Speed toward the goal",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "self",
+               "flat": 10,
+               "on": "walk",
+               "duration": "special"
+              }
+             ]
+            },
+            {
+             "label": "A benefit outside the fight (a skill, telepathy, a passage)",
+             "effects": []
+            }
+           ],
+           "applies_to": "self"
+          },
+          {
+           "type": "choose_effects",
+           "name": "The other party's benefit",
+           "count": 1,
+           "options": [
+            {
+             "label": "Temporary Hit Points",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "target",
+               "formula": "2*pb"
+              }
+             ]
+            },
+            {
+             "label": "10 feet more walking Speed toward the goal",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": 10,
+               "on": "walk",
+               "duration": "special"
+              }
+             ]
+            },
+            {
+             "label": "A benefit outside the fight (a skill, telepathy, a passage)",
+             "effects": []
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "chooser": "target"
+      }
+     ],
+     "target": {
+      "kind": "enemy",
+      "text": "A creature that understands the terms"
      }
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -3744,7 +4690,103 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "The Bargain is broken",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 600
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "activation": {
+      "needs_target": [
+       "marked bargain mark"
+      ]
+     },
+     "target": {
+      "kind": "creature",
+      "text": "The party that knowingly broke the bargain"
+     },
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Yokai Claim",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "harmful": true,
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Yokai Claim: 4d10 Psychic",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "The violator benefits from the breach",
+      "trigger_reading": {
+       "kind": "creature_acts",
+       "range_ft": 600,
+       "economies": [
+        "ACTION",
+        "BONUS_ACTION",
+        "REACTION"
+       ],
+       "requires_mark": "Yokai Claim",
+       "where": {
+        "subject": "marked open claim|marked declared claim: 4d10 psychic"
+       }
+      }
+     },
+     "cost": null,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "save_categories": [
+        "spirit_feature"
+       ],
+       "on_fail": [
+        {
+         "type": "damage",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ],
+       "applies_to": "target"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Yokai Claim",
+       "applies_to": "target"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Bargain Mark",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
    "text_sha256": "b55bfd4a8e30f6eeb9348e5ebe6a06d2e1a5120e40a9f4a3d9cacdf8959530a8",
@@ -3773,6 +4815,47 @@
      "powered": true,
      "limit": "once_per_turn",
      "once_group": "depth_mark",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Depth Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": "PB"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "limit": "once_per_turn",
+     "once_group": "depth_mark",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Depth Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": "PB"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "on": "enemy",
+     "powered": true,
+     "limit": "once_per_turn",
+     "once_group": "depth_mark",
+     "condition": "slowed",
      "effects": [
       {
        "type": "mark",
@@ -4037,7 +5120,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.step_no_record_keeps": {
@@ -4057,10 +5140,17 @@
       },
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "unwritten",
        "condition_label": "Unwritten",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "condition_data": {
+        "bar": {
+         "attack": "source",
+         "aimed": true,
+         "fragile": "source"
+        }
+       },
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "applies_to": "target"
       }
      ],
      "on_success": []
@@ -4387,6 +5477,69 @@
        "mark": "Unwritten Trace"
       }
      ]
+    },
+    {
+     "name": "Misattribute the Blow: a technique",
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": {
+       "kind": "technique_targets",
+       "requires_mark": "Unwritten Trace",
+       "where": {
+        "by": "enemy",
+        "alone": true
+       }
+      },
+      "trigger": "A traced creature targets you alone with a hostile technique"
+     },
+     "cost": [
+      [
+       {
+        "resource": "resonance",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "no_oa": true,
+       "applies_to": "self"
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll": "triggering_save",
+         "on": "your saving throw",
+         "duration": "instant",
+         "roll_target": {
+          "kind": "save"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "save_bonus",
+         "applies_to": "self",
+         "flat": 2,
+         "first": true,
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "applies_to": "target",
+       "mark": "Unwritten Trace"
+      }
+     ]
     }
    ]
   },
@@ -4395,42 +5548,48 @@
    "effects": [
     {
      "type": "save",
-     "applies_to": "target",
-     "harmful": true,
      "ability": "wis",
      "dc": "technique_save_dc",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5738",
+     "save_categories": [
+      "spirit_feature"
+     ],
      "on_fail": [
       {
        "type": "condition",
-       "applies_to": "target",
        "condition": "unwritten",
        "condition_label": "Unwritten",
+       "condition_data": {
+        "bar": {
+         "attack": "source",
+         "aimed": true,
+         "fragile": "repeat_source"
+        }
+       },
        "duration": "concentration",
        "repeat_save": {
         "ability": "WIS",
         "when": "end"
        },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5738"
+       "applies_to": "target"
       }
      ],
      "on_success": [
       {
        "type": "mark",
        "mark": "Unwritten Trace",
-       "applies_to": "target",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5738"
+       "duration": {
+        "kind": "until_removed"
+       },
+       "applies_to": "target"
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_next_turn"
-       },
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:5738",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
-     ]
+     ],
+     "harmful": true,
+     "applies_to": "target"
     }
    ],
    "options": null,
@@ -4461,11 +5620,14 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "text": "A creature that can perceive you or bears your Unwritten Trace",
+    "kind": "enemy"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.kensei.feature.blade_fist": {
    "activation": {
@@ -4750,9 +5912,12 @@
          "applies_to": "target",
          "roll_target": {
           "kind": "attack",
+          "attack_kinds": [
+           "weapon"
+          ],
           "preview": {
            "kind": "attack",
-           "group": "attack"
+           "group": "weapon attack"
           }
          },
          "on": "weapon attacks",
@@ -4765,9 +5930,12 @@
          "applies_to": "target",
          "roll_target": {
           "kind": "attack",
+          "attack_kinds": [
+           "weapon"
+          ],
           "preview": {
            "kind": "attack",
-           "group": "attack"
+           "group": "weapon attack"
           }
          },
          "on": "weapon attacks",
@@ -4907,7 +6075,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.subpath.body.yamabushi.feature.stone_skin": {
@@ -5064,14 +6232,12 @@
        "damage_types": [
         "bludgeoning",
         "force"
-       ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:801"
+       ]
       },
       {
        "type": "condition",
        "applies_to": "creatures_in_area",
-       "condition": "prone",
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:801"
+       "condition": "prone"
       }
      ],
      "on_success": [
@@ -5081,18 +6247,15 @@
        "damage_types": [
         "bludgeoning",
         "force"
-       ],
-       "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:801"
+       ]
       }
-     ],
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:801"
+     ]
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "on": "difficult terrain",
      "duration": "special",
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:801",
      "profile": {
       "repair_tools": [
        "tianxia.mortal.gear.shovel",
@@ -5109,23 +6272,23 @@
    },
    "area": {
     "centered_on_self": true,
+    "shape": "sphere",
+    "size_ft": 20,
     "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": true,
-      "choice": false,
-      "enemy": false,
-      "in_area": true,
-      "self": false
-     },
      "inclusive": true,
      "other_creatures": true,
+     "chosen": false,
      "payload_scopes": {
-      "4cfe5c425cd19525a19ea627bd99f738ba624b5d9d078f32743bfe4c8d0982d8": "other_creatures"
+      "ec889505060cc8ce79e79e4952bb2bf8ee445943602e81bbeee807c4e9008101": "other_creatures"
+     },
+     "cues": {
+      "enemy": false,
+      "allies": true,
+      "choice": false,
+      "in_area": true,
+      "self": false
      }
-    },
-    "shape": "sphere",
-    "size_ft": 20
+    }
    },
    "cost": [
     [
@@ -5141,7 +6304,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.root_soul_gate": {
    "text_sha256": "e76b55647a576659ab64defc14d18c3a7ed413a90c26c7b799df1483307498ec",
@@ -5163,7 +6326,9 @@
      "conditions": [
       "prone"
      ]
-    }
+    },
+    "trigger_events": null,
+    "trigger_qualifiers": null
    },
    "range": null,
    "area": null,
@@ -5186,7 +6351,7 @@
    "after": "condition_applied",
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Root Opening",
@@ -5204,13 +6369,104 @@
      },
      "effects": [
       {
+       "type": "if_state",
+       "names": [
+        "crown_opening"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "states": [
+          "with 1000 soul_fragment"
+         ],
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Gate Mirror: your Soul Fragment holds one other opening",
+           "count": 1,
+           "options": [
+            {
+             "label": "Keep Sacral Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.solar_opening",
+                "state.heart_opening"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            },
+            {
+             "label": "Keep Solar Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.sacral_opening",
+                "state.heart_opening",
+                "creature_passage"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            },
+            {
+             "label": "Keep Heart Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.sacral_opening",
+                "state.solar_opening",
+                "creature_passage"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "end_effect",
+           "applies_to": "self",
+           "conditions": [
+            "state.sacral_opening",
+            "state.solar_opening",
+            "state.heart_opening",
+            "creature_passage"
+           ],
+           "select": "any",
+           "count": "all"
+          }
+         ]
+        }
+       ]
+      },
+      {
        "type": "state",
        "name": "root_opening",
        "label": "Root Opening",
        "applies_to": "self",
        "duration": {
         "kind": "scene"
-       }
+       },
+       "passive_traits": [
+        {
+         "kind": "standing_cost",
+         "cost_ft": 5
+        }
+       ]
       },
       {
        "type": "on_event",
@@ -5278,23 +6534,102 @@
    "text_sha256": "6db7aec766a4224f5e14f734708f44aa5569f97d2c5c0e3d7d17217cce7b8714",
    "effects": [
     {
+     "type": "if_state",
+     "names": [
+      "crown_opening"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "if_state",
+       "states": [
+        "with 1000 soul_fragment"
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Gate Mirror: your Soul Fragment holds one other opening",
+         "count": 1,
+         "options": [
+          {
+           "label": "Keep Root Opening",
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "self",
+             "conditions": [
+              "state.sacral_opening",
+              "state.heart_opening",
+              "creature_passage"
+             ],
+             "select": "any",
+             "count": "all"
+            }
+           ]
+          },
+          {
+           "label": "Keep Sacral Opening",
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "self",
+             "conditions": [
+              "state.root_opening",
+              "state.heart_opening"
+             ],
+             "select": "any",
+             "count": "all"
+            }
+           ]
+          },
+          {
+           "label": "Keep Heart Opening",
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "self",
+             "conditions": [
+              "state.root_opening",
+              "state.sacral_opening",
+              "creature_passage"
+             ],
+             "select": "any",
+             "count": "all"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.root_opening",
+          "state.sacral_opening",
+          "state.heart_opening",
+          "creature_passage"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "state",
      "name": "Solar Opening",
      "label": "Solar Opening",
      "applies_to": "self",
      "duration": {
       "kind": "scene"
-     }
-    },
-    {
-     "type": "immunity",
-     "applies_to": "self",
-     "conditions": [
-      "frightened"
-     ],
-     "damage_types": [],
-     "duration": {
-      "kind": "scene"
+     },
+     "rule": {
+      "condition_immunities_below": [
+       "frightened"
+      ]
      }
     },
     {
@@ -5308,6 +6643,7 @@
       "charmed",
       "frightened",
       "possession",
+      "possessed",
       "emotional_domination"
      ],
      "effects": [
@@ -5344,34 +6680,37 @@
      "while": "Solar Opening",
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Spiritual Pressure",
+       "type": "menu",
+       "id": "solar_pressure",
+       "name": "Solar Opening",
+       "label": "Solar Opening",
        "count": 1,
+       "cast_only": true,
        "options": [
-        {
-         "label": "Stilled Intent",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "label": "Repelled Heart",
-         "effects": [
-          {
-           "type": "held_at_distance",
-           "applies_to": "target",
-           "mode": "closer",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        }
+        "Stilled Intent",
+        "Repelled Heart"
+       ],
+       "default": [
+        "Stilled Intent"
        ]
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Stilled Intent",
+       "menu": "solar_pressure"
+      },
+      {
+       "type": "held_at_distance",
+       "applies_to": "target",
+       "mode": "closer",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Repelled Heart",
+       "menu": "solar_pressure"
       }
-     ]
+     ],
+     "optional": true
     },
     {
      "type": "on_event",
@@ -5389,34 +6728,37 @@
      "while": "Solar Opening",
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Spiritual Pressure",
+       "type": "menu",
+       "id": "solar_pressure",
+       "name": "Solar Opening",
+       "label": "Solar Opening",
        "count": 1,
+       "cast_only": true,
        "options": [
-        {
-         "label": "Stilled Intent",
-         "effects": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "label": "Repelled Heart",
-         "effects": [
-          {
-           "type": "held_at_distance",
-           "applies_to": "target",
-           "mode": "closer",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        }
+        "Stilled Intent",
+        "Repelled Heart"
+       ],
+       "default": [
+        "Stilled Intent"
        ]
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Stilled Intent",
+       "menu": "solar_pressure"
+      },
+      {
+       "type": "held_at_distance",
+       "applies_to": "target",
+       "mode": "closer",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "option": "Repelled Heart",
+       "menu": "solar_pressure"
       }
-     ]
+     ],
+     "optional": true
     }
    ],
    "options": null,
@@ -5448,7 +6790,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.drunken_fist.feature.swaying_step": {
    "activation": {
@@ -5584,63 +6926,92 @@
      "name": "first_chain",
      "applies_to": "self",
      "duration": "until_removed",
-     "label": "First Chain open"
+     "label": "First Chain open",
+     "ends_if_unconscious": true
     },
     {
-     "type": "resistance",
+     "type": "condition",
+     "condition": "nature_defense",
      "applies_to": "self",
-     "damage_types": [
-      "fire"
-     ],
      "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: fire Resistance",
+      "rule": {
+       "damage_resistances": [
+        "FIRE"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
      "pick": "ash"
     },
     {
-     "type": "resistance",
+     "type": "condition",
+     "condition": "nature_defense",
      "applies_to": "self",
-     "damage_types": [
-      "cold"
-     ],
      "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: cold Resistance",
+      "rule": {
+       "damage_resistances": [
+        "COLD"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
      "pick": "frost"
     },
     {
-     "type": "resistance",
+     "type": "condition",
+     "condition": "nature_defense",
      "applies_to": "self",
-     "damage_types": [
-      "lightning"
-     ],
      "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: lightning Resistance",
+      "rule": {
+       "damage_resistances": [
+        "LIGHTNING"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
      "pick": "storm"
     },
     {
-     "type": "resistance",
+     "type": "condition",
+     "condition": "nature_defense",
      "applies_to": "self",
-     "damage_types": [
-      "necrotic"
-     ],
      "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: necrotic Resistance",
+      "rule": {
+       "damage_resistances": [
+        "NECROTIC"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
      "pick": "shadow"
     },
     {
-     "type": "resistance",
+     "type": "condition",
+     "condition": "nature_defense",
      "applies_to": "self",
-     "damage_types": [
-      "poison"
-     ],
      "duration": "until_removed",
-     "pick": "venom"
-    },
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "saving throws against Poisoned",
-     "duration": "until_removed",
-     "roll_target": {
-      "kind": "save",
-      "against": [
-       "poisoned"
-      ]
+     "condition_data": {
+      "label": "Demon Nature: poison Resistance",
+      "rule": {
+       "damage_resistances": [
+        "POISON"
+       ],
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "poisoned"
+        ]
+       }
+      },
+      "ends_if_unconscious": true
      },
      "pick": "venom"
     },
@@ -5923,7 +7294,8 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": null,
-    "button": true
+    "button": true,
+    "needs": "not first_chain"
    },
    "cost": [
     [
@@ -5938,7 +7310,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -5975,6 +7347,379 @@
      "pick": "stone",
      "state": "first_chain",
      "unless_state": null
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Nature Infusion",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Nature Infusion: your next Qi feature deals",
+       "count": 1,
+       "options": [
+        {
+         "label": "Fire",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Fire damage",
+            "rule": {
+             "next_qi_damage": "fire"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Necrotic",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Necrotic damage",
+            "rule": {
+             "next_qi_damage": "necrotic"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "pick": "ash",
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Nature Infusion",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "nature_infusion",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Nature Infusion: the next Qi feature deals Cold damage",
+        "rule": {
+         "next_qi_damage": "cold"
+        }
+       }
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "pick": "frost",
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Nature Infusion",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Nature Infusion: your next Qi feature deals",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lightning",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Lightning damage",
+            "rule": {
+             "next_qi_damage": "lightning"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Thunder",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Thunder damage",
+            "rule": {
+             "next_qi_damage": "thunder"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "pick": "storm",
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Nature Infusion",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Nature Infusion: your next Qi feature deals",
+       "count": 1,
+       "options": [
+        {
+         "label": "Necrotic",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Necrotic damage",
+            "rule": {
+             "next_qi_damage": "necrotic"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Psychic",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Psychic damage",
+            "rule": {
+             "next_qi_damage": "psychic"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "pick": "shadow",
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Nature Infusion",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Nature Infusion: your next Qi feature deals",
+       "count": 1,
+       "options": [
+        {
+         "label": "Poison",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Poison damage",
+            "rule": {
+             "next_qi_damage": "poison"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Acid",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Acid damage",
+            "rule": {
+             "next_qi_damage": "acid"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "pick": "venom",
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Nature Infusion",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Nature Infusion: your next Qi feature deals",
+       "count": 1,
+       "options": [
+        {
+         "label": "Bludgeoning",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Bludgeoning damage",
+            "rule": {
+             "next_qi_damage": "bludgeoning"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Force",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "nature_infusion",
+           "applies_to": "self",
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "label": "Nature Infusion: the next Qi feature deals Force damage",
+            "rule": {
+             "next_qi_damage": "force"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "pick": "stone",
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "name": "Close your Chains",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Close your Chains",
+       "count": 1,
+       "options": [
+        {
+         "label": "Close the Third Chain",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "conditions": [
+            "state.third_chain"
+           ]
+          }
+         ],
+         "while": "third_chain"
+        },
+        {
+         "label": "Close down to the First Chain",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "conditions": [
+            "state.third_chain",
+            "state.second_chain"
+           ]
+          }
+         ],
+         "while": "second_chain"
+        },
+        {
+         "label": "Close every Chain",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "conditions": [
+            "state.third_chain",
+            "state.second_chain",
+            "state.first_chain",
+            "nature_defense"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "first_chain",
+     "use_limit": "once_per_turn",
+     "unless_state": "broken_chain",
+     "target": {
+      "kind": "self"
+     }
     }
    ]
   },
@@ -6046,21 +7791,40 @@
      "type": "on_event",
      "event": "damaged",
      "by": "self",
+     "name": "Heaven-Spark Step",
+     "limit": "once_per_turn",
+     "once_group": "spark_step",
      "on": "enemy",
      "powered": true,
      "types": [
       "lightning",
       "thunder"
      ],
-     "name": "Heaven-Spark Step",
-     "limit": "once_per_turn",
-     "once_group": "b10.1",
      "effects": [
       {
        "type": "movement",
        "applies_to": "self",
        "distance_ft": 5,
-       "no_opportunity_attacks": true
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "pool_gained",
+     "by": "self",
+     "name": "Heaven-Spark Step",
+     "limit": "once_per_turn",
+     "once_group": "spark_step",
+     "pool": "resource:named.tribulation_spark",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "optional": true
       }
      ]
     },
@@ -6075,16 +7839,16 @@
       "thunder"
      ],
      "limit": "once_per_turn",
-     "once_group": "b10.2",
+     "once_group": "first_seal",
      "effects": [
       {
        "type": "mark",
        "mark": "Thunder Seal",
        "applies_to": "target",
+       "stacking": "PB",
        "duration": {
         "kind": "until_removed"
-       },
-       "stacking": "PB"
+       }
       }
      ]
     },
@@ -6094,18 +7858,23 @@
      "by": "self",
      "on": "enemy",
      "powered": true,
-     "name": "Thunder Edge (free)",
      "limit": "once_per_turn",
+     "name": "Thunder Edge (free)",
      "while": "living_tribulation",
      "once_group": "edge_free",
      "effects": [
       {
        "type": "damage",
        "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
        "damage_types": [
         "lightning",
         "thunder"
        ],
+       "owner_chooses_type": true,
        "dice_by_cl": [
         [
          3,
@@ -6125,12 +7894,7 @@
          4,
          8
         ]
-       ],
-       "dice": {
-        "count": 2,
-        "sides": 8
-       },
-       "owner_chooses_type": true
+       ]
       },
       {
        "type": "if_marked",
@@ -6140,8 +7904,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "duration": "until_start_of_next_turn"
         }
        ]
       }
@@ -6153,8 +7916,8 @@
      "by": "self",
      "on": "enemy",
      "powered": true,
-     "name": "Thunder Edge",
      "limit": "once_per_turn",
+     "name": "Thunder Edge",
      "once_group": "edge",
      "costs": [
       {
@@ -6166,10 +7929,15 @@
       {
        "type": "damage",
        "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
        "damage_types": [
         "lightning",
         "thunder"
        ],
+       "owner_chooses_type": true,
        "dice_by_cl": [
         [
          3,
@@ -6189,12 +7957,7 @@
          4,
          8
         ]
-       ],
-       "dice": {
-        "count": 2,
-        "sides": 8
-       },
-       "owner_chooses_type": true
+       ]
       },
       {
        "type": "if_marked",
@@ -6204,8 +7967,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "duration": "until_start_of_next_turn"
         }
        ]
       }
@@ -6225,7 +7987,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": null
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed": {
@@ -6758,7 +8520,8 @@
          }
         }
        ],
-       "on_success": []
+       "on_success": [],
+       "disadvantage_if_condition": "faltering_flame"
       }
      ]
     },
@@ -6793,6 +8556,26 @@
        "sight": false
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "any",
+     "on": "enemy",
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "within_ft": 60,
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "faltering_flame",
+       "condition_label": "Faltering soul-flame",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
     }
    ],
    "options": null,
@@ -6822,7 +8605,10 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "enemy",
+    "text": "One creature you can spiritually perceive"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
@@ -6952,6 +8738,19 @@
        "on_success": [
         {
          "type": "half_damage"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration",
+          "next": true
+         },
+         "on": "its next concentrations",
+         "harmful": true,
+         "duration": {
+          "kind": "until_end_of_next_turn"
+         }
         }
        ]
       }
@@ -7014,6 +8813,19 @@
        "on_success": [
         {
          "type": "half_damage"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration",
+          "next": true
+         },
+         "on": "its next concentrations",
+         "harmful": true,
+         "duration": {
+          "kind": "until_end_of_next_turn"
+         }
         }
        ]
       }
@@ -7076,6 +8888,19 @@
        "on_success": [
         {
          "type": "half_damage"
+        },
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "concentration",
+          "next": true
+         },
+         "on": "its next concentrations",
+         "harmful": true,
+         "duration": {
+          "kind": "until_end_of_next_turn"
+         }
         }
        ]
       }
@@ -7145,13 +8970,75 @@
    "effects": [
     {
      "type": "hold_at_1hp",
-     "applies_to": "target",
      "keep": 1
     },
     {
+     "type": "mark",
+     "mark": "Last Flame Spent",
+     "duration": {
+      "kind": "until_removed"
+     },
+     "applies_to": "target"
+    },
+    {
      "type": "deny_invisible",
-     "applies_to": "target",
      "expires_on": "END_OF_TARGET_NEXT_TURN"
+    },
+    {
+     "type": "condition",
+     "condition": "last_flame",
+     "applies_to": "target",
+     "condition_label": "Soul-flame: cannot be possessed",
+     "condition_data": {
+      "rule": {
+       "condition_immunities": [
+        "possessed"
+       ]
+      }
+     },
+     "expires_on": "END_OF_TARGET_NEXT_TURN"
+    },
+    {
+     "type": "if_target_state",
+     "states": [
+      "inside thousand year lantern"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "mark",
+       "mark": "Borrowed Final Breath",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_summon",
+     "summon": "soul_candle",
+     "within_ft": 300,
+     "ends": true
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "any",
+     "subject": "marked Borrowed Final Breath",
+     "effects": [
+      {
+       "type": "death_save_now",
+       "applies_to": "target",
+       "result": "failure"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Borrowed Final Breath",
+       "count": 1,
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "options": null,
@@ -7163,11 +9050,24 @@
     "source": "model_v2",
     "trigger_reading": [
      {
-      "kind": "drop_to_zero"
+      "kind": "drop_to_zero",
+      "where": {
+       "self": [
+        "with 300 soul_candle",
+        "not marked Last Flame Spent"
+       ]
+      }
      },
      {
       "kind": "ally_drop_to_zero",
-      "range_ft": 30
+      "range_ft": 330,
+      "where": {
+       "self": "with 300 soul_candle",
+       "subject": [
+        "within 30|with 30 soul_candle",
+        "not marked Last Flame Spent"
+       ]
+      }
      }
     ]
    },
@@ -7181,7 +9081,7 @@
      }
     ]
    ],
-   "use_limit": "text:once per creature per scene",
+   "use_limit": null,
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -7191,7 +9091,91 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Last Flame: ignore the failure",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature near you or your Soul Candle fails a death saving throw",
+      "trigger_reading": {
+       "kind": "death_save_failed",
+       "range_ft": 330,
+       "where": {
+        "self": "with 300 soul_candle",
+        "subject": [
+         "within 30|with 30 soul_candle",
+         "not marked Last Flame Spent"
+        ]
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "resonance",
+        "amount": 6
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "death_save_now",
+       "applies_to": "target",
+       "result": "erase"
+      },
+      {
+       "type": "mark",
+       "mark": "Last Flame Spent",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "applies_to": "target"
+      },
+      {
+       "type": "deny_invisible",
+       "expires_on": "END_OF_TARGET_NEXT_TURN"
+      },
+      {
+       "type": "condition",
+       "condition": "last_flame",
+       "applies_to": "target",
+       "condition_label": "Soul-flame: cannot be possessed",
+       "condition_data": {
+        "rule": {
+         "condition_immunities": [
+          "possessed"
+         ]
+        }
+       },
+       "expires_on": "END_OF_TARGET_NEXT_TURN"
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "inside thousand year lantern"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "mark",
+         "mark": "Borrowed Final Breath",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "on_summon",
+       "summon": "soul_candle",
+       "within_ft": 300,
+       "ends": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern": {
    "text_sha256": "0cae1cb9886d1530ffe12ee0fe8a17bca152cffffb8b4658d2f04ec3e4e85c90",
@@ -7204,10 +9188,21 @@
      "duration": "special"
     },
     {
+     "type": "on_summon",
+     "summon": "soul_candle",
+     "within_ft": 300,
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "5*pb"
+      }
+     ]
+    },
+    {
      "type": "zone",
      "applies_to": "creatures_in_area",
      "difficult": false,
-     "follows_owner": true,
      "inside": [
       {
        "id": "lantern",
@@ -7227,10 +9222,19 @@
         "death_save_mode": {
          "mode": "ADVANTAGE",
          "first": false
-        }
+        },
+        "condition_immunities": [
+         "possessed"
+        ]
        }
       }
-     ]
+     ],
+     "anchor_id": "summon:soul_candle",
+     "area": {
+      "shape": "emanation",
+      "size_ft": 30
+     },
+     "name": "Thousand Year Lantern"
     },
     {
      "type": "on_event",
@@ -7349,6 +9353,26 @@
        "sight": false
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "on": "enemy",
+     "abilities": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Wavering Soul",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "options": null,
@@ -7357,9 +9381,12 @@
     "economy": "action",
     "trigger": null,
     "requirement": "A functioning Soul Candle",
-    "source": "model_v2"
+    "source": "model_v2",
+    "needs": "with 300 soul_candle"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": {
     "shape": "emanation",
     "size_ft": 30,
@@ -7380,11 +9407,13 @@
     "concentration": false,
     "text": "The scene"
    },
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Lantern: Spiritual Exorcism",
@@ -7403,6 +9432,10 @@
      "range": {
       "kind": "feet",
       "feet": 30
+     },
+     "activation": {
+      "economy": "action",
+      "needs_target": "inside thousand year lantern"
      }
     },
     {
@@ -7434,17 +9467,62 @@
          "applies_to": "target",
          "mark": "Soul-Wick Mark",
          "count": 3
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "kinds": [
+          "any"
+         ],
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end",
+         "by_cl_gap": [
+          [
+           1,
+           "end"
+          ],
+          [
+           0,
+           10
+          ],
+          [
+           -20,
+           1
+          ]
+         ],
+         "restored_by": {
+          "ability": "WIS",
+          "successes": 2
+         }
         }
        ],
        "on_success": [
         {
-         "type": "half_damage"
+         "type": "half_damage",
+         "applies_to": "target"
         },
         {
          "type": "spend_mark",
          "applies_to": "target",
          "mark": "Soul-Wick Mark",
          "count": 1
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "kinds": [
+          "any"
+         ],
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end",
+         "by_cl_gap": [
+          [
+           -99,
+           1
+          ]
+         ]
         }
        ]
       }
@@ -7464,12 +9542,19 @@
      "use_limit": "once per scene",
      "range": {
       "kind": "feet",
-      "feet": 60
+      "feet": 300
      },
      "target": {
       "text": "A hostile creature bearing three Soul-Wick Marks",
       "requires_mark": "Soul-Wick Mark",
       "mark_count": 3
+     },
+     "activation": {
+      "economy": "action",
+      "needs_target": [
+       "bloodied|marked Wavering Soul",
+       "with 60 soul_candle"
+      ]
      }
     }
    ]
@@ -7548,6 +9633,21 @@
    "text_sha256": "dbb56ff1e6e40048ec66004b4530f0386c5198d404cbcf7f98f18eac120f7f51",
    "effects": [
     {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Echo Position",
+     "mark": "Echo Position",
+     "at_once": "pb",
+     "distance_ft": 5,
+     "duration": "until_end_of_your_next_turn",
+     "centered_on_self": true,
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "centered_on_self": true
+     }
+    },
+    {
      "type": "reaction_move",
      "applies_to": "self",
      "direction": "away",
@@ -7616,9 +9716,82 @@
            ]
           }
          ]
+        },
+        {
+         "label": "Move to another Echo Position",
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "self",
+           "distance_ft": 20,
+           "no_opportunity_attacks": true,
+           "where": "echo position"
+          }
+         ]
         }
        ],
        "allow_decline": false
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "enemy",
+     "on": "any",
+     "subject": "inside echo position",
+     "limit": "turn_per_target",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Cross the Blade-Hum",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "The echo in its space strikes",
+         "effects": [
+          {
+           "type": "end_areas",
+           "own": "echo position",
+           "under_target": true
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "save_categories": [
+            "spirit_feature"
+           ],
+           "on_fail": [
+            {
+             "type": "speed",
+             "becomes": 0,
+             "applies_to": "target",
+             "expires_on": "END_OF_CURRENT_TURN"
+            },
+            {
+             "type": "mark",
+             "mark": "Resonance",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             },
+             "applies_to": "target"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "flat": -10,
+             "applies_to": "target",
+             "expires_on": "END_OF_CURRENT_TURN"
+            }
+           ],
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -7630,9 +9803,15 @@
     "trigger": "A creature you can perceive targets you with an attack or enters your reach",
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "attacked"
-    }
+    "trigger_reading": [
+     {
+      "kind": "attacked"
+     },
+     {
+      "kind": "enters_range",
+      "range_ft": 5
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -7654,44 +9833,192 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution": {
    "text_sha256": "36b5df9cc059fa8d9a9a647a8beb0cdfa34f0746f903703e29e31531c310945e",
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "attack",
-     "attack_kind": "cultivation_melee",
-     "count": 3,
-     "on_hit": [
+     "label": "All three on one creature",
+     "effects": [
       {
-       "type": "if_marked",
-       "mark": "Three-Step Hit",
-       "applies_to": "target",
-       "effects": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "psychic",
-          "force",
-          "slashing",
-          "necrotic"
-         ],
-         "dice": {
-          "count": 2,
-          "sides": 8
-         }
-        }
-       ]
+       "type": "origin_choice",
+       "mark": "Echo Position",
+       "reach_ft": 30
       },
       {
-       "type": "if_not_marked",
-       "mark": "Three-Step Hit",
-       "effects": [
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 3,
+       "on_hit": [
+        {
+         "type": "if_marked",
+         "mark": "Three-Step Hit",
+         "applies_to": "target",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic",
+            "force",
+            "slashing",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "type": "if_not_marked",
+         "mark": "Three-Step Hit",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic",
+            "force",
+            "slashing",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Three-Step Hit",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        },
+        {
+         "type": "choose_effects",
+         "name": "Step to an Echo Position",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spiritual step",
+           "effects": [
+            {
+             "type": "teleport",
+             "applies_to": "self",
+             "distance_ft": 30,
+             "no_opportunity_attacks": true,
+             "where": "echo position"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_miss": [
+        {
+         "type": "choose_effects",
+         "name": "Step to an Echo Position",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spiritual step",
+           "effects": [
+            {
+             "type": "teleport",
+             "applies_to": "self",
+             "distance_ft": 30,
+             "no_opportunity_attacks": true,
+             "where": "echo position"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "after_hits": 3,
+       "after_hits_effects": [
+        {
+         "type": "if_marked",
+         "mark": "Resonance",
+         "applies_to": "target",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "halved": true,
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "save",
+              "next": true,
+              "abilities": [
+               "INT",
+               "WIS",
+               "CHA"
+              ]
+             },
+             "on": "its next saves",
+             "harmful": true,
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_HOLDER_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "applies_to": "target"
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
+    },
+    {
+     "label": "Up to three creatures",
+     "effects": [
+      {
+       "type": "origin_choice",
+       "mark": "Echo Position",
+       "reach_ft": 30
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
         {
          "type": "damage",
-         "applies_to": "target",
          "damage_types": [
           "psychic",
           "force",
@@ -7701,82 +10028,70 @@
          "dice": {
           "count": 3,
           "sides": 8
-         }
+         },
+         "applies_to": "target"
         }
-       ]
+       ],
+       "applies_to": "target"
       },
       {
-       "type": "mark",
-       "mark": "Three-Step Hit",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_end_of_turn"
-       }
-      }
-     ],
-     "on_miss": [],
-     "after_hits": 3,
-     "after_hits_effects": [
-      {
-       "type": "if_marked",
-       "mark": "Resonance",
-       "applies_to": "target",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Step to an Echo Position",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
         {
-         "type": "save",
-         "ability": "cha",
-         "dc": "technique_save_dc",
-         "applies_to": "target",
-         "on_fail": [
+         "label": "Spiritual step",
+         "effects": [
           {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "halved": true,
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          },
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "save",
-            "next": true,
-            "abilities": [
-             "INT",
-             "WIS",
-             "CHA"
-            ]
-           },
-           "on": "its next saves",
-           "harmful": true,
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           "type": "teleport",
+           "applies_to": "self",
+           "distance_ft": 30,
+           "no_opportunity_attacks": true,
+           "where": "echo position"
           }
          ]
         }
        ]
+      },
+      {
+       "type": "extra_targets",
+       "count": 2,
+       "who": "hostile",
+       "range_ft": 30,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "damage_types": [
+            "psychic",
+            "force",
+            "slashing",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "applies_to": "target"
+          }
+         ],
+         "applies_to": "target"
+        }
+       ]
       }
-     ]
-    },
-    {
-     "type": "teleport",
-     "applies_to": "self",
-     "distance_ft": 30,
-     "no_opportunity_attacks": true,
-     "optional": true
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -7807,25 +10122,298 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance": {
    "text_sha256": "65723738735626eb3168d3410db963cefec9b8f7ae3ef7288d16b27dba0ba495",
    "effects": [
     {
-     "type": "teleport",
-     "applies_to": "self",
-     "distance_ft": 60,
-     "no_opportunity_attacks": true
+     "type": "choose_effects",
+     "name": "Follow the Vanishing Point",
+     "count": 1,
+     "options": [
+      {
+       "label": "Step beside it, up to your Speed",
+       "effects": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": "speed",
+         "no_oa": true,
+         "toward_mark": "Pursuit Mark"
+        }
+       ]
+      },
+      {
+       "label": "To an Echo Position, then Mind Spike",
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 60,
+         "no_opportunity_attacks": true,
+         "where": "echo position"
+        },
+        {
+         "type": "same_effects",
+         "of": "tianxia.path.spirit_awakening.feature.mind_spike"
+        }
+       ]
+      },
+      {
+       "label": "Follow where it vanished to",
+       "effects": [
+        {
+         "type": "contest_against",
+         "applies_to": "target",
+         "actor_check": {
+          "kind": "check",
+          "ability": "WIS",
+          "label": "Cultivation Check"
+         },
+         "target_check": {
+          "kind": "check",
+          "ability": "WIS",
+          "label": "Its route"
+         },
+         "on_success": [
+          {
+           "type": "teleport",
+           "applies_to": "self",
+           "distance_ft": 300,
+           "no_opportunity_attacks": true,
+           "where": "next_to:marked pursuit mark"
+          }
+         ],
+         "on_fail": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_oa": true,
+           "toward_mark": "Pursuit Mark"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
-     "type": "state",
-     "name": "echo_position",
-     "label": "Echo Position",
-     "applies_to": "self",
-     "duration": {
-      "kind": "until_end_of_your_next_turn"
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Echo Position",
+     "mark": "Echo Position",
+     "at_once": "pb",
+     "distance_ft": 5,
+     "duration": "until_end_of_your_next_turn",
+     "centered_on_self": true,
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "centered_on_self": true
      }
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "subject": [
+      "marked resonance",
+      "not marked pursuit mark"
+     ],
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Pursuit Mark",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Pursuit Mark",
+         "duration": {
+          "kind": "scene"
+         },
+         "exclusive": true,
+         "applies_to": "target"
+        },
+        {
+         "type": "mark",
+         "mark": "Resonance",
+         "duration": {
+          "kind": "scene"
+         },
+         "applies_to": "target"
+        },
+        {
+         "type": "state",
+         "name": "pursued_soul",
+         "applies_to": "target",
+         "duration": "special",
+         "label": "Pursued"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "on": "enemy",
+     "conditions": [
+      "state.pursued_soul"
+     ],
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Pursuit Mark",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "bearer_action",
+     "state": "pursued_soul",
+     "economy": "action",
+     "name": "Tear off the Pursuit Mark",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "self",
+       "on_success": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.pursued_soul"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "by": "enemy",
+     "on": "any",
+     "to": "actor",
+     "actor": [
+      "marked pursuit mark",
+      "departed me"
+     ],
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "if_state",
+       "states": [
+        "near 300 echo position"
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Cut the Retreat",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Consume an Echo Position",
+           "effects": [
+            {
+             "type": "end_areas",
+             "own": "echo position",
+             "newest": true
+            },
+            {
+             "type": "save",
+             "ability": "wis",
+             "dc": "technique_save_dc",
+             "save_categories": [
+              "spirit_feature"
+             ],
+             "on_fail": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "psychic"
+               ],
+               "dice": {
+                "count": 3,
+                "sides": 8
+               }
+              },
+              {
+               "type": "speed",
+               "becomes": 0,
+               "applies_to": "target",
+               "expires_on": "END_OF_CURRENT_TURN"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "speed",
+               "flat": -10,
+               "applies_to": "target",
+               "expires_on": "END_OF_CURRENT_TURN"
+              }
+             ],
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "soul_splitting",
+     "effects": [
+      {
+       "type": "state",
+       "name": "second_stance",
+       "applies_to": "self",
+       "duration": "turn",
+       "label": "Second Stance: the fragment's echo",
+       "lends_origin": {
+        "type": "origin_choice",
+        "summon": "soul_fragment",
+        "of": [
+         "weapon",
+         "unarmed",
+         "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution"
+        ],
+        "uses_up": true,
+        "then": [
+         {
+          "type": "on_summon",
+          "summon": "soul_fragment",
+          "within_ft": 600,
+          "effects": [],
+          "ends": true
+         }
+        ]
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -7835,12 +10423,24 @@
     "trigger": "The creature bearing your Pursuit Mark moves at least 15 feet",
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": {
-     "kind": "moved",
-     "range_ft": 300,
-     "requires_mark": "Pursuit Mark",
-     "min_move_ft": 15
-    }
+    "trigger_reading": [
+     {
+      "kind": "moved",
+      "range_ft": 300,
+      "requires_mark": "Pursuit Mark",
+      "min_move_ft": 15
+     },
+     {
+      "kind": "teleported",
+      "range_ft": 300,
+      "requires_mark": "Pursuit Mark"
+     },
+     {
+      "kind": "became_hidden",
+      "range_ft": 300,
+      "requires_mark": "Pursuit Mark"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -7862,93 +10462,91 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": []
   },
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.demon_seed_overdraw": {
    "text_sha256": "d1636a6a65decd38d4281f47e4203ae6646e181ec9c676feb3c502492aa33d9e",
    "effects": [
     {
-     "type": "condition",
-     "condition": "next_cost_less",
-     "applies_to": "self",
-     "duration": "until_end_of_turn",
-     "condition_data": {
-      "label": "Demon Seed Overdraw: the next technique costs less Qi",
-      "rule": {
-       "cost_plus": {
-        "amount": "-pb",
-        "only": "next"
-       }
-      }
-     }
-    },
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "resource_id": "resource:named.corruption",
-     "flat": 1
-    },
-    {
-     "type": "gain_resource",
-     "applies_to": "self",
-     "resource_id": "resource:named.devil_qi",
-     "flat": 1
-    },
-    {
-     "type": "choose_effects",
-     "name": "Seed-Fed Reinforcement",
-     "count": 1,
-     "options": [
+     "type": "on_event",
+     "event": "pool_full",
+     "by": "self",
+     "answers_own": true,
+     "name": "Devil Qi at its maximum",
+     "effects": [
       {
-       "label": "Temporary Hit Points",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Seed-Fed Reinforcement",
+       "count": 1,
+       "options": [
         {
-         "type": "temp_hp",
-         "applies_to": "self",
-         "formula": "pb"
-        }
-       ]
-      },
-      {
-       "label": "Move 5 feet",
-       "effects": [
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "if_state",
+           "names": [
+            "second_engine"
+           ],
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "double_pb"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
         {
-         "type": "movement",
-         "applies_to": "self",
-         "distance_ft": 5,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "label": "Move your Domain Armament 10 feet",
-       "effects": [
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
         {
-         "type": "move_typed_area",
-         "applies_to": "self",
-         "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "distance_ft": 10,
-         "choice": "domain_armament",
-         "label": "Move your Domain Armament"
-        }
-       ]
-      },
-      {
-       "label": "Advantage on your next Intimidation check",
-       "effects": [
+         "label": "Move your Domain Armament 10 feet",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
         {
-         "type": "advantage",
-         "applies_to": "self",
-         "on": "your next Intimidation check",
-         "duration": "until_end_of_your_next_turn",
-         "roll_target": {
-          "kind": "check",
-          "next": true,
-          "checks": [
-           "Intimidation"
-          ]
-         }
+         "label": "Advantage on your next Intimidation or Cultivation Check",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "ability checks",
+           "duration": "until_end_of_your_next_turn",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Intimidation",
+             "Cultivation"
+            ]
+           }
+          }
+         ]
         }
        ]
       }
@@ -7971,13 +10569,298 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "target": {
     "kind": "self"
-   }
+   },
+   "options": [
+    {
+     "label": "Gain 1 Corruption",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "next_cost_less",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Demon Seed Overdraw: the next technique costs less Qi",
+        "rule": {
+         "cost_plus": {
+          "amount": "-pb",
+          "only": "next"
+         }
+        }
+       }
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.corruption",
+       "flat": 1
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "second_engine"
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Engine Corruption",
+         "applies_to": "self",
+         "duration": {
+          "kind": "until_removed"
+         },
+         "stacking": 99
+        }
+       ]
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.devil_qi",
+       "flat": 1
+      },
+      {
+       "type": "choose_effects",
+       "name": "Seed-Fed Reinforcement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "if_state",
+           "names": [
+            "second_engine"
+           ],
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "double_pb"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Advantage on your next Intimidation or Cultivation Check",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "ability checks",
+           "duration": "until_end_of_your_next_turn",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Intimidation",
+             "Cultivation"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "needs": "not holds 10 corruption"
+    },
+    {
+     "label": "Accept a Furnace Breach",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "next_cost_less",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn",
+       "condition_data": {
+        "label": "Demon Seed Overdraw: the next technique costs less Qi",
+        "rule": {
+         "cost_plus": {
+          "amount": "-pb",
+          "only": "next"
+         }
+        }
+       }
+      },
+      {
+       "type": "ignore_resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ]
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "damage_types": [
+        "psychic",
+        "necrotic"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 10
+       },
+       "owner_chooses_type": true,
+       "bypass_temporary_hp": true
+      },
+      {
+       "type": "ongoing",
+       "condition": "wound_kept_open",
+       "label": "Furnace Breach: no Hit Points regained",
+       "applies_to": "self",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "healing_denied": true
+       }
+      },
+      {
+       "type": "state",
+       "name": "furnace_unstable",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "label": "Unstable furnace: the first Devil Qi you spend each turn hurts"
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "second_engine"
+       ],
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Engine Breach",
+         "applies_to": "self",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ]
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.devil_qi",
+       "flat": 1
+      },
+      {
+       "type": "choose_effects",
+       "name": "Seed-Fed Reinforcement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "if_state",
+           "names": [
+            "second_engine"
+           ],
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "double_pb"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "temp_hp",
+             "applies_to": "self",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Advantage on your next Intimidation or Cultivation Check",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "ability checks",
+           "duration": "until_end_of_your_next_turn",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Intimidation",
+             "Cultivation"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "needs": "holds 10 corruption",
+     "unless_state": "furnace_unstable"
+    }
+   ]
   },
   "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.steal_the_surface_heart": {
    "text_sha256": "cad215425e6c047f896619878aff84c48ec835f56c44cd828430b6bb5c479901",
@@ -7989,13 +10872,34 @@
       {
        "type": "save",
        "ability": "wis",
-       "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
         {
-         "type": "remove_condition",
-         "condition": "frightened",
-         "applies_to": "target"
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "frightened"
+         ],
+         "select": "any",
+         "count": "all",
+         "source_cl_at_most_mine": true
+        },
+        {
+         "type": "condition",
+         "condition": "stolen_fear",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Its fear is stolen: no caution toward what it feared"
+         },
+         "duration": "until_removed"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
         },
         {
          "type": "gain_resource",
@@ -8005,6 +10909,67 @@
         }
        ],
        "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "conditions": [
+              "frightened"
+             ],
+             "select": "any",
+             "count": "all",
+             "source_cl_at_most_mine": true
+            },
+            {
+             "type": "condition",
+             "condition": "stolen_fear",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its fear is stolen: no caution toward what it feared"
+             },
+             "duration": "until_removed"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
       }
      ]
     },
@@ -8014,19 +10979,47 @@
       {
        "type": "save",
        "ability": "wis",
-       "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
         {
+         "type": "ongoing",
+         "applies_to": "target",
+         "condition": "stolen_courage",
+         "condition_label": "Its courage is stolen: Disadvantage on its first save against Frightened each round",
+         "duration": "until_removed",
+         "turn_start_effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "save",
+            "against": [
+             "frightened"
+            ],
+            "next": true
+           },
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
          "type": "disadvantage",
          "applies_to": "target",
-         "on": "saves against Frightened",
-         "duration": "until_removed",
          "roll_target": {
           "kind": "save",
           "against": [
            "frightened"
-          ]
+          ],
+          "next": true
+         },
+         "duration": "until_start_of_next_turn"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
          }
         },
         {
@@ -8037,6 +11030,303 @@
         }
        ],
        "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "ongoing",
+             "applies_to": "target",
+             "condition": "stolen_courage",
+             "condition_label": "Its courage is stolen: Disadvantage on its first save against Frightened each round",
+             "duration": "until_removed",
+             "turn_start_effects": [
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "save",
+                "against": [
+                 "frightened"
+                ],
+                "next": true
+               },
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "save",
+              "against": [
+               "frightened"
+              ],
+              "next": true
+             },
+             "duration": "until_start_of_next_turn"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Steal Rage",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "words": [
+          "rage",
+          "fury",
+          "berserk",
+          "frenzy"
+         ],
+         "select": "any",
+         "count": "all",
+         "source_cl_below_mine": true
+        },
+        {
+         "type": "condition",
+         "condition": "stolen_rage",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Its rage is stolen: no rage or frenzy",
+          "rule": {
+           "bars_named": [
+            "rage",
+            "fury",
+            "berserk",
+            "frenzy"
+           ]
+          }
+         },
+         "duration": "until_removed"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.stolen_sentiment",
+         "flat": 1
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "words": [
+              "rage",
+              "fury",
+              "berserk",
+              "frenzy"
+             ],
+             "select": "any",
+             "count": "all",
+             "source_cl_below_mine": true
+            },
+            {
+             "type": "condition",
+             "condition": "stolen_rage",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its rage is stolen: no rage or frenzy",
+              "rule": {
+               "bars_named": [
+                "rage",
+                "fury",
+                "berserk",
+                "frenzy"
+               ]
+              }
+             },
+             "duration": "until_removed"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Steal Loyalty",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "stolen_loyalty",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Its loyalty is stolen: nothing its friends give it helps",
+          "rule": {
+           "no_ally_help": true
+          }
+         },
+         "duration": "until_removed"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.stolen_sentiment",
+         "flat": 1
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "stolen_loyalty",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its loyalty is stolen: nothing its friends give it helps",
+              "rule": {
+               "no_ally_help": true
+              }
+             },
+             "duration": "until_removed"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
       }
      ]
     },
@@ -8046,16 +11336,26 @@
       {
        "type": "save",
        "ability": "wis",
-       "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
         {
-         "type": "disadvantage",
+         "type": "condition",
+         "condition": "stolen_calm",
          "applies_to": "target",
-         "on": "Concentration saving throws",
-         "duration": "until_removed",
-         "roll_target": {
-          "kind": "concentration"
+         "condition_data": {
+          "label": "Its calm is stolen: Disadvantage on Concentration saves",
+          "rule": {
+           "concentration_mode": "DISADVANTAGE"
+          }
+         },
+         "duration": "until_removed"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
          }
         },
         {
@@ -8066,18 +11366,91 @@
         }
        ],
        "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "stolen_calm",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its calm is stolen: Disadvantage on Concentration saves",
+              "rule": {
+               "concentration_mode": "DISADVANTAGE"
+              }
+             },
+             "duration": "until_removed"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
       }
      ]
     },
     {
-     "label": "Steal another feeling",
+     "label": "Steal Attachment",
      "effects": [
       {
        "type": "save",
        "ability": "wis",
-       "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
+        {
+         "type": "condition",
+         "condition": "stolen_attachment",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Its attachment is stolen: its friends cannot lift its heart",
+          "rule": {
+           "no_ally_help": true
+          }
+         },
+         "duration": "until_removed"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
         {
          "type": "gain_resource",
          "applies_to": "self",
@@ -8086,8 +11459,210 @@
         }
        ],
        "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "stolen_attachment",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Its attachment is stolen: its friends cannot lift its heart",
+              "rule": {
+               "no_ally_help": true
+              }
+             },
+             "duration": "until_removed"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
       }
      ]
+    },
+    {
+     "label": "Steal Another feeling",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "stolen_feeling",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "One of its feelings is stolen"
+         },
+         "duration": "until_removed"
+        },
+        {
+         "type": "mark",
+         "mark": "Stolen Heart",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.stolen_sentiment",
+         "flat": 1
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "ten_thousand_hearts"
+       ],
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "any",
+         "count": 1,
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "stolen_feeling",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "One of its feelings is stolen"
+             },
+             "duration": "until_removed"
+            },
+            {
+             "type": "mark",
+             "mark": "Stolen Heart",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.stolen_sentiment",
+             "flat": 1
+            }
+           ],
+           "on_success": []
+          }
+         ],
+         "exclude_first": true,
+         "allow_decline": true,
+         "choice_name": "Steal from a second creature"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Use a Stolen Sentiment: implant it in a willing creature",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_fear"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_courage"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_rage"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_loyalty"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_calm"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_attachment"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "stolen_feeling"
+      },
+      {
+       "type": "state",
+       "name": "implanted",
+       "label": "Carries an implanted Sentiment",
+       "applies_to": "target",
+       "duration": "until_removed"
+      }
+     ],
+     "activation": {
+      "economy": "bonus_action"
+     },
+     "cost": [
+      [
+       {
+        "resource": "stolen_sentiment",
+        "amount": 1
+       }
+      ]
+     ],
+     "target": {
+      "kind": "ally_or_self"
+     }
     },
     {
      "label": "Use a Stolen Sentiment: Advantage on your next attack roll",
@@ -8095,18 +11670,15 @@
       {
        "type": "advantage",
        "applies_to": "self",
-       "on": "attack rolls",
-       "duration": "until_removed",
        "roll_target": {
         "kind": "attack",
         "next": true
-       }
+       },
+       "duration": "until_removed"
       }
      ],
      "activation": {
-      "economy": "bonus_action",
-      "trigger": null,
-      "modifies": null
+      "economy": "bonus_action"
      },
      "cost": [
       [
@@ -8129,18 +11701,15 @@
       {
        "type": "advantage",
        "applies_to": "self",
-       "on": "saving throws",
-       "duration": "until_removed",
        "roll_target": {
         "kind": "save",
         "next": true
-       }
+       },
+       "duration": "until_removed"
       }
      ],
      "activation": {
-      "economy": "bonus_action",
-      "trigger": null,
-      "modifies": null
+      "economy": "bonus_action"
      },
      "cost": [
       [
@@ -8163,21 +11732,47 @@
       {
        "type": "advantage",
        "applies_to": "self",
-       "on": "ability checks",
-       "duration": "until_removed",
        "roll_target": {
         "kind": "check",
         "next": true,
         "checks": [
          "cultivation"
         ]
-       }
+       },
+       "duration": "until_removed"
       }
      ],
      "activation": {
-      "economy": "bonus_action",
-      "trigger": null,
-      "modifies": null
+      "economy": "bonus_action"
+     },
+     "cost": [
+      [
+       {
+        "resource": "stolen_sentiment",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     }
+    },
+    {
+     "label": "Use a Stolen Sentiment: the next Emotional Pulse against its owner",
+     "effects": [
+      {
+       "type": "state",
+       "name": "heart_key",
+       "label": "The next Emotional Pulse against someone you stole from has a higher save DC",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ],
+     "activation": {
+      "economy": "bonus_action"
      },
      "cost": [
       [
@@ -8204,9 +11799,7 @@
       }
      ],
      "activation": {
-      "economy": "bonus_action",
-      "trigger": null,
-      "modifies": null
+      "economy": "bonus_action"
      },
      "cost": [
       [
@@ -8226,16 +11819,26 @@
       {
        "type": "save",
        "ability": "wis",
-       "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
         {
          "type": "choose_effects",
-         "name": "Emotional Pulse",
+         "name": "The feeling",
          "count": 1,
          "options": [
           {
-           "label": "Sorrow",
+           "label": "Fear",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "frightened",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Grief or Shame",
            "effects": [
             {
              "type": "roll_modifier",
@@ -8246,20 +11849,24 @@
              ],
              "amount": "-1d4",
              "consume": "next",
-             "duration": "until_start_of_your_next_turn",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             "duration": "until_start_of_your_next_turn"
             }
            ]
           },
           {
-           "label": "Fear",
+           "label": "Rage or Hatred",
            "effects": [
             {
              "type": "condition",
-             "condition": "frightened",
+             "condition": "goaded_by_rage",
              "applies_to": "target",
-             "duration": "until_start_of_your_next_turn",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             "condition_data": {
+              "label": "Rage: held to its nearest foe",
+              "rule": {
+               "held_to_nearest_foe": true
+              }
+             },
+             "duration": "until_start_of_your_next_turn"
             }
            ]
           }
@@ -8270,9 +11877,7 @@
       }
      ],
      "activation": {
-      "economy": "bonus_action",
-      "trigger": null,
-      "modifies": null
+      "economy": "bonus_action"
      },
      "cost": [
       [
@@ -8281,7 +11886,10 @@
         "amount": 1
        }
       ]
-     ]
+     ],
+     "target": {
+      "kind": "one_creature"
+     }
     }
    ],
    "modifier": null,
@@ -8314,7 +11922,186 @@
    "target": {
     "kind": "one_creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.emotion_cultivator.feature.emotional_pulse"
+     ],
+     "by_label": {
+      "Rage": {
+       "before": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "heart_key"
+         ],
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Stolen Heart",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "save"
+             ],
+             "amount": "-pb",
+             "consume": "next",
+             "duration": "until_end_of_current_turn"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.heart_key"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Sorrow": {
+       "before": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "heart_key"
+         ],
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Stolen Heart",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "save"
+             ],
+             "amount": "-pb",
+             "consume": "next",
+             "duration": "until_end_of_current_turn"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.heart_key"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Fear": {
+       "before": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "heart_key"
+         ],
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Stolen Heart",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "save"
+             ],
+             "amount": "-pb",
+             "consume": "next",
+             "duration": "until_end_of_current_turn"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.heart_key"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Hostile Joy": {
+       "before": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "heart_key"
+         ],
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Stolen Heart",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "save"
+             ],
+             "amount": "-pb",
+             "consume": "next",
+             "duration": "until_end_of_current_turn"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.heart_key"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Hostile Calm": {
+       "before": [
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "heart_key"
+         ],
+         "effects": [
+          {
+           "type": "if_marked",
+           "mark": "Stolen Heart",
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "applies_to": "target",
+             "rolls": [
+              "save"
+             ],
+             "amount": "-pb",
+             "consume": "next",
+             "duration": "until_end_of_current_turn"
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.heart_key"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   }
  }
 }

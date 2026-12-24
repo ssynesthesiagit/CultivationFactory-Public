@@ -3488,7 +3488,13 @@
       "includes_self": true,
       "range_ft": 5
      }
-    ]
+    ],
+    "trigger_reading": {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 5,
+     "source_within_reach": true
+    }
    },
    "cost": [
     [

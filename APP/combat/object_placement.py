@@ -63,6 +63,26 @@ def displacement_destinations(engine: Any, obj: Any, feet: int) -> list:
     return found
 
 
+def _move_bound(ctx: Any, row: dict[str, Any], name: str) -> None:
+    from . import needle, zones
+
+    engine, owner = ctx.engine, ctx.actor
+    obj = next((o for o in engine.state.objects.values() if not o.destroyed and (o.component or {}).get('name') == row['bound']
+                and (o.component.get('bound') or {}).get('owner') == owner.entity_id), None)
+    if obj is None:
+        return
+    holder = engine.state.actors.get(obj.component['bound'].get('holder') or '')
+    cells = {needle.cell_id(cell): cell for cell in displacement_destinations(engine, obj, int(row['distance_ft']))
+             if holder is None or engine.grid.distance_ft(holder.position, cell) <= int(row['holder_ft'])}
+    chosen = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, 'displace_object_destination', ctx.source, obj.object_id), owner,
+                        'choice:needle.displace_object_destination', list(cells), name=name, target_id=obj.object_id, allow_decline=True,
+                        labels={key: f'({cell.x}, {cell.y})' for key, cell in cells.items()}, prompt=f"{name}: where the {row['bound']} goes.")
+    if chosen:
+        moved = obj.model_copy(update={'position': cells[chosen[0]]})
+        engine._update_object(moved, ctx.source, owner.entity_id)
+        zones.follow_object(engine, moved)
+
+
 def displace_object(ctx: Any, row: dict[str, Any]) -> None:
     from . import object_rules
     from . import needle
@@ -74,6 +94,8 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
     name = str(row['name'])
     target_id = getattr(target, 'entity_id', None) or getattr(target, 'object_id', None) or owner.entity_id
     where = getattr(target, 'display_name', None) or (object_rules.label(target) if target else 'the chosen square')
+    if row.get('bound'):  # the user's own standing object of that name, which stays ``holder_ft`` from the creature it holds
+        return _move_bound(ctx, row, name)
     sizes = [row['size']] if isinstance(row['size'], str) else row['size']
     feet, radius = int(row['distance_ft']), int(row['within_ft'])
     eligible = {o.object_id: o for o in sorted(engine.state.objects.values(), key=lambda o: o.object_id)
@@ -113,3 +135,31 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
     note(engine, ctx.source, owner,
          f'{name}: {object_rules.label(obj)} moves to ({destination.x}, {destination.y}, {destination.z}).',
          targets=(obj.object_id,))
+
+
+def mend_object(ctx: Any, row: dict[str, Any]) -> None:
+    """"The Anchor regains 2d8 Hit Points", up to its maximum: the user's own object of this name ("bound"), or one of the
+    placed things that carry its areas called "areas" ("a|b")."""
+    from . import effect_cover, needle, zones
+    from .history_feed import note
+    from .typed_executor import _roll
+
+    engine, owner = ctx.engine, ctx.actor
+    hurt = {o.object_id: (o.component["name"], o) for o in engine.state.objects.values()
+            if row.get("bound") and not o.destroyed and (o.component or {}).get("name") == row["bound"]
+            and (o.component.get("bound") or {}).get("owner") == owner.entity_id and o.current_hp < o.maximum_hp}
+    hurt.update({z.zone_id: (z.trigger_profile["name"], z) for z in zones.owned(engine, owner, row.get("areas", ""))
+                 if z.trigger_profile.get(effect_cover.WALL_KEY)})
+    chosen = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "mend_object", ctx.source), owner, "choice:needle.mend_object",
+                        list(hurt), labels={key: f"{name} {number}" for number, (key, (name, _thing)) in enumerate(hurt.items(), 1)},
+                        name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: which one regains Hit Points?") if hurt else None
+    if not chosen:
+        return
+    name, thing = hurt[chosen[0]]
+    amount = _roll(ctx, ctx.dice(row.get("dice"), formula=row.get("formula")), "HEALING")
+    if chosen[0] in engine.state.objects:
+        engine._update_object(thing.model_copy(update={"current_hp": min(thing.maximum_hp, thing.current_hp + amount)}), ctx.source, owner.entity_id)
+    else:
+        taken = thing.trigger_profile[effect_cover.WALL_KEY]
+        thing.trigger_profile = {**thing.trigger_profile, effect_cover.WALL_KEY: max(0, taken - amount)}
+    note(engine, ctx.source, owner, f"The {name} regains {amount} Hit Points.")

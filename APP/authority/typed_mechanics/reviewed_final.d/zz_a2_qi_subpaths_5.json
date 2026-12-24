@@ -850,7 +850,17 @@
        "duration": "until_removed",
        "condition_data": {
         "jump_times": 3,
-        "label": "Light as a Feather: jumps three times as far"
+        "label": "Light as a Feather: jumps three times as far, falls lightly, walks on water, snow and thin branches",
+        "rule": {
+         "fall_damage_less": "5*cl",
+         "firm_ground": [
+          "water",
+          "snow",
+          "sand",
+          "rubble",
+          "mud"
+         ]
+        }
        }
       }
      ]
@@ -876,7 +886,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "f31e5d0d9bf66ce179f36fd61824bde17b0f4a45dd93cacf1dea528cb660289c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.chains_of_qi": {
    "effects": [
@@ -904,27 +914,28 @@
           0
          ]
         ]
-       }
-      },
-      {
-       "type": "condition",
-       "condition": "no_teleport_0",
-       "applies_to": "target",
-       "duration": "concentration",
+       },
        "condition_data": {
-        "label": "Chains of Qi: cannot willingly teleport",
+        "label": "Chains of Qi: Restrained; no willing teleport, Incorporeal form or possession",
         "rule": {
-         "no_willing_teleport": true
+         "no_willing_teleport": true,
+         "bars_techniques": [
+          "possession"
+         ]
         }
        }
       },
       {
-       "type": "mark",
-       "mark": "Prepared for Sealing",
-       "applies_to": "target",
-       "duration": {
-        "kind": "concentration"
-       }
+       "type": "escape_option",
+       "guards": [
+        "restrained"
+       ],
+       "kind": "check",
+       "abilities": [
+        "STR"
+       ],
+       "cultivation": "or",
+       "name": "Chains of Qi"
       }
      ],
      "on_success": [
@@ -943,7 +954,7 @@
       },
       {
        "type": "condition",
-       "condition": "no_teleport_0",
+       "condition": "chains_of_qi_grazed",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn",
        "expires_on": "START_OF_SOURCE_NEXT_TURN",
@@ -1006,34 +1017,126 @@
      "free_use": [
       {
        "of": [
-        "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.second_chain_demon_projection"
+        "Second Chain: Demon Projection"
        ],
        "once": "turn",
        "costless": true,
        "keep_economy": false
       }
-     ]
+     ],
+     "rule": {
+      "leash_plus_ft": 30
+     }
     },
     {
      "type": "state",
      "name": "first_chain",
      "applies_to": "self",
      "duration": "until_removed",
-     "label": "First Chain open"
+     "label": "First Chain open",
+     "ends_if_unconscious": true
+    },
+    {
+     "type": "condition",
+     "condition": "nature_defense",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: fire Resistance",
+      "rule": {
+       "damage_resistances": [
+        "FIRE"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
+     "pick": "ash"
+    },
+    {
+     "type": "condition",
+     "condition": "nature_defense",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: cold Resistance",
+      "rule": {
+       "damage_resistances": [
+        "COLD"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
+     "pick": "frost"
+    },
+    {
+     "type": "condition",
+     "condition": "nature_defense",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: lightning Resistance",
+      "rule": {
+       "damage_resistances": [
+        "LIGHTNING"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
+     "pick": "storm"
+    },
+    {
+     "type": "condition",
+     "condition": "nature_defense",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: necrotic Resistance",
+      "rule": {
+       "damage_resistances": [
+        "NECROTIC"
+       ]
+      },
+      "ends_if_unconscious": true
+     },
+     "pick": "shadow"
+    },
+    {
+     "type": "condition",
+     "condition": "nature_defense",
+     "applies_to": "self",
+     "duration": "until_removed",
+     "condition_data": {
+      "label": "Demon Nature: poison Resistance",
+      "rule": {
+       "damage_resistances": [
+        "POISON"
+       ],
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "poisoned"
+        ]
+       }
+      },
+      "ends_if_unconscious": true
+     },
+     "pick": "venom"
     },
     {
      "type": "state",
      "name": "second_chain",
      "applies_to": "self",
      "duration": "until_removed",
-     "label": "Second Chain open"
+     "label": "Second Chain open",
+     "ends_if_unconscious": true
     },
     {
      "type": "state",
      "name": "third_chain",
      "applies_to": "self",
      "duration": "until_removed",
-     "label": "Third Chain open"
+     "label": "Third Chain open",
+     "ends_if_unconscious": true
     },
     {
      "type": "general_flight",
@@ -1063,6 +1166,102 @@
       "thunder"
      ],
      "duration": "one_minute"
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "by": "self",
+     "on": "self",
+     "condition": "state.demon_king",
+     "name": "End Strain",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "states": [
+        "holds 6 corruption"
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 10
+         }
+        }
+       ],
+       "of": "self"
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "holds 10 corruption"
+       ],
+       "effects": [
+        {
+         "type": "exhaustion",
+         "applies_to": "self",
+         "amount": 1
+        },
+        {
+         "type": "state",
+         "name": "prison_unstable",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "label": "Unstable prison: the Third Chain only opens as a Broken Chain"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "holds 9 corruption"
+         ],
+         "effects": [
+          {
+           "type": "state",
+           "name": "third_chain_barred",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "label": "The Third Chain cannot be opened until a Long Rest"
+          }
+         ],
+         "of": "self"
+        }
+       ],
+       "of": "self"
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 9,
+       "range_ft": 0,
+       "sight": false,
+       "choose": false,
+       "prefer": "all_hostile",
+       "automatic_recipients": "enemies",
+       "requires_mark": "King's Prison",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "conditions": [
+          "demon_prisoner",
+          "restrained"
+         ]
+        },
+        {
+         "type": "spend_mark",
+         "mark": "King's Prison",
+         "applies_to": "target",
+         "all": true
+        }
+       ]
+      }
+     ]
     }
    ],
    "options": [],
@@ -1098,7 +1297,7 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "9fa6b8340cdc18c398f0d19e38740c477adbc7591123a1b745b46843e004a01b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1116,7 +1315,275 @@
       ]
      }
     }
-   ]
+   ],
+   "while_active": [
+    {
+     "name": "King's Prison: Turn the Prison Outward without Concentration",
+     "economy": "action",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "if_target_state",
+         "states": [
+          "higher 3"
+         ],
+         "effects": [
+          {
+           "type": "contest_against",
+           "applies_to": "target",
+           "actor_check": {
+            "kind": "cultivation",
+            "label": "Cultivation Check"
+           },
+           "target_check": {
+            "kind": "dc",
+            "basis": "save_dc",
+            "label": "the target's Save DC"
+           },
+           "on_success": [
+            {
+             "type": "condition",
+             "condition": "restrained",
+             "applies_to": "target",
+             "duration": "one_minute",
+             "repeat_save": {
+              "ability": "cha",
+              "when": "end",
+              "by_gap": [
+               [
+                3,
+                2
+               ],
+               [
+                6,
+                0
+               ]
+              ]
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "demon_prisoner",
+             "applies_to": "target",
+             "duration": "one_minute",
+             "condition_data": {
+              "label": "Demon prison: no teleporting, possessing or transforming; its techniques cost 1 more",
+              "rule": {
+               "no_willing_teleport": true,
+               "bars_techniques": [
+                "possession"
+               ],
+               "bars_features": [
+                "size_change"
+               ],
+               "cost_plus": {
+                "amount": 1
+               },
+               "save_against": {
+                "mode": "DISADVANTAGE",
+                "of_source": true,
+                "of": [
+                 "demon_prison_seal_cultivator",
+                 "daemonic"
+                ],
+                "while_source": "demon_king"
+               }
+              }
+             }
+            },
+            {
+             "type": "bound_object",
+             "name": "Prison Seal Anchor",
+             "ac": "save_dc",
+             "hp": "4*cl",
+             "guards": [
+              "restrained",
+              "demon_prisoner"
+             ],
+             "guards_zone": false,
+             "resist": [
+              "BLUDGEONING",
+              "PIERCING",
+              "SLASHING"
+             ],
+             "immune": [
+              "POISON",
+              "PSYCHIC"
+             ]
+            },
+            {
+             "type": "mark",
+             "mark": "King's Prison",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             }
+            },
+            {
+             "type": "state",
+             "name": "kings_prison",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "King's Prison holds a creature"
+            }
+           ],
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "restrained",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "cha",
+            "when": "end",
+            "by_gap": [
+             [
+              3,
+              2
+             ],
+             [
+              6,
+              0
+             ]
+            ]
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "demon_prisoner",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "condition_data": {
+            "label": "Demon prison: no teleporting, possessing or transforming; its techniques cost 1 more",
+            "rule": {
+             "no_willing_teleport": true,
+             "bars_techniques": [
+              "possession"
+             ],
+             "bars_features": [
+              "size_change"
+             ],
+             "cost_plus": {
+              "amount": 1
+             },
+             "save_against": {
+              "mode": "DISADVANTAGE",
+              "of_source": true,
+              "of": [
+               "demon_prison_seal_cultivator",
+               "daemonic"
+              ],
+              "while_source": "demon_king"
+             }
+            }
+           }
+          },
+          {
+           "type": "bound_object",
+           "name": "Prison Seal Anchor",
+           "ac": "save_dc",
+           "hp": "4*cl",
+           "guards": [
+            "restrained",
+            "demon_prisoner"
+           ],
+           "guards_zone": false,
+           "resist": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING"
+           ],
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "King's Prison",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
+           }
+          },
+          {
+           "type": "state",
+           "name": "kings_prison",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "label": "King's Prison holds a creature"
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        },
+        {
+         "type": "condition",
+         "condition": "no_teleport_0",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "condition_data": {
+          "label": "Cannot teleport",
+          "rule": {
+           "no_willing_teleport": true
+          }
+         }
+        }
+       ],
+       "disadvantage_if_kind": [
+        "daemonic",
+        "spirit",
+        "shapechanger"
+       ]
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "state": "demon_king",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 3
+       }
+      ]
+     ],
+     "unless_state": "kings_prison",
+     "target": {
+      "kind": "one_creature"
+     }
+    }
+   ],
+   "pick_of": "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.first_chain_borrowed_nature"
   }
  }
 }

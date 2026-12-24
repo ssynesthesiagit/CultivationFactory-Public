@@ -142,6 +142,35 @@
    "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Quiet Seal (authority/bible/02_aspects_of_the_dao/80_wax.md:105)."
+   ],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "by": "any",
+     "mark": "Wax Seal",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Wax Seal",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "condition": "invisible",
+     "on": "any",
+     "mark": "Wax Seal",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Wax Seal",
+       "applies_to": "target"
+      }
+     ]
+    }
    ]
   }
  }

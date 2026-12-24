@@ -16,10 +16,14 @@ own effects either way.  ``within_ft_of_first_by_cl`` replaces that distance in 
 ``range_ft_by_cl``.  ``choose``: false takes every one of them unasked ("creatures within 10 feet of it": a burst).  ``behind_first``
 ({"shape": "cone", "size_ft": 15}) takes the creatures in that area running on behind the aimed one, away from the user; ``half_damage``: they
 take half.  ``chain``: one after the other, each measured from the one before ("leap to up to PB targets, each within 30 feet
-of the previous").  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
+of the previous"); ``stops_unless``: no further than the first that is not in this state now.  Inert without the key.  Read by combat/effect_kinds.py (the EFFECTS registry).
 The pool first goes through the one selector (combat/target_selection.py) for ``who``/``requires_mark``/
-``requires_condition``; ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one),
-``beside_departure`` (next to where the user stood before this teleport) and ``near_summon`` ({"summon": group, "within_ft": N}: beside one of the user's own creatures of that group)
+``requires_condition``; ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one;
+"ended <area name>": where that area lay when it ended), ``held`` (it is in the user's own space away from the fight),
+``beside_departure`` (next to where the user stood before this teleport),
+``reached_on_the_way`` (it came within ``range_ft`` as the user walked this turn; "reach" there is the user's melee reach), ``beside_the_way``
+(it was within ``range_ft`` of any square of that walk) and ``near_summon`` ({"summon": group, "within_ft": N}: beside one of the user's own creatures of that group; ``near_my_zone`` is the same for an area)
+``burst`` ({"name", "within_ft", "radius_ft"}: whoever is this near to a point the user picks)
 and ``requires_state`` (any of these states of event_filters) are checked per creature in ``eligible`` below.
 """
 import copy
@@ -45,6 +49,8 @@ def _count(ctx: Any, row: dict[str, Any], options: int) -> int:
 
 
 def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
+    from .event_filters import _in_state
+
     if not row.get("chain"):
         _pick(ctx, row)
         return
@@ -54,14 +60,33 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
         if not chosen:
             return
         reached += chosen
+        if row.get("stops_unless") and not _in_state(ctx.engine, ctx.actor, chosen[0], row["stops_unless"]):
+            return
+
+
+def _burst_center(ctx: Any, burst: dict[str, Any]) -> Any:
+    """The point the user puts a burst on ("one point within 120 feet"), when no action was aimed for it."""
+    from .gate2_engine import MOVE_QUESTION, _legal_center
+    from .needle import cell_id
+    from .save_context import pick
+
+    engine, me = ctx.engine, ctx.actor
+    foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != me.team_id]
+    cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(me.position, burst["within_ft"] // engine.grid.square_size_ft)
+             if _legal_center(engine, cell)}
+    order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
+    chosen = pick(engine, me, MOVE_QUESTION + "burst", burst["name"], order, subject=me, preferred=order[:1], optional=False,
+                  labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
+                  trigger=f"{burst['name']}: a point within {burst['within_ft']} feet", prompt_context={"action_name": burst["name"]})
+    return cells[chosen[0]]
 
 
 def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     from . import stealth
-    from .event_filters import _in_state, beside_own_zone
+    from .event_filters import _in_state, beside_own_zone, walked_routes
     from .typed_amounts import by_cl
     from .summons import nearest
-    from .typed_executor import in_own_zone, mark_condition_id, run_effects
+    from .typed_executor import held_away, in_own_zone, mark_condition_id, run_effects
 
     engine, actor = ctx.engine, ctx.actor
     # The already-aimed creature: the first real actor among the context's targets.  Some callers hand
@@ -70,7 +95,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     first = next((subject for subject in (ctx.target, *(ctx.targets or ()))
                   if getattr(subject, "entity_id", None) in engine.state.actors), None)
     # Explicit zero means the already-resolved area supplies the bounds; absence keeps the action's range.
-    reach = int(row.get("range_ft", ctx.action.range_ft) or 0)
+    from .attack_reach import melee_reach
+
+    reach = melee_reach(engine, actor) if row.get("range_ft") == "reach" else int(row.get("range_ft", ctx.action.range_ft) or 0)
     reach = int(by_cl(row.get("range_ft_by_cl"), ctx.numbers, reach))
     if row.get("action_reach"):
         from .attack_reach import maximum
@@ -90,6 +117,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         from .typed_executor import area_cells
         shape = {(cell.x, cell.y) for cell in area_cells(engine, actor.position, first.position, row["area"])}
 
+    burst = _burst_center(ctx, row["burst"]) if row.get("burst") else None
     behind = None
     if row.get("behind_first") and first is not None:
         from .typed_executor import in_area
@@ -102,18 +130,34 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         from .effect_eligibility import resists, ability_id
         if behind is not None and (other is first or not behind(other)):
             return False
-        if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first or other in reached:
+        if burst is not None and engine._distance_actor_to_cell(other, burst) > row["burst"]["radius_ft"]:
+            return False
+        if row.get("exclude_self") and other is actor or row.get("exclude_first") and other is first or other in reached \
+                or row.get("exclude_doer") and other.entity_id == getattr(engine, "_event_doer", None):  # "a different ally" than the one who acted
             return False
         if row.get("bearing_mark") and not any(
                 c.condition_id == mark_condition_id(str(row["bearing_mark"]), actor.entity_id) for c in other.conditions.values()):
             return False
         if shape is not None and (other.position.x, other.position.y) not in shape:
             return False
-        if row.get("in_my_zone") and not (beside_own_zone if row["in_my_zone"] == "beside" else in_own_zone)(engine, actor, other):
+        if row.get("in_my_zone") and not (beside_own_zone(engine, actor, other) if row["in_my_zone"] == "beside" else
+                                          in_own_zone(engine, actor, other, row["in_my_zone"])):
             return False
         if row.get("near_summon") and nearest(engine, actor, row["near_summon"]["summon"], other, row["near_summon"]["within_ft"]) is None:
             return False
+        if row.get("near_my_zone"):  # {"name": area, "within_ft": 15}: this near the middle of the newest one
+            from .zones import owned
+            if engine._distance_actor_to_cell(other, owned(engine, actor, row["near_my_zone"]["name"])[-1].center) > row["near_my_zone"]["within_ft"]:
+                return False
         if row.get("beside_departure") and engine._distance_actor_to_cell(other, ctx.damage_cache.get(("teleport_departure", ctx.source), actor.position)) > 5:
+            return False
+        if row.get("reached_on_the_way") and not any(engine._distance_actor_to_cell(other, cell) > reach
+                                                     for route in walked_routes(engine, actor) for cell in route):
+            return False
+        if row.get("beside_the_way") and not any(engine._distance_actor_to_cell(other, cell) <= reach
+                                                 for route in walked_routes(engine, actor) for cell in route):
+            return False
+        if row.get("held") and not held_away(other, actor.entity_id):
             return False
         if row.get("requires_state") and not any(_in_state(engine, actor, other, state) for state in row["requires_state"]):
             return False
@@ -132,6 +176,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
             not near_first or (first is not None and other is not first and engine._distance_actor_to_actor(first, other) <= int(near_first))) and (
             not sight or other is actor or (stealth.sees(engine, other, actor) and engine._line_of_sight_actor_to_actor(actor, other)))
 
+    if row.get("held"):  # whoever the user holds in a space of its own
+        ctx.damage_cache["_reaches_held"] = True
     pool = list(ctx.targets) if row.get("area_only") else list(engine.state.actors.values())
     from .target_selection import select_targets, spend_extras
     relation = {key: row[key] for key in ("who", "requires_mark", "requires_condition") if key in row}

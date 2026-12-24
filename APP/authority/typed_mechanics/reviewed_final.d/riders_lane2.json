@@ -261,6 +261,40 @@
        "allow_decline": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "by": "self",
+     "of": [
+      "shove",
+      "grapple"
+     ],
+     "while": "tiger_crane",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.tiger_crane"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "of": [
+      "shove",
+      "grapple"
+     ],
+     "while": "tiger_crane",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.tiger_crane"
+      }
+     ]
     }
    ],
    "provenance": {

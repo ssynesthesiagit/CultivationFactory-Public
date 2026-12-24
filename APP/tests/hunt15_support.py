@@ -10,6 +10,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.test_carry import KIT
 from tests.menu_identity import matches_source
+from tests.persistence_support import replays
 
 LEFT, RIGHT, ALLY = "actor:factory.h15-left", "actor:factory.h15-right", "actor:factory.h15-ally"
 
@@ -89,7 +90,7 @@ def reload(combat, mid):
     before = combat._load_session(mid).engine.state.model_dump(mode="json")
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert loaded.engine.state.model_dump(mode="json") == before
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     return loaded.engine
 
 

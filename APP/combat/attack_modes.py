@@ -6,10 +6,11 @@ it is not saved on modifiers and never changes their historical wire shape.
 """
 from contextlib import contextmanager
 
-TOKENS = frozenset({'ADVANTAGE', 'ADVANTAGE:flanking', 'ADVANTAGE:unseen', 'DISADVANTAGE:invisible',
+TOKENS = frozenset({'ADVANTAGE', 'DISADVANTAGE', 'ADVANTAGE:flanking', 'ADVANTAGE:unseen', 'DISADVANTAGE:invisible',
                     'DISADVANTAGE:blinded', 'DISADVANTAGE:obscured', 'DISADVANTAGE:prone',
                     'DISADVANTAGE:long_range', 'DISADVANTAGE:weather',
-                    'DISADVANTAGE:close'})  # a ranged attack beside an enemy
+                    'DISADVANTAGE:close',  # a ranged attack beside an enemy
+                    'ADVANTAGE:hindered'})  # the target is Prone, Grappled or Restrained
 
 
 def typed_contribution(reply):
@@ -93,23 +94,49 @@ def provenance_for(engine, actor, target, source):
     return {**frame[3], '_obscuration': frame[4]} if len(frame) > 4 and frame[4] is not None else frame[3]
 
 
-def crossing_modes(engine, actor, target):
-    """(mode, roll reason) that areas give a ranged attack whose path runs through them.
+def crossing_cover(engine, actor, target):
+    """(cover, AC) that areas give the target of a ranged attack whose path runs through them.
 
-    A zone says it in its data: ``shots`` {"mode", "who": whose shots ("hostile" to the zone's owner; anyone's when left
-    out), "feet": how much of the area the path must cross (any at all when left out), "spares_inside": a shot that starts
-    and ends inside is spared, "weapon": only a weapon's shots,
-    "by_sight": a sense that needs no sight is not hindered}. A shooter with the rule word ``clear_shot`` is not hindered by
+    A zone says it in its data: ``shot_cover`` rows {"cover": 2 or 5, "ac": n, "who": whom it shelters ("ally" of the
+    zone's owner; anyone when left out), "within_ft": how near the area the target must stand, "into": the shooter stands
+    outside and the target inside, "with_posts": [n, less]: with fewer than n of its anchor posts left it gives only that much}.
+    """
+    from . import zones
+    from .object_interaction import standing_posts
+    from .zone_attack_geometry import path_distance_ft
+
+    cover = ac = 0
+    for zone in zones.typed_zones(engine):
+        for row in (zone.trigger_profile or {}).get('shot_cover') or ():
+            if not zones.continuous_rule_applies(engine, zone, target, {'who': row.get('who') or 'any'}):
+                continue
+            if row.get('into') and (zones.actor_inside_zone(engine, actor, zone) or not zones.actor_inside_zone(engine, target, zone)):
+                continue
+            if row.get('within_ft') and min(engine.grid.distance_ft(target.position, cell) for cell in zone.affected_cells) > row['within_ft']:
+                continue
+            if path_distance_ft(engine, zone, actor, target) <= 0:
+                continue
+            least, less = row.get('with_posts') or (0, 0)
+            cover = max(cover, less if least and standing_posts(engine, zone.zone_id) < least else int(row.get('cover') or 0))
+            ac = max(ac, int(row.get('ac') or 0))
+    return cover, ac
+
+
+def crossed_areas(engine, actor, target):
+    """The areas, each with its ``shots`` row, that say something about a shot from one creature to the other.
+
+    A zone says it in its data: ``shots`` {"mode", "resist": the damage types such a shot's target resists, "who": whose
+    shots ("hostile" to the zone's owner; anyone's when left out), "feet": how much of the area the path must cross (any at
+    all when left out), "spares_inside": a shot that starts and ends inside is spared, "weapon": only a weapon's shots,
+    "by_sight": who sees through the area, or by a sense that needs no sight, is not hindered}. A shooter with the rule word ``clear_shot`` is not hindered by
     its own side's areas.
     """
     from . import senses, zones
-    from .roll_reasons import effect_name, source
     from .zone_attack_geometry import path_distance_ft
 
-    rows = []
     shooting = [zone for zone in zones.typed_zones(engine) if (zone.trigger_profile or {}).get('shots')]
     if not shooting:
-        return ()
+        return
     from .typed_executor import condition_rules
     clear = any(rule.get('clear_shot') for rule in condition_rules(actor, engine=engine))
     frame = getattr(engine, '_attack_mode_provenance', None)
@@ -129,7 +156,18 @@ def crossing_modes(engine, actor, target):
         crossed = path_distance_ft(engine, zone, actor, target)
         if crossed <= 0 or crossed < int(rule.get('feet') or 0) - 1e-9:
             continue
-        if rule.get('by_sight') and senses.pierces_wall(engine, zone, actor, target):
+        if rule.get('by_sight') and (zones.sees_through(engine, zone, actor) or senses.pierces_wall(engine, zone, actor, target)):
+            continue
+        yield zone, rule
+
+
+def crossing_modes(engine, actor, target):
+    """(mode, roll reason) that areas give a ranged attack whose path runs through them (crossed_areas)."""
+    from .roll_reasons import effect_name, source
+
+    rows = []
+    for zone, rule in crossed_areas(engine, actor, target):
+        if not rule.get('mode'):
             continue
         name = str(zone.trigger_profile.get('name') or '')
         row = (rule['mode'], source(engine, rule['mode'], effect=effect_name(engine, zone.source_definition_id, name),
@@ -199,6 +237,8 @@ def condition_rows(actor, tokens, *, incoming, engine=None, masked=(), with_sour
             field = 'attacks_have'
         elif not incoming and condition.condition_id in ('condition:typed.invisible', 'condition:typed.hidden') and 'ADVANTAGE:unseen' in tokens:
             row = {key: value for key, value in row.items() if key != 'attacks_have'}
+        elif incoming and condition.condition_id.rpartition('.')[2] in ('prone', 'grappled', 'restrained') and 'ADVANTAGE:hindered' in tokens:
+            row = {key: value for key, value in row.items() if not (key.startswith('attacked') and value == 'ADVANTAGE')}
         if field and row.get(field) == 'DISADVANTAGE':
             row = {key: value for key, value in row.items() if key != field}
         result.append((condition, row) if with_sources else row)
@@ -352,10 +392,10 @@ def compile_removal(block, spec, row, numbers):
                  'keeps_compiling': True}]
 
 
-def owned_removals(engine, attacker, target, ranged, attack=None):
+def _live(engine, attacker, target, ranged):
+    """The removal rows of both sides that hold for this attack."""
     from .event_filters import _in_state
-    from .typed_executor import active, bears_mark, condition_rule_instances
-    tokens = []
+    from .typed_executor import active, bears_mark
     for owner, defensive in ((attacker, False), (target, True)):
         for row in getattr(engine, 'typed_passive_rows', {}).get(owner.entity_id, ()):
             if row.get('block') != BLOCK or row.get('held_back'):
@@ -368,15 +408,33 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
                 continue
             if row.get('while') and f"condition:typed.state.{row['while']}" not in {held.condition_id for held in owner.conditions.values()}:
                 continue
+            if row.get('self') and not _in_state(engine, owner, owner, row['self']):
+                continue
             if row.get('range_ft') is not None and engine._distance_actor_to_actor(attacker, target) > row['range_ft']:
                 continue
             if row.get('while') and active(engine, owner, row['while']) is None:
+                continue
+            if row.get('self') and not _in_state(engine, owner, owner, row['self']):
                 continue
             if row.get('subject') and not _in_state(engine, owner, target, row['subject']):  # "against a target inside your ..."
                 continue
             if row.get('mark') and not bears_mark(attacker if defensive else target, owner.entity_id, row['mark']):
                 continue
-            tokens.extend(row.get('remove') or ())
+            if row.get('limit') and owner.turn_flags.get('mode_removed:' + row['feature_id']):
+                continue
+            yield row
+
+
+def used(engine, attacker, target, ranged, token):
+    """The attack was rolled without this mode: a row that removes it once per turn ("limit") has been used."""
+    for row in _live(engine, attacker, target, ranged):
+        if row.get('limit') and token in row['remove']:
+            attacker.turn_flags['mode_removed:' + row['feature_id']] = True
+
+
+def owned_removals(engine, attacker, target, ranged, attack=None):
+    from .typed_executor import condition_rule_instances
+    tokens = [token for row in _live(engine, attacker, target, ranged) for token in row.get('remove') or ()]
     if target is not None and any(row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id
                                   for held, row in condition_rule_instances(attacker)):
         tokens.append('ADVANTAGE')

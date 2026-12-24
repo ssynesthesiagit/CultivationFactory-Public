@@ -328,12 +328,13 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "df129a76eda9f76888beb30bb82e48c8870622ce829c56d7c81859da88ff68ef",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "tianxia.talent.brute.throw_focus"
      ],
+     "from_cl": 7,
      "set": {
       "modifier": {
        "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -344,13 +345,40 @@
        "scope": "named",
        "when": "success",
        "limit": "none",
-       "precondition": "",
+       "group": "Manhandle",
+       "optional": true,
+       "martial_focus": true,
        "effects": [
         {
-         "type": "directed_forced_movement",
-         "applies_to": "target",
-         "distance_ft": 20,
-         "optional_distance_ft": true
+         "type": "choose_effects",
+         "name": "Direction of the throw",
+         "count": 1,
+         "options": [
+          {
+           "label": "Along the ground, up to 20 feet",
+           "effects": [
+            {
+             "type": "directed_forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "optional_distance_ft": true,
+             "max_size_larger": 1
+            }
+           ]
+          },
+          {
+           "label": "Straight up 20 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "up",
+             "max_size_larger": 1
+            }
+           ]
+          }
+         ]
         },
         {
          "type": "save",
@@ -363,13 +391,9 @@
            "condition": "prone",
            "applies_to": "target"
           }
-         ],
-         "on_success": []
+         ]
         }
-       ],
-       "group": "Manhandle",
-       "optional": true,
-       "martial_focus": true
+       ]
       }
      }
     }
@@ -2418,10 +2442,9 @@
      "name": "Willow-Bend Defense",
      "activation": {
       "economy": "no_action",
-      "trigger": "You are pushed or pulled while touching living plants",
+      "trigger": "A push or pull is cut to nothing while you touch living plants",
       "trigger_reading": {
-       "kind": "forced_moved",
-       "self_only": true,
+       "kind": "push_stopped",
        "where": {
         "subject": "near living medium"
        }

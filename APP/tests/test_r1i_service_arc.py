@@ -9,6 +9,7 @@ from combat import typed_executor as te
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.r1i_service_support import fixture, candidate, OWNER, FOE, SECOND
+from tests.persistence_support import replays
 
 
 def test_gather_charge_self_menu_commit_reload_replay(tmp_path):
@@ -21,4 +22,4 @@ def test_gather_charge_self_menu_commit_reload_replay(tmp_path):
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert te.bears_mark(loaded.engine.state.actors[OWNER], OWNER, "Charged")
     assert not any(te.bears_mark(loaded.engine.state.actors[who], OWNER, "Charged") for who in (SECOND, FOE))
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

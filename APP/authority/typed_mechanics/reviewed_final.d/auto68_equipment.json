@@ -162,7 +162,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.equipment.proficiencies_mobility#proficiencies": {
    "text_sha256": "0ae171a42cfe19e9ac2686a6c6342a4a4b67dafaba2fc72caff9e49199a73edc",

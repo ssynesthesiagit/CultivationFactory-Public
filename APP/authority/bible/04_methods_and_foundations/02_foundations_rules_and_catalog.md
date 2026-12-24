@@ -234,7 +234,7 @@ Your body and spirit form a clean source-vessel. You are strongest when stabiliz
 
 > *I can refine endings into power without becoming only a thing of death.*
 
-Attrition striker and ending-refinement Foundation that becomes strongest after the fight has been made real by wounds, loss, and pressure.
+Your meridians burn best late. Every wound, loss and hard minute of a real fight feeds a red fire in you, and you are at your strongest when others are nearly done.
 
 - **Warning / Cost:** Advancement requires proof that the cultivator can refine endings without worshiping them.
 
@@ -405,7 +405,7 @@ Your body and qi can project a dignified moon-over-sea manifestation. You are st
 
 > *Preserve power without becoming miserly; spend power without becoming wasteful.*
 
-Controlled CP-efficiency and refinement Foundation that rewards spending power correctly while preventing free-technique loops.
+Your dantian works like a well-kept furnace. Power that you spend with care leaves warmth behind, and you learn to draw the next art out of it.
 
 - **Warning / Cost:** Advancement becomes difficult if the cultivator hoards CP, refuses decisive expenditure, or spends wastefully to prove mastery.
 
@@ -596,7 +596,7 @@ Your soul remembers hunger. You can sense need in yourself and others. Hunger ma
 
 > *Reflect danger without becoming passive; see truth without drowning in images.*
 
-Reactive defense and ally-protection Foundation that rewards calm timing, perception, and choosing when to answer danger.
+Your spirit lies as still as a pond at night. You see danger while it is still on its way, and you choose the moment in which you answer it, for yourself or for whoever stands beside you.
 
 - **Warning / Cost:** If you damage a creature before that creature has taken a turn in the fight, you cannot generate Mirror Stillness until the start of your next turn.
 
@@ -927,7 +927,7 @@ Your Foundation can turn hostile essence-pressure and forbidden self-rebuilding 
 
 > *Learn from failure without worshiping it.*
 
-Failure-forward comeback Foundation that converts real hostile opposition into later resolve without rewarding fake failure.
+You have swallowed failure so often that it burns. When a real enemy beats you back, the bitterness turns into a fire that carries your next attempt.
 
 - **Warning / Cost:** You cannot generate Bitter Heartfire from voluntary failure, friendly or training effects, deliberately impossible rolls, intentionally chosen Disadvantage, harmless repeated obstacles, self-created danger, or self-sabotage.
 
@@ -1175,7 +1175,7 @@ Your body is not merely strong; it naturally remembers the shape of the Dao. Sup
 
 > *Move toward the Dao without fleeing from pain.*
 
-Mobile evasion Foundation that gives clean speed, footwork, and missed-attack identity without creating a movement subsystem.
+You are light on the earth, as if some of your weight belonged to the wind. You cross a fight in clean steps, and every blow that misses you gives you ground.
 
 - **Warning / Cost:** If your Speed is 0 or you are Grappled, Restrained, or Prone at the end of your turn, you cannot generate Crane Breath until that condition or Speed restriction ends.
 
@@ -1324,7 +1324,7 @@ Your blood, skin, or meridians carry a dark density that orthodox physicians may
 
 > *Command must protect order, not merely the one who stands above others.*
 
-Command-authority and control Foundation that builds pressure through visible seal authority without creating a law subsystem.
+Your word lands like a seal pressed into gold. Enemies feel its weight on their shoulders, and every one who bends to it makes your next command harder to refuse.
 
 - **Warning / Cost:** If you cannot speak, gesture, display a seal, raise a banner, reveal a writ, mark a formation, or otherwise make cultivated authority perceptible, you cannot generate or spend Edict Seal.
 
@@ -1693,7 +1693,9 @@ Oaths, favors, debts, punishments, and unfinished promises pull through your cul
 ## 20. Verdant Returning-Spring
 **Grade:** Major · **Primary Path:** Qi Cultivation · **Secondary Fit:** Spirit Awakening, Body Refining · **Role:** Support / Defender / Recovery · **Default Stage:** Awakened
 
-Major outward support-defense Foundation for healing, protection, medicine, and returning-spring vitality.
+> *What you give away in spring comes back in autumn.*
+
+Spring returns wherever you stand. Medicine takes hold faster under your hands, and the life in you flows outward to whoever needs shelter.
 
 - **Warning / Cost:** Spring Must Flow Outward: self-only sustain does not generate Spring Dew and repeated self-preservation without outward aid strains the Foundation.
 
@@ -1772,7 +1774,9 @@ Major outward support-defense Foundation for healing, protection, medicine, and 
 ## 21. Seven-Star Sword-Heart
 **Grade:** Major · **Primary Path:** Body Refining · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Controller · **Default Stage:** Awakened
 
-Major single-target martial precision Foundation for sword-intent, star focus, and disciplined commitment.
+> *One star to aim by, six to hold the hand.*
+
+Seven stars stand in your heart in the order of a sword form. You choose one enemy, commit to them wholly, and every strike falls closer to the point.
 
 - **Warning / Cost:** One Star, One Line: willingly damaging a hostile creature other than your Marked Star blocks Star Intent generation until the start of your next turn.
 
@@ -2404,9 +2408,9 @@ Your skin, scars, and posture respond to promises of defense. You are harder to 
 
 > *The beast outside answers because the beast inside remembers the same sky.*
 
-Major beast-resonance marrow Foundation for pack rhythm, companion echo, predator pressure, safe beast digestion, Blood/Hunger danger, and controlled instinct without granting free shapeshifting.
+Something old and four-footed sleeps in your marrow. Your companions hear it, prey smells it, and it wakes a little further each time you strike beside your pack.
 
-- **Warning / Cost:** No mechanical effect is defined in the source.
+- **Warning / Cost:** None.
 
 ### Resource
 - **Name:** Pack Echo

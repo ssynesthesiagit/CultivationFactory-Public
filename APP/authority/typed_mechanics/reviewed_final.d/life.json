@@ -2813,6 +2813,14 @@
        "repeat_save": {
         "ability": "CON",
         "when": "end"
+       },
+       "condition_data": {
+        "label": "Cannot regain CP; techniques cost 1 more",
+        "rule": {
+         "cost_plus": {
+          "amount": 1
+         }
+        }
        }
       }
      ],
@@ -2824,7 +2832,15 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "no_cp_regain",
-       "duration": "until_start_of_target_next_turn"
+       "duration": "until_start_of_target_next_turn",
+       "condition_data": {
+        "label": "Cannot regain CP; techniques cost 1 more",
+        "rule": {
+         "cost_plus": {
+          "amount": 1
+         }
+        }
+       }
       }
      ]
     }
@@ -2851,7 +2867,7 @@
    },
    "target": null,
    "text_sha256": "63b2fc12e61b883cc06cf09bfcbed1c5f266161527a03ed3477c11a6d18e735e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#pill_of_restoration": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2968,7 +2984,12 @@
     {
      "type": "state",
      "name": "three_legged_cauldron",
-     "label": "Court of the Three-Legged Cauldron"
+     "label": "Court of the Three-Legged Cauldron",
+     "condition_data": {
+      "rule": {
+       "check_bonus": {"alchemy": 2}
+      }
+     }
     },
     {
      "type": "zone",
@@ -3088,7 +3109,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

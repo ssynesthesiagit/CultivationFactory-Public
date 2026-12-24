@@ -48,8 +48,10 @@ def recovery(engine, event_type: str, kwargs: dict) -> None:
     if event_type == "TEMP_HP_GRANTED" and int(payload.get("after") or 0) > int(payload.get("before") or 0):
         kind = "temp_hp_gained"
         targets = kwargs.get("target_ids") or ()
+        amount = int(payload["after"]) - int(payload.get("before") or 0)
     elif event_type == "RESOURCE_GAINED" and payload.get("resource_id") in CP and int(payload.get("gained") or 0) > 0:
         kind, targets = "cp_restored", [kwargs.get("actor_id")]
+        amount = int(payload["gained"])
     else:
         return
     from . import typed_reactions
@@ -61,7 +63,7 @@ def recovery(engine, event_type: str, kwargs: dict) -> None:
             if subject is None or not subject.active:
                 continue
             engine._yang_recovery_event = {"kind": kind, "subject": target_id}
-            typed_reactions.on_creature_event(engine, subject, kind, by=engine.state.actors.get(kwargs.get("actor_id")),
+            typed_reactions.on_creature_event(engine, subject, kind, amount=amount, by=engine.state.actors.get(payload.get("by") or kwargs.get("actor_id")),
                                               source_id=engine._ext_recorded_event.source_definition_id)
     finally:
         engine._yang_recovery_event = prior

@@ -194,14 +194,14 @@
      "applies_to": "ally",
      "formula": "pb+key",
      "hostile_source_only": true,
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2565"
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2569"
     },
     {
      "type": "damage_modifier",
      "applies_to": "ally",
      "formula": "pb",
      "hostile_source_only": true,
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2565",
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2569",
      "only_damage_types": [
       "necrotic"
      ]

@@ -393,12 +393,12 @@
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "source": "reviewed",
     "targets": [],
-    "scope": "any_attack",
+    "scope": "attack_or_aspect_technique",
     "when": "hit",
     "optional": true,
     "limit": "none",
     "group": "",
-    "precondition": "a creature within 5 feet, hit with a qualifying close saber",
+    "precondition": "",
     "effects": [
      {
       "type": "if_adjacent",
@@ -411,6 +411,34 @@
         "max_size_larger": 1,
         "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:53",
         "on_fail": [
+         {
+          "type": "choose_effects",
+          "name": "Shove",
+          "count": 1,
+          "options": [
+           {
+            "label": "Push 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "direction": "away"
+             }
+            ]
+           },
+           {
+            "label": "Knock Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         },
          {
           "type": "mark",
           "mark": "Guard Pressured",
@@ -425,7 +453,12 @@
        }
       ]
      }
-    ]
+    ],
+    "scope_filter": {
+     "weapon_groups": [
+      "saber+light"
+     ]
+    }
    },
    "effects": [],
    "activation": {
@@ -440,7 +473,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "SABERS_BASE_SABER_LINE_METHOD": {
    "text_sha256": "0fdb27b4aefb21ff009c690d328312216c5bc12bbdfd9806d730fa5339b843af",
@@ -473,9 +507,6 @@
      "event": "own_hit",
      "by": "self",
      "weapon": true,
-     "with": [
-      "slashing"
-     ],
      "walked_ft": 5,
      "limit": "once_per_turn",
      "effects": [
@@ -510,6 +541,9 @@
         }
        ]
       }
+     ],
+     "aspects": [
+      "tianxia.aspect.sabers"
      ]
     }
    ],
@@ -552,9 +586,6 @@
      "event": "own_hit",
      "by": "self",
      "weapon": true,
-     "with": [
-      "slashing"
-     ],
      "limit": "once_per_turn",
      "while": "hard_draw_cut",
      "effects": [
@@ -564,6 +595,9 @@
        "inherit_damage_type": true,
        "formula": "pb"
       }
+     ],
+     "aspects": [
+      "tianxia.aspect.sabers"
      ]
     }
    ],
@@ -584,48 +618,65 @@
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#daybreak_seal": {
    "text_sha256": "61c3bc134762d268a51d5041753759da48abe5a199b00f54cbb005044638fc27",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "reviewed",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "hit",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "extra_cp": 2,
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Dawnmark",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "on_fail": [
+   "modifier": null,
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Dawnmark",
+     "on": "enemy",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Daybreak Seal: spend 2 CP",
+       "ways": [
+        [
          {
-          "type": "deny_teleport",
-          "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
-         },
-         {
-          "type": "deny_invisible",
-          "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
+          "resource_id": "resource:core.qi",
+          "amount": 2
          }
         ],
-        "on_success": []
-       }
-      ]
-     }
-    ]
-   },
-   "effects": [],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "wis",
+         "on_fail": [
+          {
+           "type": "deny_teleport",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn"
+          },
+          {
+           "type": "deny_invisible",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
-    "modifies": "Dawnmark",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": "2 CP on Dawnmark"

@@ -1,14 +1,16 @@
 """Shared parts that many powers print: one table per rule."""
 import pytest
 
-from combat import effect_cover, zones
+from combat import effect_cover, senses, typed_executor, typed_reactions, zones
 from combat.effect_eligibility import denied_types
 from combat.gate2_runtime_models import ActionIntent, Position
+from combat.source_expressions import cultivation_check_detail
 from combat.typed_executor import mark_condition_id
-from tests.foundation_fight import Fight
+from tests.foundation_fight import Fight, use as use_button
 from tests.h1_support import ALLY, FOE, ME, force_save, ready, script
 
 T, Q, B = "tianxia.talent.", "tianxia.subpath.qi.", "tianxia.subpath.body."
+SPIRIT = "tianxia.tradition.spirit."
 WALL = Q + "calligraphy_cultivator.feature.great_character"
 GREATBOW = Q + "star_piercing_greatbow_cultivator.feature."
 
@@ -225,3 +227,162 @@ def test_a_paid_rider_reaches_the_one_it_is_for(base, rider, button, cost, who, 
     bearer = f.e.state.actors[who]
     marks = [m.target_field for m in bearer.modifiers.values()] + [c.condition_id for c in bearer.conditions.values()]
     assert (before - f.pool("cp"), any(m.endswith(left) for m in marks)) == (cost, True), marks
+
+
+def test_readings_tell_the_printed_facts():
+    """Abilities that read a creature tell only the facts they print ("facts" of the read_creature effect)."""
+    for ability, button, wanted, untold in (
+            ("tianxia.origin_insight.triage_mind", "Triage Mind", ("half its HP or less", "under Poisoned"), "Armor Class"),
+            ("KARMA_BASE_LEDGER_EYE", "Ledger Eye", ("under Poisoned",), "HP"),
+            ("HUNGER_BASE_TASTE_THE_QI", "Taste the Qi", ("creature type", "under Poisoned"), "HP")):
+        f = Fight([ability])
+        f._give(FOE, {"type": "condition", "condition": "poisoned", "applies_to": "target"})
+        f.foe.current_hp = f.foe.maximum_hp // 3
+        f.e.state.current_actor_id = ME
+        ready(f.e)
+        before = len(f.e.events)
+        use_button(f.e, button, FOE)
+        told = " ".join(str(event.payload.get("log")) for event in f.e.events[before:])
+        assert all(fact in told for fact in wanted) and untold not in told, (ability, told)
+
+
+def held(who, ending):
+    return any(c.condition_id.split(".actor:")[0].endswith(ending) for c in who.conditions.values())
+
+
+def test_condition_answer_strikes_whoever_caused_it():
+    """Karmic Mirror: the foe that frightened an ally saves, and on a failure bears that same condition."""
+    f = Fight(["tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#karmic_mirror"], cl=15, qi=20)
+    f.e._apply_condition(f.foe, mark_condition_id("Debt Imprint", ME), "test", ME, expires_on="UNTIL_REMOVED", data={})
+    f.save(ALLY, "WIS", success=False, condition="frightened")
+    assert (held(f.foe, "frightened"), held(f.foe, "debt_imprint"), f.pool("qi")) == (True, False, 16)
+
+
+def test_one_printed_option_is_asked_once(monkeypatch):
+    """Candle Against the Dark spells its one option out in several entries; a player who passes is not asked again."""
+    f = Fight([SPIRIT + "candlemaker.feature.candle_against_the_dark"], cl=10, primary="Resonance", resonance=9)
+    f.e.typed_ask_reactors = {ME}
+    asked = []
+    monkeypatch.setattr(typed_reactions, "_consent", lambda engine, row, actor, moment, **more: asked.append(moment))
+    f.save(ME, "WIS", success=False, condition="frightened")
+    assert asked == ["D20_REROLL_SAVE"]
+
+
+def test_mark_spent_by_a_later_event_is_no_price_now():
+    """Wick of the Self places the mark that its own follow-up spends, so the button is there without a mark."""
+    f = Fight([SPIRIT + "candlemaker.feature.wick_of_the_self"], cl=10, primary="Resonance", resonance=9)
+    f.e.state.current_actor_id = ME
+    ready(f.e)
+    assert any(c.display_name == "Wick of the Self" for c in f.e.legal_candidates())
+
+
+def test_condition_bonus_reaches_every_ability_check():
+    """Festival of Ten Thousand Listeners: +2 on checks, which only the Qiweaving reader used to see."""
+    f = Fight(["tianxia.talent.scoundrel.reliances_reversals#counter_theft"], cl=15, focus=1)
+    f._give(ME, {"type": "condition", "condition": "festival", "applies_to": "target", "duration": {"kind": "minutes", "amount": 1},
+                 "condition_data": {"rule": {"check_bonus": {"ALL": 2}}}})
+    modifiers = []
+    for _ in range(2):
+        seen = len(f.e.events)
+        f.me.reaction_available = True
+        intent = f.e._active_intent = f._intent(FOE, ME)
+        typed_reactions.on_attacked(f.e, f.foe, f.me, {"attack_bonus": 9, "damage_type": "SLASHING", "reach_ft": 5}, intent)
+        modifiers += [e.payload["actor"]["modifier"] for e in f.e.events[seen:] if e.event_type == "CHECK_ROLLED"]
+        f.me.conditions = {}
+        f.me.resources["resource:core.martial_focus"] = 1
+    assert modifiers[0] == modifiers[1] + 2
+
+
+def test_repeated_save_of_an_area_is_offered_for_an_ally():
+    """Harangue: the frightened ally in the area saves again; the button used to look only at the user and one target."""
+    f = Fight(["tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue"], cl=15, focus=1)
+    f.e._apply_condition(f.ally, "condition:typed.frightened", "test", FOE, expires_on="UNTIL_REMOVED",
+                         data={"repeat_save": {"ability": "WIS", "dc": 1, "when": "end"}})
+    f.me_uses("Harangue")
+    assert not held(f.ally, "frightened")
+
+
+def test_a_sense_for_some_kinds_of_creature_shows_only_those():
+    """Ghost Sight reaches 60 feet, but only to spirits and the dead."""
+    f = Fight([SPIRIT + "exorcist.feature.ghost_sight_and_name_the_intruder"], cl=10)
+    reach = []
+    for kind in ("Humanoid", "Spirit"):
+        f.foe.creature_types = (kind,)
+        f.e._append_event("TURN_ENDED", "test", actor_id=ME, payload={})
+        reach.append(senses.reach(f.e, f.me, "spiritual_sense", f.foe))
+    assert reach == [0, 60]
+
+
+KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon." + w, "name": w, "quantity": 1} for w in ("qiang", "dao")]}}
+
+
+@pytest.mark.parametrize("ability,button,reaches", [
+    ("tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus", "Qiang (Spear) attack + Pinning Strike", True),
+    ("tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus", "Dao (Saber / Broadsword) attack + Pinning Strike", False),
+])
+def test_a_weapon_aspect_talent_reaches_that_weapons_plain_attack(ability, button, reaches):
+    """"On spear hit" is any hit with a spear; the talent used to reach only the Spear Aspect's own techniques."""
+    f = Fight([ability], qi=5, focus=1, cl=17, kit=KIT)
+    assert any(c.display_name.startswith(button) for c in f.e.legal_candidates()) == reaches
+
+
+def test_a_check_bonus_reaches_the_cultivation_check_it_names():
+    """Lotus Smoke gives +1 to Cultivation Checks; the name was lost on the way to the roll."""
+    rolled = []
+    for bonus in ({}, {"Cultivation Check": 1}):
+        f = Fight(["SPEAR_BASE_SPEAR_THRUST"], cl=10)
+        if bonus:
+            f.e._apply_condition(f.me, "condition:typed.zone_effect", "test", ME, expires_on="UNTIL_REMOVED", data={"rule": {"check_bonus": bonus}})
+        source = next(a.source_definition_id for a in f.e.action_catalog.values() if a.owner_id == ME)
+        rolled.append(cultivation_check_detail(f.e, f.me, {"pb": 4, "key_mod": 2}, 15, source)[0])
+    assert rolled[1].modifier == rolled[0].modifier + 1
+
+
+def test_a_ranged_only_rule_leaves_melee_attacks_alone():
+    """Cloud Shroud's wind hinders ranged attacks; the printed "ranged" used to be dropped on the way to the roll."""
+    f = Fight(["SPEAR_BASE_SPEAR_THRUST"], cl=10)
+    f.e._apply_condition(f.me, "condition:typed.zone_effect", "test", ME, expires_on="UNTIL_REMOVED",
+                         data={"rule": {"ranged_attacks_have": "DISADVANTAGE", "ranged_attacked_with": "ADVANTAGE"}})
+    modes = [str(f.e._attack_mode(a, b, ranged=ranged)).split(".")[-1] for a, b in ((f.me, f.foe), (f.foe, f.me)) for ranged in (True, False)]
+    assert modes == ["DISADVANTAGE", "NORMAL", "ADVANTAGE", "NORMAL"]
+
+
+def test_a_versatile_weapon_answers_to_the_word():
+    """Its printed property is "Versatile 1d10"; the die used to stay in the word, so Long Grip never reached it."""
+    f = Fight([T + "weapons.foundation_arsenal_mastery#shifting_grip_scripture"], cl=10, kit=KIT)
+    assert any(a.display_name == "Dao (Saber / Broadsword) attack (reach +5 ft)" for a in f.e.action_catalog.values())
+
+
+def test_a_bonus_kept_for_the_next_attack_outlives_the_instant_that_gave_it():
+    """Banked Ember: the flare's Fire damage waits for the bearer's next attack; an instant ability used to lose it at once."""
+    f = Fight([T + "fire.banked_ember"], cl=10, focus=1)
+    f.me_uses("Banked Ember: Plant in a creature or its weapon", target=ME)
+    f.me_uses("Banked Ember: Flare: Fire damage on the bearer's next attack", target=ME)
+    f.me_hits()
+    assert [e.payload["damage_type"] for e in f.e.events if e.event_type == "DAMAGE_COMMITTED"] == ["BLUDGEONING", "FIRE"]
+
+
+def test_an_answer_to_one_target_also_answers_a_weapon_attack():
+    """Subvert Harm: "alone" counts a technique's targets; a weapon attack has no technique in flight and has only one."""
+    f = Fight([T + "fate.words#subvert_harm"], cl=10, qi=10, focus=1)
+    f.foe_hits()
+    assert any(e.event_type == "SAVE_ROLLED" and "subvert_harm" in e.payload["reason"] for e in f.e.events)
+
+
+def test_a_teleport_out_of_an_area_is_answered_and_undone():
+    """Frozen River Reversal: a marked creature that teleports off the Lattice is back where it stood when its save fails."""
+    f = Fight(["ICE_BASE_CRYSTALLIZE_PATH", T + "ice.tactical_reactions_lattice_manipulation#frozen_river_reversal"], cl=10, qi=20)
+    start = f.foe.position
+    press(f, "Crystallize Path", at=(start.x, start.y))
+    away = start.model_copy(update={"x": start.x + 6})
+    action = next(a for a in f.e.action_catalog.values() if a.owner_id == FOE)
+    ended = []
+    for die in (20, 1):
+        f.foe.position, f.me.reaction_available = start, True
+        f.e._apply_condition(f.foe, mark_condition_id("Fracture Mark", ME), "test", ME, expires_on="UNTIL_REMOVED", data={"count": 1})
+        f.e._active_intent = f._intent(FOE, FOE)
+        script(f.e, [die, 4, 4, 4])
+        typed_executor.teleport_subject(typed_executor.Context(f.e, f.foe, action, away, {"numbers": {"pb": 4, "save_dc": 15}}, [f.foe], f.foe, {}), f.foe, away)
+        f.e._active_intent = None
+        ended.append(f.foe.position)
+    assert ended == [away, start]

@@ -98,20 +98,25 @@ def regain_reaction(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def with_reaction(ctx: Any, row: dict[str, Any]) -> None:
-    """What the Reaction (or, with ``economy`` "bonus_action", the Bonus Action) buys on the spot ("spend your restored Reaction to ...")."""
+    """What the Reaction (or, with ``economy`` "bonus_action", the Bonus Action) buys on the spot ("spend your restored Reaction to ...").
+    ``by`` "target": the chosen creature's own ("allies may use their Reactions to ...")."""
     from .typed_executor import run_effects
 
     held = row.get("economy", "reaction") + "_available"
-    if getattr(ctx.actor, held):
-        setattr(ctx.actor, held, False)
+    payer = ctx.target if row.get("by") == "target" else ctx.actor
+    if getattr(payer, held):
+        setattr(payer, held, False)
         run_effects(ctx, row["effects"])
 
 
 def _acting(engine: Any, foe: Any, of: str | None) -> set[str]:
-    """What the creature is in the middle of. ``of``: "technique": only a technique, or the attack one makes."""
+    """What the creature is in the middle of. ``of``: "technique": only a technique, or the attack one makes;
+    "teleport": only the teleport it has just made."""
     from .movement_steps import context
     from .typed_reactions import _source_attack_kinds, _typed
 
+    if of == "teleport":
+        return {"teleport"} if (getattr(engine, "_teleporting", None) or [None])[0] == foe.entity_id else set()
     technique, attack = getattr(engine, "_typed_pending_technique", None), getattr(engine, "_typed_pending_attack", None)
     acts = {"technique"} if technique and technique["actor"] == foe.entity_id else set()
     if attack and attack["attacker"] == foe.entity_id and not (
@@ -154,6 +159,14 @@ def fail_act(ctx: Any, row: dict[str, Any]) -> None:
         engine._typed_negated = {*engine._typed_negated, (attack["attacker"], attack["target"])}
     if "step" in acts:
         stop_movement(ctx, row)
+    if "teleport" in acts:
+        from . import zones
+
+        gone, foe.position = foe.position, engine._teleporting[1]
+        path = [gone.model_dump(mode="json"), foe.position.model_dump(mode="json")]
+        engine._append_event("MOVEMENT_COMMITTED", ctx.source, actor_id=foe.entity_id,
+                             payload={"destination": path[1], "path": path, "cost_ft": 0, "teleport": True, "forced": True})
+        zones.on_moved(engine, foe, gone, foe.position, forced=True)
     if "beginning" in acts:
         engine._act_beginning = "kept" if row.get("kept") else None
     if "check" in acts:
@@ -164,16 +177,61 @@ def fail_act(ctx: Any, row: dict[str, Any]) -> None:
                              payload={"log": f"{ctx.action.display_name}: what {foe.display_name} was doing fails."})
 
 
-def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None = None) -> bool | None:
+def _put_off(engine: Any, actor: Any, economy: str, candidate: Any) -> bool:
+    """A state whose rule ``puts_off`` acts holds this one back until the end of the creature's turn; it is over with that."""
+    from .condition_requirements import remove_instance
+    from .history_feed import note
+    from .typed_executor import condition_rule_instances
+
+    held = next((c for c, rule in condition_rule_instances(actor) if rule.get("puts_off")), None)
+    if held is None or economy not in ("ACTION", "BONUS_ACTION"):
+        return False
+    remove_instance(engine, actor, held.instance_id, held.source_definition_id)
+    actor.turn_flags["put_off"] = {"economy": economy, "source": candidate.source_definition_id, "targets": list(candidate.target_ids),
+                                   "destination": candidate.destination and candidate.destination.model_dump(mode="json")}
+    setattr(actor, economy.lower() + "_available", False)
+    note(engine, held.source_definition_id, actor, f"{actor.display_name}: {candidate.display_name} is held back until the end of the turn.")
+    return True
+
+
+def resume_put_off(engine: Any, actor: Any) -> None:
+    """The held-back act happens now, if it still can; otherwise it is lost and what it would have cost is kept."""
+    from .gate2_runtime_models import ActionIntent
+    from .history_feed import note
+    from .technique_interception import activation
+
+    kept = actor.turn_flags.pop("put_off", None)
+    if kept is None or not actor.active:
+        return
+    setattr(actor, kept["economy"].lower() + "_available", True)
+    candidate = next((c for c in engine.legal_candidates() if c.source_definition_id == kept["source"] and list(c.target_ids) == kept["targets"]
+                      and (c.destination and c.destination.model_dump(mode="json")) == kept["destination"]), None)
+    if candidate is None:
+        setattr(actor, kept["economy"].lower() + "_available", False)
+        note(engine, kept["source"], actor, f"{actor.display_name}: the held-back act is no longer possible and is lost.")
+        return
+    ending = engine._active_intent
+    intent = ActionIntent(intent_id=f"put-off:{engine.state.event_sequence}", reaction_decisions=ending.reaction_decisions if ending else (),
+                          **{key: getattr(candidate, key) for key in ("decision_id", "candidate_id", "state_version", "actor_id", "target_ids", "destination")})
+    action = engine.action_catalog[candidate.source_definition_id]
+    with activation(engine, actor, action, candidate, intent) as (action, candidate, canceled):
+        if not canceled and engine._resolve_action(actor, action, candidate, intent) is not False:
+            engine._run_final_riders("resolution_final", engine, actor, action, candidate, intent)
+
+
+def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None = None, candidate: Any = None) -> bool | None:
     """A creature is about to take an Action, a Bonus Action or a Reaction (creature_acts). False: it no longer happens, and what it
-    would have cost is lost. None: it no longer happens and costs nothing (fail_act "kept")."""
+    would have cost is lost. None: it no longer happens and costs nothing (fail_act "kept"). ``via`` is the button pressed."""
     from .typed_executor import condition_rules
     from .typed_reactions import dispatch_creature_reactions
 
+    if candidate is not None and _put_off(engine, actor, economy, candidate):
+        return None
+    via = candidate and candidate.source_definition_id  # the button pressed
     outer, engine._act_beginning, before = getattr(engine, "_act_beginning", None), actor.entity_id, engine.state.event_sequence
     try:
         dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"],
-                                    event={"actor": actor, "subject": actor, "source_id": source_id})
+                                    event={"actor": actor, "subject": actor, "source_id": source_id or via, "via": via})
         return None if engine._act_beginning == "kept" else engine.state.event_sequence == before or engine._act_beginning is not None and actor.active and not any(
             rule.get("no_actions") for rule in condition_rules(actor))
     finally:

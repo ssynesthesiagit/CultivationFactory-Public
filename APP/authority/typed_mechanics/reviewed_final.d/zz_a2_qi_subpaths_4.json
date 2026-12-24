@@ -197,7 +197,22 @@
      "area": {
       "shape": "line",
       "size_ft": 30,
-      "width_ft": 5
+      "width_ft": 5,
+      "printed_recipient_seal": {
+       "inclusive": true,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "051727216c7aff3af3c23b25a1bfdbdf7a73c56e2d9293c9896ef49a37bef230": "all"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
+       }
+      }
      },
      "duration": {
       "kind": "instantaneous"
@@ -247,7 +262,22 @@
      "area": {
       "shape": "line",
       "size_ft": 30,
-      "width_ft": 5
+      "width_ft": 5,
+      "printed_recipient_seal": {
+       "inclusive": true,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "861b6b218924c8c51b8a6d5c6c478cee2568e487c2308c2c7320e9e109e4cddb": "all"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
+       }
+      }
      },
      "duration": {
       "kind": "instantaneous"
@@ -295,23 +325,23 @@
     {
      "area": {
       "explicit_harmful_recipients": "every_creature",
+      "shape": "sphere",
+      "size_ft": 15,
       "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": true,
-        "choice": false,
-        "enemy": false,
-        "in_area": true,
-        "self": false
-       },
        "inclusive": true,
        "other_creatures": false,
+       "chosen": false,
        "payload_scopes": {
-        "cd5525312d5983be2be3bf72def8f523461c93432e08818fe6e641426b8370d2": "all"
+        "5c27ab9f5fd81f28401fbed1e836fa837deecdcdba9e28bff494d6d9137687b4": "all"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
        }
-      },
-      "shape": "sphere",
-      "size_ft": 15
+      }
      },
      "effects": [
       {
@@ -333,9 +363,9 @@
         },
         {
          "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9808",
          "type": "reaction_denied",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
         }
        ],
        "on_success": [
@@ -349,18 +379,71 @@
      "label": "Great Character of Storm"
     },
     {
-     "effects": [],
      "label": "Great Character of Gate",
-     "riders": [
-      "Create two linked Gate Characters in visible unoccupied spaces within range. The Gates: Must be within 120 feet of one another. Last until the start of your next turn. Occupy one 5-foot space each. A willing creature entering one Gate emerges in an unoccupied space adjacent to the other. A creature may use the Gate once per turn. The Gate cannot function through: A sealed Formation. A spatial lock. A planar boundary. An artifact effect preventing teleportation. If no legal arrival space exists, the creature is not transported."
-     ]
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Gate Character",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "triggers": [
+        {
+         "id": "gate",
+         "name": "through the Gate",
+         "who": "any",
+         "roster": "any",
+         "on": [
+          "enter"
+         ],
+         "effects": [
+          {
+           "type": "through_portal",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "open_far_end",
+       "range_ft": 120
+      }
+     ],
+     "area": {
+      "shape": "square",
+      "size_ft": 5,
+      "placed": true
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
     },
     {
      "label": "Great Character of Silence",
      "area": {
       "shape": "sphere",
       "size_ft": 15,
-      "placed": true
+      "placed": true,
+      "printed_recipient_seal": {
+       "inclusive": true,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "8e1751eece7bd8474ae4d588d7b2fc09269d563609960844ea90e681cc8ff2c8": "all"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
+       }
+      }
      },
      "duration": {
       "kind": "minutes",
@@ -377,15 +460,49 @@
          "who": "any",
          "name": "Great Character of Silence",
          "rule": {
-          "cant_hear": true
-         }
+          "cant_hear": true,
+          "silenced": true
+         },
+         "is": "not silence_pierced"
+        }
+       ],
+       "muffles": true,
+       "triggers": [
+        {
+         "id": "pierce",
+         "name": "Speak through the Silence",
+         "who": "any",
+         "roster": "any",
+         "on": [
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [],
+           "on_success": [
+            {
+             "type": "condition",
+             "condition": "silence_pierced",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "condition_data": {
+              "label": "Hears, speaks and uses audible techniques in the Silence"
+             }
+            }
+           ],
+           "harmful": false
+          }
+         ]
         }
        ]
       }
      ],
-     "riders": [
-      "Ordinary sound cannot be created. Ordinary sound cannot cross the boundary. Affected creatures cannot activate audible techniques. At the start of an affected creature’s turn, it may make a Charisma saving throw. Success: Until the start of its next turn, it may hear, speak, and activate audible techniques, but its sound still cannot cross the boundary."
-     ]
+     "riders": []
     }
    ],
    "area": null,
@@ -411,7 +528,7 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.heaven_s_script": {
    "text_sha256": "f7a7eb4977f0adf072a26ab4194b123e90df487360984ba447b6bc053058708b",
@@ -422,7 +539,22 @@
      "area": {
       "shape": "cylinder",
       "size_ft": 30,
-      "placed": true
+      "placed": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "718be5a4f45717fb19a5bacd1fb8c6b36885cf01afdf34add6600b7defbe5da5": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
+       }
+      }
      },
      "duration": {
       "kind": "rounds",
@@ -485,7 +617,22 @@
      "area": {
       "shape": "line",
       "size_ft": 60,
-      "width_ft": 10
+      "width_ft": 10,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "49f9bc1acec03eb7c1f66021d5fdb6295488668b0e01a3c74dfc55496e2db7cb": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
+       }
+      }
      },
      "duration": {
       "kind": "instantaneous"
@@ -540,23 +687,23 @@
     {
      "area": {
       "explicit_harmful_recipients": "every_creature",
+      "shape": "sphere",
+      "size_ft": 20,
       "printed_recipient_seal": {
-       "chosen": false,
-       "cues": {
-        "allies": true,
-        "choice": false,
-        "enemy": true,
-        "in_area": true,
-        "self": false
-       },
        "inclusive": false,
        "other_creatures": false,
+       "chosen": false,
        "payload_scopes": {
-        "40beda3194c97e7c6eca925e1faa775d3df1955c8c00db99a5bc1fbc4bf412b5": "hostile"
+        "c10430474afe0e8af83932bc713390bb43ac408c0091496ea729acd346dbaabd": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": true,
+        "choice": false,
+        "in_area": true,
+        "self": false
        }
-      },
-      "shape": "sphere",
-      "size_ft": 20
+      }
      },
      "effects": [
       {
@@ -579,7 +726,6 @@
         {
          "applies_to": "target",
          "duration": "until_end_of_next_turn",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9978",
          "type": "reaction_denied"
         }
        ],
@@ -588,9 +734,9 @@
          "type": "half_damage"
         },
         {
-         "applies_to": "target",
-         "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:9978",
          "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
          "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
@@ -600,11 +746,57 @@
      "label": "Heaven’s Fire"
     },
     {
-     "effects": [],
      "label": "Heaven’s Gate",
-     "riders": [
-      "Create two linked Gates in visible unoccupied spaces within 300 feet of one another. Duration: 1 minute Concentration: Required A willing creature entering one Gate emerges adjacent to the other. A creature may use Heaven’s Gate once per turn. The Gates cannot cross: A planar boundary. A sealed Formation. A spatial lock. An artifact effect explicitly preventing teleportation. At the start of each of your turns, move one Gate up to 30 feet to another legal space you can perceive."
-     ]
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Heaven’s Gate",
+       "duration": "concentration",
+       "triggers": [
+        {
+         "id": "gate",
+         "name": "through the Gate",
+         "who": "any",
+         "roster": "any",
+         "on": [
+          "enter"
+         ],
+         "effects": [
+          {
+           "type": "through_portal",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "open_far_end",
+       "range_ft": 300
+      },
+      {
+       "type": "state",
+       "name": "heavens_gate",
+       "applies_to": "self",
+       "duration": "concentration",
+       "label": "Heaven's Gate"
+      }
+     ],
+     "area": {
+      "shape": "square",
+      "size_ft": 5,
+      "placed": true
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     }
     },
     {
      "label": "Heaven’s Seal",
@@ -623,9 +815,21 @@
        "on_fail": [
         {
          "type": "condition",
+         "condition": "heavens_seal",
          "applies_to": "target",
-         "condition": "teleport_bound",
-         "duration": "until_end_of_next_turn"
+         "duration": "until_end_of_next_turn",
+         "condition_data": {
+          "label": "Heaven's Seal: no willing teleport, Incorporeal form, possession, Domain or Qi field",
+          "rule": {
+           "no_willing_teleport": true,
+           "bars_techniques": [
+            "possession"
+           ],
+           "bars_features": [
+            "field"
+           ]
+          }
+         }
         },
         {
          "type": "reaction_denied",
@@ -635,16 +839,30 @@
        ],
        "on_success": [
         {
+         "type": "condition",
+         "condition": "heavens_seal",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "condition_data": {
+          "label": "Heaven's Seal: cannot possess",
+          "rule": {
+           "bars_techniques": [
+            "possession"
+           ]
+          }
+         }
+        },
+        {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
      ],
-     "riders": [
-      "Choose one creature within range. It makes a Charisma saving throw. Failed Save: Until the end of its next turn: It cannot willingly teleport. It cannot become Incorporeal. It cannot activate a Domain or Qi field. It cannot take Reactions. It cannot possess another creature. Successful Save: It cannot take Reactions until the start of its next turn. It cannot possess another creature during that time. Heaven’s Seal suppresses activation. It does not automatically end an existing higher-authority Domain, permanent transformation, Secret Law, or artifact effect."
-     ]
+     "riders": []
     }
    ],
    "area": null,
@@ -671,7 +889,25 @@
     ]
    ],
    "use_limit": "text:once per scene",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Move one Gate 30 feet",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "move_mouth",
+       "name": "Heaven’s Gate",
+       "distance_ft": 30
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "heavens_gate",
+     "use_limit": "once_per_turn"
+    }
+   ]
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.living_character": {
    "text_sha256": "acf6970e2eb8c902015085a58f22ed99f7b33afb70c65ccd08bbebd076a6db9b",
@@ -833,33 +1069,51 @@
      "label": "Character of Mend",
      "effects": [
       {
-       "type": "healing",
-       "applies_to": "target",
-       "formula": "key_ability_modifier",
-       "dice_by_cl": [
-        [
-         1,
-         10,
-         1,
-         8
-        ],
-        [
-         11,
-         16,
-         2,
-         8
-        ],
-        [
-         17,
-         20,
-         3,
-         8
-        ]
+       "type": "if_target_state",
+       "states": [
+        "mended"
        ],
-       "dice": {
-        "count": 1,
-        "sides": 8
-       }
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           10,
+           1,
+           8
+          ],
+          [
+           11,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         }
+        },
+        {
+         "type": "condition",
+         "condition": "mended",
+         "applies_to": "target",
+         "duration": "until_end_of_current_turn",
+         "condition_data": {
+          "label": "Mended this turn"
+         }
+        }
+       ]
       }
      ],
      "target": {
@@ -898,6 +1152,102 @@
      "target": {
       "kind": "ally_or_self"
      }
+    },
+    {
+     "label": "Character of Light",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "target",
+       "light": {
+        "bright_ft": 20,
+        "dim_ft": 40,
+        "magical": true
+       },
+       "duration": {
+        "kind": "hours",
+        "amount": 1,
+        "concentration": false
+       }
+      },
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Character of Light",
+       "area": {
+        "shape": "sphere",
+        "size_ft": 20
+       },
+       "at_once": "pb",
+       "anchor_id": "target",
+       "inside": [
+        {
+         "id": "revealed",
+         "who": "any",
+         "is": "lower 1",
+         "name": "Character of Light",
+         "rule": {
+          "no_benefit_from": [
+           "invisible"
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "target": {
+      "kind": "ally_or_self"
+     },
+     "duration": {
+      "kind": "hours",
+      "amount": 1,
+      "concentration": false
+     }
+    },
+    {
+     "label": "Character of Light (a point)",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "name": "Character of Light",
+       "area": {
+        "shape": "sphere",
+        "size_ft": 20
+       },
+       "at_once": "pb",
+       "visual": {
+        "light": {
+         "bright_ft": 20,
+         "dim_ft": 40,
+         "magical": true
+        }
+       },
+       "inside": [
+        {
+         "id": "revealed",
+         "who": "any",
+         "is": "lower 1",
+         "name": "Character of Light",
+         "rule": {
+          "no_benefit_from": [
+           "invisible"
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "area": {
+      "shape": "sphere",
+      "size_ft": 20,
+      "placed": true
+     },
+     "duration": {
+      "kind": "hours",
+      "amount": 1,
+      "concentration": false
+     }
     }
    ],
    "area": null,
@@ -924,7 +1274,7 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

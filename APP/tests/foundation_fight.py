@@ -13,7 +13,9 @@
   f.heal(ALLY, 5) / f.temp(ALLY, 5)                        # I heal or shield somebody
   f.my_turn_ends(); f.next_round()
 With loud=True each call prints the events that followed. ME, ALLY, FOE are the fighters' ids; f.me, f.ally, f.foe the fighters."""
-from combat import typed_executor, typed_reactions
+from contextlib import contextmanager
+
+from combat import needle, typed_executor, typed_reactions
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
 from non_aspect_authority.foundation_features import features_for_stage
 from non_aspect_authority.foundation_mechanics import verified_foundation_records
@@ -27,9 +29,10 @@ class Fight:
         self.loud = loud
         cl = cl or (10 if isinstance(fid, list) else {"Refined": 10, "Perfected": 15}.get(stage, 9))  # the CL sets the stage
         if isinstance(fid, list):
+            allies = kw.pop("allies", [])
             pools = {name: kw.pop(name) for name in list(kw) if name not in DUEL}
             self.name = None
-            self.e = duel(fid, ally_mids=[], cl=cl, **kw)
+            self.e = duel(fid, ally_mids=allies, cl=cl, **kw)
             give(self.e, ME, **pools)
         else:
             self._foundation(fid, stage, held, cl, kw)
@@ -87,7 +90,30 @@ class Fight:
     def heal(self, who, amount): self.e.state.actors[who].current_hp -= amount; self._give(who, {"type": "healing", "flat": amount, "applies_to": "target"}); self.show("I heal")
     def temp(self, who, amount): self._give(who, {"type": "temp_hp", "flat": amount, "applies_to": "target"}); self.show("I give temporary HP")
     def my_turn_ends(self): self.e._append_event("TURN_ENDED", "test", actor_id=ME, payload={}); self.show("my turn ends")
-    def next_round(self): self.e.state.round_number += 1
+    def next_round(self):
+        self.e.state.round_number += 1
+        for who in self.e.state.actors.values():  # as each turn begins
+            who.turn_flags = {key: value for key, value in who.turn_flags.items() if "_round_" in key or key.startswith("once_per_round:")}
+
+@contextmanager
+def picking(*words):
+    """While it runs, whoever is asked picks the option that holds one of these words (each once), else what the computer picks."""
+    left, ask = list(words), needle.ask
+
+    def answer(engine, intent, key, actor, kind, options, **kw):
+        labels, chosen = kw.get("labels") or {}, []
+        for word in list(left):
+            fits = [option for option in options if word.lower() in str(labels.get(option, option)).lower() and option not in chosen]
+            if fits and len(chosen) < int(kw.get("maximum") or 1):
+                left.remove(word)
+                chosen.append(fits[0])
+        return chosen or ask(engine, intent, key, actor, kind, options, **kw)
+    needle.ask = answer
+    try:
+        yield
+    finally:
+        needle.ask = ask
+
 
 def foundation_fight_with(technique, *args, **kw):
     """A Fight whose user also knows one technique (None: just the Fight)."""

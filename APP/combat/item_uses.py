@@ -248,6 +248,7 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
         engine._apply_condition(holder, condition_id, source, holder.entity_id, expires_on="UNTIL_REMOVED",
                                 data={"label": f"{name}: Crack {count} of {limit}", "count": count}, unavoidable=True)
     typed_reactions.on_event(engine, {"kind": "cracked", **event})
+    typed_reactions.dispatch_creature_reactions(engine, holder, "cracked", source_id=weapon or None)
 
 
 def mend_crack(engine: Any, holder: Any, *, source: str) -> bool:
@@ -370,6 +371,25 @@ def suppressed(engine, owner_id, item_key, property_id):
          and (c.data or {}).get("property_id") == property_id)
         or item_key in (((c.data or {}).get("rule") or {}).get("items_suppressed") or ())
         for c in owner.conditions.values())
+
+
+def suppress_item(ctx, eff):
+    """One property of a magic item the target carries, picked by the user, does nothing for the row's duration."""
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_executor import run_effects
+
+    found = {f"{item['key']}|{prop['key']}": (item, prop) for item in carried_properties(ctx.engine, ctx.target) for prop in item["properties"]
+             if "members" not in prop}
+    if not found:
+        return
+    labels = {key: f"{item['name']}: {prop['name']}" for key, (item, prop) in found.items()}
+    picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "suppress_item", ctx.source, ctx.target.entity_id), ctx.actor, CHOICE + "suppress_item",
+                 list(found), labels=labels, name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: which property goes quiet?") \
+        if len(found) > 1 else list(found)
+    for key in picked[:1]:
+        item, prop = found[key]
+        run_effects(ctx, [{"type": "condition", "applies_to": "target", "condition": "hollowed_item", "duration": eff["duration"],
+                           "condition_data": {"label": f"Suppressed: {labels[key]}", "item_key": item["item_key"], "property_id": prop["key"]}}])
 
 
 def weapon_item(engine, actor, action):

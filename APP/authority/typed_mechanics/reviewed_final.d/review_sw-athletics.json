@@ -239,7 +239,7 @@
     "kind": "ranged",
     "special_attack": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop": {
    "text_sha256": "624eb15b92ea843766eacc5ef031429d757f491cc9504f1a5282281c71b9c4fb",
@@ -589,6 +589,10 @@
        ]
       },
       {
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
        "ability": "none",
        "applies_to": "target",
        "condition": "none",
@@ -635,18 +639,33 @@
     {
      "type": "on_event",
      "event": "own_kill",
-     "by": "self",
-     "limit": "once_per_turn",
-     "of": [
-      "tianxia.talent.axes.headsman_s_mandate_execution"
-     ],
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
        "resource_id": "resource:core.martial_focus",
        "flat": 1
+      },
+      {
+       "type": "state",
+       "name": "headsman_s_mandate",
+       "label": "Headsman's Mandate: one free Hewing Strike",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "free_use": [
+        {
+         "of": [
+          "Hewing Strike"
+         ],
+         "once": "turn"
+        }
+       ]
       }
+     ],
+     "by": "self",
+     "limit": "once_per_turn",
+     "of": [
+      "tianxia.talent.axes.headsman_s_mandate_execution"
      ]
     }
    ],
@@ -662,14 +681,21 @@
     "kind": "instant"
    },
    "target": {
-    "text": "a Bloodied or Bitten enemy in reach (or 30 ft via Qi/Spirit)"
+    "kind": "enemy",
+    "text": "a Bloodied or Bitten enemy in reach (or 30 ft via Qi/Spirit)",
+    "requires_state": "bloodied|marked bite"
    },
    "weapon_delivery": {
     "family": "axe",
     "kind": "melee",
     "special_attack": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "replaces_attack": true,
+   "range": {
+    "kind": "feet",
+    "feet": 30
+   }
   },
   "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm": {
    "text_sha256": "27da2e2728654a70cf4bfceb5057075a908e7508b189ea5ad05202b3e7827d5e",
@@ -781,15 +807,56 @@
      "count": 1,
      "on_hit": [
       {
-       "type": "save",
-       "ability": "wis",
-       "dc": "technique_save_dc",
-       "on_fail": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:151"
+       "type": "condition",
+       "condition": "standard_severed",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "condition_data": {
+        "label": "Standard severed: no war aura, no commands to its creatures",
+        "rule": {
+         "no_commands": true,
+         "auras_off": [
+          "warleader"
+         ]
+        }
+       }
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 99,
+       "range_ft": 60,
+       "within_ft_of_first": 30,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         }
+        },
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "frightened",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
       }
-     ],
-     "on_miss": [],
-     "origin": "model_v2"
+     ]
     }
    ],
    "activation": {
@@ -808,9 +875,16 @@
     "kind": "instant"
    },
    "target": {
-    "text": "an enemy banner, command focus, or war drum"
+    "kind": "enemy",
+    "text": "an enemy banner, command focus, or war drum",
+    "requires_state": "commanding"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "weapon_delivery": {
+    "family": "axe",
+    "kind": "melee",
+    "special_attack": true
+   }
   },
   "tianxia.talent.axes.split_the_shield_wall_split_hew": {
    "area": {
@@ -1172,52 +1246,7 @@
   },
   "tianxia.talent.axes.moon_cleaver_return_one_axe_opens_the_gate": {
    "text_sha256": "00befbf0d22d41012a041784894aecdb3542ea2fe5e2a2034c5cb4fda2673332",
-   "effects": [
-    {
-     "type": "extra_targets",
-     "count": 5,
-     "who": "hostile",
-     "range_ft": 120,
-     "exclude_self": true,
-     "legal_recipient": true,
-     "harmful": true,
-     "prefer": "all_hostile",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_ranged",
-       "count": 1,
-       "on_miss": [],
-       "on_hit": [
-        {
-         "type": "damage",
-         "weapon_damage": true
-        },
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "sides": 8
-         },
-         "damage_types": [
-          "slashing"
-         ],
-         "on_hit_bonus": null
-        },
-        {
-         "type": "mark",
-         "mark": "Bite",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_start_of_your_next_turn"
-         }
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1247,7 +1276,96 @@
     "kind": "thrown",
     "special_attack": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Moon-Cleaver Return",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 3
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 5,
+       "who": "hostile",
+       "range_ft": 120,
+       "exclude_self": true,
+       "legal_recipient": true,
+       "harmful": true,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_miss": [],
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          },
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 8
+           },
+           "damage_types": [
+            "slashing"
+           ],
+           "on_hit_bonus": null
+          },
+          {
+           "type": "mark",
+           "mark": "Bite",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "One Axe Opens the Gate",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "suppress_area",
+       "section": 15,
+       "check": {
+        "name": "Way of the Axe Check"
+       },
+       "until": "end_of_your_next_turn",
+       "lower_cl": true,
+       "wall_dice": {
+        "count": 12,
+        "sides": 10
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.axes.rending_hew_hew_bite": {
    "text_sha256": "0fcd07894e5c07fcf6fc1b151d82307fef5047339db398a0b4d94f935379d26a",
@@ -1798,6 +1916,48 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "structure_destroyed",
+     "by": "self",
+     "with": [
+      "axe"
+     ],
+     "effects": [
+      {
+       "type": "martial_focus_regain",
+       "applies_to": "self"
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "range_ft": 30,
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "attack",
+          "preview": {
+           "kind": "attack",
+           "group": "attack"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "its next attack roll",
+         "duration": "until_start_of_your_next_turn",
+         "origin": "model_v2"
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -1814,7 +1974,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": null,
    "range": null,
    "area": null,
@@ -1826,31 +1986,101 @@
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#gate_splitting_blow": {
    "text_sha256": "12a5c72756bb55e118977656a9778546f9a31e12fcc1c92960533592907d3d0c",
    "modifier": null,
-   "effects": [
-    {
-     "type": "rider",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:108",
-     "origin": "review sw-athletics"
-    }
-   ],
+   "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Against objects, doors, constructs, or Barriers"
+    "trigger": null
    },
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "replaces_attack": true,
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   },
+   "options": [
+    {
+     "label": "Split the Chain",
+     "target": {
+      "kind": "ally_or_self"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "ally",
+       "conditions": [
+        "restrained",
+        "grappled"
+       ],
+       "select": "any",
+       "count": "all",
+       "on_success": "end",
+       "check": {
+        "name": "Way of the Axe Check"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard": {
    "text_sha256": "fc8b021c07405b0c70c35c232f3f6a0956e46f505645d1b84b8f538750d0bd01",
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 6,
+     "range_ft": 120,
+     "requires_state": "commanding",
+     "harmful": true,
+     "prefer": "all_hostile",
+     "effects": [
+      {
+       "type": "aspect_check",
+       "name": "Way of the Axe Check",
+       "dc_of": "target_save_dc",
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "standard_severed",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "condition_data": {
+          "label": "Standard severed: no war aura, no commands to its creatures",
+          "rule": {
+           "no_commands": true,
+           "auras_off": [
+            "warleader"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -1861,11 +2091,7 @@
     "feet": 120,
     "kind": "feet"
    },
-   "area": {
-    "shape": "special",
-    "size_ft": null,
-    "text": "up to six visible banners, command standards, formation pennants, or signal drums"
-   },
+   "area": null,
    "cost": [
     [
      {
@@ -1887,7 +2113,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.lodged_axe_pull_returning_axe_line_cast": {
    "text_sha256": "522d5f377e0cf01411adeef59050ae837cf9637a6ac284618027b993cab5d4a0",
@@ -1978,21 +2204,71 @@
      }
     ]
    ],
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "end_effect",
-     "applies_to": "ally",
-     "conditions": [
-      "restrained",
-      "grappled"
-     ],
-     "select": "any",
-     "count": "all",
-     "on_success": "end",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:149"
+     "label": "Cut a passage",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "self",
+       "zone_spec": {
+        "name": "Root-Hewing Passage",
+        "shape": "line",
+        "size_ft": 30,
+        "width_ft": 15,
+        "centered_on_self": false,
+        "inside": [
+         {
+          "id": "lane",
+          "who": "any",
+          "name": "Root-Hewing Passage",
+          "rule": {
+           "ignore_difficult": true
+          }
+         }
+        ],
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      },
+      {
+       "type": "suppress_area",
+       "lane": "root-hewing passage",
+       "check": {
+        "name": "Way of the Axe Check"
+       },
+       "until": "end_of_your_next_turn",
+       "lower_cl": true
+      }
+     ]
+    },
+    {
+     "label": "Cut somebody free",
+     "target": {
+      "kind": "ally_or_self"
+     },
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "ally",
+       "conditions": [
+        "restrained",
+        "grappled"
+       ],
+       "select": "any",
+       "count": "all",
+       "on_success": "end"
+      }
+     ]
     }
    ],
-   "options": [],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -2005,7 +2281,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5

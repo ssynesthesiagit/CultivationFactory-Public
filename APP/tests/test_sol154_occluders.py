@@ -11,6 +11,7 @@ from combat.tabletop_service import TabletopService
 from combat.tabletop import normalize_map, to_battlefield, BAMBOO
 from combat.terrain_occlusion import CELL_POLICY, CROSS_POLICY, cross_hit
 from tests.h1_support import ROOT
+from tests.persistence_support import replays
 
 
 def grid(cells=((2, 2),), mode='centerline', kind='SIGHT_BLOCKED', **span):
@@ -208,6 +209,6 @@ def test_bamboo_road_table_perception_commit_reload_and_policy(tmp_path):
     loaded=CombatService(ROOT,tmp_path)._load_session(mid)
     assert loaded.engine.grid.occluder_policy==CROSS_POLICY
     assert loaded.engine.grid.centerline_cells==e.grid.centerline_cells
-    assert loaded.verify()['status']==loaded.mechanical.replay()['status']=='PASS'
+    assert replays(loaded)
     fresh=TabletopService(CombatService(ROOT,tmp_path),tmp_path).state(mid,fog=True)
     assert fresh['terrain_occlusion_policy']==CROSS_POLICY

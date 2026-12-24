@@ -523,6 +523,26 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "ally",
+     "while": "sovereign_needle_incarnation",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 60,
+       "count": 1,
+       "effects": [
+        {
+         "type": "use_now",
+         "of": "TAL_FENCING_FEINT"
+        }
+       ]
+      }
+     ]
     }
    ],
    "modifier": null,

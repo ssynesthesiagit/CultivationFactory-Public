@@ -173,34 +173,7 @@
   },
   "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer": {
    "text_sha256": "6b1315c52e6e76ace43deea05cf195d46f41af763882ebe7a6df5f69840ca23d",
-   "effects": [
-    {
-     "type": "on_event",
-     "event": "spend_mark",
-     "by": "self",
-     "mark": "Faultline Mark",
-     "limit": "once_per_round",
-     "effects": [
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "within_ft_of_first": 5,
-       "exclude_first": true,
-       "effects": [
-        {
-         "type": "mark",
-         "mark": "Faultline Mark",
-         "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_your_next_turn"
-         }
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -243,7 +216,8 @@
         {
          "type": "if_target_state",
          "states": [
-          "near glass surface"
+          "near glass surface",
+          "covered"
          ],
          "effects": [
           {

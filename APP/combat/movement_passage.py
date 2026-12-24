@@ -15,6 +15,7 @@ movement_pass_through hook (combat/ext/__init__.py), which is default-inert.
 """
 from . import relations
 from .dynamic_size import CATEGORIES, current_category
+from .source_compilation import has_trait
 
 
 # Named conditions that are the Incapacitated condition or include it (Paralyzed, Petrified, Stunned and
@@ -48,7 +49,7 @@ def passable(engine, mover, other):
     """
     if other.entity_id == mover.entity_id:
         return False
-    if relations.relation(engine, mover, other) == relations.ALLY:
+    if relations.relation(engine, mover, other) == relations.ALLY or has_trait(engine, mover, "crosses_creatures"):
         return True
     if incapacitated(other) or current_category(engine, other) == 'Tiny':
         return True

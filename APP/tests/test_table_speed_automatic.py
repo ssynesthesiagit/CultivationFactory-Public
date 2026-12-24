@@ -11,10 +11,10 @@ from fastapi.testclient import TestClient
 from agent_seats import SeatRunner
 from app.api import create_app
 from app.core import Settings
-from combat.gate3_storage import Gate3InjectedCrash
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tools.table_speed_probe import ROOT, fixture
+from tests.persistence_support import replays, stopped_halfway
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ def finish(combat, mid, ai):
 
 def verified(combat, mid):
     session = combat._load_session(mid)
-    assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     return session.engine.state.model_dump(mode="json")
 
 
@@ -227,16 +227,12 @@ def test_writer_race_during_decision_discards_session_and_reacquires(tmp_path, m
         assert (combat._match_dir(mid) / name).read_bytes() == (ordinary._match_dir(mid) / name).read_bytes()
 
 
-def test_crash_after_prepare_reacquires_through_verified_recovery(tmp_path):
+def test_a_step_stopped_halfway_is_finished_before_the_seat_goes_on(tmp_path):
     combat, table, mid, ai = boundary(tmp_path)
     session = combat._load_session(mid)
     choice = combat.controller.choose_primary_action(combat.ai_decision_context(session))
-    def crash(stage, detail):
-        if stage == "after_prepare_flush":
-            raise Gate3InjectedCrash(stage)
-    with pytest.raises(Gate3InjectedCrash):
-        session.execute_controller_choice(choice, controller=combat.controller,
-            policy_library=combat.policies, failure_injector=crash)
+    with stopped_halfway():
+        session.execute_controller_choice(choice, controller=combat.controller, policy_library=combat.policies)
     fresh = CombatService(ROOT, tmp_path)
     table = TabletopService(fresh, tmp_path)
     runner = SeatRunner(table, background=False)

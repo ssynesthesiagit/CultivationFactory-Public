@@ -345,6 +345,46 @@
        "once": "turn"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "while": "ninefold_court",
+     "limit": "once_per_turn",
+     "of": [
+      "FORMATIONS_BASE_LOCKING_GATE",
+      "FORMATIONS_BASE_SENSING_EYE",
+      "FORMATIONS_BASE_VEILED_ROAD",
+      "FORMATIONS_BASE_NOURISHING_CYCLE",
+      "FORMATIONS_BASE_SUPPRESSING_VEIN",
+      "FORMATIONS_BASE_KILLING_LINE",
+      "tianxia.talent.formations.new_pattern_layers_layering#binding_array",
+      "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern"
+     ],
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "in_my_zone": true,
+       "range_from_user": false,
+       "sight": false,
+       "prefer": "hostile_or_decline",
+       "choice_name": "Moving Node",
+       "choice_prompt": "Court of the Ninefold Array: choose the enemy whose space the moving Node passes through",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -2309,7 +2349,33 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "FORMATIONS_BASE_PREPARED_ARRAY"
+     ],
+     "set": {
+      "area": {
+       "shape": "sphere",
+       "size_ft": 40,
+       "size_ft_by_cl": [
+        [
+         1,
+         9,
+         40
+        ],
+        [
+         10,
+         20,
+         50
+        ]
+       ],
+       "centered_on_self": true
+      }
+     }
+    }
+   ]
   },
   "tianxia.talent.formations.node_mastery_sect_infrastructure#eye_of_the_formation_master": {
    "text_sha256": "2efb33fc8b0efdcc894b7243f50b7151ac263dc59d7fe87e33ca7dac9a3f3fe9",
@@ -2974,7 +3040,8 @@
      "result": "is inscribed",
      "added_to": "FORMATIONS_BASE_SET_ARRAY",
      "count": 3,
-     "lasting": "one_minute"
+     "lasting": "one_minute",
+     "applies_to": "self"
     },
     {
      "type": "choose_effects",
@@ -3099,410 +3166,8 @@
         }
        ]
       }
-     ]
-    },
-    {
-     "type": "choose_effects",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 3,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "choose_effects",
-     "name": "Diagram Element",
-     "result": "answers the diagram",
-     "count": 1,
-     "options": [
-      {
-       "label": "Acid",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "acid"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Cold",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "cold"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Fire",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "fire"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Lightning",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Thunder",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "thunder"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Necrotic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "necrotic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Radiant",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "radiant"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Poison",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "poison"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Psychic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "psychic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 3,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Diagram Element",
-     "result": "answers the diagram",
-     "count": 1,
-     "options": [
-      {
-       "label": "Acid",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "acid"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Cold",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "cold"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Fire",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "fire"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Lightning",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Thunder",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "thunder"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Necrotic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "necrotic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Radiant",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "radiant"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Poison",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "poison"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Psychic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "psychic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 3,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Diagram Element",
-     "result": "answers the diagram",
-     "count": 1,
-     "options": [
-      {
-       "label": "Acid",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "acid"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Cold",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "cold"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Fire",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "fire"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Lightning",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Thunder",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "thunder"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Necrotic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "necrotic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Radiant",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "radiant"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Poison",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "poison"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Psychic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "psychic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      }
-     ]
+     ],
+     "applies_to": "self"
     },
     {
      "type": "state",
@@ -3510,141 +3175,6 @@
      "applies_to": "self",
      "duration": "one_minute",
      "label": "Formation Array"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Pattern Layers",
-     "result": "is inscribed",
-     "added_to": "FORMATIONS_BASE_SET_ARRAY",
-     "count": 3,
-     "lasting": "one_minute"
-    },
-    {
-     "type": "choose_effects",
-     "applies_to": "self",
-     "name": "Diagram Element",
-     "result": "answers the diagram",
-     "count": 1,
-     "options": [
-      {
-       "label": "Acid",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "acid"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Cold",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "cold"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Fire",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "fire"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Lightning",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Thunder",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "thunder"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Necrotic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "necrotic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Radiant",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "radiant"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Poison",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "poison"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      },
-      {
-       "label": "Psychic",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "psychic"
-         ],
-         "duration": "one_minute"
-        }
-       ]
-      }
-     ]
     },
     {
      "type": "state",
@@ -3678,6 +3208,20 @@
         "Sealing Gate"
        ],
        "once": "turn"
+      },
+      {
+       "of": [
+        "Locking Gate",
+        "Sensing Eye",
+        "Veiled Road",
+        "Nourishing Cycle",
+        "Suppressing Vein",
+        "Killing Line",
+        "Binding Array",
+        "Sealing Gate"
+       ],
+       "once": "turn",
+       "state": "third_layer"
       }
      ]
     }
@@ -3745,6 +3289,32 @@
        "applies_to": "self",
        "distance_ft": 120,
        "where": "sovereign of the world-diagram"
+      }
+     ]
+    },
+    {
+     "name": "Pulse the third Layer",
+     "state": "world_diagram",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "third_layer",
+       "label": "Third Layer ready to Pulse",
+       "applies_to": "self",
+       "duration": "end_of_current_turn"
       }
      ]
     }
@@ -4002,7 +3572,8 @@
        "allies": true,
        "where": {
         "subject": "inside array",
-        "actor": "not inside array"
+        "actor": "not inside array",
+        "alone": true
        }
       }
      },
@@ -5166,7 +4737,10 @@
     "modifies": null,
     "trigger_reading": {
      "kind": "technique_targets",
-     "includes_self": true
+     "includes_self": true,
+     "where": {
+      "alone": true
+     }
     }
    },
    "range": {
@@ -5471,7 +5045,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.talent.equipment.hidden_brigandine_assassin_robe": {
    "text_sha256": "9ff4c28d59b452c3a6500ce795f9367fe607110c411c37917b33b3d602fa3ebc",
@@ -6956,8 +6531,7 @@
         {
          "type": "movement",
          "applies_to": "self",
-         "distance_ft": "speed",
-         "no_opportunity_attacks": true
+         "distance_ft": "speed"
         }
        ]
       },
@@ -8346,7 +7920,14 @@
        "resource_id": "resource:named.fount_of_life",
        "bonus": "10*cl",
        "duration": "one_hour"
-      },
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "limit": "once_per_long_rest",
+     "effects": [
       {
        "type": "healing",
        "applies_to": "self",
@@ -8806,7 +8387,14 @@
      "Read the Pulse",
      "Mend the Pulse",
      "Borrowed Breath",
-     "Purify the Pulse"
+     "Purify the Pulse",
+     "Life Initiation",
+     "Reopen the Living Meridian",
+     "Wound Memory Suturing",
+     "Fount of Life",
+     "Latent Healing",
+     "One-Breath Resuscitation",
+     "Yellow-Spring Refusal Seal"
     ],
     "scope": "named",
     "when": "use",
@@ -9045,7 +8633,14 @@
        "condition_label": "Consensus Lie: a shared False Premise",
        "applies_to": "target",
        "duration": "concentration",
-       "rule": {}
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie"
+         ]
+        }
+       }
       }
      ],
      "on_success": [],
@@ -9181,29 +8776,6 @@
    "target": {
     "text": "up to PB enemies (or one boss)"
    },
-   "automation_coverage": "FULL"
-  },
-  "TAL_ILLUSION_PREMISE_CHAIN": {
-   "text_sha256": "dd7206a87a4027954039a993522cb26f41626e3b7e8c0f5288d83956abbc3b9e",
-   "effects": [],
-   "modifier": null,
-   "activation": {
-    "economy": "passive",
-    "trigger": "Once per round when you trigger a Misdirection Response against a creature",
-    "requirement": null,
-    "source": "model_v2",
-    "modifies": "Misdirection Response"
-   },
-   "range": null,
-   "area": null,
-   "cost": [],
-   "use_limit": null,
-   "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
-   },
-   "target": null,
    "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.sensory_aura_tactical_illusions": {
@@ -10334,7 +9906,7 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "weapon",
+     "attack_kind": "weapon_ranged",
      "count": 1,
      "shield_disc": 1,
      "on_hit": [
@@ -11703,7 +11275,8 @@
      "includes_self": true,
      "range_ft": 60,
      "where": {
-      "by": "enemy"
+      "by": "enemy",
+      "alone": true
      }
     },
     "trigger_events": null,
@@ -12174,8 +11747,12 @@
     "requirement": null,
     "source": "model_v2",
     "trigger_reading": {
-     "kind": "own_hit",
-     "requires_mark": "Fracture Mark"
+     "kind": "creature_hit",
+     "range_ft": 120,
+     "requires_mark": "Fracture Mark",
+     "where": {
+      "by": "team"
+     }
     }
    },
    "range": null,
@@ -12608,7 +12185,62 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Frozen River Reversal: it teleported",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 3
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "activation": {
+      "economy": "reaction",
+      "trigger": "When a creature bearing your Fracture Mark teleports off your Lattice",
+      "trigger_reading": {
+       "kind": "teleported",
+       "range_ft": 120,
+       "requires_mark": "Fracture Mark",
+       "where": {
+        "subject": "left frost lattice"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "fail_act",
+         "of": "teleport"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "cold"
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
   },
   "TAL_ICE_MIRROR_SLICK_FLOOR": {
    "text_sha256": "caa7bc4a9c381961f72767094433f90b97540441b685b3659c587dd097a24c81",
@@ -12630,7 +12262,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -13653,7 +13285,8 @@
         "preview": {
          "kind": "save",
          "group": "your next acrobatics check or dexterity saving throw against a visible foe"
-        }
+        },
+        "next": true
        }
       }
      ]
@@ -14239,7 +13872,8 @@
          "abilities": []
         }
        },
-       "reading": "Allies have +1 AC and Advantage against being moved or knocked Prone."
+       "reading": "Allies have +1 AC and Advantage against being moved or knocked Prone.",
+       "is": "not flying"
       }
      ],
      "triggers": [
@@ -14291,7 +13925,8 @@
          ],
          "recipient_text": "Enemies starting their turn grounded inside the Court make a Strength saving throw."
         }
-       ]
+       ],
+       "is": "not flying"
       }
      ]
     }
@@ -14436,7 +14071,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -14482,21 +14117,7 @@
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation": {
    "text_sha256": "f3dec67cb70756a24a535d65a66c62f22c4437ca2d62c3feee096e5e38385c36",
    "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Humble Wall",
-     "Earthbind Line",
-     "Sink the Wheel-Rut"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -14515,7 +14136,8 @@
    "target": null,
    "notes": [
     "Not typed in this row: Buried Foundation Remembers (CL 12+) (authority/bible/02_aspects_of_the_dao/22_earth.md:112)."
-   ]
+   ],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.earth.sinking_foot_rebuke_earth_response": {
    "text_sha256": "68c8e07eaeb83a8b1acb55bb84eeb89dc4f650b72e8a963270a26ab6c99867b0",
@@ -14612,16 +14234,60 @@
      "type": "save",
      "ability": "cha",
      "dc": "technique_save_dc",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "model_v2"
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "fail_act"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       }
+      }
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
     "trigger": "When a foe on your Foundation tries to teleport, burrow, or phase out",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "modifies": null,
+    "trigger_reading": [
+     {
+      "kind": "technique_used",
+      "range_ft": 1000,
+      "where": {
+       "by": "enemy",
+       "actor": "inside set foundation",
+       "carries": [
+        "teleport",
+        "swap_places",
+        "spatial_absence",
+        "incorporeal"
+       ]
+      }
+     },
+     {
+      "kind": "leaves_space",
+      "range_ft": 1000,
+      "where": {
+       "by": "enemy",
+       "actor": "inside set foundation",
+       "gait": [
+        "burrow"
+       ]
+      }
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -14640,7 +14306,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fate.words_action_30_ft_unique#curse_word": {
    "text_sha256": "207f6f6be2e61f168b08952c75e02113b612342c0cae9518f9c61df648575d18",

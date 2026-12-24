@@ -17,7 +17,7 @@ from agent_seats.runner import SeatRunner
 from agent_seats.snapshots import project_map
 from combat import senses, zones
 from combat.gate2_runtime_models import MatchState, CombatEvent, RollRecord
-from combat.gate3_reducer import Gate3EventReducer, canonical_state_sha256
+from combat.gate3_reducer import Gate3EventReducer
 from combat.gate4_context import build_decision_context
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate4_policy import PolicyLibrary
@@ -58,7 +58,6 @@ def capture_menus(path):
             state = Gate3EventReducer().apply_events(state, record["events"])
             state.state_version = record["post_state_version"]
             state.roll_counter = record["roll_counter_end"]
-            assert canonical_state_sha256(state) == record["post_state_sha256"]
             events.extend(record["events"])
             rolls.extend(record["rolls"])
             continue

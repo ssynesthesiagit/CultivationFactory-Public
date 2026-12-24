@@ -33,7 +33,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Sacral Opening",
@@ -51,12 +51,105 @@
      },
      "effects": [
       {
+       "type": "if_state",
+       "names": [
+        "crown_opening"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "if_state",
+         "states": [
+          "with 1000 soul_fragment"
+         ],
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Gate Mirror: your Soul Fragment holds one other opening",
+           "count": 1,
+           "options": [
+            {
+             "label": "Keep Root Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.solar_opening",
+                "state.heart_opening"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            },
+            {
+             "label": "Keep Solar Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.root_opening",
+                "state.heart_opening"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            },
+            {
+             "label": "Keep Heart Opening",
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "self",
+               "conditions": [
+                "state.root_opening",
+                "state.solar_opening"
+               ],
+               "select": "any",
+               "count": "all"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "end_effect",
+           "applies_to": "self",
+           "conditions": [
+            "state.root_opening",
+            "state.solar_opening",
+            "state.heart_opening"
+           ],
+           "select": "any",
+           "count": "all"
+          }
+         ]
+        }
+       ]
+      },
+      {
        "type": "state",
        "name": "sacral_opening",
        "label": "Sacral Opening",
        "applies_to": "self",
        "duration": {
         "kind": "scene"
+       },
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened",
+          "emotional_domination",
+          "emotional_corruption"
+         ]
+        }
        }
       },
       {
@@ -65,23 +158,6 @@
        "duration": "until_end_of_scene",
        "no_oa": "none",
        "requires_mark": "Resonance"
-      },
-      {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "charmed",
-         "frightened",
-         "emotional_domination"
-        ]
-       },
-       "on": "saves against imposed emotion",
-       "duration": {
-        "kind": "scene"
-       }
       },
       {
        "type": "on_event",

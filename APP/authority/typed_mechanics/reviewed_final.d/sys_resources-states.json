@@ -762,10 +762,28 @@
    },
    "effects": [
     {
-     "type": "gain_resource",
+     "type": "state",
+     "name": "roaring_reservoir_shout",
+     "label": "Roaring Reservoir: the next Shout costs no Focus",
      "applies_to": "self",
-     "flat": 1,
-     "resource_id": "resource:core.martial_focus"
+     "duration": "until_end_of_turn",
+     "free_use": [
+      {
+       "of": [
+        "Focusing Cry",
+        "Rallying Speech",
+        "Harangue",
+        "Rousing Claxon",
+        "Frightful Roar",
+        "Recall Spirit",
+        "Thunder Banner Cry",
+        "Darklands Cry"
+       ],
+       "once": "turn",
+       "costless": true,
+       "keep_economy": true
+      }
+     ]
     },
     {
      "type": "condition",
@@ -1068,7 +1086,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "free": true
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat": {
@@ -1472,6 +1490,12 @@
      "resource_id": "resource:named.momentum_mark"
     },
     {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.momentum_mark",
+     "flat": 1
+    },
+    {
      "type": "state",
      "name": "warleader_standard",
      "label": "Standard raised",
@@ -1741,22 +1765,7 @@
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "resonance",
-      "amount": 4,
-      "amount_formula": null
-     }
-    ],
-    [
-     {
-      "resource": "sorrow_burden",
-      "amount": 2,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -1767,7 +1776,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Divide the Pain",
@@ -1801,6 +1810,98 @@
       {
        "type": "redirect_damage_to_self",
        "half": true
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "vessel_of_ten_thousand_sorrows"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": 1,
+         "range_ft": 30,
+         "exclude_self": false,
+         "choice_name": "Mourning Field: Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb+key"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hold the Door: charm, fear or possession waits",
+     "after": "condition_applied",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally within 30 feet becomes Charmed, Frightened or possessed",
+      "trigger_reading": {
+       "kind": "ally_condition_gained",
+       "range_ft": 30,
+       "conditions": [
+        "charmed",
+        "frightened",
+        "possessed"
+       ]
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "resonance",
+        "amount": 4
+       }
+      ],
+      [
+       {
+        "resource": "sorrow_burden",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "ally",
+       "conditions": [
+        "charmed",
+        "frightened",
+        "possessed"
+       ],
+       "on_success": "suppress",
+       "until": "target"
+      },
+      {
+       "type": "if_state",
+       "names": [
+        "vessel_of_ten_thousand_sorrows"
+       ],
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": 1,
+         "range_ft": 30,
+         "exclude_self": false,
+         "choice_name": "Mourning Field: Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb+key"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -1957,7 +2058,95 @@
         "obsession",
         "identity_confusion"
        ],
-       "choose_instance": true
+       "choose_instance": true,
+       "restored_by": null,
+       "else_save": true
+      },
+      {
+       "type": "paid_option",
+       "name": "Devotion Release: heal",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:named.devotion",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "ally",
+         "formula": "key_ability_modifier"
+        }
+       ]
+      },
+      {
+       "type": "paid_option",
+       "name": "Devotion Release: move",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:named.devotion",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "ally",
+         "mode": "move",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true,
+         "optional": true
+        }
+       ]
+      },
+      {
+       "type": "paid_option",
+       "name": "Devotion Release: +1 to INT, WIS and CHA saves",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:named.devotion",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "save_bonus",
+         "applies_to": "ally",
+         "flat": 1,
+         "abilities": [
+          "INT",
+          "WIS",
+          "CHA"
+         ],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Bear It With Me",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "frightened",
+        "charmed",
+        "captivated",
+        "grief",
+        "despair",
+        "emotional_corruption"
+       ],
+       "select": "hostile",
+       "choose_instance": true,
+       "on_success": "take"
       },
       {
        "type": "paid_option",
@@ -2062,7 +2251,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.heartbinder.feature.chain_of_devotion": {
    "text_sha256": "6b369877b77ece51228e6f91afbc6e73f6fd04f28892a33671b5e5bb76b97f39",
@@ -2072,46 +2261,7 @@
     "concentration": true,
     "text": "The scene"
    },
-   "effects": [
-    {
-     "type": "state",
-     "name": "chain_of_devotion",
-     "label": "Devotion Chain",
-     "applies_to": "self",
-     "duration": "special"
-    },
-    {
-     "type": "save_bonus",
-     "applies_to": "self",
-     "flat": 1,
-     "abilities": [
-      "INT",
-      "WIS",
-      "CHA"
-     ],
-     "duration": "special"
-    },
-    {
-     "type": "extra_targets",
-     "count": "pb",
-     "who": "ally",
-     "range_ft": 60,
-     "effects": [
-      {
-       "type": "save_bonus",
-       "applies_to": "target",
-       "flat": 1,
-       "abilities": [
-        "INT",
-        "WIS",
-        "CHA"
-       ],
-       "duration": "special"
-      }
-     ],
-     "requires_mark": "Vow Mark"
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "action",
     "modifies": null,
@@ -2130,33 +2280,201 @@
    "target": {
     "text": "Up to your Proficiency Bonus willing creatures bearing your Vow Mark, including yourself"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "answers": [
     {
-     "name": "Chain of Devotion: Take Half the Damage",
+     "name": "Devotion Chain: take half the damage",
+     "lent_to": "chain_link",
      "activation": {
       "economy": "reaction",
+      "trigger": "Another linked creature within 60 feet takes damage",
       "trigger_reading": {
        "kind": "ally_damaged",
        "range_ft": 60,
-       "requires_mark": "Vow Mark",
-       "mark_on": "subject",
-       "any_subject": true
-      },
-      "trigger": "A linked creature within 60 feet takes damage"
+       "where": {
+        "subject": "chain_link",
+        "self": "chain_link"
+       }
+      }
      },
-     "cost": [],
+     "use_limit": "once per round",
      "effects": [
       {
        "type": "redirect_damage_to_self",
        "half": true
       }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "label": "Hold the Chain yourself (Concentration)",
+     "effects": [
+      {
+       "type": "state",
+       "name": "chain_of_devotion",
+       "label": "Devotion Chain",
+       "applies_to": "self",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "name": "chain_link",
+       "label": "Devotion Chain",
+       "applies_to": "self",
+       "duration": "special",
+       "rule": {
+        "save_bonus": {
+         "bonus": 1,
+         "abilities": [
+          "INT",
+          "WIS",
+          "CHA"
+         ]
+        }
+       }
+      },
+      {
+       "type": "extra_targets",
+       "count": "pb",
+       "who": "ally",
+       "range_ft": 60,
+       "exclude_self": true,
+       "bearing_mark": "Vow Mark",
+       "effects": [
+        {
+         "type": "state",
+         "name": "chain_link",
+         "label": "Devotion Chain",
+         "applies_to": "target",
+         "duration": "special",
+         "rule": {
+          "save_bonus": {
+           "bonus": 1,
+           "abilities": [
+            "INT",
+            "WIS",
+            "CHA"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Heart-Knot Anchor: no Concentration, but it can be destroyed",
+     "effects": [
+      {
+       "type": "state",
+       "name": "chain_of_devotion",
+       "label": "Devotion Chain",
+       "applies_to": "self",
+       "duration": "special"
+      },
+      {
+       "type": "state",
+       "name": "chain_link",
+       "label": "Devotion Chain",
+       "applies_to": "self",
+       "duration": "special",
+       "rule": {
+        "save_bonus": {
+         "bonus": 1,
+         "abilities": [
+          "INT",
+          "WIS",
+          "CHA"
+         ]
+        }
+       }
+      },
+      {
+       "type": "extra_targets",
+       "count": "pb",
+       "who": "ally",
+       "range_ft": 60,
+       "exclude_self": true,
+       "bearing_mark": "Vow Mark",
+       "effects": [
+        {
+         "type": "state",
+         "name": "chain_link",
+         "label": "Devotion Chain",
+         "applies_to": "target",
+         "duration": "special",
+         "rule": {
+          "save_bonus": {
+           "bonus": 1,
+           "abilities": [
+            "INT",
+            "WIS",
+            "CHA"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "bound_object",
+       "name": "Heart-Knot Anchor",
+       "kind": "anchor",
+       "material": "magical",
+       "ac": "save_dc",
+       "hp": "8*pb",
+       "resist": [
+        "PSYCHIC"
+       ],
+       "applies_to": "self",
+       "guards": [
+        "state.chain_of_devotion",
+        "state.chain_link"
+       ],
+       "on_destroyed": [
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.chain_of_devotion",
+          "state.chain_link"
+         ],
+         "select": "any",
+         "count": "all"
+        },
+        {
+         "type": "extra_targets",
+         "count": "any",
+         "who": "ally",
+         "choose": false,
+         "sight": false,
+         "range_ft": 600,
+         "requires_state": [
+          "chain_link"
+         ],
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "conditions": [
+            "state.chain_link"
+           ],
+           "select": "any"
+          }
+         ]
+        }
+       ]
+      }
      ],
-     "requires_state": "chain_of_devotion",
-     "use_limit": "once_per_round"
+     "duration": {
+      "kind": "special",
+      "concentration": false,
+      "text": "The scene"
+     }
     }
    ]
   },
@@ -2165,17 +2483,334 @@
    "effects": [
     {
      "type": "hold_at_1hp",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "special",
-     "keep": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4844"
+     "applies_to": "ally",
+     "keep": 1
+    },
+    {
+     "type": "choose_effects",
+     "name": "The delay",
+     "count": 1,
+     "options": [
+      {
+       "label": "Until the end of its next turn",
+       "effects": [
+        {
+         "type": "state",
+         "name": "vow_held",
+         "label": "Unbroken Vow: its fall is delayed",
+         "applies_to": "target",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN",
+         "rule": {
+          "condition_immunities": [
+           "possessed",
+           "possession"
+          ]
+         },
+         "on_expire": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": 3,
+           "range_ft": 60,
+           "exclude_self": false,
+           "requires_state": [
+            "chain_link"
+           ],
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Unbroken Bond Field",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Take Psychic damage equal to twice your Proficiency Bonus",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "formula": "2*pb",
+                 "damage_types": [
+                  "psychic"
+                 ],
+                 "ignore_resistance": true
+                },
+                {
+                 "type": "state",
+                 "name": "bond_given",
+                 "applies_to": "target",
+                 "label": "Lent its bond",
+                 "duration": "until_end_of_turn"
+                },
+                {
+                 "type": "condition",
+                 "applies_to": "self",
+                 "condition": "bond_contribution",
+                 "condition_label": "Unbroken Bond Field: +1 to The Bond Refuses",
+                 "condition_data": {
+                  "rule": {
+                   "check_bonus": {
+                    "Cultivation Check": 1
+                   }
+                  }
+                 },
+                 "duration": "until_end_of_turn",
+                 "stacks": true
+                }
+               ]
+              },
+              {
+               "label": "Take one level of Exhaustion",
+               "effects": [
+                {
+                 "type": "exhaustion",
+                 "applies_to": "target",
+                 "amount": 1
+                },
+                {
+                 "type": "state",
+                 "name": "bond_given",
+                 "applies_to": "target",
+                 "label": "Lent its bond",
+                 "duration": "until_end_of_turn"
+                },
+                {
+                 "type": "condition",
+                 "applies_to": "self",
+                 "condition": "bond_contribution",
+                 "condition_label": "Unbroken Bond Field: +1 to The Bond Refuses",
+                 "condition_data": {
+                  "rule": {
+                   "check_bonus": {
+                    "Cultivation Check": 1
+                   }
+                  }
+                 },
+                 "duration": "until_end_of_turn",
+                 "stacks": true
+                }
+               ]
+              }
+             ],
+             "chooser": "target"
+            }
+           ]
+          },
+          {
+           "type": "aspect_check",
+           "applies_to": "target",
+           "name": "Cultivation Check",
+           "dc": 15,
+           "on_success": [
+            {
+             "type": "state",
+             "name": "vow_scar",
+             "label": "Vow Scar: unconscious, not dying",
+             "applies_to": "target",
+             "duration": "special",
+             "rule": {
+              "stable": true
+             }
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "flat": 1,
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "on_failure": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "flat": 1,
+             "damage_types": [
+              "force"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "One round longer: 1 Exhaustion and 1 Devotion",
+       "effects": [
+        {
+         "type": "exhaustion",
+         "applies_to": "self",
+         "amount": 1
+        },
+        {
+         "type": "state",
+         "name": "vow_held",
+         "label": "Unbroken Vow: its fall is delayed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "rounds",
+          "amount": 2
+         },
+         "rule": {
+          "condition_immunities": [
+           "possessed",
+           "possession"
+          ]
+         },
+         "on_expire": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": 3,
+           "range_ft": 60,
+           "exclude_self": false,
+           "requires_state": [
+            "chain_link"
+           ],
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Unbroken Bond Field",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Take Psychic damage equal to twice your Proficiency Bonus",
+               "effects": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "formula": "2*pb",
+                 "damage_types": [
+                  "psychic"
+                 ],
+                 "ignore_resistance": true
+                },
+                {
+                 "type": "state",
+                 "name": "bond_given",
+                 "applies_to": "target",
+                 "label": "Lent its bond",
+                 "duration": "until_end_of_turn"
+                },
+                {
+                 "type": "condition",
+                 "applies_to": "self",
+                 "condition": "bond_contribution",
+                 "condition_label": "Unbroken Bond Field: +1 to The Bond Refuses",
+                 "condition_data": {
+                  "rule": {
+                   "check_bonus": {
+                    "Cultivation Check": 1
+                   }
+                  }
+                 },
+                 "duration": "until_end_of_turn",
+                 "stacks": true
+                }
+               ]
+              },
+              {
+               "label": "Take one level of Exhaustion",
+               "effects": [
+                {
+                 "type": "exhaustion",
+                 "applies_to": "target",
+                 "amount": 1
+                },
+                {
+                 "type": "state",
+                 "name": "bond_given",
+                 "applies_to": "target",
+                 "label": "Lent its bond",
+                 "duration": "until_end_of_turn"
+                },
+                {
+                 "type": "condition",
+                 "applies_to": "self",
+                 "condition": "bond_contribution",
+                 "condition_label": "Unbroken Bond Field: +1 to The Bond Refuses",
+                 "condition_data": {
+                  "rule": {
+                   "check_bonus": {
+                    "Cultivation Check": 1
+                   }
+                  }
+                 },
+                 "duration": "until_end_of_turn",
+                 "stacks": true
+                }
+               ]
+              }
+             ],
+             "chooser": "target"
+            }
+           ]
+          },
+          {
+           "type": "aspect_check",
+           "applies_to": "target",
+           "name": "Cultivation Check",
+           "dc": 15,
+           "on_success": [
+            {
+             "type": "state",
+             "name": "vow_scar",
+             "label": "Vow Scar: unconscious, not dying",
+             "applies_to": "target",
+             "duration": "special",
+             "rule": {
+              "stable": true
+             }
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "flat": 1,
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "on_failure": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "flat": 1,
+             "damage_types": [
+              "force"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "costs": [
+        [
+         "resource:named.devotion",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "subject": "vow_held",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "state.vow_held"
+       ],
+       "select": "any"
+      }
+     ]
     }
    ],
    "options": [],
@@ -2185,23 +2820,14 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": "A Vow-Marked creature within 60 feet would die, have its soul severed or removed, be permanently transformed, lose a defining memory, suffer a major identity wound, or have its complete cultivation suppressed",
-    "trigger_events": [
-     {
-      "any_subject": true,
-      "kind": "ally_drop_to_zero",
-      "mark_on": "subject",
-      "range_ft": 60,
-      "requires_mark": "Vow Mark"
+    "trigger_events": null,
+    "trigger_qualifiers": null,
+    "trigger_reading": {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60,
+     "where": {
+      "subject": "marked Vow Mark"
      }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
     }
    },
    "cost": [
@@ -2218,7 +2844,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#reopen_the_living_meridian": {
    "text_sha256": "8d86e7ad124e9d049b5689f2e4883ef7aa9963c38a5990b0897dc8bc730ac57f",

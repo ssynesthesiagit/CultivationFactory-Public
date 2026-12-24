@@ -11,6 +11,7 @@ from tests.h1_support import ROOT, sheet
 from tests.test_area_shapes import _Actor
 from tests.test_friendly_fire_area_table import _commit_area_action
 from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
+from tests.persistence_support import replays
 
 ARMY = 'tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field'
 
@@ -90,7 +91,7 @@ def test_army_field_owner_default_and_flip_commit_reload_replay(tmp_path, monkey
     assert loaded.engine.state.actors[LEFT].current_hp == caster_hp
     assert not any(e.event_type == 'DAMAGE_COMMITTED' and LEFT in e.target_ids
                    and ARMY in (e.source_definition_id or '') for e in loaded.engine.events)
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
 
 
 def test_removing_non_martial_override_restores_printed_scope(tmp_path, monkeypatch):
@@ -153,4 +154,4 @@ def test_chain_web_delayed_harm_default_and_owner_flip_after_reload(tmp_path, mo
     saves = {e.actor_id for e in loaded.engine.events if e.event_type == 'SAVE_ROLLED'
              and ability in (e.source_definition_id or '')}
     assert saves == ({LEFT, ALLY, RIGHT} if call == 'everyone' else {RIGHT})
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)

@@ -168,7 +168,8 @@ def rig(ctx: Any, row: dict[str, Any]) -> None:
 
 def set_several(ctx: Any, row: dict[str, Any]) -> None:
     """The user sets ``count`` traps at once ("pb") in free spaces within ``within_ft``, at no further cost. ``layered``: each
-    may hold a second one's effect; ``effects``: what each does besides; ``beyond_limit``: they do not count as maintained."""
+    may hold a second one's effect; ``effects``: what each does besides; ``beyond_limit``: they do not count as maintained;
+    ``duration``: how long they stay armed, instead of their own."""
     from .gate2_runtime_models import Position
     from .needle import ask, cell_id, position_of
     from .zones import create, free_square
@@ -200,6 +201,8 @@ def set_several(ctx: Any, row: dict[str, Any]) -> None:
         spec["triggers"][0]["effects"].extend(copy.deepcopy(row.get("effects") or []))
         if row.get("beyond_limit"):
             spec["trap"]["beyond_limit"] = True
+        if row.get("duration"):
+            spec["duration"] = row["duration"]
         create(replace(ctx, action=action, typed=action.parameters["typed"], targets=[], damage_cache={}), spec, at=position_of(place))
 
 

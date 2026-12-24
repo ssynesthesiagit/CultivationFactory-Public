@@ -6,6 +6,7 @@ from combat.typed_executor import active
 from combat.gate5_service import CombatService
 from tests.cw2_service_support import add_action, seal
 from tests.worker2_support import OWNER, FOE, ROOT, fixture, candidate, settle, reload, turn, act
+from tests.persistence_support import replays
 
 NIGHT = 'TAL_DARK_ONE_WITH_THE_NIGHT'
 
@@ -91,6 +92,6 @@ def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path):
     actor = loaded.engine.state.actors[OWNER]
     assert actor.position.z == 1
     assert profile(loaded.engine, actor).hover
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
 
 

@@ -7,6 +7,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, allow_fixture_none_actions, sheet
 from tests.fixture_actions import apply_transform
+from tests.persistence_support import replays
 
 OWNER, FOE, SECOND = [FACTORY_ACTOR_PREFIX + "r1i-" + k for k in ("owner", "foe", "second")]
 THIRD = FACTORY_ACTOR_PREFIX + "r1i-third"
@@ -91,7 +92,7 @@ def fixture(tmp_path, talents, *, foe_ac=14, seed="R1I-SERVICE", owner_dc=50, ow
 def reload(tmp_path, mid):
     """Cold-reload a saved fight and assert its replay still passes."""
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     return loaded.engine
 
 

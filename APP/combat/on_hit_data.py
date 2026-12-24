@@ -5,6 +5,7 @@ sealed field. Code-built immediate extra_damage rows explicitly carry on_hit_bon
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from typing import Any
 
 _ON_HIT_BONUS = re.compile(
@@ -282,11 +283,12 @@ def renamable_zones(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
 
 def rename_zone(ctx: Any, eff: dict[str, Any]) -> None:
     """Turn the actor's standing area from the listed abilities into another printed kind of itself: same squares,
-    same remaining duration and Concentration, new name. ``replaces``: the kinds it counted as and no longer does."""
+    same remaining duration and Concentration, new name. ``replaces``: the kinds it counted as and no longer does.
+    ``set``: what else of the area is different now ({"obscured": "light"})."""
     from .zones import _kinds, sync_inside
 
     for zone in renamable_zones(ctx.engine, ctx.actor, eff):
-        zone.trigger_profile["name"] = eff["name"]
+        zone.trigger_profile.update(name=eff["name"], **(eff.get("set") or {}))
         if eff.get("replaces"):
             zone.trigger_profile["profile"] = {**(zone.trigger_profile.get("profile") or {}), "counts_as": [
                 kind for kind in _kinds(zone.trigger_profile) if kind not in eff["replaces"]]}
@@ -356,10 +358,10 @@ def _check_boost(ctx: Any, name: str, boost: dict[str, Any]) -> int:
 
 def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = None, against: Any = None) -> Any:
     """The user's Aspect check (d20 + PB + key modifier), rolled and written to the log; ``total`` decides. ``check`` adds
-    "advantage", a flat "bonus", "double_pb_from_cl" and "boost"; a condition rule's check_mode and check_bonus name the
-    check they change ({"Qiweaving Check": "pb"})."""
+    "advantage", a flat "bonus", "double_pb_from_cl" and "boost"; a condition rule's check_mode and check_bonus
+    (combat/roll_checkpoints.py) name the check they change ({"Qiweaving Check": "pb"})."""
     from .roll_checkpoints import floored
-    from .typed_executor import _exhaustion_check_penalty, condition_rules
+    from .typed_executor import _exhaustion_check_penalty
 
     engine, actor, numbers, check = ctx.engine, ctx.actor, ctx.numbers or {}, check or {}
     pb = int(numbers.get("pb") or 0)
@@ -367,8 +369,6 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
     bonus += int(check.get("bonus") or 0)
     if check.get("double_pb_from_cl") and int(numbers.get("cl") or 0) >= int(check["double_pb_from_cl"]):
         bonus += 2 * pb
-    named = [(rule.get("check_bonus") or {}).get(name) for rule in condition_rules(actor, engine=engine)]
-    bonus += sum(pb if value == "pb" else int(value) for value in named if value)
     if check.get("boost"):
         bonus += _check_boost(ctx, name, check["boost"])
     reason = f"CHECK:{ctx.source}:{name}"
@@ -415,7 +415,12 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
         dc = 10 + int(numbers_of(engine, ctx.target).get("cl") or 0) // 2
     else:
         dc = int(eff.get("dc") or 10)
-    roll = roll_aspect(ctx, str(eff.get("name") or "Check"), dc, eff.get("check"))
+    roller = ctx
+    if eff.get("roller") == "target":  # that creature makes the check, with its own numbers
+        from .source_expressions import numbers_of
+
+        roller = replace(ctx, actor=ctx.target, typed={**ctx.typed, "numbers": numbers_of(engine, ctx.target)})
+    roll = roll_aspect(roller, str(eff.get("name") or "Check"), dc, eff.get("check"))
     success = roll.total >= dc
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:

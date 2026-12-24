@@ -64,3 +64,17 @@ def resolve_ask_initiative(engine, actor, source_id: str, intent) -> bool | None
                                       "turns_started": turns_started})
     typed_reactions.on_own_event(engine, actor, None, "initiative")
     return True
+
+
+def raise_initiative(ctx, row) -> None:
+    """"Add your Proficiency Bonus to your Initiative roll", chosen as Initiative is rolled: the user goes before everybody
+    not yet begun whose roll is now lower."""
+    engine, me = ctx.engine, ctx.actor.entity_id
+    rolled = {event.actor_id: event.payload["total"] for event in engine.events if event.event_type == "INITIATIVE_ROLLED"}
+    order, begun = engine.state.initiative_order, engine.state.actors[engine.state.initiative_order[0]].turns_started
+    if order[0] != me or not begun:
+        mine = rolled[me] + ctx.formula(row["formula"])
+        others = [who for who in order if who != me]
+        place = next((at for at, who in enumerate(others) if at >= begun and rolled.get(who, mine) < mine), len(others))
+        engine.state.initiative_order = [*others[:place], me, *others[place:]]
+        engine.state.current_actor_id = engine.state.initiative_order[0]

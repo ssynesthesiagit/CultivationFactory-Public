@@ -14,6 +14,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT
 from tests.test_agent_seats import runner_for, raw_state
 from tests.test_hunt5_player_choices import fixture, FOE, PLAYER
+from tests.persistence_support import replays
 
 
 def frame(prompt):
@@ -198,7 +199,7 @@ def test_real_table_compact_scoring_repair_commit_reload(tmp_path, mechanic, mon
     reopened = TabletopService(CombatService(ROOT, tmp_path), tmp_path)
     assert reopened.state(mid)["last_sequence"] > state["last_sequence"]
     saved = reopened.combat._load_session(mid)
-    assert saved.verify()["status"] == saved.mechanical.replay()["status"] == "PASS"
+    assert replays(saved)
     if picker:
         cell = placement[0]
         assert any(z.center.x == cell["x"] and z.center.y == cell["y"]
