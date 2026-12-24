@@ -5,6 +5,7 @@ from creation.mind import TEMPERS
 
 from . import gm, models, mortal, treasures
 
+CLERK = "You fill in a slip from what a player says about a character. You write down what the words say and make nothing up."
 FORM = """A player says who they want to play, somebody who comes to climb in the trial of the {sect}:
 "{text}"
 
@@ -13,10 +14,10 @@ NAME | the name that the player gives them, or none
 SEX | woman or man, or none if the words do not tell
 AGE | a number that fits the words, also where they only say young or old, or none if they do not tell
 TRADE | the one that the words call for, or none if they do not tell: {trades}
-FROM | the place where they grew up or lived, or none if the words do not tell
+FROM | the place they come from, or what kind of place it is, or none if the words do not tell
 REASON | why they climb, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell
-FAMILY | who of their people is alive, who is dead, and where they are, in one or two sentences and only what the words say, or none if the words name nobody"""
-SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none") "\\nFAMILY | " (one (" " one)? | "none")
+FAMILY | every relative of theirs that the words tell of, one short sentence for each, and also if they have none; or none if the words tell of no family"""
+SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAGE | " ([1-9] [0-9] | "none") "\\nTRADE | " ({trades} | "none") "\\nFROM | " cell "\\nREASON | " (one | "none") "\\nFAMILY | " (one (" " one)* | "none")
 cell ::= [^|\\n]+""" + gm.ONE
 WHO = """A player is making the character they will play: somebody who comes to climb in the trial of the {sect}. On their slip stands: {name}, {sex} of {age}, {trade}, from {home}. {reason} Their family, and there is nobody else: {kin} They carry: {carries}.
 {said}
@@ -37,12 +38,14 @@ def _filled(model: dict, life: dict, text: str, world) -> dict:
     """The drawn life as the player's words want it. Another trade brings its own training and gear."""
     land, trades = mortal.region(life["region"]), [row["name"] for row in mortal.backgrounds()]
     question = FORM.format(sect=land["sect"], text=text, trades=", ".join(trades), reason=life["reason"])
-    answer = models.ask(model, gm.system(land), [question], heat=0.3, shape=SHAPE.replace("{trades}", " | ".join(f'"{trade}"' for trade in trades)))
+    answer = models.ask(model, CLERK, [question], heat=0.3, shape=SHAPE.replace("{trades}", " | ".join(f'"{trade}"' for trade in trades)))
     said = {tag.strip(): value.strip(' "') for tag, _, value in (line.partition("|") for line in answer.splitlines()) if value.strip() != "none"}
     if said.get("TRADE", life["background"]) != life["background"]:
         life = {**drawn(world, life["region"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "keepsake")}}
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
+    if "FAMILY" in said:  # some of the drawn homes and reasons tell of a family of their own
+        life = {**life, **{key: mortal.chance.choice([one for one in land[f"{key}s"] if one not in land["kin"]]) for key in ("home", "reason") if life[key] in land["kin"]}}
     return {**life, "lean": {"woman": "f", "man": "m"}.get(said.get("SEX"), life["lean"]), "age": int(said.get("AGE", life["age"])), "home": said.get("FROM", life["home"]), "reason": said.get("REASON", life["reason"]), "kin": said.get("FAMILY", life["kin"])}
 
 

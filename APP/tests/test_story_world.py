@@ -161,6 +161,9 @@ def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game
     drawn = {**slip.drawn(play.game.world, "empire", "River Child"), "lean": "f"}
     play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none", "Thin."])
     assert slip.written({}, drawn, "Thin.", play.game.world) == {**drawn, "who": "Thin."}  # the rest of the slip stays, and nobody called her Meilin
+    grandfather = {**drawn, "reason": "A grandfather passed this trial, came home once, and would not speak of it."}
+    play.left.extend(["NAME | none\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | A smith, Old Hu, who found them.", "Thin."])
+    assert slip.written({}, grandfather, "Old Hu the smith found me.", play.game.world)["reason"] not in ("", grandfather["reason"])  # there is no grandfather now
     play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.\nFAMILY | Two sons, both dead at the ford.", "One of his eyes is white."])
     bao = slip.written({}, drawn, "An old deserter called Bao Three-Fingers.", play.game.world)
     assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1] and "there is nobody else: Two sons, both dead at the ford." in play.asked[-1]
@@ -777,7 +780,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert all(words in news for words in ("won The Threshing", "at The Sleeve Sale", "from where it had opened for a day"))
 
     with world.saving():
-        world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "sectless"}, place=world.named("The Green Lamp", "place")["id"])
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "sectless", "coin": 10**6}, place=world.named("The Green Lamp", "place")["id"])
         world.change(who["party"], place=world.named("The Green Lamp", "place")["id"])
     held = comes("bouts")
     play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="")
@@ -785,9 +788,9 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
         sheets.goes = {"won": True, "hp": 9, "left": 0}
         seen = play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
     assert world.now % 1440 < 12 * 60 and held["prize"]["name"] in has(seen)  # it went on past midnight
-    curio, coin = seen["standing"]["shelf"][-1], seen["you"]["coin"]
+    curio, coin = seen["standing"]["shelf"][-1], seen["you"]["coin"]  # the old curio, or the weapon if somebody in this world has that curio already
     seen = play.act(who, "It is odd.", "TIME | 1 minute", kind="buy", text=curio["name"])  # paid for in silver or copper, to the coin
-    assert curio["name"] in has(seen) and curio["cost"]["text"] == mortal.coins(coin - seen["you"]["coin"]) and 0 < coin - seen["you"]["coin"] <= 500
+    assert curio["name"] in has(seen) and curio["cost"]["text"] == mortal.coins(coin - seen["you"]["coin"]) != "0 CC"
     play.act(who, "Morning.", "TIME | 8 hours")
     assert [row["text"].split(" won")[0] for row in world.rows("SELECT text FROM event WHERE text LIKE '% won Low Water %' AND at>?", world.now - 3 * 1440)] == [seen["you"]["name"]]
 
