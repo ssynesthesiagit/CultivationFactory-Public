@@ -403,7 +403,10 @@ def render_player_card(card: dict) -> str:
         text = re.sub(r'\bProficiency Bonus\b', 'PB', text)
         return glossary(text)
     out = ['<article class="player-card">', '<h3>' + escape(card['title']) + '</h3>',
-           '<p>' + prose(card['summary']) + '</p>']
+           *('<table>' + ''.join('<tr>' + ''.join('<td>' + prose(cell.strip()) + '</td>' for cell in row.strip().strip('|').split('|')) + '</tr>'
+                                 for row in block.splitlines() if not re.fullmatch(r'[|:\-\s]+', row)) + '</table>'
+             if block.lstrip().startswith('|') else '<p>' + prose(block.strip()) + '</p>'
+             for block in re.split(r'((?:^[ \t]*\|.*(?:\n|$))+)', card['summary'], flags=re.M) if block.strip())]
     facts = card_default_text({**card, 'summary': '', 'groups': {}})
     if facts:
         out.append('<p class="card-facts">' + prose(facts) + '</p>')

@@ -164,9 +164,7 @@ def knowledge(engine: Any, viewer: Any, target: Any, action: Any = None) -> Know
     # Personal estimates belong to explicit AI queries, never native/manual
     # targeting or the execution of a chosen intent.
     if active(engine):
-        answer = personal_target(engine, viewer, target)
-        if answer is not None:
-            return None if answer is False else answer
+        return personal_target(engine, viewer, target)
     if viewer.team_id == target.team_id:
         return Knowledge('DIRECT', target.position)  # The table shares teammates' current locations.
     if located(engine, viewer, target):
@@ -221,8 +219,7 @@ def observe(engine: Any) -> None:
             # unchanged. Enrich this transaction's final event, never an older one.
             engine.events[-1] = event.model_copy(update={'payload': {**event.payload, OBSERVATIONS_AFTER: changes}})
 
-    # Committed personal observation receipts (AI personal knowledge) are
-    # journal-safe primitives; queries never write memories. None means no event change.
+    # What each fighter has seen and been hurt by itself, for the computer's choices; queries never write memories.
     receipt = record_personal(engine)
     if receipt:
         write_personal_receipt(engine, receipt)
@@ -484,16 +481,6 @@ def enabled():
     return os.environ.get('CF_COMBAT_AI_SLICES_1_2') == '1'
 
 
-def personal_knowledge_enabled(engine, viewer):
-    """Mastermind always uses its own senses/memories, never team telemetry.
-
-    Other tiers retain the existing opt-in knowledge contract and scoring.
-    Summons retain the native instinct/command rules.
-    """
-    from .ai_tiers import effective_tier
-    return enabled() or effective_tier(viewer, getattr(engine, 'ai_tier_overrides', {})) == 'MASTERMIND'
-
-
 def policy_goal(policy, sheet):
     if not enabled():
         return None
@@ -502,25 +489,28 @@ def policy_goal(policy, sheet):
 
 
 def personal_target(engine, viewer, target):
-    if not personal_knowledge_enabled(engine, viewer):
-        return None
+    """What this creature itself knows of another: its own senses and memories, never what only its side has seen."""
     if located(engine, viewer, target):
         return Knowledge('DIRECT', target.position)
     prior = latest_receipt(engine).get(viewer.entity_id, {}).get('creatures', {}).get(target.entity_id)
     if prior:
         x, y, z = prior['position']
         return Knowledge('LAST_OBSERVED', Position(x=x, y=y, z=z))
-    return False
+    return None
 
 
 def personal_creatures(engine, viewer, previous):
-    from .relations import relation
+    from .relations import relation, ENEMY
     memory = {cid: {**row, 'mode': 'LAST_OBSERVED'}
               for cid, row in previous.items()}
     for target in engine.state.actors.values():
-        if target.entity_id == viewer.entity_id or not engine._on_battlefield(target):
+        if target.entity_id == viewer.entity_id:
             continue
         direct = located(engine, viewer, target)
+        if not engine._on_battlefield(target) or not target.active and relation(engine, viewer, target) == ENEMY:
+            if direct:
+                memory.pop(target.entity_id, None)  # it sees that this enemy is gone: nothing left to look for or fight
+            continue
         if direct or located(engine, viewer, target, personal=True):
             memory[target.entity_id] = {'entity_id': target.entity_id,
                 'name': target.display_name, 'position': list(point(target.position)),
@@ -574,12 +564,10 @@ def attributed_harms(engine, viewer, previous, since):
 
 
 def record_personal(engine):
-    if not any(personal_knowledge_enabled(engine, viewer) for viewer in engine.state.actors.values()):
-        return None
     old = latest_receipt(engine)
     result = {}
     for viewer in engine.state.actors.values():
-        if not viewer.active or not personal_knowledge_enabled(engine, viewer):
+        if not viewer.active:
             continue
         prior = old.get(viewer.entity_id, {})
         result[viewer.entity_id] = {
@@ -592,8 +580,6 @@ def record_personal(engine):
 
 @pure
 def observation_frame(engine, viewer, candidates, policy):
-    if not personal_knowledge_enabled(engine, viewer):
-        return None
     from .senses import perceives_cell
     prior = latest_receipt(engine).get(viewer.entity_id, {})
     memory = personal_creatures(engine, viewer, prior.get('creatures', {}))
@@ -675,8 +661,6 @@ def perceived_hazard_zones(engine, viewer):
 
 
 def movement_hazards(engine, viewer, candidates, frame):
-    if not personal_knowledge_enabled(engine, viewer):
-        return None
     from .zones import hazard_test
     hazards = tuple(Position(x=s.position[0], y=s.position[1], z=s.position[2])
                     for s in frame.squares if s.hazard)

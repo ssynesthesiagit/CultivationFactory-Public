@@ -1,0 +1,313 @@
+"""What one move is worth to the creature that makes it: how much does it really help to win this fight?
+
+Every legal move gets the same question in the same unit: 1000 is one whole creature taken out of the fight. A strike
+is worth the life it should take, a place is worth what can be done from it less the danger of standing there, and a
+move costs the share of the pool it spends. Ending the turn is worth next to nothing, so only a move that helps is made, and
+walking is paid by the difference between two places, so pacing back and forth never pays.
+
+Only the creature's own sheet (ai_tactics.owned_profile) and what it perceives are read; the engine is never touched.
+The Dao leans on the same numbers: its weights make harm, control, help or safety count for more or less.
+"""
+from __future__ import annotations
+
+from .gate2_grid import SquareGrid
+from .gate2_runtime_models import LegalCandidate
+from .gate4_models import ComponentScore
+from .relations import ALLY, ENEMY, ordinary_turn, relation
+
+LIFE = 1000
+SUMMON = 0.4         # a summoned creature, next to the one who called it
+CONTROL = 15         # one point of combat/rider_value.py: a lost turn is 8 of them
+NEXT_TURN = 0.5      # a strike that must wait until the next turn
+SEARCH = 200         # finding the enemy, before any preparation for a fight nobody is in yet
+STEP = 2             # what any walk costs, so a move that changes nothing is not made
+OUT_OF_REACH = 60    # one enemy that can no longer strike at a flier
+FOE_TURN = 0.2       # the share of a whole life one enemy usually takes in its turn
+GUESS = 0.15         # a blind strike at the place where an enemy was last seen
+CROWDED = 0.7        # a shot with an enemy beside the shooter
+# What each part of a move's worth is, in the words of its reason.
+WORDS = {"harm": "it hurts the enemy most for what it costs", "control": "it holds an enemy back",
+         "command": "it sends the summoned creatures into the fight", "setup": "it makes the next moves stronger",
+         "help": "it helps a creature that needs it", "guard": "it keeps this fighter safer",
+         "reach": "more can be done from there", "danger": "it is safer there", "ground": "it is better ground to fight from",
+         "escape": "it leaves an area that hurts", "stand": "it stands up", "way": "it opens the way", "cost": "what it spends", "step": "the walk itself",
+         "risk": "hazards and free attacks on the way", "own_harm": "it hurts its user", "allies": "it hurts allies",
+         "wait": "nothing else helps"}
+# Receipts of the controller that settle a move by themselves.
+_SETTLED = {"flight_support", "flight_expiry", "search_unknown_opponent", "free_preparation", "placement_admission",
+            "no_pacing_in_contact", "bystander"}
+
+
+def _feet(a, b):
+    return SquareGrid.distance_cells(a, b) * 5
+
+
+class Worth:
+    """One decision: the foes, the owned strikes and the present place are worked out once for all of its moves."""
+
+    def __init__(self, context):
+        self.context, self.profile, policy = context, context.tactics, context.policy
+        self.actor = next(a for a in context.actors if a.entity_id == context.active_actor_id)
+        self.actions = self.profile.get("actions", {})
+        self.enabled = bool(self.actions) and not context.bystander and ordinary_turn(context.legal_candidates)
+        if not self.enabled:
+            return
+        self.life = {row[0]: row[1:] for row in self.profile.get("foes", ())}
+        self.foes = [a for a in context.actors if a.entity_id in self.life and relation(context, self.actor, a) == ENEMY]
+        self.friends = {a.entity_id: a for a in context.actors if a.active and relation(context, self.actor, a) == ALLY}
+        self.fighting_friends = any(a.primary_combatant and i != self.actor.entity_id for i, a in self.friends.items())
+        self.missing = 1 - self.actor.current_hp / max(1, self.actor.maximum_hp)
+        # What one enemy's turn against it would cost: next to nothing while it is healthy, everything once a single hit ends it.
+        # Its fighting friends share the blows; alone it cannot win by staying away.
+        left = max(1, self.actor.current_hp + self.actor.temporary_hp)
+        self.deadly = LIFE / 2 * min(1, FOE_TURN * self.actor.maximum_hp / left) ** 2 * (0.6 if self.fighting_friends else 0.2)
+        weights = (policy.stress_weights if self.missing * 100 >= 100 - (policy.stress_triggers or {}).get("hp_pct", 0)
+                   else None) or policy.weights
+        tactics = policy.tactic_weights
+
+        def lean(value):
+            return (10 + min(20, max(0, value))) / 20
+        self.dao = {"harm": lean(weights.get("immediate_effect", 10)), "finish": lean(weights.get("finish", 10)),
+                    "control": lean(tactics.get("control", 10)), "setup": lean(tactics.get("setup", 10)),
+                    "help": lean(weights.get("ally_support", 10)), "safety": lean(weights.get("survival", 10))}
+        self.darkness, self.brightness = tactics.get("darkness", 0), tactics.get("brightness", 0)
+        self.bands = policy.preferred_range_bands_ft or ((5, 30),)
+        frame = context.own_knowledge
+        self.light = {s.position: s.light for s in frame.squares if s.light is not None} if frame and (
+            self.darkness or self.brightness) else {}
+        self.strikes = {"ACTION": [], "BONUS_ACTION": []}
+        for info in self.actions.values():
+            if info["attack"] and info["damage"] and info.get("ready", True) and info["economy"] in self.strikes and all(
+                    self.actor.resources.get(pool, 0) >= cost for pool, cost in info["costs"]):
+                self.strikes[info["economy"]].append(info)
+        self.offered = {c.kind for c in context.legal_candidates if self.actions.get(c.source_definition_id, {}).get("attack")
+                        and any(i in self.life for i in (*c.target_ids, *(c.metadata.get("hostile_damage_by_id") or ())))}
+        self._reached = {}
+        self.strongest = {economy: max((self.harm(info["damage"], foe) * self.chance(info, foe) for info in rows for foe in self.foes),
+                                       default=0) for economy, rows in self.strikes.items()}
+        # Better ground matters as much as the strikes made from it: a weak fighter must still close in.
+        self.footing = min(1, self.strongest["ACTION"] / 100)
+        self.here, self.here_parts = self.place(self.actor.position, self.profile.get("current_cover"))
+        # How many of the abilities that stay up on their user are up already: the next one adds less.
+        self.standing = sum(1 for source in self.profile.get("active_sources", ()) if self.actions.get(source, {}).get("setup"))
+
+    # ---- what harm, help and control are worth
+    @staticmethod
+    def _share(amount, left, maximum):
+        """Half for the life it takes, half for how near it brings the end: finishing beats spreading damage about."""
+        amount = min(amount, left)
+        return LIFE / 2 * (amount / max(1, maximum) + (amount / max(1, left)) ** 2) if amount > 0 else 0
+
+    def harm(self, damage, foe):
+        left, maximum, _armor = self.life[foe.entity_id]
+        worth = self._share(damage, left, maximum) * self.dao["finish" if damage >= left else "harm"]
+        return worth if foe.primary_combatant else worth * SUMMON
+
+    def chance(self, info, foe):
+        armor = self.life[foe.entity_id][2]
+        if info.get("attack_bonus") is None:
+            return info.get("hit_percent", 65) / 100
+        return max(5, min(95, (21 + info["attack_bonus"] - armor) * 5)) / 100
+
+    def own_harm(self, amount, friend=None):
+        friend = friend or self.actor
+        return self._share(amount, max(1, friend.current_hp + friend.temporary_hp), friend.maximum_hp)
+
+    def cost(self, costs):
+        total = 0
+        for pool, amount in costs:
+            if pool.startswith("resource:uses."):
+                total += 8
+            else:
+                total += min(60, 70 * amount / max(1, self.profile.get("maximums", {}).get(pool) or amount))
+        return total
+
+    # ---- what a place is worth
+    def _reach_worth(self, foe, feet, action=None):
+        """What can be done to a foe from that far; `action` = whether the Action is still there, when it is not simply as now."""
+        action = self.actor.action_available if action is None else action
+        key = foe.entity_id, feet, action
+        if key not in self._reached:
+            total = 0
+            for economy, ready in (("ACTION", action), ("BONUS_ACTION", self.actor.bonus_action_available)):
+                best = 0
+                for info in self.strikes[economy]:
+                    gap = feet - info["range"]
+                    if not ready and 0 < gap <= self.actor.speed_ft:
+                        near = 0.9  # next turn it can walk first, but so can the enemy
+                    else:
+                        near = 1 if gap <= 0 else 0.5 * max(0, 1 - gap / 150)
+                    if near:
+                        near *= CROWDED if ready and feet <= 5 and info["range"] > 10 else 1
+                        best = max(best, near * self.harm(info["damage"], foe) * self.chance(info, foe))
+                total += best * (1 if ready else NEXT_TURN)
+            self._reached[key] = total
+        return self._reached[key]
+
+    def _exposed(self, foe, feet):
+        """How much one foe that far away threatens to end it."""
+        return self.deadly * (1 if foe.primary_combatant else SUMMON) * max(0.3, 1 - feet / 120)
+
+    def place(self, position, cover=0):
+        if not self.foes:
+            return 0, {}
+        distances = [(_feet(position, foe.position), foe) for foe in self.foes]
+        reach = max(self._reach_worth(foe, feet) for feet, foe in distances)
+        beside = sum(1 for feet, foe in distances if feet <= 5)
+        danger = 15 * max(0, beside - 1) * (1 + 2 * self.missing) + sum(self._exposed(foe, feet) for feet, foe in distances)
+        nearest = min(feet for feet, _foe in distances)
+        off = min(max(0, low - nearest, nearest - high) for low, high in self.bands)
+        ground = 5 * (cover or 0) - min(40, 0.8 * off)
+        light = self.light.get((position.x, position.y, position.z))
+        ground += 2 * self.darkness if light == 0 else self.brightness * 2 - self.darkness if light == 2 else 0
+        if self.profile.get("flank_positions"):
+            from .ai_tactics import _position_key
+            ground += 20 * bool(self.profile["flank_positions"].get(_position_key(position)))
+        parts = {"reach": reach, "danger": -danger * self.dao["safety"], "ground": ground * self.footing}
+        return sum(parts.values()), parts
+
+    def move(self, candidate):
+        if candidate.destination is None:
+            return {"step": -10 * STEP}
+        facts = candidate.metadata
+        _total, there = self.place(candidate.destination, facts.get("cover_from_nearest_hostile"))
+        parts = {name: value - self.here_parts[name] for name, value in there.items()}
+        parts["step"] = -STEP - candidate.movement_cost_ft / 20
+        if not facts.get("teleport"):
+            parts["risk"] = -sum(self.own_harm(self.actor.maximum_hp // 8) for aid in facts.get("reaction_exposure") or ()
+                                 if aid in self.life)
+        if facts.get("hazard_exposure") or facts.get("zone_hazard_exposure"):
+            parts["risk"] = parts.get("risk", 0) - self.own_harm(self.actor.maximum_hp // 5)
+        here, there = ((facts.get("flight_tactics") or {}).get(place) or {} for place in ("current", "destination"))
+        if here.get("attack_target_ids") and there.get("attack_target_ids"):  # it strikes from both: better where fewer strike back
+            before, after = set(here.get("melee_threat_ids", ())), set(there.get("melee_threat_ids", ()))
+            height = {foe.entity_id: candidate.destination.z - foe.position.z for foe in self.foes}
+            away = sum(height.get(key, 0) >= 2 for key in before - after) - len(after - before)  # beside it they just walk up
+            parts["danger"] = parts.get("danger", 0) + (OUT_OF_REACH + self.deadly / 2) * away * self.dao["safety"]
+        frame = self.context.own_knowledge
+        if frame is not None and frame.harms:
+            from .target_knowledge import movement_features
+            parts["escape"] = 3 * max(0, movement_features(frame, candidate).get("escape") or 0)
+        return parts
+
+    # ---- what an ability is worth
+    def ability(self, candidate):
+        facts, info = candidate.metadata, self.actions.get(candidate.source_definition_id) or {}
+        costs = facts.get("compiled_costs") or info.get("costs") or ()
+        parts = {"cost": -self.cost(costs)}
+        if facts.get("target_knowledge") == "LAST_OBSERVED":
+            # Nobody is known to be there. Where the place is hidden it is a guess at half a chance, struck blindly.
+            if info.get("attack") and set(candidate.target_ids) & set(self.profile.get("guesses", ())):
+                parts["harm"] = GUESS * self._share(info["damage"], self.actor.maximum_hp, self.actor.maximum_hp)
+            return parts
+        caught = facts.get("hostile_damage_by_id") or {}
+        targets = {foe.entity_id: foe for foe in self.foes if foe.entity_id in candidate.target_ids or foe.entity_id in caught}
+        damage = 0 if info.get("non_damage_zone") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
+        parts["harm"] = sum(self.harm(caught.get(key, damage), foe) * self.chance(info, foe) for key, foe in targets.items())
+        points = max(info.get("control", 0), int(facts.get("rider_utility") or 0), info.get("area_control", 0) if caught else 0)
+        if info.get("heals"):
+            parts["harm"] -= sum(self.harm(self.life[key][1], foe) for key, foe in targets.items())  # it would mend an enemy
+        elif targets and (info.get("this_turn") or info.get("too_late")):
+            parts["setup"] = self.edge(info)
+        elif targets:
+            already = {c.removeprefix("condition:typed.") for foe in targets.values() for c in foe.conditions}
+            if not info.get("conditions") or not set(info["conditions"]) <= already:
+                parts["control"] = sum(points * CONTROL * self.dao["control"] * (1 if foe.primary_combatant else SUMMON)
+                                       * self.chance(info, foe) for foe in targets.values())
+        elif info.get("commands"):
+            parts["command"] = (60 + min(points, 8) * CONTROL) if self.foes else 0
+        elif not damage and not facts.get("empty_area"):
+            parts["setup"] = self.preparation(candidate, info, points)
+        if info.get("creates_darkness") and self.light.get((self.actor.position.x, self.actor.position.y, self.actor.position.z)) != 0:
+            parts["setup"] = parts.get("setup", 0) + 4 * self.darkness
+        parts["help"] = sum(self.help(row) for row in facts.get("useful_recovery") or ())
+        if facts.get("self_harm"):
+            parts["own_harm"] = -self.own_harm(max(1, int(facts.get("self_expected_damage") or 0)))
+        if facts.get("unavoidable_allies_in_area"):
+            hurt = max(int(facts.get("ally_expected_damage") or 0), 5)
+            parts["allies"] = -1.2 * max(self.own_harm(hurt, friend) for friend in self.friends.values())
+        if facts.get("nonenemy_area_count"):
+            parts["allies"] = parts.get("allies", 0) - 150 * int(facts["nonenemy_area_count"])
+        if info.get("guard") or candidate.source_definition_id == "system:combat.dash":
+            parts.pop("setup", None)
+            parts["guard"] = self.guard(candidate, info)
+        if facts.get("teleport"):
+            parts.update({name: value for name, value in self.move(candidate).items() if name != "step"})
+        return parts
+
+    def preparation(self, candidate, info, points):
+        """An ability that harms nobody and leaves something behind for its user or a friend."""
+        conditions = info.get("conditions", ())
+        if (candidate.source_definition_id in self.profile.get("active_sources", ()) or info.get("too_late")
+                or any(c.endswith("prone") or c in self.actor.conditions for c in conditions)):
+            return 0
+        if info.get("this_turn"):
+            return self.edge(info)
+        # The longer the fight has gone on, and the more is up already, the less one more preparation can still give back.
+        return min(points, 8) * 12 * self.dao["setup"] * 4 / (3 + self.context.round_number) / (1 + self.standing)
+
+    def edge(self, info):
+        """What makes only the strikes of this turn better. It comes before them or not at all, so it counts together with the strike
+        it helps, unless the same Bonus Action hurts more by itself."""
+        if info.get("too_late") or "ACTION" not in self.offered:
+            return 0
+        gain, other = 0.3 * self.strongest["ACTION"], self.strongest["BONUS_ACTION"] if "BONUS_ACTION" in self.offered else 0
+        return gain + self.strongest["ACTION"] if gain - self.cost(info["costs"]) > other else 0
+
+    def help(self, row):
+        friend = self.friends.get(row["target_id"])
+        if friend is None:
+            return 0
+        healing, shield = int(row["healing_hp"]), int(row["temporary_hp"])
+        missing = 1 - friend.current_hp / max(1, friend.maximum_hp)
+        worth = LIFE * (healing * (0.4 + 0.8 * missing) + shield * 0.4) / max(1, friend.maximum_hp)
+        if friend.current_hp <= 0:
+            worth += 250  # back on its feet: a whole turn for the side
+        return worth * (self.dao["help"] if friend.entity_id != self.actor.entity_id else 1) * (
+            1 if friend.primary_combatant else SUMMON)
+
+    def guard(self, candidate, info):
+        near = sum(1 if foe.primary_combatant else SUMMON for foe in self.foes if _feet(self.actor.position, foe.position) <= 40)
+        if info.get("defense"):
+            if self.offered and not self.fighting_friends:
+                return 0  # nobody else will win the fight meanwhile
+            strike = self.strongest["ACTION"] if info.get("economy", "ACTION") == "ACTION" and "ACTION" not in self.offered and any(
+                _feet(self.actor.position, foe.position) - row["range"] <= self.actor.movement_remaining_ft
+                for row in self.strikes["ACTION"] for foe in self.foes) else 0  # it could still walk up and use that Action to hit
+            return min(140, near * (3 + 0.4 * self.deadly)) * self.dao["safety"] - strike
+        if candidate.source_definition_id == "system:combat.dash":
+            if self.offered or not self.foes:
+                hidden = [a for a in self.context.actors if a.entity_id in self.profile.get("guesses", ())]
+                beside = any(_feet(self.actor.position, a.position) <= 5 for a in hidden)
+                return 0 if self.offered or beside else SEARCH
+            # The Action buys that much more ground: worth it when the next turn starts from a better place.
+            feet, foe = min(((_feet(self.actor.position, foe.position), foe) for foe in self.foes), key=lambda row: row[0])
+            walked = max(5, feet - self.actor.movement_remaining_ft)
+            dashed = max(5, walked - self.actor.speed_ft)
+            return max(0, self._reach_worth(foe, dashed, False) - self._reach_worth(foe, walked, False)
+                       - (self._exposed(foe, dashed) - self._exposed(foe, walked)) * self.dao["safety"])
+        return 40 if self.missing >= 0.75 and self.here_parts.get("danger") and self.fighting_friends else 0
+
+    # ---- the seam of the controller (gate4_controller._primary_choice)
+    def score(self, candidate, legacy):
+        if not self.enabled or any(part.component in _SETTLED for part in legacy.components):
+            return legacy
+        view = candidate.metadata.get("placement_evaluation")
+        view = LegalCandidate.model_validate(view) if view else candidate
+        if candidate.candidate_id == self.context.search_move_candidate_id:
+            parts = {"way": LIFE}
+        elif "standing_cost_ft" in candidate.metadata:
+            parts = {"stand": LIFE}  # only walking is paid, and every strike made lying down is worse
+        elif candidate.kind == "MOVE":
+            parts = self.move(view)
+        elif candidate.kind == "END_TURN" or candidate.kind == "HOLD_POSITION":
+            parts = {"wait": -20 if candidate.kind == "HOLD_POSITION" else 1}  # before a move that changes nothing
+        else:
+            parts = self.ability(view)
+        kept = [part for part in legacy.components if part.component in ("observed_area_stay", "repeated_setting") and part.value]
+        rows = (*(ComponentScore(component=name, value=round(value), explanation=WORDS[name]) for name, value in parts.items()
+                  if round(value)), *kept)
+        return legacy.model_copy(update={"components": rows, "total": sum(row.value for row in rows)})
+
+    def with_self_followups(self, scores, _candidates):
+        return scores

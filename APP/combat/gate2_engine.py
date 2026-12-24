@@ -67,7 +67,7 @@ from .space import point, saved_cell, volume
 from .target_knowledge import Knowledge, actors_for, knowledge
 from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
 from .typed_executor import _area_targets, away, presence
-from .voluntary_movement import edge_predicate, fear_sources, path_allowed
+from .voluntary_movement import approach_bar, edge_predicate, path_allowed
 from .weapon_delivery import weapon_disabled
 from .zones import hazard_test
 
@@ -1258,7 +1258,6 @@ class Gate2Engine:
             actors[entity_id] = ActorState(
                 entity_id=entity_id, display_name=template.display_name,
                 size_category=template.size_category,
-                ai_tier=template.ai_tier or "TRICKY",
                 creature_types=template.creature_types,
                 team_id=str(team_overrides.get(entity_id, template.team_id)),
                 primary_combatant=template.primary_combatant, owner_id=template.owner_id,
@@ -2019,7 +2018,7 @@ class Gate2Engine:
         tactical = not price_only and actor.entity_id in getattr(self, "typed_actor_ids", set())
         observed = {} if price_only else {a.entity_id: a for a in actors_for(self, actor)}
         hostiles = [a for a in observed.values() if a.active and relation(self, a, actor) == ENEMY] if tactical else []
-        fears = fear_sources(self, actor)
+        bar = approach_bar(self, actor)
         reaction_cache = {}  # discarded after this one actor's movement query
         opportunity_cache = {}  # projected eligibility, one unchanged actor/menu only
         zone_hazard = None if price_only else hazard_test(self, actor)
@@ -2050,7 +2049,7 @@ class Gate2Engine:
                 can_jump_down = valid_drop(self, actor, path)
                 if can_jump_down and mode == "walk" and not flight.profile(self, actor).speed_ft:
                     mode = "jump_down"
-            if not path_allowed(self, actor, path, sources=fears):
+            if not path_allowed(self, actor, path, bar=bar):
                 continue
             # A table highlight needs prices/endpoints, not AI threat scores or
             # issued candidates. Execution/AI never enter this request scope.
@@ -2747,8 +2746,8 @@ class Gate2Engine:
             self._final_rider_active = previous
 
     def _voluntary_step_allowed(self, actor: ActorState, previous: Position, destination: Position) -> bool:
-        from .voluntary_movement import blocking_source
-        source = blocking_source(self, actor, previous, destination)
+        bar = approach_bar(self, actor)
+        source = bar and bar(previous, destination)
         if source is None:
             return True
         farther = self._distance_actor_to_actor(actor, source, actor_position=destination) > self._distance_actor_to_actor(actor, source, actor_position=previous)

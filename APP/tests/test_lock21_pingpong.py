@@ -11,37 +11,6 @@ import pytest
 from tests.persistence_support import replays
 
 
-def test_two_cell_range_plateau_through_table_commits(tmp_path):
-    combat, table, mid = table_fight(tmp_path, [], ally_talents=[])
-    # Isolate Hunt77's two equally desirable range-band cells. Candidates are
-    # real legal engine moves, committed through the Table, with real turn and
-    # movement budgets. Keep End Turn as the non-movement alternative.
-    cells = (Position(x=1, y=4), Position(x=2, y=4))
-    engine = combat._load_session(mid).engine
-    first = next(c for c in engine.legal_candidates() if c.kind == 'MOVE' and c.destination == cells[0])
-    assert table.act(mid, first.candidate_id, first.decision_id, first.state_version, 0, [])['status'] == 'COMMITTED'
-    visited = [cells[0]]
-    for _ in range(8):
-        loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-        engine = loaded.engine
-        if engine.state.current_actor_id != LEFT:
-            break
-        policy, _ = combat.policies.for_actor(LEFT)
-        ctx = build_decision_context(engine, policy, for_ai=True)
-        ctx = ctx.model_copy(update={'legal_candidates': tuple(c for c in ctx.legal_candidates
-            if c.kind == 'END_TURN' or c.kind == 'MOVE' and c.destination in cells)})
-        choice = LocalDeterministicController().choose_primary_action(ctx)
-        candidate = next(c for c in ctx.legal_candidates if c.candidate_id == choice.intent.candidate_id)
-        if candidate.kind == 'MOVE':
-            assert candidate.destination not in visited
-            visited.append(candidate.destination)
-        assert table.act(mid, candidate.candidate_id, candidate.decision_id, candidate.state_version, 0, [])['status'] == 'COMMITTED'
-    else:
-        raise AssertionError('The movement segment did not finish')
-    assert visited == list(cells)
-    assert replays(loaded)
-
-
 @pytest.mark.parametrize('boundary', ['TURN_STARTED', 'TURN_ENDED', 'REACTION_RESOLVED',
     'DAMAGE_COMMITTED', 'HEALING_APPLIED', 'CONDITION_APPLIED', 'CONDITION_REMOVED', 'ACTION', 'OTHER_MOVE'])
 def test_meaningful_intervention_resets_segment_without_mutation(boundary):

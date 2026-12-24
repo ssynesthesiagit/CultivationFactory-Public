@@ -1829,8 +1829,7 @@ class CombatService:
         # movement) without advancing the journal. Keep those menus distinct.
         modes = tuple(sorted(getattr(session.engine, "typed_control_modes", {}).items()))
         viewers = tuple(sorted(getattr(session.engine, "typed_ask_reactors", ())))
-        tiers = tuple(sorted(getattr(session.engine, "ai_tier_overrides", {}).items()))
-        return session.match_id, (loaded[0], modes, viewers, tiers)
+        return session.match_id, (loaded[0], modes, viewers)
 
     def presentation_session(self, session: Gate4PersistentSession):
         """The engine that just played a step, for drawing its result, unless someone else's step is saved after it
@@ -1846,8 +1845,6 @@ class CombatService:
                 or not fingerprint[0][2].endswith(last_line[-self._JOURNAL_TAIL:])):
             return None
         metadata = self._read_metadata(session.match_id, session)
-        if dict(metadata.get('ai_tiers') or {}) != getattr(engine, 'ai_tier_overrides', {}):
-            return None
         if dict(metadata.get('participant_control_modes') or {}) != engine.typed_control_modes:
             return None
         # Conditions/setup created by the commit can grant new player-owned
@@ -2255,7 +2252,6 @@ class CombatService:
         # Area defaults depend on who controls the caster. Read existing metadata
         # directly: legacy metadata synthesis can write files during a load.
         session.engine.typed_control_modes = dict(metadata.get("participant_control_modes") or {}) if metadata else {}
-        session.engine.ai_tier_overrides = dict(metadata.get("ai_tiers") or {}) if metadata else {}
         # Plain read-only policy data for a resolving placement's second stage;
         # no method replacement and no extra fight-state or execution authority.
         session.engine.placement_policies = {
@@ -3491,7 +3487,6 @@ class CombatService:
         return read_tail(session.controller_journal_path, limit)
 
     def _match_view(self, session: Gate4PersistentSession, metadata: dict[str, Any]) -> dict[str, Any]:
-        from .ai_tiers import effective_tier
         state = session.engine.state
         actors = []
         initiative_index = {actor_id: index for index, actor_id in enumerate(state.initiative_order)}
@@ -3502,7 +3497,6 @@ class CombatService:
             actors.append({
                 **actor.model_dump(mode="json"),
                 "control_mode": self._mode_for_actor(metadata, session, actor.entity_id),
-                "ai_tier": effective_tier(actor, metadata.get("ai_tiers")),
                 "condition_ids": sorted(condition.condition_id for condition in actor.conditions.values()),
             })
         return {
@@ -3530,10 +3524,7 @@ class CombatService:
             "diagnostics": session.diagnostics,
         }
 
-    def set_controller_mode(self, match_id: str, *, actor_id: str, controller_mode: str, ai_tier: str | None = None) -> dict[str, Any]:
-        from .ai_tiers import TIERS
-        if ai_tier is not None and ai_tier not in TIERS:
-            raise ValueError("Choose Tricky or Mastermind AI.")
+    def set_controller_mode(self, match_id: str, *, actor_id: str, controller_mode: str) -> dict[str, Any]:
         if controller_mode not in CONTROL_MODES:
             raise self._error("COMBAT_CONTROL_MODE_INVALID", "The requested controller mode is unsupported.", subsystem="combat.gate5.controller", retry_safe=True, recommended_action="Choose a supported controller mode.")
         session = self._load_session(match_id)
@@ -3544,9 +3535,6 @@ class CombatService:
         metadata = self._read_metadata(match_id, session)
         modes = dict(metadata.get("participant_control_modes") or {})
         modes[actor_id] = controller_mode
-        if ai_tier is not None:
-            metadata["ai_tiers"] = {**metadata.get("ai_tiers", {}), actor_id: ai_tier}
-            session.engine.ai_tier_overrides = dict(metadata["ai_tiers"])
         metadata["participant_control_modes"] = modes
         metadata["updated_at"] = _utcnow()
         self._write_metadata(match_id, metadata)

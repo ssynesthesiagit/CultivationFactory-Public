@@ -1,4 +1,4 @@
-"""Regression for PLAYSTALL3: a Mastermind AI move past an unseen ally must not stall the turn."""
+"""Regression for PLAYSTALL3: a computer move past an unseen ally must not stall the turn."""
 from __future__ import annotations
 
 import json
@@ -87,7 +87,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
         mid, dodge["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], state["last_sequence"]
     )["status"] == "COMMITTED"
 
-    combat.set_controller_mode(mid, actor_id=AI_ACTOR, controller_mode="LOCAL_AUTO", ai_tier="MASTERMIND")
+    combat.set_controller_mode(mid, actor_id=AI_ACTOR, controller_mode="LOCAL_AUTO")
     session = combat._load_session(mid)
     assert HUMAN_ACTOR in session.engine.typed_ask_reactors
     assert not session.engine.state.actors[AI_ACTOR].action_available
@@ -98,15 +98,15 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
 
 def test_seat_runner_advances_and_ends_mastermind_turn_past_unseen_ally(tmp_path, monkeypatch):
     combat, table, mid = _setup_unseen_ally_search_state(tmp_path, monkeypatch)
-    # The AI's chosen move uses only what it knows, and binds again for recovery.
+    # A move onto the square of an ally it cannot see is among its choices, and binds again for recovery.
     session = combat._load_session(mid)
-    choice, candidates, _ = combat._local_choice(session)
-    selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
-    assert selected.kind.value == "MOVE"
-    assert (selected.destination.x, selected.destination.y) == (24, 18)
+    context = combat.ai_decision_context(session, progress_guard=True)
+    selected = next(c for c in combat._legal_candidates(session, knowledge_only=True)
+                    if c.kind.value == "MOVE" and (c.destination.x, c.destination.y) == (24, 18))
+    intent = combat.controller.choose_primary_action(context.model_copy(update={"legal_candidates": (selected,)})).intent
 
-    assert session.engine.candidates_for_intent(choice.intent) == (selected,)
-    assert session.engine.bind_recorded_move(choice.intent, selected.model_dump(mode="json")) == selected
+    assert session.engine.candidates_for_intent(intent) == (selected,)
+    assert session.engine.bind_recorded_move(intent, selected.model_dump(mode="json")) == selected
 
     providers = tmp_path / "providers.json"
     providers.write_text(json.dumps({"providers": []}), encoding="utf-8")

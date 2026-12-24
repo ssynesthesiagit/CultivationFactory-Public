@@ -22,7 +22,6 @@ export function decisionNode(row, open = false) {
   const [chosen, ...others] = row.options, best = chosen.score, more = row.weighed - row.options.length;
   return h("li", {class: "tt-thought"}, h("details", {open},
     h("summary", null, choice(chosen, best), h("span", {class: "tt-why"}, row.why)),
-    row.goal && h("p", null, h("b", null, "Goal: "), row.goal),
     chosen.reasons.length > 0 && reasons(chosen),
     others.length > 0 && h("h4", null, "It also weighed"),
     others.map(option => h("details", null, h("summary", null, choice(option, best)), reasons(option))),

@@ -26,14 +26,10 @@ APP/tests/test_action_cost_alternatives.py	Printed or-costs paid in any held poo
 APP/tests/test_action_variants.py	Variant choices keep identity, costs and effects through commits	APP/combat/action_variants.py:with_variant
 APP/tests/test_active_gm_ability.py	Lasting GM ability shows marker on user until expiry	owner order 2026-09-29
 APP/tests/test_agent_seats.py	Model seat plays turn from fog view only; its plans and the built-in AI's choices are read as one list	APP/agent_seats/runner.py:drive; APP/combat/ai_thinking.py
-APP/tests/test_ai_mastermind_budget_and_bench.py	A computer step stopped halfway is finished with the choice written down	APP/combat/ai_mastermind.py:MastermindPlan
-APP/tests/test_ai_mastermind.py	Mastermind boss turn uses its Dao plays and only what it can know	APP/combat/ai_mastermind.py:MastermindPlan
 APP/tests/test_ai_restraint.py	AI summons walk in, strike, avoid hurting zones	APP/combat/ai_tactics.py:restraint
+APP/tests/test_ai_worth.py	A computer fighter closes in, strikes, finishes and stops; it follows its Dao, knows only what it saw, and a stopped step is finished as written	APP/combat/ai_worth.py:Worth
 APP/tests/test_aisteponce1_picker_root_bind.py	Picker root binds by source without whole-menu regeneration	APP/combat/gate2_engine.py:candidates_for_intent
-APP/tests/test_ai_tactics_effect_rows.py	Self follow-up never reweights protected search receipt	APP/combat/ai_tactics.py:with_self_followups
-APP/tests/test_ai_tactics_table_rows.py	Tricky table turn builds menu with Beheading Line	APP/combat/gate5_service.py:local_step
-APP/tests/test_ai_tiers_public.py	Power band defaults select Tricky; rival boss Mastermind	APP/combat/ai_tiers.py:tier_for_power_band
-APP/tests/test_ai_tiers_tricky.py	Tricky AI closes, strikes and guards by situation	APP/combat/ai_tactics.py:TurnPlan
+APP/tests/test_ai_tactics_table_rows.py	A computer turn builds its menu with Beheading Line	APP/combat/gate5_service.py:local_step
 APP/tests/test_ammunition.py	Each strike spends one carried projectile; zero hides bow	APP/combat/equipment_properties.py:_stock
 APP/tests/test_anchor_range_reference.py	Reaction range measures printed subject or source creature	APP/combat/typed_reactions.py:_generic_in_range
 APP/tests/test_anchor_recipient.py	Anchor reduction protects mover, costs owner one Qi	APP/combat/typed_reactions.py:_run_generic_effects
@@ -252,7 +248,7 @@ APP/tests/test_path_access.py	Paths may learn only Aspects their path allows	APP
 APP/tests/test_path_body_costs_dice_bible.py	Body Refining features carry Bible costs and dice	APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:2041
 APP/tests/test_path_feature_statistics.py	Path statistics and Spirit tradition costs match Bible	APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:7
 APP/tests/test_placed_areas.py	Placed lines and cones aim at chosen point and range	APP/combat/placement_menu.py:cells
-APP/tests/test_playstall3_ai_turn_end.py	Mastermind AI turn ends past unseen ally, no stall	APP/agent_seats/runner.py:drive
+APP/tests/test_playstall3_ai_turn_end.py	A computer turn ends past unseen ally, no stall	APP/agent_seats/runner.py:drive
 APP/tests/test_playtest1014.py	Attack paths and cone sources correct after reload	APP/combat/typed_executor.py:in_area
 APP/tests/test_pln1_p1_path_method_authority.py	Builder and Stage1 share Path-Method compatibility envelope	APP/path_method_authority.py:compatibility_envelope
 APP/tests/test_powering_path.py	Generic CP paid from chosen or own Path pool	owner order 2026-09-25
@@ -423,10 +419,9 @@ APP/tests/test_win1_normal_first_cycle_catalog_lock.py	normal wizard first-cycle
 APP/tests/test_win1_p1r2.py	method planning matrix insight authority exact bindings	APP/character_builder/insight_authority.py:resolve_insight_occurrences
 APP/tests/test_windows_portable_packaging.py	windows portable app starts saves state outside runtime	APP/app/runtime.py:helper_python_executable
 APP/tests/test_workspace_output_identity.py	repaired workspace documents successor preserves old version	APP/factory_authoring/service.py:build
-APP/tests/test_zonehover.py	forged area hover describes placed form size duration	APP/combat/zone_hover.py:forged_area_hover
 APP/tests/test_zones.py	zones leave terrain trigger entry start turn	APP/combat/zones.py:block_cells
 APP/static/tabletop/afterimage-ghost.test.mjs	Afterimage shows ghost card without HP or owner; objects keep stats	APP/static/tabletop/object-presentation.js:tableObjectTokens; afterimage-ghost.js:afterimageGhostArt; isAfterimageMarker
-APP/static/tabletop/board-terrain.test.mjs	Region cliffs, natural terrain, overlay redraw and hover rules render and explain	APP/static/tabletop/board.js:createBoard
+APP/static/tabletop/board-terrain.test.mjs	Region cliffs, natural terrain, and overlay redraw render	APP/static/tabletop/board.js:createBoard
 APP/static/tabletop/board.test.mjs	Moves, teleports and ruler drags behave and stay on the committed square	APP/static/tabletop/board.js:createBoard/animateMove/moveFrames
 APP/static/tabletop/door-interaction.test.mjs	Doors offer only authorized choices; locked, stuck or distant ones explain why	APP/static/tabletop/door-interaction.js:doorMenu
 APP/static/tabletop/fog_memory_board.test.mjs	Remembered fog renders and persists on reload without leaking unseen squares	APP/static/tabletop/tabletop.js:rememberFog; board.js:createBoard/setRemembered; fog_memory.js; fog_memory_store.js
@@ -454,7 +449,7 @@ APP/static/tabletop/vision.test.mjs	Fog shows perceived and fallen tokens, hides
 APP/static/tabletop/zones.test.mjs	Zones paint, tooltip, block sight and overlay on table and editor	APP/static/tabletop/zonepaint.js:paintMaterial/paintLayer; vision.js:wallSightCells/lineOfSight; board.js:createBoard; mapeditor-zones.js:previewTerrainZones
 APP/tests/action_tooltip_rules.test.mjs	Action tooltips use printed rules and resolve library button text	APP/static/tabletop/rules.js:rulesTextFor
 APP/tests/action_variants.test.mjs	Tooltips name the ability and the chosen variant	APP/static/tabletop/attack-groups.js:variantActionLabel
-APP/tests/ai_tier_control.test.mjs	AI tier control keeps the stored choice; the thinking page shows what the computer weighed, and asks only while open	APP/static/tabletop/tabletop.js source harness; thinking.js:addDecisions,createThinking
+APP/tests/thinking.test.mjs	The thinking page shows what the computer weighed, and asks only while open	APP/static/tabletop/thinking.js:addDecisions,createThinking
 APP/tests/altitude_badge.test.mjs	Altitude badge shows roof-walker and temporary z heights	APP/static/tabletop/tabletop.js via viewer_identity_harness createTableHarness
 APP/tests/altsight.test.mjs	Roof sight, fog shadows and altitude visibility compute	APP/static/tabletop/fog_polygon.js:fogPointVisible/paintFogMask; fog-altitude.js; roof-regions.js
 APP/tests/ambient_edit.test.mjs	Ambient and indoor light edits repaint, name and share correctly	APP/static/tabletop/ambient_edit.js:paintAmbientCell/withTimeOfDay/indoorSelectValue; light_layer.js; mapeditor-light.js
@@ -542,7 +537,7 @@ APP/tests/walkable_roofs_ui.test.mjs	roof height picker, walk ft and openings up
 APP/tests/wall_height_cards.test.mjs	board hover names wall, building and roof heights	board.js:createBoard; map-heights.js:wallHeightFt,heightInput; roof-regions.js
 APP/tests/wall_height_editor.test.mjs	wall, building and roof height controls save, undo and reload	mapeditor.js full boot; mapeditor.html; objects_dom_stub installDOM; builtin map JSON; mock fetch
 APP/tests/zone_condition_text.test.mjs	zone reader names every condition in plain words, never keys	zones.js:zoneTooltip,zoneLook,effectText; zone-text.js:CONDITIONS; error-text.js:playerError
-APP/tests/zonehover.test.mjs	zone hover leads with area and effects, keeps original print	zones.js:zoneLook,zoneTooltip
+APP/tests/zonehover.test.mjs	area hover tells the placed size and the effects	zones.js:zoneLook,zoneTooltip
 APP/tests/zone_visibility_board.test.mjs	cloud, darkness and fog layer order and masks render	board.js:createBoard; zones.js:zoneLook; zone_visibility_fixture; optional SOL144_BOARD_SOURCE counterfactual
 APP/tests/test_old_data.py	every sentence in the shipped data and every number typed in an ability is printed in the Bible or listed with a reason	APP/tests/printed_prose_allowlist.json
 APP/tests/test_foundation_powers.py	each Foundation's pool fills the printed ways and each power that spends it gives the printed numbers in a real fight	APP/combat/pressure.py; typed_reactions.py; reviewed_final.d/foundation.*.json

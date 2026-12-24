@@ -266,7 +266,7 @@ def duration_text(expiry: str, data: dict[str, Any], typed: dict[str, Any],
 
 
 def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any],
-             actors: dict[str, str], definitions: dict[str, str], *, kind: str = "condition",
+             actors: dict[str, str], definitions: dict[str, str], *,
              condition_rules: dict[str, Any] | None = None, mark_readings: dict[str, str] | None = None) -> dict[str, str]:
     """Build specific rule text plus provenance, lifetime and evidenced handling.
 
@@ -279,7 +279,7 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
     record = _record(source, parameters, data)
     label = str(row.get("display_name") or data.get("label") or "")
     cid = str(row.get("condition_id") or "")
-    suppressed = kind == "condition" and cid.startswith("condition:typed.suppressed.")
+    suppressed = cid.startswith("condition:typed.suppressed.")
     key = cid.split(".")[-1]
     owner = str(row.get("source_actor_id") or row.get("owner_id") or "")
     mark = cid.removeprefix("condition:typed.mark.").partition(".") if cid.startswith("condition:typed.mark.") else None
@@ -405,8 +405,6 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
             handling = "The table runs the compiled effects; any GM lines in the source remain GM rulings."
         elif info.get("reading"):
             handling = "The table records this status. " + ("GM portions are identified in the rule text." if "GM" in info["reading"] else "Its rule text describes when it is used or removed.")
-        elif kind == "zone":
-            handling = "The table applies the represented terrain and trigger rules; printed GM portions remain GM rulings."
     until = "" if data.get("object_location") else duration_override or duration_text(str(row.get("expires_on") or ""), data, typed, source_name,
                                                 actors.get(getattr(holder, "entity_id", ""), "the affected creature"), actors, engine)
     # Which printed card the layout shows, and which of ``parts`` that card already
@@ -449,9 +447,9 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
         # The mark summary already explains its handling; keep its named readers.
         extra = [part for part in (body, readers_line) if part]
     hover = hover_text.layout(
-        subject=display_name or label, kind="mark" if mark else kind, markup=card_markup,
+        subject=display_name or label, kind="mark" if mark else "condition", markup=card_markup,
         summary=hover_text.summary_for(
-            display_name or label, fields, kind="mark" if mark else kind,
+            display_name or label, fields, kind="mark" if mark else "condition",
             mark_note=("A mark " + (f"{source_name} placed" if source_name != "Map" else "the map placed")
                        + ". It does nothing on its own.")),
         extra=extra, applied_by=source_name, source_ability=source_ability, duration=until)
@@ -508,58 +506,26 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
             row.update(describe(engine, actor, row, dict(getattr(condition, "data", None) or {}), actors, definitions,
                                 condition_rules=table, mark_readings=mark_readings))
     for zone in presentation.get("zones") or []:
-        from .zones import terrain_rules
+        from .targeting import policy as targeting_policy
+        from factory_authoring.record_display import record_display
 
         profile = zone.get("trigger_profile") or {}
-        data = dict(profile)
-        data["owner_id"] = zone.get("owner_id")
-        parts = [plain(profile.get("reading") or profile.get("description"))]
-        for terrain in profile.get("terrain") or []:
-            parts.append(plain((terrain_rules().get("terrains") or {}).get(terrain, {}).get("evidence")))
-        parts.extend(plain(inside.get("reading")) for inside in profile.get("inside") or [])
-        # The chosen talents' printed inside-clauses that no effect carries (Pure Darkness's "Darkvision is reduced to
-        # 5 feet"): the zone card is the one place a player standing in it is told what the area itself does. Read
-        # through area_wording so a clause the print scales by Cultivation Level reaches the card in plain words.
-        parts.extend(area_wording(clause) for clause in profile.get("inside_text") or [])
-        wall = profile.get("wall") or {}
-        if wall.get("blocks_movement"):
-            parts.append("Blocks movement.")
-        if wall.get("blocks_sight"):
-            parts.append("Blocks sight.")
-        if wall.get("cover"):
-            cover = {"three_quarters": "three-quarters", "half": "half", "total": "total"}.get(
-                str(wall["cover"]), plain(wall["cover"]).replace("_", " "))
-            parts.append(f"Grants {cover} cover.")
-        if wall.get("move_cost"):
-            parts.append(f"Movement costs {wall['move_cost']} times normal.")
-        difficult = profile.get("difficult")
-        if difficult:
-            if difficult == "hostile":
-                parts.append("Difficult terrain: movement costs twice normal for its creator's enemies.")
-            elif isinstance(difficult, str) and difficult.startswith("marked:"):
-                # Marked-difficult (Updraft Gate, Air Press): only a creature bearing that
-                # mark pays extra, so the card must not read as difficult for everyone.
-                parts.append(f"Difficult terrain: movement costs twice normal for creatures marked by the {difficult.removeprefix('marked:')}.")
-            else:
-                parts.append("Difficult terrain: movement costs twice normal.")
-        from .targeting import policy as targeting_policy
-
         # Projection only: carry this fight's policy for clients missing sight_text.
         zone["sight_rules"] = {key: targeting_policy(engine).get(key, 0) for key in
                                ("concealment_miss_percent", "total_concealment_miss_percent")}
         zone["sight_text"] = zone_sight_text(profile, zone["sight_rules"])
-        if zone["sight_text"]:
-            parts.append(zone["sight_text"])
-        data["reading"] = one_paragraph("\n".join(parts))
-        data["concentration"] = bool(zone.get("concentration_link"))
-        if zone.get("duration_rounds"):
-            data["duration"] = {"kind": "rounds", "amount": zone["duration_rounds"]}
-            data["until_round"] = int(zone.get("created_round") or 0) + int(zone["duration_rounds"])
         zone["display_name"] = profile.get("name") or (profile.get("visual") or {}).get("name") or "Area"
-        zone.update(describe(engine, engine.state.actors.get(zone.get("owner_id")), zone, data, actors, definitions, kind="zone"))
-        from .zone_hover import forged_area_hover
-
-        zone.update(forged_area_hover(engine, zone))
+        # zones.js words the size, effects and lifetime from the profile; here is what it cannot word: a written reading
+        # and the chosen talents' printed inside-clauses that no effect carries (Pure Darkness's Darkvision limit).
+        zone["reading"] = one_paragraph("\n".join([plain(profile.get("reading") or profile.get("description")),
+                                                   *(area_wording(clause) for clause in profile.get("inside_text") or [])]))
+        source = str(zone.get("source_definition_id") or "")
+        owner = str(zone.get("owner_id") or "")
+        zone["applied_by"] = "Map" if profile.get("map") else actors.get(owner, "Unknown applier")
+        parameters = _parameters(engine, source)
+        if not (parameters.get("typed") or {}).get("forged_from"):  # its first technique's print describes another shape
+            setting = setting_status_description(engine, engine.state.actors.get(owner), zone, profile) or {}
+            zone["rules"] = (setting.get("player_card") or record_display(_record(source, parameters, profile)) or {}).get("html", "")
     return presentation
 
 

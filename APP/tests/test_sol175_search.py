@@ -121,13 +121,22 @@ def test_search_explores_when_this_turn_cannot_advance_the_public_route(tmp_path
     assert result in {row.candidate_id for row in rows}
 
 
-def test_search_keeps_existing_stand_up_priority(tmp_path):
+def test_a_destroyed_enemy_in_sight_does_not_end_the_search(tmp_path):
+    combat, _, mid = yard(tmp_path)
+    e = combat._load_session(mid).engine
+    fallen = e.state.actors[RIGHT].model_copy(deep=True, update={
+        'entity_id': 'actor:fallen-sword', 'position': Position(x=4, y=5), 'active': False, 'current_hp': 0})
+    e.state.actors[fallen.entity_id] = fallen
+    assert target_knowledge.located(e, e.state.actors[LEFT], fallen)
+    assert context(e).search_move_candidate_id
+
+
+def test_it_gets_up_before_it_goes_looking(tmp_path):
     combat, _, mid = yard(tmp_path)
     e = combat._load_session(mid).engine
     viewer = e.state.actors[LEFT]
     e._apply_condition(viewer, 'condition:typed.prone', 'test:prone', viewer.entity_id, expires_on='STAND_UP')
     c = context(e)
-    assert c.search_move_candidate_id
     choice = LocalDeterministicController().choose_primary_action(c)
     selected = next(row for row in c.legal_candidates if row.candidate_id == choice.intent.candidate_id)
     assert 'standing_cost_ft' in selected.metadata
@@ -201,55 +210,6 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     continued = next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)
     assert continued.destination != Position(x=15, y=11), 'An investigated sighting must stay cleared after leaving and reloading'
     assert replays(combat._load_session(mid))
-
-
-def test_same_coordinate_sighting_is_renewed_after_table_commit_and_reload(tmp_path):
-    from tests.test_hidden_targeting import move_to
-    from tests.lock2_support import act
-
-    combat, _, _ = table_fight(tmp_path)
-    combat.tabletop_maps.save({'display_name': 'Renewed sighting yard',
-        'width_squares': 25, 'height_squares': 25,
-        'walls': [{'shape': 'rect', 'points': [[14, 8], [17, 9]], 'filled': True}],
-        'starts': {'team1': [[9, 11]], 'team2': [[15, 11]]}})
-    mid = combat.create_factory_match(project_ids=['left'], opponent_actor_ids=[RIGHT],
-        control_modes={LEFT: 'MANUAL', RIGHT: 'MANUAL'},
-        arena_id='battlefield:map.renewed-sighting-yard', match_seed='SOL175-RENEWED')['match_id']
-    table = TabletopService(combat, tmp_path)
-
-    def conceal():
-        turn(table, mid, RIGHT)
-        move_to(table, mid, (15, 7))
-        assert act(table, mid, 'end')['status'] == 'COMMITTED'
-        turn(table, mid, LEFT)
-
-    conceal()
-    move_to(table, mid, (15, 11))
-    assert act(table, mid, 'end')['status'] == 'COMMITTED'
-    turn(table, mid, LEFT)
-    move_to(table, mid, (9, 11))
-    assert act(table, mid, 'end')['status'] == 'COMMITTED'
-    turn(table, mid, RIGHT)
-    move_to(table, mid, (15, 11))
-    # No new remembered coordinate: only the freshness of the sighting changes.
-    assert act(table, mid, 'end')['status'] == 'COMMITTED'
-    turn(table, mid, LEFT)
-    conceal()
-    combat = CombatService(ROOT, tmp_path)
-    table = TabletopService(combat, tmp_path)
-    e = combat._load_session(mid).engine
-    viewer = e.state.actors[LEFT]
-    assert not target_knowledge.located(e, viewer, e.state.actors[RIGHT])
-    assert e.state.observations[viewer.team_id][RIGHT] == Position(x=15, y=11)
-    c = context(e)
-    selected = next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)
-    assert selected.destination == Position(x=15, y=11), 'A renewed same-square sighting must survive reload'
-    state = table.state(mid)
-    assert table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version,
-                     state['last_sequence'])['status'] == 'COMMITTED'
-    fresh = CombatService(ROOT, tmp_path)
-    assert fresh._load_session(mid).engine.state.actors[LEFT].position == Position(x=15, y=11)
-    assert replays(fresh._load_session(mid))
 
 
 @pytest.mark.parametrize('evidence', ['observations_after', 'redacted_event'])

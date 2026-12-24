@@ -1,18 +1,21 @@
 """Deterministic exploration using public terrain and the mover's own history.
 
-Used by gate4_context and ext.ai_search_policy.
+Used by gate4_context.
 
 No enemy truth is used to plan routes. The knowledge projection supplies only
 perceived or remembered hostiles; the public perception predicate distinguishes
 current observations from remembered copies. Legal walking
 candidates remain the authority for occupancy, hazards and movement costs.
 """
-from collections import Counter, deque
+from collections import deque
 
+from .object_interaction import openable
 from .target_knowledge import OBSERVATIONS_AFTER
 
+OPEN = 'system:door.open.'
 KEY = 'ai_search_policy'
 VERSION = 1
+_NEIGHBORS = tuple((dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy)
 
 
 def saved_policy(events):
@@ -28,20 +31,13 @@ def saved_policy(events):
 
 
 def search_move(engine, viewer, candidates, policy, known, recent, *, sightings=None):
-    """Return one legal ordinary MOVE id, or None (legacy/visible foe/no safe walk).
+    """Return one legal ordinary MOVE id, or that of opening a door in the way, or None (legacy/visible foe/no safe walk).
 
-    Remembered locations are investigated after their latest recorded sighting,
-    even if travelled through earlier. After reaching them, search widens
-    using the public map centre and then nearest unvisited reachable cells.
-    A searcher with flight commits the whole move to the farthest reachable
-    frontier, so a flier does not spend one decision per square (owner
-    2026-10-20). Ground searchers keep the nearest-frontier goal, which the
-    saved AI replays pin decision for decision. Perceived event destinations
-    may guide a search, but only the caller's redacted recent journal is
-    accepted. Cover breaks equally advancing routes for defensive/stealthy
-    policies. Queries add no events or stored state. Every answer passes the
-    spent-turn contact guard, including the sweep-restart and obstruction
-    fallbacks (owner 2026-10-20: do not shuffle once in reach).
+    The searcher goes to the nearest ground it has not looked at yet; ground it has seen from afar needs no visit.
+    Only what it saw after its last sight of an enemy counts, and it goes to that last known place first and looks round it (round
+    the middle of the map when it has seen nobody). Once everything was looked at, it returns to what it saw longest
+    ago. Perceived event destinations may guide a search, but only the caller's redacted recent journal is accepted.
+    Cover breaks equally advancing routes for defensive/stealthy policies. Queries add no events or stored state.
 
     ``sightings`` optionally supplies an authoritative mapping of actor id to
     ((x, y), observation sequence), consistent with ``known``. An explicit
@@ -56,20 +52,50 @@ def search_move(engine, viewer, candidates, policy, known, recent, *, sightings=
     hostiles = [a for a in known if a.active and relation(engine, viewer, a) == ENEMY]
     if any(located(engine, viewer, engine.state.actors[a.entity_id]) for a in hostiles):
         return None
+    if any('standing_cost_ft' in c.metadata for c in candidates):
+        return None  # it gets up before it goes looking
     chosen = _search_step(engine, viewer, candidates, policy, hostiles, recent, sightings=sightings)
-    if chosen is None or _paces_in_contact(engine, viewer, hostiles, chosen.destination):
+    if chosen is None or (chosen.kind == 'MOVE' and _paces_in_contact(engine, viewer, hostiles, chosen.destination)):
         return None
     return chosen.candidate_id
 
 
-def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sightings=None):
-    """Plan one exploration step; return the chosen candidate row, or None.
+def _looked_at(engine, viewer, since):
+    """Floor squares this creature had in sight since that event (square -> the event of the last look), from each
+    place its moves ended at, and those it was beside, where even a hidden creature would have been found."""
+    from .gate2_runtime_models import Position
+    from .senses import floor_seen
+    stops, beside = {(viewer.position.x, viewer.position.y, viewer.position.z): engine.events[-1].sequence}, {}
+    for event in engine.events:
+        if event.sequence > since and event.actor_id == viewer.entity_id and event.event_type == 'MOVEMENT_COMMITTED':
+            path = event.payload.get('path') or ()
+            for cell in path:
+                beside.update({(cell['x']+dx, cell['y']+dy): event.sequence for dx, dy in (*_NEIGHBORS, (0, 0))})
+            for cell in (path[0] if path else None, event.payload.get('destination')):
+                if cell:
+                    place = (cell['x'], cell['y'], cell.get('z', 0))
+                    stops[place] = max(stops.get(place, 0), event.sequence)
+    seen = {}
+    for (x, y, z), sequence in sorted(stops.items(), key=lambda row: -row[1]):
+        there = viewer.model_copy(update={'position': Position(x=x, y=y, z=z)})
+        seen.update(dict.fromkeys(floor_seen(engine, there, skip=seen), sequence))
+    return {**beside, **seen}, beside
 
-    The public search rules live here: remembered-goal investigation, sweep
-    restart, obstruction fallback. Returning the row (not the id) lets
-    ``search_move`` apply the spent-turn contact guard to every path, including
-    both ``fallback()`` returns, which previously bypassed it.
-    """
+
+def _distances(start, step_legal, within=None):
+    distance, queue = {start: 0}, deque([start])
+    while queue:
+        cell = queue.popleft()
+        for dx, dy in _NEIGHBORS:
+            nxt = (cell[0] + dx, cell[1] + dy)
+            if nxt not in distance and (within is None or nxt in within) and step_legal(cell, nxt):
+                distance[nxt] = distance[cell] + 1
+                queue.append(nxt)
+    return distance
+
+
+def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sightings=None):
+    """Plan one exploration step; return the chosen candidate row, or None."""
     from .movement_history import endpoints
     previous = endpoints(engine, viewer.entity_id)
     rows = [c for c in candidates if c.kind == 'MOVE' and c.destination is not None
@@ -78,127 +104,69 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
             and c.movement_cost_ft > 0 and not c.metadata.get('hazard_exposure')
             and not c.metadata.get('reaction_exposure') and c.destination not in previous
             and c.destination != viewer.position]
-    if not rows:
+    ways = {c.target_ids[0]: c for c in candidates if c.source_definition_id.startswith(OPEN)}
+    if not rows and not ways:
         return None
     start = (viewer.position.x, viewer.position.y)
-    visited = {start}
-    visits = Counter({start: 1})
-    last_visit = {}
     observations = {} if sightings is None else dict(sightings)
-    for event in engine.events:
-        # Legacy callers share team receipts. Projected callers supply their
-        # own scope; team sightings must never replace its position or time.
-        if sightings is None:
+    if sightings is None:
+        for event in engine.events:
             for key in ('observations', OBSERVATIONS_AFTER):
                 for actor_id, cell in event.payload.get(key, {}).get(viewer.team_id, {}).items():
                     observations[actor_id] = ((cell['x'], cell['y']), event.sequence)
-        if event.actor_id == viewer.entity_id and event.event_type == 'MOVEMENT_COMMITTED':
-            path = event.payload.get('path') or ()
-            for cell in path:
-                visited.add((cell['x'], cell['y']))
-                visits[(cell['x'], cell['y'])] += 1
-                last_visit[(cell['x'], cell['y'])] = event.sequence
-            cell = event.payload.get('destination')
-            if cell:
-                visited.add((cell['x'], cell['y']))
-                last_visit[(cell['x'], cell['y'])] = event.sequence
-                if cell not in path:
-                    visits[(cell['x'], cell['y'])] += 1
-    careful = any(word in ' '.join(policy.role).lower() for word in ('defen', 'stealth', 'guard', 'skirmish'))
-    def fallback():
-        # Public routes cannot predict occupied passages or every temporary
-        # movement restriction. Explore another safe, authoritative endpoint.
-        # The row, not the id: search_move still applies the spent-turn
-        # contact guard to this answer.
-        return min(rows, key=lambda c: (visits[(c.destination.x, c.destination.y)],
-            -max(abs(c.destination.x-start[0]), abs(c.destination.y-start[1])),
-            -int(careful and (c.destination.x, c.destination.y) in grid.cover),
-            c.candidate_id))
     # Public terrain only, including footprint and diagonal corner legality.
     # Never call live occupancy. The final step is an existing legal candidate.
     grid = engine.grid
     footprint = engine._footprint(viewer)
+    doors = openable(engine)
     def step_legal(a, b):
+        if a in doors or b in doors:  # it can be opened: straight through
+            return (a[0] == b[0] or a[1] == b[1]) and all(cell in doors or cell not in grid.blocked for cell in (a, b))
         if grid.qi_hazard and any(cell in grid.qi_hazard for cell in grid.footprint_cells(b, footprint)):
             return False
         if viewer.position.z:
             return grid.volume_step_legal((*a, viewer.position.z), (*b, viewer.position.z), footprint=footprint)
         return grid.step_legal(a, b, footprint=footprint)
-    distance = {start: 0}
-    queue = deque([start])
-    neighbors = tuple((dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy)
-    while queue:
-        cell = queue.popleft()
-        for dx, dy in neighbors:
-            nxt = (cell[0] + dx, cell[1] + dy)
-            if nxt in distance or not step_legal(cell, nxt):
-                continue
-            distance[nxt] = distance[cell] + 1
-            queue.append(nxt)
-    frontier = set(distance) - visited
-    swept = not frontier
-    if not frontier:
-        # A completed sweep restarts, with its farthest cell as the next goal.
-        frontier = set(distance) - {start}
-    if not frontier:
-        return fallback()
-    def order(cell):
-        return (distance[cell], cell[1], cell[0])
-    def uninvestigated(cell, sequence):
-        # observations_after is written after the movement path in that same
-        # receipt. Crossing a cell before that observation is not investigation.
-        return cell in distance and cell != start and last_visit.get(cell, -1) <= sequence
-    goals = []
-    for actor in hostiles:
-        cell = (actor.position.x, actor.position.y)
-        observed_cell, sequence = observations.get(actor.entity_id, (cell, 0))
-        if observed_cell == cell and uninvestigated(cell, sequence):
-            goals.append(cell)
-    if not goals:
-        hints = [(tuple(e['payload']['destination'][k] for k in ('x', 'y')), e['sequence'])
-                 for e in recent if e.get('event_type') == 'MOVEMENT_COMMITTED'
-                 and e.get('actor_id') in {a.entity_id for a in hostiles}
-                 and isinstance(e.get('payload', {}).get('destination'), dict)
-                 and all(k in e['payload']['destination'] for k in ('x', 'y'))]
-        goals = [cell for cell, sequence in hints if uninvestigated(cell, sequence)]
-    if goals:
-        goal = min(goals, key=order)
+    distance = _distances(start, step_legal)
+    known = {(a.position.x, a.position.y) for a in hostiles}
+    places = [(sequence, tuple(cell)) for key, (cell, sequence) in observations.items()
+              if key in {a.entity_id for a in hostiles} and tuple(cell) in known]
+    places += [(e['sequence'], tuple(e['payload']['destination'][k] for k in ('x', 'y')))
+               for e in recent if e.get('event_type') == 'MOVEMENT_COMMITTED'
+               and e.get('actor_id') in {a.entity_id for a in hostiles}
+               and isinstance(e.get('payload', {}).get('destination'), dict)]
+    since, focus = max(places, default=(-1, (grid.width // 2, grid.height // 2)))
+    seen, beside = _looked_at(engine, viewer, since)
+    unseen = [cell for cell in distance if cell != start and cell not in seen]
+    if places and focus in distance and focus != start and focus not in beside:
+        goal = focus
+    elif unseen:
+        # A room or a passage first; a lone corner behind a pillar only when nothing larger is left.
+        dark = set(unseen)
+        def larger(cell):
+            around = [c for dx in range(-2, 3) for dy in range(-2, 3) if (c := (cell[0]+dx, cell[1]+dy)) in distance]
+            return 2 * sum(c in dark for c in around) >= len(around)
+        def way(cell):
+            off = max(abs(cell[0]-focus[0]), abs(cell[1]-focus[1]))
+            return distance[cell] + off, off, cell[1], cell[0]
+        goal = min([c for c in unseen if larger(c)] or unseen, key=way)
     else:
-        centre = (grid.width // 2, grid.height // 2)
-        reached_centre = any(max(abs(x-centre[0]), abs(y-centre[1])) <= 1 for x, y in visited)
-        # After the centre, a flier heads for the farthest reachable frontier so
-        # one decision commits the whole move instead of one square (owner
-        # 2026-10-20). Ground search keeps the nearest frontier: the saved AI
-        # replays pin those choices, so its decision order must not change.
-        from .flight import profile as flight_profile
-        flying = flight_profile(engine, viewer).speed_ft > 0
-        goal = (min(frontier, key=lambda c: (-distance[c], c[1], c[0]))
-                if swept or (reached_centre and flying) else
-                min(frontier, key=order) if reached_centre else
-                min(frontier, key=lambda c: (max(abs(c[0]-centre[0]), abs(c[1]-centre[1])), *order(c))))
-    # Reverse terrain distances give a route around walls rather than a straight
-    # line pull toward an unreachable square. Reuse the forward reachable set.
-    remaining = {goal: 0}
-    queue = deque([goal])
-    while queue:
-        cell = queue.popleft()
-        for dx, dy in neighbors:
-            nxt = (cell[0] + dx, cell[1] + dy)
-            if nxt in remaining or nxt not in distance or not step_legal(nxt, cell):
-                continue
-            remaining[nxt] = remaining[cell] + 1
-            queue.append(nxt)
-    advancing = [c for c in rows if (c.destination.x, c.destination.y) in remaining
-                 and remaining[(c.destination.x, c.destination.y)] < remaining.get(start, 0)]
-    if not advancing:
-        # Public terrain routes cannot predict a currently occupied passage or
-        # every temporary movement restriction. Explore another authoritative
-        # safe endpoint instead of returning to passive loops. Own visit counts
-        # prevent a repeated local obstruction from attracting the same square.
-        return fallback()
-    best = min(advancing, key=lambda c: (remaining[(c.destination.x, c.destination.y)],
-        -int(careful and (c.destination.x, c.destination.y) in grid.cover), c.movement_cost_ft, c.candidate_id))
-    return best
+        goal = min(distance, key=lambda c: (c == start, seen.get(c, -1), distance[c], c[1], c[0]))
+    careful = any(word in ' '.join(policy.role).lower() for word in ('defen', 'stealth', 'guard', 'skirmish'))
+    # Terrain distances back from the goal give a route around walls rather than a straight line pull.
+    remaining = _distances(goal, lambda a, b: step_legal(b, a), distance)
+    def rank(c):
+        cell = (c.destination.x, c.destination.y)
+        return (remaining.get(cell, len(distance)), -int(careful and cell in grid.cover), c.movement_cost_ft, c.candidate_id)
+    best, here = min(rows, key=rank, default=None), remaining.get(start, 0)
+    if best and remaining.get((best.destination.x, best.destination.y), len(distance)) < here:
+        return best
+    shut = next((ways[door] for cell, door in doors.items() if door in ways and remaining.get(cell, here) < here), None)
+    if shut or not rows:
+        return shut
+    # Public routes cannot predict an occupied passage or a temporary movement restriction: go and look from
+    # elsewhere, at the end of the walk that leads farthest from here.
+    return min(rows, key=lambda c: (-max(abs(c.destination.x-start[0]), abs(c.destination.y-start[1])), c.candidate_id))
 
 
 def paces_in_contact(*, can_act: bool, hostiles, before_ft, after_ft,

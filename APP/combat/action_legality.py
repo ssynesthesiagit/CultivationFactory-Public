@@ -547,8 +547,7 @@ def _answer(copied, actor_id, source_id, available, observation):
         return deepcopy(observation['result'])
     action = copied.action_catalog.get(source_id)
     shared_action = (action is not None and action.owner_id == '*'
-                     and source_id.startswith('system:')
-                     and (action.parameters or {}).get('player_only') is True)
+                     and source_id.startswith('system:'))
     if action is None or source_id not in actor.action_ids and not source_id.startswith('system:combat.') and not shared_action:
         return no('NOT_OWNED', 'This fighter does not have this action.')
     distance = range_reason(copied, actor, action)

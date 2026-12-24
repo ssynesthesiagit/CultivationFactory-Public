@@ -107,7 +107,6 @@ class ActorTemplate(StrictModel):
     team_id: str
     primary_combatant: bool
     owner_id: str | None = None
-    ai_tier: Literal["TRICKY", "MASTERMIND"] | None = Field(default=None, exclude_if=lambda v: v is None)
     projection_sha256: str | None = None
     armor_class: int = Field(ge=0)
     maximum_hp: int = Field(ge=1)
@@ -193,7 +192,6 @@ class ActorState(RuntimeModel):
     team_id: str
     primary_combatant: bool
     owner_id: str | None = None
-    ai_tier: Literal["TRICKY", "MASTERMIND"] = "TRICKY"
     projection_sha256: str | None = None
     armor_class: int
     maximum_hp: int

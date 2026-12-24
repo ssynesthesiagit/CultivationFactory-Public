@@ -46,8 +46,6 @@ _WHO = {"hostile": "A hostile creature", "any": "A creature", "ally": "An ally",
 # One wording for "difficult terrain", shared by a named terrain (terrain_reading) and a square a map
 # painted difficult (CELL_READINGS), so the two can never disagree.
 _DIFFICULT_ALL = "Difficult terrain: entering these squares costs twice as much movement."
-# The partial-square rule for drawn ground (owner 2026-11-13; combat/tabletop.py feature_coverage).
-_MORE_THAN_HALF = "A square counts as this terrain when more than half of it is covered."
 
 
 def _ability(code: Any) -> str:
@@ -104,16 +102,8 @@ def _effects(effects: Any) -> str:
 
 
 def floor_reading(style: str) -> dict[str, Any]:
-    """A painted floor patch. The style is the *look* of those squares: the engine gives a floor
-    no movement cost, cover or effect of its own, and the card says so plainly so a player never
-    mistakes a nice texture for a rule. The claim is about the paint alone -- a named terrain or a
-    wall on the same square is a rule of its own and is listed above this line, so the card never
-    says a square "changes nothing" while naming what it does."""
-    return {"name": GROUNDS[style]["label"] if style in GROUNDS else "Ground",
-            "lines": ["Painted ground: this square is drawn as that material, and the paint is only "
-                      "the look. On its own it costs no movement, gives no cover and deals no "
-                      "damage; whatever this square really does comes from the terrain or the wall "
-                      "on it."]}
+    """A painted floor patch: only a look, so its card is just the name."""
+    return {"name": GROUNDS[style]["label"] if style in GROUNDS else "Ground", "lines": []}
 
 
 def terrain_reading(name: str, rule: dict[str, Any]) -> dict[str, Any]:
@@ -171,18 +161,18 @@ def terrain_reading(name: str, rule: dict[str, Any]) -> dict[str, Any]:
 # * "structure:wall" / "structure:tree" -- a BLOCKED square: no creature can stand in it and it
 #   stops sight. A tree's canopy is only the look.
 CELL_READINGS: dict[str, dict[str, Any]] = {
-    "cell:difficult": {"name": "Difficult ground", "lines": [_DIFFICULT_ALL, _MORE_THAN_HALF]},
+    "cell:difficult": {"name": "Difficult ground", "lines": [_DIFFICULT_ALL]},
     "cell:cover": {"name": "Cover", "lines": [
         "Cover: a creature standing on the far side of it is harder to hit. The attacker has to "
         "send the attack through the cover, and that creature's Armor Class is 2 higher.",
         "The cover square itself is worth nothing -- the cover has to be BETWEEN the creature and "
         "the attacker. It only helps against attacks that travel, such as arrows, thrown weapons "
-        "and spells, not against a fight at arm's length.", _MORE_THAN_HALF]},
+        "and spells, not against a fight at arm's length."]},
     "cell:hazard": {"name": "Hazard", "lines": [
         "Hazard: any creature that moves through these squares makes a Dexterity saving throw "
         "of 12.",
         "On a failure it takes 1d4 damage; on a success nothing happens. Each creature is only "
-        "affected once per turn, however far it moves through the hazard.", _MORE_THAN_HALF]},
+        "affected once per turn, however far it moves through the hazard."]},
     "cell:sight": {"name": "Blocks sight", "lines": [
         "This square blocks line of sight: a creature on one side cannot be seen from the other, "
         "so nobody can attack or target it from over there.",

@@ -29,7 +29,8 @@ export function indexHeightCards(map, regions) {
         lines: [effectHeightText(tree, 'tree', 'The trunk blocks sight and movement',
           'this trunk does not block sight or movement') + ' The canopy is only a drawing.']});
   }
-  for (const row of map.ruleTerrain || map.terrain || []) for (const [x, y] of row.cells || [])
+  for (const row of map.ruleTerrain || map.terrain || []) if (row.type === 'SIMPLE_COVER' || sceneryHeightFt(row, 'terrain'))
+    for (const [x, y] of row.cells || [])
     add(`${x},${y}`, {title: sceneryHeightText(row, 'terrain', row.look?.replaceAll('_', ' ') ||
       (row.type === 'SIMPLE_COVER' ? 'Cover' : 'Ground terrain')),
       lines: [row.type === 'SIMPLE_COVER' ? effectHeightText(row, 'terrain', 'Provides cover to a line passing',

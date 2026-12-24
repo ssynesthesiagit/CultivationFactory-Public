@@ -66,41 +66,63 @@ def unconditional_sources(engine, actor):
         if blocking.get(c.condition_id[len('condition:typed.'):]) is False and approach_source_id(c) in engine.state.actors}))
 
 
-def blocking_source(engine, actor, previous, destination, *, sources=None):
-    """Return the source forbidding this step, or None; no mutation.
+def approach_bar(engine, actor):
+    """What keeps this creature from a willing step, as one question for one read-only query: ``bar(previous,
+    destination)`` names the creature that forbids the step, or None. None instead of a question when nothing holds it.
 
-    A source that carries at least one rule which needs no sight forbids the step wherever the
-    step starts; a source whose only rules require sight (Frightened) forbids it only while it is
-    visible from the step's starting space.
+    A source that carries at least one rule which needs no sight forbids the step wherever the step starts; a source
+    whose only rules require sight (Frightened) forbids it only while it is visible from the step's starting space.
+    A route search asks about thousands of steps between a few hundred squares, so the question remembers what is seen
+    and how far each source is from each square.
     """
-    blocking = _blocking_conditions()
-    sources = fear_sources(engine, actor) if sources is None else sources
+    sources = fear_sources(engine, actor)
     if not sources:
         return None
-    if held_to_nearest(actor):
-        foes = nearest_foes(engine, actor, previous)
-        if foes and all(engine._distance_actor_to_actor(actor, foe, actor_position=destination)
-                        > engine._distance_actor_to_actor(actor, foe, actor_position=previous) for foe in foes):
-            return foes[0]
     from .target_knowledge import can_see
-    viewer = actor if actor.position == previous else actor.model_copy(update={'position': previous})
+    from .space import point
+    held, blocking = held_to_nearest(actor), _blocking_conditions()
+    bars = []
     for source in sources:
-        flags = [blocking.get(c.condition_id[len('condition:typed.'):])
-                 for c in actor.conditions.values() if approach_source_id(c) == source.entity_id]
-        rules = [flag for flag in flags if flag is not None]
-        if not rules or (all(rules) and not can_see(engine, viewer, source)):
-            continue
-        if (engine._distance_actor_to_actor(viewer, source, actor_position=destination)
-                < engine._distance_actor_to_actor(viewer, source)):
-            return source
-    return None
+        rules = [flag for flag in (blocking.get(c.condition_id[len('condition:typed.'):])
+                                   for c in actor.conditions.values() if approach_source_id(c) == source.entity_id)
+                 if flag is not None]
+        if rules:
+            bars.append((source, all(rules)))
+    feet, seen, nearest = {}, {}, {}
+
+    def distance(source, position):
+        key = (source.entity_id, point(position))
+        if key not in feet:
+            feet[key] = engine._distance_actor_to_actor(actor, source, actor_position=position)
+        return feet[key]
+
+    def visible(source, position):
+        key = (source.entity_id, point(position))
+        if key not in seen:
+            viewer = actor if actor.position == position else actor.model_copy(update={'position': position})
+            seen[key] = can_see(engine, viewer, source)
+        return seen[key]
+
+    def bar(previous, destination):
+        if held:
+            here = point(previous)
+            if here not in nearest:
+                nearest[here] = nearest_foes(engine, actor, previous)
+            foes = nearest[here]
+            if foes and all(distance(foe, destination) > distance(foe, previous) for foe in foes):
+                return foes[0]
+        for source, needs_sight in bars:
+            if distance(source, destination) < distance(source, previous) and (not needs_sight or visible(source, previous)):
+                return source
+        return None
+    return bar
 
 
-def path_allowed(engine, actor, path, *, sources=None):
-    """Check every canonical step, including a retreat followed by approach."""
-    sources = fear_sources(engine, actor) if sources is None else sources
-    return not sources or all(blocking_source(engine, actor, a, b, sources=sources) is None
-                              for a, b in zip(path, path[1:]))
+def path_allowed(engine, actor, path, *, bar=approach_bar):
+    """Check every canonical step, including a retreat followed by approach. Many paths of one query share its ``bar``."""
+    if bar is approach_bar:
+        bar = approach_bar(engine, actor)
+    return bar is None or all(bar(a, b) is None for a, b in zip(path, path[1:]))
 
 
 def edge_predicate(engine, actor):
@@ -110,16 +132,12 @@ def edge_predicate(engine, actor):
     geometrically legal edges; commit still rechecks current fear and sight.
     """
     from .zones import edges_refused
-    sources, refused = fear_sources(engine, actor), edges_refused(engine, actor)
-    if not sources and refused is None:
+    bar, refused = approach_bar(engine, actor), edges_refused(engine, actor)
+    if bar is None and refused is None:
         return None
-    return lambda previous, destination: (blocking_source(engine, actor, previous, destination, sources=sources) is None
+    return lambda previous, destination: ((bar is None or bar(previous, destination) is None)
                                           and not (refused and refused(previous, destination)))
 
-
-def destination_allowed(engine, actor, destination, *, observed=None):
-    """Compatibility query for old grant callers; full paths use path_allowed."""
-    return blocking_source(engine, actor, actor.position, destination) is None
 
 # --- Folded from combat.ext.approach_restriction (ENGINEIN2D).
 # The approach restriction's one deliberate gap: a voluntary teleport closer.

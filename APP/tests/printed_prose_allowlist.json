@@ -18,7 +18,6 @@
  {"files": ["combat_gate1/generated/*", "combat_gate2/generated/*", "combat_gate3/generated/*", "combat_gate4/generated/*"], "keys": ["authority", "authority_locator", "behavioral_consequence", "description", "display_name", "fidelity_consequence", "future_adapters", "geometry", "mechanical_authority", "note", "persistence_authority", "recommended_action", "scope", "source", "source_authority"], "reason": "NOTE: program diagnostics and the names of its own defaults"},
  {"files": ["combat/maps/*", "combat/rules/arenas/*"], "keys": ["description", "display_name", "name", "note", "source"], "reason": "NOTE: names and descriptions of battle maps"},
  {"files": ["combat/rules/objects.json"], "keys": ["description", "flammable_note", "footprint_note", "materials_note", "presets_note"], "reason": "NOTE: descriptions of map objects and of the object tables"},
- {"files": ["combat/rules/ai_plays.json"], "keys": ["description", "name"], "reason": "NOTE: names and descriptions of the computer player's plans"},
  {"files": ["combat/rules/acquisition_choices.json", "combat/rules/table_growth_choices.json"], "keys": ["prompt"], "reason": "NOTE: the question asked above a printed choice"},
  {"files": ["combat/rules/*.json"], "keys": ["authority", "gm", "note", "reason", "why"], "reason": "NOTE: why a table row is set the way it is"},
  {"files": ["combat/rules/journey_rolls.json", "combat/rules/summons.json", "combat/rules/native_source_conditions.json"], "keys": ["label", "name"], "reason": "TYPED: button and log labels of a printed ability"},

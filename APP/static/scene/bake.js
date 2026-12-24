@@ -203,9 +203,9 @@ void main(){ vec3 c=shine(texture(uMap,at/uSize).rgb,at); vec2 w=fwidth(at), g=a
 export const VEIL = `${FRAME} uniform sampler2D uMap; ${LIT}
 void main(){ o=veil(at,smoothstep(.97,.6,texture(uMap,at/uSize).a)); }`;
 // Crowns and roofs above the creatures; they thin out over anyone standing below, a roof opens for who is in its house.
-export const CANOPY = `${FRAME} uniform sampler2D uMap, uHouse; uniform vec4 uUnder[32]; uniform int uCount; uniform float uFade[32]; ${LIT}
+export const CANOPY = `${FRAME} uniform sampler2D uMap, uHouse; uniform vec3 uUnder[32]; uniform int uCount; uniform float uFade[32]; ${LIT}
 void main(){ vec4 c=texture(uMap,at/uSize); if(c.a<.004) discard; int house=int(texture(uHouse,at/uSize).r*255.+.5); float k=1.;
-  for(int i=0;i<uCount;i++) if(uUnder[i].w<.5||house>0) k=min(k,smoothstep(uUnder[i].z*.95,uUnder[i].z*1.9,length(at-uUnder[i].xy)));
+  for(int i=0;i<uCount;i++) k=min(k,smoothstep(uUnder[i].z*.95,uUnder[i].z*1.9,length(at-uUnder[i].xy)));
   c*=mix(.16,1.,k)*uFade[house]; c.rgb=shine(c.rgb/max(c.a,.001),at)*c.a; vec4 v=veil(at,0.); o=vec4(c.rgb*(1.-v.a)+v.rgb*c.a,c.a); }`;
 
 // Things that can move, break or open: lit pictures with a soft shadow, many at once.

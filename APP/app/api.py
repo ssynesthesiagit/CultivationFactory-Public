@@ -3579,7 +3579,7 @@ def create_app(
     @app.post("/api/combat/matches/{match_id}/controller-mode")
     def combat_match_controller_mode(match_id: str, body: CombatControllerModeRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.control(match_id, "controller", actor_id=body.actor_id,
-                                                  controller_mode=body.controller_mode, ai_tier=body.ai_tier))
+                                                  controller_mode=body.controller_mode))
 
     @app.post("/api/combat/matches/{match_id}/pause")
     def combat_match_pause(match_id: str) -> dict[str, Any]:

@@ -113,12 +113,11 @@ def test_ai_harms_enemy_with_ally_and_enemy_in_range(tmp_path,mid,label):
     action=next(a for a in session.engine.action_catalog.values()
                 if a.owner_id==OWNER and a.parameters.get('typed',{}).get('source')==mid)
     policy,_=PolicyLibrary(ROOT).for_actor(OWNER)
-    # The fixture tells the AI which technique to practice. It still chooses
-    # among the FULL ordinary legal roster/recipient list with its real policy.
-    policy=policy.model_copy(update={'action_priorities':{action.source_definition_id:200}})
-    choice=LocalDeterministicController().choose_primary_action(build_decision_context(session.engine,policy,for_ai=True))
-    selected=next(c for c in session.engine.legal_candidates() if c.candidate_id==choice.intent.candidate_id)
-    assert selected.source_definition_id==action.source_definition_id
+    # Left with this technique only, it still chooses among all its recipients.
+    context=build_decision_context(session.engine,policy,for_ai=True)
+    context=context.model_copy(update={'legal_candidates':tuple(c for c in context.legal_candidates if c.source_definition_id==action.source_definition_id)})
+    choice=LocalDeterministicController().choose_primary_action(context)
+    selected=next(c for c in context.legal_candidates if c.candidate_id==choice.intent.candidate_id)
     assert selected.target_ids==(FOE,)
     session.submit_intent(choice.intent,primary_decision_record=choice.record,reaction_provider=None)
     engine=reload(combat,tmp_path,fight)
