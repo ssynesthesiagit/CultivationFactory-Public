@@ -7,12 +7,13 @@ remains the sole authority for payment.
 """
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+
+from rule_files import rule_json
 
 from .gate2_runtime_models import ActionVariant, VariantChoice
 from .history_feed import note
@@ -145,12 +146,8 @@ def special_ids() -> frozenset[str]:
     Detail line was never typed) also keeps the printed read until a typed
     form exists for it.
     """
-    texts = json.loads(_RULES.read_text(encoding="utf-8"))
-    try:
-        authority = _RULES.parents[1] / "Tianxia_Typed_Mechanics_Authority_R1.json"
-        mechanics = json.loads(authority.read_text(encoding="utf-8")).get("mechanics") or {}
-    except (OSError, ValueError):
-        mechanics = {}
+    texts = rule_json(_RULES)
+    mechanics = rule_json(_RULES.parents[1] / "Tianxia_Typed_Mechanics_Authority_R1.json")["mechanics"]
     out = set()
     for key, text in texts.items():
         if not isinstance(text, str):

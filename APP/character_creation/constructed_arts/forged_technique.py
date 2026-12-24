@@ -14,7 +14,6 @@ import hashlib
 import random
 import re
 from copy import deepcopy
-from functools import lru_cache
 from typing import Any, Mapping, Sequence
 
 from app.core import FoundryError, canonical_json, sha256_json
@@ -532,13 +531,10 @@ def validate_forged_design(technique):
     return mechanic
 
 
-@lru_cache(maxsize=1)
 def design_mechanics():
-    # The authority is immutable for a process, just like the combat compiler's
-    # installed authority. Cache the large file across seeded design attempts.
-    import json
     from pathlib import Path
-    return json.loads((Path(__file__).resolve().parents[2] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text())["mechanics"]
+    from rule_files import rule_json
+    return rule_json(Path(__file__).resolve().parents[2] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json")["mechanics"]
 
 
 def _default_name(rng: random.Random, form: Mapping[str, Any], primary: Mapping[str, Any], secondary: Sequence[Mapping[str, Any]]) -> str:

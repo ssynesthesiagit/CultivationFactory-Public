@@ -35,7 +35,7 @@ from typing import Any
 from . import armour
 from . import light_sources
 from . import senses as _senses
-from rule_files import rule_json
+from rule_files import rule_json, rule_sha256
 from .ability_scores import ABILITIES, ability_modifiers, base_scores
 from .sheet_fields import (
     armor_class_basis, decode as _json, initiative_ability, maximum_hp, overall_cl, published_total,
@@ -43,7 +43,6 @@ from .sheet_fields import (
 )
 from .treasure_equipment import given_item_key, owned_treasures, project_ability_equipment, stocked, wondrous_equipment
 import path_keys
-from .authority_cache import read_authority as _read_compilation_authority
 from .canonical import canonical_sha256
 from .creature_types import from_record as printed_creature_types
 from .display_text import augment_toggle_label
@@ -2715,8 +2714,7 @@ def compile_character(owner_sheet: dict[str, Any], *, typed_authority: dict[str,
     """``_compile_character``, worked out once for the same sheet and choices. Every caller gets its own copy."""
     if typed_authority:
         return _compile_character(owner_sheet, typed_authority=typed_authority, **choices)
-    _, authority_sha256 = _read_compilation_authority(TYPED_AUTHORITY)
-    key = hashlib.sha256(json.dumps([authority_sha256, owner_sheet, choices], default=vars).encode()).digest()
+    key = hashlib.sha256(json.dumps([rule_sha256(TYPED_AUTHORITY), owner_sheet, choices], default=vars).encode()).digest()
     if key not in _COMPILED:
         _COMPILED[key] = pickle.dumps(_compile_character(owner_sheet, **choices), pickle.HIGHEST_PROTOCOL)
         while len(_COMPILED) > 64:
@@ -2735,12 +2733,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ``summon_plan``: the owner's pick of this character's creatures (combat/summons.py: {group: count, "beasts": [...]}).
     ``held_weapons``: the other fighters' weapons in the same fight ({"owner_action", "row"} from their bundles'
     "weapons"), compiled with this character's own numbers and offered only while it holds one it took."""
-    if typed_authority:
-        # Explicit authority injection keeps its existing mutable input and
-        # file-provenance contract; only the default file parse is cached.
-        authority, authority_sha256 = typed_authority, hashlib.sha256(TYPED_AUTHORITY.read_bytes()).hexdigest()
-    else:
-        authority, authority_sha256 = _read_compilation_authority(TYPED_AUTHORITY)
+    authority = typed_authority or rule_json(TYPED_AUTHORITY)
     mechanics = authority["mechanics"]
     typed_resources = authority.get("resources") or {}
     identity = owner_sheet.get("identity") or {}
@@ -4166,7 +4159,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     bundle = {
         "schema": SCHEMA,
         "actor_id": actor_id,
-        "typed_authority_sha256": authority_sha256,
+        "typed_authority_sha256": rule_sha256(TYPED_AUTHORITY),
         "actor_template": template.model_dump(mode="json"),
         **({"equipment_hp_bonus": hp_bonus} if hp_bonus else {}),
         "actor_numbers": {**numbers, "ability_mods": mods},

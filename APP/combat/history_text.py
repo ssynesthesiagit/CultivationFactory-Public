@@ -5,17 +5,17 @@ come only from recorded events. No rules are executed by this presentation API.
 """
 from __future__ import annotations
 
-import json
 import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from rule_files import rule_json
+
 
 @lru_cache(maxsize=1)
 def _vocabulary() -> dict[str, str]:
-    document = json.loads((Path(__file__).resolve().parents[1] / "authority" /
-                           "Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
+    document = rule_json(Path(__file__).resolve().parents[1] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json")
     names = {key: row["name"].title() if row["name"].isupper() else row["name"]
              for key, row in document["mechanics"].items() if row.get("name")}
     for row in document.get("resources", {}).values():

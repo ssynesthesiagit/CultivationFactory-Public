@@ -5,22 +5,19 @@ GET /api/combat/factory-characters; static/tabletop/fighter-picker.js reads them
 """
 from __future__ import annotations
 
-import json
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 from character_sheet.path_display import path_display
+from rule_files import rule_json
 
 TYPED_AUTHORITY = Path(__file__).resolve().parents[1] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 
 
 @lru_cache(maxsize=1)
 def _aspect_names() -> dict[str, str]:
-    try:
-        return dict(json.loads(TYPED_AUTHORITY.read_bytes()).get("aspect_names") or {})
-    except (OSError, ValueError):
-        return {}
+    return rule_json(TYPED_AUTHORITY)["aspect_names"]
 
 
 def aspect_name(aspect_id: str) -> str:

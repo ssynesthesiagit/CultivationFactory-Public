@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
+from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServiceError
 from combat.tabletop_service import TabletopService
 from . import arts, fight, mortal
 
@@ -66,7 +66,10 @@ def _alone(root: Path, data: Path, sides: list[list[dict]], ground: str | None) 
         for name in READS:
             (Path(folder) / name).symlink_to(data / name)
         combat = CombatService(root, Path(folder))
-        return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground))
+        try:
+            return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground))
+        except CombatServiceError as error:  # this class cannot be sent from one process to another, and the attempt would end the whole pool
+            raise RuntimeError(str(error)) from error
 
 
 class Arena:

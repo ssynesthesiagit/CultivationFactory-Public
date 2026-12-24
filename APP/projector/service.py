@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import gc
 import hashlib
 import json
 import shutil
@@ -573,11 +572,7 @@ class ProjectionService:
                 choice_snapshot=choice_snapshot,
                 factory_root=self.factory_root,
             )
-            # The complete immutable catalog snapshot is large and no longer needed
-            # after deterministic reduction. Release it before artifact persistence and
-            # status readback so clean-root imports remain bounded on owner hardware.
-            del records
-            gc.collect()
+            del records  # large, and no longer needed
             ledger = reduced.ledger
             packets = reduced.rules_selection_packets
             schema = self._ledger_schema()

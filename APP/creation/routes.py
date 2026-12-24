@@ -45,7 +45,9 @@ class Creation:
     def make(self, draft: dict[str, Any]) -> str:
         """A finished character from a draft; what is still open is rolled first."""
         rules = self.rules()
-        return make(self.state, rules, core.fill(rules, draft))
+        filled = core.fill(rules, draft)
+        with self.state.db.transaction(atomic=True):  # written to the disk once, at the end
+            return make(self.state, rules, filled)
 
 
 def routes(creation: Creation) -> APIRouter:

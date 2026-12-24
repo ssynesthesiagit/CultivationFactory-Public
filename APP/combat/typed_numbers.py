@@ -17,14 +17,14 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .authority_cache import read_authority
+from rule_files import rule_json
 
 AUTHORITY_PATH = Path(__file__).resolve().parents[1] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 
 
 def authority_mechanics() -> dict[str, dict[str, Any]]:
     """The built authority's ability records."""
-    return read_authority(AUTHORITY_PATH)[0]["mechanics"]
+    return rule_json(AUTHORITY_PATH)["mechanics"]
 
 
 def ac_bonus(record: dict[str, Any] | None) -> int | None:

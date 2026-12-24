@@ -168,8 +168,7 @@ def _authority_signature(root: Path) -> tuple:
 def _immutable_authority(service: "NonAspectAuthorityService") -> dict[str, Any]:
     """Return the process-wide immutable authority bundle for service.root.
 
-    Keyed by the resolved root and the stat of every input file, as in
-    APP/combat/authority_cache.py. One entry is retained. Per-instance state
+    Keyed by the resolved root and the stat of every input file. One entry is retained. Per-instance state
     (db, root, background routes, semantic validator) is never cached here.
     """
     global _BUNDLE

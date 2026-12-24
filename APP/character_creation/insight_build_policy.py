@@ -6,15 +6,16 @@ owner-selected ability improvements are never replaced.
 """
 
 from functools import lru_cache
-import json
 from pathlib import Path
 import re
+
+from rule_files import rule_json
 
 
 @lru_cache(maxsize=1)
 def printed_insight_rules():
     """Owner rules used for advice when frozen choices carry short summaries."""
-    return json.loads((Path(__file__).resolve().parents[1] / "authority/typed_mechanics/rules_text.json").read_text())
+    return rule_json(Path(__file__).resolve().parents[1] / "authority/typed_mechanics/rules_text.json")
 
 
 @lru_cache(maxsize=1)
@@ -65,7 +66,7 @@ def _printed_skill_grants():
         if match:
             grants[record] = (heading, match[1] or match[2])
     authority = Path(__file__).resolve().parents[1] / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
-    mechanics = json.loads(authority.read_bytes())["mechanics"]
+    mechanics = rule_json(authority)["mechanics"]
     result = []
     for record, (heading, skill) in grants.items():
         mechanic = mechanics.get(record, {})
