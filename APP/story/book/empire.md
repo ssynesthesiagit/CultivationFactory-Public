@@ -119,6 +119,15 @@ Tea is for business, wine for grief. A pot costs 1 CC and buys a seat until the 
 ## Gambling and odds
 People bet on crickets, boats, verdicts and lives. Each evening the bookmakers chalk up the trial's candidates by name, with odds for passing and odds for coming down in a basket. Fang Eleven holds the biggest book in Baizha and pays exactly on time. He has been known to help the odds along with a push on the stair.
 
+## Blind stones
+Lumps of an older ground, hauled out of drowned quarries and out from under fallen halls, that have set hard around whatever once stood on it. No eye, no qi and no art goes through the skin, and the great houses have tried. Most of them are gravel inside. In some there is spirit crystal. Now and then there is something that somebody made before there was an Empire, or something that is still waiting. So people bet on them, and all of Baizha does it: porters, widows, clerks with the office cash. When a grain barge is late, the yard is full. Songs are sung about the washerwoman of Changping, who bought a palace with a stone for three copper. Nobody sings about the others.
+
+## The Stone Yard
+A walled yard behind the Weigh-Lock, awnings, a saw as long as a boat that two men and a water wheel drive, and six blocks with a stone on each, one from every bed, new every day. The cheapest costs a few copper, the dearest a small house. Whoever pays has it cut on the spot. The saw goes in a hand deep, everybody looks, and somebody offers for it as it lies: then its owner sells, or says cut. Paid is paid, and whoever paid owns whatever wakes. The yard changes spirit chips into coin and hangs lanterns up for a good find. The Vermilion Audit licenses it and takes a tenth, because a town that hopes for a stone does not riot. Half the rent of Ladle Lane is under that saw. Secret: the auditors keep a list of what has come out alive.
+
+## Reading a blind stone
+What the old hands say: cold, frost and humming mean light in it. Heavy at one end or too even on one side, and somebody made something. Chalk, ants and weeds are gravel. Warm at night, or with cats around it, and one should leave it where it is or be a fast runner. All of it is true two times in three, which has ruined more people than if it were never true. Listener Tong, who is blind, puts an ear to the stone for a silver and is right just as often. He has never bought one himself, and says so to everybody.
+
 ## Festivals
 At New Year debts fall due, and the ropes and rat poison sell out the day before. On Grain Opening the first sack of the season is carried round the town like a bride. In the Hungry Month bowls are left out for the dead, and nobody swims. On Audit Eve people burn the papers they do not want found, and the whole Empire smells of smoke.
 

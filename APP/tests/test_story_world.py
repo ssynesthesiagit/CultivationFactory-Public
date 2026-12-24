@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, table, treasures, trial, war
+from story import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, routes, slip, souls, standing, stones, table, treasures, trial, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -154,7 +154,7 @@ def play(tmp_path, monkeypatch):
                 while self.game.live[party]["busy"]:
                     self.game.wait(party, self.game.live[party]["turn"], 0.05)
             with self.game.world.turn:
-                assert not script, "the turn asked fewer times than expected"
+                assert not script, f"the turn asked fewer times than expected: {[one['error'] for one in self.game.live.values()]}"
             return out
 
     begun()
@@ -872,6 +872,54 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert set(has(seen)) == {wonder["name"], blade["name"], f"{pill['name']} (2 left)"} and "◇" in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")  # the story has gone on from there before it was written down
 
 
+def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(mind, "does", lambda *_: 0)  # everybody takes what they want
+    who, world = play.born(), play.game.world
+    has, scene = lambda: world.thing(who["player"])["data"], lambda: gm.Scene(world, who["party"], who["player"])
+
+    def buys(inside):
+        """The next day on which such a stone is on the blocks, and the first cut in it."""
+        with world.saving():
+            world.change(who["player"], data={**has(), "coin": 5000})
+            world.set("clock", world.now // 1440 * 1440 + 1440 + 9 * 60)
+            while not (there := [one for one in stones.bench(scene()) if one["inside"] == inside]):
+                world.set("clock", world.now + 1440)
+        seen = play.act(who, "A cut.", "TIME | 1 minute", text=f"I buy {there[0]['name']}.")
+        assert seen["you"]["coin"] == 5000 - there[0]["price"] and there[0]["name"] == seen["stones"]["under"]["name"] and there[0]["name"] not in str(stones.bench(scene()))
+        assert seen["stones"]["under"]["window"] in play.asked[-2] and "neither do you" in play.asked[-2]
+        return there[0], seen["stones"]["under"]
+
+    assert play.game.view(who["party"], who["player"])["stones"] == {"at": "The Stone Yard"}
+    seen = play.act(who, "Awnings.", "TIME | 1 minute", text="Go to The Stone Yard.")
+    assert "Somebody else's stone is just under the saw" in play.asked[-2] and seen["place"]["name"] == "The Stone Yard" and len(seen["stones"]["bench"]) == 5  # theirs is gone
+    dearest = seen["stones"]["bench"][-1]["name"]
+    assert dearest in str(play.act(who, "They laugh.", "TIME | 1 minute", text=f"I buy {dearest}.")["stones"]["bench"]) and "gives nobody anything on trust" in play.asked[-2]
+
+    stone, under = buys("thing")
+    assert under["name"] in str(play.act(who, "Dust.", "TIME | 1 minute", text="I look at the stone.")["stones"]["under"]) and "is still choosing" in play.asked[-2]  # it waits
+    had = {item["name"] for item in scene().items(who["player"])}
+    seen = play.act(who, "It opens.", "TIME | 1 minute\nCOIN | you | +9 GT | the crystal", text="Cut on.")
+    what = next(item for item in seen["you"]["items"] if item["name"] not in had)
+    assert what["treasure"] in play.asked[-2] and seen["you"]["coin"] == 5000 - stone["price"] and "under" not in seen["stones"]
+    play.act(who, "A shadow.", "TIME | 1 minute", text="I wait.")
+    assert f"{under['by']}, who wanted the" in play.asked[-2]
+
+    stone, under = buys("thing")
+    seen = play.act(who, "It opens.", "TIME | 1 minute", kind="deal", text="")  # whoever has bought it has what was in it
+    found = world.one("SELECT * FROM thing WHERE kind='item' ORDER BY id DESC")
+    assert world.thing(found["holder"])["name"] == under["by"] and found["name"] in play.asked[-2] and mortal.coins(seen["you"]["coin"] - 5000 + stone["price"]) == under["offer"]
+
+    buys("light")
+    seen = play.act(who, "It opens.", "TIME | 1 minute", kind="cut", text="")
+    assert "for the crystal in" in str(seen["lines"][-1:]) + str(seen["lines"]) and "weighs it" in play.asked[-2]
+    monkeypatch.setattr(pace, "left", LEFT)
+    buys("alive")
+    seen = play.act(who, "It opens.", "TIME | 1 minute", kind="cut", text="")
+    assert "What was in it is alive" in play.asked[-2] and world.thing(who["party"])["data"]["scene"] == 3 and world.thing(who["party"])["data"]["behind"]
+
+
 def comes(play, who, what):
     """The morning of the next such day."""
     world = play.game.world
@@ -924,7 +972,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     seen = play.act(who, "Stairs.", "TIME | 1 minute\nGO | Disciples' Terrace")
     assert not seen["great"].get("lot") and "goes on without" not in str(seen["great"])
     play.act(who, "A shadow.", "TIME | 1 minute")
-    assert "who was outbid for the" in play.asked[-2]
+    assert "and went away without it, has followed" in play.asked[-2]
     won, merit = world.named(first["lot"]["name"].partition(" (")[0], "item"), seen["standing"]["merit"]
     play.act(who, "The hall.", "TIME | 1 minute\nGO | Merit Hall")
     seen = play.act(who, "Weighed: nine merit.", "TIME | 1 minute", text=f"Sell {won['name']}")  # said in words

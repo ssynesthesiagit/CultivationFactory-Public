@@ -269,7 +269,7 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), ...offered.map(text => choice(text, last))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), blind(), ...offered.map(text => choice(text, last))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -302,6 +302,17 @@ function bidding() {
   return el("form", { className: "blows", onsubmit: event => { event.preventDefault(); send("bid", most.value); } }, el("details", {}, el("summary", {}, el("strong", {}, lot.name), `, number ${number} of ${of} in ${name}`), ...lines(lot.text)),
     el("label", { htmlFor: "most" }, `The most you would pay. It opens at ${asked} ${unit}, and you have ${has}.`),
     el("div", { className: "act-row" }, most, el("button", { className: "primary", disabled: has < asked }, "Bid"), button("Let it go", () => send("bid", "0"))));
+}
+
+const bought = (text, { can, text: price }, act) => { const one = button(`${text}, ${price}`, act); one.disabled = !can; return one; };
+
+/** The Stone Yard: a stone under the saw, or those on the blocks today. What is in them shows when they are cut. */
+function blind() {
+  const { under, bench } = view.stones || {};
+  if (under) return el("section", { className: "blows" }, el("p", {}, el("strong", {}, `${under.name}, cut a hand deep. `), `You paid ${under.paid} for it.`), el("p", {}, under.window),
+    el("div", { className: "act-row" }, button("Cut on", () => send("cut", ""), "primary"), under.by ? button(`Sell it to ${under.by} for ${under.offer}`, () => send("deal", "")) : null));
+  if (bench?.length) return el("details", { className: "blind" }, el("summary", {}, el("strong", {}, "Blind stones"), `, ${bench.length} on the blocks today`), el("ul", { className: "plain" }, bench.map(one => el("li", { className: "entry" },
+    el("strong", {}, one.name), el("p", {}, `${one.look}. ${one.seen}.`.replace(/^./, start => start.toUpperCase())), el("p", { className: "muted" }, `${one.bed}: ${one.about}`.replace(/^./, start => start.toUpperCase())), bought("Buy it", one.cost, () => send("stone", one.name))))));
 }
 
 /** The board lies over the story. When the fight there is over, the button at its top goes on with the story. */
@@ -535,7 +546,6 @@ const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."]
 function standing() {
   const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, shelf, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
   const free = home && !errand && !view.you.storm && !document.querySelector("#composer").hidden;
-  const bought = (text, { can, text: price }, act) => { const one = button(`${text}, ${price}`, act); one.disabled = !can; return one; };
   const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who drowned the magistrate?" });
   return [kind === "refused" ? el("p", {}, "Qi can be reached without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
@@ -629,6 +639,7 @@ function here() {
   const all = view.known.filter(one => one.here), idle = !document.querySelector("#composer").hidden && !view.you.storm, free = idle && !view.you.errand;
   return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
+    free && view.stones?.at ? button(`Go to ${view.stones.at.replace("The", "the")}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
     free && view.free && view.others.some(other => other.state !== "dead") ? button("Go your own way", () => send("part", "")) : null,
     group("Played by others", view.elsewhere.map(other => el("li", { className: "entry" }, el("strong", {}, other.name), el("p", {}, other.place), free && other.near && button("Go to them", () => send("join", String(other.id)))))),

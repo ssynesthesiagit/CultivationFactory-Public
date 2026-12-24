@@ -96,7 +96,7 @@ LAST = """That is over as well. The others have gone up, and it is quiet. Whoeve
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. One of the CHOICE lines is that they start the climb."
 
-AFTER = {"open": 3, "sleep": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -244,13 +244,13 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
         promise = None
         known = [(1 + 2 * abs(world.bond(each["id"], one["id"])) + 2 * (each["id"] in met)) * (days.SELDOM if "spirit" in each["data"] else 1) for each in there]  # whoever has had to do with the character comes back
         who = dice.choices(there, known)[0] if there and dice.random() < 4 / 5 else None
-    called = who["name"] if who else "somebody new"
+    new = "" if who else dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
+    called = who["name"] if who else new.partition(",")[0]
     more = drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     if not who:
         place, _, about = scene.corners()[0].partition(": ")
-        looks = dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
-        return HAND.format(matter=wants(dice.choice(mind.HOW)), name=name, record=f"Somebody new could be: {looks}"), {"name": place, "about": about}, more
+        return HAND.format(matter=wants(dice.choice(mind.HOW)), name=name, record=f"{name} has never seen them before: {new}"), {"name": place, "about": about}, more
     how, others = mind.HOW[mind.does(who, "asking", world.bond(who["id"], one["id"]))], [each for each in there if each["id"] != who["id"]]
     record = scene.person(who, True)
     if promise:

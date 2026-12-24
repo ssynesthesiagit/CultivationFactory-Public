@@ -36,6 +36,9 @@ A talisman is a command written on spirit paper, jade or bone. Anyone can use a 
 ## Treasures and flying swords
 Cultivators' tools are graded Mortal, Spiritual, Saint, Sovereign and Imperial. The least Spiritual treasure costs 200 gold taels. Treasures know their owners and hate thieves. The best are quenched in something living. Riding a sword through the air is for the strong, and people below lie flat until it has passed.
 
+## Things from before
+Before the Empire, and before the kingdoms that it swallowed, there was an age that built larger and left no names. Every land digs up what it lost: a hilt without a blade, a window without a house, a doll that kneels. Such things fit no phase and no grade, do one thing each and do it to anybody. Sects lock them away, offices confiscate them, and the poor sell them for a tenth of their worth, quickly, because there is always somebody who comes asking. The old say that they were not lost at all, and that they have been put down for a moment.
+
 ## How to address people
 Senior for anyone in a higher realm. Elder for sect authorities. Senior Brother and Senior Sister, Junior Brother and Junior Sister within a sect. Fellow Daoist between equals of different sects. Uncle, Auntie, Boss, Master or Honoured Guest between mortals. Using a stranger's bare name is either love or a challenge.
 

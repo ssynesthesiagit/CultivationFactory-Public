@@ -200,6 +200,15 @@ class World:
             self._drop(f"n{row['id']}")
         self.db.execute("DELETE FROM note WHERE thing=? AND kind='fact'", (thing_id,))
 
+    def strike(self, thing_id: int) -> None:
+        """Take somebody out of the world with everything they had, as if they had never been there."""
+        for item in self.things("holder=?", thing_id):
+            self.strike(item["id"])
+        for ref in (f"t{thing_id}", *(f"n{row['id']}" for row in self.rows("SELECT id FROM note WHERE thing=?", thing_id))):
+            self._drop(ref)
+        for table, column in (("thing", "id"), ("note", "thing"), ("part", "thing"), ("knows", "thing"), ("bond", "person")):
+            self.db.execute(f"DELETE FROM {table} WHERE {column}=?", (thing_id,))
+
     def notes(self, thing_id: int, kind: str, limit: int = 8) -> list[str]:
         return [row["text"] for row in self.rows(
             "SELECT text FROM (SELECT id,text FROM note WHERE thing=? AND kind=? ORDER BY id DESC LIMIT ?) ORDER BY id",

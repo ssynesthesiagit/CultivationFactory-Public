@@ -61,7 +61,17 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Count the lamps on Reed Street (pays 3 merit); Fight in The Pole Day; Watch The Pole Day", "I find a place by the rope at the Pole Day", "Watch The Pole Day"),
     ("Count the lamps on Reed Street (pays 3 merit); Fight in The Pole Day; Watch The Pole Day", "I sign up for the Pole Day", "Fight in The Pole Day"),
     ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I sell the comb for whatever it brings", "Sell Jade Comb"),
-    ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I ask what it would bring if I sold the lantern", "NOTHING")))
+    ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I ask what it would bring if I sold the lantern", "NOTHING"),
+    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "Seven silver for the cat. Put it under the saw", "The Sleeping Cat"),
+    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I buy the cheapest one", "The Barrel"),
+    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I buy the most expensive one", "The Priest"),
+    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "Cat or Barrel, which would you buy, I ask the woman with the pipe", "NOTHING"),
+    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I take the Barrel in both hands. How heavy is it?", "NOTHING"),
+    ("Go to the Stone Yard", "I want to try my luck with a stone", "Go to the Stone Yard"),
+    ("Go to the Stone Yard", "I ask the porter who has made money at the Stone Yard", "NOTHING"),
+    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "Open it. All the way through", "Cut on"),
+    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I take the nine silver", "Sell it to Fat Qian"),
+    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING")))
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
@@ -136,13 +146,14 @@ def offers(scene) -> str:
 
 
 def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
-    """The errand that the player's own words take on, or what they buy or sell, or whatever ``more`` there is today: the kind of turn it is, and its name.
+    """The errand that the player's own words take on, or what they buy or sell, or whatever ``more`` there is: the kind of turn it is, and its name.
     Told as a story alone, nothing would come of it."""
-    kind = of(scene)
-    if not kind or not home(scene) or scene.actor["data"].get("errand"):
+    kind, every = of(scene), {}
+    if scene.actor["data"].get("errand"):
         return None
-    every = {one["title"]: ("errand", f"{one['title'].partition(' ')[2]} {one['place']} duty job errand board", "pay" in kind and f"pays {_worth(kind, one)}") for one in board(scene)}
-    if "unit" in kind:
+    if at_home := kind and home(scene):
+        every |= {one["title"]: ("errand", f"{one['title'].partition(' ')[2]} {one['place']} duty job errand board", "pay" in kind and f"pays {_worth(kind, one)}") for one in board(scene)}
+    if at_home and "unit" in kind:
         every |= {one["name"]: ("buy", f"{one['name']} buy", f"costs {says(scene, one['cost'])}") for one in shelf(scene) if one["cost"] <= has(scene)}
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _half(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more
@@ -304,11 +315,11 @@ def says(scene, amount: int | float) -> str:
 
 
 def shelf(scene) -> list[dict]:
-    """What else is for sale this week: something to use up, a wonder, a weapon and an old curio, each until it is sold."""
+    """What else is for sale this week: something to use up, a wonder, a weapon and an old curio or a strange thing, each until it is sold."""
     kind, world, level = of(scene), scene.world, scene.actor["body"]["level"]
     week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
-    some, wonder, weapon = (treasures.draw(week, level, each) for each in treasures.KINDS)
-    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, "wondrous", (wonder["name"],))]  # what is used up is sold one by one
+    some, wonder, weapon = (treasures.draw(week, level, each) for each in ("consumable", "wondrous", "weapon"))
+    every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"],))]  # what is used up is sold one by one
     there = treasures.there(world)
     return [{**each, "cost": cost(scene, each["worth"])} for each in every if "uses" in each["data"] or each["name"] not in there]
 
