@@ -935,17 +935,21 @@
   "tianxia.talent.karma.grace_exchange_oathcraft#merit_becomes_armor": {
    "effects": [
     {
+     "type": "spend_mark",
+     "mark": "Grace Imprint",
+     "applies_to": "target",
+     "origin": "structure"
+    },
+    {
      "type": "ac_bonus",
-     "applies_to": "ally",
+     "applies_to": "target",
      "flat": 2,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 60,
      "on": "",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:74",
      "origin": "model_v2"
     },
     {
@@ -962,24 +966,58 @@
       }
      },
      "type": "advantage",
-     "applies_to": "ally",
+     "applies_to": "target",
      "flat": 0,
      "formula": "none",
      "damage_types": [],
      "ability": "none",
      "condition": "none",
-     "distance_ft": 60,
      "on": "saving throws against Frightened",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:74",
      "origin": "model_v2"
     },
     {
-     "type": "spend_mark",
-     "mark": "Grace Imprint",
+     "type": "state",
+     "name": "merit_armor",
+     "label": "Merit Becomes Armor",
      "applies_to": "target",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:74",
-     "origin": "structure"
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "support",
+     "by": "team",
+     "actor": "merit_armor",
+     "to_another": true,
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "team",
+     "actor": "merit_armor",
+     "to_another": true,
+     "to": "actor",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
     }
    ],
    "options": null,
@@ -1014,7 +1052,7 @@
     "requires_mark": "Grace Imprint"
    },
    "text_sha256": "b0e84df166ab9242522030ef57e9bfcc148dc61ad93a06daecc04fb1ad9c1e82",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace": {
    "effects": [
@@ -1321,7 +1359,10 @@
     },
     {
      "type": "on_event",
-     "event": "healed",
+     "event": [
+      "healed",
+      "temp_hp_gained"
+     ],
      "effects": [
       {
        "type": "temp_hp",
@@ -1385,9 +1426,16 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "kind": "creature",
+    "requires_mark": [
+     "Debt Imprint",
+     "Grace Imprint"
+    ],
+    "mark_count": 2
+   },
    "text_sha256": "d2a7b8dc1a36c0623b6cc290ed6df997f7595b58413ae3440d9550ec31d14f36",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source": {
    "effects": [
@@ -1566,7 +1614,7 @@
    "target": null,
    "text_sha256": "798ae0828968edbd641a0b83b122a092955c7f050461bd4d92a8c31c36bf696a",
    "name": "Karma-Sovereign Incarnation *(Court Arbiter Apex — Grounded)*",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1704,11 +1752,10 @@
        "kind": "feet",
        "feet": 300
       },
+      "use_limit": null,
       "activation": {
        "economy": "reaction",
        "trigger": "Witness a meaningful Cause within range",
-       "requirement": null,
-       "source": "reviewed",
        "trigger_reading": {
         "kind": "ally_damaged",
         "includes_self": true,
@@ -1718,16 +1765,22 @@
       },
       "effects": [
        {
+        "type": "response_use",
+        "group": "record_the_deed",
+        "name": "Record the Deed",
+        "second_while": "karma_court|karma_sovereign_form"
+       },
+       {
         "type": "mark",
         "mark": "Debt Imprint",
         "applies_to": "attacker",
-        "stacking": {
-         "cap": "pb+2",
-         "shared": "Karmic Imprint"
-        },
         "duration": {
          "kind": "minutes",
          "amount": 1
+        },
+        "stacking": {
+         "cap": "pb+2",
+         "shared": "Karmic Imprint"
         }
        }
       ],
@@ -1759,8 +1812,13 @@
           }
          ]
         },
-        "use_limit": "once_per_round",
         "effects": [
+         {
+          "type": "response_use",
+          "group": "record_the_deed",
+          "name": "Record the Deed",
+          "second_while": "karma_court|karma_sovereign_form"
+         },
          {
           "type": "mark",
           "mark": "Grace Imprint",
@@ -2384,7 +2442,7 @@
    "target": null,
    "text_sha256": "f659e9cb1fcc2cd18e76b49397c363dd6cb57b07029799f401956223f4a8b313",
    "min_cl": 10,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#soul_in_the_body_treatment": {
    "effects": [],

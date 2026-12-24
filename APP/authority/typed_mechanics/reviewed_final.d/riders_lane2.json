@@ -92,11 +92,53 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "effects": [],
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "name": "Elbow in the Door",
+        "within_ft": 5,
+        "beside_user": true,
+        "square": true,
+        "only": "target",
+        "difficult": "all",
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        },
+        "closed": true
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "name": "Elbow in the Door",
+        "within_ft": 5,
+        "beside_user": true,
+        "square": true,
+        "only": "target",
+        "difficult": "all",
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ],
     "options": []
    },
    "text_sha256": "7747a9ade26b460be5e4c3a75109d7805486895c97af143fb0673b894cdfd93e",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.eight_gate_diagnosis_meridian_prereq_medicine_of_the_closed_gate_action_30_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -360,7 +402,56 @@
    "structure_source": "model_v2",
    "text_sha256": "9f3307b03a92b73994a5656c8f91ada7b72e82903664a8c2cba2df39468c27ef",
    "prerequisite": "Bell-Tower Body, CL 15+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You would be knocked Prone",
+      "trigger_reading": {
+       "kind": "condition_gained",
+       "conditions": [
+        "prone"
+       ],
+       "where": {
+        "self": "focused"
+       }
+      }
+     },
+     "free": true,
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "dc",
+        "basis": "save_dc"
+       },
+       "target_check": {
+        "best": true,
+        "options": [
+         {
+          "kind": "check",
+          "ability": "STR",
+          "label": "Strength"
+         },
+         {
+          "kind": "cultivation",
+          "label": "Cultivation Check"
+         }
+        ]
+       },
+       "on_success": [
+        {
+         "type": "prevent_condition"
+        }
+       ],
+       "on_fail": []
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#heaven_seizing_clinch": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -574,14 +665,15 @@
     "group": "",
     "limit": "none",
     "optional": true,
-    "precondition": "fall, leap, or descend at least 10 feet",
+    "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "scope": "named",
     "source": "model_v2",
     "targets": [
      "Unarmed Strike"
     ],
-    "when": "hit"
+    "when": "hit",
+    "user_requires_state": "leapt 10|descended 10"
    },
    "activation": {
     "economy": "passive",
@@ -595,35 +687,34 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "tags": [
+    "Form"
+   ]
   },
   "tianxia.talent.iron_fist.bell_tower_body_guard_realm_evolution": {
    "text_sha256": "91c3f997eb3ea12f2d7508e86c917018e8ab267b77f3b88bb484a0e283e5b957",
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "save_advantage",
-     "against": [
-      "prone"
-     ]
-    },
-    {
      "type": "on_event",
      "event": "hit",
+     "on": "self",
+     "by": "any",
+     "melee": true,
+     "to": "actor",
+     "self": "focused",
      "effects": [
       {
        "type": "damage",
        "applies_to": "target",
        "formula": "pb",
        "damage_types": [
-        "thunder"
-       ]
+        "thunder",
+        "bludgeoning"
+       ],
+       "owner_chooses_type": true
       }
-     ],
-     "on": "self",
-     "by": "any",
-     "melee": true,
-     "to": "actor"
+     ]
     }
    ],
    "activation": {
@@ -639,7 +730,7 @@
     "concentration": false
    },
    "prerequisite": "Body Conditioning, CL 10+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.iron_fist.body_conditioning_guard": {
    "text_sha256": "8a76dbb065661cf59d97a52065415707ca74f4562ee4f4fb33169ab9e98b8430",
@@ -958,7 +1049,14 @@
        "costless": true
       }
      ],
-     "jump_times": 3
+     "jump_times": 3,
+     "unarmed_die": {
+      "count": 2,
+      "sides": 12
+     },
+     "unarmed_types": [
+      "force"
+     ]
     },
     {
      "type": "ac_bonus",
@@ -1032,7 +1130,7 @@
     "concentration": false
    },
    "name": "Sovereign Iron-Body Zenith *(Sovereign Iron-Body Incarnation — Grounded Martial Mastery)*",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_breath": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",

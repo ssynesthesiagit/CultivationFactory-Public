@@ -1673,18 +1673,22 @@
    "text_sha256": "db308682ccffb050450480801f93d17ea1bf480c5e3e5e0ff44f1b4e83b5e8ad",
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "ally",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:75",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "half_damage"
+     "type": "extra_targets",
+     "count": "pb",
+     "who": "ally",
+     "range_ft": 60,
+     "effects": [
+      {
+       "type": "state",
+       "name": "mutual_defense",
+       "label": "Oath of Mutual Defense",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -1694,8 +1698,7 @@
     "trigger": null
    },
    "range": {
-    "feet": 5,
-    "kind": "touch"
+    "kind": "self"
    },
    "cost": [
     [
@@ -1712,7 +1715,34 @@
     "kind": "hours"
    },
    "preparation_time": "10 minutes",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "target": null,
+   "answers": [
+    {
+     "name": "Oath of Mutual Defense: take half the damage",
+     "lent_to": "mutual_defense",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Another bound ally within 60 feet takes damage",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "range_ft": 60,
+       "where": {
+        "subject": "mutual_defense",
+        "self": "mutual_defense"
+       }
+      }
+     },
+     "cost": [],
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "redirect_damage_to_self",
+       "half": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.painless_martyr": {
    "text_sha256": "905dcf28a9df9ed3fab18cef6577669ebcf2d6c08385ac2cd4656282d2dd48b3",
@@ -3266,27 +3296,32 @@
      "reading": "Witness a meaningful Cause within range"
     }
    },
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "cost": [],
    "effects": [
+    {
+     "type": "response_use",
+     "group": "record_the_deed",
+     "name": "Record the Deed",
+     "second_while": "karma_court|karma_sovereign_form"
+    },
     {
      "type": "mark",
      "mark": "Debt Imprint",
      "applies_to": "attacker",
-     "stacking": {
-      "cap": "PB",
-      "shared": "Karmic Imprint"
-     },
      "duration": {
       "kind": "minutes",
       "amount": 1
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:29"
+     "stacking": {
+      "cap": "PB",
+      "shared": "Karmic Imprint"
+     }
     }
    ],
    "range": {
-    "feet": 60,
-    "kind": "feet"
+    "kind": "feet",
+    "feet": 60
    },
    "duration": {
     "amount": null,
@@ -3322,8 +3357,13 @@
        }
       ]
      },
-     "use_limit": "once_per_round",
      "effects": [
+      {
+       "type": "response_use",
+       "group": "record_the_deed",
+       "name": "Record the Deed",
+       "second_while": "karma_court|karma_sovereign_form"
+      },
       {
        "type": "mark",
        "mark": "Grace Imprint",

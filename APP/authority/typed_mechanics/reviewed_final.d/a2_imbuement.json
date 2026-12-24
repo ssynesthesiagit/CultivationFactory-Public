@@ -58,7 +58,6 @@
   },
   "insight.mandate-breaker": {
    "effects": [],
-   "options": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -77,8 +76,69 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
-   "text_sha256": "c4f42ad66adc6df39b2f736a721a9d93a35bb1250240ed4dada1c037cf05bc76"
+   "text_sha256": "c4f42ad66adc6df39b2f736a721a9d93a35bb1250240ed4dada1c037cf05bc76",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "IMBUEMENT_BASE_COUNTER_MANDATE"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "harmful": true,
+        "select": "beneficial",
+        "count": 1,
+        "choose_instance": true,
+        "check": {
+         "name": "Imbuement Check"
+        },
+        "on_success": "suppress",
+        "on_failure": "none",
+        "until": "actor",
+        "failed": [
+         {
+          "type": "choose_effects",
+          "name": "Mandate Breaker",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "1 CP: hold the effect down until the start of your next turn",
+            "cost": [
+             [
+              {
+               "resource": "cp",
+               "amount": 1,
+               "amount_formula": null
+              }
+             ]
+            ],
+            "effects": [
+             {
+              "type": "end_effect",
+              "applies_to": "target",
+              "harmful": true,
+              "select": "beneficial",
+              "count": 1,
+              "choose_instance": true,
+              "on_success": "suppress",
+              "until": "actor_start"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#name_the_army_s_gear": {
    "effects": [],

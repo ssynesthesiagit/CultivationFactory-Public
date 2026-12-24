@@ -159,7 +159,7 @@ class ProjectDeletionQueue:
                 if request["confirmation"] != pid:
                     refuse("The saved deletion confirmation does not match this character. Undo delete and try again.")
                 if any(not complete for _, complete in project_matches(self.db, {pid})[pid]):
-                    refuse("Finish this character's saved fight before deleting it permanently.")
+                    continue  # stays queued: it goes through at the first start after the fight
                 result = PermanentProjectDeletion(self.db).delete(pid)
                 if result["cleanup_pending"]:
                     # Cleanup can fail after SQLite committed. The complete

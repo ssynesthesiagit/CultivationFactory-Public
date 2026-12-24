@@ -510,5 +510,13 @@
     "vulnerable": ["FIRE"]
    }
   }
+ },
+ "natural_ground": {
+  "earth": ["grass", "sand", "cave", "mountain", "graveyard", "dirt_road", "packed_dirt", "churned_earth", "scree_ground", "dunes", "dark_stone", "lava_rock", "jungle", "forest_loam", "swamp_mud", "grass_meadow", "grass_autumn", "grass_lawn", "grass_wildflower", "grass_trampled", "grass_alpine", "forest_pine_needle", "forest_moss", "forest_fern", "forest_leaf_litter", "forest_mushroom_loam", "forest_root_tangle", "bamboo", "marsh", "loose rubble"],
+  "wood": ["grass", "bamboo", "jungle", "marsh", "forest_loam", "grass_meadow", "grass_autumn", "grass_lawn", "grass_wildflower", "grass_trampled", "grass_alpine", "forest_pine_needle", "forest_moss", "forest_fern", "forest_mushroom_loam", "forest_root_tangle", "bamboo thicket", "tree"],
+  "water": ["shallows", "marsh"],
+  "cold": ["ice", "snow", "snowfield", "mundane ice", "mundane snow"],
+  "fire": ["fire terrain", "molten terrain", "lava lake"],
+  "metal": ["iron"]
  }
 }

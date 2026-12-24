@@ -405,7 +405,8 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
 # roll_modifiers(); the condition carries the printed deadline (effect_expiry), so a held record
 # ends when its state ends and a saved fight reloads it unchanged (plain strings, numbers, lists).
 ROLL_RECORD = "condition:typed.roll_modifier"
-ROLLS = frozenset({"attack", "damage", "save", "check", "critical", "save_dc"})
+# "attacked": an attack made against the creature; its amount counts for the creature, like Armor Class.
+ROLLS = frozenset({"attack", "attacked", "damage", "save", "check", "critical", "save_dc"})
 
 
 def _names(value: Any) -> list[str]:
@@ -413,14 +414,14 @@ def _names(value: Any) -> list[str]:
 
 
 def _name_matches(wanted: Any, actual: str | None) -> bool:
-    """A source or target id matches exactly, as a family prefix, or a '.'/':' family."""
+    """A source or target id matches exactly, as a family prefix, a '.'/':' family, or by the way it is used ("#conducted_spear")."""
     if not wanted:
         return True
     if actual is None:
         return False
     for name in _names(wanted):
         if actual == name or actual.startswith(name + ":") or actual.startswith(name + ".") \
-                or (name.endswith((".", ":")) and actual.startswith(name)):
+                or (name.endswith((".", ":")) and actual.startswith(name)) or name[0] == "#" and name in actual:
             return True
     return False
 
@@ -429,6 +430,8 @@ def _record_matches(data: dict[str, Any], source: str | None, target: str | None
                     against: Any, damage_type: str | None, weapon: str | None = None) -> bool:
     scope = data.get("scope") if isinstance(data.get("scope"), dict) else {}
     if not _name_matches(scope.get("source"), source) or not _name_matches(scope.get("target"), target):
+        return False
+    if scope.get("not_target") and target in (None, scope["not_target"]):
         return False
     if scope.get("weapon") == "none":  # only a roll made without one: a Cultivation Attack
         if weapon is not None:
@@ -469,6 +472,20 @@ def _amount(engine: Any, holder: Any, held: Any, value: Any) -> int:
     return sign * int(text)
 
 
+def eased(engine: Any, creature: Any, amount: int) -> int:
+    """One amount on a creature's roll after its rules on penalties: ``eases_penalties`` takes that much off each,
+    ``turns_penalty`` makes the next one an equal bonus and is then over."""
+    if amount >= 0:
+        return amount
+    for held in list(creature.conditions.values()):
+        if ((held.data or {}).get("rule") or {}).get("turns_penalty"):
+            from .condition_requirements import remove_instance
+            remove_instance(engine, creature, held.instance_id, held.source_definition_id)
+            return -amount
+    less = max((((held.data or {}).get("rule") or {}).get("eases_penalties") or 0 for held in creature.conditions.values()), default=0)
+    return min(0, amount + less)
+
+
 def _record(row: dict[str, Any]) -> dict[str, Any]:
     roll = str(row.get("roll") or "").lower()
     rolls = [name.lower() for name in _names(row.get("rolls")) if name.lower() in ROLLS]
@@ -477,7 +494,7 @@ def _record(row: dict[str, Any]) -> dict[str, Any]:
               "scope": dict(row.get("scope") or {}), "expires": str(row.get("expires") or "")}
     if rolls:
         record["rolls"] = rolls
-    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks"):
+    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks", "untrained"):
         if row.get(key) is not None:
             record[key] = row[key]
     return record
@@ -507,8 +524,10 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
     record = _record(row)
     if row.get("vs"):  # "the next attack roll it makes against you"; "first": against the creature an extra_targets row measures from
         record["scope"]["target"] = ctx.damage_cache["_first_target"] if row["vs"] == "first" else ctx.actor.entity_id
+    if row.get("vs") == "others":  # "attacking creatures other than you"
+        record["scope"] = {**record["scope"], "not_target": ctx.actor.entity_id, "target": None}
     for subject in _default_subject(ctx, row, harmful=_harmful(row)):
-        if row.get("vs"):  # only between these two: "the next attack roll it makes against you", "one save you make against it"
+        if row.get("vs") and row["vs"] != "others":  # only between these two: "the next attack roll it makes against you", "one save you make against it"
             record["scope"]["target"] = (ctx.target if subject is ctx.actor else ctx.actor).entity_id
         expires = effect_expiry(ctx, row, subject, condition=True)
         ctx.engine._apply_condition(subject, ROLL_RECORD, ctx.source, ctx.actor.entity_id,
@@ -547,10 +566,12 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
         if roll not in kinds or not _record_matches(data, source, target, against, damage_type, weapon):
             continue
-        if roll == "save_dc" and (target is None) == bool(data.get("kinds")):
-            continue  # the DC is raised for everyone at once, or ("kinds") for each creature of these kinds
+        if roll == "save_dc" and (target is None) == bool(data.get("kinds") or data.get("against")):
+            continue  # the DC is raised for everyone at once, or for each creature of these "kinds" and each save "against" this
         if roll == "check" and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")
             continue
+        if data.get("untrained") and (engine.action_catalog[source].parameters.get("typed") or {}).get("proficient") is not False:
+            continue  # only an attack with a weapon its user is not proficient with
         if data.get("kinds") and not matches(engine.state.actors[target], data["kinds"]):
             continue
         if data.get("facing"):  # only against a creature in this state ("hemmed"), as whoever granted this sees it
@@ -563,6 +584,8 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
         if once and creature.turn_flags.get(f"typed_once_turn:{once}"):
             continue
         amount = _amount(engine, creature, held, data.get("amount"))
+        if roll != "save_dc":
+            amount = eased(engine, creature, amount)
         mode = data.get("mode")
         if not amount and not mode:
             continue
@@ -640,6 +663,21 @@ def cp_pool(actor: Any) -> str | None:
         if pool in actor.resources:
             return pool
     return next((key for key in actor.resources if key.startswith("resource:core.")), None)
+
+
+def pour_cp(ctx: Any, eff: dict[str, Any]) -> None:
+    """The user gives the target Cultivation Points of its own: at most ``most`` (a number or a formula), no more than it
+    has and no more than the other has room for."""
+    from .typed_executor import run_effects
+
+    mine, theirs = cp_pool(ctx.actor), cp_pool(ctx.target)
+    if mine is None or theirs is None:
+        return
+    most = eff["most"] if isinstance(eff["most"], int) else ctx.formula(eff["most"])
+    amount = min(most, ctx.actor.resources[mine], ctx.target.resource_maximums[theirs] - ctx.target.resources[theirs])
+    if amount > 0:
+        run_effects(ctx, [{"type": "spend_resource", "applies_to": "self", "resource_id": mine, "flat": amount},
+                          {"type": "gain_resource", "applies_to": "target", "resource_id": theirs, "flat": amount}])
 
 
 def refund(engine: Any, actor: Any, why: str, source: str) -> None:

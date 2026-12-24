@@ -460,6 +460,14 @@ _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "tianxia.subpath.qi.incense_cultivator.feature.incense_pavilion",  # a ritual laid before the fight, around its user
     "tianxia.subpath.qi.onmyoji.feature.spirit_ward",  # the same
     "tianxia.talent.blacksmith.seven_hammer_revision_quench",  # a Reaction: its rule row holds the 30 feet
+    "tianxia.subpath.qi.sigil_scribe.feature.sigil_array",  # its array asks for its place itself, within the printed 60 feet
+    "tianxia.subpath.qi.sigil_scribe.feature.breathing_sigil",  # Touch is for making it, hours before the fight
+    "tianxia.subpath.qi.sigil_scribe.feature.stored_technique",  # the same
+    "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.bind_the_living_treasure",  # the same
+    "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.major_soul_covenant",  # the same
+    "tianxia.subpath.qi.tea_sage_cultivator.feature.ceremony_of_honest_steam",  # a ritual laid before the fight, around its user
+    "tianxia.subpath.qi.venomous_poison_cultivator.feature.venomous_incarnation",  # a form of its user; the 30 feet belong to Venom Possession inside it
+    "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow",  # a stance; Touch belongs to Restorative Palm inside it
     "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern",  # measured from the Lantern, which its user carries
 }
 

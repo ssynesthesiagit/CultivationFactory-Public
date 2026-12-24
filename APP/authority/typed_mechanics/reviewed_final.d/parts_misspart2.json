@@ -3418,13 +3418,36 @@
    "area": null,
    "use_limit": null,
    "duration": {
-    "kind": "hours",
-    "amount": 1,
-    "concentration": true
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
    },
-   "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "target": {
+    "kind": "ally",
+    "text": "One willing creature"
+   },
+   "effects": [
+    {
+     "type": "persist_without_concentration",
+     "name": "Registrar Star",
+     "technique": [
+      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice",
+      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empty_road_auspice",
+      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice",
+      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#lone_lantern_auspice",
+      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice",
+      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice",
+      "tianxia.talent.fate.auspices_unique#clear_mirror_judge_auspice",
+      "tianxia.talent.fate.auspices_unique#guiding_star_auspice",
+      "tianxia.talent.fate.auspices_unique#harmonizing_cup_auspice",
+      "tianxia.talent.fate.auspices_unique#turning_wheel_auspice",
+      "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#complete_mandala_auspice",
+      "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#registrar_star_auspice"
+     ],
+     "cp": 0
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:121",
    "origin": "reviewed"
   },
@@ -3469,12 +3492,37 @@
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:122",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "while_active": [
+    {
+     "name": "Ledger Override: one roll counts as 15",
+     "state": "fate_sovereign_incarnation",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "once_group": "ledger_override",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One ally"
+     },
+     "effects": [
+      {
+       "type": "d20_floor",
+       "applies_to": "target",
+       "floor": 10,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#name_written_in_red_ink": {
    "text_sha256": "c7dde67704e3ad3b806ff62386047131c254b4cd556c97f4f037eb045dd57b79",
    "activation": {
-    "economy": "ritual",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
@@ -3500,10 +3548,175 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "state",
+     "name": "red_ink",
+     "label": "Name Written in Red Ink",
+     "applies_to": "self",
+     "duration": {
+      "kind": "hours",
+      "amount": 24
+     }
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.heaven_s_notice",
+     "flat": 1
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:123",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "preparation_time": null,
+   "while_active": [
+    {
+     "name": "Name Written in Red Ink: the name is ...",
+     "state": "red_ink",
+     "economy": "no_action",
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "One creature"
+     },
+     "use_limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Red Ink",
+         "applies_to": "target",
+         "duration": {
+          "kind": "hours",
+          "amount": 24
+         }
+        },
+        {
+         "type": "next_d20_mode",
+         "applies_to": "target",
+         "mode": "DISADVANTAGE",
+         "kinds": [
+          "attack",
+          "save"
+         ],
+         "duration": {
+          "kind": "hours",
+          "amount": 24
+         }
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "on_event",
+       "event": "hit",
+       "mark": "Red Ink",
+       "by": "enemy",
+       "about": "actor",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Red Ink",
+         "applies_to": "target"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "missed",
+       "mark": "Red Ink",
+       "by": "enemy",
+       "about": "actor",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Red Ink",
+         "applies_to": "target"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "creature_save_failed",
+       "mark": "Red Ink",
+       "on": "enemy",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Red Ink",
+         "applies_to": "target"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "creature_save_succeeded",
+       "mark": "Red Ink",
+       "on": "enemy",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Red Ink",
+         "applies_to": "target"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#unbroken_brace": {
    "text_sha256": "11ae3ec00a41bee63f53f4421b5a81eb30abbb8e12a27366063f99b79a4d095a",
@@ -3706,15 +3919,15 @@
   "tianxia.talent.glass.projected_panes_mobility_study#hidden_crack_study": {
    "text_sha256": "2ec83f710146954f38a479005eb997338e737d3858149e745400d5fc61218671",
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
    },
    "cost": [],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "use_limit": null,
@@ -3723,9 +3936,21 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "target": {
+    "kind": "enemy",
+    "text": "One creature you study through glass"
+   },
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Faultline Mark",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     }
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:89",
    "origin": "reviewed"
   },
@@ -3757,7 +3982,10 @@
     "amount": 24,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "ally",
+    "text": "A dying, cursed or unstable ally"
+   },
    "effects": [
     {
      "type": "condition",
@@ -3770,8 +3998,22 @@
      "distance_ft": 0,
      "on": "",
      "duration": "special",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127",
      "origin": "model_v2"
+    },
+    {
+     "type": "ongoing",
+     "condition": "glass_coffin",
+     "condition_label": "Glass Coffin: in stasis behind Total Cover, poison, disease, bleeding and dying held",
+     "applies_to": "target",
+     "duration": {
+      "kind": "hours",
+      "amount": 24
+     },
+     "rule": {
+      "sealed": true,
+      "speed_zero": true,
+      "death_saves_held": true
+     }
     },
     {
      "type": "bound_object",
@@ -3781,12 +4023,12 @@
      "ac": "16+pb",
      "hp": "10*cl",
      "guards": [
+      "glass_coffin",
       "incapacitated"
-     ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127"
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127",
    "origin": "reviewed"
   },
@@ -4224,7 +4466,7 @@
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#suppress_item_spirit": {
    "text_sha256": "c21ba61841462a008b5e6e01f171d4b7d1a3fbf3c901beba601a066009d596df",
    "activation": {
-    "economy": "no_action",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
@@ -4233,14 +4475,14 @@
     [
      {
       "resource": "cp",
-      "amount": 1,
+      "amount": 2,
       "amount_formula": null
      }
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 30
    },
    "area": null,
    "use_limit": null,
@@ -4249,11 +4491,150 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "enemy",
+    "text": "One creature"
+   },
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:95",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "options": [
+    {
+     "label": "An item's property or bonus",
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Imbuement Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "basis": "save_dc",
+        "label": "the target's Save DC"
+       },
+       "on_success": [
+        {
+         "type": "choose_effects",
+         "name": "Suppress Item Spirit",
+         "count": 1,
+         "options": [
+          {
+           "label": "A magic item's property or bonus",
+           "effects": [
+            {
+             "type": "suppress_item",
+             "applies_to": "target",
+             "duration": {
+              "kind": "rounds",
+              "amount": 2
+             }
+            }
+           ]
+          },
+          {
+           "label": "Its armor's Armor Class",
+           "effects": [
+            {
+             "type": "armor_ac_lost",
+             "applies_to": "target",
+             "duration": {
+              "kind": "rounds",
+              "amount": 2
+             }
+            }
+           ]
+          },
+          {
+           "label": "Its Shield's Armor Class",
+           "effects": [
+            {
+             "type": "ongoing",
+             "condition": "shield_named_useless",
+             "condition_label": "Its Shield is only wood",
+             "applies_to": "target",
+             "duration": {
+              "kind": "rounds",
+              "amount": 2
+             },
+             "rule": {
+              "shield_useless": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "A Construct's action",
+     "target": {
+      "kind": "enemy",
+      "text": "One creature",
+      "creature_kinds": [
+       "construct"
+      ]
+     },
+     "effects": [
+      {
+       "type": "if_creature_kind",
+       "applies_to": "target",
+       "kinds": [
+        "construct"
+       ],
+       "effects": [
+        {
+         "type": "contest_against",
+         "applies_to": "target",
+         "harmful": true,
+         "actor_check": {
+          "kind": "cultivation",
+          "label": "Imbuement Check"
+         },
+         "target_check": {
+          "kind": "dc",
+          "basis": "save_dc",
+          "label": "the target's Save DC"
+         },
+         "on_success": [
+          {
+           "type": "choose_system",
+           "of": "techniques",
+           "applies_to": "target",
+           "name": "Suppressed action",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "technique_sealed",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Suppressed: $label",
+              "rule": {
+               "bars_system": [
+                "$system"
+               ]
+              }
+             },
+             "duration": {
+              "kind": "rounds",
+              "amount": 2
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#awaken_vessel_spirit": {
    "text_sha256": "c21ba61841462a008b5e6e01f171d4b7d1a3fbf3c901beba601a066009d596df",
@@ -4514,9 +4895,22 @@
    "text_sha256": "838657483d44347304b36eb0e73d689d98498c5330bc3dc0ad2aa343a6facab1",
    "activation": {
     "economy": "reaction",
-    "trigger": null,
+    "trigger": "A creature somebody commands harms you or an ally",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "ally_damaged",
+      "includes_self": true,
+      "range_ft": 60,
+      "where": {
+       "actor": [
+        "summoned",
+        "commander within 60"
+       ]
+      }
+     }
+    ]
    },
    "cost": [
     [
@@ -4528,8 +4922,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "use_limit": null,
@@ -4538,9 +4932,31 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "target": {
+    "kind": "creature"
+   },
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "record_the_deed",
+     "name": "Record the Deed",
+     "second_while": "karma_court|karma_sovereign_form"
+    },
+    {
+     "type": "mark",
+     "mark": "Debt Imprint",
+     "applies_to": "commander",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "stacking": {
+      "cap": "PB",
+      "shared": "Karmic Imprint"
+     }
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:76",
    "origin": "reviewed"
   },

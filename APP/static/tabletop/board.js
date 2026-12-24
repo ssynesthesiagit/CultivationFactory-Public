@@ -2023,6 +2023,15 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       svg("path", {d: outline, class: `tt-zone-halo${kindClass}${presentation.softRim ? " tt-zone-soft-rim" : ""}`}, group);
       if (wall?.kind !== "solid" || presentation.softRim) svg("path", {d: outline, class: `tt-zone-outline${kindClass}${presentation.softRim ? " tt-zone-soft-rim" : ""}`, stroke: edgeColor}, group);
     }
+    // An area divided into parts shows its inner borders: the same thirds the fight counts (combat/joined_areas.py _band).
+    const parts = zone.trigger_profile?.parts;
+    if (parts) {
+      const box = cellBounds(cells), {width: wide, height: high} = box;
+      for (let n = 1; n < parts; n += 1) {
+        const x = box.minX + Math.ceil(n * wide / parts), y = box.minY + Math.ceil(n * high / parts);
+        svg("path", {d: `M${x} ${box.minY}V${box.minY + high}M${box.minX} ${y}H${box.minX + wide}`, class: "tt-zone-outline", stroke: edgeColor}, group);
+      }
+    }
     nodes.push(group);
 
     const label = el("div", "tt-zone-label", zoneLabels);

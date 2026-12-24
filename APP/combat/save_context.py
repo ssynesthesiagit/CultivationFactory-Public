@@ -235,7 +235,8 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
     from . import typed_reactions
     from .cost_reductions import seal_cap
 
-    for subject in _default_subject(ctx, effect, harmful=True):
+    # What its user gives to its own side reaches the user too, standing in the area.
+    for subject in _default_subject(ctx, effect, harmful=effect.get("applies_to") not in {"allies_in_area", "allies"}):
         name = str(effect.get("base_condition") or effect.get("condition") or "")
         # Immune creatures, and a Reaction answering "a condition is about to be gained", stop it (sw-lightning review).
         if not effect.get("base_condition") and name and (condition_immune(ctx.engine, subject, name) or
@@ -249,6 +250,11 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
                 "damage_save_mode": effect.get("damage_save_mode") or "ADVANTAGE",
                 "damage_save_exclude_source": effect.get("damage_save_exclude_source"),
                 "damage_save_exclude_summons": list(effect.get("damage_save_exclude_summons") or [])}
+        if effect.get("per_mark"):  # so much for each of the user's marks on it
+            from .mark_limits import count
+            number = count(ctx.engine, ctx.actor, subject, effect["per_mark"])
+            data["speed_delta"] *= number
+            data["rule"].update({key: data["rule"][key] * number for key in ("attack_penalty", "save_penalty", "check_penalty") if key in data["rule"]})
         seal_cap(data["rule"], ctx.numbers)
         if effect.get("ac"):  # "its AC is reduced by 2 until it succeeds on a save" (condition_text.ac)
             data["ac"] = int(effect["ac"])

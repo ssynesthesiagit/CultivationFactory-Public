@@ -142,26 +142,14 @@
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#refraction_of_the_obvious_blow": {
    "text_sha256": "2357fcd41fc8fa9d16f0f2bf47f99b71b8d39ba04d7dbfef983feb40e475ce08",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "Response",
-    "limit": "once_per_round",
-    "optional": false,
-    "precondition": "CL 7+",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Refraction Response"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": "Refraction Response",
     "requirement": null,
     "source": "model_v2",
-    "trigger": "When a marked creature misses you with an attack roll"
+    "trigger": "When a marked creature misses you with an attack roll",
+    "keeps_compiling": true
    },
    "cost": [],
    "duration": {
@@ -169,7 +157,119 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Refraction of the Obvious Blow",
+     "free": true,
+     "use_limit": "once_per_round",
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A marked foe misses you",
+      "trigger_reading": [
+       {
+        "kind": "missed",
+        "requires_mark": "Faultline Mark"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Faultline Mark",
+       "applies_to": "target"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Refraction of the Obvious Blow",
+       "count": 1,
+       "options": [
+        {
+         "label": "Detonate its Faultline Mark",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             2,
+             6
+            ],
+            [
+             5,
+             9,
+             3,
+             6
+            ],
+            [
+             10,
+             14,
+             5,
+             6
+            ],
+            [
+             15,
+             20,
+             7,
+             6
+            ]
+           ],
+           "damage_types": [
+            "slashing"
+           ]
+          },
+          {
+           "type": "terrain_patch",
+           "applies_to": "target",
+           "name": "Shattered Glass Terrain",
+           "terrain": "shattered glass terrain",
+           "radius_ft": 0,
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Warning shard: Piercing damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "piercing"
+           ],
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Shift 10 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true,
+           "optional": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer": {
    "text_sha256": "6b1315c52e6e76ace43deea05cf195d46f41af763882ebe7a6df5f69840ca23d",
@@ -264,7 +364,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

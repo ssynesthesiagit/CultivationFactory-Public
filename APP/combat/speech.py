@@ -162,6 +162,13 @@ def can_hear_from(engine: Any, speaker: Any, listener: Any, source: str = '') ->
     The listener's Deafened rule remains authoritative. No query consumes a use.
     """
     from .typed_executor import cant_hear, condition_rules
+    seen = {shout for rule in condition_rules(speaker) for shout in rule.get('seen_shouts') or ()}  # whoever sees this Shout takes it in
+    if seen and listener.team_id == speaker.team_id:
+        from .target_knowledge import can_see
+
+        action = engine.action_catalog.get(source)
+        if action is not None and action.parameters["typed"]["source"] in seen and can_see(engine, listener, speaker):
+            return True
     if cant_hear(listener) or any(rule.get('sound_blocked') for rule in condition_rules(listener)):
         return False
     return not any(rule.get('sound_blocked') for rule in condition_rules(speaker))

@@ -2,13 +2,23 @@
   "features": {
     "insight.cold-star-heart": {
       "block": "defense",
-      "text_sha256": "53043e927d3575fd05a158213c3f12234f846dc34c054589389e4bf104391aa3",
       "defenses": [
         {
           "kind": "resistance",
           "damage_types": [
             "cold"
           ]
+        },
+        {
+          "kind": "ignore_resistance",
+          "damage_types": [
+            "cold"
+          ],
+          "where": {
+            "aspects": [
+              "tianxia.aspect.stars"
+            ]
+          }
         }
       ]
     },
@@ -35,25 +45,40 @@
     },
     "insight.furnace-core-survivor": {
       "block": "defense",
-      "text_sha256": "60d26c67e36c9d76ffc17f1fa30e45d54d8ab5214c68bcec0abe5e88ba08e94e",
       "defenses": [
         {
           "kind": "resistance",
           "damage_types": [
             "fire"
           ]
+        },
+        {
+          "kind": "reduction",
+          "damage_types": [
+            "fire"
+          ],
+          "amount": "pb",
+          "beside_resistance": true,
+          "once_per_round": true
         }
       ]
     },
     "insight.furnace-tyrant-s-stomach": {
       "block": "defense",
-      "text_sha256": "886dff7985f194aab60e1f702e152cc0e34fe9c5dafe33381fe642d2e4848ae3",
+      "keeps_compiling": true,
       "defenses": [
         {
           "kind": "resistance",
           "damage_types": [
             "poison"
           ]
+        },
+        {
+          "kind": "save_advantage",
+          "against": [
+            "poisoned"
+          ],
+          "requires_self": "doubly resists poison"
         }
       ]
     }

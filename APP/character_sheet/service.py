@@ -3448,9 +3448,6 @@ class CharacterSheetService:
             staging_file = staging / _OWNER_SHEET_FILENAME
             staging_file.write_text(expected_text, encoding="utf-8", newline="\n")
             artifact_sha = sha256_file(staging_file)
-            (staging / f"{_OWNER_SHEET_FILENAME}.sha256").write_text(
-                f"{artifact_sha}  {_OWNER_SHEET_FILENAME}\n", encoding="utf-8", newline="\n"
-            )
             output_dir.parent.mkdir(parents=True, exist_ok=True)
             if output_dir.exists():
                 shutil.rmtree(output_dir)

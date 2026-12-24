@@ -11,11 +11,19 @@
    },
    "effects": [
     {
-     "type": "movement",
+     "type": "move_to_aim",
      "applies_to": "self",
+     "straight": true,
      "distance_ft": 15,
-     "no_opportunity_attacks": true,
-     "duration": "instant"
+     "beside_ft": 0
+    },
+    {
+     "type": "damage",
+     "applies_to": "enemies_in_area",
+     "formula": "pb",
+     "damage_types": [
+      "lightning"
+     ]
     }
    ],
    "modifier": null,
@@ -25,7 +33,17 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "line",
+    "size_ft": 15,
+    "width_ft": 5,
+    "to_aim": true,
+    "seal": 0
+   }
   }
  }
 }

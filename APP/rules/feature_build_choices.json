@@ -1024,56 +1024,64 @@
         "id": "air",
         "name": "Air",
         "grants": {
-          "patron": "air"
+          "patron": "air",
+          "element": "tianxia.aspect.air"
         }
       },
       {
         "id": "lightning",
         "name": "Lightning",
         "grants": {
-          "patron": "lightning"
+          "patron": "lightning",
+          "element": "tianxia.aspect.lightning"
         }
       },
       {
         "id": "metal",
         "name": "Metal",
         "grants": {
-          "patron": "metal"
+          "patron": "metal",
+          "element": "tianxia.aspect.metal"
         }
       },
       {
         "id": "cold",
         "name": "Cold",
         "grants": {
-          "patron": "cold"
+          "patron": "cold",
+          "element": "tianxia.aspect.ice"
         }
       },
       {
         "id": "earth",
         "name": "Earth",
         "grants": {
-          "patron": "earth"
+          "patron": "earth",
+          "element": "tianxia.aspect.earth"
         }
       },
       {
         "id": "fire",
         "name": "Fire",
         "grants": {
-          "patron": "fire"
+          "patron": "fire",
+          "element": "tianxia.aspect.fire"
         }
       },
       {
         "id": "water",
         "name": "Water",
         "grants": {
-          "patron": "water"
+          "patron": "water",
+          "element": "tianxia.aspect.water"
         }
       },
       {
         "id": "wood",
         "name": "Wood",
         "grants": {
-          "patron": "wood"
+          "patron": "wood",
+          "element": "tianxia.aspect.verdant_growth"
         }
       }
     ]
@@ -2822,11 +2830,10 @@
         "name": "Jade Tortoise Gift",
         "grants": {}
       },
-      {
-        "id": "fox",
-        "name": "Fox Gift",
-        "grants": {}
-      }
+      {"id": "fox+deception", "name": "Fox Gift: Deception", "grants": {}},
+      {"id": "fox+insight", "name": "Fox Gift: Insight", "grants": {}},
+      {"id": "fox+performance", "name": "Fox Gift: Performance", "grants": {}},
+      {"id": "fox+persuasion", "name": "Fox Gift: Persuasion", "grants": {}}
     ]
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.three_common_vessels": {
@@ -3555,6 +3562,581 @@
         "grants": {
           "known": [
             "iron"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions": {
+    "source_id": "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions",
+    "name": "Known Tea Formulas",
+    "all_from_cl": 14,
+    "options": [
+      {
+        "id": "bitterleaf+jasmine+red",
+        "name": "Cleansing Bitterleaf / Still-Mind Jasmine / Spearpoint Red Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "jasmine",
+            "red"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+jasmine+green",
+        "name": "Cleansing Bitterleaf / Still-Mind Jasmine / Cloud-Step Green Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "jasmine",
+            "green"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+jasmine+oolong",
+        "name": "Cleansing Bitterleaf / Still-Mind Jasmine / Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "jasmine",
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+jasmine+black",
+        "name": "Cleansing Bitterleaf / Still-Mind Jasmine / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "jasmine",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+red+green",
+        "name": "Cleansing Bitterleaf / Spearpoint Red Tea / Cloud-Step Green Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "red",
+            "green"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+red+oolong",
+        "name": "Cleansing Bitterleaf / Spearpoint Red Tea / Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "red",
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+red+black",
+        "name": "Cleansing Bitterleaf / Spearpoint Red Tea / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "red",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+green+oolong",
+        "name": "Cleansing Bitterleaf / Cloud-Step Green Tea / Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "green",
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+green+black",
+        "name": "Cleansing Bitterleaf / Cloud-Step Green Tea / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "green",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf+oolong+black",
+        "name": "Cleansing Bitterleaf / Clear-Eye Oolong / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "bitterleaf",
+            "oolong",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "jasmine+red+green",
+        "name": "Still-Mind Jasmine / Spearpoint Red Tea / Cloud-Step Green Tea",
+        "grants": {
+          "known": [
+            "jasmine",
+            "red",
+            "green"
+          ]
+        }
+      },
+      {
+        "id": "jasmine+red+oolong",
+        "name": "Still-Mind Jasmine / Spearpoint Red Tea / Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "jasmine",
+            "red",
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "jasmine+red+black",
+        "name": "Still-Mind Jasmine / Spearpoint Red Tea / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "jasmine",
+            "red",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "jasmine+green+oolong",
+        "name": "Still-Mind Jasmine / Cloud-Step Green Tea / Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "jasmine",
+            "green",
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "jasmine+green+black",
+        "name": "Still-Mind Jasmine / Cloud-Step Green Tea / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "jasmine",
+            "green",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "jasmine+oolong+black",
+        "name": "Still-Mind Jasmine / Clear-Eye Oolong / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "jasmine",
+            "oolong",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "red+green+oolong",
+        "name": "Spearpoint Red Tea / Cloud-Step Green Tea / Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "red",
+            "green",
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "red+green+black",
+        "name": "Spearpoint Red Tea / Cloud-Step Green Tea / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "red",
+            "green",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "red+oolong+black",
+        "name": "Spearpoint Red Tea / Clear-Eye Oolong / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "red",
+            "oolong",
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "green+oolong+black",
+        "name": "Cloud-Step Green Tea / Clear-Eye Oolong / Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "green",
+            "oolong",
+            "black"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.tea_sage_cultivator.feature.corrective_pour": {
+    "source_id": "tianxia.subpath.qi.tea_sage_cultivator.feature.corrective_pour",
+    "name": "Additional Tea Formula",
+    "adds_to": "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions",
+    "options": [
+      {
+        "id": "black",
+        "name": "Bone-Warming Black Tea",
+        "grants": {
+          "known": [
+            "black"
+          ]
+        }
+      },
+      {
+        "id": "oolong",
+        "name": "Clear-Eye Oolong",
+        "grants": {
+          "known": [
+            "oolong"
+          ]
+        }
+      },
+      {
+        "id": "green",
+        "name": "Cloud-Step Green Tea",
+        "grants": {
+          "known": [
+            "green"
+          ]
+        }
+      },
+      {
+        "id": "red",
+        "name": "Spearpoint Red Tea",
+        "grants": {
+          "known": [
+            "red"
+          ]
+        }
+      },
+      {
+        "id": "jasmine",
+        "name": "Still-Mind Jasmine",
+        "grants": {
+          "known": [
+            "jasmine"
+          ]
+        }
+      },
+      {
+        "id": "bitterleaf",
+        "name": "Cleansing Bitterleaf",
+        "grants": {
+          "known": [
+            "bitterleaf"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian": {
+    "source_id": "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian",
+    "name": "Known Venom Strains",
+    "all_from_cl": 18,
+    "options": [
+      {
+        "id": "furnace+frost",
+        "name": "Furnace Venom / Frost Venom",
+        "grants": {
+          "known": [
+            "furnace",
+            "frost"
+          ]
+        }
+      },
+      {
+        "id": "furnace+blood",
+        "name": "Furnace Venom / Blood Venom",
+        "grants": {
+          "known": [
+            "furnace",
+            "blood"
+          ]
+        }
+      },
+      {
+        "id": "furnace+mind",
+        "name": "Furnace Venom / Mind Venom",
+        "grants": {
+          "known": [
+            "furnace",
+            "mind"
+          ]
+        }
+      },
+      {
+        "id": "furnace+spirit",
+        "name": "Furnace Venom / Spirit Venom",
+        "grants": {
+          "known": [
+            "furnace",
+            "spirit"
+          ]
+        }
+      },
+      {
+        "id": "furnace+bone",
+        "name": "Furnace Venom / Bone Venom",
+        "grants": {
+          "known": [
+            "furnace",
+            "bone"
+          ]
+        }
+      },
+      {
+        "id": "furnace+dream",
+        "name": "Furnace Venom / Dream Venom",
+        "grants": {
+          "known": [
+            "furnace",
+            "dream"
+          ]
+        }
+      },
+      {
+        "id": "frost+blood",
+        "name": "Frost Venom / Blood Venom",
+        "grants": {
+          "known": [
+            "frost",
+            "blood"
+          ]
+        }
+      },
+      {
+        "id": "frost+mind",
+        "name": "Frost Venom / Mind Venom",
+        "grants": {
+          "known": [
+            "frost",
+            "mind"
+          ]
+        }
+      },
+      {
+        "id": "frost+spirit",
+        "name": "Frost Venom / Spirit Venom",
+        "grants": {
+          "known": [
+            "frost",
+            "spirit"
+          ]
+        }
+      },
+      {
+        "id": "frost+bone",
+        "name": "Frost Venom / Bone Venom",
+        "grants": {
+          "known": [
+            "frost",
+            "bone"
+          ]
+        }
+      },
+      {
+        "id": "frost+dream",
+        "name": "Frost Venom / Dream Venom",
+        "grants": {
+          "known": [
+            "frost",
+            "dream"
+          ]
+        }
+      },
+      {
+        "id": "blood+mind",
+        "name": "Blood Venom / Mind Venom",
+        "grants": {
+          "known": [
+            "blood",
+            "mind"
+          ]
+        }
+      },
+      {
+        "id": "blood+spirit",
+        "name": "Blood Venom / Spirit Venom",
+        "grants": {
+          "known": [
+            "blood",
+            "spirit"
+          ]
+        }
+      },
+      {
+        "id": "blood+bone",
+        "name": "Blood Venom / Bone Venom",
+        "grants": {
+          "known": [
+            "blood",
+            "bone"
+          ]
+        }
+      },
+      {
+        "id": "blood+dream",
+        "name": "Blood Venom / Dream Venom",
+        "grants": {
+          "known": [
+            "blood",
+            "dream"
+          ]
+        }
+      },
+      {
+        "id": "mind+spirit",
+        "name": "Mind Venom / Spirit Venom",
+        "grants": {
+          "known": [
+            "mind",
+            "spirit"
+          ]
+        }
+      },
+      {
+        "id": "mind+bone",
+        "name": "Mind Venom / Bone Venom",
+        "grants": {
+          "known": [
+            "mind",
+            "bone"
+          ]
+        }
+      },
+      {
+        "id": "mind+dream",
+        "name": "Mind Venom / Dream Venom",
+        "grants": {
+          "known": [
+            "mind",
+            "dream"
+          ]
+        }
+      },
+      {
+        "id": "spirit+bone",
+        "name": "Spirit Venom / Bone Venom",
+        "grants": {
+          "known": [
+            "spirit",
+            "bone"
+          ]
+        }
+      },
+      {
+        "id": "spirit+dream",
+        "name": "Spirit Venom / Dream Venom",
+        "grants": {
+          "known": [
+            "spirit",
+            "dream"
+          ]
+        }
+      },
+      {
+        "id": "bone+dream",
+        "name": "Bone Venom / Dream Venom",
+        "grants": {
+          "known": [
+            "bone",
+            "dream"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.venomous_poison_cultivator.feature.plague_of_one_hundred_meridians": {
+    "source_id": "tianxia.subpath.qi.venomous_poison_cultivator.feature.plague_of_one_hundred_meridians",
+    "name": "Additional Venom Strain",
+    "adds_to": "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian",
+    "options": [
+      {
+        "id": "dream",
+        "name": "Dream Venom",
+        "grants": {
+          "known": [
+            "dream"
+          ]
+        }
+      },
+      {
+        "id": "bone",
+        "name": "Bone Venom",
+        "grants": {
+          "known": [
+            "bone"
+          ]
+        }
+      },
+      {
+        "id": "spirit",
+        "name": "Spirit Venom",
+        "grants": {
+          "known": [
+            "spirit"
+          ]
+        }
+      },
+      {
+        "id": "mind",
+        "name": "Mind Venom",
+        "grants": {
+          "known": [
+            "mind"
+          ]
+        }
+      },
+      {
+        "id": "blood",
+        "name": "Blood Venom",
+        "grants": {
+          "known": [
+            "blood"
+          ]
+        }
+      },
+      {
+        "id": "frost",
+        "name": "Frost Venom",
+        "grants": {
+          "known": [
+            "frost"
+          ]
+        }
+      },
+      {
+        "id": "furnace",
+        "name": "Furnace Venom",
+        "grants": {
+          "known": [
+            "furnace"
           ]
         }
       }

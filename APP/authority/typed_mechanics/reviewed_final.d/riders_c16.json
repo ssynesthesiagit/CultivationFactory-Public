@@ -593,10 +593,16 @@
     "text_sha256": "ebf9772ede800c694c8c23b063875cfd83630ea3eb52983758ef65b2bde77065"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "a non-damaging supernatural effect",
+    "economy": "no_action",
+    "trigger": "A harmful supernatural effect takes hold of you",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "condition_gained",
+     "where": {
+      "by": "enemy"
+     }
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -609,12 +615,29 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "self",
+     "select": "any",
+     "latest": true,
+     "on_success": "suppress",
+     "success_rounds": 1
+    },
+    {
+     "type": "reserve_held_harm",
+     "applies_to": "self",
+     "per_pb": 5
+    }
+   ],
    "options": null,
    "modifier": null,
-   "after": null,
+   "after": "condition_applied",
    "min_cp_cost": null,
-   "text_sha256": "ebf9772ede800c694c8c23b063875cfd83630ea3eb52983758ef65b2bde77065"
+   "text_sha256": "ebf9772ede800c694c8c23b063875cfd83630ea3eb52983758ef65b2bde77065",
+   "automation_coverage": "FULL",
+   "free": true,
+   "optional": true
   },
   "tianxia.talent.guardian.complex_patrol_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -844,10 +867,30 @@
     "text_sha256": "cded015331bb0443005af130e87cbb94577729937c3268eb96c8eb11ca51325a"
    },
    "activation": {
-    "economy": "passive",
-    "trigger": "When you fail a saving throw against one of the following",
+    "economy": "no_action",
+    "trigger": "You fail a saving throw against a condition",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": {
+     "kind": "condition_gained",
+     "conditions": [
+      "exhaustion",
+      "blinded",
+      "charmed",
+      "deafened",
+      "frightened",
+      "paralyzed",
+      "petrified",
+      "poisoned",
+      "restrained"
+     ],
+     "where": {
+      "by": "enemy",
+      "from_save": [
+       "any"
+      ]
+     }
+    }
    },
    "header_economy": false,
    "cost": [],
@@ -860,12 +903,30 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "self",
+     "select": "any",
+     "latest": true,
+     "on_success": "suppress",
+     "success_rounds": 1,
+     "save_again": true
+    },
+    {
+     "type": "reserve_held_harm",
+     "applies_to": "self",
+     "flat": 10
+    }
+   ],
    "options": null,
    "modifier": null,
-   "after": null,
+   "after": "condition_applied",
    "min_cp_cost": null,
-   "text_sha256": "cded015331bb0443005af130e87cbb94577729937c3268eb96c8eb11ca51325a"
+   "text_sha256": "cded015331bb0443005af130e87cbb94577729937c3268eb96c8eb11ca51325a",
+   "automation_coverage": "FULL",
+   "free": true,
+   "optional": true
   },
   "tianxia.talent.guardian.guardian_s_focus_focus_1_round": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1083,7 +1144,16 @@
         ]
        }
       ],
-      "inside": []
+      "inside": [
+       {
+        "who": "hostile",
+        "id": "singularity_patrol",
+        "name": "Singularity Patrol: moving away costs double",
+        "rule": {
+         "away_extra_ft": 5
+        }
+       }
+      ]
      }
     }
    ],
@@ -1092,7 +1162,7 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_GUARDIAN_STAND_STILL": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

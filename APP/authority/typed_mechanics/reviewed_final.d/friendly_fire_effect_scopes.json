@@ -2146,6 +2146,160 @@
            ]
           }
          ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 20 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 20,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
         }
        ],
        "result": "failed its saving throw"
@@ -2164,25 +2318,24 @@
     "kind": "feet"
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:20856",
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": false,
-      "choice": false,
-      "enemy": true,
-      "in_area": true,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "3ceb254f826e05d85c34863166171f2b94e94d7685bcdf76bba4fbf50fd0b9c2": "hostile"
-     }
-    },
     "shape": "cylinder",
     "size_ft": 30,
-    "source": "text"
+    "source": "text",
+    "printed_recipient_seal": {
+     "inclusive": false,
+     "other_creatures": false,
+     "chosen": false,
+     "payload_scopes": {
+      "95d1de8cdd074a029ce2e16f9bcec2c345fcafaa3da26711d4d3157e7ca0d127": "hostile"
+     },
+     "cues": {
+      "enemy": true,
+      "allies": false,
+      "choice": false,
+      "in_area": true,
+      "self": false
+     }
+    }
    },
    "cost": [
     [
@@ -2193,7 +2346,22 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_infection",
+      "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.nightmare_feaster",
+      "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.shared_nightmare_prison"
+     ],
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.sigil_scribe.feature.sigil_array": {
    "text_sha256": "49c3bfd1f4e8d5e24dc5092cc6dc692af8d02b0ec9b330fd931e2cf56f794218",
@@ -2203,64 +2371,135 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "range": {
-    "feet": 60,
-    "kind": "feet"
+    "kind": "self"
    },
-   "area": {
-    "shape": "cylinder",
-    "size_ft": 20,
-    "placed": true
-   },
+   "area": null,
    "cost": [
     [
      {
-      "amount": 5,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 5
      }
     ]
    ],
    "duration": {
-    "amount": null,
-    "concentration": false,
-    "kind": "instant"
+    "kind": "hours",
+    "amount": 8,
+    "concentration": false
    },
    "options": [
     {
      "label": "Detonation Array",
      "effects": [
       {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "acid",
-          "cold",
-          "fire",
-          "force",
-          "lightning",
-          "thunder"
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "zone_spec": {
+        "name": "Sigil Array",
+        "shape": "sphere",
+        "size_ft": 20,
+        "duration": {
+         "kind": "hours",
+         "amount": 8
+        },
+        "ask_place": 60,
+        "at_once": 1,
+        "centre_object": {
+         "ac": "15",
+         "hp": "3*cl",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
          ],
-         "dice": {
-          "count": 6,
-          "sides": 6
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "posts": 4,
+         "falls_at": 2
+        },
+        "trap": {
+         "kind": "sigil",
+         "reach_ft": 0,
+         "beyond_limit": true,
+         "stays": false,
+         "set_off_by": [
+          [
+           "A hostile creature enters the area",
+           "hostile",
+           "enter"
+          ],
+          [
+           "An ally enters the area",
+           "ally",
+           "enter"
+          ],
+          [
+           "An Anchor takes damage",
+           "any",
+           "struck"
+          ],
+          [
+           "Your command word, within 30 feet",
+           "any",
+           "word"
+          ]
+         ]
+        },
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 99,
+            "effects": [
+             {
+              "type": "save",
+              "ability": "dex",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "on_fail": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "acid",
+                 "cold",
+                 "fire",
+                 "force",
+                 "lightning",
+                 "thunder"
+                ],
+                "dice": {
+                 "count": 6,
+                 "sides": 6
+                }
+               }
+              ],
+              "on_success": [
+               {
+                "type": "half_damage",
+                "applies_to": "target"
+               }
+              ]
+             }
+            ],
+            "who": "hostile",
+            "requires_state": "inside Sigil Array",
+            "choose": false,
+            "range_ft": 6000,
+            "sight": false
+           }
+          ],
+          "first_entrant": true
          }
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
+        ]
+       }
       }
      ]
     },
@@ -2270,44 +2509,117 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "duration": "one_minute",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+       "zone_spec": {
+        "name": "Sigil Array",
+        "shape": "sphere",
+        "size_ft": 20,
+        "duration": {
+         "kind": "hours",
+         "amount": 8
+        },
+        "ask_place": 60,
+        "at_once": 1,
+        "centre_object": {
+         "ac": "15",
+         "hp": "3*cl",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
          ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "str",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "condition",
-             "condition": "restrained",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ]
-          }
+         "immune": [
+          "POISON",
+          "PSYCHIC"
          ],
-         "per_round": true
-        }
-       ],
-       "obscured": ""
+         "posts": 4,
+         "falls_at": 2
+        },
+        "trap": {
+         "kind": "sigil",
+         "reach_ft": 0,
+         "beyond_limit": true,
+         "stays": true,
+         "set_off_by": [
+          [
+           "A hostile creature enters the area",
+           "hostile",
+           "enter"
+          ],
+          [
+           "An ally enters the area",
+           "ally",
+           "enter"
+          ],
+          [
+           "An Anchor takes damage",
+           "any",
+           "struck"
+          ],
+          [
+           "Your command word, within 30 feet",
+           "any",
+           "word"
+          ]
+         ]
+        },
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "zone_spec": {
+             "name": "Binding Array",
+             "shape": "sphere",
+             "size_ft": 20,
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             },
+             "anchor_id": "area:Sigil Array",
+             "part_of_area": "Sigil Array",
+             "triggers": [
+              {
+               "who": "hostile",
+               "on": [
+                "enter",
+                "start"
+               ],
+               "effects": [
+                {
+                 "type": "save",
+                 "ability": "str",
+                 "dc": "technique_save_dc",
+                 "applies_to": "target",
+                 "on_fail": [
+                  {
+                   "type": "condition",
+                   "condition": "restrained",
+                   "applies_to": "target",
+                   "duration": "until_start_of_next_turn",
+                   "expires_on": "START_OF_TARGET_NEXT_TURN"
+                  }
+                 ],
+                 "on_success": [
+                  {
+                   "type": "speed",
+                   "applies_to": "target",
+                   "flat": -10,
+                   "duration": "until_start_of_next_turn",
+                   "expires_on": "START_OF_TARGET_NEXT_TURN"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ],
+          "first_entrant": true
+         }
+        ]
+       }
       }
      ]
     },
@@ -2317,37 +2629,123 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "duration": "one_minute",
-       "inside": [
-        {
-         "id": "warding_array",
-         "who": "ally",
-         "name": "Warding Array",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "forced_movement",
-            "prone"
-           ],
-           "next": false
-          }
-         },
-         "modifiers": [
-          {
-           "field": "armor_class_vs_ranged",
-           "operation": "ADD",
-           "value": 2
-          }
+       "zone_spec": {
+        "name": "Sigil Array",
+        "shape": "sphere",
+        "size_ft": 20,
+        "duration": {
+         "kind": "hours",
+         "amount": 8
+        },
+        "ask_place": 60,
+        "at_once": 1,
+        "centre_object": {
+         "ac": "15",
+         "hp": "3*cl",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "posts": 4,
+         "falls_at": 2
+        },
+        "trap": {
+         "kind": "sigil",
+         "reach_ft": 0,
+         "beyond_limit": true,
+         "stays": true,
+         "set_off_by": [
+          [
+           "A hostile creature enters the area",
+           "hostile",
+           "enter"
+          ],
+          [
+           "An ally enters the area",
+           "ally",
+           "enter"
+          ],
+          [
+           "An Anchor takes damage",
+           "any",
+           "struck"
+          ],
+          [
+           "Your command word, within 30 feet",
+           "any",
+           "word"
+          ]
          ]
-        }
-       ],
-       "obscured": ""
-      },
-      {
-       "type": "temp_hp",
-       "applies_to": "allies_in_area",
-       "formula": "pb"
+        },
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "zone_spec": {
+             "name": "Warding Array",
+             "shape": "sphere",
+             "size_ft": 20,
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             },
+             "anchor_id": "area:Sigil Array",
+             "part_of_area": "Sigil Array",
+             "triggers": [],
+             "inside": [
+              {
+               "id": "warding_array",
+               "who": "ally",
+               "name": "Warding Array",
+               "rule": {
+                "save_against": {
+                 "mode": "ADVANTAGE",
+                 "against": [
+                  "forced_movement",
+                  "prone"
+                 ],
+                 "next": false
+                }
+               },
+               "modifiers": [
+                {
+                 "field": "armor_class_vs_ranged",
+                 "operation": "ADD",
+                 "value": 2
+                }
+               ]
+              }
+             ]
+            }
+           },
+           {
+            "type": "extra_targets",
+            "count": 99,
+            "effects": [
+             {
+              "type": "temp_hp",
+              "applies_to": "target",
+              "formula": "pb"
+             }
+            ],
+            "who": "ally",
+            "requires_state": "inside Sigil Array",
+            "choose": false,
+            "range_ft": 6000,
+            "sight": false
+           }
+          ],
+          "first_entrant": true
+         }
+        ]
+       }
       }
      ]
     },
@@ -2357,14 +2755,192 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "duration": "one_minute",
-       "obscured": "heavy",
-       "owner_sees": true
+       "zone_spec": {
+        "name": "Sigil Array",
+        "shape": "sphere",
+        "size_ft": 20,
+        "duration": {
+         "kind": "hours",
+         "amount": 8
+        },
+        "ask_place": 60,
+        "at_once": 1,
+        "centre_object": {
+         "ac": "15",
+         "hp": "3*cl",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "posts": 4,
+         "falls_at": 2
+        },
+        "trap": {
+         "kind": "sigil",
+         "reach_ft": 0,
+         "beyond_limit": true,
+         "stays": true,
+         "set_off_by": [
+          [
+           "A hostile creature enters the area",
+           "hostile",
+           "enter"
+          ],
+          [
+           "An ally enters the area",
+           "ally",
+           "enter"
+          ],
+          [
+           "An Anchor takes damage",
+           "any",
+           "struck"
+          ],
+          [
+           "Your command word, within 30 feet",
+           "any",
+           "word"
+          ]
+         ]
+        },
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "zone_spec": {
+             "name": "Concealment Array",
+             "shape": "sphere",
+             "size_ft": 20,
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             },
+             "anchor_id": "area:Sigil Array",
+             "part_of_area": "Sigil Array",
+             "triggers": [],
+             "obscured": "heavy",
+             "owner_sees": true,
+             "team_sees": true,
+             "visual": {
+              "material": "concealment",
+              "sees": "outward"
+             },
+             "inside": [
+              {
+               "id": "concealment_array",
+               "who": "any",
+               "name": "Concealment Array",
+               "rule": {
+                "searched_from_outside": "DISADVANTAGE"
+               }
+              }
+             ]
+            }
+           }
+          ],
+          "first_entrant": true
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Grand Alarm Array",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "zone_spec": {
+        "name": "Sigil Array",
+        "shape": "sphere",
+        "size_ft": 20,
+        "duration": {
+         "kind": "hours",
+         "amount": 8
+        },
+        "ask_place": 60,
+        "at_once": 1,
+        "centre_object": {
+         "ac": "15",
+         "hp": "3*cl",
+         "resist": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ],
+         "posts": 4,
+         "falls_at": 2
+        },
+        "trap": {
+         "kind": "sigil",
+         "reach_ft": 0,
+         "beyond_limit": true,
+         "stays": true,
+         "set_off_by": [
+          [
+           "A hostile creature enters the area",
+           "hostile",
+           "enter"
+          ],
+          [
+           "An ally enters the area",
+           "ally",
+           "enter"
+          ],
+          [
+           "An Anchor takes damage",
+           "any",
+           "struck"
+          ],
+          [
+           "Your command word, within 30 feet",
+           "any",
+           "word"
+          ]
+         ]
+        },
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 99,
+            "effects": [
+             {
+              "type": "state",
+              "name": "sigil_alarm",
+              "label": "The Grand Alarm Array sounds",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ],
+            "who": "ally",
+            "choose": false,
+            "range_ft": 6000,
+            "sight": false
+           }
+          ],
+          "first_each_round": true
+         }
+        ]
+       }
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.fire.court_of_the_living_flame_fire_domain": {
    "text_sha256": "e99e908af9b5db0c181aaea41077d93be7297d1aa0573052a15284c5ce4e5f49",
@@ -2376,8 +2952,8 @@
       {
        "id": "allied_fire_shelter",
        "who": "ally",
-       "name": "Court of the Living Flame: ignore your Fire Terrain",
-       "reading": "You and allies inside ignore the caster’s Fire Terrain while this Court lasts.",
+       "name": "Court of the Living Flame",
+       "reading": "Fire Resistance, +10 feet Speed, your Fire Terrain is easy ground, and your Proficiency Bonus on the first Fire damage roll each turn.",
        "rule": {
         "terrain_immunity": {
          "names": [
@@ -2389,7 +2965,50 @@
           "move_through",
           "damage"
          ]
+        },
+        "damage_resistances": [
+         "fire"
+        ],
+        "rolls": [
+         {
+          "roll": "damage",
+          "amount": "pb",
+          "damage_types": [
+           "fire"
+          ],
+          "once_per_turn": true
+         }
+        ]
+       },
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 10
         }
+       ]
+      },
+      {
+       "id": "court_burning",
+       "who": "hostile",
+       "is": [
+        "burning"
+       ],
+       "name": "Court of the Living Flame: seen while Burning",
+       "rule": {
+        "no_benefit_from": [
+         "invisible"
+        ]
+       }
+      },
+      {
+       "id": "court_ground",
+       "who": "hostile",
+       "name": "Court of the Living Flame: Fire Terrain is difficult ground",
+       "rule": {
+        "hampered_by": [
+         "fire terrain"
+        ]
        }
       }
      ],
@@ -2426,14 +3045,12 @@
             "bonus": null,
             "bonus_formula": null
            },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
            "origin": "reviewed"
           },
           {
            "type": "condition",
            "applies_to": "target",
            "condition": "burning",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
            "origin": "reviewed"
           },
           {
@@ -2453,7 +3070,6 @@
                "condition": "none",
                "distance_ft": 0,
                "on": "",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
                "origin": "model_options",
                "type": "reaction_denied",
                "applies_to": "target",
@@ -2473,7 +3089,6 @@
                "condition": "none",
                "distance_ft": 10,
                "on": "",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
                "origin": "model_options",
                "type": "forced_movement",
                "applies_to": "target",
@@ -2495,7 +3110,6 @@
                "condition": "none",
                "distance_ft": 0,
                "on": "",
-               "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
                "origin": "model_options",
                "type": "suppress_resistance",
                "applies_to": "target",
@@ -2510,14 +3124,12 @@
          "on_success": [
           {
            "type": "half_damage",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
            "origin": "reviewed"
           },
           {
            "type": "condition",
            "applies_to": "target",
            "condition": "kindled",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
            "origin": "reviewed"
           }
          ],
@@ -2525,63 +3137,7 @@
          "applies_to": "enemies_in_area"
         }
        ]
-      }
-     ],
-     "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage",
-     "origin": "reviewed"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "self_and_allies",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
-     "origin": "reviewed"
-    },
-    {
-     "type": "damage_modifier",
-     "applies_to": "self_and_allies",
-     "flat": 0,
-     "formula": "pb",
-     "damage_types": [
-      "fire"
-     ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "first Fire damage roll each turn",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
-     "origin": "reviewed"
-    },
-    {
-     "type": "speed",
-     "applies_to": "self_and_allies",
-     "flat": 10,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "while moving toward a Burning or Kindled creature",
-     "duration": "concentration",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
-     "origin": "reviewed"
-    },
-    {
-     "type": "zone",
-     "profile": {
-      "fire_damage_tick": 1
-     },
-     "triggers": [
+      },
       {
        "on": [
         "fire_damage"
@@ -2590,24 +3146,20 @@
        "effects": [
         {
          "type": "damage",
-         "applies_to": "enemies_in_area",
-         "flat": 0,
+         "applies_to": "target",
          "formula": "pb",
          "damage_types": [
           "fire"
-         ],
-         "ability": "none",
-         "condition": "none",
-         "distance_ft": 0,
-         "on": "",
-         "duration": "concentration",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/25_fire.md:156",
-         "origin": "reviewed"
+         ]
         }
        ]
       }
      ],
-     "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage"
+     "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage",
+     "origin": "reviewed",
+     "profile": {
+      "fire_damage_tick": 1
+     }
     }
    ],
    "activation": {
@@ -2650,7 +3202,8 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.space.spatial_domain": {
    "text_sha256": "e4ae8fdb70be6dc7aba3d90cd643e337ffb8536a3a50ccac26c3adb524c74386",

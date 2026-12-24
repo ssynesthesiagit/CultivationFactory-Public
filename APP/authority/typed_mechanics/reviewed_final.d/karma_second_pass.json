@@ -44,14 +44,52 @@
    "automation_coverage": "FULL"
   },
   "insight.merciless-accountant": {
-   "text_sha256": "87365fc9dc08540c2f426e73731625b6b3e5d2445db3fe748e6de4a160ff4ff4",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "enemy",
+     "on": "team",
+     "about": "actor",
+     "mark": "Debt Imprint",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 1,
+       "within_ft_of_first": 60,
+       "range_ft": 1000,
+       "sight": false,
+       "requires_state": [
+        "marked debt imprint"
+       ],
+       "choice_name": "Merciless Accountant: whose Debt Imprint moves",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Debt Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "move_to": "first",
+         "stacking": {
+          "cap": "PB",
+          "shared": "Karmic Imprint"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -61,19 +99,19 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY",
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "87365fc9dc08540c2f426e73731625b6b3e5d2445db3fe748e6de4a160ff4ff4",
+   "automation_coverage": "FULL"
   },
   "insight.borrowed-merit": {
-   "text_sha256": "92b3508fc49a2410783bc0625b74ff6df6b7b842643cca6c58d7ef91092bc629",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -83,9 +121,11 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
    "after": null,
-   "min_cp_cost": null
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "92b3508fc49a2410783bc0625b74ff6df6b7b842643cca6c58d7ef91092bc629",
+   "automation_coverage": "FULL"
   }
  }
 }

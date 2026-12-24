@@ -1880,17 +1880,25 @@
     {
      "type": "teleport",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
      "distance_ft": 60,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:73",
-     "origin": "model_v2",
-     "no_opportunity_attacks": true
+     "no_opportunity_attacks": true,
+     "where": "frost lattice"
+    },
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": 1,
+     "range_ft": 10,
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Fracture Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ]
     }
    ],
    "options": null,
@@ -1923,7 +1931,8 @@
    },
    "target": null,
    "text_sha256": "9a0caf88b99e58161f88ea36f71e607df529f1c2be0a3ba1abff675b43c1a651",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "state": "inside frost lattice"
   },
   "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#crystal_weather_script": {
    "effects": [
@@ -2039,7 +2048,6 @@
      "name": "Frost-Sheathed Guard",
      "applies_to": "target",
      "duration": "one_minute",
-     "once_per_turn": true,
      "received_melee_hit": [
       {
        "type": "mark",
@@ -2058,7 +2066,9 @@
        ],
        "min_cl": 5
       }
-     ]
+     ],
+     "once": true,
+     "while_temp_hp": true
     }
    ],
    "options": null,
@@ -2093,7 +2103,7 @@
     "text": "You or one willing creature"
    },
    "text_sha256": "3dfcf2cc7c191ebd2c553747d8a8967522971eecec29f958895467b66295166f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.ice.ice_domain_palace_of_written_winter_domain": {
    "effects": [
@@ -2612,19 +2622,49 @@
    "effects": [
     {
      "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
      "ability": "con",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:99",
-     "on_fail": [],
-     "on_success": [],
-     "origin": "reviewed"
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Heaven-Sealing Ice Script",
+       "count": 1,
+       "options": [
+        {
+         "label": "Its effect waits until its next turn",
+         "effects": [
+          {
+           "type": "lessen_technique",
+           "applies_to": "target",
+           "delay": true
+          }
+         ]
+        },
+        {
+         "label": "Its range is 30 feet shorter",
+         "effects": [
+          {
+           "type": "lessen_technique",
+           "applies_to": "target",
+           "shorter_ft": 30
+          }
+         ]
+        },
+        {
+         "label": "Its area is halved",
+         "effects": [
+          {
+           "type": "lessen_technique",
+           "applies_to": "target",
+           "half_area": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
     }
    ],
    "options": null,
@@ -2632,7 +2672,17 @@
    "activation": {
     "economy": "reaction",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger": "A creature bearing your Fracture Mark uses a technique",
+    "trigger_reading": {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "requires_mark": "Fracture Mark",
+     "mark_on": "source",
+     "where": {
+      "by": "enemy"
+     }
+    }
    },
    "range": {
     "kind": "feet",
@@ -2654,9 +2704,12 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "enemy",
+    "text": "One creature"
+   },
    "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
    "effects": [],
@@ -3870,23 +3923,7 @@
   },
   "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
    "text_sha256": "e9937c444690b56626a80d872657a642ecd880d21ca3cd0ef0806a4bf05d5980",
-   "effects": [
-    {
-     "type": "save",
-     "ability": "wis",
-     "on_fail": [
-      {
-       "type": "mark",
-       "mark": "False Premise",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_start_of_your_next_turn"
-       }
-      }
-     ],
-     "on_success": []
-    }
-   ],
+   "effects": [],
    "activation": {
     "economy": "reaction",
     "requirement": null,
@@ -3921,7 +3958,7 @@
     "kind": "feet",
     "feet": 60
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

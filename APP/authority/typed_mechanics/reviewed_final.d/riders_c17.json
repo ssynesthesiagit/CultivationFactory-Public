@@ -95,6 +95,27 @@
        }
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "unarmed"
+     ],
+     "while": "court_one_hundred_forms",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "A second Form talent",
+       "count": 1,
+       "options": [],
+       "free": true,
+       "allow_decline": true,
+       "group": "Form",
+       "aspect": "tianxia.aspect.iron_fist"
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -125,7 +146,7 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.alchemy.refinement_foundations_refinement#bitter_dregs": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

@@ -174,23 +174,11 @@
   },
   "tianxia.subpath.qi.tea_sage_cultivator.feature.grandmaster_infusion": {
    "text_sha256": "4c1c69318057e2eaceac0b08b060637a929623ca2035095f2e7f2d430660348b",
-   "effects": [
-    {
-     "type": "remove_condition",
-     "applies_to": "target",
-     "conditions": [
-      "charmed",
-      "frightened",
-      "poisoned",
-      "diseased"
-     ],
-     "count": 1
-    }
-   ],
+   "effects": [],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2"
@@ -200,14 +188,7 @@
     "feet": 30
    },
    "area": null,
-   "cost": [
-    [
-     {
-      "resource": "qi",
-      "amount": 5
-     }
-    ]
-   ],
+   "cost": null,
    "use_limit": null,
    "duration": {
     "kind": "instant"
@@ -218,8 +199,794 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
+    {
+     "name": "Reverse the Decoction",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 5
+       }
+      ]
+     ],
+     "target": {
+      "kind": "any_creature",
+      "requires_state": [
+       "cup_read",
+       "friend|restrained|unconscious|down"
+      ]
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Reverse the Decoction",
+       "count": 1,
+       "options": [
+        {
+         "label": "An effect whose maker is at most two levels above you",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "hostile",
+           "spares_secret": true,
+           "choose_instance": true,
+           "source_cl_over": 2,
+           "by_cl_gap": [
+            [
+             1,
+             "end"
+            ],
+            [
+             -2,
+             10
+            ]
+           ],
+           "else_save": true
+          }
+         ]
+        },
+        {
+         "label": "An effect of higher authority: a Cultivation Check",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "hostile",
+           "spares_secret": true,
+           "choose_instance": true,
+           "check": {
+            "name": "Cultivation Check",
+            "default_dc": 15
+           },
+           "on_success": "suppress",
+           "success_rounds": 10,
+           "on_failure": "suppress",
+           "failure_rounds": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "unless_state": "domain_armament",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     }
+    },
+    {
+     "name": "Reverse the Decoction (through your Domain Armament)",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 5
+       }
+      ]
+     ],
+     "target": {
+      "kind": "any_creature",
+      "requires_state": [
+       "cup_read",
+       "friend|restrained|unconscious|down"
+      ]
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Reverse the Decoction",
+       "count": 1,
+       "options": [
+        {
+         "label": "An effect whose maker is at most two levels above you",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "hostile",
+           "spares_secret": true,
+           "choose_instance": true,
+           "source_cl_over": 2,
+           "by_cl_gap": [
+            [
+             1,
+             "end"
+            ],
+            [
+             -2,
+             10
+            ]
+           ],
+           "else_save": true
+          }
+         ]
+        },
+        {
+         "label": "An effect of higher authority: a Cultivation Check",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "hostile",
+           "spares_secret": true,
+           "choose_instance": true,
+           "check": {
+            "name": "Cultivation Check",
+            "default_dc": 15
+           },
+           "on_success": "suppress",
+           "success_rounds": 10,
+           "on_failure": "suppress",
+           "failure_rounds": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "state": "domain_armament",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
+    },
+    {
+     "name": "Drink a cup of two Formulas",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "infusion_cup",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "activation": {
+      "needs": [
+       "cup_read"
+      ]
+     },
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.tea_bitterleaf"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.tea_jasmine"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.tea_red"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.tea_green"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.tea_oolong"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.tea_black"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Tea Formula",
+       "count": 2,
+       "options": [
+        {
+         "label": "Cleansing Bitterleaf",
+         "pick": "bitterleaf",
+         "effects": [
+          {
+           "type": "if_state",
+           "target_states": [
+            "repeatable poisoned,diseased"
+           ],
+           "effects": [
+            {
+             "type": "repeat_save",
+             "applies_to": "target",
+             "conditions": [
+              "poisoned",
+              "diseased"
+             ],
+             "count": "1",
+             "advantage": "no_higher"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "poisoned",
+              "diseased"
+             ],
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "suppress",
+               "conditions": [
+                "poisoned",
+                "diseased"
+               ],
+               "success_rounds": 1,
+               "until": "holder"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "state",
+               "name": "tea_bitterleaf",
+               "label": "Advantage on its next saving throw against poison, disease or bad air",
+               "applies_to": "target",
+               "duration": "scene",
+               "rule": {
+                "save_against": {
+                 "mode": "ADVANTAGE",
+                 "against": [
+                  "poison",
+                  "poisoned",
+                  "disease",
+                  "diseased",
+                  "smoke",
+                  "gas",
+                  "bad_air",
+                  "contamination"
+                 ],
+                 "next": true
+                }
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Still-Mind Jasmine",
+         "pick": "jasmine",
+         "effects": [
+          {
+           "type": "if_state",
+           "target_states": [
+            "charmed",
+            "frightened",
+            "possessed",
+            "dreaming"
+           ],
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "any",
+             "choose_instance": true,
+             "on_success": "end",
+             "conditions": [
+              "charmed",
+              "frightened"
+             ],
+             "by_cl_gap": [
+              [
+               0,
+               "end"
+              ]
+             ],
+             "else_save": true
+            },
+            {
+             "type": "repeat_save",
+             "applies_to": "target",
+             "conditions": [
+              "possessed",
+              "dreaming"
+             ],
+             "count": "1",
+             "advantage": true
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "state",
+             "name": "tea_jasmine",
+             "label": "Advantage on its next Wisdom or Charisma saving throw",
+             "applies_to": "target",
+             "duration": "scene",
+             "rule": {
+              "save_against": {
+               "mode": "ADVANTAGE",
+               "against": [],
+               "abilities": [
+                "WIS",
+                "CHA"
+               ],
+               "next": true
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Spearpoint Red Tea",
+         "pick": "red",
+         "effects": [
+          {
+           "type": "state",
+           "name": "tea_red",
+           "label": "Spearpoint Red Tea",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        },
+        {
+         "label": "Cloud-Step Green Tea",
+         "pick": "green",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "no_opportunity_attacks": true
+          },
+          {
+           "type": "state",
+           "name": "tea_green",
+           "label": "Cloud-Step Green Tea",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           },
+           "speed_delta": 10,
+           "rule": {
+            "standing_cost_ft": 5
+           }
+          },
+          {
+           "type": "state",
+           "name": "tea_footing",
+           "label": "The first 10 feet of forced movement each round are ignored",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           },
+           "rule": {
+            "forced_movement_ft": -10
+           }
+          }
+         ]
+        },
+        {
+         "label": "Clear-Eye Oolong",
+         "pick": "oolong",
+         "effects": [
+          {
+           "type": "state",
+           "name": "tea_oolong",
+           "label": "Clear-Eye Oolong",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 10
+           },
+           "rule": {
+            "check_mode": {
+             "Perception": "ADVANTAGE",
+             "Insight": "ADVANTAGE"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Bone-Warming Black Tea",
+         "pick": "black",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "double_pb"
+          },
+          {
+           "type": "state",
+           "name": "tea_black",
+           "label": "Bone-Warming Black Tea",
+           "applies_to": "target",
+           "duration": "one_hour",
+           "rule": {
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [
+              "cold_exposure",
+              "heat",
+              "altitude",
+              "exhaustion"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hand a cup of two Formulas to an ally",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "infusion_cup",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally",
+      "requires_state": "cup_read"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "tea_cup_two",
+       "label": "Holds a cup of two Formulas",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       }
+      },
+      {
+       "type": "bearer_action",
+       "state": "tea_cup_two",
+       "name": "Drink the cup of two Formulas",
+       "economy": "bonus_action",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_cup_two"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_bitterleaf"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_jasmine"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_red"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_green"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_oolong"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "state.tea_black"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Tea Formula",
+         "count": 2,
+         "options": [
+          {
+           "label": "Cleansing Bitterleaf",
+           "pick": "bitterleaf",
+           "effects": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "repeatable poisoned,diseased"
+             ],
+             "effects": [
+              {
+               "type": "repeat_save",
+               "applies_to": "target",
+               "conditions": [
+                "poisoned",
+                "diseased"
+               ],
+               "count": "1",
+               "advantage": "no_higher"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "if_state",
+               "target_states": [
+                "poisoned",
+                "diseased"
+               ],
+               "effects": [
+                {
+                 "type": "end_effect",
+                 "applies_to": "target",
+                 "select": "any",
+                 "choose_instance": true,
+                 "on_success": "suppress",
+                 "conditions": [
+                  "poisoned",
+                  "diseased"
+                 ],
+                 "success_rounds": 1,
+                 "until": "holder"
+                }
+               ],
+               "otherwise": [
+                {
+                 "type": "state",
+                 "name": "tea_bitterleaf",
+                 "label": "Advantage on its next saving throw against poison, disease or bad air",
+                 "applies_to": "target",
+                 "duration": "scene",
+                 "rule": {
+                  "save_against": {
+                   "mode": "ADVANTAGE",
+                   "against": [
+                    "poison",
+                    "poisoned",
+                    "disease",
+                    "diseased",
+                    "smoke",
+                    "gas",
+                    "bad_air",
+                    "contamination"
+                   ],
+                   "next": true
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Still-Mind Jasmine",
+           "pick": "jasmine",
+           "effects": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "charmed",
+              "frightened",
+              "possessed",
+              "dreaming"
+             ],
+             "effects": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "select": "any",
+               "choose_instance": true,
+               "on_success": "end",
+               "conditions": [
+                "charmed",
+                "frightened"
+               ],
+               "by_cl_gap": [
+                [
+                 0,
+                 "end"
+                ]
+               ],
+               "else_save": true
+              },
+              {
+               "type": "repeat_save",
+               "applies_to": "target",
+               "conditions": [
+                "possessed",
+                "dreaming"
+               ],
+               "count": "1",
+               "advantage": true
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "state",
+               "name": "tea_jasmine",
+               "label": "Advantage on its next Wisdom or Charisma saving throw",
+               "applies_to": "target",
+               "duration": "scene",
+               "rule": {
+                "save_against": {
+                 "mode": "ADVANTAGE",
+                 "against": [],
+                 "abilities": [
+                  "WIS",
+                  "CHA"
+                 ],
+                 "next": true
+                }
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Spearpoint Red Tea",
+           "pick": "red",
+           "effects": [
+            {
+             "type": "state",
+             "name": "tea_red",
+             "label": "Spearpoint Red Tea",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cloud-Step Green Tea",
+           "pick": "green",
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "no_opportunity_attacks": true
+            },
+            {
+             "type": "state",
+             "name": "tea_green",
+             "label": "Cloud-Step Green Tea",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             },
+             "speed_delta": 10,
+             "rule": {
+              "standing_cost_ft": 5
+             }
+            },
+            {
+             "type": "state",
+             "name": "tea_footing",
+             "label": "The first 10 feet of forced movement each round are ignored",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             },
+             "rule": {
+              "forced_movement_ft": -10
+             }
+            }
+           ]
+          },
+          {
+           "label": "Clear-Eye Oolong",
+           "pick": "oolong",
+           "effects": [
+            {
+             "type": "state",
+             "name": "tea_oolong",
+             "label": "Clear-Eye Oolong",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 10
+             },
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE",
+               "Insight": "ADVANTAGE"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Bone-Warming Black Tea",
+           "pick": "black",
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "double_pb"
+            },
+            {
+             "type": "state",
+             "name": "tea_black",
+             "label": "Bone-Warming Black Tea",
+             "applies_to": "target",
+             "duration": "one_hour",
+             "rule": {
+              "save_against": {
+               "mode": "ADVANTAGE",
+               "against": [
+                "cold_exposure",
+                "heat",
+                "altitude",
+                "exhaustion"
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
     {
      "name": "Nine-Temperature Service",
      "economy": "action",
@@ -231,138 +998,134 @@
        }
       ]
      ],
-     "use_limit": "text:once per scene",
      "range": {
-      "kind": "feet",
-      "feet": 30
-     },
-     "target": {
-      "text": "Up to your Proficiency Bonus willing creatures"
+      "kind": "self"
      },
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Nine-Temperature Service",
-       "count": 1,
-       "options": [
+       "type": "extra_targets",
+       "count": "pb",
+       "effects": [
         {
-         "label": "Restore Hit Points",
-         "effects": [
-          {
-           "type": "healing",
-           "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "sides": 8
-           },
-           "formula": "key_ability_modifier"
-          }
-         ]
+         "type": "state",
+         "name": "nine_temperature",
+         "label": "Has received the Nine-Temperature Service",
+         "applies_to": "target",
+         "duration": "scene"
         },
         {
-         "label": "Temporary Hit Points",
-         "effects": [
+         "type": "choose_effects",
+         "name": "Nine-Temperature Service",
+         "count": 1,
+         "unlike": true,
+         "options": [
           {
-           "type": "temp_hp",
-           "applies_to": "target",
-           "formula": "3*pb"
-          }
-         ]
-        },
-        {
-         "label": "End Charmed, Frightened or Poisoned",
-         "effects": [
-          {
-           "type": "remove_condition",
-           "applies_to": "target",
-           "conditions": [
-            "charmed",
-            "frightened",
-            "poisoned"
-           ],
-           "count": 1
-          }
-         ]
-        },
-        {
-         "label": "Repeat a save with Advantage",
-         "effects": [
-          {
-           "type": "repeat_save",
-           "applies_to": "target",
-           "conditions": [
-            "charmed",
-            "frightened",
-            "poisoned",
-            "diseased"
-           ],
-           "count": "1",
-           "advantage": true
-          }
-         ]
-        },
-        {
-         "label": "Move 15 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "target",
-           "distance_ft": 15,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Advantage on the next attack, check or save",
-         "effects": [
-          {
-           "type": "advantage",
-           "applies_to": "target",
-           "on": "the next attack roll",
-           "roll_target": {
-            "kind": "attack",
-            "next": true
-           },
-           "duration": "until_end_of_your_next_turn",
-           "expires_on": "END_OF_SOURCE_NEXT_TURN"
+           "label": "Restore 3d8 + key Hit Points",
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "formula": "key_ability_modifier"
+            }
+           ]
           },
           {
-           "type": "advantage",
-           "applies_to": "target",
-           "on": "the next saving throw",
-           "roll_target": {
-            "kind": "save",
-            "next": true,
-            "abilities": [],
-            "against": []
-           },
-           "duration": "until_end_of_your_next_turn",
-           "expires_on": "END_OF_SOURCE_NEXT_TURN"
+           "label": "Temporary Hit Points equal to three times your Proficiency Bonus",
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "3*pb"
+            }
+           ]
           },
           {
-           "type": "advantage",
-           "applies_to": "target",
-           "on": "the next ability check",
-           "roll_target": {
-            "kind": "check",
-            "next": true,
-            "checks": [
-             "ALL"
-            ]
-           },
-           "duration": "until_end_of_your_next_turn",
-           "expires_on": "END_OF_SOURCE_NEXT_TURN"
+           "label": "End Charmed, Frightened or Poisoned",
+           "while_target": "charmed|frightened|poisoned",
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "any",
+             "choose_instance": true,
+             "on_success": "end",
+             "conditions": [
+              "charmed",
+              "frightened",
+              "poisoned"
+             ],
+             "source_cl_at_most_mine": true
+            }
+           ]
+          },
+          {
+           "label": "A save with Advantage",
+           "while_target": "repeatable possessed,dreaming,diseased,charmed,frightened",
+           "effects": [
+            {
+             "type": "repeat_save",
+             "applies_to": "target",
+             "conditions": [
+              "possessed",
+              "dreaming",
+              "diseased",
+              "charmed",
+              "frightened"
+             ],
+             "count": "1",
+             "advantage": true
+            }
+           ]
+          },
+          {
+           "label": "Move 15 feet",
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 15,
+             "no_opportunity_attacks": true
+            }
+           ]
+          },
+          {
+           "label": "Advantage on its next attack, check or save",
+           "effects": [
+            {
+             "type": "next_d20_mode",
+             "applies_to": "target",
+             "mode": "ADVANTAGE",
+             "kinds": [
+              "attack",
+              "check",
+              "save"
+             ],
+             "duration": "until_end_of_next_turn",
+             "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+           ]
           }
          ]
         }
-       ]
+       ],
+       "who": "any",
+       "requires_state": [
+        [
+         "friend",
+         "not nine_temperature"
+        ]
+       ],
+       "range_ft": 30,
+       "choice_name": "Nine-Temperature Service"
       }
-     ],
-     "targets": {
-      "max": "pb"
-     }
+     ]
     }
-   ]
+   ],
+   "pick_of": "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions"
   },
   "tianxia.subpath.qi.emotion_cultivator.feature.emotional_pulse": {
    "activation": {

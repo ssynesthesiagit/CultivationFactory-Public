@@ -751,20 +751,7 @@
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#river_crossing_step": {
    "text_sha256": "ddf42eb19f206f8392619aee10d9e8778136eaa1104e189d6efe42a856976a7f",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "bodyb 2026-09-29",
-    "targets": [
-     "Flowing Response"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Footwork",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -779,7 +766,33 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "from_cl": 7,
+     "first": [
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ],
+     "rewrite": {
+      "then": {
+       "success": [
+        {
+         "type": "creature_passage",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "TAL_FLOWING_RIVER_WATER_WEARS_STONE": {
    "text_sha256": "fdfd54e1bca609b8d95bfacad41b54f54f046b4ec87560c85ad0b52559ee3297",

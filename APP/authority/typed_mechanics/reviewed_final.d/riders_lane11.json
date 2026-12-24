@@ -63356,6 +63356,7 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "Imperial River Field",
      "duration": "concentration",
      "inside": [
       {
@@ -63405,6 +63406,27 @@
      "label": "Imperial River Field",
      "applies_to": "self",
      "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": 20,
+       "no_opportunity_attacks": true,
+       "where": "imperial river field",
+       "optional": true
+      }
+     ],
+     "by": "team",
+     "about": "actor",
+     "subject": "inside imperial river field",
+     "limit": "once_per_turn",
+     "once_group": "river_without_distance",
+     "name": "River Without Distance",
+     "while": "imperial_river_field"
     }
    ],
    "options": [],
@@ -63441,7 +63463,7 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Command the Current",
@@ -63452,10 +63474,12 @@
       "kind": "feet",
       "feet": 90
      },
+     "effects": [],
      "options": [
       {
        "label": "Carry",
        "target": {
+        "kind": "ally",
         "text": "One willing ally"
        },
        "effects": [
@@ -63470,6 +63494,7 @@
       {
        "label": "Sweep: push",
        "target": {
+        "kind": "enemy",
         "text": "One hostile creature"
        },
        "effects": [
@@ -63500,6 +63525,7 @@
       {
        "label": "Sweep: pull",
        "target": {
+        "kind": "enemy",
         "text": "One hostile creature"
        },
        "effects": [
@@ -63530,6 +63556,7 @@
       {
        "label": "Buoy",
        "target": {
+        "kind": "ally",
         "text": "One willing ally"
        },
        "effects": [
@@ -63543,6 +63570,7 @@
       {
        "label": "Wash Away",
        "target": {
+        "kind": "ally",
         "text": "One willing ally"
        },
        "effects": [
@@ -63554,30 +63582,11 @@
           "restrained",
           "prone"
          ],
-         "count": "1"
+         "count": 1,
+         "advantage": true,
+         "or_save": "STR_OR_DEX"
         }
        ]
-      }
-     ],
-     "effects": []
-    },
-    {
-     "name": "River Without Distance",
-     "economy": "no_action",
-     "state": "imperial_river_field",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "feet",
-      "feet": 90
-     },
-     "target": {
-      "text": "You or one willing creature inside"
-     },
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "target",
-       "distance_ft": 20
       }
      ]
     }
@@ -63598,6 +63607,50 @@
        ]
       ]
      }
+    },
+    {
+     "of": [
+      "tianxia.subpath.qi.riverway_cultivator.feature.moonlit_ferry"
+     ],
+     "while": "inside imperial river field",
+     "set": {
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Moonlit Ferry",
+        "duration": "one_minute",
+        "at_once": 1,
+        "triggers": [
+         {
+          "id": "gate",
+          "name": "through the Ferry",
+          "who": "any",
+          "roster": "any",
+          "on": [
+           "enter"
+          ],
+          "effects": [
+           {
+            "type": "through_portal",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "open_far_end",
+        "range_ft": 60,
+        "apart_ft": 120
+       }
+      ]
+     }
     }
    ]
   },
@@ -63605,16 +63658,33 @@
    "text_sha256": "b7e9a75ee0f7244aeef424b6d0ee76a154fc9bbda55b7dc0f1345b312e5046e7",
    "effects": [
     {
-     "type": "state",
-     "name": "moonlit_ferry",
-     "label": "Moonlit Ferry",
-     "applies_to": "self",
-     "duration": "concentration"
-    },
-    {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "duration": "concentration"
+     "name": "Moonlit Ferry",
+     "duration": "concentration",
+     "at_once": 1,
+     "triggers": [
+      {
+       "id": "gate",
+       "name": "through the Ferry",
+       "who": "any",
+       "roster": "any",
+       "on": [
+        "enter"
+       ],
+       "effects": [
+        {
+         "type": "through_portal",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "open_far_end",
+     "range_ft": 60,
+     "apart_ft": 120
     }
    ],
    "options": null,
@@ -63650,65 +63720,447 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "while_active": [
-    {
-     "name": "Pass Through the Ferry",
-     "economy": "no_action",
-     "state": "moonlit_ferry",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "feet",
-      "feet": 5
-     },
-     "target": {
-      "text": "You or one willing creature"
-     },
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "target",
-       "distance_ft": 120
-      }
-     ]
-    }
-   ]
+   "automation_coverage": "FULL",
+   "while_active": null
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.ten_thousand_lives_domain": {
    "text_sha256": "c1a2c789a5f5c57982e7cd73e989c8327c6c3bda7a34be250b3dc89a51134ab2",
    "effects": [
     {
-     "type": "state",
-     "name": "ten_thousand_lives_domain",
-     "label": "Ten Thousand Lives Domain",
+     "type": "condition",
+     "condition": "state.ten_thousand_lives_domain",
      "applies_to": "self",
      "duration": "concentration",
-     "fly_speed_ft": 40,
-     "flight_hover": 1,
-     "rule": {
-      "damage_resistances": [
-       "PSYCHIC",
-       "NECROTIC",
-       "RADIANT"
-      ]
+     "condition_data": {
+      "label": "Ten Thousand Lives Domain",
+      "rule": {
+       "damage_resistances": [
+        "PSYCHIC",
+        "NECROTIC",
+        "RADIANT"
+       ]
+      },
+      "fly_speed_ft": 40,
+      "flight_hover": 1
      }
     },
     {
      "type": "on_event",
+     "event": "turn_start",
+     "effects": [
+      {
+       "type": "remember",
+       "applies_to": "target",
+       "states": [
+        "mantle_warrior",
+        "mantle_saint",
+        "mantle_scholar",
+        "mantle_physician",
+        "mantle_wanderer",
+        "mantle_diplomat",
+        "mantle_artisan",
+        "mantle_medium"
+       ]
+      }
+     ],
+     "by": "any",
+     "on": "other",
+     "name": "Former states"
+    },
+    {
+     "type": "on_event",
      "event": "own_turn_start",
-     "by": "self",
-     "while": "ten_thousand_lives_domain",
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.life_echo"
+       "resource_id": "resource:named.life_echo",
+       "flat": 1
       }
+     ],
+     "by": "self",
+     "name": "Life Echo of the Domain",
+     "while": "ten_thousand_lives_domain"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Shadow of a Former Life",
+       "count": 2,
+       "options": [
+        {
+         "label": "+3d8 to one damage roll",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "roll_modifier",
+             "roll": "damage",
+             "amount": "3d8",
+             "consume": "next",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            },
+            {
+             "type": "state",
+             "name": "shadowed",
+             "label": "Has had a Shadow this turn",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ],
+           "range_ft": 30,
+           "who": "ally",
+           "requires_state": "not shadowed"
+          }
+         ]
+        },
+        {
+         "label": "Restore Hit Points",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "formula": "key_ability_modifier"
+            },
+            {
+             "type": "state",
+             "name": "shadowed",
+             "label": "Has had a Shadow this turn",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ],
+           "range_ft": 30,
+           "who": "ally",
+           "requires_state": "not shadowed"
+          }
+         ]
+        },
+        {
+         "label": "Move a willing creature 20 feet",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "no_opportunity_attacks": true
+            },
+            {
+             "type": "state",
+             "name": "shadowed",
+             "label": "Has had a Shadow this turn",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ],
+           "range_ft": 30,
+           "who": "ally",
+           "requires_state": "not shadowed"
+          }
+         ]
+        },
+        {
+         "label": "+2 AC",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "ac_bonus",
+             "applies_to": "target",
+             "flat": 2,
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "state",
+             "name": "shadowed",
+             "label": "Has had a Shadow this turn",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ],
+           "range_ft": 30,
+           "who": "ally",
+           "requires_state": "not shadowed"
+          }
+         ]
+        },
+        {
+         "label": "Advantage on one roll",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Advantage on",
+             "count": 1,
+             "options": [
+              {
+               "label": "One attack roll",
+               "effects": [
+                {
+                 "type": "advantage",
+                 "applies_to": "target",
+                 "on": "the next attack roll",
+                 "roll_target": {
+                  "kind": "attack",
+                  "next": true
+                 },
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+               ]
+              },
+              {
+               "label": "One check",
+               "effects": [
+                {
+                 "type": "advantage",
+                 "applies_to": "target",
+                 "on": "the next check",
+                 "roll_target": {
+                  "kind": "check",
+                  "next": true,
+                  "checks": []
+                 },
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+               ]
+              },
+              {
+               "label": "One saving throw",
+               "effects": [
+                {
+                 "type": "advantage",
+                 "applies_to": "target",
+                 "on": "the next saving throw",
+                 "roll_target": {
+                  "kind": "save",
+                  "next": true,
+                  "abilities": [],
+                  "against": []
+                 },
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "state",
+             "name": "shadowed",
+             "label": "Has had a Shadow this turn",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ],
+           "range_ft": 30,
+           "who": "ally",
+           "requires_state": "not shadowed"
+          }
+         ]
+        },
+        {
+         "label": "Repeat a saving throw",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "effects": [
+            {
+             "type": "repeat_save",
+             "applies_to": "target",
+             "conditions": [
+              "charmed",
+              "frightened",
+              "possessed"
+             ],
+             "count": "1",
+             "advantage": true
+            },
+            {
+             "type": "state",
+             "name": "shadowed",
+             "label": "Has had a Shadow this turn",
+             "applies_to": "target",
+             "duration": "end_of_current_turn"
+            }
+           ],
+           "range_ft": 30,
+           "who": "ally",
+           "requires_state": "not shadowed"
+          }
+         ]
+        },
+        {
+         "label": "Repair an object, Construct or Anchor",
+         "effects": [
+          {
+           "type": "repair",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier",
+           "within_ft": 30
+          }
+         ]
+        },
+        {
+         "label": "Move a Domain Armament or Anchor 30 feet",
+         "effects": [
+          {
+           "type": "choose_effects",
+           "name": "Which one?",
+           "count": 1,
+           "options": [
+            {
+             "label": "Your Domain Armament",
+             "while": "domain_armament",
+             "effects": [
+              {
+               "type": "move_typed_area",
+               "applies_to": "self",
+               "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+               "distance_ft": 30,
+               "choice": "domain_armament",
+               "label": "Move your Domain Armament"
+              }
+             ]
+            },
+            {
+             "label": "Your Reincarnation Anchor",
+             "while": "standing reincarnation anchor",
+             "effects": [
+              {
+               "type": "move_typed_area",
+               "applies_to": "self",
+               "area": "Reincarnation Anchor",
+               "distance_ft": 30,
+               "choice": "shadow",
+               "label": "Move your Reincarnation Anchor"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "name": "Shadow of a Former Life",
+     "while": "ten_thousand_lives_domain"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "effects": [
+      {
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "if_state",
+         "target_states": [
+          "friend|self"
+         ],
+         "effects": [
+          {
+           "type": "go_back",
+           "applies_to": "target",
+           "what": [
+            "place",
+            "hit_points",
+            "cultivation_points",
+            "conditions",
+            "armament"
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "go_back",
+             "applies_to": "target",
+             "what": [
+              "place",
+              "hit_points",
+              "cultivation_points",
+              "conditions",
+              "armament"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "go_back",
+             "applies_to": "target",
+             "what": [
+              "place"
+             ]
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "any",
+     "on": "any",
+     "within_ft": 30,
+     "limit": "once_per_round",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:named.life_echo",
+       "amount": 2
+      }
+     ],
+     "name": "Turn Back One Life",
+     "self": [
+      "ten_thousand_lives_domain",
+      "can_react"
      ]
     }
    ],
-   "options": [],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -63740,217 +64192,320 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
-     "name": "Shadow of a Former Life",
-     "economy": "no_action",
-     "state": "ten_thousand_lives_domain",
-     "use_limit": "once_per_turn",
+     "name": "Great Wheel of Rebirth",
      "range": {
       "kind": "feet",
       "feet": 30
      },
      "target": {
-      "text": "You or one creature in the aura"
+      "kind": "ally",
+      "text": "One creature that died in this scene"
      },
-     "options": [
+     "once_group": "great_wheel",
+     "economy": "no_action",
+     "state": "ten_thousand_lives_domain",
+     "use_limit": "once_per_scene",
+     "effects": [
       {
-       "label": "Restore Hit Points",
-       "effects": [
-        {
-         "type": "healing",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
-        }
-       ]
+       "type": "soul_return",
+       "applies_to": "target",
+       "within": "scene",
+       "max_hp_divisor": 2,
+       "exhaustion": 1,
+       "minute_gate": false
       },
       {
-       "label": "Move 20 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 20,
-         "no_opportunity_attacks": true
-        }
-       ]
+       "type": "gain_resource",
+       "applies_to": "target",
+       "resource_id": "cp",
+       "flat": 0,
+       "formula": "double_pb"
       },
       {
-       "label": "+2 AC",
-       "effects": [
-        {
-         "type": "ac_bonus",
-         "applies_to": "target",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Advantage on its next attack",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "target",
-         "on": "the next attack roll",
-         "roll_target": {
-          "kind": "attack",
-          "next": true
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Advantage on its next saving throw",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "target",
-         "on": "the next saving throw",
-         "roll_target": {
-          "kind": "save",
-          "next": true,
-          "abilities": [],
-          "against": []
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Repeat a save against Charmed or Frightened",
-       "effects": [
-        {
-         "type": "repeat_save",
-         "applies_to": "target",
-         "conditions": [
-          "charmed",
-          "frightened"
-         ],
-         "count": "1",
-         "advantage": true
-        }
-       ]
+       "type": "remove_condition",
+       "applies_to": "target",
+       "conditions": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "restrained",
+        "poisoned",
+        "possessed"
+       ],
+       "count": "all"
       }
-     ],
-     "effects": []
+     ]
     },
     {
-     "name": "Shadow of a Former Life (second)",
-     "economy": "no_action",
-     "state": "ten_thousand_lives_domain",
-     "use_limit": "once_per_turn",
+     "name": "Wheel Crushes the Present",
      "range": {
       "kind": "feet",
       "feet": 30
      },
      "target": {
-      "text": "You or one creature in the aura"
+      "kind": "enemy",
+      "text": "One hostile creature in the aura"
      },
-     "options": [
+     "economy": "no_action",
+     "state": "ten_thousand_lives_domain",
+     "use_limit": "once_per_scene",
+     "effects": [
       {
-       "label": "Restore Hit Points",
-       "effects": [
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
         {
-         "type": "healing",
-         "applies_to": "target",
-         "dice": {
-          "count": 3,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
+         "type": "choose_effects",
+         "name": "A former state",
+         "count": 1,
+         "options": [
+          {
+           "label": "Return it to a state it was in",
+           "effects": [
+            {
+             "type": "go_back",
+             "applies_to": "target",
+             "what": [
+              "place",
+              "hit_points",
+              "cultivation_points",
+              "conditions",
+              "armament"
+             ],
+             "ask": true
+            }
+           ]
+          },
+          {
+           "label": "One cultivation system falls dormant",
+           "while_target": "lower 6",
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Which system?",
+             "count": 1,
+             "options": [
+              {
+               "label": "Qi",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "resource"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Aspect",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "aspect"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Armament",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "domain_armament"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Movement",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "flight"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Path",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "path"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Subpath",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "subpath"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Foundation",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "foundation"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Golden Core",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "golden_core"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Nascent Soul",
+               "effects": [
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "of": [
+                  "nascent_soul"
+                 ],
+                 "duration": "until_removed"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
-       ]
-      },
-      {
-       "label": "Move 20 feet",
-       "effects": [
+       ],
+       "on_success": [
         {
-         "type": "movement",
+         "type": "spend_resource",
          "applies_to": "target",
-         "distance_ft": 20,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "label": "+2 AC",
-       "effects": [
+         "resource_id": "cp",
+         "formula": "pb"
+        },
         {
-         "type": "ac_bonus",
+         "type": "reaction_denied",
          "applies_to": "target",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Advantage on its next attack",
-       "effects": [
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
+        },
         {
-         "type": "advantage",
+         "type": "end_effect",
          "applies_to": "target",
-         "on": "the next attack roll",
-         "roll_target": {
-          "kind": "attack",
-          "next": true
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Advantage on its next saving throw",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "target",
-         "on": "the next saving throw",
-         "roll_target": {
-          "kind": "save",
-          "next": true,
-          "abilities": [],
-          "against": []
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Repeat a save against Charmed or Frightened",
-       "effects": [
-        {
-         "type": "repeat_save",
-         "applies_to": "target",
-         "conditions": [
-          "charmed",
-          "frightened"
-         ],
-         "count": "1",
-         "advantage": true
+         "of_kind": "transformation",
+         "count": 1
         }
        ]
       }
-     ],
-     "effects": []
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Great Wheel of Rebirth: yourself",
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You would be reduced to 0 Hit Points",
+      "trigger_reading": {
+       "kind": "drop_to_zero"
+      },
+      "needs": [
+       "ten_thousand_lives_domain"
+      ]
+     },
+     "use_limit": "once_per_scene",
+     "once_group": "great_wheel",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "self",
+       "keep": 1
+      },
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "max_hp_divisor": 2,
+       "flat": -1
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 0,
+       "formula": "double_pb"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "conditions": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "restrained",
+        "poisoned",
+        "possessed"
+       ],
+       "count": "all"
+      },
+      {
+       "type": "exhaustion",
+       "applies_to": "self",
+       "amount": 1
+      }
+     ]
     }
    ]
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin": {
    "text_sha256": "9471a3a4e90b50a3f56835554c7f5f89eabf6f750240052ee1e45f6ad9b7fca3",
    "effects": [
+    {
+     "type": "end_areas",
+     "own": "sword array field"
+    },
     {
      "type": "save",
      "ability": "dex",
@@ -63967,13 +64522,14 @@
        "dice": {
         "count": 10,
         "sides": 8
-       }
+       },
+       "owner_chooses_type": true
       },
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn",
-       "expires_on": "END_OF_TARGET_NEXT_TURN"
+       "expires_on": "END_OF_TARGET_NEXT_TURN",
+       "duration": "until_end_of_next_turn"
       }
      ],
      "on_success": [
@@ -63984,22 +64540,24 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "duration": "until_start_of_next_turn"
       }
      ]
     },
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "Perfected Sword Array",
      "duration": "concentration",
      "triggers": [
       {
-       "who": "hostile",
        "on": [
         "enter",
         "start"
        ],
+       "who": "hostile",
+       "per_turn": true,
        "effects": [
         {
          "type": "save",
@@ -64015,15 +64573,30 @@
             "force"
            ],
            "dice": {
-            "count": 4,
+            "count": 3,
             "sides": 8
-           }
+           },
+           "dice_by_cl": [
+            [
+             1,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             20,
+             4,
+             8
+            ]
+           ],
+           "owner_chooses_type": true
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -64033,10 +64606,41 @@
           }
          ]
         }
-       ],
-       "per_round": true
+       ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "sword_array_field",
+     "label": "Sword Array Field",
+     "applies_to": "self",
+     "duration": "concentration",
+     "rule": {
+      "leash_ft": 60
+     },
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin",
+      "anywhere": true,
+      "aspect": [
+       "tianxia.aspect.sword"
+      ]
+     }
+    },
+    {
+     "type": "state",
+     "name": "sword_paths",
+     "label": "Sword paths",
+     "applies_to": "self",
+     "duration": "concentration",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+      "aspect": [
+       "tianxia.aspect.sword"
+      ]
+     }
     },
     {
      "type": "state",
@@ -64080,25 +64684,328 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "while_active": [
+    {
+     "name": "Move both swords inside the field",
+     "economy": "no_action",
+     "state": "perfected_sword_array",
+     "use_limit": "once_per_turn",
+     "activation": {
+      "needs": [
+       "domain_armament"
+      ]
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 200,
+       "choice": "domain_armament",
+       "label": "Move your Domain Armament",
+       "another": true,
+       "inside": "perfected sword array"
+      },
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 200,
+       "choice": "domain_armament",
+       "label": "Move your Domain Armament",
+       "another": true,
+       "inside": "perfected sword array"
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Array Pursuit",
+     "use_limit": "once_per_round",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "The creature that leaves"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin",
+       "anywhere": true,
+       "only": true
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           12,
+           1,
+           8
+          ],
+          [
+           13,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "owner_chooses_type": true
+        }
+       ]
+      }
+     ],
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A hostile creature willingly leaves the field",
+      "trigger_reading": [
+       {
+        "kind": "leaves_space",
+        "range_ft": 1000,
+        "requires_sight": false,
+        "where": {
+         "by": "enemy",
+         "actor": "inside perfected sword array",
+         "leaving": "perfected sword array"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "Array Pursuit: it teleported",
+     "use_limit": "once_per_round",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "The creature that leaves"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin",
+       "anywhere": true,
+       "only": true
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           12,
+           1,
+           8
+          ],
+          [
+           13,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "owner_chooses_type": true
+        }
+       ]
+      }
+     ],
+     "free": true,
+     "optional": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "A hostile creature teleports out of the field",
+      "trigger_reading": [
+       {
+        "kind": "teleported",
+        "range_ft": 1000,
+        "requires_sight": false,
+        "where": {
+         "subject": "left perfected sword array"
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.plague_of_one_hundred_meridians": {
    "text_sha256": "dd3a91730666cb523e56400cacab84afbbe4c702f21e5147e5be6bceb6ac4bee",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Furnace Venom",
-     "effects": [
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Which Venom Strain?",
+     "count": 1,
+     "applies_to": "self",
+     "options": [
       {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
+       "label": "Furnace Venom",
+       "pick": "furnace",
+       "effects": [
         {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+         "type": "state",
+         "name": "plague_of_furnace",
+         "label": "Plague of One Hundred Meridians: Furnace Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Frost Venom",
+       "pick": "frost",
+       "effects": [
+        {
+         "type": "state",
+         "name": "plague_of_frost",
+         "label": "Plague of One Hundred Meridians: Frost Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Blood Venom",
+       "pick": "blood",
+       "effects": [
+        {
+         "type": "state",
+         "name": "plague_of_blood",
+         "label": "Plague of One Hundred Meridians: Blood Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Mind Venom",
+       "pick": "mind",
+       "effects": [
+        {
+         "type": "state",
+         "name": "plague_of_mind",
+         "label": "Plague of One Hundred Meridians: Mind Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Spirit Venom",
+       "pick": "spirit",
+       "effects": [
+        {
+         "type": "state",
+         "name": "plague_of_spirit",
+         "label": "Plague of One Hundred Meridians: Spirit Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Bone Venom",
+       "pick": "bone",
+       "effects": [
+        {
+         "type": "state",
+         "name": "plague_of_bone",
+         "label": "Plague of One Hundred Meridians: Bone Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      },
+      {
+       "label": "Dream Venom",
+       "pick": "dream",
+       "effects": [
+        {
+         "type": "state",
+         "name": "plague_of_dream",
+         "label": "Plague of One Hundred Meridians: Dream Venom",
+         "applies_to": "self",
+         "duration": "concentration"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Plague of One Hundred Meridians",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "who": "hostile",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "per_turn": true,
+       "effects": [
+        {
+         "type": "if_state",
+         "states": [
+          "plague_of_furnace"
          ],
          "effects": [
           {
@@ -64117,13 +65024,46 @@
              "dice": {
               "count": 5,
               "sides": 6
-             }
+             },
+             "owner_chooses_type": true
             },
             {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "plague_furnace",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Furnace Plague: it spends no more Cultivation Points in a turn than the poisoner's Proficiency Bonus",
+                "rule": {
+                 "cp_cap": {
+                  "most": "pb",
+                  "per": "turn"
+                 }
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Furnace Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
             }
            ],
            "on_success": [
@@ -64131,28 +65071,18 @@
              "type": "half_damage",
              "applies_to": "target"
             }
+           ],
+           "save_categories": [
+            "furnace venom"
            ]
           }
          ],
-         "per_round": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Frost Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
+         "otherwise": []
+        },
         {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+         "type": "if_state",
+         "states": [
+          "plague_of_frost"
          ],
          "effects": [
           {
@@ -64171,13 +65101,14 @@
              "dice": {
               "count": 5,
               "sides": 6
-             }
+             },
+             "owner_chooses_type": true
             },
             {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
              "effects": [
               {
                "type": "speed",
@@ -64187,20 +65118,20 @@
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -5,
-             "duration": "one_minute",
-             "stacking": 3
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Frost Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
             }
            ],
            "on_success": [
@@ -64208,28 +65139,18 @@
              "type": "half_damage",
              "applies_to": "target"
             }
+           ],
+           "save_categories": [
+            "frost venom"
            ]
           }
          ],
-         "per_round": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Blood Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
+         "otherwise": []
+        },
         {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+         "type": "if_state",
+         "states": [
+          "plague_of_blood"
          ],
          "effects": [
           {
@@ -64248,13 +65169,14 @@
              "dice": {
               "count": 5,
               "sides": 6
-             }
+             },
+             "owner_chooses_type": true
             },
             {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
              "effects": [
               {
                "type": "healing_reduction",
@@ -64264,19 +65186,20 @@
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "healing_reduction",
-             "applies_to": "target",
-             "amount": "pb",
-             "duration": "one_minute"
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Blood Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
             }
            ],
            "on_success": [
@@ -64284,28 +65207,18 @@
              "type": "half_damage",
              "applies_to": "target"
             }
+           ],
+           "save_categories": [
+            "blood venom"
            ]
           }
          ],
-         "per_round": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Mind Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
+         "otherwise": []
+        },
         {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+         "type": "if_state",
+         "states": [
+          "plague_of_mind"
          ],
          "effects": [
           {
@@ -64324,107 +65237,47 @@
              "dice": {
               "count": 5,
               "sides": 6
-             }
+             },
+             "owner_chooses_type": true
             },
             {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
              "effects": [
               {
-               "type": "ongoing",
-               "condition": "scattered_mind",
-               "applies_to": "target",
-               "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "rule": {
-                "no_concentration": true
-               }
-              }
-             ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            }
-           ],
-           "on_success": [
-            {
-             "type": "half_damage",
-             "applies_to": "target"
-            }
-           ]
-          }
-         ],
-         "per_round": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Spirit Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
-        {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
-         ],
-         "effects": [
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "psychic",
-              "necrotic"
-             ],
-             "dice": {
-              "count": 5,
-              "sides": 6
-             }
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
-             "effects": [
+               "type": "lose_concentration",
+               "applies_to": "target"
+              },
               {
                "type": "condition",
-               "condition": "cannot_willingly_teleport",
+               "condition": "plague_mind",
                "applies_to": "target",
+               "condition_data": {
+                "label": "Mind Plague: it cannot concentrate",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
                "duration": "until_start_of_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "deny_invisible",
-             "applies_to": "target",
-             "duration": "one_minute"
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Mind Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
             }
            ],
            "on_success": [
@@ -64432,28 +65285,18 @@
              "type": "half_damage",
              "applies_to": "target"
             }
+           ],
+           "save_categories": [
+            "mind venom"
            ]
           }
          ],
-         "per_round": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Bone Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
+         "otherwise": []
+        },
         {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+         "type": "if_state",
+         "states": [
+          "plague_of_spirit"
          ],
          "effects": [
           {
@@ -64466,19 +65309,102 @@
              "type": "damage",
              "applies_to": "target",
              "damage_types": [
-              "poison",
-              "bludgeoning"
+              "force",
+              "necrotic",
+              "poison"
              ],
              "dice": {
               "count": 5,
               "sides": 6
-             }
+             },
+             "owner_chooses_type": true
             },
             {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "plague_spirit",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Spirit Plague: no incorporeal form, possession, soul projection or teleport",
+                "rule": {
+                 "no_teleport": true,
+                 "bars_named": [
+                  "possession",
+                  "possess",
+                  "incorporeal",
+                  "spirit projection",
+                  "soul projection"
+                 ]
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Spirit Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "save_categories": [
+            "spirit venom"
+           ]
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_state",
+         "states": [
+          "plague_of_bone"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
              "applies_to": "target",
+             "damage_types": [
+              "acid",
+              "poison"
+             ],
+             "dice": {
+              "count": 5,
+              "sides": 6
+             },
+             "owner_chooses_type": true
+            },
+            {
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
              "effects": [
               {
                "type": "suppress_resistance",
@@ -64492,28 +65418,20 @@
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
-            },
-            {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 2,
-             "applies_to": "target",
-             "effects": [
+             "otherwise": [
               {
-               "type": "ac_bonus",
+               "type": "mark",
+               "mark": "Bone Venom Stage",
                "applies_to": "target",
-               "flat": -1,
-               "duration": "one_minute"
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
               }
-             ],
-             "harmful": true
+             ]
             }
            ],
            "on_success": [
@@ -64521,28 +65439,18 @@
              "type": "half_damage",
              "applies_to": "target"
             }
+           ],
+           "save_categories": [
+            "bone venom"
            ]
           }
          ],
-         "per_round": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Dream Venom",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "duration": "concentration",
-       "triggers": [
+         "otherwise": []
+        },
         {
-         "who": "hostile",
-         "on": [
-          "enter",
-          "start"
+         "type": "if_state",
+         "states": [
+          "plague_of_dream"
          ],
          "effects": [
           {
@@ -64561,33 +65469,44 @@
              "dice": {
               "count": 5,
               "sides": 6
-             }
+             },
+             "owner_chooses_type": true
             },
             {
-             "type": "if_marked",
-             "mark": "Venom Stage",
-             "least": 3,
-             "applies_to": "target",
+             "type": "if_state",
+             "target_states": [
+              "marked 3 venom stage"
+             ],
              "effects": [
               {
-               "type": "ongoing",
-               "condition": "dream_venom_daze",
+               "type": "condition",
+               "condition": "plague_dream",
                "applies_to": "target",
+               "condition_data": {
+                "label": "Dazed: an Action or a Bonus Action, not both, and no Reactions",
+                "rule": {
+                 "one_act": true,
+                 "no_reactions": true
+                }
+               },
                "duration": "until_start_of_next_turn",
-               "expires_on": "START_OF_TARGET_NEXT_TURN",
-               "rule": {
-                "no_reactions": true,
-                "no_bonus_actions": true
-               }
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ],
-             "harmful": true
-            },
-            {
-             "type": "mark",
-             "mark": "Venom Stage",
-             "applies_to": "target",
-             "stacking": 3
+             "otherwise": [
+              {
+               "type": "mark",
+               "mark": "Dream Venom Stage",
+               "applies_to": "target",
+               "stacking": {
+                "cap": 3,
+                "shared": "Venom Stage"
+               },
+               "duration": {
+                "kind": "until_removed"
+               }
+              }
+             ]
             }
            ],
            "on_success": [
@@ -64595,16 +65514,274 @@
              "type": "half_damage",
              "applies_to": "target"
             }
+           ],
+           "save_categories": [
+            "dream venom"
            ]
           }
          ],
-         "per_round": true
+         "otherwise": []
         }
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_furnace",
+        "kingdom_furnace"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Furnace Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "furnace venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_frost",
+        "kingdom_frost"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Frost Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "frost venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_blood",
+        "kingdom_blood"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Blood Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "blood venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_mind",
+        "kingdom_mind"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Mind Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "mind venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_spirit",
+        "kingdom_spirit"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Spirit Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "spirit venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_bone",
+        "kingdom_bone"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Bone Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "bone venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      },
+      {
+       "type": "if_state",
+       "states": [
+        "plague_of_dream",
+        "kingdom_dream"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Dream Venom Stage",
+           "applies_to": "target",
+           "stacking": {
+            "cap": 3,
+            "shared": "Venom Stage"
+           },
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "dream venom"
+         ]
+        }
+       ],
+       "otherwise": []
+      }
+     ],
+     "by": "any",
+     "on": "enemy",
+     "actor": [
+      "marked 3 venom stage",
+      "inside Plague of One Hundred Meridians|inside Ten Thousand Poison Kingdom"
+     ],
+     "to_another": true,
+     "apart_ft": 5,
+     "limit": "once_per_round",
+     "name": "Contagious Technique"
     }
    ],
+   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -64625,8 +65802,7 @@
     [
      {
       "resource": "qi",
-      "amount": 6,
-      "amount_formula": null
+      "amount": 6
      }
     ]
    ],
@@ -64637,7 +65813,8 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "pick_of": "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian"
   },
   "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field": {
    "text_sha256": "0ff036f0cb582d286e3815d86aa134783da072db043625cd012a8ddbcc4848bc",
@@ -64645,8 +65822,13 @@
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
-     "distance_ft": 20,
+     "name": "Hollow Field",
      "duration": "concentration",
+     "visual": {
+      "light": {
+       "dims": true
+      }
+     },
      "triggers": [
       {
        "on": [
@@ -64655,6 +65837,7 @@
        ],
        "who": "hostile",
        "choice_owner": "source",
+       "per_turn": true,
        "effects": [
         {
          "type": "save",
@@ -64668,12 +65851,85 @@
            "count": 1,
            "options": [
             {
-             "label": "Speed -15 ft",
+             "label": "Speed 15 feet lower",
              "effects": [
               {
                "type": "speed",
                "applies_to": "target",
                "flat": -15,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "One Aspect talent is suppressed",
+             "effects": [
+              {
+               "type": "choose_system",
+               "of": "techniques",
+               "aspects": [
+                "any"
+               ],
+               "applies_to": "target",
+               "name": "Hollowing",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "hollowed_talent",
+                 "applies_to": "target",
+                 "condition_data": {
+                  "label": "$label is suppressed",
+                  "rule": {
+                   "bars_system": [
+                    "$system"
+                   ]
+                  }
+                 },
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Its Domain Armament neither moves nor attacks",
+             "while_target": "domain_armament",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollowed_armament",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its Domain Armament neither moves nor attacks",
+                "rule": {
+                 "bars_named": [
+                  "move domain armament",
+                  "domain armament: assault",
+                  "move the domain armament"
+                 ]
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "It cannot begin Concentration",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollowed_mind",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot begin Concentration",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
@@ -64683,28 +65939,39 @@
              "effects": [
               {
                "type": "condition",
-               "applies_to": "target",
                "condition": "silenced",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
             },
             {
-             "label": "No healing",
+             "label": "It restores no Hit Points",
              "effects": [
               {
                "type": "healing_reduction",
                "applies_to": "target",
+               "amount": "none",
+               "duration": "until_start_of_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
             },
             {
-             "label": "No teleporting",
+             "label": "No teleportation or planar movement",
              "effects": [
               {
-               "type": "deny_teleport",
+               "type": "condition",
+               "condition": "hollowed_road",
                "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot teleport",
+                "rule": {
+                 "no_teleport": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
@@ -64714,10 +65981,57 @@
          ],
          "on_success": [
           {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -5,
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "choose_effects",
+           "name": "Hollowing resisted",
+           "count": 1,
+           "options": [
+            {
+             "label": "Speed 5 feet lower",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -5,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "No Reactions after a powered technique",
+             "effects": [
+              {
+               "type": "state",
+               "name": "hollow_echo",
+               "label": "No Reactions once it has used a powered technique",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Its next Cultivation Point cost is 1 higher",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollow_price",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its next Cultivation Point cost is 1 higher",
+                "rule": {
+                 "cost_plus": {
+                  "amount": 1,
+                  "only": "next"
+                 }
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -64731,11 +66045,105 @@
        "name": "Hollow Field",
        "rule": {
         "no_cp_regain": true,
-        "sound_dampening": true
+        "sound_dampening": true,
+        "temp_hp_halved": true,
+        "cost_plus": {
+         "amount": 1
+        }
        },
-       "reading": "Hostile creatures inside cannot regain Cultivation Points; sound is a whisper."
+       "reading": "Hostile creatures regain no Cultivation Points, pay 1 more for every Cultivation Point cost and gain half of any Temporary Hit Points; sound is a whisper."
+      },
+      {
+       "id": "hollow_field_road",
+       "who": "hostile",
+       "is": "lower_cl",
+       "name": "Hollow Field: no teleport in, out or through",
+       "rule": {
+        "no_teleport": true,
+        "no_arrival": true
+       }
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "effects": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "expires_on": "START_OF_TARGET_NEXT_TURN",
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "by": "enemy",
+     "powered": true,
+     "actor": "inside hollow field|hollow_echo",
+     "about": "actor",
+     "name": "Hollow Field: no Reactions"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Deepen the Hollow",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Spend 2 Void Marks: one of its systems is suppressed",
+         "effects": [
+          {
+           "type": "spend_mark",
+           "mark": "Void Mark",
+           "applies_to": "target",
+           "count": 2
+          },
+          {
+           "type": "if_state",
+           "target_states": [
+            "cl above 3"
+           ],
+           "effects": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "lasts_while": "inside hollow field",
+             "repeat_save": {
+              "ability": "cha",
+              "when": "end"
+             }
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "lasts_while": "inside hollow field"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "any",
+     "on": "enemy",
+     "of": [
+      "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field",
+      "tianxia.subpath.qi.void_touched_cultivator.feature.law_of_nonexistence"
+     ],
+     "subject": [
+      "marked 2 void mark",
+      "inside hollow field"
+     ],
+     "limit": "once_per_turn",
+     "name": "Deepen the Hollow"
     }
    ],
    "options": [],
@@ -64759,8 +66167,7 @@
     [
      {
       "resource": "qi",
-      "amount": 5,
-      "amount_formula": null
+      "amount": 5
      }
     ]
    ],
@@ -64771,11 +66178,90 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.taiji_field": {
    "text_sha256": "0d813e79804824ccbf25d7c47c0be0e63b6fb79056785759bfb44ae40187a4c2",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "set_area_mode",
+       "applies_to": "self",
+       "area": "taiji field",
+       "range_ft": 1000,
+       "then": [
+        {
+         "type": "if_state",
+         "names": [
+          "harmony_gained"
+         ],
+         "applies_to": "self",
+         "effects": [],
+         "otherwise": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.harmony",
+           "flat": 1
+          },
+          {
+           "type": "state",
+           "name": "harmony_gained",
+           "label": "Harmony gained this turn",
+           "applies_to": "self",
+           "duration": "turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "self": "taiji_field",
+     "name": "Taiji Field: switch the Rotation"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "inherit_damage_type": true,
+       "formula": "pb",
+       "on_hit_bonus": null
+      }
+     ],
+     "on": "enemy",
+     "by": "team",
+     "actor": "inside yang rotation",
+     "each_creature": "actor",
+     "limit": "once_per_turn",
+     "once_group": "yang_rotation",
+     "name": "Yang Rotation"
+    },
+    {
+     "type": "on_event",
+     "event": "healed",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ],
+     "on": "any",
+     "by": "team",
+     "actor": "inside yang rotation",
+     "each_creature": "actor",
+     "limit": "once_per_turn",
+     "once_group": "yang_rotation",
+     "name": "Yang Rotation"
+    }
+   ],
    "options": [
     {
      "label": "Yin Rotation",
@@ -64783,40 +66269,62 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
+       "name": "Taiji Field",
        "duration": "concentration",
-       "inside": [
-        {
-         "id": "yin_rotation",
-         "who": "ally",
+       "mode": "yin",
+       "modes_while": [
+        [
+         "ultimate_unity",
+         "all"
+        ]
+       ],
+       "modes": {
+        "yin": {
          "name": "Yin Rotation",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "frightened",
-            "charmed",
-            "forced_movement"
-           ],
-           "next": false
-          },
-          "damage_resistance_rules": [
-           {
-            "kind": "reduction",
-            "amount": "pb",
-            "once_per_round": true
-           }
-          ]
-         },
-         "modifiers": [
+         "difficult": "hostile",
+         "inside": [
           {
-           "field": "armor_class",
-           "operation": "ADD",
-           "value": 1
+           "id": "yin_rotation",
+           "who": "ally",
+           "name": "Yin Rotation",
+           "rule": {
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [
+              "frightened",
+              "charmed",
+              "forced_movement"
+             ]
+            },
+            "damage_resistance_rules": [
+             {
+              "kind": "reduction",
+              "amount": "pb",
+              "once_per_round": true
+             }
+            ]
+           },
+           "modifiers": [
+            {
+             "field": "armor_class",
+             "operation": "ADD",
+             "value": 1
+            }
+           ]
           }
          ]
+        },
+        "yang": {
+         "name": "Yang Rotation"
         }
-       ],
-       "difficult": "hostile"
+       }
+      },
+      {
+       "type": "state",
+       "name": "taiji_field",
+       "label": "Taiji Field",
+       "applies_to": "self",
+       "duration": "concentration"
       }
      ]
     },
@@ -64826,31 +66334,62 @@
       {
        "type": "zone",
        "applies_to": "creatures_in_area",
-       "duration": "concentration"
+       "name": "Taiji Field",
+       "duration": "concentration",
+       "mode": "yang",
+       "modes_while": [
+        [
+         "ultimate_unity",
+         "all"
+        ]
+       ],
+       "modes": {
+        "yin": {
+         "name": "Yin Rotation",
+         "difficult": "hostile",
+         "inside": [
+          {
+           "id": "yin_rotation",
+           "who": "ally",
+           "name": "Yin Rotation",
+           "rule": {
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [
+              "frightened",
+              "charmed",
+              "forced_movement"
+             ]
+            },
+            "damage_resistance_rules": [
+             {
+              "kind": "reduction",
+              "amount": "pb",
+              "once_per_round": true
+             }
+            ]
+           },
+           "modifiers": [
+            {
+             "field": "armor_class",
+             "operation": "ADD",
+             "value": 1
+            }
+           ]
+          }
+         ]
+        },
+        "yang": {
+         "name": "Yang Rotation"
+        }
+       }
       },
       {
        "type": "state",
-       "name": "yang_rotation",
-       "label": "Yang Rotation",
+       "name": "taiji_field",
+       "label": "Taiji Field",
        "applies_to": "self",
        "duration": "concentration"
-      },
-      {
-       "type": "on_event",
-       "event": "damaged",
-       "by": "team",
-       "on": "enemy",
-       "technique": true,
-       "limit": "once_per_turn",
-       "duration": "concentration",
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "inherit_damage_type": true,
-         "formula": "pb"
-        }
-       ]
       }
      ]
     }
@@ -64876,8 +66415,7 @@
     [
      {
       "resource": "qi",
-      "amount": 5,
-      "amount_formula": null
+      "amount": 5
      }
     ]
    ],
@@ -64888,7 +66426,8 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": []
   },
   "tianxia.subpath.qi.alchemical_cultivator.feature.explosive_pill": {
    "text_sha256": "b11dbc7b2287cf9afb28fa3d33ff8bb5f5dcc12223d5ce4c0c755282b4abb4d8",

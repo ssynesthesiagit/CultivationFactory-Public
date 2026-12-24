@@ -735,120 +735,157 @@
     "kind": "instant",
     "concentration": false
    },
-   "use_limit": "text:once per week",
+   "use_limit": "once_per_week",
    "effects": [
     {
-     "type": "ignore_resistance",
-     "applies_to": "target",
-     "damage_types": [
-      "psychic",
-      "radiant"
-     ]
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "on_event",
+     "event": "damaged",
+     "on": "ally",
+     "to": "actor",
+     "effects": [
       {
        "type": "damage",
        "applies_to": "target",
        "damage_types": [
-        "psychic",
-        "radiant"
+        "psychic"
        ],
        "dice": {
-        "count": 15,
+        "count": 3,
         "sides": 10
        }
-      },
+      }
+     ],
+     "actor": "severed_from_karma"
+    }
+   ],
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Sever a creature's karma",
+     "target": {
+      "kind": "creature",
+      "text": "One creature"
+     },
+     "effects": [
       {
-       "type": "end_effect",
+       "type": "ignore_resistance",
        "applies_to": "target",
-       "select": "beneficial",
-       "count": "all",
-       "on_success": "end"
+       "damage_types": [
+        "psychic",
+        "radiant"
+       ]
       },
       {
-       "type": "rider_repeat_group",
-       "name": "Severed from karma",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       },
-       "effects": [
+       "type": "save",
+       "applies_to": "target",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic",
+          "radiant"
+         ],
+         "dice": {
+          "count": 15,
+          "sides": 10
+         }
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "count": "all",
+         "on_success": "end"
+        },
+        {
+         "type": "sever_calls",
+         "applies_to": "target"
+        },
         {
          "type": "ongoing",
          "applies_to": "target",
-         "condition": "no_healing",
+         "condition": "severed_from_karma",
+         "condition_label": "Severed from karma",
          "duration": "one_minute",
          "rule": {
           "healing_denied": true,
-          "temp_hp_denied": true
+          "temp_hp_denied": true,
+          "no_ally_help": true
          },
          "repeat_save": {
           "ability": "CHA",
           "when": "end"
          }
-        },
-        {
-         "type": "mark",
-         "mark": "Severed Thread",
-         "applies_to": "target",
-         "duration": {
-          "kind": "minutes",
-          "amount": 1
-         }
         }
-       ]
-      },
-      {
-       "type": "on_event",
-       "event": "damaged",
-       "on": "ally",
-       "to": "actor",
-       "mark": "Severed Thread",
-       "limit": "once_per_turn",
-       "effects": [
+       ],
+       "on_success": [
         {
          "type": "damage",
          "applies_to": "target",
          "damage_types": [
-          "psychic"
+          "psychic",
+          "radiant"
          ],
          "dice": {
-          "count": 3,
+          "count": 5,
           "sides": 10
          }
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "select": "beneficial",
+         "choose_instance": true,
+         "on_success": "end"
         }
        ]
       }
-     ],
-     "on_success": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "psychic",
-        "radiant"
-       ],
-       "dice": {
-        "count": 5,
-        "sides": 10
-       }
-      },
+     ]
+    },
+    {
+     "label": "Cut one curse, oath or bond",
+     "target": {
+      "kind": "creature",
+      "text": "One creature"
+     },
+     "effects": [
       {
        "type": "end_effect",
        "applies_to": "target",
-       "select": "beneficial",
+       "select": "any",
        "choose_instance": true,
-       "on_success": "end"
+       "spares_secret": false,
+       "on_success": "end",
+       "check": {
+        "name": "Cultivation Check",
+        "ordinary_below_cl": true
+       }
+      }
+     ]
+    },
+    {
+     "label": "Cut a summoning tether",
+     "target": {
+      "kind": "creature",
+      "text": "One summoned creature"
+     },
+     "effects": [
+      {
+       "type": "sever_calls",
+       "applies_to": "target",
+       "harmful": true,
+       "of": "target",
+       "check": {
+        "name": "Cultivation Check",
+        "ordinary_below_cl": true
+       }
       }
      ]
     }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   ]
   },
   "tianxia.talent.puppetry.the_body_that_heaven_forgot_was_mine": {
    "text_sha256": "26fdae68a7d2bd21a612649eb292bd9de0d9b944c28f68c0cc4b13d0441ee7d9",

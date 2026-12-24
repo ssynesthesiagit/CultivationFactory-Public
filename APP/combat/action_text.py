@@ -1391,12 +1391,19 @@ def _helpable(engine: Any, helper: Any, held: Any) -> bool:
         and engine._distance_actor_to_actor(helper, held) <= 5
 
 
+def _quick(actor: Any) -> bool:
+    """A condition rule ``quick_escape``: it tries to break free of any hold as a Bonus Action too."""
+    from .typed_executor import condition_rules
+
+    return any(rule.get("quick_escape") for rule in condition_rules(actor))
+
+
 def _offered(engine: Any, actor: Any) -> list[str]:
     if SELF_ACTION not in engine.action_catalog:
         return []
     out = []
     held = {bool(c.data.get("bonus")) for _k, c in options(actor) if live(actor, c)}
-    out += [key for bonus, key in ((False, SELF_ACTION), (True, BONUS_ACTION)) if bonus in held]
+    out += [key for bonus, key in ((False, SELF_ACTION), (True, BONUS_ACTION)) if bonus in held or held and bonus and _quick(actor)]
     if any(_helpable(engine, actor, other) for other in engine.state.actors.values() if other is not actor):
         out.append(HELP_ACTION)
     return out
@@ -1405,7 +1412,8 @@ def _offered(engine: Any, actor: Any) -> list[str]:
 def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     kind = (getattr(action, "parameters", None) or {}).get("escape_option")
     if kind == "self":
-        return any(live(actor, c) and bool(c.data.get("bonus")) == (action.economy == "BONUS_ACTION") for _k, c in options(actor))
+        bonus = action.economy == "BONUS_ACTION"
+        return any(live(actor, c) and (bool(c.data.get("bonus")) == bonus or bonus and _quick(actor)) for _k, c in options(actor))
     if kind == "help":
         targets = [engine.state.actors.get(t) for t in getattr(candidate, "target_ids", None) or ()]
         return bool(targets) and all(t is not None and _helpable(engine, actor, t) for t in targets)

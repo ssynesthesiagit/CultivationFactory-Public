@@ -171,6 +171,11 @@ def prompt_turn(table, mid, actor):
     for _ in range(200):
         menu = table.state(mid)['menu']
         trail.append((menu.get('actor_id'), 'end_turn' in menu))
+        setup = next((option for group in menu.get('actions') or () if group.get('source_definition_id') == 'system:combat.fight_setup'
+                      for option in group['options']), None)
+        if setup:  # the opening questions come before the first turn
+            settle(table, mid, setup['candidate_id'])
+            continue
         if menu['actor_id'] == actor:
             return
         if 'end_turn' in menu:

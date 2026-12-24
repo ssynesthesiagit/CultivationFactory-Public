@@ -18,6 +18,7 @@ from .weapon_delivery import delivery_kind, weapon_identity
 
 PREFIX = "condition:typed."
 DROPPED = PREFIX + "dropped_item"
+STORED = PREFIX + "stored_item"  # put away outside the world (a Hidden Treasury): with nobody and nowhere until retrieved
 ENCUMBERED, UNBURDENED = PREFIX + "encumbered", PREFIX + "unburdened"
 
 
@@ -346,6 +347,20 @@ def barred_from_picking_up(actor: Any) -> bool:
     return any(rule.get("no_pick_up") for rule in condition_rules(actor))
 
 
+def barred_from_drawing(actor: Any, weapon: str) -> bool:
+    """"It cannot draw this weapon" (a condition's rule "no_draw"; the condition names the weapon)."""
+    from .typed_executor import condition_rule_instances
+
+    return any(rule.get("no_draw") and held.data.get("weapon") in (None, weapon) for held, rule in condition_rule_instances(actor))
+
+
+def calls_within_ft(actor: Any) -> int:
+    """How far away a weapon of its own can lie and still come back to it by itself (a condition's rule "calls_within_ft")."""
+    from .typed_executor import condition_rules
+
+    return min((rule["calls_within_ft"] for rule in condition_rules(actor) if "calls_within_ft" in rule), default=10 ** 6)
+
+
 def can_pick_up(engine: Any, actor: Any, key: str) -> bool:
     from .item_uses import is_destroyed
     iid = dropped(actor, key)
@@ -421,6 +436,8 @@ def grip_unavailability(engine: Any, actor: Any, action: Any) -> str | None:
     if grip["held"]:
         if ready:
             return "This weapon is already in your hands."
+        if barred_from_drawing(actor, weapon):
+            return "You are forbidden to draw this weapon."
         if len(free_hands(engine, actor)) < grip["hands"]:
             return "Free a hand before drawing this weapon."
     elif not ready:
@@ -571,7 +588,9 @@ def grip_actions(info: dict[str, Any]) -> list[Any]:
 
 def ai_grip_choice(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """Permit automatic gear changes only toward a usable attack; never Draw/Stow loops."""
-    grip = action.parameters.get("equipment_grip") if action is not None else None
+    rows = (action.parameters.get("typed") or {}).get("effects") or () if action is not None else ()
+    grip = {"held": False} if rows and all(row.get("type") == "handle_item" for row in rows) else \
+        action.parameters.get("equipment_grip") if action is not None else None
     if not grip:
         return None
     ready = weapon_grips(engine, actor)
@@ -677,6 +696,98 @@ def ready_starting_equipment(engine: Any) -> None:
 def change_grip(ctx: Any, row: dict[str, Any]) -> None:
     set_weapon_readiness(ctx.engine, ctx.actor, row["weapon"], bool(row["held"]),
                          source=ctx.source, source_actor_id=ctx.actor.entity_id)
+
+
+def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
+    """{"<way>|<item key>": its name on the button} for each thing ``actor`` could do now with one item of its own, in one of
+    the row's ``ways``: "draw" and "stow" a weapon or Shield, "store" and "retrieve" (``slots_by_cl``, ``pounds_by_cl``);
+    only weapons that suit ``with``, if it is given."""
+    from . import armour
+    from .event_filters import suits
+    from .typed_amounts import by_cl
+    from .unmaking import cultivation_level
+
+    level, ways, found = {"cl": cultivation_level(engine, actor)}, row["ways"], {way: {} for way in ("draw", "retrieve", "stow", "store")}
+    away = {held.data["item_key"] for held in actor.conditions.values() if held.condition_id == STORED}
+    grips, room = weapon_grips(engine, actor), len(free_hands(engine, actor))
+    for item in (carrying_of(engine, actor.entity_id) or {}).get("items") or []:
+        key, weapon = item["key"], item.get("weapon_action")
+        if row.get("with") and not (weapon and suits(engine.action_catalog[weapon].parameters["typed"], set(row["with"]))):
+            continue
+        if key in away:
+            found["retrieve"][key] = f"Retrieve {item['name']}"
+            continue
+        if not holds(engine, actor, key):
+            continue
+        if weapon in grips or item.get("shield") and armour.can_equip(engine, actor, key, "doff"):
+            if can_drop(engine, actor, key):
+                found["stow"][key] = f"Stow {item['name']}"
+        elif weapon and room >= resting_hands(engine.action_catalog[weapon]) and not barred_from_drawing(actor, weapon) \
+                or item.get("shield") and armour.can_equip(engine, actor, key, "don"):
+            found["draw"][key] = f"Draw {item['name']}"
+        if "store" in ways and len(away) < by_cl(row["slots_by_cl"], level, 0) and can_drop(engine, actor, key) \
+                and pounds(item.get("weight_lb")) <= by_cl(row["pounds_by_cl"], level, 0):
+            found["store"][key] = f"Store {item['name']}"
+    return {f"{way}|{key}": label for way, rows in found.items() if way in ways for key, label in rows.items()}
+
+
+def handle_item(ctx: Any, row: dict[str, Any]) -> None:
+    """Draw, stow, store or retrieve one item as part of an ability, the holder's pick (:func:`handling`); ``any`` lets it name
+    several at once, or none ("the items already in your Treasury"). The computer only takes things to hand, never puts them away."""
+    from .needle import CHOICE, ask, checkpoint_id
+    from .typed_amounts import by_cl
+    from .typed_executor import _reweigh, default_subjects
+    from .unmaking import cultivation_level
+
+    engine = ctx.engine
+    for subject in default_subjects(ctx, row, harmful=False):
+        choices = handling(engine, subject, row)
+        if not choices:
+            continue
+        most = by_cl(row["slots_by_cl"], {"cl": cultivation_level(engine, subject)}, 0) if row.get("any") else 1
+        picked = ask(engine, ctx.intent, checkpoint_id(engine, "handle_item", ctx.source, subject.entity_id), subject, CHOICE + "handle_item",
+                     list(choices), labels=choices, minimum=int(not row.get("any")), maximum=min(most, len(choices)), default_count=int(not row.get("any")),
+                     allow_decline=bool(row.get("any")), automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|"))],
+                     prompt=f"{ctx.action.display_name}: {'choose what you put into it before the fight.' if row.get('any') else 'choose the item.'}")
+        for way, key in (choice.split("|", 1) for choice in picked):
+            _handle(ctx, subject, way, key)
+        _reweigh(ctx)
+
+
+def _handle(ctx: Any, subject: Any, way: str, key: str) -> None:
+    from . import armour
+
+    engine = ctx.engine
+    item = item_of(carrying_of(engine, subject.entity_id), key=key)
+    weapon = item.get("weapon_action")
+    if way == "store":
+        if weapon in weapon_grips(engine, subject):
+            set_weapon_readiness(engine, subject, weapon, False, source=ctx.source, source_actor_id=ctx.actor.entity_id)
+        identity = clear_owned_item_location(engine, subject, key, ctx.source)
+        engine._apply_condition(subject, STORED, ctx.source, subject.entity_id, expires_on="UNTIL_REMOVED", unavoidable=True, data={
+            **identity, "item_key": key, "item_name": item["name"], "held_by": "stored", "label": f"{item['name']} is stored away",
+            **({"disables_action": weapon} if weapon else {})})
+    elif way == "retrieve":
+        _remove(engine, subject, next(iid for iid, held in subject.conditions.items() if held.condition_id == STORED and held.data["item_key"] == key),
+                ctx.source, ctx.actor.entity_id)
+        if weapon and len(free_hands(engine, subject)) < resting_hands(engine.action_catalog[weapon]) or not free_hands(engine, subject):
+            lay_down(engine, subject, item, ctx.source)  # no free hand: it appears in the space beside its owner
+        elif weapon:
+            set_weapon_readiness(engine, subject, weapon, True, source=ctx.source, source_actor_id=ctx.actor.entity_id)
+    elif weapon:
+        set_weapon_readiness(engine, subject, weapon, way == "draw", source=ctx.source, source_actor_id=ctx.actor.entity_id)
+    else:
+        armour.place_shield(engine, subject, key, "don" if way == "draw" else "doff", ctx.source)
+
+
+def lay_down(engine: Any, actor: Any, item: dict[str, Any], source: str) -> None:
+    """The item lies at its owner's feet until it is picked up; a weapon can't attack meanwhile."""
+    key = item["key"]
+    data = {**clear_owned_item_location(engine, actor, key, source), "item_key": key, "item_name": item.get("name"),
+            "dropped_at": actor.position.model_dump(mode="json")}
+    if item.get("weapon_action"):
+        data["disables_action"] = item["weapon_action"]  # the engine offers its "Pick up" within reach
+    engine._apply_condition(actor, DROPPED, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
 
 
 # ---- folded from combat/ext/hand_occupancy.py ----

@@ -462,81 +462,229 @@
     {
      "type": "on_event",
      "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Thunder damage",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "thunder"
+          ]
+         }
+        ]
+       }
+      }
+     ],
      "by": "self",
      "pick": "air",
-     "effects": [
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "thunder"
-       ],
-       "duration": {
-        "kind": "until_end_of_scene"
-       }
-      }
-     ]
+     "name": "Elemental Patron"
     },
     {
      "type": "on_event",
      "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Cold damage",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "cold"
+          ]
+         }
+        ]
+       }
+      }
+     ],
      "by": "self",
      "pick": "cold",
-     "effects": [
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "cold"
-       ],
-       "duration": {
-        "kind": "until_end_of_scene"
-       }
-      }
-     ]
+     "name": "Elemental Patron"
     },
     {
      "type": "on_event",
      "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Fire damage",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "fire"
+          ]
+         }
+        ]
+       }
+      }
+     ],
      "by": "self",
      "pick": "fire",
-     "effects": [
-      {
-       "type": "resistance",
-       "applies_to": "self",
-       "damage_types": [
-        "fire"
-       ],
-       "duration": {
-        "kind": "until_end_of_scene"
-       }
-      }
-     ]
+     "name": "Elemental Patron"
     },
     {
      "type": "on_event",
      "event": "initiative",
-     "by": "self",
-     "pick": "lightning",
      "effects": [
       {
-       "type": "resistance",
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Lightning damage",
        "applies_to": "self",
-       "damage_types": [
-        "lightning"
-       ],
-       "duration": {
-        "kind": "until_end_of_scene"
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "lightning"
+          ]
+         }
+        ]
        }
       }
-     ]
+     ],
+     "by": "self",
+     "pick": "lightning",
+     "name": "Elemental Patron"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Bludgeoning damage from Earth cultivation",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "by": "self",
+     "pick": "earth",
+     "name": "Elemental Patron"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Slashing damage from Metal cultivation",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "slashing"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "by": "self",
+     "pick": "metal",
+     "name": "Elemental Patron"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Bludgeoning damage from Water cultivation",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "by": "self",
+     "pick": "water",
+     "name": "Elemental Patron"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "state",
+       "name": "patron_resistance",
+       "label": "Resistance to Piercing damage from Wood cultivation",
+       "applies_to": "self",
+       "duration": "until_end_of_scene",
+       "rule": {
+        "damage_resistance_rules": [
+         {
+          "kind": "resistance",
+          "damage_types": [
+           "piercing"
+          ],
+          "aspects": [
+           "$element"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "by": "self",
+     "pick": "wood",
+     "name": "Elemental Patron"
     }
    ],
    "modifier": null,
    "options": [
     {
-     "pick": "air",
      "label": "Air Prayer",
+     "pick": "air",
      "effects": [
       {
        "type": "attack",
@@ -546,14 +694,14 @@
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "thunder"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "thunder"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -581,14 +729,13 @@
          "distance_ft": 5,
          "direction": "away"
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     },
     {
-     "pick": "lightning",
      "label": "Lightning Prayer",
+     "pick": "lightning",
      "effects": [
       {
        "type": "attack",
@@ -598,14 +745,14 @@
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "lightning"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "lightning"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -630,22 +777,18 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
          "duration": "until_start_of_next_turn"
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     },
     {
-     "pick": "metal",
      "label": "Metal Prayer",
+     "pick": "metal",
+     "ignores_half_cover": true,
      "effects": [
-      {
-       "type": "target_cover_ignored",
-       "applies_to": "target",
-       "duration": "this_attack"
-      },
       {
        "type": "attack",
        "attack_kind": "cultivation_ranged",
@@ -654,15 +797,15 @@
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "slashing",
-          "force"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -682,33 +825,34 @@
            4,
            8
           ]
-         ]
+         ],
+         "owner_chooses_type": true
         }
-       ],
-       "on_miss": []
+       ]
       }
      ]
     },
     {
-     "pick": "cold",
      "label": "Cold Prayer",
+     "pick": "cold",
      "effects": [
       {
        "type": "save",
        "ability": "con",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "cold"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "cold"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -733,8 +877,9 @@
         {
          "type": "speed",
          "applies_to": "target",
-         "amount": -10,
-         "duration": "until_start_of_next_turn"
+         "flat": -10,
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
         }
        ],
        "on_success": [
@@ -747,26 +892,27 @@
      ]
     },
     {
-     "pick": "earth",
      "label": "Earth Prayer",
+     "pick": "earth",
      "effects": [
       {
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "force"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "bludgeoning",
-          "force"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -786,13 +932,14 @@
            4,
            8
           ]
-         ]
+         ],
+         "owner_chooses_type": true
         },
         {
          "type": "condition",
-         "applies_to": "target",
          "condition": "prone",
-         "duration": "special"
+         "applies_to": "target",
+         "duration": "instant"
         }
        ],
        "on_success": [
@@ -805,25 +952,26 @@
      ]
     },
     {
-     "pick": "fire",
      "label": "Fire Prayer",
+     "pick": "fire",
      "effects": [
       {
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "fire"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "fire"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -848,6 +996,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
          "duration": "until_start_of_next_turn"
         }
        ],
@@ -861,26 +1010,27 @@
      ]
     },
     {
-     "pick": "water",
      "label": "Water Prayer",
+     "pick": "water",
      "effects": [
       {
        "type": "save",
        "ability": "str",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "bludgeoning",
+          "cold"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "bludgeoning",
-          "cold"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -900,7 +1050,8 @@
            4,
            8
           ]
-         ]
+         ],
+         "owner_chooses_type": true
         },
         {
          "type": "choose_effects",
@@ -942,26 +1093,27 @@
      ]
     },
     {
-     "pick": "wood",
      "label": "Wood Prayer",
+     "pick": "wood",
      "effects": [
       {
        "type": "save",
        "ability": "dex",
        "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
+         "damage_types": [
+          "piercing",
+          "poison"
+         ],
          "dice": {
           "count": 2,
           "sides": 8
          },
          "formula": "key_ability_modifier",
-         "damage_types": [
-          "piercing",
-          "poison"
-         ],
          "dice_by_cl": [
           [
            1,
@@ -981,7 +1133,8 @@
            4,
            8
           ]
-         ]
+         ],
+         "owner_chooses_type": true
         },
         {
          "type": "terrain_patch",
@@ -1031,68 +1184,554 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.shugenja.feature.terrain_attunement": {
    "text_sha256": "3b91d1b2d31a93c7f50c2796ded7469a70e5466062f797d456266370c35afab7",
-   "effects": [],
-   "modifier": null,
-   "options": [
+   "effects": [
     {
-     "label": "Regain Qi",
+     "type": "on_event",
+     "event": "initiative",
      "effects": [
       {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 0,
-       "resource_id": "resource:core.qi",
-       "formula": "pb"
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
       }
-     ]
+     ],
+     "by": "self",
+     "pick": "air",
+     "self": "outdoors",
+     "limit": "fight",
+     "name": "Terrain Attunement"
     },
     {
-     "label": "Temporary Hit Points",
+     "type": "on_event",
+     "event": "initiative",
      "effects": [
       {
-       "type": "temp_hp",
-       "applies_to": "self",
-       "formula": "double_pb"
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
       }
-     ]
+     ],
+     "by": "self",
+     "pick": "lightning",
+     "self": "storm",
+     "limit": "fight",
+     "name": "Terrain Attunement"
     },
     {
-     "label": "Move half your Speed",
+     "type": "on_event",
+     "event": "initiative",
      "effects": [
       {
-       "type": "movement",
-       "applies_to": "self",
-       "distance_ft": "half_speed",
-       "no_opportunity_attacks": true
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
       }
-     ]
+     ],
+     "by": "self",
+     "pick": "cold",
+     "self": "natural 60 cold",
+     "limit": "fight",
+     "name": "Terrain Attunement"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "pick": "earth",
+     "self": "natural 60 earth",
+     "limit": "fight",
+     "name": "Terrain Attunement"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "pick": "metal",
+     "self": "natural 60 metal",
+     "limit": "fight",
+     "name": "Terrain Attunement"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "pick": "water",
+     "self": "natural 60 water",
+     "limit": "fight",
+     "name": "Terrain Attunement"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "pick": "wood",
+     "self": "natural 60 wood",
+     "limit": "fight",
+     "name": "Terrain Attunement"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Terrain Attunement",
+       "count": 1,
+       "options": [
+        {
+         "label": "Regain Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "flat": 0,
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Move up to half your Speed without provoking Opportunity Attacks",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament up to its normal movement",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 30,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "pick": "fire",
+     "self": "natural 60 fire",
+     "limit": "fight",
+     "name": "Terrain Attunement"
     }
    ],
+   "modifier": null,
+   "options": null,
    "activation": {
-    "economy": "no_action",
+    "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "Initiative is rolled while qualifying natural terrain of your Patron is present",
-    "trigger_reading": {
-     "kind": "initiative"
-    }
+    "trigger": null,
+    "trigger_reading": null
    },
-   "cost": [],
+   "cost": null,
    "duration": {
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": "text:once per scene",
+   "automation_coverage": "FULL",
+   "use_limit": null,
    "range": {
     "kind": "self"
    },
-   "free": true
+   "free": null,
+   "pick_of": "tianxia.subpath.qi.shugenja.feature.elemental_prayer"
   }
  }
 }

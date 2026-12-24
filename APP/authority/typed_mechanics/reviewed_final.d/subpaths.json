@@ -421,31 +421,72 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "with": [
-      "saber"
-     ],
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.gale_momentum"
-      },
+       "resource_id": "resource:named.gale_momentum",
+       "flat": 1
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "gale_momentum",
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.gale_momentum",
+       "flat": 1
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "gale_momentum",
+     "limit": "once_per_turn"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
       {
        "type": "choose_effects",
        "name": "Wind-Following Cut",
        "count": 1,
+       "allow_decline": true,
        "options": [
         {
          "label": "Move 5 feet",
          "effects": [
           {
-           "type": "movement",
+           "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 5,
-           "no_opportunity_attacks": true
+           "label": "Wind-Following Cut",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
           }
          ]
         },
@@ -469,32 +510,136 @@
            "formula": "pb"
           }
          ]
+        },
+        {
+         "label": "Draw or stow a saber",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "draw",
+            "stow"
+           ],
+           "with": [
+            "saber"
+           ]
+          }
+         ]
         }
        ]
       }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
+     ],
      "by": "self",
      "with": [
       "saber"
      ],
-     "costs": [
+     "once_group": "wind_following",
+     "limit": "once_per_turn",
+     "unless": "saber_tempest_sovereign"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
       {
-       "resource_id": "resource:named.gale_momentum",
-       "amount": 1
+       "type": "choose_effects",
+       "name": "Wind-Following Cut",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Wind-Following Cut",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Push it 5 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Draw or stow a saber",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "draw",
+            "stow"
+           ],
+           "with": [
+            "saber"
+           ]
+          }
+         ]
+        }
+       ]
       }
      ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "wind_following",
+     "limit": "once_per_turn",
+     "unless": "saber_tempest_sovereign"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
      "effects": [
       {
        "type": "choose_effects",
        "name": "Spend Momentum",
        "count": 1,
+       "allow_decline": true,
        "options": [
         {
-         "label": "Driving Cut: push 10 feet",
+         "label": "Driving Cut: push it 10 feet",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
          "effects": [
           {
            "type": "forced_movement",
@@ -506,7 +651,13 @@
          ]
         },
         {
-         "label": "Hooking Cut: pull 5 feet",
+         "label": "Hooking Cut: pull it 5 feet",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
          "effects": [
           {
            "type": "forced_movement",
@@ -517,18 +668,49 @@
          ]
         },
         {
-         "label": "Guard-Breaking Cut: no Reactions",
+         "label": "Hooking Cut: move 5 feet toward it",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
          "effects": [
           {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Hooking Cut",
+           "no_oa": true,
+           "toward": "target"
           }
          ]
         },
         {
-         "label": "Wind-Sheathed Cut",
+         "label": "Guard-Breaking Cut: no Reactions",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Wind-Sheathed Cut: more damage",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
          "effects": [
           {
            "type": "extra_damage",
@@ -537,12 +719,129 @@
             "slashing",
             "force"
            ],
-           "formula": "pb"
+           "formula": "pb",
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
           }
          ]
         }
        ]
       }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Spend Momentum",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Driving Cut: push it 10 feet",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10,
+           "direction": "away",
+           "max_size_larger": 1
+          }
+         ]
+        },
+        {
+         "label": "Hooking Cut: pull it 5 feet",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ]
+        },
+        {
+         "label": "Hooking Cut: move 5 feet toward it",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Hooking Cut",
+           "no_oa": true,
+           "toward": "target"
+          }
+         ]
+        },
+        {
+         "label": "Guard-Breaking Cut: no Reactions",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Wind-Sheathed Cut: more damage",
+         "costs": [
+          [
+           "resource:named.gale_momentum",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "formula": "pb",
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
      ]
     }
    ],
@@ -559,10 +858,243 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "conducts": [
+    {
+     "family": "saber",
+     "within_ft": 15
+    }
+   ]
   },
   "tianxia.subpath.qi.saber_wind_cultivator.feature.crescent_wind": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             10,
+             3,
+             8
+            ],
+            [
+             11,
+             16,
+             4,
+             8
+            ],
+            [
+             17,
+             20,
+             5,
+             8
+            ]
+           ],
+           "owner_chooses_type": true
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "who": "hostile",
+       "choose": false,
+       "range_from_user": false,
+       "sight": false,
+       "area": {
+        "shape": "cone",
+        "size_ft": 15
+       },
+       "from": [
+        "self",
+        "first",
+        "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+       ],
+       "may_include_first": true,
+       "choice_name": "Crescent Release",
+       "if_harmed": {
+        "least": 2,
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.gale_momentum",
+          "flat": 1
+         }
+        ]
+       }
+      }
+     ],
+     "by": "self",
+     "with": [
+      "saber"
+     ],
+     "once_group": "crescent_release",
+     "limit": "once_per_turn",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      },
+      {
+       "resource_id": "resource:named.gale_momentum",
+       "amount": 1
+      }
+     ],
+     "costless_when": [
+      {
+       "while": "saber_tempest_sovereign"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             10,
+             3,
+             8
+            ],
+            [
+             11,
+             16,
+             4,
+             8
+            ],
+            [
+             17,
+             20,
+             5,
+             8
+            ]
+           ],
+           "owner_chooses_type": true
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "who": "hostile",
+       "choose": false,
+       "range_from_user": false,
+       "sight": false,
+       "area": {
+        "shape": "cone",
+        "size_ft": 15
+       },
+       "from": [
+        "self",
+        "first",
+        "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+       ],
+       "may_include_first": true,
+       "choice_name": "Crescent Release",
+       "if_harmed": {
+        "least": 2,
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.gale_momentum",
+          "flat": 1
+         }
+        ]
+       }
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "once_group": "crescent_release",
+     "limit": "once_per_turn",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      },
+      {
+       "resource_id": "resource:named.gale_momentum",
+       "amount": 1
+      }
+     ],
+     "costless_when": [
+      {
+       "while": "saber_tempest_sovereign"
+      }
+     ]
+    }
+   ],
    "text_sha256": "0a7e56fd941298f5b186fde1c784d22af1a4dd7f55c811bd5260bb4f2f7fa517",
    "modifier": null,
    "cost": [],
@@ -571,113 +1103,29 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You hit with a saber-family weapon, Saber Domain Armament, or saber-delivered cultivation technique"
+    "trigger": null
    },
-   "area": {
-    "shape": "cone",
-    "size_ft": 15
-   },
+   "area": null,
    "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
-   "answers": [
-    {
-     "activation": {
-      "economy": "no_action",
-      "trigger": "You hit with a saber-family weapon",
-      "trigger_reading": {
-       "kind": "own_hit",
-       "where": {
-        "with": [
-         "saber"
-        ]
-       }
-      }
-     },
-     "cost": [
-      [
-       {
-        "resource": "qi",
-        "amount": 2
-       },
-       {
-        "resource": "gale_momentum",
-        "amount": 1
-       }
-      ]
-     ],
-     "use_limit": "once_per_turn",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "slashing",
-          "force"
-         ],
-         "dice": {
-          "count": 3,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           10,
-           3,
-           8
-          ],
-          [
-           11,
-           16,
-           4,
-           8
-          ],
-          [
-           17,
-           20,
-           5,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 5,
-         "direction": "away"
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
-       ]
-      }
-     ],
-     "name": "Crescent Release"
-    }
-   ]
+   "answers": null
   },
   "tianxia.subpath.qi.saber_wind_cultivator.feature.saber_gale_field": {
    "effects": [
     {
      "type": "zone",
      "applies_to": "creatures_in_area",
+     "name": "Saber-Gale Field",
      "duration": "concentration",
+     "follows_owner": true,
      "triggers": [
       {
        "who": "hostile",
@@ -685,6 +1133,7 @@
         "enter",
         "start"
        ],
+       "per_turn": true,
        "effects": [
         {
          "type": "save",
@@ -716,13 +1165,14 @@
              5,
              8
             ]
-           ]
+           ],
+           "owner_chooses_type": true
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
@@ -732,15 +1182,14 @@
           }
          ]
         }
-       ],
-       "per_round": true
+       ]
       }
      ]
     },
     {
      "type": "state",
      "name": "saber_gale_field",
-     "label": "Saber Gale Field",
+     "label": "Saber-Gale Field",
      "applies_to": "self",
      "duration": "concentration",
      "speed_delta": 10,
@@ -750,20 +1199,148 @@
      }
     },
     {
+     "type": "anchor_area",
+     "area": "Saber-Gale Field",
+     "or_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "within_ft": 30
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "duration": "until_end_of_turn",
+       "on": "against you"
+      }
+     ],
+     "by": "self",
+     "on": "enemy",
+     "own_turn": true,
+     "while": "saber_gale_field"
+    },
+    {
      "type": "on_event",
      "event": "own_turn_start",
-     "by": "self",
-     "while": "saber_gale_field",
-     "pool_below": {
-      "resource_id": "resource:named.gale_momentum",
-      "than": 1
-     },
      "effects": [
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.gale_momentum"
+       "resource_id": "resource:named.gale_momentum",
+       "flat": 1
+      },
+      {
+       "type": "choose_effects",
+       "name": "Wind-Following Cut",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Move 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "label": "Wind-Following Cut",
+           "no_oa": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "while": "domain_armament",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "domain_armament",
+           "label": "Move your Domain Armament"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Draw or stow a saber",
+         "effects": [
+          {
+           "type": "handle_item",
+           "applies_to": "self",
+           "ways": [
+            "draw",
+            "stow"
+           ],
+           "with": [
+            "saber"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "pool_below": {
+      "resource_id": "resource:named.gale_momentum",
+      "than": 1
+     },
+     "while": "saber_gale_field"
+    },
+    {
+     "type": "on_event",
+     "event": "delivered",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "effects": [
+        {
+         "type": "deliver",
+         "again": true,
+         "whole": true,
+         "half_dice": true
+        }
+       ],
+       "who": "hostile",
+       "exclude_first": true,
+       "near_my_zone": {
+        "name": "Saber-Gale Field",
+        "within_ft": 15
+       },
+       "range_from_user": false,
+       "sight": false,
+       "choice_name": "Sweeping Delivery"
+      }
+     ],
+     "by": "self",
+     "while": "saber_gale_field",
+     "of": [
+      "conducted"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "sweeping_delivery",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      },
+      {
+       "resource_id": "resource:named.gale_momentum",
+       "amount": 1
       }
      ]
     }
@@ -810,7 +1387,7 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -822,15 +1399,26 @@
     {
      "type": "move_then_attack",
      "distance_ft": "speed",
+     "speed_numerator": 2,
      "no_oa": true,
-     "hostile_spaces": 1,
-     "attack_during": false
+     "hostile_spaces": 9,
+     "weapon_attack": true,
+     "weapon_words": [
+      "saber"
+     ],
+     "strike_passed": "pb",
+     "attack_during": true
     },
     {
      "type": "attack",
      "attack_kind": "weapon",
+     "strike_with": "weapon",
      "count": 1,
      "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true
+      },
       {
        "type": "extra_damage",
        "applies_to": "target",
@@ -839,23 +1427,74 @@
         "force"
        ],
        "dice": {
-        "count": 3,
+        "count": 2,
         "sides": 8
-       }
+       },
+       "owner_chooses_type": true,
+       "on_hit_bonus": null
+      },
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "slashing",
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "owner_chooses_type": true,
+       "on_hit_bonus": null,
+       "first_hit_only": true
+      },
+      {
+       "type": "choose_effects",
+       "name": "Procession Technique Delivery",
+       "count": 1,
+       "allow_decline": true,
+       "later_hits_only": true,
+       "options": [
+        {
+         "label": "Deliver the same technique to it",
+         "costs": [
+          [
+           "resource:core.qi",
+           1
+          ]
+         ],
+         "while": "not ten_thousand_cut",
+         "effects": [
+          {
+           "type": "deliver",
+           "again": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "deliver",
+       "by": [
+        "saber"
+       ],
+       "first_hit_only": true
       },
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.gale_momentum"
+       "resource_id": "resource:named.gale_momentum",
+       "flat": 1
       },
       {
        "type": "choose_effects",
        "name": "Momentum of the Procession",
        "count": 1,
+       "limit": "activation",
+       "allow_decline": true,
        "options": [
         {
-         "label": "Push 10 feet",
+         "label": "Push it 10 feet",
          "effects": [
           {
            "type": "forced_movement",
@@ -867,7 +1506,7 @@
          ]
         },
         {
-         "label": "Knock Prone",
+         "label": "Knock it Prone",
          "effects": [
           {
            "type": "if_size_at_most",
@@ -910,7 +1549,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -918,7 +1557,172 @@
    "weapon_delivery": {
     "kind": "melee",
     "family": "saber"
-   }
+   },
+   "while_active": [
+    {
+     "name": "Hundred-Step Saber Procession with your Domain Armament",
+     "state": "armament_assault",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 6
+       }
+      ]
+     ],
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "no_oa": "all"
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "2*speed",
+       "label": "Hundred-Step Saber Procession",
+       "no_oa": true
+      },
+      {
+       "type": "extra_targets",
+       "count": "pb",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
+         "strike_with": "armament",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "force"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "owner_chooses_type": true,
+           "on_hit_bonus": null,
+           "first_hit_only": true
+          },
+          {
+           "type": "choose_effects",
+           "name": "Procession Technique Delivery",
+           "count": 1,
+           "allow_decline": true,
+           "later_hits_only": true,
+           "options": [
+            {
+             "label": "Deliver the same technique to it",
+             "costs": [
+              [
+               "resource:core.qi",
+               1
+              ]
+             ],
+             "while": "not ten_thousand_cut",
+             "effects": [
+              {
+               "type": "deliver",
+               "again": true
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "deliver",
+           "by": [
+            "armament"
+           ],
+           "first_hit_only": true
+          },
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "resource_id": "resource:named.gale_momentum",
+           "flat": 1
+          },
+          {
+           "type": "choose_effects",
+           "name": "Momentum of the Procession",
+           "count": 1,
+           "limit": "activation",
+           "allow_decline": true,
+           "options": [
+            {
+             "label": "Push it 10 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 10,
+               "direction": "away",
+               "max_size_larger": 1
+              }
+             ]
+            },
+            {
+             "label": "Knock it Prone",
+             "effects": [
+              {
+               "type": "if_size_at_most",
+               "larger": 1,
+               "applies_to": "target",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "prone",
+                 "applies_to": "target",
+                 "duration": "instant"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "who": "hostile",
+       "prefer": "all_hostile",
+       "range_ft": 5,
+       "beside_the_way": true,
+       "range_from_user": false,
+       "sight": false
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "creature_passage"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.witness_note": {
    "text_sha256": "c27af56f34e097210e9a3ec0e4bf43ed24e42e7380489d0c01a8495a87084363",
@@ -1369,85 +2173,186 @@
   },
   "tianxia.subpath.qi.spirit_bow_cultivator.feature.seeking_arrow": {
    "text_sha256": "e0052757e5404c8011a6033f8c4e85f64607fbf720141e344b6fb6cc65260ef7",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "subpaths-review",
-    "targets": [
-     "Spirit Bow"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "type": "spend_resource",
-      "applies_to": "self",
-      "flat": 1,
-      "formula": "none",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:744"
-     }
-    ],
-    "options": [
-     {
-      "label": "Far-Seeking Arrow",
-      "effects": []
-     },
-     {
-      "label": "Cover-Piercing Arrow",
-      "effects": [
-       {
-        "type": "target_cover_ignored",
-        "applies_to": "target",
-        "duration": "this_attack"
-       }
-      ]
-     },
-     {
-      "label": "Blood-Seeking Arrow",
-      "effects": []
-     },
-     {
-      "label": "Revealing Arrow",
-      "effects": [
-       {
-        "type": "deny_invisible",
-        "applies_to": "target",
-        "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:744"
-       }
-      ]
-     },
-     {
-      "label": "Curving Arrow",
-      "effects": []
-     }
-    ]
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "effects": [
+      {
+       "type": "state",
+       "name": "seeking_arrow",
+       "label": "Seeking Arrow used",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Seeking Arrow",
+       "count": 1,
+       "options": [
+        {
+         "label": "Far-Seeking Arrow",
+         "effects": [
+          {
+           "type": "state",
+           "name": "far_seeking",
+           "label": "Far-Seeking Arrow",
+           "applies_to": "self",
+           "duration": "this_attack"
+          }
+         ]
+        },
+        {
+         "label": "Cover-Piercing Arrow",
+         "effects": [
+          {
+           "type": "target_cover_ignored",
+           "applies_to": "target",
+           "duration": "this_attack"
+          }
+         ]
+        },
+        {
+         "label": "Blood-Seeking Arrow",
+         "while_target": "bled",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "attack",
+            "next": true
+           },
+           "on": "this attack",
+           "duration": "this_attack"
+          }
+         ]
+        },
+        {
+         "label": "Revealing Arrow",
+         "effects": [
+          {
+           "type": "state",
+           "name": "revealing_arrow",
+           "label": "Revealing Arrow",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.spirit_bow_cultivator.feature.spirit_bow",
+      "tianxia.subpath.qi.spirit_bow_cultivator.feature.heaven_sundering_arrow"
+     ],
+     "limit": "once_per_turn",
+     "optional": true,
+     "self": "not seeking_arrow",
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.revealing_arrow"
+      },
+      {
+       "type": "deny_invisible",
+       "applies_to": "target",
+       "concealment": true,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.spirit_bow_cultivator.feature.spirit_bow",
+      "tianxia.subpath.qi.spirit_bow_cultivator.feature.heaven_sundering_arrow"
+     ],
+     "self": "revealing_arrow"
+    },
+    {
+     "type": "on_event",
+     "event": "attacked",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.curving_arrow"
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.subpath.qi.spirit_bow_cultivator.feature.spirit_bow",
+      "tianxia.subpath.qi.spirit_bow_cultivator.feature.heaven_sundering_arrow"
+     ],
+     "self": "curving_arrow"
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You make an attack with your Spirit Bow."
+    "trigger": null
    },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "qi"
-     }
-    ]
-   ],
-   "use_limit": "once_per_turn",
+   "cost": null,
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Curving Arrow",
+     "state": "spirit_bow",
+     "unless": "seeking_arrow",
+     "economy": "no_action",
+     "cost": [
+      [
+       {
+        "resource": "qi",
+        "amount": 1
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "seeking_arrow",
+       "label": "Seeking Arrow used",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "state",
+       "name": "curving_arrow",
+       "label": "Curving Arrow: the next shot goes round an obstacle",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "bends": 2
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.spirit_bow_cultivator.feature.piercing_shot": {
    "text_sha256": "7b9adaf48f47ecb402e15664c31526b40c195d9adc211b9d3180aa7866b3e3e8",
@@ -8000,15 +8905,26 @@
    },
    "effects": [
     {
+     "type": "zone",
+     "applies_to": "area",
+     "name": "Seed Sword",
+     "leash_ft": 30,
+     "at_once": 1,
+     "visual": {
+      "material": "metal"
+     }
+    },
+    {
      "type": "state",
      "name": "seed_sword_released",
-     "label": "Seed Sword Released",
+     "label": "Seed Sword",
      "applies_to": "self",
      "duration": "until_removed"
     }
    ],
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 30
    },
    "cost": [],
    "duration": {
@@ -8020,18 +8936,26 @@
    "while_active": [
     {
      "name": "Seed-Sword Attack",
+     "state": "seed_sword_released",
      "economy": "bonus_action",
      "range": {
       "kind": "feet",
-      "feet": 35
+      "feet": 5
      },
      "target": {
+      "kind": "enemy",
       "text": "One creature within 5 feet of the Seed Sword"
      },
      "effects": [
       {
+       "type": "origin_choice",
+       "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed",
+       "only": true,
+       "moves_ft": 20
+      },
+      {
        "type": "attack",
-       "attack_kind": "cultivation_ranged",
+       "attack_kind": "cultivation_melee",
        "count": 1,
        "on_hit": [
         {
@@ -8045,265 +8969,1138 @@
           "count": 1,
           "sides": 6
          },
-         "formula": "key_ability_modifier"
+         "formula": "key_ability_modifier",
+         "owner_chooses_type": true
         }
        ]
       }
      ]
+    },
+    {
+     "name": "Move the Seed Sword",
+     "state": "seed_sword_released",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed",
+       "distance_ft": 20,
+       "choice": "seed_sword",
+       "label": "Move the Seed Sword"
+      }
+     ]
     }
-   ]
+   ],
+   "area": {
+    "shape": "cube",
+    "size_ft": 5
+   }
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_intent": {
    "text_sha256": "82ab414dcfd124a6d6a7962e3e7a53118a08c2017927d5dd9d9d192a701fe49e",
-   "effects": [],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "subpaths-review",
-    "targets": [
-     "Sword Seed",
-     "Domain Armament Attack"
-    ],
-    "scope": "named",
-    "scope_filter": {
-     "weapon_groups": [
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sword Intent",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Dread: Frightened",
+         "effects": [
+          {
+           "type": "state",
+           "name": "dread_intent",
+           "label": "Dread Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "severing_intent",
+            "arresting_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "immune_to": "frightened",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "save",
+             "ability": "wis",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "frightened",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Severing: no Reactions, weaker Concentration",
+         "effects": [
+          {
+           "type": "state",
+           "name": "severing_intent",
+           "label": "Severing Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "arresting_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "concentration",
+              "next": true
+             },
+             "on": "its next Concentration save",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Arresting: slower",
+         "effects": [
+          {
+           "type": "state",
+           "name": "arresting_intent",
+           "label": "Arresting Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "severing_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Displacing: push or pull",
+         "effects": [
+          {
+           "type": "state",
+           "name": "displacing_intent",
+           "label": "Displacing Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "severing_intent",
+            "arresting_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Displacing Intent",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Push it 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull it 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "choose_effects",
+             "name": "Displacing Intent",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Push it 5 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 5,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull it 5 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 5,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Exposing: nowhere to hide",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "state",
+             "name": "exposing_intent",
+             "label": "Exposing Intent",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "ends": [
+              "dread_intent",
+              "severing_intent",
+              "arresting_intent",
+              "displacing_intent"
+             ],
+             "rule": {
+              "no_benefit_from": [
+               "invisible",
+               "hidden",
+               "obscured"
+              ],
+              "against_source": true
+             }
+            },
+            {
+             "type": "state",
+             "name": "exposed_to_swords",
+             "label": "Exposed to swords",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "state",
+             "name": "exposing_intent",
+             "label": "Exposing Intent",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "ends": [
+              "dread_intent",
+              "severing_intent",
+              "arresting_intent",
+              "displacing_intent"
+             ],
+             "rule": {
+              "no_benefit_from": [
+               "invisible"
+              ],
+              "against_source": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "with": [
       "sword"
      ],
-     "aspect_ids": [
+     "limit": "once_per_turn",
+     "once_group": "sword_intent",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ],
+     "costless_when": [
+      {
+       "while": "perfected_sword_array"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sword Intent",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Dread: Frightened",
+         "effects": [
+          {
+           "type": "state",
+           "name": "dread_intent",
+           "label": "Dread Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "severing_intent",
+            "arresting_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "immune_to": "frightened",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "save",
+             "ability": "wis",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "frightened",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Severing: no Reactions, weaker Concentration",
+         "effects": [
+          {
+           "type": "state",
+           "name": "severing_intent",
+           "label": "Severing Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "arresting_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "concentration",
+              "next": true
+             },
+             "on": "its next Concentration save",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Arresting: slower",
+         "effects": [
+          {
+           "type": "state",
+           "name": "arresting_intent",
+           "label": "Arresting Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "severing_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Displacing: push or pull",
+         "effects": [
+          {
+           "type": "state",
+           "name": "displacing_intent",
+           "label": "Displacing Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "severing_intent",
+            "arresting_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Displacing Intent",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Push it 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull it 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "choose_effects",
+             "name": "Displacing Intent",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Push it 5 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 5,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull it 5 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 5,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Exposing: nowhere to hide",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "state",
+             "name": "exposing_intent",
+             "label": "Exposing Intent",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "ends": [
+              "dread_intent",
+              "severing_intent",
+              "arresting_intent",
+              "displacing_intent"
+             ],
+             "rule": {
+              "no_benefit_from": [
+               "invisible",
+               "hidden",
+               "obscured"
+              ],
+              "against_source": true
+             }
+            },
+            {
+             "type": "state",
+             "name": "exposed_to_swords",
+             "label": "Exposed to swords",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "state",
+             "name": "exposing_intent",
+             "label": "Exposing Intent",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "ends": [
+              "dread_intent",
+              "severing_intent",
+              "arresting_intent",
+              "displacing_intent"
+             ],
+             "rule": {
+              "no_benefit_from": [
+               "invisible"
+              ],
+              "against_source": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_array_field",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.twin_sword_refinement"
+     ],
+     "limit": "once_per_turn",
+     "once_group": "sword_intent",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ],
+     "costless_when": [
+      {
+       "while": "perfected_sword_array"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Sword Intent",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Dread: Frightened",
+         "effects": [
+          {
+           "type": "state",
+           "name": "dread_intent",
+           "label": "Dread Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "severing_intent",
+            "arresting_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "immune_to": "frightened",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "save",
+             "ability": "wis",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "frightened",
+               "applies_to": "target",
+               "duration": "until_start_of_your_next_turn"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN",
+               "duration": "until_start_of_next_turn"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Severing: no Reactions, weaker Concentration",
+         "effects": [
+          {
+           "type": "state",
+           "name": "severing_intent",
+           "label": "Severing Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "arresting_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "concentration",
+              "next": true
+             },
+             "on": "its next Concentration save",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Arresting: slower",
+         "effects": [
+          {
+           "type": "state",
+           "name": "arresting_intent",
+           "label": "Arresting Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "severing_intent",
+            "displacing_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -5,
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Displacing: push or pull",
+         "effects": [
+          {
+           "type": "state",
+           "name": "displacing_intent",
+           "label": "Displacing Intent",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn",
+           "ends": [
+            "dread_intent",
+            "severing_intent",
+            "arresting_intent",
+            "exposing_intent"
+           ]
+          },
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Displacing Intent",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Push it 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull it 10 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 10,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "choose_effects",
+             "name": "Displacing Intent",
+             "count": 1,
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "Push it 5 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 5,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Pull it 5 feet",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": 5,
+                 "direction": "toward"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Exposing: nowhere to hide",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "state",
+             "name": "exposing_intent",
+             "label": "Exposing Intent",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "ends": [
+              "dread_intent",
+              "severing_intent",
+              "arresting_intent",
+              "displacing_intent"
+             ],
+             "rule": {
+              "no_benefit_from": [
+               "invisible",
+               "hidden",
+               "obscured"
+              ],
+              "against_source": true
+             }
+            },
+            {
+             "type": "state",
+             "name": "exposed_to_swords",
+             "label": "Exposed to swords",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "state",
+             "name": "exposing_intent",
+             "label": "Exposing Intent",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "ends": [
+              "dread_intent",
+              "severing_intent",
+              "arresting_intent",
+              "displacing_intent"
+             ],
+             "rule": {
+              "no_benefit_from": [
+               "invisible"
+              ],
+              "against_source": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "aspects": [
       "tianxia.aspect.sword"
      ],
-     "attacks_only": true
+     "technique": true,
+     "limit": "once_per_turn",
+     "once_group": "sword_intent",
+     "optional": true,
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ],
+     "costless_when": [
+      {
+       "while": "perfected_sword_array"
+      }
+     ]
     },
-    "when": "hit",
-    "optional": true,
-    "limit": "once_per_turn",
-    "group": "",
-    "precondition": "Spend 1 Qi",
-    "effects": [],
-    "options": [
-     {
-      "label": "Dread Intent",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "condition",
-          "applies_to": "target",
-          "condition": "frightened",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ],
-        "on_success": [
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Severing Intent",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         },
-         {
-          "roll_target": {
-           "kind": "concentration",
-           "next": true,
-           "preview": {
-            "kind": "save",
-            "group": "its next concentration saving throw"
-           }
-          },
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "its next Concentration saving throw",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ],
-        "on_success": [
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Arresting Intent",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -15,
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ],
-        "on_success": [
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -5,
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Displacing Intent: push",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 10
-         }
-        ],
-        "on_success": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 5
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Displacing Intent: pull",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 10,
-          "direction": "toward"
-         }
-        ],
-        "on_success": [
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 5,
-          "direction": "toward"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Exposing Intent",
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "target",
-        "ability": "wis",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "deny_invisible",
-          "applies_to": "target"
-         },
-         {
-          "roll_target": null,
-          "type": "advantage",
-          "applies_to": "self",
-          "on": "the next sword attack against it before your next turn",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ],
-        "on_success": [
-         {
-          "type": "deny_invisible",
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_next_turn"
-          }
-         }
-        ]
-       }
-      ]
-     }
-    ]
-   },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "actor",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "this attack",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.exposed_to_swords"
+      }
+     ],
+     "by": "team",
+     "on": "enemy",
+     "subject": "exposed_to_swords",
+     "with": [
+      "sword"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "actor",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "this attack",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.exposed_to_swords"
+      }
+     ],
+     "by": "team",
+     "on": "enemy",
+     "subject": "exposed_to_swords",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_array_field",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.ten_thousand_swords_return_to_origin",
+      "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.twin_sword_refinement"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "aimed",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "actor",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "on": "this attack",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "state.exposed_to_swords"
+      }
+     ],
+     "by": "team",
+     "on": "enemy",
+     "subject": "exposed_to_swords",
+     "aspects": [
+      "tianxia.aspect.sword"
+     ]
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": "You hit a creature with a Seed-Sword Attack, Sword Domain Armament Attack, weapon attack using your bound Seed Sword, Qi-powered sword technique, or weapon-delivered technique delivered through a qualifying sword."
+    "trigger": null
    },
-   "cost": [
-    [
-     {
-      "amount": 1,
-      "amount_formula": null,
-      "resource": "qi"
-     }
-    ]
-   ],
-   "use_limit": "once_per_turn",
+   "cost": [],
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_array_field": {
    "text_sha256": "99333e5a4676b8e54fa3417d43dc6c7528189641a7c5e5f4ae5d9c0ec9ae7536",
    "effects": [
     {
      "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Sword Array Field",
+     "duration": "concentration",
      "triggers": [
       {
        "on": [
@@ -8311,36 +10108,25 @@
         "start"
        ],
        "who": "hostile",
+       "per_turn": true,
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
-         "recipient_text": "A hostile creature makes a Dexterity saving throw when it enters for the first time during a turn or starts there.",
          "ability": "dex",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "slashing",
             "force"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "model_v2",
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
            "dice_by_cl": [
             [
              1,
@@ -8354,92 +10140,58 @@
              4,
              8
             ]
-           ]
+           ],
+           "owner_chooses_type": true
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "model_v2"
-          }
-         ],
-         "origin": "model_v2"
-        }
-       ]
-      },
-      {
-       "who": "hostile",
-       "on": [
-        "leave"
-       ],
-       "effects": [
-        {
-         "type": "attack",
-         "attack_kind": "cultivation_ranged",
-         "count": 1,
-         "on_hit": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "slashing",
-            "force"
-           ],
-           "dice": {
-            "count": 1,
-            "sides": 8
-           },
-           "formula": "key_ability_modifier",
-           "dice_by_cl": [
-            [
-             1,
-             12,
-             1,
-             8
-            ],
-            [
-             13,
-             16,
-             2,
-             8
-            ],
-            [
-             17,
-             20,
-             3,
-             8
-            ]
-           ]
+           "applies_to": "target"
           }
          ]
         }
-       ],
-       "willing": true
+       ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "sword_array_field",
+     "label": "Sword Array Field",
+     "applies_to": "self",
+     "duration": "concentration",
+     "rule": {
+      "leash_ft": 60
+     },
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_array_field",
+      "anywhere": true,
+      "aspect": [
+       "tianxia.aspect.sword"
+      ]
+     }
+    },
+    {
+     "type": "state",
+     "name": "sword_paths",
+     "label": "Sword paths",
+     "applies_to": "self",
+     "duration": "concentration",
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+      "aspect": [
+       "tianxia.aspect.sword"
+      ]
+     }
     }
    ],
    "duration": {
@@ -8487,7 +10239,188 @@
      }
     ]
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Move your sword inside the field",
+     "economy": "no_action",
+     "state": "sword_array_field",
+     "use_limit": "once_per_turn",
+     "activation": {
+      "needs": [
+       "domain_armament"
+      ]
+     },
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+       "distance_ft": 60,
+       "choice": "domain_armament",
+       "label": "Move your Domain Armament",
+       "inside": "sword array field"
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "name": "Array Pursuit",
+     "use_limit": "once_per_round",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "The creature that leaves"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_array_field",
+       "anywhere": true,
+       "only": true
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           12,
+           1,
+           8
+          ],
+          [
+           13,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "owner_chooses_type": true
+        }
+       ]
+      }
+     ],
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A hostile creature willingly leaves the field",
+      "trigger_reading": [
+       {
+        "kind": "leaves_space",
+        "range_ft": 1000,
+        "requires_sight": false,
+        "where": {
+         "by": "enemy",
+         "actor": "inside sword array field",
+         "leaving": "sword array field"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "Array Pursuit: it teleported",
+     "use_limit": "once_per_round",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "text": "The creature that leaves"
+     },
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_array_field",
+       "anywhere": true,
+       "only": true
+      },
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "dice_by_cl": [
+          [
+           1,
+           12,
+           1,
+           8
+          ],
+          [
+           13,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           20,
+           3,
+           8
+          ]
+         ],
+         "owner_chooses_type": true
+        }
+       ]
+      }
+     ],
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A hostile creature teleports out of the field",
+      "trigger_reading": [
+       {
+        "kind": "teleported",
+        "range_ft": 1000,
+        "requires_sight": false,
+        "where": {
+         "subject": "left sword array field"
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.tradition.spirit.candlemaker.feature.wick_of_the_self": {
    "text_sha256": "4c4ce3058de776ed6b554e124575bb0f2255d8a03923c5bf0540b60aa5b9715e",

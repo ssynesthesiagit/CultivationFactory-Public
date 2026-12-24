@@ -121,7 +121,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             actions.append(ActionDefinition(source_definition_id=action_id, display_name=name, owner_id=entity_id,
                                             economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
                                             range_ft=int(attack.get("range_ft") or attack.get("reach_ft") or 5), parameters=params))
-    for special in creature.get("specials") or []:
+    for special in (special for row in (creature, *extra) for special in row.get("specials") or []):
         # An action of the creature's own that is not an attack (the Crane's Painted Passage, combat/ext/painting_forms.py):
         # for a player's menu, the built-in AI does not use it.
         actions.append(ActionDefinition(
@@ -152,8 +152,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                           "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]},
                           "effects": [{"type": "damage_modifier", "dice": {"count": guard_count, "sides": guard_sides},
                                        "formula": str(guard.get("bonus") or "pb")}]})
-    innate = creature.get("innate_reaction")
-    if innate:
+    for innate in [row["innate_reaction"] for row in (creature, *extra) if row.get("innate_reaction")]:
         # A creature's own always-on Reaction, not gated behind a commanded "Guard" action (ironroot 2026-09-28:
         # the Bone Guard's "Guard the Sovereign" -- "When you or an ally within 5 feet of the Bone Guard is
         # targeted by an attack, impose Disadvantage on that attack roll" -- needs no command to be active).
@@ -184,7 +183,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         passives.append({"feature_id": f"summon.{group}.mundane", "name": f"{creature['name']} ignores mundane attacks", "block": "defense",
                          "kind": "immunity", "damage_types": ["BLUDGEONING", "PIERCING", "SLASHING"], "amount": 0, "mundane_only": True,
                          "attacks_only": True, "martial_focus": False, "immune_below_cl": 0, "attack_kinds": [], "melee_only": False})
-    resist = [str(kind).upper() for kind in creature.get("resist_damage") or []]
+    resist = [str(kind).upper() for row in (creature, *extra) for kind in row.get("resist_damage") or []]
     if resist:
         # A creature block may print its resistances as nonmagical-only ("resist_mundane_only");
         # absent keeps the resistance against every source, as before.
@@ -305,7 +304,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         if source.get("name"):
             creature = {**creature, "name": source["name"]}
         most = max([_value(source.get("count", 1), names), *(row.get("count", 0) for row in source.get("limit") or [] if row.get("ability") in owned)]) \
-            + sum(row.get("plus", 0) for row in source.get("limit") or [] if row.get("ability") in owned)
+            + sum(row.get("plus", 0) for row in [*(source.get("limit") or []), *(source.get("beyond_control") or [])] if row.get("ability") in owned)
         count = max(0, min(most, int(counts.get(key, most))))
         groups.append((key, source_id, source, creature, count))
         options["groups"].append({"group": key, "name": creature["name"], "count": count, "max": most,
@@ -315,7 +314,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             summoning[source_id] = {"group": key, "concentration": bool(source.get("concentration")),
                                     **({"placement_range_ft": int(source["range_ft"])}
                                        if source.get("choose_visible_space") and (count == 1 or source.get("limit")) else {})}
-    groups = _within_control_limits(groups, table, names, counts, options)
+    groups = _within_control_limits(groups, table, names, counts, options, owned)
     if _tamer(ids, mechanics, table.get("tamer_talents") or []):
         chosen = plan["beasts"] if "beasts" in plan else (table.get("tamer_default") or [])
         room = max(1, pb) + sum(_value(row["plus"], names) for row in table["sources"]["tamer"]["room"] if row["ability"] in owned)
@@ -336,7 +335,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     trained = "tianxia.talent.beastmastery.lookout_mount_training" in owned  # 07_beastmastery.md, Mount Training
     riding = trained or "BEASTMASTERY_BASE_RIDER_PACKAGE" in owned
     for key, source_id, source, creature, count in groups:
-        extra = [row for row_id, row in (table.get("improvements") or {}).items() if row_id in owned and row.get("creature") in (key, source.get("family"))]
+        extra = [row for row_id, row in (table.get("improvements") or {}).items() if row_id in owned and {*([row["creature"]] if isinstance(row["creature"], str) else row["creature"])} & {key, source.get("family"), source.get("kin")}]
         for index in range(max(0, count)):
             entity_id = f"{owner_id}.summon.{key}.{index + 1}"
             bundle = _creature_bundle(owner_id=owner_id, short=short, entity_id=entity_id, group=key, creature=creature,
@@ -360,14 +359,14 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
 
 def _within_control_limits(groups: list[tuple[str, str, dict[str, Any], dict[str, Any], int]], table: dict[str, Any],
                            names: dict[str, int], counts: dict[str, Any],
-                           options: dict[str, Any]) -> list[tuple[str, str, dict[str, Any], dict[str, Any], int]]:
+                           options: dict[str, Any], owned: set[str]) -> list[tuple[str, str, dict[str, Any], dict[str, Any], int]]:
     """General seam (rider lane C14, BLOCKED_CENSUS.md row 26): groups whose source names a shared ``control`` pool
     (summons.json "control_limits": {"death": {"limit": "pb"}}) share it -- each creature costs its source's ``load``
     (Death: "Your Death Control Limit equals your Proficiency Bonus ... Corpse Servant: 1 Control Load ... Grave Formation:
     3"; "You cannot willingly exceed your Death Control Limit"). The owner's own counts (the sheet plan) are kept first, in
     the table's order, as far as the pool allows; the other groups then fill what is left, the heaviest asset first (one Grave
     Formation before a fourth Corpse Servant). Groups without ``control`` are untouched, and a pool with a single group gives
-    exactly the counts it gave before."""
+    exactly the counts it gave before. A source's ``beyond_control`` ([{"ability", "plus"}]) are creatures of its own that load nothing."""
     limits = table.get("control_limits") or {}
     pools = {str(source["control"]) for _key, _sid, source, _creature, _count in groups if source.get("control")}
     if not pools:
@@ -381,8 +380,9 @@ def _within_control_limits(groups: list[tuple[str, str, dict[str, Any], dict[str
         for index in [*explicit, *rest]:
             key, source_id, source, creature, count = out[index]
             load = max(1, int(source.get("load") or 1))
-            fits = min(count, max(0, left) // load)
-            left -= min(fits * load, left)
+            free = sum(row["plus"] for row in source.get("beyond_control") or [] if row["ability"] in owned)
+            fits = min(count, max(0, left) // load + free)
+            left -= min(max(0, fits - free) * load, left)
             out[index] = (key, source_id, source, creature, fits)
         for row in options["groups"]:
             match = next((entry for entry in out if entry[0] == row["group"] and entry[2].get("control") == pool), None)
@@ -713,6 +713,12 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
     ``beside`` = (that place, feet), fresh. ``held_by``: the ability whose Concentration keeps it here ("it disappears when Paper Heaven ends").
     Calling one that is already out calls it again ("only one Painted Beast may be active at a time")."""
     arrived: list[str] = []
+    from .history_feed import note
+    from .typed_executor import condition_rules
+
+    if any(rule.get("no_summoning") for rule in condition_rules(owner)):
+        note(engine, source_id, owner, f"{owner.display_name} cannot summon anything now.")
+        return arrived
     for creature in called(engine, owner, group):
         if destination is not None and not arrived:
             from .cell_placement import legal

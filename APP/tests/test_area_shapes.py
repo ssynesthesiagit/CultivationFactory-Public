@@ -93,7 +93,7 @@ class _Grid:
 
 class _Actor:
     def __init__(self, entity_id, team_id, x, y, active=True):
-        self.entity_id, self.team_id, self.position, self.active = entity_id, team_id, Position(x=x, y=y), active
+        self.entity_id, self.team_id, self.position, self.active, self.conditions = entity_id, team_id, Position(x=x, y=y), active, {}
 
 
 class _State:

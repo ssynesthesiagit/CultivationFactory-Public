@@ -2,14 +2,12 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "insight.mountain-core-stability": {
-   "text_sha256": "0374fc633c8ce2f3789035665404336bd8f5ad3f743f78e316a89fefcccda680",
+   "effects": [],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "source": "reviewed_final"
    },
-   "effects": [],
-   "options": null,
-   "modifier": null,
    "range": null,
    "area": null,
    "cost": [],
@@ -19,23 +17,43 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "text_sha256": "0374fc633c8ce2f3789035665404336bd8f5ad3f743f78e316a89fefcccda680",
+   "automation_coverage": "FULL"
   },
   "insight.storm-eye-meditation": {
-   "text_sha256": "0391386b063d0f0d17577a2121b54d51c222d6a1c9170b51847a1e950380510a",
    "effects": [
     {
      "type": "path_passive",
      "kind": "save_advantage",
      "against": [
       "forced_movement",
-      "prone"
-     ],
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:2576"
+      "prone",
+      "wind",
+      "weather",
+      "category:wind",
+      "category:weather"
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "moves": true,
+     "spent": "resource:core.qi",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
     }
    ],
-   "options": [],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -54,8 +72,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
-   "weapon_delivery": null
+   "text_sha256": "0391386b063d0f0d17577a2121b54d51c222d6a1c9170b51847a1e950380510a",
+   "weapon_delivery": null,
+   "automation_coverage": "FULL"
   },
   "insight.solar-heart": {
    "effects": [
@@ -124,6 +145,25 @@
           "next": true,
           "against": [
            "possessed"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "if_condition",
+       "condition": "corrupt*",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "corrupt*"
           ]
          },
          "duration": "until_end_of_your_next_turn"
@@ -202,6 +242,117 @@
          "duration": "until_end_of_your_next_turn"
         }
        ]
+      },
+      {
+       "type": "if_condition",
+       "condition": "corrupt*",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "corrupt*"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "by": "self",
+     "on": "team",
+     "aspects": [
+      "tianxia.aspect.radiance"
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      },
+      {
+       "type": "if_condition",
+       "condition": "charmed",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "charmed"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "if_condition",
+       "condition": "frightened",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "frightened"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "if_condition",
+       "condition": "possessed",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "possessed"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "if_condition",
+       "condition": "corrupt*",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "corrupt*"
+          ]
+         },
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
       }
      ]
     }
@@ -226,7 +377,7 @@
    "min_cp_cost": null,
    "text_sha256": "356adcc53b126c8037071e8fbaeeddc1ace79873bfaaf2471ec6cabc4cbc04f6",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.reeling-immortal-adept": {
    "effects": [
@@ -276,9 +427,25 @@
    "automation_coverage": "FULL"
   },
   "insight.unyielding-grip": {
-   "text_sha256": "7f0760b04e9e6d3f484b9c13a3ef660d2b12d74a36d45ecaa60c9b30be642f98",
-   "effects": [],
-   "options": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "escape_failed",
+     "on": "self",
+     "to": "actor",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -297,9 +464,11 @@
    },
    "target": null,
    "after": null,
+   "options": [],
    "min_cp_cost": null,
+   "text_sha256": "7f0760b04e9e6d3f484b9c13a3ef660d2b12d74a36d45ecaa60c9b30be642f98",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.wrestling-body-adept": {
    "effects": [
@@ -432,7 +601,150 @@
    "min_cp_cost": null,
    "text_sha256": "517faaf099e37e56463779979da02ed5af6ab06a845cc343374b3cce7b3008df",
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Containment Mode",
+        "area": {
+         "shape": "sphere",
+         "size_ft": 10
+        },
+        "effects": [
+         {
+          "type": "zone",
+          "name": "Containment Mode",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "one_minute",
+          "inside": [
+           {
+            "id": "containment",
+            "who": "ally",
+            "name": "Containment Mode",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "disease",
+               "diseased",
+               "poison",
+               "poisoned",
+               "damage:poison"
+              ]
+             }
+            },
+            "reading": "Allies inside have Advantage on saves against disease and poison."
+           }
+          ]
+         }
+        ],
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
+       },
+       {
+        "label": "Outbreak Mode",
+        "area": {
+         "shape": "sphere",
+         "size_ft": 10,
+         "printed_recipient_seal": {
+          "inclusive": false,
+          "other_creatures": false,
+          "chosen": false,
+          "payload_scopes": {
+           "79aa53a9c8f99353e615ddd2b2d58583962b77fcb853951f2db0a72e44c54cff": "hostile"
+          },
+          "cues": {
+           "enemy": true,
+           "allies": false,
+           "choice": false,
+           "in_area": true,
+           "self": false
+          }
+         }
+        },
+        "effects": [
+         {
+          "type": "zone",
+          "name": "Outbreak Mode",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "save",
+              "ability": "con",
+              "applies_to": "enemies_in_area",
+              "on_fail": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "necrotic",
+                 "poison",
+                 "psychic"
+                ],
+                "dice": {
+                 "count": 1,
+                 "sides": 8
+                },
+                "dice_by_cl": [
+                 [
+                  1,
+                  4,
+                  1,
+                  8
+                 ],
+                 [
+                  5,
+                  14,
+                  3,
+                  8
+                 ],
+                 [
+                  15,
+                  20,
+                  4,
+                  8
+                 ]
+                ]
+               },
+               {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "sickened",
+                "duration": "until_start_of_next_turn"
+               }
+              ],
+              "on_success": [
+               {
+                "type": "half_damage",
+                "applies_to": "target"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "insight.plague-physician": {
    "effects": [],

@@ -1533,7 +1533,7 @@ class TabletopService:
             if parameters.get("attack_modifier_setting"):
                 spec = parameters["attack_modifier_setting"]
                 from .critical_attacks import chosen
-                selected = chosen(actor, spec["family"], spec["modifier"])
+                selected = chosen(actor, spec["family"], {"id": spec["modifier"]})
                 active = bool(selected["on"]) if spec["field"] == "on" else selected.get(spec["field"]) == spec["value"]
                 if spec["field"] == "on":
                     active = any(row["on"] for entry in entries for row in entry.get("modifiers") or []

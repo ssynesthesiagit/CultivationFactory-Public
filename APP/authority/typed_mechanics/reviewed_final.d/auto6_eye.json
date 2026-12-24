@@ -302,8 +302,13 @@
       "hiding_denied": [
        "visual_concealment",
        "sound_reliance"
-      ]
+      ],
+      "loses_cover": true
      }
+    },
+    {
+     "type": "read_creature",
+     "applies_to": "target"
     },
     {
      "type": "on_event",
@@ -316,7 +321,8 @@
         "count": 5,
         "sides": 10
        },
-       "on_hit_bonus": null
+       "on_hit_bonus": null,
+       "inherit_damage_type": true
       }
      ],
      "by": "self",
@@ -333,11 +339,6 @@
      "type": "remove_condition",
      "applies_to": "target",
      "condition": "hidden"
-    },
-    {
-     "type": "target_cover_ignored",
-     "applies_to": "target",
-     "duration": "one_minute"
     },
     {
      "type": "target_resistance_ignored",
@@ -417,16 +418,17 @@
     "kind": "feet"
    },
    "cost": [],
-   "use_limit": "text:once per week",
+   "use_limit": "once_per_week",
    "duration": {
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
    },
    "target": {
-    "text": "one creature"
+    "kind": "enemy",
+    "text": "One creature"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -458,26 +460,14 @@
    "mechanic_id": "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#meridian_seeking_ledger",
    "text_sha256": "6b6e878f4ac8e09d2651246029244f56943a593a54b008f303582cfb570d8e8d",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Analyze"
-    ],
-    "when": "success"
-   },
+   "modifier": null,
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "button": true
    },
    "cost": [],
    "duration": {
@@ -485,7 +475,60 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "use_limit": "once_per_long_rest",
+   "range": {
+    "kind": "feet",
+    "feet": 60
+   },
+   "target": {
+    "kind": "ally",
+    "text": "One willing creature"
+   },
+   "options": [
+    {
+     "label": "+2 to hit your Analyzed foes",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "attack",
+       "duration": "until_long_rest",
+       "facing": "marked Analyzed",
+       "amount": 2,
+       "consume": "until_expiry"
+      }
+     ]
+    },
+    {
+     "label": "+2 AC against your Analyzed foes",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "attacked",
+       "duration": "until_long_rest",
+       "facing": "marked Analyzed",
+       "amount": 2,
+       "consume": "until_expiry"
+      }
+     ]
+    },
+    {
+     "label": "Advantage on its first save against one",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "save",
+       "duration": "until_long_rest",
+       "facing": "marked Analyzed",
+       "mode": "ADVANTAGE",
+       "consume": "next"
+      }
+     ]
+    }
+   ]
   }
  }
 }

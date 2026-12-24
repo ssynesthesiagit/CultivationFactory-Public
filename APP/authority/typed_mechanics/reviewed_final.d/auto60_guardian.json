@@ -91,7 +91,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": "text:once per week",
+   "use_limit": "once_per_week",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -99,7 +99,7 @@
    },
    "target": null,
    "text_sha256": "47e5cd3482351e8ed9f9b43fe083f7c88db39ae172a60964067a5cfe68a72c8d",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -121,6 +121,33 @@
        "type": "redirect_damage_to_self",
        "resisted": true,
        "leaves": 1
+      }
+     ],
+     "name": "One Body Before Heaven: another ally"
+    },
+    {
+     "name": "One Body Before Heaven: their conditions",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "The blow would put a condition on an ally",
+      "trigger_reading": {
+       "kind": "ally_condition_gained",
+       "range_ft": 60,
+       "where": {
+        "while": "one_body_before_heaven",
+        "by": "enemy"
+       }
+      }
+     },
+     "free": true,
+     "after": "condition_applied",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "ally",
+       "select": "any",
+       "latest": true,
+       "on_success": "take"
       }
      ]
     }

@@ -19,7 +19,8 @@
      "pushed": true,
      "least": 10,
      "limit": "once_per_turn",
-     "optional": true
+     "optional": true,
+     "once_group": "brutal_momentum"
     },
     {
      "type": "on_event",
@@ -36,7 +37,8 @@
      "on": "enemy",
      "condition": "prone",
      "limit": "once_per_turn",
-     "optional": true
+     "optional": true,
+     "once_group": "brutal_momentum"
     },
     {
      "type": "on_event",
@@ -52,11 +54,15 @@
      "by": "self",
      "on": "enemy",
      "limit": "once_per_turn",
-     "optional": true
+     "optional": true,
+     "once_group": "brutal_momentum"
     },
     {
      "type": "on_event",
-     "event": "effect_ended",
+     "event": "escaped",
+     "by": "self",
+     "limit": "once_per_turn",
+     "optional": true,
      "effects": [
       {
        "type": "move_without_provoking",
@@ -65,14 +71,14 @@
        "optional": true
       }
      ],
-     "on": "self",
-     "condition": "grappled",
-     "limit": "once_per_turn",
-     "optional": true
+     "once_group": "brutal_momentum"
     },
     {
      "type": "on_event",
-     "event": "effect_ended",
+     "event": "structure_destroyed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "optional": true,
      "effects": [
       {
        "type": "move_without_provoking",
@@ -81,10 +87,7 @@
        "optional": true
       }
      ],
-     "on": "self",
-     "condition": "restrained",
-     "limit": "once_per_turn",
-     "optional": true
+     "once_group": "brutal_momentum"
     }
    ],
    "modifier": null,
@@ -109,7 +112,7 @@
    "min_cp_cost": null,
    "text_sha256": "0bb81478d7e3991f0480dd2c8816f056f1f6d3e91722599c646f02f09a28064b",
    "prerequisite": "Body Refining, CL8+",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.ancestral-bloodline-awakening": {
    "effects": [
@@ -135,6 +138,28 @@
       }
      ],
      "pick": "demon"
+    },
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "fox_gift",
+       "applies_to": "self",
+       "condition_data": {
+        "label": "Fox Gift",
+        "rule": {
+         "check_bonus": {
+          "$pick_2": "proficiency"
+         }
+        }
+       },
+       "duration": "until_removed"
+      }
+     ],
+     "pick": "fox"
     }
    ],
    "modifier": null,
@@ -159,7 +184,7 @@
    "min_cp_cost": null,
    "text_sha256": "a967d3a05886c01e046850672952c14be43de9b97c96ebfe89c68c7035ac5f7b",
    "prerequisite": "A recorded bloodline source gained through discovered heritage, absorbed ancestral essence, bloodline event, or another explicit Source Rule",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -289,15 +314,97 @@
    ]
   },
   "insight.borrowed-golden-form": {
-   "text_sha256": "a847749cda91f65d2dbc219205ce6bc9f98334ff6db2b5e7111b03a689f159a2",
    "effects": [
     {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "pool_below": {
+      "resource_id": "resource:core.qi",
+      "than": "pb"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "flat": 1,
+       "formula": "none"
+      }
+     ],
+     "while": "borrowed_stable"
+    },
+    {
      "type": "path_passive",
-     "kind": "borrowed_golden_form",
-     "evidence": "APP/authority/bible/05_cultivation_insights/01_path_and_general_insights.md:1540"
+     "kind": "drain_reduction",
+     "resource_id": "resource:core.qi",
+     "times_pb": 1,
+     "while": "borrowed_stable"
+    },
+    {
+     "type": "on_event",
+     "event": "technique_paid",
+     "by": "self",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Circulating Golden Core",
+       "count": 1,
+       "result": "was the subject of your Qi technique",
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Shift 5 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Step around a foe within reach",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 15,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "Move your Domain Armament 10 feet",
+         "effects": [
+          {
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+           "distance_ft": 10,
+           "choice": "circulating_armament",
+           "label": "Circulating Golden Core"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "while": "borrowed_circulating"
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "bonus_action",
@@ -307,7 +414,14 @@
    },
    "range": null,
    "area": null,
-   "cost": [],
+   "cost": [
+    [
+     {
+      "resource": "qi",
+      "amount": 4
+     }
+    ]
+   ],
    "use_limit": "once_per_scene",
    "duration": {
     "kind": "special",
@@ -317,19 +431,186 @@
    },
    "target": "self",
    "after": null,
-   "min_cp_cost": null,
-   "prerequisite": "Qi Cultivation, CL16+"
-  },
-  "insight.bone-general": {
-   "text_sha256": "d60bf34b0ff68f042ff1daa5eb051a680d53d99bbcf44ae4795d04b502bda2f0",
-   "effects": [
+   "options": [
     {
-     "type": "path_passive",
-     "kind": "bone_general",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:665"
+     "label": "Stable Golden Core",
+     "effects": [
+      {
+       "type": "state",
+       "name": "borrowed_stable",
+       "label": "Borrowed Stable Golden Core",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "label": "Circulating Golden Core",
+     "effects": [
+      {
+       "type": "state",
+       "name": "borrowed_circulating",
+       "label": "Borrowed Circulating Golden Core",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "label": "Golden Core Reservoir",
+     "effects": [
+      {
+       "type": "state",
+       "name": "borrowed_reservoir",
+       "label": "Borrowed Golden Core Reservoir",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
     }
    ],
-   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "a847749cda91f65d2dbc219205ce6bc9f98334ff6db2b5e7111b03a689f159a2",
+   "prerequisite": "Qi Cultivation, CL16+",
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Borrowed Golden Core Reservoir",
+     "state": "borrowed_reservoir",
+     "economy": "bonus_action",
+     "use_limit": "once_per_scene",
+     "range": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "formula": "text:your Proficiency Bonus + your key ability modifier",
+       "resource_id": "resource:core.qi"
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "insight.borrowed-golden-form"
+     ],
+     "from_cl": 20,
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "own_turn_start",
+        "by": "self",
+        "pool_below": {
+         "resource_id": "resource:core.qi",
+         "than": "double_pb"
+        },
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:core.qi",
+          "flat": 2,
+          "formula": "none"
+         }
+        ],
+        "while": "borrowed_stable"
+       },
+       {
+        "type": "path_passive",
+        "kind": "drain_reduction",
+        "resource_id": "resource:core.qi",
+        "times_pb": 2,
+        "while": "borrowed_stable"
+       },
+       {
+        "type": "on_event",
+        "event": "technique_paid",
+        "by": "self",
+        "limit": "once_per_turn",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Circulating Golden Core",
+          "count": 2,
+          "result": "was the subject of your Qi technique",
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Temporary Hit Points",
+            "effects": [
+             {
+              "type": "temp_hp",
+              "applies_to": "self",
+              "formula": "double_pb"
+             }
+            ]
+           },
+           {
+            "label": "Shift 10 feet",
+            "effects": [
+             {
+              "type": "movement",
+              "applies_to": "self",
+              "distance_ft": 10,
+              "no_opportunity_attacks": true
+             }
+            ]
+           },
+           {
+            "label": "Step around a foe within reach",
+            "effects": [
+             {
+              "type": "movement",
+              "applies_to": "self",
+              "distance_ft": 15,
+              "no_opportunity_attacks": true
+             }
+            ]
+           },
+           {
+            "label": "Move your Domain Armament 20 feet",
+            "effects": [
+             {
+              "type": "move_typed_area",
+              "applies_to": "self",
+              "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+              "distance_ft": 20,
+              "choice": "circulating_armament",
+              "label": "Circulating Golden Core"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "while": "borrowed_circulating"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "insight.bone-general": {
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "watcher": "any_creature",
+     "own_summon": "death",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "remaining_movement",
+       "applies_to": "target",
+       "flat": 10
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -348,19 +629,39 @@
    },
    "target": "one commanded servant",
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "prerequisite": "Corpse Servant, CL 8+"
+   "text_sha256": "d60bf34b0ff68f042ff1daa5eb051a680d53d99bbcf44ae4795d04b502bda2f0",
+   "prerequisite": "Corpse Servant, CL 8+",
+   "automation_coverage": "FULL"
   },
   "insight.battle-musician": {
-   "text_sha256": "4a944ca345ec23c0644a93b18ffe010055cbe7d916f6c91b53b4b115e6f9c961",
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "battle_musician",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:2239"
+     "type": "on_event",
+     "event": "attacked",
+     "by": "self",
+     "weapon": true,
+     "own_turn": true,
+     "limit": "once_per_turn",
+     "optional": true,
+     "while": "keep_the_measure",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "same_effects",
+         "of": "MUSIC_BASE_OPENING_PHRASE"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -379,19 +680,79 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "prerequisite": "Body Refining, Way of Music, CL4+"
+   "text_sha256": "4a944ca345ec23c0644a93b18ffe010055cbe7d916f6c91b53b4b115e6f9c961",
+   "prerequisite": "Body Refining, Way of Music, CL4+",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure_lullaby_of_settled_breath",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#bell_that_reveals_false_notes",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#festival_of_ten_thousand_listeners",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host",
+      "tianxia.talent.music.core_concertos_heart_sound_palace#soul_stirring_refrain",
+      "tianxia.talent.music.court_of_resonant_measure_domain",
+      "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+      "tianxia.talent.music.echoing_step_bonus_action_1_cp",
+      "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song",
+      "tianxia.talent.music.harmonizing_breath_action_or_short_rest",
+      "tianxia.talent.music.mocking_rhythm_reaction_when_enemy_within_60_ft_misses_or_fails_a_check_1_cp",
+      "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus",
+      "tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus",
+      "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally",
+      "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude",
+      "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell",
+      "tianxia.talent.music.sovereign_compositions#song_carried_across_mountains",
+      "tianxia.talent.music.sovereign_compositions#soul_sundering_note",
+      "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex",
+      "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp"
+     ],
+     "or_pays": "stamina"
+    }
+   ]
   },
   "insight.body-as-center": {
-   "text_sha256": "596d6d868cb5ab67abd477cbdb63a855d4f06ad804bcfed52a9f20a6b4eaa13f",
    "effects": [
     {
-     "type": "path_passive",
-     "kind": "body_as_center",
-     "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1233"
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "body_as_center",
+     "effects": [
+      {
+       "type": "anchor_area",
+       "release": true,
+       "applies_to": "self",
+       "of": [
+        "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field",
+        "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression"
+       ]
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.body_as_center"
+       ],
+       "select": "any",
+       "count": "all"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -410,8 +771,190 @@
    },
    "target": null,
    "after": null,
+   "options": null,
    "min_cp_cost": null,
-   "prerequisite": "Body Refining, Way of Gravity, CL8+"
+   "text_sha256": "596d6d868cb5ab67abd477cbdb63a855d4f06ad804bcfed52a9f20a6b4eaa13f",
+   "prerequisite": "Body Refining, Way of Gravity, CL8+",
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well"
+     ],
+     "options": [
+      {
+       "label": "Usual",
+       "effects": []
+      },
+      {
+       "label": "Centered on you",
+       "effects": [],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 3,
+          "amount_formula": null
+         }
+        ],
+        [
+         {
+          "resource": "stamina",
+          "amount": 2
+         }
+        ]
+       ],
+       "range": {
+        "kind": "self"
+       },
+       "area": {
+        "shape": "sphere",
+        "size_ft": 20,
+        "centered_on_self": true,
+        "printed_recipient_seal": {
+         "inclusive": false,
+         "other_creatures": false,
+         "chosen": false,
+         "payload_scopes": {
+          "6e7142a62e9d66fb66d679d3fddb4f9fe8833112d507b16f61a0f0031407bb2a": "hostile"
+         },
+         "cues": {
+          "enemy": true,
+          "allies": false,
+          "choice": false,
+          "in_area": false,
+          "self": false
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field"
+     ],
+     "options": [
+      {
+       "label": "Usual",
+       "effects": []
+      },
+      {
+       "label": "Centered on you",
+       "effects": [
+        {
+         "type": "state",
+         "name": "body_as_center",
+         "label": "Its field moves with it",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4,
+          "amount_formula": null
+         }
+        ],
+        [
+         {
+          "resource": "stamina",
+          "amount": 3
+         }
+        ]
+       ],
+       "range": {
+        "kind": "self"
+       },
+       "area": {
+        "shape": "sphere",
+        "size_ft": 15,
+        "centered_on_self": true,
+        "printed_recipient_seal": {
+         "inclusive": false,
+         "other_creatures": false,
+         "chosen": false,
+         "payload_scopes": {
+          "790dce6642949560ecef454c251ab1a6ed94ffcf7a0c707d5191b343c7d42b58": "hostile"
+         },
+         "cues": {
+          "enemy": true,
+          "allies": false,
+          "choice": false,
+          "in_area": false,
+          "self": false
+         }
+        },
+        "follows_owner": true
+       }
+      }
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression"
+     ],
+     "options": [
+      {
+       "label": "Usual",
+       "effects": []
+      },
+      {
+       "label": "Centered on you",
+       "effects": [
+        {
+         "type": "state",
+         "name": "body_as_center",
+         "label": "Its field moves with it",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 5,
+          "amount_formula": null
+         }
+        ],
+        [
+         {
+          "resource": "stamina",
+          "amount": 4
+         }
+        ]
+       ],
+       "range": {
+        "kind": "self"
+       },
+       "area": {
+        "centered_on_self": true,
+        "shape": "sphere",
+        "size_ft": 30,
+        "printed_recipient_seal": {
+         "inclusive": false,
+         "other_creatures": false,
+         "chosen": false,
+         "payload_scopes": {
+          "4c25e5cc418ff49b1c9a3bb43f36952376579d9449e6da092efeb4646f503b11": "hostile"
+         },
+         "cues": {
+          "enemy": false,
+          "allies": false,
+          "choice": false,
+          "in_area": false,
+          "self": false
+         }
+        },
+        "follows_owner": true
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

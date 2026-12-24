@@ -229,7 +229,7 @@ def declared(engine: Any, *, include_projected_zones: bool = True) -> bool:
     from .read_queries import shared_query
 
     tabletop = _tabletop(engine)
-    if tabletop.get("ambient") or tabletop.get("lights") or tabletop.get("ambient_regions") or _override(engine):
+    if tabletop.get("ambient") or tabletop.get("lights") or tabletop.get("ambient_regions") or _override(engine) or _dimming(engine):
         return True
     return bool(shared_query(engine, ("lighting.declared", include_projected_zones),
                              lambda: bool(_sources(engine, include_projected_zones=include_projected_zones))
@@ -391,7 +391,16 @@ def _paint(engine: Any, *, include_projected_zones: bool = True) -> bytearray:
                 continue
             done.add(key)
             _emit(engine, source, floor, square, cells, rays)
+    for x, y in {(cell.x, cell.y) for zone in _dimming(engine) for cell in zone.affected_cells}:
+        if 0 <= x < width and 0 <= y < height and cells[y * width + x] > DARK:
+            cells[y * width + x] -= 1
     return cells
+
+
+def _dimming(engine: Any) -> list[Any]:
+    """The areas that take one step off the light inside them (their ``visual`` says ``"light": {"dims": true}``)."""
+    return [zone for zone in engine.state.zones.values() if zone.active and
+            isinstance(light := (zone.trigger_profile.get("visual") or {}).get("light"), dict) and light.get("dims")]
 
 
 def illuminated(engine: Any, source: LightSource) -> frozenset[tuple[int, int]]:

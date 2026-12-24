@@ -44,13 +44,17 @@ def capped(actor: Any, amount: int) -> bool:
 
 def _concerns(engine: Any, rule: dict[str, Any], source_id: str) -> bool:
     """Whether a ``cost_plus`` or ``no_cp_regain`` rule speaks of this ability: "voiced" only of what is spoken aloud, "of" only of
-    one system of its cultivation (combat/chosen_system.py)."""
+    one system of its cultivation (combat/chosen_system.py), "aspects" only of techniques of an Aspect, "named" only of abilities
+    with one of these words in their name or tags."""
+    from .action_availability import named_with
     from .chosen_system import closes
     from .speech import needs_voice
 
     action = engine.action_catalog.get(source_id)
-    ability = str(((action.parameters or {}).get("typed") or {}).get("source") or source_id) if action is not None else source_id
-    return (not rule.get("voiced") or needs_voice(action)) and (not rule.get("of") or closes({rule["of"]}, ability))
+    typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {}
+    ability = str(typed.get("source") or source_id)
+    return (not rule.get("aspects") or bool(typed.get("aspect"))) and (not rule.get("voiced") or needs_voice(action)) and (not rule.get("of") or closes({rule["of"]}, ability)) \
+        and (not rule.get("named") or action is not None and named_with(action, rule["named"]))
 
 
 def regain_barred(engine: Any, actor: Any, source_id: str) -> bool:
@@ -103,8 +107,8 @@ def reductions(actor: Any, totals: dict[str, int]) -> dict[str, int]:
 
 def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
     """The state that makes the owner's next technique of an Aspect ("any": of whatever Aspect), or next ability whose id begins with
-    one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect" | "sources", "pools",
-    "amount", "minimum"} (``pools``: Cultivation Points when none are named). Paying ends it (``cut_used``). With "hp_each" the points
+    one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect", "sources" (either), "pools",
+    "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect). Paying ends it (``cut_used``). With "hp_each" the points
     are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used."""
     from .typed_executor import condition_rule_instances
     from .typed_reactions import _aspect
@@ -116,7 +120,7 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
     typed = (action.parameters.get("typed") or {}) if action is not None else {"aspect": _aspect(source_id)}
     record, aspect = str(typed.get("source") or source_id), typed.get("aspect")
     found = next(((iid, cut) for iid, cut in held
-                  if (record.startswith(tuple(cut["sources"])) if "sources" in cut else aspect and cut["aspect"] in (aspect, "any"))), None)
+                  if record.startswith(tuple(cut.get("sources") or ())) or aspect and cut.get("aspect") in (aspect, "any") and cut.get("but_not") != aspect), None)
     if found and found[1].get("hp_each"):
         return found[0], {**found[1], "amount": min(found[1]["amount"], (actor.current_hp - 1) // found[1]["hp_each"])}
     return found
@@ -146,15 +150,17 @@ def apply(engine: Any, actor: Any, rows, source_id: str) -> tuple[tuple[str, int
     """``rows`` with every live temporary reduction taken off, in their original order. A creature under a rule
     "no_cost_reduction" (Hollowed, a Void domain) pays them in full. A rule "cost_plus" {"amount", "only"} raises what
     a technique costs in Cultivation Points, or lowers it (below 0); "only": "next" (it ends once paid) or "first_each_turn";
-    "voiced" and "of" narrow it (_concerns)."""
+    "least": what a lower cost never goes below; "up_to": only a technique that costs this much or less; "pools": only what is paid from these; "voiced", "of" and "aspects" narrow it (_concerns)."""
     from .typed_executor import CP_POOLS, condition_rules
 
     full = any(rule.get("no_cost_reduction") for rule in condition_rules(actor))
-    extra = sum(rule["cost_plus"]["amount"] for rule in condition_rules(actor) if rule.get("cost_plus") and _concerns(engine, rule["cost_plus"], source_id)
-                and not (full and rule["cost_plus"]["amount"] < 0) and not (rule["cost_plus"].get("only") == "first_each_turn" and actor.turn_flags.get(PAID_THIS_TURN)))
     first = next((at for at, (pool, amount) in enumerate(rows) if amount and pool in CP_POOLS), None)
-    if extra and first is not None:
-        rows = [(pool, max(0, amount + extra) if at == first else amount) for at, (pool, amount) in enumerate(rows)]
+    pool, listed = rows[first] if first is not None else ("", 0)
+    plus = [row for rule in condition_rules(actor) if (row := rule.get("cost_plus")) and _concerns(engine, row, source_id) and listed <= row.get("up_to", listed) and pool in row.get("pools", CP_POOLS)
+            and not (full and row["amount"] < 0) and not (row.get("only") == "first_each_turn" and actor.turn_flags.get(PAID_THIS_TURN))]
+    if plus:
+        least = min(listed, max(row.get("least", 0) for row in plus))
+        rows = [(pool, max(least, amount + sum(row["amount"] for row in plus)) if at == first else amount) for at, (pool, amount) in enumerate(rows)]
     if full:
         return tuple(rows)
     totals: dict[str, int] = {}

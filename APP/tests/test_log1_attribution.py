@@ -22,8 +22,8 @@ def test_hit_riders_have_named_sources_after_table_reload(tmp_path, monkeypatch)
     assert not any("Not automated" in e["summary"] and "Open the Gate" in e["summary"] for e in feed)
     assert any("Centerline Impact dealt 4 bludgeoning" in e["summary"] for e in feed)
     centerline = next(e for e in events if e["event_type"] == "DAMAGE_COMMITTED"
-                      and e["source_definition_id"].endswith(".open_the_gate"))
-    assert centerline["payload"]["damage_label"] == "Centerline Impact"
+                      and e["payload"].get("damage_label") == "Centerline Impact")
+    assert centerline["source_definition_id"] == next(e["source_definition_id"] for e in events if e["event_type"] == "ATTACK_ROLLED")  # part of the strike
     assert any("Breaking Knuckle dealt 4 bludgeoning" in e["summary"] for e in feed)
     assert not any("triggered Factory" in e["summary"] and "applies Exploit" in e["summary"] for e in feed)
 

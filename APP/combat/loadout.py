@@ -253,7 +253,7 @@ def paid_hit(ctx: Any, target: Any, kind: str, *, confirmed=False):
                 continue
             held[choice["id"]] = []
         from .critical_attacks import automatic, chosen, family
-        if not automatic(ctx.engine, ctx.actor) and chosen(ctx.actor, family(ctx), choice["id"]).get("family"):
+        if not automatic(ctx.engine, ctx.actor) and chosen(ctx.actor, family(ctx), choice).get("family"):
             continue  # the persistent player row owns this decision now
         options = [option for option in choice["options"] if all(
             ctx.actor.resources.get(resource, 0) >= amount for resource, amount in option["costs"])]
@@ -481,8 +481,10 @@ def return_copy(ctx, thrown, label, *, magical=False, clear_path=False):
     # The throw stows its grip in release(); a returning weapon restores it below.
     # Explicit area prohibitions deny the item's magical return.
     spot = owner.conditions[iid].data["dropped_at"]
+    from .gate2_runtime_models import Position
+    if magical and ctx.engine.grid.distance_ft(ctx.actor.position, Position(**spot)) > carry.calls_within_ft(ctx.actor):
+        return
     if clear_path:
-        from .gate2_runtime_models import Position
 
         if not ctx.engine.grid.line_of_sight_between_cell_sets((Position(**spot),), ctx.engine._actor_cells(ctx.actor)):
             _automated_rider(ctx, f"{label} is blocked by Total Cover: the weapon stays where it landed; pick it up before using it again.")

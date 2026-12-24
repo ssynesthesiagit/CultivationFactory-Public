@@ -318,6 +318,43 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "any",
+     "subject": "immortal_lotus_seed",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "5*cl"
+      },
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "select": "all",
+       "conditions": [
+        "poisoned",
+        "bleeding",
+        "diseased"
+       ],
+       "on_success": "end"
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.immortal_lotus_seed",
+       "applies_to": "target"
+      }
+     ]
     }
    ],
    "activation": {
@@ -366,7 +403,44 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Immortal Lotus Seed",
+     "economy": "ritual",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 12,
+        "amount_formula": null
+       }
+      ]
+     ],
+     "range": {
+      "kind": "touch",
+      "feet": 5
+     },
+     "target": {
+      "kind": "ally",
+      "text": "One willing creature"
+     },
+     "duration": {
+      "kind": "permanent"
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "immortal_lotus_seed",
+       "label": "Immortal Lotus Seed: rises when it would die",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.cloud_walker.feature.wind_walk": {
    "text_sha256": "a239727cb4e332571356619d9b50055b4c0d445f34ccf844fbac4ebafc6dba8c",
@@ -1950,6 +2024,9 @@
    "effects": [
     {
      "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Eye of the Storm",
+     "duration": "one_minute",
      "triggers": [
       {
        "on": [
@@ -1962,159 +2039,101 @@
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
-           "dice": {
-            "count": 6,
-            "count_formula": null,
-            "sides": 6,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "lightning",
             "thunder"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "model_v2"
+           "dice": {
+            "count": 6,
+            "sides": 6
+           },
+           "owner_chooses_type": true
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "model_v2"
+           "applies_to": "target"
           }
-         ],
-         "origin": "model_v2"
+         ]
         }
        ]
       }
      ]
     },
     {
-     "type": "condition",
-     "condition": "storm_soul_eye_of_the_storm_flight",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "condition_data": {
-      "fly_speed_ft": 60,
-      "flight_hover": 1,
-      "label": "Eye of the Storm: Fly Speed 60 feet and Hover for 1 minute"
-     },
-     "origin": "model_v2"
-    },
-    {
      "type": "immunity",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "lightning"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
+     "duration": "one_minute"
     },
     {
      "type": "resistance",
      "applies_to": "self",
-     "flat": 0,
-     "formula": "none",
      "damage_types": [
       "thunder",
       "bludgeoning",
       "piercing",
       "slashing"
      ],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
-    },
-    {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 20,
-     "on": "",
-     "duration": "one_minute",
-     "origin": "model_v2"
+     "duration": "one_minute"
     },
     {
      "type": "state",
      "name": "eye_of_the_storm",
-     "label": "Eye Of The Storm",
+     "label": "Eye of the Storm",
      "applies_to": "self",
      "duration": "one_minute",
+     "fly_speed_ft": 60,
+     "flight_hover": 1,
      "rule": {
-      "move_through": true
+      "move_through": true,
+      "unprovoking": true
+     },
+     "lends_origin": {
+      "type": "origin_choice",
+      "area_source": "tianxia.subpath.qi.storm_soul_cultivator.feature.eye_of_the_storm",
+      "anywhere": true,
+      "aspect": [
+       "tianxia.aspect.air",
+       "tianxia.aspect.lightning",
+       "tianxia.aspect.weather"
+      ]
      },
      "free_use": [
       {
        "of": [
-        "tianxia.subpath.qi.storm_soul_cultivator.feature.gale_burst"
-       ],
-       "once": "turn",
-       "costless": true
-      },
-      {
-       "of": [
-        "tianxia.subpath.qi.storm_soul_cultivator.feature.zephyr_s_step"
+        "Gale Burst"
        ],
        "once": "turn",
        "costless": true,
-       "economy": "no_action"
+       "keep_economy": true
+      },
+      {
+       "of": [
+        "Zephyr’s Step"
+       ],
+       "once": "turn",
+       "costless": true
       }
      ]
     },
     {
      "type": "on_event",
      "event": "damaged",
-     "by": "self",
-     "on": "enemy",
-     "technique": true,
-     "limit": "once_per_turn",
-     "while": "eye_of_the_storm",
      "effects": [
       {
        "type": "extra_targets",
@@ -2135,9 +2154,17 @@
        ],
        "who": "hostile",
        "exclude_first": true,
-       "within_ft_of_first": 20
+       "within_ft_of_first": 20,
+       "in_my_zone": true,
+       "choice_name": "Storm Conduction"
       }
-     ]
+     ],
+     "by": "self",
+     "on": "enemy",
+     "technique": true,
+     "limit": "once_per_turn",
+     "subject": "inside eye of the storm",
+     "while": "eye_of_the_storm"
     }
    ],
    "activation": {
@@ -2161,7 +2188,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -2170,19 +2197,20 @@
    "text_sha256": "619cf3e33de55b3f08725c11393be0a7c14c75cab8a3f8c410281b7864fcc92f",
    "effects": [
     {
-     "type": "condition",
-     "condition": "storm_soul_zephyr_s_step_flight",
+     "type": "state",
+     "name": "zephyr_s_step",
+     "label": "Zephyr's Step",
      "applies_to": "self",
      "duration": "until_start_of_next_turn",
-     "condition_data": {
-      "fly_speed_ft": 50,
-      "flight_hover": 1,
-      "label": "Zephyr's Step: Fly Speed 50 feet and Hover until the start of your next turn"
-     },
-     "origin": "model_v2",
+     "fly_speed_ft": 50,
+     "flight_hover": 1,
      "rule": {
       "move_through": true,
-      "ignore_difficult": true
+      "ignore_difficult": true,
+      "unprovoking": true,
+      "firm_ground": [
+       "water"
+      ]
      }
     },
     {
@@ -2211,61 +2239,34 @@
          "type": "save",
          "ability": "dex",
          "dc": "technique_save_dc",
+         "applies_to": "target",
          "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
-           "dice": {
-            "count": 3,
-            "count_formula": null,
-            "sides": 8,
-            "bonus": null,
-            "bonus_formula": null
-           },
-           "flat": 0,
-           "formula": "none",
            "damage_types": [
             "lightning",
             "thunder"
            ],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "model_v2"
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "owner_chooses_type": true
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "until_start_of_next_turn",
-           "origin": "model_v2",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "duration": "until_start_of_next_turn"
           }
          ],
          "on_success": [
           {
            "type": "half_damage",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "none",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "instant",
-           "origin": "model_v2"
+           "applies_to": "target"
           }
-         ],
-         "origin": "model_v2"
+         ]
         }
        ]
       }
@@ -2292,7 +2293,7 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.tribulation_vessel.feature.calamity_tempering": {
    "text_sha256": "39feedd79c5fee8b68ef249d225d7dbc48d4ea7ea0839be7455f9324de437d98",
@@ -2311,201 +2312,870 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "while_active": [
+   "automation_coverage": "FULL",
+   "while_active": [],
+   "upgrades": [
     {
-     "name": "Tempered Charge",
-     "economy": "no_action",
-     "cost": [
-      [
+     "of": [
+      "tianxia.subpath.qi.tribulation_vessel.feature.gather_calamity"
+     ],
+     "set": {
+      "while_active": [
        {
-        "resource": "calamity_charge",
-        "amount": 1
+        "name": "Spend Calamity",
+        "economy": "no_action",
+        "cost": [
+         [
+          {
+           "resource": "calamity_charge",
+           "amount": 1
+          }
+         ]
+        ],
+        "use_limit": "once_per_turn",
+        "range": {
+         "kind": "self"
+        },
+        "effects": [
+         {
+          "type": "use_kept",
+          "resource_id": "resource:named.calamity_charge",
+          "count": "paid",
+          "or": "general",
+          "into": "spent_charge"
+         },
+         {
+          "type": "if_state",
+          "states": [
+           "walking_tribulation"
+          ],
+          "applies_to": "self",
+          "effects": [
+           {
+            "type": "choose_effects",
+            "name": "Spend Calamity: two benefits",
+            "count": 2,
+            "options": [
+             {
+              "label": "Add 1d8 damage to a damage roll",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_edge",
+                "label": "+1d8 Calamity damage on your next damage roll",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Temporary Hit Points",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "double_pb"
+               }
+              ]
+             },
+             {
+              "label": "Move 10 feet",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Move a creature 10 feet farther",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shove10",
+                "label": "Your next forced movement goes 10 feet farther",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Move your Domain Armament 20 feet",
+              "while": "domain_armament",
+              "effects": [
+               {
+                "type": "move_typed_area",
+                "applies_to": "self",
+                "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+                "distance_ft": 20,
+                "choice": "domain_armament",
+                "label": "Move your Domain Armament"
+               }
+              ]
+             },
+             {
+              "label": "Add your Proficiency Bonus to a Cultivation Check",
+              "effects": [
+               {
+                "type": "roll_modifier",
+                "applies_to": "self",
+                "rolls": [
+                 "check"
+                ],
+                "checks": [
+                 "Cultivation Check"
+                ],
+                "amount": "pb",
+                "consume": "next",
+                "duration": "until_end_of_turn"
+               }
+              ]
+             },
+             {
+              "label": "Flame: 1d8 Fire damage to the next creature you damage",
+              "while": "kept flame spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_flame",
+                "label": "1d8 Fire damage to the next creature you damage",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Flame: Resistance to Fire",
+              "while": "kept flame spent_charge",
+              "effects": [
+               {
+                "type": "resistance",
+                "applies_to": "self",
+                "damage_types": [
+                 "fire"
+                ],
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Frost: the next creature you damage is slowed by 15 feet",
+              "while": "kept frost spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_frost",
+                "label": "The next creature you damage is slowed by 15 feet",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Frost: Resistance to Cold",
+              "while": "kept frost spent_charge",
+              "effects": [
+               {
+                "type": "resistance",
+                "applies_to": "self",
+                "damage_types": [
+                 "cold"
+                ],
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Lightning: the next creature you damage cannot take Reactions",
+              "while": "kept lightning spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_lightning",
+                "label": "The next creature you damage cannot take Reactions",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Lightning: move 15 feet",
+              "while": "kept lightning spent_charge",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 15,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Storm: push or pull the next creature you damage 15 feet",
+              "while": "kept storm spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_storm",
+                "label": "You push or pull the next creature you damage 15 feet",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Storm: Fly Speed 30 feet this turn",
+              "while": "kept storm spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_flight",
+                "label": "Fly Speed 30 feet",
+                "applies_to": "self",
+                "duration": "turn",
+                "fly_speed_ft": 30
+               }
+              ]
+             },
+             {
+              "label": "Force: +2 AC",
+              "while": "kept force spent_charge",
+              "effects": [
+               {
+                "type": "ac_bonus",
+                "applies_to": "self",
+                "flat": 2,
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Force: ignore Resistance to Force for one damage roll",
+              "while": "kept force spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_pierce",
+                "label": "Your next damage roll ignores Resistance to Force",
+                "applies_to": "self",
+                "duration": "turn",
+                "rule": {
+                 "ignores_resistance": [
+                  "force"
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "label": "Gravity: you cannot be moved or knocked Prone",
+              "while": "kept gravity spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_rooted",
+                "label": "You cannot be moved or knocked Prone",
+                "applies_to": "self",
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                "anchored": true
+               },
+               {
+                "type": "immunity",
+                "applies_to": "self",
+                "conditions": [
+                 "prone"
+                ],
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Gravity: move a creature 15 feet farther",
+              "while": "kept gravity spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shove15",
+                "label": "Your next forced movement goes 15 feet farther",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Blood: Temporary Hit Points",
+              "while": "kept blood spent_charge",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "3*pb"
+               }
+              ]
+             },
+             {
+              "label": "Blood: the next creature you damage heals less",
+              "while": "kept blood spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_blood",
+                "label": "The next creature you damage has its next healing reduced",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Shadow: Lightly Obscured",
+              "while": "kept shadow spent_charge",
+              "effects": [
+               {
+                "type": "zone",
+                "name": "Calamity Veil",
+                "applies_to": "self",
+                "owner_sees": true,
+                "obscured": "light",
+                "at_once": 1,
+                "zone_spec": {
+                 "shape": "sphere",
+                 "size_ft": 0,
+                 "at": "self",
+                 "follows_owner": true,
+                 "duration": {
+                  "kind": "until_start_of_your_next_turn"
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "label": "Shadow: the next creature you damage cannot hide behind Invisible from you",
+              "while": "kept shadow spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shadow",
+                "label": "Invisible does not hide the next creature you damage from you",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Spirit: Advantage against Charmed, Frightened, possession and soul displacement",
+              "while": "kept spirit spent_charge",
+              "effects": [
+               {
+                "type": "advantage",
+                "applies_to": "self",
+                "on": "saving throws against charmed, frightened, possession, soul displacement",
+                "roll_target": {
+                 "kind": "save",
+                 "next": false,
+                 "against": [
+                  "charmed",
+                  "frightened",
+                  "possession",
+                  "soul_displacement"
+                 ]
+                },
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Spirit: the next creature you damage has Disadvantage on its next Concentration save",
+              "while": "kept spirit spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_spirit",
+                "label": "The next creature you damage has Disadvantage on its next Concentration save",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "General: Temporary Hit Points",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "double_pb"
+               }
+              ]
+             },
+             {
+              "label": "General: move 10 feet",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "General: 1d8 Force damage to the next creature you damage",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_general",
+                "label": "1d8 Force damage to the next creature you damage",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "General: move a creature 10 feet farther",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shove10",
+                "label": "Your next forced movement goes 10 feet farther",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "choose_effects",
+            "name": "Spend Calamity",
+            "count": 1,
+            "options": [
+             {
+              "label": "Add 1d8 damage to a damage roll",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_edge",
+                "label": "+1d8 Calamity damage on your next damage roll",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Temporary Hit Points",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "double_pb"
+               }
+              ]
+             },
+             {
+              "label": "Move 10 feet",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Move a creature 10 feet farther",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shove10",
+                "label": "Your next forced movement goes 10 feet farther",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Move your Domain Armament 20 feet",
+              "while": "domain_armament",
+              "effects": [
+               {
+                "type": "move_typed_area",
+                "applies_to": "self",
+                "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+                "distance_ft": 20,
+                "choice": "domain_armament",
+                "label": "Move your Domain Armament"
+               }
+              ]
+             },
+             {
+              "label": "Add your Proficiency Bonus to a Cultivation Check",
+              "effects": [
+               {
+                "type": "roll_modifier",
+                "applies_to": "self",
+                "rolls": [
+                 "check"
+                ],
+                "checks": [
+                 "Cultivation Check"
+                ],
+                "amount": "pb",
+                "consume": "next",
+                "duration": "until_end_of_turn"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "choose_effects",
+            "name": "Calamity Tempering",
+            "count": 1,
+            "options": [
+             {
+              "label": "Flame: 1d8 Fire damage to the next creature you damage",
+              "while": "kept flame spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_flame",
+                "label": "1d8 Fire damage to the next creature you damage",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Flame: Resistance to Fire",
+              "while": "kept flame spent_charge",
+              "effects": [
+               {
+                "type": "resistance",
+                "applies_to": "self",
+                "damage_types": [
+                 "fire"
+                ],
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Frost: the next creature you damage is slowed by 15 feet",
+              "while": "kept frost spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_frost",
+                "label": "The next creature you damage is slowed by 15 feet",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Frost: Resistance to Cold",
+              "while": "kept frost spent_charge",
+              "effects": [
+               {
+                "type": "resistance",
+                "applies_to": "self",
+                "damage_types": [
+                 "cold"
+                ],
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Lightning: the next creature you damage cannot take Reactions",
+              "while": "kept lightning spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_lightning",
+                "label": "The next creature you damage cannot take Reactions",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Lightning: move 15 feet",
+              "while": "kept lightning spent_charge",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 15,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "Storm: push or pull the next creature you damage 15 feet",
+              "while": "kept storm spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_storm",
+                "label": "You push or pull the next creature you damage 15 feet",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Storm: Fly Speed 30 feet this turn",
+              "while": "kept storm spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_flight",
+                "label": "Fly Speed 30 feet",
+                "applies_to": "self",
+                "duration": "turn",
+                "fly_speed_ft": 30
+               }
+              ]
+             },
+             {
+              "label": "Force: +2 AC",
+              "while": "kept force spent_charge",
+              "effects": [
+               {
+                "type": "ac_bonus",
+                "applies_to": "self",
+                "flat": 2,
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Force: ignore Resistance to Force for one damage roll",
+              "while": "kept force spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_pierce",
+                "label": "Your next damage roll ignores Resistance to Force",
+                "applies_to": "self",
+                "duration": "turn",
+                "rule": {
+                 "ignores_resistance": [
+                  "force"
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "label": "Gravity: you cannot be moved or knocked Prone",
+              "while": "kept gravity spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_rooted",
+                "label": "You cannot be moved or knocked Prone",
+                "applies_to": "self",
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                "anchored": true
+               },
+               {
+                "type": "immunity",
+                "applies_to": "self",
+                "conditions": [
+                 "prone"
+                ],
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Gravity: move a creature 15 feet farther",
+              "while": "kept gravity spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shove15",
+                "label": "Your next forced movement goes 15 feet farther",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Blood: Temporary Hit Points",
+              "while": "kept blood spent_charge",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "3*pb"
+               }
+              ]
+             },
+             {
+              "label": "Blood: the next creature you damage heals less",
+              "while": "kept blood spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_blood",
+                "label": "The next creature you damage has its next healing reduced",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Shadow: Lightly Obscured",
+              "while": "kept shadow spent_charge",
+              "effects": [
+               {
+                "type": "zone",
+                "name": "Calamity Veil",
+                "applies_to": "self",
+                "owner_sees": true,
+                "obscured": "light",
+                "at_once": 1,
+                "zone_spec": {
+                 "shape": "sphere",
+                 "size_ft": 0,
+                 "at": "self",
+                 "follows_owner": true,
+                 "duration": {
+                  "kind": "until_start_of_your_next_turn"
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "label": "Shadow: the next creature you damage cannot hide behind Invisible from you",
+              "while": "kept shadow spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shadow",
+                "label": "Invisible does not hide the next creature you damage from you",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "Spirit: Advantage against Charmed, Frightened, possession and soul displacement",
+              "while": "kept spirit spent_charge",
+              "effects": [
+               {
+                "type": "advantage",
+                "applies_to": "self",
+                "on": "saving throws against charmed, frightened, possession, soul displacement",
+                "roll_target": {
+                 "kind": "save",
+                 "next": false,
+                 "against": [
+                  "charmed",
+                  "frightened",
+                  "possession",
+                  "soul_displacement"
+                 ]
+                },
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+               }
+              ]
+             },
+             {
+              "label": "Spirit: the next creature you damage has Disadvantage on its next Concentration save",
+              "while": "kept spirit spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_spirit",
+                "label": "The next creature you damage has Disadvantage on its next Concentration save",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "General: Temporary Hit Points",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "temp_hp",
+                "applies_to": "self",
+                "formula": "double_pb"
+               }
+              ]
+             },
+             {
+              "label": "General: move 10 feet",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "movement",
+                "applies_to": "self",
+                "distance_ft": 10,
+                "no_opportunity_attacks": true
+               }
+              ]
+             },
+             {
+              "label": "General: 1d8 Force damage to the next creature you damage",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_general",
+                "label": "1d8 Force damage to the next creature you damage",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             },
+             {
+              "label": "General: move a creature 10 feet farther",
+              "while": "kept general spent_charge",
+              "effects": [
+               {
+                "type": "state",
+                "name": "cal_shove10",
+                "label": "Your next forced movement goes 10 feet farther",
+                "applies_to": "self",
+                "duration": "turn"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
        }
       ]
-     ],
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     },
-     "options": [
-      {
-       "label": "Flame: Resistance to Fire",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "fire"
-         ],
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Frost: Resistance to Cold",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "cold"
-         ],
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Lightning: move 15 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "self",
-         "distance_ft": 15,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "label": "Force: +2 AC",
-       "effects": [
-        {
-         "type": "ac_bonus",
-         "applies_to": "self",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Gravity: cannot be moved or knocked Prone",
-       "effects": [
-        {
-         "type": "immunity",
-         "applies_to": "self",
-         "conditions": [
-          "prone"
-         ],
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        },
-        {
-         "type": "advantage",
-         "applies_to": "self",
-         "on": "saving throws against forced movement",
-         "roll_target": {
-          "kind": "save",
-          "next": false,
-          "abilities": [],
-          "against": [
-           "forced_movement"
-          ]
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Blood: Temporary Hit Points",
-       "effects": [
-        {
-         "type": "temp_hp",
-         "applies_to": "self",
-         "formula": "3*pb"
-        }
-       ]
-      },
-      {
-       "label": "Spirit: Advantage against Charmed, Frightened and possession",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "self",
-         "on": "saving throws against charmed, frightened, possession",
-         "roll_target": {
-          "kind": "save",
-          "next": false,
-          "abilities": [],
-          "against": [
-           "charmed",
-           "frightened",
-           "possession"
-          ]
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "General: Temporary Hit Points",
-       "effects": [
-        {
-         "type": "temp_hp",
-         "applies_to": "self",
-         "formula": "double_pb"
-        }
-       ]
-      },
-      {
-       "label": "General: move 10 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "self",
-         "distance_ft": 10,
-         "no_opportunity_attacks": true
-        }
-       ]
-      }
-     ],
-     "effects": [
-      {
-       "type": "choose_effects",
-       "name": "Spend Calamity",
-       "count": 1,
-       "options": [
-        {
-         "label": "+1d8 on your next damage roll",
-         "effects": [
-          {
-           "type": "roll_modifier",
-           "applies_to": "self",
-           "roll": "damage",
-           "amount": "1d8",
-           "consume": "next",
-           "duration": "until_end_of_turn"
-          }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "double_pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 10 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 10,
-           "no_opportunity_attacks": true
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     }
     }
    ]
   },
@@ -2515,14 +3185,11 @@
     {
      "type": "state",
      "name": "law_of_nonexistence",
-     "label": "Law Of Nonexistence",
+     "label": "Law of Nonexistence",
      "applies_to": "self",
      "duration": "one_minute",
      "fly_speed_ft": 60,
      "flight_hover": 1,
-     "rule": {
-      "move_through": true
-     },
      "free_use": [
       {
        "of": [
@@ -2531,25 +3198,300 @@
        "once": "turn",
        "costless": true
       }
+     ],
+     "rule": {
+      "phases": 10,
+      "unprovoking": true,
+      "closed_to": [
+       "lower_cl",
+       "misled"
+      ],
+      "closed_areas": true,
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "except_damage_types": [
+         "FORCE",
+         "PSYCHIC",
+         "VOID"
+        ]
+       }
+      ],
+      "condition_immunities_below": [
+       "charmed",
+       "captivated",
+       "commanded",
+       "compelled_walk"
+      ]
+     }
+    },
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "name": "Hollow Field",
+     "duration": "one_minute",
+     "visual": {
+      "light": {
+       "dims": true
+      }
+     },
+     "follows_owner": true,
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "choice_owner": "source",
+       "per_turn": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "choose_effects",
+           "name": "Hollowing",
+           "count": 1,
+           "options": [
+            {
+             "label": "Speed 15 feet lower",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -15,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "One Aspect talent is suppressed",
+             "effects": [
+              {
+               "type": "choose_system",
+               "of": "techniques",
+               "aspects": [
+                "any"
+               ],
+               "applies_to": "target",
+               "name": "Hollowing",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "hollowed_talent",
+                 "applies_to": "target",
+                 "condition_data": {
+                  "label": "$label is suppressed",
+                  "rule": {
+                   "bars_system": [
+                    "$system"
+                   ]
+                  }
+                 },
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Its Domain Armament neither moves nor attacks",
+             "while_target": "domain_armament",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollowed_armament",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its Domain Armament neither moves nor attacks",
+                "rule": {
+                 "bars_named": [
+                  "move domain armament",
+                  "domain armament: assault",
+                  "move the domain armament"
+                 ]
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "It cannot begin Concentration",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollowed_mind",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot begin Concentration",
+                "rule": {
+                 "no_concentration": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "No audible techniques",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "silenced",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "It restores no Hit Points",
+             "effects": [
+              {
+               "type": "healing_reduction",
+               "applies_to": "target",
+               "amount": "none",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "No teleportation or planar movement",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollowed_road",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "It cannot teleport",
+                "rule": {
+                 "no_teleport": true
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "choose_effects",
+           "name": "Hollowing resisted",
+           "count": 1,
+           "options": [
+            {
+             "label": "Speed 5 feet lower",
+             "effects": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -5,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "No Reactions after a powered technique",
+             "effects": [
+              {
+               "type": "state",
+               "name": "hollow_echo",
+               "label": "No Reactions once it has used a powered technique",
+               "applies_to": "target",
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Its next Cultivation Point cost is 1 higher",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "hollow_price",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its next Cultivation Point cost is 1 higher",
+                "rule": {
+                 "cost_plus": {
+                  "amount": 1,
+                  "only": "next"
+                 }
+                }
+               },
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "hollow_field",
+       "who": "hostile",
+       "name": "Hollow Field",
+       "rule": {
+        "no_cp_regain": true,
+        "sound_dampening": true,
+        "temp_hp_halved": true,
+        "cost_plus": {
+         "amount": 1
+        }
+       },
+       "reading": "Hostile creatures regain no Cultivation Points, pay 1 more for every Cultivation Point cost and gain half of any Temporary Hit Points; sound is a whisper."
+      },
+      {
+       "id": "hollow_field_road",
+       "who": "hostile",
+       "is": "lower_cl",
+       "name": "Hollow Field: no teleport in, out or through",
+       "rule": {
+        "no_teleport": true,
+        "no_arrival": true
+       }
+      }
      ]
     },
     {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "acid",
-      "bludgeoning",
-      "cold",
-      "fire",
-      "lightning",
-      "necrotic",
-      "piercing",
-      "poison",
-      "radiant",
-      "slashing",
-      "thunder"
+     "type": "on_event",
+     "event": "ejected",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 10
+       },
+       "unreducible": true
+      }
      ],
-     "duration": "one_minute"
+     "by": "self",
+     "self": "law_of_nonexistence",
+     "name": "Stopped inside matter"
     }
    ],
    "activation": {
@@ -2559,42 +3501,25 @@
     "trigger": null
    },
    "area": {
-    "evidence": "APP/authority/bible/03_paths_and_subpaths/02_qi_cultivation_subpaths.md:22050",
-    "printed_recipient_seal": {
-     "chosen": false,
-     "cues": {
-      "allies": false,
-      "choice": false,
-      "enemy": false,
-      "in_area": false,
-      "self": false
-     },
-     "inclusive": false,
-     "other_creatures": false,
-     "payload_scopes": {
-      "1ddf6d2107394324075475ae66420b18c71b84b48eb1aa35095414becd43f9ea": "hostile"
-     }
-    },
     "shape": "sphere",
     "size_ft": 30,
-    "source": "text"
+    "centered_on_self": true
    },
    "cost": [
     [
      {
-      "amount": 8,
-      "amount_formula": null,
-      "resource": "qi"
+      "resource": "qi",
+      "amount": 8
      }
     ]
    ],
    "use_limit": "text:once per scene",
    "duration": {
+    "kind": "minutes",
     "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2613,160 +3538,291 @@
      ],
      "use_limit": "once_per_turn",
      "range": {
-      "kind": "feet",
+      "kind": "touch",
       "feet": 5
      },
-     "options": [
+     "target": {
+      "kind": "enemy"
+     },
+     "effects": [
       {
-       "label": "Unravel Manifestation",
-       "effects": [
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_hit": [
         {
-         "type": "attack",
-         "attack_kind": "cultivation_melee",
-         "count": 1,
-         "on_hit": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "force",
-            "void"
-           ],
-           "dice": {
-            "count": 4,
-            "sides": 8
-           },
-           "formula": "key_ability_modifier"
-          },
-          {
-           "type": "mark",
-           "mark": "Void Mark",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_removed"
-           },
-           "stacking": 5
-          },
-          {
-           "type": "end_effect",
-           "applies_to": "target",
-           "select": "beneficial",
-           "on_success": "suppress",
-           "until": "actor_start",
-           "choose_instance": true,
-           "defensive_only": true
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "label": "Empty the Meridian",
-       "effects": [
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force",
+          "void"
+         ],
+         "dice": {
+          "count": 4,
+          "sides": 8
+         },
+         "formula": "key_ability_modifier",
+         "owner_chooses_type": true
+        },
         {
-         "type": "attack",
-         "attack_kind": "cultivation_melee",
-         "count": 1,
-         "on_hit": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "force",
-            "void"
-           ],
-           "dice": {
-            "count": 4,
-            "sides": 8
-           },
-           "formula": "key_ability_modifier"
-          },
-          {
-           "type": "mark",
-           "mark": "Void Mark",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_removed"
-           },
-           "stacking": 5
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "spend_resource",
-             "applies_to": "target",
-             "resource_id": "cp",
-             "formula": "pb"
-            },
-            {
-             "type": "condition",
-             "condition": "no_cp_regain",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "spend_resource",
-             "applies_to": "target",
-             "resource_id": "cp",
-             "flat": 1
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "label": "Hollow the Weapon",
-       "effects": [
+         "type": "mark",
+         "mark": "Void Mark",
+         "applies_to": "target",
+         "stacking": 3,
+         "duration": {
+          "kind": "until_removed"
+         }
+        },
         {
-         "type": "attack",
-         "attack_kind": "cultivation_melee",
+         "type": "choose_effects",
+         "name": "Empty Palm",
          "count": 1,
-         "on_hit": [
+         "options": [
           {
-           "type": "damage",
-           "applies_to": "target",
-           "damage_types": [
-            "force",
-            "void"
-           ],
-           "dice": {
-            "count": 4,
-            "sides": 8
-           },
-           "formula": "key_ability_modifier"
-          },
-          {
-           "type": "mark",
-           "mark": "Void Mark",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_removed"
-           },
-           "stacking": 5
-          },
-          {
-           "type": "save",
-           "ability": "cha",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
+           "label": "Unravel Manifestation: an effect on it",
+           "effects": [
             {
              "type": "end_effect",
              "applies_to": "target",
              "select": "beneficial",
-             "on_success": "suppress",
-             "until": "actor_start",
              "choose_instance": true,
-             "defensive_only": true
+             "check": {
+              "name": "Cultivation Check",
+              "ordinary_below_cl": "not_secret"
+             },
+             "on_success": "suppress",
+             "source_cl_at_most_mine": true,
+             "until": "actor_start",
+             "otherwise": [
+              {
+               "type": "end_effect",
+               "applies_to": "target",
+               "select": "beneficial",
+               "choose_instance": true,
+               "check": {
+                "name": "Cultivation Check",
+                "ordinary_below_cl": "not_secret"
+               },
+               "on_success": "suppress",
+               "source_cl_at_most_mine": false,
+               "until": "actor",
+               "success_rounds": 0
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Unravel Manifestation: an area you touch",
+           "effects": [
+            {
+             "type": "suppress_area",
+             "pick_within_ft": 5,
+             "of": "any",
+             "section": "all",
+             "check": {
+              "name": "Cultivation Check",
+              "ordinary_below_cl": "not_secret"
+             },
+             "by_cl_gap": [
+              [
+               0,
+               "start_of_your_next_turn"
+              ],
+              [
+               -40,
+               "end_of_turn"
+              ]
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Unravel Manifestation: the called creature itself",
+           "while_target": "summoned",
+           "effects": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "lower_cl"
+             ],
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "unraveled",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its manifestation is suppressed",
+                "rule": {
+                 "no_actions": true,
+                 "no_reactions": true,
+                 "speed_zero": true
+                }
+               },
+               "duration": "until_start_of_your_next_turn",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "aspect_check",
+               "name": "Cultivation Check",
+               "applies_to": "target",
+               "dc_of": "target_save_dc",
+               "on_success": [
+                {
+                 "type": "condition",
+                 "condition": "unraveled",
+                 "applies_to": "target",
+                 "condition_data": {
+                  "label": "Its manifestation is suppressed",
+                  "rule": {
+                   "no_actions": true,
+                   "no_reactions": true,
+                   "speed_zero": true
+                  }
+                 },
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+               ],
+               "on_failure": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Empty the Meridian",
+           "effects": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "no_cp"
+             ],
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "force"
+               ],
+               "formula": "double_pb"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "save",
+               "ability": "con",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "formula": "pb"
+                },
+                {
+                 "type": "condition",
+                 "condition": "no_cp_regain",
+                 "applies_to": "target",
+                 "condition_data": {
+                  "label": "It cannot regain Cultivation Points",
+                  "rule": {
+                   "no_cp_regain": true
+                  }
+                 },
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "flat": 1
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Hollow the Weapon: an item it carries",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "cha",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "suppress_item",
+               "applies_to": "target",
+               "all": true,
+               "duration": "until_start_of_your_next_turn",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "suppress_item",
+               "applies_to": "target",
+               "duration": "end_of_current_turn"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Hollow the Weapon: its Domain Armament",
+           "while_target": "domain_armament",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "cha",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "armament_hollowed",
+               "applies_to": "target",
+               "condition_data": {
+                "label": "Its Domain Armament is inert",
+                "rule": {
+                 "suppresses": [
+                  "domain_armament"
+                 ]
+                }
+               },
+               "duration": "until_start_of_your_next_turn",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "end_areas",
+               "kinds": [
+                "domain_armament"
+               ],
+               "everywhere": true,
+               "theirs": true,
+               "until": "start_of_your_next_turn"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "end_areas",
+               "kinds": [
+                "domain_armament"
+               ],
+               "everywhere": true,
+               "theirs": true,
+               "until": "end_of_turn"
+              }
+             ]
             }
            ]
           }
@@ -2774,8 +3830,7 @@
         }
        ]
       }
-     ],
-     "effects": []
+     ]
     },
     {
      "name": "Return to Nothing",
@@ -2786,6 +3841,11 @@
       "kind": "feet",
       "feet": 60
      },
+     "target": {
+      "kind": "enemy",
+      "requires_state": "marked 3 void mark",
+      "text": "One creature bearing 3 Void Marks"
+     },
      "effects": [
       {
        "type": "save",
@@ -2794,33 +3854,146 @@
        "applies_to": "target",
        "on_fail": [
         {
-         "type": "condition",
-         "condition": "incapacitated",
-         "applies_to": "target",
-         "duration": "until_end_of_your_next_turn",
-         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+         "type": "end_areas",
+         "kinds": [
+          "any"
+         ],
+         "everywhere": true,
+         "theirs": true,
+         "spares_secret": true
         },
         {
-         "type": "condition",
-         "condition": "no_cp_regain",
-         "applies_to": "target",
-         "duration": "until_end_of_your_next_turn",
-         "expires_on": "END_OF_SOURCE_NEXT_TURN"
-        },
-        {
-         "type": "spend_resource",
-         "applies_to": "target",
-         "resource_id": "cp",
-         "flat": 999
-        },
-        {
-         "type": "end_effect",
-         "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "holder",
-         "choose_instance": true,
-         "defensive_only": true
+         "type": "if_state",
+         "target_states": [
+          "cl above 3"
+         ],
+         "effects": [
+          {
+           "type": "aspect_check",
+           "name": "Cultivation Check",
+           "applies_to": "target",
+           "dc_of": "target_save_dc",
+           "on_success": [
+            {
+             "type": "spatial_absence",
+             "applies_to": "target",
+             "incapacitated": true,
+             "held": true,
+             "label": "In the featureless Void",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "on_return": [
+              {
+               "type": "spend_resource",
+               "applies_to": "target",
+               "resource_id": "cp",
+               "flat": 999
+              },
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "duration": "until_end_of_next_turn",
+               "expires_on": "END_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ],
+           "on_failure": []
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "if_state",
+           "target_states": [
+            "lower 6"
+           ],
+           "effects": [
+            {
+             "type": "spatial_absence",
+             "applies_to": "target",
+             "incapacitated": true,
+             "held": true,
+             "label": "In the featureless Void",
+             "duration": "until_removed",
+             "on_return": [
+              {
+               "type": "spend_resource",
+               "applies_to": "target",
+               "resource_id": "cp",
+               "flat": 999
+              },
+              {
+               "type": "suppress_system",
+               "applies_to": "target",
+               "duration": "until_end_of_next_turn",
+               "expires_on": "END_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "if_state",
+             "target_states": [
+              "lower 3"
+             ],
+             "effects": [
+              {
+               "type": "spatial_absence",
+               "applies_to": "target",
+               "incapacitated": true,
+               "held": true,
+               "label": "In the featureless Void",
+               "duration": "one_minute",
+               "on_return": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "flat": 999
+                },
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn",
+                 "expires_on": "END_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "spatial_absence",
+               "applies_to": "target",
+               "incapacitated": true,
+               "held": true,
+               "label": "In the featureless Void",
+               "duration": "until_end_of_your_next_turn",
+               "expires_on": "END_OF_SOURCE_NEXT_TURN",
+               "repeat_save": {
+                "check": true,
+                "when": "end"
+               },
+               "on_return": [
+                {
+                 "type": "spend_resource",
+                 "applies_to": "target",
+                 "resource_id": "cp",
+                 "flat": 999
+                },
+                {
+                 "type": "suppress_system",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn",
+                 "expires_on": "END_OF_TARGET_NEXT_TURN"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
         }
        ],
        "on_success": [
@@ -2844,27 +4017,102 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "duration": "until_start_of_next_turn"
         },
         {
-         "type": "end_effect",
+         "type": "suppress_system",
          "applies_to": "target",
-         "select": "beneficial",
-         "on_success": "suppress",
-         "until": "actor_start",
-         "choose_instance": true,
-         "defensive_only": true
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
-     ],
+     ]
+    },
+    {
+     "name": "Return to Nothing: a manifestation",
+     "economy": "no_action",
+     "state": "law_of_nonexistence",
+     "use_limit": "text:once per scene",
+     "same_use": "Return to Nothing",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
      "target": {
-      "kind": "enemy",
-      "requires_mark": "Void Mark",
-      "mark_count": 3,
-      "text": "One creature bearing 3 Void Marks"
-     }
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "suppress_area",
+       "pick_within_ft": 60,
+       "of": "any",
+       "section": "all",
+       "check": {
+        "name": "Cultivation Check",
+        "ordinary_below_cl": "not_secret"
+       },
+       "end": true,
+       "until_on_failure": "start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "name": "Return to Nothing: an object",
+     "economy": "no_action",
+     "state": "law_of_nonexistence",
+     "use_limit": "text:once per scene",
+     "same_use": "Return to Nothing",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "object_damage",
+       "flat": 9999,
+       "fixed_amount": true,
+       "damage_types": [
+        "void"
+       ],
+       "attack_roll": false,
+       "ignore_resistance": true,
+       "ignore_threshold": true,
+       "forbids": [
+        "artifact"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Release what you sent into the Void",
+     "economy": "no_action",
+     "range": {
+      "kind": "self"
+     },
+     "target": {
+      "kind": "self"
+     },
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "conditions": [
+          "spatial_absence"
+         ]
+        }
+       ],
+       "who": "hostile",
+       "range_ft": 6000,
+       "sight": false,
+       "held": true
+      }
+     ]
     }
    ]
   },
@@ -2878,23 +4126,7 @@
      "applies_to": "self",
      "duration": "one_minute",
      "fly_speed_ft": 40,
-     "flight_hover": 1,
-     "free_use": [
-      {
-       "of": [
-        "Balanced Flow"
-       ],
-       "once": "turn",
-       "costless": true
-      },
-      {
-       "of": [
-        "Reversal"
-       ],
-       "once": "round",
-       "costless": true
-      }
-     ]
+     "flight_hover": 1
     },
     {
      "type": "resistance",
@@ -2915,27 +4147,57 @@
      "duration": "one_minute"
     },
     {
-     "type": "on_event",
-     "event": "own_turn_start",
-     "by": "self",
-     "while": "ultimate_unity",
+     "type": "if_state",
+     "names": [
+      "taiji_field"
+     ],
+     "applies_to": "self",
      "effects": [
       {
-       "type": "gain_resource",
-       "applies_to": "self",
-       "flat": 1,
-       "resource_id": "resource:named.harmony"
+       "type": "persist_without_concentration",
+       "name": "Taiji Field",
+       "technique": [
+        "tianxia.subpath.qi.yin_yang_cultivator.feature.taiji_field"
+       ],
+       "cp": 0,
+       "rounds": 10
       }
      ]
     },
     {
      "type": "on_event",
-     "event": "damaged",
+     "event": "own_turn_start",
+     "effects": [
+      {
+       "type": "if_state",
+       "names": [
+        "harmony_gained"
+       ],
+       "applies_to": "self",
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.harmony",
+         "flat": 1
+        },
+        {
+         "type": "state",
+         "name": "harmony_gained",
+         "label": "Harmony gained this turn",
+         "applies_to": "self",
+         "duration": "turn"
+        }
+       ]
+      }
+     ],
      "by": "self",
-     "on": "enemy",
-     "technique": true,
-     "limit": "once_per_turn",
-     "while": "ultimate_unity",
+     "while": "ultimate_unity"
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
      "effects": [
       {
        "type": "extra_targets",
@@ -2952,9 +4214,15 @@
         }
        ],
        "who": "ally",
+       "exclude_self": true,
        "range_ft": 30
       }
-     ]
+     ],
+     "by": "self",
+     "on": "enemy",
+     "technique": true,
+     "limit": "once_per_turn",
+     "while": "ultimate_unity"
     }
    ],
    "modifier": null,
@@ -2979,10 +4247,157 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.yin_yang_cultivator.feature.taiji_field"
+     ],
+     "while": "ultimate_unity",
+     "set": {
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "options": [
+       {
+        "label": "Yin Rotation",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "name": "Taiji Field",
+          "duration": "one_minute",
+          "mode": "yin",
+          "modes_while": [
+           [
+            "ultimate_unity",
+            "all"
+           ]
+          ],
+          "modes": {
+           "yin": {
+            "name": "Yin Rotation",
+            "difficult": "hostile",
+            "inside": [
+             {
+              "id": "yin_rotation",
+              "who": "ally",
+              "name": "Yin Rotation",
+              "rule": {
+               "save_against": {
+                "mode": "ADVANTAGE",
+                "against": [
+                 "frightened",
+                 "charmed",
+                 "forced_movement"
+                ]
+               },
+               "damage_resistance_rules": [
+                {
+                 "kind": "reduction",
+                 "amount": "pb",
+                 "once_per_round": true
+                }
+               ]
+              },
+              "modifiers": [
+               {
+                "field": "armor_class",
+                "operation": "ADD",
+                "value": 1
+               }
+              ]
+             }
+            ]
+           },
+           "yang": {
+            "name": "Yang Rotation"
+           }
+          }
+         },
+         {
+          "type": "state",
+          "name": "taiji_field",
+          "label": "Taiji Field",
+          "applies_to": "self",
+          "duration": "one_minute"
+         }
+        ]
+       },
+       {
+        "label": "Yang Rotation",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "name": "Taiji Field",
+          "duration": "one_minute",
+          "mode": "yang",
+          "modes_while": [
+           [
+            "ultimate_unity",
+            "all"
+           ]
+          ],
+          "modes": {
+           "yin": {
+            "name": "Yin Rotation",
+            "difficult": "hostile",
+            "inside": [
+             {
+              "id": "yin_rotation",
+              "who": "ally",
+              "name": "Yin Rotation",
+              "rule": {
+               "save_against": {
+                "mode": "ADVANTAGE",
+                "against": [
+                 "frightened",
+                 "charmed",
+                 "forced_movement"
+                ]
+               },
+               "damage_resistance_rules": [
+                {
+                 "kind": "reduction",
+                 "amount": "pb",
+                 "once_per_round": true
+                }
+               ]
+              },
+              "modifiers": [
+               {
+                "field": "armor_class",
+                "operation": "ADD",
+                "value": 1
+               }
+              ]
+             }
+            ]
+           },
+           "yang": {
+            "name": "Yang Rotation"
+           }
+          }
+         },
+         {
+          "type": "state",
+          "name": "taiji_field",
+          "label": "Taiji Field",
+          "applies_to": "self",
+          "duration": "one_minute"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.kite_cultivator.feature.ride_the_kite": {
    "text_sha256": "b6ecc8b154501bf989df00cc56f97a36d07a3296ac65b351d56fadd8a5da4b2e",

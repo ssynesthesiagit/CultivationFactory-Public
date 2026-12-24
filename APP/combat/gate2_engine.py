@@ -66,7 +66,7 @@ from .shot_geometry import receipt as shot_receipt
 from .space import point, saved_cell, volume
 from .target_knowledge import Knowledge, actors_for, knowledge
 from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
-from .typed_executor import _area_targets, presence
+from .typed_executor import _area_targets, away, presence
 from .voluntary_movement import edge_predicate, fear_sources, path_allowed
 from .weapon_delivery import weapon_disabled
 from .zones import hazard_test
@@ -321,13 +321,15 @@ def periodic_damage(engine: Any, actor: Any) -> None:
 
 
 def _areas_of(engine: Any, owner: Any, base_id: str) -> list[Any]:
-    """The owner's own active areas created by ``base_id`` (every modifier variant of it included)."""
+    """The owner's own active areas created by ``base_id`` (every modifier variant of it included), or that serve as one of those
+    ("serves_as": a Lantern as the Domain Armament is moved and used as that)."""
     from . import zones
 
     made = {aid for aid, action in engine.action_catalog.items()
             if str((((action.parameters or {}).get("typed") or {}).get("source")) or "") == base_id}
     return [zone for zone in zones.typed_zones(engine)
-            if zone.owner_id == owner.entity_id and zone.active and zone.source_definition_id in made]
+            if zone.owner_id == owner.entity_id and zone.active
+            and (zone.trigger_profile["serves_as"] == base_id if zone.trigger_profile.get("serves_as") else zone.source_definition_id in made)]
 
 
 def _legal_center(engine: Any, cell: Any) -> bool:
@@ -357,8 +359,10 @@ def area_destinations(engine: Any, zone: Any, feet: int) -> tuple[list[Any], dic
     of that reach, not the first square along each of eight rays. Ordered nearest first, then north
     to south and west to east, so a table reads it as a list and an AI takes the first."""
     reach = max(0, int(feet) // max(1, int(engine.grid.square_size_ft)))
+    carrier = zone.trigger_profile.get("anchor_id")
+    taken = engine._occupied_cells_except(carrier) if carrier in engine.state.actors else ()  # a creature needs a free square
     cells = [cell for cell in engine.grid.cells_in_radius(zone.center, reach)
-             if (cell.x, cell.y) != (zone.center.x, zone.center.y) and _legal_center(engine, cell) and in_leash(engine, zone, cell)]
+             if (cell.x, cell.y) != (zone.center.x, zone.center.y) and (cell.x, cell.y) not in taken and _legal_center(engine, cell) and in_leash(engine, zone, cell)]
     return sorted(cells, key=lambda cell: (engine.grid.distance_ft(zone.center, cell), cell.y, cell.x)), {
         cell: engine.grid.distance_ft(zone.center, cell) for cell in cells}
 
@@ -381,9 +385,18 @@ def _best_destination(engine: Any, owner: Any, zone: Any, cells: list[Any], *, p
 
 
 def put_area(engine: Any, zone: Any, cell: Any, source: str) -> None:
-    """The area stands around that square from now on."""
-    from . import zones
+    """The area stands around that square from now on; one that rides a creature takes the creature there."""
+    from . import action_geometry, zones
     from .effect_kinds import republish
+
+    carrier = engine.state.actors.get(zone.trigger_profile.get("anchor_id"))
+    if carrier is not None:
+        before, carrier.position = carrier.position, cell.model_copy(update={"z": carrier.position.z})
+        engine._append_event("MOVEMENT_COMMITTED", source, actor_id=carrier.entity_id, payload={
+            "destination": carrier.position.model_dump(mode="json"), "path": [at.model_dump(mode="json") for at in (before, carrier.position)], "cost_ft": 0})
+        zones.follow(engine, carrier)
+        action_geometry.moved(engine, zone)
+        return
 
     if zone.trigger_profile.get("wall"):  # it keeps its line
         dx, dy = cell.x - zone.center.x, cell.y - zone.center.y
@@ -394,19 +407,23 @@ def put_area(engine: Any, zone: Any, cell: Any, source: str) -> None:
                                                            "spreads": zone.trigger_profile.get("spreads")})
     zone.center = cell
     republish(engine, zone, source)
+    action_geometry.moved(engine, zone)
     if zone.trigger_profile.get("wall"):
         zones.sync_walls(engine)
 
 
 def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     """"As a Bonus Action, move one of your <areas> up to N feet." Either question may be declined, and
-    declining either one leaves the area where it is."""
+    declining either one leaves the area where it is. "area": "here" is the one the effects start from (action_geometry.here)."""
     from . import zones
     from . import needle
+    from .action_geometry import here
+    from .event_filters import ARMAMENT
     from .save_context import pick
+    from .typed_executor import shortened
 
-    engine, owner = ctx.engine, ctx.actor
-    mine = zones.owned(engine, owner, eff["area"]) if eff.get("area") else _areas_of(engine, owner, str(eff.get("area_source") or ""))
+    engine, owner = ctx.engine, ctx.target if eff.get("applies_to") == "target" else ctx.actor
+    mine = here(engine, owner) if eff.get("area") == "here" else zones.owned(engine, owner, eff["area"]) if eff.get("area") else _areas_of(engine, owner, str(eff.get("area_source") or ""))
     moved = ctx.damage_cache.setdefault("areas_moved", [])
     if eff.get("another"):  # "move up to three Stones": each of them once
         mine = [area for area in mine if area.zone_id not in moved]
@@ -414,6 +431,8 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     if not mine or feet <= 0:
         ctx.rider(f"{ctx.action.display_name}: you have no area of that kind to move.")
         return
+    if str(eff.get("area_source") or "").startswith(ARMAMENT):
+        feet = shortened(owner, feet, moves=True)
     zone = mine[0]
     key = MOVE_QUESTION + str(eff.get("choice") or "area")
     if len(mine) > 1:  # more than one area of that kind: which one moves is the owner's first choice
@@ -429,6 +448,9 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     if eff.get("stretch_ft"):
         return _move_stretch(ctx, eff, zone, feet)
     cells, distances = area_destinations(engine, zone, feet)
+    if eff.get("inside"):  # only to a square of the owner's area of this name
+        ground = {(cell.x, cell.y) for area in zones.owned(engine, owner, eff["inside"]) for cell in area.affected_cells}
+        cells = [cell for cell in cells if (cell.x, cell.y) in ground]
     if not cells:
         ctx.rider(f"{ctx.action.display_name}: there is nowhere within {feet} feet to move that area to.")
         return
@@ -576,20 +598,24 @@ def lose_hp(engine: Any, actor: Any, amount: int, source: str, *, floor: int = 0
 
 def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
     """A fixed ``amount``, or rolled ``dice``/``formula``; ``restore_times`` gives the target that many times what was lost.
-    ``overheat``: Overheat damage. It leaves 1 HP, does not test Concentration on the technique that caused it, and a condition
-    rule ``overheat`` ("half", "none") cuts it."""
-    from .typed_executor import _effect_dice, _roll, block_healing, condition_rules
+    ``untested``: it tests no Concentration. ``overheat``: Overheat damage. It leaves 1 HP, does not test Concentration on the technique that caused it, and a condition
+    rule ``overheat`` ("half", "none") cuts it. A rule ``hp_cost_less`` takes its amount off, down to 1."""
+    from .roll_modifiers import _amount
+    from .typed_executor import _effect_dice, _roll, block_healing, condition_rule_instances, condition_rules
     from .typed_amounts import effect_flat
 
     amount = int(eff.get("amount") or 0) or _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers),
                                                                 formula=eff.get("formula")), "HP_COST")
+    if amount > 1:
+        amount = max(1, amount - sum(_amount(ctx.engine, ctx.actor, held, rule["hp_cost_less"])
+                                     for held, rule in condition_rule_instances(ctx.actor) if rule.get("hp_cost_less")))
     overheat = bool(eff.get("overheat"))
     if overheat:
         cuts = {row.get("overheat") for row in condition_rules(ctx.actor)}
         amount = 0 if "none" in cuts else amount // 2 if "half" in cuts else amount
     holding = ctx.actor.concentration
     lost = lose_hp(ctx.engine, ctx.actor, amount, f"{ctx.source}.hp_cost", floor=int(overheat),
-                   tests_concentration=not (overheat and holding is not None and holding.source_definition_id == ctx.source))
+                   tests_concentration=not eff.get("untested") and not (overheat and holding is not None and holding.source_definition_id == ctx.source))
     if lost and eff.get("restore_times"):
         block_healing(ctx, {"type": "healing", "applies_to": "target", "flat": lost * int(eff["restore_times"])})
 
@@ -611,8 +637,8 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     the failed branch just dealt this creature (after its save roll); a success regains nothing
     (the row sits in on_fail only). ``as``: "temp_hp" gives it as Temporary HP; ``since``: "use" counts the damage of
     this whole use, for an ability without a save;
-    ``own``: half of what this ability itself added to the hit."""
-    from .typed_executor import BLOCKS
+    ``own``: half of what this ability itself added to the hit; ``who`` "ally": it goes to one of its side the user names, itself too."""
+    from .typed_executor import BLOCKS, run_effects
 
     target = ctx.target
     if target is None or not ctx.actor.active:
@@ -622,7 +648,9 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     else:
         since = ("INTENT_ACCEPTED", ctx.actor) if eff.get("since") == "use" else ("SAVE_ROLLED", target)
     dealt = dealt_since(ctx.engine, ctx.actor, target, *since)
-    if dealt // 2 > 0:
+    if dealt // 2 > 0 and eff.get("who"):
+        run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "range_ft": 60, "effects": [{"type": eff["as"], "applies_to": "target", "flat": dealt // 2}]}])
+    elif dealt // 2 > 0:
         BLOCKS[eff.get("as") or "healing"](ctx, {"type": "healing", "applies_to": "self", "flat": dealt // 2, "evidence": "you regain HP equal to half the damage dealt"})
 
 
@@ -663,6 +691,19 @@ def ac_becomes(ctx: Any, eff: dict[str, Any]) -> None:
         if delta:
             block_ac_bonus(replace(ctx, targets=[subject], target=subject),
                            {**{k: v for k, v in eff.items() if k not in ("amount", "formula")}, "type": "ac_bonus", "applies_to": "target", "flat": delta})
+
+
+def armor_ac_lost(ctx: Any, eff: dict[str, Any]) -> None:
+    """The body armor it wears gives it no Armor Class for the duration: 10 + Dexterity, its Shield and other bonuses stay."""
+    from dataclasses import replace
+    from .ability_checks import ability_modifier
+    from .armour import compiled_shield_bonus, wears_body_armor
+    from .typed_executor import _default_subject, block_ac_bonus
+
+    for subject in _default_subject(ctx, eff, harmful=True):
+        given = subject.armor_class - compiled_shield_bonus(ctx.engine, subject) - 10 - (ability_modifier(subject, "DEX", engine=ctx.engine) or 0)
+        if given > 0 and wears_body_armor(ctx.engine, subject):
+            block_ac_bonus(replace(ctx, targets=[subject], target=subject), {**eff, "type": "ac_bonus", "applies_to": "target", "flat": -given})
 
 
 def _roll(engine: Any, actor_id: str, dice: str, reason: str) -> int:
@@ -1003,6 +1044,10 @@ class Gate2Engine:
     def _on_battlefield(self, actor: ActorState) -> bool:
         """Pure opt-in spatial presence; life/initiative remain independent."""
         return presence(self, actor) is not False
+
+    def _looks_on(self, actor: ActorState) -> bool:
+        """On the battlefield, or inside an area of its own there."""
+        return not away(self, actor)
 
     def _occupied_cells_except(self, actor_id: str, *, observed: bool = False) -> set[tuple[int, int]]:
         occupied: set[tuple[int, int]] = set()
@@ -1529,7 +1574,8 @@ class Gate2Engine:
         scope = self._d20_scopes[-1] if getattr(self, "_d20_scopes", ()) else {}
         if scope.get("kind") == "check":
             from .roll_modifiers import shape_check
-            shape_check(self, self.state.actors[request["actor_id"]], scope.get("skill"), request)
+            shape_check(self, self.state.actors[request["actor_id"]],
+                        scope.get("skill") or ("Cultivation Check" if scope.get("check_kind") == "cultivation" else None), request)
         return None
 
     def _rewrite_d20(self, roll: RollRecord) -> RollRecord:
@@ -2989,13 +3035,14 @@ class Gate2Engine:
             direction = "up" if actor.position.z > path[0].z else "down"
             self._append_event("PASSIVE_TRIGGERED", grant_source or SYSTEM_MOVE, actor_id=actor.entity_id,
                 payload={"log": f"{actor.display_name} flies {direction} to {actor.position.z * 5} ft."})
-        from .falling import settle, drop
+        from .falling import came_down, settle, drop
         if mode == "climb" and len(traversed) > 1:
             self._append_event("PASSIVE_TRIGGERED", grant_source or SYSTEM_MOVE, actor_id=actor.entity_id,
                 payload={"log": f"{actor.display_name} climbs to {actor.position.z * 5} ft."})
         if mode == "jump_down":
             drop(self, actor, intent)
         else:
+            came_down(self, actor, 5 * (path[0].z - actor.position.z))
             settle(self, grant_source or SYSTEM_MOVE, intent)
         for other_id, steps in dragged.items():
             self._append_event("MOVEMENT_COMMITTED", SYSTEM_MOVE, actor_id=other_id, payload={
@@ -3081,6 +3128,8 @@ class Gate2Engine:
                 reach = params.get("reach_ft", 5)
             if near <= reach < far:
                 eligible.append(hostile)
+        if eligible:
+            mover.turn_flags.setdefault("first_reach_left", eligible[0].entity_id)
         admitted = set(self.opportunity_eligible(mover, previous, nxt, ignore_oa_from=ignore_oa_from, free_ft=0, reactors=eligible))
         for reactor in sorted(eligible, key=self._initiative_rank):
             if reactor.entity_id not in admitted:
@@ -3463,12 +3512,14 @@ class Gate2Engine:
             natural = attack_roll.natural_result or 0
             automatic_hit = natural >= min(critical_threshold, 20)
             provisional_hit = critical_attacks.hits(natural, total, effective_ac, critical_threshold)
+            from . import event_filters
             self._append_event("ATTACK_ROLLED", source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={
                 **attack_roll.model_dump(mode="json"),
                 "modified_total": total,
                 "target_ac": effective_ac,
                 "cover_bonus": cover,
                 "provisional_hit": provisional_hit,
+                **event_filters.made_with(self, actor, source_definition_id),
                 **({"chosen_attack_modes": sorted(chosen_modes)} if chosen_modes else {}),
                 **({"attack_mode_removed": sorted(removed_modes)} if removed_modes else {}),
                 **({"critical_threshold": critical_threshold} if critical_threshold != 20 else {}),
@@ -3627,6 +3678,11 @@ class Gate2Engine:
             if struck_already(self, target, source_definition_id, intent):
                 return 0
         pending = max(0, amount)
+        from .typed_executor import condition_rules
+        striker = self.state.actors.get(source_actor_id)
+        if striker is not None and any(rule.get("weapon_damage_halved") for rule in condition_rules(striker)) \
+                and typed_reactions._typed(self, source_definition_id).get("weapon"):
+            pending //= 2
         # A mixed hit's components must add up to the packet's value: an increase lands on the first
         # component, and a decrease is taken off the components in order so none goes negative.
         if components:
@@ -3698,13 +3754,15 @@ class Gate2Engine:
         if getattr(self, "_fall_packet", None) is not None:
             from .falling import remaining_packet
             pending = remaining_packet(self, target, pending, damage_type, source_definition_id, intent)
-        # Typed substitutions see the packet after legacy rescues and reductions.
-        pending = typed_reactions.on_damage_final(self, target, pending, damage_type,
-            source_definition_id, source_actor_id, intent, reaction_depth=reaction_depth)
-        if packet is not None and 'unreducible' in packet.source_flags:  # "damage that cannot be reduced or redirected"
+        unreducible = packet is not None and 'unreducible' in packet.source_flags  # "damage that cannot be reduced or redirected"
+        if unreducible:
             pending = max(pending, amount)
         from .deferred_damage import store
         pending = store(self, target, pending, source_definition_id, source_actor_id)
+        # Typed substitutions see only what is left to lose now, after rescues, reductions and the bearer's own store.
+        substituted = typed_reactions.on_damage_final(self, target, pending, damage_type,
+            source_definition_id, source_actor_id, intent, reaction_depth=reaction_depth)
+        pending = pending if unreducible else substituted
         temp_absorb = 0 if bypass_temp else min(target.temporary_hp, pending)
         target.temporary_hp -= temp_absorb
         hp_damage = pending - temp_absorb
@@ -3898,7 +3956,7 @@ class Gate2Engine:
         reduce(self, target, before + amount - target.current_hp, source_id)
         if notify_healed and target.current_hp > before:
             from .typed_reactions import on_creature_event
-            on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id, amount=target.current_hp - before)
+            on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id, amount=target.current_hp - before, rose=not before)
         self._append_event("HEALING_APPLIED", source_id, actor_id=source_actor_id, target_ids=(target.entity_id,),
                            payload={"offered": amount, "before": before, "after": target.current_hp})
         return target.current_hp - before
@@ -3924,6 +3982,8 @@ class Gate2Engine:
             amount = min(amount, offer_cap)
         from .typed_executor import healing_pending
         amount = healing_pending(self, target, amount, self.state.actors.get(source_actor_id), source_id, "temp_hp")
+        if any(rule.get('temp_hp_halved') for rule in condition_rules(target)):
+            amount //= 2
         before=target.temporary_hp;target.temporary_hp=max(before,amount)
         payload={"offered":amount,"before":before,"after":target.temporary_hp}
         if expires:
@@ -3935,7 +3995,7 @@ class Gate2Engine:
         # held longest; the current one is held, not ended. The same technique again takes one more slot like any other.
         from . import concentration
         if actor.concentration is not None:
-            limit=concentration.limit(self,actor)
+            limit=concentration.limit(self,actor,source_id)
             if limit<=1:
                 self._end_concentration(actor,"REPLACED")
             else:
@@ -4564,10 +4624,11 @@ class Gate2Engine:
             origins = save_scope.get('effect_origin_cells') or []
             contributions = {}
             if ability == 'DEX':
-                from .effect_cover import granted
+                from .effect_cover import granted, passes
                 known = save_scope.get('effect_origin_kind', 'unknown') != 'unknown' and origins
                 cover = self.cover_from(origins, save_scope.get('source_actor_id'), target)['bonus'] if known else granted(target)
-                if cover:
+                action = self.action_catalog.get(source_id)
+                if cover > (passes(action.parameters.get('typed') or {}) if action else 0):
                     contributions['cover'] = cover
             detailed_bonus = sum(contributions.values())
             additional_bonus = (roll_context or {}).get('additional_bonus', 0)
@@ -4993,14 +5054,20 @@ class Gate2Engine:
         if not isinstance(tags, (list, tuple)) or any(not isinstance(tag, str) for tag in tags):
             raise ValueError('repeat_save.named must be a list of consequence tags')
         named = list(dict.fromkeys([*named, *tags]))
+        if repeat.get("skips"):  # "at the end of each turn after the first"
+            self._update_condition_data(holder, c, {**c.data, "repeat_save": {**repeat, "skips": repeat["skips"] - 1}}, c.source_definition_id)
+            return
         if repeat.get("disadvantage_while"):  # "with Disadvantage while three of the Stones remain"
             from .event_filters import _in_state
             if _in_state(self, self.state.actors[c.source_actor_id], holder, repeat["disadvantage_while"]):
                 extra_mode = "NORMAL" if extra_mode == "ADVANTAGE" else "DISADVANTAGE"
         with native_repeat_scope(self, {"holder_id": holder.entity_id, "source_definition_id": c.source_definition_id}):
+            from .source_expressions import cultivation_check_detail, numbers_of  # "check": a Cultivation Check instead of a save
+
             ability = str(repeat.get("ability") or "CON").upper()
             shaped = typed_reactions.on_d20_pending(self, holder, "save", ability=ability, conditions=set(named))
-            roll = self._roll_save(holder, ability, dc, c.source_definition_id,
+            roll = cultivation_check_detail(self, holder, numbers_of(self, holder), dc, c.source_definition_id)[0] if repeat.get("check") else \
+                self._roll_save(holder, ability, dc, c.source_definition_id,
                                    extra_mode=extra_mode,
                                    **({'receipt_source_id': roll_source} if roll_source else {}),
                                    roll_context={'source_actor_id': c.source_actor_id, 'named': named, 'save_modes': shaped["modes"],
@@ -5013,6 +5080,10 @@ class Gate2Engine:
                     payload = {"instance_id": iid, "condition_id": c.condition_id, "checkpoint": checkpoint, "repeat_save": True}
                     self._remove_condition_instance(holder, iid, c.source_definition_id, actor_id=holder.entity_id,
                                                     payload=payload, expected=c)
+            elif repeat.get("failures"):  # "if it fails three saves before succeeding, it becomes indefinite"
+                left = repeat["failures"] - 1
+                self._update_condition_data(holder, c, {**c.data, "repeat_save": {**repeat, "failures": left} if left else None}, c.source_definition_id,
+                                            **({} if left else {"expires_on": "UNTIL_REMOVED"}))
         typed_reactions.on_creature_event(self, holder, "creature_save_failed" if roll.total < dc else "creature_save_succeeded",
                                           source_id=c.source_definition_id, by=self.state.actors.get(c.source_actor_id), ability=ability, against=set(named), repeat=True)
 
@@ -5124,7 +5195,7 @@ from .source_expressions import source_label
 
 
 SUPPRESSED = "condition:typed.benefit_suppressed"
-_FIELDS = {"armor_class": "AC bonus", "armor_class_vs_melee": "AC bonus against melee", "armor_class_vs_ranged": "AC bonus against ranged", "armor_class_vs_reactions": "AC bonus against attacks made as Reactions",
+_FIELDS = {"armor_class": "AC bonus", "armor_class_vs_melee": "AC bonus against melee", "armor_class_vs_weapons": "AC bonus against weapon attacks", "armor_class_vs_ranged": "AC bonus against ranged", "armor_class_vs_reactions": "AC bonus against attacks made as Reactions",
            "speed_ft": "Speed bonus", "damage_resistance": "Resistance", "damage_immunity": "Immunity", "condition_immunity": "condition immunity",
            "incoming_attack_mode": "attacks against it at Disadvantage"}
 _PERMANENT = ("", None, "UNTIL_REMOVED")

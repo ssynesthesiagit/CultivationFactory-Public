@@ -179,7 +179,7 @@ def long_range_shot(engine, actor, target, typed):
         return None
     distance = attack_distance(engine, actor, target)
     from .attack_reach import farther
-    normal = int(typed.get('range_ft') or 0) + farther(engine, actor)
+    normal = farther(engine, actor, int(typed.get('range_ft') or 0))
     if distance > normal:
         return distance, normal, typed['long_range_ft']
     return None

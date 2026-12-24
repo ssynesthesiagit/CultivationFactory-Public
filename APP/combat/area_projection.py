@@ -12,7 +12,7 @@ def geometry_key(area):
     return (shape, area.get('size_ft') or 0, (area.get('width_ft') or 5) if shape == 'line' else None,
             bool(area.get('placed')) if shape in ('line', 'cone') else False, bool(area.get('spreads')),
             area.get('height_ft') if shape == 'cylinder' else None,
-            bool(area.get('include_origin')) if shape == 'cone' else False, area.get('opening_width_milliinch'))
+            bool(area.get('include_origin')) if shape == 'cone' else False, area.get('opening_width_milliinch'), bool(area.get('levels')))
 
 
 def cells(engine, vertex, aim, area):

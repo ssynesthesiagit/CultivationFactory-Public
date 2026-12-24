@@ -97,4 +97,8 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     assert again["choices"]["path"] == first["choices"]["path"] and again["name"] != first["name"]
     assert again["choices"]["aspect"] != first["choices"]["aspect"] and not Walk(rules, rules.menus, again).missing
     gear = core.fill(rules, first, ["gear"], seed=3)
+    # The arts of the first Aspect do not hold it when only the Dao is rolled; one the player keeps does.
+    assert {tuple(core.fill(rules, first, ["dao"], seed=seed)["choices"]["aspect"]) for seed in range(6)} != {tuple(first["choices"]["aspect"])}
+    kept = {**first, "kept": ["aspect_talent"]}
+    assert all(core.fill(rules, kept, ["dao"], seed=seed)["choices"]["aspect_talent"] == first["choices"]["aspect_talent"] for seed in range(6))
     assert gear["name"] == first["name"] and gear["choices"]["aspect"] == first["choices"]["aspect"]

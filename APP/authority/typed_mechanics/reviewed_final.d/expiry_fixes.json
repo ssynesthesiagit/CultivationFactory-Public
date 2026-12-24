@@ -802,19 +802,31 @@
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A Foil rolls a natural 1",
+    "trigger": "A Foil rolls a natural 1, or misses or fails by 5 or more",
     "modifies": null,
-    "trigger_reading": {
-     "kind": "creature_nat",
-     "natural": [
-      1
-     ],
-     "range_ft": 600,
-     "where": {
-      "by": "enemy"
+    "trigger_reading": [
+     {
+      "kind": "creature_nat",
+      "natural": [
+       1
+      ],
+      "where": {
+       "by": "enemy"
+      },
+      "requires_mark": "Foil",
+      "range_ft": 600
      },
-     "requires_mark": "Foil"
-    }
+     {
+      "kind": "creature_d20",
+      "outcome": "failure",
+      "where": {
+       "by": "enemy",
+       "short_by": 5
+      },
+      "requires_mark": "Foil",
+      "range_ft": 600
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -834,7 +846,7 @@
    },
    "target": null,
    "text_sha256": "d42cd4da869ca12bf22b7ccee580aeaa5aa7a76e955982d296b1619e909bbf9a",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": null
   },
   "tianxia.talent.lightning.when_potential_becomes_judgment": {
@@ -860,9 +872,10 @@
     "feet": 5280
    },
    "area": {
-    "shape": "special",
+    "shape": "sphere",
     "size_ft": 30,
-    "text": "30-ft-radius pillar at each chosen point"
+    "placed": true,
+    "seal": 0
    },
    "duration": {
     "kind": "instant",
@@ -889,7 +902,23 @@
      ]
     },
     {
-     "type": "shatter_barriers"
+     "type": "zone",
+     "name": "pillars of judgment",
+     "duration": {
+      "kind": "turn",
+      "amount": 1
+     },
+     "triggers": [],
+     "second_area": {
+      "size_ft": 30,
+      "shape": "sphere",
+      "count": "pb-1",
+      "within_ft": 5280
+     }
+    },
+    {
+     "type": "shatter_barriers",
+     "inside": "pillars of judgment"
     },
     {
      "type": "end_areas",
@@ -897,67 +926,102 @@
       "any"
      ],
      "hostile": true,
-     "spares_secret": true
+     "spares_secret": true,
+     "inside": "pillars of judgment"
     },
     {
-     "type": "save",
-     "applies_to": "enemies_in_area",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "type": "extra_targets",
+     "who": "hostile",
+     "count": "any",
+     "choose": false,
+     "range_ft": 5280,
+     "sight": false,
+     "requires_state": [
+      "inside pillars of judgment"
+     ],
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "enemies_in_area",
-       "dice": {
-        "count": 19,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "lightning",
-        "thunder"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "origin": "reviewed"
-      },
-      {
-       "type": "ignore_resistance",
+       "type": "save",
        "applies_to": "target",
-       "damage_types": [
-        "lightning",
-        "thunder"
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "ignore_resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ]
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 19,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "lightning",
+          "thunder"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "origin": "reviewed"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "stunned",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "until_end_of_your_next_turn",
+         "origin": "reviewed"
+        },
+        {
+         "type": "mark",
+         "mark": "Struck by Judgment",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        }
        ],
-       "origin": "reviewed"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "stunned",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_your_next_turn",
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        },
+        {
+         "type": "mark",
+         "mark": "Struck by Judgment",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
+        }
+       ],
        "origin": "reviewed"
       }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "origin": "reviewed"
-      }
-     ],
-     "origin": "reviewed"
+     ]
+    },
+    {
+     "type": "teleport",
+     "applies_to": "self",
+     "distance_ft": 5280,
+     "where": "pillars of judgment"
     },
     {
      "type": "general_flight",
@@ -968,7 +1032,7 @@
       "kind": "rounds",
       "amount": 1
      },
-     "origin": "reviewed"
+     "expires_on": "END_OF_SOURCE_NEXT_TURN"
     },
     {
      "type": "resistance",
@@ -1008,44 +1072,11 @@
      "origin": "reviewed"
     },
     {
-     "hit_riders": [
-      {
-       "attack_kinds": [
-        "other"
-       ],
-       "effects": [
-        {
-         "effects": [
-          {
-           "applies_to": "target",
-           "damage_types": [
-            "lightning"
-           ],
-           "dice": {
-            "count": 4,
-            "sides": 8
-           },
-           "duration": "instant",
-           "on_hit_bonus": null,
-           "origin": "riders-lane1",
-           "type": "extra_damage"
-          }
-         ],
-         "ids": [
-          "tianxia.aspect.lightning"
-         ],
-         "once_per_turn": "body_becomes_thunder",
-         "type": "if_aspect"
-        }
-       ],
-       "label": "the first Lightning attack each turn adds 4d8 lightning",
-       "once_per_turn": false
-      }
-     ],
-     "name": "Body Becomes Thunder",
-     "origin": "riders-lane1",
-     "rounds": 1,
-     "type": "stance"
+     "type": "state",
+     "name": "body_becomes_thunder",
+     "label": "The Body Becomes Thunder",
+     "applies_to": "self",
+     "duration": "until_end_of_your_next_turn"
     },
     {
      "type": "rider_targets",
@@ -1057,7 +1088,7 @@
      "effects": [
       {
        "type": "if_marked",
-       "mark": "Charge",
+       "mark": "Charged",
        "effects": [
         {
          "type": "save",
@@ -1080,6 +1111,14 @@
            "type": "reaction_denied",
            "applies_to": "target",
            "duration": "until_end_of_next_turn"
+          },
+          {
+           "type": "mark",
+           "mark": "Struck by Judgment",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_turn"
+           }
           }
          ],
          "on_success": [
@@ -1091,6 +1130,14 @@
            "type": "reaction_denied",
            "applies_to": "target",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "Struck by Judgment",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_turn"
+           }
           }
          ]
         }
@@ -1099,12 +1146,33 @@
      ]
     },
     {
-     "type": "rider_targets",
+     "type": "end_areas",
+     "menu": "judgment_decrees",
+     "option": "The Ward Forgets Its Shape",
+     "kinds": [
+      "any"
+     ],
+     "hostile": true,
+     "spares_secret": true,
+     "everywhere": true,
+     "one": true,
+     "until": "end_of_your_next_turn",
+     "check": {
+      "name": "Lightning Check"
+     },
+     "weaken": true
+    },
+    {
+     "type": "extra_targets",
      "menu": "judgment_decrees",
      "option": "The Command Arrives Too Late",
-     "hostile_only": true,
-     "requires_visibility": false,
+     "who": "hostile",
+     "count": "any",
      "range_ft": 5280,
+     "sight": false,
+     "requires_state": [
+      "concentrating|commanding|area_up"
+     ],
      "effects": [
       {
        "type": "save",
@@ -1112,6 +1180,17 @@
        "dc": "technique_save_dc",
        "applies_to": "target",
        "on_fail": [
+        {
+         "type": "ongoing",
+         "applies_to": "target",
+         "condition": "command_too_late",
+         "condition_label": "Its commands arrive too late",
+         "rule": {
+          "no_ally_help": true,
+          "no_commands": true
+         },
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        },
         {
          "type": "reaction_denied",
          "applies_to": "target",
@@ -1137,12 +1216,16 @@
      "no_opportunity_attacks": true
     },
     {
-     "type": "rider_targets",
+     "type": "extra_targets",
      "menu": "judgment_decrees",
      "option": "The Thunder Speaks After",
-     "hostile_only": true,
-     "requires_visibility": false,
+     "who": "hostile",
+     "count": "any",
      "range_ft": 5280,
+     "sight": false,
+     "requires_state": [
+      "by 120 struck by judgment|marked struck by judgment"
+     ],
      "effects": [
       {
        "type": "save",
@@ -1175,23 +1258,33 @@
      ]
     },
     {
-     "type": "end_areas",
-     "menu": "judgment_decrees",
-     "option": "The Ward Forgets Its Shape",
-     "kinds": [
-      "any"
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "types": [
+      "lightning"
      ],
-     "hostile": true,
-     "spares_secret": true,
-     "everywhere": true,
-     "one": true,
-     "until": "end_of_your_next_turn",
-     "check": {
-      "name": "Lightning Check"
-     }
+     "attack": true,
+     "limit": "once_per_turn",
+     "while": "body_becomes_thunder",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude": {
    "effects": [
@@ -1458,7 +1551,584 @@
     "amount": 1,
     "concentration": false
    },
-   "options": null,
+   "options": [
+    {
+     "label": "Two World Laws",
+     "effects": [
+      {
+       "type": "menu",
+       "id": "world_law",
+       "name": "World Law",
+       "label": "Declare two laws",
+       "count": 2,
+       "cast_only": true,
+       "options": [
+        "All Footsteps Become Lead",
+        "All Allied Gear Becomes Sovereign",
+        "All Steel Forgets Its Edge",
+        "All Walls Forget Their Hardness"
+       ],
+       "default": [
+        "All Footsteps Become Lead",
+        "All Allied Gear Becomes Sovereign"
+       ]
+      },
+      {
+       "type": "ongoing",
+       "condition": "steel_without_edge",
+       "condition_label": "All Steel Forgets Its Edge",
+       "applies_to": "enemies_in_area",
+       "duration": "one_minute",
+       "rule": {
+        "weapon_damage_halved": true
+       },
+       "menu": "world_law",
+       "option": "All Steel Forgets Its Edge"
+      },
+      {
+       "type": "roll_modifier",
+       "roll": "critical",
+       "consume": "until_expiry",
+       "duration": "one_minute",
+       "applies_to": "enemies_in_area",
+       "lowest": 21,
+       "scope": {
+        "weapon": true
+       },
+       "menu": "world_law",
+       "option": "All Steel Forgets Its Edge"
+      },
+      {
+       "type": "ongoing",
+       "condition": "walls_without_hardness",
+       "condition_label": "All Walls Forget Their Hardness",
+       "applies_to": "enemies_in_area",
+       "duration": "one_minute",
+       "rule": {
+        "structures_bare": true
+       },
+       "menu": "world_law",
+       "option": "All Walls Forget Their Hardness"
+      },
+      {
+       "type": "speed",
+       "menu": "world_law",
+       "option": "All Footsteps Become Lead",
+       "applies_to": "enemies_in_area",
+       "halved": true,
+       "amount": 0,
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "menu": "world_law",
+       "option": "All Footsteps Become Lead",
+       "name": "All Footsteps Become Lead",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "inside": [
+        {
+         "id": "steps_of_lead",
+         "who": "hostile",
+         "name": "All Footsteps Become Lead",
+         "rule": {
+          "flight_disabled": true,
+          "no_dash": true
+         },
+         "reading": "Enemies inside cannot fly or Dash."
+        }
+       ]
+      },
+      {
+       "type": "ongoing",
+       "condition": "sovereign_gear",
+       "condition_label": "All Allied Gear Becomes Sovereign",
+       "applies_to": "allies_in_area",
+       "duration": "one_minute",
+       "rule": {
+        "ignores_resistance": true
+       },
+       "menu": "world_law",
+       "option": "All Allied Gear Becomes Sovereign"
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "allies_in_area",
+       "flat": 3,
+       "duration": "one_minute",
+       "menu": "world_law",
+       "option": "All Allied Gear Becomes Sovereign"
+      },
+      {
+       "type": "roll_modifier",
+       "roll": "attack",
+       "consume": "until_expiry",
+       "duration": "one_minute",
+       "applies_to": "allies_in_area",
+       "amount": 3,
+       "scope": {
+        "weapon": true
+       },
+       "menu": "world_law",
+       "option": "All Allied Gear Becomes Sovereign"
+      },
+      {
+       "type": "roll_modifier",
+       "roll": "damage",
+       "consume": "until_expiry",
+       "duration": "one_minute",
+       "applies_to": "allies_in_area",
+       "amount": 3,
+       "scope": {
+        "weapon": true
+       },
+       "menu": "world_law",
+       "option": "All Allied Gear Becomes Sovereign"
+      },
+      {
+       "type": "roll_modifier",
+       "roll": "damage",
+       "consume": "next",
+       "formula": "cl",
+       "duration": "one_minute",
+       "applies_to": "allies_in_area",
+       "scope": {
+        "weapon": true
+       },
+       "menu": "world_law",
+       "option": "All Allied Gear Becomes Sovereign"
+      }
+     ]
+    },
+    {
+     "label": "All Blades Remember Hunger",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "hungry_blades",
+       "condition_label": "All Blades Remember Hunger",
+       "applies_to": "allies_in_area",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "magical_attacks": true,
+        "ignores_resistance": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ]
+       }
+      },
+      {
+       "type": "roll_modifier",
+       "roll": "damage",
+       "consume": "next",
+       "formula": "cl",
+       "duration": "until_end_of_your_next_turn",
+       "applies_to": "allies_in_area",
+       "scope": {
+        "weapon": true
+       }
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "roll_modifier",
+         "roll": "damage",
+         "consume": "until_expiry",
+         "duration": "until_end_of_your_next_turn",
+         "applies_to": "target",
+         "amount": "-pb",
+         "once_per_turn": "dull",
+         "scope": {
+          "weapon": true
+         }
+        },
+        {
+         "type": "roll_modifier",
+         "roll": "critical",
+         "consume": "until_expiry",
+         "duration": "until_end_of_your_next_turn",
+         "applies_to": "target",
+         "lowest": 21,
+         "scope": {
+          "weapon": true
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Armor Forgets Mercy",
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "allies_in_area",
+       "formula": "pb+key",
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "harmful": true,
+         "select": "beneficial",
+         "categories": [
+          "armor_class"
+         ],
+         "count": "all",
+         "on_success": "suppress",
+         "until": "actor"
+        },
+        {
+         "type": "ongoing",
+         "condition": "mercy_forgotten",
+         "condition_label": "Its armor's magic is gone",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn",
+         "rule": {
+          "armor_unrefined": true
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Voices Are Mine to Permit",
+     "effects": [
+      {
+       "type": "ongoing",
+       "condition": "permitted_voice",
+       "condition_label": "All Voices Are Mine to Permit",
+       "applies_to": "allies_in_area",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "condition_immunities": [
+         "silenced"
+        ]
+       }
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "silenced",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Vessels Wake and Bow",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "drop_item",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weakness Becomes Obvious",
+     "effects": [
+      {
+       "type": "roll_modifier",
+       "roll": "save",
+       "consume": "next",
+       "duration": "until_end_of_your_next_turn",
+       "applies_to": "enemies_in_area",
+       "mode": "DISADVANTAGE",
+       "against": [
+        "WEAKEST"
+       ],
+       "label": "All Weakness Becomes Obvious"
+      }
+     ]
+    },
+    {
+     "label": "All False Nature Is Denied",
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "enemies_in_area",
+       "harmful": true,
+       "select": "beneficial",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Imbuement Check",
+        "shared": true
+       },
+       "on_success": "suppress",
+       "on_failure": "none",
+       "until": "actor",
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: north",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          0,
+          -1
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: north-east",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          1,
+          -1
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: east",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          1,
+          0
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: south-east",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          1,
+          1
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: south",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          0,
+          1
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: south-west",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          -1,
+          1
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: west",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          -1,
+          0
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: north-west",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "heading": [
+          -1,
+          -1
+         ]
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: up",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 60,
+         "optional_distance_ft": true,
+         "direction": "up"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    },
+    {
+     "label": "All Weight Obeys My Palm: down",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "duration": "instant"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
    "effects": [
     {
      "type": "save",
@@ -1497,86 +2167,6 @@
      ],
      "origin": "reviewed",
      "applies_to": "enemies_in_area"
-    },
-    {
-     "type": "menu",
-     "id": "world_law",
-     "name": "World Law",
-     "label": "Declare two laws",
-     "count": 2,
-     "cast_only": true,
-     "options": [
-      "All Footsteps Become Lead",
-      "All Allied Gear Becomes Sovereign",
-      "All Steel Forgets Its Edge",
-      "All Walls Forget Their Hardness"
-     ],
-     "default": [
-      "All Footsteps Become Lead",
-      "All Allied Gear Becomes Sovereign"
-     ],
-     "gm": {
-      "All Steel Forgets Its Edge": "Enemy weapons in the area deal half damage and cannot score Critical Hits for 1 minute. The Game Master applies it.",
-      "All Walls Forget Their Hardness": "Enemy Barriers and structures in the area lose Resistance and Immunity for 1 minute. The Game Master applies it.",
-      "All Allied Gear Becomes Sovereign": "Allies' weapons in the area also have +3 to hit and damage, ignore non-Secret Resistance, and add your Cultivation Level to one hit's damage. The Game Master applies it."
-     }
-    },
-    {
-     "type": "speed",
-     "menu": "world_law",
-     "option": "All Footsteps Become Lead",
-     "applies_to": "enemies_in_area",
-     "halved": true,
-     "amount": 0,
-     "duration": "one_minute"
-    },
-    {
-     "type": "zone",
-     "menu": "world_law",
-     "option": "All Footsteps Become Lead",
-     "name": "All Footsteps Become Lead",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "inside": [
-      {
-       "id": "steps_of_lead",
-       "who": "hostile",
-       "name": "All Footsteps Become Lead",
-       "rule": {
-        "flight_disabled": true,
-        "no_dash": true
-       },
-       "reading": "Enemies inside cannot fly or Dash."
-      }
-     ]
-    },
-    {
-     "type": "zone",
-     "menu": "world_law",
-     "option": "All Allied Gear Becomes Sovereign",
-     "name": "All Allied Gear Becomes Sovereign",
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     },
-     "inside": [
-      {
-       "id": "sovereign_gear",
-       "who": "ally",
-       "name": "All Allied Gear Becomes Sovereign",
-       "rule": {},
-       "modifiers": [
-        {
-         "field": "armor_class",
-         "operation": "ADD",
-         "value": 3
-        }
-       ],
-       "reading": "Allies inside have +3 AC."
-      }
-     ]
     }
    ],
    "activation": {
@@ -1595,7 +2185,7 @@
     "size_ft": 120
    },
    "prerequisite": "CL 17+, Sovereign of the True Name of Things, naming scripture",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.heartbinder.feature.heart_s_rebuke": {
    "text_sha256": "f5d5a1f73f89e9205798fe1d9999b531b71a145f5a6362ad7aa3256e35bff4de",

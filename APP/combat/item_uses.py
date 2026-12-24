@@ -212,6 +212,32 @@ def destroy(engine: Any, owner: Any, *, source: str, key: str = "",
 CRACK = "condition:typed.crack."
 
 
+def last_weapon(engine: Any, holder: Any) -> str:
+    """What ``holder`` last attacked with (its action)."""
+    return next((str(event.source_definition_id) for event in reversed(engine.events)
+                 if event.event_type == "ATTACK_ROLLED" and event.actor_id == holder.entity_id), "").split("#")[0]
+
+
+def strike_weapon(ctx: Any, eff: dict[str, Any]) -> None:
+    """The weapon the target last attacked with: a plain one is destroyed, a magical one suffers the row's ``effects``
+    (their roll_modifier rows speak of that weapon alone). Artifacts and its own body take nothing."""
+    from . import carry
+    from .typed_executor import run_effects
+
+    engine, holder = ctx.engine, ctx.target
+    owner, weapon = _weapon_owner(engine, holder, last_weapon(engine, holder))
+    action = engine.action_catalog.get(weapon)
+    if action is None or ".natural." in weapon or ".unarmed." in weapon or is_destroyed(owner, weapon=weapon):
+        return
+    item = carry.item_of(carry.carried_identity(engine, owner.entity_id), weapon_action=weapon) or {}
+    if item.get("artifact"):
+        ctx.rider(f"{item['name']} is an artifact and takes no harm.")
+    elif item.get("cultivated_properties") or (((action.parameters or {}).get("typed") or {}).get("weapon") or {}).get("refinement"):
+        run_effects(ctx, [{**row, "scope": {"weapon": weapon}} if row["type"] == "roll_modifier" else row for row in eff["effects"]])
+    else:
+        destroy(engine, owner, source=ctx.source, weapon=weapon, why="shattered")
+
+
 def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_first: bool = False) -> None:
     """One Crack on the weapon ``holder`` last attacked with, or with ``shield_first`` on the Shield it wields. It breaks at 3, a refined one at 2 + its refinement; artifacts take none. A "would_crack" line may stop it
     ("prevent_crack"); a "cracked" line hears of one that landed (actor: the holder, subject: ``other``)."""
@@ -219,10 +245,7 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
     from .armour import shield_item_key, wielding_a_shield
 
     key = shield_item_key(engine, holder) if shield_first and wielding_a_shield(engine, holder) else None
-    weapon = ""
-    if key is None:
-        weapon = next((str(event.source_definition_id) for event in reversed(engine.events)
-                       if event.event_type == "ATTACK_ROLLED" and event.actor_id == holder.entity_id), "").split("#")[0]
+    weapon = "" if key else last_weapon(engine, holder)
     action = engine.action_catalog.get(weapon)
     profile = ((action.parameters or {}).get("typed") or {}).get("weapon") if action is not None else None
     if key is None and (not profile or ".natural." in weapon or ".unarmed." in weapon or is_destroyed(holder, weapon=weapon)):
@@ -374,22 +397,34 @@ def suppressed(engine, owner_id, item_key, property_id):
 
 
 def suppress_item(ctx, eff):
-    """One property of a magic item the target carries, picked by the user, does nothing for the row's duration."""
+    """One property of a magic item the target carries, picked by the user, does nothing for the row's duration; "all": every one of the
+    item the user picks."""
+    from . import effect_endings
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import run_effects
 
-    found = {f"{item['key']}|{prop['key']}": (item, prop) for item in carried_properties(ctx.engine, ctx.target) for prop in item["properties"]
-             if "members" not in prop}
+    items = carried_properties(ctx.engine, ctx.target)
+    found = {item["key"]: (item, item["properties"]) for item in items if item["properties"]} if eff.get("all") else {
+        f"{item['key']}|{prop['key']}": (item, [prop]) for item in items for prop in item["properties"]}
     if not found:
         return
-    labels = {key: f"{item['name']}: {prop['name']}" for key, (item, prop) in found.items()}
+    labels = {key: item["name"] if eff.get("all") else f"{item['name']}: {props[0]['name']}" for key, (item, props) in found.items()}
     picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "suppress_item", ctx.source, ctx.target.entity_id), ctx.actor, CHOICE + "suppress_item",
                  list(found), labels=labels, name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: which property goes quiet?") \
         if len(found) > 1 else list(found)
     for key in picked[:1]:
-        item, prop = found[key]
-        run_effects(ctx, [{"type": "condition", "applies_to": "target", "condition": "hollowed_item", "duration": eff["duration"],
-                           "condition_data": {"label": f"Suppressed: {labels[key]}", "item_key": item["item_key"], "property_id": prop["key"]}}])
+        item, props = found[key]
+        for prop in props:
+            if "members" in prop:  # a running effect on the item, not a property built into it
+                holder = ctx.engine.state.actors[prop["holder"]]
+                for kind, member in prop["members"]:
+                    effect_endings.suppress(holder, kind, member, (holder.conditions if kind == "condition" else holder.modifiers)[member], engine=ctx.engine,
+                                            by=ctx.actor, rounds={"one_minute": 10, "end_of_current_turn": 0}.get(eff["duration"], 1),
+                                            at="start" if "START" in eff.get("expires_on", "") else "end")
+                continue
+            run_effects(ctx, [{"type": "condition", "applies_to": "target", "condition": "hollowed_item", "duration": eff["duration"],
+                               **({"expires_on": eff["expires_on"]} if "expires_on" in eff else {}),
+                               "condition_data": {"label": f"Suppressed: {item['name']}: {prop['name']}", "item_key": item["item_key"], "property_id": prop["key"]}}])
 
 
 def weapon_item(engine, actor, action):
@@ -486,9 +521,11 @@ def refinement_penalty(ctx):
 def refinement_ac(engine, target):
     from .armour import is_worn_body_armor
     from .carry import carrying_of
+    from .typed_executor import condition_rules
 
+    plain = any(rule.get("armor_unrefined") for rule in condition_rules(target))  # its armor and shield have lost their magic
     return -sum(int(p.get("bonus") or 0)
                 for item in (carrying_of(engine, target.entity_id) or {}).get("items", [])
                 if (is_worn_body_armor(item) or item.get("shield"))
                 for p in item.get("cultivated_properties", [])
-                if p["key"] == "refinement" and suppressed(engine, target.entity_id, item["key"], p["key"])) or None
+                if p["key"] == "refinement" and (plain or suppressed(engine, target.entity_id, item["key"], p["key"]))) or None
