@@ -30,10 +30,8 @@ from .forging_authority import (
 
 FORGED_TECHNIQUE_SCHEMA = "TianxiaFoundry.ForgedTechnique.v1"
 FORGED_TECHNIQUE_REQUEST_SCHEMA = "TianxiaFoundry.ForgedTechniqueRequest.v1"
-FORGED_TECHNIQUE_ACQUISITION_SCHEMA = "TianxiaFoundry.ForgedTechniqueAcquisition.v1"
-FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_SCHEMA = "TianxiaFoundry.ForgedTechniqueAcquisitionAuthority.v1"
-FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_VERSION = "server_owned_pre_provider.v2"
-FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_ISSUER = "TianxiaFoundry.CharacterCreationExecutionService.v1"
+
+
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
 # Typed authority splits some Aspect effects into stable parent#variant IDs.
 _EFFECT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*(?:#[A-Za-z0-9][A-Za-z0-9._:-]*)?$")
@@ -562,198 +560,6 @@ def _forging_dc(authority: Mapping[str, Any], complexity: int, aspects: int) -> 
     return int(dc["base"]) + int(dc["per_complexity"]) * complexity + int(dc["per_aspect"]) * aspects
 
 
-def forged_technique_acquisition_authority() -> dict[str, str]:
-    """Return the durable issuer/version marker for new creator proofs."""
-    return {
-        "schema": FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_SCHEMA,
-        "version": FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_VERSION,
-        "issuer": FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_ISSUER,
-    }
-
-
-def validate_forged_technique_acquisition(
-    acquisition: Mapping[str, Any],
-    *,
-    event_id: str,
-    record_id: str,
-    record_hash: str,
-    cl: int,
-    path_id: str,
-    key_ability: str,
-    ability_modifier: int,
-    pb: int,
-    dc: int,
-    research_days: int,
-    material_cost_gp: int,
-    require_derived_fields: bool = False,
-    require_authority_binding: bool = False,
-) -> dict[str, Any]:
-    """Validate the bounded acquisition proof for one forged technique.
-
-    The construction record supplies the published DC, research and material
-    requirements.  This helper accepts only the bounded d20 and provenance
-    fields as input, then derives every result field and the retry history.
-    It is shared by Stage 2 and the projector so a forged success cannot be
-    created by copying an authored total or result into an event.
-    """
-
-    def reject(message: str, **details: Any) -> FoundryError:
-        return FoundryError(
-            "FORGED_TECHNIQUE_ACQUISITION_INVALID",
-            message,
-            details={"record_id": record_id, **details},
-        )
-
-    if not isinstance(acquisition, Mapping):
-        raise reject("A Forged Technique needs a typed acquisition proof.")
-    if acquisition.get("schema") != FORGED_TECHNIQUE_ACQUISITION_SCHEMA:
-        raise reject("The Forged Technique acquisition proof declares an unsupported schema.")
-    authority = acquisition.get("authority")
-    expected_authority = forged_technique_acquisition_authority()
-    if require_authority_binding and authority != expected_authority:
-        raise reject("A new creator Forged Technique proof must carry its server-owned authority binding.")
-    if authority is not None and authority != expected_authority:
-        raise reject("The Forged Technique proof carries an unsupported server-owned authority binding.")
-    if acquisition.get("mode") != "creator_generated_history" or acquisition.get("scope") != "initial_creation":
-        raise reject("Forged Technique historical provenance must be scoped to initial creation.")
-    if acquisition.get("observed_play") is not False or acquisition.get("live_currency_debit") is not False:
-        raise reject("Creator-generated forging history cannot claim observed play or a live currency debit.")
-    if acquisition.get("target_cl") != cl or acquisition.get("record_id") != record_id or acquisition.get("record_hash") != record_hash:
-        raise reject("The forging acquisition proof is bound to a different target or record snapshot.")
-    if acquisition.get("powering_path_id") != path_id or acquisition.get("key_ability") != key_ability:
-        raise reject("The forging acquisition proof is bound to a different Powering Path or ability.")
-    if acquisition.get("pb") not in (None, pb) or acquisition.get("ability_modifier") not in (None, ability_modifier) or acquisition.get("dc") not in (None, dc):
-        raise reject("The forging acquisition proof contains authored or stale check inputs.")
-    if require_derived_fields and (
-        acquisition.get("pb") != pb
-        or acquisition.get("ability_modifier") != ability_modifier
-        or acquisition.get("dc") != dc
-    ):
-        raise reject("The persisted forging acquisition proof is missing a server-derived check input.")
-
-    research = acquisition.get("research")
-    if not isinstance(research, Mapping):
-        raise reject("Forging research completion is required.")
-    required_hours = research_days * 8
-    if (
-        research.get("required_days") != research_days
-        or research.get("meaningful_training_hours") != required_hours
-        or research.get("completed") is not True
-    ):
-        raise reject("Forging research must cover the exact published duration.", expected_days=research_days, expected_hours=required_hours)
-
-    materials = acquisition.get("materials")
-    if not isinstance(materials, Mapping):
-        raise reject("Forging material completion is required.")
-    if (
-        materials.get("required_gp") != material_cost_gp
-        or materials.get("paid_gp") != material_cost_gp
-        or materials.get("payment_complete") is not True
-    ):
-        raise reject("Forging materials must record the exact published cost.", expected_gp=material_cost_gp)
-
-    location = acquisition.get("training_location")
-    if not isinstance(location, Mapping) or location.get("mode") != "creator_generated_history" or location.get("scope") != "initial_creation" or location.get("suitable") is not True:
-        raise reject("Forging requires a suitable creator-history training location.")
-
-    completion = acquisition.get("completion")
-    if not isinstance(completion, Mapping) or completion.get("mode") != "creator_generated_history" or completion.get("scope") != "initial_creation" or completion.get("record_id") != record_id or completion.get("record_hash") != record_hash or completion.get("research_complete") is not True or completion.get("payment_complete") is not True:
-        raise reject("Forging completion and payment provenance are incomplete.")
-    if completion.get("event_id") not in (None, event_id):
-        raise reject("Forging completion provenance is bound to a different event.")
-
-    attempts = acquisition.get("attempts")
-    if not isinstance(attempts, list) or not attempts or len(attempts) > 8:
-        raise reject("Forging requires one to eight ordered attempts.")
-    full_materials = material_cost_gp
-    half_materials = material_cost_gp // 2
-    full_hours = required_hours
-    half_hours = full_hours // 2
-    normalized_attempts: list[dict[str, Any]] = []
-    seen_attempt_ids: set[str] = set()
-    previous_attempt_id: str | None = None
-    successful_attempt_index: int | None = None
-    for index, raw_attempt in enumerate(attempts):
-        if not isinstance(raw_attempt, Mapping):
-            raise reject("Every forging attempt must be an object.", attempt_index=index)
-        attempt_id = raw_attempt.get("attempt_id")
-        if not isinstance(attempt_id, str) or not attempt_id.strip() or attempt_id in seen_attempt_ids:
-            raise reject("Every forging attempt needs a unique identity.", attempt_index=index)
-        retry_of = raw_attempt.get("retry_of_attempt_id")
-        if retry_of != previous_attempt_id:
-            raise reject("Forging retries must form one ordered chain.", attempt_index=index, expected_retry_of=previous_attempt_id, actual_retry_of=retry_of)
-        check_die = raw_attempt.get("check_die_result")
-        if type(check_die) is not int or not 1 <= check_die <= 20:
-            raise reject("Forging accepts only a bounded d20 result.", attempt_index=index)
-        supplied_keys = set(raw_attempt)
-        allowed_input_keys = {"attempt_id", "retry_of_attempt_id", "check_die_result", "research_time_hours", "materials_paid_gp"}
-        derived_keys = {
-            "target_record_id", "target_record_hash", "character_cl", "check_ability", "pb", "ability_modifier", "dc", "computed_dc", "computed_check_total", "result", "research_complete", "payment_complete"
-        }
-        authored_keys = supplied_keys - allowed_input_keys - derived_keys
-        if authored_keys:
-            raise reject("A forging attempt contains unsupported authored fields.", attempt_index=index, fields=sorted(authored_keys))
-        if not require_derived_fields and supplied_keys & derived_keys:
-            raise reject("A forging attempt may supply only its bounded die and retry/payment inputs.", attempt_index=index, fields=sorted(supplied_keys & derived_keys))
-        total = check_die + pb + ability_modifier
-        result = "success" if total >= dc else "failure"
-        expected_hours = full_hours if result == "success" else half_hours
-        expected_materials = full_materials if result == "success" else half_materials
-        if raw_attempt.get("research_time_hours") != expected_hours or raw_attempt.get("materials_paid_gp") != expected_materials:
-            raise reject(
-                "Forging research and material payment must match the derived attempt result.",
-                attempt_index=index,
-                result=result,
-                expected_research_time_hours=expected_hours,
-                expected_materials_paid_gp=expected_materials,
-            )
-        if result == "success" and index != len(attempts) - 1:
-            raise reject("A successful forging attempt must end the retry history.", attempt_index=index)
-        if result == "success":
-            successful_attempt_index = index
-        normalized = {
-            "attempt_id": attempt_id,
-            "retry_of_attempt_id": retry_of,
-            "target_record_id": record_id,
-            "target_record_hash": record_hash,
-            "character_cl": cl,
-            "check_die_result": check_die,
-            "check_ability": key_ability,
-            "pb": pb,
-            "ability_modifier": ability_modifier,
-            "computed_dc": dc,
-            "computed_check_total": total,
-            "result": result,
-            "research_time_hours": expected_hours,
-            "materials_paid_gp": expected_materials,
-            "research_complete": result == "success",
-            "payment_complete": result == "success",
-        }
-        if require_derived_fields:
-            for field, expected in normalized.items():
-                if field in {"attempt_id", "retry_of_attempt_id", "target_record_id", "target_record_hash", "character_cl", "check_die_result", "research_time_hours", "materials_paid_gp"}:
-                    continue
-                if raw_attempt.get(field) != expected:
-                    raise reject("The persisted forging attempt contains authored or stale derived data.", attempt_index=index, field=field)
-        normalized_attempts.append(normalized)
-        seen_attempt_ids.add(attempt_id)
-        previous_attempt_id = attempt_id
-    if successful_attempt_index is None:
-        raise reject("The forging check failed; the technique cannot become known.", result="failure")
-
-    normalized_acquisition = deepcopy(dict(acquisition))
-    normalized_acquisition["pb"] = pb
-    normalized_acquisition["ability_modifier"] = ability_modifier
-    normalized_acquisition["dc"] = dc
-    normalized_acquisition["attempts"] = normalized_attempts
-    normalized_acquisition["completion"] = deepcopy(dict(completion))
-    normalized_acquisition["completion"]["event_id"] = event_id
-    normalized_acquisition["research"] = deepcopy(dict(research))
-    normalized_acquisition["materials"] = deepcopy(dict(materials))
-    normalized_acquisition["training_location"] = deepcopy(dict(location))
-    return normalized_acquisition
-
-
 def compile_forged_technique(
     authority: Mapping[str, Any],
     technique: Mapping[str, Any],
@@ -912,16 +718,10 @@ def compile_forged_technique(
 
 
 __all__ = [
-    "FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_ISSUER",
-    "FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_SCHEMA",
-    "FORGED_TECHNIQUE_ACQUISITION_AUTHORITY_VERSION",
-    "FORGED_TECHNIQUE_ACQUISITION_SCHEMA",
     "FORGED_TECHNIQUE_REQUEST_SCHEMA",
     "FORGED_TECHNIQUE_SCHEMA",
     "compile_forged_technique",
     "construct_forged_technique",
     "forged_technique_id",
-    "forged_technique_acquisition_authority",
     "normalize_forged_technique_request",
-    "validate_forged_technique_acquisition",
 ]

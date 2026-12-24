@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import ctypes
-import hashlib
 import html
-import io
 import json
 import logging
 import os
@@ -17,17 +15,15 @@ import time
 import traceback
 import urllib.request
 import webbrowser
-import zipfile
 from dataclasses import dataclass
 from pathlib import Path
-from pathlib import PurePosixPath
 from typing import Any
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 
 import uvicorn
 
 from app.api import create_app
-from app.core import Settings, canonical_json, sha256_file, sha256_json
+from app.core import Settings, sha256_file
 from app.runtime import PRIVATE_PYTHON_ENV
 from product_bootstrap import ProductBootstrapService
 
@@ -380,200 +376,12 @@ def _safe_external_http_url(raw: str) -> str | None:
     return raw
 
 
-def _safe_complete_request_filename(filename: str) -> bool:
-    return bool(
-        isinstance(filename, str)
-        and re.fullmatch(r"CG1_COMPLETE_REQUEST_[A-Za-z0-9._-]+_[a-f0-9]{12}\.zip", filename)
-        and Path(filename).name == filename
-        and "\\" not in filename
-    )
-
-
-def _safe_zip_member_name(name: str) -> bool:
-    if not name or "\\" in name or name.startswith("/") or re.match(r"^[A-Za-z]:", name):
-        return False
-    parts = PurePosixPath(name.rstrip("/")).parts
-    return bool(parts) and all(part not in {"", ".", ".."} for part in parts)
-
-
-def _validate_complete_request_zip(
-    payload: bytes,
-    filename: str,
-    run: dict[str, Any],
-) -> dict[str, Any]:
-    """Validate the exact server-produced CG1 request before showing Save As."""
-    if not _safe_complete_request_filename(filename):
-        raise RuntimeError("The Factory returned an unsafe complete-request filename.")
-    if not payload or len(payload) > 32 * 1024 * 1024:
-        raise RuntimeError("The complete request ZIP is empty or exceeds the bounded desktop limit.")
-    expected_names = {"BINDING.json", "COMPLETE_REQUEST.json", "PROMPT_INSTRUCTIONS.md", "RESPONSE_SCHEMA.json", "SHA256SUMS.txt"}
-    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-        infos = archive.infolist()
-        names = [info.filename for info in infos]
-        if len(names) != len(set(names)) or set(names) != expected_names or any(not _safe_zip_member_name(name) for name in names):
-            raise RuntimeError("The complete request ZIP contents or paths are not the accepted request contract.")
-        bad = archive.testzip()
-        if bad is not None:
-            raise RuntimeError(f"The complete request ZIP failed CRC validation: {bad}")
-        entries = {name: archive.read(name) for name in names}
-
-    try:
-        binding = json.loads(entries["BINDING.json"].decode("utf-8"))
-        request = json.loads(entries["COMPLETE_REQUEST.json"].decode("utf-8"))
-        response_schema = json.loads(entries["RESPONSE_SCHEMA.json"].decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise RuntimeError("The complete request ZIP contains invalid JSON authority files.") from exc
-    if not all(isinstance(value, dict) for value in (binding, request, response_schema)):
-        raise RuntimeError("The complete request ZIP authority files are not JSON objects.")
-
-    run_request = run.get("request") or {}
-    project_id = run.get("project_id")
-    starting_revision = int(run.get("starting_revision"))
-    request_sha256 = str(run_request.get("request_sha256") or "")
-    snapshot = request.get("typed_choice_snapshot") or {}
-    expected_filename = f"CG1_COMPLETE_REQUEST_{project_id}_{request_sha256[:12]}.zip"
-    if filename != expected_filename:
-        raise RuntimeError("The complete request ZIP filename is not bound to this project and request revision.")
-    if (
-        request.get("project_id") != project_id
-        or int(request.get("project_revision")) != starting_revision
-        or request.get("request_sha256") != request_sha256
-        or binding.get("project_id") != project_id
-        or int(binding.get("project_revision")) != starting_revision
-        or binding.get("request_sha256") != request_sha256
-        or binding.get("content_lock_hash") != request.get("content_lock_hash")
-        or binding.get("typed_choice_snapshot_sha256") != snapshot.get("snapshot_sha256")
-        or request.get("content_lock_hash") != run_request.get("content_lock_hash")
-        or snapshot.get("snapshot_sha256") != (run_request.get("typed_choice_snapshot") or {}).get("snapshot_sha256")
-    ):
-        raise RuntimeError("The complete request ZIP is not bound to the current project, revision, or typed choice snapshot.")
-    canonical_request_payload = dict(request)
-    canonical_request_payload.pop("request_sha256", None)
-    canonical_request_payload.pop("idempotency_binding_sha256", None)
-    request_payload_sha256 = sha256_json(canonical_request_payload)
-    if request_payload_sha256 != request_sha256:
-        raise RuntimeError("The complete request ZIP request hash does not match its contents.")
-    if response_schema.get("request_sha256") != request_sha256 or response_schema.get("schema") != "TianxiaFoundry.CharacterCreationPlan.v2":
-        raise RuntimeError("The complete request ZIP response schema is not bound to this request.")
-
-    declared: dict[str, str] = {}
-    for line in entries["SHA256SUMS.txt"].decode("ascii").splitlines():
-        if not line:
-            continue
-        digest, name = line.split("  ", 1)
-        if name in declared or name not in entries or not re.fullmatch(r"[a-f0-9]{64}", digest):
-            raise RuntimeError("The complete request ZIP checksum manifest is invalid.")
-        declared[name] = digest
-    actual = {name: hashlib.sha256(value).hexdigest() for name, value in entries.items() if name != "SHA256SUMS.txt"}
-    if declared != actual:
-        raise RuntimeError("The complete request ZIP checksum manifest does not match its contents.")
-    member_inventory = [
-        {"name": name, "bytes": len(entries[name]), "sha256": hashlib.sha256(entries[name]).hexdigest()}
-        for name in sorted(entries)
-    ]
-    content_set_sha256 = sha256_json(member_inventory)
-    final_zip_sha256 = hashlib.sha256(payload).hexdigest()
-    if run.get("schema") == "TianxiaFoundry.CompleteRequestSaveReceipt.v2" and (
-        run.get("request_payload_sha256") != request_payload_sha256
-        or run.get("content_set_sha256") != content_set_sha256
-        or run.get("final_zip_sha256") != final_zip_sha256
-        or int(run.get("final_zip_bytes") or -1) != len(payload)
-        or run.get("member_inventory") != member_inventory
-    ):
-        raise RuntimeError("The complete request ZIP does not match the server-issued payload, content-set, or final ZIP commitment.")
-    return {
-        "bytes": len(payload),
-        "sha256": final_zip_sha256,
-        "request_payload_sha256": request_payload_sha256,
-        "content_set_sha256": content_set_sha256,
-        "filename": filename,
-        "project_id": project_id,
-        "project_revision": starting_revision,
-        "zip_crc": "PASS",
-        "path_safety": "PASS",
-        "contents": sorted(entries),
-        "manifest": "PASS",
-    }
-
-
-class _CompleteRequestFileSystem:
-    """Small private boundary for deterministic, fail-closed publication tests."""
-
-    def create_temporary(self, parent: Path, filename: str) -> tuple[Path, Any]:
-        descriptor, temporary_name = tempfile.mkstemp(
-            prefix=f".{filename}.",
-            suffix=".tmp",
-            dir=parent,
-        )
-        return Path(temporary_name), os.fdopen(descriptor, "wb")
-
-    def sync(self, handle: Any) -> None:
-        handle.flush()
-        os.fsync(handle.fileno())
-
-    def publish_no_replace(self, temporary: Path, destination: Path) -> None:
-        # A same-directory hard link is atomic and fails if destination exists.
-        # Removing the temporary name afterwards leaves exactly one final file.
-        os.link(temporary, destination)
-
-    def cleanup(self, temporary: Path) -> None:
-        temporary.unlink(missing_ok=True)
-
-
-def _publish_complete_request_zip(
-    payload: bytes,
-    destination: Path,
-    *,
-    filesystem: Any | None = None,
-) -> None:
-    """Publish validated bytes atomically without ever replacing an existing file."""
-    filesystem = filesystem or _CompleteRequestFileSystem()
-    if destination.exists():
-        raise RuntimeError("The selected file already exists. Choose a new filename or location; it was not overwritten.")
-    temporary: Path | None = None
-    original_error: BaseException | None = None
-    try:
-        temporary, handle = filesystem.create_temporary(destination.parent, destination.name)
-        with handle:
-            handle.write(payload)
-            filesystem.sync(handle)
-        try:
-            filesystem.publish_no_replace(temporary, destination)
-        except FileExistsError as exc:
-            raise RuntimeError(
-                "The selected file already exists. Choose a new filename or location; it was not overwritten."
-            ) from exc
-    except BaseException as exc:
-        original_error = exc
-    finally:
-        if temporary is not None:
-            try:
-                filesystem.cleanup(temporary)
-            except Exception as cleanup_error:
-                try:
-                    filesystem.cleanup(temporary)
-                except Exception as final_cleanup_error:
-                    if original_error is None:
-                        original_error = RuntimeError(
-                            f"The temporary request file could not be removed: {final_cleanup_error}"
-                        )
-                    else:
-                        logging.warning(
-                            "Temporary complete-request cleanup also failed after the original save failure: %s; %s",
-                            cleanup_error,
-                            final_cleanup_error,
-                        )
-    if original_error is not None:
-        raise original_error
-
-
 class DesktopBridge:
-    def __init__(self, launcher: "DedicatedWindowLauncher", *, save_filesystem: Any | None = None) -> None:
+    def __init__(self, launcher: "DedicatedWindowLauncher") -> None:
         # pywebview recursively inspects public js_api attributes. Keeping the
         # launcher public exposes the native WinForms window graph (including
         # AccessibilityObject cycles) and prevents the API bridge from loading.
         self._launcher = launcher
-        self._save_filesystem = save_filesystem
 
     def open_external(self, raw_url: str) -> bool:
         url = _safe_external_http_url(raw_url)
@@ -594,69 +402,6 @@ class DesktopBridge:
             window.destroy()
             return True
         return False
-
-    def save_complete_request(self, run_id: str) -> dict[str, Any]:
-        """Save exactly one validated CG1 request through the native Save As dialog."""
-        if not re.fullmatch(r"cg1\.run\.[a-f0-9]{32}", str(run_id or "")):
-            return {"status": "error", "message": "The complete request run identity is invalid."}
-        try:
-            base = self._launcher.url
-            if not base:
-                raise RuntimeError("The local Factory service is not ready for a bounded save.")
-            receipt_url = f"{base}api/character-creation/runs/{quote(run_id, safe='')}/complete-request-save-receipt"
-            request = urllib.request.Request(receipt_url, headers={"Accept": "application/json"})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                receipt_payload = response.read(256 * 1024 + 1)
-                if len(receipt_payload) > 256 * 1024:
-                    raise RuntimeError("The Factory returned an oversized complete-request save receipt.")
-                run = json.loads(receipt_payload.decode("utf-8"))
-            if run.get("schema") not in {"TianxiaFoundry.CompleteRequestSaveReceipt.v1", "TianxiaFoundry.CompleteRequestSaveReceipt.v2"}:
-                raise RuntimeError("The Factory returned an invalid complete-request save receipt.")
-            run_id_from_response = run.get("run_id")
-            if run_id_from_response != run_id:
-                raise RuntimeError("The server run identity changed while preparing the request ZIP.")
-            zip_url = f"{base}api/character-creation/runs/{quote(run_id, safe='')}/complete-request.zip"
-            zip_request = urllib.request.Request(zip_url, headers={"Accept": "application/zip"})
-            with urllib.request.urlopen(zip_request, timeout=60) as response:
-                if response.headers.get_content_type() != "application/zip":
-                    raise RuntimeError("The Factory did not return a ZIP for the complete request.")
-                disposition = str(response.headers.get("Content-Disposition") or "")
-                match = re.search(r'filename="([^"]+)"', disposition)
-                filename = match.group(1) if match else ""
-                payload = response.read(32 * 1024 * 1024 + 1)
-            validation = _validate_complete_request_zip(payload, filename, run)
-            if run.get("filename") != filename:
-                raise RuntimeError("The complete-request filename changed after the server issued its save receipt.")
-            import webview
-
-            window = self._launcher.window
-            if window is None:
-                raise RuntimeError("The native Factory window is not available for Save As.")
-            selected = window.create_file_dialog(
-                webview.SAVE_DIALOG,
-                save_filename=filename,
-                file_types=("ZIP archives (*.zip)",),
-            )
-            if isinstance(selected, (list, tuple)):
-                selected = selected[0] if selected else None
-            if not selected:
-                logging.info("Complete request save cancelled: %s", filename)
-                return {"status": "cancelled", "filename": filename, **validation}
-            requested_destination = Path(str(selected)).expanduser()
-            if not requested_destination.is_absolute():
-                raise RuntimeError("Choose a valid absolute destination in the Save As dialog.")
-            destination = requested_destination.resolve(strict=False)
-            if destination.name != filename or destination.suffix.casefold() != ".zip":
-                raise RuntimeError("Choose the suggested .zip filename so the request identity remains verifiable.")
-            if not destination.parent.is_dir():
-                raise RuntimeError("The selected destination folder does not exist or is not usable.")
-            _publish_complete_request_zip(payload, destination, filesystem=self._save_filesystem)
-            result = {"status": "saved", "path": str(destination), **validation}
-            logging.info("Complete request saved: %s", result)
-            return result
-        except Exception as exc:
-            logging.exception("Bounded complete request save failed")
-            return {"status": "error", "message": str(exc)}
 
 
 class DedicatedWindowLauncher:

@@ -8,10 +8,7 @@ from pathlib import Path
 
 import pytest
 from app.core import Database, FoundryError, Settings, canonical_json, utcnow
-from non_aspect_authority.service import (
-    NonAspectAuthorityService,
-    _TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND,
-)
+from non_aspect_authority.service import NonAspectAuthorityService
 from tests.ns1r_evidence_helpers import (
     access_evidence,
     ap_award,
@@ -265,56 +262,6 @@ def test_initial_multi_path_attainment_and_subpaths_persist_from_builder_authori
     assert by_path[BODY]["subpath_or_tradition_id"] == body_choice["canonical_id"]
     assert by_path[QI]["subpath_or_tradition_id"] == qi_choice["canonical_id"]
     assert state["readiness"]["status"] == "READY"
-
-
-def test_initial_creation_progression_rebind_makes_method_081_body_one_qi_four_legal(authority):
-    service, db = authority
-    project_id = "method-081-initial-progression-rebind"
-    insert_project(db, project_id, target_cl=5)
-    access_records = access_evidence(db, service, project_id, "METHOD-081")
-    service.initialize_for_project(
-        project_id,
-        target_cl=5,
-        path_ids=[QI],
-        path_attainment_by_id={QI: 5},
-    )
-
-    with pytest.raises(FoundryError) as malformed:
-        service.rebind_initial_path_progression(
-            project_id,
-            method_id="METHOD-081",
-            selected_path_ids=[BODY, QI],
-            progression_by_cl={1: BODY, 2: QI, 3: QI, 4: QI},
-            target_cl=5,
-            _creation_authority=_TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND,
-        )
-    assert malformed.value.code == "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID"
-
-    receipt = service.rebind_initial_path_progression(
-        project_id,
-        method_id="METHOD-081",
-        selected_path_ids=[BODY, QI],
-        progression_by_cl={1: BODY, 2: QI, 3: QI, 4: QI, 5: QI},
-        target_cl=5,
-        _creation_authority=_TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND,
-    )
-    assert receipt["rebound"] is True
-    state = service.set_primary_method(project_id, "METHOD-081", access_source_records=access_records)
-    by_path = {row["path_id"]: row["attainment"] for row in state["paths"]}
-    assert by_path[BODY] == 1
-    assert by_path[QI] == 4
-    assert state["primary_method_id"] == "METHOD-081"
-
-    with pytest.raises(FoundryError) as non_pristine:
-        service.rebind_initial_path_progression(
-            project_id,
-            method_id="METHOD-081",
-            selected_path_ids=[BODY, QI],
-            progression_by_cl={1: BODY, 2: BODY, 3: QI, 4: QI, 5: QI},
-            target_cl=5,
-            _creation_authority=_TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND,
-        )
-    assert non_pristine.value.code == "NS1R_INITIAL_CREATION_PROGRESS_REBIND_CONFLICT"
 
 
 def test_primary_method_switch_records_directional_future_ap_invalidation(authority):

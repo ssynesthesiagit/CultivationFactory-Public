@@ -61,19 +61,3 @@ def native_path_binding(root_dir: Path, record_id: str) -> dict[str, Any] | None
         "published_source": index.get("source"),
         "grants_acquisition": False,
     }
-
-
-def validate_native_path_candidate(root_dir: Path, candidate: Mapping[str, Any]) -> dict[str, Any] | None:
-    """Re-derive producer evidence; a copied display card is never sufficient."""
-    supplied = candidate.get("native_source_binding")
-    if supplied is None:
-        return None
-    record_id = candidate.get("record_id")
-    if not isinstance(record_id, str):
-        raise _invalid("A native source candidate requires an exact feature ID.", record_id)
-    expected = native_path_binding(root_dir, record_id)
-    if expected is None or supplied != expected:
-        raise _invalid("The native source binding differs from independently derived server authority.", record_id)
-    if candidate.get("source") != expected["source"] or candidate.get("name") != expected["name"] or candidate.get("full_description") != expected["full_description"]:
-        raise _invalid("The candidate source, name and complete text must match its native authority.", record_id)
-    return expected

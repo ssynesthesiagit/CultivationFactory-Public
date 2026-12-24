@@ -20,45 +20,11 @@ from .foundation_mechanics import INITIAL_FOUNDATION_MECHANICS_POLICY
 from .owner_subpaths import load_owner_subpaths
 from .subpath_excerpts import resolve_bible
 
-_TRUSTED_INITIAL_CATALOG_FINALIZATION = object()
 _TRUSTED_INITIAL_CREATION_BOUNDARY = object()
-_TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND = object()
+
+
 _TRUSTED_PROJECT_IMPORT_BOUNDARY = object()
 
-
-@dataclass(frozen=True, slots=True)
-class _InitialCatalogFinalizationContext:
-    run_id: str
-    project_id: str
-    starting_revision: int
-    content_lock_hash: str
-    typed_choice_snapshot_sha256: str
-    _seal: object
-
-
-def _server_initial_catalog_finalization_context(
-    *,
-    run_id: str,
-    project_id: str,
-    starting_revision: int,
-    content_lock_hash: str,
-    typed_choice_snapshot_sha256: str,
-    _authority: object | None = None,
-) -> _InitialCatalogFinalizationContext:
-    if _authority is not _TRUSTED_INITIAL_CATALOG_FINALIZATION:
-        raise FoundryError(
-            "NS1R_INITIAL_CATALOG_CONTEXT_FORBIDDEN",
-            "Only the server finalization operation can create initial catalog issuance context.",
-            status_code=403,
-        )
-    return _InitialCatalogFinalizationContext(
-        run_id=run_id,
-        project_id=project_id,
-        starting_revision=int(starting_revision),
-        content_lock_hash=content_lock_hash,
-        typed_choice_snapshot_sha256=typed_choice_snapshot_sha256,
-        _seal=_TRUSTED_INITIAL_CATALOG_FINALIZATION,
-    )
 
 PATH_ORDER = (
     ("BODY_REFINING", "tianxia.path.body_refining", "Body Refining", "tianxia.resource.stamina", "Stamina"),
@@ -2185,76 +2151,6 @@ class NonAspectAuthorityService:
                 raise FoundryError("NS1R_AUTHORITY_TARGET_RELATIONSHIP_INVALID", "Catalog evidence binding is not present on the committed Talent record.")
         return deepcopy(targets)
 
-    def _validate_initial_catalog_finalization_context(
-        self,
-        conn,
-        project_id: str,
-        targets: dict[str, Any],
-        context: object | None,
-    ) -> None:
-        if (
-            not isinstance(context, _InitialCatalogFinalizationContext)
-            or context._seal is not _TRUSTED_INITIAL_CATALOG_FINALIZATION
-            or context.project_id != project_id
-        ):
-            raise FoundryError(
-                "NS1R_INITIAL_CATALOG_EVIDENCE_ISSUANCE_FORBIDDEN",
-                "Initial catalog evidence can be issued only by the active trusted character-finalization context.",
-                status_code=403,
-            )
-        run = conn.execute(
-            "SELECT * FROM character_creation_runs WHERE run_id=? AND project_id=?",
-            (context.run_id, project_id),
-        ).fetchone()
-        project = conn.execute(
-            "SELECT revision,project_json FROM projects WHERE project_id=?", (project_id,),
-        ).fetchone()
-        if run is None or project is None:
-            raise FoundryError("NS1R_INITIAL_CATALOG_CONTEXT_STALE", "The trusted finalization context no longer exists.", status_code=409)
-        request = json.loads(run["request_json"] or "{}")
-        snapshot = request.get("typed_choice_snapshot") or {}
-        project_doc = json.loads(project["project_json"] or "{}")
-        # Saving identity wording is a descriptive owner decision; it changes
-        # no mechanics and must not invalidate the finalization context.
-        if (
-            run["owner_decision"] not in (None, "ACCEPT_DESCRIPTIVE_FIELDS")
-            or run["completed_at"] is not None
-            or int(run["starting_revision"]) != context.starting_revision
-            or request.get("project_revision") != context.starting_revision
-            or request.get("content_lock_hash") != context.content_lock_hash
-            or snapshot.get("canonical_project_id") != project_id
-            or snapshot.get("project_revision") != context.starting_revision
-            or snapshot.get("content_lock_hash") != context.content_lock_hash
-            or snapshot.get("snapshot_sha256") != context.typed_choice_snapshot_sha256
-            or project_doc.get("content_lock", {}).get("lock_hash") != context.content_lock_hash
-            or int(project["revision"]) < context.starting_revision
-        ):
-            raise FoundryError(
-                "NS1R_INITIAL_CATALOG_CONTEXT_STALE",
-                "Initial catalog evidence requires the exact active clean revision-bound reviewed candidate.",
-                status_code=409,
-            )
-        grant_plan = committed_catalog_grant_plan(project_doc)
-        disposition = next((
-            item for item in (grant_plan or {}).get("selected_talent_dispositions", [])
-            if isinstance(item, dict) and item.get("canonical_talent_id") == targets.get("canonical_content_id")
-        ), None)
-        provenance = (disposition or {}).get("acquisition_provenance") or {}
-        if (
-            not isinstance(grant_plan, dict)
-            or grant_plan.get("schema") != "TianxiaFactory.CanonicalGrantPlan.v1"
-            or not disposition
-            or disposition.get("acquisition_provenance_required") is not True
-            or provenance.get("source") != "pending-trusted-initial-finalization"
-            or provenance.get("recorded") is not False
-            or targets.get("binding_id") not in (provenance.get("predicate_ids") or [])
-        ):
-            raise FoundryError(
-                "NS1R_INITIAL_CATALOG_SELECTION_NOT_FROZEN",
-                "Initial catalog evidence must match an exact gated Talent in the frozen grant-plan lock.",
-                status_code=409,
-            )
-
     def _locked_target_bindings(self, conn, project_id: str, targets: dict[str, Any]) -> list[dict[str, Any]]:
         """Resolve the complete semantic target set through immutable project records.
 
@@ -2687,8 +2583,6 @@ class NonAspectAuthorityService:
         project_id: str,
         source_identity: str,
         targets: dict[str, Any],
-        *,
-        minimum_project_revision: int | None = None,
     ) -> dict[str, Any]:
         """Re-prove a server-committed Talent acquisition as initial evidence."""
         from contracts.canonical import canonical_event_hash
@@ -2713,10 +2607,6 @@ class NonAspectAuthorityService:
             and (event.get("subject") or {}).get("content_type") == "talent"
             and (event.get("subject") or {}).get("record_id") == content_id
             and content_id in (event.get("created_records") or [])
-            and (
-                minimum_project_revision is None
-                or int(event.get("project_revision") or 0) > minimum_project_revision
-            )
         )
         if not valid:
             raise FoundryError(
@@ -2730,87 +2620,10 @@ class NonAspectAuthorityService:
             "project_revision": int(event["project_revision"]),
         }
 
-    def _materialize_initial_catalog_evidence(
-        self,
-        conn,
-        project_id: str,
-        authority_type: str,
-        targets: dict[str, Any],
-        context: _InitialCatalogFinalizationContext,
-    ) -> str:
-        candidates = []
-        for row in conn.execute(
-            "SELECT event_id,event_json FROM events WHERE project_id=? ORDER BY sequence_no",
-            (project_id,),
-        ):
-            event = json.loads(row["event_json"] or "{}")
-            if (
-                (event.get("subject") or {}).get("record_id") == targets["canonical_content_id"]
-                and (event.get("advancement") or {}).get("kind") in self.INITIAL_TALENT_ACQUISITION_KINDS
-                and int(event.get("project_revision") or 0) > context.starting_revision
-            ):
-                candidates.append(row["event_id"])
-        if len(candidates) != 1:
-            raise FoundryError(
-                "NS1R_INITIAL_CATALOG_ACQUISITION_SOURCE_AMBIGUOUS",
-                "Initial provenance requires exactly one matching acquisition in the active creation run.",
-                details={"canonical_content_id": targets["canonical_content_id"], "candidate_event_ids": candidates},
-                status_code=409,
-            )
-        source_identity = candidates[0]
-        source = self._validate_initial_talent_acquisition_source(
-            conn,
-            project_id,
-            source_identity,
-            targets,
-            minimum_project_revision=context.starting_revision,
-        )
-        payload = {
-            "project_id": project_id,
-            "authority_type": authority_type,
-            "targets": targets,
-            "source_kind": "PROJECT_EVENT",
-            "source_identity": source_identity,
-            "source_hash": source["source_hash"],
-            "project_revision": source["project_revision"],
-            "event_sequence": source["event_sequence"],
-            "amount_awarded": None,
-            "creation_authority": self.INITIAL_CATALOG_CREATION_AUTHORITY,
-        }
-        evidence_hash = sha256_json(payload)
-        evidence_id = "nse_" + evidence_hash[:32]
-        prior = conn.execute(
-            "SELECT evidence_id,evidence_hash,targets_json FROM non_aspect_authority_evidence "
-            "WHERE project_id=? AND authority_type=? AND source_kind='PROJECT_EVENT' AND source_identity=?",
-            (project_id, authority_type, source_identity),
-        ).fetchone()
-        if prior:
-            if (
-                prior["evidence_id"] != evidence_id
-                or prior["evidence_hash"] != evidence_hash
-                or json.loads(prior["targets_json"]) != targets
-            ):
-                raise FoundryError("NS1R_EVIDENCE_SOURCE_BINDING_CONFLICT", "The acquisition event already has different evidence semantics.")
-            return evidence_id
-        conn.execute(
-            """INSERT INTO non_aspect_authority_evidence
-               (evidence_id,project_id,authority_type,targets_json,source_kind,source_identity,source_hash,
-                project_revision,event_sequence,amount_awarded,amount_consumed,creation_authority,valid,
-                revoked_at,evidence_hash,created_at)
-               VALUES(?,?,?,?,?,?,?,?,?,NULL,0,?,1,NULL,?,?)""",
-            (
-                evidence_id, project_id, authority_type, canonical_json(targets), "PROJECT_EVENT",
-                source_identity, source["source_hash"], source["project_revision"], source["event_sequence"],
-                self.INITIAL_CATALOG_CREATION_AUTHORITY, evidence_hash, utcnow(),
-            ),
-        )
-        return evidence_id
-
     def commit_authority_event(
         self, project_id: str, authority_type: str, targets: dict[str, Any], *,
         amount_awarded: int | None = None, creation_authority: str | None = None,
         idempotency_key: str,
-        _initial_finalization_authority: object | None = None,
     ) -> dict[str, Any]:
         """Commit exact non-Aspect authority through the registered canonical v3 event family."""
         from contracts.canonical import ZERO_HASH, canonical_event_hash
@@ -2818,14 +2631,13 @@ class NonAspectAuthorityService:
         if creation_authority not in (None, "PROJECT_AUTHORITY_SERVICE", "TEST_COMMITTED_EVENT"):
             raise FoundryError("NS1R_CALLER_AUTHORITY_FORBIDDEN", "Creation authority is derived from the authenticated commit operation.")
         targets=self._validate_authority_targets(authority_type, targets)
-        initial_catalog_issuance = (
+        if (
             authority_type in {"talent_acquisition_provenance", "equipment_authority"}
             and targets.get("issuance_route") == "initial_character_finalization"
-        )
-        if initial_catalog_issuance and not isinstance(_initial_finalization_authority, _InitialCatalogFinalizationContext):
+        ):
             raise FoundryError(
                 "NS1R_INITIAL_CATALOG_EVIDENCE_ISSUANCE_FORBIDDEN",
-                "Initial catalog evidence can be issued only by the active trusted character-finalization context.",
+                "Initial catalog evidence cannot be issued for a finished character.",
                 status_code=403,
             )
         if authority_type in {"talent_acquisition_provenance", "equipment_authority"} and targets["character_id"] != project_id:
@@ -2837,28 +2649,11 @@ class NonAspectAuthorityService:
             raise FoundryError("NS1R_EVIDENCE_AMOUNT_FORBIDDEN", "Only AP-award events may carry an amount.")
         if not isinstance(idempotency_key, str) or not idempotency_key.strip():
             raise FoundryError("NS1R_AUTHORITY_EVENT_IDEMPOTENCY_REQUIRED", "Authority event commit requires an idempotency key.")
-        if initial_catalog_issuance:
-            with self.db.transaction() as conn:
-                self._validate_initial_catalog_finalization_context(
-                    conn, project_id, targets, _initial_finalization_authority,
-                )
-                evidence_id = self._materialize_initial_catalog_evidence(
-                    conn,
-                    project_id,
-                    authority_type,
-                    targets,
-                    _initial_finalization_authority,
-                )
-            return self.resolve_evidence(project_id, evidence_id)
         kind=self.AUTHORITY_EVENT_KINDS[authority_type]
         operation_core={"project_id":project_id,"kind":kind,"details":targets,"amount_awarded":amount_awarded,"idempotency_key":idempotency_key}
         operation_hash=sha256_json(operation_core)
         store=ProjectStore(self.db)
         with self.db.transaction() as conn:
-            if initial_catalog_issuance:
-                self._validate_initial_catalog_finalization_context(
-                    conn, project_id, targets, _initial_finalization_authority,
-                )
             prior=conn.execute("SELECT event_json FROM events WHERE project_id=? AND canonical_schema_version=? AND idempotency_key=?",(project_id,self.AUTHORITY_EVENT_SCHEMA,idempotency_key)).fetchone() if False else None
             # SQLite JSON lookup is portable across the supported builds.
             prior=conn.execute("SELECT event_json FROM events WHERE project_id=? AND canonical_schema_version=? AND json_extract(event_json,'$.idempotency_key')=?",(project_id,self.AUTHORITY_EVENT_SCHEMA,idempotency_key)).fetchone()
@@ -3175,268 +2970,6 @@ class NonAspectAuthorityService:
         state = self.get_state(project_id)
         state["access_source_records"] = deepcopy(records)
         return self.save_state(project_id, state, operation="set_access_sources")
-
-    def rebind_initial_path_progression(
-        self,
-        project_id: str,
-        *,
-        method_id: str,
-        selected_path_ids: list[str],
-        progression_by_cl: dict[str | int, str],
-        target_cl: int,
-        _creation_authority: object | None = None,
-        _equal_initial_attainment: bool = False,
-    ) -> dict[str, Any]:
-        """Rebind a pristine initial Path ledger to the server-derived CL route.
-
-        Exact character creation can start with a builder-owned Path lock whose
-        attainments predate the response's per-CL route.  This narrow operation
-        reconciles that one pre-Method initialization transaction before the
-        ordinary Method mutation creates its validated switch baseline.  It is
-        deliberately private to the trusted creation compiler; normal runtime
-        advancement and administrative preservation must continue through their
-        existing APIs.
-        """
-        if _creation_authority is not _TRUSTED_CHARACTER_CREATION_PROGRESS_REBIND:
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_FORBIDDEN",
-                "Initial Path progression rebind is available only to trusted character creation compilation.",
-                status_code=403,
-            )
-        if type(_equal_initial_attainment) is not bool:
-            raise FoundryError("NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID", "The private initial attainment mode must be explicit.")
-        if method_id not in self.methods:
-            raise FoundryError(
-                "NS1R_METHOD_ID_UNKNOWN",
-                "The selected Method ID is not accepted authority.",
-                details={"method_id": method_id},
-            )
-        if not isinstance(target_cl, int) or isinstance(target_cl, bool) or not 1 <= target_cl <= 20:
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_TARGET_INVALID",
-                "Initial Path progression rebind requires a target CL from 1 through 20.",
-                details={"target_cl": target_cl},
-            )
-        if (
-            not isinstance(selected_path_ids, list)
-            or any(not isinstance(path_id, str) or not path_id for path_id in selected_path_ids)
-            or len(selected_path_ids) != len(set(selected_path_ids))
-            or not selected_path_ids
-            or any(path_id not in CANONICAL_TO_COMPACT for path_id in selected_path_ids)
-        ):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_PATHS_INVALID",
-                "Initial Path progression rebind requires unique canonical selected Paths.",
-                details={"selected_path_ids": selected_path_ids},
-            )
-        grants = {
-            row.get("path_id")
-            for row in self.methods[method_id].get("explicit_ap_grants") or []
-            if row.get("grants_attainment_points")
-        }
-        granted_path_ids = {
-            canonical
-            for canonical, compact in CANONICAL_TO_COMPACT.items()
-            if compact in grants
-        }
-        if not set(selected_path_ids).issubset(granted_path_ids):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_METHOD_PATH_MISMATCH",
-                "The selected initial Paths are not all granted by the exact Method route.",
-                details={
-                    "method_id": method_id,
-                    "selected_path_ids": selected_path_ids,
-                    "granted_path_ids": sorted(granted_path_ids),
-                },
-            )
-        if not isinstance(progression_by_cl, dict) or not progression_by_cl:
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                "Initial Path progression rebind requires one exact Path ID for every target CL.",
-            )
-        normalized_progression: dict[int, str] = {}
-        for raw_cl, path_id in progression_by_cl.items():
-            if isinstance(raw_cl, bool):
-                raise FoundryError(
-                    "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                    "Initial Path progression CL keys must be canonical integer labels.",
-                    details={"cl": raw_cl},
-                )
-            if isinstance(raw_cl, int):
-                effective_cl = raw_cl
-            elif isinstance(raw_cl, str) and raw_cl.isdigit() and str(int(raw_cl)) == raw_cl:
-                effective_cl = int(raw_cl)
-            else:
-                raise FoundryError(
-                    "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                    "Initial Path progression CL keys must be canonical integer labels.",
-                    details={"cl": raw_cl},
-                )
-            if effective_cl in normalized_progression:
-                raise FoundryError(
-                    "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                    "Initial Path progression cannot contain duplicate CL entries.",
-                    details={"cl": effective_cl},
-                )
-            if not isinstance(path_id, str) or path_id not in selected_path_ids:
-                raise FoundryError(
-                    "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                    "Initial Path progression must reference only selected canonical Paths.",
-                    details={"cl": effective_cl, "path_id": path_id, "selected_path_ids": selected_path_ids},
-                )
-            normalized_progression[effective_cl] = path_id
-        expected_cls = set(range(1, target_cl + 1))
-        if set(normalized_progression) != expected_cls:
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                "Initial Path progression must contain exactly one entry for every CL through target CL.",
-                details={
-                    "target_cl": target_cl,
-                    "expected_cls": sorted(expected_cls),
-                    "actual_cls": sorted(normalized_progression),
-                },
-            )
-        desired = {path_id: 0 for path_id in CANONICAL_TO_COMPACT}
-        for path_id in normalized_progression.values():
-            desired[path_id] += 1
-        if _equal_initial_attainment:
-            desired = {path_id: target_cl if path_id in selected_path_ids else 0 for path_id in CANONICAL_TO_COMPACT}
-        elif set(path_id for path_id, amount in desired.items() if amount) != set(selected_path_ids) or sum(desired.values()) != target_cl:
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_MAP_INVALID",
-                "Initial Path progression must account for every selected Path and exactly target CL advancement.",
-                details={"target_cl": target_cl, "selected_path_ids": selected_path_ids, "path_attainment_by_id": desired},
-            )
-
-        state = self.get_state(project_id)
-        current = {row["path_id"]: int(row.get("attainment") or 0) for row in state["paths"]}
-        if state.get("primary_method_id") == method_id:
-            if current != desired:
-                raise FoundryError(
-                    "NS1R_INITIAL_CREATION_PROGRESS_REBIND_CONFLICT",
-                    "The already-materialized Primary Method has a different authoritative Path progression.",
-                    details={"method_id": method_id, "current": current, "desired": desired},
-                )
-            return {
-                "schema": "TianxiaFoundry.InitialCreationPathProgressionRebindReceipt.v2" if _equal_initial_attainment else "TianxiaFoundry.InitialCreationPathProgressionRebindReceipt.v1",
-                "project_id": project_id,
-                "method_id": method_id,
-                "path_attainment_by_id": desired,
-                "target_cl": target_cl,
-                "rebound": False,
-                "idempotent": True,
-            }
-        if state.get("primary_method_id") is not None or state.get("known_method_ids"):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "Initial Path progression rebind requires a pristine pre-Method state.",
-                details={
-                    "primary_method_id": state.get("primary_method_id"),
-                    "known_method_ids": state.get("known_method_ids") or [],
-                },
-            )
-        if state.get("target_cl") != target_cl or (state.get("migration") or {}).get("status") != "NATIVE_NS1R_R1":
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "Initial Path progression rebind requires the native initial-creation state for the exact target CL.",
-                details={
-                    "state_target_cl": state.get("target_cl"),
-                    "target_cl": target_cl,
-                    "migration": state.get("migration"),
-                },
-            )
-        if state.get("initial_creation_method_ids") or state.get("initial_creation_method_active"):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "Initial Path progression rebind cannot alter an already-issued initial Method.",
-            )
-        for history_key in ("method_switch_history", "administrative_attainment_history", "resource_change_history"):
-            if state.get(history_key):
-                raise FoundryError(
-                    "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                    "Initial Path progression rebind cannot rewrite an existing native history.",
-                    details={"history": history_key},
-                )
-        history = state.get("ap_transaction_history")
-        # Automatic selection can leave the builder's initial allocation empty.
-        # Complete only this method-less initial transaction, never earned AP.
-        if _equal_initial_attainment and history == [] and not any(current.values()):
-            history.append({
-                "schema": "Tianxia.MethodAPAllocationTransaction.v1",
-                "kind": "INITIALIZATION", "method_id": None,
-                "allocations": {}, "attainment_points_allocated": 0,
-                "burden_multiplier": 1, "ap_spent": 0,
-                "source_record_id": "native_initialization", "at": utcnow(),
-            })
-        if not isinstance(history, list) or len(history) != 1 or not isinstance(history[0], dict):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "Initial Path progression rebind requires exactly one initial allocation transaction.",
-                details={"transaction_count": len(history) if isinstance(history, list) else None},
-            )
-        initialization = history[0]
-        if initialization.get("kind") != "INITIALIZATION" or initialization.get("method_id") is not None:
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "Initial Path progression rebind requires a method-less INITIALIZATION transaction.",
-                details={"kind": initialization.get("kind"), "method_id": initialization.get("method_id")},
-            )
-        allocations = initialization.get("allocations")
-        if not isinstance(allocations, dict) or any(path_id not in CANONICAL_TO_COMPACT for path_id in allocations):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "The initial allocation transaction contains an unknown or malformed Path ledger.",
-                details={"allocations": allocations},
-            )
-        ledger = {path_id: int(allocations.get(path_id, 0)) for path_id in CANONICAL_TO_COMPACT}
-        if current != ledger or initialization.get("burden_multiplier") != 1 or initialization.get("attainment_points_allocated") != sum(ledger.values()) or initialization.get("ap_spent") != sum(ledger.values()):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_NON_PRISTINE",
-                "The initial Path state and allocation ledger are not a pristine consistent pair.",
-                details={"current": current, "ledger": ledger, "initialization": initialization},
-            )
-        if current == desired:
-            return {
-                "schema": "TianxiaFoundry.InitialCreationPathProgressionRebindReceipt.v2" if _equal_initial_attainment else "TianxiaFoundry.InitialCreationPathProgressionRebindReceipt.v1",
-                "project_id": project_id,
-                "method_id": method_id,
-                "path_attainment_by_id": desired,
-                "target_cl": target_cl,
-                "rebound": False,
-                "idempotent": True,
-            }
-        if _equal_initial_attainment and any(
-            amount and amount != desired[path_id] for path_id, amount in current.items()
-        ):
-            raise FoundryError(
-                "NS1R_INITIAL_CREATION_PROGRESS_REBIND_CONFLICT",
-                "Equal initial attainment can complete deferred Paths but cannot change existing positive Path attainment.",
-                details={"current": current, "desired": desired},
-            )
-        for row in state["paths"]:
-            row["attainment"] = desired[row["path_id"]]
-        initialization["allocations"] = {
-            path_id: amount
-            for path_id, amount in desired.items()
-            if amount
-        }
-        initialization["attainment_points_allocated"] = sum(desired.values())
-        initialization["ap_spent"] = sum(desired.values())
-        if _equal_initial_attainment:
-            blockers = self.validate_allocation_state(state, self.methods[method_id])
-            if blockers:
-                raise FoundryError("NS1R_INITIAL_ALLOCATION_RULE_VIOLATION", "Deferred initial Path attainments violate exact Method allocation authority.", details={"blockers": blockers})
-        saved = self.save_state(project_id, state, operation="initial_path_progression_rebind")
-        return {
-            "schema": "TianxiaFoundry.InitialCreationPathProgressionRebindReceipt.v2" if _equal_initial_attainment else "TianxiaFoundry.InitialCreationPathProgressionRebindReceipt.v1",
-            "project_id": project_id,
-            "method_id": method_id,
-            "path_attainment_by_id": desired,
-            "target_cl": target_cl,
-            "rebound": True,
-            "idempotent": False,
-            "state_revision": saved.get("revision"),
-        }
 
     def set_primary_method(self, project_id: str, method_id: str, access_source_records: list[dict[str, Any]] | None = None) -> dict[str, Any]:
         if method_id not in self.methods:

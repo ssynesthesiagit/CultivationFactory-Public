@@ -10,19 +10,9 @@ const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const vm = require(path.join(here, "..", "static", "sheet_view_model.js"));
 
-test("final-name precedence falls back to the resolved workflow name", () => {
-  const resolved = vm.resolveOwnerFinalName({
-    characterListName: "",
-    resolvedWorkflowName: "Wayfinder",
-    libraryName: "AI-proposed character",
-  });
-  assert.equal(resolved, "Wayfinder");
-});
-
 test("every-placeholder inputs resolve to empty instead of an invented name", () => {
   const resolved = vm.resolveOwnerFinalName({
     characterListName: undefined,
-    resolvedWorkflowName: null,
     libraryName: "AI-proposed character",
   });
   assert.equal(resolved, "");

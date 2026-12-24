@@ -11,9 +11,6 @@ import pytest
 
 import path_keys
 from app.core import FoundryError
-from character_creation.creative_controller import linear_walk
-from character_creation.creative_controller.linear_menus import CommittedState, build_step_menu
-from character_creation.response_materialization import CanonicalSelectionIntent
 from combat import table_advance, table_levelup
 from combat.factory_compiler import body_key_name, compile_character, constitution_typed, constitution_variants
 from combat.typed_numbers import authority_mechanics
@@ -150,30 +147,6 @@ def test_every_path_index_and_master_row_lists_exactly_the_bible_key_abilities()
     assert body["resource_rules"]["minimum_formula"] == "0"  # 04_body_refining.md:9 "minimum 0"
 
 
-# ------------------------------------------------------------------ creator
-def test_body_walk_asks_strength_dexterity_or_constitution_once_and_spirit_asks_nothing():
-    state = CommittedState.empty().with_identity("Key Student", "Student", "A wrestler").with_slot("path_choice", [BODY])
-    step = linear_walk.next_step({}, {}, state, [])
-    assert step.step_id == f"path_key_ability:{BODY}" and step.action == linear_walk.ACTION_MENU
-    assert sorted(option.choice_ids[0] for option in step.menu.options) == ["CON", "DEX", "STR"]
-    dex = next(option for option in step.menu.options if option.choice_ids == ("DEX",))
-    assert "Dexterity" in dex.cue and "Body Refining" in dex.cue
-    state = linear_walk.commit_option(step.menu, dex.option_id, state)
-    assert state.bounded[path_keys.CHOICE_FIELD] == {BODY: "DEX"}
-    assert build_step_menu({}, {}, state, step_id=f"path_key_ability:{BODY}") is None
-    assert not any(step_id.startswith("path_key_ability:") for step_id, _, _ in linear_walk._step_descriptors({}, {}, state))
-    spirit = CommittedState.empty().with_identity("Key Student", "Student", "A seer").with_slot("path_choice", [SPIRIT])
-    assert build_step_menu({}, {}, spirit, step_id=f"path_key_ability:{SPIRIT}") is None
-    assert not any(step_id.startswith("path_key_ability:") for step_id, _, _ in linear_walk._step_descriptors({}, {}, spirit))
-    # The pick becomes the creator's path_acquisition row parameter; a missing pick is refused, never guessed.
-    rows = [{"kind": "path_acquisition", "record_id": BODY, "parameters": {"key_ability": "DEX"}},
-            {"kind": "path_acquisition", "record_id": SPIRIT}]
-    assert path_keys.proposal_key(rows, BODY) == "DEX" and path_keys.proposal_key(rows, SPIRIT) == "WIS"
-    with pytest.raises(FoundryError) as missing:
-        path_keys.proposal_key([{"kind": "path_acquisition", "record_id": QI}], QI)
-    assert missing.value.code == "PATH_KEY_ABILITY_MISSING" and "Intelligence or Charisma" in missing.value.message
-
-
 # ------------------------------------------------------------------ Stage 2 contracts
 def test_stage2_writer_check_refuses_a_missing_or_illegal_pick():
     assert path_keys.checked(BODY, "dex") == "DEX" and path_keys.checked(SPIRIT) == "WIS"
@@ -213,133 +186,6 @@ def test_grow_added_body_records_its_pick_and_is_refused_without_one():
     table_levelup._grant_path(sheet, BODY, 3, table_levelup._add_key(add))
     assert {"path_id": BODY, "effective_cl": 3, "key_ability": "STR"} in sheet["identity"]["paths"]
     assert path_keys.sheet_key(sheet, BODY) == "STR" and path_keys.sheet_key(sheet) == "INT"
-
-
-def test_missing_path_key_correction_lists_the_legal_picks(catalog_environment):
-    path_id, expected = BODY, ["CON", "DEX", "STR"]
-    # A missing key is a bounded decision: the AI/owner correction must offer the
-    # Path's legal picks, not only name them in the message.  path_keys.checked
-    # carries them as options; the materializer re-raises with legal_candidates,
-    # which _manual_bounded_legal_candidates turns into the listed choices.
-    creator, project, run, intent = _frozen_creation_intent(catalog_environment)
-    document = intent.as_dict()
-    document["selected_by_slot"]["path_choice"] = [path_id]
-    document["bounded_choices"][path_keys.CHOICE_FIELD] = {}
-    with pytest.raises(FoundryError) as raised:
-        creator._derive_stage2_rows_from_frozen_authority(
-            run, project, CanonicalSelectionIntent.from_document(document)
-        )
-    error = raised.value
-    field = f"bounded_choices.{path_keys.CHOICE_FIELD}.{path_id}"
-    assert error.code == "CG1_BOUNDED_DECISION_REQUIRED" and error.details["field"] == field
-    candidates = creator._manual_bounded_legal_candidates(run, {}, error.details, field)
-    assert [row["id"] for row in candidates] == expected
-
-
-def _frozen_creation_intent(catalog_environment):
-    """Build a valid frozen creation request without the orthogonal R4 training route.
-
-    The shared R4 helper also asserts a CAT3 creation-training route, which is
-    unrelated to Path key correction.  This test only needs the frozen project,
-    run, envelope and intent that reach the Path key check first.
-    """
-    from app.core import canonical_json
-    from character_builder import CharacterBuilderService
-    from character_creation.response_materialization import CanonicalSelectionIntent
-    from character_creation.service import CharacterCreationExecutionService
-    from project_store.service import ProjectStore
-    from stage1.service import Stage1ClipboardService
-
-    db = catalog_environment["db"]
-    created = CharacterBuilderService(db).create_project(
-        working_name="Path key correction",
-        concept="A provider-free frozen request for Path key correction.",
-        target_cl=1,
-        power_band="standard",
-        source_reference=None,
-        creation_mode="detailed",
-        ability_scores={},
-        selections={},
-        generation_route="ai_bootstrap",
-    )
-    project_id = created["project_id"]
-    store = ProjectStore(db)
-    creator = CharacterCreationExecutionService(
-        db,
-        stage1=Stage1ClipboardService(db),
-        provider=None,
-        project_store=store,
-    )
-    request = creator._complete_request(
-        project_id,
-        execution_mode="MANUAL_CHAT",
-        idempotency_key="path-key-correction",
-    )
-    run_id = f"cg1.test.path-key-correction.{project_id}"
-    with db.transaction() as conn:
-        conn.execute(
-            """INSERT INTO character_creation_runs(
-                run_id,project_id,starting_revision,execution_mode,idempotency_key,
-                request_json,status,created_at,updated_at
-            ) VALUES(?,?,?,?,?,?,?,?,?)""",
-            (
-                run_id,
-                project_id,
-                request["project_revision"],
-                "MANUAL_CHAT",
-                "path-key-correction",
-                canonical_json(request),
-                "WAITING_FOR_RESPONSE",
-                "2026-08-17T00:00:00+00:00",
-                "2026-08-17T00:00:00+00:00",
-            ),
-        )
-    project = store.get_project(project_id)["project"]
-    envelope = request["delegated_choice_envelope"]
-    linkage = envelope["typed_choice_authority_by_slot"]["background_choice"].get("background_package_linkage") or {}
-    offered_origins = set(envelope["allowed_choice_ids_by_slot"]["origin_insight_choice"])
-    background_id, packages, origin_id = next(
-        (candidate_id, candidate_packages, relation["record_id"])
-        for candidate_id, candidate_packages in linkage.items()
-        if candidate_packages
-        for relation in envelope["choices_by_slot"]["background_choice"][candidate_id].get("parent_relationships") or []
-        if relation.get("record_id") in offered_origins
-    )
-    package = packages[0]
-    background_adjustment = (
-        envelope["typed_choice_authority_by_slot"]["background_choice"]
-        .get("ability_adjustment_by_choice", {})
-        .get(background_id)
-        or {}
-    )
-    allowed_abilities = background_adjustment.get("allowed_abilities") or []
-    allowed_amounts = background_adjustment.get("allowed_amounts") or background_adjustment.get("amount_choices") or []
-    background_ability = allowed_abilities[0] if allowed_abilities else None
-    background_amount = allowed_amounts[0] if allowed_amounts else background_adjustment.get("amount")
-    intent = CanonicalSelectionIntent.from_document(
-        {
-            "selected_by_slot": {
-                "path_choice": ["tianxia.path.body_refining"],
-                "background_choice": [background_id],
-                "background_aspect_choice": [package["background_aspect_choice_id"]],
-                "background_talent_choice": [package["background_talent_choice_id"]],
-                "origin_insight_choice": [origin_id],
-            },
-            "bounded_choices": {
-                "ability_scores": {"STR": 15, "DEX": 14, "CON": 13, "INT": 12, "WIS": 10, "CHA": 8},
-                path_keys.CHOICE_FIELD: {"tianxia.path.body_refining": "CON"},
-                **({"background_ability": background_ability} if background_ability else {}),
-                **({"background_ability_amount": background_amount} if background_amount is not None else {}),
-            },
-            "acquisition_intent": {
-                "aspect_free_talent_pairs": [],
-                "ordinary_talent_ids": [],
-                "insight_occurrences": [],
-                "trained_choices": [],
-            },
-        }
-    )
-    return creator, project, {"project_id": project_id, "request": request, "run_id": run_id}, intent
 
 
 # ------------------------------------------------------------------ cold table

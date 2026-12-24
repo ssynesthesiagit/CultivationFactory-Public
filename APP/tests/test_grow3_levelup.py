@@ -215,7 +215,6 @@ def test_http_level_contract_reload_and_undo(tmp_path, monkeypatch):
     monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
         "owner_character_sheet": baseline(QI), "display_owner_character_sheet": baseline(QI),
         "sections": {"abilities_statistics": {"data": baseline(QI)["ability_scores_and_statistics"]}}})
-    monkeypatch.setattr(app.state.character_creation, "recovery", lambda _: {})
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         token = {"X-Foundry-Token": client.get("/api/session").json()["token"]}

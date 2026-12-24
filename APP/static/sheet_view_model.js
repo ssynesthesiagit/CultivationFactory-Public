@@ -23,15 +23,13 @@
    * sheet header. Inputs arrive from payloads the Factory already returns:
    * - characterListName: GET /api/characters row `name` (the server already
    *   overlays the resolved workflow identity name onto placeholder names).
-   * - resolvedWorkflowName: workflow.latest_run.owner_descriptive_fields
-   *     .resolved.identity.name joined client-side when available.
    * - libraryName: GET /api/character-library row `name` (projects.working_name).
    * The first non-placeholder candidate wins; otherwise the empty string is
    * returned so callers can render an honest unnamed state without inventing one.
    */
   function resolveOwnerFinalName(inputs) {
     const source = inputs && typeof inputs === "object" ? inputs : {};
-    for (const candidate of [source.characterListName, source.resolvedWorkflowName, source.libraryName]) {
+    for (const candidate of [source.characterListName, source.libraryName]) {
       if (isPlaceholderName(candidate)) continue;
       return normalizeName(candidate);
     }

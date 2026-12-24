@@ -26,36 +26,6 @@ def contained(engine, actor, other):
     return set(engine._actor_volume(actor)) <= set(engine._actor_volume(other))
 
 
-def release_path(engine, actor, other):
-    """Nearest collision-safe physical path outside the carrier, for dislodging.
-
-    All six neighbouring placements are searched, so the release is not limited to
-    the four horizontal sides: a clinger can also be shaken free into the clear
-    space above or below the carrier's occupied volume (a walled shaft, say).
-    Every step must pass the same volume legality the forced route rechecks.
-    """
-    from collections import deque
-    occupied = engine._occupied_volumes_except(actor.entity_id)
-    host = set(engine._actor_volume(other))
-    footprint = engine._footprint(actor)
-    start = actor.position
-    queue, seen = deque([(start, (start,))]), {(start.x, start.y, start.z)}
-    while queue:
-        at, path = queue.popleft()
-        if not set(engine._actor_volume(actor, at)) & host:
-            return path
-        for dx, dy, dz in ((-1, 0, 0), (0, -1, 0), (0, 1, 0), (1, 0, 0), (0, 0, -1), (0, 0, 1)):
-            x, y, z = at.x + dx, at.y + dy, at.z + dz
-            key = (x, y, z)
-            if z < 0 or x < 0 or y < 0 or x >= engine.grid.width or y >= engine.grid.height or key in seen:
-                continue
-            nxt = at.model_copy(update={'x': x, 'y': y, 'z': z})
-            if engine.grid.volume_step_legal(at, nxt, footprint=footprint, occupied_cells=occupied):
-                seen.add(key)
-                queue.append((nxt, (*path, nxt)))
-    return None
-
-
 def cling(ctx, row):
     engine, climber, host = ctx.engine, ctx.actor, ctx.target
     before = climber.position

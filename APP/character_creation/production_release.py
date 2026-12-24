@@ -2,11 +2,9 @@ from __future__ import annotations
 
 import json
 import logging
-import math
 import shutil
 import tempfile
 import threading
-import time
 from pathlib import Path
 from typing import Any
 
@@ -22,21 +20,6 @@ from stage2 import Stage2AdvancementService
 
 logger = logging.getLogger(__name__)
 _REFRESH_LOCK = threading.Lock()
-
-
-def _record_timing(sink: dict[str, Any] | None, phase: str, started: float) -> None:
-    """Record a private monotonic duration without touching release evidence."""
-
-    if not isinstance(sink, dict):
-        return
-    try:
-        elapsed = (time.perf_counter() - started) * 1000.0
-        if not math.isfinite(elapsed) or elapsed < 0 or elapsed > 1_000_000_000_000:
-            return
-        sink[f"production_release.{phase}"] = round(elapsed)
-    except Exception:
-        # Timing is diagnostic only; it must never change release behavior.
-        return
 
 
 class CharacterProductionReleaseAdapter:
@@ -198,49 +181,26 @@ class CharacterProductionReleaseAdapter:
         *,
         output_root: Path,
         register: bool = False,
-        _candidate_authoring_callback: Any | None = None,
-        _timing_sink: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        phase_started = time.perf_counter()
         readiness = self.readiness()
-        _record_timing(_timing_sink, "readiness", phase_started)
         if not readiness["ready"]:
             raise FoundryError("CG1_PRODUCTION_AUTHORITY_NOT_READY", "The production release authority is not ready.", details=readiness)
         vendor = readiness["factory"]
         factory_root = Path(vendor["factory_root"])
         profile_service = CharacterGMCommand5Profile(self.db, factory_root=factory_root)
-        phase_started = time.perf_counter()
         authoring = FactoryAuthoringWorkspaceService(self.db).build(project_id)
-        if _candidate_authoring_callback is not None:
-            if not callable(_candidate_authoring_callback):
-                raise FoundryError(
-                    "CG1_CANDIDATE_WORKSPACE_CALLBACK_INVALID",
-                    "The candidate workspace handoff must be callable.",
-                    status_code=409,
-                )
-            _candidate_authoring_callback(authoring)
-        _record_timing(_timing_sink, "factory_authoring", phase_started)
-        phase_started = time.perf_counter()
         command5 = profile_service.command5(
             project_id,
             output_root=output_root / "command5",
         )
-        _record_timing(_timing_sink, "command5", phase_started)
-        phase_started = time.perf_counter()
         verifier = ProjectionVerifier(self.db, factory_root=factory_root)
         command6 = verifier.command6(project_id, command5_report=command5, output_dir=output_root / "portable")
         package = Path(command6["portable_character_zip"])
-        _record_timing(_timing_sink, "command6", phase_started)
-        phase_started = time.perf_counter()
         audit = self.portable.audit(package)
-        _record_timing(_timing_sink, "audit", phase_started)
         registration = None; gm_export = None
         if register:
-            phase_started = time.perf_counter()
             registration = self.portable.register_verified(project_id, package=package)
             gm_export = self.gm_export.export(project_id)
-            _record_timing(_timing_sink, "registration_export", phase_started)
-        phase_started = time.perf_counter()
         package_sha256 = sha256_file(package)
         receipt = {
             "schema": "TianxiaFoundry.CharacterProductionReleaseReceipt.v1",
@@ -263,5 +223,4 @@ class CharacterProductionReleaseAdapter:
                 "portable_zip_sha256", "portable_audit",
             )
         }))
-        _record_timing(_timing_sink, "receipt_identity", phase_started)
         return receipt

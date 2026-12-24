@@ -25,12 +25,14 @@ CATALOG = APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
 sys.path.insert(0, str(APP))
 
 from factory_authoring.typed_mechanics import PARSER_VERSION, header_mechanics, part_header, type_mechanic  # noqa: E402
-from factory_authoring.insight_sources import MANUAL_KINDS, TREASURE_KIND, catalog_insight_sources  # noqa: E402
+from factory_authoring.insight_sources import MANUAL_KINDS, TREASURE_KIND
 from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E402
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections, resolve_bible
 from tools.typed_mechanics_helpers import (
-    BASE_ABILITY_SOURCES, REVIEWED_FINAL, _DELIVERY_TYPES, _FINAL_FIELDS,
-    _coverage, _source, heading_tags, load_finals,
+    _FINAL_FIELDS,
+    _coverage,
+    heading_tags,
+    load_finals,
     sources,
 )
 
@@ -304,7 +306,7 @@ def compile_immortal_feature_sections(sections: dict) -> None:
     (Divide), the Dream Threads definition and the Dreamweaver cultivation
     boundary line (Unreality Bites Back).
     """
-    from character_creation.service import _IMMORTAL_FEATURE_SOURCE_ADAPTERS
+    from character_creation.constructed_arts.immortal_features import _IMMORTAL_FEATURE_SOURCE_ADAPTERS
 
     books: dict[str, str] = {}
     for feature_id, adapter in _IMMORTAL_FEATURE_SOURCE_ADAPTERS.items():

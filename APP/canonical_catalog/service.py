@@ -17,7 +17,6 @@ AUTHORITY_RELATIVE_PATH = Path("catalog_authority") / "cat3" / "generated" / "ca
 EXPECTED_SCHEMA = "Tianxia.CAT3.CanonicalCatalogAuthority.v1"
 EXPECTED_ASPECTS = 85
 REALM_ENTRY_CL = {"Mortal": 1, "Foundation": 5, "Core Formation": 10, "Nascent Soul": 15, "Immortal": 20}
-_INITIAL_CREATION_AUTHORITY = object()
 _ACCEPTED_EVIDENCE_ROUTES = {"initial_character_finalization", "post_creation_acquisition"}
 _ACCEPTED_RESOLVED_CREATION_AUTHORITIES = {
     "AUTHENTICATED_PROJECT_AUTHORITY_SERVICE",
@@ -853,12 +852,11 @@ class CanonicalCatalogAuthorityService:
                 )
                 reason = "Requires exact equipment evidence."
         elif kind == "acquisition_provenance":
-            initial = context["initial_creation_authority"] is _INITIAL_CREATION_AUTHORITY
             passed = self._evidence_matches(
                 context["acquisition_evidence"], predicate, raw_talent,
                 project_id=context["project_id"], character_id=context["character_id"],
-            ) or initial
-            reason = "Exact acquisition provenance will be issued by the trusted initial-creation workflow." if passed and initial else "Requires exact acquisition provenance."
+            )
+            reason = "Requires exact acquisition provenance."
         elif kind == "unresolved":
             if scope == "use_condition":
                 passed = True
@@ -924,7 +922,6 @@ class CanonicalCatalogAuthorityService:
         structural_authority_ids: Iterable[str] = (), equipment_evidence_ids: Iterable[str] = (),
         acquisition_evidence_ids: Iterable[str] = (), existing_talent_ids: Iterable[str] = (),
         project_id: str | None = None, character_id: str | None = None,
-        _initial_creation_authority: object | None = None,
     ) -> dict[str, Any]:
         if not isinstance(target_cl, int) or target_cl < 1:
             raise FoundryError("TARGET_CL_INVALID", "Target Cultivation Level must be a positive integer.")
@@ -1080,7 +1077,6 @@ class CanonicalCatalogAuthorityService:
             "structural_authority_ids": set(structural_authority_ids).union(character_feature_ids).union(automatic_component_ids).union(selected_ids),
             "equipment_evidence": equipment_evidence, "acquisition_evidence": acquisition_evidence,
             "project_id": project_id, "character_id": character_id,
-            "initial_creation_authority": _initial_creation_authority,
         }
         dispositions: list[dict[str, Any]] = []
         for raw in data["talents"]:
@@ -1122,7 +1118,6 @@ class CanonicalCatalogAuthorityService:
                 selectable, disposition, reason = False, "not_free_grant_eligible", "This access-provenance Talent cannot fill the Aspect's free ordinary Talent grant."
             provenance = None
             if talent_id in selected_ids and raw["acquisition_provenance_required"]:
-                initial_pending = _initial_creation_authority is _INITIAL_CREATION_AUTHORITY
                 provenance_predicates = [
                     row for row in raw["typed_prerequisites"]
                     if row["kind"] == "acquisition_provenance" and row.get("scope") == "acquisition"
@@ -1154,16 +1149,16 @@ class CanonicalCatalogAuthorityService:
                 provenance = {
                     "schema": "TianxiaFactory.AcquisitionProvenance.v1", "canonical_content_id": talent_id,
                     "access_category": raw["access_category"], "acquisition_route": raw["acquisition_routes"][0],
-                    "source": "pending-trusted-initial-finalization" if initial_pending else "post-creation-exact-evidence",
-                    "recorded": False if initial_pending else recorded,
-                    "issuance_route": "initial_character_finalization" if initial_pending else "post_creation_acquisition",
+                    "source": "post-creation-exact-evidence",
+                    "recorded": recorded,
+                    "issuance_route": "post_creation_acquisition",
                     # Retain the full canonical identity set for Stage 2 record
                     # authority.  The issuance subset is separately frozen so
                     # an OR branch cannot issue evidence for its siblings.
                     "predicate_ids": all_predicate_ids,
                     "issuance_predicate_ids": list(issuance_predicate_ids),
                     "selected_alternative_ids": list(provenance_route["selected_alternative_ids"]),
-                    "evidence_ids": [] if initial_pending else matching_evidence_ids,
+                    "evidence_ids": matching_evidence_ids,
                 }
             disposition_row = {
                 "canonical_talent_id": talent_id, "owning_canonical_aspect_id": aspect_id, "display_name": raw["display_name"],
@@ -1259,19 +1254,6 @@ class CanonicalCatalogAuthorityService:
             "validation_errors": errors, "projection_sha256": sha256_json(projection_basis),
         }
 
-    def creator_projection_for_initial_creation(self, **kwargs: Any) -> dict[str, Any]:
-        """Trusted server-only projection used by the normal creation service."""
-        if any(key in kwargs for key in ("equipment_evidence_ids", "acquisition_evidence_ids")):
-            raise FoundryError(
-                "INITIAL_CREATION_EVIDENCE_REFERENCE_FORBIDDEN",
-                "Initial creation issues provenance; it does not accept client evidence as authority.", status_code=422,
-            )
-        return self.creator_projection(**kwargs, _initial_creation_authority=_INITIAL_CREATION_AUTHORITY)
-
-    def validate_grant_plan_for_initial_creation(self, **kwargs: Any) -> dict[str, Any]:
-        projection = self.creator_projection_for_initial_creation(**kwargs)
-        return self._validated_grant_plan(projection)
-
     @staticmethod
     def _validated_grant_plan(projection: dict[str, Any]) -> dict[str, Any]:
         if not projection["ready"]:
@@ -1291,112 +1273,11 @@ class CanonicalCatalogAuthorityService:
     def validate_grant_plan(self, **kwargs: Any) -> dict[str, Any]:
         return self._validated_grant_plan(self.creator_projection(**kwargs))
 
-    def owner_projection_for_character(self, grant_plan: dict[str, Any]) -> dict[str, Any]:
-        accounting = grant_plan["grant_accounting"]
-        result = {
-            "schema": "TianxiaFactory.CanonicalCharacterGrantProjection.v1", "status": "READY",
-            "automatic_base_abilities": deepcopy(accounting["automatic_base_abilities"]),
-            "free_aspect_talent_grants": deepcopy(accounting["free_aspect_talent_grants"]),
-            "ordinary_talent_ids": deepcopy(accounting["ordinary_talent_ids"]),
-            "acquisition_provenance": deepcopy(accounting["acquisition_provenance"]),
-            "cost_accounting": {"automatic_base_ability_cost": 0, "free_aspect_talent_grant_cost": 0, "ordinary_talent_cost": accounting["ordinary_talent_cost_count"]},
-            "projection_sha256": grant_plan["projection_sha256"],
-        }
-        if accounting.get("trained_talent_acquisitions"):
-            result["trained_talent_ids"] = deepcopy(accounting["trained_talent_ids"])
-            result["trained_talent_acquisitions"] = deepcopy(accounting["trained_talent_acquisitions"])
-            result["cost_accounting"]["trained_talent_cost"] = accounting["trained_talent_cost_count"]
-        return result
-
-
 def shipped_talent(talent_id: str) -> dict[str, Any] | None:
     """One Talent of the shipped catalog, or None when the id names no Talent."""
     catalog = CanonicalCatalogAuthorityService(Path(__file__).resolve().parents[1])
     row = catalog._load()["talent_by_id"].get(talent_id)
     return catalog._talent_row(row) if row else None
-
-
-def talent_prerequisite_gates() -> dict[str, list[list[list[str]]]]:
-    """Talent -> acquisition clauses -> alternatives -> required prerequisite Talents.
-
-    Mirrors the canonical grant validator's structure (a clause passes when
-    any alternative passes; an alternative needs all its predicates) for the
-    Talent and Path predicates the walk can see.  Within an alternative, CL/realm/
-    Aspect predicates are checked elsewhere by the walk and initial
-    acquisition provenance always passes at creation, so they are dropped;
-    an alternative with an unmodelled predicate (structural authority,
-    unresolved wording, equipment, tag counts) is unavailable.  A clause with
-    an alternative needing no Talent imposes no Talent gate.  26 Talents'
-    Talent prerequisites exist only here, not in the request envelope
-    (build 38 took The First Pact Beneath Heaven without Spirit-Beast Covenant).
-    """
-    from pathlib import Path
-    import json as _json
-
-    path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
-    walk_checked = {"minimum_cl", "realm", "owning_aspect", "aspect", "path", "acquisition_provenance"}
-    gates: dict[str, list[list[list[str]]]] = {}
-    for row in _json.loads(path.read_text(encoding="utf-8")):
-        talent_id = row.get("canonical_talent_id")
-        predicates = {p.get("predicate_id"): p for p in row.get("typed_prerequisites") or [] if isinstance(p, dict)}
-        clauses: list[list[list[str]]] = []
-        for predicate in predicates.values():
-            if (
-                str(predicate.get("predicate_id") or "").startswith("implicit:")
-                and predicate.get("kind") == "talent"
-                and predicate.get("scope", "acquisition") == "acquisition"
-                and isinstance(predicate.get("target_id"), str)
-            ):
-                clauses.append([[predicate["target_id"]]])
-        for clause in row.get("prerequisite_clauses") or []:
-            if not isinstance(clause, dict) or clause.get("scope", "acquisition") != "acquisition":
-                continue
-            alternatives: list[list[str]] = []
-            talent_free = False
-            for alternative in clause.get("alternatives") or []:
-                rows = [predicates.get(predicate_id) for predicate_id in alternative.get("predicate_ids") or []]
-                if not rows or any(row is None for row in rows):
-                    continue
-                if any(row.get("kind") not in walk_checked | {"talent"} for row in rows):
-                    continue
-                # Path predicates are gated here too: the constructed-training menu never
-                # checked them (2026-09-24: a non-Qi character was offered Borrowed
-                # Furnace Method, which requires Qi Cultivation).  The chosen Path id is
-                # present in the walk's committed state, so the clause reads it directly.
-                targets = sorted({row["target_id"] for row in rows if row.get("kind") in {"talent", "path"} and isinstance(row.get("target_id"), str)})
-                if not targets:
-                    talent_free = True
-                    break
-                alternatives.append(targets)
-            if talent_free:
-                continue
-            if any(len(alternative) for alternative in alternatives) or not alternatives:
-                clauses.append(sorted(alternatives))
-        if clauses and isinstance(talent_id, str):
-            gates[talent_id] = clauses
-    return dict(sorted(gates.items()))
-
-
-def structural_talent_gates() -> dict[str, list[list[str]]]:
-    """Talent -> clauses of alternative structural targets gating its acquisition.
-
-    Only acquisition-scope structural predicates that are not duplicated realm
-    thresholds.  Each clause is satisfied by any one alternative present.
-    """
-    from pathlib import Path
-    import json as _json
-
-    path = Path(__file__).resolve().parents[1] / "catalog_authority/cat3/generated/matrices/talent_prerequisite_matrix.json"
-    gates: dict[str, dict[str, list[str]]] = {}
-    for row in _json.loads(path.read_text(encoding="utf-8")):
-        for predicate in row.get("typed_prerequisites") or []:
-            if predicate.get("kind") != "structural_authority" or predicate.get("scope") != "acquisition":
-                continue
-            if _structural_realm_requirement(predicate, row) is not None or not isinstance(predicate.get("target_id"), str):
-                continue
-            clause = str(predicate.get("clause_id") or predicate.get("predicate_id"))
-            gates.setdefault(row["canonical_talent_id"], {}).setdefault(clause, []).append(predicate["target_id"])
-    return {talent: [sorted(set(targets)) for _clause, targets in sorted(clauses.items())] for talent, clauses in sorted(gates.items())}
 
 
 _TALENT_ASPECT_NAMES: dict[str, str] | None = None

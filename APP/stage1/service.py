@@ -1,20 +1,14 @@
 from __future__ import annotations
 
-import io
 import json
-import os
 import re
-import stat
-import unicodedata
 import zipfile
-from collections.abc import Iterator
 from copy import deepcopy
-from pathlib import Path, PurePosixPath
 from typing import Any
 
 from app.core import CORE_PACK_ID, Database, FoundryError, canonical_json, sha256_bytes, sha256_json, utcnow
 from catalog.coverage import Stage1CatalogCoverageService
-from catalog.service import CatalogService, current_core_pack
+from catalog.service import CatalogService
 from contracts.canonical import ZERO_HASH, canonical_project_document, canonical_project_hash
 from contracts.registry import SchemaRegistry
 from non_aspect_authority import NonAspectAuthorityService
@@ -30,9 +24,11 @@ from path_method_authority import (
 from project_store.service import ProjectStore
 from creation_training_authority import build_creation_training_contract
 from stage1.insight_window import insight_windows, starting_at
-from paged_selection_contract import PAGED_WINDOW_SEMANTICS
 
 STAGE_ID = "stage_1_source_blueprint"
+#: ``selection_semantics`` value for a slot that offers a bounded chain of
+#: option windows instead of one fixed list.
+PAGED_WINDOW_SEMANTICS = "paged_insight_windows"
 PROMPT_SCHEMA = "TianxiaFoundry.Stage1PromptEnvelope.v2"
 RESPONSE_SCHEMA = "TianxiaFoundry.AIClipboard.Stage1.v2"
 EXCHANGE_SCHEMA = "TianxiaFoundry.Stage1ClipboardExchange.v2"
@@ -370,23 +366,6 @@ class Stage1ClipboardService:
             choice["owning_path_choice_ids"] = [owner_path_id]
             choice["parent_relationships"] = [{"relation": "path_ownership", "record_id": owner_path_id}]
         return choice
-
-    def published_choice_rows(self) -> Iterator[tuple[str, list[dict[str, Any]]]]:
-        """Unscoped Stage 1 choice text for cache warming, not selection authority."""
-        with self.db.connection() as conn:
-            published = self.coverage.published_records(conn)
-            core = current_core_pack(conn)
-        by_id = {row["record_id"]: row for row in published}
-        for spec in SLOT_SPECS:
-            if spec["slot_id"] == "method_choice" and core:
-                methods = NonAspectAuthorityService(self.db).method_catalog(initial_creation=True)["records"]
-                rows = (
-                    by_id.get(method["method_id"]) or _authority_method_record(method, pack_hash=core["pack_hash"], pack_version=core["version"])
-                    for method in methods
-                )
-            else:
-                rows = iter(published)
-            yield spec["slot_id"], [self._choice_text(row) for row in rows if row["content_type"] in spec["types"]]
 
     def _canonical_talent_resolver(self):
         """The CAT3 canonical registry's exact talent resolver, when reachable.
@@ -861,13 +840,11 @@ class Stage1ClipboardService:
             ),
             None,
         )
-        from character_creation.creative_controller import seeded_picker
-
         seed_extra["creation_training_contract"] = build_creation_training_contract(
             effective_by_id,
             target_cl=target_cl if isinstance(target_cl, int) else None,
             power_band=power_band if isinstance(power_band, str) else None,
-            seed=seeded_picker.project_seed(project) or project_id,
+            seed=project_id,
             canonical_talent_resolver=self._canonical_talent_resolver(),
         )
         path_method_authority.update({
@@ -1031,79 +1008,6 @@ class Stage1ClipboardService:
             "prompt_bytes_preserved": (not zipped and target.read_bytes() == prompt_bytes) or zipped,
             "recommended": bool(zipped),
         }
-
-    @staticmethod
-    def _decode_reply_file(filename: str, data: bytes) -> dict[str, Any]:
-        suffix = Path(filename).suffix.casefold()
-        if suffix not in {".txt", ".md", ".json"}:
-            raise FoundryError("STAGE1_REPLY_FILE_TYPE_INVALID", "Choose a UTF-8 .txt, .md, or .json reply file.")
-        if not data or len(data) > 2_000_000:
-            raise FoundryError("STAGE1_REPLY_FILE_SIZE_INVALID", "The reply file is empty or larger than 2 MB.")
-        try:
-            text = data.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            raise FoundryError("STAGE1_REPLY_NOT_UTF8", "The reply file must be UTF-8 text.", details={"offset": exc.start}) from exc
-        if not text.strip():
-            raise FoundryError("STAGE1_REPLY_FILE_EMPTY", "The reply file contains no response text.")
-        return {"response_text": text, "source_filename": Path(filename).name, "response_sha256": sha256_bytes(data)}
-
-    def load_reply_file(self, filename: str, data: bytes) -> dict[str, Any]:
-        result = self._decode_reply_file(filename, data)
-        return {**result, "source_kind": "file", "uses_stage1_validator": True}
-
-    def load_reply_zip(self, filename: str, data: bytes) -> dict[str, Any]:
-        if Path(filename).suffix.casefold() != ".zip":
-            raise FoundryError("STAGE1_REPLY_ZIP_TYPE_INVALID", "Choose a .zip reply package.")
-        if not data or len(data) > 4_000_000:
-            raise FoundryError("STAGE1_REPLY_ZIP_SIZE_INVALID", "The reply ZIP is empty or larger than 4 MB.")
-        try:
-            zf = zipfile.ZipFile(io.BytesIO(data))
-        except zipfile.BadZipFile as exc:
-            raise FoundryError("STAGE1_REPLY_ZIP_INVALID", "The reply ZIP is not a valid ZIP archive.") from exc
-        with zf:
-            infos = zf.infolist()
-            if len(infos) > 12:
-                raise FoundryError("STAGE1_REPLY_ZIP_TOO_MANY_ENTRIES", "The reply ZIP contains too many files.")
-            seen: set[str] = set()
-            folded: set[str] = set()
-            normalized: set[str] = set()
-            eligible = []
-            expanded = 0
-            compressed = 0
-            for info in infos:
-                name = info.filename.replace("\\", "/")
-                path = PurePosixPath(name)
-                if path.is_absolute() or ".." in path.parts or re.match(r"^[A-Za-z]:", name):
-                    raise FoundryError("STAGE1_REPLY_ZIP_UNSAFE_PATH", "The reply ZIP contains an unsafe path.", details={"entry": name})
-                if name in seen or name.casefold() in folded or unicodedata.normalize("NFC", name) in normalized:
-                    raise FoundryError("STAGE1_REPLY_ZIP_COLLISION", "The reply ZIP contains duplicate or colliding paths.", details={"entry": name})
-                seen.add(name); folded.add(name.casefold()); normalized.add(unicodedata.normalize("NFC", name))
-                mode = (info.external_attr >> 16) & 0xFFFF
-                file_type = stat.S_IFMT(mode)
-                if file_type not in (0, stat.S_IFREG, stat.S_IFDIR) or file_type == stat.S_IFLNK:
-                    raise FoundryError("STAGE1_REPLY_ZIP_SPECIAL_FILE", "The reply ZIP may contain ordinary files only.", details={"entry": name})
-                if info.flag_bits & 1:
-                    raise FoundryError("STAGE1_REPLY_ZIP_ENCRYPTED", "Encrypted reply ZIPs are not supported.")
-                if info.is_dir():
-                    continue
-                expanded += info.file_size
-                compressed += info.compress_size
-                if expanded > 2_000_000 or compressed > 4_000_000:
-                    raise FoundryError("STAGE1_REPLY_ZIP_EXPANSION_LIMIT", "The reply ZIP exceeds the safe size limit.")
-                if Path(name).suffix.casefold() in {".txt", ".md", ".json"}:
-                    eligible.append(info)
-            if len(eligible) != 1:
-                raise FoundryError(
-                    "STAGE1_REPLY_ZIP_AMBIGUOUS",
-                    "The reply ZIP must contain exactly one .txt, .md, or .json reply file.",
-                    details={"eligible_files": [item.filename for item in eligible]},
-                )
-            info = eligible[0]
-            payload = zf.read(info)
-            if zf.testzip() is not None:
-                raise FoundryError("STAGE1_REPLY_ZIP_CRC_FAILED", "The reply ZIP failed its integrity check.")
-        result = self._decode_reply_file(info.filename, payload)
-        return {**result, "source_kind": "zip", "archive_filename": Path(filename).name, "archive_sha256": sha256_bytes(data), "uses_stage1_validator": True}
 
     def _validate_contract(self, obj: dict[str, Any], version: str, code: str) -> None:
         report = self.registry.report(obj, version)

@@ -1,17 +1,14 @@
 from __future__ import annotations
 
-import json
-import shutil
 from copy import deepcopy
 from types import SimpleNamespace
 from pathlib import Path
 
 import pytest
 
-from app.core import canonical_json, sha256_file, sha256_json
+from app.core import canonical_json, sha256_file
 import character_creation.production_release as production_release_module
 from character_creation.production_release import CharacterProductionReleaseAdapter
-from factory_authoring.command4_provider import Command4ProviderAuthoring
 from factory_authoring.command5_profile import CharacterGMCommand5Profile
 from portable_character.service import (
     GM_MODEL_NAME,
@@ -19,7 +16,6 @@ from portable_character.service import (
     _normalise_display_container,
 )
 
-from tests.command4_provider_fixture_support import synthetic_field_domains, with_fixture_mechanics
 
 
 PROJECT_ID = "project.reviewed-overlay"
@@ -38,129 +34,8 @@ def _refresh_checksums(root: Path) -> None:
     )
 
 
-def _tree_hash(root: Path) -> str:
-    files = {
-        path.relative_to(root).as_posix(): sha256_file(path)
-        for path in sorted(root.rglob("*"))
-        if path.is_file()
-    }
-    return sha256_json(files)
-
-
-def _overlay_fixture(
-    tmp_path: Path,
-    *,
-    candidate_count: int = 11,
-    procedure_index: int | None = 3,
-) -> tuple[Path, Path, dict]:
-    base = tmp_path / "base"
-    (base / "Command_4").mkdir(parents=True)
-    (base / "Workspace_Manifest.json").write_text(
-        canonical_json({
-            "project_id": PROJECT_ID,
-            "project_revision": PROJECT_REVISION,
-            "workspace_status": "FACTORY_COMMAND_1_TO_4_WORKSPACE_COMPLETE",
-        }),
-        encoding="utf-8",
-    )
-    candidates = []
-    unresolved = []
-    action_number = 0
-    for index in range(1, candidate_count + 1):
-        is_procedure = procedure_index == index
-        if is_procedure:
-            record_id = "procedure.record.1"
-        else:
-            action_number += 1
-            record_id = f"action.record.{action_number}"
-        action_type = "procedure" if is_procedure else "action"
-        action_id = "action." + sha256_json({"record_id": record_id})[:24]
-        source_text = (
-            f"#### {'Procedure' if is_procedure else 'Action'} {index}\n"
-            f"Action Type: {'Procedure' if is_procedure else 'Action'}\n"
-            f"Cost: None\nRange: Self\nTarget: Self\nRoll: No roll\n"
-            f"Effect: A complete {'procedure' if is_procedure else 'action'} effect.\n"
-            "Failure: No failure\nDuration: Instantaneous\nLimit: No limit\nCounterplay: No counterplay"
-        )
-        candidates.append(with_fixture_mechanics({
-            "action_id": action_id,
-            "action_type": action_type,
-            "bucket": action_type,
-            "counterplay": "No counterplay",
-            "cost": "None",
-            "duration": "Instantaneous",
-            "effect": f"A complete {'procedure' if is_procedure else 'action'} effect.",
-            "failure": "No failure",
-            "full_description": source_text,
-            "limit": "No limit",
-            "missing_fields": [],
-            "name": f"{'Procedure' if is_procedure else 'Action'} {index}",
-            "range": "Self",
-            "record_id": record_id,
-            "resource_costs": [],
-            "resource_gains": [],
-            "resource_requirements": [],
-            "roll_save_check": "No roll",
-            "source_packet_ids": [f"packet.synthetic.{index}"],
-            "target": "Self",
-            "timing": "Action",
-        }))
-        unresolved.append({"action_id": action_id, "missing_fields": [], "record_id": record_id})
-    (base / "Command_4/Action_Authoring_Candidates.json").write_text(
-        canonical_json({
-            "schema_version": "TianxiaFoundry.Command4ActionAuthoringCandidates.v1",
-            "candidates": candidates,
-        }),
-        encoding="utf-8",
-    )
-    (base / "Command_4/Complete_Action_Surface.json").write_text(
-        canonical_json({
-            "schema_version": "TianxiaFoundry.Command4CompleteActionSurface.v1",
-            "unresolved": unresolved,
-        }),
-        encoding="utf-8",
-    )
-    _refresh_checksums(base)
-    authoring = Command4ProviderAuthoring(workspace_root=base)
-    prepared = authoring.prepare(PROJECT_ID)
-    response_sha256 = "d" * 64
-    response = {
-        "schema": authoring.response_schema,
-        "request_sha256": prepared["request_sha256"],
-        "source_workspace_sha256": prepared["source_workspace_sha256"],
-        "quotes": [],
-        "signature_loadout_record_ids": [
-            str(row["record_id"])
-            for row in prepared["candidates"]
-            if row.get("action_type") != "procedure"
-        ][:10],
-    }
-    validated = authoring._validate_response(prepared, response)
-    surface = authoring._surface(prepared, validated, response_sha256)
-    overlay = tmp_path / "overlay"
-    shutil.copytree(base, overlay)
-    (overlay / "Command_4/Complete_Action_Surface.json").write_text(canonical_json(surface), encoding="utf-8")
-    _refresh_checksums(overlay)
-    return base, overlay, surface
-
-
 def _service() -> CharacterGMCommand5Profile:
     return object.__new__(CharacterGMCommand5Profile)
-
-
-def test_materialize_deterministic_writes_a_closed_world_overlay(tmp_path: Path) -> None:
-    base, _overlay, _surface = _overlay_fixture(tmp_path)
-    result = Command4ProviderAuthoring(workspace_root=base).materialize_deterministic(
-        PROJECT_ID,
-        tmp_path / "deterministic-output",
-    )
-    overlay = Path(result["overlay_path"])
-    manifest = json.loads((overlay / "Command4_Provider_Overlay_Manifest.json").read_text(encoding="utf-8"))
-    assert manifest["overlay_id"] == overlay.name
-    assert manifest["resolution_mode"] == "deterministic_closed_world"
-    surface = json.loads((overlay / "Command_4/Complete_Action_Surface.json").read_text(encoding="utf-8"))
-    assert len(surface["actions"]) == 10
-    assert len(surface["procedures"]) == 1
 
 
 def _state_validation_service(
@@ -313,95 +188,6 @@ def test_production_default_path_builds_once_before_command5_and_uses_exact_rece
     assert result["factory_authoring"] is default_receipt
 
 
-def test_command5_projects_reviewed_surface_and_all_r2k_sidecars(tmp_path: Path) -> None:
-    base, overlay, surface = _overlay_fixture(tmp_path)
-    playbook = {
-        "classification": "DISPLAY_ONLY_NOT_EXECUTION_AUTHORITY",
-        "playbooks": [{
-            "classification": "DISPLAY_ONLY_NOT_EXECUTION_AUTHORITY",
-            "playbook_id": "display.synthetic",
-            "record_bindings": [{"record_id": surface["actions"][0]["record_id"]}],
-            "sequence": ["must-not-be-executed"],
-        }],
-    }
-    (overlay / "Command_4/Composite_Playbooks.json").write_text(canonical_json(playbook), encoding="utf-8")
-
-    action_surface = surface
-    profile = _service()
-    profile._models = lambda **_kwargs: (
-        {
-            "actions": [],
-            "diagnostics": {},
-            "equipment_resources_states": {"equipment": [], "states": []},
-            "leveling_ledger": [],
-            "background_origin": {},
-            "foundation": {},
-            "method": {},
-            "dao_i_ching": {"dao": {}, "i_ching": {}},
-            "training_sources": [],
-            "forged_techniques": [],
-            "forged_techniques_none_state": {"state": "none", "source_backed": True},
-            "preserved_forged_expressions": [],
-            "emergency_technique_seeds": [],
-            "recorded_arts": [],
-            "recorded_arts_none_state": {"state": "none", "source_backed": True},
-            "immortal_arts": [],
-            "immortal_arts_none_state": {"state": "none", "source_backed": True},
-            "ai_behavior": {},
-        },
-            {"actions": []},
-        {"rows": [{"tab_id": "actions", "value": []}]},
-    )
-    profile._validate_models = lambda *_args: {"valid": True}
-
-    class _ProjectionStub:
-        def __init__(self) -> None:
-            self.values = {
-                "Character_Master_Ledger.json": {
-                    "features": [], "aspects": [], "talents": [], "advancement": {"levels": []},
-                },
-                "Rules_Selection_Packets.json": {"packets": []},
-                "Projection_Coverage_Report.json": {
-                    "required_provenance_complete": True,
-                    "unproven_required_nodes": [],
-                    "blocked_required_sections": [],
-                },
-                "Projection_Diagnostics.json": {"valid": True, "diagnostics": []},
-                "Projection_Provenance_Map.json": {},
-            }
-
-        def artifact(self, _project_id: str, name: str) -> Path:
-            path = tmp_path / name
-            path.write_text(canonical_json(self.values[name]), encoding="utf-8")
-            return path
-
-    profile.projections = _ProjectionStub()
-    surfaces = profile._surfaces(
-        project={"project_id": PROJECT_ID, "revision": PROJECT_REVISION},
-        sheet_response={"owner_character_sheet": {}},
-        workspace_root=overlay,
-        workspace_status={"workspace_sha256": _tree_hash(base)},
-        profile={},
-        profile_contract_sha="p" * 64,
-        command4={"status": "PASS"},
-    )
-    required_sidecars = {
-        "Character_Master_Ledger.json", "Tianxia_GM_Character_Model_v1.json", "Tianxia_GM_Character_View_Model_v2.json",
-        "Equipment_Ledger.json", "Feature_Coverage_Manifest.json",
-        "Insight_Execution_Coverage.json", "Companion_Execution_Coverage.json", "Source_CL_and_Realm_Suppression.json",
-        "Complete_Action_Surface.json", "State_Effect_Registry.json", "Leveling_Ledger.json", "Rules_Selection_Packets.json", "GM_Screen_Display_Rows.json",
-        "Semantic_Validation_Report.json", "Signature_Loadout.json",
-    }
-    assert required_sidecars <= set(surfaces)
-    assert len(surfaces["Complete_Action_Surface.json"]["actions"]) == len(action_surface["actions"])
-    assert "Composite_Playbook.json" not in surfaces
-    assert len(surfaces["Signature_Loadout.json"]["actions"]) == 10
-    semantic = surfaces["Semantic_Validation_Report.json"]
-    assert semantic["schema"] == "HF05ZVK-R1F.SemanticValidationReport.v1"
-    assert semantic["verdict"] == "PASS_HF05ZVK_R1F_SEMANTIC_VALIDATION"
-    assert semantic["release_ready"] is True
-
-
 def test_display_normalization_keeps_source_model_and_typed_none_metadata(tmp_path: Path) -> None:
     source = {
         "schema": "Tianxia_GM_Character_Model_v2",
@@ -497,4 +283,3 @@ def test_command5_v1_keeps_typed_source_container_for_default_models(tmp_path: P
     assert display_ers["equipment"] == []
     assert display_ers["equipment_none_state"]["state"] == "none"
     assert display_ers["resources"] == [{"resource_id": "qi", "current": 2}]
-
