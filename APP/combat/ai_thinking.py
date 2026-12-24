@@ -39,7 +39,6 @@ _REASONS = {
     "placement_admission": "No good place for it",
     "repeated_setting": "Already done this turn",
     "mastermind_play": "Fits the goal",
-    "mastermind_lookahead": "One round ahead",
     "move_then_self_action": "Keeps the action for afterwards",
     "joint_turn_conflict": "Competes with another strike",
     "walk_attack": "Attacks on the way",
@@ -68,7 +67,7 @@ def named_options(state, candidates, scored):
         }
         if len(options) == _BEST:
             break
-    return {"code": OPTIONS, "round": state.round_number, "options": list(options.values())}
+    return {"code": OPTIONS, "round": state.round_number, "weighed": len(scored), "options": list(options.values())}
 
 
 def _capital(text):
@@ -89,7 +88,7 @@ def _decision(record, named):
     said = _SENTENCE.match(record["explanation"])
     dao = said["dao"]
     return {"round": named["round"], "dao": "" if dao.startswith("no Aspect profile") else dao, "goal": said["goal"] or "",
-            "why": _capital(said["rest"].rpartition(": ")[2]), "weighed": len(scores), "options": options}
+            "why": _capital(said["rest"].rpartition(": ")[2]), "weighed": named.get("weighed", len(scores)), "options": options}
 
 
 def _model_decision(row):

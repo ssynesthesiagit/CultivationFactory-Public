@@ -2312,8 +2312,12 @@ class CombatService:
         selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
         recovery = recovery_provenance(session.engine, selected)
         record = choice.record
-        facts = (named_options(session.engine.state, candidates, record.scored_alternatives), *((recovery,) if recovery else ()))
-        choice = choice.model_copy(update={"record": record.model_copy(update={"diagnostics": (*record.diagnostics, *facts)})})
+        named = named_options(session.engine.state, candidates, record.scored_alternatives)
+        # The fight's log keeps the named options' scores; the thousands of others are only counted.
+        kept = {(option["candidate_id"], tuple(option["option_ids"])) for option in named["options"]}
+        choice = choice.model_copy(update={"record": record.model_copy(update={
+            "scored_alternatives": tuple(s for s in record.scored_alternatives if (s.candidate_id, s.option_ids) in kept),
+            "diagnostics": (*record.diagnostics, named, *((recovery,) if recovery else ()))})})
         return choice, candidates, recovery
 
     @staticmethod

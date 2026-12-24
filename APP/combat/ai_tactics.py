@@ -142,7 +142,7 @@ def _position_key(position):
 
 def _flank_positions(engine, actor, known_actors, foes, candidates, own_frame):
     """Project native flanking outcomes without exposing hidden actors to scorers."""
-    from .flanking import flanks
+    from .flanking import flanking_squares
     from .read_queries import read_frame
 
     # A projected copy can be a remembered or position-only figure. Neither
@@ -163,12 +163,9 @@ def _flank_positions(engine, actor, known_actors, foes, candidates, own_frame):
     positions[_position_key(actor.position)] = actor.position
     result = {}
     with read_frame(engine):
-        for key, position in positions.items():
-            projected = actor if position == actor.position else actor.model_copy(update={"position": position})
-            flanked = sorted(target.entity_id for target in targets
-                             if flanks(engine, projected, target, allies=partners))
-            if flanked:
-                result[key] = flanked
+        for target in sorted(targets, key=lambda a: a.entity_id):
+            for square in flanking_squares(engine, actor, target, positions.values(), allies=partners):
+                result.setdefault(_position_key(square), []).append(target.entity_id)
     return result
 
 
@@ -269,17 +266,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if action:
                 for resource, cost in action.costs:
                     reserve[resource] = max(reserve.get(resource, 0), cost)
-    simulation = {}
-    if tier == "MASTERMIND" and not actor.summon:
-        from .ai_lookahead import own_snapshot
-        from .ai_mastermind import MastermindPlan
-        if MastermindPlan.use_lookahead and not getattr(engine, "ai_projection", False):
-            snapshot = own_snapshot(engine, actor, candidates)
-            if snapshot is not None:
-                simulation = {"simulation": snapshot}
     flank_positions = _flank_positions(engine, actor, known_actors, foes, candidates, own_frame)
-    return {**simulation, **({"projection": True} if getattr(engine, "ai_projection", False) else {}),
-            **({"flank_positions": flank_positions} if flank_positions else {}),
+    return {**({"flank_positions": flank_positions} if flank_positions else {}),
             **({"instinct": True} if actor.summon else {}), "tier": tier,
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "reaction_reserve": reserve, "current_cover": int(cover),

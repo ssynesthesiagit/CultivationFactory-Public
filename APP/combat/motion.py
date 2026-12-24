@@ -658,15 +658,26 @@ def attack_action(engine, actor, action, weapon=None):
 
 
 def attack_routes(engine, actor, target, action, row, weapon=None, destination=None):
-    """Cheapest route cells from which this action can strike.
+    """Cheapest route cells from which this action can strike, by cell."""
+    return dict(striking_routes(engine, actor, target, action, row, weapon, destination))
+
+
+def striking_routes(engine, actor, target, action, row, weapon=None, destination=None):
+    """Each cell from which this action can strike, with its cheapest route, worked out one at a time:
+    a caller who only asks whether there is one stops at the first.
 
     With ``destination`` the strike is checked against a known square (a
     remembered target) instead of the creature's current hidden position.
     """
     from .targeting import line_of_effect
     strike = attack_action(engine, actor, action, weapon)
-    out = {}
-    for cell, route in routes(engine, actor, row, allowance(engine, actor, row)).items():
+    feet = allowance(engine, actor, row)
+    if destination is None:
+        from .attack_reach import maximum
+        limit = maximum(engine, actor, strike)
+        if limit is not None and engine._effect_distance(actor, target) > limit + feet:
+            return  # out of reach even after the whole movement
+    for cell, route in routes(engine, actor, row, feet).items():
         at = actor.model_copy(update={"position": cell})
         if destination is not None:
             from .action_geometry import valid as origin_valid
@@ -679,8 +690,7 @@ def attack_routes(engine, actor, target, action, row, weapon=None, destination=N
             legal = (engine._target_in_range(at, target, strike)
                      and line_of_effect(engine, at, target=target))
         if legal:
-            out[cell] = route
-    return out
+            yield cell, route
 
 
 def weapon_matches_attack(action, weapon):
@@ -695,19 +705,17 @@ def weapon_matches_attack(action, weapon):
 
 def legal_weapons(engine, actor, target, action, row, destination=None):
     """Shared with Spear's existing attachment chooser; no duplicate binding."""
+    return dict(_weapons_that_reach(engine, actor, target, action, row, destination))
+
+
+def _weapons_that_reach(engine, actor, target, action, row, destination):
     from .weapon_delivery import ready_weapons
     weapons = ready_weapons(engine, actor, tuple(row.get("weapon_words") or ()))
-    legal = {}
     for key, weapon in weapons.items():
         if not weapon_matches_attack(action, weapon):
             continue
-        # "No route for this weapon" is an empty route map, answered explicitly
-        # here. Any exception from the geometry query is a real fault and must
-        # surface instead of silently hiding the weapon (or the action).
-        routes = attack_routes(engine, actor, target, action, row, weapon, destination)
-        if routes:
-            legal[key] = weapon
-    return legal
+        if any(True for _ in striking_routes(engine, actor, target, action, row, weapon, destination)):
+            yield key, weapon
 
 
 def activation_geometry(engine, actor, target, action, *, destination=None):
@@ -715,9 +723,8 @@ def activation_geometry(engine, actor, target, action, *, destination=None):
     if row is None:
         return None
     if row.get("weapon_words"):
-        legal = legal_weapons(engine, actor, target, action, row, destination)
-        return bool(legal)
-    return bool(attack_routes(engine, actor, target, action, row, destination=destination))
+        return any(True for _ in _weapons_that_reach(engine, actor, target, action, row, destination))
+    return any(True for _ in striking_routes(engine, actor, target, action, row, destination=destination))
 
 
 def choose_route(ctx, row, options, feet, stage, target=None):

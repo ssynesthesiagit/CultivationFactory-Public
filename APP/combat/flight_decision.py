@@ -681,10 +681,12 @@ def native_attack_candidates(view, actor, foes, own_attacks):
 
 
 @pure
-def _assess(view, actor, foes, own_attacks, enemy_attacks, basic, *, budget=None):
+def _assess(view, actor, foes, own_attacks, own_limits, enemy_attacks, basic, *, budget=None):
     """Exact prospective native attacks plus perceived melee threat geometry."""
+    from .action_geometry import choices
     from .attack_reach import melee
     from .falling import required
+    from .motion import movement_row
     from .target_knowledge import can_see, knowledge
     from .targeting import in_range, reason
     from .shot_geometry import scope
@@ -696,10 +698,17 @@ def _assess(view, actor, foes, own_attacks, enemy_attacks, basic, *, budget=None
     # native_attack_candidates call over all own_attacks would share it. The
     # per-action loop stays so the work budget can stop between actions.
     with candidate_pass(view):
-        for action in own_attacks:
+        for action, limit in zip(own_attacks, own_limits):
             if budget is not None and not budget.step():
                 complete = False
                 break
+            # Only who can be struck counts here: an attack that can add nobody new is not worked out,
+            # nor one whose new targets all stand beyond its reach from here.
+            missing = visible_ids - (attack_ids if melee(action) else ranged_ids)
+            if not missing or (limit is not None and movement_row(action) is None
+                               and all(basic['distances_ft'][foe_id] > limit for foe_id in missing)
+                               and choices(view, actor, action) == [None]):
+                continue
             # Native generation includes current economy, price, stance, weapon and
             # recipient rules; no made-up geometry or free future action is offered.
             for _, candidate in native_attack_candidates(view, actor, foes, (action,)):
@@ -829,7 +838,7 @@ def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *,
         # and with it AI choices and the byte-identical journals.
         basic = _geometric(view, actor, actor.position, foes, own_attacks, enemy_attacks,
                            own_limits=own_limits, enemy_limits=enemy_limits)
-        here = _assess(view, actor, foes, own_attacks, enemy_attacks, basic, budget=budget)
+        here = _assess(view, actor, foes, own_attacks, own_limits, enemy_attacks, basic, budget=budget)
     else:
         here = _unassessed_geometry(view, actor.position, foes)
         here["supported"] = supported(view, actor)
@@ -838,7 +847,7 @@ def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *,
             break
         projected, mover = project_at(view, actor_id, candidate)
         with query(projected, perceived_actor_ids=ids):
-            facts[candidate.candidate_id] = _assess(projected, mover, foes, own_attacks,
+            facts[candidate.candidate_id] = _assess(projected, mover, foes, own_attacks, own_limits,
                                                    enemy_attacks, facts[candidate.candidate_id], budget=budget)
             if budgets is not None:
                 descent = _descent_steps(projected, mover, (mover.position,), epochs=epochs, budget=budget)

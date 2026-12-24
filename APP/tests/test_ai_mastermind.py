@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from combat import ai_lookahead, ai_plays
+from combat import ai_plays
 from combat.embedding_rank import EmbeddingError
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_controller import LocalDeterministicController
@@ -54,39 +54,11 @@ def test_terminal_personal_observation_replays_and_builds_summary(tmp_path):
     assert summary["terminal_result"] == loaded.engine.state.terminal_result.model_dump(mode="json")
 
 
-def test_native_belief_rollout_is_not_silently_disabled(tmp_path):
-    _, _, session, context = boss_context(tmp_path, foe_at={"x": 10, "y": 5})
-    # Exercise the native simulator directly (inside the queued test), so a
-    # caught rollout error cannot make production silently look like a pass.
-    engine = ai_lookahead.projected_engine(context)
-    assert engine is not None
-    assert engine.state.actors[OWNER].ai_tier == "MASTERMIND"
-    # Recursion is explicitly disabled for belief decisions, not by changing
-    # our remaining-turn policy into Tricky\'s (which may withdraw when hurt).
-    projected = build_decision_context(engine, context.policy, for_ai=True)
-    assert projected.tactics["projection"] is True
-    assert "simulation" not in projected.tactics
-    assert projected.own_knowledge is not None
-    assert set(engine.state.actors) == {OWNER, FOE}
-    assert engine.state.actors[FOE].action_ids != session.engine.state.actors[FOE].action_ids
-    assert all(aid.startswith("prediction:") for aid in engine.state.actors[FOE].action_ids)
-    choice, _ = selected(context)
-    scores = choice.record.scored_alternatives[:4]
-    candidates = {c.candidate_id: c for c in context.legal_candidates}
-    from combat.work_budget import WorkBudget
-    results = ai_lookahead.simulate(context, scores, candidates, WorkBudget(ai_lookahead.ROLLOUT_STEPS))
-    assert results, "at least one native candidate must execute and include a reply"
-    assert any(candidates[cid].metadata.get("placement_picker") for cid, _ in results), (
-        "verify the proposed area aim, not a new belief-world recommendation")
-    assert any(p.component == "mastermind_lookahead" for s in choice.record.scored_alternatives
-               for p in s.components), "normal turn selection must actually use lookahead"
-
-
 def test_boss_play_is_saved_and_reloaded_in_decision_record(tmp_path):
     combat, mid, session, context = boss_context(tmp_path, foe_at={"x": 10, "y": 5})
     before = session.engine.state.model_dump(mode="json")
     choice, candidate = selected(context)
-    assert session.engine.state.model_dump(mode="json") == before, "rollouts never mutate the real fight"
+    assert session.engine.state.model_dump(mode="json") == before, "deciding never changes the real fight"
     assert "Play: " in choice.record.explanation
     assert "Dao: " in choice.record.explanation
     assert all(sum(p.component == "mastermind_play" for p in s.components) == 1
@@ -130,7 +102,7 @@ def test_embedding_payload_uses_only_perceived_context_and_dao_still_first(tmp_p
     assert calls and proposals
     payload = json.dumps(calls)
     assert "AIUP1" not in payload
-    assert "simulation" not in payload and "actor_template" not in payload
+    assert "actor_template" not in payload
     assert all(all(situation.facts.get(k) for k in p["requires"]) for p in proposals)
 
 
@@ -174,9 +146,7 @@ def test_team_only_telemetry_is_not_personal_knowledge(tmp_path, monkeypatch):
 
 def test_full_movement_menu_remains_scored_and_tricky_is_not_changed(tmp_path):
     _, _, _, context = boss_context(tmp_path)
-    tricky = context.model_copy(update={"tactics": {k: v for k, v in context.tactics.items()
-                                                  if k != "simulation"}})
-    tricky.tactics["tier"] = "TRICKY"
+    tricky = context.model_copy(update={"tactics": {**context.tactics, "tier": "TRICKY"}})
     choice = LocalDeterministicController().choose_primary_action(tricky)
     assert not any(p.component.startswith("mastermind") for s in choice.record.scored_alternatives for p in s.components)
     boss, _ = selected(context)
@@ -185,31 +155,10 @@ def test_full_movement_menu_remains_scored_and_tricky_is_not_changed(tmp_path):
     assert moves <= {s.candidate_id for s in boss.record.scored_alternatives}
 
 
-def test_cut_short_rollouts_never_change_completed_branches(tmp_path):
-    # A smaller checkpoint budget may drop branches, never alter a finished one:
-    # every value returned under a smaller budget equals the full-budget value.
-    choice_context = boss_context(tmp_path)[3]
-    shortlist = choice_context.legal_candidates
-    candidates = {c.candidate_id: c for c in choice_context.legal_candidates}
-    from combat.gate4_models import CandidateScore
-    scores = [CandidateScore(candidate_id=c.candidate_id, option_ids=(), total=0, components=())
-              for c in shortlist[:ai_lookahead.MAX_PLANS]]
-    full = ai_lookahead.verify(choice_context, scores, candidates, budget=ai_lookahead.ROLLOUT_STEPS)
-    part = ai_lookahead.verify(choice_context, scores, candidates, budget=ai_lookahead.ROLLOUT_STEPS // 2)
-    assert set(part) <= set(full)
-    assert all(part[k] == full[k] for k in part)
-
-
-def test_die_hard_does_not_hoard_and_no_snapshot_for_tricky_or_summons(tmp_path):
+def test_die_hard_does_not_hoard(tmp_path):
     from combat.ai_mastermind import MastermindPlan
     from combat.ai_tactics import TurnPlan
-    combat, _, session, context = boss_context(tmp_path)
+    _, _, _, context = boss_context(tmp_path)
     plan = MastermindPlan(context)
     expensive = {"costs": [["resource:core.qi", 20]]}
     assert plan.resource_price(expensive) < TurnPlan(context).resource_price(expensive)
-    actor = session.engine.state.actors[OWNER]
-    actor.ai_tier = "TRICKY"
-    assert "simulation" not in context_for(combat, session).tactics
-    actor.ai_tier = "MASTERMIND"
-    actor.summon = {"owner_id": FOE}
-    assert "simulation" not in context_for(combat, session).tactics

@@ -63,12 +63,14 @@ def _opposite(a, b, occupied, bottom, top):
     return _opposite_sides(left, right, occupied)
 
 
-def _adjacent_cells(engine, actor, enemy_space):
-    """Occupied cells from which this flanker can reach the enemy in melee."""
-    space = engine._actor_volume(actor)
+def _reach(engine, actor):
+    return typed_reactions.physical_melee_reach(engine, actor) or 5
+
+
+def _adjacent_cells(engine, space, feet, enemy_space):
+    """Occupied cells from which a flanker with this reach can hit the enemy in melee."""
     if enemy_space.intersection(space):
         return ()
-    feet = typed_reactions.physical_melee_reach(engine, actor) or 5
     return tuple(cell for cell in space if any(
         engine.grid.distance_ft(cell, enemy_cell) <= feet for enemy_cell in enemy_space))
 
@@ -80,25 +82,35 @@ def _eligible(engine, actor):
 
 def flanks(engine, attacker, target, *, allies=None):
     """Pure current-position query. AI may restrict partners to its known roster."""
+    return bool(flanking_squares(engine, attacker, target, (attacker.position,), allies=allies))
+
+
+def flanking_squares(engine, attacker, target, squares, *, allies=None):
+    """Which of these squares would let the attacker flank the target now."""
     if (not senses.is_creature(target) or not _eligible(engine, attacker)
             or relations.relation(engine, attacker, target) != relations.ENEMY
             or any((c.data or {}).get('cannot_be_flanked') for c in target.conditions.values())):
-        return False
+        return []
 
     enemy_space = frozenset(engine._actor_volume(target))
-    attacker_cells = _adjacent_cells(engine, attacker, enemy_space)
-    if not attacker_cells:
-        return False
     occupied = {(x, y) for x, y, _ in enemy_space}
     bottom = min(z for _, _, z in enemy_space)
     top = max(z for _, _, z in enemy_space)
-    for ally in engine.state.actors.values() if allies is None else allies:
-        if (not senses.is_creature(ally) or ally.entity_id == attacker.entity_id
-                or relations.relation(engine, attacker, ally) != relations.ALLY):
+    feet = _reach(engine, attacker)
+    partners = None  # each partner's cells beside the target, worked out once for all squares
+    found = []
+    for square in squares:
+        cells = _adjacent_cells(engine, engine._actor_volume(attacker, square), feet, enemy_space)
+        if not cells:
             continue
-        ally_cells = _adjacent_cells(engine, ally, enemy_space)
-        if any(_opposite(a, b, occupied, bottom, top) for a in attacker_cells for b in ally_cells):
-            if (_eligible(engine, ally) and target_knowledge.can_see(engine, attacker, target)
-                    and target_knowledge.can_see(engine, ally, target)):
-                return True
-    return False
+        if partners is None:
+            partners = [(ally, _adjacent_cells(engine, engine._actor_volume(ally), _reach(engine, ally), enemy_space))
+                        for ally in (engine.state.actors.values() if allies is None else allies)
+                        if senses.is_creature(ally) and ally.entity_id != attacker.entity_id
+                        and relations.relation(engine, attacker, ally) == relations.ALLY]
+        there = attacker if square == attacker.position else attacker.model_copy(update={'position': square})
+        if any(any(_opposite(a, b, occupied, bottom, top) for a in cells for b in ally_cells)
+               and _eligible(engine, ally) and target_knowledge.can_see(engine, there, target)
+               and target_knowledge.can_see(engine, ally, target) for ally, ally_cells in partners):
+            found.append(square)
+    return found

@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import math
 import re
+from functools import lru_cache
 from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
@@ -202,6 +203,18 @@ def _delivery_source(ctx: Any) -> str:
     return str((getattr(ctx, "typed", None) or {}).get("source") or "")
 
 
+@lru_cache(maxsize=None)
+def _printed_rule(condition_id: str) -> dict[str, Any] | None:
+    """The rule row the table holds for a condition with this id; None: this condition grants no rules now."""
+    aliases = rules().get('condition_id_aliases') or {}
+    if condition_id not in aliases and (not condition_id.startswith(CONDITION_PREFIX)
+                                        or condition_id.startswith(CONDITION_PREFIX + "suppressed.")):
+        return None
+    name = aliases.get(condition_id, condition_id[len(CONDITION_PREFIX):])
+    name = (rules().get('condition_aliases') or {}).get(name, name)
+    return rules()["conditions"].get(name, {})
+
+
 def condition_rules(actor: ActorState, *, engine: Any = None) -> list[dict[str, Any]]:
     """The rule rows of every typed condition on the actor. A condition may carry its own rule in its data (``rule``): what
     an area does to the creatures inside it (Numbing Darkness: Disadvantage on Strength, Dexterity and Constitution saving
@@ -227,19 +240,16 @@ def condition_rule_instances(actor: ActorState, *, engine: Any = None) -> list[t
     same rows, same order as ``condition_rules``; that function keeps its bare rows,
     so no existing reader changes.
     """
-    table = rules()["conditions"]
-    aliases = rules().get('condition_id_aliases') or {}
     out = []
     for c in actor.conditions.values():
-        if not is_active_typed_condition(c) and c.condition_id not in aliases:
+        printed = _printed_rule(c.condition_id)
+        if printed is None:
             continue
-        if (c.data or {}).get('suppressed'):
+        data = c.data or {}
+        if data.get('suppressed'):
             continue
-        name = aliases.get(c.condition_id, c.condition_id[len(CONDITION_PREFIX):])
-        name = (rules().get('condition_aliases') or {}).get(name, name)
-        row = table.get(name, {})
-        own = (c.data or {}).get("rule")
-        row = {**row, **own} if isinstance(own, dict) else dict(row)
+        own = data.get("rule")
+        row = {**printed, **own} if isinstance(own, dict) else dict(printed)
         if row.get('roll_modes_require_source_visible'):
             from .condition_requirements import source_visible
             if engine is None or not source_visible(engine, actor, c.source_actor_id):
