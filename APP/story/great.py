@@ -1,9 +1,10 @@
 """The great days of a season, for whoever has qi: a run of bouts, and a sale. What opens for a day is an errand (standing.py).
 
 The land's file says what is held for each standing, where and by whom. The game draws the prize and the lots, and who comes: the
-cultivators of the town, and strangers who stay in the world afterwards. The bouts are fought like any other (fight.py). In the sale
-others want the same things and have a limit, which only the game knows; whoever is outbid may not leave it at that. The game master
-gets every step of it settled, and tells it.
+cultivators of the town, and strangers who stay in the world afterwards. The bouts are fought like any other (fight.py): eight go
+against each other, two by two, until one is left, and what is not before the player's eyes is fought out meanwhile. The player goes
+in, or only watches. In the sale others want the same things and have a limit, which only the game knows; whoever is outbid may not
+leave it at that. The game master gets every step of it settled, and tells it.
 """
 from __future__ import annotations
 
@@ -12,18 +13,27 @@ import re
 from . import days, mind, mortal, standing, treasures
 from .world import DAY, HOUR, clock_label
 
-BOUTS = 3
+ROUNDS = 3  # of eight people, one is left
 STAYS = 12 * HOUR  # nobody waits longer for somebody who has walked off
 WANTED = (.2, 1.2)  # how much of its price another one would pay for a thing in the sale
 OPENS = .5  # where the bidding for it begins
 
-ENTERS = """({name} has put their name down for {event}, at {at}. It is {clock}. {about} It is three bouts in a row, each until one is down. Whoever wins all three takes home the {prize} What {name} has to get past, one after the other:
-{foes}
-Write how {name} comes in, what the place is like, who watches, and how the first of the three looks {name} over. No blow falls yet.)"""
-NEXT = " {host} has {pay} written down for {name}. {between}. Then the next one stands there: {foe} {about} Stop there."
-WINS = " That was the last of the three, and {name} has won {event}. {host} has {pay} written down for {name}, and hands over the {prize} From now on {name} has it, and nobody takes it from them here. Show who hates that."
-LOSES = " With that {name} is out of {event}, and {foe} goes home with the {prize}"
+ENTERS = """({name} has put their name down for {event}, at {at}. {rules}
+{pairs}
+Write how {name} comes in, what the place is like, who watches, and how {foe} looks {name} over. No blow falls yet.)"""
+LOOKS_ON = """({name} has come to watch {event}, at {at}. {rules}
+{pairs}
+Write how {name} comes in and finds a place, what it is like there, who else watches and what they say of those who fight today, and how the first two walk in. No blow falls yet.)"""
+RULES = "It is {clock}. {about} Eight go against each other, two by two, each bout until one is down, and whoever wins goes on against the next winner, until one is left. That one takes home the {prize} The first round:"
+PAID = " {host} has {pay} written down for {name}."
+LOSES = " With that {name} is out of {event}, and {foe} goes on."
+NEXT = """ The others have not been idle.{results} And this is how {foe} beat {other}:
+{story}
+After the first fight tell that one too, in three or four sentences, as {name} sees it from the side. {between}, and the passage ends as {front} and {foe} face each other. No blow of theirs falls yet."""
+WINS = " That was the last bout, and {name} has won {event}. {host} hands over the {prize} From now on {name} has it, and nobody takes it from them here. Show who hates that."
+CROWNS = " That was the last bout. {front} has won {event}, and {host} hands over the {prize} Show what {front} does with that, and how the place empties."
 WAITS = "({foe} stands in the ring of {event} and waits for {name}. Nobody strikes in this passage; the bout begins when {name} steps in.)"
+STANDS = "({front} and {foe} stand in the ring of {event} and wait for the sign. Nobody strikes in this passage.)"
 SALE = """({name} has come to {event}, at {at}. It is {clock}. {about} {rivals} have come to buy as well. Write how {name} comes in and finds a place, who else is there and how they look at each other. At the end the first thing is brought: {lot} Nobody bids yet.)"""
 BID = "({event} goes on. The {lot} {came} Write the bidding as it is done here, what it looks like up close, and what those who did not get it do with their faces. {after})"
 THEN = "Then the next thing is brought: {lot} Stop there; nobody bids on it yet."
@@ -70,7 +80,10 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
     """What is held today, for words that go there: its name, the kind of turn it is, what it may be called, and no price."""
     if busy(scene) or not (day := coming(scene)) or day["left"] or day["what"] == "opening":
         return {}
-    return {day["name"]: (day["what"], f"{day['name']} {day['at']} " + {"bouts": "bouts ring enter fight name", "sale": "sale auction bid"}[day["what"]], "")}
+    where = f"{day['name']} {day['at']} "
+    if day["what"] == "sale":
+        return {day["name"]: ("sale", where + "sale auction bid", "")}
+    return {f"Fight in {day['name']}": ("bouts", where + "bouts ring enter fight name", ""), f"Watch {day['name']}": ("bouts", where + "bouts ring watch look", "")}
 
 
 def busy(scene) -> dict | None:
@@ -92,10 +105,7 @@ def _gather(scene, event: dict, levels: list[int], marks: list[dict]) -> dict:
     for level in levels:
         fit = next((each for each in here if mind.level(each) == level and each["id"] not in guests), None)
         if not fit:
-            taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
-            name, words = mortal.stranger(mortal.chance, land, taken, 13 + 4 * level + mortal.chance.randrange(4))
-            home = world.named(standing.of(scene).get("mat") or standing.of(scene)["at"], "place")["id"]
-            fit = world.thing(world.add("person", name, f"{event['comer']}, {words}", place=home, region=land["key"], data={"level": level}))
+            fit = scene.stranger(event["comer"], level, 13 + 4 * level + mortal.chance.randrange(4), world.named(standing.of(scene).get("mat") or standing.of(scene)["at"], "place")["id"])
         guests.append(fit["id"])
         homes[fit["id"]] = fit["place"]
     if host := world.named(event["host"], "person"):
@@ -120,54 +130,60 @@ def _event(scene, what: str) -> dict:
     return standing.of(scene)[what]
 
 
-def enter(scene, marks: list[dict]) -> str:
-    """The character puts their name down: three to get past, the easiest first."""
+def enter(scene, marks: list[dict], how: str) -> str:
+    """The character puts their name down, or has come to watch. The further on, the stronger those who are left."""
     world, one, event = scene.world, scene.actor, _event(scene, "bouts")
-    level, prize = one["body"]["level"], coming(scene)["prize"]
+    level, prize, plays = one["body"]["level"], coming(scene)["prize"], not how.startswith("Watch")
     low = max(1, level // 5 * 5)
-    one["data"]["ring"] = ring = {**_gather(scene, event, [max(low, level - 1), level, min(low // 5 * 5 + 4, level + 1)], marks), "won": 0, "prize": prize}
-    foes = [world.thing(guest) for guest in ring["guests"]]
-    _next(scene, foes[0])
-    return ENTERS.format(name=one["name"], event=event["name"], at=event["at"], clock=clock_label(world.now), about=event["about"], prize=treasures.told([prize]),
-                         foes="\n".join(f"- {foe['name']}: {foe['about']}" for foe in foes))
+    less, more = max(low, level - 1), min(low // 5 * 5 + 4, level + 1)
+    ring = {**_gather(scene, event, [level] * (not plays) + [less, level, level, less, level, more, more], marks), "round": 0, "prize": prize}
+    guests = [world.thing(guest) for guest in ring["guests"]]
+    for guest in guests:
+        world.change(guest["id"], data={**guest["data"], "level": mind.level(guest)})
+    field = [one] * plays + guests
+    one["data"]["ring"] = ring | {"field": [each["id"] for each in field], "front": field[0]["id"]}
+    _next(scene, field[1])
+    known = lambda each: each["name"] if each is one else f"{each['name']} ({each['about'].rstrip('.')})"
+    return (ENTERS if plays else LOOKS_ON).format(name=one["name"], event=event["name"], at=event["at"], foe=field[1]["name"], pairs="\n".join(f"- {known(first)} against {known(other)}" for first, other in zip(field[::2], field[1::2])),
+                                                  rules=RULES.format(clock=clock_label(world.now), about=event["about"], prize=treasures.told([prize])))
 
 
 def _next(scene, foe: dict) -> None:
-    scene.world.change(foe["id"], data={**foe["data"], "level": mind.level(foe)})
-    scene.party["data"]["fight"] = {"who": scene.actor["id"], "foe": foe["id"], "bout": True}
+    scene.party["data"]["fight"] = {"who": scene.actor["id"], "sides": [[scene.actor["data"]["ring"]["front"]], [foe["id"]]], "bout": True}
 
 
-def fought(scene, marks: list[dict], foe: dict, won: bool | None) -> str:
-    """After a bout: the next one, the prize, or the way out."""
-    world, one, kind, event, ring = scene.world, scene.actor, standing.of(scene), _event(scene, "bouts"), scene.actor["data"].get("ring")
-    if not ring:
-        return ""
-    prize, words = ring["prize"], {"name": one["name"], "event": event["name"], "host": event["host"], "prize": treasures.told([ring["prize"]])}
-    if not won:
-        _lost(scene, foe)
-        return LOSES.format(foe=foe["name"], **words)
-    ring["won"] += 1
-    standing.pay(scene, marks, kind["pay"][ring["won"]], event["name"])
-    words["pay"] = f"{kind['pay'][ring['won']]} {kind['unit']}"
-    if ring["won"] < BOUTS:
+def meanwhile(scene) -> list[list[list[int]]]:
+    """Who else fights it out, round by round: of each of these groups one is left, and meets whoever has won before the player's eyes."""
+    ring = scene.actor["data"].get("ring")
+    return [[[each] for each in ring["field"][first:2 * first]] for first in (2, 4)[ring["round"]:]] if ring else []
+
+
+def fought(scene, marks: list[dict], front: dict, beside: list[dict]) -> str:
+    """After a bout, ``front`` goes on: against whoever is left of those who fought ``beside`` it, or home with the prize."""
+    world, one, kind, event, ring = scene.world, scene.actor, standing.of(scene), _event(scene, "bouts"), scene.actor["data"]["ring"]
+    words = {"name": one["name"], "event": event["name"], "host": event["host"], "prize": treasures.told([ring["prize"]]), "front": front["name"], "foe": front["name"]}
+    played, ring["front"], told = ring["front"] == one["id"], front["id"], ""
+    ring["round"] += 1
+    if front is one:
+        standing.pay(scene, marks, kind["pay"][ring["round"]], event["name"])
+        told = PAID.format(pay=f"{kind['pay'][ring['round']]} {kind['unit']}", **words)
+    elif played:
+        told = LOSES.format(**words)
+    if ring["round"] == ROUNDS:
+        del one["data"]["ring"]
+        _part(scene, ring)
+        world.learns([one["id"]], days.takes(world, front, ring["prize"], "bouts", event, world.now))
+        if front is one:
+            marks.append({"type": "got", "text": f"{one['name']} has won {event['name']} and now carries: {ring['prize']['name']}"})
+        return told + (WINS if front is one else CROWNS).format(**words)
+    ends = [(each["sides"][each["won"] or 0][0], each["sides"][not each["won"]][0]) for each in beside]
+    foe, other = ends[-1]
+    if front is one:
         mortal.rest(one, event.get("healed", False))
-        world.set("clock", world.now + HOUR)
-        foe = world.thing(ring["guests"][ring["won"]])
-        _next(scene, foe)
-        return NEXT.format(between=event["between"], foe=foe["name"] + ".", about=foe["about"], **words)
-    del one["data"]["ring"]
-    _part(scene, ring)
-    world.learns([one["id"]], days.takes(world, one, prize, "bouts", event, world.now))
-    marks.append({"type": "got", "text": f"{one['name']} has won {event['name']} and now carries: {prize['name']}"})
-    return WINS.format(**words)
-
-
-def _lost(scene, winner: dict) -> None:
-    """The character is out, and somebody else has the prize."""
-    ring = scene.actor["data"].pop("ring")
-    scene.party["data"].pop("fight", None)
-    _part(scene, ring)
-    days.takes(scene.world, winner, ring["prize"], "bouts", _event(scene, "bouts"), scene.world.now)
+    world.set("clock", world.now + HOUR)
+    _next(scene, foe)
+    return told + NEXT.format(**words | {"foe": foe["name"], "other": other["name"], "story": beside[-1]["story"], "results": "".join(f" {winner['name']} beat {loser['name']}." for winner, loser in ends[:-1]),
+                                         "between": event["between"] if front is one else "An hour goes by"})
 
 
 # The sale
@@ -238,7 +254,8 @@ def now(scene) -> str:
     """What the game master has to know of it while the player does something else."""
     one, world = scene.actor, scene.world
     if ring := one["data"].get("ring"):
-        return WAITS.format(foe=world.thing(ring["guests"][ring["won"]])["name"], event=ring["event"], name=one["name"])
+        front, foe = (world.thing(each)["name"] for (each,) in scene.party["data"]["fight"]["sides"])
+        return (WAITS if ring["front"] == one["id"] else STANDS).format(front=front, foe=foe, event=ring["event"], name=one["name"])
     if sale := one["data"].get("sale"):
         return LOOKS.format(event=sale["event"], lot=treasures.told([sale["lots"][sale["lot"]]]))
     if (after := one["data"].pop("followed", None)) and not (foe := world.thing(after["who"]))["state"]:
@@ -253,7 +270,9 @@ def after(scene) -> list[dict]:
     if not (now := busy(scene)) or scene.place["id"] == now["at"] and scene.world.now < now["until"] and not scene.actor["state"]:
         return []
     if "ring" in scene.actor["data"]:
-        _lost(scene, scene.world.thing(now["guests"][-1]))
+        ring, last = scene.actor["data"].pop("ring"), scene.party["data"].pop("fight")["sides"][1][0]  # whoever wins, it is not somebody who is out already
+        _part(scene, ring)
+        days.takes(scene.world, scene.world.thing(last), ring["prize"], "bouts", _event(scene, "bouts"), scene.world.now)
     else:
         _part(scene, scene.actor["data"].pop("sale"))
     return [{"type": "gone", "text": f"{now['event']} has gone on without {scene.actor['name']}"}]
@@ -263,7 +282,7 @@ def view(scene) -> dict | None:
     """What the page shows of it."""
     data, shown = scene.actor["data"], lambda each: {"name": treasures.label(each), "text": treasures.text(each)}
     if ring := data.get("ring"):
-        return {"name": ring["event"], "won": ring["won"], "of": BOUTS, "prize": shown(ring["prize"])}
+        return {"name": ring["event"], "number": ring["round"] + 1, "of": ROUNDS, "prize": shown(ring["prize"])}
     if sale := data.get("sale"):
         lot, unit = sale["lots"][sale["lot"]], standing.of(scene)["unit"]
         return {"name": sale["event"], "lot": shown(lot), "asked": lot["asked"], "unit": unit, "has": int(standing.has(scene)), "number": sale["lot"] + 1, "of": len(sale["lots"])}

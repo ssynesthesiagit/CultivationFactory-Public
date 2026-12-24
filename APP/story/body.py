@@ -5,18 +5,17 @@ the wounds, the spent qi, the attainment, the days of practice. A mortal has no 
 """
 from __future__ import annotations
 
+from concurrent.futures import Future
 from functools import lru_cache
-import json
 import random
 import re
 
 from combat import table_advance, table_foundation, table_levelup
-from combat.gate5_service import FACTORY_ACTOR_PREFIX
 from factory_authoring import path_access
 from factory_authoring.owner_items import OwnerItemStore
 from non_aspect_authority import foundation_mechanics
 from path_keys import sheet_key
-from . import arts, dao, fight, mortal, standing
+from . import arena, arts, dao, mortal, standing
 
 
 GREAT = ("Legendary", "Mythic")
@@ -34,6 +33,7 @@ def _foundation(key: str) -> dict:
 class Bodies:
     def __init__(self, state, tabletop):
         self.state, self.table, self.owned = state, tabletop, OwnerItemStore(tabletop.combat.userdata_root / "owner_items")
+        self.arena = arena.Arena(state.combat)
 
     def _sheet(self, project: str) -> dict:
         return self.state.combat._factory_owner_sheet(project)
@@ -203,32 +203,23 @@ class Bodies:
         return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
 
     def actor(self, one: dict) -> str:
-        return FACTORY_ACTOR_PREFIX + one["data"]["project"]
+        return arena.actor(one)
 
     def grounds(self) -> dict[str, str]:
         """The battle maps, each with what one sees there."""
         return {row["arena_id"]: f"{row['display_name']}. {row['description'].partition('. ')[0]}." for row in self.state.combat.tabletop_maps.list() if row.get("description")}
 
-    def match(self, one: dict, foe: dict, ground: str | None, by_hand: bool) -> str:
-        """The two of them on the board, the player's character as hurt and as spent as they are."""
-        return self.state.combat.create_factory_match(
-            project_ids=[one["data"]["project"]], opponent_actor_ids=[self.actor(foe)], arena_id=ground, display_name=f"{one['name']} and {foe['name']}",
-            starts={self.actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)}}, control_modes={self.actor(one): "MANUAL" if by_hand else "LOCAL_AUTO"})["match_id"]
+    def match(self, sides: list[list[dict]], ground: str | None) -> str:
+        """Both sides on the board, for the player to fight there."""
+        return arena.begin(self.state.combat, sides, ground, True)
 
     def over(self, match: str) -> bool:
-        """From what the board writes down after every step. To load the fight would hold up whoever is playing it."""
-        return json.loads((self.state.combat._match_dir(match) / "Manifest.json").read_text(encoding="utf-8")).get("terminal_result") is not None
+        return arena.over(self.state.combat, match)
 
-    def fought(self, one: dict, match: str) -> dict:
-        """Have the game play what is left of a fight, and say how it went."""
-        combat, me = self.state.combat, self.actor(one)
-        if not self.over(match):
-            combat.set_controller_mode(match, actor_id=me, controller_mode="LOCAL_AUTO")
-        while not self.over(match):
-            self.table.auto_step(match, 10**9)
-        end = combat.final_summary(match)
-        (mine, theirs), won = sorted((row for row in end["actors"] if row["primary_combatant"]), key=lambda row: row["entity_id"] != me), end["terminal_result"].get("winning_team_id")
-        pieces = lambda who: {key.removeprefix("resource:item."): left for key, left in who["resources_remaining"].items() if key.startswith("resource:item.")}
-        return {"won": won and won == mine["team_id"], "rounds": end["rounds"], "hp": mine["final_hp"]["current"], "left": mine["resources_remaining"].get("resource:core." + one["body"]["pool"].lower(), 0),
-                "pieces": [pieces(mine), pieces(theirs)], "story": fight.story(self.table.events(match, 0)["events"])}
+    def fought(self, sides: list[list[dict]], match: str) -> dict:
+        """What is left of a fight on the board is played out."""
+        return arena.play(self.state.combat, self.table, sides, match)
 
+    def fight(self, sides: list[list[dict]], ground: str | None) -> Future:
+        """A fight that nobody plays by hand."""
+        return self.arena.fight(sides, ground)

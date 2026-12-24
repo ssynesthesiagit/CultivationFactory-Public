@@ -51,6 +51,12 @@ def clock_label(at: int) -> str:
     return f"Day {at // DAY + 1}, {next(name for end, name in names if hour < end)}"
 
 
+def listed(people: list[dict]) -> str:
+    """Their names in a sentence: "Hu", "Hu and Lan", "Hu, Lan and Qi"."""
+    *most, last = [one["name"] for one in people]
+    return f"{', '.join(most)} and {last}" if most else last
+
+
 def plain(name: str) -> str:
     return re.sub(r"\W+", " ", name.lower().removeprefix("the ").removeprefix("a ").removeprefix("an ")).strip()
 

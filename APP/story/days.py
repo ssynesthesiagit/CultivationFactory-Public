@@ -54,6 +54,17 @@ def begin(world: World, land: dict) -> None:
     world.set("lived", today - PAST)
 
 
+def born(world: World, everybody: list[dict], embed) -> None:
+    """Whoever is new among them gets a life of their own, and now and then a treasure that they carry."""
+    new, others = [one for one in everybody if "being" not in one["data"]], mind.lived(world)
+    for one in new:
+        mind.begin(one, embed, others)
+    with world.saving():
+        for one in new:
+            world.change(one["id"], data=one["data"])
+            treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], mind.level(one), one["id"], one["region"])
+
+
 def go_on(world: World, land: dict, embed) -> None:
     """Let every day happen that has gone by since the last time."""
     today, lived = world.now // DAY, world.setting("lived")
@@ -64,14 +75,8 @@ def go_on(world: World, land: dict, embed) -> None:
     with world.saving():
         for day in since:
             spirits.arrive(world, land, day)
-    new = [one for one in people(world, land) if "being" not in one["data"]]
-    others = mind.lived(world)
-    for one in new:
-        mind.begin(one, embed, others)
+    born(world, people(world, land), embed)
     with world.saving():
-        for one in new:
-            world.change(one["id"], data=one["data"])
-            treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], mind.level(one), one["id"], one["region"])
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning
             for _ in range(one["data"]["wares"] - len(treasures.among(world.things("kind='item' AND holder=? AND state=''", one["id"])))):
                 treasures.lay(world, treasures.draw(mortal.chance, 0, taken=treasures.there(world)), one["id"], one["region"])
@@ -95,7 +100,7 @@ def go_on(world: World, land: dict, embed) -> None:
 
 def people(world: World, land: dict) -> list[dict]:
     """Everybody alive in this land who has a name of their own and somewhere to be."""
-    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL", land["key"]) if one["name"][0].isupper()]
+    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
 def _signs(world: World, land: dict, day: int) -> None:
@@ -123,7 +128,7 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
     begun = lambda other: 3 if world.bond(one["id"], other["id"]) or world.bond(other["id"], one["id"]) else 1  # what has begun goes on
     other = mortal.chance.choices(others, [begun(other) * (SELDOM if "spirit" in other["data"] else 1) for other in others])[0]
     score = world.bond(one["id"], other["id"])
-    if score <= GRUDGE and "spirit" not in {**one["data"], **other["data"]} and not _needed(world, land, other) and mind.does(one, "weaker", score) == 0:
+    if score <= GRUDGE and "spirit" not in {**one["data"], **other["data"]} and not needed(world, land, other) and mind.does(one, "weaker", score) == 0:
         world.change(one["id"], hidden=f"{one['hidden']} Killed {other['name']}.".strip())
         world.change(other["id"], "Killed, and nobody has been named for it", state="dead")
         world.bodies.end(other)
@@ -175,7 +180,7 @@ def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int)
     return treasures.lay(world, prize, one["id"], one["region"])
 
 
-def _needed(world: World, land: dict, one: dict) -> bool:
+def needed(world: World, land: dict, one: dict) -> bool:
     """Whoever takes in the climbers, keeps the books, or is out on an errand with a player does not die on the side."""
     keep = [land["host"].split(",")[0], *(kind.get("clerk") for kind in land["standing"].values())]
     return one["name"] in keep or bool(world.things("kind='player' AND state='' AND json_extract(data,'$.errand.mate')=?", one["id"]))

@@ -202,8 +202,8 @@ async function play(player) {
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
   page.replaceChildren(
     el("section", { className: "story", id: "story" }, el("div", { className: "scroll", id: "scroll" }, el("div", { className: "lines", id: "lines" }), el("div", { className: "now", id: "now" }), el("div", { className: "choices", id: "choices" }), el("div", { id: "rest" })),
-      el("div", { className: "act", id: "act" }, el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
-        el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))), el("div", { id: "instead", hidden: true }))),
+      el("div", { className: "act", id: "act" }, el("p", { id: "trial", hidden: true }), el("p", { className: "wrong", id: "wrong", role: "alert" }), el("div", { id: "instead", hidden: true }), el("form", { id: "composer", onsubmit: event => { event.preventDefault(); send("you"); } }, box,
+        el("div", { className: "act-row" }, button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Climb at the bell"), el("button", { className: "primary" }, "Act"))))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
   const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
   scroll.addEventListener("scroll", () => { follows = Math.abs(scroll.scrollTop - held) < 8; });
@@ -269,7 +269,7 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.fight && !view.fight.match && blows(), view.great?.lot && bidding(), ...offered.map(text => choice(text, last))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), ...offered.map(text => choice(text, last))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -280,11 +280,11 @@ function choice(text, { dao, shadow }) {
   return one;
 }
 
-/** Two are about to go at each other, or already do: the player fights on the board, or the game plays it out. */
+/** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
-  const { foe, level, bout, match, over } = view.fight, rest = text => button(text, () => send("fight", ""));
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, `${foe}, level ${level}. `), over ? "The fight is over." : bout ? "A bout: it ends when one of you is down." : "In earnest: whoever goes down may die.", view.great?.of && !view.great.lot ? ` It is number ${view.great.won + 1} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
-    el("div", { className: "act-row" }, ...over ? [rest("Go on")] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [button("Fight on the board", () => send("fight", "board"), "primary"), rest("Let it play out")]));
+  const { sides, names, mine, joins, bout, match, over } = view.fight, does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.of && !view.great.lot ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
+    el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]));
 }
 
 /** What is being sold right now. Whoever names the most has it, for a little more than the next one was ready to pay. */
@@ -298,7 +298,7 @@ function bidding() {
 
 /** The board lies over the story. When the fight there is over, the button at its top goes on with the story. */
 function board() {
-  const { foe, match, actor } = view.fight, mine = playing, title = el("strong", {}, `Against ${foe}`), seat = `story-${view.you.id}`;
+  const { names, mine: side, match, actor } = view.fight, mine = playing, title = el("strong", {}, `Against ${names[1 - side]}`), seat = `story-${view.you.id}`;
   createViewerStore({ viewId: seat, storage: sessionStorage }).bindPlayer(match, [actor]); // the board need not ask who plays whom
   const on = button("Let the rest play out", () => { shut(); send("fight", ""); });
   const cover = el("section", { id: "board", ariaLabel: "The board" }, el("header", {}, title, on, button("Leave the board", shut)),
@@ -456,10 +456,11 @@ function now(live) {
   if (live.busy && !turn.firstElementChild && box.scrollHeight - box.scrollTop - box.clientHeight < 140) follows = true; // a new turn, and nobody is reading further up
   turn.replaceChildren(...inside);
   document.querySelector("#choices").hidden = Boolean(live.busy);
+  if (live.busy && !document.querySelector("#composer").hidden) document.querySelector("#instead").hidden = true;
   for (const each of document.querySelectorAll("#composer button, #instead button")) each.disabled = Boolean(live.busy);
 }
 
-/** What stands in place of the composer when this character cannot act. */
+/** What stands in place of the composer when this character cannot act. A fight that has not begun stands above it. */
 function composer() {
   const you = view.you, instead = document.querySelector("#instead");
   let inside = null;
@@ -468,9 +469,9 @@ function composer() {
   else if (you.dying) inside = [el("p", {}, `${you.name} is dying. Each roll of 10 or more is a success. Three successes and the bleeding stops, three failures and this life is over.`),
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
   else if (you.trial === "weighing") inside = [el("p", {}, you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."), button("Hear what it says", () => send("weigh", ""), "primary")];
-  else if (view.fight?.match) inside = [blows()];
+  else if (view.fight) inside = [blows()];
   else if (you.trial === "offered" || "open" in you) inside = [];
-  document.querySelector("#composer").hidden = Boolean(inside);
+  document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
   const climb = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
@@ -552,9 +553,9 @@ function standing() {
 /** What is held next, or opens. On the day itself one can go there. */
 function greatDay(free) {
   const { what, name, about, at, when, prize, open } = view.great;
-  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}: three bouts in a row, and you rest an hour in between. Every one you win is paid. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.` }[what]),
+  return el("section", { className: "group" }, el("h3", {}, `${name}, ${when}`), el("p", {}, about), el("p", { className: "muted" }, { bouts: `At ${at}: eight fight it out, two by two, with an hour in between. Every bout you win is paid. Losing puts you out.`, sale: `At ${at}, one thing after the other. Others want them too, and nobody knows how much.`, opening: `At ${at}. It is on the board for that one day.` }[what]),
     prize ? el("details", {}, el("summary", {}, what === "sale" ? "The best of it: " : "For winning all three: ", el("strong", {}, prize.name)), ...lines(prize.text)) : null,
-    free && open ? button({ bouts: "Put your name down", sale: "Go to the sale" }[what], () => send(what, "")) : null);
+    free && open ? button({ bouts: "Put your name down", sale: "Go to the sale" }[what], () => send(what, "")) : null, free && open && what === "bouts" ? button("Only watch", () => send(what, "Watch"), "quiet") : null);
 }
 
 /** What the next level lets the character choose: an art, and at some levels a school of their path, or an insight or a higher score. */

@@ -159,8 +159,8 @@ def does(one: dict, pressed: str, score: int = 0) -> int:
 
 
 def around(scene, words: str) -> list[dict]:
-    """The people here with a mind of their own whom these words name, or else those whom the last passage names."""
-    minds = [one for one in scene.people() if "being" in one["data"]]
+    """The people here with a mind of their own, and on their feet, whom these words name, or else those whom the last passage names."""
+    minds = [one for one in scene.people() if "being" in one["data"] and one["data"].get("lies", 0) <= scene.world.now]
     return [one for one in minds if named(one["name"], words.title())] or [one for one in minds if named(one["name"], scene.last)]
 
 
@@ -185,13 +185,10 @@ def lives(one: dict, lines: list[str], embed) -> None:
 
 
 def grow(scene, passage: str, embed) -> list[dict]:
-    """After a passage: whoever is new gets a life, and whoever was in it has lived through it. Returns those who changed."""
-    changed, others = [], lived(scene.world)
+    """After a passage: whoever was in it has lived through it. Returns those who changed."""
+    changed = []
     for one in scene.people():
-        if "being" not in one["data"]:
-            begin(one, embed, others)
-            changed.append(one)
-        elif seen := [part for part in passage.split("\n\n") if named(one["name"], part)]:
+        if seen := [part for part in passage.split("\n\n") if named(one["name"], part)]:
             lives(one, seen, embed)
             changed.append(one)
     return changed

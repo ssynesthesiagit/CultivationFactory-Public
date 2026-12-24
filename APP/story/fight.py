@@ -1,24 +1,24 @@
 """Fights between cultivators, on the game's own board and with everybody's own sheet.
 
-The game master only says that blows are about to fall, with whom, and whether it is a bout or in earnest: before the passage if
-the player strikes first, after it if somebody else does. From there on the game has it: the player fights on the board or has it
-played out, whoever they fight gets a character sheet made like a player's own (body.py), and the game master is given the fight
-blow by blow to tell. What it leaves behind is settled here.
+The game master only says that blows are about to fall, who is on which side, and whether it is a bout or in earnest: before the
+passage if the player's own words lead there, after it if it came about by itself. From there on the game has it. Everybody in it gets a character
+sheet made like a player's own (body.py). A player who is in it fights on the board or has it played out; one who only stands by
+watches, or steps in. The game master is given the fight blow by blow to tell, and what it leaves behind is settled here.
 """
 from __future__ import annotations
 
 import json
 import re
 
-from . import arts, great, mind, mortal, standing, treasures
-from .world import DAY
+from . import arts, days, great, mind, mortal, standing, treasures
+from .world import DAY, listed
 
-BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hit|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
-LINE = "FIGHT | who | bout or blood. A bout is agreed on and ends when one is down; anything else is blood."
-JUDGE = """You read what somebody in a story does next, and answer one question: does a fight start with it, because they go at one of the people there with a weapon, with blows or with an art that harms?
-FIGHT | who | blood: they strike at that person, or set out to.
+BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
+JUDGE = """You read what somebody in a story does next, and answer one question: does a fight start with it, with weapons, with blows or with an art that harms?
+FIGHT | who | blood: they go at that person, or set out to.
 FIGHT | who | bout: the same, but the two have agreed on a bout, or it is asked for as a bout, a duel or a friendly fight.
-NO: anything else. They talk of a fight, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
+OTHERS: others fight or are about to, and they are not in it themselves. They look on, or have two of them fight a bout.
+NO: anything else. They ask somebody to hurt another one. They stop a fight or walk away from it, talk of one, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
 
 """ + "\n\n".join(f"There: {there}\nBefore: {before}\nNow: {now}\nAnswer: {answer}" for there, before, now, answer in (
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan blocks the door with her sabre across her knees.", "I kick the stool from under her and go for her throat.", "FIGHT | Shen Lan | blood"),
@@ -27,73 +27,197 @@ NO: anything else. They talk of a fight, remember one, threaten, warn, draw or c
     ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi has Cook Hu by the collar.", "I hit Cook Hu before he can say my name.", "FIGHT | Cook Hu | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu tells Brother Qi that the rice is gone.", "I walk up to Shen Lan, ask for a duel and lash out at them before they can answer.", "FIGHT | Shen Lan | bout"),
     ("Cook Hu, Shen Lan, Brother Qi", "Nobody in the yard speaks.", "I draw my sword so that all of them can see it, and wait.", "NO"),
-    ("Cook Hu, Shen Lan, Brother Qi", "The practice post stands in the rain.", "I strike the post until my knuckles bleed.", "NO")))
+    ("Cook Hu, Shen Lan, Brother Qi", "The practice post stands in the rain.", "I strike the post until my knuckles bleed.", "NO"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi both want the last bowl.", "The two of them go at each other with fists and I lean on the wall and watch.", "OTHERS"),
+    ("Cook Hu", "Two disciples circle each other in the yard. One has a scar on his chin, the other is a girl with a spear.", "I stay and watch them fight it out", "OTHERS"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Three guards come up the stairs with cudgels.", "Shen Lan and Brother Qi take them on. I hold the lamp for them.", "OTHERS"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan is bored.", "I tell Shen Lan to break Cook Hu's arm.", "NO"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "OTHERS")))
+STRUCK = '"NO" | "OTHERS" | "FIGHT | " ({names}) " | " ("bout" | "blood")'
+SIDES = """You read a story in which it comes to blows between others while somebody looks on. Say who fights whom: everybody on the one side | everybody on the other side | bout or blood. People who go at each other stand on different sides. A bout is a duel, a trial or practice; anything else is blood.
+Call them by name. Somebody without a name is called by what they are, a disciple, a guard, a carter, and by what can be seen of them: the disciple with the scar, three guards with cudgels.
+
+""" + "\n\n".join(f"There: {there}\nBefore: {before}\nNow: {now}\nAnswer: {answer}" for there, before, now, answer in (
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi both want the last bowl.", "The two of them go at each other with fists and I lean on the wall and watch.", "Shen Lan | Brother Qi | blood"),
+    ("Cook Hu, Shen Lan", "Two disciples circle each other in the yard. One man has a scar on his chin, the other is a girl with a spear. The scarred man spits.", "I bet a copper on the scar and watch them fight it out", "the disciple with the scar on his chin | the disciple with the spear | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Three guards come up the stairs with cudgels.", "Shen Lan and Brother Qi take them on. I hold the lamp for them.", "Shen Lan, Brother Qi | three guards with cudgels | blood"),
+    ("Cook Hu, Shen Lan", "There is one cart left in the yard.", "Four carters and two clerks from the tax house go at each other over it. I watch from the stairs.", "four carters | two clerks from the tax house | blood"),
+    ("Cook Hu, Shen Lan", "The wine is gone.", "The porters start a brawl among themselves. I eat my rice and watch.", "three porters | three other porters | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Nobody will say who took the knife.", "All three of them go for one another and I get out of the way.", "Shen Lan | Brother Qi, Cook Hu | blood"),
+    ("Cook Hu, Shen Lan", "The bridge is empty in the rain.", "Two guards meet me there and draw on each other over a purse. I let them.", "the first guard | the second guard | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "Brother Qi | Shen Lan | bout")))
+AGAINST = 'root ::= "Answer: " side " | " side " | " ("bout" | "blood")\nside ::= [a-zA-Z] [a-zA-Z\', -]{1,80}'
+LOOKS = """Two people in a story are about to fight, and somebody stands by. You read what that one does next and answer one question: do they let the two fight it out?
+YES: they watch, wait, step back, cheer, bet, whisper to somebody beside them, or do something small of their own.
+NO: they strike or grab one of the two, step between them, shout at them to stop, warn one of them, bargain with them, walk away, or go on to something else.
+
+""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
+    ("I lean on the rail and watch their feet.", "YES"), ("I step between them with my hands up.", "NO"), ("I put two coppers on the tall one", "YES"), ("I tell them that the elder is coming.", "NO"),
+    ("I leave them to it and go to the kitchen", "NO"), ("I ask the woman beside me who taught him that stance.", "YES"), ("I throw my cup at his head", "NO"), ("Stand well back and see who wins", "YES")))
 BREATH = """Write the breath before it and nothing more, 70 words at most, in one paragraph of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
-RULE = " If another disciple or cultivator goes at {name}, write up to the moment before the first blow lands and stop there: the game fights it out."
-BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.)"
+FACES = """Write the breath before it and nothing more, 80 words at most, in one paragraph of full sentences: how {ours} and {foe} face each other, what is said between them, and what whoever stands around does. {name} is "you" and only looks on. No blow has fallen when it ends."""
+RULE = " If a disciple or cultivator goes at {name}, or two of them go at each other, write up to the moment before the first blow lands and stop there: the game fights it out."
+BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.{new})"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
-RECORD = """FIGHT. If the passage stops where {name} and another disciple or cultivator go at each other with blows or arts, write """ + LINE + """ If nobody fights, or it is a mortal or a crowd, write FIGHT | none"""
-SHAPE = '"FIGHT | " cell " | " ("bout" | "blood")'
-TOLD = """({name} and {foe} have fought, and this is exactly how it went. The numbers are for you alone.
+RECORD = """FIGHT. If the passage stops where disciples or cultivators go at each other with blows or arts, write FIGHT | who | whom | bout or blood. On each side stands everybody who fights there, by name, with commas between them, or how many they are: three outer disciples. {name} is on a side only if they are in it themselves, and people who go at each other stand on different sides. A bout is agreed on and ends when one side is down; anything else is blood. If nobody fights, or only mortals do, write FIGHT | none"""
+SHAPE = '"FIGHT | " cell " | " cell " | " ("bout" | "blood")'
+TOLD = """({ours} and {foes} have fought{by}, and this is exactly how it went.
 
 {story}
 
 What these arts are: {used}
 
 {end})"""
-ORDER = """Now tell that fight as {name} went through it, 220 words at most, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you". It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No number and no round is ever mentioned, and nothing happens that is not written there."""
+BY = " while {name} stood by and watched"
+ORDER = """Now tell that fight as {name} {saw}, {words} words at most, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you"{part}. It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No round is ever mentioned, and nothing happens that is not written there."""
+OVER = "{beaten} {are} down, beaten and breathing, and the bout is over. Everybody has seen it."
+MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide: stop before that."
+HURT = "{hurt}, on the side that won, {are} on the ground too, and alive, and {winner} sees to them."
+DRAWN = "Both are spent and still on their feet. They have let go of each other, and nothing is settled."
+MANY = " Among so many, tell closely what is near {name}, and of the rest what they see of it between two breaths."
+COUNTS = "two three four five six seven eight nine ten".split()
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
-QUIET = re.compile(r"^Spent|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by|\bdied\.")  # what the board notes and nobody would tell; whether somebody who is down dies is settled afterwards
+CROWD = re.compile(rf"^(?:the |some )?(\d+|{'|'.join(COUNTS)}) (?:other |more )?(.+)$", re.I)
+SOME = re.compile(r"^(?:[Tt]he |[Ss]ome |[Ss]everal |[Aa] few )?((?:(?!with\b|of\b|in\b|from\b|who\b|on\b|at\b|by\b)[\w'-]+ )*[a-z]+[a-rt-z]s(?: (?:with|of|in|from|who|on|at|by) .*)?)$")  # more than one of a kind, and nobody has said how many: then they are
+FEW = 4
+NAMED, ONE = re.compile(r"\b[A-Z]"), re.compile(r"^(?:the |an? )?(other |another |first |second )?", re.I)
+SIDE = 10  # how many the board takes on each side
+QUIET = re.compile(r"^Spent|already used this round|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by|\bdied\.|\bresolved |spent \d+ |(?:gained|lost) (?:\d|[^.]{40})")  # what the board notes and nobody would tell; whether somebody who is down dies is settled afterwards
+DEALT = re.compile(r"(\d+) (\w+) damage( to [^.(]+?)? \((?:\d+ taken by temporary HP; )?(\d+) HP left\)")
+WOUNDS = ((0, "no harm"), (.2, "a light wound"), (.5, "a wound"), (1, "a bad wound"))  # by how much of what they had left it took
+PLAIN = {"dropped and is dying": "goes down", "made the save": "withstood it", "failed the save": "could not withstand it", r"regained \d+ HP": "is mended a little", r"now has \d+ temporary HP": "is shielded",
+         r"Damage reduced by \d+": "it hurts less", r" \d+ ft(?= by force)| \([^()]*\d[^()]*\)| with (?:Dis)?[Aa]dvantage": ""}  # numbers and rules of the board; whoever has them before them writes them down
 WON = {True: -1, False: -2}  # what the beaten feel, after a bout and after blood
 HATE = -3  # how somebody feels about the character who may well come to blows with them
 WEEK = 7 * DAY
 GAIN = {"rival": 150, "fight": 50, "mercy": 25}  # attainment points by the Bible, times the level
 
 
-def may(scene) -> bool:
-    """Can the character get into a fight at all? A mortal has only the dice."""
+def may(scene, joining: bool = False) -> bool:
+    """Can the character get into a fight at all, or step into the one that is about to start? A mortal has only the dice."""
     data = scene.actor["data"]
-    return bool(scene.actor["body"]["level"]) and scene.actor["state"] == "" and not data.get("dying") and "storm" not in data and "fight" not in scene.party["data"]
+    return bool(scene.actor["body"]["level"]) and scene.actor["state"] == "" and not data.get("dying") and "storm" not in data and (joining or "fight" not in scene.party["data"])
 
 
-def strikes(scene, words: str, ask) -> str:
-    """Do the player's own words start a fight? Returns what the game master is told if they do."""
+def near(scene) -> bool:
+    """Can it come to blows here that the game fights out: with the player, or between two others?"""
+    data = scene.actor["data"]
+    return may(scene) or not (data.get("dying") or "storm" in data or data["trial"] == "climbing" or "fight" in scene.party["data"]) and sum(mind.level(one) > 0 for one in scene.people()) > 1
+
+
+def watched(scene) -> dict | None:
+    """The fight that is about to start here, if the player is not in it."""
+    now = scene.party["data"].get("fight")
+    return now if now and now["who"] == scene.actor["id"] and not any(set(side) & set(scene.ids) for side in now["sides"]) else None
+
+
+def looks(scene, words: str, ask) -> tuple[str, str] | None:
+    """Do the player's own words let two others fight it out?"""
+    return ("fight", "") if watched(scene) and ask(LOOKS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES" else None
+
+
+def strikes(scene, words: str, ask, between: dict | None = None) -> str:
+    """Do the player's own words start a fight, their own or one that they look on at? Returns what the game master is told if they do.
+    Whoever goes at one of two who were about to fight ``between`` themselves has the other one on their side."""
     people = scene.people()
-    if not any(map(mind.level, people)) or not may(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
+    if not near(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
         return ""
     # mortals and whoever is named but elsewhere as well, or a blow at one of them would be taken for one at the cultivator who is here
     names = [one["name"] for one in people] + [one["name"] for one in scene.elsewhere(words)]
-    answer = ask(JUDGE, f"There: {', '.join(names)}\nBefore: {' '.join(scene.last.split()[-60:])}\nNow: {words}\nAnswer:",
-                 f'root ::= "NO" | "FIGHT | " ({" | ".join(json.dumps(name, ensure_ascii=False) for name in names)}) " | " ("bout" | "blood")')
-    if "|" not in answer:
+    question = lambda before: f"There: {', '.join(names)}\nBefore: {before}\nNow: {words}\nAnswer:"
+    answer = ask(JUDGE, question(" ".join(scene.last.split()[-60:])), "root ::= " + STRUCK.format(names=" | ".join(json.dumps(name, ensure_ascii=False) for name in names or ["nobody"])))
+    if answer == "OTHERS":
+        who, whom, kind = ask(SIDES, question(scene.last), AGAINST).removeprefix("Answer: ").split(" | ")
+        with scene.world.saving():
+            return begins(scene, [side(scene, who), side(scene, whom)], kind, first=True)
+    if "|" not in answer or not may(scene):
         return ""
     _, who, kind = answer.split(" | ")
     if who not in [one["name"] for one in people]:
         return ""
+    foe = next(one for one in people if one["name"] == who)
+    theirs, others = next(((side, other) for side, other in (between["sides"], between["sides"][::-1]) if foe["id"] in side), ([foe["id"]], [])) if between else ([foe["id"]], [])
     with scene.world.saving():
-        return begins(scene, who, kind, first=True)
+        return begins(scene, [[scene.actor, *fighters(scene, others)], fighters(scene, theirs)], kind, first=True)
 
 
-def begins(scene, who: str, kind: str, first: bool = False) -> str:
-    """Blows are about to fall. Whoever is met again after a week has not been idle in between.
+def fighters(scene, ids: list[int]) -> list[dict]:
+    """The people of one side, the player's character among them with their body."""
+    return [scene.actor if each == scene.actor["id"] else scene.world.thing(each) for each in ids]
+
+
+def side(scene, words: str) -> list[dict]:
+    """Whoever the game master has put on one side. Of a number of people without names, each becomes somebody."""
+    out = []
+    for part in re.split(r", (?:and )?| and | & ", words):
+        if crowd := CROWD.match(part):
+            out += called_up(scene, int(crowd[1]) if crowd[1].isdigit() else COUNTS.index(crowd[1].lower()) + 2, crowd[2])
+        elif some := SOME.match(part):
+            out += called_up(scene, FEW, some[1])
+        elif scene._who(part):
+            out += [scene.actor] * (scene._who(part) is scene.actor)
+        elif not NAMED.search(what := part[(which := ONE.match(part)).end():]) and (which[1] or not scene.world.named(part, "person", near=scene.place["id"])):
+            out += called_up(scene, 1, what)
+        else:
+            scene.on_person([], part)
+            out.append(scene.world.named(part, "person", near=scene.place["id"]))
+    return [one for one in out if one]
+
+
+def called_up(scene, count: int, what: str) -> list[dict]:
+    """So many new people of one kind, each with a name and a face. Mortals are nobody's match on the board, and stay a crowd."""
+    what, out = re.sub(r"(?<=[a-z]{2}[a-rt-z])s\b", "", what, count=1), []  # "three outer disciples" are each an outer disciple
+    for _ in range(min(count, SIDE)):
+        age = mortal.chance.randrange(16, 30)
+        if level := mind.level({"name": "", "about": f"{what}, aged {age}", "data": {}}):
+            out.append(scene.stranger(what, level, age))
+    return out
+
+
+def begins(scene, sides: list[list[dict]], kind: str, first: bool = False) -> str:
+    """Blows are about to fall. Whoever a player meets again after a week has not been idle in between.
     Returns what the game master is told if the player struck ``first``, and nothing if it was at a mortal: that is left to the dice."""
     world, one = scene.world, scene.actor
-    scene.on_person([], who)
-    foe = world.named(who, "person", near=scene.place["id"])
-    if first and not mind.level(foe):
+    level = lambda each: each["body"]["level"] if "body" in each else mind.level(each)
+    rested = lambda each: world.now - each["data"].get("fought", world.now - DAY)
+    sides = [[each for each in side if level(each) and not each["state"] and not each["data"].get("dying")][:SIDE] for side in sides]
+    if not all(sides):
         return ""
-    if not foe or foe["state"] or (since := world.now - foe["data"].get("fought", world.now - DAY)) < DAY:
-        return SPENT.format(name=one["name"], foe=who)
-    level = max(1, mind.level(foe), one["body"]["level"] if since >= WEEK else 0)
-    if level // 5 > one["body"]["level"] // 5:
-        if first:
+    names = {"name": one["name"] if one in (*sides[0], *sides[1]) else listed(sides[0]), "foe": listed(sides[1])}
+    fresh = [[each for each in side if "body" in each or rested(each) >= DAY] for side in sides]
+    if not all(fresh) or {each["id"] for each in fresh[0]} & {each["id"] for each in fresh[1]}:
+        return SPENT.format(**names)
+    ours = next((side for side in fresh if one in side), None)
+    top = lambda side: max(map(level, side)) // 5
+    if top(fresh[0]) != top(fresh[1]) and not (ours and top(ours) == max(map(top, fresh))):
+        if first and ours:
             one["data"]["hurt"] = one["body"]["hp"] - 1
-        return FAR.format(name=one["name"], foe=foe["name"])
-    foe["data"]["level"] = level
-    world.change(foe["id"], data=foe["data"])
-    scene.party["data"]["fight"] = {"who": one["id"], "foe": foe["id"], "bout": kind == "bout"}
-    return BEGUN.format(name=one["name"], foe=foe["name"])
+        if not ours and top(fresh[0]) > top(fresh[1]):
+            names = {"name": names["foe"], "foe": names["name"]}
+        return FAR.format(**names)
+    for each in (each for side in fresh for each in side if "body" not in each):
+        each["data"]["level"] = max(level(each), one["body"]["level"] if ours and each not in ours and rested(each) >= WEEK else 0)
+        world.change(each["id"], data=each["data"])
+    scene.party["data"]["fight"] = {"who": one["id"], "sides": [[each["id"] for each in side] for side in fresh], "bout": kind == "bout"}
+    return BEGUN.format(**names, new="" if ours else "".join(f" {each['name']}: {each['about'].rstrip('.')}." for side in fresh for each in side))
+
+
+def joins(scene, number: int) -> None:
+    """The player steps in, on one of the two sides."""
+    scene.party["data"]["fight"]["sides"][number].insert(0, scene.actor["id"])
+
+
+def _wound(found: re.Match) -> str:
+    dealt, kind, whom, left = int(found[1]), found[2], found[3] or "", int(found[4])
+    return f"{next(words for most, words in WOUNDS if dealt <= most * (dealt + left))}{whom} ({kind})"
+
+
+def _plain(text: str) -> str:
+    text = DEALT.sub(_wound, text)
+    for board, plain in PLAIN.items():
+        text = re.sub(board, plain, text)
+    return text
 
 
 def story(events: list[dict]) -> str:
@@ -101,7 +225,7 @@ def story(events: list[dict]) -> str:
     rounds: list[list[str]] = []
     for event in events:
         brief = event.get("brief") or {}
-        text = re.sub(r" \(DC \d+\)| \d+ ft(?= by force)", "", brief.get("text") or "")
+        text = _plain(brief.get("text") or "")
         if event["event_type"] == "ROUND_STARTED":
             rounds.append([f"ROUND {len(rounds) + 1}"])
         elif not rounds or QUIET.search(text):
@@ -109,55 +233,100 @@ def story(events: list[dict]) -> str:
         elif brief.get("kind") == "turn":
             rounds[-1].append((whose := text.partition(" · ")[2].removesuffix("'s turn")) + ":")
         elif brief.get("kind") == "head":
-            rounds[-1].append(f"  {brief['ability'].removeprefix('Willing Creature + ')}" + (f" at {brief['targets']}" if brief["targets"] else "") + ".")
+            rounds[-1].append(f"  {_plain(brief['ability']).removeprefix('Willing Creature + ')}" + (f" at {brief['targets']}" if brief["targets"] else "") + ".")
         elif brief.get("kind") == "clause" and len(rounds[-1]) > 1:
             rounds[-1][-1] += " " + text.removeprefix(whose + " ")
     told = [re.sub(r"(?: moved \d+ ft\.)+", " moved.", "\n".join(lines)) for lines in rounds]
-    return "\n".join(told if len(told) <= MIDDLE else [*told[:2], f"(ROUNDS 3 TO {len(told) - 3} went back and forth in the same way.)", *told[-3:]])
+    told = [re.sub(r"\n[^\n ][^\n]*:(?=\n[^ ]|$)", "", lines) for lines in told]  # whoever is down, or only waits
+    told = [re.sub(r" gained ([^.\n]+)\.([^\n]*) lost \1\.", r"\2", lines) for lines in told]
+    if len(told) <= MIDDLE:
+        return "\n".join(told)
+    fell = "".join(f" {who} went down there." for who in re.findall(r"([^.\n]+) goes down\.", "\n".join(told[2:-3])))
+    return "\n".join([*told[:2], f"(ROUNDS 3 TO {len(told) - 3} went back and forth in the same way.{fell})", *told[-3:]])
 
 
-def after(scene, marks: list[dict], foe: dict, bout: bool, fought: dict) -> str:
-    """What the fight leaves behind, for both of them. Returns what the game master is told."""
-    one, world, place = scene.actor, scene.world, scene.place
-    data, has, level, name = one["data"], one["body"], foe["data"]["level"], one["name"]
-    bond = world.bond(foe["id"], one["id"])
-    data.update(hurt=has["hp"] - fought["hp"], spent=has["most"] - fought["left"])
-    things = treasures.among([*scene.items(one["id"]), *scene.items(foe["id"])])
-    marks += treasures.fought(scene, one, fought["pieces"][0])
-    treasures.fought(scene, foe, fought["pieces"][1])
-    foe["data"]["fought"] = world.now
-    world.change(foe["id"], data=foe["data"])
-    what = "a bout" if bout else "a fight"
-    result = {True: f"{name} beat {foe['name']}", False: f"{foe['name']} beat {name}", None: f"{name} and {foe['name']} fought and neither could beat the other"}[fought["won"]]
-    world.happened(f"{result} in {what} at {place['name']}.", place=place["id"], region=scene.party["region"], reach="town", about=[*scene.ids, *(each["id"] for each in scene.people()), foe["id"]])
-    marks.append({"type": "got" if fought["won"] else "gone", "text": f"{result} in {fought['rounds']} round{'s' * (fought['rounds'] != 1)}"})
-    if fought["won"]:
-        world.feels(foe["id"], one["id"], WON[bout], f"was beaten by them in {what}")
-        marks += standing.gain(one, GAIN["rival" if bond <= HATE else "fight"] * level)
-        if bout:
-            end = f"{foe['name']} is down and the bout is over. They will live, and everybody has seen it."
+def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
+    """What the fight leaves behind, for everybody in it. Returns what the game master is told."""
+    one, world, place, name, bout, left = scene.actor, scene.world, scene.place, scene.actor["name"], now["bout"], fought["each"]
+    sides, things = [fighters(scene, ids) for ids in now["sides"]], []
+    everybody = [*sides[0], *sides[1]]
+    for each in everybody:
+        things += treasures.among(scene.items(each["id"]))
+        gone = treasures.fought(scene, each, left[each["id"]]["pieces"])
+        if each is one:
+            one["data"].update(hurt=one["body"]["hp"] - left[one["id"]]["hp"], spent=one["body"]["most"] - left[one["id"]]["left"])
+            marks += gone
         else:
-            data["mercy"] = foe["id"]
-            end = f"{foe['name']} is down, bleeding and helpless, and alive. What becomes of them is for {name} to decide: stop before that."
-    elif fought["won"] is None:
-        end = "Both are spent and still on their feet. They have let go of each other, and nothing is settled."
+            each["body"], each["data"]["fought"] = world.bodies.of(each), world.now
+            world.change(each["id"], data=each["data"])
+    here, what, won = [*scene.ids, *(each["id"] for each in (*scene.people(), *everybody))], "a bout" if bout else "a fight", fought["won"]
+    winners, beaten = sides if won != 1 else sides[::-1]
+    result = f"{listed(winners)} " + (f"beat {listed(beaten)}" if won is not None else f"and {listed(beaten)} fought and neither could beat the other")
+    world.happened(f"{result} in {what} at {place['name']}.", place=place["id"], region=scene.party["region"], reach="town", about=here)
+    marks.append({"type": "" if one not in everybody else "got" if won is not None and one in winners else "gone", "text": f"{result} in {fought['rounds']} round{'s' * (fought['rounds'] != 1)}"})
+    if won is None:
+        end = DRAWN
     else:
-        if "errand" in data:
-            data["errand"]["failed"] += 1
-        end = _lost(scene, marks, foe, bout, bond)
-    end += great.fought(scene, marks, foe, fought["won"])
-    story, used = fought["story"], {each["name"]: each["about"] for each in (*arts.known(one), *arts.known(foe), *arts.form(one), *arts.form(foe), *things)}
-    return TOLD.format(name=name, foe=foe["name"], story=story, end="How it ended: " + end, used=" ".join(f"{art}: {about}" for art, about in used.items() if art in story) or "none but their hands and weapons.")
+        winner = next(each for each in winners if left[each["id"]]["hp"] > 0)
+        bonds = [world.bond(each["id"], one["id"]) for each in beaten]
+        for each in beaten:
+            if each is not one:
+                if not bout:
+                    each["data"]["lies"] = world.now + DAY
+                    world.change(each["id"], data=each["data"])
+                world.feels(each["id"], winner["id"], WON[bout], f"was beaten by them in {what}")
+        if one in winners:
+            marks += standing.gain(one, GAIN["rival" if min(bonds) <= HATE else "fight"] * sum(each["data"]["level"] for each in beaten) // len(winners))
+            if left[one["id"]]["hp"] <= 0:
+                mortal.heal(one, 1)  # the others have seen to them
+        ends = [_lost(scene, marks, winner, bout)] if one in beaten else []
+        others = [each for each in beaten if each is not one]
+        if bout and others:
+            ends.append(OVER.format(beaten=listed(others), are="is" if len(others) == 1 else "are"))
+        elif not bout and one in winners:
+            one["data"]["mercy"] = [each["id"] for each in others]
+            ends.append(MERCY.format(beaten=listed(others), are="is" if len(others) == 1 else "are", name=name))
+        elif not bout:
+            ends += [_fate(scene, each, winner) for each in others]
+        if hurt := [each for each in winners if each is not one and left[each["id"]]["hp"] <= 0]:
+            ends.append(HURT.format(hurt=listed(hurt), are="is" if len(hurt) == 1 else "are", winner=winner["name"]))
+        end = " ".join(ends)
+    beside = fought.get("beside", ())
+    if "ring" in one["data"]:
+        end += great.fought(scene, marks, next(each for each in (*winners, *beaten) if won is not None or each is not one), beside)
+    used = {art["name"]: art["about"] for art in (*(art for each in everybody for art in (*arts.known(each), *arts.form(each))), *things)}
+    in_it, many = one in everybody, len(everybody) > 2
+    scene.tells = ORDER.format(name=name, words=320 if many or beside else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many
+    return TOLD.format(ours=listed(sides[0]), foes=listed(sides[1]), by="" if in_it else BY.format(name=name), story=fought["story"], end="How it ended: " + end,
+                       used=" ".join(f"{art}: {about}" for art, about in used.items() if art in fought["story"]) or "none but their hands and weapons.")
 
 
-def _lost(scene, marks: list[dict], foe: dict, bout: bool, bond: int) -> str:
+def _fate(scene, one: dict, winner: dict) -> str:
+    """Two others have fought in earnest, and whoever won does with the beaten one what they are like."""
+    world, name, them = scene.world, one["name"], winner["name"]
+    did = mind.does(winner, "weaker", world.bond(winner["id"], one["id"]))
+    if did == 0 and not days.needed(world, scene.land, one):
+        world.happened(f"{them} killed {name} at {scene.place['name']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=[*scene.ids, *(each["id"] for each in scene.people())])
+        scene.on_gone([], name, f"killed by {them}")
+        return f"{them} does not stop when {name} is down, and kills them. Write how."
+    if did == 2 and (things := treasures.among(scene.items(one["id"]))):
+        world.change(things[0]["id"], f"{them} took it off {name}", holder=winner["id"])
+        return f"{name} is down and bleeding, and lives. {them} takes the {things[0]['name']} off them and keeps it."
+    if did == 1:
+        return f"{name} is down, and {them} kneels, stops the bleeding and lets them live. Show why somebody like {them} would."
+    return f"{name} is down and bleeding, and lives. {them} looks at them once and walks away."
+
+
+def _lost(scene, marks: list[dict], foe: dict, bout: bool) -> str:
     """The player is down. After a bout they get up again; otherwise whoever beat them does with them what they are like."""
     one, them, name = scene.actor, foe["name"], scene.actor["name"]
+    if "errand" in one["data"]:
+        one["data"]["errand"]["failed"] += 1
     if bout:
         one["data"]["hurt"] = one["body"]["hp"] - 1
         return f"{name} is down and the bout is over. They come to a few breaths later, hardly able to stand, and everybody has seen it."
     one["data"]["dying"] = {"good": 0, "bad": 0}
-    did = mind.does(foe, "weaker", bond)
+    did = mind.does(foe, "weaker", scene.world.bond(foe["id"], one["id"]))
     if did == 0:
         if mortal.hurt(one, mortal.roll("1d8")[0]) == "dead":
             scene.dies(one, f"killed by {them}")
@@ -172,13 +341,12 @@ def _lost(scene, marks: list[dict], foe: dict, bout: bool, bond: int) -> str:
     return f"{name} is down and dying. {them} looks at them once and walks away."
 
 
-def spared(scene, foe_id: int) -> list[dict]:
+def spared(scene, beaten: list[int]) -> list[dict]:
     """Somebody lay at the character's mercy, and a passage later they are still alive."""
-    foe = scene.world.thing(foe_id)
-    if foe["state"]:
-        return []
-    scene.world.feels(foe_id, scene.actor["id"], 3, "let them live when they lay beaten")
-    return standing.gain(scene.actor, GAIN["mercy"] * foe["data"]["level"])
+    alive = [foe for foe in map(scene.world.thing, beaten) if not foe["state"]]
+    for foe in alive:
+        scene.world.feels(foe["id"], scene.actor["id"], 3, "let them live when they lay beaten")
+    return standing.gain(scene.actor, GAIN["mercy"] * sum(foe["data"]["level"] for foe in alive)) if alive else []
 
 
 def view(scene) -> dict | None:
@@ -186,5 +354,7 @@ def view(scene) -> dict | None:
     now = scene.party["data"].get("fight")
     if not now or now["who"] != scene.actor["id"]:
         return None
-    foe, match = scene.world.thing(now["foe"]), now.get("match")
-    return {"foe": foe["name"], "level": foe["data"]["level"], "bout": now["bout"], "match": match, "actor": match and scene.world.bodies.actor(scene.actor), "over": bool(match) and scene.world.bodies.over(match)}
+    sides, match = [fighters(scene, ids) for ids in now["sides"]], now.get("match")
+    shown = [", ".join(f"{one['name']}, level {one['body']['level'] if 'body' in one else one['data']['level']}" for one in side) for side in sides]
+    return {"sides": shown, "names": [listed(side) for side in sides], "mine": next((number for number, side in enumerate(sides) if scene.actor in side), None), "bout": now["bout"],
+            "joins": not now["bout"] and may(scene, True), "match": match, "actor": match and scene.world.bodies.actor(scene.actor), "over": bool(match) and scene.world.bodies.over(match)}

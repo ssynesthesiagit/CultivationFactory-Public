@@ -57,6 +57,8 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I ask who bought the last weather vane", "NOTHING"),
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I slip the vane up my sleeve while nobody looks", "NOTHING"),
     ("Count the lamps on Reed Street (pays 3 merit); Copper Weather Vane (costs 12 merit); The Lantern Races", "I go to the races", "The Lantern Races"),
+    ("Count the lamps on Reed Street (pays 3 merit); Fight in The Pole Day; Watch The Pole Day", "I find a place by the rope at the Pole Day", "Watch The Pole Day"),
+    ("Count the lamps on Reed Street (pays 3 merit); Fight in The Pole Day; Watch The Pole Day", "I sign up for the Pole Day", "Fight in The Pole Day"),
     ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I sell the comb for whatever it brings", "Sell Jade Comb"),
     ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I ask what it would bring if I sold the lantern", "NOTHING")))
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)

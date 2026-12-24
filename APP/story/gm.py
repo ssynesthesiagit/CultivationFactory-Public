@@ -195,7 +195,7 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     must = {}  # what the answer has to speak of, if only to say that there was none
     if PLEDGE.search(told):
         must["PROMISE"] = "PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
-    if fight.BLOWS.search(told) and fight.may(scene):
+    if fight.BLOWS.search(told) and fight.near(scene):
         must["FIGHT"] = fight.RECORD.format(name=scene.actor["name"])
     question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third"), must.values()))
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
@@ -361,6 +361,8 @@ class Scene:
         text = f"- {one['name']}: {one['about']}"
         if level := mind.level(one):
             text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
+        if one["data"].get("lies", 0) > world.now:
+            text += " Was beaten to the ground in a fight today, and can hardly stand."
         if one["hidden"]:
             text += f" Secret: {one['hidden']}"
         if not fully:
@@ -562,8 +564,9 @@ class Scene:
             world.change(found["id"], about=about)
         if found["id"] != self.place["id"]:
             self.place = found
-            if fought := self.party["data"].get("fight"):  # whoever they are about to fight is there as well
-                world.change(fought["foe"], place=found["id"])
+            for one in sum((self.party["data"].get("fight") or {"sides": []})["sides"], []):  # whoever is about to fight there is there as well
+                if one not in self.ids:
+                    world.change(one, place=found["id"])
             marks.append({"type": "go", "text": found["name"]})
         world.learns(self.ids, found["id"])
 
@@ -685,9 +688,15 @@ class Scene:
                 for item in self.items(found["id"]):  # what they had is there for whoever takes it
                     world.change(item["id"], f"{found['name']} died with it", holder=self.place["id"])
 
-    def on_fight(self, marks, who, kind="", *_) -> None:
+    def on_fight(self, marks, who, whom="", kind="", *_) -> None:
         if kind:
-            fight.begins(self, who, kind)
+            fight.begins(self, [fight.side(self, who), fight.side(self, whom)], kind)
+
+    def stranger(self, what: str, level: int, age: int, home: int | None = None) -> dict:
+        """Somebody new, who stays in the world from now on."""
+        world = self.world
+        name, words = mortal.stranger(mortal.chance, self.land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age)
+        return world.thing(world.add("person", name, f"{what}, {words}", place=home or self.place["id"], region=self.party["region"], data={"level": level}))
 
     def _about(self, name: str) -> dict | None:
         return self._who(name) or self.world.named(name, near=self.place["id"])
