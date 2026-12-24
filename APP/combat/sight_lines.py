@@ -112,7 +112,7 @@ def bind(grid, dynamic=()):
         top = bottom+region['height_ft'] if region.get('height_ft') is not None else None
         cells = [(c['x'],c['y']) for c in region['cells']
                  if (bottom,top) in grid.terrain_spans.get(kind,{}).get((c['x'],c['y']),())]
-        authored = region.get('sight_segments')
+        authored = region.get('sight_segments') if len(cells) == len(region['cells']) else None  # part of it is broken open
         sources.append(source(cells,kind,bottom,top,region.get('description') or 'Blocking terrain',
                               tag=region.get('sight_class','wall'),
                               occluder=region.get('occluder','cell'),

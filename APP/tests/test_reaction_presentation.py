@@ -20,7 +20,7 @@ def prompt(ctx):
 @pytest.mark.parametrize("moment,pending", [("ATTACK_MISSED", None), ("DAMAGE_APPLICATION", 0)])
 def test_no_damage_reductions_move_to_other_without_removal(moment, pending):
     ctx = context("soak", moment=moment, pending=pending)
-    engine = SimpleNamespace(state=SimpleNamespace(actors={"left": SimpleNamespace(conditions={})}),
+    engine = SimpleNamespace(state=SimpleNamespace(actors={"left": SimpleNamespace(entity_id="left", conditions={})}),
                              typed_reaction_rows={"left": [{"feature_id": "soak", "block": "damage_soak",
         "die": 10, "resource_id": "resource:stamina"}]})
     rows = annotate_reactions([prompt(ctx)], [ctx], engine)

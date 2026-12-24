@@ -22,8 +22,6 @@ def failures(result, mode):
         errors.append("captured crash")
     if result.get("observer_errors"):
         errors.append("movement observer failed")
-    if result.get("replay") != "PASS":
-        errors.append("mechanical replay did not pass")
     if mode == "wall":
         if result.get("commit_reload") != "PASS":
             errors.append("crossing commit/reload did not pass")
@@ -167,7 +165,7 @@ def capture(app, scratch, mode, seed, rounds=3):
         document = {"state": canonical_state_document(engine.state),
                     "events": [e.model_dump(mode="json") for e in engine.events],
                     "rolls": [r.model_dump(mode="json") for r in engine.rolls]}
-        result.update(replay=session.mechanical.replay().get("status"), document=document,
+        result.update(document=document,
                       sha256=hashlib.sha256(json.dumps(document, sort_keys=True, separators=(",", ":")).encode()).hexdigest())
     except Exception:
         import traceback

@@ -1860,6 +1860,8 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                         if any(field != "count_formula" for field in unresolved):
                             label += " + a bonus decided when it hits"
                         texts.append(f"{label} {type_choice(effect.get('damage_types'))}".strip())
+                    elif effect.get("flat") == "$drained":
+                        texts.append(f"as much {type_choice(effect.get('damage_types'))} as it drained")
                     elif effect.get("flat"):
                         texts.append(f"{int(effect['flat']) + (take_first_hit() if on_attack_hit else 0)} "
                                      f"{type_choice(effect.get('damage_types'))}".strip())

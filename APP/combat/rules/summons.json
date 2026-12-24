@@ -229,7 +229,8 @@
       "command": "bonus_action",
       "command_range_ft": 1000,
       "range_ft": 30,
-      "concentration": true
+      "concentration": true,
+      "kin": "paper"
     },
     "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast": {
       "creature": "lava_beast",
@@ -254,7 +255,7 @@
       "creature": "predatory_specter",
       "arrives": "action",
       "count": 1,
-      "command": "bonus_action",
+      "command": "free",
       "command_range_ft": 1000,
       "range_ft": 30
     },
@@ -454,7 +455,8 @@
       "count": 1,
       "command": "free",
       "range_ft": 30,
-      "duration_rounds": 100
+      "duration_rounds": 100,
+      "kin": "paper"
     },
     "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
       "creature": "formation_flying_sword",
@@ -551,7 +553,7 @@
       "choose_visible_space": true,
       "arrives": "action",
       "count": 1,
-      "command": "bonus_action",
+      "command": "free",
       "command_range_ft": 1000,
       "concentration": false,
       "range_ft": 30
@@ -667,6 +669,25 @@
       "range_ft": 120,
       "duration_rounds": 10
     },
+    "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate#risen": {
+      "ability": "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate",
+      "creature": "lesser_corpse_servant",
+      "group": "ninth_gate_risen",
+      "arrives": "action",
+      "count": 8,
+      "command": "bonus_action",
+      "command_range_ft": 60,
+      "command_group": "death",
+      "command_group_name": "Death servants",
+      "range_ft": 120,
+      "duration_rounds": 10,
+      "limit": [
+        {
+          "ability": "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate",
+          "count": 8
+        }
+      ]
+    },
     "tianxia.talent.puppetry.the_body_that_heaven_forgot_was_mine": {
       "creature": "sovereign_spirit_puppet",
       "arrives": "action",
@@ -731,7 +752,9 @@
       "range_ft": 30,
       "command_range_ft": 1000,
       "family": "shikigami",
-      "family_name": "Shikigami"
+      "family_name": "Shikigami",
+      "control": "shikigami",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.shikigami_companion"
     },
     "tianxia.subpath.qi.onmyoji.feature.kami_invitation#guardian": {
       "creature": "guardian_vessel",
@@ -824,7 +847,8 @@
       "range_ft": 30,
       "choose_visible_space": true,
       "arrives": "action",
-      "count": 1
+      "count": 3,
+      "one_hp_pool": true
     },
     "tianxia.tradition.spirit.sovereign_will.feature.retainer_of_the_empty_throne": {
       "creature": "empty_throne_retainer",
@@ -950,11 +974,71 @@
       "family": "painted_beast",
       "family_name": "Painted Beast",
       "group": "illustration_tortoise"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.shikigami_companion#sparrow": {
+      "creature": "shikigami_sparrow",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "range_ft": 30,
+      "command_range_ft": 1000,
+      "family": "shikigami",
+      "family_name": "Shikigami",
+      "control": "shikigami",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.shikigami_companion"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.shikigami_companion#fox": {
+      "creature": "shikigami_fox",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "range_ft": 30,
+      "command_range_ft": 1000,
+      "family": "shikigami",
+      "family_name": "Shikigami",
+      "control": "shikigami",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.shikigami_companion"
+    },
+    "tianxia.subpath.qi.onmyoji.feature.shikigami_companion#lantern": {
+      "creature": "shikigami_lantern",
+      "arrives": "start",
+      "count": 1,
+      "command": "free",
+      "range_ft": 30,
+      "command_range_ft": 1000,
+      "family": "shikigami",
+      "family_name": "Shikigami",
+      "control": "shikigami",
+      "ability": "tianxia.subpath.qi.onmyoji.feature.shikigami_companion"
+    },
+    "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord+palace_of_foxfire": {
+      "ability": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_lord",
+      "creature": "foxfire_double",
+      "requires": [
+        "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune"
+      ],
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 60,
+      "arrives": "action",
+      "count": "pb"
+    },
+    "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.all_eyes_open": {
+      "creature": "unopened_eye",
+      "command": "free",
+      "command_range_ft": 300,
+      "range_ft": 30,
+      "choose_visible_space": true,
+      "arrives": "action",
+      "count": 3
     }
   },
   "control_limits": {
     "death": {
       "limit": "pb"
+    },
+    "shikigami": {
+      "limit": 1
     }
   },
   "tamer_talents": [
@@ -982,15 +1066,6 @@
         }
       ],
       "evidence": "Your Shadow Lurk upgrades to `2 × CL` HP and can make 1 weapon/unarmed attack on your Bonus Action (using your attack mod, dealing `1d8 + key mod` Necrotic/Slashing)."
-    },
-    "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
-      "creature": "corpse_servant",
-      "ac": 2,
-      "extra_damage": {
-        "dice": "1d8",
-        "damage_type": "NECROTIC"
-      },
-      "evidence": "Grant each *Corpse Servant* two upgrades (`+2 AC`, `+3 × CL` HP, Climb/Swim Speed, `+5 ft` reach, Large size, or `+1d8` Necrotic damage)."
     },
     "tianxia.talent.death.deathless_guard_corpse_command": {
       "creature": "corpse_servant",
@@ -1661,7 +1736,7 @@
           "name": "Bone Strike",
           "attack_bonus": "atk",
           "dice": "2d8",
-          "bonus": "con",
+          "bonus": "key",
           "damage_type": "PIERCING",
           "damage_types": [
             "PIERCING",
@@ -1745,6 +1820,88 @@
             "FORCE"
           ],
           "reach_ft": 10
+        }
+      ],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        },
+        {
+          "id": "wingbeat",
+          "name": "Wingbeat",
+          "range_ft": null,
+          "target_kind": "CELL",
+          "area": {
+            "shape": "cone",
+            "size_ft": 15,
+            "centered_on_self": true
+          },
+          "numbers": {
+            "save_dc": "dc"
+          },
+          "parameters": {
+            "player_only": false,
+            "requires_absent_condition": "condition:typed.state.wingbeat_spent"
+          },
+          "effects": [
+            {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "enemies_in_area",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "bludgeoning",
+                    "force"
+                  ]
+                },
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "distance_ft": 15
+                },
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target",
+                  "duration": "instant"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "target"
+                },
+                {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "distance_ft": 5
+                }
+              ]
+            },
+            {
+              "type": "state",
+              "name": "wingbeat_spent",
+              "label": "Wingbeat used",
+              "applies_to": "self",
+              "duration": "special"
+            }
+          ]
         }
       ]
     },
@@ -1859,7 +2016,7 @@
       ]
     },
     "predatory_specter": {
-      "name": "Predatory Specter",
+      "name": "Specter",
       "ac": "dc",
       "hp": "6*pb",
       "speed": 40,
@@ -1882,20 +2039,6 @@
         "prone",
         "grappled",
         "restrained"
-      ],
-      "attacks": [
-        {
-          "name": "Spectral Strike",
-          "attack_bonus": "atk",
-          "dice": "2d10",
-          "bonus": "wis",
-          "damage_type": "NECROTIC",
-          "damage_types": [
-            "NECROTIC",
-            "PSYCHIC"
-          ],
-          "reach_ft": 5
-        }
       ]
     },
     "bonded_spirit": {
@@ -2013,7 +2156,45 @@
             "SLASHING",
             "FORCE"
           ],
-          "reach_ft": 5
+          "reach_ft": 5,
+          "save_dc": "dc",
+          "on_hit_effects": [
+            {
+              "type": "if_moved",
+              "min_ft": 20,
+              "once_per_turn": "pouncing_stroke",
+              "effects": [
+                {
+                  "type": "save",
+                  "ability": "STR",
+                  "applies_to": "target",
+                  "evidence": "If the Tiger moves at least 20 feet straight toward a creature before hitting it with Painted Strike, the target makes a Strength saving throw.",
+                  "on_fail": [
+                    {
+                      "type": "condition",
+                      "condition": "prone",
+                      "applies_to": "target",
+                      "duration": "instant"
+                    }
+                  ],
+                  "on_success": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
         }
       ]
     },
@@ -2060,6 +2241,33 @@
           ],
           "reach_ft": 5
         }
+      ],
+      "specials": [
+        {
+          "id": "painted_passage",
+          "name": "Painted Passage",
+          "range_ft": 5,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "movement",
+              "applies_to": "target",
+              "distance_ft": 20,
+              "no_opportunity_attacks": true
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
       ]
     },
     "living_painting_tortoise": {
@@ -2099,8 +2307,20 @@
           {
             "type": "damage_modifier",
             "formula": "pb",
-            "applies_to": "self",
+            "applies_to": "ally",
             "evidence": "Reduce the triggering damage by your Proficiency Bonus"
+          },
+          {
+            "type": "state",
+            "name": "shell_ward",
+            "label": "Shell Ward: Half Cover",
+            "applies_to": "ally",
+            "harmful": false,
+            "rule": {
+              "cover": 2
+            },
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
         ]
       },
@@ -2118,6 +2338,19 @@
             "FORCE"
           ],
           "reach_ft": 5
+        }
+      ],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
         }
       ]
     },
@@ -2183,6 +2416,19 @@
                 }
               ],
               "on_success": []
+            }
+          ]
+        }
+      ],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
             }
           ]
         }
@@ -2517,7 +2763,7 @@
       "name": "Paper Clone",
       "ac": 14,
       "hp": 1,
-      "speed": 30,
+      "speed": "owner",
       "vulnerable_damage": [
         "FIRE"
       ],
@@ -2728,7 +2974,11 @@
       "speed": 0,
       "fly_speed_ft": 50,
       "ac": "dc",
-      "saves_from_owner": true,
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ],
       "hover": true,
       "resist_damage": [
         "PSYCHIC",
@@ -2744,21 +2994,6 @@
         "prone",
         "grappled",
         "restrained"
-      ],
-      "attacks": [
-        {
-          "name": "Warden's Scythe",
-          "attack_bonus": "atk",
-          "dice": "4d10",
-          "bonus": "key",
-          "damage_type": "NECROTIC",
-          "damage_types": [
-            "NECROTIC",
-            "PSYCHIC",
-            "RADIANT"
-          ],
-          "reach_ft": 10
-        }
       ]
     },
     "grandmaster_fox": {
@@ -2805,7 +3040,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "reach_ft": 10
+          "reach_ft": 10,
+          "requires_state": "spirit_strike_near",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Greater Spirit Strike (ranged)",
@@ -2818,7 +3080,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "range_ft": 60
+          "range_ft": 60,
+          "requires_state": "spirit_strike_far",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "innate_reaction": {
@@ -2837,7 +3126,99 @@
           }
         ]
       },
-      "name": "Fox Regent"
+      "name": "Fox Regent",
+      "specials": [
+        {
+          "id": "ninefold_revelation",
+          "name": "Ninefold Revelation",
+          "range_ft": 60,
+          "target_kind": "CELL",
+          "effects": [
+            {
+              "type": "if_lower_cl",
+              "applies_to": "target",
+              "by": 0,
+              "effects": [
+                {
+                  "type": "state",
+                  "name": "outlined",
+                  "label": "Outlined",
+                  "applies_to": "target",
+                  "harmful": true,
+                  "rule": {
+                    "no_benefit_from": [
+                      "invisible",
+                      "hidden",
+                      "false_images"
+                    ]
+                  },
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                }
+              ],
+              "otherwise": [
+                {
+                  "type": "contest_against",
+                  "applies_to": "target",
+                  "actor_check": {
+                    "kind": "cultivation",
+                    "label": "Cultivation Check"
+                  },
+                  "target_check": {
+                    "kind": "dc",
+                    "basis": "save_dc",
+                    "label": "the target's Save DC"
+                  },
+                  "on_success": [
+                    {
+                      "type": "state",
+                      "name": "outlined",
+                      "label": "Outlined",
+                      "applies_to": "target",
+                      "harmful": true,
+                      "rule": {
+                        "no_benefit_from": [
+                          "invisible",
+                          "hidden",
+                          "false_images"
+                        ]
+                      },
+                      "duration": "until_start_of_next_turn",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    }
+                  ],
+                  "on_fail": [
+                    {
+                      "type": "state",
+                      "name": "felt_presence",
+                      "label": "Its concealment is noticed",
+                      "applies_to": "target",
+                      "harmful": true,
+                      "duration": "until_end_of_scene"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "area": {
+            "shape": "cube",
+            "size_ft": 5
+          }
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ],
+      "creature_type": "Spirit"
     },
     "soul_satellite": {
       "name": "Soul Satellite",
@@ -2895,7 +3276,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "reach_ft": 10
+          "reach_ft": 10,
+          "requires_state": "spirit_strike_near",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Greater Spirit Strike (ranged)",
@@ -2908,7 +3316,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "range_ft": 60
+          "range_ft": 60,
+          "requires_state": "spirit_strike_far",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "innate_reaction": {
@@ -2929,7 +3364,35 @@
       },
       "name": "Crane Sovereign",
       "fly_speed_ft": 80,
-      "hover": true
+      "hover": true,
+      "specials": [
+        {
+          "id": "crossing_the_spirit_road",
+          "name": "Crossing the Spirit Road",
+          "range_ft": 10,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "movement",
+              "applies_to": "target",
+              "distance_ft": 30,
+              "no_opportunity_attacks": true
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ],
+      "creature_type": "Spirit"
     },
     "grandmaster_lantern": {
       "size": "large",
@@ -2975,7 +3438,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "reach_ft": 10
+          "reach_ft": 10,
+          "requires_state": "spirit_strike_near",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Greater Spirit Strike (ranged)",
@@ -2988,7 +3478,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "range_ft": 60
+          "range_ft": 60,
+          "requires_state": "spirit_strike_far",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "innate_reaction": {
@@ -3013,8 +3530,24 @@
       "light": {
         "radius_ft": 20,
         "level": "bright",
-        "color": "#ffd9a0"
-      }
+        "color": "#ffd9a0",
+        "bright_ft": 20,
+        "dim_ft": 40
+      },
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ],
+      "creature_type": "Spirit"
     },
     "urn_guardian": {
       "name": "Urn Guardian",
@@ -3143,7 +3676,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "reach_ft": 10
+          "reach_ft": 10,
+          "requires_state": "spirit_strike_near",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Greater Spirit Strike (ranged)",
@@ -3156,7 +3716,34 @@
             "RADIANT",
             "NECROTIC"
           ],
-          "range_ft": 60
+          "range_ft": 60,
+          "requires_state": "spirit_strike_far",
+          "on_hit_effects": [
+            {
+              "type": "if_creature_kind",
+              "applies_to": "target",
+              "kinds": [
+                "spirit",
+                "daemonic",
+                "undead"
+              ],
+              "once_per_turn": "greater_spirit_strike",
+              "effects": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "radiant",
+                    "force"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "innate_reaction": {
@@ -3164,6 +3751,26 @@
         "kind": "ally_damaged",
         "range_ft": 30,
         "effects": [
+          {
+            "type": "movement",
+            "applies_to": "self",
+            "direction": "toward",
+            "distance_ft": 20,
+            "no_opportunity_attacks": true,
+            "optional": true
+          },
+          {
+            "type": "if_adjacent",
+            "applies_to": "attacker",
+            "effects": [
+              {
+                "type": "reaction_denied",
+                "applies_to": "target",
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+            ]
+          },
           {
             "type": "damage_modifier",
             "applies_to": "target",
@@ -3175,7 +3782,21 @@
           }
         ]
       },
-      "name": "Guardian Hound General"
+      "name": "Guardian Hound General",
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ],
+      "creature_type": "Spirit"
     },
     "ink_doppelganger": {
       "name": "Ink Doppelganger",
@@ -3352,6 +3973,19 @@
             "FORCE"
           ],
           "reach_ft": 5
+        },
+        {
+          "name": "Long Stone Strike",
+          "attack_bonus": "atk",
+          "dice": "3d8",
+          "bonus": "key",
+          "damage_type": "BLUDGEONING",
+          "damage_types": [
+            "BLUDGEONING",
+            "FORCE"
+          ],
+          "reach_ft": 10,
+          "requires_state": "atlas_guardian"
         }
       ],
       "innate_reaction": {
@@ -3373,8 +4007,46 @@
               }
             }
           }
-        ]
-      }
+        ],
+        "where": {
+          "subject": "stone_guard"
+        }
+      },
+      "senses": [
+        {
+          "sense": "tremorsense",
+          "range_ft": 30
+        }
+      ],
+      "specials": [
+        {
+          "id": "guard",
+          "name": "Guard",
+          "range_ft": 5,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "state",
+              "name": "stone_guard",
+              "label": "Guarded by the Stone Guardian",
+              "applies_to": "target",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
     },
     "guardian_vessel": {
       "name": "Guardian Vessel",
@@ -3423,7 +4095,30 @@
             "applies_to": "target"
           }
         ]
-      }
+      },
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 30
+        }
+      ]
     },
     "swift_vessel": {
       "name": "Swift Vessel",
@@ -3448,7 +4143,65 @@
       "speed": 40,
       "fly_speed_ft": 60,
       "hover": true,
-      "attacks": []
+      "attacks": [],
+      "specials": [
+        {
+          "id": "carry_the_message",
+          "name": "Carry the Message",
+          "range_ft": 10,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "if_size_at_most",
+              "applies_to": "target",
+              "max_size": "Tiny",
+              "effects": [
+                {
+                  "type": "movement",
+                  "applies_to": "target",
+                  "distance_ft": 30,
+                  "no_opportunity_attacks": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "message_help",
+          "name": "Help: Perception, Investigation, Medicine or tools",
+          "range_ft": 10,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "state",
+              "name": "message_help",
+              "label": "Helped by the Swift Vessel",
+              "applies_to": "target",
+              "harmful": false,
+              "rule": {
+                "check_mode": {
+                  "Perception": "ADVANTAGE",
+                  "Investigation": "ADVANTAGE",
+                  "Medicine": "ADVANTAGE",
+                  "Tools": "ADVANTAGE"
+                }
+              },
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 30
+        }
+      ]
     },
     "binding_vessel": {
       "name": "Binding Vessel",
@@ -3481,7 +4234,6 @@
           "damage_types": [
             "FORCE"
           ],
-          "reach_ft": 30,
           "on_hit_effects": [
             {
               "type": "if_creature_kind",
@@ -3504,6 +4256,12 @@
                       "applies_to": "target",
                       "duration": "until_end_of_your_next_turn",
                       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    },
+                    {
+                      "type": "deny_teleport",
+                      "applies_to": "target",
+                      "duration": "until_start_of_next_turn",
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
                     }
                   ],
                   "on_success": [
@@ -3518,7 +4276,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "save_dc": "dc",
+          "range_ft": 30
         }
       ],
       "innate_reaction": {
@@ -3540,8 +4300,51 @@
               }
             }
           }
-        ]
-      }
+        ],
+        "where": {
+          "subject": "vessel_guard"
+        }
+      },
+      "specials": [
+        {
+          "id": "guard",
+          "name": "Guard",
+          "range_ft": 5,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "state",
+              "name": "vessel_guard",
+              "label": "Guarded by the Binding Vessel",
+              "applies_to": "target",
+              "harmful": false,
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 30
+        }
+      ]
     },
     "guardian_dog": {
       "name": "Guardian Dog",
@@ -3593,7 +4396,14 @@
             }
           ]
         }
-      ]
+      ],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "creature_type": "Spirit"
     },
     "masterpiece_tiger": {
       "name": "Imperial Tiger",
@@ -3638,6 +4448,84 @@
             "PSYCHIC"
           ],
           "reach_ft": 15
+        }
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "specials": [
+        {
+          "id": "sweeping_pounce",
+          "name": "Sweeping Pounce",
+          "range_ft": 30,
+          "target_kind": "CELL",
+          "area": {
+            "shape": "line",
+            "size_ft": 30,
+            "width_ft": 35
+          },
+          "numbers": {
+            "save_dc": "dc"
+          },
+          "parameters": {
+            "player_only": false
+          },
+          "effects": [
+            {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "enemies_in_area",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 4,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "slashing",
+                    "force"
+                  ]
+                },
+                {
+                  "type": "condition",
+                  "condition": "prone",
+                  "applies_to": "target",
+                  "duration": "instant"
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "target"
+                }
+              ]
+            },
+            {
+              "type": "move_to_aim",
+              "distance_ft": 30
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
         }
       ]
     },
@@ -3686,6 +4574,57 @@
             "PSYCHIC"
           ],
           "reach_ft": 15
+        }
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "specials": [
+        {
+          "id": "carry_sky",
+          "name": "Carry Through the Painted Sky",
+          "range_ft": 10,
+          "target_kind": "ALLY_OR_SELF",
+          "effects": [
+            {
+              "type": "movement",
+              "applies_to": "target",
+              "distance_ft": 40,
+              "no_opportunity_attacks": true
+            },
+            {
+              "type": "extra_targets",
+              "who": "ally",
+              "count": 1,
+              "range_ft": 10,
+              "effects": [
+                {
+                  "type": "movement",
+                  "applies_to": "target",
+                  "distance_ft": 40,
+                  "no_opportunity_attacks": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
         }
       ]
     },
@@ -3747,10 +4686,40 @@
               "sides": 8
             },
             "formula": "key_ability_modifier",
-            "applies_to": "target"
+            "applies_to": "ally"
+          },
+          {
+            "type": "movement",
+            "applies_to": "ally",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true,
+            "optional": true
           }
         ]
-      }
+      },
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
     },
     "masterpiece_serpent": {
       "name": "River Serpent",
@@ -3805,24 +4774,69 @@
           "target_kind": "HOSTILE_ENTITY",
           "effects": [
             {
-              "type": "save",
-              "ability": "str",
-              "dc": "technique_save_dc",
+              "type": "if_size_at_most",
               "applies_to": "target",
-              "on_fail": [
+              "max_size": "Huge",
+              "effects": [
                 {
-                  "type": "condition",
-                  "condition": "restrained",
+                  "type": "save",
+                  "ability": "str",
+                  "dc": "technique_save_dc",
                   "applies_to": "target",
-                  "duration": "until_end_of_next_turn",
-                  "expires_on": "END_OF_TARGET_NEXT_TURN"
+                  "on_fail": [
+                    {
+                      "type": "condition",
+                      "condition": "restrained",
+                      "applies_to": "target",
+                      "duration": "until_end_of_next_turn",
+                      "expires_on": "END_OF_TARGET_NEXT_TURN"
+                    },
+                    {
+                      "type": "directed_forced_movement",
+                      "applies_to": "target",
+                      "distance_ft": 20,
+                      "optional_distance_ft": true
+                    }
+                  ],
+                  "on_success": [
+                    {
+                      "type": "directed_forced_movement",
+                      "applies_to": "target",
+                      "distance_ft": 5
+                    }
+                  ]
                 }
-              ],
-              "on_success": []
+              ]
+            }
+          ],
+          "numbers": {
+            "save_dc": "dc"
+          }
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
             }
           ]
         }
-      ]
+      ],
+      "senses": [
+        {
+          "sense": "truesight",
+          "range_ft": 30
+        },
+        {
+          "sense": "qi_sensing",
+          "range_ft": 60
+        }
+      ],
+      "climb_speed_ft": 60,
+      "swim_speed_ft": 80
     },
     "ancestral_legion": {
       "name": "Ancestral Legion",
@@ -4079,6 +5093,205 @@
           ],
           "reach_ft": 5
         }
+      ]
+    },
+    "shikigami_sparrow": {
+      "name": "Paper Sparrow",
+      "ac": "13+pb",
+      "hp": "2*cl",
+      "saves_from_owner": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "creature_type": "Spirit",
+      "size": "tiny",
+      "speed": 30,
+      "fly_speed_ft": 50,
+      "hover": true,
+      "specials": [
+        {
+          "id": "sparrow_view",
+          "name": "Sparrow View",
+          "range_ft": null,
+          "target_kind": "SELF",
+          "effects": [
+            {
+              "type": "state",
+              "name": "sparrow_view",
+              "label": "Sparrow View",
+              "applies_to": "owner",
+              "harmful": false,
+              "rule": {
+                "sees_from": "shikigami_sparrow",
+                "eyes_away": true
+              },
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+          ],
+          "parameters": {
+            "player_only": true
+          }
+        },
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
+    },
+    "shikigami_fox": {
+      "name": "Shrine Fox",
+      "ac": "13+pb",
+      "hp": "2*cl",
+      "saves_from_owner": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "creature_type": "Spirit",
+      "size": "small",
+      "speed": 50,
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
+    },
+    "shikigami_lantern": {
+      "name": "Lantern Spirit",
+      "ac": "13+pb",
+      "hp": "2*cl",
+      "saves_from_owner": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "attacks": [],
+      "senses": [
+        {
+          "sense": "darkvision",
+          "range_ft": 60
+        }
+      ],
+      "creature_type": "Spirit",
+      "size": "tiny",
+      "speed": 30,
+      "fly_speed_ft": 30,
+      "hover": true,
+      "light": {
+        "bright_ft": 15,
+        "dim_ft": 30,
+        "radius_ft": 15,
+        "level": "bright",
+        "color": "#ffd9a0"
+      },
+      "specials": [
+        {
+          "id": "help",
+          "name": "Help: Distract",
+          "range_ft": 5,
+          "target_kind": "HOSTILE_ENTITY",
+          "effects": [
+            {
+              "type": "help_advantage"
+            }
+          ]
+        }
+      ]
+    },
+    "unopened_eye": {
+      "name": "Unopened Eye",
+      "ac": "dc",
+      "hp": "3*pb",
+      "size": "tiny",
+      "size_category": "tiny",
+      "speed": 0,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "saves_from_owner": [
+        "INT",
+        "WIS",
+        "CHA"
+      ]
+    },
+    "foxfire_double": {
+      "name": "Foxfire Double",
+      "ac": 10,
+      "hp": 1,
+      "speed": 0,
+      "creature_types": [
+        "Illusion"
+      ],
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
       ]
     }
   },

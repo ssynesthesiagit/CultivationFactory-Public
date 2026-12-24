@@ -52,8 +52,11 @@ An owned mechanic's ``path_passive`` effect carries ``kind`` and its printed
 parameters. compile_actions copies these into passive rows; absent typing is
 inert. ``unarmed_types`` changes only unarmed attacks' weapon damage choices;
 the executor already chooses a type separately for each strike.
+``die_twice``: one die of an unarmed strike's damage is rolled twice each turn, the higher counts. ``guard_dice``: the dice
+each point of Stamina Guard rolls (typed_reactions.soak_dice). ``less_healing``: healing from another creature is less by
+``formula`` while the row's own limits hold.
 ``paid_hit`` offers a paid result after an unarmed hit, including save-result
-menus. Legacy ``gm_miss_charge`` and ``miss_charge`` rows retain the named pool;
+menus. An option with ``strike_damage`` ("none" or "modifier") is chosen before the damage, and that is all the strike deals. Legacy ``gm_miss_charge`` and ``miss_charge`` rows retain the named pool;
 Unbroken Bolt's native miss notification and shared round limit now live in
 ``unbroken_bolt.py``. Those old row kinds need no separate execution or GM notice.
 Other defensive benefits remain automated. All resource and limit changes use
@@ -127,6 +130,14 @@ def compile_passives(info: dict[str, Any]) -> None:
                     action.parameters["typed"] = {**typed, "weapon": {**typed["weapon"], "damage_types": kinds}}
 
 
+def less_healing(engine, actor):
+    """How much less another creature's healing gives this one while its row's limits hold (a full pool, a state)."""
+    from .event_filters import ready
+    from .typed_amounts import formula_value
+
+    return sum(formula_value(row["formula"], row)[0] for row in _rows(engine, actor, "less_healing") if ready(engine, actor, row))
+
+
 def drain_reduction(engine, actor, resource_id, drained):
     """How much of a hostile drain of this resource the creature keeps: each ability once a round, all of them together."""
     from .effect_eligibility import once_gate
@@ -140,41 +151,92 @@ def drain_reduction(engine, actor, resource_id, drained):
     return min(drained, kept)
 
 
+def before_damage(ctx, target, dice):
+    """What an unarmed hit rolls after its paid options with ``strike_damage`` were offered: "none" (nothing at all) or
+    "modifier" (the ability modifier alone). Such an option is chosen before the damage; paid_hit does the rest of it."""
+    from .typed_executor import FlatAmount
+
+    if not _unarmed(ctx.typed) or dice is None:
+        return dice
+    for row in _rows(ctx.engine, ctx.actor, "paid_hit"):
+        if any(option.get("strike_damage") for option in row["options"]):
+            picked = _ask_paid(ctx, target, row)
+            ctx.damage_cache[f"_paid_hit:{row['feature_id']}"] = picked
+            traded = next((option.get("strike_damage") for option in row["options"] if option["label"] == picked), None)
+            if traded:
+                return FlatAmount(ctx.numbers["key_mod"]) if traded == "modifier" else None
+    return dice
+
+
+def _ask_paid(ctx, target, row):
+    """The option of a paid hit its owner picks, None when it is spent, unaffordable or passed."""
+    from .needle import ask, checkpoint_id
+
+    if _paid_already(ctx, row) or any(ctx.actor.resources.get(resource, 0) < amount for resource, amount in row.get("costs") or []):
+        return None
+    costs = row.get("costs") or []
+    chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "path_hit", row["feature_id"], target.entity_id),
+                 ctx.actor, f"choice:needle.path_hit.{row['feature_id']}", [option["label"] for option in row["options"]],
+                 allow_decline=True, target_id=target.entity_id,
+                 prompt=f"{row['name']}: {ctx.action.display_name} hit {target.display_name}; use it"
+                        f"{' (' + ', '.join(f'{amount} ' + resource.rsplit('.', 1)[-1].replace('_', ' ').title() for resource, amount in costs) + ')' if costs else ''}?")
+    return chosen[0] if chosen else None
+
+
+def _paid_stamp(ctx, row):
+    # "limit": "fight" (Soul Severance's "Once per scene"): one use a fight; otherwise once per turn.
+    return "fight" if row.get("limit") == "fight" else f"{ctx.engine.state.round_number}:{ctx.engine.state.current_actor_id}"
+
+
+def _paid_already(ctx, row):
+    flag = f"condition:typed.path_hit_limit.{row['feature_id']}"
+    return any(c.condition_id == flag and (c.data or {}).get("stamp") == _paid_stamp(ctx, row) for c in ctx.actor.conditions.values())
+
+
 def paid_hit(ctx, target, kind):
     if kind != "unarmed":
         return
     from . import typed_executor
-    from .needle import ask, checkpoint_id
 
     for row in _rows(ctx.engine, ctx.actor, "paid_hit"):
-        # "limit": "fight" (Soul Severance's "Once per scene"): one use a fight; otherwise once per turn.
-        stamp = "fight" if row.get("limit") == "fight" else f"{ctx.engine.state.round_number}:{ctx.engine.state.current_actor_id}"
-        flag = f"condition:typed.path_hit_limit.{row['feature_id']}"
-        if any(c.condition_id == flag and (c.data or {}).get("stamp") == stamp for c in ctx.actor.conditions.values()):
-            continue
-        costs = row.get("costs") or []
-        if any(ctx.actor.resources.get(resource, 0) < amount for resource, amount in costs):
-            continue
-        options = row.get("options") or []
-        chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "path_hit", row["feature_id"], target.entity_id),
-                     ctx.actor, f"choice:needle.path_hit.{row['feature_id']}", [option["label"] for option in options],
-                     allow_decline=True, target_id=target.entity_id,
-                     prompt=f"{row['name']}: {ctx.action.display_name} hit {target.display_name}; use it"
-                            f"{' (' + ', '.join(f'{amount} ' + resource.rsplit('.', 1)[-1].replace('_', ' ').title() for resource, amount in costs) + ')' if costs else ''}?")
+        asked = f"_paid_hit:{row['feature_id']}"
+        chosen = ctx.damage_cache.pop(asked) if asked in ctx.damage_cache else _ask_paid(ctx, target, row)
         if not chosen:
             continue
-        for resource, amount in costs:
+        flag = f"condition:typed.path_hit_limit.{row['feature_id']}"
+        for resource, amount in row.get("costs") or []:
             ctx.engine._spend_resource(ctx.actor, resource, amount, row["feature_id"])
         ctx.engine._remove_condition(ctx.actor, flag, row["feature_id"])
         ctx.engine._apply_condition(ctx.actor, flag, row["feature_id"], ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
-                                    data={"stamp": stamp, "label": f"{row['name']}: used this turn"})
+                                    data={"stamp": _paid_stamp(ctx, row), "label": f"{row['name']}: used this turn"})
         sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={}, effect_source=f"passive:{row['feature_id']}")
         typed_executor.run_effects(sub, [*(row.get("effects") or []),
-            *next(option["effects"] for option in options if option["label"] == chosen[0])])
+            *next(option["effects"] for option in row["options"] if option["label"] == chosen)])
+
+
+def die_twice(ctx, spec):
+    """What a ``die_twice`` passive adds to an unarmed strike's damage: once per turn its first die is rolled again and the
+    higher of the two counts."""
+    from .effect_eligibility import once_gate
+
+    if not _unarmed(ctx.typed) or not spec.count:
+        return 0
+    for row in _rows(ctx.engine, ctx.actor, "die_twice"):
+        key = f"once_per_turn:die_twice.{row['feature_id']}"
+        if once_gate(ctx.engine, ctx.actor, key, "turn"):
+            continue
+        once_gate(ctx.engine, ctx.actor, key, "turn", spend=True)
+        first = ctx.engine.rolls[-1].dice[0]
+        again = ctx.engine.roller.roll(type(spec)(count=1, sides=spec.sides, modifier=0), actor_id=ctx.actor.entity_id, reason=f"DAMAGE:{row['feature_id']}")
+        ctx.engine._record_roll(again)
+        return max(0, again.total - first)
+    return 0
 
 
 def immune(engine, actor, name):
-    return True if any(str(name).lower() in row.get("conditions", [])
+    from .event_filters import _in_state
+
+    return True if any(str(name).lower() in row.get("conditions", []) and (not row.get("self") or _in_state(engine, actor, actor, row["self"]))
                        for row in _rows(engine, actor, "condition_immunity")) else None
 
 
@@ -194,7 +256,10 @@ def condition_immunity_description(engine, target):
 
 
 def save_mode(ctx, actor, ability, named):
+    from .event_filters import _in_state
+
     if ctx is not None and any(set(row.get("against") or []) & set(named or [])
+                               and (not row.get("self") or _in_state(ctx.engine, actor, actor, row["self"]))
                                for row in _rows(ctx.engine, actor, "save_advantage")):
         return {"bonus": 0, "modes": ["ADVANTAGE"]}
     return None

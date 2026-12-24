@@ -11,6 +11,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.movement_routes import explicit_candidate
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 OWNER_PROJECT = "55550001"
 
@@ -161,6 +162,5 @@ def cold(combat, tmp_path, mid):
         event.model_dump(mode="json") for event in before.events]
     assert [roll.model_dump(mode="json") for roll in session.engine.rolls] == [
         roll.model_dump(mode="json") for roll in before.rolls]
-    assert session.verify()["status"] == "PASS"
-    assert session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     return fresh, TabletopService(fresh, tmp_path), session

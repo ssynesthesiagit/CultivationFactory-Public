@@ -4,7 +4,16 @@
  "mechanics": {
   "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#physician_s_pulse": {
    "text_sha256": "beebfb36b0aa3f968e10a9a7ee748c209be9b93dc2cacbbbf5c12eca389f2460",
-   "effects": [],
+   "effects": [
+    {
+     "type": "read_creature",
+     "applies_to": "target",
+     "facts": [
+      "wounds",
+      "conditions"
+     ]
+    }
+   ],
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -29,7 +38,10 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "target": {
+    "kind": "any_creature"
+   }
   }
  }
 }

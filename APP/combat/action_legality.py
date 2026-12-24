@@ -157,6 +157,7 @@ def _candidate_rules():
     from . import terrain_materials
     from . import terrain_patches
     from . import technique_interception
+    from . import divisions
     from . import effect_eligibility
     from . import suppression
     from . import item_uses
@@ -182,7 +183,10 @@ def _candidate_rules():
         dazed_one_action,
         dazed_move_blocked,
         docket_walls.wall_candidates,
+        divisions.candidate_allowed,
         effect_eligibility.candidate_allowed,
+        effect_eligibility.open_to,
+        effect_eligibility.fresh,
         effect_choose_from.offered_when_it_does_something,
         carry.require_free_hands,
         escape_options._allowed,
@@ -721,9 +725,14 @@ def dazed_no_reaction(engine: Any, reactor: Any, other: Any) -> bool | None:
 def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL") or not actor.conditions:
         return None
+    from .event_filters import suits
     from .typed_executor import condition_rules
 
-    return False if any(rule.get("no_attacks") for rule in condition_rules(actor)) else None
+    rules, typed = condition_rules(actor), (action.parameters or {}).get("typed") or {}
+    broken = {word for rule in rules for word in rule.get("weapon_loses") or ()} - {"reach"}  # no shot, or no throw, with a broken weapon
+    if any(rule.get("no_attacks") and (typed.get("weapon") or rule["no_attacks"] != "weapon") for rule in rules):  # "weapon": only attacks with one are refused
+        return False
+    return False if broken and int(typed.get("range_ft") or 0) > 5 and suits(typed, broken) else None
 
 
 def no_area_outside(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:

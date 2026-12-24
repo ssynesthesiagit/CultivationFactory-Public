@@ -76,6 +76,17 @@ def _covered(engine, mover, occupant, cells, *, keys=_ground, unimpeded=False, p
     return out
 
 
+def _held_line(engine, mover, other):
+    """Rule ``no_passing``: whoever put it on the mover, and that creature's allies beside it, let the mover through nowhere."""
+    from .typed_executor import condition_rule_instances
+    for held, rule in condition_rule_instances(mover, engine=engine):
+        holder = engine.state.actors.get(held.source_actor_id) if rule.get('no_passing') else None
+        if holder is not None and (other.entity_id == holder.entity_id
+                                   or other.team_id == holder.team_id and engine._distance_actor_to_actor(holder, other) <= 5):
+            return True
+    return False
+
+
 def geometry(engine, mover, *, observed=False):
     """Return blocked, forbidden endpoints, extra difficult cells and permissions.
 
@@ -83,6 +94,7 @@ def geometry(engine, mover, *, observed=False):
     terrain costs. Unseen contacts stay blocked until actually observed.
     """
     occupied = engine._occupied_cells_except(mover.entity_id, observed=observed)
+    from . import phasing
     from .target_knowledge import actors_for, knowledge
     from .motion import ignores_difficult
     actors = actors_for(engine, mover) if observed else engine.state.actors.values()
@@ -98,7 +110,7 @@ def geometry(engine, mover, *, observed=False):
             continue
         cells = set(engine._actor_cells(other))
         costs = _covered(engine, mover, other, cells, unimpeded=unimpeded, preview=observed)
-        if not costs:
+        if not costs or _held_line(engine, mover, other):
             blocked |= cells
             continue
         allowed |= set(costs)
@@ -107,6 +119,10 @@ def geometry(engine, mover, *, observed=False):
     end_blocked = set()
     for who in record:
         end_blocked |= set(engine._actor_cells(engine.state.actors[who])) & allowed
+    matter = phasing.solids(engine, mover)
+    end_blocked |= matter
+    if not unimpeded:
+        difficult |= matter
     return (occupied - allowed) | blocked, end_blocked, difficult, record
 
 
@@ -154,8 +170,12 @@ def finish(engine, mover, traversed, intent, *, mode='walk'):
     # occupies every traversed cell, but the dead rider needs no free endpoint.
     if not mover.active:
         return
+    from . import phasing
     from .terrain_materials import placement_legal
     if placement_legal(engine, mover, mover.position, mode):
+        return
+    if phasing.ejected(engine, mover):
+        traversed.append(mover.position)
         return
     for i in range(len(traversed) - 2, -1, -1):
         cell = traversed[i]
@@ -174,7 +194,7 @@ def entered(engine, mover, previous, intent):
     The first-entry notices run once, when a mover's volume begins overlapping
     a creature it may pass through.
     """
-    from . import typed_reactions
+    from . import phasing, typed_reactions
     from .motion import crossed_hostile
     from .movement_routes import consume_crossing
     before, after = set(engine._actor_volume(mover, previous)), set(engine._actor_volume(mover))
@@ -189,7 +209,9 @@ def entered(engine, mover, previous, intent):
             remember_crossing(engine, mover, other, intent)
             crossed_hostile(engine, mover, other, intent)
             consume_crossing(engine, mover, other, intent)
-            typed_reactions.on_event(engine, {"kind": "passed_through", "actor": mover, "subject": other, "source_id": "system:combat.move"})
+            typed_reactions.on_event(engine, {"kind": "passed_through", "actor": mover, "subject": other, "source_id": "system:combat.move",
+                                            "heading": (mover.position.x - previous.x, mover.position.y - previous.y), "from": previous.model_dump(mode="json")})
+    phasing.stepped(engine, mover, previous)
 
 
 MARK = 'condition:typed.creature_passage'
@@ -247,9 +269,55 @@ def start(ctx, row):
     data = {'label': label, 'mode': 'difficult', 'no_oa': row.get('no_oa', 'crossed')}
     if requires:
         data['requires_mark'] = requires
+    if row.get('solid'):
+        data.update(solid=True, label='Move through creatures and solid objects as difficult terrain. A Force Barrier still stops you.')
     for mover in default_subjects(ctx, row, harmful=False):
         ctx.engine._apply_condition(mover, MARK, ctx.source, ctx.actor.entity_id,
             expires_on=effect_expiry(ctx, row, mover, condition=True), data=data)
+
+
+def solid(mover):
+    """Whether it passes through solid matter too (``solid``: Incorporeal)."""
+    return any(c.condition_id == MARK and c.data.get('solid') for c in mover.conditions.values())
+
+
+def own_grid(engine, mover):
+    """The battle grid for this creature's own movement. With a ``solid`` passage walls and rock are only slow ground
+    (gate2_engine._hostile_difficult_cells); a wall that ``stops_incorporeal`` (a Force Barrier) still stands."""
+    if not solid(mover):
+        return engine.grid
+    from copy import copy
+    from .zones import typed_zones
+    stands = {(cell.x, cell.y) for zone in typed_zones(engine)
+              if (zone.trigger_profile.get('wall') or {}).get('stops_incorporeal') for cell in zone.affected_cells}
+    grid = copy(engine.grid)
+    grid.blocked = frozenset(grid.blocked & stands)
+    for name in ('terrain_spans', 'terrain_heights'):
+        rows = getattr(grid, name)
+        setattr(grid, name, {**rows, 'BLOCKED': {cell: row for cell, row in (rows.get('BLOCKED') or {}).items() if cell in stands}})
+    return grid
+
+
+def in_solid(engine, who):
+    return not engine.grid.volume_legal(who.position, footprint=engine._footprint(who))
+
+
+def emerge(engine, event):
+    """Whoever loses its ``solid`` passage inside solid matter comes out in the nearest open space."""
+    if (event.payload or {}).get('condition_id') != MARK:
+        return
+    for actor_id in event.target_ids:
+        who = engine.state.actors[actor_id]
+        if not who.active or solid(who) or not in_solid(engine, who):
+            continue
+        taken, footprint = engine._occupied_volumes_except(actor_id), engine._footprint(who)
+        cells = [who.position.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)]
+        out = min((cell for cell in cells if engine.grid.volume_legal(cell, footprint=footprint, occupied_cells=taken)),
+                  key=lambda cell: (engine.grid.distance_ft(who.position, cell), cell.y, cell.x))
+        path = [who.position, out]
+        who.position = out
+        engine._append_event('MOVEMENT_COMMITTED', event.source_definition_id, actor_id=actor_id, payload={
+            'destination': out.model_dump(mode='json'), 'path': [cell.model_dump(mode='json') for cell in path], 'cost_ft': 0, 'forced': True})
 
 
 def _scope_met(mover, occupant, data):
@@ -278,6 +346,10 @@ def through(engine, mover, occupant):
 
 
 def protection(engine, reactor, mover):
+    from .typed_executor import condition_rules
+    height = (mover.position.z - reactor.position.z) * engine.grid.square_size_ft
+    if any(rule.get('no_oa_below_ft') and height >= rule['no_oa_below_ft'] for rule in condition_rules(mover)):
+        return False  # treading the sky: nothing that far below strikes at it
     for condition in mover.conditions.values():
         if condition.condition_id != MARK:
             continue

@@ -18,6 +18,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.r10_fixup_support import cast_sender, commit, fixed_dice
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 LEFT = 'actor:factory.left'
 RIGHT = 'actor:factory.right'
@@ -197,7 +198,7 @@ def test_menu_and_ai_context_reads_preserve_hidden_table_journal(hidden_fight, t
     assert reloaded.engine.state.model_dump(mode='json') == before
     for name, content in journals.items():
         assert (reloaded.store.match_dir / name).read_bytes() == content
-    assert reloaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(reloaded)
 
 
 def test_unseen_contact_commits_and_reloads_without_repeated_blocked_moves(hidden_fight, tmp_path, monkeypatch):
@@ -211,7 +212,7 @@ def test_unseen_contact_commits_and_reloads_without_repeated_blocked_moves(hidde
     assert actor.turn_flags['unseen_blockers'][RIGHT] == {'x': 16, 'y': 11}
     assert session.engine.state.observations[actor.team_id][RIGHT].model_dump() == {'x': 16, 'y': 11}
     assert not any(c['destination'] == {'x': 16, 'y': 11} for c in table.state(mid)['menu']['moves'])
-    assert session.mechanical.replay()['status'] == 'PASS'
+    assert replays(session)
 
 
 @pytest.mark.parametrize('sense, ability, sees', [
@@ -251,7 +252,7 @@ def test_sense_activation_still_targets_moved_hidden_creature_after_table_reload
     causes = {(row['kind'], row['effect']) for row in attacks[0].payload['mode_sources']}
     assert ('advantage', 'Attack geometry') in causes
     assert (('disadvantage', 'Hide') in causes) is (not sees)
-    assert reloaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(reloaded)
 
 
 @pytest.mark.parametrize('feature, sense, left_at, right_at, approach, reach', [
@@ -279,7 +280,7 @@ def test_passive_sense_locates_hidden_creature_when_attacker_moves_into_range(
     commit(cast_sender(combat, table, mid, STRIKE, target=RIGHT))
     reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert reloaded.engine.state.actors[RIGHT].current_hp < before
-    assert reloaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(reloaded)
 
 
 @pytest.mark.parametrize('sense, activation, can_see, for_ai', [
@@ -330,7 +331,7 @@ def test_seen_target_attack_allows_known_square_under_owner_targeting_ruling(
                else (None, False))
         reloaded = CombatService(ROOT, tmp_path)._load_session(mid)
         assert reloaded.engine.state.actors[RIGHT].current_hp < hp
-        assert reloaded.mechanical.replay()['status'] == 'PASS'
+        assert replays(reloaded)
 
 
 def test_manual_menu_offers_last_seen_square_after_hide_move_reload(hidden_fight, tmp_path, monkeypatch):
@@ -381,7 +382,7 @@ def test_hidden_move_attack_misses_through_table_commit_reload(hidden_fight, tmp
     assert any(event.event_type == 'ATTACK_LOCATION_MISSED' for event in added)
     assert not any(event.event_type in ('ATTACK_ROLLED', 'DAMAGE_COMMITTED', 'REACTION_RESOLVED') for event in added)
     assert e.roller.counter == rolls
-    assert CombatService(ROOT, tmp_path)._load_session(mid).verify()['status'] == 'PASS'
+    assert replays(CombatService(ROOT, tmp_path)._load_session(mid))
 
 
 def test_redundant_strike_disadvantage_is_narrated_once_after_table_reload(hidden_fight, tmp_path, monkeypatch):
@@ -412,4 +413,4 @@ def test_redundant_strike_disadvantage_is_narrated_once_after_table_reload(hidde
                in s for s in lines) == 1, lines
     assert not any('disadvantage on attack rolls from Stone-Skipping Strike' in s for s in lines)
     assert sum('The effect of Stone-Skipping Strike ended for Left' in s for s in lines) == 1
-    assert CombatService(ROOT, tmp_path)._load_session(mid).mechanical.replay()['status'] == 'PASS'
+    assert replays(CombatService(ROOT, tmp_path)._load_session(mid))

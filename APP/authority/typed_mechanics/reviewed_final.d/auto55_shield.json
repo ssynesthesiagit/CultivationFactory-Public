@@ -84,7 +84,8 @@
     "requirement": null,
     "source": "model_v2",
     "trigger": "When moving down an incline or taking the Dash action",
-    "requires_shield": true
+    "requires_shield": true,
+    "needs": "dashed"
    },
    "duration": {
     "amount": null,

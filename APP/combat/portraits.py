@@ -221,7 +221,7 @@ def _painted(base_url: str, graph: dict[str, Any], timeout: float) -> bytes:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         time.sleep(1.0)
-        history = _call(f"{base_url}/history/{prompt_id}", timeout=10.0).get(prompt_id) or {}
+        history = _call(f"{base_url}/history/{prompt_id}", timeout=120.0).get(prompt_id) or {}
         status = history.get("status") or {}
         if status.get("status_str") == "error":
             raise TabletopError("TABLETOP_ANIMA_FAILED", "Anima could not make the image (see its console).", 502)

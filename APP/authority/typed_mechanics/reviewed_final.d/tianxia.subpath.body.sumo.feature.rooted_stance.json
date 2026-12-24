@@ -5,40 +5,25 @@
    "text_sha256": "baf49dd7ce558e85176ee156e1e44cad0f74bf0efb34d17a05ccb6d52b0e3465",
    "effects": [
     {
-     "type": "stance",
-     "name": "Rooted Stance",
-     "rounds": 100
-    },
-    {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "forced_movement",
-       "grappled",
-       "prone",
-       "unwilling_spatial_transport"
-      ],
-      "abilities": [],
-      "preview": {
-       "kind": "save",
-       "group": "saving throws against grapples, shoves, forced movement, being knocked prone, and unwilling teleportation"
-      }
-     },
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "saving throws against Grapples, Shoves, forced movement, being knocked Prone, and unwilling teleportation",
-     "duration": "special"
-    },
-    {
      "type": "state",
      "name": "rooted_stance",
      "label": "Rooted Stance",
      "applies_to": "self",
      "duration": "one_minute",
      "ends_if_unconscious": true,
+     "expires_on": "END_OF_SCENE",
      "rule": {
-      "escape_checks": "ADVANTAGE"
+      "escape_checks": "ADVANTAGE",
+      "save_against": {
+       "mode": "ADVANTAGE",
+       "against": [
+        "forced_movement",
+        "grappled",
+        "prone",
+        "unwilling_spatial_transport"
+       ],
+       "abilities": []
+      }
      },
      "passive_traits": [
       {
@@ -60,8 +45,64 @@
        "kind": "forced_movement_reduction",
        "distance_ft": 5
       }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.rooted_stance"
+      }
      ],
-     "expires_on": "END_OF_SCENE"
+     "by": "self",
+     "own_turn": true,
+     "walked_ft": "over_half_speed",
+     "unless": "immovable_god",
+     "while": "rooted_stance"
+    },
+    {
+     "type": "on_event",
+     "event": "moved",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.rooted_stance"
+      }
+     ],
+     "by": "self",
+     "self": "flying",
+     "while": "rooted_stance"
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.rooted_stance"
+      }
+     ],
+     "on": "self",
+     "self": "flying",
+     "while": "rooted_stance"
+    },
+    {
+     "type": "on_event",
+     "event": "teleported",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.rooted_stance"
+      }
+     ],
+     "by": "self",
+     "while": "rooted_stance"
     }
    ],
    "activation": {
@@ -76,7 +117,21 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "End Rooted Stance",
+     "state": "rooted_stance",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.rooted_stance"
+      }
+     ]
+    }
+   ]
   }
  }
 }

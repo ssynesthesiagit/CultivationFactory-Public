@@ -272,7 +272,7 @@ def test_demon_shadow_step_defers_the_bonus_to_the_next_melee_hit():
 def test_dread_appetite_lasts_through_the_caster_next_turn():
     _, engine = _fight('daemonic_cultivation', 'tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite')
     foe = engine.state.actors[FOE]
-    _cast(engine, 'Dread Appetite: Frighten')
+    _cast(engine, 'Dread Appetite')
     assert 'frightened' in _conditions(foe)
     _foe_turn(engine)
     assert 'frightened' in _conditions(foe)

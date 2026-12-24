@@ -9858,7 +9858,7 @@ function renderCombatMatch() {
   if (state.terminal_result && combatMatch.final_summary) {
     const final = combatMatch.final_summary;
     const winner = final.terminal_result?.winning_team_id ? (final.teams?.[final.terminal_result.winning_team_id] || final.terminal_result.winning_team_id) : "Draw";
-    document.getElementById("combatControllerSummary").textContent = `Fight Complete · ${winner} · ${final.counts.events} events · ${final.counts.rolls} rolls · verification ${final.verification.status}`;
+    document.getElementById("combatControllerSummary").textContent = `Fight Complete · ${winner} · ${final.counts.events} events · ${final.counts.rolls} rolls`;
   }
   const findingBanner = document.getElementById("combatPresentationFindingBanner");
   const visibleFindings = (state.findings || []).filter(row => ["WARNING", "ERROR"].includes(row.severity));
@@ -9879,7 +9879,7 @@ function renderCombatMatch() {
     presentation_findings: state.findings,
     presentation_schema: state.schema,
     history_read_only: combatHistory?.read_only,
-    selected_boundary: boundary ? {boundary_index: boundary.boundary_index, record_sequence: boundary.record_sequence, canonical_state_sha256: boundary.canonical_state_sha256} : null,
+    selected_boundary: boundary ? {boundary_index: boundary.boundary_index, record_sequence: boundary.record_sequence} : null,
     metadata: combatMatch.metadata,
     terminal_result: state.terminal_result
   });
@@ -11153,20 +11153,6 @@ document.getElementById("combatSnapshot").onclick = async () => {
   if (!combatMatch || combatIsHistorical()) return;
   try { combatSetDiagnostic(await api(`/api/combat/matches/${combatId(combatMatch.match_id)}/snapshot`, {method: "POST", body: "{}"})); }
   catch (error) { combatError(error); }
-};
-
-document.getElementById("combatVerify").onclick = async () => {
-  if (!combatMatch) return;
-  try { combatSetDiagnostic(await api(`/api/combat/matches/${combatId(combatMatch.match_id)}/verify`, {method: "POST", body: "{}"})); }
-  catch (error) { combatError(error); }
-};
-
-document.getElementById("combatReplay").onclick = async () => {
-  if (!combatMatch) return;
-  try {
-    const replay = await api(`/api/combat/matches/${combatId(combatMatch.match_id)}/replay`);
-    combatSetDiagnostic({status: replay.status, match_id: replay.match_id, event_count: replay.events.length, roll_count: replay.rolls.length, terminal_result: replay.terminal_result, canonical_state_sha256: replay.canonical_state_sha256});
-  } catch (error) { combatError(error); }
 };
 
 document.getElementById("combatSuggest").onclick = async () => {

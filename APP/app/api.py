@@ -3634,14 +3634,6 @@ def create_app(
     def combat_match_snapshot(match_id: str) -> dict[str, Any]:
         return combat.snapshot(match_id)
 
-    @app.post("/api/combat/matches/{match_id}/verify")
-    def combat_match_verify(match_id: str) -> dict[str, Any]:
-        return combat.verify(match_id)
-
-    @app.get("/api/combat/matches/{match_id}/replay")
-    def combat_match_replay(match_id: str) -> dict[str, Any]:
-        return combat.replay(match_id)
-
     @app.get("/api/combat/matches/{match_id}/history")
     def combat_match_history(match_id: str) -> dict[str, Any]:
         return combat.history(match_id)
@@ -4424,11 +4416,8 @@ def create_app(
         else:
             if not body.match_id:
                 raise FoundryError("OWNER_ARTIFACT_MATCH_REQUIRED", "Select a legal saved fight first.", status_code=409)
-            verification = combat.verify(body.match_id)
-            if verification.get("status") not in {"PASS", "VERIFIED", "READY"}:
-                raise FoundryError("COMBAT_PACKAGE_NOT_LEGAL", "This fight is not currently legal for export.", details=verification, status_code=409)
             source = combat.export(body.match_id).resolve()
-            result = {"match_id": body.match_id, "verification": verification}
+            result = {"match_id": body.match_id}
         if not source.is_file():
             raise FoundryError("OWNER_ARTIFACT_STAGE_FAILED", "The requested artifact was not produced.", status_code=500)
         artifact_id = secrets.token_urlsafe(18)

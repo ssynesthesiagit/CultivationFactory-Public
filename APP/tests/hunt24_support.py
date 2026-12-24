@@ -4,6 +4,7 @@ from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 A, D, F = 'actor:factory.h24-attacker', 'actor:factory.h24-defender', 'actor:factory.h24-foe'
 
@@ -21,7 +22,7 @@ def capture(tmp_path):
         assert result['status'] == 'COMMITTED'
         steps += 1
     loaded = svc._load_session(mid)
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
     events = [e.model_dump(mode='json') for e in loaded.engine.events]
     return steps, events
 

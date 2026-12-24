@@ -100,6 +100,7 @@ def test_candidate_filter_retains_mixed_and_rejects_all_excluded(tmp_path):
     # Test the pure-healing candidate contract; the wound prelude is test setup.
     params = copy.deepcopy(action.parameters)
     params["typed"]["effects"] = params["typed"]["effects"][1:]
+    del params["typed"]["area"]  # an area picks the kinds among whoever stands in it
     action = SimpleNamespace(parameters=params)
     assert creature_types.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE]), action) is False
     assert creature_types.kind_candidate_allowed(engine, actor, SimpleNamespace(target_ids=[FOE, SECOND]), action) is None

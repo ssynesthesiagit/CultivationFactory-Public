@@ -1,0 +1,152 @@
+"""Areas that work together: lines between a maker's areas, the ground they close in, and the facets each one carries.
+
+  zone field "joins": {"feet": 30}   two of the owner's areas of one name this close, with a clear way between them, are
+                                     joined by a line. "enclosed <area>" (event_filters) is a creature the lines close in;
+                                     the event "line_crossed" is a creature stepping over one ("line": one of its ends is
+                                     an area of this name).
+  zone field "closed_in": "<area>"   this area is the ground those lines close in: it changes with them and ends when they are broken.
+  zone field "facets": {"name": "Shape", "count": 1, "of": [{"label", "inside", "triggers", "difficult", "visual"}, ...]}
+                                     what its maker chooses for this one area; a chosen label is also one of the area's
+                                     names. The effect "change_facets" {"area", "count": 1 | "all"} chooses again.
+"""
+from __future__ import annotations
+
+import copy
+import math
+from typing import Any
+
+QUESTION = "area_facets:"
+
+
+def lines(engine: Any, owner: Any, name: str) -> list[tuple[Any, Any]]:
+    """Each pair of the owner's areas of this name that a line joins."""
+    from . import zones
+    from .effect_cover import rays
+
+    ends = [zone for zone in zones.owned(engine, owner, name) if zone.trigger_profile.get("joins") and zone.affected_cells]
+    return [(one, two) for number, one in enumerate(ends) for two in ends[number + 1:]
+            if engine.grid.distance_ft(one.center, two.center) <= one.trigger_profile["joins"]["feet"]
+            and next(rays(engine, (one.center,), (two.center,), purpose="effect"), None) is not None]
+
+
+def _joined(engine: Any, owner: Any, name: str) -> dict[str, list[Any]]:
+    joined: dict[str, list[Any]] = {}
+    for one, two in lines(engine, owner, name):
+        joined.setdefault(one.zone_id, []).append(two)
+        joined.setdefault(two.zone_id, []).append(one)
+    return joined
+
+
+def enclosed(engine: Any, owner: Any, who: Any, name: str) -> bool:
+    """Whether the lines close around the creature."""
+    return _closes(_joined(engine, owner, name), who.position)
+
+
+def ground_within(engine: Any, owner: Any, name: str) -> list[Any]:
+    """Every square the lines close in."""
+    from .gate2_runtime_models import Position
+
+    joined = _joined(engine, owner, name)
+    ends = [zone.center for row in joined.values() for zone in row]
+    return [cell for x in range(min((e.x for e in ends), default=0), max((e.x for e in ends), default=-1) + 1)
+            for y in range(min(e.y for e in ends), max(e.y for e in ends) + 1) if _closes(joined, cell := Position(x=x, y=y, z=ends[0].z))]
+
+
+def redraw(engine: Any) -> None:
+    """An area that is the ground some lines close in ("closed_in") follows them, and ends when they are broken."""
+    from . import zones
+
+    for zone in list(zones.typed_zones(engine)):
+        if zone.trigger_profile.get("closed_in") and zone.active:
+            cells = ground_within(engine, engine.state.actors[zone.owner_id], zone.trigger_profile["closed_in"])
+            if not cells:
+                zones.remove(engine, zone, "BROKEN")
+            elif {(c.x, c.y) for c in cells} != {(c.x, c.y) for c in zone.affected_cells}:
+                zone.affected_cells = cells
+                engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
+
+
+def _closes(joined: dict[str, list[Any]], at: Any) -> bool:
+    """Walking round some ring of the lines turns once around the place."""
+    angle = {zone.zone_id: math.atan2(zone.center.y - at.y, zone.center.x - at.x) for ends in joined.values() for zone in ends}
+    turned: dict[str, float] = {}
+    for start in joined:
+        if start in turned:
+            continue
+        turned[start] = 0.0
+        waiting = [start]
+        while waiting:
+            here = waiting.pop()
+            for other in joined[here]:
+                step = (angle[other.zone_id] - angle[here] + math.pi) % math.tau - math.pi
+                if other.zone_id not in turned:
+                    turned[other.zone_id] = turned[here] + step
+                    waiting.append(other.zone_id)
+                elif abs(turned[here] + step - turned[other.zone_id]) > 1:
+                    return True
+    return False
+
+
+def stepped(engine: Any, mover: Any, start: Any, end: Any) -> None:
+    """One step of a creature: it crosses a line when it comes onto it, or over it from one side to the other."""
+    from .typed_reactions import on_event
+    from .zones import ground_names, typed_zones
+
+    owners = {zone.owner_id: zone.trigger_profile["name"] for zone in typed_zones(engine) if zone.trigger_profile.get("joins")}
+    for owner_id, name in owners.items():
+        owner = engine.state.actors[owner_id]
+        crossed = [pair for pair in lines(engine, owner, name) if _crosses(pair[0].center, pair[1].center, start, end)]
+        if crossed:
+            on_event(engine, {"kind": "line_crossed", "actor": mover, "subject": mover, "line_owner": owner_id,
+                              "line": sorted(set().union(*(ground_names(zone) for pair in crossed for zone in pair)))})
+
+
+def _side(a: Any, b: Any, p: Any) -> int:
+    turn = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
+    return (turn > 0) - (turn < 0)
+
+
+def _crosses(a: Any, b: Any, start: Any, end: Any) -> bool:
+    was, now = _side(a, b, start), _side(a, b, end)
+    return was != 0 and was != now and _side(start, end, a) * _side(start, end, b) <= 0
+
+
+def _choose(ctx: Any, facets: dict[str, Any], subject: str, key: str) -> list[str]:
+    from .save_context import pick
+
+    labels, count = [row["label"] for row in facets["of"]], facets.get("count", 1)
+    return pick(ctx.engine, ctx.actor, QUESTION + key, subject, labels, subject=ctx.actor, preferred=(facets.get("picked") or labels)[:count],
+                maximum=count, minimum=count, optional=False, choose=f"Choose {count}: {facets['name']}.")
+
+
+def _dress(profile: dict[str, Any], facets: dict[str, Any], picked: list[str]) -> None:
+    rows = [row for row in facets["of"] if row["label"] in picked]
+    profile["facets"] = {**facets, "picked": picked}
+    for part in ("inside", "triggers"):
+        profile[part] = copy.deepcopy([*facets["base"][part], *(rule for row in rows for rule in row.get(part) or ())])
+    for part in ("difficult", "visual"):
+        profile[part] = next((copy.deepcopy(row[part]) for row in rows if row.get(part)), facets["base"][part])
+
+
+def dress(ctx: Any, zone: Any, spec: dict[str, Any]) -> None:
+    """A new area's facets are chosen as it is made."""
+    profile = zone.trigger_profile
+    facets = {**copy.deepcopy(spec["facets"]), "base": {part: profile.get(part) for part in ("inside", "triggers", "difficult", "visual")}}
+    _dress(profile, facets, _choose(ctx, facets, f"{profile['name']} at {zone.center.x},{zone.center.y}", "new"))
+
+
+def change_facets(ctx: Any, row: dict[str, Any]) -> None:
+    from . import zones
+    from .effect_kinds import republish
+    from .save_context import pick
+
+    engine, actor = ctx.engine, ctx.actor
+    mine = {zone.zone_id: zone for zone in zones.owned(engine, actor, row["area"]) if zone.trigger_profile.get("facets")}
+    labels = {key: f"{zone.trigger_profile['name']} at {zone.center.x},{zone.center.y} ({', '.join(zone.trigger_profile['facets']['picked'])})"
+              for key, zone in mine.items()}
+    most = len(mine) if row.get("count") == "all" else 1
+    chosen = pick(engine, actor, QUESTION + "which", ctx.action.display_name, list(mine), subject=actor, labels=labels, maximum=most) if mine else []
+    for key in chosen:
+        zone = mine[key]
+        _dress(zone.trigger_profile, zone.trigger_profile["facets"], _choose(ctx, zone.trigger_profile["facets"], labels[key], key))
+        republish(engine, zone, ctx.source)

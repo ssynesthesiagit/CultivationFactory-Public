@@ -30,6 +30,7 @@ from typing import Any
 from dataclasses import dataclass
 
 from .concentration import concentrating_on
+from .creature_types import matches
 from .read_queries import pure, shared_query
 from .gate2_runtime_models import Position
 from .shot_geometry import sight
@@ -138,7 +139,7 @@ def compile_grants(owned_ids: list[str], cl: int) -> dict[str, Any] | None:
             continue
         for row in grant.get("senses") or []:
             rows.append({"feature_id": record, "sense": row["sense"], "range_ft": _range(row, cl), "when": grant.get("when") or "always",
-                         **({"or_add_ft": int(row["or_add_ft"])} if row.get("or_add_ft") else {})})
+                         **{key: row[key] for key in ("or_add_ft", "against_kinds") if row.get(key)}})
     gm = {record: note for record, note in (table.get("gm") or {}).items() if record in owned}
     if not rows and not gm:
         return None
@@ -171,6 +172,8 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
     against: dict[str, list[str]] = {}
     rows = list(info.get("rows") or [])
     for condition in actor.conditions.values():
+        if (condition.data.get("rule") or {}).get("special_senses_lost"):
+            return {}
         if condition.condition_id == SENSE:
             data = condition.data or {}
             required = data.get("requires_condition")
@@ -193,6 +196,8 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
     for row in rows:
         if unrestricted_only and row.get("against_conditions"):
             continue
+        if row.get("against_kinds") and (unrestricted_only or not matches(seen, row["against_kinds"])):  # Ghost Sight: only spirits and the dead
+            continue
         when = row.get("when") or "always"
         if when == "martial_focus" and actor.resources.get(MARTIAL_FOCUS, 0) < 1:
             continue
@@ -205,8 +210,9 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
             adds.setdefault(sense, []).append((feet, int(row["or_add_ft"])))
         else:
             plain[sense] = max(plain.get(sense, 0), feet)
+    lost = {name for c in actor.conditions.values() for name in ((c.data or {}).get("rule") or {}).get("loses_senses") or ()}
     out = {}
-    for sense in sorted({*plain, *adds}):
+    for sense in sorted({*plain, *adds} - lost):
         feet = plain.get(sense, 0)
         for granted, extra in adds.get(sense, []):
             feet = feet + extra if feet else granted  # "If the target already possesses Darkvision, increase its range by 30 feet instead"
@@ -257,6 +263,21 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
         else:
             feet //= 2
     return feet
+
+
+def false_images(engine: Any, viewer: Any, who: Any) -> bool:
+    """Whether this viewer cannot tell the true body of ``who`` from the images around it: a state of ``who`` says
+    {"false_images": <the mark each image is counted by>}, one is left, and neither Truesight nor Blindsight of the
+    viewer reaches it."""
+    from .typed_executor import bears_mark, condition_rules
+
+    return any(bears_mark(who, who.entity_id, rule["false_images"]) for rule in condition_rules(who) if rule.get("false_images")) \
+        and not sees_true_body(engine, viewer, who)
+
+
+def sees_true_body(engine: Any, viewer: Any, who: Any) -> bool:
+    """Whether this viewer's Truesight or Blindsight reaches ``who``."""
+    return any(_within(engine, viewer, who, reach(engine, viewer, sense, who)) for sense in ("truesight", "blindsight"))
 
 
 def _within(engine: Any, viewer: Any, seen: Any, feet: int) -> bool:
@@ -417,11 +438,22 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
                            lambda: _perceives(engine, viewer, seen,
                                               locate_concealed=locate_concealed,
                                               sight_only=sight_only),
-                           refs=(viewer, seen))
+                           refs=(viewer, seen)) or _through_creatures(engine, viewer, seen, locate_concealed, sight_only)
+
+
+def _through_creatures(engine: Any, viewer: Any, seen: Any, locate_concealed: bool, sight_only: bool) -> bool:
+    """A state's rule "sees_from": the viewer also perceives, with its own senses, from the place of each of its creatures of that group
+    ("eyes_away": and does not see through its own eyes meanwhile)."""
+    from .summons import owned_by
+
+    return any(_perceives(engine, viewer.model_copy(update={"position": eye.position}), seen,
+                          locate_concealed=locate_concealed, sight_only=sight_only, through=True)
+               for held in viewer.conditions.values() if ((held.data or {}).get("rule") or {}).get("sees_from")
+               for eye in owned_by(engine, viewer.entity_id, held.data["rule"]["sees_from"]) if eye.active and eye is not seen)
 
 
 def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = False,
-               sight_only: bool = False) -> bool:
+               sight_only: bool = False, through: bool = False) -> bool:
     # Position/footprint queries (reaction teleport destinations) copy the actor
     # and retain its id. Only the actual actor object is a self-target here.
     if not engine._on_battlefield(viewer) or not engine._on_battlefield(seen):
@@ -442,7 +474,11 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
     masked = plugin_condition_masks(engine, viewer, seen, sight_only=sight_only).get(seen.entity_id, set())
     target_hidden = any(iid not in masked and c.condition_id in hidden_ids
                         for iid, c in seen.conditions.items())
-    viewer_blinded = any(c.condition_id in blinded_ids for c in viewer.conditions.values())
+    viewer_blinded = any(c.condition_id in blinded_ids for c in viewer.conditions.values()) \
+        or not through and any(((c.data or {}).get("rule") or {}).get("eyes_away") for c in viewer.conditions.values())
+    if any(((c.data or {}).get("rule") or {}).get("blind_to_source") and c.source_actor_id == seen.entity_id for c in viewer.conditions.values()) and (
+            sight_only or not any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in ("truesight", "blindsight", "spiritual_sense"))):
+        return False
     available = perception_senses(engine, viewer, sight_only=sight_only)
 
     if viewer_blinded:
@@ -496,6 +532,13 @@ def sees_into_dark(engine: Any, viewer: Any, seen: Any) -> bool:
 
 
 def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
+    """A clear ray, or a sense that sees through walls and reaches this far."""
+    return _sight_ray(engine, viewer, seen) or any(
+        "walls" in ((_kinds().get(sense) or {}).get("through") or ()) and _within(engine, viewer, seen, reach(engine, viewer, sense, seen))
+        for sense in of(engine, viewer))
+
+
+def _sight_ray(engine: Any, viewer: Any, seen: Any) -> bool:
     """Perception ray from the creature's real position, including altitude.
 
     Shared by terrain probes, creature perception and sight-independent senses.
@@ -538,9 +581,19 @@ def physical_sight(engine: Any, viewer: Any, seen: Any) -> bool:
 
 
 def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
-    """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``."""
+    """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``, or it bears an effect of the viewer's
+    whose rule says ``traced`` (its place is known to them within that many feet), or it stands in an area of the viewer's own
+    that a rule of its conditions listens to (``pinpoints_in``: the area's name)."""
+    from .event_filters import _in_state
+    from .typed_executor import condition_rule_instances, condition_rules
+
     if not engine._on_battlefield(viewer) or not engine._on_battlefield(seen):
         return False
+    if is_creature(seen) and any(rule.get("traced") and held.source_actor_id == viewer.entity_id and _within(engine, viewer, seen, rule["traced"])
+                                 for held, rule in condition_rule_instances(seen)):
+        return True
+    if any(_in_state(engine, viewer, seen, f"inside {rule['pinpoints_in']}") for rule in condition_rules(viewer) if rule.get("pinpoints_in")):
+        return True
     kinds = [sense for sense in of(engine, viewer) if (_kinds().get(sense) or {}).get("pinpoints")]
     return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
 

@@ -8,6 +8,7 @@ from combat.tabletop_service import TabletopService
 from tests.test_summons import _sheet
 from tests.h1_support import ROOT
 from tests.placement_support import act_with_square
+from tests.persistence_support import replays
 
 OWNER = FACTORY_ACTOR_PREFIX + "h64-owner"
 FOE = FACTORY_ACTOR_PREFIX + "h64-foe"
@@ -112,7 +113,7 @@ def test_bone_guard_one_minute_expires_through_table_commit_reload_and_replay(tm
     feed = format_history_feed([dismissal.model_dump(mode="json")], [], pre_state=None,
         post_state=loaded.engine.state.model_dump(mode="json"), actor_names={guard.entity_id: "Bone Guard"}, definition_names={})
     assert feed[0]["summary"] == "Bone Guard's 1 minute is up; it disappears."
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_bone_guard_owner_saves_survive_table_commit_reload_and_replay(tmp_path):
@@ -121,7 +122,7 @@ def test_bone_guard_owner_saves_survive_table_commit_reload_and_replay(tmp_path)
     guard = next(actor for actor in loaded.engine.state.actors.values() if actor.summon and actor.summon["group"] == "bone_guard")
     owner = loaded.engine.state.actors[OWNER]
     assert guard.saving_throws == owner.saving_throws
-    assert CombatService(ROOT, tmp_path)._load_session(match_id).mechanical.replay()["status"] == "PASS"
+    assert replays(CombatService(ROOT, tmp_path)._load_session(match_id))
 
 
 def test_paper_dragon_large_footprint_survives_table_commit_reload_and_replay(tmp_path):
@@ -134,7 +135,7 @@ def test_paper_dragon_large_footprint_survives_table_commit_reload_and_replay(tm
     assert len(reloaded.engine._actor_cells(reloaded.engine.state.actors[dragon.entity_id])) == 4
     projected = next(a for a in table.state(match_id)["presentation"]["actors"] if a["entity_id"] == dragon.entity_id)
     assert len(projected["footprint"]["occupied_cells"]) == 4
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
 
 
 
@@ -148,7 +149,7 @@ def test_predatory_specter_only_inherits_mental_saves_after_table_reload(tmp_pat
         assert specter.saving_throws[ability] == owner.saving_throws[ability]
     for ability in ("STR", "DEX", "CON"):
         assert specter.saving_throws[ability] != owner.saving_throws[ability]
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_starting_rider_at_corner_shares_large_mount_space():
@@ -175,7 +176,7 @@ def test_dragon_cannot_appear_when_only_fourth_square_is_blocked(tmp_path):
     loaded = _call_summon(combat, table, match_id, PAPER)
     dragon = next(a for a in loaded.engine.state.actors.values() if a.summon and a.summon["group"] == "paper_dragon")
     assert not dragon.active and dragon.summon["status"] == "waiting"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_large_dragon_moves_with_full_footprint_and_uses_edge_reach_at_table(tmp_path):
@@ -205,4 +206,4 @@ def test_large_dragon_moves_with_full_footprint_and_uses_edge_reach_at_table(tmp
     assert engine._distance_actor_to_actor(dragon, foe) == 5
     assert any(c.target_ids == (FOE,) and ".attack" in c.source_definition_id for c in engine.legal_candidates())
     assert len(engine._actor_cells(dragon)) == 4
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)

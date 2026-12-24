@@ -1311,118 +1311,350 @@
   "TAL_BRUTE_THE_HAND_THAT_REPOSITIONED_HEAVEN": {
    "text_sha256": "5ff98a2b77d7dc9f840410f3e9036c798bf185cb4d126808ac89e5d4fac6f3f9",
    "use_limit": "once_per_week",
-   "options": [],
-   "effects": [
+   "options": [
     {
-     "type": "save",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "str",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "origin": "reviewed",
-     "on_fail": [
+     "label": "A creature within reach",
+     "effects": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 19,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "force",
-        "bludgeoning"
-       ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "origin": "reviewed"
-      },
-      {
-       "type": "directed_forced_movement",
-       "applies_to": "target",
-       "distance_ft": 100,
-       "optional_distance_ft": true,
-       "on_collision": [
+       "type": "choose_effects",
+       "name": "How it resists",
+       "count": 1,
+       "options": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 6,
-          "sides": 10
-         },
-         "damage_types": [
-          "force",
-          "bludgeoning"
+         "label": "Strength save",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force",
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 19,
+              "sides": 10
+             }
+            },
+            {
+             "type": "directed_forced_movement",
+             "applies_to": "target",
+             "distance_ft": 100,
+             "optional_distance_ft": true,
+             "smashes": true,
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "force",
+                "bludgeoning"
+               ],
+               "dice": {
+                "count": 6,
+                "sides": 10
+               }
+              }
+             ]
+            },
+            {
+             "type": "condition",
+             "condition": "stunned",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 30,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Strength (Athletics) against yours",
+         "effects": [
+          {
+           "type": "contest_against",
+           "applies_to": "target",
+           "harmful": true,
+           "actor_check": {
+            "kind": "check",
+            "ability": "STR",
+            "skill": "Athletics",
+            "label": "Strength (Athletics)"
+           },
+           "target_check": {
+            "kind": "check",
+            "ability": "STR",
+            "skill": "Athletics",
+            "label": "Strength (Athletics)"
+           },
+           "on_success": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force",
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 19,
+              "sides": 10
+             }
+            },
+            {
+             "type": "directed_forced_movement",
+             "applies_to": "target",
+             "distance_ft": 100,
+             "optional_distance_ft": true,
+             "smashes": true,
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "force",
+                "bludgeoning"
+               ],
+               "dice": {
+                "count": 6,
+                "sides": 10
+               }
+              }
+             ]
+            },
+            {
+             "type": "condition",
+             "condition": "stunned",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            }
+           ],
+           "on_fail": [
+            {
+             "type": "half_damage"
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 30,
+             "direction": "away"
+            }
+           ]
+          }
          ]
         }
-       ]
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "stunned",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "until_end_of_next_turn",
-       "origin": "reviewed"
+       ],
+       "chooser": "target",
+       "result": "is seized"
       }
      ],
-     "on_success": [
+     "target": {
+      "kind": "creature"
+     }
+    },
+    {
+     "label": "A creature on your tether (30 ft)",
+     "effects": [
       {
-       "type": "half_damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 19,
-        "count_formula": null,
-        "sides": 10,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "force",
-        "bludgeoning"
+       "type": "choose_effects",
+       "name": "How it resists",
+       "count": 1,
+       "options": [
+        {
+         "label": "Strength save",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force",
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 19,
+              "sides": 10
+             }
+            },
+            {
+             "type": "directed_forced_movement",
+             "applies_to": "target",
+             "distance_ft": 100,
+             "optional_distance_ft": true,
+             "smashes": true,
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "force",
+                "bludgeoning"
+               ],
+               "dice": {
+                "count": 6,
+                "sides": 10
+               }
+              }
+             ]
+            },
+            {
+             "type": "condition",
+             "condition": "stunned",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 30,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Strength (Athletics) against yours",
+         "effects": [
+          {
+           "type": "contest_against",
+           "applies_to": "target",
+           "harmful": true,
+           "actor_check": {
+            "kind": "check",
+            "ability": "STR",
+            "skill": "Athletics",
+            "label": "Strength (Athletics)"
+           },
+           "target_check": {
+            "kind": "check",
+            "ability": "STR",
+            "skill": "Athletics",
+            "label": "Strength (Athletics)"
+           },
+           "on_success": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "force",
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 19,
+              "sides": 10
+             }
+            },
+            {
+             "type": "directed_forced_movement",
+             "applies_to": "target",
+             "distance_ft": 100,
+             "optional_distance_ft": true,
+             "smashes": true,
+             "on_collision": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "force",
+                "bludgeoning"
+               ],
+               "dice": {
+                "count": 6,
+                "sides": 10
+               }
+              }
+             ]
+            },
+            {
+             "type": "condition",
+             "condition": "stunned",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            }
+           ],
+           "on_fail": [
+            {
+             "type": "half_damage"
+            },
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 30,
+             "direction": "away"
+            }
+           ]
+          }
+         ]
+        }
        ],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 0,
-       "on": "",
-       "duration": "instant",
-       "origin": "reviewed"
+       "chooser": "target",
+       "result": "is seized"
+      }
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "kind": "creature",
+      "requires_state": "tethered"
+     }
+    },
+    {
+     "label": "Terrain or structure (40-foot cube)",
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 40
+     },
+     "target": {
+      "kind": "point"
+     },
+     "effects": [
+      {
+       "type": "shatter_barriers"
       },
       {
-       "type": "forced_movement",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "none",
-       "distance_ft": 30,
-       "on": "",
-       "duration": "instant",
-       "origin": "reviewed"
+       "type": "zone",
+       "name": "Toppled Ground",
+       "difficult": "all",
+       "profile": {
+        "opens_walls": true
+       },
+       "until_cleared": 1
       }
      ]
     }
    ],
+   "effects": [],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -1448,7 +1680,7 @@
     "kind": "instant"
    },
    "prerequisite": "CL 17+, Court of the Moving Mountain, mountain-moving scripture",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": null
   },
   "tianxia.talent.brute.court_of_the_moving_mountain_martial_domain": {
@@ -1633,21 +1865,24 @@
      "applies_to": "target",
      "harmful": true,
      "actor_check": {
+      "kind": "check",
       "ability": "STR",
       "skill": "Athletics",
-      "label": "Strength (Athletics) check"
+      "label": "Strength (Athletics)"
      },
      "target_check": {
       "options": [
        {
+        "kind": "check",
         "ability": "STR",
         "skill": "Athletics",
-        "label": "Strength (Athletics) check"
+        "label": "Strength (Athletics)"
        },
        {
+        "kind": "check",
         "ability": "DEX",
         "skill": "Acrobatics",
-        "label": "Dexterity (Acrobatics) check"
+        "label": "Dexterity (Acrobatics)"
        }
       ]
      },
@@ -1656,17 +1891,15 @@
        "type": "choose_effects",
        "name": "Brutal Shove",
        "count": 1,
-       "result": "succeeded",
        "options": [
         {
-         "label": "Push 5 Feet",
+         "label": "Push 5 feet",
          "effects": [
           {
            "type": "forced_movement",
            "applies_to": "target",
            "distance_ft": 5,
-           "direction": "away",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:56"
+           "direction": "away"
           }
          ]
         },
@@ -1676,8 +1909,7 @@
           {
            "type": "condition",
            "condition": "prone",
-           "applies_to": "target",
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:56"
+           "applies_to": "target"
           }
          ]
         }
@@ -1686,12 +1918,13 @@
       {
        "type": "damage",
        "applies_to": "target",
-       "flat": 0,
-       "formula": "key_ability_modifier",
        "damage_types": [
         "bludgeoning"
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:56",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
        "dice_by_cl": [
         [
          1,
@@ -1718,21 +1951,28 @@
          6
         ]
        ],
-       "dice": {
-        "count": 1,
-        "sides": 6
-       }
+       "formula": "key_ability_modifier"
       }
-     ],
-     "on_fail": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/12_brute.md:56"
+     ]
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature fails an attack roll or contested Strength check against you"
+    "trigger": "A creature fails an attack roll or contested Strength check against you",
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "melee_only": true
+     },
+     {
+      "kind": "strength_contest_failed"
+     },
+     {
+      "kind": "grapple_failed"
+     }
+    ]
    },
    "cost": [
     [
@@ -1747,7 +1987,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "tags": [
     "Shove"
    ]

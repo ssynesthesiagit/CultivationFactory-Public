@@ -6,6 +6,7 @@ import pytest
 from combat import zones
 from combat.typed_executor import mark_capacity
 from tests.foundation_fight import *
+from tests.test_powers_zb import kit
 
 FURNACE = "tianxia.subpath.qi.cremation_cinder_heart.feature.cremation_furnace_core"
 CHARGE = "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line"
@@ -72,7 +73,7 @@ def test_a_response_with_several_uses():
 # "When a Qi-powered feature deals damage": only what was paid for with Qi counts.
 @pytest.mark.parametrize("qi_feature", [True, False])
 def test_damage_that_was_paid_for_with_qi(qi_feature):
-    f = Fight([FURNACE, CHARGE], qi=9, ash_charge=2)
+    f = Fight([FURNACE, CHARGE], qi=9, ash_charge=2, kit=kit("dao"))
     script(f.e, [19, 3, 3])
     press(f, "Break the Infantry Line", FOE) if qi_feature else f.me_hits()
     fire = [e for e in f.e.events if e.event_type == "DAMAGE_COMMITTED" and e.payload.get("damage_type") == "FIRE"]

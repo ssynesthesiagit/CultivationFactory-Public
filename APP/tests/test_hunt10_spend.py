@@ -10,6 +10,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.tabletop_support import table_fight, on_hold, LEFT, RIGHT, HOLD
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 GUARD = "tianxia.path.body_refining.feature.stamina_guard"
 
@@ -68,7 +69,7 @@ def test_player_chooses_guard_payment(monkeypatch, tmp_path, ai_turn, amount, af
     assert len(events) == bool(amount)
     if amount:
         assert events[-1].payload["spend"] == amount
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("ai_reactor", [False, True])
@@ -88,4 +89,4 @@ def test_automatic_guard_keeps_automatic_amount(monkeypatch, tmp_path, ai_reacto
     assert act(table, mid, HOLD)["status"] == "COMMITTED"
     loaded = CombatService(combat.source_root, tmp_path)._load_session(mid)
     assert loaded.engine.state.actors[LEFT].resources["resource:core.stamina"] == 1
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

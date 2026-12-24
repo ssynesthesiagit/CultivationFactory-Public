@@ -5,6 +5,7 @@ from combat.canonical import canonical_sha256
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.r1i_service_support import OWNER, FOE, SECOND, candidate, fixture
+from tests.persistence_support import replays
 
 
 @pytest.mark.parametrize("sense", ["spiritual_sense", "blindsight"])
@@ -42,7 +43,7 @@ def test_known_without_sight_projection_after_commit_reload(tmp_path, sense):
         assert SECOND not in row["sensed_creatures"]
         assert FOE not in fog[FOE]["sensed_creatures"]
         assert OWNER not in fog[FOE]["sensed_creatures"]
-    assert combat._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(combat._load_session(mid))
 
 
 def test_large_creature_visible_through_footprint_is_not_labelled_sensed(tmp_path, monkeypatch):
@@ -163,7 +164,7 @@ def test_sight_only_environmental_projection_after_commit_reload(
         else:
             assert FOE not in row["sensed_creatures"]
         assert OWNER not in row["sensed_creatures"]
-    assert combat._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(combat._load_session(mid))
 
 
 @pytest.mark.parametrize("sense,obstruction,expected_sensed", [
@@ -254,4 +255,4 @@ def test_fruiting_body_blindsight_mask_is_not_visual(tmp_path, visual_sense, exp
             assert row["sensed_creatures"][FOE] == ["blindsight"]
         else:
             assert FOE not in row["sensed_creatures"]
-    assert combat._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(combat._load_session(mid))

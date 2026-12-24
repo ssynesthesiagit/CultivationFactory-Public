@@ -51,13 +51,11 @@
      "kind": "save_advantage",
      "against": [
       "unwilling_spatial_transport",
-      "unwilling_teleportation",
       "banishment",
       "forced_pocket_space",
       "spatial_possession",
       "forced_planar_travel",
       "category:unwilling_spatial_transport",
-      "category:unwilling_teleportation",
       "category:banishment",
       "category:forced_pocket_space",
       "category:spatial_possession",

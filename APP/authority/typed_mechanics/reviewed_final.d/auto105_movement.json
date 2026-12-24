@@ -49,7 +49,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.puppetry.sleeve_pulling_rebuke_tension_reaction": {
    "text_sha256": "87f76413a37f76a056ca1e0af90b039917de4a7df1d1c2ddeea8efd1fd37eddc",

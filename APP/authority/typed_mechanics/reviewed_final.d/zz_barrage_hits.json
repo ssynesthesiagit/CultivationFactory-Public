@@ -195,34 +195,72 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "tianxia.talent.barrage.intercepting_shot_guard"
      ],
+     "set": {
+      "effects": [
+       {
+        "type": "negate_attack",
+        "contest": "attack",
+        "technique": [
+         {
+          "type": "damage_reduction",
+          "applies_to": "target",
+          "next": true,
+          "dice": {
+           "count": 2,
+           "sides": 4,
+           "weapon": true
+          },
+          "formula": "pb",
+          "duration": "until_end_of_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "range_ft": 60,
+          "allow_decline": true,
+          "effects": [
+           {
+            "type": "attack",
+            "attack_kind": "weapon_ranged",
+            "count": 1,
+            "on_hit": [
+             {
+              "type": "damage",
+              "weapon_damage": true
+             }
+            ],
+            "strike_with": "ranged"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.barrage.redirection_blitz"
+     ],
      "effects": [
       {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 60,
-       "allow_decline": true,
-       "effects": [
-        {
-         "type": "attack",
-         "attack_kind": "weapon_ranged",
-         "count": 1,
-         "on_hit": [
-          {
-           "type": "damage",
-           "weapon_damage": true
-          }
-         ],
-         "on_miss": [],
-         "strike_with": "ranged"
-        }
-       ]
+       "type": "state",
+       "name": "ten_angle_shot",
+       "label": "Shots bend up to three times",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "rule": {
+        "bends": 3
+       }
       }
      ]
     }
@@ -236,7 +274,10 @@
      "name": "court_of_falling_stars",
      "label": "Court of Falling Stars",
      "applies_to": "self",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "rule": {
+      "ranged_plus_ft": 40
+     }
     },
     {
      "type": "on_event",
@@ -259,7 +300,8 @@
        ],
        "on_hit_bonus": null
       }
-     ]
+     ],
+     "answers_own": true
     },
     {
      "type": "on_event",
@@ -278,7 +320,8 @@
        "resource_id": "resource:core.martial_focus",
        "flat": 1
       }
-     ]
+     ],
+     "answers_own": true
     }
    ],
    "activation": {
@@ -301,7 +344,49 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Court of Falling Stars: free shot",
+     "activation": {
+      "economy": "no_action",
+      "free": true,
+      "trigger": "An enemy enters or moves within 30 feet of you",
+      "trigger_reading": {
+       "kind": "moved",
+       "at_step": true,
+       "min_move_ft": 5,
+       "range_ft": 30,
+       "requires_sight": true,
+       "where": {
+        "by": "enemy",
+        "provoking": true,
+        "while": "court_of_falling_stars"
+       }
+      }
+     },
+     "cost": [],
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "weapon_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        }
+       ],
+       "strike_with": "ranged"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
    "text_sha256": "32b535c73636ec6514b5c12e7fa94064f09c4f5972822cfcbe7802bee28f9353",

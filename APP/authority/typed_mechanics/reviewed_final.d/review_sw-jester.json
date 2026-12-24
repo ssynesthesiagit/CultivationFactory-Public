@@ -78,7 +78,7 @@
     },
     {
      "type": "on_event",
-     "event": "hit",
+     "event": "creature_hit",
      "by": "ally",
      "on": "enemy",
      "subject": "flustered",
@@ -96,7 +96,8 @@
        "inherit_damage_type": true,
        "on_hit_bonus": null
       }
-     ]
+     ],
+     "by_within_ft": 30
     }
    ],
    "options": null,
@@ -874,18 +875,12 @@
       "trigger_reading": [
        {
         "kind": "condition_gained",
-        "where": {
-         "by": "enemy",
-         "actor": "marked debt imprint"
-        }
+        "requires_mark": "Debt Imprint"
        },
        {
         "kind": "ally_condition_gained",
         "range_ft": 60,
-        "where": {
-         "by": "enemy",
-         "actor": "marked debt imprint"
-        }
+        "requires_mark": "Debt Imprint"
        }
       ]
      },
@@ -932,7 +927,8 @@
         }
        ]
       }
-     ]
+     ],
+     "reaction_target": "causer"
     }
    ]
   },

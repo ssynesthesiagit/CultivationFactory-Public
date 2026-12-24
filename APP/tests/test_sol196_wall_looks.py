@@ -9,6 +9,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop import MAP_PREFIX, WALL_LOOKS, normalize_map, rasterize, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT
+from tests.persistence_support import replays
 
 TABLETOP = Path(__file__).resolve().parents[1] / "static" / "tabletop"
 LOOKS = list(WALL_LOOKS)
@@ -96,5 +97,5 @@ def test_wall_looks_change_nothing_in_a_fight_and_survive_a_cold_reload(tmp_path
     cold = CombatService(ROOT, tmp_path / "looked")
     loaded = cold._load_session(mid)
     assert _rules(loaded.engine) == _rules(bare_engine)
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     assert TabletopService(cold, tmp_path / "looked").state(mid, fog=True)["map"]["walls"] == state["map"]["walls"]

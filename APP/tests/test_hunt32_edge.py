@@ -5,6 +5,7 @@ from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 EDGE = "TAL_SPACE_SPATIAL_EDGE"
 OWNER, FOE = "actor:factory.h32-owner", "actor:factory.h32-foe"
@@ -111,7 +112,7 @@ def reload(combat, tmp_path, mid):
     old = combat._load_session(mid)
     fresh = CombatService(ROOT, tmp_path)._load_session(mid)
     assert fresh.engine.state.model_dump(mode="json") == old.engine.state.model_dump(mode="json")
-    assert fresh.mechanical.replay()["status"] == "PASS"
+    assert replays(fresh)
     return fresh.engine
 
 

@@ -73,6 +73,26 @@ def physical_wall_surfaces(engine, actor):
     return tuple(result)
 
 
+def walkways(engine):
+    """How high the ramps, stairs, bridges and platforms raised in this fight carry a creature, square by square (a wall
+    area's ``walk_ft``)."""
+    from .read_queries import shared_query
+    from .zones import typed_zones
+
+    def heights():
+        found = {}
+        for zone in typed_zones(engine):
+            top = (zone.trigger_profile.get('wall') or {}).get('walk_ft')
+            for cell in zone.affected_cells if top else ():
+                found[cell.x, cell.y] = max(top, found.get((cell.x, cell.y), 0))
+        return found
+    return shared_query(engine, ('roof_movement.walkways',), heights)
+
+
+def on_walkway(engine, at):
+    return at.z * engine.grid.square_size_ft <= walkways(engine).get((at.x, at.y), -1)
+
+
 def surfaces(engine, actor):
     return tuple(engine.grid.roof_surfaces)
 
@@ -95,6 +115,7 @@ class Climbing:
     virtual_hold_turns: int = 0
     virtual_hold_label: str = ''
     virtual_hold_source: str = ''
+    walkway: bool = False  # only a raised structure lets it climb here, as high as that structure is
 
 
 def profile(engine, actor):
@@ -131,7 +152,7 @@ def _profile(engine, actor):
     choice_name, choice_source = '', ''
     hold_condition = hold_label = hold_source = ''
     hold_turns = 0
-    rows = [condition.data for condition in actor.conditions.values()]
+    rows = [{**condition.data, **(condition.data.get('rule') or {})} for condition in actor.conditions.values()]  # its own, and those of the areas it is in
     grant = movement_speed_grant(engine, actor)
     if grant is not None:
         rows.append(grant)
@@ -177,12 +198,14 @@ def _profile(engine, actor):
                        route_speed=scope[2] if scope is not None else 0)
     if scope is not None:
         speed = max(speed, carry.speed_limit(engine, actor, scope[2]))
+    walkway = not virtual_wall and bool(walkways(engine))
+    virtual_wall |= walkway
     held = bool(virtual_wall and hold_condition
                 and any(condition.condition_id == hold_condition for condition in actor.conditions.values()))
     return Climbing(speed, without_check, disabled,
                     tuple(value for value in ('STR', 'DEX') if value in abilities), tuple(sorted(modes)),
                     choice_name, choice_source, ceiling, virtual_wall, virtual_hold or held,
-                    physical_disabled, as_difficult_ground, hold_condition, hold_turns, hold_label, hold_source)
+                    physical_disabled, as_difficult_ground, hold_condition, hold_turns, hold_label, hold_source, walkway)
 
 
 def hold_virtual_wall(engine, actor, path):
@@ -316,6 +339,8 @@ def step_allowed(engine, actor, previous, destination, *, observed=False, occupi
     if destination.z > previous.z and not flight_profile(engine, actor).can_ascend:
         return False
     delta = (destination.x - previous.x, destination.y - previous.y, destination.z - previous.z)
+    if profile(engine, actor).walkway and destination.z and not on_walkway(engine, destination):
+        return False
     scope = route_capability(engine, actor)
     aided_edge = scope is not None and (previous, destination) in tuple(zip(scope[1], scope[1][1:]))
     if delta[2] and (delta[0] or delta[1]) and not (aided_edge or profile(engine, actor).virtual_wall):
@@ -333,6 +358,8 @@ def step_allowed(engine, actor, previous, destination, *, observed=False, occupi
 
 def extra_multiplier(engine, actor, previous, destination):
     from .falling import supported
+    if on_walkway(engine, previous) and on_walkway(engine, destination) or profile(engine, actor).walkway and previous.z == destination.z == 0:
+        return 0  # up a ramp or a stair is a walk
     if (profile(engine, actor).virtual_wall
             and not (faces(engine, actor, previous, include_virtual=False)
                      and faces(engine, actor, destination, include_virtual=False))):

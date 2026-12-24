@@ -96,7 +96,7 @@ def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=T
                and int(ev.payload.get('reduced_to', 0)) > 0 for ev in engine.events[before:]))))
 
 
-def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_contact=False, source_actor_id=None, end_supported=False):
+def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_contact=False, source_actor_id=None, end_supported=False, pushed=False):
     """Internal shared executor after forced-movement reactions reduced distance.
 
     Typed push/pull feeds its directional route here; plug-ins use resolve above.
@@ -152,7 +152,32 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
         **({'interruptions': interruptions} if interruptions else {})})
     if len(path) > 1 and actor.active:
         zones.on_moved(engine, actor, path[0], actor.position, forced=True, triggers=False)
+    if actor.active and (len(path) > 1 or blocked is not None):
         from .typed_reactions import on_event
+        start, end = path[0], path[-1]
         on_event(engine, {'kind': 'forced_moved', 'actor': engine.state.actors.get(source_actor_id), 'subject': actor,
-                          'source_id': source, 'amount': (len(path)-1)*engine.grid.square_size_ft})
+                          'source_id': source, 'amount': (len(path)-1)*engine.grid.square_size_ft, 'blocked': blocked is not None, 'pushed': pushed,
+                          'heading': ((end.x > start.x) - (end.x < start.x), (end.y > start.y) - (end.y < start.y))})
     return path, blocked
+
+
+def to_nearest_space(engine, actor, source, *, by, avoid=frozenset()):
+    """Move a creature to the nearest space it fits in, however it gets there: out of a wall, or out of a charge's way.
+    ``avoid``: ground squares that do not count."""
+    from . import zones
+    from .terrain_materials import placement_legal
+    from .typed_reactions import on_event
+
+    start = actor.position
+    spaces = sorted((start.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)),
+                    key=lambda cell: (engine.grid.distance_ft(start, cell), cell != start, cell.x, cell.y))
+    spot = next((cell for cell in spaces if not avoid & {(c[0], c[1]) for c in engine._actor_cells(actor, cell)}
+                 and placement_legal(engine, actor, cell, 'walk')), start)
+    if spot == start:
+        return
+    actor.position = spot
+    engine._append_event('MOVEMENT_COMMITTED', source, actor_id=actor.entity_id, payload={
+        'destination': spot.model_dump(mode='json'), 'path': [p.model_dump(mode='json') for p in (start, spot)], 'cost_ft': 0, 'forced': True})
+    zones.on_moved(engine, actor, start, spot, forced=True, triggers=False)
+    on_event(engine, {'kind': 'forced_moved', 'actor': by, 'subject': actor, 'source_id': source,
+                      'amount': engine.grid.distance_ft(start, spot)})

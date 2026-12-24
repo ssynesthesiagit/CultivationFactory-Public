@@ -228,11 +228,34 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "inherit_damage_type": true,
-       "on_hit_bonus": null
+       "type": "choose_effects",
+       "name": "Golden Mandate Court",
+       "count": 1,
+       "options": [
+        {
+         "label": "+PB damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "inherit_damage_type": true,
+           "on_hit_bonus": null
+          }
+         ]
+        },
+        {
+         "label": "No Reactions against one ally",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "against": "ally",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
       }
      ],
      "once_group": "golden_mandate_court"
@@ -249,14 +272,37 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "inherit_damage_type": true,
-       "damage_types": [
-        "radiant"
-       ],
-       "on_hit_bonus": null
+       "type": "choose_effects",
+       "name": "Golden Mandate Court",
+       "count": 1,
+       "options": [
+        {
+         "label": "+PB damage",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "formula": "pb",
+           "inherit_damage_type": true,
+           "damage_types": [
+            "radiant"
+           ],
+           "on_hit_bonus": null
+          }
+         ]
+        },
+        {
+         "label": "No Reactions against one ally",
+         "effects": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "against": "ally",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
       }
      ],
      "once_group": "golden_mandate_court"
@@ -286,7 +332,7 @@
     "source": "printed_action_type"
    },
    "use_limit": "once_per_long_rest",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.golden_mandate_seal_v0_2B.golden_writ_rebuke": {
    "text_sha256": "796424000c94343128e5eea8f0d90ef3b1c5ef15c4a19ad435de15a25b55c59b",

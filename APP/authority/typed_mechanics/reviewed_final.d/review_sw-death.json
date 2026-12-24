@@ -746,7 +746,23 @@
       "temp_hp_gained"
      ],
      "range_ft": 60
-    }
+    },
+    "trigger_reading": [
+     {
+      "kind": "healed",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     },
+     {
+      "kind": "temp_hp_gained",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     }
+    ]
    },
    "cost": [
     [
@@ -790,13 +806,47 @@
      "duration": "instant",
      "pending_gain": true,
      "harmful": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:123",
      "origin": "model_v2"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Grave Tax",
+     "count": 1,
+     "options": [
+      {
+       "label": "Regain Cultivation Points",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "resource_id": "resource:core.qi",
+         "formula": "pb",
+         "applies_to": "self"
+        }
+       ]
+      },
+      {
+       "label": "Heal a servant by what was drained",
+       "effects": [
+        {
+         "type": "on_summon",
+         "summon": "death",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "flat": "$drained"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "only_if_zero": true
     }
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal": {
    "text_sha256": "f0d558961db03699edc7cb931677a951f54fda87f32dae00a51ff9370c5ab49c",
@@ -844,16 +894,18 @@
        "formula": "none",
        "damage_types": [
         "necrotic"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:116"
+       ]
       },
       {
        "type": "ongoing",
-       "condition": "no_temp_hp",
+       "condition": "mortality_seal",
        "applies_to": "target",
        "duration": "concentration",
        "rule": {
-        "healing_denied": true
+        "healing_denied": true,
+        "temp_hp_denied": true,
+        "no_regeneration": true,
+        "death_prevention_denied": true
        },
        "repeat_save": {
         "ability": "CON"
@@ -863,14 +915,12 @@
      ],
      "on_success": [
       {
-       "type": "half_damage",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:116"
+       "type": "half_damage"
       },
       {
        "type": "healing_reduction",
        "amount": "none",
        "applies_to": "target",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:116",
        "duration": "until_start_of_your_next_turn"
       }
      ]
@@ -878,7 +928,7 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_DEATH_NO_RETURN_EDICT": {
    "text_sha256": "358c7d7f80e28a07bd29584a580c856c98196590a6874ac36e02f4b0616f82c2",
@@ -1090,41 +1140,142 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 6,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 60
    },
    "area": null,
    "duration": {
     "kind": "minutes",
-    "amount": 1,
-    "concentration": false
+    "amount": 1
    },
    "target": null,
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "state",
-     "name": "throne_of_borrowed_bones",
-     "applies_to": "self",
-     "lends_origin": {
-      "type": "origin_choice",
-      "summon": "death",
-      "aspect": "tianxia.aspect.death"
-     }
+     "label": "Throne of Borrowed Bones",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "state",
+       "name": "throne_of_borrowed_bones",
+       "applies_to": "self",
+       "lends_origin": {
+        "type": "origin_choice",
+        "summon": "death",
+        "aspect": "tianxia.aspect.death"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Black Procession Road",
+     "activation": {
+      "economy": "action"
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 10
+       }
+      ]
+     ],
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "on_remains": "beside"
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "name": "Black Procession Road",
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "ally",
+         "roster": "ally",
+         "name": "onto the death-road",
+         "effects": [
+          {
+           "type": "through_portal",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "open_far_end",
+       "range_ft": 5280,
+       "where": "remains"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Soul Treasury",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature dies within 60 feet",
+      "trigger_reading": {
+       "kind": "any_drop_to_zero",
+       "range_ft": 60,
+       "where": {
+        "on": "enemy"
+       }
+      }
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 10
+       }
+      ]
+     ],
+     "use_limit": "once_per_long_rest",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "soul_treasury",
+       "applies_to": "target",
+       "duration": "until_removed",
+       "condition_data": {
+        "rule": {
+         "soul_held": true
+        },
+        "label": "Its soul is held: nothing calls it back"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.death.withering_field_corpse_explosion#withering_field": {
    "text_sha256": "e179752ee97b642ec21f9c79c7682fc2b20a441ef0b0fd358ae93cf0b2f6d291",

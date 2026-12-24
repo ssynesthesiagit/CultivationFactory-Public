@@ -44,7 +44,7 @@ def test_creature_and_hazard_sources_combine_before_cancellation(
             condition_id=te.CONDITION_PREFIX + "check_against",
             data={"rule": {"check_against": {"abilities": ["STR"],
                   "against": ["grappled"], "mode": hazard_mode}}})})
-    engine = object()
+    engine = SimpleNamespace(state=SimpleNamespace(actors={}))
     opponent = SimpleNamespace(entity_id="opponent", team_id="team:opponent")
 
     def creature_rows(actual_actor, *, engine=None, _expected=engine):

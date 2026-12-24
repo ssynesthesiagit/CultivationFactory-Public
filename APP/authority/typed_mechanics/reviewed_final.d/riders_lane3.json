@@ -254,8 +254,47 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "free": true
+   "automation_coverage": "FULL",
+   "free": true,
+   "answers": [
+    {
+     "name": "Execution Mark: strike",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "The marked foe heals, teleports, turns Invisible or Disengages",
+      "trigger_reading": [
+       {
+        "kind": "healed",
+        "requires_mark": "Execution Mark"
+       },
+       {
+        "kind": "teleported",
+        "requires_mark": "Execution Mark"
+       },
+       {
+        "kind": "became_hidden",
+        "requires_mark": "Execution Mark"
+       },
+       {
+        "kind": "creature_acted",
+        "where": {
+         "by": "enemy",
+         "action": "disengage",
+         "actor": "marked execution mark"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "granted_weapon_attack",
+       "at": "target",
+       "family": "axe",
+       "advantage": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.axes.falling_mountain_judgment_hew": {
    "text_sha256": "b06346b891998f8a9dac57efa316903c73c09884768216eb19f9278d4313d590",
@@ -724,7 +763,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.hewing_intent_realm_evolution": {
    "text_sha256": "8da28099cb0d95e3bec8e2c235bc6b89b73b4ae8660a4f0815b0ef30ebee0817",
@@ -761,7 +800,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.axes.cleaving_arc_hew": {
    "text_sha256": "e9c2de4bd21f170d0089df27031e024576f06579f54c60008c948e2a586b695a",

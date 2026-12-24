@@ -7,6 +7,7 @@ supported controller interface; reactions use production decisions. Scratch
 saves are removed after comparing committed state, fresh reload and replay.
 """
 import pathlib, json, shutil, zipfile, traceback, os
+from tests.persistence_support import replays
 APP = pathlib.Path(os.environ.get('SOL56_APP', pathlib.Path(__file__).resolve().parents[1]))
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
@@ -132,8 +133,7 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                 blood_hit_turns = before['actors'][IDS[2]]['turns_started']  # keep playing to Attacker's next turn so the burn ticks
         loaded = CombatService(APP, scratch)._load_session(mid)
         result['reload_equal'] = loaded.engine.state.model_dump(mode='json') == svc._load_session(mid).engine.state.model_dump(mode='json')
-        result['verification'] = loaded.verify()
-        result['replay'] = loaded.mechanical.replay()
+        result['replays'] = replays(loaded)
     except Exception:
         result['error'] = traceback.format_exc()
     finally:

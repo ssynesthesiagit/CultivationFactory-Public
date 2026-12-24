@@ -26,17 +26,17 @@ from .canonical import canonical_bytes, canonical_sha256, sha256_file
 from .choice_authority import canonicalize_option_selection, validate_option_selection
 from .diagnostics import ActionRefused, CombatGate1Error
 from .control_flow import ControllerPause
+from .fight_host import state_revision
 from .footprint_registry import resolve_actor_footprint
 from .gate2_grid import SquareGrid
-from .gate2_runtime_models import ActionIntent, CombatEvent, Position, ReactionDecision, RollRecord
-from .gate3_reducer import canonical_state_sha256
-from .gate3_storage import Gate3MatchStore
+from .gate2_runtime_models import ActionIntent, Position, ReactionDecision
+from .gate3_storage import Gate3MatchStore, saved_engine_inputs
 from .gate4_adapters import ManualControllerAdapter
 from .gate4_context import build_decision_context, build_reaction_context
 from .gate4_controller import LocalDeterministicController
 from .gate4_engine import Gate4ControllerEngine
 from .gate4_models import DecisionRecord, ReactionContext
-from .gate4_persistence import Gate4Persistence, Gate4PersistentSession, _read_jsonl
+from .gate4_persistence import Gate4Persistence, Gate4PersistentSession
 from .saved_fight_format import UNSUPPORTED_CODE, UNSUPPORTED_MESSAGE
 from .gate4_policy import PolicyLibrary
 from .history_feed import format_history_feed, concealed_condition_instances
@@ -247,20 +247,6 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def _write_once_exact_json(path: Path, value: dict[str, Any]) -> None:
-    payload = canonical_bytes(value) + b"\n"
-    if path.exists():
-        if path.read_bytes() != payload:
-            raise ValueError(f"immutable artifact mismatch: {path.name}")
-        return
-    temporary = path.with_name(path.name + f".tmp.{os.getpid()}")
-    with temporary.open("wb") as handle:
-        handle.write(payload)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(temporary, path)
-
-
 def _safe_zip_name(path: Path, root: Path) -> str:
     return str(path.relative_to(root)).replace(os.sep, "/")
 
@@ -278,11 +264,8 @@ class CombatService:
             self, source_root: Path, userdata_root: Path, *,
             ai_provider: Any | None = None, authority: Any | None = None,
             refresh_character: Callable[[str], None] | None = None):
-        from .terminal_summary_cache import TerminalSummaryCache
-
         self.authority = authority  # NonAspectAuthorityService; fights do not read it (FIGHTROUTE1)
         self._refresh_character = refresh_character  # brings an installed character up to the current rules
-        self._terminal_summaries = TerminalSummaryCache()
         started = time.perf_counter()
         self.source_root = Path(source_root).resolve()
         self.userdata_root = Path(userdata_root).resolve()
@@ -1617,10 +1600,10 @@ class CombatService:
             diagnostic = getattr(exc, "diagnostic", None)
             raise self._error(
                 "COMBAT_CONTENT_NOT_READY",
-                "The authoritative battle history could not be reconstructed read-only.",
+                "The fight's history could not be read.",
                 subsystem="combat.gate5.history",
                 retry_safe=False,
-                recommended_action="Verify the exact match journal and reducer before viewing history.",
+                recommended_action="Open the fight again, then its history.",
                 match_id=match_id,
                 details={"diagnostic": diagnostic.model_dump(mode="json") if diagnostic else str(exc)},
                 status_code=409,
@@ -1633,12 +1616,10 @@ class CombatService:
             for row in self._catalog_cache["projections"]
         }
         # Factory fighters: their typed action and character names come from the saved bundles.
-        from .gate3_storage import load_typed_bundles
-
         definition_names = dict(self._definition_names)
         action_profiles = {}
         action_economies = {}
-        for bundle in load_typed_bundles(self._match_dir(match_id)):
+        for bundle in saved_engine_inputs(self._match_dir(match_id))["typed_bundles"] or ():
             actor_names[bundle["actor_id"]] = bundle["actor_template"]["display_name"]
             definition_names.update({row["source_definition_id"]: row["display_name"] for row in bundle["action_catalog"]})
             action_profiles.update({row["source_definition_id"]: row.get("parameters", {}).get("typed", {}) for row in bundle["action_catalog"]})
@@ -1692,15 +1673,10 @@ class CombatService:
             "schema": "TianxiaFactoryCombatHistoryView.v1",
             "match_id": match_id,
             "metadata": metadata,
-            "reducer_version": history["reducer_version"],
             "journal_record_count": history["journal_record_count"],
             "commit_count": history["commit_count"],
             "boundaries": boundaries,
-            "canonical_final_state_sha256": history["canonical_final_state_sha256"],
-            "canonical_event_log_sha256": history["canonical_event_log_sha256"],
-            "canonical_roll_log_sha256": history["canonical_roll_log_sha256"],
             "read_only": True,
-            "diagnostics": history["diagnostics"],
         }
 
     def presentation(
@@ -1812,11 +1788,11 @@ class CombatService:
     # What the saved files of a fight say about its state, read *before* loading it: a later change to the fight (a commit
     # appends to the journal) changes it, so nothing derived from an older state is ever reused.  Content files that bind
     # the fight (its genesis, typed bundles, arena, locks) are included so a replaced fight is not mistaken for the old one.
-    # The journal is append-only and hash-chained. Identify its authority by size, inode and last bytes (the last
-    # record's hash), not metadata-only mtime changes; unchanged reads no longer touch an existing journal.
+    # The journal only grows: its size, inode and last bytes say which one it is.
     _FINGERPRINT_FILES = ("GenesisState.json", "Typed_Character_Bundles.json", "Arena_Battlefield.json",
                           "MatchLock.json", RUNTIME_AUTHORITY_FILE, SOURCE_PACKAGE_FILE)
     _DERIVED_LIMIT = 8
+    _JOURNAL_TAIL = 65536
 
     def _fingerprint(self, match_id: str) -> tuple[Any, ...]:
         """The journal's identity: size, inode and its last 64 KB, so a long fight costs no more to check than a new one.
@@ -1830,7 +1806,7 @@ class CombatService:
             with journal_path.open("rb") as journal:
                 descriptor = os.fstat(journal.fileno())
                 size = descriptor.st_size
-                journal.seek(max(0, size - 65536))
+                journal.seek(max(0, size - self._JOURNAL_TAIL))
                 parts.append((size, descriptor.st_ino, journal.read()))
         except OSError:
             parts.append(None)
@@ -1847,11 +1823,8 @@ class CombatService:
         """The cache key of the state ``session`` was loaded at, or None when its engine has moved on since (a session
         that has run an action must not reuse, or feed, what was derived from the state it loaded)."""
         loaded = getattr(session.engine, "_cf_state_key", None)
-        state = session.engine.state
-        if loaded is None or tuple(loaded[1:]) != (state.state_version, state.event_sequence, state.roll_counter):
+        if loaded is None or tuple(loaded[1:]) != state_revision(session.engine.state):
             return None
-        if getattr(session.engine, '_cf_read_state_sha256', None) != canonical_state_sha256(state):
-            return None  # unrecorded edits must not inherit a saved-state menu
         # Control mode changes the movement menu (manual jumps versus AI ground
         # movement) without advancing the journal. Keep those menus distinct.
         modes = tuple(sorted(getattr(session.engine, "typed_control_modes", {}).items()))
@@ -1860,52 +1833,27 @@ class CombatService:
         return session.match_id, (loaded[0], modes, viewers, tiers)
 
     def presentation_session(self, session: Gate4PersistentSession):
-        """Reuse a just-committed engine only when it equals the saved boundary.
-
-        Compare the exact canonical journal tail and complete post-state hash,
-        plus every immutable input fingerprint and current control modes. A
-        concurrent writer, incomplete transaction, replaced map/catalog or
-        unrecorded engine edit falls back to ordinary verified load. This seam
-        avoids replaying the action again solely to draw its committed result.
-        It never reuses a session for a later action or stores a live engine.
-        """
+        """The engine that just played a step, for drawing its result, unless someone else's step is saved after it
+        or its fighters are played another way by now: then the fight is loaded again."""
         engine = session.engine
         loaded = getattr(engine, '_cf_state_key', None)
         records = session.mechanical._records
-        if loaded is None or not records or records[-1].get('record_type') not in {'COMMIT', 'MATCH_FINALIZED'}:
+        if loaded is None or not records or records[-1].get('record_type') != 'COMMIT':
             return None
         fingerprint = self._fingerprint(session.match_id)
-        if fingerprint[1:] != loaded[0][1:]:
-            return None
-        commits = (row for row in reversed(records) if row.get('record_type') == 'COMMIT')
-        last_commit = next(commits, None)
-        expected_hash = last_commit.get('post_state_sha256') if last_commit is not None else None
-        if expected_hash != canonical_state_sha256(engine.state):
-            return None
-        tail = canonical_bytes(records[-1]) + b'\n'
-        try:
-            with (self._match_dir(session.match_id) / 'Journal.ndjson').open('rb') as journal:
-                journal.seek(0, os.SEEK_END)
-                if journal.tell() < len(tail):
-                    return None
-                journal.seek(-len(tail), os.SEEK_END)
-                if journal.read() != tail:
-                    return None
-        except OSError:
+        last_line = canonical_bytes(records[-1]) + b'\n'
+        if (fingerprint[1:] != loaded[0][1:] or fingerprint[0] is None
+                or not fingerprint[0][2].endswith(last_line[-self._JOURNAL_TAIL:])):
             return None
         metadata = self._read_metadata(session.match_id, session)
         if dict(metadata.get('ai_tiers') or {}) != getattr(engine, 'ai_tier_overrides', {}):
             return None
         if dict(metadata.get('participant_control_modes') or {}) != engine.typed_control_modes:
             return None
-        if self._fingerprint(session.match_id) != fingerprint:
-            return None
         # Conditions/setup created by the commit can grant new player-owned
         # choices. Refresh this derived control set just as a cold load does.
         self.refresh_execution_controls(session, metadata)
-        state = engine.state
-        engine._cf_state_key = (fingerprint, state.state_version, state.event_sequence, state.roll_counter)
-        engine._cf_read_state_sha256 = expected_hash
+        engine._cf_state_key = (fingerprint, *state_revision(engine.state))
         return session
 
     def _derived_get(self, key: tuple[str, Any], name: Any) -> Any:
@@ -2157,13 +2105,12 @@ class CombatService:
         return candidates
 
     @contextmanager
-    def _execution_candidates(self, engine: Gate4ControllerEngine, candidates: tuple[Any, ...], state_sha256: str,
+    def _execution_candidates(self, engine: Gate4ControllerEngine, candidates: tuple[Any, ...],
                               exact: tuple[Any, ...] = ()):
         """Reuse the checked pre-state choices during preview/commit validation only.
 
-        Execution can ask again after effects or reaction checkpoints change state.
-        Hash the complete state on each read, including changes within a transaction
-        that have not advanced state_version, and fall back to the real generator.
+        Execution can ask again after effects or reaction checkpoints change the state: every recorded event, roll and
+        step moves its revision, and from then on the real generator answers.
         """
         # Candidate generation also rebuilds wall geometry. A preview clone has
         # the saved zones but a fresh grid, so retain that preparation explicitly.
@@ -2171,10 +2118,11 @@ class CombatService:
 
         sync_walls(engine)
         generate = engine.legal_candidates
+        revision = state_revision(engine.state)
         previous = engine.__dict__.get("legal_candidates")
 
         def for_current_state():
-            if canonical_state_sha256(engine.state) == state_sha256:
+            if state_revision(engine.state) == revision:
                 return candidates
             return generate()
 
@@ -2206,7 +2154,7 @@ class CombatService:
         deadline = time.monotonic() + wait_s
         while True:
             try:
-                return self.persistence.load_match(match_id, recover=True)
+                return self.persistence.load_match(match_id)
             except Exception as exc:  # noqa: BLE001 - only the busy lock is retried; everything else is raised unchanged
                 code = getattr(getattr(exc, "diagnostic", None), "code", None) or getattr(exc, "code", None)
                 busy = code == "MATCH_STORAGE_LOCKED" or "currently owns this match directory" in str(exc)
@@ -2291,9 +2239,7 @@ class CombatService:
                                           "saved_data_diagnostic": underlying},
                 status_code=409,
             ) from exc
-        state = session.engine.state
-        session.engine._cf_state_key = (fingerprint, state.state_version, state.event_sequence, state.roll_counter)
-        session.engine._cf_read_state_sha256 = canonical_state_sha256(state)
+        session.engine._cf_state_key = (fingerprint, *state_revision(session.engine.state))
         self.refresh_execution_controls(session, metadata)
         return session
 
@@ -2753,10 +2699,7 @@ class CombatService:
             except (FileExistsError, CombatGate1Error, ValueError) as exc:
                 diagnostic = getattr(exc, "diagnostic", None)
                 diagnostic_code = getattr(diagnostic, "code", None)
-                duplicate = isinstance(exc, FileExistsError) or diagnostic_code in {
-                    "MATCH_LOCK_HASH_MISMATCH",
-                    "MATCH_GENESIS_HASH_MISMATCH",
-                }
+                duplicate = isinstance(exc, FileExistsError)
                 if duplicate and creation_key:
                     for existing in self.list_matches():
                         try:
@@ -2822,20 +2765,19 @@ class CombatService:
                 raise
         return self._match_view(session, metadata)
 
-    def _catalog_with_factory_fighters(self, match_id: str, *, engine=None,
+    def _catalog_with_factory_fighters(self, match_id: str, *, engine,
                                        include_actions: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
-        """Display catalog, reusing an already loaded immutable input boundary.
+        """Display catalog, from the loaded fight.
 
         Snapshot-only callers may defer action definitions with their menu.
         """
         from .gate2_runtime_models import ActionDefinition
-        from .gate3_storage import load_arena, load_typed_bundles
 
-        bundles = engine.typed_bundle_documents if engine is not None else load_typed_bundles(self._match_dir(match_id))
+        bundles = engine.typed_bundle_documents
         if not bundles:
             return self._catalog_cache, {}
         catalog = dict(self._catalog_cache)
-        arena = engine.battlefield_document if engine is not None else load_arena(self._match_dir(match_id))
+        arena = engine.battlefield_document
         if arena:
             catalog["battlefields"] = [arena, *(catalog.get("battlefields") or [])]
         try:
@@ -4209,13 +4151,10 @@ class CombatService:
             nonlocal preview_intent
             preview_intent = base_intent.model_copy(update={"placement_destination": position})
 
-        # The session state does not move during a preview (the probe is a clone), so its
-        # hash is worked out once here and reused for the result below (PERFG5).
-        pre_state_sha256 = canonical_state_sha256(session.engine.state)
         try:
             exact = probe.candidates_for_intent(base_intent)
             candidates = exact if base_intent.movement_path is not None or base_intent.destination is not None else self._legal_candidates(session)
-            with self._execution_candidates(probe, candidates, pre_state_sha256, exact), \
+            with self._execution_candidates(probe, candidates, exact), \
                     bind_preview_aim(executing_intent, bind):
                 probe.execute_intent(executing_intent)
         except _AnswerRefused as refused:
@@ -4250,12 +4189,10 @@ class CombatService:
         result = {
             "match_id": session.match_id,
             "pre_state_version": session.engine.state.state_version,
-            "pre_state_sha256": pre_state_sha256,
             "intent": final_intent.model_dump(mode="json"),
             "resolved_reactions": [row.model_dump(mode="json") for row in resolved],
             "reaction_records": records,
             "post_state_version": probe.state.state_version,
-            "post_state_sha256": canonical_state_sha256(probe.state),
             "roll_counter_end": probe.state.roll_counter,
             "events": [row.model_dump(mode="json") for row in probe.events[event_start:]],
             "rolls": [row.model_dump(mode="json") for row in probe.rolls[roll_start:]],
@@ -4436,7 +4373,6 @@ class CombatService:
             preplayed = False
             event_start = len(session.engine.events)
             roll_start = len(session.engine.rolls)
-            pre_state_sha256 = canonical_state_sha256(session.engine.state)
             try:
                 exact = session.engine.candidates_for_intent(base_intent)
                 candidates = (self._legal_candidates(session)
@@ -4480,7 +4416,7 @@ class CombatService:
                             update={"placement_destination": resolved_square})
                         preview_intent = base_intent.model_copy(
                             update={"placement_destination": resolved_square})
-                with self._execution_candidates(session.engine, candidates, pre_state_sha256, exact), \
+                with self._execution_candidates(session.engine, candidates, exact), \
                         bind_preview_aim(executing_intent, bind):
                     session.submit_intent(executing_intent, primary_decision_record=record, reaction_provider=provider)
             except _ReactionRequired as needed:
@@ -4537,12 +4473,10 @@ class CombatService:
             preview = {
                 "match_id": session.match_id,
                 "pre_state_version": context.state_version,
-                "pre_state_sha256": pre_state_sha256,
                 "intent": final_intent.model_dump(mode="json"),
                 "resolved_reactions": [row.model_dump(mode="json") for row in resolved],
                 "reaction_records": records,
                 "post_state_version": session.engine.state.state_version,
-                "post_state_sha256": canonical_state_sha256(session.engine.state),
                 "roll_counter_end": session.engine.state.roll_counter,
                 "events": [row.model_dump(mode="json") for row in session.engine.events[event_start:]],
                 "rolls": [row.model_dump(mode="json") for row in session.engine.rolls[roll_start:]],
@@ -4735,7 +4669,7 @@ class CombatService:
                     "The combat match is already complete.",
                     subsystem="combat.gate5.controller",
                     retry_safe=False,
-                    recommended_action="Use verify, replay, or export.",
+                    recommended_action="Look back over it, or export it.",
                     match_id=match_id,
                     status_code=409,
                 )
@@ -4779,7 +4713,7 @@ class CombatService:
                 controller = _AnsweringController(self.controller, answers)
             try:
                 if recovery is not None:
-                    with self._execution_candidates(session.engine, candidates, canonical_state_sha256(session.engine.state)):
+                    with self._execution_candidates(session.engine, candidates):
                         session.execute_controller_choice(choice, controller=controller, policy_library=self.policies)
                 else:
                     # Internally generated observed candidates already validate
@@ -4837,7 +4771,7 @@ class CombatService:
         probe.set_reaction_provider(provider)
         try:
             if candidates is not None:
-                with self._execution_candidates(probe, candidates, canonical_state_sha256(session.engine.state)):
+                with self._execution_candidates(probe, candidates):
                     probe.execute_intent(choice.intent)
             else:
                 probe.execute_intent(choice.intent)
@@ -4886,7 +4820,7 @@ class CombatService:
     def _resume_provider_decision(self, session, metadata, pending, reactions):
         """Resume the checked choice with an offered answer prefix, including after restart."""
         match_id = session.match_id
-        if pending['state_sha256'] != canonical_state_sha256(session.engine.state):
+        if pending['revision'] != list(state_revision(session.engine.state)):
             metadata.pop('pending_provider_decision', None)
             self._write_metadata(match_id, metadata)
             raise self._error('COMBAT_AI_INTENT_INVALID', 'The fight changed while this AI decision was waiting.',
@@ -4956,7 +4890,7 @@ class CombatService:
                     "The combat match is already complete.",
                     subsystem="combat.gate5.api_auto",
                     retry_safe=False,
-                    recommended_action="Use verify, replay, or export.",
+                    recommended_action="Look back over it, or export it.",
                     match_id=match_id,
                     status_code=409,
                 )
@@ -4964,7 +4898,7 @@ class CombatService:
             actor_id = candidates[0].actor_id
             mode = self._mode_for_actor(metadata, session, actor_id)
             pending = metadata.get('pending_provider_decision')
-            if pending is not None and pending['state_sha256'] != canonical_state_sha256(session.engine.state):
+            if pending is not None and pending['revision'] != list(state_revision(session.engine.state)):
                 return self._resume_provider_decision(session, metadata, pending, reactions)
             if mode != "API_AUTO":
                 if reactions:
@@ -5058,7 +4992,7 @@ class CombatService:
                 rationale = value.get("rationale") if isinstance(value.get("rationale"), str) else None
                 checked = self.ai_validate(match_id, payload, rationale)
                 pending = {'payload': payload, 'validation_token': checked['validation_token'], 'rationale': rationale,
-                    'state_sha256': canonical_state_sha256(session.engine.state), 'reactions': [],
+                    'revision': list(state_revision(session.engine.state)), 'reactions': [],
                     'provider': {key: provider.get(key) for key in ('provider_id', 'model', 'request_sha256', 'response_sha256', 'completion_sha256', 'usage')}}
                 metadata['pending_provider_decision'] = pending
                 self._write_metadata(match_id, metadata)
@@ -5096,7 +5030,7 @@ class CombatService:
                 "The combat match is already complete.",
                 subsystem="combat.gate5.controller",
                 retry_safe=False,
-                recommended_action="Use verify, replay, or export.",
+                recommended_action="Look back over it, or export it.",
                 match_id=match_id,
                 status_code=409,
             )
@@ -5118,7 +5052,7 @@ class CombatService:
         with self._timed("ai_sequence", threshold_ms=3000), self._reserve_local_auto(match_id) as host:
             session = host.session(match_id)
             if session.engine.state.terminal_result is not None:
-                raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "The combat match is already complete.", subsystem="combat.gate5.controller", retry_safe=False, recommended_action="Use verify, replay, or export.", match_id=match_id, status_code=409)
+                raise self._error("COMBAT_MATCH_ALREADY_COMPLETE", "The combat match is already complete.", subsystem="combat.gate5.controller", retry_safe=False, recommended_action="Look back over it, or export it.", match_id=match_id, status_code=409)
             metadata = self._read_metadata(match_id, session)
             if metadata.get("paused"):
                 raise self._error(
@@ -5176,287 +5110,51 @@ class CombatService:
             return {"schema": "TianxiaFactoryCombatLocalRun.v1", "steps": rows, "match": self._match_view(session, metadata)}
 
     def final_summary(self, match_id: str, *, session: Any = None) -> dict[str, Any]:
-        """Verify once per exact terminal input set; file changes invalidate reuse.
-
-        A view may pass its already loaded session to avoid a second disk replay.
-        Every independent request still loads and validates the saved match.
-        """
-        from .terminal_summary_cache import identity, without_summary
-
+        """How the finished fight stands: who won, in how many rounds, and what every fighter has left."""
         session = session if session is not None else self._load_session(match_id)
-        if session.match_id != match_id:
-            raise ValueError("summary session belongs to another match")
-        if session.engine.state.terminal_result is None:
-            return self._build_final_summary(match_id, session)
-        before = identity(session.store.match_dir)
-        key = (before, canonical_state_sha256(session.engine.state))
-        cached = self._terminal_summaries.get(match_id, key)
-        if cached is not None:
-            return cached
-        summary = self._build_final_summary(match_id, session)
-        after = identity(session.store.match_dir)
-        summary_hash = hashlib.sha256(canonical_bytes(summary) + b"\n").hexdigest()
-        if (without_summary(before) == without_summary(after)
-                and dict(after).get("FinalSummary.json") == summary_hash):
-            self._terminal_summaries.put(match_id, (after, key[1]), summary)
-        return summary
-
-    def _build_final_summary(self, match_id: str, session: Any) -> dict[str, Any]:
-        """The original complete replay, controller verification and byte check."""
         state = session.engine.state
         if state.terminal_result is None:
-            raise self._error("COMBAT_MATCH_NOT_COMPLETE", "A final summary is available only after the fight is complete.", subsystem="combat.gate5.summary", retry_safe=True, recommended_action="Continue the fight to an authoritative terminal result.", match_id=match_id, status_code=409)
-        store = session.store
+            raise self._error("COMBAT_MATCH_NOT_COMPLETE", "A final summary is available only after the fight is complete.", subsystem="combat.gate5.summary", retry_safe=True, recommended_action="Continue the fight to its end.", match_id=match_id, status_code=409)
         metadata = self._read_metadata(match_id, session)
-        genesis_doc = json.loads(store.genesis_path.read_text(encoding="utf-8"))
-        genesis_state = genesis_doc.get("state") or {}
-        initial_actors = genesis_state.get("actors") or {}
-        if isinstance(initial_actors, list): initial_actors = {row["entity_id"]: row for row in initial_actors}
-        journal = _read_jsonl(store.journal_path)
-        commits = [row for row in journal if row.get("record_type") == "COMMIT"]
-        finalized = [row for row in journal if row.get("record_type") == "MATCH_FINALIZED"]
-        verification = session.verify()
-        # Verification already validates transactions, replays every commit and
-        # compares that result with the loaded state. The summary uses only
-        # these three replay fields; constructing the unused full replay repeats
-        # the expensive reduction. Reuse the verified result, never a cache or
-        # a saved PASS flag.
-        replay = {key: verification[key] for key in ("status", "canonical_state_sha256", "terminal_result")}
-        controller_rows = _read_jsonl(session.controller_journal_path)
-        # The verified genesis/journal is the event authority for every ability.
-        # A just-committed session still holds raw events from its last action;
-        # persistence enriches copies with replay fields, visible after reload.
-        # Project the durable documents so terminal reads have identical bytes.
-        summary_events = list(genesis_doc.get("initial_events") or [])
-        summary_events.extend(event for commit in commits for event in commit["events"])
-        reaction_events = [event for event in summary_events if "REACTION" in event["event_type"]
-                           or event["event_type"] == "DAMAGE_APPLICATION" and event.get("payload", {}).get("reaction")]
-        setup = metadata.get("c3c_setup_binding") or genesis_doc.get("c3c_setup_binding") or {}
-        portable_authority = None
-        runtime_path = store.match_dir / RUNTIME_AUTHORITY_FILE
-        source_package_path = store.match_dir / SOURCE_PACKAGE_FILE
-        if runtime_path.is_file():
-            authority = PortableRuntimeAuthority.model_validate_json(runtime_path.read_text(encoding="utf-8"))
-            if not source_package_path.is_file() or sha256_file(source_package_path) != authority.package_sha256:
-                raise self._error(
-                    "COMBAT_SOURCE_PACKAGE_IDENTITY_MISMATCH",
-                    "The match-local source Character package no longer matches the bound runtime authority.",
-                    subsystem="combat.c3d.summary", retry_safe=False,
-                    recommended_action="Restore the exact completed match directory before summary or export.",
-                    match_id=match_id, status_code=409,
-                )
-            portable_authority = {
-                "runtime_actor_id": authority.runtime_actor_id,
-                "project_id": authority.project_id,
-                "project_revision": authority.project_revision,
-                "package_sha256": authority.package_sha256,
-                "event_head_hash": authority.event_head_hash,
-                "replay_state_hash": authority.replay_state_hash,
-                "content_lock_hash": authority.content_lock_hash,
-                "combat_sheet_id": authority.combat_sheet_id,
-                "combat_sheet_commitment_sha256": authority.combat_sheet_commitment_sha256,
-                "mechanics_lock_sha256": authority.mechanics_lock_sha256,
-                "primitive_registry_sha256": authority.primitive_registry_sha256,
-                "runtime_adapter_id": authority.runtime_adapter_id,
-                "runtime_adapter_version": authority.runtime_adapter_version,
-                "runtime_engine_version": authority.runtime_engine_version,
-                "actor_template_commitment_sha256": authority.actor_template_commitment_sha256,
-                "authority_sha256": authority.authority_sha256,
-                "source_package_relative_path": SOURCE_PACKAGE_FILE,
-                "source_package_mutated": False,
-                "display_prose_parsed": False,
-            }
-        actors=[]; defeated=[]
-        mode_history={}
-        for row in controller_rows:
-            aid=row.get("actor_id") or (row.get("primary_decision_record") or {}).get("actor_id")
-            if aid:
-                mode=row.get("controller_mode") or row.get("control_mode") or row.get("choice_path") or "LOCAL_AUTO"
-                mode_history.setdefault(aid,[])
-                if mode not in mode_history[aid]: mode_history[aid].append(mode)
-        for actor in sorted(state.actors.values(), key=lambda a:a.entity_id):
-            before=initial_actors.get(actor.entity_id,{})
-            initial_resources=before.get("resources") or {}
-            spent={k:max(0,int(initial_resources.get(k,0))-int(v)) for k,v in sorted(actor.resources.items())}
-            status="ACTIVE" if actor.active else ("DEFEATED" if actor.current_hp<=0 else "INACTIVE")
-            if status=="DEFEATED": defeated.append(actor.entity_id)
-            actors.append({
-                "entity_id":actor.entity_id,"display_name":actor.display_name,"team_id":actor.team_id,
-                "primary_combatant":actor.primary_combatant,"owner_id":actor.owner_id,"status":status,
-                "final_hp":{"current":actor.current_hp,"maximum":actor.maximum_hp},
-                "resources_remaining":dict(sorted(actor.resources.items())),"resources_spent":spent,
-                "conditions":sorted(c.condition_id for c in actor.conditions.values()),
-                "position":actor.position.model_dump(mode="json"),
-                "controller_modes_used":mode_history.get(actor.owner_id or actor.entity_id, [metadata.get("participant_control_modes",{}).get(actor.owner_id or actor.entity_id,"MANUAL")]),
-            })
-        term=state.terminal_result.model_dump(mode="json")
-        # Preserve the accepted C3C-P3 summary byte contract for built-in
-        # matches.  C3D setup and team projections are package-only extensions.
-        if portable_authority is None:
-            setup_commitment = metadata.get("c3c_preflight_commitment")
-            battlefield_id = setup.get("battlefield_id")
-            teams = setup.get("team_names") or metadata.get("team_names") or {}
-        else:
-            setup_commitment = metadata.get("c3c_preflight_commitment") or setup.get("preflight_commitment")
-            battlefield_id = (setup.get("battlefield") or {}).get("stable_id") or setup.get("battlefield_id") or metadata.get("battlefield_id")
-            teams = {row.get("team_id"): row.get("display_name") for row in setup.get("teams", [])} or setup.get("team_names") or metadata.get("team_names") or {}
-        summary={
-            "schema":"TianxiaFactoryCombatFinalSummary.v1","match_id":match_id,
-            "setup_commitment":setup_commitment,
-            "setup_binding_sha256":metadata.get("c3c_setup_binding_sha256"),
-            "battlefield_id":battlefield_id,
-            "grid_calibration":setup.get("grid_calibration"),
-            "dynamic_roster":[r.get("actor_id") for r in setup.get("participants",[])],
-            "teams":teams,
-            "companion_ownership":[{"entity_id":a.entity_id,"owner_id":a.owner_id,"team_id":a.team_id} for a in state.actors.values() if not a.primary_combatant],
-            "terminal_result":term,"final_state_sha256":canonical_state_sha256(state),
-            "rounds":state.round_number,"actors":actors,"defeated_entities":sorted(defeated),
-            "reactions_recorded":reaction_events,
-            "controller_mode_history":{k:v for k,v in sorted(mode_history.items())},
-            "counts":{"events":len(session.engine.events),"rolls":len(session.engine.rolls),"commits":len(commits),"controller_records":len(controller_rows),"finalization_records":len(finalized)},
-            "verification":{"status":verification.get("status"),"canonical_state_sha256":verification.get("canonical_state_sha256") or verification.get("state_sha256")},
-            "replay":{"status":replay.get("status"),"canonical_state_sha256":replay.get("canonical_state_sha256"),"terminal_result":replay.get("terminal_result")},
-            "dao_iching_audit_references":[name for name in ("DaoIChingChoiceAudit.ndjson","C3C_Post_Round_Dao_IChing_Audit.json") if (store.match_dir/name).is_file()],
-            "source_mutation":"No Character Package or Factory project was mutated.",
+        setup = metadata.get("c3c_setup_binding") or {}
+        teams = {row.get("team_id"): row.get("display_name") for row in setup.get("teams", [])}
+        fighters = sorted(state.actors.values(), key=lambda row: row.entity_id)
+        return {
+            "schema": "TianxiaFactoryCombatFinalSummary.v1", "match_id": match_id,
+            "teams": teams or setup.get("team_names") or metadata.get("team_names") or {},
+            "terminal_result": state.terminal_result.model_dump(mode="json"), "rounds": state.round_number,
+            "actors": [{
+                "entity_id": actor.entity_id, "display_name": actor.display_name, "team_id": actor.team_id,
+                "primary_combatant": actor.primary_combatant, "owner_id": actor.owner_id,
+                "status": "ACTIVE" if actor.active else "DEFEATED" if actor.current_hp <= 0 else "INACTIVE",
+                "final_hp": {"current": actor.current_hp, "maximum": actor.maximum_hp},
+                "resources_remaining": dict(sorted(actor.resources.items())),
+                "conditions": sorted(row.condition_id for row in actor.conditions.values()),
+                "position": actor.position.model_dump(mode="json"),
+            } for actor in fighters],
+            "defeated_entities": [row.entity_id for row in fighters if not row.active and row.current_hp <= 0],
+            "counts": {"events": len(session.engine.events), "rolls": len(session.engine.rolls)},
         }
-        if portable_authority is not None:
-            summary["portable_character_authority"] = portable_authority
-        path=store.match_dir/"FinalSummary.json"
-        payload=canonical_bytes(summary)+b"\n"
-        if path.exists():
-            existing=path.read_bytes()
-            if existing!=payload:
-                raise self._error("COMBAT_FINAL_SUMMARY_MISMATCH","The stored final summary does not match the authoritative terminal state.",subsystem="combat.gate5.summary",retry_safe=False,recommended_action="Verify the match and restore the exact terminal files.",match_id=match_id,status_code=409)
-        else:
-            with store.writer_lock():
-                _atomic_json(path,summary)
-        return summary
 
     # ------------------------------------------------------------------
-    # Persistence, replay, export
+    # Saving and export
     # ------------------------------------------------------------------
     def snapshot(self, match_id: str) -> dict[str, Any]:
         session = self._load_session(match_id)
         path = session.mechanical.explicit_snapshot()
-        return {"schema": "TianxiaFactoryCombatSnapshot.v1", "match_id": match_id, "relative_path": str(path.relative_to(session.store.match_dir)), "sha256": sha256_file(path)}
-
-    def verify(self, match_id: str) -> dict[str, Any]:
-        return self._load_session(match_id).verify()
-
-    def replay(self, match_id: str) -> dict[str, Any]:
-        return self._load_session(match_id).mechanical.replay()
+        return {"schema": "TianxiaFactoryCombatSnapshot.v1", "match_id": match_id, "relative_path": str(path.relative_to(session.store.match_dir))}
 
     def export(self, match_id: str) -> Path:
-        session = self._load_session(match_id)
-        try:
-            # Preserve the accepted C3C-P3 export contract for built-in matches.
-            # Portable-character matches have the stricter C3D legal-final gate below.
-            if getattr(session.engine, "runtime_authority", None) is None:
-                session.mechanical.export()
-                destination = self.exports_root / f"Tianxia_Factory_Combat_{match_id.replace(':', '_')}.zip"
-                root = session.store.match_dir
-                files = [path for path in sorted(root.rglob("*")) if path.is_file() and path.name != ".writer.lock"]
-                hashes = {_safe_zip_name(path, root): sha256_file(path) for path in files}
-                checksum_text = "".join(f"{digest}  {name}\n" for name, digest in sorted(hashes.items()))
-                temporary = destination.with_suffix(".zip.tmp")
-                with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-                    for path in files:
-                        archive.write(path, _safe_zip_name(path, root))
-                    archive.writestr("SHA256SUMS.txt", checksum_text)
-                os.replace(temporary, destination)
-                return destination
-            if session.engine.state.terminal_result is None:
-                raise self._error(
-                    "COMBAT_MATCH_NOT_COMPLETE",
-                    "Only an authoritative terminal match can be exported as a final combat package.",
-                    subsystem="combat.c3d.export", retry_safe=True,
-                    recommended_action="Complete and finalize the fight before exporting.",
-                    match_id=match_id, status_code=409,
-                )
-            summary = self.final_summary(match_id)
-            verification = session.verify()
-            replay = session.mechanical.replay()
-            final_state_sha = summary["final_state_sha256"]
-            if (
-                verification.get("status") != "PASS"
-                or replay.get("status") != "PASS"
-                or verification.get("canonical_state_sha256") != final_state_sha
-                or replay.get("canonical_state_sha256") != final_state_sha
-                or replay.get("terminal_result") != summary.get("terminal_result")
-            ):
-                raise ValueError("C3D_FINAL_VERIFICATION_OR_REPLAY_MISMATCH")
-            journal = _read_jsonl(session.store.journal_path)
-            finalization_count = sum(1 for row in journal if row.get("record_type") == "MATCH_FINALIZED")
-            if finalization_count != 1:
-                raise ValueError(f"C3D_FINALIZATION_COUNT_INVALID:{finalization_count}")
-            session.mechanical.export()
-            portable = summary.get("portable_character_authority")
-            final_verification = {
-                "schema": "TianxiaFactoryCombatFinalVerification.v1",
-                "match_id": match_id,
-                "status": "PASS",
-                "canonical_state_sha256": final_state_sha,
-                "canonical_event_log_sha256": replay.get("canonical_event_log_sha256"),
-                "canonical_roll_log_sha256": replay.get("canonical_roll_log_sha256"),
-                "terminal_result": summary.get("terminal_result"),
-                "finalization_record_count": finalization_count,
-                "final_summary_sha256": canonical_sha256(summary),
-                "verification": {k: verification.get(k) for k in ("status", "canonical_state_sha256", "event_count", "roll_count", "state_version")},
-                "replay": {k: replay.get(k) for k in ("status", "canonical_state_sha256", "canonical_event_log_sha256", "canonical_roll_log_sha256", "terminal_result")},
-                "portable_character_authority_sha256": portable.get("authority_sha256") if portable else None,
-            }
-            export_authority = {
-                "schema": "TianxiaFactoryCombatFinalExportAuthority.v1",
-                "match_id": match_id,
-                "status": "LEGAL_FINAL_COMBAT_EXPORT",
-                "source_package": portable,
-                "setup_commitment": summary.get("setup_commitment"),
-                "setup_binding_sha256": summary.get("setup_binding_sha256"),
-                "final_summary_sha256": canonical_sha256(summary),
-                "final_verification_sha256": canonical_sha256(final_verification),
-                "journal_sha256": sha256_file(session.store.journal_path),
-                "controller_journal_sha256": sha256_file(session.controller_journal_path) if session.controller_journal_path.is_file() else None,
-                "canonical_event_log_sha256": replay.get("canonical_event_log_sha256"),
-                "canonical_roll_log_sha256": replay.get("canonical_roll_log_sha256"),
-                "terminal_result": summary.get("terminal_result"),
-                "finalization_record_count": finalization_count,
-                "character_package_mutated": False,
-                "factory_project_mutated": False,
-                "contains_character_advancement": False,
-                "contains_rewards": False,
-                "contains_injuries": False,
-                "contains_loot": False,
-                "contains_narrative": False,
-                "native_windows_acceptance_claimed": False,
-            }
-            with session.store.writer_lock():
-                _write_once_exact_json(session.store.match_dir / "FinalVerification.json", final_verification)
-                _write_once_exact_json(session.store.match_dir / "ExportAuthority.json", export_authority)
-            destination = self.exports_root / f"Tianxia_Factory_Combat_{match_id.replace(':', '_')}.zip"
-            root = session.store.match_dir
-            files = [path for path in sorted(root.rglob("*")) if path.is_file() and path.name != ".writer.lock"]
-            hashes = {_safe_zip_name(path, root): sha256_file(path) for path in files}
-            checksum_text = "".join(f"{digest}  {name}\n" for name, digest in sorted(hashes.items()))
-            temporary = destination.with_suffix(".zip.tmp")
-            with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-                for path in files:
+        """The saved fight's folder as one zip."""
+        root = self._match_dir(match_id)
+        destination = self.exports_root / f"Tianxia_Factory_Combat_{match_id.replace(':', '_')}.zip"
+        temporary = destination.with_suffix(".zip.tmp")
+        with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+            for path in sorted(root.rglob("*")):
+                if path.is_file() and path.name != ".writer.lock":
                     archive.write(path, _safe_zip_name(path, root))
-                archive.writestr("SHA256SUMS.txt", checksum_text)
-            os.replace(temporary, destination)
-            return destination
-        except CombatServiceError:
-            raise
-        except Exception as exc:
-            raise self._error(
-                "COMBAT_EXPORT_FAILED",
-                "The persistent combat match could not be exported.",
-                subsystem="combat.gate5.export",
-                retry_safe=True,
-                recommended_action="Verify the terminal match, confirm the local export directory is writable, and retry.",
-                match_id=match_id,
-                details={"reason": str(exc)},
-                status_code=500,
-            ) from exc
+        os.replace(temporary, destination)
+        return destination
 
     # ------------------------------------------------------------------
     # Manual AI clipboard bridge

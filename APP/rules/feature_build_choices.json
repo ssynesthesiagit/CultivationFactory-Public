@@ -3237,5 +3237,327 @@
         "grants": {}
       }
     ]
+  },
+  "tianxia.talent.weather.weatherproof_mantle_repeatable": {
+    "source_id": "tianxia.talent.weather.weatherproof_mantle_repeatable",
+    "name": "Weatherproof Mantle",
+    "options": [
+      {
+        "id": "wind",
+        "name": "Wind: Resistance to nonmagical ranged attacks",
+        "grants": {}
+      },
+      {
+        "id": "rain",
+        "name": "Rain: Resistance to Fire",
+        "grants": {}
+      },
+      {
+        "id": "heat",
+        "name": "Heat: Resistance to Fire",
+        "grants": {}
+      },
+      {
+        "id": "cold",
+        "name": "Cold: Resistance to Cold",
+        "grants": {}
+      },
+      {
+        "id": "dry",
+        "name": "Dry: Resistance to Poison and Necrotic",
+        "grants": {}
+      },
+      {
+        "id": "thunder",
+        "name": "Thunder: Resistance to Lightning and Thunder",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.subpath.qi.culinary_cultivator.feature.body_tempering_meal": {
+    "source_id": "tianxia.subpath.qi.culinary_cultivator.feature.body_tempering_meal",
+    "name": "Known Meal Courses",
+    "options": [
+      {
+        "id": "iron+march+herb",
+        "name": "Iron-Bone Stew / Long-March Rice / Bitter-Herb Broth",
+        "grants": {
+          "known": [
+            "iron",
+            "march",
+            "herb"
+          ]
+        }
+      },
+      {
+        "id": "iron+march+spice",
+        "name": "Iron-Bone Stew / Long-March Rice / Furnace-Spice Skewers",
+        "grants": {
+          "known": [
+            "iron",
+            "march",
+            "spice"
+          ]
+        }
+      },
+      {
+        "id": "iron+march+fish",
+        "name": "Iron-Bone Stew / Long-March Rice / Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "iron",
+            "march",
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "iron+march+dumpling",
+        "name": "Iron-Bone Stew / Long-March Rice / Festival Dumplings",
+        "grants": {
+          "known": [
+            "iron",
+            "march",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "iron+herb+spice",
+        "name": "Iron-Bone Stew / Bitter-Herb Broth / Furnace-Spice Skewers",
+        "grants": {
+          "known": [
+            "iron",
+            "herb",
+            "spice"
+          ]
+        }
+      },
+      {
+        "id": "iron+herb+fish",
+        "name": "Iron-Bone Stew / Bitter-Herb Broth / Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "iron",
+            "herb",
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "iron+herb+dumpling",
+        "name": "Iron-Bone Stew / Bitter-Herb Broth / Festival Dumplings",
+        "grants": {
+          "known": [
+            "iron",
+            "herb",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "iron+spice+fish",
+        "name": "Iron-Bone Stew / Furnace-Spice Skewers / Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "iron",
+            "spice",
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "iron+spice+dumpling",
+        "name": "Iron-Bone Stew / Furnace-Spice Skewers / Festival Dumplings",
+        "grants": {
+          "known": [
+            "iron",
+            "spice",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "iron+fish+dumpling",
+        "name": "Iron-Bone Stew / Clear-Fish Soup / Festival Dumplings",
+        "grants": {
+          "known": [
+            "iron",
+            "fish",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "march+herb+spice",
+        "name": "Long-March Rice / Bitter-Herb Broth / Furnace-Spice Skewers",
+        "grants": {
+          "known": [
+            "march",
+            "herb",
+            "spice"
+          ]
+        }
+      },
+      {
+        "id": "march+herb+fish",
+        "name": "Long-March Rice / Bitter-Herb Broth / Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "march",
+            "herb",
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "march+herb+dumpling",
+        "name": "Long-March Rice / Bitter-Herb Broth / Festival Dumplings",
+        "grants": {
+          "known": [
+            "march",
+            "herb",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "march+spice+fish",
+        "name": "Long-March Rice / Furnace-Spice Skewers / Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "march",
+            "spice",
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "march+spice+dumpling",
+        "name": "Long-March Rice / Furnace-Spice Skewers / Festival Dumplings",
+        "grants": {
+          "known": [
+            "march",
+            "spice",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "march+fish+dumpling",
+        "name": "Long-March Rice / Clear-Fish Soup / Festival Dumplings",
+        "grants": {
+          "known": [
+            "march",
+            "fish",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "herb+spice+fish",
+        "name": "Bitter-Herb Broth / Furnace-Spice Skewers / Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "herb",
+            "spice",
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "herb+spice+dumpling",
+        "name": "Bitter-Herb Broth / Furnace-Spice Skewers / Festival Dumplings",
+        "grants": {
+          "known": [
+            "herb",
+            "spice",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "herb+fish+dumpling",
+        "name": "Bitter-Herb Broth / Clear-Fish Soup / Festival Dumplings",
+        "grants": {
+          "known": [
+            "herb",
+            "fish",
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "spice+fish+dumpling",
+        "name": "Furnace-Spice Skewers / Clear-Fish Soup / Festival Dumplings",
+        "grants": {
+          "known": [
+            "spice",
+            "fish",
+            "dumpling"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.subpath.qi.culinary_cultivator.feature.sealed_field_rations": {
+    "source_id": "tianxia.subpath.qi.culinary_cultivator.feature.sealed_field_rations",
+    "name": "Additional Meal Course",
+    "options": [
+      {
+        "id": "dumpling",
+        "name": "Festival Dumplings",
+        "grants": {
+          "known": [
+            "dumpling"
+          ]
+        }
+      },
+      {
+        "id": "fish",
+        "name": "Clear-Fish Soup",
+        "grants": {
+          "known": [
+            "fish"
+          ]
+        }
+      },
+      {
+        "id": "spice",
+        "name": "Furnace-Spice Skewers",
+        "grants": {
+          "known": [
+            "spice"
+          ]
+        }
+      },
+      {
+        "id": "herb",
+        "name": "Bitter-Herb Broth",
+        "grants": {
+          "known": [
+            "herb"
+          ]
+        }
+      },
+      {
+        "id": "march",
+        "name": "Long-March Rice",
+        "grants": {
+          "known": [
+            "march"
+          ]
+        }
+      },
+      {
+        "id": "iron",
+        "name": "Iron-Bone Stew",
+        "grants": {
+          "known": [
+            "iron"
+          ]
+        }
+      }
+    ]
   }
 }

@@ -11,6 +11,7 @@ from combat.tabletop import TabletopError, TabletopMapStore, normalize_map, rast
 from combat.tabletop_service import TabletopService
 from tests.test_factory_live_match import _install
 from tests.retired_arena_support import HistoricalArenaWriter
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ["builtin-pillar-arena", "builtin-mist-courtyard", "builtin-sect-trial-platform",
@@ -96,7 +97,7 @@ def test_shrine_brazier_paint_preserves_current_map_fire_semantics(tmp_path):
     assert trigger["on"] == ["enter", "start"]
     assert trigger["effects"] == [{"type": "save", "ability": rule["ability"],
                                    "on_fail": rule["on_fail"], "on_success": rule["on_success"]}]
-    assert service.replay(mid)["status"] == "PASS"
+    assert replays(service._load_session(mid))
 
 
 def test_builtins_are_read_only_and_owner_maps_still_work(tmp_path):
@@ -138,7 +139,7 @@ def test_new_team_fights_start_and_reload_with_painted_scenery(tmp_path, map_id)
         expected_mist = "mountain mist" if map_id == IDS[5] else "courtyard mist"
         mist = next(z for z in ground if z.trigger_profile["terrain"] == [expected_mist])
         assert mist.trigger_profile["obscured"] == "light" and mist.duration_rounds is None
-    assert service.replay(mid)["status"] == "PASS"
+    assert replays(service._load_session(mid))
 
 
 @pytest.mark.parametrize("arena_id", ["battlefield:map." + ACTIVE_IDS[-1], CLASSIC[0]])
@@ -149,14 +150,13 @@ def test_ai_short_fights_complete_and_classic_saves_replay(tmp_path, arena_id):
         service.local_step(mid)
         if service._load_session(mid).engine.state.terminal_result:
             break
-    engine = CombatService(ROOT, tmp_path)._load_session(mid).engine
+    loaded = CombatService(ROOT, tmp_path)._load_session(mid)
+    engine = loaded.engine
     assert engine.state.terminal_result is not None
     # A fight can be won with save techniques alone, so damage is the sign the sides met.
     assert any(e.event_type == "DAMAGE_COMMITTED" for e in engine.events)
     assert engine.battlefield_document == saved
-    result = CombatService(ROOT, tmp_path).replay(mid)
-    assert result["status"] == "PASS"
-    assert result["canonical_state_sha256"] == canonical_state_sha256(engine.state)
+    assert replays(loaded)
     if arena_id in CLASSIC:
         assert not saved["display_name"].endswith(" (classic)")
 
@@ -234,7 +234,7 @@ def test_maps1_big_arenas_run_a_short_ai_fight_and_replay(tmp_path):
             break
     engine = CombatService(ROOT, tmp_path)._load_session(mid).engine
     assert engine.battlefield_document == saved
-    assert service.replay(mid)["status"] == "PASS"
+    assert replays(service._load_session(mid))
 
 
 def test_map_scenery_tooltips_explain_effect_duration_and_cost():

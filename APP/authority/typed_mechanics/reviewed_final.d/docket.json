@@ -286,6 +286,16 @@
            }
           ],
           "label": "Difficult Terrain"
+         },
+         {
+          "label": "The same damage to a Barrier or object beside it",
+          "effects": [
+           {
+            "type": "object_beside",
+            "within_ft": 5,
+            "dealt": true
+           }
+          ]
          }
         ]
        }
@@ -351,6 +361,16 @@
            }
           ],
           "label": "Difficult Terrain"
+         },
+         {
+          "label": "The same damage to a Barrier or object beside it",
+          "effects": [
+           {
+            "type": "object_beside",
+            "within_ft": 5,
+            "dealt": true
+           }
+          ]
          }
         ]
        }
@@ -382,7 +402,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#layered_bouquet": {
    "text_sha256": "2f8e674a3542478b7ad7c02b85d32d5f59d029778f29aba3966df41189d5af49",

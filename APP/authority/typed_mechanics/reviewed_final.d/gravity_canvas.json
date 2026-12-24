@@ -377,6 +377,26 @@
    "text_sha256": "c00b03960ac97c3997105b4fe42f716b0a149833513875ab0777a62c110314af",
    "effects": [
     {
+     "type": "extra_targets",
+     "who": "ally",
+     "count": "any",
+     "choose": true,
+     "prefer": "all",
+     "automatic_recipients": "allies_and_self",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Court Favor",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     ],
+     "range_ft": 120,
+     "choice_name": "Allies of the Procession"
+    },
+    {
      "type": "state",
      "name": "procession",
      "applies_to": "self",
@@ -469,7 +489,8 @@
          "operation": "ADD",
          "value": 2
         }
-       ]
+       ],
+       "is": "marked court favor"
       },
       {
        "id": "procession_wall",
@@ -483,7 +504,8 @@
       }
      ],
      "difficult": "hostile",
-     "name": "Procession of Ten Thousand Demons"
+     "name": "Procession of Ten Thousand Demons",
+     "anchor_id": "area:Calamity Banner"
     },
     {
      "type": "on_event",
@@ -534,6 +556,101 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:named.dread",
+     "while": "procession",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Dread Spent",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": 9
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "by": "self",
+     "on": "self",
+     "condition": "state.procession",
+     "effects": [
+      {
+       "type": "if_marked",
+       "mark": "Dread Spent",
+       "least": 5,
+       "applies_to": "self",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "End of Court",
+         "count": 1,
+         "options": [
+          {
+           "label": "Gain 1 Corruption",
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.corruption",
+             "flat": 1
+            }
+           ]
+          },
+          {
+           "label": "The Banner becomes Hungry until purified",
+           "effects": [
+            {
+             "type": "state",
+             "name": "hungry_banner",
+             "applies_to": "self",
+             "duration": "until_removed",
+             "label": "Hungry Banner: 1d8 Psychic damage whenever you spend your last Dread"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Dread Spent",
+       "applies_to": "self",
+       "all": true
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "spent": "resource:named.dread",
+     "pool_below": {
+      "resource_id": "resource:named.dread",
+      "than": 1
+     },
+     "while": "hungry_banner",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "damage_types": [
+        "psychic"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
     }
    ],
    "activation": {
@@ -541,7 +658,8 @@
     "modifies": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger": null
+    "trigger": null,
+    "needs": "standing calamity banner"
    },
    "area": {
     "shape": "cylinder",
@@ -561,7 +679,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60

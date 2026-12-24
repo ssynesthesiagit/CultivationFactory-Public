@@ -10,6 +10,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from factory_authoring.aspect_dao import character_dao, controller_policy
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
+from tests.persistence_support import replays
 
 
 def test_sheet_label_setup_and_fight_override_survive_commit_reload(tmp_path):
@@ -29,7 +30,7 @@ def test_sheet_label_setup_and_fight_override_survive_commit_reload(tmp_path):
     row = next(a for a in TabletopService(fresh, tmp_path).state(mid, include_menu=False)["presentation"]["actors"]
                if a["entity_id"] == OWNER)
     assert row["ai_label"] == "AI: Tricky"
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_uses_strongest_affordable_talent_and_commits(tmp_path):

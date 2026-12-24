@@ -227,6 +227,9 @@
         ]
        ]
       }
+     ],
+     "answers": [
+      "ally_damaged"
      ]
     },
     {
@@ -267,36 +270,10 @@
          30
         ]
        ]
-      },
-      {
-       "roll_target": {
-        "kind": "save",
-        "next": false,
-        "against": [
-         "prone"
-        ],
-        "abilities": [],
-        "preview": {
-         "kind": "save",
-         "group": "one saving throw or contested check made to resist that prone condition"
-        },
-        "inside": {
-         "exclude": true
-        }
-       },
-       "type": "advantage",
-       "applies_to": "target",
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [],
-       "ability": "none",
-       "condition": "prone",
-       "distance_ft": 0,
-       "on": "one saving throw or contested check made to resist that Prone condition",
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:41",
-       "origin": "model_options"
       }
+     ],
+     "answers": [
+      "ally_forced_moved"
      ]
     }
    ],
@@ -318,17 +295,6 @@
      },
      {
       "kind": "ally_forced_moved",
-      "includes_self": true,
-      "where": {
-       "within_ft": 5,
-       "or_mark": "Pressure Anchor"
-      }
-     },
-     {
-      "kind": "ally_condition_gained",
-      "conditions": [
-       "prone"
-      ],
       "includes_self": true,
       "where": {
        "within_ft": 5,
@@ -1357,7 +1323,8 @@
         "POISON",
         "PSYCHIC"
        ]
-      }
+      },
+      "stops_incorporeal": true
      }
     }
    ],
@@ -1452,7 +1419,8 @@
         "SLASHING",
         "THUNDER"
        ]
-      }
+      },
+      "stops_incorporeal": true
      }
     }
    ],
@@ -1509,7 +1477,8 @@
         "POISON",
         "PSYCHIC"
        ]
-      }
+      },
+      "stops_incorporeal": true
      }
     }
    ],
@@ -2255,12 +2224,18 @@
      {
       "kind": "hit",
       "requires_mark": "Faultline Mark",
-      "range_ft": 1000
+      "range_ft": 1000,
+      "where": {
+       "weapon": true
+      }
      },
      {
       "kind": "ally_hit",
       "requires_mark": "Faultline Mark",
-      "range_ft": 1000
+      "range_ft": 1000,
+      "where": {
+       "weapon": true
+      }
      }
     ]
    },
@@ -3131,18 +3106,6 @@
           }
          ],
          "on_success": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 12,
-            "sides": 10
-           },
-           "damage_types": [
-            "slashing",
-            "force"
-           ]
-          },
           {
            "type": "half_damage"
           }

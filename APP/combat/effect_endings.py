@@ -12,6 +12,8 @@ transient replay enrichment. Replay does not invoke these subscribers.
 """
 from __future__ import annotations
 
+from fnmatch import fnmatchcase
+import re
 from dataclasses import replace
 from types import SimpleNamespace
 from typing import Any
@@ -279,6 +281,11 @@ def apply_suppression(ctx, eff):
     from .typed_executor import effect_subjects
     from .source_expressions import source_label
     for holder in effect_subjects(ctx, eff, harmful=False):
+        if eff.get('own'):  # what this very ability laid on it stops working until its next turn starts
+            for iid, item in list(holder.conditions.items()):
+                if item.source_definition_id == ctx.source and item.condition_id.rsplit('.', 1)[-1] in eff['conditions']:
+                    suppress(holder, 'condition', iid, item, engine=ctx.engine, boundary='start')
+            continue
         rows = eligible(ctx.engine, holder, eff.get('conditions') or [])
         labels = {c.instance_id: f"{c.condition_id.removeprefix('condition:typed.').replace('_', ' ').title()} "
                   f"from {source_label(ctx.engine, c.source_definition_id)} "
@@ -814,12 +821,18 @@ Effect type "end_effect" (an ability's typed effect):
    "check": {"name": "Music Check", "default_dc": 15, "double_pb_from_cl": 15,
              "ordinary_below_cl": true},  # no check against an effect whose source's CL is below the user's (Hold the Heart's "ordinary")
                                           # -- leave "check" out and it works without a roll (Internal Hammer's failed save)
-   "on_success": "end" | "suppress", "success_rounds": 10,     # "1 minute" is ten rounds
+   "on_success": "end" | "suppress" | "take" (it moves to the user), "success_rounds": 10,     # "1 minute" is ten rounds
    "on_failure": "suppress" | "none", "failure_rounds": null,  # null: until the end of the holder's next turn
+   "ended": [effects],   # what the creature gets when an effect on it ends (not when it is only held down)
    "by_cl_gap": [[1, "end"], [0, 10], [-20, 1]], "else_save": true,   # by the user's CL over the source's: end, or rounds held
-                                          # down; "else_save": a repeat save with Advantage when it does not end
+                                          # down, or {fields of this row for that tier: check, on_success, until ...}; "else_save": a repeat save with Advantage when it does not end
+                                          # effect's maker: it holds the effect down, and 10 or more over ends it
    "resource_id": "resource:named.ash_charge",   # gained once for each effect ended or suppressed
-   "until": "holder" | "actor" | "actor_start",  # whose turn ends the suppression: the affected creature's (default) or the
+   "kinds": ["defense", "aura"],          # what it is (``of_kind``); "source_cl_over": 2 -- a source's CL up to two above the user's
+   "numbers_only": true,                  # only changed numbers (AC, Speed), no conditions
+   "then": [typed rows],                         # run for the user then
+   "restored_by": {"ability": "WIS", "successes": 2},   # held down, it comes back early after that many saves, one at the end of each turn
+   "until": "holder" | "holder_start" | "actor" | "actor_start",  # whose turn ends the suppression: the affected creature's (default) or the
                                           # user's -- "actor_start": until the START of the user's next turn (rider lane C11,
                                           # Formation-Piercing Point), restored by turn_start instead of turn_end
    "failure_advantage": {"against": ["turbulent"]}}   # a failed check gives the holder Advantage on saves against these conditions
@@ -906,15 +919,15 @@ CATEGORIES: dict[str, dict[str, tuple[str, ...]]] = {
 # effect_kind: defense / benefit / structural; structural relationships are never
 # selectable buffs. defensive_only narrows a beneficial end_effect to defenses
 # and typed stances, leaving offensive/mobility buffs alone.
-BENEFIT_FIELDS = ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged", "damage_resistance", "damage_resistance_next", "damage_immunity", "speed_ft")
+BENEFIT_FIELDS = ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged", "armor_class_vs_reactions", "armor_class_vs_opportunity", "damage_resistance", "damage_resistance_next", "damage_immunity", "speed_ft")
 DEFENSE_FIELDS = tuple(field for field in BENEFIT_FIELDS if field != "speed_ft")
 _BOOKKEEPING = ("mark.", "suppressed.", "concentration_held")
-_TAKES_AWAY = ("speed_zero", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
+_TAKES_AWAY = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
                "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage_against_source")
 
 # The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
 # ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
-_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine", "of")
+_FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine", "source_cl_below_mine", "of")
 _FILTER_KEYS = frozenset(_FILTERS)
 _ELIGIBILITY_QUESTIONS = {
     "provenance": "comes from a wound, tendon injury, pressure disruption, or meridian constriction",
@@ -951,7 +964,8 @@ def helpful(item: Any, kind: str, *, defensive_only: bool = False) -> bool:
         if classification == "structural":
             return False
         defense = classification == "defense" or name.startswith("stance.") or any(
-            rule.get(key) for key in ("resistance", "damage_reduction", "ac_bonus", "cover", "stance", "condition_immunities")) \
+            rule.get(key) for key in ("resistance", "damage_reduction", "ac_bonus", "cover", "stance", "condition_immunities", "damage_resistances", "damage_immunities")) \
+            or any(int(value or 0) > 0 for value in (rule.get("ac"), (rule.get("save_bonus") or {}).get("bonus"))) \
             or rule.get("attacked_with") == "DISADVANTAGE" \
             or "ADVANTAGE" in (rule.get("save_mode") or {}).values() \
             or (rule.get("save_against") or {}).get("mode") == "ADVANTAGE"
@@ -968,7 +982,7 @@ def helpful(item: Any, kind: str, *, defensive_only: bool = False) -> bool:
         return False
     if defensive_only and field not in DEFENSE_FIELDS:
         return False
-    return not (isinstance(item.value, int) and item.value <= 0) if field in ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged", "speed_ft") else True
+    return not (isinstance(item.value, int) and item.value <= 0) if field in ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged", "armor_class_vs_opportunity", "speed_ft") else True
 
 
 def _sources_ok(engine: Any, holder: Any, item: Any, select: str) -> bool:
@@ -1011,12 +1025,34 @@ def of_kind(engine: Any, holder: Any, item: Any, kind: str) -> bool:
     if (getattr(item, "data", None) or {}).get("zone_id") \
             or str(getattr(item, "condition_id", "")).removeprefix(CONDITION_PREFIX).startswith(("suppressed.", "concentration", "augments", "shaping")):
         return False  # (or it is only the engine's own note)
+    if kind == "mark" and str(getattr(item, "condition_id", "")).startswith(CONDITION_PREFIX + "mark."):
+        return True
     typed = (getattr(catalog_action(engine, item.source_definition_id), "parameters", None) or {}).get("typed") or {}
     if kind.title() in (typed.get("tags") or ()):
         return kind not in ("curse", "prison") or _hostile(engine, holder, item)
+    if kind == "defense":
+        return helpful(item, "condition" if hasattr(item, "condition_id") else "modifier", defensive_only=True)
     if kind == "transformation":
         return contains_denied(typed.get("effects"), {kind})
     return bool(typed) if kind == "any" else str(typed.get("aspect") or "").endswith("." + kind)
+
+
+def _hampers(holder: Any, condition: Any, categories: Any) -> bool:
+    """Whether it seals its bearer's cultivation ("cultivation") or lowers one of its maximums ("maximum")."""
+    data = condition.data or {}
+    rule = data.get("rule") or {}
+    return "cultivation" in categories and (condition.condition_id == CONDITION_PREFIX + "ability_lockout" or any(
+        rule.get(word) for word in ("no_cp_spend", "no_cp_regain", "cp_cap", "bars_techniques"))) \
+        or "maximum" in categories and (condition.condition_id == CONDITION_PREFIX + "resource_capacity" and data["amount"] < 0
+                                        or getattr(holder.maximum_hp_adjustments.get(condition.instance_id), "amount", 0) < 0)
+
+
+def _named(engine: Any, item: Any, words: Any) -> bool:
+    """Whether the ability an effect comes from has one of these words in its name or tags, as a rule "bars_named" reads them."""
+    action = catalog_action(engine, item.source_definition_id)
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    name = " ".join([str(getattr(action, "display_name", "")), *(typed.get("tags") or ())]).lower()
+    return any(re.search(rf"\b{word}\b", name) for word in words)
 
 
 def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str, Any]]:
@@ -1025,30 +1061,41 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
     from .typed_executor import is_active_typed_condition
 
     conditions, fields = _kinds(eff)
+    patterns = [name for name in conditions if "*" in name]  # "system_sealed_*"
+    # "mark:court tax" names that mark, whoever placed it.
+    marks = tuple(f"{CONDITION_PREFIX}mark.{name.removeprefix(CONDITION_PREFIX + 'mark:').replace(' ', '_')}." for name in conditions if name.startswith(CONDITION_PREFIX + "mark:"))
     categories = eff.get("categories") or []
     # Semantic categories match live condition data as well as condition names.
     grouped_speed = bool({"speed", "movement"}.intersection(categories))
     ongoing_harm = "ongoing_damage_or_forced_movement" in categories
     select = str(eff.get("select") or "hostile")
     of_kinds = eff.get("kinds") or ()
-    every = not categories and not conditions and not fields and not of_kinds  # "all effects" of whoever ``select`` allows
+    words = eff.get("words") or ()  # "a rage feature"
+    every = not categories and not conditions and not fields and not of_kinds and not words  # "all effects" of whoever ``select`` allows
     out = []
     for key, condition in holder.conditions.items():
         grouped_match = grouped_speed and grouped_speed_penalty(engine, holder, condition) > 0
         ongoing_match = (ongoing_harm and is_active_typed_condition(condition)
                          and _has_ongoing_harm((condition.data or {}).get("ongoing_effects")))
-        if (every and not (condition.data or {}).get("zone_id") or condition.condition_id in conditions or grouped_match or ongoing_match
+        if (every and not (condition.data or {}).get("zone_id") or condition.condition_id in conditions or marks and condition.condition_id.startswith(marks)
+                or any(fnmatchcase(condition.condition_id, name) for name in patterns)
+                or grouped_match or ongoing_match
+                or _hampers(holder, condition, categories) or words and _named(engine, condition, words)
                 or any(of_kind(engine, holder, condition, kind) for kind in of_kinds)) \
                 and _sources_ok(engine, holder, condition, select) \
                 and (select != "beneficial" or helpful(condition, "condition", defensive_only=bool(eff.get("defensive_only")))):
             out.append(("condition", key, condition))
     for key, modifier in holder.modifiers.items():
-        if (every or modifier.target_field in fields or any(of_kind(engine, holder, modifier, kind) for kind in of_kinds)) and _sources_ok(engine, holder, modifier, select) \
+        if (every or modifier.target_field in fields or words and _named(engine, modifier, words) or any(of_kind(engine, holder, modifier, kind) for kind in of_kinds)) and _sources_ok(engine, holder, modifier, select) \
                 and (select != "beneficial" or helpful(modifier, "modifier", defensive_only=bool(eff.get("defensive_only")))) \
                 and not (modifier.target_field == "speed_ft" and select != "beneficial" and isinstance(modifier.value, int) and modifier.value >= 0):
             out.append(("modifier", key, modifier))
+    if eff.get("latest"):  # the condition it gained last, the one being answered
+        out = [row for row in out if row[0] == "condition"][-1:]
     if not _FILTER_KEYS.isdisjoint(eff):
         out = [row for row in out if eligibility(engine, row[2], eff) is True]
+    if eff.get("numbers_only"):  # a changed number (AC, Speed, ...), never a condition
+        out = [row for row in out if row[0] == "modifier"]
     if eff.get("of_technique"):  # only what the technique being answered gave
         out = [row for row in out if row[2].source_definition_id == engine._active_action_source_id]
     if eff.get("spares_secret"):
@@ -1117,7 +1164,7 @@ def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
         typed = (getattr(engine.action_catalog.get(item.source_definition_id), "parameters", None) or {}).get("typed") or {}
         return (typed.get("option_of") or typed.get("source")) in eff["of"]
     if eff.get("max_source_cl") is not None:  # set by end_effect from "source_cl_at_most_mine"
-        return (known_source_cl(SimpleNamespace(engine=engine), item) or 0) <= eff["max_source_cl"]
+        return ((known_source_cl(SimpleNamespace(engine=engine), item) or 0) <= eff["max_source_cl"]) is eff.get("source_cl_at_most_mine", True)
     return True
 
 
@@ -1221,9 +1268,9 @@ def source_cl(ctx: Any, item: Any) -> int:
     numbers = (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("numbers") or {}) if action is not None else {}
     if numbers.get("source_cl") or numbers.get("cl"):
         return int(numbers.get("source_cl") or numbers["cl"])
-    bundle = next((row for row in getattr(ctx.engine, "typed_bundle_documents", ()) or ()
-                   if row.get("actor_id") == str(getattr(item, "source_actor_id", "") or "")), None)
-    return int((bundle or {}).get("cl") or 1)
+    from .cultivation_access import cl
+
+    return cl(ctx.engine, str(getattr(item, "source_actor_id", "") or ""))
 
 
 # Shared effect-instance API for effect_transfer, halo_eater, end_effect and path_numbers (combat/path_numbers.py). These are the
@@ -1248,7 +1295,7 @@ def _record_instance(engine: Any, holder: Any, kind: str, key: str, item: Any) -
 
 
 def suppress(holder: Any, kind: str, key: str, item: Any, *, rounds: int = 1, by: Any = None, engine: Any = None,
-             boundary: str = "end", at: str | None = None) -> None:
+             boundary: str = "end", at: str | None = None, repeat: dict[str, Any] | None = None, of: str | None = None) -> None:
     """Suppress until the end of ``by``'s Nth next turn (default: holder).
 
     Pass ``engine`` to event both the rename and its eventual restoration using
@@ -1258,10 +1305,12 @@ def suppress(holder: Any, kind: str, key: str, item: Any, *, rounds: int = 1, by
     ``boundary`` is end (legacy default), start, or scene (no timed return).
     Scene callers restore selected rows through ``restore_suppressed``; original
     instance expiry still applies. These options serve Halo Eater and other
-    source rules that specify a different suppression boundary. ``rounds=0`` is
+    source rules that specify a different suppression boundary. ``repeat`` is a save the
+    holder makes at the end of each turn; enough successes bring the effect back early. ``rounds=0`` is
     a printed "until the end of the current turn": the ender's own Nth turn is
     now, so the row comes back at that turn's end (Empty Palm's Unravel
-    Manifestation against a higher Source CL).
+    Manifestation against a higher Source CL). ``repeat`` {"ability", "dc", "successes"}: the holder saves at the end of
+    each of its turns and gets it back after that many successes. ``of``: the ability that holds it back (release_delayed).
     """
     # C11 retained records use at; C8 uses boundary. Both describe one clock.
     if at is not None:
@@ -1275,7 +1324,7 @@ def suppress(holder: Any, kind: str, key: str, item: Any, *, rounds: int = 1, by
     ender = by or holder
     rows = list(holder.turn_flags.get(SUPPRESSED_FLAG) or [])
     rows.append({"kind": kind, "key": key, "original": original, "turn": int(ender.turns_started) + max(0, int(rounds)), "by": ender.entity_id,
-                 **({"boundary": boundary} if boundary != "end" else {}),
+                 **({"boundary": boundary} if boundary != "end" else {}), **({"repeat": repeat} if repeat else {}), **({"of": of} if of else {}),
                  **({"evented": 1} if engine is not None else {})})
     holder.turn_flags[SUPPRESSED_FLAG] = rows
     if engine is not None:
@@ -1392,7 +1441,7 @@ def _choice_outcome(ctx: Any, holder: Any, eff: dict[str, Any]) -> str:
         return f"for {rounds} rounds"
 
     success = (f"suppressed {suppression_duration(eff.get('success_rounds'))}"
-               if eff.get("on_success", "end") == "suppress" else "ended")
+               if eff.get("on_success", "end") == "suppress" else f"borne by {ctx.actor.display_name} instead" if eff.get("on_success") == "take" else "ended")
     if eff.get("check") is None:
         return success
 
@@ -1416,7 +1465,7 @@ def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int,
     """(rounds, whose turn, wording) for a suppression: until the end of the holder's next turn unless ``rounds`` or ``until`` say more."""
     by = ctx.actor if eff.get("until") in ("actor", "actor_start") else holder
     count = int(rounds or 1)
-    if eff.get("until") == "actor_start" and count == 1:
+    if eff.get("until") in ("actor_start", "holder_start") and count == 1:
         return count, by, f"until the start of {by.display_name}'s next turn"
     wording = "for 1 minute" if count >= 10 else f"until the end of {'its' if by is holder else by.display_name + chr(39) + 's'} next turn" if count == 1 \
         else f"for {count} rounds"
@@ -1450,8 +1499,8 @@ def _unweave(ctx: Any, holder: Any, eff: dict[str, Any], check: dict[str, Any], 
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
-    if eff.get("source_cl_at_most_mine"):
-        eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1)}
+    if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
+        eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1) + int(eff.get("source_cl_over") or 0) - bool(eff.get("source_cl_below_mine"))}
     check = eff.get("check")
     all_instances = eff.get("count") == "all"
     holders = list(ctx.engine.state.actors.values()) if eff.get("of_technique") else typed_executor._default_subject(ctx, eff, harmful=False)
@@ -1468,7 +1517,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             if eff.get("otherwise"):  # what the creature gets when there is nothing to end
                 typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff["otherwise"])
                 continue
-            if all_instances:
+            if all_instances or eff.get("quiet"):  # quiet: an ending that may find nothing says nothing
                 continue
             # A row that declares an eligibility filter explains itself: the player is told what it needed,
             # so "there is no such effect" is never read as "this creature bears nothing".
@@ -1513,31 +1562,62 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         if check is not None and check.get("pattern"):
             _unweave(ctx, holder, eff, check, eligible)
             continue
+        ended = 0
         for kind, key, item in eligible:
             label = name(item, kind)
-            success = _check(ctx, holder, item, check) if check is not None else True
+            graded = eff.get("by_cl_gap")  # [[lowest gap, "end" | rounds suppressed | 0 | fields], ...]: the user's CL over the source's
+            gap = int(ctx.numbers.get("cl") or 0) - source_cl(ctx, item) if graded else 0
+            outcome = next((result for floor, result in graded or () if gap >= floor), 0)
+            if isinstance(outcome, dict):  # this tier's own check, outcome and lifetime
+                eff, check, graded = {**eff, **outcome}, outcome.get("check"), None
+            save = (getattr(item, "data", None) or {}).get("origin_save") or {} if eff.get("own_save") else {}
+            if save.get("ability") and save.get("dc"):  # its own save once more, with Advantage; a success ends the effect
+                ctx.engine.resolve_repeat_save(holder, key, item, dict(save), "ENDING_ATTEMPT", extra_mode="ADVANTAGE", roll_source=ctx.source)
+                if key not in holder.conditions:
+                    continue
+                success = False
+            else:
+                success = _check(ctx, holder, item, check) if check is not None else True
             if success and eff.get("resource_id"):  # "when this ends or suppresses an effect, gain one ..."
                 ctx.engine._gain_resource(ctx.actor, eff["resource_id"], 1, ctx.source)
-            graded = eff.get("by_cl_gap")  # [[lowest gap, "end" | rounds suppressed | 0], ...]: the user's CL over the source's
+            if success and eff.get("then"):  # what the user gets besides
+                typed_executor.run_effects(ctx, eff["then"])
+            beats = eff.get("by_damage")  # this attack's damage against a number + so much for each Realm of the effect's maker
+            if beats:
+                from .gate2_engine import dealt_since
+                from .unmaking import realm_index
+
+                over = dealt_since(ctx.engine, ctx.actor, holder, "ATTACK_ROLLED", ctx.actor) - beats["flat"] - beats["per_realm"] * (realm_index(source_cl(ctx, item)) + 1)
+                eff = {**eff, "on_success": "end" if over >= beats["end_over"] else "suppress"}
+                success = over >= 0
+            repeat = eff.get("restored_by")
+            repeat = {**repeat, "dc": int(ctx.numbers["save_dc"]), "source": ctx.source} if repeat else None
             if graded:
-                gap = int(ctx.numbers.get("cl") or 0) - source_cl(ctx, item)
-                outcome = next((result for floor, result in graded if gap >= floor), 0) if success else 0
+                outcome = outcome if success else 0
                 if outcome != "end":
                     origin = (getattr(item, "data", None) or {}).get("origin_save") or {} if eff.get("else_save") else {}
                     if origin.get("ability") and origin.get("dc"):
                         ctx.engine.resolve_repeat_save(holder, key, item, dict(origin), "ENDING_ATTEMPT", extra_mode="ADVANTAGE",
                                                        roll_source=ctx.source)
                     if outcome and (kind != "condition" or key in holder.conditions):  # the save may have ended it
-                        suppress(holder, kind, key, item, engine=ctx.engine, rounds=outcome, by=None, at="end")
+                        suppress(holder, kind, key, item, engine=ctx.engine, rounds=outcome, by=None, at="end", repeat=repeat)
                         note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label}.", (holder,))
                     continue
+            if success and eff.get("on_success") == "take" and typed_executor.condition_immune(
+                    ctx.engine, ctx.actor, item.condition_id.removeprefix(CONDITION_PREFIX)):
+                eff = {**eff, "on_success": "suppress", "success_rounds": 1, "until": "actor"}  # nothing to bear: held down for now
+            if success and eff.get("on_success") == "take":  # the user bears it instead, a minute at most
+                ctx.engine._apply_condition(ctx.actor, item.condition_id, item.source_definition_id, item.source_actor_id,
+                                            expires_on=round_token(ctx.engine, 10), data=dict(item.data or {}))
             if success and eff.get("on_success", "end") != "suppress":
                 _remove(ctx, holder, kind, key, item)
+                ended += 1
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} ends {holder.display_name}'s {label}.", (holder,))
+                typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff.get("ended") or [])
             elif success or eff.get("on_failure") == "suppress":
                 rounds, by, wording = _when(eff, ctx, holder, eff.get("success_rounds") if success else eff.get("failure_rounds"))
-                suppress(holder, kind, key, item, engine=ctx.engine, rounds=rounds, by=by,
-                         at="start" if eff.get("until") == "actor_start" else "end")
+                suppress(holder, kind, key, item, engine=ctx.engine, rounds=rounds, by=by, repeat=repeat, of=ctx.source if eff.get("latest") else None,
+                         at="start" if eff.get("until") in ("actor_start", "holder_start") else "end")
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label} {wording}.", (holder,))
             else:
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name}'s check fails to move {holder.display_name}'s {label}.", (holder,))
@@ -1545,8 +1625,12 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 from .typed_executor import run_effects
                 run_effects(ctx, [{"type": "gain_resource", "applies_to": "self", "resource_id": resource, "flat": amount}
                                   for resource, amount in ctx.action.costs if resource.startswith("resource:uses.")])
+            if not success:
+                typed_executor.run_effects(ctx, eff.get("failed") or [])
             if not success and eff.get("failure_advantage"):
                 _steady(ctx, holder, label, eff["failure_advantage"])
+        for _ in range(min(ended, eff.get("most", ended)) if eff.get("each") else 0):  # "plus 4d10 for each effect stripped"
+            typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff["each"])
 
 def _steady(ctx: Any, holder: Any, name: str, rule: dict[str, Any]) -> None:
     """Calm the Wild Meridian's "Failed Check: The instability remains, but creatures of your choice inside the affected area have
@@ -1591,6 +1675,16 @@ def _return_at(engine: Any, actor: Any, boundary: str, *, nominal: bool = False)
 
 
 def suppressed_effects_return(engine: Any, actor: Any) -> None:
+    for row in list(actor.turn_flags.get(SUPPRESSED_FLAG) or []):
+        if row.get("repeat") and actor.active:
+            left = row["repeat"]
+            roll = engine._roll_save(actor, left["ability"].upper(), left["dc"], left["source"])
+            if roll is not None and roll.total >= left["dc"]:
+                if left["successes"] <= 1:
+                    restore_suppressed(engine, actor, row)
+                else:
+                    actor.turn_flags[SUPPRESSED_FLAG] = [{**r, "repeat": {**left, "successes": left["successes"] - 1}} if r == row else r
+                                                         for r in actor.turn_flags[SUPPRESSED_FLAG]]
     _return_at(engine, actor, "end")
 
 

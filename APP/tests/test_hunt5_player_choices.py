@@ -11,6 +11,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.test_carry import KIT
+from tests.persistence_support import replays
 
 PLAYER = FACTORY_ACTOR_PREFIX + "h5-player"
 FOE = FACTORY_ACTOR_PREFIX + "h5-foe"
@@ -86,4 +87,4 @@ def test_ai_owned_choices_remain_automatic(tmp_path, mechanic, auto_turn):
         combat.set_controller_mode(mid, actor_id=FOE, controller_mode="LOCAL_AUTO")
     result = table.auto_step(mid, 0) if auto_turn else act(cid)
     assert result["status"] == "COMMITTED"
-    assert combat._load_session(mid).mechanical.replay()["status"] == "PASS"
+    assert replays(combat._load_session(mid))

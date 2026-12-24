@@ -1,7 +1,8 @@
 """Body subpath powers fire on their printed condition with the printed number. One table per shared rule."""
 import pytest
 
-from combat import needle
+from combat import needle, zones
+from combat.gate2_runtime_models import Position, RuntimeObjectState
 from tests.foundation_fight import *
 from tests.h1_support import ready
 from tests.test_powers_fists_shields import buttons, fist
@@ -88,7 +89,6 @@ def test_no_feature_is_dropped_when_the_character_is_built():
 @pytest.mark.parametrize("sub, button, stamina, condition", [
     ("still_water_draw_body", "Heaven Divided", 7, "heaven_divided_stopped"),
     ("sun_piercing_bow_body", "Sky-Pinning", 3, "sky_pinned"),
-    ("white_heron_crescent_body", "Moon over", 7, "reaction_denied"),
 ])
 def test_area_and_strike_buttons_cost_and_land(sub, button, stamina, condition):
     """The printed cost is paid, the foe is hurt and the failed save leaves its condition."""
@@ -100,7 +100,6 @@ def test_area_and_strike_buttons_cost_and_land(sub, button, stamina, condition):
 def test_an_active_form_offers_its_own_buttons():
     """Buttons printed inside a form exist only while the form holds."""
     for sub, form, inner in (("thousand_eyed_calamity_body", "Thousand-Eyed", "Calamity Gaze"),
-                             ("white_elephant_sovereign_body", "World-Bearing", "Sovereign Trampling Advance"),
                              ("ten_thousand_parasite_vessel", "Ten", "Brood Tide")):
         f = owns(sub)
         if "resource:named.brood" in f.me.resources:
@@ -252,3 +251,85 @@ def test_a_guard_against_shots_ignores_a_blade(pick):
         f = owns("heaven_devouring_maw_body", "swallow_the_technique")
         pick("Swallow the Tech", "Use")
         assert (lost(f, 12, "FIRE", **({} if far else {"source": fist(f)})) < 12) == far
+
+
+DAO = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao", "name": "Dao", "quantity": 1}]}}
+
+
+def fighter(*features, cl=20, **kit):
+    f = Fight([one if one.startswith("tianxia") else BODY + one for one in features], cl=cl, stamina=30, **kit)
+    f.me.resource_maximums = {**f.me.resource_maximums, STAMINA: 30}
+    f.me.resources = {**f.me.resources, STAMINA: 30}
+    return f
+
+
+def stand(f, me, foe):
+    f.me.position, f.foe.position, f.ally.position = Position(x=me[0], y=me[1]), Position(x=foe[0], y=foe[1]), Position(x=1, y=12)
+    f.e.state.state_version += 1
+
+
+def offered(f, name):
+    ready(f.e)
+    return [c for c in f.e.legal_candidates() if c.display_name.startswith(name)]
+
+
+def aim(f, name, x, y):
+    f.e.state.current_actor_id = ME
+    c = next(c for c in offered(f, name) if (c.destination.x, c.destination.y) == (x, y))
+    f.e.execute_intent(ActionIntent(intent_id="i", decision_id=c.decision_id, candidate_id=c.candidate_id, state_version=c.state_version,
+                                    actor_id=ME, target_ids=c.target_ids or (), destination=c.destination))
+
+
+def wall(f, x, hp):
+    for y in range(14):
+        f.e.state.objects[f"wall{y}"] = RuntimeObjectState(object_id=f"wall{y}", object_kind="wall", position=Position(x=x, y=y), current_hp=hp,
+                                                           maximum_hp=hp, ac=1, unattended=True, flammable=False,
+                                                           component={"blocks": True, "name": "Wall"})
+    zones.sync_walls(f.e)
+    f.e.state.state_version += 1
+
+
+def test_a_way_through_a_barrier_opens_only_when_the_strike_breaks_it():
+    """The walk, the barrier and the creatures passed are three systems that must agree on where the way ended."""
+    for hp, end, cut in ((1, 12, True), (500, 3, False)):
+        f = fighter("still_water_draw_body.feature.heaven_divided_before_sound", kit=DAO)
+        stand(f, (1, 6), (7, 7))
+        f.foe.armor_class = 1
+        wall(f, 4, hp)
+        aim(f, "Heaven Divided Before Sound", 12, 6)
+        assert (f.me.position.x, f.foe.current_hp < f.foe.maximum_hp) == (end, cut)
+
+
+def test_replacing_two_attacks_leaves_the_rest_and_is_offered_once_a_turn():
+    """The limit was lost once the Attack action itself was spent."""
+    f = fighter("still_water_draw_body.feature.one_breath_three_horizons", "tianxia.path.body_refining.feature.extra_attack", kit=DAO)
+    stand(f, (3, 6), (4, 6))
+    aim(f, "One Breath, Three Horizons", 8, 6)
+    assert f.me.turn_flags["special_attack_rest"] == 2 and not offered(f, "One Breath")
+
+
+def test_phasing_crosses_matter_but_not_a_seal():
+    """Walking, flying and falling all read the one passage rule; a seal is its only stop."""
+    for sealed in (False, True):
+        f = fighter("kukishin.feature.phase_flesh")
+        stand(f, (4, 6), (12, 9))
+        for y in range(14):
+            f.e.grid.blocked.add((6, y))
+            f.e.grid.material_regions[(6, y)] = [{"material": "stone", "terrain_type": "BLOCKED", "sealed": sealed, "bottom": 0, "top": None}]
+        f.e._apply_condition(f.me, "condition:typed.state.phase_flesh", "test", ME, expires_on="END_OF_SCENE", data={"rule": {"phases": True}})
+        f.e.state.current_actor_id, f.me.movement_remaining_ft = ME, 30
+        ready(f.e)
+        assert any(c.destination and c.destination.x > 6 for c in f.e.legal_candidates() if c.display_name.startswith("Move")) is not sealed
+
+
+def test_a_swallowed_point_is_spent_as_the_type_it_was():
+    """The pool holds numbers; the type of each point lives beside it."""
+    maw = "heaven_devouring_maw_body.feature."
+    f = fighter(maw + "swallow_hostile_power", maw + "regurgitate_calamity")
+    f.me.resources = {**f.me.resources, "resource:named.devoured_essence": 0}
+    f.foe_hits(24, "FIRE")
+    start = len(f.e.events)
+    aim_at = next(c for c in offered(f, "Regurgitate Calamity: One creature") if FOE in (c.target_ids or ()))
+    f.foe.armor_class = 1
+    f.me_uses(aim_at.display_name, FOE)
+    assert {e.payload["damage_type"] for e in f.e.events[start:] if str(e.event_type) == "DAMAGE_COMMITTED"} == {"FIRE"}

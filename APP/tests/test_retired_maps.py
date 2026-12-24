@@ -10,6 +10,7 @@ from combat.tabletop_service import TabletopService
 from tests.test_builtin_arenas import ROOT, RETIRED_IDS, CLASSIC
 from tests.retired_arena_support import HistoricalArenaWriter
 from tests.factory_character_support import SHEET
+from tests.persistence_support import replays
 
 
 def _install(userdata, project_id):
@@ -50,10 +51,10 @@ def test_retired_classic_arena_rejected_for_new_fight_but_sealed_save_replays(tm
     assert arena_id not in reader.factory_arenas()
     loaded = reader._load_session(mid)
     assert canonical_sha256(loaded.engine.battlefield_document) == digest
-    assert loaded.verify()["status"] == reader.replay(mid)["status"] == "PASS"
+    assert replays(loaded)
     table = TabletopService(reader, tmp_path)
     state = table.state(mid)
     assert table.auto_step(mid, state["last_sequence"])["status"] == "COMMITTED"
     reloaded = CombatService(ROOT, tmp_path)
     assert canonical_sha256(reloaded._load_session(mid).engine.battlefield_document) == digest
-    assert reloaded._load_session(mid).verify()["status"] == reloaded.replay(mid)["status"] == "PASS"
+    assert replays(reloaded._load_session(mid))

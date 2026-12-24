@@ -26,6 +26,7 @@ from tests.ac_sheet_support import (
 from tests.h1_support import FOE as H1_FOE
 from tests.test_path_feature_statistics import BASELINE, _context
 from projector.path_feature_statistics import load_path_feature_statistic_formulas, resolve_armor_class
+from tests.persistence_support import replays
 
 
 @pytest.mark.parametrize('feature', [STONE_SKIN, DRAGON_SCALES, TEMPERED_FLESH])
@@ -144,4 +145,4 @@ def test_owner_store_shield_reaches_fight_admission_and_drop_reload(tmp_path):
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[aid]
     assert actor.armor_class + loaded.engine._ac_modifier(actor) == before - 2
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)

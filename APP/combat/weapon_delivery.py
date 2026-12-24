@@ -239,7 +239,21 @@ def triggered_melee_weapon(engine, actor, *, unarmed=False):
 
 def own_strike(engine, actor, strike):
     """The attack of the creature's own that a power is made with (an attack row's ``strike_with``): "weapon" its best
-    melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon."""
+    melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon, "other_form" its best
+    melee attack of another Weapon Form than its latest attack this turn, any other word its
+    best melee weapon of that kind ("blade"; words of event_filters.weapon_words), or its Unarmed Strike without one."""
+    if strike == "other_form":
+        from .carry import weapon_allowed
+        from .event_filters import weapon_form
+        own = [action for action in available_weapons(engine, actor).values() if weapon_allowed(engine, actor, action) is not False
+               and not action.parameters["typed"].get("range_ft") and weapon_form(action.parameters["typed"]) not in ("none", actor.turn_flags.get("weapon_form"))]
+        return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
+    if strike not in ("weapon", "unarmed", "ranged"):
+        from .event_filters import suits
+        own = [action for action in available_weapons(engine, actor).values()
+               if not action.parameters["typed"].get("range_ft") and suits(action.parameters["typed"], {strike})]
+        return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None) \
+            or triggered_melee_weapon(engine, actor, unarmed=True)
     if strike != "ranged":
         return triggered_melee_weapon(engine, actor, unarmed=strike == "unarmed")
     from .carry import weapon_allowed
@@ -249,16 +263,18 @@ def own_strike(engine, actor, strike):
     return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
 
 
-def with_own_strike(ctx, attack):
-    """The context of an attack inside a power, holding the weapon it is made with."""
+def with_own_strike(ctx, strike):
+    """The context of an attack inside a power, holding the weapon it is made with (``strike``: see own_strike)."""
     from dataclasses import replace
-    pick = own_strike(ctx.engine, ctx.actor, attack["strike_with"])
+    pick = own_strike(ctx.engine, ctx.actor, strike)
     if pick is None:
         return ctx
     own = pick.parameters["typed"]
-    typed = {**ctx.typed, "weapon": own["weapon"], "weapon_source_id": pick.source_definition_id, "reaction_range_ft": own.get("range_ft"),
+    typed = {**ctx.typed, "weapon": own["weapon"], "weapon_source": own.get("source"), "weapon_source_id": pick.source_definition_id, "reaction_range_ft": own.get("range_ft"),
              "numbers": {**(ctx.typed.get("numbers") or {}), "attack_bonus": int(own["numbers"].get("attack_bonus") or 0)}}
-    return replace(ctx, typed=typed, action=ctx.action.model_copy(update={"reach_ft": pick.reach_ft or 5, "range_ft": pick.range_ft}))
+    return replace(ctx, typed=typed, action=ctx.action.model_copy(update={
+        "reach_ft": pick.reach_ft or 5, "range_ft": pick.range_ft,
+        **({} if own.get("range_ft") else {"parameters": {**ctx.action.parameters, "range_from_action": pick.source_definition_id}})}))
 
 
 def is_weapon_hit(ctx, attack):

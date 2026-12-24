@@ -783,10 +783,19 @@
     "optional": true,
     "precondition": "",
     "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
+    "scope": "attack_or_aspect_technique",
     "source": "charge-review",
     "targets": [],
-    "when": "hit"
+    "when": "hit",
+    "scope_filter": {
+     "weapon_groups": [
+      "ranged_or_thrown"
+     ],
+     "attack_flags": [
+      "needle"
+     ],
+     "delivery": "ranged"
+    }
    },
    "activation": {
     "economy": "passive",
@@ -800,7 +809,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle": {
    "text_sha256": "f5fdd45ace4c1024b70f96825dd4ce8c540096bdd2b511d92faaeb129a0395c5",
@@ -1042,7 +1052,12 @@
     "kind": "instant"
    },
    "target": {
-    "text": "a Conductive target"
+    "text": "a Conductive target",
+    "kind": "creature",
+    "requires_mark": [
+     "Conductive",
+     "Charged"
+    ]
    },
    "automation_coverage": "FULL"
   },
@@ -1796,6 +1811,30 @@
            "cold",
            "piercing"
           ]
+         },
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": "any",
+          "choose": false,
+          "within_ft_of_first": 5,
+          "range_ft": 1000,
+          "range_from_user": false,
+          "sight": false,
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "cold",
+             "piercing"
+            ]
+           }
+          ]
          }
         ]
        }
@@ -1923,7 +1962,10 @@
     "limit": "none",
     "group": "",
     "precondition": "",
-    "damage_type": "thunder",
+    "damage_type": [
+     "thunder",
+     "lightning"
+    ],
     "effects": [],
     "range_ft": 90
    },

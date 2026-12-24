@@ -5,6 +5,7 @@ from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.r1i_service_support import fixture, OWNER, FOE, SECOND, force_ai_candidate
 from tests.r10_fixup_support import cast_sender, commit, fixed_dice
+from tests.persistence_support import replays
 
 INVISIBLE = 'tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility'
 TWIST = 'TAL_FATE_TWIST_OF_FATE'
@@ -77,7 +78,6 @@ def test_concealment_before_paid_fate_decision(tmp_path, monkeypatch, die, react
     else:
         assert not [r for r in loaded.engine.rolls if r.reason == 'REACTION_DIE' and r.actor_id == OWNER
                     and r.roll_id not in {v.roll_id for v in before.rolls}]
-    assert loaded.verify()['status'] == 'PASS'
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
 
 

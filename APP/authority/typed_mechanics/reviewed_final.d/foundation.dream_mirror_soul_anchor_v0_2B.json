@@ -35,7 +35,7 @@
      "type": "damage_modifier",
      "applies_to": "self",
      "formula": "pb+key",
-     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2098"
+     "evidence": "APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:2102"
     }
    ],
    "automation_coverage": "FULL"

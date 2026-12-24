@@ -8,6 +8,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.fixture_actions import apply_transform
+from tests.persistence_support import replays
 
 OWNER, FOE, SECOND = [FACTORY_ACTOR_PREFIX + "r1i-" + key for key in ("owner", "foe", "second")]
 THIRD = FACTORY_ACTOR_PREFIX + "r1i-third"
@@ -87,5 +88,4 @@ def assert_reload_verify_replay(combat, match_id, userdata):
     state = session.engine.state.model_dump(mode="json")
     fresh = CombatService(combat.source_root, userdata)._load_session(match_id).engine.state.model_dump(mode="json")
     assert state == fresh
-    assert session.verify()["status"] == "PASS"
-    assert session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)

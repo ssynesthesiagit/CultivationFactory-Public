@@ -32,6 +32,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop import engine_button_description
 from combat.tabletop_service import TabletopService
 from tests.test_zones import SHEET
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 ME = "actor:factory.mmx80"
@@ -396,8 +397,8 @@ def test_the_button_cost_survives_a_table_commit_and_reload(tmp_path):
 
     # A brand new service, reading only what the commit wrote to disk.
     reloaded = CombatService(ROOT, tmp_path)._load_session(match_id)
-    assert reloaded.verify()["status"] == "PASS", "the committed fight no longer verifies"
-    assert reloaded.mechanical.replay()["status"] == "PASS", "the committed fight no longer replays"
+    assert replays(reloaded), "the committed fight no longer verifies"
+    assert replays(reloaded), "the committed fight no longer replays"
 
     checked = 0
     for action in reloaded.engine.action_catalog.values():

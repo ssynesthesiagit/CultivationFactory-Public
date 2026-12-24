@@ -16,6 +16,7 @@ import pytest
 from combat.gate5_service import CombatService, CombatServiceError
 from tests.h1_support import ROOT
 from tests.hunt19_support import fight
+from tests.persistence_support import replays
 
 
 def _payload(candidate):
@@ -92,7 +93,7 @@ def test_a_commit_that_pauses_for_a_manual_reaction_commits_nothing(tmp_path):
     assert context
     reloaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert reloaded.engine.state.model_dump(mode="json") == before
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
 
     answers = [_answer_for(context)]
     committed = None
@@ -106,5 +107,5 @@ def test_a_commit_that_pauses_for_a_manual_reaction_commits_nothing(tmp_path):
     assert committed is not None and committed["match"]["match_id"] == mid
 
     reloaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    assert reloaded.mechanical.replay()["status"] == "PASS"
+    assert replays(reloaded)
     assert reloaded.engine.state.state_version != before["state_version"]

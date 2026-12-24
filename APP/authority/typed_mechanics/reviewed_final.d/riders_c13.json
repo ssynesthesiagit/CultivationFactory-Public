@@ -615,8 +615,8 @@
    ],
    "weapon_delivery": {
     "kind": "melee",
-    "family": null,
-    "special_attack": true
+    "special_attack": true,
+    "unarmed": true
    },
    "activation": {
     "economy": "action",

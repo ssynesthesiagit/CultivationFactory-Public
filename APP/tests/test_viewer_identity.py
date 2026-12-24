@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ElementTree
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 REAL_CASE = "real Willow commit and cold reload preserve distinct player roofs through production playback"
@@ -83,7 +84,7 @@ def test_real_willow_move_reload_and_two_player_views(tmp_path):
         after = table.state(mid, fog=True)
         position = next(row["position"] for row in after["presentation"]["actors"] if row["entity_id"] == mine)
         assert {key: position[key] for key in ("x", "y")} == path[-1]
-        assert cold._load_session(mid).mechanical.replay()["status"] == "PASS"
+        assert replays(cold._load_session(mid))
         steps.append({"before": before, "events": committed["events"], "after": after, "inside": inside})
 
     original = {path.relative_to(data): path.read_bytes() for path in data.rglob("*") if path.is_file()}

@@ -6,9 +6,34 @@
     {
      "kind": "speed_bonus",
      "ft": 10
+    },
+    {
+     "kind": "ignore_difficult"
     }
    ],
-   "keeps_compiling": true
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      },
+      {
+       "kind": "movement_speed_grant",
+       "mode": "swim",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      }
+     ],
+     "keeps_compiling": true
+    }
+   ]
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.sacral_soul_gate": {
    "block": "d20_rewrite",
@@ -41,6 +66,104 @@
          "kind": "until_end_of_your_next_turn"
         }
        }
+      ],
+      "success_against": [
+       [
+        "charmed",
+        "frightened",
+        "emotional_domination",
+        "dream",
+        "dream_sleep",
+        "possession",
+        "possessed"
+       ],
+       [
+        {
+         "type": "if_target_state",
+         "states": [
+          "within 60"
+         ],
+         "effects": [
+          {
+           "type": "menu",
+           "id": "spiritual_pressure",
+           "name": "Spiritual Pressure",
+           "label": "Choose one Spiritual Pressure effect",
+           "count": 1,
+           "cast_only": true,
+           "options": [
+            "Heavy Soul",
+            "Stilled Intent",
+            "Shaken Purpose",
+            "Repelled Heart",
+            "Opened Spirit"
+           ],
+           "default": [
+            "Heavy Soul"
+           ]
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "on": "walk",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "option": "Heavy Soul",
+           "menu": "spiritual_pressure"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "option": "Stilled Intent",
+           "menu": "spiritual_pressure"
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "attack",
+            "preview": {
+             "kind": "attack",
+             "group": "attack"
+            }
+           },
+           "on": "its next attack roll",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "option": "Shaken Purpose",
+           "menu": "spiritual_pressure"
+          },
+          {
+           "type": "held_at_distance",
+           "applies_to": "target",
+           "mode": "closer",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "option": "Repelled Heart",
+           "menu": "spiritual_pressure"
+          },
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "abilities": [
+             "INT",
+             "WIS",
+             "CHA"
+            ],
+            "against": [
+             "category:spirit_feature"
+            ]
+           },
+           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "option": "Opened Spirit",
+           "menu": "spiritual_pressure"
+          }
+         ]
+        }
+       ]
       ]
      }
     }
@@ -57,15 +180,20 @@
      ]
     },
     {
-     "kind": "save_advantage",
-     "abilities": [
-      "WIS",
-      "CHA",
-      "INT"
+     "kind": "reduction",
+     "damage_types": [
+      "PSYCHIC"
      ],
+     "amount": "pb",
+     "min_cl": 11
+    },
+    {
+     "kind": "save_advantage",
      "against": [
       "charmed",
-      "frightened"
+      "frightened",
+      "emotional_domination",
+      "identity"
      ]
     }
    ],
@@ -80,7 +208,17 @@
      "range_ft": 30,
      "against": [
       "charmed",
-      "frightened"
+      "frightened",
+      "madness",
+      "emotional_corruption",
+      "possession",
+      "possessed",
+      "identity_fracture",
+      "dream",
+      "dream_sleep",
+      "captivated",
+      "grief",
+      "despair"
      ],
      "op": "bonus",
      "bonus": [
@@ -106,7 +244,33 @@
      }
     }
    ],
-   "keeps_compiling": true
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "aura",
+     "while": "heart_opening",
+     "radius_ft": 10,
+     "name": "Heart Opening",
+     "inside": [
+      {
+       "id": "heart_opening",
+       "who": "ally",
+       "name": "Heart Opening",
+       "reading": "Advantage on saves against Charmed and Frightened.",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened"
+         ]
+        }
+       }
+      }
+     ],
+     "keeps_compiling": true
+    }
+   ]
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.crown_soul_gate": {
    "block": "d20_rewrite",
@@ -127,8 +291,7 @@
      "limit": "round",
      "while": "crown_opening"
     }
-   ],
-   "keeps_compiling": true
+   ]
   },
   "tianxia.tradition.spirit.well_of_hours.feature.ripple_of_before": {
    "block": "d20_rewrite",
@@ -158,13 +321,20 @@
         "type": "gain_resource",
         "applies_to": "self",
         "resource_id": "resource:named.time_debt",
-        "flat": 1,
-        "formula": "none"
+        "flat": 1
+       },
+       {
+        "type": "state",
+        "name": "debt_taken",
+        "applies_to": "self",
+        "duration": "special",
+        "label": "Time Debt gained or a Well feature used this turn"
        }
       ]
      }
     }
-   ]
+   ],
+   "keeps_compiling": true
   }
  }
 }

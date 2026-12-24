@@ -7,6 +7,7 @@ from here instead.
 """
 from combat.gate5_service import CombatService
 from tests.worker2_support import ROOT, act
+from tests.persistence_support import replays
 
 
 def settle(table, mid, cid, picks=None):
@@ -41,5 +42,5 @@ def turn(table, mid, actor):
 def reload(tmp_path, mid):
     """Reload the fight from disk, asserting the saved replay still verifies."""
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
     return loaded.engine

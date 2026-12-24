@@ -197,7 +197,8 @@
         }
        ]
       }
-     ]
+     ],
+     "on": "enemy"
     }
    ],
    "activation": {
@@ -252,7 +253,8 @@
        ],
        "duration": "until_start_of_next_turn"
       }
-     ]
+     ],
+     "only_one": "motion"
     },
     {
      "type": "on_event",
@@ -286,7 +288,8 @@
        ],
        "duration": "until_start_of_next_turn"
       }
-     ]
+     ],
+     "only_one": "motion"
     }
    ],
    "activation": {
@@ -696,7 +699,8 @@
         }
        ]
       }
-     ]
+     ],
+     "only_one": "motion"
     }
    ],
    "activation": {
@@ -951,7 +955,8 @@
         }
        ]
       }
-     ]
+     ],
+     "only_one": "motion"
     },
     {
      "type": "on_event",
@@ -966,7 +971,8 @@
        "dice": {
         "count": 2,
         "sides": 6
-       }
+       },
+       "inherit_damage_type": true
       },
       {
        "type": "spend_mark",
@@ -984,7 +990,7 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.one_breath_ten_thousand_steps_sovereign_burst": {
    "text_sha256": "bfae96c5f545f1957019c0aae8403d5a3ce644fd0ea4b41dd339844acc9734ee",
@@ -1062,7 +1068,8 @@
         }
        ]
       }
-     ]
+     ],
+     "on": "enemy"
     },
     {
      "type": "on_event",
@@ -1077,7 +1084,8 @@
        "melee": true,
        "at": "target"
       }
-     ]
+     ],
+     "on": "enemy"
     }
    ],
    "activation": {

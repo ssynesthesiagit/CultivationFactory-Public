@@ -29,8 +29,7 @@
           "climb_as_difficult_ground": false,
           "requires_owned_ids": []
         }
-      ],
-      "keeps_compiling": true
+      ]
     }
   }
 }

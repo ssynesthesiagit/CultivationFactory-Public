@@ -25,7 +25,7 @@ Every cultivator chooses **one Background** representing their mortal life befor
 
 ### 3. Dream-Touched *(Poor ×0.5)*
 - **Abilities:** WIS, CHA, INT | **Skills:** Insight, Perception | **Tools/Languages:** 1 language or dream/divination practice
-- **Aspect & Talent:** **Dreams *(Dormant)*** — choose 1 talent: *Dream Whisper*, *Dream Ward*, or *Shared Dream*
+- **Aspect & Talent:** **Dreams *(Dormant)*** — choose 1 talent: *Dream Whisper*, *Dream Ward*, or *Gentle Awakening*
 - **Equipment:** Soft travel clothes, dream journal, ink, sleeping mat, incense, anti-nightmare charm, 1 unexplained object
 - **Suggested Origins:** Dream Listener, Old Dream, Omen Sense, Half-Awake
 

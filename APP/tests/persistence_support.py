@@ -4,8 +4,10 @@ Also holds the synthetic refused-reaction session re-homed from
 tests/test_reaction_atomic.py (STRIP0A moved that file to reference/addons/;
 its remaining tests need stripped add-ons, this typed-data fixture does not).
 """
+from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -13,6 +15,8 @@ from combat.diagnostics import CombatGate1Error
 from combat.gate2_runtime_models import (
     ActionDefinition, ActionIntent, ActorTemplate, EconomyKind, ResourceDefinition,
 )
+from combat.gate3_reducer import canonical_state_document
+from combat.gate3_storage import Gate3Persistence
 from combat.gate4_persistence import Gate4Persistence
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +26,22 @@ def inventory(root: Path) -> dict[str, str]:
     """Snapshot saved file bytes so a read-only test can detect an accidental write."""
     return {path.relative_to(root).as_posix(): sha256(path.read_bytes()).hexdigest()
             for path in sorted(root.rglob("*")) if path.is_file()}
+
+
+def played_again(session) -> dict:
+    """The saved fight as its steps give it, played from the start."""
+    return session.persistence.history_boundaries(session.match_id)["boundaries"][-1]["state"]
+
+
+def replays(session) -> bool:
+    return played_again(session) == canonical_state_document(session.engine.state)
+
+
+@contextmanager
+def stopped_halfway():
+    """The program is killed after a step is written down and before it is played."""
+    with patch.object(Gate3Persistence, "execute_recorded_intent", side_effect=KeyboardInterrupt), pytest.raises(KeyboardInterrupt):
+        yield
 
 
 def end_turn(session) -> None:
@@ -94,5 +114,5 @@ def intent_for(candidate, intent_id="test:atomic.late_intent"):
 def submit_refused(session, intent):
     """Submit expecting the whole action to be refused with a stated reason."""
     with pytest.raises(CombatGate1Error) as refused:
-        session.submit_intent(intent, primary_decision_record=None, reaction_provider=None, for_ai=False)
+        session.submit_intent(intent, primary_decision_record=None, reaction_provider=None)
     assert "refus" in str(refused.value).lower()

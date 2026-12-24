@@ -4,23 +4,10 @@
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down#beat_down": {
    "text_sha256": "fe971bb306a22520e3174be034d91264ad4264754ed35c5f249371e25a30d399",
    "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "Exertion",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "named",
-    "source": "model_v2",
-    "targets": [
-     "Batter"
-    ],
-    "when": "use"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
-    "modifies": "Batter",
+    "modifies": null,
     "requirement": null,
     "source": "model_v2",
     "trigger": null
@@ -31,7 +18,21 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_BERSERKER_BATTER",
+      "TAL_BERSERKER_BONE_BREAKER",
+      "TAL_BERSERKER_LEG_SMASHER",
+      "TAL_BERSERKER_BELL_RINGER",
+      "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION",
+      "tianxia.talent.berserker.heavy_swing_exertion",
+      "tianxia.talent.berserker.the_blow_heaven_refused_to_receive"
+     ],
+     "turns": 2
+    }
+   ]
   },
   "TAL_BERSERKER_BERSERK": {
    "text_sha256": "f315c93eace2c05a5dd8363669a415c0d0adc0c3b77292c7c94de772e45074a1",

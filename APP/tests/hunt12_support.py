@@ -6,6 +6,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet, script
 from tests.lock2_support import act
 from tests.iron_fist_support import answering_iron_fist  # Iron Fist damage-type question (L45)
+from tests.persistence_support import replays
 
 ME, FOE = "actor:factory.fix12", "actor:factory.fix12-foe"
 STAMINA = "resource:core.stamina"
@@ -62,7 +63,7 @@ def send(combat, table, mid, chosen, answers=(), *, auto=False):
 
 def reload(tmp_path, mid):
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     return loaded.engine
 
 

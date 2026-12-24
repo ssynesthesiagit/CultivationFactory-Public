@@ -10,6 +10,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, ME, duel
 from tests.test_lock10_flight_movement import grant
 from tests.test_save_reload_equivalence import _install_factory
+from tests.persistence_support import replays
 
 
 def p(x, y, z=0):
@@ -95,7 +96,7 @@ def test_table_fog_creature_and_ai_sight_use_height_after_commit_and_cold_reload
     assert target_knowledge.can_see(loaded.engine, viewer, target) == visible
     known = target_knowledge.knowledge(loaded.engine, viewer, target)
     assert bool(known and known.mode == "DIRECT") == visible
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize("bottom,height,visible", [(0, 8, False), (10, 5, True)])
@@ -143,7 +144,7 @@ def test_table_descent_uses_short_projection_in_menu_commit_and_reload(tmp_path)
     assert loaded.engine.state.actors[viewer_id].position == p(5, 4)
     event = next(e for e in reversed(loaded.engine.events) if e.event_type == "MOVEMENT_COMMITTED")
     assert event.payload["path"] == [cell.model_dump(mode="json") for cell in path]
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_spatial_safety_selector_compares_with_short_projected_default():

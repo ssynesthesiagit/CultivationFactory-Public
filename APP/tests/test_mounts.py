@@ -17,6 +17,7 @@ from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyK
 from combat import mounts
 from tests import review_sw_beastmastery_support as bm
 from tests.generic_reactions_support import FOE, foe_bundle
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -326,7 +327,7 @@ def test_a_saved_mounted_fight_reloads_with_its_2x2_mount_and_replays(tmp_path):
     assert reloaded.engine.state.actors[MOUNT].position == e.state.actors[MOUNT].position
     assert mounts.mount_of(reloaded.engine, reloaded.engine.state.actors[ME]) is None
     reloaded.engine._assert_invariants()
-    assert reloaded.verify()["status"] == "PASS"
+    assert replays(reloaded)
     assert not [text for text in riders(reloaded.engine) if " failed: " in text]
 
 

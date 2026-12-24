@@ -176,10 +176,10 @@ def placement_legal(engine, actor, destination, mode, *, observed=False):
     """End in an owned medium with the shared, scoped endpoint permissions."""
     capability = profile(engine, actor, mode)
     footprint = engine._footprint(actor)
-    from .creature_passage import endpoint_volumes
+    from .creature_passage import endpoint_volumes, own_grid
     occupied = endpoint_volumes(engine, actor, observed=observed)
     if capability is None:
-        return engine.grid.volume_legal(destination, footprint=footprint, occupied_cells=occupied)
+        return own_grid(engine, actor).volume_legal(destination, footprint=footprint, occupied_cells=occupied)
     from .falling import supported as ordinary_support
     return ((not destination.z or supported(engine, actor, destination, capability)
              or ordinary_support(engine, actor, destination))
@@ -279,12 +279,26 @@ def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
     if target is None:
         return
     center = Position.model_validate(eff["center"]) if eff.get("center") else target.position
+    if eff.get("two_if_large") and not eff.get("center") and engine._footprint(target).width_cells > 1:
+        for cell in engine._actor_cells(target)[:2]:
+            terrain_patch(ctx, {**eff, "center": {"x": cell[0], "y": cell[1], "z": center.z}, "square": True})
+        return
     if eff.get("within_ft") or eff.get("inside"):
         center = free_square(ctx, eff, center)
         if center is None:
             return
     radius = int(eff.get("radius_ft") or 0)
-    if radius:
+    if eff.get("of_wall"):  # that many feet of the wall fall open, and the rubble lies ``radius_ft`` around
+        solid = sorted(engine.grid.blocked, key=lambda cell: (max(abs(cell[0] - center.x), abs(cell[1] - center.y)), cell))
+        gap = solid[:eff["of_wall"] // engine.grid.square_size_ft]
+        if eff.get("through"):  # a tunnel: straight on from that square, away from its user
+            dx, dy = center.x - ctx.actor.position.x, center.y - ctx.actor.position.y
+            step = ((dx > 0) - (dx < 0), 0) if abs(dx) >= abs(dy) else (0, (dy > 0) - (dy < 0))
+            gap = [cell for n in range(len(gap)) if (cell := (center.x + n * step[0], center.y + n * step[1])) in engine.grid.blocked]
+        around = {(cell.x, cell.y) for x, y in gap for cell in engine.grid.cells_in_radius(Position(x=x, y=y), radius // engine.grid.square_size_ft)}
+        cells = tuple(Position(x=x, y=y) for x, y in sorted({*gap, *(around - engine.grid.blocked)}))
+        eff = {**eff, "opens_walls": [list(cell) for cell in gap]}
+    elif radius:
         cells = zones._cells(engine, center, {"shape": "sphere", "size_ft": radius})
     else:
         cells = (center,) if eff.get("square") or center is not target.position else tuple(engine.grid.footprint_cells(center, engine._footprint(target.entity_id)))
@@ -299,7 +313,8 @@ def terrain_patch(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
-    """The empty square the owner picks for a patch: ``within_ft`` of the creature it is about, or ``inside`` one of the owner's areas."""
+    """The empty square the owner picks for a patch: ``within_ft`` of the creature it is about, or ``inside`` one of the owner's
+    areas. ``of_wall``: a square of the map's own walls instead."""
     from . import zones
     from .gate2_engine import MOVE_QUESTION, _legal_center
     from .needle import cell_id
@@ -310,7 +325,8 @@ def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
         else engine.grid.cells_in_radius(near, eff["within_ft"] // engine.grid.square_size_ft)
     filled = {cell for other in engine.state.actors.values() if other.active for cell in engine._actor_cells(other)}
     mine = {(cell.x, cell.y) for zone in zones.owned(engine, owner, str(eff["name"]).lower()) for cell in zone.affected_cells}
-    free = {cell_id(cell): cell for cell in known if (cell.x, cell.y) not in filled | mine and _legal_center(engine, cell)}
+    free = {cell_id(cell): cell for cell in known if (cell.x, cell.y) not in filled | mine
+            and ((cell.x, cell.y) in engine.grid.blocked if eff.get("of_wall") else _legal_center(engine, cell))}
     if not free:
         return None
     chosen = pick(engine, owner, MOVE_QUESTION + "ground", str(eff["name"]), sorted(free), subject=owner, optional=False,
@@ -318,6 +334,22 @@ def free_square(ctx: Any, eff: dict[str, Any], near: Any) -> Any:
                   labels={key: f"{eff['name']} at {cell.x},{cell.y}" for key, cell in free.items()},
                   trigger=f"{ctx.action.display_name}: where the {eff['name']} goes", prompt_context={"action_name": ctx.action.display_name})
     return free[chosen[0]]
+
+
+def break_through(ctx: Any, cell: Any) -> bool:
+    """Whatever solid thing fills this square gives way: a raised wall loses that section, the map's own wall falls open."""
+    from . import effect_cover
+    from .terrain_patches import create_patch
+
+    engine = ctx.engine
+    if found := effect_cover.section_at(engine, cell):
+        effect_cover._damage(engine, *found, effect_cover.hit_points_left(*found), ctx.source, "BLUDGEONING")
+    elif (cell.x, cell.y) in engine.grid.blocked:
+        create_patch(engine, owner_id=ctx.actor.entity_id, source=ctx.source, center=cell, radius_ft=0, cells=(cell,), numbers=ctx.numbers,
+                     effect={"name": "Rubble", "difficult": "all", "opens_walls": True})
+    else:
+        return False
+    return (cell.x, cell.y) not in engine.grid.blocked
 
 
 def if_target(ctx: Any, eff: dict[str, Any]) -> None:
@@ -383,6 +415,21 @@ def _on(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
     return True
 
 
+def stilled(owner: Any, source: str) -> bool:
+    """Whether a condition on the owner stills what this ability sends out (rule ``auras_off``: words of the abilities' names)."""
+    from .typed_executor import condition_rules
+
+    return any(word in source.lower() for rule in condition_rules(owner) for word in rule.get("auras_off") or ())
+
+
+def commands(engine: Any, who: Any) -> bool:
+    """Whether the creature leads others: a war standard's aura is up around it, or a creature of its own fights for it."""
+    from .summons import owned_by
+
+    return any(zone.owner_id == who.entity_id and "warleader" in zone.source_definition_id.lower() for zone in aura_zones(engine)) \
+        or any(one.active for one in owned_by(engine, who.entity_id))
+
+
 def aura_zones(engine: Any) -> list[Any]:
     rows = _aura_rows(engine)
     if not rows:
@@ -395,7 +442,7 @@ def aura_zones(engine: Any) -> list[Any]:
     out = []
     for actor_id, row in rows:
         owner = engine.state.actors.get(actor_id)
-        if owner is None or not _on(engine, owner, row):
+        if owner is None or not _on(engine, owner, row) or stilled(owner, str(row.get("feature_id"))):
             continue
         reach = max([int(row["radius_ft"]), *(feet for state, feet in row.get("radius_while") or () if _in_state(engine, owner, owner, state))])
         key = (actor_id, row.get("feature_id"), row.get("name"), reach, owner.position.x, owner.position.y)

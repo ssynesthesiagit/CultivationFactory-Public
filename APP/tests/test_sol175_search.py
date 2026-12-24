@@ -9,6 +9,7 @@ from combat.gate4_policy import PolicyLibrary
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.test_hidden_targeting import table_fight, turn, LEFT, RIGHT, ROOT
+from tests.persistence_support import replays
 
 
 def context(engine):
@@ -69,7 +70,7 @@ def test_search_commits_and_reloads_then_normal_combat_resumes(tmp_path):
     assert moved and e.state.actors[LEFT].position != start
     assert target_knowledge.located(e, e.state.actors[LEFT], e.state.actors[RIGHT])
     assert context(e).search_move_candidate_id is None
-    assert combat._load_session(mid).verify()['status'] == 'PASS'
+    assert replays(combat._load_session(mid))
 
 
 @pytest.mark.parametrize('disconnected', [False, True])
@@ -199,7 +200,7 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     c = context(e)
     continued = next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)
     assert continued.destination != Position(x=15, y=11), 'An investigated sighting must stay cleared after leaving and reloading'
-    assert combat._load_session(mid).verify()['status'] == 'PASS'
+    assert replays(combat._load_session(mid))
 
 
 def test_same_coordinate_sighting_is_renewed_after_table_commit_and_reload(tmp_path):
@@ -248,7 +249,7 @@ def test_same_coordinate_sighting_is_renewed_after_table_commit_and_reload(tmp_p
                      state['last_sequence'])['status'] == 'COMMITTED'
     fresh = CombatService(ROOT, tmp_path)
     assert fresh._load_session(mid).engine.state.actors[LEFT].position == Position(x=15, y=11)
-    assert fresh._load_session(mid).verify()['status'] == 'PASS'
+    assert replays(fresh._load_session(mid))
 
 
 @pytest.mark.parametrize('evidence', ['observations_after', 'redacted_event'])

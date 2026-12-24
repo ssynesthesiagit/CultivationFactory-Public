@@ -456,6 +456,157 @@
      ]
     },
     {
+     "label": "Focused: Healing, one more die per extra tag",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       },
+       {
+        "resource": "prepared_talisman",
+        "amount": 1,
+        "amount_max_formula": "pb",
+        "per_unit": {
+         "count": 1,
+         "sides": 8
+        }
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "allies_in_area",
+       "dice": {
+        "count": 1,
+        "count_formula": null,
+        "sides": 8,
+        "bonus": null,
+        "bonus_formula": null
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [],
+       "ability": "int",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "origin": "model_v2",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         16,
+         3,
+         8
+        ],
+        [
+         17,
+         99,
+         4,
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Focused: Demon-Subduing, one more die per extra tag",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       },
+       {
+        "resource": "prepared_talisman",
+        "amount": 1,
+        "amount_max_formula": "pb",
+        "per_unit": {
+         "count": 1,
+         "sides": 8
+        }
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "if_creature_kind",
+       "applies_to": "creatures_in_area",
+       "kinds": [
+        "fiend",
+        "undead",
+        "demon",
+        "possessing entity"
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant",
+            "force"
+           ],
+           "dice": {
+            "count": 6,
+            "sides": 8
+           },
+           "duration": "instant"
+          },
+          {
+           "type": "rider_repeat_group",
+           "name": "Demon-Subduing Tag",
+           "duration": "until_removed",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "restrained",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "repeat_save": {
+              "ability": "CHA",
+              "when": "end"
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "cannot_teleport",
+             "applies_to": "target",
+             "duration": "until_removed"
+            },
+            {
+             "type": "deny_invisible",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ]
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    },
+    {
      "label": "Layered: up to three formulae",
      "cost": [
       [

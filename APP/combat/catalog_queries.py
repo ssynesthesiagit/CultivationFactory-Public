@@ -16,7 +16,7 @@ facts, so one pass shares them between a knowledge-only and a full-roster query.
 """
 import operator
 
-from .read_queries import invariant_memo
+from .read_queries import shared_query
 
 
 def owned_actions(engine, owner_id):
@@ -41,11 +41,10 @@ def catalog_fact(engine, name, compute):
     tells facts apart. The version is the catalog object, every action object and
     the state's revision, so a replaced action, an unrecorded catalog edit and a
     recorded change all rebuild it. The version check runs once per candidate
-    pass (invariant_memo), else once per call. Callers must not mutate the
+    pass or read frame (shared_query), else once per call. Callers must not mutate the
     returned value.
     """
-    entry = invariant_memo(engine, ('catalog_index',),
-                           lambda: _catalog_index(engine), observation=False)
+    entry = shared_query(engine, ('catalog_index',), lambda: _catalog_index(engine))
     facts = entry[4]
     if name not in facts:
         facts[name] = compute(entry[0])

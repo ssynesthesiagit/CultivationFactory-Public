@@ -590,7 +590,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.blast_type_refinements#break_the_guard": {
    "text_sha256": "ab864881817863279e74bd2446a04cdb79519c3ac2f7e1f64f0f60e4bdd0cce4",
@@ -1809,85 +1809,341 @@
     "kind": "feet",
     "feet": 30
    },
-   "area": {
-    "shape": "cube",
-    "size_ft": 5,
-    "printed_recipient_seal": {
-     "inclusive": false,
-     "other_creatures": false,
-     "chosen": false,
-     "payload_scopes": {
-      "4f9bb35d0b2f000338b8dce64e6c99e30a1d7fe48ec3a8e752324b3440542947": "hostile"
-     },
-     "cues": {
-      "enemy": false,
-      "allies": false,
-      "choice": false,
-      "in_area": false,
-      "self": false
-     }
-    },
-    "recipients": "all",
-    "harmful_recipients": "all"
-   },
-   "effects": [
-    {
-     "type": "save",
-     "applies_to": "creatures_in_area",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         8
-        ],
-        [
-         5,
-         9,
-         2,
-         8
-        ],
-        [
-         10,
-         14,
-         3,
-         8
-        ],
-        [
-         15,
-         40,
-         4,
-         8
-        ]
-       ],
-       "formula": "key_ability_modifier",
-       "damage_types": [
-        "force"
-       ]
-      }
-     ],
-     "on_success": [
-      {
-       "type": "half_damage",
-       "applies_to": "target",
-       "paid_cp": true
-      }
-     ]
-    }
-   ],
+   "area": null,
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Burst",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "paid_cp": true
+        }
+       ]
+      }
+     ],
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "recipients": "all",
+      "harmful_recipients": "all"
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
+    },
+    {
+     "label": "Condense a Sealed Pearl",
+     "range": {
+      "kind": "self"
+     },
+     "area": null,
+     "effects": [
+      {
+       "type": "state",
+       "name": "sealed_pearl",
+       "label": "Sealed Pearl in hand",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ],
+   "while_active": [
+    {
+     "name": "Throw the Sealed Pearl",
+     "state": "sealed_pearl",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "recipients": "all",
+      "harmful_recipients": "all"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "paid_cp": true
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.sealed_pearl"
+      }
+     ]
+    },
+    {
+     "name": "Sling the Sealed Pearl",
+     "state": "sealed_pearl",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "recipients": "all",
+      "harmful_recipients": "all"
+     },
+     "activation": {
+      "requires_weapon": "tianxia.mortal.weapon.dan_gong"
+     },
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "creatures_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "paid_cp": true
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.sealed_pearl"
+      }
+     ]
+    },
+    {
+     "name": "Set the Sealed Pearl as a mine",
+     "state": "sealed_pearl",
+     "economy": "action",
+     "range": {
+      "kind": "feet",
+      "feet": 5
+     },
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "recipients": "all",
+      "harmful_recipients": "all"
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Sealed Pearl",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       },
+       "difficult": false,
+       "obscured": false,
+       "trap": {
+        "reach_ft": 5
+       },
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "any",
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               8
+              ],
+              [
+               5,
+               9,
+               2,
+               8
+              ],
+              [
+               10,
+               14,
+               3,
+               8
+              ],
+              [
+               15,
+               40,
+               4,
+               8
+              ]
+             ],
+             "formula": "key_ability_modifier",
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target",
+             "paid_cp": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.sealed_pearl"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain": {
    "options": null,
@@ -2441,7 +2697,10 @@
      "type": "state",
      "name": "ruin_tempered_armament",
      "label": "Ruin-Tempered Armament",
-     "applies_to": "self"
+     "applies_to": "self",
+     "attack_types": [
+      "force"
+     ]
     },
     {
      "type": "on_event",
@@ -2483,9 +2742,7 @@
          6
         ]
        ],
-       "damage_types": [
-        "force"
-       ]
+       "inherit_damage_type": true
       }
      ]
     }
@@ -2511,7 +2768,7 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.destruction.blast_shapes#returning_calamity": {
    "text_sha256": "271642fe6ea0d159982bcfb5afc468accb9bc7c33acdf47cc7877f7ad4c7d2b2",

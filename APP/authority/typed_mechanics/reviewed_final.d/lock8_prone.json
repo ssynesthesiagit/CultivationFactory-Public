@@ -3,22 +3,142 @@
  "mechanics": {
   "tianxia.subpath.qi.kiai_master.feature.commanding_voice": {
    "text_sha256": "bb4878702e511cf08874d5e4384726d14ed42adc6f6dce3e7f0163b0c66dea7a",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "imperial_presence",
+       "applies_to": "self",
+       "condition_data": {
+        "label": "Commanding Voice: Persuasion and Intimidation",
+        "rule": {
+         "check_bonus": {
+          "Persuasion": "proficiency",
+          "Intimidation": "proficiency"
+         }
+        }
+       },
+       "duration": "until_removed"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "any",
+     "mark": "Commanded to Approach",
+     "name": "Commanded to Approach",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Commanded to Approach",
+       "applies_to": "target"
+      },
+      {
+       "type": "compelled_walk",
+       "direction": "toward",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_turn_start",
+     "by": "any",
+     "mark": "Commanded to Flee",
+     "name": "Commanded to Flee",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Commanded to Flee",
+       "applies_to": "target"
+      },
+      {
+       "type": "compelled_walk",
+       "direction": "away",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
    "options": [
+    {
+     "label": "Approach",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Commanded to Approach",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ],
+     "target": {
+      "kind": "any_creature"
+     }
+    },
+    {
+     "label": "Flee",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Commanded to Flee",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ],
+     "target": {
+      "kind": "any_creature"
+     }
+    },
     {
      "label": "Halt",
      "effects": [
       {
        "type": "save",
-       "applies_to": "target",
        "ability": "wis",
-       "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "speed",
-         "applies_to": "target",
          "flat": 0,
          "becomes": 0,
+         "applies_to": "target",
          "expires_on": "END_OF_HOLDER_NEXT_TURN"
         },
         {
@@ -35,27 +155,29 @@
         }
        ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "any_creature"
+     }
     },
     {
      "label": "Kneel",
      "effects": [
       {
        "type": "save",
-       "applies_to": "target",
        "ability": "wis",
-       "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
          "type": "condition",
-         "applies_to": "target",
-         "condition": "prone"
+         "condition": "prone",
+         "applies_to": "target"
         },
         {
          "type": "cannot_stand",
+         "label": "Kneel: cannot stand",
          "applies_to": "target",
-         "expires_on": "END_OF_HOLDER_NEXT_TURN",
-         "label": "Kneel: cannot stand"
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
         }
        ],
        "on_success": [
@@ -66,25 +188,39 @@
         }
        ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "any_creature"
+     }
     },
     {
      "label": "Release",
      "effects": [
       {
        "type": "save",
-       "applies_to": "target",
        "ability": "wis",
-       "dc": "technique_save_dc",
+       "applies_to": "target",
        "on_fail": [
         {
-         "type": "condition",
-         "condition": "disarmed",
+         "type": "drop_item",
+         "all": true,
          "applies_to": "target"
         },
         {
          "type": "release_grapple",
          "applies_to": "target"
+        },
+        {
+         "type": "condition",
+         "condition": "hands_open",
+         "condition_data": {
+          "label": "Release: it cannot pick up what it dropped",
+          "rule": {
+           "no_pick_up": true
+          }
+         },
+         "applies_to": "target",
+         "expires_on": "END_OF_HOLDER_NEXT_TURN"
         }
        ],
        "on_success": [
@@ -95,7 +231,43 @@
         }
        ]
       }
-     ]
+     ],
+     "target": {
+      "kind": "any_creature"
+     }
+    },
+    {
+     "label": "Strike",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "with_reaction",
+         "by": "target",
+         "effects": [
+          {
+           "type": "granted_weapon_attack",
+           "by": "target",
+           "unarmed": "too"
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ],
+     "target": {
+      "kind": "any_creature"
+     }
     }
    ],
    "activation": {
@@ -126,7 +298,7 @@
    "target": {
     "text": "One creature that can hear and understand you"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

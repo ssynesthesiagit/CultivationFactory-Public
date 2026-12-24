@@ -116,7 +116,48 @@ def route(engine, actor, target, supplied_action=None):
     bound=frame.get('bound')
     if bound and bound.get('target_id')==target.entity_id and bound.get('route'):
         return bound['route']
-    return None  # no engine rule supplies an unbound route
+    return bent(engine,actor,target,frame['action'])
+
+
+def bent(engine, actor, target, action):
+    """The shortest way round what stands between them for a ranged weapon attack of one whose shots bend (condition rule
+    ``bends``: how often), turning at most 90 degrees at the corners of walls. None: the straight way is open, or no way is."""
+    from .attack_reach import maximum
+    from .effect_cover import rays
+    from .typed_executor import condition_rules
+
+    typed=(action.parameters or {}).get('typed') or {}
+    bends=max((row.get('bends') or 0 for row in condition_rules(actor)),default=0)
+    if not bends or not typed.get('weapon') or int(typed.get('range_ft') or 0)<=5:
+        return None
+    clear=lambda a,b: engine.grid.line_of_sight(a,b) and next(rays(engine,(a,),(b,),purpose='effect'),None) is not None
+    start,end=actor.position,target.position
+    if clear(start,end):
+        return None
+    walls={*engine.grid.blocked,*engine.grid.opaque}
+    walls|={(cell.x,cell.y) for zone in engine.state.zones.values() if zone.active and zone.trigger_profile.get('wall') for cell in zone.affected_cells}
+    free=lambda x,y: 0<=x<engine.grid.width and 0<=y<engine.grid.height and (x,y) not in walls
+    corners=sorted({(x+dx,y+dy) for x,y in walls for dx in (-1,1) for dy in (-1,1) if free(x+dx,y+dy) and free(x+dx,y) and free(x,y+dy)})
+    corners=[Position(x=x,y=y,z=start.z) for x,y in corners]
+    turns=lambda a,b,c: (b.x-a.x)*(c.x-b.x)+(b.y-a.y)*(c.y-b.y)>=0
+    feet=lambda path: sum(engine.grid.distance_ft(a,b) for a,b in zip(path,path[1:]))
+    far=maximum(engine,actor,action)
+    paths=[(start,)]
+    for _ in range(bends):
+        longer={}
+        for path in paths:
+            for corner in corners:
+                if corner in path or len(path)>1 and not turns(path[-2],path[-1],corner) or not clear(path[-1],corner):
+                    continue
+                way=(*path,corner)
+                if feet(way)<=far and (corner not in longer or feet(way)<feet(longer[corner])):
+                    longer[corner]=way
+        ends=[(*path,end) for path in longer.values() if turns(path[-2],path[-1],end) and clear(path[-1],end)]
+        ends=[path for path in ends if feet(path)<=far]
+        if ends:
+            return {'path':[point.model_dump(mode='json') for point in min(ends,key=feet)],'label':'The shot bends round what stands in the way.'}
+        paths=list(longer.values())
+    return None
 
 
 def length(engine,row):
@@ -137,7 +178,8 @@ def long_range_shot(engine, actor, target, typed):
     if not typed.get('long_range_ft'):
         return None
     distance = attack_distance(engine, actor, target)
-    normal = int(typed.get('range_ft') or 0)
+    from .attack_reach import farther
+    normal = int(typed.get('range_ft') or 0) + farther(engine, actor)
     if distance > normal:
         return distance, normal, typed['long_range_ft']
     return None

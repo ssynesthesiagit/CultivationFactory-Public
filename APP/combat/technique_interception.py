@@ -275,11 +275,17 @@ def apply(ctx: Any, row: dict) -> None:
 
 
 def lessen(ctx: Any, row: dict) -> None:
-    """The technique being answered arrives incomplete: without conditions (``no_conditions``), for no more than a round
-    (``one_round``), or easier to resist (``save_mode``)."""
+    """The technique being answered arrives incomplete: without conditions (``no_conditions``) or damage (``no_damage``), for no more than a round
+    (``one_round``), easier to resist (``save_mode``), without its effects of these kinds (``without``; ``brief``: only those that
+    last no longer than a round), with half their feet (``half_feet``), or past the creature
+    that this row chose (``spares``)."""
     if row.get('save_mode'):
         apply(ctx, {'save_mode': row['save_mode']})
-    incoming = ctx.engine._typed_pending_technique['context'].typed
+    flight = ctx.engine._typed_pending_technique['context']
+    if row.get('spares'):
+        flight.targets[:] = [t for t in flight.targets if t is not ctx.target]
+        return
+    incoming = flight.typed
     incoming['effects'] = lessened(incoming.get('effects') or [], row)
     if row.get('one_round'):
         incoming.update(_brief(incoming))
@@ -295,7 +301,6 @@ def give_back(ctx: Any) -> None:
 
 
 ONE_ROUND = {'kind': 'rounds', 'amount': 1, 'concentration': False}
-_HINDRANCES = {'condition', 'ongoing', 'mark', 'disadvantage', 'reaction_denied', 'speed', 'vulnerability', 'healing_reduction', 'roll_modifier'}
 
 
 def lasts(duration: Any) -> bool:
@@ -318,14 +323,22 @@ def _brief(held: dict) -> dict:
 def lessened(effects: list, row: dict) -> list:
     """A copy of the technique's effects as they arrive: without what they would hinder a creature with (``no_conditions``),
     or with nothing that outlasts a round (``one_round``)."""
+    from .typed_executor import HINDRANCES
+
     made = []
     for effect in effects:
         if not isinstance(effect, dict):
             made.append(effect)
             continue
-        if row.get('no_conditions') and effect.get('type') in _HINDRANCES and effect.get('applies_to') != 'self':
+        if row.get('no_damage') and effect.get('type') in ('damage', 'extra_damage'):
+            continue
+        if row.get('no_conditions') and effect.get('type') in HINDRANCES and effect.get('applies_to') != 'self':
+            continue
+        if effect.get('type') in row.get('without', ()) and not (row.get('brief') and lasts(effect.get('duration'))):
             continue
         effect = {name: lessened(value, row) if isinstance(value, list) else value for name, value in effect.items()}
+        if effect.get('type') in row.get('half_feet', ()):
+            effect['distance_ft'] = int(effect['distance_ft']) // 2
         if row.get('one_round'):
             effect.update(_brief(effect))
             if effect.get('expires_on') in ('CONCENTRATION_END', 'END_OF_SCENE', 'UNTIL_REMOVED'):

@@ -155,15 +155,18 @@ STATE = 'condition:typed.resource_capacity'
 
 
 def grant(ctx, spec):
-    """Positive capacity only; independent sources stack; a source is idempotent.
+    """Independent sources stack; a source is idempotent. With ``lose`` the ``bonus`` lowers the maximum, and ``applies_to`` "target"
+    names whose pool it is ("cp": whichever pool of Cultivation Points it has).
 
     An anchor row grows the maximum only while that named anchor condition is
     held and is withdrawn when it goes; a counted duration row with no anchor
     is the ordinary timed grant. The removal snapshot supplies the original base
     even when no grants remain.
     """
-    actor, engine = ctx.actor, ctx.engine
-    pool = spec['resource_id']
+    from .typed_executor import pool_of
+
+    actor, engine = ctx.target if spec.get('applies_to') == 'target' else ctx.actor, ctx.engine
+    pool = pool_of(actor, spec['resource_id'])
     anchor = spec.get('anchor')
     if anchor:
         amount = int(spec['amount'])
@@ -175,7 +178,7 @@ def grant(ctx, spec):
         # Timed grant: the printed duration decides, and it must be one the engine removes.
         if pool not in actor.resource_maximums:
             raise ValueError('A temporary capacity grant requires an existing pool')
-        amount = ctx.formula(spec['bonus'])
+        amount = ctx.formula(spec['bonus']) * (-1 if spec.get('lose') else 1)
         from .typed_executor import effect_expiry
         expiry = effect_expiry(ctx, spec, actor, condition=True)
         if not expiry:
@@ -189,7 +192,7 @@ def grant(ctx, spec):
         expires_on, label = 'UNTIL_REMOVED', f'Maximum {resource_name(pool)} increases by {amount} while its source is active'
     else:
         expires_on = expiry
-        label = f'Maximum {resource_name(pool)} +{amount} for the duration'
+        label = f'Maximum {resource_name(pool)} {amount:+d}' + (' for the duration' if expiry != 'UNTIL_REMOVED' else '')
     data = {'resource_id': pool, 'amount': amount, 'base': base, 'label': label}
     if anchor:
         data['anchor'] = anchor

@@ -24,7 +24,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fd982e435459c003313cbdba5dc1b50c353f384f106e71afa9d5116a8eab1d44",
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "insight.red-execution-discipline": {
    "effects": [
@@ -349,6 +349,19 @@
          },
          "on": "checks against forced movement and being knocked Prone",
          "duration": "one_minute"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "save",
+          "against": [
+           "forced_movement",
+           "prone"
+          ]
+         },
+         "on": "saving throws against forced movement and being knocked Prone",
+         "duration": "one_minute"
         }
        ]
       },
@@ -515,7 +528,73 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8319e4ea1443edf790783d90f1ea7dd5d8b713e59452df2315f98953ae3ae4d1",
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "from_cl": 12,
+     "of": [
+      "insight.restorative-circulation"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "on_event",
+        "event": "healed",
+        "by": "self",
+        "own_turn": true,
+        "on": "team",
+        "subject": "down",
+        "limit": "once_per_turn",
+        "once_group": "restorative_circulation",
+        "effects": [
+         {
+          "type": "recovery_bonus",
+          "applies_to": "target",
+          "formula": "2*pb"
+         }
+        ]
+       },
+       {
+        "type": "on_event",
+        "event": "healed",
+        "by": "self",
+        "own_turn": true,
+        "on": "team",
+        "limit": "once_per_turn",
+        "effects": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "unwounded"
+          ],
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "pb"
+           }
+          ]
+         },
+         {
+          "type": "if_target_state",
+          "states": [
+           "wounded"
+          ],
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "formula": "pb"
+           }
+          ]
+         }
+        ],
+        "once_group": "restorative_circulation"
+       }
+      ]
+     }
+    }
+   ]
   },
   "insight.shared-breath-method": {
    "effects": [],

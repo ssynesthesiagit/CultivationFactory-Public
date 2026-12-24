@@ -13,6 +13,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from combat import life_state
 from tests.h1_support import ROOT, sheet, duel, ME, FOE
+from tests.persistence_support import replays
 
 SOURCE, TARGET, ALLY = (f"actor:factory.sol88-{name}" for name in ("source", "target", "ally"))
 
@@ -78,8 +79,7 @@ def test_periodic_plugin_damage_applies_life_consequences_and_survives_table_rel
     assert not any(e.event_type == "GM_RIDER" and "depth" in str(e.payload) for e in session.engine.events)
     fresh = CombatService(ROOT, tmp_path)._load_session(mid)
     assert fresh.engine.state.model_dump(mode="json") == session.engine.state.model_dump(mode="json")
-    assert fresh.verify()["status"] == "PASS"
-    assert fresh.mechanical.replay()["status"] == "PASS"
+    assert replays(fresh)
 
 
 def test_periodic_plugin_damage_already_runs_native_concentration_save():

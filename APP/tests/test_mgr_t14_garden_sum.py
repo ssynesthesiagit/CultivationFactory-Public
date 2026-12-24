@@ -8,6 +8,7 @@ import pytest
 from combat.factory_compiler import compile_character
 from tests.h1_support import ROOT, sheet
 from tests.worker2_support import OWNER, fixture, candidate, settle, turn, reload
+from tests.persistence_support import replays
 
 GARDEN = "foundation.red_lotus_ash_returning_v0_2B.perfected_ninefold_red_lotus_ash_garden"
 GARDEN_NAME = "Perfected: Ninefold Red Lotus Ash Garden"
@@ -82,8 +83,7 @@ def garden_zone(engine):
 def fresh(combat, mid):
     """A cold reload: a new service reading the committed fight back off disk."""
     session = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    assert session.verify()["status"] == "PASS"
-    assert session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     return session.engine
 
 

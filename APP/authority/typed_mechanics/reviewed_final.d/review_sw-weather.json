@@ -380,7 +380,8 @@
     "trigger": "on turn start",
     "requirement": null,
     "source": "reviewed",
-    "modifies": "Hold"
+    "modifies": "Hold",
+    "needs_target": "held"
    },
    "target": {
     "requires_condition": "grappled"
@@ -789,7 +790,9 @@
      "Joint-Locking Scripture",
      "Meridian-Crushing Clinch",
      "Meridian-Wrenching Lock",
-     "Cultivation-Suppressing Grip"
+     "Cultivation-Suppressing Grip",
+     "Living Weapon",
+     "Earth-Shattering Slam"
     ],
     "cost": [
      [
@@ -1731,7 +1734,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -1771,18 +1774,14 @@
      "duration": "until_end_of_next_turn"
     },
     {
-     "roll_target": null,
      "type": "disadvantage",
      "applies_to": "ally",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
+     "roll_target": {
+      "kind": "opportunity_attack",
+      "side": "target"
+     },
      "on": "Opportunity Attacks against it",
-     "duration": "until_end_of_next_turn",
-     "origin": "model_v2"
+     "duration": "until_end_of_next_turn"
     },
     {
      "type": "advantage",
@@ -1810,7 +1809,8 @@
       "named": false,
       "clause": "",
       "attach_to_attack": true
-     }
+     },
+     "on": "its next strike"
     }
    ],
    "modifier": null,
@@ -1851,7 +1851,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising": {
    "text_sha256": "5ff90f558e27a2122cc321fdd85f211a48fa7f43ac6ac2ea0d3f4e28b2146450",

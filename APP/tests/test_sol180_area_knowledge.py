@@ -11,6 +11,7 @@ from tests.placement_support import PLACEMENT_SQUARE, square_of
 from tests.h1_support import ROOT
 from tests.r10_fixup_support import cast_sender, commit
 from tests.test_hidden_targeting import hidden_fight, saved_fights, LEFT, RIGHT  # noqa: F401 (fixtures)
+from tests.persistence_support import replays
 
 FIRE = 'FIRE_TAL_FIREBALL_ART'
 
@@ -110,7 +111,7 @@ def test_legal_blast_hits_hidden_recipient_through_table_commit_and_reload(hidde
     assert any(e.event_type == 'DAMAGE_COMMITTED' and RIGHT in e.target_ids
                for e in fresh.engine.events)
     assert area_knowledge.enabled(fresh.engine)
-    assert fresh.verify()['status'] == 'PASS'
+    assert replays(fresh)
 
 
 def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
@@ -128,4 +129,4 @@ def test_area_policy_survives_commit_and_cold_reload(tmp_path, monkeypatch):
     fresh = Gate4Persistence(ROOT, tmp_path).load_match(old.match_id)
     assert area_knowledge.enabled(fresh.engine)
     assert area_knowledge.saved_origin_permissions(fresh.engine.events) == permissions
-    assert fresh.verify()['status'] == 'PASS'
+    assert replays(fresh)

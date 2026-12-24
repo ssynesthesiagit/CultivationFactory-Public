@@ -2890,7 +2890,8 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3a597ff9f063eff0d7562a2fd22b12b0d405aa90c2fca36320e8f6fe68e9a17b",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "IMBUEMENT_BASE_COUNTER_MANDATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3461,6 +3462,26 @@
            "applies_to": "target"
           }
          ]
+        },
+        {
+         "label": "Move it half its Speed",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": "half_speed"
+          }
+         ]
+        },
+        {
+         "label": "One melee weapon attack against a creature you choose",
+         "effects": [
+          {
+           "type": "granted_weapon_attack",
+           "by": "target",
+           "melee": true
+          }
+         ]
         }
        ]
       }
@@ -3474,7 +3495,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "718ad5a23e49bf250a652e7507479fde8b5c30803a14d92427ecfcd39a687a85",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#blood_river_passage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3840,7 +3861,9 @@
    "header_economy": true,
    "cost": [],
    "use_limit": "once_per_short_rest",
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "target": null,
    "duration": {
@@ -3848,28 +3871,55 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "open_the_veins_price",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "condition_data": {
+      "label": "Open the Veins: Blood techniques are paid at 3 HP for each CP",
+      "rule": {
+       "cost_cut": {
+        "aspect": "tianxia.aspect.blood",
+        "amount": "double_pb",
+        "minimum": 0,
+        "hp_each": 3
+       }
+      }
+     }
+    },
+    {
+     "type": "state",
+     "name": "open_the_veins",
+     "label": "Open the Veins: a Constitution save at the end of the turn",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "on_expire": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "self",
+       "on_fail": [
+        {
+         "type": "exhaustion",
+         "applies_to": "self",
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Crimson Sacrifice"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "25d2c854b77df6cf78a7cb469815a0a1a68c0a17d00a06198e032a0875b1d20e",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "DREAMS_BASE_DREAM_SEED": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4801,7 +4851,7 @@
    "structure_source": "model_v2",
    "text_sha256": "5680026a5457061b6e4e31e12563a2d69046842564391f0bca569ef687c7b9d9",
    "min_cl": 12,
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "notes": [
     "Not typed in this row: Lucid Escape (Reaction, 5 CP, 1/SR) (authority/bible/02_aspects_of_the_dao/19_dreams.md:114)."
    ]

@@ -71,20 +71,6 @@
      "type": "resistance"
     },
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "special",
-     "flat": 0,
-     "formula": "none",
-     "on": "saving throws against extreme heat, extreme cold, high altitude, forced marches, starvation, dehydration, and suffocation",
-     "origin": "model_v2",
-     "roll_target": null,
-     "type": "advantage"
-    },
-    {
      "type": "path_passive",
      "kind": "save_advantage",
      "against": [

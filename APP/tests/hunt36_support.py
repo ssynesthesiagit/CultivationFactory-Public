@@ -12,6 +12,7 @@ from tests.h1_support import ROOT, sheet
 from tests.menu_identity import action_group
 from tests.placement_support import place
 from tests.synthetic_character_support import KIT
+from tests.persistence_support import replays
 
 LEFT, RIGHT = "actor:factory.36000001", "actor:factory.36000002"
 HIDDEN = "tianxia.subpath.qi.ninpo_adept.feature.hidden_strike"
@@ -84,7 +85,7 @@ def reload(combat, mid):
     before = combat._load_session(mid).engine.state.model_dump(mode="json")
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert before == loaded.engine.state.model_dump(mode="json")
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     return loaded.engine
 
 

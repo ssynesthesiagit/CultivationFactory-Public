@@ -1277,6 +1277,21 @@
          "on": "Concentration saving throws",
          "duration": "until_start_of_next_turn",
          "origin": "model_v2"
+        },
+        {
+         "type": "condition",
+         "condition": "meridian_chain_lock",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn",
+         "condition_data": {
+          "label": "Meridian Chain Lock: the next CP it spends costs 2 more",
+          "rule": {
+           "cost_plus": {
+            "amount": 2,
+            "only": "next"
+           }
+          }
+         }
         }
        ],
        "on_success": [],
@@ -1289,7 +1304,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs_target": "bound|grappled|restrained"
    },
    "range": {
     "feet": 30,
@@ -1309,7 +1325,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook": {
    "text_sha256": "24fa8e91f776995dcb53fdd4c1102133f29fc4f34b87dd52d835a5e90ea6fccc",
@@ -2305,181 +2321,24 @@
          "label": "Resistance to its damage type",
          "effects": [
           {
-           "type": "choose_effects",
-           "name": "Resistance to the technique's damage type",
-           "count": 1,
-           "options": [
-            {
-             "label": "Acid",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "acid"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Bludgeoning",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "bludgeoning"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Cold",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "cold"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Fire",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "fire"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Force",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "force"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Lightning",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "lightning"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Necrotic",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "necrotic"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Piercing",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "piercing"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Poison",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "poison"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Psychic",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "psychic"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Radiant",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "radiant"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Slashing",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "slashing"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            },
-            {
-             "label": "Thunder",
-             "effects": [
-              {
-               "type": "resistance",
-               "applies_to": "self",
-               "damage_types": [
-                "thunder"
-               ],
-               "duration": "until_end_of_your_next_turn"
-              }
-             ]
-            }
+           "type": "resistance",
+           "applies_to": "self",
+           "damage_types": [
+            "$triggering_type"
            ],
-           "applies_to": "self"
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "One target rerolls a save",
+         "effects": [
+          {
+           "type": "state",
+           "name": "stolen_heaven",
+           "label": "Steal the Enemy's Heaven: one save may be rolled again",
+           "applies_to": "self",
+           "duration": "until_end_of_your_next_turn"
           }
          ]
         },
@@ -2498,219 +2357,15 @@
          "label": "Echo a burst for 6d10",
          "effects": [
           {
-           "type": "choose_effects",
-           "name": "The burst's damage type",
-           "count": 1,
-           "options": [
-            {
-             "label": "Acid",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "acid"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Bludgeoning",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "bludgeoning"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Cold",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "cold"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Fire",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "fire"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Force",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "force"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Lightning",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "lightning"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Necrotic",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "necrotic"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Piercing",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "piercing"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Poison",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "poison"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Psychic",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "psychic"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Radiant",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "radiant"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Slashing",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "slashing"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            },
-            {
-             "label": "Thunder",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "thunder"
-               ],
-               "dice": {
-                "count": 6,
-                "sides": 10
-               }
-              }
-             ]
-            }
-           ]
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "$triggering_type"
+           ],
+           "dice": {
+            "count": 6,
+            "sides": 10
+           }
           }
          ]
         }
@@ -2759,7 +2414,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_DARK_ONE_WITH_THE_NIGHT": {
    "text_sha256": "e3c9a3195858deb16e258b9ccb465f9b212f8d6998b1768fc240131409fee5cf",
@@ -2797,7 +2452,43 @@
      "type": "creature_passage",
      "applies_to": "self",
      "duration": "concentration",
-     "no_oa": false
+     "no_oa": false,
+     "solid": true
+    },
+    {
+     "type": "on_event",
+     "event": "turn_end",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "damage_types": [
+        "force"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 10
+       }
+      }
+     ],
+     "by": "self",
+     "self": "in_solid",
+     "while": "one_with_the_night"
+    },
+    {
+     "type": "on_event",
+     "event": "passed_through",
+     "effects": [
+      {
+       "type": "area_talents",
+       "of": "DARK_BASE_DARKNESS",
+       "name": "One With The Night"
+      }
+     ],
+     "on": "enemy",
+     "by": "self",
+     "limit": "once_per_turn_per_target",
+     "while": "one_with_the_night"
     }
    ],
    "options": null,
@@ -2828,7 +2519,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN": {
    "text_sha256": "c56bbf88eec73b48f12eff4ece82550bb245137ab90db3b8d7ff7a7f0cda3da7",
@@ -2858,7 +2549,8 @@
       {
        "type": "creature_passage",
        "applies_to": "self",
-       "duration": "until_end_of_your_next_turn"
+       "duration": "until_end_of_your_next_turn",
+       "solid": true
       },
       {
        "type": "teleport",
@@ -3007,6 +2699,7 @@
        "incapacitated",
        "stunned",
        "paralyzed",
+       "petrified",
        "unconscious"
       ],
       "where": {
@@ -3033,7 +2726,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line": {
    "text_sha256": "1c8906d4e39e8211cc38d06618346f307466919b51b50b15e30467b0b14a62fe",

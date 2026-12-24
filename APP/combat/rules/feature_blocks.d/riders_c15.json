@@ -6,7 +6,6 @@
    "while": [
     "adamant_guardian_incarnation"
    ],
-   "keeps_compiling": true,
    "also": [
     {
      "block": "reaction_economy",
@@ -24,7 +23,6 @@
   },
   "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
    "block": "reaction_economy",
-   "keeps_compiling": true,
    "while_state": "sovereign_of_ten_thousand_empty_sleeves",
    "name": "Sovereign of Ten Thousand Empty Sleeves",
    "grant": "extra",
@@ -34,7 +32,6 @@
    "also": [
     {
      "block": "d20_rewrite",
-     "keeps_compiling": true,
      "rules": [
       {
        "name": "Laughing Smoke",
@@ -118,8 +115,7 @@
        "psychic",
        "bludgeoning"
       ]
-     },
-     "keeps_compiling": true
+     }
     }
    ]
   },

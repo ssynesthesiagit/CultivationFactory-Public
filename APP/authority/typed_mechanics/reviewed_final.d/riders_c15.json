@@ -336,7 +336,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs_target": "prone|grappled|restrained|incapacitated|my team"
    },
    "header_economy": true,
    "cost": [
@@ -393,6 +394,24 @@
         }
        ]
       }
+     ],
+     "otherwise": [
+      {
+       "type": "choose_willing",
+       "harmful": true,
+       "applies_to": "target",
+       "target_only": true,
+       "range_ft": 5,
+       "consent_text": "You are shackled: Bound for 1 minute.",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "bound",
+         "applies_to": "target",
+         "duration": "one_minute"
+        }
+       ]
+      }
      ]
     },
     {
@@ -438,7 +457,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "2a0e68f3fc475951c126cd9314b73f66e75a587d266a3cbe4eb45ca39ee31bb2",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",

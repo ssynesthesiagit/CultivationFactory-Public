@@ -60,7 +60,7 @@ def _typed_costs(value):
     """Every price on the record: of the ability itself, of an answer or button it brings, of a payment asked when its moment comes."""
     found = set()
     if isinstance(value, dict):
-        for part in value.get("costs") or []:
+        for part in [*(value.get("costs") or []), *(part for way in value.get("ways") or [] for part in way)]:
             if "resource_id" in part:
                 found.add((part["resource_id"].split(".")[-1].replace("-", "_"), part["amount"]))
         for alternative in value.get("cost") or []:
@@ -617,8 +617,8 @@ def test_typed_economy_matches_printed_own_word(key, rules_text):
     words = printed_words(resolved[0], record.get("name") or "")
     assert words is not None, f"{key}: no own printed economy word"
     allowed = {ECON[word] for word in words}
-    typed = record["activation"]["economy"]
-    assert typed in allowed, f"{key}: printed {words}, typed {typed}"
+    typed = {row["activation"]["economy"] for row in (record, *(record.get("answers") or []))}  # its own, or that of an answer it brings
+    assert typed & allowed, f"{key}: printed {words}, typed {typed}"
 
 
 # Augment bullets under a parent ability ride the parent's activation: Persistent Darkness and Persistent Meld

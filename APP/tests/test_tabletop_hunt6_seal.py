@@ -4,6 +4,7 @@ from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.lock2_support import act
 from tests.tabletop_support import ALLY, LEFT, RIGHT, HOLD, table_fight, on_hold
+from tests.persistence_support import replays
 
 
 def test_yellow_spring_soul_commits_and_reloads_through_table(monkeypatch, tmp_path):
@@ -27,4 +28,4 @@ def test_yellow_spring_soul_commits_and_reloads_through_table(monkeypatch, tmp_p
     assert soul is not None and soul.data["seal"] is True
     assert type(soul.data["window"]) is int and soul.data["window"] == 10
     assert not any(c.condition_id == life_state.SEAL for c in target.conditions.values())
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

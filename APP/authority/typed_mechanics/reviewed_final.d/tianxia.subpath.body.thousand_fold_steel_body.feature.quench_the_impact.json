@@ -24,34 +24,6 @@
        "label": "Edge Quench",
        "applies_to": "self",
        "duration": "until_end_of_your_next_turn"
-      },
-      {
-       "type": "on_event",
-       "event": "own_hit",
-       "by": "self",
-       "once_group": "edge_quench",
-       "effects": [
-        {
-         "type": "extra_damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 2,
-          "sides": 8
-         },
-         "damage_types": [
-          "slashing",
-          "force"
-         ]
-        },
-        {
-         "type": "remove_condition",
-         "applies_to": "self",
-         "condition": "state.edge_quench"
-        }
-       ],
-       "melee": true,
-       "while": "edge_quench",
-       "limit": "once_per_turn"
       }
      ]
     },
@@ -124,7 +96,36 @@
     ]
    ],
    "use_limit": "once_per_round",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "once_group": "edge_quench",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "slashing",
+        "force"
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.edge_quench"
+      }
+     ],
+     "melee": true,
+     "while": "edge_quench",
+     "limit": "once_per_turn"
+    }
+   ],
    "activation": {
     "economy": "reaction",
     "trigger": "You take damage.",
