@@ -3477,7 +3477,8 @@ def create_app(
         hidden = hidden_project_ids(db)
         if not hidden:
             return combat.list_matches()
-        hidden_matches = {name for matches in project_matches(db, hidden).values() for name, _ in matches}
+        # A deletion waits for an unfinished fight, so that fight stays in the list to be finished.
+        hidden_matches = {name for matches in project_matches(db, hidden).values() for name, complete in matches if complete}
         # Bind directory names to logical IDs without loading a combat engine.
         from combat.gate3_storage import encode_match_directory_name
         return [row for row in combat.list_matches() if row["match_id"] not in hidden_matches

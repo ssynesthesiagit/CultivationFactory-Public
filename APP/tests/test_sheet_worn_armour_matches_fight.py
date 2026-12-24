@@ -30,7 +30,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from app.core import Database, Settings, sha256_json
+from app.core import Database, Settings
 from character_sheet.service import CharacterSheetService
 from combat import armour
 from combat.factory_compiler import compile_character
@@ -67,7 +67,6 @@ def _artifacts_for(sheet, *, equipment=True):
     contract = {'schema_version': 'TianxiaFoundry.CharacterSheetDisplayContract.v1',
                 'canonical_project_id': 'synthetic-ac', 'typed_choice_snapshot_sha256': 'synthetic-snapshot',
                 'rules': rules}
-    contract['seal_sha256'] = sha256_json(contract)
     ledger = {
         'readiness': {'advancement': 'ADVANCEMENT_READY'},
         'character': {'character_id': 'synthetic-ac', 'name': 'Test fighter', 'cl': 10, 'pb': 4,

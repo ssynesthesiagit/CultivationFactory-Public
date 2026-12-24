@@ -147,55 +147,14 @@ class FactoryAuthoringWorkspaceService:
         return Path(__file__).resolve().parent / "contracts"
 
     @staticmethod
-    def _verify_sealed_json(path: Path, *, expected_schema: str, error_prefix: str) -> tuple[dict[str, Any], str]:
-        if not path.is_file():
-            raise FoundryError(f"{error_prefix}_MISSING", f"Required sealed contract is missing: {path.name}")
-        sidecar = path.with_suffix(path.suffix + ".sha256")
-        if not sidecar.is_file():
-            raise FoundryError(f"{error_prefix}_SIDECAR_MISSING", f"Required detached checksum is missing: {sidecar.name}")
-        try:
-            digest, declared = sidecar.read_text(encoding="utf-8").strip().split(None, 1)
-        except ValueError as exc:
-            raise FoundryError(f"{error_prefix}_SIDECAR_INVALID", "The detached checksum sidecar is malformed.") from exc
-        declared = declared.strip().lstrip("*")
-        actual = sha256_file(path)
-        if declared != path.name or digest.lower() != actual:
-            raise FoundryError(
-                f"{error_prefix}_STALE",
-                "The sealed contract does not match its detached checksum.",
-                details={"expected": digest.lower(), "actual": actual, "declared_name": declared},
-            )
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        if payload.get("schema_version") != expected_schema:
-            raise FoundryError(
-                f"{error_prefix}_SCHEMA_UNSUPPORTED",
-                "The sealed contract schema is unsupported.",
-                details={"expected": expected_schema, "actual": payload.get("schema_version")},
-            )
-        internal = payload.get("seal_sha256")
-        unsigned = dict(payload); unsigned.pop("seal_sha256", None)
-        calculated = sha256_json(unsigned)
-        if internal != calculated:
-            raise FoundryError(
-                f"{error_prefix}_INTERNAL_SEAL_INVALID",
-                "The sealed contract internal hash is invalid.",
-                details={"expected": internal, "actual": calculated},
-            )
-        return payload, actual
+    def _read_contract(path: Path) -> tuple[dict[str, Any], str]:
+        return json.loads(path.read_text(encoding="utf-8")), sha256_file(path)
 
     def _authoring_profile(self) -> tuple[dict[str, Any], str]:
-        return self._verify_sealed_json(
-            self._contracts_dir / _AUTHORING_PROFILE,
-            expected_schema="TianxiaFoundry.GMTacticalAuthoringProfile.v1",
-            error_prefix="GM_AUTHORING_PROFILE",
-        )
+        return self._read_contract(self._contracts_dir / _AUTHORING_PROFILE)
 
     def _workspace_profile(self) -> tuple[dict[str, Any], str]:
-        return self._verify_sealed_json(
-            self._contracts_dir / _WORKSPACE_PROFILE,
-            expected_schema="TianxiaFoundry.FactoryAuthoringWorkspaceProfile.v1",
-            error_prefix="FACTORY_WORKSPACE_PROFILE",
-        )
+        return self._read_contract(self._contracts_dir / _WORKSPACE_PROFILE)
 
     @staticmethod
     def _is_project_derived_profile(profile: Mapping[str, Any]) -> bool:

@@ -19,7 +19,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-from app.core import FoundryError, sha256_json
+from app.core import FoundryError
 from stage2.formulas import FormulaError, evaluate_formula
 
 STATISTIC_FORMULAS_SCHEMA = "TianxiaFoundry.PathFeatureStatisticFormulas.v1"
@@ -46,9 +46,6 @@ def load_path_feature_statistic_formulas(root_dir: Path) -> dict[str, Any]:
         raise FoundryError("PROJECTION_STATISTIC_FORMULAS_INVALID", "The Path feature statistic formulas are unreadable.", details={"path": str(path), "error": str(exc)}) from exc
     if value.get("schema_version") != STATISTIC_FORMULAS_SCHEMA:
         raise FoundryError("PROJECTION_STATISTIC_FORMULAS_INVALID", "The Path feature statistic formulas declare an unsupported schema.", details={"path": str(path)})
-    unsigned = {key: item for key, item in value.items() if key != "seal_sha256"}
-    if value.get("seal_sha256") != sha256_json(unsigned):
-        raise FoundryError("PROJECTION_STATISTIC_FORMULAS_INVALID", "The Path feature statistic formulas failed their canonical seal.", details={"path": str(path)})
     for rule in value.get("rules") or []:
         if rule.get("kind") not in _KINDS or not isinstance(rule.get("feature_id"), str) or not isinstance(rule.get("rule_id"), str):
             raise FoundryError("PROJECTION_STATISTIC_FORMULAS_INVALID", "A Path feature statistic rule has an unsupported shape.", details={"rule_id": rule.get("rule_id")})

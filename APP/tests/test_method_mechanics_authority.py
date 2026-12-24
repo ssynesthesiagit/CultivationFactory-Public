@@ -24,7 +24,6 @@ def authority():
     context.root = ROOT
     context.authority_root = ROOT / "non_aspect_authority/authority"
     context.identity = json.loads((context.authority_root / "NS1R_AUTHORITY_IDENTITIES.json").read_text())
-    context._verify_authority_identity()
     path = context.authority_root / "Tianxia_Methods_Typed_Registry_v0_6.json"
     context.method_registry = json.loads(path.read_text())
     context.method_registry_commitment_sha256 = sha256_file(path)

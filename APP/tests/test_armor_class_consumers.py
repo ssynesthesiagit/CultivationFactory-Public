@@ -49,7 +49,6 @@ def test_unarmored_bonus_requires_its_actual_calculation(feature):
 
 @pytest.mark.parametrize('feature', [STONE_SKIN, DRAGON_SCALES, TEMPERED_FLESH])
 def test_owner_sheet_service_publishes_real_bonus_provenance(tmp_path, feature):
-    from app.core import sha256_json
     from tests.test_character_sheet_complete_character import _service
     contract = {
         'schema_version': 'TianxiaFoundry.CharacterSheetDisplayContract.v1',
@@ -57,7 +56,6 @@ def test_owner_sheet_service_publishes_real_bonus_provenance(tmp_path, feature):
         'typed_choice_snapshot_sha256': 'synthetic-snapshot',
         'rules': [],
     }
-    contract['seal_sha256'] = sha256_json(contract)
     artifacts = {
         'Character_Master_Ledger.json': {
             'readiness': {'advancement': 'ADVANCEMENT_READY'},

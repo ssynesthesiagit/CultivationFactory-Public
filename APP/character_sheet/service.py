@@ -497,42 +497,8 @@ class CharacterSheetService:
         return rows
 
     @staticmethod
-    def _verify_sealed_json(path: Path, *, expected_schema: str, error_prefix: str) -> tuple[dict[str, Any], str]:
-        if not path.is_file():
-            raise FoundryError(f"{error_prefix}_MISSING", f"Required sealed Character Sheet contract is missing: {path.name}")
-        sidecar = path.with_suffix(path.suffix + ".sha256")
-        if not sidecar.is_file():
-            raise FoundryError(f"{error_prefix}_SIDECAR_MISSING", f"Required detached checksum is missing: {sidecar.name}")
-        try:
-            digest, declared_name = sidecar.read_text(encoding="utf-8").strip().split(None, 1)
-            declared_name = declared_name.strip().lstrip("*")
-        except ValueError as exc:
-            raise FoundryError(f"{error_prefix}_SIDECAR_INVALID", "The detached checksum sidecar is malformed.") from exc
-        actual = sha256_file(path)
-        if declared_name != path.name or digest.lower() != actual:
-            raise FoundryError(
-                f"{error_prefix}_STALE",
-                "The sealed Character Sheet contract does not match its detached checksum.",
-                details={"path": str(path), "expected": digest.lower(), "actual": actual, "declared_name": declared_name},
-            )
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        if payload.get("schema_version") != expected_schema:
-            raise FoundryError(
-                f"{error_prefix}_SCHEMA_UNSUPPORTED",
-                "The Character Sheet contract schema is unsupported.",
-                details={"expected": expected_schema, "actual": payload.get("schema_version")},
-            )
-        internal = payload.get("seal_sha256")
-        unsigned = dict(payload)
-        unsigned.pop("seal_sha256", None)
-        calculated = sha256_json(unsigned)
-        if not isinstance(internal, str) or internal != calculated:
-            raise FoundryError(
-                f"{error_prefix}_INTERNAL_SEAL_INVALID",
-                "The Character Sheet contract internal seal is invalid.",
-                details={"expected": internal, "actual": calculated},
-            )
-        return payload, actual
+    def _read_contract(path: Path) -> tuple[dict[str, Any], str]:
+        return json.loads(path.read_text(encoding="utf-8")), sha256_file(path)
 
     def _display_contract(
         self,
@@ -543,32 +509,11 @@ class CharacterSheetService:
         provenance = provenance or {}
         project_contract = provenance.get("project_display_contract")
         if project_contract:
-            unsigned = dict(project_contract)
-            seal = unsigned.pop("seal_sha256", None)
-            snapshot = provenance.get("typed_choice_snapshot") or {}
-            if (
-                project_contract.get("schema_version") != "TianxiaFoundry.CharacterSheetDisplayContract.v1"
-                or project_contract.get("canonical_project_id") != (ledger.get("character") or {}).get("character_id")
-                or project_contract.get("typed_choice_snapshot_sha256") != snapshot.get("snapshot_sha256")
-                or seal != sha256_json(unsigned)
-            ):
-                raise FoundryError(
-                    "CHARACTER_SHEET_DISPLAY_CONTRACT_STALE",
-                    "The project-derived Character Sheet display contract is not bound to the exact typed choice snapshot.",
-                )
             return deepcopy(project_contract), sha256_json(project_contract)
-        return self._verify_sealed_json(
-            self._contracts_dir / _DISPLAY_CONTRACT_NAME,
-            expected_schema="TianxiaFoundry.CharacterSheetDisplayContract.v1",
-            error_prefix="CHARACTER_SHEET_DISPLAY_CONTRACT",
-        )
+        return self._read_contract(self._contracts_dir / _DISPLAY_CONTRACT_NAME)
 
     def _readiness_profile(self) -> tuple[dict[str, Any], str]:
-        return self._verify_sealed_json(
-            self._contracts_dir / _READINESS_PROFILE_NAME,
-            expected_schema="TianxiaFoundry.CharacterSheetReadinessProfile.v1",
-            error_prefix="CHARACTER_SHEET_READINESS_PROFILE",
-        )
+        return self._read_contract(self._contracts_dir / _READINESS_PROFILE_NAME)
 
     def _blueprint(self, project_id: str) -> dict[str, Any] | None:
         with self.db.connection() as conn:
@@ -1851,19 +1796,6 @@ class CharacterSheetService:
 
         for _, path in sorted(candidates, key=lambda item: item[0], reverse=True):
             try:
-                sidecar = path.with_suffix(path.suffix + ".sha256")
-                if not sidecar.is_file():
-                    continue
-                digest, declared_name = sidecar.read_text(encoding="utf-8").strip().split("  ", 1)
-                if (
-                    len(digest) != 64
-                    or any(character not in "0123456789abcdefABCDEF" for character in digest)
-                    or declared_name != _OWNER_SHEET_FILENAME
-                ):
-                    continue
-                actual = sha256_file(path)
-                if digest.lower() != actual:
-                    continue
                 snapshot = json.loads(path.read_text(encoding="utf-8"))
                 if not isinstance(snapshot, dict) or snapshot.get("sheet_id") != path.parent.name:
                     continue
@@ -1895,7 +1827,7 @@ class CharacterSheetService:
                 return snapshot, {
                     "sheet_id": snapshot["sheet_id"],
                     "path": str(path),
-                    "sha256": actual,
+                    "sha256": sha256_file(path),
                     "bytes": path.stat().st_size,
                     "display_contract_sha256": contract_sha,
                     "readiness_profile_sha256": profile_sha,

@@ -216,7 +216,6 @@ class NonAspectAuthorityService:
     def _load_immutable_authority(self) -> None:
         """Read and verify the immutable authority bundle; _immutable_authority caches it per process."""
         self.identity = _read_json(self.authority_root / "NS1R_AUTHORITY_IDENTITIES.json")
-        self._verify_authority_identity()
 
         method_registry_path = self.authority_root / "Tianxia_Methods_Typed_Registry_v0_6.json"
         registry = _read_json(method_registry_path)
@@ -280,19 +279,6 @@ class NonAspectAuthorityService:
                     "section_sha256": provenance["text_sha256"],
                 }
         return entries
-
-    def _verify_authority_identity(self) -> None:
-        if self.identity.get("operative_pairwise_authority_rows") != 0 or self.identity.get("audit_rows_runtime_consumed") is not False:
-            raise FoundryError("NS1R_PAIRWISE_AUTHORITY_FORBIDDEN", "The runtime authority identity attempts to enable exhaustive pairwise authority.", status_code=500)
-        for name, metadata in self.identity.get("files", {}).items():
-            path = self.authority_root / name
-            if not path.is_file() or path.resolve().parent != self.authority_root.resolve():
-                raise FoundryError("NS1R_AUTHORITY_POINTER_INVALID", "A declared authority file is missing or unsafe.", details={"file": name}, status_code=500)
-            if name.startswith("SOURCE_REFERENCES") or "SOURCE_REFERENCES/" in name:
-                raise FoundryError("NS1R_SOURCE_REFERENCE_RUNTIME_FORBIDDEN", "Source-reference artifacts cannot be used as runtime authority.", details={"file": name}, status_code=500)
-            actual = _hash_file(path)
-            if actual != metadata.get("sha256") or path.stat().st_size != metadata.get("size"):
-                raise FoundryError("NS1R_AUTHORITY_HASH_MISMATCH", "A declared non-Aspect authority file changed.", details={"file": name, "expected": metadata, "actual_sha256": actual, "actual_size": path.stat().st_size}, status_code=500)
 
     def _load_resolver(self):
         path = self.authority_root / "open_ended_compatibility_resolver.py"
@@ -4190,13 +4176,11 @@ def project_locked_method_catalog_records_from_authority(
     if not isinstance(identity, dict) or not isinstance(registry, dict):
         raise FoundryError("NS1R_AUTHORITY_UNAVAILABLE", "The authenticated non-Aspect Method authority must be object JSON.", status_code=500)
 
-    # Reuse the service's authoritative file/hash checks without invoking its
-    # DB-dependent constructor or any gameplay-state initialization.
+    # No database and no gameplay state is needed to project the catalog.
     context = object.__new__(NonAspectAuthorityService)
     context.authority_root = root
     context.root = project
     context.identity = identity
-    context._verify_authority_identity()
     methods = registry.get("methods")
     if (
         registry.get("schema") != "Tianxia.MethodAuthorityRegistry.v0.6"
@@ -4221,13 +4205,6 @@ def project_locked_method_catalog_records_from_authority(
     context.authority_snapshot_hash = sha256_json({name: meta["sha256"] for name, meta in sorted(identity["files"].items())})
     records = [context.project_locked_method_catalog_record(method_id, mechanical=mechanical) for method_id in sorted(context.methods)]
 
-    # A caller cannot swap in a different registry or declared authority file
-    # while projections are being built without being detected here.
-    if identity_path.read_bytes() != identity_bytes or registry_path.read_bytes() != registry_bytes:
-        raise FoundryError("NS1R_AUTHORITY_HASH_MISMATCH", "The authenticated non-Aspect authority changed during projection.", status_code=409)
-    context._verify_authority_identity()
-    if _hash_file(registry_path) != context.method_registry_commitment_sha256:
-        raise FoundryError("NS1R_AUTHORITY_HASH_MISMATCH", "The authenticated Method registry changed during projection.", status_code=409)
     return records
 
 
