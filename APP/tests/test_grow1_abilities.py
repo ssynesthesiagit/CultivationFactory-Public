@@ -422,6 +422,7 @@ def test_advancement_reports_first_increase_at_cap_as_legal():
     abilities = options["added"]["abilities"]
     assert len(abilities) == 1
     assert abilities[0]["status"]["legal"] is True
+    assert abilities[0]["with_level"] is False  # recorded by hand, so the page offers "Remove"
     assert options["ability_panel"]["scores"]["CON"] == 20
 
 

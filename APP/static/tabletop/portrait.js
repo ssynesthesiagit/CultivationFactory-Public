@@ -6,6 +6,7 @@
 // open it too (openPictureDialog); on the sheet the portrait opens it, takes a dropped picture, and ✨ makes both at once.
 
 const TOKEN = 512;              // the saved token, in pixels
+const PICTURE = 1600;           // the longer side of the saved picture, in pixels
 const BOX = { w: 360, h: 540 }; // the picture on screen, at most
 const TAKES = "Under a minute on the graphics card, 3 to 4 minutes on the processor while the card is busy.";
 // Where the head usually is, as fractions of the picture's width/height, for each framing Anima paints.
@@ -144,7 +145,7 @@ async function quickAnima() {
     const projectId = deps.projectId();
     const result = await call(projectId, "token/generate", { look: deps.sheet()?.token_look || null, framing: "upper" });
     const image = await loaded(result.image);
-    await savePicture(projectId, result.image);
+    await savePicture(projectId, { src: result.image, image });
     await saveToken(projectId, image, headCircle(image, "upper"));
     await deps.reloadSheet();
     toast("ok", "Picture and token made", "Click the portrait to move the circle, or make another.");
@@ -340,13 +341,14 @@ function wireCanvas(canvas, size) {
   canvas.addEventListener("drop", (event) => { event.preventDefault(); canvas.classList.remove("is-drop"); const got = picked(event.dataTransfer); if (got) void begin(got); });
 }
 
-// The picture as a PNG (an uploaded JPEG or WebP is redrawn), sent as the character's picture.
-async function savePicture(projectId, src) {
+// The picture as a PNG (an uploaded JPEG, WebP or large photo is redrawn), sent as the character's picture.
+async function savePicture(projectId, { src, image }) {
   let data = src;
-  if (!/^data:image\/png/.test(src)) {
-    const image = await loaded(src), canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-    canvas.getContext("2d").drawImage(image, 0, 0);
+  const scale = Math.min(1, PICTURE / Math.max(image.naturalWidth, image.naturalHeight));
+  if (scale < 1 || !/^data:image\/png/.test(src)) {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(image.naturalWidth * scale); canvas.height = Math.round(image.naturalHeight * scale);
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
     try { data = canvas.toDataURL("image/png"); } catch { throw new Error("That picture came from another site and can't be used directly; save it and drop the file instead."); }
   }
   return call(projectId, "picture", { data_base64: data });
@@ -368,7 +370,7 @@ async function save() {
   const button = $("pic-save");
   button.disabled = true;
   try {
-    if (view.pic.fresh) await savePicture(view.projectId, view.pic.src);
+    if (view.pic.fresh) await savePicture(view.projectId, view.pic);
     await saveToken(view.projectId, view.pic.image, view.circle);
     const done = view.onSaved;
     view.dialog.close();

@@ -53,6 +53,9 @@ Then, in two or three, who {name} is, what they left and why they came.
 Then, in two or three, what they came for, the trial of the {sect}: what kind of sect that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
+JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
+First, in two or three sentences, who {name} is, what they left and why they came to the trial of the {sect}.
+Then, in two or three, how {name} comes into {place} just now. {text}"""
 MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in three to five sentences, 70 words at most: {text} {name} is a stranger and can only follow what is said above or now, so say outright who these people are, what has happened and why it matters here."""
 
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
@@ -105,6 +108,7 @@ TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
 ARRIVED = """root ::= some "\\n\\n" some "\\n\\n" some "\\n\\n" some
 some ::= one " " one (" " one)?""" + ONE
+JOINED = """root ::= "You are {name}" text+ [.!?] " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
 HAPPENS = """root ::= one " " one " " one (" " one)? (" " one)?""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
 TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
