@@ -33,7 +33,8 @@ DUE = "(The time is up for a promise. {who}: {what}. {name} has come about it, o
 def season(land: dict, at: int) -> dict:
     """The time of the year and today's weather."""
     now = land["year"][at // DAY // SEASON % len(land["year"])]
-    return {**now, "sky": random.Random(at // DAY).choice(now["skies"])}
+    sky, _, weather = random.Random(at // DAY).choice(now["skies"]).partition(" | ")
+    return {**now, "sky": sky, "weather": weather or "clear"}
 
 
 def great(at: int) -> str:

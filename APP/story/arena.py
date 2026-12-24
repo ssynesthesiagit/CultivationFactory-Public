@@ -13,6 +13,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServiceError
+from combat.land import make_map
+from combat.tabletop import MAP_PREFIX
 from combat.tabletop_service import TabletopService
 from . import arts, fight, mortal
 
@@ -30,13 +32,18 @@ def over(combat: CombatService, match: str) -> bool:
     return json.loads((combat._match_dir(match) / "Manifest.json").read_text(encoding="utf-8")).get("terminal_result") is not None
 
 
-def begin(combat: CombatService, sides: list[list[dict]], ground: str | None, by_hand: bool = False) -> str:
-    """Both sides on the board, a player's character as hurt and as spent as they are."""
+def begin(combat: CombatService, sides: list[list[dict]], ground: dict, by_hand: bool = False) -> str:
+    """Both sides on the board, a player's character as hurt and as spent as they are. The fight keeps the map, which is on no list of maps."""
     ours, foes = sides
     played = [one for one in (*ours, *foes) if one["kind"] == "player"]
-    return combat.create_factory_match(
-        project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=ground, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-        starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand})["match_id"]
+    maps = combat.tabletop_maps
+    land = maps.save(make_map(ground["plan"], ground["seed"]))["map_id"]
+    try:
+        return combat.create_factory_match(
+            project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand})["match_id"]
+    finally:
+        maps.delete(land)
 
 
 def play(combat: CombatService, table: TabletopService, sides: list[list[dict]], match: str) -> dict:
@@ -60,7 +67,7 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}
 
 
-def _alone(root: Path, data: Path, sides: list[list[dict]], ground: str | None) -> dict:
+def _alone(root: Path, data: Path, sides: list[list[dict]], ground: dict) -> dict:
     os.nice(10)  # whoever plays on the board goes first
     with TemporaryDirectory(prefix="story-", dir=MEMORY) as folder:
         for name in READS:
@@ -77,5 +84,5 @@ class Arena:
         self.folders = combat.source_root, combat.userdata_root
         self.pool = ProcessPoolExecutor(AT_ONCE, mp_context=get_context("forkserver"), max_tasks_per_child=1)
 
-    def fight(self, sides: list[list[dict]], ground: str | None) -> Future:
+    def fight(self, sides: list[list[dict]], ground: dict) -> Future:
         return self.pool.submit(_alone, *self.folders, sides, ground)

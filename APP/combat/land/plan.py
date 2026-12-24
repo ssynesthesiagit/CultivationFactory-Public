@@ -85,5 +85,5 @@ def ask(words: str) -> dict:
     from story import models
     from ..busy import busy
     with busy():
-        said = models.ask(models.DEFAULTS[2], question(), [words], limit=500, heat=.6, shape=grammar())
+        said = models.ask(models.qwen(), question(), [words], limit=500, heat=.6, shape=grammar())
     return json.loads(said)
