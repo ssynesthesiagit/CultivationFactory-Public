@@ -15,7 +15,7 @@ import {blockerSegments, fogPointVisible, fogTokenCells, paintFogMask, visibilit
 import {cellSegments, viewerSegments, rayVisible} from '../static/tabletop/sight-lines.js';
 import {wallSightCells} from '../static/tabletop/zones.js';
 import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from '../static/tabletop/fog-altitude.js';
-import {lineOfSight, opacityGrid, perceivedCells, rasterizeWalls, tokenHiddenByFog, wallCells}
+import {lineOfSight, opacityGrid, perceivedCells, rasterizeWalls, tokenHiddenByFog, placedWallCells, wallCells}
   from '../static/tabletop/vision.js';
 import {fogOn, fogViewers} from '../static/tabletop/fog_view.js';
 import {createTableHarness, actor} from './viewer_identity_harness.mjs';
@@ -115,7 +115,7 @@ test(`LOSLINES3F5: production fog and board retain obscures-only walls with ${[]
     cells:{blocked:[], sight:[]}}};
   const bindings = {app, board, presentation:()=>p,
     fogAudience:()=>viewers,
-    treeCells:()=>[], wallCells, wallSightCells, altitudeFogKey, viewerEye,
+    treeCells:()=>[], placedWallCells, wallCells, wallSightCells, altitudeFogKey, viewerEye,
     blockerSegments, visibilityPolygons, altitudeVisibilityPolygons, squareFogDebug:()=>false};
   const geometry = new Function(...Object.keys(bindings),
     source.slice(start,end)+'\nreturn fogGeometry;')(...Object.values(bindings));
@@ -440,7 +440,7 @@ test('tabletop geometry excludes rasterized walls, keeps ?fogSquares=1, and pres
     roster: [actor('viewer', {x: 2, y: 5})]});
   const app = h.app;
   const location = {search: ''};
-  const bindings = {app, board: {map}, location, URLSearchParams, wallCells, blockerSegments, visibilityPolygons,
+  const bindings = {app, board: {map}, location, URLSearchParams, placedWallCells, wallCells, blockerSegments, visibilityPolygons,
     altitudeVisibilityPolygons, altitudeFogKey, viewerEye,
     perceivedCells, fogViewers, fogOn, treeCells: () => [], wallSightCells: () => [], presentation: () => ({}),
     teamIndex: () => 0, enc: encodeURIComponent, currentViewer: h.currentViewer, isGMView: h.isGMView, isOwnedActor: h.isOwnedActor,

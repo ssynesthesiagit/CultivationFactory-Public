@@ -107,6 +107,7 @@ def _own_prerequisites(engine, actor, action):
                for rid, amount in params.get("requires_resource", {}).items()))
 
 
+_AGAINST = frozenset({"attack", "save", "damage", "forced_movement"})  # what is done against the creature it is aimed at
 # Effect rows that actually deliver damage. A compiled row may carry an
 # expected_damage price for the planner without striking at all (Pick up the
 # disarmed weapon is priced at the weapon's damage), so the damage number alone
@@ -168,6 +169,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     from . import loadout
     actions = {}
     offered = {c.source_definition_id for c in candidates if c.actor_id == actor.entity_id}
+    allies = {a.entity_id for a in known_actors if a.entity_id != actor.entity_id and relation(engine, actor, a) == ALLY}
+    friendly = {c.source_definition_id for c in candidates if allies.intersection(c.target_ids)}
     # Augment variants the chosen loadout does not currently offer are not options.
     hidden = loadout.hidden(engine, actor)
     sources = dict.fromkeys((*actor.action_ids, *offered))
@@ -229,6 +232,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
                     for e in effects) else {}),
                 "non_damage_zone": non_damage_zone,
+                **({"harms_friend": True} if aid in friendly and not typed.get("area") and (
+                    any(e.get("type") in _AGAINST and e.get("applies_to") in {None, "target"} for e in typed["effects"])
+                    if effects else strike) else {}),
             }
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}

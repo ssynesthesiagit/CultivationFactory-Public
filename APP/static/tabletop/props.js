@@ -1,5 +1,5 @@
 // What the props of a map do there, for the editor's own preview (combat/tabletop.py _props says the same for the
-// fight): a trunk stands like a planted tree, a tall solid thing like a round wall, a low one gives cover.
+// fight): a trunk stands like a planted tree, a tall solid thing like a round wall, a low one gives cover and hides nothing.
 export function propRules(props, byName, width, height) {
   const rules = {trees: [], walls: [], terrain: []};
   for (const {id, x, y, rot = 0, scale = 1} of props || []) {
@@ -17,7 +17,7 @@ export function propRules(props, byName, width, height) {
         const dx = u + .5 - x, dy = v + .5 - y;
         if (Math.abs(dx * c + dy * s) <= Math.max(.5, wide / 2) && Math.abs(dy * c - dx * s) <= Math.max(.5, high / 2)) cells.push([u, v]);
       }
-      rules.terrain.push({type: "SIMPLE_COVER", cells: cells.length ? cells : [[Math.floor(x), Math.floor(y)]], height_ft});
+      rules.terrain.push({type: "SIMPLE_COVER", cells: cells.length ? cells : [[Math.floor(x), Math.floor(y)]], height_ft: Math.min(4, height_ft)});
     }
   }
   return rules;

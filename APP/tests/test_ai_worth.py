@@ -22,6 +22,7 @@ from tests.persistence_support import played_again, replays, stopped_halfway
 BESIDE = {"x": 4, "y": 6}
 FAR = {"x": 10, "y": 5}
 AIR_BERSERKER = {"tianxia.aspect.air": 42, "tianxia.aspect.berserker": 12}
+ALCHEMIST = ["tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain"]
 DARK_SCOUNDREL = {"tianxia.aspect.dark": 8, "tianxia.aspect.scoundrel": 5}
 
 
@@ -105,6 +106,16 @@ def test_a_healing_art_is_never_used_on_a_foe(tmp_path):
     context.tactics["actions"][strike.source_definition_id].update(damage=0, attack=False, heals=True)
     worth = Worth(context)
     assert sum(worth.ability(strike).values()) < 0
+
+
+def test_what_harms_is_never_worth_using_on_a_friend(tmp_path):
+    combat, _, session = fight(tmp_path, ALCHEMIST, foe_at=BESIDE)
+    actors = session.engine.state.actors
+    actors[FOE].team_id = actors[OWNER].team_id
+    actors[FOE].current_hp = 5
+    context = context_for(combat, session)
+    worth = {c.display_name: sum(Worth(context).ability(c).values()) for c in context.legal_candidates if FOE in c.target_ids}
+    assert worth["Field Formula: Corrosive Dregs"] < 0 < worth["Field Formula: Medicinal Smoke"]
 
 
 def test_two_daos_go_to_different_places(tmp_path):
@@ -225,6 +236,7 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
     assert prepared["record_type"] == "CONTROLLER_PREPARE"
     with mood(10000):
         # The fighter would weigh the same moment differently now, and does not think again.
+        combat._derived.clear()
         assert combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))[0].record != choice.record
         thought = len(thoughts)
         recovered = CombatService(ROOT, data)._load_session(mid)

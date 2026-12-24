@@ -9,7 +9,7 @@ import scenery from '../static/scene/catalog.json' with {type:'json'};
 import {tableObjectTokens} from '../static/tabletop/object-presentation.js';
 
 function map() {
-  const d = JSON.parse(readFileSync(new URL('../combat/maps/builtin-willow-village-compound.json',import.meta.url)));
+  const d = JSON.parse(readFileSync(new URL('./fixtures/maps/willow-village.json',import.meta.url)));
   return {...d,width:d.width_squares,height:d.height_squares,
     floors:d.materials.filter(r=>r.material.startsWith('floor:')).map(r=>({style:r.material.slice(6),cells:r.cells}))};
 }

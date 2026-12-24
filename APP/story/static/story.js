@@ -290,9 +290,9 @@ function blows() {
 /** Money on one of two others, before they begin. */
 function wager(names, { unit, has, pays }) {
   const stake = el("input", { id: "stake", type: "number", min: 1, max: has, required: true, inputMode: "numeric" });
-  return el("details", {}, el("summary", {}, "Watch with a bet on it"), el("form", { className: "blows", onsubmit: event => { event.preventDefault(); send("fight", `bet ${event.submitter.value} ${stake.value}`); } },
+  return el("details", {}, el("summary", {}, "Watch with a bet on it"), el("form", { className: "blows", onsubmit: event => event.preventDefault() },
     el("label", { htmlFor: "stake" }, `How much, of your ${has} ${unit}, and on whom?`), stake,
-    el("div", { className: "act-row" }, ...names.map((name, side) => el("button", { value: side }, `${name}, pays ${pays[side]} for 1`)))));
+    el("div", { className: "act-row" }, ...names.map((name, side) => button(`${name}, pays ${pays[side]} for 1`, () => stake.reportValidity() && send("fight", `bet ${side} ${stake.value}`))))));
 }
 
 /** What is being sold right now. Whoever names the most has it, for a little more than the next one was ready to pay. */

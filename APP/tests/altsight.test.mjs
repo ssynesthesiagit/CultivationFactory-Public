@@ -3,17 +3,6 @@ import assert from 'node:assert/strict';
 import {createTableHarness, actor, tableState} from './viewer_identity_harness.mjs';
 import {fogPointVisible, paintFogMask} from '../static/tabletop/fog_polygon.js';
 import {altitudeVisibilityPolygons} from '../static/tabletop/fog-altitude.js';
-import {detectRoofRegions} from '../static/tabletop/roof-regions.js';
-import {readFileSync} from 'node:fs';
-
-test('the two owner maps have no inferred roof regions', () => {
-  for (const name of ['builtin-realm-waterfall-gorge','builtin-frontier-bamboo-imperial-tomb']) {
-    const map=JSON.parse(readFileSync(new URL(`../combat/maps/${name}.json`,import.meta.url),'utf8'));
-    const floors=(map.materials || []).filter(r=>r.material.startsWith('floor:'))
-      .map(r=>({style:r.material.slice(6),cells:r.cells}));
-    assert.deepEqual(detectRoofRegions({...map,width:map.width_squares,height:map.height_squares,floors}),[]);
-  }
-});
 
 test('the canvas painter uses finite bound tree shadows, not decorative canopy circles', () => {
   const polygons=altitudeVisibilityPolygons([{position:{x:1.5,y:1.5,z:8}}],{

@@ -33,15 +33,19 @@ def pays(sides: list[list[int]]) -> list[float]:
     return [max(1.1, round(KEEPS * (1 + BETTER ** -more), 1)) for more in (ours - foes, foes - ours)]
 
 
+def purse(scene) -> int:
+    """What they could lay here."""
+    return int(standing.has(scene)) if standing.of(scene) else 0
+
+
 def view(scene, now: dict, levels: list[list[int]]) -> dict | None:
     """What may be laid here, and what it pays."""
-    unit = (standing.of(scene) or {}).get("unit")
-    return {"unit": unit, "has": has, "pays": pays(levels)} if now["bout"] and unit and (has := int(standing.has(scene))) else None
+    return {"unit": standing.of(scene)["unit"], "has": has, "pays": pays(levels)} if now["bout"] and (has := purse(scene)) else None
 
 
 def said(scene, sides: list[str], words: str, ask) -> str:
     """The bet in the player's own words, as the page sends it: the side, and how much."""
-    if not LAYS.search(words) or not (standing.of(scene) or {}).get("unit"):
+    if not LAYS.search(words) or not purse(scene):
         return ""
     what, _, much = ask(BETS, ASKED.format(*sides, words), STAKE.format(" | ".join(map(json.dumps, sides)))).partition(" | ")
     return f"bet {int(what in (f'{sides[1]} wins', f'{sides[0]} loses'))} {much}" if much else ""
@@ -50,7 +54,7 @@ def said(scene, sides: list[str], words: str, ask) -> str:
 def settle(scene, marks: list[dict], bet: list[int], sides: list[list[dict]], levels: list[list[int]], won: int | None) -> str:
     """The bout is over. Returns what the game master is told of the bet."""
     side, stake = bet
-    stake = min(stake, int(standing.has(scene)))
+    stake = min(stake, purse(scene))
     words = {"name": scene.actor["name"], "stake": standing.says(scene, stake), "whom": listed(sides[side])}
     if won is None:
         return BACK.format(**words)

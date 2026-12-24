@@ -1,0 +1,52 @@
+/* The New-map window (new-map.js): the wish and the places on the left, the map on the right; on a phone one above the other. */
+.tt-dialog.nm { width: min(88rem, 97vw); max-width: none; height: 92dvh; max-height: 92dvh; }
+.nm-body { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: var(--space-5); min-height: calc(100% - 4.5rem); }
+.nm-form { display: grid; align-content: start; }
+.nm-wish h3 { margin: 0; }
+.nm-wish { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
+.nm-wish textarea { width: 100%; padding: var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-input); color: inherit; font: inherit; line-height: 1.45; resize: none; field-sizing: content; min-height: 5.6rem; }
+.nm-wish textarea::placeholder { color: var(--cf-muted); }
+.nm h3 { margin: 0 0 var(--space-2); }
+.nm-places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-5); }
+.nm-place { position: relative; overflow: hidden; padding: 0; color: inherit; font: 600 var(--text-xs)/1.2 var(--cf-font-body); text-align: left; }
+.nm-place img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.nm-place span { display: block; padding: 6px var(--space-2); }
+.nm-place[aria-pressed="true"] { border-color: var(--cf-accent); background: var(--cf-chip); color: var(--cf-chip-text); }
+.nm-place:focus-visible, .nm-wish textarea:focus-visible { outline: 2px solid var(--cf-focus); outline-offset: 2px; }
+.nm-sizes { display: flex; }
+.nm-sizes label { flex: 1; cursor: pointer; }
+.nm-sizes input { position: absolute; opacity: 0; }
+.nm-sizes span { display: grid; place-items: center; min-height: 34px; margin-left: -1px; border: 1px solid var(--cf-line-strong); font-weight: 600; }
+.nm-sizes label:hover span { background: var(--cf-tile); }
+.nm-sizes :checked + span { background: var(--cf-chip); color: var(--cf-chip-text); }
+.nm-sizes :focus-visible + span { outline: 2px solid var(--cf-focus); outline-offset: 2px; }
+
+.nm-result { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.nm-stage { position: relative; flex: 1; min-height: 20rem; overflow: hidden; border-radius: var(--cf-radius-lg); background: var(--cf-panel); }
+.nm-board { position: absolute; inset: 0; visibility: hidden; transition: opacity .25s; }
+.has-map .nm-board { visibility: visible; }
+.is-busy .nm-board { opacity: .35; }
+.nm-said { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-5); pointer-events: none; font-size: var(--text-md); font-weight: 600; text-align: center; text-wrap: balance; }
+.nm:not(.is-asked) .nm-said::before { content: "Your map appears here"; color: var(--cf-muted); font-weight: 400; }
+.is-busy .nm-said { animation: nm-breathe 1.8s ease-in-out infinite alternate; }
+.has-map .nm-said:not(:empty) { inset: auto 0 var(--space-4); justify-self: center; width: fit-content; max-width: 90%; margin: auto; padding: var(--space-2) var(--space-4); border-radius: var(--cf-radius); background: var(--cf-chip); color: var(--cf-chip-text); }
+@keyframes nm-breathe { to { opacity: .55; } }
+.nm-foot { display: flex; gap: var(--space-5); align-items: end; justify-content: space-between; min-height: 4rem; }
+.nm:not(.has-map) .nm-foot { display: none; }
+.nm-words h3 { font: 600 var(--text-xl)/1.2 var(--cf-font-display); }
+.nm-words p { margin: 0; max-width: 60ch; }
+.nm-acts { display: flex; flex: none; gap: var(--space-2); }
+.is-busy .nm-acts { pointer-events: none; opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .is-busy .nm-said { animation: none; } }
+
+@media (max-width: 760px) {
+  .tt-dialog.nm { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .nm-body { display: flex; flex-direction: column; gap: var(--space-4); }
+  .nm.is-asked .nm-result { order: -1; }
+  .nm:not(.is-asked) .nm-result { display: none; }
+  .nm-stage { flex: none; height: 62vw; min-height: 0; margin: calc(-1 * var(--space-4)) calc(-1 * var(--pad)) 0; border-radius: 0; }
+  .nm-foot { flex-direction: column; gap: var(--space-3); align-items: stretch; }
+  .nm-acts { display: grid; grid-template-columns: 1fr 1fr; }
+  .nm-acts .tt-tool, .nm-wish .tt-tool, .nm-sizes span { min-height: 44px; }
+  .nm-wish textarea { font-size: 16px; }
+}

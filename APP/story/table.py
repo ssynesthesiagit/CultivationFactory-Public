@@ -110,7 +110,11 @@ class Table:
         elif opened:
             self.play(party_id, who, f"{life['name']} notices {there}, a stranger until now: how {there} looks and what {there} is busy with, never what {there} says or thinks.", kind="open")
         else:
-            self.play(party_id, who, f"{self._unheard('stirrings', life['region'])} It ends with one of them turning to {life['name']}.", kind="open")
+            first, scene = pace.drawn(world, life["region"], life["name"], "", "The first evening"), gm.Scene(world, party_id, who)
+            with world.saving():
+                pace.begins(scene, first)
+                world.change(party_id, data=scene.party["data"])
+            self.play(party_id, who, first["text"], kind="open")
         return {"party": party_id, "player": who}
 
     def _unheard(self, kind: str, region: str) -> str:
@@ -318,10 +322,13 @@ class Table:
 
         asker = world.thing(owed["who"]) if one["id"] != owed["who"] else None  # their friend has just turned to them
         four, shape = dao.four(one, not (asker or tried or owed["errand"] or great.busy(scene)))
+        told = self._told(owed)
         question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
             "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER if pace.rung(scene)
             else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "")
-        show(models.ask(model, scene.system(), [*self._told(owed), question], show, heat=0.5, shape=shape) + "\n")
+        if "◇" in told[1]:
+            question += "\n" + gm.SINCE.format(text=told[1].rpartition("◇ ")[2])
+        show(models.ask(model, scene.system(), [*told, question], show, heat=0.5, shape=shape) + "\n")
 
     def _record(self, party_id: int, model: dict) -> None:
         """Have the last passage's changes written into the world."""
@@ -468,7 +475,7 @@ class Table:
                 passage = sound(passage)
                 leap = None if rolls and rolls[0]["left"] or "fight" in scene.party["data"] else beat.get("leap")
                 then, head = (leap["ask"], leap["head"]) if leap else (moment.format(**first), "") if kind == "open" else ("", "") if kind == "ask" or rolls and rolls[0]["left"] else \
-                    (tried.then(scene, rolls), "") if tried else standing.then(scene, rolls) if kind == "you" else ("", "")
+                    (tried or standing).then(scene, rolls) if tried or kind == "you" else ("", "")
                 if then:
                     told = passage + "\n\n" + (f"{head}\n\n" if head else "")
                     passage = told + sound(gm.split(models.ask(model, scene.system(), [*talk, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD))[0])
@@ -630,7 +637,7 @@ class Table:
         if not pace.rung(scene):
             world.set("clock", world.now + gm.minutes("until dawn", world.now))
         world.happened(f"{one['name']} climbed for the trial of the {scene.land['sect']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
-        trial.begin(one, self._line(party_id, "note", None, "The bell is struck", {"type": "trial"}))
+        trial.begin(self.world, one, self._line(party_id, "note", None, "The bell is struck", {"type": "trial"}), scene.land)
         first = scene.land["trial"][0]
         scene.on_go(marks, first["place"], first["about"], scene.land["sect"])
         self._marks(party_id, marks)

@@ -1,22 +1,18 @@
 """Ask me answers bind to the exact reaction moment they were asked about (owner playtest 2026-09-30,
 match:e9f24e69, Tabik Damu on manual control with Ask me reactions).
 
-An AI turn runs the AI's action on a throwaway copy first (combat/gate5_service.py _ask_during_ai_step); the first Ask me
-reaction it reaches pauses the copy and the table asks. The pause used to be a RuntimeError, so the "a bad reaction row
-must never end a fight" guard around Flowing Response (typed_reactions.on_attacked) swallowed it and logged a GM note:
-Flowing Response was never asked, and the copy ran one event ahead of the real action, so the Stamina Guard prompt was
-keyed TYPED:DAMAGE_APPLICATION@544 while the real Bone Strike asked at @543. The player's Use never matched, the AI
-declined Stamina Guard for them, and the prompt seemed to belong to the Golden Sea Pulse gained just after.
+An AI turn plays the AI's action; at the first Ask me reaction the action is taken back and the table asks, then it is
+played again with the answer. The pause used to be a RuntimeError, so the "a bad reaction row must never end a fight"
+guard around Flowing Response (typed_reactions.on_attacked) swallowed it and logged a GM note: Flowing Response was never
+asked, and the Stamina Guard prompt was keyed one event later than the damage it was about, so the player's Use never matched.
 """
 
 from pathlib import Path
-from types import SimpleNamespace
 
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, ReactionDecision
-from combat.gate4_context import build_reaction_context
 from combat.gate4_engine import Gate4ControllerEngine
-from combat.gate5_service import CombatService, _AnsweringController
+from combat.gate5_service import CombatService, _ReactionRequired
 from combat.tabletop_service import TabletopService
 from tests.test_carry import KIT
 from tests.test_pressure import FOUNDATION, PULSE
@@ -67,53 +63,48 @@ def _foe_attack(engine) -> ActionIntent:
                         state_version=attack.state_version, actor_id=FOE, target_ids=attack.target_ids)
 
 
-def _ask_all(service, engine, intent, choose):
-    """What the table does for an AI step: ask until every prompt is answered (``choose`` answers each)."""
-    answers, asked = {}, []
-    for _ in range(10):
-        needed = service._ask_during_ai_step(SimpleNamespace(engine=engine), SimpleNamespace(intent=intent), answers)
-        if needed is None:
-            return answers, asked
-        context = needed.context
-        asked.append(context)
-        selection = choose(context)
-        answers[(context.checkpoint, context.reactor_id, context.reaction_source_id)] = ReactionDecision(
-            checkpoint=context.checkpoint, reactor_id=context.reactor_id, reaction_source_id=context.reaction_source_id,
-            selection=selection, option_ids=(context.extension_choice.preferred_option_ids
-                if context.extension_choice and selection == "USE" else ()))
-    raise AssertionError("the prompts never ended")
-
-
-def _commit(service, engine, intent, answers):
-    """The real action, as local_step commits it: the answered prompts through _AnsweringController, the rest AI."""
-    controller = _AnsweringController(service.controller, answers)
-    records = []
-
-    def provider(request):
-        policy, _ = service.policies.for_actor(str(request["reactor_id"]))
-        reaction = controller.choose_reaction(build_reaction_context(engine, policy, request))
-        records.append(reaction.record)
-        return reaction.decision, None
-
-    engine.set_reaction_provider(provider)
+def _play(service, engine, intent, answers):
+    """One AI step with these answers: the prompt it was taken back for, or None when it is done."""
+    engine.set_reaction_provider(service._ai_step_provider(engine, answers))
     try:
         engine.execute_intent(intent)
+    except _ReactionRequired as needed:
+        return needed
     finally:
         engine.set_reaction_provider(None)
-    return {(r.selected_reaction.checkpoint, r.selected_reaction.reaction_source_id): (r.controller_id, r.selected_reaction.selection)
-            for r in records}
+
+
+def _ask_all(service, engine, intent, choose):
+    """What the table does for an AI step: ask until every prompt is answered (``choose`` gives USE or DECLINE, or that with the options) and it is done."""
+    answers, asked = {}, []
+    while (needed := _play(service, engine, intent, answers)) is not None:
+        context = needed.context
+        assert context not in asked
+        asked.append(context)
+        picked = choose(context)
+        selection, options = picked if isinstance(picked, tuple) else (
+            picked, context.extension_choice.preferred_option_ids if context.extension_choice and picked == "USE" else ())
+        answers[(context.checkpoint, context.reactor_id, context.reaction_source_id)] = ReactionDecision(
+            checkpoint=context.checkpoint, reactor_id=context.reactor_id, reaction_source_id=context.reaction_source_id,
+            selection=selection, option_ids=options)
+    return answers, asked
+
+
+def _records(engine):
+    """Who decided each reaction of the step just played, and what."""
+    return {(row["selected_reaction"]["checkpoint"], row["selected_reaction"]["reaction_source_id"]):
+            (row["controller_id"], row["selected_reaction"]["selection"]) for row in engine.gate4_reaction_decision_records}
 
 
 def test_each_prompt_names_its_own_reaction_and_a_use_applies_to_exactly_that_damage(tmp_path):
     service, engine = _fight(tmp_path)
-    me = engine.state.actors[ME]
-    hp, start = me.current_hp, engine.state.event_sequence
+    hp, start = engine.state.actors[ME].current_hp, engine.state.event_sequence
     intent = _foe_attack(engine)
     answers, asked = _ask_all(service, engine, intent, lambda ctx: "DECLINE" if ctx.reaction_source_id == RESPONSE else "USE")
     # Flowing Response is asked when the attack is declared (it used to be swallowed), then Stamina Guard at the damage.
     assert [(ctx.checkpoint.split("@")[0], ctx.reaction_source_id) for ctx in asked] == [
         ("TYPED:ATTACK_DECLARED", RESPONSE), ("TYPED:DAMAGE_APPLICATION", GUARD)]
-    records = _commit(service, engine, intent, answers)
+    records = _records(engine)
     # Every answer bound at commit: the player's own choices, at exactly the moments asked -- none left to the AI.
     for ctx in asked:
         assert records[(ctx.checkpoint, ctx.reaction_source_id)] == ("controller:manual.adapter", answers[(ctx.checkpoint, ME, ctx.reaction_source_id)].selection)
@@ -124,18 +115,17 @@ def test_each_prompt_names_its_own_reaction_and_a_use_applies_to_exactly_that_da
     guard_at = int(asked[1].checkpoint.split("@")[1])
     assert resolved[0].sequence > guard_at and resolved[0].sequence < committed[0].sequence  # on this damage, before it lands
     assert resolved[0].payload["pending_before"] == committed[0].payload["rolled_or_pending_damage"]
-    assert me.current_hp == hp - committed[0].payload["hp_damage"]
+    assert engine.state.actors[ME].current_hp == hp - committed[0].payload["hp_damage"]
     assert not any(e.event_type == "GM_RIDER" and "could not run" in str(e.payload.get("rider")) for e in new)
 
 
 def test_a_decline_uses_nothing_and_old_answers_do_not_carry_to_the_next_attack(tmp_path):
     service, engine = _fight(tmp_path)
-    me = engine.state.actors[ME]
-    stamina = me.resources["resource:core.stamina"]
+    stamina = engine.state.actors[ME].resources["resource:core.stamina"]
     intent = _foe_attack(engine)
     answers, asked = _ask_all(service, engine, intent, lambda _ctx: "DECLINE")
     assert [ctx.reaction_source_id for ctx in asked] == [RESPONSE, GUARD]
-    records = _commit(service, engine, intent, answers)
+    records, me = _records(engine), engine.state.actors[ME]
     assert set(records.values()) == {("controller:manual.adapter", "DECLINE")}
     assert not any(e.event_type == "REACTION_RESOLVED" and e.actor_id == ME for e in engine.events)
     assert me.resources["resource:core.stamina"] == stamina and me.reaction_available
@@ -144,18 +134,18 @@ def test_a_decline_uses_nothing_and_old_answers_do_not_carry_to_the_next_attack(
     # The next attack is its own question: the answers given for the last one are not reused.
     _foe_turn(engine)
     again = _foe_attack(engine)
-    needed = service._ask_during_ai_step(SimpleNamespace(engine=engine), SimpleNamespace(intent=again), answers)
+    needed = _play(service, engine, again, answers)
     assert needed is not None and (needed.context.checkpoint, ME, needed.context.reaction_source_id) not in answers
 
 
 def test_the_table_prompt_names_the_triggering_action_and_the_damage(tmp_path):
     service, engine = _fight(tmp_path)
     intent = _foe_attack(engine)
+    attack_name = next(engine.action_catalog[c.source_definition_id].display_name for c in engine.legal_candidates()
+                       if c.candidate_id == intent.candidate_id)
     _answers, asked = _ask_all(service, engine, intent, lambda _ctx: "DECLINE")
     table = TabletopService(service, tmp_path)
     table._names_for("match:ask-binding", engine)
-    attack_name = next(engine.action_catalog[c.source_definition_id].display_name for c in engine.legal_candidates()
-                       if c.candidate_id == intent.candidate_id)
     declared, damage = (table._reaction_prompt("match:ask-binding", ctx.model_dump(mode="json", by_alias=True), engine=engine) for ctx in asked)
     assert declared["reaction"] == "Flowing Response" and attack_name in declared["trigger"] and declared["action"] == attack_name
     assert damage["reaction"] == "Stamina Guard" and damage["action"] == attack_name

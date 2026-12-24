@@ -86,6 +86,7 @@ def test_ready_worker_forwards_withheld_seat_completion_and_tolerates_stream_shu
 
     monkeypatch.setattr(fight_worker, 'build_seats', build_seats)
     monkeypatch.setattr(fight_stream._stream, '_relay', None)
+    monkeypatch.setattr(fight_stream._stream, '_ask_front', None)
     sock, child = socket.socketpair()
     with ThreadPoolExecutor(2) as threads:
         serving = threads.submit(fight_worker.serve, mid, settings, ['OPENAI_API_KEY'], child)

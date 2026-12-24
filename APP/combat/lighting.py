@@ -344,7 +344,7 @@ def base_without_projected_zones(engine: Any, x: int, y: int) -> int:
     from .read_queries import shared_query
 
     cells = shared_query(engine, ("lighting.bytes_without_projected_zones",),
-                         lambda: bytes(_paint(engine, include_projected_zones=False)))
+                         lambda: _paint(engine, include_projected_zones=False))
     return cells[y * width + x]
 
 
@@ -352,49 +352,44 @@ def _base_bytes(engine: Any) -> bytes:
     """The base field as one byte per square, row-major: computed once per pass and shared by every viewer (§6.1)."""
     from .read_queries import shared_query
 
-    return shared_query(engine, ("lighting.bytes",), lambda: bytes(_paint(engine)))
+    return shared_query(engine, ("lighting.bytes",), lambda: _paint(engine))
 
 
-def _paint(engine: Any, *, include_projected_zones: bool = True) -> bytearray:
-    """The whole base field, one byte per square (spec §4.1 steps 2-3)."""
-    floor = ambient(engine)["level"]
+def _paint(engine: Any, *, include_projected_zones: bool = True) -> bytes:
+    """The whole base field, one byte per square (spec §4.1 steps 2-3); the same lamps between the same walls give the
+    same field, so it is painted once (combat/sight_lines.py answers)."""
+    from .sight_lines import answers
+
+    light = ambient(engine)
+    floor, indoor = light["level"], light["indoor_level"]
     width, height = int(engine.grid.width), int(engine.grid.height)
-    cells = bytearray([floor]) * (width * height)
     # Ambient declarations (notably indoor_level under sealed roofs) remain
     # meaningful even when the scene has no emitters or projected zones.
-    has_lights = declared(engine, include_projected_zones=include_projected_zones)
-    if not has_lights:
-        return cells  # no light data anywhere: every square keeps the ambient level, which is today's behaviour
-    indoor = ambient(engine)["indoor_level"]
-    if indoor is not None and indoor != floor:
-        for x, y in _roofed_cells(engine):
-            if 0 <= x < width and 0 <= y < height:
-                cells[y * width + x] = indoor
-    painted: list[LightSource] = []
-    emitting: list[LightSource] = []
-    light_sources = sources(engine) if include_projected_zones else _sources(engine, include_projected_zones=False)
-    for source in light_sources:
-        (painted if source.level is not None else emitting).append(source)
-    for source in painted:  # ambient regions paint over the floor and over each other: the later region wins (§3.2)
-        for x, y in source.cells:
-            if 0 <= x < width and 0 <= y < height:
-                cells[y * width + x] = int(source.level)
-    if emitting:
-        square = _square(engine)
-        rays = _Rays(engine)
-        done: set[tuple[Any, ...]] = set()
-        for source in emitting:
-            # Two lights of the same size on the same squares add up to one: composition is a maximum, never a sum,
-            # so a second identical source cannot change a square and is not worth a disc (spec §2.4.3).
-            key = (source.cells, source.bright_ft, source.dim_ft)
-            if key in done:
-                continue
-            done.add(key)
-            _emit(engine, source, floor, square, cells, rays)
-    for x, y in {(cell.x, cell.y) for zone in _dimming(engine) for cell in zone.affected_cells}:
-        if 0 <= x < width and 0 <= y < height and cells[y * width + x] > DARK:
-            cells[y * width + x] -= 1
-    return cells
+    if not declared(engine, include_projected_zones=include_projected_zones):
+        return bytes([floor]) * (width * height)  # no light data anywhere: every square keeps the ambient level
+    found = sources(engine) if include_projected_zones else _sources(engine, include_projected_zones=False)
+    painted = tuple((source.cells, source.level) for source in found if source.level is not None)
+    # Two lights of the same size on the same squares add up to one: composition is a maximum, never a sum (spec §2.4.3).
+    lamps = frozenset((source.cells, source.bright_ft, source.dim_ft) for source in found if source.level is None)
+    dimmed = frozenset((cell.x, cell.y) for zone in _dimming(engine) for cell in zone.affected_cells)
+    known, key = answers(engine.grid), ("light", floor, indoor, painted, lamps, dimmed)
+    if key not in known:
+        cells = bytearray([floor]) * (width * height)
+        if indoor is not None and indoor != floor:
+            for x, y in _roofed_cells(engine):
+                if 0 <= x < width and 0 <= y < height:
+                    cells[y * width + x] = indoor
+        for squares, level in painted:  # ambient regions paint over the floor and over each other: the later wins (§3.2)
+            for x, y in squares:
+                if 0 <= x < width and 0 <= y < height:
+                    cells[y * width + x] = int(level)
+        for squares, bright_ft, dim_ft in lamps:
+            _emit(engine, squares, bright_ft, dim_ft, cells)
+        for x, y in dimmed:
+            if 0 <= x < width and 0 <= y < height and cells[y * width + x] > DARK:
+                cells[y * width + x] -= 1
+        known[key] = bytes(cells)
+    return known[key]
 
 
 def _dimming(engine: Any) -> list[Any]:
@@ -411,7 +406,7 @@ def illuminated(engine: Any, source: LightSource) -> frozenset[tuple[int, int]]:
         return frozenset()
     width, height = int(engine.grid.width), int(engine.grid.height)
     cells = bytearray(width * height)
-    _emit(engine, source, DARK, _square(engine), cells, _Rays(engine))
+    _emit(engine, source.cells, source.bright_ft, source.dim_ft, cells)
     return frozenset((x, y) for y in range(height) for x in range(width)
                      if cells[y * width + x] == BRIGHT)
 
@@ -473,26 +468,14 @@ def _rows_for(radius: int, bright_cells: int) -> tuple[tuple[int, int, int, int,
     return rows
 
 
-class _Rays:
-    """Cache exact native sight answers for this light-field calculation."""
-
-    def __init__(self, engine: Any) -> None:
-        self.grid = engine.grid
-        self.discs: dict[tuple[int, int, int], _Disc] = {}
-
-    def disc(self, sx: int, sy: int, radius: int) -> _Disc:
-        key = (sx, sy, radius)
-        if key not in self.discs:
-            self.discs[key] = _Disc(self.grid, sx, sy)
-        return self.discs[key]
-
-
 class _Disc:
-    """A source origin's exact terrain sight queries, shared across its light rays."""
+    """A source origin's exact terrain sight queries, shared by every light that ever stands there."""
 
     def __init__(self, grid: Any, sx: int, sy: int) -> None:
+        from .sight_lines import answers
+
         self.grid, self.sx, self.sy = grid, sx, sy
-        self.answers: dict[tuple[int, int], bool] = {}
+        self.answers: dict[tuple[int, int], bool] = answers(grid).setdefault(("light rays", sx, sy), {})
 
     def clear(self, x: int, y: int) -> bool:
         from .terrain_occlusion import crossed_cells, terrain_visible
@@ -516,17 +499,17 @@ class _Disc:
         return limit
 
 
-def _emit(engine: Any, source: LightSource, floor: int, square: int, cells: bytearray, rays: _Rays) -> None:
+def _emit(engine: Any, squares: frozenset[tuple[int, int]], bright_ft: int, dim_ft: int, cells: bytearray) -> None:
     """Mark one source's disc through sight-clear rays (spec §4.1 step 2), keeping the maximum per square (step 3)."""
     # The source's own square is lit by its printed radii, whatever the grid size: a positive bright radius lights it
     # Bright, else a positive dim radius lights it Dim. Only the reach around it is quantized to whole squares.
-    own_level = BRIGHT if source.bright_ft > 0 else DIM
-    radius = source.dim_ft // square
-    bright_cells = source.bright_ft // square
+    own_level = BRIGHT if bright_ft > 0 else DIM
+    radius = dim_ft // _square(engine)
+    bright_cells = bright_ft // _square(engine)
     top = BRIGHT if bright_cells > 0 else DIM  # the brightest level this source can put on any other square
     width, height = int(engine.grid.width), int(engine.grid.height)
     rows = _rows_for(radius, bright_cells) if radius > 0 else ()
-    for sx, sy in sorted(source.cells):
+    for sx, sy in sorted(squares):
         if not (0 <= sx < width and 0 <= sy < height):
             continue  # a source stored off the map lights nothing
         own = sy * width + sx
@@ -537,7 +520,7 @@ def _emit(engine: Any, source: LightSource, floor: int, square: int, cells: byte
             continue  # the printed reach is under one square: only the source's own square is lit
         if was >= top and _covered(cells, sx, sy, radius, width, height, top):
             continue  # every square in reach already shines at least as bright, so this disc cannot change anything
-        disc = rays.disc(sx, sy, radius)
+        disc = _Disc(engine.grid, sx, sy)
         for ux, uy, stride, steps, bright_steps in rows:
             limit = steps
             if ux > 0:

@@ -113,6 +113,24 @@ export function wallPieces(wall, objects = []) {
   }
   return out;
 }
+// The squares a drawn line only reaches into with an end that stands free (combat/map_openings.py loose_ends).
+export function looseEnds(wall, walls = []) {
+  if (wall.shape !== 'line' || String(wall.points[0]) === String(wall.points.at(-1))) return [];
+  const apart = (p, a, b) => {
+    const along = b[0] - a[0], down = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * along + (p[1] - a[1]) * down) / (along * along + down * down || 1)));
+    return Math.sqrt((p[0] - a[0] - along * t) ** 2 + (p[1] - a[1] - down * t) ** 2);
+  };
+  const points = wall.points, others = walls.filter(other => other.shape === 'line' && other !== wall && other.id !== wall.id), cells = [];
+  for (const [end, before] of [points.slice(0, 2), points.slice(-2).reverse()]) {
+    if (others.some(other => other.points.some((b, i) => i && apart(end, other.points[i - 1], b) < .999))) continue;
+    const x = Math.floor(end[0]), y = Math.floor(end[1]), length = Math.sqrt((before[0] - end[0]) ** 2 + (before[1] - end[1]) ** 2) || 1;
+    const ways = [[end[0], (before[0] - end[0]) / length, x], [end[1], (before[1] - end[1]) / length, y]].filter(([, step]) => step)
+      .map(([at, step, near]) => (step > 0 ? near + 1 - at : at - near) / Math.abs(step));
+    if (Math.min(length, ...ways) <= .5 + 1e-9) cells.push([x, y]);
+  }
+  return cells;
+}
+
 export function openingCells(wall, objects = []) {
   return objects.filter(o=>wall.shape==='line' && wall.points.slice(1).some((b,i)=>
     segmentContainsOpening(wall.points[i],b,o)

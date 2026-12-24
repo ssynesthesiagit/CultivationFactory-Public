@@ -516,3 +516,12 @@ def test_a_choice_inside_a_choice_is_a_question_of_its_own(monkeypatch):
     typed_executor.run_effects(ctx, [{"type": "choose_effects", "name": "Outer", "count": 1, "options": [
         {"label": "One", "effects": [{"type": "choose_effects", "name": "Inner", "count": 1, "options": [gain("a"), gain("b")]}]}, gain("Two")]}])
     assert [options for _, options in asked] == [["One", "Two"], ["a", "b"]] and asked[0][0] != asked[1][0]
+
+
+def test_every_question_reaches_the_player_whatever_it_is_called():
+    f, put = Fight([]), []
+    f.e.set_reaction_provider(lambda request: put.append(request["legal_option_ids"]) or (None, None))
+    intent = ActionIntent(intent_id="i", decision_id="d", candidate_id="c", state_version=0, actor_id=ME)
+    needle.ask(f.e, intent, "k1", f.me, "choice:any", ["a", "b"])
+    assert needle.ask(f.e, intent, "k2", f.me, "choice:any", ["a"], required=True) == ["a"]
+    assert put == [["a", "b"]]

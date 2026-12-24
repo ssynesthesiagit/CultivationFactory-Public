@@ -11,10 +11,11 @@ Players who go together have as many for each of them, and what they say to each
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import re
 from itertools import takewhile
 
-from . import days, great, mind, mortal
+from . import book, days, great, mind, mortal
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -74,21 +75,20 @@ TURNS = (
     "somebody with an office takes notice, and asks {name} first", "what {name} was after is not to be had any more, and something dearer is",
     "it has to be now, much sooner than anybody said", "the blame for it falls on {name}, and the others let it",
     "the weakest one there stops giving way", "what it is really about comes out, and it is much older than today",
+    "something gives way that everybody trusted: a floor, a rope, a door, somebody's temper", "something is there that only looks like a person, and it has been listening",
+    "the weather, the water or the dark gets there first", "a body decides it: somebody bleeds, faints, is sick or strikes out",
     "somebody offers {name} something to look away", "somebody who had nothing to do with it is hurt over it")
+HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unless they go looking for it themselves."
+BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
 
 NEXT = """That matter is over and stays behind. The story goes on {when}, somewhere else: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
-HAND = """Then a new matter is at hand, one of its own, and it cannot wait: {matter} Tie it to something that {name} has done here or owns, or to their home and family as they stand in the RECORDS. All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 100 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
+HAND = """Then a new matter is at hand, and it cannot wait: {matter} All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 120 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
 {record}"""
-WANTS = "{who} wants something of {name}. It is about {stake}. Going about it, they {how}."
+WANTS = "{matter} Let it be just as it stands there. If it does not go their way, {who} would sooner {how}. {whose}"
+PAST, OWN = "Their own past", "It is about {name}'s own past: take that from their home, their reason and their family in the RECORDS, and from nowhere else."
+NEW = "It has nothing to do with {name}'s home and family, or with anything that has come up before."
 BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a profit."
 OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
-STAKES = (
-    "money that somebody owes and cannot pay", "a thing that has gone missing, and {name} was seen near it", "a place, a post or a bed that only one of two can have",
-    "something that was done in {name}'s name without their knowing", "a job that pays far too well and has to be done at once", "somebody who has to be hidden, or handed over",
-    "a death that nobody will admit to having seen", "a secret that {name} could sell, or keep", "an insult before witnesses that cannot be left standing",
-    "something forbidden that is for sale, and cheap", "a cure that two people need, where there is enough for one", "an old wrong between others, from long before {name} came here",
-    "a paper with a seal on it that says something untrue", "somebody weak who is made to pay for somebody strong", "a bet that a whole street has its money on",
-    "a wedding, an adoption or a burial that one side wants stopped")
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 
 BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among those who have come to climb. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start up. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
@@ -122,7 +122,10 @@ def beat(scene, words: str, ask) -> dict:
         return {"order": SETTLED.format(name=name), **_onward(scene, words)}
     if left == 2:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
-    return {"order": (ANSWERED if left else START).format(name=name), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "acts": mind.acts(scene, words)}
+    if not left:  # what they left behind has no more to do with them
+        scene.party["data"]["behind"] = ""
+    behind = scene.party["data"].get("behind")
+    return {"order": (ANSWERED if left else START).format(name=name) + (HIDDEN.format(name=name, behind=behind) if behind else ""), "left": left - 1 if left > 2 else left or 2 * len(scene.living), "acts": mind.acts(scene, words)}
 
 
 def others(scene) -> list[dict]:
@@ -151,23 +154,41 @@ def _turned(scene, words: str, ask) -> dict | None:
     return next((one for one in there if named(one["name"], whom)), None)
 
 
-def _fresh(data: dict, kind: str, every: tuple[str, ...]) -> str:
-    """One of these that has not come up lately."""
-    past = data.setdefault(kind, [])
-    one = mortal.chance.choice([number for number in range(len(every)) if number not in past])
-    data[kind] = [*past, one][-(len(every) // 2):]
-    return every[one]
-
-
 def _turn(scene, words: str) -> str:
-    """What the matter turns on: what somebody there is like, or something from outside."""
+    """What the matter turns on: what is behind it, what somebody there is like, or something from outside."""
+    if behind := scene.party["data"].pop("behind", ""):
+        return BEHIND.format(name=scene.actor["name"], behind=behind.rstrip("."))  # the sentence it stands in has its own full stop
     if (around := mind.around(scene, words)) and mortal.chance.random() < 2 / 3:
         one = mortal.chance.choice(around)
         return WILL.format(who=one["name"], how=mind.will(scene, one, words))
-    return _fresh(scene.party["data"], "turns", TURNS).format(name=scene.actor["name"])
+    return mortal.chance.choice(TURNS).format(name=scene.actor["name"])
 
 
 # From one matter to the next
+
+@lru_cache(maxsize=8)
+def _written(key: str) -> list[tuple[str, str, list[str]]]:
+    """What people want of a character in this land: where it fits, the matter, and what may be behind it."""
+    return book.cases(mortal.REGIONS / f"{key}_matters.md")
+
+
+def drawn(world, key: str, name: str, who: str, *parts: str) -> dict:
+    """A matter from these parts that this world has not seen yet, and what is behind it. Once it has seen them all, they come again."""
+    seen, every = world.setting("matters") or [], [row for row in _written(key) if row[0] in parts]
+    part, text, ways = mortal.chance.choice([row for row in every if row[1] not in seen] or every)
+    told, behind = (words.format(who=who, name=name) for words in (text, mortal.chance.choice(ways)))
+    return {"matter": text, "text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}
+
+
+def begins(scene, more: dict) -> None:
+    """A new matter lies before the character: keep that it has been told, what is behind it, and what lies between two people."""
+    world = scene.world
+    scene.party["data"]["behind"] = more.get("behind", "")
+    if "matter" in more:
+        world.set("matters", [*(world.setting("matters") or []), more["matter"]])
+    if "deal" in more:
+        days.happens(world, more["deal"], world.now, scene.ids)
+
 
 def _onward(scene, words: str) -> dict:
     """How many moves the next matter has, and the way to it: when and where it is, and what the game master is asked for."""
@@ -223,20 +244,24 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
         promise = None
         known = [(1 + 2 * abs(world.bond(each["id"], one["id"])) + 2 * (each["id"] in met)) * (days.SELDOM if "spirit" in each["data"] else 1) for each in there]  # whoever has had to do with the character comes back
         who = dice.choices(there, known)[0] if there and dice.random() < 4 / 5 else None
+    called = who["name"] if who else "somebody new"
+    more = drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
+    wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     if not who:
         place, _, about = scene.corners()[0].partition(": ")
-        matter = WANTS.format(who="Somebody new", name=name, stake=_fresh(data, "stakes", STAKES).format(name=name), how=dice.choice(mind.HOW))
-        return HAND.format(matter=matter, name=name, record=f"Somebody new could be: {dice.choice(scene.strangers())}"), {"name": place, "about": about}, {}
+        looks = dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
+        return HAND.format(matter=wants(dice.choice(mind.HOW)), name=name, record=f"Somebody new could be: {looks}"), {"name": place, "about": about}, more
     how, others = mind.HOW[mind.does(who, "asking", world.bond(who["id"], one["id"]))], [each for each in there if each["id"] != who["id"]]
-    record, more = scene.person(who, True), {"who": who["id"]}
+    record = scene.person(who, True)
     if promise:
-        matter, more["promise"] = OWED.format(promise=f"{promise['name']}: {promise['about']}", who=who["name"], how=how), promise["id"]
+        more = {"promise": promise["id"]}
+        matter = OWED.format(promise=f"{promise['name']}: {promise['about']}", who=who["name"], how=how)
     elif others and dice.random() < 1 / 3:
-        more["deal"] = deal = days.deal(world, who, dice.choice(others))
+        more = {"deal": (deal := days.deal(world, who, dice.choice(others)))}
         matter, record = BETWEEN.format(deal=deal["text"], name=name), f"{record}\n{scene.person(deal['other'], True)}"
     else:
-        matter = WANTS.format(who=who["name"], name=name, stake=_fresh(data, "stakes", STAKES).format(name=name), how=how)
-    return HAND.format(matter=matter, name=name, record=record), world.thing(who["place"]), more
+        matter = wants(how)
+    return HAND.format(matter=matter, name=name, record=record), world.thing(who["place"]), {**more, "who": who["id"]}
 
 
 def go(scene, leap: dict) -> list[dict]:
@@ -247,8 +272,7 @@ def go(scene, leap: dict) -> list[dict]:
     world.set("clock", leap["at"])
     town = world.thing(world.town(world.named(scene.land["start"], "place")["id"]))
     scene.on_go([], leap["place"]["name"], leap["place"]["about"], town["name"])
-    if "deal" in leap:
-        days.happens(world, leap["deal"], world.now, scene.ids)
+    begins(scene, leap)
     if "promise" in leap:
         promise = world.thing(leap["promise"])
         world.change(promise["id"], data={**promise["data"], "called": world.now})
@@ -260,14 +284,14 @@ def wakes(scene) -> str:
     text, _, more = _matter(scene, "", scene.world.now)
     if "who" in more:  # they have come here with it
         scene.world.change(more["who"], place=scene.place["id"])
-    if "deal" in more:
-        days.happens(scene.world, more["deal"], scene.world.now, scene.ids)
+    begins(scene, more)
     return text
 
 
 def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
     """The moves that are left after a passage. ``comes`` is what the world has brought in the middle of it. At the gate, once the bell has been struck, everybody has one, and an end that a fight or a wound has cut short is still to come."""
     if comes:
+        scene.party["data"].pop("behind", None)
         return 0 if great.busy(scene) or scene.actor["data"].get("errand") else 2
     if "leap" in told and not leapt or "left" not in told and rung(scene):
         return 1

@@ -2,326 +2,4581 @@
  "schema": "TianxiaTabletopMap.v1",
  "map_id": "builtin-frontier-bandit-camp",
  "display_name": "Ironfang Bandit Camp",
- "description": "A bandit fort on rocky hills. Camp walls (timber palisades) block sight and movement; break through the north or south gate to reach the courtyard. Boulders, crags and low fences give +2 AC cover; the rocky scree and the shallow stream at the south cost twice the movement to cross (the plank bridge stays quick). No hidden depth rules.",
+ "description": "Tents, two halls and watchtowers behind a palisade in the woods, at dusk. Three gates lead in.",
  "picker_order": 60,
- "natural_haze": true,
- "width_squares": 44,
- "height_squares": 32,
+ "natural_haze": false,
+ "width_squares": 48,
+ "height_squares": 34,
  "square_size_ft": 5,
  "background": {
   "asset": null,
   "opacity": 1.0,
   "fit": "cover",
-  "style": "mountain",
-  "seed": 40211
+  "style": "grass",
+  "seed": 3
  },
- "display": {"grid_opacity": 0.2},
+ "display": {
+  "grid_opacity": 0.12,
+  "run_ambient": false
+ },
  "walls": [
   {
-   "id": "fort-w",
-   "shape": "rect",
+   "id": "wall-1",
+   "shape": "line",
    "points": [
     [
-     16.0,
-     6.0
+     7.65,
+     14.57
     ],
     [
-     17.0,
-     24.0
+     7.86,
+     11.64
+    ],
+    [
+     8.63,
+     8.9
+    ],
+    [
+     10.47,
+     6.29
+    ],
+    [
+     13.32,
+     4.56
+    ],
+    [
+     16.47,
+     3.73
+    ],
+    [
+     19.73,
+     3.48
+    ],
+    [
+     23.17,
+     3.4
+    ],
+    [
+     26.56,
+     3.43
+    ],
+    [
+     29.8,
+     3.56
+    ],
+    [
+     33.08,
+     4.05
+    ],
+    [
+     36.24,
+     5.32
+    ],
+    [
+     38.57,
+     7.47
+    ],
+    [
+     39.82,
+     10.06
+    ],
+    [
+     40.27,
+     12.98
+    ],
+    [
+     40.35,
+     14.57
     ]
    ],
-   "filled": true,
+   "filled": false,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
+   "look": "palisade",
+   "sight_class": "wall",
+   "occluder": "cell",
    "height_ft": 10
   },
   {
    "id": "wall-2",
-   "shape": "rect",
+   "shape": "line",
    "points": [
     [
-     16.0,
-     25.0
+     40.35,
+     19.43
     ],
     [
-     17.0,
-     26.0
+     40.14,
+     22.36
+    ],
+    [
+     39.37,
+     25.1
+    ],
+    [
+     37.53,
+     27.71
+    ],
+    [
+     34.68,
+     29.44
+    ],
+    [
+     31.53,
+     30.27
+    ],
+    [
+     28.27,
+     30.52
+    ],
+    [
+     27.43,
+     30.55
     ]
    ],
-   "filled": true,
+   "filled": false,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
+   "look": "palisade",
+   "sight_class": "wall",
+   "occluder": "cell",
    "height_ft": 10
   },
   {
-   "id": "fort-e",
-   "shape": "rect",
+   "id": "wall-3",
+   "shape": "line",
    "points": [
     [
-     27.0,
-     8.0
+     22.31,
+     30.59
     ],
     [
-     28.0,
-     26.0
+     18.93,
+     30.48
+    ],
+    [
+     15.63,
+     30.12
+    ],
+    [
+     12.51,
+     29.08
+    ],
+    [
+     9.92,
+     27.15
+    ],
+    [
+     8.39,
+     24.53
+    ],
+    [
+     7.79,
+     21.73
+    ],
+    [
+     7.65,
+     19.43
     ]
    ],
-   "filled": true,
+   "filled": false,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
+   "look": "palisade",
+   "sight_class": "wall",
+   "occluder": "cell",
    "height_ft": 10
   },
   {
    "id": "wall-4",
-   "shape": "rect",
+   "shape": "line",
    "points": [
     [
-     27.0,
-     6.0
+     12.5,
+     22.5
     ],
     [
-     28.0,
-     7.0
+     20.5,
+     22.5
     ]
    ],
-   "filled": true,
+   "filled": false,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
    "height_ft": 10
   },
   {
    "id": "wall-5",
-   "shape": "rect",
+   "shape": "line",
    "points": [
     [
-     16.0,
-     6.0
+     12.5,
+     27.5
     ],
     [
-     21.0,
-     7.0
+     20.5,
+     27.5
     ]
    ],
-   "filled": true,
+   "filled": false,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
    "height_ft": 10
   },
   {
    "id": "wall-6",
-   "shape": "rect",
+   "shape": "line",
    "points": [
     [
-     23.0,
-     6.0
+     12.5,
+     22.5
     ],
     [
-     28.0,
+     12.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-7",
+   "shape": "line",
+   "points": [
+    [
+     20.5,
+     22.5
+    ],
+    [
+     20.5,
+     27.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-8",
+   "shape": "line",
+   "points": [
+    [
+     27.5,
+     6.5
+    ],
+    [
+     34.5,
+     6.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-9",
+   "shape": "line",
+   "points": [
+    [
+     27.5,
+     11.5
+    ],
+    [
+     34.5,
+     11.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-10",
+   "shape": "line",
+   "points": [
+    [
+     27.5,
+     6.5
+    ],
+    [
+     27.5,
+     11.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-11",
+   "shape": "line",
+   "points": [
+    [
+     34.5,
+     6.5
+    ],
+    [
+     34.5,
+     11.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "log_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-12",
+   "shape": "area",
+   "points": [
+    [
+     7.05,
+     30.09
+    ],
+    [
+     6.37,
+     30.24
+    ],
+    [
+     5.71,
+     30.19
+    ],
+    [
+     5.21,
+     29.88
+    ],
+    [
+     4.85,
+     29.44
+    ],
+    [
+     4.62,
+     28.48
+    ],
+    [
+     4.97,
+     28.14
+    ],
+    [
+     5.52,
+     27.84
+    ],
+    [
+     6.18,
+     27.41
+    ],
+    [
+     6.85,
+     27.18
+    ],
+    [
+     7.4,
+     27.57
+    ],
+    [
+     7.81,
+     28.18
+    ],
+    [
+     8.03,
+     28.74
+    ],
+    [
+     8.01,
+     29.29
+    ],
+    [
+     7.63,
+     29.75
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "look": "rock_cliff",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-13",
+   "shape": "area",
+   "points": [
+    [
+     8.32,
+     30.8
+    ],
+    [
+     8.53,
+     29.79
+    ],
+    [
+     9.19,
+     29.75
+    ],
+    [
+     10.03,
+     29.83
+    ],
+    [
+     10.91,
+     29.78
+    ],
+    [
+     11.59,
+     29.86
+    ],
+    [
+     11.68,
+     30.34
+    ],
+    [
+     11.51,
+     30.92
+    ],
+    [
+     11.04,
+     31.69
+    ],
+    [
+     10.48,
+     31.95
+    ],
+    [
+     9.84,
+     32.07
+    ],
+    [
+     9.21,
+     31.92
+    ],
+    [
+     8.69,
+     31.62
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "look": "rock_cliff",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "prop-14",
+   "shape": "circle",
+   "points": [
+    [
+     13.2,
+     25.68
+    ],
+    [
+     14.0,
+     25.68
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 7
+  },
+  {
+   "id": "prop-26",
+   "shape": "circle",
+   "points": [
+    [
+     31.47,
+     10.8
+    ],
+    [
+     32.27,
+     10.8
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 7
+  },
+  {
+   "id": "prop-28",
+   "shape": "circle",
+   "points": [
+    [
+     28.2,
+     9.83
+    ],
+    [
+     29.0,
+     9.83
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 7
+  },
+  {
+   "id": "prop-35",
+   "shape": "circle",
+   "points": [
+    [
+     13.0,
+     7.0
+    ],
+    [
+     15.0,
      7.0
     ]
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
-   "height_ft": 10
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   },
   {
-   "id": "wall-7",
-   "shape": "rect",
+   "id": "prop-39",
+   "shape": "circle",
+   "points": [
+    [
+     37.0,
+     25.0
+    ],
+    [
+     39.0,
+     25.0
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-43",
+   "shape": "circle",
+   "points": [
+    [
+     33.0,
+     28.0
+    ],
+    [
+     35.0,
+     28.0
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-47",
+   "shape": "circle",
+   "points": [
+    [
+     11.0,
+     9.0
+    ],
+    [
+     13.0,
+     9.0
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-51",
+   "shape": "circle",
+   "points": [
+    [
+     38.0,
+     22.0
+    ],
+    [
+     40.0,
+     22.0
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-55",
+   "shape": "circle",
    "points": [
     [
      16.0,
-     25.0
+     6.0
+    ],
+    [
+     18.0,
+     6.0
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-59",
+   "shape": "circle",
+   "points": [
+    [
+     30.0,
+     27.0
+    ],
+    [
+     32.0,
+     27.0
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-63",
+   "shape": "circle",
+   "points": [
+    [
+     19.0,
+     7.0
     ],
     [
      21.0,
-     26.0
+     7.0
     ]
    ],
    "filled": true,
    "blocks": "sight_and_movement",
-   "look": "timber_lattice",
-   "height_ft": 10
-  },
-  {
-   "id": "wall-8",
-   "shape": "rect",
-   "points": [
-    [
-     23.0,
-     25.0
-    ],
-    [
-     28.0,
-     26.0
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "look": "timber_lattice",
-   "height_ft": 10
-  },
-  {
-   "id": "wall-9",
-   "shape": "rect",
-   "points": [
-    [
-     19.0,
-     15.0
-    ],
-    [
-     23.0,
-     16.0
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "look": "bamboo_fence",
-   "height_ft": 5
-  },
-  {
-   "id": "wall-10",
-   "shape": "rect",
-   "points": [
-    [
-     19.0,
-     16.0
-    ],
-    [
-     20.0,
-     19.0
-    ]
-   ],
-   "filled": true,
-   "blocks": "sight_and_movement",
-   "look": "bamboo_fence",
-   "height_ft": 5
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
   }
  ],
  "trees": [
   {
-   "x": 11,
-   "y": 5,
+   "x": 1,
+   "y": 6,
    "size": 1,
-   "seed": 973,
-   "look": "dead",
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 36,
+   "y": 32,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 37
+  },
+  {
+   "x": 4,
+   "y": 32,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 17
+  },
+  {
+   "x": 2,
+   "y": 24,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 20
+  },
+  {
+   "x": 30,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 32
+  },
+  {
+   "x": 20,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 44,
+   "y": 4,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 18
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 20
+  },
+  {
+   "x": 41,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 33
+  },
+  {
+   "x": 1,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 32
+  },
+  {
+   "x": 47,
+   "y": 19,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 32
+  },
+  {
+   "x": 45,
+   "y": 0,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 35
+  },
+  {
+   "x": 12,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 18
+  },
+  {
+   "x": 44,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 35
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 18
+  },
+  {
+   "x": 3,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 21
+  },
+  {
+   "x": 6,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 36
+  },
+  {
+   "x": 27,
+   "y": 32,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
    "occluder": "centerline",
    "height_ft": 20
   },
   {
    "x": 34,
+   "y": 32,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 23
+  },
+  {
+   "x": 47,
    "y": 4,
    "size": 1,
-   "seed": 2569,
-   "look": "dead",
+   "seed": 1,
+   "from_props": true,
    "occluder": "centerline",
-   "height_ft": 20
+   "height_ft": 22
   },
   {
-   "x": 8,
-   "y": 26,
+   "x": 46,
+   "y": 32,
    "size": 1,
-   "seed": 1537,
-   "look": "dead",
+   "seed": 1,
+   "from_props": true,
    "occluder": "centerline",
    "height_ft": 20
   },
   {
-   "x": 36,
-   "y": 27,
+   "x": 39,
+   "y": 7,
    "size": 1,
-   "seed": 3562,
-   "look": "dead",
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
    "occluder": "centerline",
-   "height_ft": 20
+   "height_ft": 21
   },
   {
-   "x": 24,
-   "y": 1,
+   "x": 23,
+   "y": 33,
    "size": 1,
-   "seed": 1748,
-   "look": "dead",
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 21
+  },
+  {
+   "x": 1,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 16
+  },
+  {
+   "x": 43,
+   "y": 23,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 36
+  },
+  {
+   "x": 42,
+   "y": 25,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
    "occluder": "centerline",
    "height_ft": 20
   },
   {
-   "x": 19,
+   "x": 32,
    "y": 30,
    "size": 1,
-   "seed": 2466,
-   "look": "dead",
+   "seed": 1,
+   "from_props": true,
    "occluder": "centerline",
-   "height_ft": 20
+   "height_ft": 21
+  },
+  {
+   "x": 5,
+   "y": 23,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 37
+  },
+  {
+   "x": 38,
+   "y": 28,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 27
+  },
+  {
+   "x": 39,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 16
+  },
+  {
+   "x": 41,
+   "y": 28,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 23
+  },
+  {
+   "x": 16,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 26
+  },
+  {
+   "x": 46,
+   "y": 25,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 1,
+   "y": 26,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 22
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 22
+  },
+  {
+   "x": 47,
+   "y": 28,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 4,
+   "y": 26,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 19
+  },
+  {
+   "x": 42,
+   "y": 2,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 17
+  },
+  {
+   "x": 1,
+   "y": 20,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 35
+  },
+  {
+   "x": 17,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "fir",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 23
+  },
+  {
+   "x": 11,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 32
+  },
+  {
+   "x": 3,
+   "y": 8,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 30
+  },
+  {
+   "x": 20,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 39
+  },
+  {
+   "x": 46,
+   "y": 22,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 17
+  },
+  {
+   "x": 44,
+   "y": 7,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 19
+  },
+  {
+   "x": 41,
+   "y": 0,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 21
+  },
+  {
+   "x": 9,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 37
+  },
+  {
+   "x": 43,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 36
+  },
+  {
+   "x": 35,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 32
+  },
+  {
+   "x": 47,
+   "y": 13,
+   "size": 1,
+   "seed": 1,
+   "look": "oak",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 17
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "size": 1,
+   "seed": 1,
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 21
   }
  ],
  "props": [
-  {"id": "thicket", "x": 30.53, "y": 6.35, "rot": 230, "scale": 0.91, "variant": 2},
-  {"id": "thicket", "x": 7.53, "y": 9.57, "rot": 292, "scale": 0.97, "variant": 6},
-  {"id": "thicket", "x": 38.65, "y": 20.5, "rot": 243, "scale": 1.03, "variant": 7},
-  {"id": "thicket", "x": 5.34, "y": 20.49, "rot": 168, "scale": 0.97, "variant": 6},
-  {"id": "thicket", "x": 40.32, "y": 26.62, "rot": 239, "scale": 0.97, "variant": 8},
-  {"id": "thicket", "x": 10.32, "y": 21.5, "rot": 218, "scale": 0.96, "variant": 3},
-  {"id": "arrows", "x": 22.65, "y": 27.55, "rot": 307, "scale": 1.08, "variant": 0},
-  {"id": "arrows", "x": 30.41, "y": 18.63, "rot": 61, "scale": 0.92, "variant": 1},
-  {"id": "arrows", "x": 12.67, "y": 11.61, "rot": 295, "scale": 1.03, "variant": 4},
-  {"id": "broken_weapons", "x": 13.46, "y": 12.31, "rot": 64, "scale": 1.04, "variant": 4},
-  {"id": "broken_weapons", "x": 31.34, "y": 13.65, "rot": 44, "scale": 0.91, "variant": 4},
-  {"id": "thicket", "x": 9.54, "y": 19.57, "rot": 225, "scale": 0.93, "variant": 4},
-  {"id": "thicket", "x": 35.39, "y": 12.4, "rot": 44, "scale": 0.93, "variant": 0},
-  {"id": "thicket", "x": 18.63, "y": 5.48, "rot": 189, "scale": 0.98, "variant": 0},
-  {"id": "thicket", "x": 26.69, "y": 26.57, "rot": 302, "scale": 0.93, "variant": 8}
+  {
+   "id": "watchtower",
+   "x": 9.2,
+   "y": 13.4,
+   "rot": 0,
+   "scale": 1.2,
+   "variant": 4
+  },
+  {
+   "id": "standing_torch",
+   "x": 7.0,
+   "y": 19.6,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "watchtower",
+   "x": 38.8,
+   "y": 13.4,
+   "rot": 0,
+   "scale": 1.2,
+   "variant": 5
+  },
+  {
+   "id": "standing_torch",
+   "x": 41.0,
+   "y": 19.6,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "fire_pit",
+   "x": 24.0,
+   "y": 17.0,
+   "rot": 0,
+   "scale": 1.1,
+   "variant": 4
+  },
+  {
+   "id": "fallen_trunk",
+   "x": 24.17,
+   "y": 15.11,
+   "rot": 5,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "fallen_trunk",
+   "x": 25.56,
+   "y": 18.09,
+   "rot": 125,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "fallen_trunk",
+   "x": 22.28,
+   "y": 17.8,
+   "rot": 245,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "crate",
+   "x": 13.22,
+   "y": 26.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "sacks",
+   "x": 19.77,
+   "y": 23.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 4
+  },
+  {
+   "id": "barrel",
+   "x": 13.2,
+   "y": 23.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "great_jar",
+   "x": 19.8,
+   "y": 26.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 5
+  },
+  {
+   "id": "barrel_stack",
+   "x": 19.92,
+   "y": 24.34,
+   "rot": 89,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "crate_stack",
+   "x": 13.2,
+   "y": 25.68,
+   "rot": 271,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "barrel_stack",
+   "x": 17.74,
+   "y": 26.92,
+   "rot": 182,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "sacks",
+   "x": 14.33,
+   "y": 23.17,
+   "rot": 2,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "crate",
+   "x": 19.39,
+   "y": 26.32,
+   "rot": 98,
+   "scale": 0.84,
+   "variant": 5
+  },
+  {
+   "id": "crate",
+   "x": 16.3,
+   "y": 25.03,
+   "rot": 333,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "barrel",
+   "x": 16.37,
+   "y": 23.75,
+   "rot": 11,
+   "scale": 0.96,
+   "variant": 8
+  },
+  {
+   "id": "sacks",
+   "x": 18.08,
+   "y": 23.85,
+   "rot": 13,
+   "scale": 0.82,
+   "variant": 2
+  },
+  {
+   "id": "rope",
+   "x": 13.75,
+   "y": 25.63,
+   "rot": 155,
+   "scale": 0.91,
+   "variant": 0
+  },
+  {
+   "id": "crate",
+   "x": 33.77,
+   "y": 10.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 4
+  },
+  {
+   "id": "sacks",
+   "x": 33.77,
+   "y": 7.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "barrel",
+   "x": 28.2,
+   "y": 7.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "great_jar",
+   "x": 28.2,
+   "y": 10.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "crate_stack",
+   "x": 31.47,
+   "y": 10.8,
+   "rot": 181,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "barrel_stack",
+   "x": 31.75,
+   "y": 7.08,
+   "rot": 2,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "crate_stack",
+   "x": 28.2,
+   "y": 9.83,
+   "rot": 272,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "barrel_stack",
+   "x": 33.92,
+   "y": 8.58,
+   "rot": 90,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "sacks",
+   "x": 33.83,
+   "y": 9.66,
+   "rot": 89,
+   "scale": 1.0,
+   "variant": 5
+  },
+  {
+   "id": "crate",
+   "x": 32.17,
+   "y": 8.51,
+   "rot": 97,
+   "scale": 0.88,
+   "variant": 6
+  },
+  {
+   "id": "crate",
+   "x": 28.74,
+   "y": 8.01,
+   "rot": 262,
+   "scale": 0.84,
+   "variant": 5
+  },
+  {
+   "id": "barrel",
+   "x": 32.89,
+   "y": 7.37,
+   "rot": 206,
+   "scale": 0.91,
+   "variant": 6
+  },
+  {
+   "id": "sacks",
+   "x": 29.74,
+   "y": 9.02,
+   "rot": 141,
+   "scale": 0.83,
+   "variant": 7
+  },
+  {
+   "id": "tent",
+   "x": 13.0,
+   "y": 7.0,
+   "rot": 318,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "barrel",
+   "x": 17.15,
+   "y": 9.04,
+   "rot": 150,
+   "scale": 0.95,
+   "variant": 7
+  },
+  {
+   "id": "wolf_pelt",
+   "x": 16.36,
+   "y": 11.6,
+   "rot": 188,
+   "scale": 1.01,
+   "variant": 0
+  },
+  {
+   "id": "weapon_rack",
+   "x": 15.85,
+   "y": 8.49,
+   "rot": 158,
+   "scale": 1.01,
+   "variant": 0
+  },
+  {
+   "id": "tent",
+   "x": 37.0,
+   "y": 25.0,
+   "rot": 127,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "firewood",
+   "x": 33.0,
+   "y": 22.01,
+   "rot": 320,
+   "scale": 0.96,
+   "variant": 4
+  },
+  {
+   "id": "sacks",
+   "x": 33.76,
+   "y": 23.55,
+   "rot": 37,
+   "scale": 0.9,
+   "variant": 8
+  },
+  {
+   "id": "crate",
+   "x": 32.23,
+   "y": 22.24,
+   "rot": 244,
+   "scale": 0.9,
+   "variant": 4
+  },
+  {
+   "id": "tent",
+   "x": 33.0,
+   "y": 28.0,
+   "rot": 146,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "weapon_rack",
+   "x": 31.23,
+   "y": 24.55,
+   "rot": 98,
+   "scale": 0.91,
+   "variant": 1
+  },
+  {
+   "id": "wolf_pelt",
+   "x": 30.52,
+   "y": 23.69,
+   "rot": 66,
+   "scale": 1.03,
+   "variant": 2
+  },
+  {
+   "id": "crate",
+   "x": 30.02,
+   "y": 23.86,
+   "rot": 149,
+   "scale": 1.03,
+   "variant": 3
+  },
+  {
+   "id": "tent",
+   "x": 11.0,
+   "y": 9.0,
+   "rot": 307,
+   "scale": 1.0,
+   "variant": 4
+  },
+  {
+   "id": "crate",
+   "x": 16.2,
+   "y": 10.48,
+   "rot": 210,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "firewood",
+   "x": 14.73,
+   "y": 10.55,
+   "rot": 88,
+   "scale": 1.09,
+   "variant": 1
+  },
+  {
+   "id": "crate",
+   "x": 15.81,
+   "y": 11.53,
+   "rot": 8,
+   "scale": 0.96,
+   "variant": 6
+  },
+  {
+   "id": "tent",
+   "x": 38.0,
+   "y": 22.0,
+   "rot": 113,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "weapon_rack",
+   "x": 33.49,
+   "y": 21.64,
+   "rot": 208,
+   "scale": 0.94,
+   "variant": 4
+  },
+  {
+   "id": "sacks",
+   "x": 14.5,
+   "y": 20.91,
+   "rot": 41,
+   "scale": 0.85,
+   "variant": 6
+  },
+  {
+   "id": "crate",
+   "x": 13.77,
+   "y": 21.23,
+   "rot": 254,
+   "scale": 1.07,
+   "variant": 6
+  },
+  {
+   "id": "tent",
+   "x": 16.0,
+   "y": 6.0,
+   "rot": 329,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "crate",
+   "x": 18.82,
+   "y": 10.15,
+   "rot": 354,
+   "scale": 1.01,
+   "variant": 1
+  },
+  {
+   "id": "sacks",
+   "x": 18.08,
+   "y": 9.54,
+   "rot": 136,
+   "scale": 1.08,
+   "variant": 0
+  },
+  {
+   "id": "wolf_pelt",
+   "x": 18.61,
+   "y": 8.16,
+   "rot": 165,
+   "scale": 0.99,
+   "variant": 6
+  },
+  {
+   "id": "tent",
+   "x": 30.0,
+   "y": 27.0,
+   "rot": 154,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "sacks",
+   "x": 29.18,
+   "y": 24.6,
+   "rot": 304,
+   "scale": 0.91,
+   "variant": 4
+  },
+  {
+   "id": "firewood",
+   "x": 28.11,
+   "y": 24.03,
+   "rot": 202,
+   "scale": 1.08,
+   "variant": 7
+  },
+  {
+   "id": "crate",
+   "x": 27.52,
+   "y": 24.32,
+   "rot": 326,
+   "scale": 0.89,
+   "variant": 3
+  },
+  {
+   "id": "tent",
+   "x": 19.0,
+   "y": 7.0,
+   "rot": 337,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "firewood",
+   "x": 19.9,
+   "y": 10.78,
+   "rot": 120,
+   "scale": 1.05,
+   "variant": 3
+  },
+  {
+   "id": "firewood",
+   "x": 21.56,
+   "y": 9.45,
+   "rot": 339,
+   "scale": 1.06,
+   "variant": 5
+  },
+  {
+   "id": "firewood",
+   "x": 19.52,
+   "y": 9.17,
+   "rot": 71,
+   "scale": 1.02,
+   "variant": 4
+  },
+  {
+   "id": "beast_ribs",
+   "x": 23.73,
+   "y": 8.07,
+   "rot": 136,
+   "scale": 0.96,
+   "variant": 4
+  },
+  {
+   "id": "skeleton",
+   "x": 23.91,
+   "y": 6.97,
+   "rot": 210,
+   "scale": 0.87,
+   "variant": 0
+  },
+  {
+   "id": "bones",
+   "x": 22.4,
+   "y": 7.21,
+   "rot": 301,
+   "scale": 0.89,
+   "variant": 6
+  },
+  {
+   "id": "bones",
+   "x": 23.28,
+   "y": 7.38,
+   "rot": 318,
+   "scale": 0.92,
+   "variant": 1
+  },
+  {
+   "id": "bones",
+   "x": 20.76,
+   "y": 5.88,
+   "rot": 264,
+   "scale": 0.95,
+   "variant": 7
+  },
+  {
+   "id": "nest",
+   "x": 22.55,
+   "y": 6.0,
+   "rot": 308,
+   "scale": 0.94,
+   "variant": 8
+  },
+  {
+   "id": "bones",
+   "x": 20.94,
+   "y": 8.8,
+   "rot": 178,
+   "scale": 1.06,
+   "variant": 6
+  },
+  {
+   "id": "bones",
+   "x": 23.95,
+   "y": 6.92,
+   "rot": 129,
+   "scale": 1.07,
+   "variant": 4
+  },
+  {
+   "id": "chest",
+   "x": 23.7,
+   "y": 9.68,
+   "rot": 149,
+   "scale": 1.03,
+   "variant": 6
+  },
+  {
+   "id": "chest",
+   "x": 26.01,
+   "y": 8.1,
+   "rot": 16,
+   "scale": 1.04,
+   "variant": 0
+  },
+  {
+   "id": "lacquer_chest",
+   "x": 24.63,
+   "y": 6.06,
+   "rot": 92,
+   "scale": 0.92,
+   "variant": 1
+  },
+  {
+   "id": "brass_pot",
+   "x": 25.52,
+   "y": 7.32,
+   "rot": 159,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "brass_pot",
+   "x": 23.39,
+   "y": 6.81,
+   "rot": 4,
+   "scale": 0.92,
+   "variant": 4
+  },
+  {
+   "id": "brass_pot",
+   "x": 22.28,
+   "y": 8.48,
+   "rot": 261,
+   "scale": 0.88,
+   "variant": 6
+  },
+  {
+   "id": "brass_pot",
+   "x": 24.01,
+   "y": 6.78,
+   "rot": 32,
+   "scale": 0.88,
+   "variant": 6
+  },
+  {
+   "id": "beast_cage",
+   "x": 23.13,
+   "y": 23.54,
+   "rot": 0,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "pine",
+   "x": 1.48,
+   "y": 6.46,
+   "rot": 117,
+   "scale": 0.79,
+   "variant": 2
+  },
+  {
+   "id": "pine",
+   "x": 36.72,
+   "y": 32.02,
+   "rot": 123,
+   "scale": 0.99,
+   "variant": 5
+  },
+  {
+   "id": "oak",
+   "x": 4.13,
+   "y": 32.05,
+   "rot": 167,
+   "scale": 0.87,
+   "variant": 4
+  },
+  {
+   "id": "oak",
+   "x": 2.91,
+   "y": 24.3,
+   "rot": 254,
+   "scale": 1.04,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 30.42,
+   "y": 33.46,
+   "rot": 275,
+   "scale": 0.85,
+   "variant": 6
+  },
+  {
+   "id": "fir",
+   "x": 20.51,
+   "y": 31.32,
+   "rot": 214,
+   "scale": 1.05,
+   "variant": 4
+  },
+  {
+   "id": "broadleaf",
+   "x": 44.75,
+   "y": 4.54,
+   "rot": 32,
+   "scale": 0.82,
+   "variant": 3
+  },
+  {
+   "id": "oak",
+   "x": 5.47,
+   "y": 1.27,
+   "rot": 329,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 41.63,
+   "y": 31.93,
+   "rot": 61,
+   "scale": 0.89,
+   "variant": 3
+  },
+  {
+   "id": "pine",
+   "x": 1.43,
+   "y": 29.74,
+   "rot": 0,
+   "scale": 0.86,
+   "variant": 3
+  },
+  {
+   "id": "pine",
+   "x": 47.14,
+   "y": 19.2,
+   "rot": 284,
+   "scale": 0.86,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 45.61,
+   "y": 0.65,
+   "rot": 358,
+   "scale": 0.94,
+   "variant": 7
+  },
+  {
+   "id": "broadleaf",
+   "x": 12.36,
+   "y": 31.71,
+   "rot": 154,
+   "scale": 0.79,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 44.87,
+   "y": 29.99,
+   "rot": 83,
+   "scale": 0.93,
+   "variant": 0
+  },
+  {
+   "id": "oak",
+   "x": 1.88,
+   "y": 3.98,
+   "rot": 79,
+   "scale": 0.91,
+   "variant": 4
+  },
+  {
+   "id": "oak",
+   "x": 3.84,
+   "y": 29.15,
+   "rot": 313,
+   "scale": 1.09,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 6.84,
+   "y": 31.54,
+   "rot": 264,
+   "scale": 0.97,
+   "variant": 3
+  },
+  {
+   "id": "oak",
+   "x": 27.04,
+   "y": 32.74,
+   "rot": 106,
+   "scale": 1.03,
+   "variant": 3
+  },
+  {
+   "id": "fir",
+   "x": 34.29,
+   "y": 32.69,
+   "rot": 14,
+   "scale": 0.85,
+   "variant": 1
+  },
+  {
+   "id": "broadleaf",
+   "x": 47.55,
+   "y": 4.28,
+   "rot": 255,
+   "scale": 0.98,
+   "variant": 7
+  },
+  {
+   "id": "broadleaf",
+   "x": 46.77,
+   "y": 32.89,
+   "rot": 315,
+   "scale": 0.89,
+   "variant": 6
+  },
+  {
+   "id": "oak",
+   "x": 39.57,
+   "y": 7.25,
+   "rot": 3,
+   "scale": 1.05,
+   "variant": 3
+  },
+  {
+   "id": "fir",
+   "x": 23.69,
+   "y": 33.27,
+   "rot": 188,
+   "scale": 0.78,
+   "variant": 5
+  },
+  {
+   "id": "oak",
+   "x": 1.26,
+   "y": 33.3,
+   "rot": 315,
+   "scale": 0.8,
+   "variant": 2
+  },
+  {
+   "id": "pine",
+   "x": 43.5,
+   "y": 23.33,
+   "rot": 343,
+   "scale": 0.96,
+   "variant": 5
+  },
+  {
+   "id": "broadleaf",
+   "x": 42.98,
+   "y": 25.79,
+   "rot": 111,
+   "scale": 0.9,
+   "variant": 1
+  },
+  {
+   "id": "broadleaf",
+   "x": 32.65,
+   "y": 30.69,
+   "rot": 142,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "pine",
+   "x": 5.45,
+   "y": 23.97,
+   "rot": 334,
+   "scale": 1.01,
+   "variant": 6
+  },
+  {
+   "id": "fir",
+   "x": 38.46,
+   "y": 28.79,
+   "rot": 314,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "oak",
+   "x": 39.46,
+   "y": 33.75,
+   "rot": 24,
+   "scale": 0.8,
+   "variant": 4
+  },
+  {
+   "id": "broadleaf",
+   "x": 41.88,
+   "y": 28.66,
+   "rot": 74,
+   "scale": 1.03,
+   "variant": 4
+  },
+  {
+   "id": "fir",
+   "x": 16.62,
+   "y": 31.43,
+   "rot": 41,
+   "scale": 0.95,
+   "variant": 4
+  },
+  {
+   "id": "fir",
+   "x": 46.35,
+   "y": 25.13,
+   "rot": 27,
+   "scale": 1.06,
+   "variant": 8
+  },
+  {
+   "id": "fir",
+   "x": 1.51,
+   "y": 26.66,
+   "rot": 66,
+   "scale": 0.82,
+   "variant": 1
+  },
+  {
+   "id": "broadleaf",
+   "x": 0.43,
+   "y": 13.87,
+   "rot": 121,
+   "scale": 0.98,
+   "variant": 3
+  },
+  {
+   "id": "fir",
+   "x": 47.55,
+   "y": 28.0,
+   "rot": 317,
+   "scale": 1.06,
+   "variant": 5
+  },
+  {
+   "id": "oak",
+   "x": 4.93,
+   "y": 26.88,
+   "rot": 327,
+   "scale": 0.98,
+   "variant": 4
+  },
+  {
+   "id": "oak",
+   "x": 42.86,
+   "y": 2.91,
+   "rot": 128,
+   "scale": 0.87,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 1.0,
+   "y": 20.61,
+   "rot": 135,
+   "scale": 0.93,
+   "variant": 5
+  },
+  {
+   "id": "fir",
+   "x": 17.3,
+   "y": 33.74,
+   "rot": 256,
+   "scale": 0.83,
+   "variant": 8
+  },
+  {
+   "id": "pine",
+   "x": 11.38,
+   "y": 29.35,
+   "rot": 243,
+   "scale": 0.86,
+   "variant": 5
+  },
+  {
+   "id": "pine",
+   "x": 3.66,
+   "y": 8.42,
+   "rot": 253,
+   "scale": 0.8,
+   "variant": 3
+  },
+  {
+   "id": "pine",
+   "x": 20.91,
+   "y": 33.73,
+   "rot": 275,
+   "scale": 1.04,
+   "variant": 2
+  },
+  {
+   "id": "broadleaf",
+   "x": 46.62,
+   "y": 22.25,
+   "rot": 283,
+   "scale": 0.76,
+   "variant": 6
+  },
+  {
+   "id": "broadleaf",
+   "x": 44.26,
+   "y": 7.9,
+   "rot": 354,
+   "scale": 0.86,
+   "variant": 7
+  },
+  {
+   "id": "oak",
+   "x": 41.01,
+   "y": 0.67,
+   "rot": 69,
+   "scale": 1.06,
+   "variant": 6
+  },
+  {
+   "id": "pine",
+   "x": 9.38,
+   "y": 33.01,
+   "rot": 154,
+   "scale": 1.01,
+   "variant": 3
+  },
+  {
+   "id": "pine",
+   "x": 43.78,
+   "y": 33.23,
+   "rot": 3,
+   "scale": 0.98,
+   "variant": 4
+  },
+  {
+   "id": "pine",
+   "x": 35.88,
+   "y": 29.46,
+   "rot": 75,
+   "scale": 0.79,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 0.7,
+   "y": 9.97,
+   "rot": 139,
+   "scale": 0.87,
+   "variant": 7
+  },
+  {
+   "id": "oak",
+   "x": 47.18,
+   "y": 13.39,
+   "rot": 228,
+   "scale": 0.89,
+   "variant": 6
+  },
+  {
+   "id": "broadleaf",
+   "x": 2.81,
+   "y": 12.26,
+   "rot": 62,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 6.18,
+   "y": 24.47,
+   "rot": 287,
+   "scale": 0.84,
+   "variant": 4
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 45.12,
+   "y": 25.18,
+   "rot": 58,
+   "scale": 0.96,
+   "variant": 3
+  },
+  {
+   "id": "mossy_stone",
+   "x": 44.62,
+   "y": 26.28,
+   "rot": 102,
+   "scale": 0.71,
+   "variant": 3
+  },
+  {
+   "id": "stones",
+   "x": 19.01,
+   "y": 32.81,
+   "rot": 6,
+   "scale": 1.15,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 17.76,
+   "y": 31.63,
+   "rot": 154,
+   "scale": 0.94,
+   "variant": 2
+  },
+  {
+   "id": "stones",
+   "x": 43.23,
+   "y": 27.93,
+   "rot": 57,
+   "scale": 0.84,
+   "variant": 5
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 44.55,
+   "y": 28.98,
+   "rot": 237,
+   "scale": 1.25,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 43.03,
+   "y": 30.51,
+   "rot": 308,
+   "scale": 1.2,
+   "variant": 2
+  },
+  {
+   "id": "mossy_stone",
+   "x": 42.99,
+   "y": 29.01,
+   "rot": 352,
+   "scale": 1.0,
+   "variant": 7
+  },
+  {
+   "id": "mossy_stone",
+   "x": 45.54,
+   "y": 6.59,
+   "rot": 200,
+   "scale": 0.84,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 45.64,
+   "y": 7.63,
+   "rot": 128,
+   "scale": 0.68,
+   "variant": 5
+  },
+  {
+   "id": "stones",
+   "x": 3.26,
+   "y": 22.12,
+   "rot": 218,
+   "scale": 0.9,
+   "variant": 8
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 5.14,
+   "y": 22.65,
+   "rot": 142,
+   "scale": 0.99,
+   "variant": 4
+  },
+  {
+   "id": "mossy_stone",
+   "x": 2.2,
+   "y": 24.01,
+   "rot": 296,
+   "scale": 0.72,
+   "variant": 5
+  },
+  {
+   "id": "mossy_stone",
+   "x": 1.13,
+   "y": 24.14,
+   "rot": 335,
+   "scale": 1.21,
+   "variant": 4
+  },
+  {
+   "id": "mossy_stone",
+   "x": 1.56,
+   "y": 25.18,
+   "rot": 145,
+   "scale": 1.09,
+   "variant": 7
+  },
+  {
+   "id": "mossy_stone",
+   "x": 0.26,
+   "y": 24.84,
+   "rot": 257,
+   "scale": 0.77,
+   "variant": 3
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 47.25,
+   "y": 8.71,
+   "rot": 350,
+   "scale": 0.68,
+   "variant": 2
+  },
+  {
+   "id": "mossy_stone",
+   "x": 6.69,
+   "y": 32.44,
+   "rot": 125,
+   "scale": 0.85,
+   "variant": 7
+  },
+  {
+   "id": "mossy_stone",
+   "x": 7.1,
+   "y": 33.77,
+   "rot": 48,
+   "scale": 1.17,
+   "variant": 2
+  },
+  {
+   "id": "mossy_stone",
+   "x": 7.55,
+   "y": 33.2,
+   "rot": 294,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 36.11,
+   "y": 30.87,
+   "rot": 8,
+   "scale": 0.8,
+   "variant": 5
+  },
+  {
+   "id": "stones",
+   "x": 35.6,
+   "y": 32.68,
+   "rot": 15,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 34.35,
+   "y": 30.85,
+   "rot": 272,
+   "scale": 1.07,
+   "variant": 5
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 13.8,
+   "y": 32.09,
+   "rot": 62,
+   "scale": 1.06,
+   "variant": 6
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 15.8,
+   "y": 32.81,
+   "rot": 43,
+   "scale": 0.71,
+   "variant": 3
+  },
+  {
+   "id": "mossy_stone",
+   "x": 14.45,
+   "y": 33.55,
+   "rot": 163,
+   "scale": 0.69,
+   "variant": 1
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 7.78,
+   "y": 25.49,
+   "rot": 66,
+   "scale": 0.88,
+   "variant": 2
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 6.45,
+   "y": 25.95,
+   "rot": 197,
+   "scale": 0.88,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 5.64,
+   "y": 24.55,
+   "rot": 275,
+   "scale": 1.04,
+   "variant": 3
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 2.48,
+   "y": 7.32,
+   "rot": 212,
+   "scale": 0.83,
+   "variant": 7
+  },
+  {
+   "id": "mossy_stone",
+   "x": 40.15,
+   "y": 30.75,
+   "rot": 262,
+   "scale": 0.84,
+   "variant": 5
+  },
+  {
+   "id": "stones",
+   "x": 39.45,
+   "y": 28.3,
+   "rot": 206,
+   "scale": 1.08,
+   "variant": 8
+  },
+  {
+   "id": "mossy_stone",
+   "x": 5.26,
+   "y": 3.91,
+   "rot": 131,
+   "scale": 1.05,
+   "variant": 0
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 4.24,
+   "y": 3.18,
+   "rot": 84,
+   "scale": 0.85,
+   "variant": 2
+  },
+  {
+   "id": "mossy_boulder",
+   "x": 3.49,
+   "y": 4.94,
+   "rot": 246,
+   "scale": 1.09,
+   "variant": 4
+  },
+  {
+   "id": "stones",
+   "x": 46.22,
+   "y": 10.13,
+   "rot": 189,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "mossy_stone",
+   "x": 45.67,
+   "y": 8.48,
+   "rot": 128,
+   "scale": 1.15,
+   "variant": 1
+  },
+  {
+   "id": "mossy_stone",
+   "x": 44.71,
+   "y": 10.54,
+   "rot": 298,
+   "scale": 0.79,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 0.82,
+   "y": 0.67,
+   "rot": 145,
+   "scale": 0.65,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 3.54,
+   "y": 26.76,
+   "rot": 68,
+   "scale": 0.87,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 40.5,
+   "y": 23.09,
+   "rot": 7,
+   "scale": 0.95,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 5.74,
+   "y": 3.47,
+   "rot": 347,
+   "scale": 0.92,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 38.55,
+   "y": 1.81,
+   "rot": 291,
+   "scale": 1.02,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 42.46,
+   "y": 27.6,
+   "rot": 257,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 44.05,
+   "y": 19.02,
+   "rot": 62,
+   "scale": 0.6,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 3.58,
+   "y": 28.12,
+   "rot": 124,
+   "scale": 0.67,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 32.87,
+   "y": 33.11,
+   "rot": 77,
+   "scale": 0.9,
+   "variant": 2
+  },
+  {
+   "id": "fern",
+   "x": 0.63,
+   "y": 29.85,
+   "rot": 257,
+   "scale": 1.04,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 37.65,
+   "y": 30.56,
+   "rot": 111,
+   "scale": 0.82,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 3.9,
+   "y": 21.71,
+   "rot": 163,
+   "scale": 0.68,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 45.21,
+   "y": 10.13,
+   "rot": 38,
+   "scale": 0.92,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 41.2,
+   "y": 2.15,
+   "rot": 137,
+   "scale": 0.84,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 37.19,
+   "y": 29.24,
+   "rot": 296,
+   "scale": 0.91,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 47.69,
+   "y": 9.91,
+   "rot": 232,
+   "scale": 0.8,
+   "variant": 3
+  },
+  {
+   "id": "fern",
+   "x": 3.13,
+   "y": 13.13,
+   "rot": 266,
+   "scale": 0.78,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 18.84,
+   "y": 31.02,
+   "rot": 348,
+   "scale": 0.7,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 8.73,
+   "y": 7.15,
+   "rot": 283,
+   "scale": 0.82,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 4.37,
+   "y": 7.27,
+   "rot": 357,
+   "scale": 0.85,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 0.8,
+   "y": 2.2,
+   "rot": 144,
+   "scale": 0.8,
+   "variant": 0
+  },
+  {
+   "id": "fern",
+   "x": 43.12,
+   "y": 21.04,
+   "rot": 157,
+   "scale": 1.01,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 10.11,
+   "y": 1.9,
+   "rot": 232,
+   "scale": 0.84,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 5.95,
+   "y": 33.6,
+   "rot": 172,
+   "scale": 0.67,
+   "variant": 8
+  },
+  {
+   "id": "fern",
+   "x": 2.32,
+   "y": 22.97,
+   "rot": 39,
+   "scale": 0.67,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 42.32,
+   "y": 30.09,
+   "rot": 152,
+   "scale": 0.68,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 47.85,
+   "y": 21.6,
+   "rot": 78,
+   "scale": 0.81,
+   "variant": 6
+  },
+  {
+   "id": "tall_grass",
+   "x": 47.29,
+   "y": 26.66,
+   "rot": 100,
+   "scale": 0.66,
+   "variant": 4
+  },
+  {
+   "id": "thicket",
+   "x": 47.03,
+   "y": 24.11,
+   "rot": 300,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 44.38,
+   "y": 31.63,
+   "rot": 320,
+   "scale": 0.83,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.01,
+   "y": 28.44,
+   "rot": 241,
+   "scale": 0.78,
+   "variant": 3
+  },
+  {
+   "id": "fern",
+   "x": 3.68,
+   "y": 11.87,
+   "rot": 1,
+   "scale": 0.81,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 40.74,
+   "y": 21.3,
+   "rot": 275,
+   "scale": 0.83,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 37.98,
+   "y": 5.32,
+   "rot": 278,
+   "scale": 0.88,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 8.16,
+   "y": 6.04,
+   "rot": 333,
+   "scale": 0.86,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 46.56,
+   "y": 22.77,
+   "rot": 121,
+   "scale": 0.6,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 28.81,
+   "y": 30.9,
+   "rot": 84,
+   "scale": 0.74,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 35.09,
+   "y": 30.13,
+   "rot": 166,
+   "scale": 0.68,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 31.31,
+   "y": 33.13,
+   "rot": 295,
+   "scale": 0.95,
+   "variant": 6
+  },
+  {
+   "id": "thicket",
+   "x": 38.7,
+   "y": 31.83,
+   "rot": 183,
+   "scale": 0.6,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 23.32,
+   "y": 32.56,
+   "rot": 84,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 46.53,
+   "y": 15.32,
+   "rot": 121,
+   "scale": 0.7,
+   "variant": 8
+  },
+  {
+   "id": "tall_grass",
+   "x": 39.38,
+   "y": 29.6,
+   "rot": 288,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 6.25,
+   "y": 1.3,
+   "rot": 241,
+   "scale": 0.85,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 47.62,
+   "y": 32.59,
+   "rot": 329,
+   "scale": 0.81,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 6.22,
+   "y": 22.42,
+   "rot": 222,
+   "scale": 0.65,
+   "variant": 4
+  },
+  {
+   "id": "thicket",
+   "x": 4.08,
+   "y": 26.15,
+   "rot": 252,
+   "scale": 0.87,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 40.54,
+   "y": 27.12,
+   "rot": 319,
+   "scale": 0.61,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 3.82,
+   "y": 23.77,
+   "rot": 128,
+   "scale": 0.81,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 45.67,
+   "y": 12.15,
+   "rot": 146,
+   "scale": 0.61,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 40.84,
+   "y": 28.06,
+   "rot": 298,
+   "scale": 0.62,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 42.51,
+   "y": 23.56,
+   "rot": 74,
+   "scale": 1.01,
+   "variant": 1
+  },
+  {
+   "id": "thicket",
+   "x": 42.35,
+   "y": 20.86,
+   "rot": 312,
+   "scale": 0.75,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 8.46,
+   "y": 1.1,
+   "rot": 45,
+   "scale": 0.7,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 12.48,
+   "y": 30.25,
+   "rot": 90,
+   "scale": 0.64,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 41.71,
+   "y": 23.14,
+   "rot": 168,
+   "scale": 0.82,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 10.91,
+   "y": 1.58,
+   "rot": 171,
+   "scale": 0.66,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 46.73,
+   "y": 30.82,
+   "rot": 185,
+   "scale": 0.87,
+   "variant": 7
+  },
+  {
+   "id": "thicket",
+   "x": 43.16,
+   "y": 32.33,
+   "rot": 264,
+   "scale": 0.61,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 32.5,
+   "y": 31.67,
+   "rot": 98,
+   "scale": 0.6,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 36.18,
+   "y": 32.78,
+   "rot": 48,
+   "scale": 0.74,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 38.62,
+   "y": 3.97,
+   "rot": 323,
+   "scale": 0.61,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 5.62,
+   "y": 32.75,
+   "rot": 160,
+   "scale": 0.64,
+   "variant": 1
+  },
+  {
+   "id": "thicket",
+   "x": 7.42,
+   "y": 9.02,
+   "rot": 6,
+   "scale": 0.91,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 34.49,
+   "y": 31.87,
+   "rot": 58,
+   "scale": 0.96,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 14.33,
+   "y": 30.66,
+   "rot": 194,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 37.78,
+   "y": 28.09,
+   "rot": 34,
+   "scale": 0.76,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 22.18,
+   "y": 33.38,
+   "rot": 229,
+   "scale": 0.97,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 5.19,
+   "y": 21.6,
+   "rot": 299,
+   "scale": 0.61,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 21.61,
+   "y": 32.66,
+   "rot": 140,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "fern",
+   "x": 31.17,
+   "y": 32.17,
+   "rot": 101,
+   "scale": 0.85,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 11.6,
+   "y": 0.86,
+   "rot": 177,
+   "scale": 0.93,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 40.0,
+   "y": 6.45,
+   "rot": 123,
+   "scale": 0.9,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 45.1,
+   "y": 26.4,
+   "rot": 68,
+   "scale": 0.84,
+   "variant": 8
+  },
+  {
+   "id": "fern",
+   "x": 35.26,
+   "y": 33.41,
+   "rot": 41,
+   "scale": 1.04,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 38.55,
+   "y": 30.13,
+   "rot": 256,
+   "scale": 0.94,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 4.86,
+   "y": 31.97,
+   "rot": 341,
+   "scale": 0.81,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 39.42,
+   "y": 0.33,
+   "rot": 302,
+   "scale": 0.99,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 46.68,
+   "y": 25.67,
+   "rot": 249,
+   "scale": 0.78,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 44.68,
+   "y": 32.85,
+   "rot": 52,
+   "scale": 0.66,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 29.37,
+   "y": 31.6,
+   "rot": 171,
+   "scale": 0.76,
+   "variant": 8
+  },
+  {
+   "id": "fern",
+   "x": 1.5,
+   "y": 13.35,
+   "rot": 249,
+   "scale": 0.8,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 6.53,
+   "y": 2.61,
+   "rot": 273,
+   "scale": 0.75,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 2.22,
+   "y": 29.63,
+   "rot": 84,
+   "scale": 1.0,
+   "variant": 6
+  },
+  {
+   "id": "tall_grass",
+   "x": 2.07,
+   "y": 32.23,
+   "rot": 346,
+   "scale": 0.98,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 44.63,
+   "y": 21.82,
+   "rot": 318,
+   "scale": 0.98,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 41.63,
+   "y": 30.44,
+   "rot": 77,
+   "scale": 0.89,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 29.18,
+   "y": 33.11,
+   "rot": 260,
+   "scale": 0.66,
+   "variant": 1
+  },
+  {
+   "id": "thicket",
+   "x": 0.82,
+   "y": 19.26,
+   "rot": 35,
+   "scale": 0.7,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 39.56,
+   "y": 5.49,
+   "rot": 3,
+   "scale": 1.04,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 41.09,
+   "y": 29.32,
+   "rot": 29,
+   "scale": 0.66,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 1.9,
+   "y": 10.91,
+   "rot": 79,
+   "scale": 0.91,
+   "variant": 8
+  },
+  {
+   "id": "tall_grass",
+   "x": 36.86,
+   "y": 30.12,
+   "rot": 325,
+   "scale": 0.79,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 47.78,
+   "y": 31.83,
+   "rot": 86,
+   "scale": 0.71,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 45.91,
+   "y": 2.72,
+   "rot": 238,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 0.98,
+   "y": 31.85,
+   "rot": 242,
+   "scale": 0.9,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 32.0,
+   "y": 33.59,
+   "rot": 311,
+   "scale": 1.02,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 2.64,
+   "y": 9.08,
+   "rot": 60,
+   "scale": 0.91,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 45.03,
+   "y": 19.16,
+   "rot": 163,
+   "scale": 0.68,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 44.08,
+   "y": 24.11,
+   "rot": 261,
+   "scale": 0.75,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 40.37,
+   "y": 31.36,
+   "rot": 350,
+   "scale": 0.83,
+   "variant": 2
+  },
+  {
+   "id": "fern",
+   "x": 45.1,
+   "y": 6.97,
+   "rot": 211,
+   "scale": 1.04,
+   "variant": 2
+  },
+  {
+   "id": "thicket",
+   "x": 9.69,
+   "y": 0.53,
+   "rot": 252,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 0.17,
+   "y": 9.49,
+   "rot": 34,
+   "scale": 0.62,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 28.22,
+   "y": 31.42,
+   "rot": 289,
+   "scale": 0.67,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 5.68,
+   "y": 30.81,
+   "rot": 130,
+   "scale": 0.88,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 8.93,
+   "y": 2.6,
+   "rot": 12,
+   "scale": 0.98,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 2.91,
+   "y": 6.4,
+   "rot": 73,
+   "scale": 1.02,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 40.18,
+   "y": 32.75,
+   "rot": 232,
+   "scale": 0.75,
+   "variant": 2
+  },
+  {
+   "id": "thicket",
+   "x": 33.25,
+   "y": 0.55,
+   "rot": 353,
+   "scale": 0.9,
+   "variant": 4
+  },
+  {
+   "id": "tall_grass",
+   "x": 41.54,
+   "y": 26.83,
+   "rot": 243,
+   "scale": 1.0,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 10.85,
+   "y": 4.2,
+   "rot": 272,
+   "scale": 0.7,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 44.97,
+   "y": 15.2,
+   "rot": 175,
+   "scale": 0.74,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 33.97,
+   "y": 33.13,
+   "rot": 306,
+   "scale": 0.79,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 2.03,
+   "y": 31.17,
+   "rot": 25,
+   "scale": 0.95,
+   "variant": 8
+  },
+  {
+   "id": "weeds",
+   "x": 30.05,
+   "y": 32.15,
+   "rot": 144,
+   "scale": 0.72,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 0.35,
+   "y": 7.62,
+   "rot": 25,
+   "scale": 0.75,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 47.72,
+   "y": 23.57,
+   "rot": 280,
+   "scale": 0.72,
+   "variant": 7
+  },
+  {
+   "id": "tall_grass",
+   "x": 31.49,
+   "y": 31.15,
+   "rot": 172,
+   "scale": 0.61,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 45.87,
+   "y": 9.68,
+   "rot": 305,
+   "scale": 0.72,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 39.47,
+   "y": 31.0,
+   "rot": 309,
+   "scale": 0.8,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 33.41,
+   "y": 32.15,
+   "rot": 8,
+   "scale": 0.87,
+   "variant": 2
+  },
+  {
+   "id": "thicket",
+   "x": 30.17,
+   "y": 31.34,
+   "rot": 137,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 44.21,
+   "y": 9.75,
+   "rot": 355,
+   "scale": 0.77,
+   "variant": 6
+  },
+  {
+   "id": "tall_grass",
+   "x": 0.75,
+   "y": 4.92,
+   "rot": 110,
+   "scale": 0.9,
+   "variant": 4
+  },
+  {
+   "id": "weeds",
+   "x": 42.23,
+   "y": 21.62,
+   "rot": 241,
+   "scale": 0.71,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 0.36,
+   "y": 33.3,
+   "rot": 34,
+   "scale": 0.6,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 25.71,
+   "y": 33.62,
+   "rot": 18,
+   "scale": 0.84,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 3.92,
+   "y": 3.97,
+   "rot": 172,
+   "scale": 0.82,
+   "variant": 4
+  },
+  {
+   "id": "weeds",
+   "x": 1.64,
+   "y": 15.68,
+   "rot": 38,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 3.56,
+   "y": 25.42,
+   "rot": 155,
+   "scale": 0.68,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 24.96,
+   "y": 33.67,
+   "rot": 213,
+   "scale": 0.99,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 47.41,
+   "y": 19.68,
+   "rot": 152,
+   "scale": 0.66,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 0.79,
+   "y": 29.08,
+   "rot": 354,
+   "scale": 1.0,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 2.39,
+   "y": 28.27,
+   "rot": 114,
+   "scale": 0.99,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 5.05,
+   "y": 19.52,
+   "rot": 199,
+   "scale": 0.8,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 0.45,
+   "y": 12.61,
+   "rot": 148,
+   "scale": 0.88,
+   "variant": 4
+  },
+  {
+   "id": "weeds",
+   "x": 9.93,
+   "y": 33.42,
+   "rot": 24,
+   "scale": 0.65,
+   "variant": 7
+  },
+  {
+   "id": "thicket",
+   "x": 6.2,
+   "y": 9.62,
+   "rot": 87,
+   "scale": 0.73,
+   "variant": 1
+  },
+  {
+   "id": "thicket",
+   "x": 10.02,
+   "y": 4.72,
+   "rot": 131,
+   "scale": 0.9,
+   "variant": 6
+  },
+  {
+   "id": "thicket",
+   "x": 37.7,
+   "y": 32.41,
+   "rot": 125,
+   "scale": 0.91,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 13.22,
+   "y": 1.34,
+   "rot": 317,
+   "scale": 0.75,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 47.55,
+   "y": 2.89,
+   "rot": 94,
+   "scale": 0.73,
+   "variant": 5
+  },
+  {
+   "id": "weeds",
+   "x": 43.27,
+   "y": 18.48,
+   "rot": 354,
+   "scale": 0.69,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 5.72,
+   "y": 14.2,
+   "rot": 110,
+   "scale": 0.84,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 6.32,
+   "y": 11.68,
+   "rot": 293,
+   "scale": 0.63,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 5.91,
+   "y": 0.48,
+   "rot": 180,
+   "scale": 0.7,
+   "variant": 2
+  },
+  {
+   "id": "fern",
+   "x": 33.53,
+   "y": 30.48,
+   "rot": 157,
+   "scale": 0.9,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 37.72,
+   "y": 33.54,
+   "rot": 5,
+   "scale": 0.71,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 38.97,
+   "y": 28.13,
+   "rot": 31,
+   "scale": 0.63,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 0.52,
+   "y": 11.67,
+   "rot": 326,
+   "scale": 0.75,
+   "variant": 6
+  },
+  {
+   "id": "tall_grass",
+   "x": 1.44,
+   "y": 22.75,
+   "rot": 195,
+   "scale": 0.69,
+   "variant": 4
+  },
+  {
+   "id": "weeds",
+   "x": 40.88,
+   "y": 32.34,
+   "rot": 192,
+   "scale": 0.74,
+   "variant": 4
+  },
+  {
+   "id": "tall_grass",
+   "x": 20.9,
+   "y": 0.6,
+   "rot": 12,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "fern",
+   "x": 39.25,
+   "y": 26.69,
+   "rot": 124,
+   "scale": 0.75,
+   "variant": 8
+  },
+  {
+   "id": "tall_grass",
+   "x": 1.93,
+   "y": 11.78,
+   "rot": 185,
+   "scale": 0.81,
+   "variant": 0
+  },
+  {
+   "id": "fern",
+   "x": 41.0,
+   "y": 3.47,
+   "rot": 199,
+   "scale": 1.01,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 7.01,
+   "y": 9.98,
+   "rot": 326,
+   "scale": 0.61,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 42.27,
+   "y": 33.49,
+   "rot": 215,
+   "scale": 0.81,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 7.7,
+   "y": 0.08,
+   "rot": 155,
+   "scale": 0.75,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 43.05,
+   "y": 20.15,
+   "rot": 243,
+   "scale": 1.02,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 4.13,
+   "y": 30.84,
+   "rot": 245,
+   "scale": 0.61,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 45.9,
+   "y": 26.72,
+   "rot": 27,
+   "scale": 0.93,
+   "variant": 1
+  },
+  {
+   "id": "fern",
+   "x": 46.28,
+   "y": 30.05,
+   "rot": 354,
+   "scale": 0.7,
+   "variant": 8
+  },
+  {
+   "id": "thicket",
+   "x": 2.26,
+   "y": 22.19,
+   "rot": 284,
+   "scale": 0.64,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 6.99,
+   "y": 0.72,
+   "rot": 54,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 41.25,
+   "y": 23.83,
+   "rot": 77,
+   "scale": 0.99,
+   "variant": 8
+  },
+  {
+   "id": "fern",
+   "x": 22.14,
+   "y": 31.94,
+   "rot": 40,
+   "scale": 0.85,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 47.13,
+   "y": 33.59,
+   "rot": 183,
+   "scale": 0.66,
+   "variant": 5
+  },
+  {
+   "id": "thicket",
+   "x": 1.33,
+   "y": 18.58,
+   "rot": 181,
+   "scale": 0.77,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 17.42,
+   "y": 31.05,
+   "rot": 151,
+   "scale": 0.85,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 0.29,
+   "y": 3.73,
+   "rot": 205,
+   "scale": 0.94,
+   "variant": 8
+  },
+  {
+   "id": "fern",
+   "x": 32.96,
+   "y": 33.91,
+   "rot": 353,
+   "scale": 0.68,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 45.52,
+   "y": 21.9,
+   "rot": 28,
+   "scale": 0.89,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 37.2,
+   "y": 5.21,
+   "rot": 307,
+   "scale": 0.71,
+   "variant": 4
+  },
+  {
+   "id": "thicket",
+   "x": 2.32,
+   "y": 27.18,
+   "rot": 212,
+   "scale": 0.96,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 40.19,
+   "y": 25.04,
+   "rot": 51,
+   "scale": 0.87,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 1.31,
+   "y": 9.42,
+   "rot": 92,
+   "scale": 1.01,
+   "variant": 3
+  },
+  {
+   "id": "thicket",
+   "x": 46.81,
+   "y": 21.44,
+   "rot": 327,
+   "scale": 0.76,
+   "variant": 6
+  },
+  {
+   "id": "tall_grass",
+   "x": 21.32,
+   "y": 31.45,
+   "rot": 89,
+   "scale": 0.8,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 19.28,
+   "y": 0.05,
+   "rot": 79,
+   "scale": 0.68,
+   "variant": 4
+  },
+  {
+   "id": "fern",
+   "x": 20.72,
+   "y": 32.05,
+   "rot": 150,
+   "scale": 0.81,
+   "variant": 4
+  },
+  {
+   "id": "weeds",
+   "x": 35.21,
+   "y": 1.42,
+   "rot": 122,
+   "scale": 0.63,
+   "variant": 5
+  },
+  {
+   "id": "thicket",
+   "x": 45.66,
+   "y": 32.16,
+   "rot": 223,
+   "scale": 0.78,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 45.67,
+   "y": 14.22,
+   "rot": 255,
+   "scale": 1.03,
+   "variant": 2
+  },
+  {
+   "id": "fern",
+   "x": 34.09,
+   "y": 0.92,
+   "rot": 310,
+   "scale": 0.78,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 35.48,
+   "y": 0.31,
+   "rot": 307,
+   "scale": 0.62,
+   "variant": 0
+  },
+  {
+   "id": "fern",
+   "x": 43.35,
+   "y": 33.84,
+   "rot": 290,
+   "scale": 0.88,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 42.14,
+   "y": 0.21,
+   "rot": 226,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 36.71,
+   "y": 33.39,
+   "rot": 213,
+   "scale": 1.03,
+   "variant": 2
+  },
+  {
+   "id": "fern",
+   "x": 42.17,
+   "y": 31.19,
+   "rot": 231,
+   "scale": 0.82,
+   "variant": 6
+  },
+  {
+   "id": "fern",
+   "x": 40.71,
+   "y": 13.38,
+   "rot": 164,
+   "scale": 0.77,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 46.59,
+   "y": 10.39,
+   "rot": 293,
+   "scale": 0.78,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 23.5,
+   "y": 31.54,
+   "rot": 197,
+   "scale": 0.82,
+   "variant": 0
+  },
+  {
+   "id": "thicket",
+   "x": 45.48,
+   "y": 33.59,
+   "rot": 247,
+   "scale": 0.79,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 45.23,
+   "y": 7.82,
+   "rot": 333,
+   "scale": 0.95,
+   "variant": 7
+  },
+  {
+   "id": "weeds",
+   "x": 40.23,
+   "y": 24.26,
+   "rot": 349,
+   "scale": 0.78,
+   "variant": 6
+  },
+  {
+   "id": "weeds",
+   "x": 20.22,
+   "y": 33.05,
+   "rot": 337,
+   "scale": 0.83,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 38.64,
+   "y": 33.08,
+   "rot": 302,
+   "scale": 0.99,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 45.57,
+   "y": 30.82,
+   "rot": 36,
+   "scale": 0.73,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 37.88,
+   "y": 29.56,
+   "rot": 192,
+   "scale": 0.85,
+   "variant": 8
+  },
+  {
+   "id": "tall_grass",
+   "x": 45.69,
+   "y": 18.43,
+   "rot": 225,
+   "scale": 0.74,
+   "variant": 0
+  },
+  {
+   "id": "fern",
+   "x": 3.21,
+   "y": 29.81,
+   "rot": 129,
+   "scale": 0.69,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 38.95,
+   "y": 2.82,
+   "rot": 209,
+   "scale": 0.83,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.29,
+   "y": 29.28,
+   "rot": 305,
+   "scale": 0.85,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 38.35,
+   "y": 31.12,
+   "rot": 259,
+   "scale": 0.81,
+   "variant": 5
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.81,
+   "y": 3.39,
+   "rot": 198,
+   "scale": 0.9,
+   "variant": 7
+  },
+  {
+   "id": "fern",
+   "x": 1.52,
+   "y": 1.41,
+   "rot": 113,
+   "scale": 0.98,
+   "variant": 5
+  },
+  {
+   "id": "fern",
+   "x": 47.32,
+   "y": 29.99,
+   "rot": 155,
+   "scale": 0.75,
+   "variant": 5
+  },
+  {
+   "id": "branches",
+   "x": 45.04,
+   "y": 3.08,
+   "rot": 103,
+   "scale": 0.89,
+   "variant": 8
+  },
+  {
+   "id": "bones",
+   "x": 43.73,
+   "y": 4.0,
+   "rot": 44,
+   "scale": 0.74,
+   "variant": 5
+  },
+  {
+   "id": "branches",
+   "x": 45.12,
+   "y": 2.83,
+   "rot": 71,
+   "scale": 0.89,
+   "variant": 5
+  },
+  {
+   "id": "branches",
+   "x": 44.55,
+   "y": 3.38,
+   "rot": 96,
+   "scale": 0.88,
+   "variant": 6
+  },
+  {
+   "id": "log_pile",
+   "x": 2.9,
+   "y": 2.7,
+   "rot": 98,
+   "scale": 0.87,
+   "variant": 0
+  },
+  {
+   "id": "stump",
+   "x": 3.21,
+   "y": 1.6,
+   "rot": 85,
+   "scale": 0.93,
+   "variant": 7
+  },
+  {
+   "id": "log_pile",
+   "x": 2.47,
+   "y": 1.12,
+   "rot": 264,
+   "scale": 0.92,
+   "variant": 7
+  },
+  {
+   "id": "stump",
+   "x": 2.15,
+   "y": 2.87,
+   "rot": 69,
+   "scale": 0.71,
+   "variant": 4
+  },
+  {
+   "id": "stump",
+   "x": 46.32,
+   "y": 23.44,
+   "rot": 132,
+   "scale": 0.96,
+   "variant": 7
+  },
+  {
+   "id": "branches",
+   "x": 45.21,
+   "y": 24.48,
+   "rot": 343,
+   "scale": 0.75,
+   "variant": 4
+  },
+  {
+   "id": "bones",
+   "x": 6.56,
+   "y": 23.68,
+   "rot": 10,
+   "scale": 0.92,
+   "variant": 1
+  },
+  {
+   "id": "stump",
+   "x": 7.39,
+   "y": 22.93,
+   "rot": 92,
+   "scale": 0.74,
+   "variant": 5
+  },
+  {
+   "id": "stump",
+   "x": 7.27,
+   "y": 24.25,
+   "rot": 150,
+   "scale": 0.92,
+   "variant": 0
+  },
+  {
+   "id": "branches",
+   "x": 47.58,
+   "y": 6.85,
+   "rot": 15,
+   "scale": 0.88,
+   "variant": 4
+  },
+  {
+   "id": "bones",
+   "x": 47.11,
+   "y": 7.18,
+   "rot": 137,
+   "scale": 0.77,
+   "variant": 3
+  },
+  {
+   "id": "branches",
+   "x": 46.57,
+   "y": 6.56,
+   "rot": 128,
+   "scale": 0.69,
+   "variant": 2
+  },
+  {
+   "id": "branches",
+   "x": 46.1,
+   "y": 6.19,
+   "rot": 164,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "branches",
+   "x": 46.68,
+   "y": 6.1,
+   "rot": 48,
+   "scale": 0.86,
+   "variant": 7
+  },
+  {
+   "id": "bones",
+   "x": 5.58,
+   "y": 33.93,
+   "rot": 79,
+   "scale": 0.85,
+   "variant": 6
+  },
+  {
+   "id": "bones",
+   "x": 5.22,
+   "y": 33.07,
+   "rot": 63,
+   "scale": 0.76,
+   "variant": 2
+  },
+  {
+   "id": "bones",
+   "x": 3.97,
+   "y": 33.27,
+   "rot": 10,
+   "scale": 0.81,
+   "variant": 5
+  },
+  {
+   "id": "bones",
+   "x": 12.3,
+   "y": 32.71,
+   "rot": 79,
+   "scale": 0.93,
+   "variant": 7
+  },
+  {
+   "id": "bones",
+   "x": 11.82,
+   "y": 33.14,
+   "rot": 118,
+   "scale": 0.79,
+   "variant": 7
+  },
+  {
+   "id": "bones",
+   "x": 11.41,
+   "y": 33.65,
+   "rot": 277,
+   "scale": 0.78,
+   "variant": 4
+  },
+  {
+   "id": "bones",
+   "x": 11.45,
+   "y": 32.18,
+   "rot": 328,
+   "scale": 0.92,
+   "variant": 8
+  },
+  {
+   "id": "stump",
+   "x": 11.04,
+   "y": 32.67,
+   "rot": 25,
+   "scale": 0.76,
+   "variant": 2
+  }
  ],
  "starts": {
   "team1": [
    [
-    2,
-    13
+    4,
+    16
    ],
    [
     2,
-    15
-   ],
-   [
-    2,
-    17
-   ],
-   [
-    3,
-    14
-   ],
-   [
-    3,
     16
    ],
    [
     4,
-    15
+    14
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    8,
+    16
+   ],
+   [
+    0,
+    14
    ]
   ],
   "team2": [
    [
-    41,
-    13
-   ],
-   [
-    41,
-    15
-   ],
-   [
-    41,
-    17
-   ],
-   [
-    40,
-    14
-   ],
-   [
-    40,
+    43,
     16
    ],
    [
+    41,
+    16
+   ],
+   [
+    43,
+    14
+   ],
+   [
+    43,
+    18
+   ],
+   [
+    45,
+    16
+   ],
+   [
+    41,
+    14
+   ],
+   [
+    41,
+    18
+   ],
+   [
+    45,
+    14
+   ],
+   [
+    45,
+    18
+   ],
+   [
     39,
-    15
+    16
+   ],
+   [
+    43,
+    12
+   ],
+   [
+    43,
+    20
    ]
   ]
  },
@@ -330,141 +4585,361 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     9,
-     3
-    ],
-    [
-     9,
-     4
-    ],
-    [
-     10,
-     3
+     19,
+     23
     ]
    ],
-   "look": "crag",
-   "height_ft": 10
+   "from_props": true,
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
-    [
-     33,
-     3
-    ],
-    [
-     33,
-     4
-    ],
-    [
-     34,
-     3
-    ]
-   ],
-   "look": "crag",
-   "height_ft": 10
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     12,
-     28
-    ],
-    [
-     12,
-     29
-    ],
     [
      13,
-     28
-    ]
-   ],
-   "look": "crag",
-   "height_ft": 10
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     30,
-     28
-    ],
-    [
-     30,
-     29
-    ],
-    [
-     31,
-     28
-    ]
-   ],
-   "look": "crag",
-   "height_ft": 10
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     6,
-     22
-    ],
-    [
-     6,
      23
-    ],
-    [
-     7,
-     22
     ]
    ],
-   "look": "crag",
-   "height_ft": 10
+   "from_props": true,
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     37,
-     22
-    ],
-    [
-     37,
-     23
-    ],
-    [
-     38,
-     22
+     19,
+     24
     ]
    ],
-   "look": "crag",
-   "height_ft": 10
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     28,
-     21
-    ]
-   ],
-   "look": "boulder",
-   "height_ft": 5
+   "from_props": true,
+   "height_ft": 4
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
      17,
-     20
+     26
     ],
     [
      18,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     22
+    ],
+    [
+     14,
+     23
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     16,
+     23
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     18,
+     23
+    ],
+    [
+     18,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     31,
+     7
+    ],
+    [
+     32,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     8
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     9
+    ],
+    [
+     34,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     32,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     29,
+     8
+    ],
+    [
+     29,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     17,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     15,
+     8
+    ],
+    [
+     16,
+     8
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     22
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     23
+    ],
+    [
+     34,
+     23
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     31,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     10
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
      21
     ]
    ],
-   "look": "boulder",
-   "height_ft": 5
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     20
+    ],
+    [
+     14,
+     21
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     17,
+     9
+    ],
+    [
+     18,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     24
+    ],
+    [
+     29,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     23
+    ],
+    [
+     28,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     19,
+     10
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     21,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     19,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
   },
   {
    "type": "SIMPLE_COVER",
@@ -474,190 +4949,355 @@
      9
     ],
     [
-     24,
+     23,
      10
     ]
    ],
-   "look": "boulder",
-   "height_ft": 5
+   "from_props": true,
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     15,
-     27
-    ],
-    [
-     16,
-     28
-    ]
-   ],
-   "look": "boulder",
-   "height_ft": 5
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     28,
-     11
-    ],
-    [
-     29,
-     12
-    ]
-   ],
-   "look": "boulder",
-   "height_ft": 5
-  },
-  {
-   "type": "DIFFICULT",
-   "cells": [
-    [
-     1,
-     29
-    ],
-    [
-     2,
-     29
-    ],
-    [
-     3,
-     29
-    ],
-    [
-     4,
-     29
-    ],
-    [
-     5,
-     29
-    ],
-    [
-     6,
-     29
-    ],
-    [
-     7,
-     29
-    ],
-    [
-     8,
-     29
-    ],
-    [
-     9,
-     29
-    ],
-    [
-     10,
-     29
-    ],
-    [
-     11,
-     29
-    ],
-    [
-     12,
-     29
-    ],
-    [
-     13,
-     29
-    ],
-    [
-     14,
-     29
-    ],
-    [
-     15,
-     29
-    ],
-    [
-     16,
-     29
-    ],
-    [
-     17,
-     29
-    ],
-    [
-     18,
-     29
-    ],
-    [
-     19,
-     29
-    ],
-    [
-     23,
-     29
-    ],
-    [
-     24,
-     29
+     25,
+     7
     ],
     [
      25,
-     29
+     8
     ],
     [
      26,
-     29
+     7
     ],
     [
-     27,
-     29
+     26,
+     8
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     22,
+     23
     ],
     [
-     28,
-     29
+     23,
+     23
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     44,
+     25
     ],
     [
-     29,
-     29
+     45,
+     24
     ],
     [
-     30,
-     29
+     45,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     44,
+     28
     ],
     [
-     31,
+     44,
      29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     4,
+     22
     ],
     [
-     32,
-     29
-    ],
+     5,
+     22
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
-     33,
-     29
-    ],
+     47,
+     8
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
-     34,
-     29
-    ],
-    [
-     35,
-     29
+     36,
+     30
     ],
     [
      36,
-     29
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     13,
+     31
     ],
+    [
+     13,
+     32
+    ],
+    [
+     14,
+     32
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     15,
+     32
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     7,
+     25
+    ],
+    [
+     8,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     6,
+     25
+    ],
+    [
+     6,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     4,
+     3
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     3,
+     27
+    ],
+    [
+     3,
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
      37,
      29
-    ],
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     47,
+     24
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
      38,
-     29
-    ],
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
-     39,
+     4,
+     26
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     42,
+     20
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     43,
+     32
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     7,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     14,
+     30
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
      29
-    ],
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     0,
+     19
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
      40,
      29
@@ -665,90 +5305,3300 @@
     [
      41,
      29
-    ],
-    [
-     42,
-     29
     ]
    ],
-   "height_ft": 0
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     9,
+     0
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     28,
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     0
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     10,
+     4
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     0,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     32
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     30,
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     0,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     3,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     6,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     10,
+     4
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     37,
+     32
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     13,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     7,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     22
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     1,
+     18
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     27
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     46,
+     21
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     45,
+     32
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     45,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
   }
  ],
  "materials": [
   {
-   "material": "floor:scree_ground",
+   "material": "floor:dark_wood",
+   "cells": [
+    [
+     13,
+     23
+    ],
+    [
+     13,
+     24
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     14,
+     25
+    ],
+    [
+     14,
+     26
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     15,
+     24
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     15,
+     26
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     16,
+     26
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     17,
+     26
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     19,
+     26
+    ],
+    [
+     28,
+     7
+    ],
+    [
+     28,
+     8
+    ],
+    [
+     28,
+     9
+    ],
+    [
+     28,
+     10
+    ],
+    [
+     29,
+     7
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     29,
+     9
+    ],
+    [
+     29,
+     10
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     30,
+     9
+    ],
+    [
+     30,
+     10
+    ],
+    [
+     31,
+     7
+    ],
+    [
+     31,
+     8
+    ],
+    [
+     31,
+     9
+    ],
+    [
+     31,
+     10
+    ],
+    [
+     32,
+     7
+    ],
+    [
+     32,
+     8
+    ],
+    [
+     32,
+     9
+    ],
+    [
+     32,
+     10
+    ],
+    [
+     33,
+     7
+    ],
+    [
+     33,
+     8
+    ],
+    [
+     33,
+     9
+    ],
+    [
+     33,
+     10
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:dirt",
+   "cells": [
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     8,
+     21
+    ],
+    [
+     8,
+     22
+    ],
+    [
+     8,
+     23
+    ],
+    [
+     8,
+     24
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     9,
+     22
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     9,
+     24
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     11,
+     17
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     11,
+     23
+    ],
+    [
+     11,
+     24
+    ],
+    [
+     11,
+     25
+    ],
+    [
+     11,
+     26
+    ],
+    [
+     11,
+     27
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     12,
+     21
+    ],
+    [
+     12,
+     22
+    ],
+    [
+     12,
+     27
+    ],
+    [
+     12,
+     28
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     13,
+     11
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     13,
+     21
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     14,
+     4
+    ],
+    [
+     14,
+     5
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     14,
+     7
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     14,
+     9
+    ],
+    [
+     14,
+     10
+    ],
+    [
+     14,
+     11
+    ],
+    [
+     14,
+     12
+    ],
+    [
+     14,
+     13
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     14,
+     28
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     15,
+     6
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     15,
+     8
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     15,
+     10
+    ],
+    [
+     15,
+     11
+    ],
+    [
+     15,
+     12
+    ],
+    [
+     15,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     15,
+     20
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     15,
+     28
+    ],
+    [
+     15,
+     29
+    ],
+    [
+     16,
+     4
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     16,
+     7
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     16,
+     9
+    ],
+    [
+     16,
+     10
+    ],
+    [
+     16,
+     11
+    ],
+    [
+     16,
+     12
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     16,
+     28
+    ],
+    [
+     16,
+     29
+    ],
+    [
+     16,
+     30
+    ],
+    [
+     17,
+     4
+    ],
+    [
+     17,
+     5
+    ],
+    [
+     17,
+     6
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     17,
+     8
+    ],
+    [
+     17,
+     9
+    ],
+    [
+     17,
+     10
+    ],
+    [
+     17,
+     11
+    ],
+    [
+     17,
+     12
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     17,
+     28
+    ],
+    [
+     17,
+     29
+    ],
+    [
+     17,
+     30
+    ],
+    [
+     17,
+     31
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     18,
+     5
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     18,
+     10
+    ],
+    [
+     18,
+     11
+    ],
+    [
+     18,
+     12
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     18,
+     17
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     18,
+     21
+    ],
+    [
+     18,
+     28
+    ],
+    [
+     18,
+     29
+    ],
+    [
+     18,
+     30
+    ],
+    [
+     18,
+     31
+    ],
+    [
+     19,
+     4
+    ],
+    [
+     19,
+     5
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     19,
+     7
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     19,
+     9
+    ],
+    [
+     19,
+     10
+    ],
+    [
+     19,
+     11
+    ],
+    [
+     19,
+     12
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     19,
+     28
+    ],
+    [
+     19,
+     29
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     19,
+     31
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     20,
+     7
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     20,
+     11
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     20,
+     16
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     20,
+     31
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     21,
+     6
+    ],
+    [
+     21,
+     7
+    ],
+    [
+     21,
+     8
+    ],
+    [
+     21,
+     9
+    ],
+    [
+     21,
+     10
+    ],
+    [
+     21,
+     11
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     21,
+     17
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     21,
+     28
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     21,
+     30
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     21,
+     32
+    ],
+    [
+     22,
+     3
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     22,
+     5
+    ],
+    [
+     22,
+     6
+    ],
+    [
+     22,
+     7
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     22,
+     9
+    ],
+    [
+     22,
+     10
+    ],
+    [
+     22,
+     11
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     22,
+     22
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     22,
+     29
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     23,
+     4
+    ],
+    [
+     23,
+     5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     23,
+     7
+    ],
+    [
+     23,
+     8
+    ],
+    [
+     23,
+     9
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     23,
+     11
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     23,
+     15
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     17
+    ],
+    [
+     23,
+     18
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     23,
+     21
+    ],
+    [
+     23,
+     22
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     23,
+     29
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     23,
+     33
+    ],
+    [
+     24,
+     3
+    ],
+    [
+     24,
+     4
+    ],
+    [
+     24,
+     5
+    ],
+    [
+     24,
+     6
+    ],
+    [
+     24,
+     7
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     24,
+     10
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     24,
+     12
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     17
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     24,
+     19
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     29
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     25,
+     6
+    ],
+    [
+     25,
+     7
+    ],
+    [
+     25,
+     8
+    ],
+    [
+     25,
+     9
+    ],
+    [
+     25,
+     10
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     25,
+     12
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     24
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     26,
+     3
+    ],
+    [
+     26,
+     4
+    ],
+    [
+     26,
+     5
+    ],
+    [
+     26,
+     6
+    ],
+    [
+     26,
+     7
+    ],
+    [
+     26,
+     8
+    ],
+    [
+     26,
+     9
+    ],
+    [
+     26,
+     10
+    ],
+    [
+     26,
+     11
+    ],
+    [
+     26,
+     12
+    ],
+    [
+     26,
+     15
+    ],
+    [
+     26,
+     16
+    ],
+    [
+     26,
+     17
+    ],
+    [
+     26,
+     18
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     26,
+     21
+    ],
+    [
+     26,
+     22
+    ],
+    [
+     26,
+     23
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     26,
+     25
+    ],
+    [
+     26,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     26,
+     29
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     5
+    ],
+    [
+     27,
+     6
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     27,
+     15
+    ],
+    [
+     27,
+     16
+    ],
+    [
+     27,
+     17
+    ],
+    [
+     27,
+     18
+    ],
+    [
+     27,
+     19
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     27,
+     21
+    ],
+    [
+     27,
+     22
+    ],
+    [
+     27,
+     23
+    ],
+    [
+     27,
+     24
+    ],
+    [
+     27,
+     25
+    ],
+    [
+     27,
+     26
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     27,
+     29
+    ],
+    [
+     28,
+     4
+    ],
+    [
+     28,
+     5
+    ],
+    [
+     28,
+     12
+    ],
+    [
+     28,
+     15
+    ],
+    [
+     28,
+     16
+    ],
+    [
+     28,
+     17
+    ],
+    [
+     28,
+     18
+    ],
+    [
+     28,
+     19
+    ],
+    [
+     28,
+     20
+    ],
+    [
+     28,
+     21
+    ],
+    [
+     28,
+     22
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     28,
+     24
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     29,
+     4
+    ],
+    [
+     29,
+     5
+    ],
+    [
+     29,
+     12
+    ],
+    [
+     29,
+     15
+    ],
+    [
+     29,
+     16
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     29,
+     18
+    ],
+    [
+     29,
+     19
+    ],
+    [
+     29,
+     20
+    ],
+    [
+     29,
+     21
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     29,
+     23
+    ],
+    [
+     29,
+     24
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     29,
+     27
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     30,
+     5
+    ],
+    [
+     30,
+     12
+    ],
+    [
+     30,
+     15
+    ],
+    [
+     30,
+     16
+    ],
+    [
+     30,
+     17
+    ],
+    [
+     30,
+     18
+    ],
+    [
+     30,
+     19
+    ],
+    [
+     30,
+     20
+    ],
+    [
+     30,
+     21
+    ],
+    [
+     30,
+     22
+    ],
+    [
+     30,
+     23
+    ],
+    [
+     30,
+     24
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     30,
+     29
+    ],
+    [
+     31,
+     4
+    ],
+    [
+     31,
+     5
+    ],
+    [
+     31,
+     12
+    ],
+    [
+     31,
+     15
+    ],
+    [
+     31,
+     16
+    ],
+    [
+     31,
+     17
+    ],
+    [
+     31,
+     18
+    ],
+    [
+     31,
+     19
+    ],
+    [
+     31,
+     20
+    ],
+    [
+     31,
+     21
+    ],
+    [
+     31,
+     22
+    ],
+    [
+     31,
+     23
+    ],
+    [
+     31,
+     24
+    ],
+    [
+     31,
+     25
+    ],
+    [
+     31,
+     26
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     31,
+     28
+    ],
+    [
+     31,
+     29
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     32,
+     2
+    ],
+    [
+     32,
+     3
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     32,
+     5
+    ],
+    [
+     32,
+     12
+    ],
+    [
+     32,
+     13
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     32,
+     17
+    ],
+    [
+     32,
+     18
+    ],
+    [
+     32,
+     19
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     32,
+     21
+    ],
+    [
+     32,
+     22
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     32,
+     24
+    ],
+    [
+     32,
+     25
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     32,
+     27
+    ],
+    [
+     32,
+     28
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     33,
+     5
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     33,
+     13
+    ],
+    [
+     33,
+     16
+    ],
+    [
+     33,
+     17
+    ],
+    [
+     33,
+     18
+    ],
+    [
+     33,
+     19
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     33,
+     21
+    ],
+    [
+     33,
+     22
+    ],
+    [
+     33,
+     23
+    ],
+    [
+     33,
+     24
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     33,
+     26
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     33,
+     28
+    ],
+    [
+     33,
+     29
+    ],
+    [
+     34,
+     0
+    ],
+    [
+     34,
+     1
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     34,
+     4
+    ],
+    [
+     34,
+     5
+    ],
+    [
+     34,
+     6
+    ],
+    [
+     34,
+     11
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     34,
+     13
+    ],
+    [
+     34,
+     16
+    ],
+    [
+     34,
+     17
+    ],
+    [
+     34,
+     18
+    ],
+    [
+     34,
+     19
+    ],
+    [
+     34,
+     20
+    ],
+    [
+     34,
+     21
+    ],
+    [
+     34,
+     22
+    ],
+    [
+     34,
+     23
+    ],
+    [
+     34,
+     24
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     34,
+     26
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     34,
+     28
+    ],
+    [
+     35,
+     0
+    ],
+    [
+     35,
+     1
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     35,
+     4
+    ],
+    [
+     35,
+     5
+    ],
+    [
+     35,
+     6
+    ],
+    [
+     35,
+     7
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     35,
+     9
+    ],
+    [
+     35,
+     10
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     35,
+     12
+    ],
+    [
+     35,
+     13
+    ],
+    [
+     35,
+     16
+    ],
+    [
+     35,
+     17
+    ],
+    [
+     35,
+     18
+    ],
+    [
+     35,
+     19
+    ],
+    [
+     35,
+     20
+    ],
+    [
+     35,
+     21
+    ],
+    [
+     35,
+     22
+    ],
+    [
+     35,
+     23
+    ],
+    [
+     35,
+     24
+    ],
+    [
+     35,
+     25
+    ],
+    [
+     35,
+     26
+    ],
+    [
+     35,
+     27
+    ],
+    [
+     35,
+     28
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     1
+    ],
+    [
+     36,
+     2
+    ],
+    [
+     36,
+     3
+    ],
+    [
+     36,
+     4
+    ],
+    [
+     36,
+     5
+    ],
+    [
+     36,
+     6
+    ],
+    [
+     36,
+     7
+    ],
+    [
+     36,
+     8
+    ],
+    [
+     36,
+     9
+    ],
+    [
+     36,
+     10
+    ],
+    [
+     36,
+     11
+    ],
+    [
+     36,
+     12
+    ],
+    [
+     36,
+     13
+    ],
+    [
+     36,
+     14
+    ],
+    [
+     36,
+     17
+    ],
+    [
+     36,
+     18
+    ],
+    [
+     36,
+     19
+    ],
+    [
+     36,
+     20
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     36,
+     22
+    ],
+    [
+     36,
+     23
+    ],
+    [
+     36,
+     24
+    ],
+    [
+     36,
+     25
+    ],
+    [
+     36,
+     26
+    ],
+    [
+     36,
+     27
+    ],
+    [
+     37,
+     0
+    ],
+    [
+     37,
+     1
+    ],
+    [
+     37,
+     2
+    ],
+    [
+     37,
+     3
+    ],
+    [
+     37,
+     4
+    ],
+    [
+     37,
+     5
+    ],
+    [
+     37,
+     6
+    ],
+    [
+     37,
+     7
+    ],
+    [
+     37,
+     8
+    ],
+    [
+     37,
+     9
+    ],
+    [
+     37,
+     10
+    ],
+    [
+     37,
+     11
+    ],
+    [
+     37,
+     12
+    ],
+    [
+     37,
+     13
+    ],
+    [
+     37,
+     14
+    ],
+    [
+     37,
+     17
+    ],
+    [
+     37,
+     18
+    ],
+    [
+     37,
+     19
+    ],
+    [
+     37,
+     20
+    ],
+    [
+     37,
+     21
+    ],
+    [
+     37,
+     22
+    ],
+    [
+     37,
+     23
+    ],
+    [
+     37,
+     24
+    ],
+    [
+     37,
+     25
+    ],
+    [
+     37,
+     26
+    ],
+    [
+     37,
+     27
+    ],
+    [
+     38,
+     1
+    ],
+    [
+     38,
+     2
+    ],
+    [
+     38,
+     3
+    ],
+    [
+     38,
+     4
+    ],
+    [
+     38,
+     5
+    ],
+    [
+     38,
+     6
+    ],
+    [
+     38,
+     7
+    ],
+    [
+     38,
+     8
+    ],
+    [
+     38,
+     9
+    ],
+    [
+     38,
+     10
+    ],
+    [
+     38,
+     11
+    ],
+    [
+     38,
+     12
+    ],
+    [
+     38,
+     13
+    ],
+    [
+     38,
+     14
+    ],
+    [
+     38,
+     17
+    ],
+    [
+     38,
+     18
+    ],
+    [
+     38,
+     19
+    ],
+    [
+     38,
+     20
+    ],
+    [
+     38,
+     21
+    ],
+    [
+     38,
+     22
+    ],
+    [
+     38,
+     23
+    ],
+    [
+     38,
+     24
+    ],
+    [
+     38,
+     25
+    ],
+    [
+     39,
+     3
+    ],
+    [
+     39,
+     4
+    ],
+    [
+     39,
+     5
+    ],
+    [
+     39,
+     6
+    ],
+    [
+     39,
+     7
+    ],
+    [
+     39,
+     8
+    ],
+    [
+     39,
+     9
+    ],
+    [
+     39,
+     10
+    ],
+    [
+     39,
+     11
+    ],
+    [
+     39,
+     12
+    ],
+    [
+     39,
+     13
+    ],
+    [
+     39,
+     14
+    ],
+    [
+     39,
+     15
+    ],
+    [
+     39,
+     18
+    ],
+    [
+     39,
+     19
+    ],
+    [
+     39,
+     20
+    ],
+    [
+     39,
+     21
+    ],
+    [
+     39,
+     22
+    ],
+    [
+     39,
+     23
+    ],
+    [
+     39,
+     24
+    ],
+    [
+     40,
+     4
+    ],
+    [
+     40,
+     5
+    ],
+    [
+     40,
+     6
+    ],
+    [
+     40,
+     7
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     40,
+     9
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:forest_mud",
    "cells": [
     [
      0,
-     0
-    ],
-    [
-     0,
-     1
-    ],
-    [
-     0,
-     2
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     0,
-     4
-    ],
-    [
-     0,
-     5
-    ],
-    [
-     0,
-     6
-    ],
-    [
-     0,
-     7
-    ],
-    [
-     0,
-     8
-    ],
-    [
-     0,
-     9
-    ],
-    [
-     0,
-     10
-    ],
-    [
-     0,
-     11
-    ],
-    [
-     0,
-     12
-    ],
-    [
-     0,
-     13
-    ],
-    [
-     0,
-     14
-    ],
-    [
-     0,
      15
-    ],
-    [
-     0,
-     16
-    ],
-    [
-     0,
-     17
     ],
     [
      0,
@@ -779,3856 +8629,294 @@
      24
     ],
     [
-     0,
-     25
+     1,
+     15
     ],
     [
-     0,
-     26
+     1,
+     18
     ],
     [
-     0,
-     27
+     1,
+     19
     ],
     [
-     0,
+     1,
+     20
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     1,
+     22
+    ],
+    [
+     1,
+     23
+    ],
+    [
+     1,
+     24
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     2,
+     19
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     2,
+     21
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     2,
+     23
+    ],
+    [
+     2,
+     24
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     3,
+     23
+    ],
+    [
+     3,
+     24
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     4,
+     22
+    ],
+    [
+     4,
+     23
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:grass",
+   "cells": [
+    [
+     37,
      28
     ],
     [
-     0,
+     37,
      29
     ],
     [
-     0,
-     30
-    ],
-    [
-     0,
-     31
-    ],
-    [
-     1,
-     0
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     1,
-     4
-    ],
-    [
-     1,
-     5
-    ],
-    [
-     1,
-     6
-    ],
-    [
-     1,
-     7
-    ],
-    [
-     1,
-     8
-    ],
-    [
-     1,
-     9
-    ],
-    [
-     1,
-     10
-    ],
-    [
-     1,
-     11
-    ],
-    [
-     1,
-     12
-    ],
-    [
-     1,
-     13
-    ],
-    [
-     1,
-     14
-    ],
-    [
-     1,
-     15
-    ],
-    [
-     1,
-     16
-    ],
-    [
-     1,
-     17
-    ],
-    [
-     1,
-     18
-    ],
-    [
-     1,
-     19
-    ],
-    [
-     1,
-     20
-    ],
-    [
-     1,
-     21
-    ],
-    [
-     1,
-     22
-    ],
-    [
-     1,
-     23
-    ],
-    [
-     1,
-     24
-    ],
-    [
-     1,
-     25
-    ],
-    [
-     1,
-     26
-    ],
-    [
-     1,
-     27
-    ],
-    [
-     1,
-     28
-    ],
-    [
-     1,
-     30
-    ],
-    [
-     1,
-     31
-    ],
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     2,
-     4
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     2,
-     7
-    ],
-    [
-     2,
-     8
-    ],
-    [
-     2,
-     9
-    ],
-    [
-     2,
-     10
-    ],
-    [
-     2,
-     11
-    ],
-    [
-     2,
-     12
-    ],
-    [
-     2,
-     13
-    ],
-    [
-     2,
-     14
-    ],
-    [
-     2,
-     15
-    ],
-    [
-     2,
-     16
-    ],
-    [
-     2,
-     17
-    ],
-    [
-     2,
-     18
-    ],
-    [
-     2,
-     19
-    ],
-    [
-     2,
-     20
-    ],
-    [
-     2,
-     21
-    ],
-    [
-     2,
-     22
-    ],
-    [
-     2,
-     23
-    ],
-    [
-     2,
-     24
-    ],
-    [
-     2,
-     25
-    ],
-    [
-     2,
-     26
-    ],
-    [
-     2,
-     27
-    ],
-    [
-     2,
-     28
-    ],
-    [
-     2,
-     30
-    ],
-    [
-     2,
-     31
-    ],
-    [
-     3,
-     0
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     3,
-     7
-    ],
-    [
-     3,
-     8
-    ],
-    [
-     3,
-     9
-    ],
-    [
-     3,
-     10
-    ],
-    [
-     3,
-     11
-    ],
-    [
-     3,
-     12
-    ],
-    [
-     3,
-     13
-    ],
-    [
-     3,
-     14
-    ],
-    [
-     3,
-     15
-    ],
-    [
-     3,
-     16
-    ],
-    [
-     3,
-     17
-    ],
-    [
-     3,
-     18
-    ],
-    [
-     3,
-     19
-    ],
-    [
-     3,
-     20
-    ],
-    [
-     3,
-     21
-    ],
-    [
-     3,
-     22
-    ],
-    [
-     3,
-     23
-    ],
-    [
-     3,
-     24
-    ],
-    [
-     3,
-     25
-    ],
-    [
-     3,
-     26
-    ],
-    [
-     3,
-     27
-    ],
-    [
-     3,
-     28
-    ],
-    [
-     3,
-     30
-    ],
-    [
-     3,
-     31
-    ],
-    [
-     4,
-     0
-    ],
-    [
-     4,
-     1
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     4,
-     4
-    ],
-    [
-     4,
-     5
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     4,
-     8
-    ],
-    [
-     4,
-     9
-    ],
-    [
-     4,
-     10
-    ],
-    [
-     4,
-     11
-    ],
-    [
-     4,
-     12
-    ],
-    [
-     4,
-     13
-    ],
-    [
-     4,
-     14
-    ],
-    [
-     4,
-     16
-    ],
-    [
-     4,
-     17
-    ],
-    [
-     4,
-     18
-    ],
-    [
-     4,
-     19
-    ],
-    [
-     4,
-     20
-    ],
-    [
-     4,
-     21
-    ],
-    [
-     4,
-     22
-    ],
-    [
-     4,
-     23
-    ],
-    [
-     4,
-     24
-    ],
-    [
-     4,
-     25
-    ],
-    [
-     4,
-     26
-    ],
-    [
-     4,
-     27
-    ],
-    [
-     4,
-     28
-    ],
-    [
-     4,
-     30
-    ],
-    [
-     4,
-     31
-    ],
-    [
-     5,
-     0
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     5,
-     8
-    ],
-    [
-     5,
-     9
-    ],
-    [
-     5,
-     10
-    ],
-    [
-     5,
-     11
-    ],
-    [
-     5,
-     12
-    ],
-    [
-     5,
-     13
-    ],
-    [
-     5,
-     14
-    ],
-    [
-     5,
-     16
-    ],
-    [
-     5,
-     17
-    ],
-    [
-     5,
-     18
-    ],
-    [
-     5,
-     19
-    ],
-    [
-     5,
-     20
-    ],
-    [
-     5,
-     21
-    ],
-    [
-     5,
-     22
-    ],
-    [
-     5,
-     23
-    ],
-    [
-     5,
-     24
-    ],
-    [
-     5,
-     25
-    ],
-    [
-     5,
-     26
-    ],
-    [
-     5,
-     27
-    ],
-    [
-     5,
-     28
-    ],
-    [
-     5,
-     30
-    ],
-    [
-     5,
-     31
-    ],
-    [
-     6,
-     0
-    ],
-    [
-     6,
-     1
-    ],
-    [
-     6,
-     2
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     6,
-     9
-    ],
-    [
-     6,
-     10
-    ],
-    [
-     6,
-     11
-    ],
-    [
-     6,
-     12
-    ],
-    [
-     6,
-     13
-    ],
-    [
-     6,
-     14
-    ],
-    [
-     6,
-     16
-    ],
-    [
-     6,
-     17
-    ],
-    [
-     6,
-     18
-    ],
-    [
-     6,
-     19
-    ],
-    [
-     6,
-     20
-    ],
-    [
-     6,
-     21
-    ],
-    [
-     6,
-     22
-    ],
-    [
-     6,
-     23
-    ],
-    [
-     6,
-     24
-    ],
-    [
-     6,
-     25
-    ],
-    [
-     6,
-     26
-    ],
-    [
-     6,
-     27
-    ],
-    [
-     6,
-     28
-    ],
-    [
-     6,
-     30
-    ],
-    [
-     6,
-     31
-    ],
-    [
-     7,
-     0
-    ],
-    [
-     7,
-     1
-    ],
-    [
-     7,
-     2
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     7,
-     9
-    ],
-    [
-     7,
-     10
-    ],
-    [
-     7,
-     11
-    ],
-    [
-     7,
-     12
-    ],
-    [
-     7,
-     13
-    ],
-    [
-     7,
-     14
-    ],
-    [
-     7,
-     16
-    ],
-    [
-     7,
-     17
-    ],
-    [
-     7,
-     18
-    ],
-    [
-     7,
-     19
-    ],
-    [
-     7,
-     20
-    ],
-    [
-     7,
-     21
-    ],
-    [
-     7,
-     22
-    ],
-    [
-     7,
-     23
-    ],
-    [
-     7,
-     24
-    ],
-    [
-     7,
-     25
-    ],
-    [
-     7,
-     26
-    ],
-    [
-     7,
-     27
-    ],
-    [
-     7,
-     28
-    ],
-    [
-     7,
-     30
-    ],
-    [
-     7,
-     31
-    ],
-    [
-     8,
-     0
-    ],
-    [
-     8,
-     1
-    ],
-    [
-     8,
-     2
-    ],
-    [
-     8,
-     3
-    ],
-    [
-     8,
-     4
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     8,
-     6
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     8,
-     8
-    ],
-    [
-     8,
-     9
-    ],
-    [
-     8,
-     10
-    ],
-    [
-     8,
-     11
-    ],
-    [
-     8,
-     12
-    ],
-    [
-     8,
-     13
-    ],
-    [
-     8,
-     14
-    ],
-    [
-     8,
-     16
-    ],
-    [
-     8,
-     17
-    ],
-    [
-     8,
-     18
-    ],
-    [
-     8,
-     19
-    ],
-    [
-     8,
-     20
-    ],
-    [
-     8,
-     21
-    ],
-    [
-     8,
-     22
-    ],
-    [
-     8,
-     23
-    ],
-    [
-     8,
-     24
-    ],
-    [
-     8,
-     25
-    ],
-    [
-     8,
-     26
-    ],
-    [
-     8,
-     27
-    ],
-    [
-     8,
-     28
-    ],
-    [
-     8,
-     30
-    ],
-    [
-     8,
-     31
-    ],
-    [
-     9,
-     0
-    ],
-    [
-     9,
-     1
-    ],
-    [
-     9,
-     2
-    ],
-    [
-     9,
-     3
-    ],
-    [
-     9,
-     4
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     9,
-     6
-    ],
-    [
-     9,
-     7
-    ],
-    [
-     9,
-     8
-    ],
-    [
-     9,
-     9
-    ],
-    [
-     9,
-     10
-    ],
-    [
-     9,
-     11
-    ],
-    [
-     9,
-     12
-    ],
-    [
-     9,
-     13
-    ],
-    [
-     9,
-     14
-    ],
-    [
-     9,
-     16
-    ],
-    [
-     9,
-     17
-    ],
-    [
-     9,
-     18
-    ],
-    [
-     9,
-     19
-    ],
-    [
-     9,
-     20
-    ],
-    [
-     9,
-     21
-    ],
-    [
-     9,
-     22
-    ],
-    [
-     9,
-     23
-    ],
-    [
-     9,
-     24
-    ],
-    [
-     9,
-     25
-    ],
-    [
-     9,
-     26
-    ],
-    [
-     9,
-     27
-    ],
-    [
-     9,
-     28
-    ],
-    [
-     9,
-     30
-    ],
-    [
-     9,
-     31
-    ],
-    [
-     10,
-     0
-    ],
-    [
-     10,
-     1
-    ],
-    [
-     10,
-     2
-    ],
-    [
-     10,
-     3
-    ],
-    [
-     10,
-     4
-    ],
-    [
-     10,
-     5
-    ],
-    [
-     10,
-     6
-    ],
-    [
-     10,
-     7
-    ],
-    [
-     10,
-     8
-    ],
-    [
-     10,
-     9
-    ],
-    [
-     10,
-     10
-    ],
-    [
-     10,
-     11
-    ],
-    [
-     10,
-     12
-    ],
-    [
-     10,
-     13
-    ],
-    [
-     10,
-     14
-    ],
-    [
-     10,
-     16
-    ],
-    [
-     10,
-     17
-    ],
-    [
-     10,
-     18
-    ],
-    [
-     10,
-     19
-    ],
-    [
-     10,
-     20
-    ],
-    [
-     10,
-     21
-    ],
-    [
-     10,
-     22
-    ],
-    [
-     10,
-     23
-    ],
-    [
-     10,
-     24
-    ],
-    [
-     10,
-     25
-    ],
-    [
-     10,
-     26
-    ],
-    [
-     10,
-     27
-    ],
-    [
-     10,
-     28
-    ],
-    [
-     10,
-     30
-    ],
-    [
-     10,
-     31
-    ],
-    [
-     11,
-     0
-    ],
-    [
-     11,
-     1
-    ],
-    [
-     11,
-     2
-    ],
-    [
-     11,
-     3
-    ],
-    [
-     11,
-     4
-    ],
-    [
-     11,
-     5
-    ],
-    [
-     11,
-     6
-    ],
-    [
-     11,
-     7
-    ],
-    [
-     11,
-     8
-    ],
-    [
-     11,
-     9
-    ],
-    [
-     11,
-     10
-    ],
-    [
-     11,
-     11
-    ],
-    [
-     11,
-     12
-    ],
-    [
-     11,
-     13
-    ],
-    [
-     11,
-     14
-    ],
-    [
-     11,
-     16
-    ],
-    [
-     11,
-     17
-    ],
-    [
-     11,
-     18
-    ],
-    [
-     11,
-     19
-    ],
-    [
-     11,
-     20
-    ],
-    [
-     11,
-     21
-    ],
-    [
-     11,
-     22
-    ],
-    [
-     11,
-     23
-    ],
-    [
-     11,
-     24
-    ],
-    [
-     11,
-     25
-    ],
-    [
-     11,
-     26
-    ],
-    [
-     11,
-     27
-    ],
-    [
-     11,
-     28
-    ],
-    [
-     11,
-     30
-    ],
-    [
-     11,
-     31
-    ],
-    [
-     12,
-     0
-    ],
-    [
-     12,
-     1
-    ],
-    [
-     12,
-     2
-    ],
-    [
-     12,
-     3
-    ],
-    [
-     12,
-     4
-    ],
-    [
-     12,
-     5
-    ],
-    [
-     12,
-     6
-    ],
-    [
-     12,
-     7
-    ],
-    [
-     12,
-     8
-    ],
-    [
-     12,
-     9
-    ],
-    [
-     12,
-     10
-    ],
-    [
-     12,
-     11
-    ],
-    [
-     12,
-     12
-    ],
-    [
-     12,
-     13
-    ],
-    [
-     12,
-     14
-    ],
-    [
-     12,
-     16
-    ],
-    [
-     12,
-     17
-    ],
-    [
-     12,
-     18
-    ],
-    [
-     12,
-     19
-    ],
-    [
-     12,
-     20
-    ],
-    [
-     12,
-     21
-    ],
-    [
-     12,
-     22
-    ],
-    [
-     12,
-     23
-    ],
-    [
-     12,
-     24
-    ],
-    [
-     12,
-     25
-    ],
-    [
-     12,
-     26
-    ],
-    [
-     12,
-     27
-    ],
-    [
-     12,
-     28
-    ],
-    [
-     12,
-     30
-    ],
-    [
-     12,
-     31
-    ],
-    [
-     13,
-     0
-    ],
-    [
-     13,
-     1
-    ],
-    [
-     13,
-     2
-    ],
-    [
-     13,
-     3
-    ],
-    [
-     13,
-     4
-    ],
-    [
-     13,
-     5
-    ],
-    [
-     13,
-     6
-    ],
-    [
-     13,
-     7
-    ],
-    [
-     13,
-     8
-    ],
-    [
-     13,
-     9
-    ],
-    [
-     13,
-     10
-    ],
-    [
-     13,
-     11
-    ],
-    [
-     13,
-     12
-    ],
-    [
-     13,
-     13
-    ],
-    [
-     13,
-     14
-    ],
-    [
-     13,
-     16
-    ],
-    [
-     13,
-     17
-    ],
-    [
-     13,
-     18
-    ],
-    [
-     13,
-     19
-    ],
-    [
-     13,
-     20
-    ],
-    [
-     13,
-     21
-    ],
-    [
-     13,
-     22
-    ],
-    [
-     13,
-     23
-    ],
-    [
-     13,
-     24
-    ],
-    [
-     13,
-     25
-    ],
-    [
-     13,
-     26
-    ],
-    [
-     13,
-     27
-    ],
-    [
-     13,
-     28
-    ],
-    [
-     13,
-     30
-    ],
-    [
-     13,
-     31
-    ],
-    [
-     14,
-     0
-    ],
-    [
-     14,
-     1
-    ],
-    [
-     14,
-     2
-    ],
-    [
-     14,
-     3
-    ],
-    [
-     14,
-     4
-    ],
-    [
-     14,
-     5
-    ],
-    [
-     14,
-     6
-    ],
-    [
-     14,
-     7
-    ],
-    [
-     14,
-     8
-    ],
-    [
-     14,
-     9
-    ],
-    [
-     14,
-     10
-    ],
-    [
-     14,
-     11
-    ],
-    [
-     14,
-     12
-    ],
-    [
-     14,
-     13
-    ],
-    [
-     14,
-     14
-    ],
-    [
-     14,
-     16
-    ],
-    [
-     14,
-     17
-    ],
-    [
-     14,
-     18
-    ],
-    [
-     14,
-     19
-    ],
-    [
-     14,
-     20
-    ],
-    [
-     14,
-     21
-    ],
-    [
-     14,
-     22
-    ],
-    [
-     14,
-     23
-    ],
-    [
-     14,
-     24
-    ],
-    [
-     14,
-     25
-    ],
-    [
-     14,
-     26
-    ],
-    [
-     14,
-     27
-    ],
-    [
-     14,
-     28
-    ],
-    [
-     14,
-     30
-    ],
-    [
-     14,
-     31
-    ],
-    [
-     15,
-     0
-    ],
-    [
-     15,
-     1
-    ],
-    [
-     15,
-     2
-    ],
-    [
-     15,
-     3
-    ],
-    [
-     15,
-     4
-    ],
-    [
-     15,
-     5
-    ],
-    [
-     15,
-     6
-    ],
-    [
-     15,
-     7
-    ],
-    [
-     15,
-     8
-    ],
-    [
-     15,
-     9
-    ],
-    [
-     15,
-     10
-    ],
-    [
-     15,
-     11
-    ],
-    [
-     15,
-     12
-    ],
-    [
-     15,
-     13
-    ],
-    [
-     15,
-     14
-    ],
-    [
-     15,
-     15
-    ],
-    [
-     15,
-     16
-    ],
-    [
-     15,
-     17
-    ],
-    [
-     15,
-     18
-    ],
-    [
-     15,
-     19
-    ],
-    [
-     15,
-     20
-    ],
-    [
-     15,
-     21
-    ],
-    [
-     15,
-     22
-    ],
-    [
-     15,
-     23
-    ],
-    [
-     15,
-     24
-    ],
-    [
-     15,
-     25
-    ],
-    [
-     15,
-     26
-    ],
-    [
-     15,
-     27
-    ],
-    [
-     15,
-     28
-    ],
-    [
-     15,
-     30
-    ],
-    [
-     15,
-     31
-    ],
-    [
-     16,
-     0
-    ],
-    [
-     16,
-     1
-    ],
-    [
-     16,
-     2
-    ],
-    [
-     16,
-     3
-    ],
-    [
-     16,
-     4
-    ],
-    [
-     16,
-     5
-    ],
-    [
-     16,
-     6
-    ],
-    [
-     16,
-     7
-    ],
-    [
-     16,
-     8
-    ],
-    [
-     16,
-     9
-    ],
-    [
-     16,
-     10
-    ],
-    [
-     16,
-     11
-    ],
-    [
-     16,
-     12
-    ],
-    [
-     16,
-     13
-    ],
-    [
-     16,
-     17
-    ],
-    [
-     16,
-     18
-    ],
-    [
-     16,
-     19
-    ],
-    [
-     16,
-     20
-    ],
-    [
-     16,
-     21
-    ],
-    [
-     16,
-     22
-    ],
-    [
-     16,
-     23
-    ],
-    [
-     16,
-     24
-    ],
-    [
-     16,
-     25
-    ],
-    [
-     16,
-     26
-    ],
-    [
-     16,
-     27
-    ],
-    [
-     16,
-     28
-    ],
-    [
-     16,
-     30
-    ],
-    [
-     16,
-     31
-    ],
-    [
-     17,
-     0
-    ],
-    [
-     17,
-     1
-    ],
-    [
-     17,
-     2
-    ],
-    [
-     17,
-     3
-    ],
-    [
-     17,
-     4
-    ],
-    [
-     17,
-     5
-    ],
-    [
-     17,
-     6
-    ],
-    [
-     17,
-     25
-    ],
-    [
-     17,
-     26
-    ],
-    [
-     17,
-     27
-    ],
-    [
-     17,
-     28
-    ],
-    [
-     17,
-     30
-    ],
-    [
-     17,
-     31
-    ],
-    [
-     18,
-     0
-    ],
-    [
-     18,
-     1
-    ],
-    [
-     18,
-     2
-    ],
-    [
-     18,
-     3
-    ],
-    [
-     18,
-     4
-    ],
-    [
-     18,
-     5
-    ],
-    [
-     18,
-     6
-    ],
-    [
-     18,
-     25
-    ],
-    [
-     18,
-     26
-    ],
-    [
-     18,
-     27
-    ],
-    [
-     18,
-     28
-    ],
-    [
-     18,
-     30
-    ],
-    [
-     18,
-     31
-    ],
-    [
-     19,
-     0
-    ],
-    [
-     19,
-     1
-    ],
-    [
-     19,
-     2
-    ],
-    [
-     19,
-     3
-    ],
-    [
-     19,
-     4
-    ],
-    [
-     19,
-     5
-    ],
-    [
-     19,
-     6
-    ],
-    [
-     19,
-     25
-    ],
-    [
-     19,
-     26
-    ],
-    [
-     19,
-     27
-    ],
-    [
-     19,
-     28
-    ],
-    [
-     19,
-     30
-    ],
-    [
-     19,
-     31
-    ],
-    [
-     20,
-     0
-    ],
-    [
-     20,
-     1
-    ],
-    [
-     20,
-     2
-    ],
-    [
-     20,
-     3
-    ],
-    [
-     20,
-     4
-    ],
-    [
-     20,
-     5
-    ],
-    [
-     20,
-     6
-    ],
-    [
-     20,
-     30
-    ],
-    [
-     20,
-     31
-    ],
-    [
-     21,
-     0
-    ],
-    [
-     21,
-     1
-    ],
-    [
-     21,
-     2
-    ],
-    [
-     21,
-     3
-    ],
-    [
-     21,
-     4
-    ],
-    [
-     21,
-     5
-    ],
-    [
-     21,
-     6
-    ],
-    [
-     21,
-     30
-    ],
-    [
-     21,
-     31
-    ],
-    [
-     22,
-     0
-    ],
-    [
-     22,
-     1
-    ],
-    [
-     22,
-     2
-    ],
-    [
-     22,
-     3
-    ],
-    [
-     22,
-     4
-    ],
-    [
-     22,
-     5
-    ],
-    [
-     22,
-     6
-    ],
-    [
-     22,
-     30
-    ],
-    [
-     22,
-     31
-    ],
-    [
-     23,
-     0
-    ],
-    [
-     23,
-     1
-    ],
-    [
-     23,
-     2
-    ],
-    [
-     23,
-     3
-    ],
-    [
-     23,
-     4
-    ],
-    [
-     23,
-     5
-    ],
-    [
-     23,
-     6
-    ],
-    [
-     23,
-     25
-    ],
-    [
-     23,
-     26
-    ],
-    [
-     23,
-     27
-    ],
-    [
-     23,
-     28
-    ],
-    [
-     23,
-     30
-    ],
-    [
-     23,
-     31
-    ],
-    [
-     24,
-     0
-    ],
-    [
-     24,
-     1
-    ],
-    [
-     24,
-     2
-    ],
-    [
-     24,
-     3
-    ],
-    [
-     24,
-     4
-    ],
-    [
-     24,
-     5
-    ],
-    [
-     24,
-     6
-    ],
-    [
-     24,
-     25
-    ],
-    [
-     24,
-     26
-    ],
-    [
-     24,
-     27
-    ],
-    [
-     24,
-     28
-    ],
-    [
-     24,
-     30
-    ],
-    [
-     24,
-     31
-    ],
-    [
-     25,
-     0
-    ],
-    [
-     25,
-     1
-    ],
-    [
-     25,
-     2
-    ],
-    [
-     25,
-     3
-    ],
-    [
-     25,
-     4
-    ],
-    [
-     25,
-     5
-    ],
-    [
-     25,
-     6
-    ],
-    [
-     25,
-     25
-    ],
-    [
-     25,
-     26
-    ],
-    [
-     25,
-     27
-    ],
-    [
-     25,
-     28
-    ],
-    [
-     25,
-     30
-    ],
-    [
-     25,
-     31
-    ],
-    [
-     26,
-     0
-    ],
-    [
-     26,
-     1
-    ],
-    [
-     26,
-     2
-    ],
-    [
-     26,
-     3
-    ],
-    [
-     26,
-     4
-    ],
-    [
-     26,
-     5
-    ],
-    [
-     26,
-     6
-    ],
-    [
-     26,
-     25
-    ],
-    [
-     26,
-     26
-    ],
-    [
-     26,
-     27
-    ],
-    [
-     26,
-     28
-    ],
-    [
-     26,
-     30
-    ],
-    [
-     26,
-     31
-    ],
-    [
-     27,
-     0
-    ],
-    [
-     27,
-     1
-    ],
-    [
-     27,
-     2
-    ],
-    [
-     27,
-     3
-    ],
-    [
-     27,
-     4
-    ],
-    [
-     27,
-     5
-    ],
-    [
-     27,
-     6
-    ],
-    [
-     27,
-     7
-    ],
-    [
-     27,
-     8
-    ],
-    [
-     27,
-     9
-    ],
-    [
-     27,
-     10
-    ],
-    [
-     27,
-     11
-    ],
-    [
-     27,
-     12
-    ],
-    [
-     27,
-     13
-    ],
-    [
-     27,
-     14
-    ],
-    [
-     27,
-     15
-    ],
-    [
-     27,
-     16
-    ],
-    [
-     27,
-     17
-    ],
-    [
-     27,
-     18
-    ],
-    [
-     27,
-     19
-    ],
-    [
-     27,
-     20
-    ],
-    [
-     27,
-     21
-    ],
-    [
-     27,
-     22
-    ],
-    [
-     27,
-     23
-    ],
-    [
-     27,
-     24
-    ],
-    [
-     27,
-     25
-    ],
-    [
-     27,
-     26
-    ],
-    [
-     27,
-     27
-    ],
-    [
-     27,
-     28
-    ],
-    [
-     27,
-     30
-    ],
-    [
-     27,
-     31
-    ],
-    [
-     28,
-     0
-    ],
-    [
-     28,
-     1
-    ],
-    [
-     28,
-     2
-    ],
-    [
-     28,
-     3
-    ],
-    [
-     28,
-     4
-    ],
-    [
-     28,
-     5
-    ],
-    [
-     28,
-     6
-    ],
-    [
-     28,
-     7
-    ],
-    [
-     28,
-     8
-    ],
-    [
-     28,
-     9
-    ],
-    [
-     28,
-     10
-    ],
-    [
-     28,
-     11
-    ],
-    [
-     28,
-     12
-    ],
-    [
-     28,
-     13
-    ],
-    [
-     28,
-     14
-    ],
-    [
-     28,
-     16
-    ],
-    [
-     28,
-     17
-    ],
-    [
-     28,
-     18
-    ],
-    [
-     28,
-     19
-    ],
-    [
-     28,
-     20
-    ],
-    [
-     28,
-     21
-    ],
-    [
-     28,
-     22
-    ],
-    [
-     28,
-     23
-    ],
-    [
-     28,
-     24
-    ],
-    [
-     28,
-     25
-    ],
-    [
-     28,
-     26
-    ],
-    [
-     28,
-     27
-    ],
-    [
-     28,
-     28
-    ],
-    [
-     28,
-     30
-    ],
-    [
-     28,
-     31
-    ],
-    [
-     29,
-     0
-    ],
-    [
-     29,
-     1
-    ],
-    [
-     29,
-     2
-    ],
-    [
-     29,
-     3
-    ],
-    [
-     29,
-     4
-    ],
-    [
-     29,
-     5
-    ],
-    [
-     29,
-     6
-    ],
-    [
-     29,
-     7
-    ],
-    [
-     29,
-     8
-    ],
-    [
-     29,
-     9
-    ],
-    [
-     29,
-     10
-    ],
-    [
-     29,
-     11
-    ],
-    [
-     29,
-     12
-    ],
-    [
-     29,
-     13
-    ],
-    [
-     29,
-     14
-    ],
-    [
-     29,
-     16
-    ],
-    [
-     29,
-     17
-    ],
-    [
-     29,
-     18
-    ],
-    [
-     29,
-     19
-    ],
-    [
-     29,
-     20
-    ],
-    [
-     29,
-     21
-    ],
-    [
-     29,
-     22
-    ],
-    [
-     29,
-     23
-    ],
-    [
-     29,
-     24
-    ],
-    [
-     29,
-     25
-    ],
-    [
-     29,
-     26
-    ],
-    [
-     29,
-     27
-    ],
-    [
-     29,
-     28
-    ],
-    [
-     29,
-     30
-    ],
-    [
-     29,
-     31
-    ],
-    [
-     30,
-     0
-    ],
-    [
-     30,
-     1
-    ],
-    [
-     30,
-     2
-    ],
-    [
-     30,
-     3
-    ],
-    [
-     30,
-     4
-    ],
-    [
-     30,
-     5
-    ],
-    [
-     30,
-     6
-    ],
-    [
-     30,
-     7
-    ],
-    [
-     30,
-     8
-    ],
-    [
-     30,
-     9
-    ],
-    [
-     30,
-     10
-    ],
-    [
-     30,
-     11
-    ],
-    [
-     30,
-     12
-    ],
-    [
-     30,
-     13
-    ],
-    [
-     30,
-     14
-    ],
-    [
-     30,
-     16
-    ],
-    [
-     30,
-     17
-    ],
-    [
-     30,
-     18
-    ],
-    [
-     30,
-     19
-    ],
-    [
-     30,
-     20
-    ],
-    [
-     30,
-     21
-    ],
-    [
-     30,
-     22
-    ],
-    [
-     30,
-     23
-    ],
-    [
-     30,
-     24
-    ],
-    [
-     30,
-     25
-    ],
-    [
-     30,
-     26
-    ],
-    [
-     30,
-     27
-    ],
-    [
-     30,
-     28
-    ],
-    [
-     30,
-     30
-    ],
-    [
-     30,
-     31
-    ],
-    [
-     31,
-     0
-    ],
-    [
-     31,
-     1
-    ],
-    [
-     31,
-     2
-    ],
-    [
-     31,
-     3
-    ],
-    [
-     31,
-     4
-    ],
-    [
-     31,
-     5
-    ],
-    [
-     31,
-     6
-    ],
-    [
-     31,
-     7
-    ],
-    [
-     31,
-     8
-    ],
-    [
-     31,
-     9
-    ],
-    [
-     31,
-     10
-    ],
-    [
-     31,
-     11
-    ],
-    [
-     31,
-     12
-    ],
-    [
-     31,
-     13
-    ],
-    [
-     31,
-     14
-    ],
-    [
-     31,
-     16
-    ],
-    [
-     31,
-     17
-    ],
-    [
-     31,
-     18
-    ],
-    [
-     31,
-     19
-    ],
-    [
-     31,
-     20
-    ],
-    [
-     31,
-     21
-    ],
-    [
-     31,
-     22
-    ],
-    [
-     31,
-     23
-    ],
-    [
-     31,
-     24
-    ],
-    [
-     31,
-     25
-    ],
-    [
-     31,
-     26
-    ],
-    [
-     31,
-     27
-    ],
-    [
-     31,
-     28
-    ],
-    [
-     31,
-     30
-    ],
-    [
-     31,
-     31
-    ],
-    [
-     32,
-     0
-    ],
-    [
-     32,
-     1
-    ],
-    [
-     32,
-     2
-    ],
-    [
-     32,
-     3
-    ],
-    [
-     32,
-     4
-    ],
-    [
-     32,
-     5
-    ],
-    [
-     32,
-     6
-    ],
-    [
-     32,
-     7
-    ],
-    [
-     32,
-     8
-    ],
-    [
-     32,
-     9
-    ],
-    [
-     32,
-     10
-    ],
-    [
-     32,
-     11
-    ],
-    [
-     32,
-     12
-    ],
-    [
-     32,
-     13
-    ],
-    [
-     32,
-     14
-    ],
-    [
-     32,
-     16
-    ],
-    [
-     32,
-     17
-    ],
-    [
-     32,
-     18
-    ],
-    [
-     32,
-     19
-    ],
-    [
-     32,
-     20
-    ],
-    [
-     32,
-     21
-    ],
-    [
-     32,
-     22
-    ],
-    [
-     32,
-     23
-    ],
-    [
-     32,
-     24
-    ],
-    [
-     32,
-     25
-    ],
-    [
-     32,
-     26
-    ],
-    [
-     32,
-     27
-    ],
-    [
-     32,
-     28
-    ],
-    [
-     32,
-     30
-    ],
-    [
-     32,
-     31
-    ],
-    [
-     33,
-     0
-    ],
-    [
-     33,
-     1
-    ],
-    [
-     33,
-     2
-    ],
-    [
-     33,
-     3
-    ],
-    [
-     33,
-     4
-    ],
-    [
-     33,
-     5
-    ],
-    [
-     33,
-     6
-    ],
-    [
-     33,
-     7
-    ],
-    [
-     33,
-     8
-    ],
-    [
-     33,
-     9
-    ],
-    [
-     33,
-     10
-    ],
-    [
-     33,
-     11
-    ],
-    [
-     33,
-     12
-    ],
-    [
-     33,
-     13
-    ],
-    [
-     33,
-     14
-    ],
-    [
-     33,
-     16
-    ],
-    [
-     33,
-     17
-    ],
-    [
-     33,
-     18
-    ],
-    [
-     33,
-     19
-    ],
-    [
-     33,
-     20
-    ],
-    [
-     33,
-     21
-    ],
-    [
-     33,
-     22
-    ],
-    [
-     33,
-     23
-    ],
-    [
-     33,
-     24
-    ],
-    [
-     33,
-     25
-    ],
-    [
-     33,
-     26
-    ],
-    [
-     33,
-     27
-    ],
-    [
-     33,
-     28
-    ],
-    [
-     33,
-     30
-    ],
-    [
-     33,
-     31
-    ],
-    [
-     34,
-     0
-    ],
-    [
-     34,
-     1
-    ],
-    [
-     34,
-     2
-    ],
-    [
-     34,
-     3
-    ],
-    [
-     34,
-     4
-    ],
-    [
-     34,
-     5
-    ],
-    [
-     34,
-     6
-    ],
-    [
-     34,
-     7
-    ],
-    [
-     34,
-     8
-    ],
-    [
-     34,
-     9
-    ],
-    [
-     34,
-     10
-    ],
-    [
-     34,
-     11
-    ],
-    [
-     34,
-     12
-    ],
-    [
-     34,
-     13
-    ],
-    [
-     34,
-     14
-    ],
-    [
-     34,
-     16
-    ],
-    [
-     34,
-     17
-    ],
-    [
-     34,
-     18
-    ],
-    [
-     34,
-     19
-    ],
-    [
-     34,
-     20
-    ],
-    [
-     34,
-     21
-    ],
-    [
-     34,
-     22
-    ],
-    [
-     34,
-     23
-    ],
-    [
-     34,
-     24
-    ],
-    [
-     34,
-     25
-    ],
-    [
-     34,
-     26
-    ],
-    [
-     34,
-     27
-    ],
-    [
-     34,
-     28
-    ],
-    [
-     34,
-     30
-    ],
-    [
-     34,
-     31
-    ],
-    [
-     35,
-     0
-    ],
-    [
-     35,
-     1
-    ],
-    [
-     35,
-     2
-    ],
-    [
-     35,
-     3
-    ],
-    [
-     35,
-     4
-    ],
-    [
-     35,
-     5
-    ],
-    [
-     35,
-     6
-    ],
-    [
-     35,
-     7
-    ],
-    [
-     35,
-     8
-    ],
-    [
-     35,
-     9
-    ],
-    [
-     35,
-     10
-    ],
-    [
-     35,
-     11
-    ],
-    [
-     35,
-     12
-    ],
-    [
-     35,
-     13
-    ],
-    [
-     35,
-     14
-    ],
-    [
-     35,
-     16
-    ],
-    [
-     35,
-     17
-    ],
-    [
-     35,
-     18
-    ],
-    [
-     35,
-     19
-    ],
-    [
-     35,
-     20
-    ],
-    [
-     35,
-     21
-    ],
-    [
-     35,
-     22
-    ],
-    [
-     35,
-     23
-    ],
-    [
-     35,
-     24
-    ],
-    [
-     35,
-     25
-    ],
-    [
-     35,
-     26
-    ],
-    [
-     35,
-     27
-    ],
-    [
-     35,
-     28
-    ],
-    [
-     35,
-     30
-    ],
-    [
-     35,
-     31
-    ],
-    [
-     36,
-     0
-    ],
-    [
-     36,
-     1
-    ],
-    [
-     36,
-     2
-    ],
-    [
-     36,
-     3
-    ],
-    [
-     36,
-     4
-    ],
-    [
-     36,
-     5
-    ],
-    [
-     36,
-     6
-    ],
-    [
-     36,
-     7
-    ],
-    [
-     36,
-     8
-    ],
-    [
-     36,
-     9
-    ],
-    [
-     36,
-     10
-    ],
-    [
-     36,
-     11
-    ],
-    [
-     36,
-     12
-    ],
-    [
-     36,
-     13
-    ],
-    [
-     36,
-     14
-    ],
-    [
-     36,
-     16
-    ],
-    [
-     36,
-     17
-    ],
-    [
-     36,
-     18
-    ],
-    [
-     36,
-     19
-    ],
-    [
-     36,
-     20
-    ],
-    [
-     36,
-     21
-    ],
-    [
-     36,
-     22
-    ],
-    [
-     36,
-     23
-    ],
-    [
-     36,
-     24
-    ],
-    [
-     36,
-     25
-    ],
-    [
-     36,
-     26
-    ],
-    [
-     36,
-     27
-    ],
-    [
-     36,
-     28
-    ],
-    [
-     36,
-     30
-    ],
-    [
-     36,
-     31
-    ],
-    [
-     37,
-     0
-    ],
-    [
-     37,
-     1
-    ],
-    [
-     37,
-     2
-    ],
-    [
-     37,
-     3
-    ],
-    [
-     37,
-     4
-    ],
-    [
-     37,
-     5
-    ],
-    [
-     37,
-     6
-    ],
-    [
-     37,
-     7
-    ],
-    [
-     37,
-     8
-    ],
-    [
-     37,
-     9
-    ],
-    [
-     37,
-     10
-    ],
-    [
-     37,
-     11
-    ],
-    [
-     37,
-     12
-    ],
-    [
-     37,
-     13
-    ],
-    [
-     37,
-     14
-    ],
-    [
-     37,
-     16
-    ],
-    [
-     37,
-     17
-    ],
-    [
-     37,
-     18
-    ],
-    [
-     37,
-     19
-    ],
-    [
-     37,
-     20
-    ],
-    [
-     37,
-     21
-    ],
-    [
-     37,
-     22
-    ],
-    [
-     37,
-     23
-    ],
-    [
-     37,
-     24
-    ],
-    [
-     37,
-     25
-    ],
-    [
-     37,
-     26
-    ],
-    [
-     37,
-     27
-    ],
-    [
-     37,
-     28
-    ],
-    [
      37,
      30
     ],
     [
      37,
      31
-    ],
-    [
-     38,
-     0
-    ],
-    [
-     38,
-     1
-    ],
-    [
-     38,
-     2
-    ],
-    [
-     38,
-     3
-    ],
-    [
-     38,
-     4
-    ],
-    [
-     38,
-     5
-    ],
-    [
-     38,
-     6
-    ],
-    [
-     38,
-     7
-    ],
-    [
-     38,
-     8
-    ],
-    [
-     38,
-     9
-    ],
-    [
-     38,
-     10
-    ],
-    [
-     38,
-     11
-    ],
-    [
-     38,
-     12
-    ],
-    [
-     38,
-     13
-    ],
-    [
-     38,
-     14
-    ],
-    [
-     38,
-     16
-    ],
-    [
-     38,
-     17
-    ],
-    [
-     38,
-     18
-    ],
-    [
-     38,
-     19
-    ],
-    [
-     38,
-     20
-    ],
-    [
-     38,
-     21
-    ],
-    [
-     38,
-     22
-    ],
-    [
-     38,
-     23
-    ],
-    [
-     38,
-     24
-    ],
-    [
-     38,
-     25
     ],
     [
      38,
@@ -4644,6 +8932,10 @@
     ],
     [
      38,
+     29
+    ],
+    [
+     38,
      30
     ],
     [
@@ -4651,100 +8943,8 @@
      31
     ],
     [
-     39,
-     0
-    ],
-    [
-     39,
-     1
-    ],
-    [
-     39,
-     2
-    ],
-    [
-     39,
-     3
-    ],
-    [
-     39,
-     4
-    ],
-    [
-     39,
-     5
-    ],
-    [
-     39,
-     6
-    ],
-    [
-     39,
-     7
-    ],
-    [
-     39,
-     8
-    ],
-    [
-     39,
-     9
-    ],
-    [
-     39,
-     10
-    ],
-    [
-     39,
-     11
-    ],
-    [
-     39,
-     12
-    ],
-    [
-     39,
-     13
-    ],
-    [
-     39,
-     14
-    ],
-    [
-     39,
-     16
-    ],
-    [
-     39,
-     17
-    ],
-    [
-     39,
-     18
-    ],
-    [
-     39,
-     19
-    ],
-    [
-     39,
-     20
-    ],
-    [
-     39,
-     21
-    ],
-    [
-     39,
-     22
-    ],
-    [
-     39,
-     23
-    ],
-    [
-     39,
-     24
+     38,
+     32
     ],
     [
      39,
@@ -4764,6 +8964,10 @@
     ],
     [
      39,
+     29
+    ],
+    [
+     39,
      30
     ],
     [
@@ -4771,80 +8975,8 @@
      31
     ],
     [
-     40,
-     0
-    ],
-    [
-     40,
-     1
-    ],
-    [
-     40,
-     2
-    ],
-    [
-     40,
-     3
-    ],
-    [
-     40,
-     4
-    ],
-    [
-     40,
-     5
-    ],
-    [
-     40,
-     6
-    ],
-    [
-     40,
-     7
-    ],
-    [
-     40,
-     8
-    ],
-    [
-     40,
-     9
-    ],
-    [
-     40,
-     10
-    ],
-    [
-     40,
-     11
-    ],
-    [
-     40,
-     12
-    ],
-    [
-     40,
-     13
-    ],
-    [
-     40,
-     14
-    ],
-    [
-     40,
-     15
-    ],
-    [
-     40,
-     16
-    ],
-    [
-     40,
-     17
-    ],
-    [
-     40,
-     18
+     39,
+     32
     ],
     [
      40,
@@ -4888,6 +9020,10 @@
     ],
     [
      40,
+     29
+    ],
+    [
+     40,
      30
     ],
     [
@@ -4895,80 +9031,8 @@
      31
     ],
     [
-     41,
-     0
-    ],
-    [
-     41,
-     1
-    ],
-    [
-     41,
-     2
-    ],
-    [
-     41,
-     3
-    ],
-    [
-     41,
-     4
-    ],
-    [
-     41,
-     5
-    ],
-    [
-     41,
-     6
-    ],
-    [
-     41,
-     7
-    ],
-    [
-     41,
-     8
-    ],
-    [
-     41,
-     9
-    ],
-    [
-     41,
-     10
-    ],
-    [
-     41,
-     11
-    ],
-    [
-     41,
-     12
-    ],
-    [
-     41,
-     13
-    ],
-    [
-     41,
-     14
-    ],
-    [
-     41,
-     15
-    ],
-    [
-     41,
-     16
-    ],
-    [
-     41,
-     17
-    ],
-    [
-     41,
-     18
+     40,
+     32
     ],
     [
      41,
@@ -5012,6 +9076,10 @@
     ],
     [
      41,
+     29
+    ],
+    [
+     41,
      30
     ],
     [
@@ -5019,84 +9087,12 @@
      31
     ],
     [
-     42,
-     0
+     41,
+     32
     ],
     [
-     42,
-     1
-    ],
-    [
-     42,
-     2
-    ],
-    [
-     42,
-     3
-    ],
-    [
-     42,
-     4
-    ],
-    [
-     42,
-     5
-    ],
-    [
-     42,
-     6
-    ],
-    [
-     42,
-     7
-    ],
-    [
-     42,
-     8
-    ],
-    [
-     42,
-     9
-    ],
-    [
-     42,
-     10
-    ],
-    [
-     42,
-     11
-    ],
-    [
-     42,
-     12
-    ],
-    [
-     42,
-     13
-    ],
-    [
-     42,
-     14
-    ],
-    [
-     42,
-     15
-    ],
-    [
-     42,
-     16
-    ],
-    [
-     42,
-     17
-    ],
-    [
-     42,
-     18
-    ],
-    [
-     42,
-     19
+     41,
+     33
     ],
     [
      42,
@@ -5136,6 +9132,10 @@
     ],
     [
      42,
+     29
+    ],
+    [
+     42,
      30
     ],
     [
@@ -5143,84 +9143,8 @@
      31
     ],
     [
-     43,
-     0
-    ],
-    [
-     43,
-     1
-    ],
-    [
-     43,
-     2
-    ],
-    [
-     43,
-     3
-    ],
-    [
-     43,
-     4
-    ],
-    [
-     43,
-     5
-    ],
-    [
-     43,
-     6
-    ],
-    [
-     43,
-     7
-    ],
-    [
-     43,
-     8
-    ],
-    [
-     43,
-     9
-    ],
-    [
-     43,
-     10
-    ],
-    [
-     43,
-     11
-    ],
-    [
-     43,
-     12
-    ],
-    [
-     43,
-     13
-    ],
-    [
-     43,
-     14
-    ],
-    [
-     43,
-     15
-    ],
-    [
-     43,
-     16
-    ],
-    [
-     43,
-     17
-    ],
-    [
-     43,
-     18
-    ],
-    [
-     43,
-     19
+     42,
+     32
     ],
     [
      43,
@@ -5269,1156 +9193,2111 @@
     [
      43,
      31
+    ],
+    [
+     43,
+     32
+    ],
+    [
+     44,
+     21
+    ],
+    [
+     44,
+     22
+    ],
+    [
+     44,
+     23
+    ],
+    [
+     44,
+     24
+    ],
+    [
+     44,
+     28
+    ],
+    [
+     44,
+     29
+    ],
+    [
+     44,
+     30
+    ],
+    [
+     44,
+     31
+    ],
+    [
+     45,
+     22
+    ],
+    [
+     45,
+     30
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:leaf_litter",
+   "cells": [
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     18
+    ],
+    [
+     44,
+     19
+    ],
+    [
+     45,
+     12
+    ],
+    [
+     45,
+     13
+    ],
+    [
+     45,
+     14
+    ],
+    [
+     45,
+     15
+    ],
+    [
+     45,
+     18
+    ],
+    [
+     45,
+     19
+    ],
+    [
+     46,
+     11
+    ],
+    [
+     46,
+     12
+    ],
+    [
+     46,
+     13
+    ],
+    [
+     46,
+     14
+    ],
+    [
+     46,
+     15
+    ],
+    [
+     46,
+     18
+    ],
+    [
+     47,
+     12
+    ],
+    [
+     47,
+     13
+    ],
+    [
+     47,
+     14
+    ],
+    [
+     47,
+     15
+    ],
+    [
+     47,
+     18
+    ]
+   ],
+   "from_features": true
+  },
+  {
+   "material": "floor:path",
+   "cells": [
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     17
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     7,
+     16
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     14
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     16,
+     13
+    ],
+    [
+     16,
+     14
+    ],
+    [
+     17,
+     13
+    ],
+    [
+     17,
+     14
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     21,
+     13
+    ],
+    [
+     21,
+     14
+    ],
+    [
+     22,
+     13
+    ],
+    [
+     22,
+     14
+    ],
+    [
+     23,
+     13
+    ],
+    [
+     23,
+     14
+    ],
+    [
+     24,
+     13
+    ],
+    [
+     24,
+     14
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     26,
+     13
+    ],
+    [
+     26,
+     14
+    ],
+    [
+     27,
+     13
+    ],
+    [
+     27,
+     14
+    ],
+    [
+     28,
+     13
+    ],
+    [
+     28,
+     14
+    ],
+    [
+     29,
+     13
+    ],
+    [
+     29,
+     14
+    ],
+    [
+     30,
+     13
+    ],
+    [
+     30,
+     14
+    ],
+    [
+     31,
+     13
+    ],
+    [
+     31,
+     14
+    ],
+    [
+     32,
+     14
+    ],
+    [
+     32,
+     15
+    ],
+    [
+     33,
+     14
+    ],
+    [
+     33,
+     15
+    ],
+    [
+     34,
+     14
+    ],
+    [
+     34,
+     15
+    ],
+    [
+     35,
+     14
+    ],
+    [
+     35,
+     15
+    ],
+    [
+     36,
+     15
+    ],
+    [
+     36,
+     16
+    ],
+    [
+     37,
+     15
+    ],
+    [
+     37,
+     16
+    ],
+    [
+     38,
+     15
+    ],
+    [
+     38,
+     16
+    ],
+    [
+     39,
+     16
+    ],
+    [
+     39,
+     17
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     40,
+     17
+    ],
+    [
+     41,
+     16
+    ],
+    [
+     41,
+     17
+    ],
+    [
+     42,
+     16
+    ],
+    [
+     42,
+     17
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     44,
+     16
+    ],
+    [
+     44,
+     17
+    ],
+    [
+     45,
+     16
+    ],
+    [
+     45,
+     17
+    ],
+    [
+     46,
+     16
+    ],
+    [
+     46,
+     17
+    ],
+    [
+     47,
+     16
+    ],
+    [
+     47,
+     17
+    ]
+   ],
+   "from_features": true
+  }
+ ],
+ "features": [
+  {
+   "floor": "dirt",
+   "area": [
+    [
+     23.82,
+     20.56
+    ],
+    [
+     24.38,
+     19.53
+    ],
+    [
+     25.16,
+     18.59
+    ],
+    [
+     26.0,
+     18.09
+    ],
+    [
+     26.86,
+     18.27
+    ],
+    [
+     27.77,
+     18.87
+    ],
+    [
+     28.59,
+     19.52
+    ],
+    [
+     29.58,
+     20.34
+    ],
+    [
+     30.29,
+     21.32
+    ],
+    [
+     30.51,
+     22.55
+    ],
+    [
+     30.51,
+     24.03
+    ],
+    [
+     30.59,
+     25.38
+    ],
+    [
+     30.64,
+     26.84
+    ],
+    [
+     30.37,
+     27.84
+    ],
+    [
+     29.57,
+     27.97
+    ],
+    [
+     28.46,
+     27.62
+    ],
+    [
+     27.33,
+     27.37
+    ],
+    [
+     26.2,
+     27.6
+    ],
+    [
+     25.06,
+     27.92
+    ],
+    [
+     24.21,
+     27.77
+    ],
+    [
+     23.84,
+     26.8
+    ],
+    [
+     23.76,
+     25.36
+    ],
+    [
+     23.74,
+     23.96
+    ],
+    [
+     23.65,
+     22.76
+    ],
+    [
+     23.62,
+     21.61
     ]
    ]
   },
   {
-   "material": "floor:packed_dirt",
-   "cells": [
+   "floor": "forest_mud",
+   "area": [
     [
-     4,
-     15
+     3.84,
+     15.02
     ],
     [
-     5,
-     15
+     4.55,
+     16.05
     ],
     [
-     6,
-     15
+     5.03,
+     17.42
     ],
     [
-     7,
-     15
+     5.39,
+     18.79
     ],
     [
-     8,
-     15
+     5.46,
+     20.41
     ],
     [
-     9,
-     15
+     5.31,
+     21.92
     ],
     [
-     10,
-     15
+     4.98,
+     23.59
     ],
     [
-     11,
-     15
+     4.33,
+     24.77
     ],
     [
-     12,
-     15
+     3.1,
+     25.22
     ],
     [
-     13,
-     15
+     1.54,
+     25.18
     ],
     [
-     14,
-     15
+     0.27,
+     24.71
     ],
     [
-     16,
-     14
+     0.0,
+     23.66
     ],
     [
-     16,
-     15
+     0.0,
+     22.2
     ],
     [
-     16,
-     16
+     0.0,
+     20.83
     ],
     [
-     17,
-     7
+     0.0,
+     19.76
     ],
     [
-     17,
-     8
+     0.0,
+     18.8
     ],
     [
-     17,
-     9
+     0.0,
+     17.81
     ],
     [
-     17,
-     10
+     0.0,
+     16.61
     ],
     [
-     17,
-     11
+     0.0,
+     15.39
     ],
     [
-     17,
-     12
+     0.0,
+     14.56
     ],
     [
-     17,
-     13
+     0.0,
+     14.49
     ],
     [
-     17,
-     14
+     1.48,
+     14.85
     ],
     [
-     17,
-     15
-    ],
-    [
-     17,
-     16
-    ],
-    [
-     17,
-     17
-    ],
-    [
-     17,
-     18
-    ],
-    [
-     17,
-     19
-    ],
-    [
-     17,
-     20
-    ],
-    [
-     17,
-     21
-    ],
-    [
-     17,
-     22
-    ],
-    [
-     17,
-     23
-    ],
-    [
-     17,
-     24
-    ],
-    [
-     18,
-     7
-    ],
-    [
-     18,
-     8
-    ],
-    [
-     18,
-     9
-    ],
-    [
-     18,
-     10
-    ],
-    [
-     18,
-     11
-    ],
-    [
-     18,
-     12
-    ],
-    [
-     18,
-     13
-    ],
-    [
-     18,
-     14
-    ],
-    [
-     18,
-     15
-    ],
-    [
-     18,
-     16
-    ],
-    [
-     18,
-     17
-    ],
-    [
-     18,
-     18
-    ],
-    [
-     18,
-     19
-    ],
-    [
-     18,
-     20
-    ],
-    [
-     18,
-     21
-    ],
-    [
-     18,
-     22
-    ],
-    [
-     18,
-     23
-    ],
-    [
-     18,
-     24
-    ],
-    [
-     19,
-     7
-    ],
-    [
-     19,
-     8
-    ],
-    [
-     19,
-     9
-    ],
-    [
-     19,
-     10
-    ],
-    [
-     19,
-     11
-    ],
-    [
-     19,
-     12
-    ],
-    [
-     19,
-     13
-    ],
-    [
-     19,
-     14
-    ],
-    [
-     19,
-     15
-    ],
-    [
-     19,
-     16
-    ],
-    [
-     19,
-     17
-    ],
-    [
-     19,
-     18
-    ],
-    [
-     19,
-     19
-    ],
-    [
-     19,
-     20
-    ],
-    [
-     19,
-     21
-    ],
-    [
-     19,
-     22
-    ],
-    [
-     19,
-     23
-    ],
-    [
-     19,
-     24
-    ],
-    [
-     20,
-     7
-    ],
-    [
-     20,
-     8
-    ],
-    [
-     20,
-     9
-    ],
-    [
-     20,
-     10
-    ],
-    [
-     20,
-     11
-    ],
-    [
-     20,
-     12
-    ],
-    [
-     20,
-     13
-    ],
-    [
-     20,
-     14
-    ],
-    [
-     20,
-     15
-    ],
-    [
-     20,
-     16
-    ],
-    [
-     20,
-     17
-    ],
-    [
-     20,
-     18
-    ],
-    [
-     20,
-     19
-    ],
-    [
-     20,
-     20
-    ],
-    [
-     20,
-     21
-    ],
-    [
-     20,
-     22
-    ],
-    [
-     20,
-     23
-    ],
-    [
-     20,
-     24
-    ],
-    [
-     20,
-     25
-    ],
-    [
-     20,
-     26
-    ],
-    [
-     20,
-     27
-    ],
-    [
-     20,
-     28
-    ],
-    [
-     21,
-     7
-    ],
-    [
-     21,
-     8
-    ],
-    [
-     21,
-     9
-    ],
-    [
-     21,
-     10
-    ],
-    [
-     21,
-     11
-    ],
-    [
-     21,
-     12
-    ],
-    [
-     21,
-     13
-    ],
-    [
-     21,
-     14
-    ],
-    [
-     21,
-     15
-    ],
-    [
-     21,
-     16
-    ],
-    [
-     21,
-     17
-    ],
-    [
-     21,
-     18
-    ],
-    [
-     21,
-     19
-    ],
-    [
-     21,
-     20
-    ],
-    [
-     21,
-     21
-    ],
-    [
-     21,
-     22
-    ],
-    [
-     21,
-     23
-    ],
-    [
-     21,
-     24
-    ],
-    [
-     21,
-     25
-    ],
-    [
-     21,
-     26
-    ],
-    [
-     21,
-     27
-    ],
-    [
-     21,
-     28
-    ],
-    [
-     22,
-     7
-    ],
-    [
-     22,
-     8
-    ],
-    [
-     22,
-     9
-    ],
-    [
-     22,
-     10
-    ],
-    [
-     22,
-     11
-    ],
-    [
-     22,
-     12
-    ],
-    [
-     22,
-     13
-    ],
-    [
-     22,
-     14
-    ],
-    [
-     22,
-     15
-    ],
-    [
-     22,
-     16
-    ],
-    [
-     22,
-     17
-    ],
-    [
-     22,
-     18
-    ],
-    [
-     22,
-     19
-    ],
-    [
-     22,
-     20
-    ],
-    [
-     22,
-     21
-    ],
-    [
-     22,
-     22
-    ],
-    [
-     22,
-     23
-    ],
-    [
-     22,
-     24
-    ],
-    [
-     22,
-     25
-    ],
-    [
-     22,
-     26
-    ],
-    [
-     22,
-     27
-    ],
-    [
-     22,
-     28
-    ],
-    [
-     23,
-     7
-    ],
-    [
-     23,
-     8
-    ],
-    [
-     23,
-     9
-    ],
-    [
-     23,
-     10
-    ],
-    [
-     23,
-     11
-    ],
-    [
-     23,
-     12
-    ],
-    [
-     23,
-     13
-    ],
-    [
-     23,
-     14
-    ],
-    [
-     23,
-     15
-    ],
-    [
-     23,
-     16
-    ],
-    [
-     23,
-     17
-    ],
-    [
-     23,
-     18
-    ],
-    [
-     23,
-     19
-    ],
-    [
-     23,
-     20
-    ],
-    [
-     23,
-     21
-    ],
-    [
-     23,
-     22
-    ],
-    [
-     23,
-     23
-    ],
-    [
-     23,
-     24
-    ],
-    [
-     24,
-     7
-    ],
-    [
-     24,
-     8
-    ],
-    [
-     24,
-     9
-    ],
-    [
-     24,
-     10
-    ],
-    [
-     24,
-     11
-    ],
-    [
-     24,
-     12
-    ],
-    [
-     24,
-     13
-    ],
-    [
-     24,
-     14
-    ],
-    [
-     24,
-     15
-    ],
-    [
-     24,
-     16
-    ],
-    [
-     24,
-     17
-    ],
-    [
-     24,
-     18
-    ],
-    [
-     24,
-     19
-    ],
-    [
-     24,
-     20
-    ],
-    [
-     24,
-     21
-    ],
-    [
-     24,
-     22
-    ],
-    [
-     24,
-     23
-    ],
-    [
-     24,
-     24
-    ],
-    [
-     25,
-     7
-    ],
-    [
-     25,
-     8
-    ],
-    [
-     25,
-     9
-    ],
-    [
-     25,
-     10
-    ],
-    [
-     25,
-     11
-    ],
-    [
-     25,
-     12
-    ],
-    [
-     25,
-     13
-    ],
-    [
-     25,
-     14
-    ],
-    [
-     25,
-     15
-    ],
-    [
-     25,
-     16
-    ],
-    [
-     25,
-     17
-    ],
-    [
-     25,
-     18
-    ],
-    [
-     25,
-     19
-    ],
-    [
-     25,
-     20
-    ],
-    [
-     25,
-     21
-    ],
-    [
-     25,
-     22
-    ],
-    [
-     25,
-     23
-    ],
-    [
-     25,
-     24
-    ],
-    [
-     26,
-     7
-    ],
-    [
-     26,
-     8
-    ],
-    [
-     26,
-     9
-    ],
-    [
-     26,
-     10
-    ],
-    [
-     26,
-     11
-    ],
-    [
-     26,
-     12
-    ],
-    [
-     26,
-     13
-    ],
-    [
-     26,
-     14
-    ],
-    [
-     26,
-     15
-    ],
-    [
-     26,
-     16
-    ],
-    [
-     26,
-     17
-    ],
-    [
-     26,
-     18
-    ],
-    [
-     26,
-     19
-    ],
-    [
-     26,
-     20
-    ],
-    [
-     26,
-     21
-    ],
-    [
-     26,
-     22
-    ],
-    [
-     26,
-     23
-    ],
-    [
-     26,
-     24
-    ],
-    [
-     28,
-     15
-    ],
-    [
-     29,
-     15
-    ],
-    [
-     30,
-     15
-    ],
-    [
-     31,
-     15
-    ],
-    [
-     32,
-     15
-    ],
-    [
-     33,
-     15
-    ],
-    [
-     34,
-     15
-    ],
-    [
-     35,
-     15
-    ],
-    [
-     36,
-     15
-    ],
-    [
-     37,
-     15
-    ],
-    [
-     38,
-     15
-    ],
-    [
-     39,
-     15
+     2.78,
+     14.81
     ]
    ]
   },
   {
-   "material": "terrain:loose rubble",
-   "cells": [
+   "floor": "grass",
+   "area": [
     [
-     8,
-     3
+     36.38,
+     27.39
     ],
     [
-     8,
-     4
+     35.58,
+     25.79
     ],
     [
-     9,
-     3
+     35.11,
+     24.2
     ],
     [
-     9,
-     4
+     35.44,
+     22.94
     ],
     [
-     9,
-     5
+     36.13,
+     21.63
     ],
     [
-     17,
-     30
+     37.11,
+     20.58
     ],
     [
-     18,
-     30
+     38.48,
+     19.82
     ],
     [
-     19,
-     31
+     40.13,
+     19.33
     ],
     [
-     22,
-     2
+     41.71,
+     19.29
     ],
     [
-     23,
-     2
+     43.28,
+     19.86
     ],
     [
-     23,
-     3
+     44.77,
+     20.88
     ],
     [
-     30,
-     2
+     45.65,
+     22.07
     ],
     [
-     30,
-     4
+     45.4,
+     23.36
     ],
     [
-     30,
-     5
+     44.52,
+     24.82
     ],
     [
-     31,
-     2
+     44.03,
+     26.33
     ],
     [
-     31,
-     4
+     44.61,
+     27.97
     ],
     [
-     33,
-     27
+     45.57,
+     29.67
     ],
     [
-     33,
-     28
+     45.82,
+     31.13
     ],
     [
-     34,
-     27
+     44.76,
+     32.34
     ],
     [
-     34,
-     28
+     43.0,
+     33.3
     ],
     [
-     35,
-     27
+     41.26,
+     33.69
     ],
     [
-     36,
-     28
+     39.67,
+     33.28
+    ],
+    [
+     38.11,
+     32.31
+    ],
+    [
+     36.96,
+     31.19
+    ],
+    [
+     36.48,
+     29.33
     ]
    ]
   },
   {
-   "material": "floor:shallows",
-   "cells": [
+   "floor": "leaf_litter",
+   "area": [
     [
-     1,
-     29
+     48.0,
+     14.14
     ],
     [
-     2,
-     29
+     48.0,
+     15.17
     ],
     [
-     3,
-     29
+     48.0,
+     16.53
     ],
     [
-     4,
-     29
+     48.0,
+     17.78
     ],
     [
-     5,
-     29
+     48.0,
+     19.16
     ],
     [
-     6,
-     29
+     48.0,
+     20.03
     ],
     [
-     7,
-     29
+     48.0,
+     19.97
     ],
     [
-     8,
-     29
+     48.0,
+     19.4
     ],
     [
-     9,
-     29
+     47.37,
+     19.03
     ],
     [
-     10,
-     29
+     46.18,
+     19.28
     ],
     [
-     11,
-     29
+     45.0,
+     19.72
     ],
     [
-     12,
-     29
+     44.16,
+     19.72
     ],
     [
-     13,
-     29
+     43.85,
+     18.89
     ],
     [
-     14,
-     29
+     43.88,
+     17.61
     ],
     [
-     15,
-     29
+     44.03,
+     16.46
     ],
     [
-     16,
-     29
+     44.38,
+     15.4
     ],
     [
-     17,
-     29
+     44.87,
+     14.33
     ],
     [
-     18,
-     29
+     45.11,
+     13.1
     ],
     [
-     19,
-     29
+     45.37,
+     11.73
     ],
     [
-     23,
-     29
+     45.82,
+     10.99
     ],
     [
-     24,
-     29
+     46.61,
+     11.37
     ],
     [
-     25,
-     29
+     47.58,
+     12.37
     ],
     [
-     26,
-     29
+     48.0,
+     13.22
     ],
     [
-     27,
-     29
-    ],
-    [
-     28,
-     29
-    ],
-    [
-     29,
-     29
-    ],
-    [
-     30,
-     29
-    ],
-    [
-     31,
-     29
-    ],
-    [
-     32,
-     29
-    ],
-    [
-     33,
-     29
-    ],
-    [
-     34,
-     29
-    ],
-    [
-     35,
-     29
-    ],
-    [
-     36,
-     29
-    ],
-    [
-     37,
-     29
-    ],
-    [
-     38,
-     29
-    ],
-    [
-     39,
-     29
-    ],
-    [
-     40,
-     29
-    ],
-    [
-     41,
-     29
-    ],
-    [
-     42,
-     29
+     48.0,
+     13.67
     ]
    ]
   },
   {
-   "material": "floor:wood",
-   "cells": [
+   "floor": "grass",
+   "area": [
     [
-     20,
-     29
+     32.56,
+     8.05
     ],
     [
-     21,
-     29
+     33.3,
+     8.18
     ],
     [
-     22,
-     29
+     34.2,
+     8.81
+    ],
+    [
+     35.05,
+     9.43
+    ],
+    [
+     36.16,
+     9.97
+    ],
+    [
+     37.13,
+     10.73
+    ],
+    [
+     37.78,
+     11.68
+    ],
+    [
+     38.35,
+     12.83
+    ],
+    [
+     38.49,
+     13.85
+    ],
+    [
+     37.91,
+     14.55
+    ],
+    [
+     36.9,
+     15.12
+    ],
+    [
+     35.94,
+     15.7
+    ],
+    [
+     35.22,
+     16.46
+    ],
+    [
+     34.56,
+     17.24
+    ],
+    [
+     33.88,
+     17.61
+    ],
+    [
+     33.14,
+     17.32
+    ],
+    [
+     32.38,
+     16.63
+    ],
+    [
+     31.7,
+     15.87
+    ],
+    [
+     31.05,
+     15.13
+    ],
+    [
+     30.48,
+     14.32
+    ],
+    [
+     30.22,
+     13.51
+    ],
+    [
+     30.76,
+     12.37
+    ],
+    [
+     31.6,
+     11.14
+    ],
+    [
+     31.9,
+     10.0
+    ],
+    [
+     32.15,
+     8.77
     ]
    ]
+  },
+  {
+   "floor": "dirt",
+   "area": [
+    [
+     32.37,
+     12.04
+    ],
+    [
+     31.29,
+     11.14
+    ],
+    [
+     30.41,
+     9.82
+    ],
+    [
+     29.98,
+     8.5
+    ],
+    [
+     30.67,
+     6.85
+    ],
+    [
+     31.67,
+     5.01
+    ],
+    [
+     31.67,
+     3.29
+    ],
+    [
+     31.51,
+     1.4
+    ],
+    [
+     31.86,
+     0.0
+    ],
+    [
+     33.2,
+     0.0
+    ],
+    [
+     35.06,
+     0.0
+    ],
+    [
+     36.7,
+     0.0
+    ],
+    [
+     37.85,
+     0.34
+    ],
+    [
+     38.79,
+     1.63
+    ],
+    [
+     39.59,
+     2.92
+    ],
+    [
+     40.65,
+     4.62
+    ],
+    [
+     41.24,
+     6.4
+    ],
+    [
+     41.26,
+     7.84
+    ],
+    [
+     41.0,
+     9.36
+    ],
+    [
+     40.4,
+     10.56
+    ],
+    [
+     39.33,
+     11.25
+    ],
+    [
+     37.92,
+     11.62
+    ],
+    [
+     36.49,
+     11.87
+    ],
+    [
+     35.06,
+     12.15
+    ],
+    [
+     33.62,
+     12.3
+    ]
+   ]
+  },
+  {
+   "floor": "dirt",
+   "area": [
+    [
+     17.56,
+     23.04
+    ],
+    [
+     18.92,
+     23.02
+    ],
+    [
+     20.71,
+     23.63
+    ],
+    [
+     22.26,
+     24.23
+    ],
+    [
+     23.68,
+     24.68
+    ],
+    [
+     24.77,
+     25.24
+    ],
+    [
+     25.98,
+     26.14
+    ],
+    [
+     26.8,
+     27.27
+    ],
+    [
+     26.7,
+     28.56
+    ],
+    [
+     26.22,
+     30.15
+    ],
+    [
+     26.02,
+     31.76
+    ],
+    [
+     25.76,
+     33.55
+    ],
+    [
+     25.18,
+     34.0
+    ],
+    [
+     24.08,
+     34.0
+    ],
+    [
+     22.66,
+     33.23
+    ],
+    [
+     21.18,
+     32.38
+    ],
+    [
+     19.55,
+     32.24
+    ],
+    [
+     17.88,
+     32.3
+    ],
+    [
+     16.7,
+     31.93
+    ],
+    [
+     16.34,
+     30.76
+    ],
+    [
+     16.48,
+     29.16
+    ],
+    [
+     16.71,
+     27.54
+    ],
+    [
+     16.79,
+     25.84
+    ],
+    [
+     16.96,
+     24.12
+    ]
+   ]
+  },
+  {
+   "floor": "dirt",
+   "area": [
+    [
+     25.29,
+     8.56
+    ],
+    [
+     26.7,
+     7.97
+    ],
+    [
+     28.2,
+     7.17
+    ],
+    [
+     29.21,
+     7.05
+    ],
+    [
+     29.36,
+     8.2
+    ],
+    [
+     29.02,
+     10.02
+    ],
+    [
+     28.69,
+     11.62
+    ],
+    [
+     28.56,
+     13.0
+    ],
+    [
+     28.32,
+     14.19
+    ],
+    [
+     27.82,
+     15.97
+    ],
+    [
+     27.0,
+     17.26
+    ],
+    [
+     25.65,
+     16.93
+    ],
+    [
+     24.15,
+     16.06
+    ],
+    [
+     22.73,
+     15.54
+    ],
+    [
+     21.61,
+     14.77
+    ],
+    [
+     21.15,
+     13.29
+    ],
+    [
+     21.15,
+     11.55
+    ],
+    [
+     21.45,
+     9.68
+    ],
+    [
+     22.2,
+     8.25
+    ],
+    [
+     23.57,
+     8.29
+    ]
+   ]
+  },
+  {
+   "floor": "grass",
+   "area": [
+    [
+     30.19,
+     17.7
+    ],
+    [
+     28.96,
+     17.87
+    ],
+    [
+     27.6,
+     17.58
+    ],
+    [
+     26.46,
+     16.99
+    ],
+    [
+     25.75,
+     16.05
+    ],
+    [
+     25.25,
+     14.82
+    ],
+    [
+     24.72,
+     13.55
+    ],
+    [
+     23.85,
+     12.27
+    ],
+    [
+     22.95,
+     10.97
+    ],
+    [
+     22.65,
+     9.85
+    ],
+    [
+     23.43,
+     9.08
+    ],
+    [
+     24.81,
+     8.5
+    ],
+    [
+     26.06,
+     7.86
+    ],
+    [
+     27.19,
+     6.44
+    ],
+    [
+     28.29,
+     5.43
+    ],
+    [
+     29.89,
+     5.7
+    ],
+    [
+     31.31,
+     6.73
+    ],
+    [
+     31.84,
+     8.35
+    ],
+    [
+     32.08,
+     10.31
+    ],
+    [
+     32.42,
+     11.62
+    ],
+    [
+     32.75,
+     12.98
+    ],
+    [
+     32.72,
+     14.28
+    ],
+    [
+     32.16,
+     15.62
+    ],
+    [
+     31.24,
+     16.89
+    ]
+   ]
+  },
+  {
+   "floor": "grass",
+   "area": [
+    [
+     11.53,
+     22.75
+    ],
+    [
+     10.39,
+     21.72
+    ],
+    [
+     9.87,
+     20.6
+    ],
+    [
+     10.18,
+     19.4
+    ],
+    [
+     11.15,
+     18.39
+    ],
+    [
+     12.21,
+     17.98
+    ],
+    [
+     13.54,
+     17.75
+    ],
+    [
+     14.81,
+     17.65
+    ],
+    [
+     16.24,
+     17.88
+    ],
+    [
+     17.88,
+     18.25
+    ],
+    [
+     19.19,
+     18.31
+    ],
+    [
+     20.79,
+     18.31
+    ],
+    [
+     22.24,
+     18.38
+    ],
+    [
+     23.15,
+     18.63
+    ],
+    [
+     23.04,
+     19.94
+    ],
+    [
+     21.84,
+     21.34
+    ],
+    [
+     20.84,
+     21.78
+    ],
+    [
+     19.59,
+     22.04
+    ],
+    [
+     18.37,
+     22.38
+    ],
+    [
+     17.32,
+     23.03
+    ],
+    [
+     16.31,
+     23.76
+    ],
+    [
+     15.24,
+     24.14
+    ],
+    [
+     13.97,
+     23.94
+    ],
+    [
+     12.64,
+     23.39
+    ]
+   ]
+  },
+  {
+   "floor": "forest_mud",
+   "area": [
+    [
+     34.69,
+     28.5
+    ],
+    [
+     34.3,
+     29.35
+    ],
+    [
+     33.67,
+     30.09
+    ],
+    [
+     33.01,
+     30.51
+    ],
+    [
+     32.04,
+     30.23
+    ],
+    [
+     31.12,
+     29.56
+    ],
+    [
+     30.36,
+     29.05
+    ],
+    [
+     29.77,
+     28.39
+    ],
+    [
+     29.37,
+     27.39
+    ],
+    [
+     29.16,
+     26.15
+    ],
+    [
+     29.09,
+     25.09
+    ],
+    [
+     29.12,
+     23.94
+    ],
+    [
+     29.36,
+     23.11
+    ],
+    [
+     30.35,
+     22.79
+    ],
+    [
+     31.52,
+     22.93
+    ],
+    [
+     32.47,
+     23.07
+    ],
+    [
+     33.25,
+     23.5
+    ],
+    [
+     33.77,
+     24.42
+    ],
+    [
+     34.15,
+     25.63
+    ],
+    [
+     34.44,
+     26.56
+    ],
+    [
+     34.68,
+     27.58
+    ]
+   ]
+  },
+  {
+   "floor": "forest_mud",
+   "area": [
+    [
+     2.66,
+     0.0
+    ],
+    [
+     3.03,
+     0.0
+    ],
+    [
+     3.61,
+     0.0
+    ],
+    [
+     4.22,
+     0.0
+    ],
+    [
+     5.14,
+     0.0
+    ],
+    [
+     6.08,
+     0.0
+    ],
+    [
+     7.81,
+     0.0
+    ],
+    [
+     7.98,
+     0.0
+    ],
+    [
+     7.98,
+     0.0
+    ],
+    [
+     8.02,
+     0.55
+    ],
+    [
+     8.18,
+     1.62
+    ],
+    [
+     8.41,
+     2.78
+    ],
+    [
+     8.57,
+     3.9
+    ],
+    [
+     8.54,
+     4.85
+    ],
+    [
+     7.78,
+     6.22
+    ],
+    [
+     6.68,
+     7.11
+    ],
+    [
+     5.51,
+     7.76
+    ],
+    [
+     4.4,
+     7.63
+    ],
+    [
+     3.97,
+     6.98
+    ],
+    [
+     3.61,
+     5.98
+    ],
+    [
+     3.3,
+     4.82
+    ],
+    [
+     3.05,
+     3.68
+    ],
+    [
+     2.84,
+     2.53
+    ],
+    [
+     2.67,
+     1.31
+    ],
+    [
+     2.6,
+     0.1
+    ]
+   ]
+  },
+  {
+   "floor": "dirt",
+   "area": [
+    [
+     40.4,
+     17.0
+    ],
+    [
+     40.14,
+     22.36
+    ],
+    [
+     39.37,
+     25.1
+    ],
+    [
+     38.08,
+     27.15
+    ],
+    [
+     36.24,
+     28.68
+    ],
+    [
+     33.77,
+     29.75
+    ],
+    [
+     30.46,
+     30.39
+    ],
+    [
+     24.0,
+     30.6
+    ],
+    [
+     17.54,
+     30.39
+    ],
+    [
+     14.23,
+     29.75
+    ],
+    [
+     11.76,
+     28.68
+    ],
+    [
+     9.92,
+     27.15
+    ],
+    [
+     8.63,
+     25.1
+    ],
+    [
+     7.86,
+     22.36
+    ],
+    [
+     7.6,
+     17.0
+    ],
+    [
+     7.86,
+     11.64
+    ],
+    [
+     8.63,
+     8.9
+    ],
+    [
+     9.92,
+     6.85
+    ],
+    [
+     11.76,
+     5.32
+    ],
+    [
+     14.23,
+     4.25
+    ],
+    [
+     17.54,
+     3.61
+    ],
+    [
+     24.0,
+     3.4
+    ],
+    [
+     30.46,
+     3.61
+    ],
+    [
+     33.77,
+     4.25
+    ],
+    [
+     36.24,
+     5.32
+    ],
+    [
+     38.08,
+     6.85
+    ],
+    [
+     39.37,
+     8.9
+    ],
+    [
+     40.14,
+     11.64
+    ]
+   ]
+  },
+  {
+   "floor": "path",
+   "path": [
+    [
+     0.0,
+     17.0
+    ],
+    [
+     2.0,
+     17.0
+    ],
+    [
+     4.5,
+     17.0
+    ],
+    [
+     5.11,
+     17.09
+    ],
+    [
+     6.07,
+     17.19
+    ],
+    [
+     7.6,
+     17.0
+    ],
+    [
+     8.5,
+     16.76
+    ],
+    [
+     9.57,
+     16.42
+    ],
+    [
+     10.76,
+     16.01
+    ],
+    [
+     12.02,
+     15.58
+    ],
+    [
+     13.31,
+     15.16
+    ],
+    [
+     14.58,
+     14.78
+    ],
+    [
+     15.8,
+     14.5
+    ],
+    [
+     16.97,
+     14.29
+    ],
+    [
+     18.14,
+     14.13
+    ],
+    [
+     19.31,
+     14.0
+    ],
+    [
+     20.49,
+     13.91
+    ],
+    [
+     21.66,
+     13.85
+    ],
+    [
+     22.83,
+     13.81
+    ],
+    [
+     24.0,
+     13.8
+    ],
+    [
+     25.17,
+     13.81
+    ],
+    [
+     26.34,
+     13.85
+    ],
+    [
+     27.51,
+     13.91
+    ],
+    [
+     28.69,
+     14.0
+    ],
+    [
+     29.86,
+     14.13
+    ],
+    [
+     31.03,
+     14.29
+    ],
+    [
+     32.2,
+     14.5
+    ],
+    [
+     33.42,
+     14.78
+    ],
+    [
+     34.69,
+     15.16
+    ],
+    [
+     35.98,
+     15.58
+    ],
+    [
+     37.24,
+     16.01
+    ],
+    [
+     38.43,
+     16.42
+    ],
+    [
+     39.5,
+     16.76
+    ],
+    [
+     40.4,
+     17.0
+    ],
+    [
+     41.93,
+     17.19
+    ],
+    [
+     42.89,
+     17.09
+    ],
+    [
+     43.5,
+     17.0
+    ],
+    [
+     46.0,
+     17.0
+    ],
+    [
+     48.0,
+     17.0
+    ]
+   ],
+   "width": 2.0
+  },
+  {
+   "floor": "dark_wood",
+   "area": [
+    [
+     12.5,
+     22.5
+    ],
+    [
+     20.5,
+     22.5
+    ],
+    [
+     20.5,
+     27.5
+    ],
+    [
+     12.5,
+     27.5
+    ]
+   ]
+  },
+  {
+   "floor": "dark_wood",
+   "area": [
+    [
+     27.5,
+     6.5
+    ],
+    [
+     34.5,
+     6.5
+    ],
+    [
+     34.5,
+     11.5
+    ],
+    [
+     27.5,
+     11.5
+    ]
+   ]
+  }
+ ],
+ "roofs": {
+  "enabled": true,
+  "style": "grey",
+  "regions": [
+   {
+    "x": 16,
+    "y": 25,
+    "enabled": true,
+    "style": "bark",
+    "height_ft": 15
+   },
+   {
+    "x": 31,
+    "y": 9,
+    "enabled": true,
+    "style": "bark",
+    "height_ft": 15
+   }
+  ]
+ },
+ "ambient": {
+  "time_of_day": "dusk",
+  "level": 1
+ },
+ "lights": [
+  {
+   "id": "light-1",
+   "name": "Light",
+   "x": 7,
+   "y": 19,
+   "bright_ft": 20,
+   "dim_ft": 40,
+   "magical": false,
+   "lit": true,
+   "color": "#ff8a4a"
+  },
+  {
+   "id": "light-2",
+   "name": "Light",
+   "x": 41,
+   "y": 19,
+   "bright_ft": 20,
+   "dim_ft": 40,
+   "magical": false,
+   "lit": true,
+   "color": "#ff8a4a"
+  },
+  {
+   "id": "light-3",
+   "name": "Light",
+   "x": 24,
+   "y": 17,
+   "bright_ft": 20,
+   "dim_ft": 40,
+   "magical": false,
+   "lit": true,
+   "color": "#ff8a4a"
   }
  ],
  "terrain_numbers": {
@@ -6428,104 +11307,477 @@
  "objects": [
   {
    "id": 1,
-   "kind": "crate",
-   "x": 19,
-   "y": 9,
-   "height_ft": 3
+   "kind": "door",
+   "x": 15,
+   "y": 22,
+   "mount_axis": "h",
+   "mount_line": 2250,
+   "height_ft": 10,
+   "blocks": true,
+   "interaction": "simple_door",
+   "door_open": 0,
+   "door_locked": 0,
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   },
   {
    "id": 2,
-   "kind": "crate",
-   "x": 23,
-   "y": 12,
-   "height_ft": 3
-  },
-  {
-   "id": 3,
-   "kind": "crate",
-   "x": 20,
-   "y": 19,
-   "height_ft": 3
-  },
-  {
-   "id": 4,
-   "kind": "crate",
-   "x": 24,
-   "y": 21,
-   "height_ft": 3
-  },
-  {
-   "id": 5,
-   "kind": "crate",
-   "x": 18,
+   "kind": "door",
+   "x": 29,
    "y": 11,
-   "height_ft": 3
-  },
-  {
-   "id": 6,
-   "kind": "barrel",
-   "x": 19,
-   "y": 22,
-   "height_ft": 3
-  },
-  {
-   "id": 7,
-   "kind": "barrel",
-   "x": 25,
-   "y": 8,
-   "height_ft": 3
-  },
-  {
-   "id": 8,
-   "kind": "army_tent",
-   "x": 21,
-   "y": 13,
-   "height_ft": 8
-  },
-  {
-   "id": 9,
-   "kind": "army_tent",
-   "x": 23,
-   "y": 23,
-   "height_ft": 8
-  },
-  {
-   "id": 10,
-   "kind": "war_brazier",
-   "x": 22,
-   "y": 10,
-   "height_ft": 3
-  },
-  {
-   "id": 11,
-   "kind": "camp_banner",
-   "x": 21,
-   "y": 11,
-   "height_ft": 10
-  },
-  {
-   "id": 12,
-   "kind": "weapon_rack",
-   "x": 24,
-   "y": 14,
-   "height_ft": 6
-  },
-  {
-   "id": 13,
-   "kind": "boulder_pile",
-   "x": 18,
-   "y": 8,
-   "height_ft": 5
+   "mount_axis": "h",
+   "mount_line": 1150,
+   "height_ft": 10,
+   "blocks": true,
+   "interaction": "simple_door",
+   "door_open": 0,
+   "door_locked": 0,
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
   }
  ],
  "cells": {
   "blocked": [
    [
-    8,
+    0,
+    9
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    1,
     26
    ],
    [
+    1,
+    29
+   ],
+   [
+    1,
+    33
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    29
+   ],
+   [
+    4,
+    26
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    23
+   ],
+   [
+    5,
+    28
+   ],
+   [
+    5,
+    29
+   ],
+   [
+    6,
+    27
+   ],
+   [
+    6,
+    28
+   ],
+   [
+    6,
+    29
+   ],
+   [
+    6,
+    31
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    7,
+    19
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    7,
+    28
+   ],
+   [
+    7,
+    29
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    8,
+    22
+   ],
+   [
+    8,
+    23
+   ],
+   [
+    8,
+    24
+   ],
+   [
+    8,
+    25
+   ],
+   [
+    8,
+    30
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    9,
+    25
+   ],
+   [
+    9,
+    26
+   ],
+   [
+    9,
+    27
+   ],
+   [
+    9,
+    30
+   ],
+   [
+    9,
+    31
+   ],
+   [
+    9,
+    33
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    10,
+    9
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    27
+   ],
+   [
+    10,
+    30
+   ],
+   [
+    10,
+    31
+   ],
+   [
     11,
+    5
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    11,
+    10
+   ],
+   [
+    11,
+    27
+   ],
+   [
+    11,
+    28
+   ],
+   [
+    11,
+    29
+   ],
+   [
+    11,
+    30
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    7
+   ],
+   [
+    12,
+    8
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    12,
+    22
+   ],
+   [
+    12,
+    23
+   ],
+   [
+    12,
+    24
+   ],
+   [
+    12,
+    25
+   ],
+   [
+    12,
+    26
+   ],
+   [
+    12,
+    27
+   ],
+   [
+    12,
+    28
+   ],
+   [
+    12,
+    29
+   ],
+   [
+    12,
+    31
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    7
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    13,
+    22
+   ],
+   [
+    13,
+    25
+   ],
+   [
+    13,
+    27
+   ],
+   [
+    13,
+    29
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    14,
+    22
+   ],
+   [
+    14,
+    27
+   ],
+   [
+    14,
+    29
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    7
+   ],
+   [
+    15,
+    27
+   ],
+   [
+    15,
+    29
+   ],
+   [
+    15,
+    30
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    16,
     5
    ],
    [
@@ -6538,71 +11790,27 @@
    ],
    [
     16,
-    8
-   ],
-   [
-    16,
-    9
-   ],
-   [
-    16,
-    10
-   ],
-   [
-    16,
-    11
-   ],
-   [
-    16,
-    12
-   ],
-   [
-    16,
-    13
-   ],
-   [
-    16,
-    14
-   ],
-   [
-    16,
-    15
-   ],
-   [
-    16,
-    16
-   ],
-   [
-    16,
-    17
-   ],
-   [
-    16,
-    18
-   ],
-   [
-    16,
-    19
-   ],
-   [
-    16,
-    20
-   ],
-   [
-    16,
-    21
-   ],
-   [
-    16,
     22
    ],
    [
     16,
-    23
+    27
    ],
    [
     16,
-    25
+    30
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    17,
+    5
    ],
    [
     17,
@@ -6610,7 +11818,31 @@
    ],
    [
     17,
-    25
+    7
+   ],
+   [
+    17,
+    22
+   ],
+   [
+    17,
+    27
+   ],
+   [
+    17,
+    30
+   ],
+   [
+    17,
+    33
+   ],
+   [
+    18,
+    3
+   ],
+   [
+    18,
+    5
    ],
    [
     18,
@@ -6618,7 +11850,31 @@
    ],
    [
     18,
-    25
+    7
+   ],
+   [
+    18,
+    8
+   ],
+   [
+    18,
+    22
+   ],
+   [
+    18,
+    27
+   ],
+   [
+    18,
+    30
+   ],
+   [
+    19,
+    3
+   ],
+   [
+    19,
+    5
    ],
    [
     19,
@@ -6626,23 +11882,19 @@
    ],
    [
     19,
-    15
+    7
    ],
    [
     19,
-    16
+    8
    ],
    [
     19,
-    17
+    22
    ],
    [
     19,
-    18
-   ],
-   [
-    19,
-    25
+    27
    ],
    [
     19,
@@ -6650,63 +11902,95 @@
    ],
    [
     20,
+    3
+   ],
+   [
+    20,
     6
    ],
    [
     20,
-    15
+    7
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    20,
+    24
    ],
    [
     20,
     25
+   ],
+   [
+    20,
+    26
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    33
    ],
    [
     21,
-    15
+    3
+   ],
+   [
+    21,
+    30
    ],
    [
     22,
-    15
+    3
    ],
    [
     23,
-    6
+    3
    ],
    [
     23,
-    25
+    33
    ],
    [
     24,
-    1
-   ],
-   [
-    24,
-    6
-   ],
-   [
-    24,
-    25
+    3
    ],
    [
     25,
-    6
-   ],
-   [
-    25,
-    25
+    3
    ],
    [
     26,
-    6
+    3
    ],
    [
-    26,
-    25
+    27,
+    3
    ],
    [
     27,
     6
+   ],
+   [
+    27,
+    7
    ],
    [
     27,
@@ -6726,67 +12010,539 @@
    ],
    [
     27,
-    12
+    30
    ],
    [
     27,
-    13
+    32
    ],
    [
-    27,
-    14
+    28,
+    3
    ],
    [
-    27,
-    15
+    28,
+    6
    ],
    [
-    27,
-    16
+    28,
+    9
    ],
    [
-    27,
-    17
+    28,
+    10
    ],
    [
-    27,
-    18
+    28,
+    11
    ],
    [
-    27,
-    19
+    28,
+    26
    ],
    [
-    27,
-    20
+    28,
+    27
    ],
    [
-    27,
-    21
+    28,
+    30
    ],
    [
-    27,
-    22
+    29,
+    3
    ],
    [
-    27,
-    23
+    29,
+    6
    ],
    [
-    27,
-    24
-   ],
-   [
-    27,
+    29,
     25
+   ],
+   [
+    29,
+    26
+   ],
+   [
+    29,
+    27
+   ],
+   [
+    29,
+    28
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    30,
+    3
+   ],
+   [
+    30,
+    6
+   ],
+   [
+    30,
+    11
+   ],
+   [
+    30,
+    25
+   ],
+   [
+    30,
+    26
+   ],
+   [
+    30,
+    27
+   ],
+   [
+    30,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    30,
+    33
+   ],
+   [
+    31,
+    3
+   ],
+   [
+    31,
+    6
+   ],
+   [
+    31,
+    10
+   ],
+   [
+    31,
+    11
+   ],
+   [
+    31,
+    26
+   ],
+   [
+    31,
+    27
+   ],
+   [
+    31,
+    28
+   ],
+   [
+    31,
+    30
+   ],
+   [
+    32,
+    3
+   ],
+   [
+    32,
+    4
+   ],
+   [
+    32,
+    6
+   ],
+   [
+    32,
+    11
+   ],
+   [
+    32,
+    26
+   ],
+   [
+    32,
+    27
+   ],
+   [
+    32,
+    28
+   ],
+   [
+    32,
+    29
+   ],
+   [
+    32,
+    30
+   ],
+   [
+    33,
+    4
+   ],
+   [
+    33,
+    6
+   ],
+   [
+    33,
+    11
+   ],
+   [
+    33,
+    26
+   ],
+   [
+    33,
+    27
+   ],
+   [
+    33,
+    28
+   ],
+   [
+    33,
+    29
    ],
    [
     34,
     4
    ],
    [
-    36,
+    34,
+    6
+   ],
+   [
+    34,
+    7
+   ],
+   [
+    34,
+    8
+   ],
+   [
+    34,
+    9
+   ],
+   [
+    34,
+    10
+   ],
+   [
+    34,
+    11
+   ],
+   [
+    34,
     27
+   ],
+   [
+    34,
+    28
+   ],
+   [
+    34,
+    29
+   ],
+   [
+    34,
+    32
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    35,
+    5
+   ],
+   [
+    35,
+    24
+   ],
+   [
+    35,
+    25
+   ],
+   [
+    35,
+    28
+   ],
+   [
+    35,
+    29
+   ],
+   [
+    36,
+    5
+   ],
+   [
+    36,
+    6
+   ],
+   [
+    36,
+    21
+   ],
+   [
+    36,
+    22
+   ],
+   [
+    36,
+    23
+   ],
+   [
+    36,
+    24
+   ],
+   [
+    36,
+    25
+   ],
+   [
+    36,
+    26
+   ],
+   [
+    36,
+    28
+   ],
+   [
+    36,
+    32
+   ],
+   [
+    37,
+    6
+   ],
+   [
+    37,
+    20
+   ],
+   [
+    37,
+    21
+   ],
+   [
+    37,
+    22
+   ],
+   [
+    37,
+    23
+   ],
+   [
+    37,
+    24
+   ],
+   [
+    37,
+    25
+   ],
+   [
+    37,
+    26
+   ],
+   [
+    37,
+    27
+   ],
+   [
+    38,
+    6
+   ],
+   [
+    38,
+    7
+   ],
+   [
+    38,
+    8
+   ],
+   [
+    38,
+    20
+   ],
+   [
+    38,
+    21
+   ],
+   [
+    38,
+    22
+   ],
+   [
+    38,
+    23
+   ],
+   [
+    38,
+    24
+   ],
+   [
+    38,
+    25
+   ],
+   [
+    38,
+    26
+   ],
+   [
+    38,
+    28
+   ],
+   [
+    39,
+    7
+   ],
+   [
+    39,
+    8
+   ],
+   [
+    39,
+    9
+   ],
+   [
+    39,
+    10
+   ],
+   [
+    39,
+    11
+   ],
+   [
+    39,
+    21
+   ],
+   [
+    39,
+    22
+   ],
+   [
+    39,
+    23
+   ],
+   [
+    39,
+    24
+   ],
+   [
+    39,
+    25
+   ],
+   [
+    39,
+    33
+   ],
+   [
+    40,
+    11
+   ],
+   [
+    40,
+    12
+   ],
+   [
+    40,
+    13
+   ],
+   [
+    40,
+    14
+   ],
+   [
+    40,
+    19
+   ],
+   [
+    40,
+    20
+   ],
+   [
+    40,
+    21
+   ],
+   [
+    40,
+    22
+   ],
+   [
+    41,
+    0
+   ],
+   [
+    41,
+    28
+   ],
+   [
+    41,
+    31
+   ],
+   [
+    42,
+    2
+   ],
+   [
+    42,
+    25
+   ],
+   [
+    43,
+    23
+   ],
+   [
+    43,
+    33
+   ],
+   [
+    44,
+    4
+   ],
+   [
+    44,
+    7
+   ],
+   [
+    44,
+    29
+   ],
+   [
+    45,
+    0
+   ],
+   [
+    46,
+    22
+   ],
+   [
+    46,
+    25
+   ],
+   [
+    46,
+    32
+   ],
+   [
+    47,
+    4
+   ],
+   [
+    47,
+    13
+   ],
+   [
+    47,
+    19
+   ],
+   [
+    47,
+    28
    ]
   ],
   "sight": []

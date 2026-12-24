@@ -1772,7 +1772,8 @@ def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[s
         return False  # what this weather only does from that Severity on
     if trigger.get("is"):  # only a creature in that state ("mantled allies ignore Difficult Terrain in your weather")
         from .event_filters import _in_state
-        if not _in_state(engine, engine.state.actors.get(zone.owner_id), creature, trigger["is"]):
+        owner = engine.state.actors.get(zone.owner_id)  # missing from what a fighter knows while its owner is out of sight
+        if owner is None or not _in_state(engine, owner, creature, trigger["is"]):
             return False
     declared = trigger.get("roster")
     who = declared or trigger.get("who") or default_who

@@ -267,7 +267,7 @@ test('fight setup is visible in the real action bar, activates its group, and le
   const h = lifecycle([state, done], {actionBarDOM: true});
   await h.fns.refresh(); await h.settle();
   assert.equal(h.dom.bar.children[0].querySelector('strong').textContent, 'Finish fight setup');
-  assert.match(h.dom.bar.children[0].children[1].textContent, /setup for Other Fighter, whose player has not chosen yet/);
+  assert.match(h.dom.bar.children[0].children[1].textContent, /Still to choose: Other Fighter/);
   h.app.state.pending_action = {method: 'auto_step'};
   await h.renderActionBar();
   assert.equal(h.dom.bar.querySelector('button').disabled, true);
@@ -278,7 +278,7 @@ test('fight setup is visible in the real action bar, activates its group, and le
 
   h.advance();  // the server has finished the setup and sends the ordinary turn
   await h.fns.refresh(); await h.settle();
-  assert.notEqual(h.dom.bar.children[0]?.getAttribute('aria-label'), 'Fight setup');
+  assert.notEqual(h.dom.bar.children[0]?.querySelector('strong')?.textContent, 'Finish fight setup');
   assert.equal(h.dom.bar.children[0].className, 'tt-dock', 'ordinary turn controls return');
 });
 

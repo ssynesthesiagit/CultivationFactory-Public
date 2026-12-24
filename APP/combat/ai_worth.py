@@ -204,6 +204,8 @@ class Worth:
         targets = {foe.entity_id: foe for foe in self.foes if foe.entity_id in candidate.target_ids or foe.entity_id in caught}
         damage = 0 if info.get("non_damage_zone") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
         parts["harm"] = sum(self.harm(caught.get(key, damage), foe) * self.chance(info, foe) for key, foe in targets.items())
+        wronged = [self.friends[key] for key in candidate.target_ids if key in self.friends and key != self.actor.entity_id
+                   ] if info.get("harms_friend") else []
         points = max(info.get("control", 0), int(facts.get("rider_utility") or 0), info.get("area_control", 0) if caught else 0)
         if info.get("heals"):
             parts["harm"] -= sum(self.harm(self.life[key][1], foe) for key, foe in targets.items())  # it would mend an enemy
@@ -216,7 +218,7 @@ class Worth:
                                        * self.chance(info, foe) for foe in targets.values())
         elif info.get("commands"):
             parts["command"] = (60 + min(points, 8) * CONTROL) if self.foes else 0
-        elif not damage and not facts.get("empty_area"):
+        elif not damage and not wronged and not facts.get("empty_area"):
             parts["setup"] = self.preparation(candidate, info, points)
         if info.get("creates_darkness") and self.light.get((self.actor.position.x, self.actor.position.y, self.actor.position.z)) != 0:
             parts["setup"] = parts.get("setup", 0) + 4 * self.darkness
@@ -226,6 +228,8 @@ class Worth:
         if facts.get("unavoidable_allies_in_area"):
             hurt = max(int(facts.get("ally_expected_damage") or 0), 5)
             parts["allies"] = -1.2 * max(self.own_harm(hurt, friend) for friend in self.friends.values())
+        elif wronged:
+            parts["allies"] = -1.2 * sum(self.own_harm(max(damage, 5), friend) for friend in wronged)
         if facts.get("nonenemy_area_count"):
             parts["allies"] = parts.get("allies", 0) - 150 * int(facts["nonenemy_area_count"])
         if info.get("guard") or candidate.source_definition_id == "system:combat.dash":

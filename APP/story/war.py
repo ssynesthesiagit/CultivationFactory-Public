@@ -141,6 +141,7 @@ def begins(scene, ours: list[str], theirs: list[str]) -> str:
     if not (they := crowd(theirs)) or not rank(they) or rank(they) // 5 != one["body"]["level"] // 5:
         return ""
     friends, known = ([each for each in fight.ready(scene, fight.side(scene, few(side))) if each is not one] for side in (ours, theirs))
+    known = [each for each in known if fight.level(each) // 5 == one["body"]["level"] // 5]  # whoever stands a realm above has their like to look for in all this
     for each in (*friends, *known):
         world.change(each["id"], data={**each["data"], "level": mind.level(each)})
     strong = [sum(map(fight.count, side)) for side in (ours, theirs)]

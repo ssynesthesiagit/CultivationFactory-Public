@@ -169,7 +169,10 @@ def test_every_background_draws_a_complete_mortal():
         assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == life["rise"]
         assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and life["coin"] > 0
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
-        assert life["kin"] and "{" not in life["kin"]
+        fits = mortal.births("empire", past["name"])
+        assert life["kin"] and "{" not in life["kin"] and life["home"] in [one[0] for one in fits["home"]] and life["reason"] in [one[0] for one in fits["reason"]]
+        assert mortal.plain(fits["home"]) and mortal.plain(fits["reason"])  # for a player who brings a family of their own
+    assert all("executioner" in mortal.draw("empire", "Executioner's Child")["kin"] for _ in range(20))
 
 
 def test_a_father_who_never_was_is_out_of_the_passage_before_anything_is_built_on_it(play):
@@ -262,9 +265,6 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
     assert not play.game.view(who["party"], who["player"])["you"].get("climb")
     seen = play.act(who, "YES", "The first step.", "TIME | 3 days", text="I climb.")
     assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
-    life = play.game.world.thing(who["player"])["data"]  # the trial is asked for with what is true of them
-    held = play.asked[-2].split("fits best:\n- ")[1].split("\nNobody")[0].split("\n- ")
-    assert len(held) == 3 and all(each.removeprefix("On the way here they did this: ") in f"{life['reason']} {life['kin']} I sleep until the bell. I climb onto the wall." for each in held)
 
 
 def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
@@ -348,12 +348,22 @@ def vow(seen, way, path, option):
 
 def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(play):
     who = play.born()
+    play.act(who, "Cold floor.", "TIME | 1 minute", text="I look for a bunk.")
     play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
+    life = play.game.world.thing(who["player"])["data"]
+    events = life["climb"]["events"] = [[mark, text] for mark, (_, text) in zip("-+" * 3, life["climb"]["events"])]
+    play.game.world.change(who["player"], data=life)
     assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."  # a question outside the story brings no next event
+    parts = {1: "◇ Afternoon, The Ledger Room\n\n", 3: "◇ Nightfall, The Night Field\n\n", 5: "◇ At dawn\n\n"}  # a line stands where the next part of the trial begins
     for number in range(trial.EVENTS):
         seen = play.act(who, *["WORD"] * (number % 2), f"Outcome {number}.", f"Event {number}.", "TIME | 1 minute", text=f"Deed {number}.")
         assert ("answer with a CHECK" in play.asked[-3]) == (not number % 2)  # there is nothing to roll for in a word given
-    assert seen["lines"][-1]["text"] == f"Outcome {number}.\n\nEvent {number}."
+        assert next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm") == f"Outcome {number}.\n\n{parts.get(number, '')}Event {number}."
+        if number < trial.EVENTS - 1:  # what happens is given, and their own life comes only into what is about them
+            mark, event = events[number + 1]
+            held = play.asked[-2].partition("before all:\n- ")[2].split("\n Dark")[0].split("\n- ")
+            assert event.format(name=seen["you"]["name"]) in play.asked[-2] and (len(held) == 3) == (mark == "+")
+            assert all(each.removeprefix("On the way here they did this: ") in f"{life['reason']} {life['kin']} I look for a bunk." for each in held)
     assert seen["you"]["trial"] == "weighing" and seen["place"]["name"] == "The Night Field"
     names = list(dao.aspects())[:3]
     ways = "\n".join(f"ASPECT | {name} | you did it" for name in names)
@@ -415,7 +425,8 @@ def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(pla
     slipped, fall = (["CHECK | Athletics | 16 | the step", *told, "TIME | 1 minute"] for told in (["You slip.", "The next step."], ["You fall."]))
     for climb, hour in (([slipped, slipped, fall], 20), ([["DOWN", "You go down.", "TIME | 1 minute"]], 14)):
         who = play.born()
-        play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
+        play.act(who, "The first step.", "TIME | 1 minute\nPERSON | Old Bo | a porter, sixty | | here\nFACT | The Four Thousand Steps | the rope is torn", kind="climb")
+        assert "Old Bo" not in play.asked[-2] and "the rope is torn" not in play.asked[-2]  # nobody waits there from the climb before
         for told in climb:
             seen = play.act(who, *told)
         assert "has failed it" in play.asked[-1] and (seen["you"]["trial"], seen["place"]["name"], seen["gate"]) == ("refused", "Foot of the Cloud Stair", False)
@@ -518,13 +529,14 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(pace, "left", LEFT)
     who, last = play.born(), "TIME | 3 days\nGO | The Moon | far"
+    behind = play.game.world.thing(who["party"])["data"]["behind"]  # the first evening is a written matter, and so is what is behind it
     play.act(who, "She names a price.", "TIME | 5 minutes")
-    assert "is done in this passage, all of it and with its result" in play.asked[-2]
+    assert "is done in this passage, all of it and with its result" in play.asked[-2] and f"does not know: {behind} Keep it back in this passage" in play.asked[-2]
     play.act(who, "Somebody pays more.", "TIME | 5 minutes")
-    assert "Here the matter turns" in play.asked[-2]
-    seen = play.act(who, "The bunk is hers.", "Somebody sits down.", last)
+    assert "Here the matter turns" in play.asked[-2] and f"so plainly that nobody could miss it: {behind.rstrip('.')}" in play.asked[-2]
+    seen = play.act(who, "The bunk is hers.", "Somebody sits down.", "AWAY | I stand up.", last)
     place, told = seen["place"]["name"], next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")
-    assert "This is the end of the matter" in play.asked[-3] and seen["clock"] == "Day 1, evening" and place not in ("Three Lanterns House", "The Moon")
+    assert "This is the end of the matter" in play.asked[-4] and play.asked[-2].endswith("Somebody sits down.") and seen["clock"] == "Day 1, evening" and place not in ("Three Lanterns House", "The Moon")
     assert told == f"The bunk is hers.\n\n◇ That evening, {place}\n\nSomebody sits down."  # the page makes a heading of the line in the middle
     scene_is(play, who, 1)
     seen = play.act(who, "He pays.", "The bell.", last)
@@ -949,6 +961,10 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     seen = play.act(who, f"{names[0]} loses | 20", "Down.", "TIME | 1 minute", text=f"I bet twenty that {names[0]} loses.")
     assert seen["you"]["coin"] - coin == 100 * round(20 * (pays[1] - 1)) > 0 and f"had 20 GT on {names[1]}, and is paid" in play.asked[-2]
     assert coin + 100 * round(20 * (pays[1] - 1)) - play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="bet 0 30")["you"]["coin"] == 3000
+    with world.saving():
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 5})
+    seen = play.act(who, "They laugh.", "TIME | 1 minute", text=f"I bet twenty on {names[0]}.")  # nothing to lay, so there is no bet to ask about
+    assert seen["lines"][-1]["text"] == "They laugh." and seen["you"]["coin"] == 5
     assert not play.act(who, "The street.", "TIME | 1 minute\nGO | Kiln Street | wet | Baizha")["fight"]  # and it goes on without them
 
 
@@ -1012,9 +1028,10 @@ def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, mo
     for _ in range(3):
         seen = push()
     assert not seen["fight"] and seen["standing"]["merit"] == 69 and f"At {seen['place']['name']}, forty rogue cultivators had to give way to {my} and twenty outer disciples." in said()
-    seen = play.act(who, "BLOWS", "Answer: me | seven rogue cultivators | blood", "Seven of them turn.", "TIME | 1 minute", text="I charge at the seven on the road.")  # alone, and there are only so many of them
-    assert "They are the first of seven rogue cultivators" in play.asked[-2] and "is still on the way when it ends" in play.asked[-2] and seen["great"]["strong"] == [1, 7]
-    assert push()["great"]["left"] == [1, 4] and push()["great"]["left"] == [1, 1] and not push()["fight"]
+    play.act(who, "An old man steps out.", "TIME | 1 minute\nPERSON | Elder Gu | an elder of the sect, sixty | | here")
+    seen = play.act(who, "BLOWS", "Answer: me | Elder Gu, seven rogue cultivators | blood", "Seven of them turn.", "TIME | 1 minute", text="I charge at the seven on the road.")  # alone, and there are only so many of them
+    assert "They are the first of Elder Gu and seven rogue cultivators" in play.asked[-2] and "is still on the way when it ends" in play.asked[-2] and seen["great"]["strong"] == [1, 8]
+    assert push()["great"]["left"] == [1, 5] and "Elder Gu" not in str((last := push())["fight"]["names"]) and last["great"]["left"] == [1, 2] and not push()["fight"]  # an elder has his like to look for
 
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):

@@ -5230,6 +5230,10 @@ def create_app(
         name = _tabletop(lambda: combat.tabletop_maps.save_asset(data, request.headers.get("content-type", "")))
         return {"asset": name, "url": f"/api/tabletop/map-assets/{name}"}
 
+    from combat.land.routes import router as land_routes
+
+    app.include_router(land_routes)
+
     @app.get("/api/tabletop/map-assets/{name}")
     def tabletop_map_asset(name: str) -> FileResponse:
         path = _tabletop(lambda: combat.tabletop_maps.asset_path(name))

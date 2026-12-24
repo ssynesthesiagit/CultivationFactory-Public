@@ -6,7 +6,7 @@
 // refuse, or hides one they would allow. Production table cells use perceivedCells;
 // airborne drawing uses bound 3D spans in fog-altitude.js. Pure functions: Node tests.
 
-import {openingCells} from './wall-openings.js?v=sol195';
+import {openingCells, looseEnds} from './wall-openings.js?v=sol195';
 
 export function rayCells(x0, y0, x1, y1) {
   const cells = [];
@@ -240,6 +240,15 @@ export function wallCells(wall, width, height) {
     for (let index = 0; index + 1 < points.length; index += 1) segmentCells(points[index], points[index + 1], width, height, out);
     return out;
   }
+  if (wall.shape === "area") {   // a closed outline: the squares whose middle lies inside
+    for (let y = 0; y < height; y += 1) {
+      const xs = [], at = y + 0.5;
+      points.forEach(([ax, ay], i) => { const [bx, by] = points[(i + 1) % points.length]; if ((ay <= at) !== (by <= at)) xs.push(ax + (at - ay) * (bx - ax) / (by - ay)); });
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) for (let x = 0; x < width; x += 1) if (xs[k] <= x + 0.5 && x + 0.5 < xs[k + 1]) out.add(y * width + x);
+    }
+    return out;
+  }
   const [[x0, y0], [x1, y1]] = points;
   if (wall.shape === "rect") {
     const left = Math.min(x0, x1), right = Math.max(x0, x1), top = Math.min(y0, y1), bottom = Math.max(y0, y1);
@@ -283,7 +292,8 @@ export function bambooStands(materials) {
 
 // Subtract apertures from matching segments before unioning a polyline's cells.
 // A crossing segment remains a barrier even when it shares an opening square.
-function placedWallCells(wall, width, height, objects = []) {
+// The squares a wall really fills, beside the other walls of its map.
+export function placedWallCells(wall, width, height, objects = [], walls = []) {
   const segments = wall.shape === 'line'
     ? wall.points.slice(1).map((b,i)=>({...wall,points:[wall.points[i],b]})) : [wall];
   const cells = new Set();
@@ -291,13 +301,14 @@ function placedWallCells(wall, width, height, objects = []) {
     const gaps = new Set(openingCells(segment, objects).map(([x,y])=>y*width+x));
     for (const index of wallCells(segment,width,height)) if (!gaps.has(index)) cells.add(index);
   }
+  for (const [x, y] of looseEnds(wall, walls)) cells.delete(y * width + x);
   return cells;
 }
 
 export function rasterizeWalls(walls, width, height, objects = []) {
   const blocked = new Set(), sight = new Set();
   for (const wall of walls || []) {
-    for (const index of placedWallCells(wall, width, height, objects)) (wall.blocks === "sight" ? sight : blocked).add(index);
+    for (const index of placedWallCells(wall, width, height, objects, walls)) (wall.blocks === "sight" ? sight : blocked).add(index);
   }
   const toCells = set => [...set].sort((a, b) => a - b).map(index => [index % width, Math.floor(index / width)]);
   return {blocked: toCells(blocked), sight: toCells(new Set([...sight].filter(index => !blocked.has(index))))};

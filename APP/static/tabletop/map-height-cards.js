@@ -1,5 +1,5 @@
 // Shared board/editor hover entries built once per map; no sight evaluation.
-import {wallCells} from './vision.js?v=rel6-2';
+import {placedWallCells} from './vision.js?v=rel6-2';
 import {wallHeightText, buildingHeightText, roofHeightText, sceneryHeightText,
   sceneryHeightFt, sceneryBaseFt} from './map-heights.js';
 import {roofSettings} from './roof-regions.js?v=rel6-2';
@@ -18,7 +18,7 @@ export function indexHeightCards(map, regions) {
     const cards = index.get(key);
     if (!cards.some(c => c.title === card.title)) cards.push(card);
   }
-  for (const wall of map.walls || []) for (const i of wallCells(wall, map.width, map.height))
+  for (const wall of map.walls || []) for (const i of placedWallCells(wall, map.width, map.height, [], map.walls))
     add(`${i % map.width},${Math.floor(i / map.width)}`, {title: wallHeightText(wall),
       lines: [wall.blocks === 'sight' ? 'Blocks sight up to this height; you can walk through it.' :
         'Blocks sight and movement up to this height.']});
