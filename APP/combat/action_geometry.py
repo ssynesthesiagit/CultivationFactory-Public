@@ -74,7 +74,7 @@ def cells(engine, actor):
 
 def distance(engine, actor, target):
     row = record_for(engine, actor)
-    if row and row.get('moves_ft'):  # it goes to its target first: the distance is what is left after that
+    if row and (row.get('moves_ft') or row.get('anywhere')):  # it goes to its target first: the distance is what is left after that
         return engine.grid.distance_between_cell_sets_ft({_xy(approach(engine, actor, row, target))}, engine._actor_cells(target))
     if point(engine, actor).z or target.position.z:
         return engine.grid.distance_between_cell_sets_ft(volume(engine, actor), engine._actor_volume(target))
@@ -85,11 +85,12 @@ def _xy(cell):
     return cell.x, cell.y
 
 
-def _area_origin(zone, moves_ft):
+def _area_origin(zone, moves_ft, anywhere=False):
     from .gate2_engine import _area_label
 
     return {'id': zone.zone_id, 'label': _area_label(zone),
-            'position': {'x': zone.center.x, 'y': zone.center.y, 'z': zone.center.z}, **({'moves_ft': int(moves_ft)} if moves_ft else {})}
+            'position': {'x': zone.center.x, 'y': zone.center.y, 'z': zone.center.z}, **({'moves_ft': int(moves_ft)} if moves_ft else {}),
+            **({'anywhere': 1} if anywhere else {})}
 
 
 def approach(engine, actor, row, target):
@@ -98,8 +99,13 @@ def approach(engine, actor, row, target):
     from .gate2_engine import area_destinations
 
     zone = engine.state.zones[row['id']]
-    cells, _ = area_destinations(engine, zone, row['moves_ft'])  # nearest first
     body = engine._actor_cells(target)
+    if row.get('anywhere'):
+        from .zones import area_cells
+
+        cells = area_cells(engine, zone)
+    else:
+        cells, _ = area_destinations(engine, zone, row['moves_ft'])  # nearest first
     return min((zone.center, *cells), key=lambda cell: max(5, engine.grid.distance_between_cell_sets_ft({_xy(cell)}, body)))
 
 
@@ -132,48 +138,95 @@ def choices(engine, actor, action):
 
 def _lent(actor, action):
     """The "origin_choice" row a state on the user ("lends_origin") gives a technique that is not Self only; one with an
-    "aspect" gives it to that Aspect's techniques."""
+    "aspect" gives it to that Aspect's techniques (or a list: Aspects, or the start of the ids of the abilities meant), "of" to those
+    abilities (ids, tags, "path_feature", "weapon", "unarmed"), "weapons" to a weapon group. One that is "friendly" serves no technique aimed at an
+    enemy, a "touch" one only those of 5 feet or less; a "mark" is one of whoever gave the state. A permission that lasts one turn is used up by
+    the technique, a standing one is not; one with "uses_up" ends with its first use, and so does the mark or area it started from; its "then"
+    effects follow before that."""
     typed = (action.parameters or {}).get('typed')
-    if not typed or typed.get('weapon') or action.target_kind == 'SELF' or any(
-            row.get('type') == 'origin_choice' for row in typed.get('effects') or ()):
+    if not typed or action.target_kind == 'SELF':
         return ()
-    return [{**held.data['lends_origin'], 'lent': key} for key, held in actor.conditions.items()
-            if (held.data or {}).get('lends_origin') and held.data['lends_origin'].get('area_source') != typed.get('source')
-            and held.data['lends_origin'].get('aspect') in (None, typed.get('aspect'))]
+    own = [row for row in typed.get('effects') or () if row.get('type') == 'origin_choice']
+    return [{**row, 'by': held.source_actor_id, **({'lent': key} if row.get('uses_up') or (held.expires_on or '').startswith('END_OF_') else {})}
+            for key, held in actor.conditions.items()
+            if (row := (held.data or {}).get('lends_origin')) and row.get('area_source') != typed.get('source') and _lent_to(row, action, typed)
+            and not any(mine.get('only') or all(mine.get(place) == row.get(place) for place in ('area_source', 'summon', 'mark')) for mine in own)]
+
+
+def _lent_to(row, action, typed):
+    from .event_filters import _names
+
+    if row.get('friendly') and action.target_kind == 'HOSTILE_ENTITY' or row.get('touch') and (action.range_ft or 0) > 5:
+        return False
+    if {*_names(typed), typed.get('option_of')} & set(row.get('of') or ()):
+        return True
+    if typed.get('weapon'):  # a weapon only from where its own row says: by name ("of"), or as a weapon group ("weapons")
+        from .factory_compiler import in_group
+
+        return bool(row.get('weapons')) and in_group(typed, row['weapons'])
+    wanted = [row['aspect']] if isinstance(row.get('aspect'), str) else row.get('aspect') or ()
+    names = (str(typed.get('aspect') or ''), str(typed.get('source') or ''))
+    return not (wanted or row.get('of')) or any(name.startswith(word) for name in names for word in wanted)
 
 
 def origins(engine, actor, action):
     """Other places this action may start from: each "origin_choice" row offers every creature or place bearing the user's
     mark, or every creature of its "summon" group or kin (combat/summons.py) within the reach of the user's command, or every area of the
-    user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target."""
+    user's own that "area_source" made (its centre), which may first move "moves_ft" toward its target; "anywhere": any point of
+    the area, so the one nearest the target."""
+    from .typed_executor import condition_rules
+
+    if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
+        return []
     out = []
     for row in (*(((action.parameters or {}).get('typed') or {}).get('effects') or ()), *_lent(actor, action)):
         if row.get('type') != 'origin_choice':
             continue
         if row.get('area_source'):
+            from . import zones
             from .gate2_engine import _areas_of, in_leash
 
-            out.extend({**_area_origin(zone, row.get('moves_ft')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, actor, row['area_source']) if in_leash(engine, zone, zone.center))
+            out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in _areas_of(engine, actor, row['area_source']) if in_leash(engine, zone, zone.center))
             continue
-        out.extend(record for record in marked_places(engine, actor, row) if record not in out)
+        lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}
+        out.extend({**record, **lent} for record in marked_places(engine, actor, row) if record not in out)
     return out
+
+
+def spend_lent(engine, actor, action, origin, intent):
+    """The state that lent this origin is used up: what follows from it, then the place and the state are gone."""
+    from .condition_requirements import remove_instance
+
+    row = actor.conditions[origin['lent']].data['lends_origin']
+    if row.get('uses_up'):
+        from .typed_executor import Context, run_effects
+
+        source = actor.conditions[origin['lent']].source_definition_id
+        typed = {**action.parameters['typed'], 'source': source, 'effects': row.get('then') or []}
+        run_effects(Context(engine, actor, action, intent, typed, [actor], actor, {}), typed['effects'])
+        if row.get('mark'):
+            use_up(engine, actor, action.source_definition_id, row['mark'])
+    if origin['lent'] in actor.conditions:
+        remove_instance(engine, actor, origin['lent'], action.source_definition_id)
 
 
 def marked_places(engine, actor, row):
     """The creatures of one "origin_choice" row, or the creatures and places bearing its mark, within the user's reach."""
     from .senses import perceives
-    from .typed_executor import bears_mark
+    from .typed_executor import bears_mark, condition_rules
 
     out = []
     for other in engine.state.actors.values():
         if not other.active or other is actor and not (row.get('mark') and row.get('only')):
             continue  # "only": a mark on the user itself is one of the places, not just where it stands
+        if other is not actor and any(rule.get('no_remote_origin') for rule in condition_rules(other)):
+            continue
         if row.get('summon'):
             mine = other.summon or {}
             if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group'), mine.get('kin')):
                 continue
             reach_ft = mine['command_range_ft']
-        elif bears_mark(other, actor.entity_id, row.get('mark')):
+        elif bears_mark(other, row.get('by') or actor.entity_id, row.get('mark')):  # a lent origin: the lender's mark
             reach_ft = int(row.get('reach_ft') or 0)
         else:
             continue
@@ -225,6 +278,14 @@ def mark_cells(engine, actor, mark):
     return [other.position for other in engine.state.actors.values()
             if other is not actor and other.active and bears_mark(other, actor.entity_id, mark)] + [
         zone.center for zone in typed_zones(engine) if zone.owner_id == actor.entity_id and zone.trigger_profile.get('mark') == mark]
+
+
+def marked_partner(engine, owner_id, mark, holder):
+    """Of the other creatures that bear this owner's mark, the one nearest to the holder: the other side of a tie."""
+    from .typed_executor import bears_mark
+
+    return min((other for other in engine.state.actors.values() if other is not holder and other.active and bears_mark(other, owner_id, mark)),
+               key=lambda other: (engine.grid.distance_ft(holder.position, other.position), other.entity_id), default=None)
 
 
 def valid(engine, actor, action):

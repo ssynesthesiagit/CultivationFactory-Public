@@ -12,6 +12,7 @@ from combat.gate4_context import build_decision_context
 from combat.gate5_service import CombatService
 from factory_authoring.aspect_dao import character_dao, controller_policy
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
+from tests.persistence_support import replays
 
 
 class Offline:
@@ -46,12 +47,11 @@ def test_terminal_personal_observation_replays_and_builds_summary(tmp_path):
     ended = session.engine.events[-1]
     assert ended.event_type == "MATCH_ENDED"
     assert ended.payload["personal_observations"][OWNER]
-    assert session.verify()["status"] == "PASS"
+    assert replays(session)
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     summary = combat.final_summary(mid, session=loaded)
-    assert summary["verification"]["status"] == "PASS"
-    assert summary["replay"]["terminal_result"] == summary["terminal_result"]
+    assert summary["terminal_result"] == loaded.engine.state.terminal_result.model_dump(mode="json")
 
 
 def test_native_belief_rollout_is_not_silently_disabled(tmp_path):
@@ -101,8 +101,7 @@ def test_boss_play_is_saved_and_reloaded_in_decision_record(tmp_path):
     assert any("Play: " in (r.get("primary_decision_record") or {}).get("explanation", "") for r in journal)
     # The public service returns the exact persisted record; native replay must
     # still validate the speculative planner's real selected intent.
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_two_daos_visibly_prefer_different_plays_without_embeddings(tmp_path):

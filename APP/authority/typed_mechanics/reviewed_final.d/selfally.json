@@ -94,20 +94,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk": {
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Falling Fist"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "once_per_round",
-    "group": "",
-    "precondition": "",
-    "effects": []
-   },
+   "modifier": null,
    "text_sha256": "463172f306cbb28f22ebbebabf5ec631d39107fceaeb10466b15bcd045337736",
    "effects": [
     {
@@ -125,6 +112,9 @@
       {
        "kind": "standing_cost",
        "cost_ft": 0
+      },
+      {
+       "kind": "free_crawl"
       }
      ]
     },
@@ -160,6 +150,93 @@
      "limit": "once_per_round",
      "once_group": "heavenly_drunk",
      "while": "heavenly_drunk"
+    },
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 2,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "by": "self",
+     "on": "self",
+     "conditions": [
+      "prone"
+     ],
+     "while": "heavenly_drunk",
+     "limit": "once_per_turn",
+     "once_group": "heavenly_drunk:prone"
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "range_ft": "reach",
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "unarmed",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "choose_effects",
+           "name": "Falling Fist",
+           "count": 1,
+           "options": [
+            {
+             "label": "Move 5 feet",
+             "effects": [
+              {
+               "type": "rider_step",
+               "applies_to": "self",
+               "distance_ft": 5,
+               "no_oa": true,
+               "label": "Falling Fist"
+              }
+             ]
+            },
+            {
+             "label": "Push 5 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 5,
+               "direction": "away"
+              }
+             ]
+            },
+            {
+             "label": "No Reactions",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on": "self",
+     "condition": "prone",
+     "limit": "once_per_round",
+     "name": "Falling Fist: on standing up",
+     "once_group": "tianxia.subpath.body.drunken_fist.feature.falling_fist+heavenly_drunk",
+     "while": "heavenly_drunk"
     }
    ],
    "activation": {
@@ -183,79 +260,199 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.body.drunken_fist.feature.falling_fist"
+     ],
+     "while": "heavenly_drunk",
+     "set": {
+      "free": true
+     }
+    }
+   ]
   },
   "tianxia.subpath.body.iron_shirt.feature.bell_strike": {
    "text_sha256": "6655b7af148c55748255ebaba9f667649fc0d9e51d3fe3d58c130b30065cae81",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "unarmed",
-     "count": 1,
-     "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:128",
-     "on_hit": [
+     "type": "on_event",
+     "event": "missed",
+     "effects": [
       {
-       "type": "choose_effects",
-       "name": "Bell Strike",
-       "count": 1,
-       "result": "was hit",
-       "options": [
+       "type": "with_reaction",
+       "effects": [
         {
-         "label": "Push 5 feet",
-         "effects": [
+         "type": "attack",
+         "attack_kind": "unarmed",
+         "count": 1,
+         "on_hit": [
           {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 5,
-           "direction": "away"
-          }
-         ]
-        },
-        {
-         "label": "No Reactions",
-         "effects": [
+           "type": "damage",
+           "weapon_damage": true
+          },
           {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "choose_effects",
+           "name": "Bell Strike",
+           "count": 1,
+           "result": "was hit",
+           "options": [
+            {
+             "label": "Push 5 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 5,
+               "direction": "away"
+              }
+             ]
+            },
+            {
+             "label": "No Reactions",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Temporary Hit Points",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "self",
+               "formula": "pb"
+              }
+             ]
+            },
+            {
+             "label": "Stamina Guard die twice",
+             "effects": [
+              {
+               "type": "state",
+               "name": "bell_strike",
+               "label": "Next Stamina Guard: first die twice",
+               "applies_to": "self",
+               "duration": "until_start_of_next_turn",
+               "soak_twice": true
+              }
+             ]
+            }
+           ]
           }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Stamina Guard die twice",
-         "effects": []
+         ],
+         "strike_with": "unarmed"
         }
        ]
       }
-     ]
+     ],
+     "by": "enemy",
+     "on": "self",
+     "to": "actor",
+     "melee": true,
+     "by_within_ft": "reach"
+    },
+    {
+     "type": "on_event",
+     "event": "damage_reduced",
+     "effects": [
+      {
+       "type": "with_reaction",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "unarmed",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          },
+          {
+           "type": "choose_effects",
+           "name": "Bell Strike",
+           "count": 1,
+           "result": "was hit",
+           "options": [
+            {
+             "label": "Push 5 feet",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": 5,
+               "direction": "away"
+              }
+             ]
+            },
+            {
+             "label": "No Reactions",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Temporary Hit Points",
+             "effects": [
+              {
+               "type": "temp_hp",
+               "applies_to": "self",
+               "formula": "pb"
+              }
+             ]
+            },
+            {
+             "label": "Stamina Guard die twice",
+             "effects": [
+              {
+               "type": "state",
+               "name": "bell_strike",
+               "label": "Next Stamina Guard: first die twice",
+               "applies_to": "self",
+               "duration": "until_start_of_next_turn",
+               "soak_twice": true
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "strike_with": "unarmed"
+        }
+       ]
+      }
+     ],
+     "by": "self",
+     "cause": "stamina_guard",
+     "to_zero": true,
+     "melee": true,
+     "to": "attacker"
     }
    ],
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "reaction",
+    "economy": "passive",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A creature within your reach misses you with a melee attack, or Stamina Guard reduces all damage from a melee attack to 0."
+    "trigger": null
    },
    "cost": [],
-   "use_limit": "once_per_round",
+   "use_limit": null,
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

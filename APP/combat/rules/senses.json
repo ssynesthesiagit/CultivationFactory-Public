@@ -56,10 +56,19 @@
   "qi_sensing": {
    "sight": false
   },
+  "barrier_sight": {
+   "sight": true,
+   "through": [
+    "walls"
+   ]
+  },
   "wicksight": {
    "sight": false
   },
   "poison_sense": {
+   "sight": false
+  },
+  "ore_sense": {
    "sight": false
   }
  },
@@ -110,6 +119,15 @@
     }
    ]
   },
+  "TAL_METAL_ORE_SENSE_BREATH": {
+   "when": "always",
+   "senses": [
+    {
+     "sense": "ore_sense",
+     "range_ft": 60
+    }
+   ]
+  },
   "tianxia.talent.poison.poison_sense": {
    "when": "always",
    "senses": [
@@ -153,6 +171,31 @@
     }
    ]
   },
+  "tianxia.tradition.spirit.seraphic_molter.feature.first_molt#glass-eye": {
+   "when": "always",
+   "senses": [
+    {
+     "sense": "spiritual_sense",
+     "range_by_cl": [
+      [
+       1,
+       10,
+       15
+      ],
+      [
+       11,
+       16,
+       35
+      ],
+      [
+       17,
+       20,
+       65
+      ]
+     ]
+    }
+   ]
+  },
   "tianxia.tradition.spirit.candlemaker.feature.wick_of_the_self": {
    "when": "always",
    "senses": [
@@ -185,8 +228,7 @@
    "senses": [
     {
      "sense": "darkvision",
-     "range_ft": 60,
-     "or_add_ft": 30
+     "range_ft": 60
     }
    ]
   },
@@ -340,6 +382,33 @@
     {
      "sense": "tremorsense",
      "range_ft": 90
+    }
+   ]
+  },
+  "tianxia.tradition.spirit.exorcist.feature.ghost_sight_and_name_the_intruder": {
+   "when": "always",
+   "senses": [
+    {
+     "sense": "spiritual_sense",
+     "range_ft": 60,
+     "against_kinds": [
+      "spirit",
+      "ghost",
+      "haunt",
+      "undead",
+      "projected soul",
+      "spirit parasite",
+      "possession entity"
+     ]
+    }
+   ]
+  },
+  "tianxia.subpath.qi.black_sea_leviathan_womb.feature.inner_sea_awakening": {
+   "when": "always",
+   "senses": [
+    {
+     "sense": "darkvision",
+     "range_ft": 60
     }
    ]
   }

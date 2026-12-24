@@ -329,17 +329,17 @@ def load_states(path):
 def archive_states(root, records, providers):
     """Optional historical TURN re-derivation. Never opens live state.
 
-    capture_menus verifies journal hashes. Its older projection may differ from
+    The older projection may differ from
     today's ranking/expansion/Dao: replay_one MUST verify recorded A bytes.
     Unsupported reaction/STEP boundaries are retained as missing-state errors.
     """
     from tools.score_seat_tactics import capture_menus
-    from combat.gate3_storage import resolve_match_directory
+    from combat.gate3_storage import encode_match_directory_name
     states = {}
     for mid in dict.fromkeys(r.get("match_id") for r in records):
         if not mid or Path(mid).name != mid:
             raise ValueError("Unsafe capture match id")
-        directory, _ = resolve_match_directory(Path(root), mid)
+        directory = Path(root) / encode_match_directory_name(mid)
         if not directory.is_dir():
             continue  # Missing copied archive becomes a missing-state result.
         by_id = {r["decision_id"]: r for r in records if r.get("match_id") == mid}

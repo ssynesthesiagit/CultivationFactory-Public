@@ -16,6 +16,7 @@ from combat import zones
 from combat.option_composition import prepare
 from combat.tabletop import TabletopError
 from tests.hunt36_support import LEFT, fight, turn
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,7 +33,7 @@ def reload(root, mid):
     """Read the committed match back from disk in a fresh service, and prove the journal replays."""
     from combat.gate5_service import CombatService
     loaded = CombatService(ROOT, root)._load_session(mid)
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     return loaded.engine
 
 

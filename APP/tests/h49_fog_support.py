@@ -1,5 +1,6 @@
 from combat.gate5_service import CombatService
 from tests.r1i_service_support import OWNER, candidate, fixture
+from tests.persistence_support import replays
 
 
 def option(table, mid, label):
@@ -21,5 +22,4 @@ def assert_roundtrip(combat, tmp_path, mid):
     state = loaded.engine.state.model_dump(mode="json")
     fresh = CombatService(combat.source_root, tmp_path)._load_session(mid)
     assert fresh.engine.state.model_dump(mode="json") == state
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

@@ -41,7 +41,6 @@
   },
   "foundation.iron_oath_skin_v0_2B.iron_oath_boundary": {
    "block": "d20_rewrite",
-   "keeps_compiling": true,
    "rules": [
     {
      "name": "Iron Oath Boundary",

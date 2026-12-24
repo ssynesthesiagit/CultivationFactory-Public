@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from combat.tabletop import DECOR_KINDS, DECOR_RULE_LOOKS, TREE_LOOKS, normalize_map, rasterize, to_battlefield
+from tests.persistence_support import replays
 
 TABLETOP = Path(__file__).resolve().parents[1] / "static" / "tabletop"
 
@@ -149,7 +150,7 @@ def test_rule_pieces_trees_and_decor_reach_the_engine_and_survive_a_cold_reload(
     assert sight_geometry(loaded.engine.grid) == looked_sight
     _assert_engine_rules(loaded.engine.grid)
     assert _grid_rules(loaded.engine.grid) == _grid_rules(bare_engine.grid)
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     fresh = TabletopService(cold, tmp_path / "looked").state(mid, fog=True)["map"]
     assert fresh["decor"] == look_state["map"]["decor"] and fresh["trees"] == look_state["map"]["trees"]
     assert fresh["terrain"] == look_state["map"]["terrain"], "the turned piece survives the cold reload"

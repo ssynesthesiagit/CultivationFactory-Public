@@ -287,9 +287,9 @@ def test_void_denies_temporary_hp_and_lower_costs():
     assert (f.foe.temporary_hp, f.ally.temporary_hp) == (0, 9)
     f = fight(EMPTY)
     f.me.modifiers["cheaper"] = ModifierInstance(modifier_id="cheaper", source_definition_id="test", source_actor_id=ME, target_id=ME, target_field="cost_reduction:resource:core.qi", operation="ADD", value=1, applies_to="ALWAYS")
-    costs = [cost_reductions.apply(f.me, (("resource:core.qi", 3),))]
+    costs = [cost_reductions.apply(f.e, f.me, (("resource:core.qi", 3),), "")]
     rule(f, f.me, no_cost_reduction=True)
-    costs.append(cost_reductions.apply(f.me, (("resource:core.qi", 3),)))
+    costs.append(cost_reductions.apply(f.e, f.me, (("resource:core.qi", 3),), ""))
     assert costs == [(("resource:core.qi", 2),), (("resource:core.qi", 3),)]
 
 

@@ -3,7 +3,11 @@
  "mechanics": {
   "TAL_SOUND_READ_THE_VIBRATION": {
    "text_sha256": "41558f76d19ef0e1068fe7f567dcb2da913df25100bb805f7b6bda2ef32b3703",
-   "effects": [],
+   "effects": [
+    {
+     "type": "search"
+    }
+   ],
    "manual_inline_choice": true,
    "activation": {
     "economy": "action",
@@ -584,24 +588,58 @@
   "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus": {
    "effects": [
     {
-     "type": "advantage",
-     "applies_to": "self",
-     "on": "attack rolls",
-     "duration": "until_end_of_turn",
-     "roll_target": {
-      "kind": "attack",
-      "next": true,
-      "preview": {
-       "kind": "attack",
-       "group": "attack"
-      }
-     }
-    },
-    {
      "type": "condition",
      "condition": "aimed_line",
      "applies_to": "self",
      "duration": "until_end_of_turn"
+    },
+    {
+     "type": "state",
+     "name": "perfect_shot",
+     "label": "Perfect Shot",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "rule": {
+      "ranged_attacks_have": "ADVANTAGE"
+     }
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "melee": false,
+     "while": "perfect_shot",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.perfect_shot"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "aimed_line"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "melee": false,
+     "while": "perfect_shot",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.perfect_shot"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "aimed_line"
+      }
+     ]
     }
    ],
    "options": null,

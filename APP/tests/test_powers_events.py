@@ -100,6 +100,7 @@ def test_reed_in_storm():
 # Something on my hit against the right target.
 def test_arc_primer():
     f = Fight([T + "lightning.ozone_reading_arc_primer"])
+    mark(f, "Charged")
     press(f, "Ozone Reading & Arc Primer", FOE)
     assert marked(f, "Arc Primer")
     hp = f.foe.current_hp

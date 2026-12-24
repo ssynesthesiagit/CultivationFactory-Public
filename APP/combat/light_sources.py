@@ -46,8 +46,11 @@ def rows() -> tuple[dict[str, Any], ...]:
     return tuple(_table(PATH).values())
 
 
-def row(mechanic: str) -> dict[str, Any] | None:
-    """One mechanic's printed light, or None when this table does not name it."""
+def row(mechanic: Any) -> dict[str, Any] | None:
+    """One mechanic's printed light, or None when this table does not name it. A row may print its own instead:
+    {"bright_ft": 20, "dim_ft": 40, "magical": true} (``dim_ft`` counts from the creature, like the table's)."""
+    if isinstance(mechanic, dict):
+        return mechanic
     return _table(PATH).get(str(mechanic or ""))
 
 
@@ -129,7 +132,7 @@ def shed(engine: Any, subject: Any, mechanic: str, source: str, actor_id: str, e
         if held.condition_id == LIGHT and held.source_actor_id == actor_id and held.source_definition_id == source:
             engine._remove_condition_instance(subject, instance_id, source, expected=held)
     engine._apply_condition(subject, LIGHT, source, actor_id, expires_on=expires_on,
-                            data={"name": named["name"], "source_id": mechanic, "magical": lit["magical"],
+                            data={"name": named.get("name") or "Light", "source_id": source if isinstance(mechanic, dict) else mechanic, "magical": lit["magical"],
                                   "bright_ft": lit["bright_ft"], "dim_ft": lit["dim_ft"]})
 
 
@@ -141,7 +144,7 @@ def light_effect(ctx: Any, row: dict[str, Any]) -> None:
     """
     from .typed_executor import default_subjects, effect_expiry
 
-    mechanic = str(row.get("light") or ctx.source)
+    mechanic = row.get("light") or ctx.source
     for subject in default_subjects(ctx, row, harmful=False):
         shed(ctx.engine, subject, mechanic, ctx.source, ctx.actor.entity_id,
              effect_expiry(ctx, row, subject, condition=True))

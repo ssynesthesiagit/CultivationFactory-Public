@@ -23,6 +23,7 @@ from tests.r1i_service_support import force_ai_candidate
 from tests.test_a2_magma import MAGMA, FLOW, RIVER, clear_arena
 from tests.test_a2_void import SOVEREIGN, attack
 from tests.worker2_support import OWNER, FOE, fixture, candidate, reload, settle
+from tests.persistence_support import replays
 
 
 CLONE = 'tianxia.talent.chains.chain_clone'
@@ -39,8 +40,7 @@ def landing(p, x, y):
 
 def cold(tmp_path, mid):
     session = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert session.verify()['status'] == 'PASS'
-    assert session.mechanical.replay()['status'] == 'PASS'
+    assert replays(session)
     return session.engine
 
 
@@ -357,7 +357,7 @@ def test_ai_area_excludes_unperceived_enemy_inside_radius(tmp_path):
     assert not can_see(engine,engine.state.actors[S.THIEF],engine.state.actors[S.RIVAL])
     cid=S.candidate(table,mid,'Everything in the Wrong Place');force_ai_candidate(combat,mid,S.THIEF,cid)
     result=table.auto_step(mid,table.state(mid)['last_sequence']);assert result['status']=='COMMITTED',result
-    cold=CombatService(S.ROOT,tmp_path);assert cold.replay(mid)['status']=='PASS'
+    cold=CombatService(S.ROOT,tmp_path);assert replays(cold._load_session(mid))
     engine=S.engine(cold,mid)
     saves=[e for e in engine.events if e.event_type=='SAVE_ROLLED' and 'everything_in_the_wrong_place' in e.source_definition_id]
     assert {e.actor_id for e in saves}=={S.VICTIM}

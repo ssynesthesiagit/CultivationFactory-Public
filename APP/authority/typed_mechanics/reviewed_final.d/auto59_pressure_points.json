@@ -74,14 +74,23 @@
        "flat": 1
       },
       {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "attack",
-        "next": true
-       },
-       "on": "your next Pressure Points attack",
-       "duration": "until_end_of_your_next_turn"
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "count": 1,
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "attack",
+          "next": true,
+          "vs": true
+         },
+         "on": "your next attack against it",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
       }
      ]
     },
@@ -99,14 +108,23 @@
        "flat": 1
       },
       {
-       "type": "advantage",
-       "applies_to": "self",
-       "roll_target": {
-        "kind": "attack",
-        "next": true
-       },
-       "on": "your next Pressure Points attack",
-       "duration": "until_end_of_your_next_turn"
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 30,
+       "count": 1,
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "attack",
+          "next": true,
+          "vs": true
+         },
+         "on": "your next attack against it",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
       }
      ]
     }

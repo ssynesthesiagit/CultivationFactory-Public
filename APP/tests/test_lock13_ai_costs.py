@@ -11,6 +11,7 @@ from combat.placement_menu import query as placement_query
 from tests import tabletop_support as H
 from tests.h1_support import ROOT
 from tests.r10_fixup_support import commit
+from tests.persistence_support import replays
 
 WORLD = 'tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#world_of_pestilence'
 
@@ -72,4 +73,4 @@ def test_world_of_pestilence_counts_qi_use_and_reserve_and_commits(monkeypatch,t
     loaded = CombatService(ROOT,tmp_path)._load_session(mid)
     payments = [ev.payload['amount'] for ev in loaded.engine.events if ev.event_type == 'RESOURCE_SPENT' and ev.source_definition_id == action.source_definition_id]
     assert sorted(payments) == [1,12]
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)

@@ -8,13 +8,14 @@ import heapq
 from typing import Any
 from itertools import product, combinations
 
+from . import phasing
 from .gate2_runtime_models import Position
 from .space import point, volume
 from .read_queries import memo, pure, shared_query
 from .passage_routes import Reachability, Resources, extend_cost, path_cost, reachable as receipt_routes
-from .creature_passage import geometry
+from .creature_passage import geometry, own_grid
 from .motion import ignores_difficult
-from .movement_costs import elevation_surcharge, surcharge
+from .movement_costs import approach_surcharge, elevation_surcharge, surcharge
 from .movement_speeds import grant_basis, has_swim_speed
 from .posture import walking_extra
 from .roof_movement import extra_multiplier, profile as climbing_profile, step_allowed as climb_step, step_mode
@@ -563,6 +564,8 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
         if passage_difficult is None:
             passage_difficult = volume_geometry(engine, actor)[1]
         multiplier = 2 if difficult_at(engine, actor, destination) or set(engine._actor_volume(actor, destination)) & passage_difficult else 1
+        if multiplier == 1 and phasing.passes(engine, actor) and phasing.solid(engine, actor, destination) and not ignores_difficult(engine, actor):
+            multiplier = 2
     else:
         multiplier = engine.grid.movement_step_multiplier(
             previous, destination, footprint=engine._footprint(actor), difficult_cells=difficult)
@@ -589,12 +592,12 @@ def _step_cost(engine, actor, previous, destination, mode, difficult, passage_di
     if material_difficult(engine, actor, previous, destination, mode):
         multiplier = max(2, multiplier)
     return (engine.grid.square_size_ft * multiplier + surcharge(engine, actor, mode)
-            + swimming_surcharge(engine, actor, previous, destination, mode)
+            + swimming_surcharge(engine, actor, previous, destination, mode) + approach_surcharge(engine, actor, previous, destination)
             + elevation_surcharge(engine, actor, previous, destination, mode)) * engine._drag_multiplier(actor)
 
 
 def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=False, occupied=None, passage=None):
-    movement_grid=engine.grid
+    movement_grid = phasing.grid(engine, actor)
     # Every per-edge gate passes here, so the search, the jump routes and the committed step (which recheck
     # each step) all honour a source-owned boundary, including a vertical jump ascent.
     if material_profile(engine, actor, mode) is not None:
@@ -649,7 +652,8 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     Elevated walking continues through the existing supported spatial search;
     the ground-grid answer applies only to ground starts.
     """
-    movement_grid=engine.grid
+    movement_grid = phasing.grid(engine, actor)
+    stand_grid = own_grid(engine, actor)  # what it may cross and what it may stop in differ for a phasing creature
     capability = profile(engine, actor)
     walk_budget, walk_limit = route_limits(engine, actor, 'walk', grant_ft)
     if Resources(engine, actor).groups:
@@ -783,7 +787,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                     continue
                 if not open_air and not all(fits((x + dx, y + dy, z + dz)) for dx, dy, dz in corner):
                     continue
-                if roofs and engine.grid.roof_step_blocked(cell[:3], nxt[:3], footprint):
+                if roofs and movement_grid.roof_step_blocked(cell[:3], nxt[:3], footprint):
                     continue
                 # Source-owned boundaries gate every mode, not just walking: a flying
                 # creature still cannot pass a wall or a sub-width opening.
@@ -816,7 +820,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     for cell in sorted(parents):
         if crossing is not None and not crossing.accepts(cell[3]):
             continue
-        if not movement_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied):
+        if not stand_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied):
             continue
         chain = projected_path(start, cell, predecessors, horizontal)
         if cell in selected:
@@ -942,7 +946,10 @@ def jump_score(engine, actor):
     running/standing rule, so a standing start never halves them.
     """
     added = [condition.data["jump_score"] for condition in actor.conditions.values() if condition.data.get("jump_score")]
-    return actor.strength_score + sum(actor.proficiency_bonus if one == "pb" else one for one in added), bonus(engine, actor)
+    from .source_compilation import _traits
+
+    own = max(actor.strength_score, actor.dexterity_score if any(True for _row in _traits(engine, actor, "jump_by_dexterity")) else 0)
+    return own + sum(actor.proficiency_bonus if one == "pb" else one for one in added), bonus(engine, actor)
 
 
 def jump_times(actor):
@@ -1135,7 +1142,7 @@ def return_to_body(engine: Any, actor: Any, spot: dict[str, int]) -> None:
 
 
 def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
-    """Explicit self-flight, evented and bounded by the owning ability.
+    """Explicit flight for the user or whoever the ability is used on, evented and bounded by the owning ability.
 
     ``speed_ft`` is feet or "walk" (Fly Speed equal to live walking Speed).
     ``state`` puts the flight on that ability state, so whatever ends the state
@@ -1144,37 +1151,40 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
     from .condition_requirements import remove_instance
     from .typed_executor import CONDITION_PREFIX, effect_expiry
 
+    subject = ctx.target if row.get("applies_to") == "target" else ctx.actor
     speed = row.get("speed_ft")
     if speed == "walk":
         from .movement_speeds import land_speed_grant
 
-        grant = land_speed_grant(ctx.engine, ctx.actor)
+        grant = land_speed_grant(ctx.engine, subject)
     elif type(speed) is int and speed > 0:
         grant = {"fly_speed_ft": speed}
     else:
         grant = None
-    if grant is None or row.get("applies_to") != "self":
-        raise ValueError("A fixed flight grant requires positive integer feet and a self recipient")
+    if grant is None:
+        raise ValueError("A fixed flight grant requires positive integer feet")
     condition = f"{CONDITION_PREFIX}state.{row['state']}" if row.get("state") else FLIGHT_CONDITION
-    expires = effect_expiry(ctx, row, ctx.actor, condition=True)
+    expires = effect_expiry(ctx, row, subject, condition=True)
     if not expires:
         raise ValueError("A fixed flight grant requires a finite ability duration")
     if row.get("body_stays"):
-        grant["returns_to"] = ctx.actor.position.model_dump(mode="json")
+        grant["returns_to"] = subject.position.model_dump(mode="json")
     # A second copy of this source refreshes it; another active flight source
     # remains independent and may outlast this one.
-    previous = [instance for instance, held in ctx.actor.conditions.items()
+    previous = [instance for instance, held in subject.conditions.items()
                 if held.condition_id == condition and held.source_actor_id == ctx.actor.entity_id
                 and held.source_definition_id == ctx.source]
+    # What that state already gives its bearer stays with it.
+    kept = dict(ctx.actor.conditions[previous[-1]].data or {}) if previous else {}
     # Install before retiring the old instance: condition-removal events settle
     # native falling immediately, so a refresh must never open a flight gap.
-    ctx.engine._apply_condition(ctx.actor, condition, ctx.source, ctx.actor.entity_id,
+    ctx.engine._apply_condition(subject, condition, ctx.source, ctx.actor.entity_id,
                                expires_on=expires,
-                               data={**grant, "flight_hover": int(bool(row.get("hover"))),
-                                     "label": (f"{row['label']}: " if row.get("label") else "")
+                               data={**kept, **grant, "flight_hover": int(bool(row.get("hover"))),
+                                     "label": kept.get("label") or (f"{row['label']}: " if row.get("label") else "")
                                               + f"Fly Speed {grant['fly_speed_ft']} feet" + ("; Hover" if row.get("hover") else "")})
     for instance in previous:
-        remove_instance(ctx.engine, ctx.actor, instance, ctx.source)
+        remove_instance(ctx.engine, subject, instance, ctx.source)
 
 
 def compile_expertise(info: dict[str, Any]) -> dict[str, Any] | None:

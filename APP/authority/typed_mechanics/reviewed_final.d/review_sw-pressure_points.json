@@ -131,6 +131,22 @@
       "amount": 2,
       "amount_formula": null
      }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 4
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     {
+      "resource": "stamina",
+      "amount": 2
+     }
     ]
    ],
    "use_limit": null,
@@ -205,24 +221,47 @@
    "name": "Bulwark *(Succor — Trigger: Protected ally targeted by attack)*"
   },
   "tianxia.talent.protection.buttress_action_300_ft_1_cp": {
-   "effects": [
+   "effects": [],
+   "options": [
     {
-     "type": "healing",
-     "applies_to": "target",
-     "flat": 0,
-     "formula": "cl_x5",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/52_protection.md:70",
-     "origin": "model_v2",
-     "deferred": true
+     "label": "Buttress (Action)",
+     "economy": "action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "repair",
+       "formula": "cl_x5",
+       "of": "own"
+      }
+     ]
+    },
+    {
+     "label": "Buttress (Bonus Action)",
+     "economy": "bonus_action",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "repair",
+       "formula": "cl_x5",
+       "of": "own"
+      }
+     ]
     }
    ],
-   "options": null,
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -253,7 +292,41 @@
    "target": {
     "text": "One Barrier Ward you created"
    },
-   "text_sha256": "edc313cd5badade4fe849a3c4ae252a313218ad9ee7eb7fd1e826429ba2139fb"
+   "text_sha256": "edc313cd5badade4fe849a3c4ae252a313218ad9ee7eb7fd1e826429ba2139fb",
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Buttress: before the Barrier breaks",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Right before your Barrier would break",
+      "trigger_reading": [
+       {
+        "kind": "structure_would_break",
+        "range_ft": 300,
+        "where": {
+         "on": "self"
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 3
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "repair",
+       "formula": "cl_x5",
+       "of": "own"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#heaven_sheltering_aegis": {
    "effects": [
@@ -553,7 +626,112 @@
    },
    "target": null,
    "text_sha256": "6b8d93a6541f577c9ea707441bcdf4a6768879f8c1e796279027c4124445db7e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "The Wall That Remains: your Barrier would shatter",
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Your Barrier would shatter",
+      "trigger_reading": [
+       {
+        "kind": "structure_would_break",
+        "range_ft": 120,
+        "where": {
+         "on": "self"
+        }
+       }
+      ]
+     },
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 14
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "repair",
+       "of": "own",
+       "blow": "none",
+       "higher_realm": "half"
+      },
+      {
+       "type": "zone",
+       "applies_to": "target",
+       "zone_spec": {
+        "name": "Sealed Dome",
+        "shape": "sphere",
+        "size_ft": 60,
+        "center": "protected",
+        "triggers": [
+         {
+          "on": [
+           "created"
+          ],
+          "who": "ally",
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "flat": 50
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "frightened"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "stunned"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "restrained"
+           }
+          ]
+         }
+        ],
+        "inside": [
+         {
+          "id": "held",
+          "who": "ally",
+          "name": "Sealed Dome",
+          "rule": {
+           "forced_movement_ft": -1000
+          }
+         },
+         {
+          "id": "sealed",
+          "who": "hostile",
+          "name": "Sealed Dome",
+          "rule": {
+           "no_arrival": true
+          }
+         }
+        ],
+        "wall": {
+         "ring": true,
+         "blocks_movement": true,
+         "see_through": true,
+         "height_ft": 60,
+         "material": "glass"
+        },
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        },
+        "visual": {
+         "material": "glass"
+        }
+       }
+      }
+     ]
+    }
+   ]
   },
   "PUPPETRY_BASE_PUPPET_STRIKE": {
    "effects": [

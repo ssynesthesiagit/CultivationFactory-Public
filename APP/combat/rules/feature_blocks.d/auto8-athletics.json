@@ -22,6 +22,36 @@
           "climb_without_check": false,
           "climb_as_difficult_ground": false,
           "requires_owned_ids": []
+        },
+        {
+          "kind": "jump_by_dexterity"
+        }
+      ],
+      "keeps_compiling": true,
+      "also": [
+        {
+          "block": "d20_rewrite",
+          "keeps_compiling": true,
+          "rules": [
+            {
+              "name": "Strong Lungs",
+              "op": "advantage",
+              "rolls": [
+                "save"
+              ],
+              "against": [
+                "smoke",
+                "bad_air",
+                "category:smoke",
+                "category:bad_air",
+                "category:suffocation",
+                "category:inhaled_poison",
+                "aspect:smoke",
+                "suffocation",
+                "exhaustion"
+              ]
+            }
+          ]
         }
       ]
     }

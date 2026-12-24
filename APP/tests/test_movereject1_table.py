@@ -7,6 +7,7 @@ from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 OWNER, ENEMY = 'actor:factory.move-owner', 'actor:factory.move-enemy'
 
@@ -84,7 +85,7 @@ def test_menu_move_commit_reload(tmp_path, kind, submission):
         assert result['status'] == 'COMMITTED'
         loaded = CombatService(ROOT, tmp_path)._load_session(mid)
         assert any(e.event_type == 'MOVEMENT_COMMITTED' and e.actor_id == who for e in loaded.engine.events)
-        assert loaded.mechanical.replay()['status'] == 'PASS'
+        assert replays(loaded)
 
 
 def test_cold_load_replays_only_commits_after_latest_snapshot(tmp_path, monkeypatch):

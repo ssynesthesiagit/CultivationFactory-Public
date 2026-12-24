@@ -17,7 +17,7 @@ GUARD = "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_o
 def checked(result):
     assert "error" not in result, result.get("error")
     assert result["reload_equal"]
-    assert result["verification"]["status"] == result["replay"]["status"] == "PASS"
+    assert result["replays"]
     return result["events"]
 
 

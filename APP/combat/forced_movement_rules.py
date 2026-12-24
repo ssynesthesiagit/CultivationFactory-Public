@@ -84,12 +84,20 @@ def _rows(engine: Any, actor_id: str) -> list[dict[str, Any]]:
 
 
 def _own(ctx: Any, subject: Any, row: dict[str, Any], effect: dict[str, Any]) -> bool:
+    from .activation_settlement import profile
     from .typed_executor import size_width
     from .event_filters import ready
     from .source_expressions import mechanic_of
 
     if row.get("abilities") and mechanic_of(ctx.action).split("#")[0] not in row["abilities"] or not ready(ctx.engine, ctx.actor, row):
         return False
+    if row.get("qi_powered") and not profile(ctx.engine, ctx.actor, ctx.action)["qi_powered"]:
+        return False
+    if row.get("once_per_turn"):  # one push or pull a turn
+        flag = f"typed_once_turn:farther:{row['feature_id']}"
+        if ctx.actor.turn_flags.get(flag):
+            return False
+        ctx.actor.turn_flags[flag] = 1
     if row.get("max_size_larger") is not None:
         return size_width(ctx, subject, "subject", effect) <= size_width(ctx, ctx.actor, "actor", effect) + int(row["max_size_larger"])
     return True

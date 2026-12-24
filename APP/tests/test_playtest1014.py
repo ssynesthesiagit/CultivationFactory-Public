@@ -11,6 +11,7 @@ from tests.h1_support import ROOT, script
 from tests import tabletop_support as H
 from tests.lock2_support import act
 from tests.r10_fixup_support import cast_sender, commit
+from tests.persistence_support import replays
 
 CANOPY = 'tianxia.talent.verdant_growth.core_botanical_mastery#canopy_of_ten_thousand_leaves'
 BREATH = 'tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger'
@@ -22,7 +23,7 @@ def cold(data, mid):
     combat = CombatService(ROOT, data)
     table = TabletopService(combat, data)
     loaded = combat._load_session(mid)
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
     return combat, table, loaded.engine
 
 

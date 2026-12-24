@@ -65,7 +65,7 @@ def ac_change(who):
     (T + "dark.umbral_rupture", "Umbral Rupture", None, 7, 6, 3),
     (T + "dark.umbral_rupture", "Umbral Rupture", None, 17, 10, 5),
     (INK + "combat_strokes_mobility#binding_script", "Binding Script", None, 7, 2, 1),
-    (SMITH + "strike_the_hidden_flaw_in_heaven_s_tool", "Strike the Hidden Flaw in Heaven's Tool", None, 17, 12, 6),
+    (SMITH + "strike_the_hidden_flaw_in_heaven_s_tool", "Strike the Hidden Flaw in Heaven's Tool: It makes a Constitution save", None, 17, 12, 6),
     (T + "blood.bloodline_usurpation_forbidden", "Bloodline Usurpation", "Blood Thread", 17, 16, 8),
     ("TAL_KARMA_SETTLE_MINOR_ACCOUNT", "Settle Minor Account: Debt: spend an Imprint", "Debt Imprint", 17, 7, 3),
 ])
@@ -134,7 +134,7 @@ def test_a_cursed_spender_pays_once(die, price):
     cast(f, "Black Sun Over the Dantian", die)
     for _ in range(2):
         script(f.e, [2] * 10)
-        on_event(f.e, {"kind": "paid", "actor": f.foe, "subject": f.foe, "source_id": "x", "spent": ("resource:core.stamina",)})
+        on_event(f.e, {"kind": "paid", "actor": f.foe, "subject": f.foe, "source_id": "x", "spent": ("resource:core.stamina",), "amounts": {"resource:core.stamina": 1}})
     assert 300 - f.foe.current_hp == price
 
 

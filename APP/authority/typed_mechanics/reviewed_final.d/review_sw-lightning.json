@@ -113,7 +113,16 @@
    "automation_coverage": "FULL"
   },
   "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "path_passive",
+     "kind": "unarmed_types",
+     "add": true,
+     "damage_types": [
+      "lightning"
+     ]
+    }
+   ],
    "options": null,
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
@@ -600,6 +609,40 @@
        "label": "Flash Step",
        "effects": [
         {
+         "type": "extra_targets",
+         "count": "any",
+         "who": "hostile",
+         "range_ft": 5,
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 6
+             },
+             "damage_types": [
+              "thunder"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        },
+        {
          "type": "teleport",
          "applies_to": "self",
          "flat": 40,
@@ -612,6 +655,40 @@
          "duration": "instant",
          "origin": "model_v2",
          "no_opportunity_attacks": true
+        },
+        {
+         "type": "extra_targets",
+         "count": "any",
+         "who": "hostile",
+         "range_ft": 5,
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 2,
+              "sides": 6
+             },
+             "damage_types": [
+              "thunder"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -652,6 +729,43 @@
         }
        ],
        "all_creatures": true
+      },
+      {
+       "type": "choose_effects",
+       "name": "Formation-Extinguishing Edict",
+       "count": 1,
+       "applies_to": "self",
+       "result": "is shattered",
+       "options": [
+        {
+         "label": "It was no network's core",
+         "effects": []
+        },
+        {
+         "label": "It was the core of an active network: arcs lash out",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": 3,
+           "range_ft": 180,
+           "effects": [
+            {
+             "type": "damage",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "formula": "key_ability_modifier",
+             "damage_types": [
+              "lightning"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     }

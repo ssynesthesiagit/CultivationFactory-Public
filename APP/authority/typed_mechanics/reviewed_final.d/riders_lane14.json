@@ -393,7 +393,27 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "discern_illusions",
+       "label": "Discern Illusions: Advantage on Investigation checks",
+       "applies_to": "self",
+       "duration": "special",
+       "rule": {
+        "check_mode": {
+         "Investigation": "ADVANTAGE"
+        }
+       }
+      }
+     ]
+    }
+   ],
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -807,19 +827,27 @@
      "range_ft": 120
     },
     {
-     "type": "zone",
-     "follows_owner": true,
-     "area": {
-      "shape": "emanation",
-      "size_ft": 120
+     "type": "advantage",
+     "applies_to": "self",
+     "roll_target": {
+      "kind": "attack",
+      "mark": "Analyzed"
      },
-     "triggers": [
+     "on": "attack rolls against Analyzed foes"
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "while": "Unblinking Phantom Omniscience",
+     "effects": [
       {
-       "on": [
-        "owner_start"
-       ],
+       "type": "extra_targets",
        "who": "hostile",
-       "name": "Unblinking Phantom Omniscience",
+       "count": "any",
+       "range_ft": 120,
+       "sight": true,
+       "prefer": "all_hostile",
        "effects": [
         {
          "type": "mark",
@@ -832,15 +860,6 @@
        ]
       }
      ]
-    },
-    {
-     "type": "advantage",
-     "applies_to": "self",
-     "roll_target": {
-      "kind": "attack",
-      "mark": "Analyzed"
-     },
-     "on": "attack rolls against Analyzed foes"
     }
    ],
    "provenance": {

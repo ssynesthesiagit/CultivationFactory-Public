@@ -206,7 +206,7 @@
    "typing_status": "checked",
    "structure_source": "reviewed",
    "text_sha256": "050ca3ec0d778cf5d7e939ca2e62ddd21124d73c48600f9a00687c0855bc98e9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -196,7 +196,15 @@
     "requirement": null,
     "source": "inferred",
     "trigger_reading": {
-     "kind": "hit"
+     "kind": "hit",
+     "where": {
+      "self": [
+       "not grappled",
+       "not restrained",
+       "not prone",
+       "not speed 0"
+      ]
+     }
     }
    },
    "range": null,
@@ -216,7 +224,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut": {
    "text_sha256": "18c8cb6b5915acb20bbfe216d58ad92211a03230ea72d1672709fe62337467b3",

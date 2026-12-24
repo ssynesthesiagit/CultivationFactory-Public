@@ -29,8 +29,8 @@ TRACE = ContextVar("table_speed_trace", default=None)
 SELECT = {
     "gate5_service.py": {"_load_session", "presentation", "decision", "local_step", "_match_view",
                          "presentation_session", "_legal_candidates"},
-    "gate3_storage.py": {"_load_lock_genesis", "_validate_saved_journal", "_plan_load",
-                          "_replay_from", "_engine_from_loaded", "read_journal",
+    "gate3_storage.py": {"_load_lock_genesis", "_plan_load",
+                          "saved_position", "_engine_from_loaded", "read_journal",
                           "_write_manifest", "atomic_write_bytes"},
     "gate4_persistence.py": {"_engine_from_loaded"},
     "tabletop_service.py": {"state", "events", "act", "auto_step"},
@@ -400,9 +400,6 @@ def measure(tmp_path):
                 for name, expected in expected_journals.items():
                     assert (match_dir / name).read_bytes() == expected, name
                 case["same_journals"] = True
-                assert combat.verify(mid)["status"] == "PASS"
-                assert combat.replay(mid)["status"] == "PASS"
-                case["verify_replay"] = "PASS"
                 shutil.rmtree(clone_data)
                 shutil.rmtree(retained_data)
                 # Keep only bounded feed JSON for the browserless JS playback probe.

@@ -23,6 +23,7 @@ from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, ME, FOE, duel, mechanics, script
 from tests.lock2_support import act
 from tests.tabletop_support import LEFT, RIGHT, table_fight
+from tests.persistence_support import replays
 
 
 POISON_PILL = "tianxia.talent.alchemy.poison_pill_recipe_volatile"
@@ -87,9 +88,7 @@ def _pill_saves(engine):
 
 
 def _assert_replay(loaded):
-    replay = loaded.mechanical.replay()
-    assert replay["status"] == "PASS"
-    assert replay["state"] == loaded.engine.state.model_dump(mode="json", by_alias=True)
+    assert replays(loaded)
 
 
 def _cast_pill(tmp_path, pin_dice, *, initial_success=False):

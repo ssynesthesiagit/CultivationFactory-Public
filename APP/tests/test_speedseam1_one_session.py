@@ -87,7 +87,7 @@ def test_area_picker_answer_then_commit_does_not_rechoose(tmp_path, monkeypatch)
     # not ask the picker again; the supplied option is the chosen square.
     assert selected_cells == []
     session = table.fights.session(mid)
-    journal, _ = session.store.scan_journal()
+    journal, _ = session.store.read_journal()
     commit = next(row for row in reversed(journal) if row['record_type'] == 'COMMIT')
     prepare = next(row for row in reversed(journal) if row['record_type'] == 'PREPARE')
     selected_position = Position.model_validate(option_cell(option))

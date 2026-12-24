@@ -510,43 +510,46 @@
      "follows_owner": true,
      "holds_marks": [
       "Resonance"
+     ],
+     "name": "Personal Domain",
+     "inside": [
+      {
+       "id": "anchored_allies",
+       "who": "ally",
+       "name": "Anchored Allies",
+       "reading": "Advantage on Intelligence, Wisdom and Charisma saving throws against being Charmed or Frightened, possession, dream intrusion, memory tampering and soul displacement",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened",
+          "category:possession",
+          "category:dream_intrusion",
+          "category:spiritual_contamination",
+          "identity",
+          "memory"
+         ],
+         "abilities": [
+          "INT",
+          "WIS",
+          "CHA"
+         ]
+        }
+       }
+      }
      ]
     },
     {
-     "roll_target": {
-      "kind": "save",
-      "next": false,
-      "against": [
-       "charmed",
-       "frightened"
-      ],
-      "abilities": [
-       "INT",
-       "WIS",
-       "CHA"
-      ],
-      "preview": {
-       "kind": "save",
-       "group": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
-      },
-      "inside": {
-       "saves": [
-        "INT",
-        "WIS",
-        "CHA"
-       ]
-      }
-     },
-     "type": "advantage",
-     "applies_to": "ally",
-     "distance_ft": 0,
-     "duration": "special",
-     "on": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
+     "type": "gain_sense",
+     "applies_to": "self",
+     "sense": "spiritual_truesight",
+     "range_ft": 30,
+     "duration": "special"
     },
     {
      "type": "ends_if_incapacitated",
-     "applies_to": "self",
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
+     "applies_to": "self"
     }
    ],
    "modifier": {
@@ -667,7 +670,7 @@
     "kind": "special",
     "text": "The scene"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -698,43 +701,46 @@
         "follows_owner": true,
         "holds_marks": [
          "Resonance"
+        ],
+        "name": "Personal Domain",
+        "inside": [
+         {
+          "id": "anchored_allies",
+          "who": "ally",
+          "name": "Anchored Allies",
+          "reading": "Advantage on Intelligence, Wisdom and Charisma saving throws against being Charmed or Frightened, possession, dream intrusion, memory tampering and soul displacement",
+          "rule": {
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "charmed",
+             "frightened",
+             "category:possession",
+             "category:dream_intrusion",
+             "category:spiritual_contamination",
+             "identity",
+             "memory"
+            ],
+            "abilities": [
+             "INT",
+             "WIS",
+             "CHA"
+            ]
+           }
+          }
+         }
         ]
        },
        {
-        "roll_target": {
-         "kind": "save",
-         "next": false,
-         "against": [
-          "charmed",
-          "frightened"
-         ],
-         "abilities": [
-          "INT",
-          "WIS",
-          "CHA"
-         ],
-         "preview": {
-          "kind": "save",
-          "group": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
-         },
-         "inside": {
-          "saves": [
-           "INT",
-           "WIS",
-           "CHA"
-          ]
-         }
-        },
-        "type": "advantage",
-        "applies_to": "ally",
-        "distance_ft": 0,
-        "duration": "special",
-        "on": "Advantage on INT, WIS, and CHA saves against Charmed, Frightened, possession, dream intrusion, memory tampering, and soul displacement"
+        "type": "gain_sense",
+        "applies_to": "self",
+        "sense": "spiritual_truesight",
+        "range_ft": 60,
+        "duration": "special"
        },
        {
         "type": "ends_if_incapacitated",
-        "applies_to": "self",
-        "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:120"
+        "applies_to": "self"
        }
       ]
      }
@@ -975,8 +981,42 @@
      "duration": {
       "kind": "minutes",
       "amount": 10
+     }
+    },
+    {
+     "type": "bound_object",
+     "name": "Unconscious body",
+     "kind": "body",
+     "material": "flesh",
+     "ac": "10",
+     "hp": "1",
+     "applies_to": "self",
+     "guards": [
+      "state.astral_projection"
+     ],
+     "shares_hp": true
+    },
+    {
+     "type": "creature_bar",
+     "applies_to": "self",
+     "bar": {
+      "attack": "any",
+      "saves": true
      },
-     "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:92"
+     "label": "Projected: it cannot attack or use hostile techniques",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
+    },
+    {
+     "type": "creature_passage",
+     "applies_to": "self",
+     "no_oa": "none",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
     },
     {
      "type": "on_event",
@@ -989,7 +1029,9 @@
        "applies_to": "self",
        "conditions": [
         "invisible",
-        "state.astral_projection"
+        "state.astral_projection",
+        "bar",
+        "creature_passage"
        ],
        "select": "any",
        "count": "all"
@@ -1017,7 +1059,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "unless_state": "astral_projection",
    "while_active": [
     {
@@ -1033,10 +1075,31 @@
        "applies_to": "self",
        "conditions": [
         "invisible",
-        "state.astral_projection"
+        "state.astral_projection",
+        "bar",
+        "creature_passage"
        ],
        "select": "any",
        "count": "all"
+      }
+     ]
+    },
+    {
+     "name": "Pass Through Matter",
+     "state": "astral_projection",
+     "economy": "no_action",
+     "use_limit": "once per turn",
+     "range": {
+      "kind": "self"
+     },
+     "duration": {
+      "kind": "instant"
+     },
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 10
       }
      ]
     }
@@ -1096,8 +1159,7 @@
        "damage_types": [
         "psychic"
        ],
-       "duration": "until_start_of_your_next_turn",
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:136"
+       "duration": "until_start_of_your_next_turn"
       },
       {
        "type": "damage",
@@ -1110,10 +1172,23 @@
        "formula": "none",
        "damage_types": [
         "psychic"
-       ],
-       "evidence": "APP/authority/bible/01_cultivators_handbook/06_spirit_awakening.md:136"
+       ]
       }
      ]
+    },
+    {
+     "type": "state",
+     "name": "soul_splitting",
+     "applies_to": "self",
+     "duration": "special",
+     "label": "Soul Splitting: Path features may start from your Soul Fragment",
+     "lends_origin": {
+      "type": "origin_choice",
+      "summon": "soul_fragment",
+      "of": [
+       "path_feature"
+      ]
+     }
     }
    ],
    "options": [],
@@ -1417,15 +1492,21 @@
    "effects": [
     {
      "type": "gain_sense",
+     "applies_to": "self",
      "sense": "truesight",
-     "range_ft": 60,
-     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:114"
+     "range_ft": 60
     },
     {
      "type": "gain_sense",
+     "applies_to": "self",
      "sense": "qi_sensing",
-     "range_ft": 120,
-     "evidence": "APP/authority/bible/01_cultivators_handbook/05_qi_cultivation.md:114"
+     "range_ft": 120
+    },
+    {
+     "type": "gain_sense",
+     "applies_to": "self",
+     "sense": "barrier_sight",
+     "range_ft": 30
     }
    ],
    "modifier": null,
@@ -1448,7 +1529,43 @@
     "amount": 1,
     "concentration": false,
     "kind": "hours"
-   }
+   },
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.path.qi_cultivation.feature.nine_heavens_gaze"
+     ],
+     "from_cl": 20,
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "initiative",
+       "by": "self",
+       "effects": [
+        {
+         "type": "gain_sense",
+         "applies_to": "self",
+         "sense": "truesight",
+         "range_ft": 60
+        },
+        {
+         "type": "gain_sense",
+         "applies_to": "self",
+         "sense": "qi_sensing",
+         "range_ft": 120
+        },
+        {
+         "type": "gain_sense",
+         "applies_to": "self",
+         "sense": "barrier_sight",
+         "range_ft": 30
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.path.qi_cultivation.feature.perfected_golden_core": {
    "text_sha256": "3f42905e996b5c0e3d6654d2a3859cebeb9d76ea354a0060960c1c6230a22964",

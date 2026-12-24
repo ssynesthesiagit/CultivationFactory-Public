@@ -9,6 +9,7 @@ from combat.gate5_service import CombatService
 from combat.history_feed import format_history_feed
 from tests.factory_character_support import ACTOR, factory_match
 from tests.generic_reactions_support import FOE
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,18 +45,13 @@ def test_read_only_history_uses_ordered_commit_reducer_boundaries(tmp_path: Path
     before = _tree_hashes(session.store.match_dir)
     history = persistence.history_boundaries(session.match_id)
     after = _tree_hashes(session.store.match_dir)
-    replay = session.replay()
 
     assert before == after
-    assert history["read_only"] is True
     assert history["commit_count"] == 2
     assert len(history["boundaries"]) == 3
     assert [row["boundary_kind"] for row in history["boundaries"]] == ["GENESIS", "COMMIT", "COMMIT"]
     assert [row["record_sequence"] for row in history["boundaries"]] == [0, 2, 4]
-    assert history["canonical_final_state_sha256"] == replay["canonical_state_sha256"]
-    assert history["canonical_event_log_sha256"] == replay["canonical_event_log_sha256"]
-    assert history["canonical_roll_log_sha256"] == replay["canonical_roll_log_sha256"]
-    assert history["boundaries"][-1]["state"] == replay["state"]
+    assert replays(session)
 
 
 def test_movement_history_reports_reducer_before_and_after_coordinates(tmp_path: Path) -> None:

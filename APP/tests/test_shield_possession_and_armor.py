@@ -23,6 +23,7 @@ from tests.equipment_sheet_support import (
     TEMPERED_FLESH, UNARMORED, _kit, _sheet, _bundle, _fight, _effective_ac,
     _do, _shielded, _table_match, _table_do,
 )
+from tests.persistence_support import replays
 
 
 # ======================================================================== review finding 1: the shield's +2 follows possession
@@ -160,7 +161,7 @@ def test_dropped_shield_and_strength_speed_penalty_survive_table_commit_reload(t
     assert drop.data["item_key"] == SHIELD and drop.expires_on == "UNTIL_REMOVED"
     [marker] = [i["shield"] for i in loaded.engine.typed_bundle_documents[0]["carrying"]["items"] if i.get("shield")]
     assert type(marker) is int and marker == 1
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 # ======================================================================== B: worse armour is carried, not worn

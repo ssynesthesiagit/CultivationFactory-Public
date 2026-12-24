@@ -319,7 +319,8 @@ def _remove(frame):
 
 @contextmanager
 def resolving_defenses(engine, spec):
-    """Apply only this attack's AC until its resolver returns or unwinds."""
+    """Apply only this attack's AC until its resolver returns or unwinds; a damage reduction held for it ends with it."""
+    from .condition_requirements import remove_instance
     parents = [frame for frame in _SCOPES.get() if frame[0] is engine and frame[2]]
     for parent in parents:
         _remove(parent)
@@ -330,6 +331,9 @@ def resolving_defenses(engine, spec):
         yield
     finally:
         _remove(frame)
+        for who, key in spec.get("attack_only_held", []):
+            if key in engine.state.actors[who].conditions:
+                remove_instance(engine, engine.state.actors[who], key, "ATTACK_SCOPE_ENDED")
         _SCOPES.reset(token)
         for parent in parents:
             _install(parent)

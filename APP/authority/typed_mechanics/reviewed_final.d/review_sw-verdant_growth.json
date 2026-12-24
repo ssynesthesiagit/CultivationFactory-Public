@@ -2062,7 +2062,27 @@
   },
   "tianxia.talent.void.cost_denying_needle_barrier_gnaw": {
    "text_sha256": "1c1f64e08d1bfb7e252544f7c0397aa34e11d9282e4a30262abb26a84c1c9aed",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "of": [
+      "TAL_VOID_VOID_NEEDLE"
+     ],
+     "kinds": [
+      "construct"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",

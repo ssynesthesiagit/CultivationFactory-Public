@@ -115,21 +115,34 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
     """"Move up to 10 feet into an open space adjacent to the ally and become the attack's target instead" (Interpose).
 
     ``move_ft`` is how far the reactor may step for it; without one it takes the attack where it stands. It is offered
-    only from a space where the attack can still reach it. A computer fighter takes the blow for a weaker ally only.
-    With ``summon`` the target's own nearest creature of that group within ``within_ft`` changes places with it instead."""
+    only from a space where the attack can still reach it. A computer fighter takes the blow for a weaker ally only,
+    never for a summoned body.
+    With ``onto`` "another" the attack goes to a foe of the reactor's instead.
+    With ``summon`` the target's own nearest creature of that group within ``within_ft`` changes places with it instead;
+    ``destroyed``: that creature is gone once the attack is over, hit or miss (typed_reactions.after_d20)."""
     from . import summons, typed_reactions as reactions
+    from .activation_settlement import known_level
     from .typed_executor import commit_reaction_walk, reaction_walks
 
     spec, range_ft = context["attack_spec"], context.get("range_ft")
     declared = {**spec, "range_ft": range_ft, "source_definition_id": context.get("source_id")}
+    # "not_redirected": a creature of lower Cultivation Level cannot take this attack for another
+    level = known_level(engine, attacker) if any(row.get("not_redirected") for row in reactions._typed(engine, context.get("source_id")).get("effects") or ()) else 0
     for bystander, row in reactions.ally_attacked_rows(engine, ally, attacker, declared, takes_the_attack=True):
+        if (known_level(engine, bystander) or 0) < level:
+            continue
         step = next(effect for effect in row["effects"] if effect.get("type") == "redirect_attack")
-        taker = summons.nearest(engine, bystander, step["summon"], ally, step.get("within_ft")) if step.get("summon") else bystander
+        if step.get("onto") == "another":  # "redirect it into another legal target in range": of the reactor's choice
+            others = sorted((foe for foe in engine.state.actors.values() if foe is not ally and foe.team_id != bystander.team_id
+                             and legal_target(engine, attacker, foe, range_ft)), key=lambda foe: (foe.current_hp, foe.entity_id))
+            taker = others[0] if others else None
+        else:
+            taker = summons.nearest(engine, bystander, step["summon"], ally, step.get("within_ft")) if step.get("summon") else bystander
         if taker is None:
             continue
         stood = bystander.position
         walks = reaction_walks(engine, bystander, int(step.get("move_ft") or 0))
-        path = [stood] if step.get("summon") else None
+        path = [stood] if taker is not bystander else None
         for square in walks if path is None else ():
             bystander.position = square
             if (legal_target(engine, attacker, bystander, range_ft)
@@ -137,7 +150,8 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
                 path = walks[square]
                 break
         bystander.position = stood
-        if path is None or (taker is bystander and not reactions._asking(engine, bystander, row) and bystander.current_hp <= ally.current_hp):
+        if path is None or (taker is bystander and not reactions._asking(engine, bystander, row)
+                            and (not ally.primary_combatant or bystander.current_hp <= ally.current_hp)):
             continue
         if not reactions._consent(engine, row, bystander, "ATTACK_DECLARED", trigger={
                 "actor_id": attacker.entity_id, "target_id": ally.entity_id, "source_id": context.get("source_id")}):
@@ -155,6 +169,8 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
                                            intent, protects=ally, recipient=taker, attack_spec=spec)
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(attacker.entity_id,),
                                  payload={"checkpoint": "ATTACK_DECLARED", "protects": ally.entity_id})
+            if step.get("destroyed"):
+                taker.summon["destroyed_by_attack"] = True
             return {"source_id": row["feature_id"], "target_id": taker.entity_id}
     return None
 
@@ -185,6 +201,18 @@ def answerable(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any], r
     """False for an answer that only turns the attack when there is nobody to turn it on."""
     return all(effect.get("otherwise") or turn_targets(engine, reactor, attacker, spec, effect)
                for effect in row.get("effects") or [] if effect.get("type") == "redirect_miss")
+
+
+def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
+    """The attack that hit its user strikes this creature instead, with the same roll, if it could have been aimed at it."""
+    engine, spec = ctx.engine, ctx.typed["triggering_attack_spec"]
+    attacker = engine.state.actors[ctx.typed["triggering_source_id"]]
+    if spec.get("turned") or not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):
+        return
+    engine._typed_negated = {*engine._typed_negated, (attacker.entity_id, ctx.actor.entity_id)}
+    spec["turned_on"] = {**effect, "foes": [ctx.target.entity_id]}
+    engine._append_event("ATTACK_RETARGETED", ctx.source, actor_id=attacker.entity_id, target_ids=(ctx.target.entity_id,),
+        payload={"original_target_id": ctx.actor.entity_id, "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})
 
 
 def redirect_miss(ctx: Any, effect: dict[str, Any]) -> None:

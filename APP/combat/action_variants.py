@@ -172,7 +172,7 @@ def attacks_of(engine: Any, actor: Any) -> int:
 
 
 def rest_of_the_attack_action(info: dict[str, Any]) -> list[Any] | None:
-    explicit = any(action.owner_id == info["actor_id"] and action.parameters.get("replaces_attack") == 1
+    explicit = any(action.owner_id == info["actor_id"] and action.parameters.get("replaces_attack")
                    for action in info.get("actions") or [])
     if _attacks(info.get("passives")) <= 1 or not (explicit or special_ids() & set(info["owned_ids"])):
         return None
@@ -240,13 +240,13 @@ def is_continuation(parameters: dict) -> bool:
 def _special(action: Any) -> bool:
     params = getattr(action, "parameters", None) or {}
     if "replaces_attack" in params:
-        return params["replaces_attack"] == 1
+        return bool(params["replaces_attack"])
     typed = params.get("typed") or {}
     return str(typed.get("option_of") or typed.get("source") or "") in special_ids()
 
 
 def _slots(action: Any) -> int:
-    """A talent keeps its printed attack count; a non-strike maneuver replaces one."""
+    """A talent keeps its printed attack count; a non-strike maneuver replaces one, or as many as its record says."""
     typed = (action.parameters or {}).get("typed") or {}
     cl = int((typed.get("numbers") or {}).get("cl") or 1)
     total = 0
@@ -259,7 +259,7 @@ def _slots(action: Any) -> int:
                 count = int(scaled)
                 break
         total += count
-    return max(1, total)
+    return max(1, total, int((action.parameters or {}).get("replaces_attack") or 1))
 
 
 def forgo_rest(engine: Any, actor: Any, action: Any) -> int:

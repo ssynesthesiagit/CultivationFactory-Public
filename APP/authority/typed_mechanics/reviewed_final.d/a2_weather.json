@@ -1582,69 +1582,7 @@
      ],
      "subject": [
       "inside wind weather",
-      "inside rain weather"
-     ],
-     "limit": "once_per_round",
-     "effects": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "damage_types": [
-        "thunder"
-       ]
-      },
-      {
-       "type": "if_target_state",
-       "states": [
-        "severity 2"
-       ],
-       "effects": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 2,
-          "sides": 6
-         },
-         "damage_types": [
-          "thunder"
-         ]
-        }
-       ]
-      },
-      {
-       "type": "if_target_state",
-       "states": [
-        "severity 3"
-       ],
-       "effects": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 2,
-          "sides": 6
-         },
-         "damage_types": [
-          "thunder"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "creature_save_failed",
-     "by": "self",
-     "on": "enemy",
-     "aspects": [
-      "tianxia.aspect.weather"
-     ],
-     "subject": [
-      "inside wind weather",
-      "inside dry weather"
+      "inside rain weather|inside dry weather"
      ],
      "limit": "once_per_round",
      "effects": [

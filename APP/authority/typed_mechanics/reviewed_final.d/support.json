@@ -809,35 +809,35 @@
    "text_sha256": "6419a0cd6332b08c08fd127632e7acaa3182f7129c63ddaa093dfd7bdfbf1035",
    "effects": [
     {
-     "type": "granted_weapon_attack"
+     "type": "granted_weapon_attack",
+     "at": "target"
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed",
-    "trigger": "A Beast Ally succeeds on a Grapple or Shove",
-    "trigger_events": [
-     {
-      "kind": "ally_grapple_succeeded"
-     }
-    ],
-    "trigger_qualifiers": {
-     "includes_self": false,
-     "min_move_ft": 0,
-     "movement_measure": null,
-     "once": null,
-     "reactor_hears": false,
-     "requires_resource": null,
-     "requires_zone_los": null
-    },
+    "trigger": "A Beast Ally hits, Grapples or Shoves a foe you can strike",
+    "trigger_events": null,
+    "trigger_qualifiers": null,
     "modifies": null,
-    "trigger_reading": {
-     "kind": "ally_grapple_succeeded",
-     "where": {
-      "by": "beast_ally"
+    "trigger_reading": [
+     {
+      "kind": "creature_hit",
+      "where": {
+       "by": "beast_ally",
+       "on": "enemy"
+      },
+      "range_ft": 600
+     },
+     {
+      "kind": "ally_grapple_succeeded",
+      "where": {
+       "by": "beast_ally"
+      },
+      "range_ft": 600
      }
-    }
+    ]
    },
    "cost": null,
    "duration": {
@@ -845,9 +845,12 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null,
-   "range": null,
+   "range": {
+    "kind": "feet",
+    "feet": 600
+   },
    "area": null,
    "modifier": null,
    "options": null,

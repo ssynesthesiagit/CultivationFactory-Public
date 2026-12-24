@@ -17,6 +17,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.generic_reactions_support import FOE as SHARED_FOE, foe_bundle
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 OWNER, ALLY, FOE, SECOND = [FACTORY_ACTOR_PREFIX + "mmx89-" + name
                             for name in ("owner", "ally", "foe", "second")]
@@ -127,8 +128,7 @@ def verify_reload(combat, table, mid):
     current = session.engine.state.model_dump(mode="json")
     fresh = CombatService(combat.source_root, combat.userdata_root)._load_session(mid)
     assert fresh.engine.state.model_dump(mode="json") == current
-    assert session.verify()["status"] == "PASS"
-    assert session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     assert table.state(mid)["match_id"] == mid
 
 

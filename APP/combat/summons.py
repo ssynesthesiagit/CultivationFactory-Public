@@ -106,6 +106,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             # An improvement attack its owner must command this round (Animated Shadow: the lurk's strike
             # is made "on your Bonus Action"): combat/action_legality withholds it until the command lands.
             parameters["summon_requires_command"] = str(attack["requires_command"])
+        if attack.get("requires_state"):  # only while it is in that state ("becomes Large with a reach of 10 feet")
+            parameters["requires_condition"] = "condition:typed.state." + attack["requires_state"]
         variants = [(f"action:typed.{tag}.attack{index}", attack["name"], parameters)]
         if attack.get("bloodied_dice"):
             # "Below half HP, this damage becomes 2d8 + your key ability modifier" (Painted Formation)
@@ -158,6 +160,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         reactions.append({"block": "generic", "feature_id": f"summon.{group}.innate_reaction", "name": innate["name"],
                           "kind": innate["kind"], "costs": [], "range_ft": int(innate.get("range_ft") or 5),
                           "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]}, "free": bool(innate.get("free")),
+                          **({"where": innate["where"]} if innate.get("where") else {}),
                           "effects": innate["effects"]})
     catalog = list(actions)
     attacks = [row for row in actions if row.target_kind == "HOSTILE_ENTITY"]
@@ -212,7 +215,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         entity_id=entity_id, display_name=creature["name"], team_id="team:factory", primary_combatant=False, owner_id=owner_id,
         creature_types=printed_creature_types(creature),
         **({"size_category": str(creature["size_category"]).capitalize()} if creature.get("size_category") else {}),
-        armor_class=ac, maximum_hp=hp, speed_ft=_value(creature.get("speed") or 30, names),
+        armor_class=ac, maximum_hp=hp, speed_ft=30 if creature.get("speed") == "owner" else _value(creature.get("speed") or 30, names),
         fly_speed_ft=int(creature.get("fly_speed_ft") or 0), climb_speed_ft=int(creature.get("climb_speed_ft") or 0),
         swim_speed_ft=int(creature.get("swim_speed_ft") or 0), burrow_speed_ft=int(creature.get("burrow_speed_ft") or 0),
         hover=bool(creature.get("hover")), initiative_bonus=mods["DEX"],
@@ -245,6 +248,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    # assets created by your Way of Death talents"); unlike a family, all of them may be out at once.
                    **({"command_group": source["command_group"], "command_group_name": source.get("command_group_name") or source["command_group"]}
                       if source.get("command_group") else {}),
+                   **({"walks_like_owner": True} if creature.get("speed") == "owner" else {}),
                    "command": source.get("command", "bonus_action"), "command_range_ft": int(source.get("command_range_ft") or 60) + sum(_value(row.get("command_range_ft") or 0, names) for row in extra),
                    **({"attack_command": attack_command} if attack_command else {}),
                    "range_ft": int(source.get("range_ft") or 30), "concentration": bool(source.get("concentration")),
@@ -253,6 +257,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    # 'lifetime'; read by combat/gate2_engine.py). A string, so it travels with ActorState.summon
                    # through commit/reload. Absent = the creature keeps the lifetime its own printed text already gives.
                    **({"lifetime": str(source["lifetime"])} if source.get("lifetime") else {}),
+                   **({"one_hp_pool": True} if source.get("one_hp_pool") else {}),  # several bodies, one pool of Hit Points
                    **({"kin": source["kin"]} if source.get("kin") else {}),  # what other abilities call it: "beast_ally", "spirit"
                    **({"counts_as": source["counts_as"]} if source.get("counts_as") else {}),  # "counts as your Shadow Anchor"
                    # "Bonus Action commands 2 Swords", and the AC those left uncommanded give while they orbit their owner.
@@ -495,7 +500,7 @@ def _free_anchor_near(engine: Any, anchor: Position, actors: dict[str, ActorStat
                     engine.grid.terrain_at((cx, cy, z - 1), "BLOCKED") for cx, cy in cells)):
                 continue
             distance = engine.grid.distance_ft(anchor, candidate)
-            if (distance == 0 and around is None) or (within_ft is not None and distance > within_ft):
+            if (distance == 0 and around is None and within_ft != 0) or (within_ft is not None and distance > within_ft):
                 continue
             key = (distance, engine.grid.distance_ft(candidate, toward) if toward is not None else 0, y, x, z)
             if best is None or key < best[0]:
@@ -524,6 +529,13 @@ def never_entered_play(actor: Any) -> bool:
     return isinstance(summon, dict) and summon.get("status") == "waiting"
 
 
+def unled(engine: Any, owner: ActorState, creature: ActorState) -> bool:
+    """Whether the creature its summoner brought no longer answers to them: it fights for another side, or for nobody (rule "no_master")."""
+    from .typed_executor import condition_rules
+
+    return creature.team_id != owner.team_id or any(rule.get("no_master") for rule in condition_rules(creature))
+
+
 def of_group(engine: Any, owner: ActorState, creature: ActorState, group: str) -> bool:
     """Whether the creature is one of the owner's of this group, family, command group or ``kin`` (combat/rules/summons.json:
     "beast_ally", "spirit"). "mount" is whichever creature the owner rides, "pack" the owner and its Beast Allies."""
@@ -536,6 +548,8 @@ def of_group(engine: Any, owner: ActorState, creature: ActorState, group: str) -
 
         if any(bar.get("joins_side") and held.source_actor_id == owner.entity_id for _, held, bar in bars(creature)):
             return True
+    if creature.summon and creature.summon.get("owner") == owner.entity_id and unled(engine, owner, creature):
+        return False
     if group == "pack":
         return creature is owner or of_group(engine, owner, creature, "beast_ally")
     record = creature.summon or {}
@@ -570,8 +584,10 @@ def commandable(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     A creature away from the battlefield, or whose owner is (combat/ext/spatial_absence.command_reachable
     answers False), is out of the command. Otherwise the group's own reach decides.
     """
-    from .typed_executor import command_reachable
+    from .typed_executor import command_reachable, condition_rules
 
+    if any(rule.get("no_commands") for rule in condition_rules(owner, engine=engine)):
+        return []
     reach = [actor for actor in owned_by(engine, owner.entity_id, group)
              if actor.active and actor.summon["status"] == "present" and not actor.summon["commanded"]
              and engine._distance_actor_to_actor(owner, actor) <= int(actor.summon["command_range_ft"])]
@@ -601,7 +617,8 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
     if record.get("moves_only"):
         actor.action_available = False
         return not record["commanded"]
-    if record["command"] == "free" or record["commanded"]:
+    owner = engine.state.actors[record["owner"]]
+    if actor.team_id != owner.team_id or (record["command"] == "free" or record["commanded"]) and not unled(engine, owner, actor):
         return False
     default_companion_movement(engine, actor)
     actor.action_available = False
@@ -610,6 +627,33 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
     engine._apply_condition(actor, "condition:core.dodge", COMMAND_SOURCE, actor.entity_id, expires_on="START_OF_SELF_NEXT_TURN")
     engine._append_event("COMPANION_DEFAULT_APPLIED", COMMAND_SOURCE, actor_id=actor.entity_id, payload={"behavior": "DODGE"})
     return True
+
+
+def one_pool(engine: Any, creature: ActorState) -> list[ActorState]:
+    """The other bodies that share this creature's Hit Points ("one_hp_pool" in summons.json)."""
+    record = creature.summon or {}
+    return [other for other in owned_by(engine, record["owner"], record["group"]) if other is not creature and other.active] if record.get("one_hp_pool") else []
+
+
+def struck_already(engine: Any, creature: ActorState, source_id: str, intent: Any) -> bool:
+    """Whether this area has harmed another body of the same pool in this use: it harms the pool once."""
+    from .typed_reactions import _typed
+
+    if intent is None or not one_pool(engine, creature) or not (_typed(engine, source_id).get("area") or {}).get("size_ft"):
+        return False
+    use = (intent.intent_id, source_id, creature.summon["owner"], creature.summon["group"])
+    before, engine._pool_struck = getattr(engine, "_pool_struck", None), use
+    return before == use
+
+
+def share_hp(engine: Any, creature: ActorState, source_id: str) -> None:
+    """The bodies of one pool stand at the Hit Points this one was left with, and fall together."""
+    for other in one_pool(engine, creature):
+        before, other.current_hp = other.current_hp, creature.current_hp
+        engine._append_event("HIT_POINTS_SET", source_id, actor_id=creature.summon["owner"], target_ids=(other.entity_id,),
+                             payload={"before": before, "after": other.current_hp})
+        if not other.current_hp:
+            engine._defeat(other, source_id)
 
 
 def on_defeat(engine: Any, target: ActorState) -> None:
@@ -626,7 +670,8 @@ def on_concentration_end(engine: Any, owner: ActorState, source_id: str, reason:
     for creature in owned_by(engine, owner.entity_id):
         record = creature.summon
         named = record["group"] == group if group else ("." + source_id.split("#", 1)[0]).endswith("." + record["source"])
-        if record["concentration"] and named and record["status"] == "present" and creature.active:
+        if (record["concentration"] and named or record.get("held_by") and source_id.split("#", 1)[0].endswith("." + record["held_by"])) \
+                and record["status"] == "present" and creature.active:
             _leave(engine, creature, "dismissed", reason)
 
 
@@ -663,13 +708,13 @@ def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
 
 def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Position | None = None,
            *, destination: Position | None = None, action: Any = None, beside: tuple[Position, int] | None = None,
-           duration: dict[str, Any] | None = None) -> list[str]:
+           duration: dict[str, Any] | None = None, held_by: str | None = None) -> list[str]:
     """Bring the group's creatures onto the map beside the summoner (toward ``near``, e.g. the nearest foe), or within
-    ``beside`` = (that place, feet), fresh.
+    ``beside`` = (that place, feet), fresh. ``held_by``: the ability whose Concentration keeps it here ("it disappears when Paper Heaven ends").
     Calling one that is already out calls it again ("only one Painted Beast may be active at a time")."""
     arrived: list[str] = []
     for creature in called(engine, owner, group):
-        if destination is not None:
+        if destination is not None and not arrived:
             from .cell_placement import legal
             if action is None or not legal(engine, owner, action, destination):
                 engine._append_event('SUMMON_BLOCKED', source_id, actor_id=owner.entity_id,
@@ -682,8 +727,8 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
         was_active = creature.active
         if creature.active:
             creature.active = False  # re-placed below, anywhere in range
-        spot = destination if destination is not None else _free_anchor_near(
-            engine, beside[0] if beside else owner.position, engine.state.actors, engine._footprint(creature),
+        spot = destination if destination is not None and not arrived else _free_anchor_near(  # the others of a group stand beside the first
+            engine, beside[0] if beside else destination or owner.position, engine.state.actors, engine._footprint(creature),
             toward=near, within_ft=beside[1] if beside else int(record["range_ft"]))
         if spot is None:
             creature.active = was_active
@@ -713,6 +758,11 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
         creature.action_available = creature.bonus_action_available = False  # it acts on its own turn, after this one
         creature.movement_remaining_ft = 0
         record.update(status="present", commanded=False)
+        record.pop("held_by", None)
+        if held_by:
+            record["held_by"] = held_by
+        if record.get("walks_like_owner"):
+            creature.speed_ft = owner.speed_ft
         # The approved h64 rider's lifetime data. Boundary consumption lives in
         # one plug-in; no late on_turn_start sweep remains here.
         form = engine.action_catalog.get(source_id)

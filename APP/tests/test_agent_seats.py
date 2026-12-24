@@ -11,6 +11,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT
 from tests.test_hunt5_player_choices import fixture, FOE, PLAYER
+from tests.persistence_support import replays
 
 
 class FakeProvider:
@@ -86,7 +87,7 @@ def test_one_call_plans_and_plays_a_whole_turn(tmp_path):
     assert len(fake.prompts) == 1
     assert runner.decisions(mid)[0]["tokens"] == {"total_tokens": 12}
     session = combat._load_session(mid)
-    assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
 
 
 
@@ -110,7 +111,7 @@ def test_deadline_uses_builtin_pick_without_waiting_for_provider(tmp_path):
     assert row["chosen"] == [row["built_in_pick"]]
     assert "built-in AI chose" in row["text"]
     assert row["latency_ms"] < 1000
-    assert combat._load_session(mid).verify()["status"] == "PASS"
+    assert replays(combat._load_session(mid))
 
 
 def test_seat_modes_survive_service_reload_and_never_store_credentials(tmp_path, monkeypatch):
@@ -178,7 +179,7 @@ def test_invalid_reply_falls_back_through_legality(tmp_path, bad):
     runner.set_seat(mid, FOE, "MODEL", "fake")
     assert runner.drive(mid, max_steps=1) == 1
     assert next(r for r in runner.decisions(mid) if r["kind"] == "TURN")["fallback"]
-    assert combat._load_session(mid).verify()["status"] == "PASS"
+    assert replays(combat._load_session(mid))
 
 
 def test_background_provider_never_blocks_refresh_or_runs_on_request_thread(tmp_path):
@@ -206,7 +207,7 @@ def test_background_provider_never_blocks_refresh_or_runs_on_request_thread(tmp_
         release.set()
         worker.join(10)
     assert not worker.is_alive()
-    assert combat._load_session(mid).verify()["status"] == "PASS"
+    assert replays(combat._load_session(mid))
 
 
 def test_unassigned_driver_is_byte_identical_and_does_not_schedule(tmp_path):
@@ -349,7 +350,7 @@ def test_inactive_model_slot_advances_after_reload_without_changing_seat(tmp_pat
     assert runner.seats(mid)[OWNER] == {"control": "MODEL", "provider_id": "fake"}
     assert not fake.prompts
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 
@@ -453,4 +454,4 @@ def test_a_commit_while_the_model_thinks_is_never_overwritten_the_model_decides_
     steps = [r for r in rows if r.get("kind") == "STEP"]
     assert steps and all(r["state_version"] >= versions[1] for r in steps)       # nothing from the old state applied
     session = combat._load_session(mid)
-    assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)

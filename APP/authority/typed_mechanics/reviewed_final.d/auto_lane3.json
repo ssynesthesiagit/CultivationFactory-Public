@@ -146,7 +146,7 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 30
+    "feet": 5
    },
    "cost": [
     [
@@ -157,17 +157,21 @@
      }
     ]
    ],
-   "use_limit": "text:once per scene",
+   "use_limit": "once_per_scene",
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": [
     {
-     "label": "Return the Living (10d8 Force)",
+     "label": "Return the Living",
      "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+      },
       {
        "type": "healing",
        "applies_to": "target",
@@ -176,7 +180,7 @@
       {
        "type": "gain_resource",
        "applies_to": "target",
-       "resource_id": "resource:core.qi",
+       "resource_id": "cp",
        "formula": "double_pb"
       },
       {
@@ -197,7 +201,7 @@
       {
        "type": "remove_condition",
        "applies_to": "target",
-       "condition": "paralyzed"
+       "condition": "diseased"
       },
       {
        "type": "remove_condition",
@@ -207,128 +211,46 @@
       {
        "type": "remove_condition",
        "applies_to": "target",
-       "condition": "prone"
-      },
-      {
-       "type": "damage_reduction",
-       "applies_to": "target",
-       "formula": "double_pb",
-       "once_per_round": true,
-       "duration": "one_minute"
+       "condition": "paralyzed"
       },
       {
        "type": "remove_condition",
        "applies_to": "target",
-       "condition": "diseased"
+       "condition": "prone"
       },
       {
        "type": "end_effect",
        "applies_to": "target",
-       "select": "harmful",
        "count": 1,
        "choose_instance": true,
-       "by_cl_gap": [
-        [
-         0,
-         "end"
-        ],
-        [
-         -20,
-         1
-        ]
-       ]
+       "categories": [
+        "maximum"
+       ],
+       "source_cl_at_most_mine": true
       },
       {
-       "type": "movement",
+       "type": "end_effect",
        "applies_to": "target",
-       "distance_ft": 10,
-       "no_opportunity_attacks": true
+       "count": 1,
+       "choose_instance": true,
+       "categories": [
+        "cultivation"
+       ],
+       "source_cl_at_most_mine": true
       },
       {
-       "type": "damage",
-       "applies_to": "self",
-       "dice": {
-        "count": 10,
-        "sides": 8
+       "type": "end_effect",
+       "applies_to": "target",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Cultivation Check",
+        "default_dc": 15
        },
-       "damage_types": [
-        "force"
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Return the Living (2 Exhaustion)",
-     "effects": [
-      {
-       "type": "healing",
-       "applies_to": "target",
-       "max_hp_divisor": 2
-      },
-      {
-       "type": "gain_resource",
-       "applies_to": "target",
-       "resource_id": "resource:core.qi",
-       "formula": "double_pb"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "charmed"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "frightened"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "poisoned"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "paralyzed"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "bleeding"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "prone"
-      },
-      {
-       "type": "damage_reduction",
-       "applies_to": "target",
-       "formula": "double_pb",
-       "once_per_round": true,
-       "duration": "one_minute"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "diseased"
-      },
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "select": "harmful",
-       "count": 1,
-       "choose_instance": true,
-       "by_cl_gap": [
-        [
-         0,
-         "end"
-        ],
-        [
-         -20,
-         1
-        ]
-       ]
+       "on_success": "suppress",
+       "success_rounds": 10,
+       "on_failure": "suppress",
+       "source_cl_at_most_mine": false
       },
       {
        "type": "movement",
@@ -337,167 +259,355 @@
        "no_opportunity_attacks": true
       },
       {
-       "type": "exhaustion",
-       "applies_to": "self",
-       "amount": 2
-      }
-     ]
-    },
-    {
-     "label": "Return the Living (record the other price)",
-     "effects": [
-      {
-       "type": "healing",
+       "type": "state",
+       "name": "nine_needles_field",
+       "label": "Nine Needles Field",
        "applies_to": "target",
-       "max_hp_divisor": 2
-      },
-      {
-       "type": "gain_resource",
-       "applies_to": "target",
-       "resource_id": "resource:core.qi",
-       "formula": "double_pb"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "charmed"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "frightened"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "poisoned"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "paralyzed"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "bleeding"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "prone"
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "target",
-       "condition": "diseased"
-      },
-      {
-       "type": "end_effect",
-       "applies_to": "target",
-       "select": "harmful",
-       "count": 1,
-       "choose_instance": true,
-       "by_cl_gap": [
-        [
-         0,
-         "end"
+       "duration": "one_minute",
+       "harmful": false,
+       "rule": {
+        "death_save_mode": {
+         "mode": "ADVANTAGE"
+        },
+        "condition_immunities_below": [
+         "possessed",
+         "no_cp_regain"
         ],
-        [
-         -20,
-         1
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "double_pb",
+          "once_per_round": true
+         }
         ]
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "Physician's Burden",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lose maximum Qi equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "resource_capacity",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "bonus": "double_pb",
+           "lose": true,
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Gain 2 levels of Exhaustion",
+         "effects": [
+          {
+           "type": "exhaustion",
+           "applies_to": "self",
+           "amount": 2
+          }
+         ]
+        },
+        {
+         "label": "Take 10d8 Force damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "self",
+           "damage_types": [
+            "force"
+           ],
+           "unreducible": true,
+           "dice": {
+            "count": 10,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "label": "A Hidden Meridian Injury: lose maximum Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "resource_capacity",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "bonus": "pb",
+           "lose": true,
+           "duration": "until_removed"
+          }
+         ]
+        }
        ]
-      },
-      {
-       "type": "movement",
-       "applies_to": "target",
-       "distance_ft": 10,
-       "no_opportunity_attacks": true
-      },
-      {
-       "type": "damage_reduction",
-       "applies_to": "target",
-       "formula": "double_pb",
-       "once_per_round": true,
-       "duration": "one_minute"
       }
      ]
     },
     {
-     "label": "Call Back the Dead (10d8 Force)",
+     "label": "Call Back the Recently Dead",
+     "target": {
+      "kind": "any_creature",
+      "count": 1,
+      "text": "A creature that died in this fight"
+     },
      "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+      },
       {
        "type": "soul_return",
        "applies_to": "target",
-       "exhaustion": 2,
        "max_hp_divisor": 4,
-       "minute_gate": false,
+       "exhaustion": 2,
        "within": "scene"
+      },
+      {
+       "type": "spend_resource",
+       "applies_to": "target",
+       "resource_id": "cp",
+       "flat": 99
       },
       {
        "type": "gain_resource",
        "applies_to": "target",
-       "resource_id": "resource:core.qi",
+       "resource_id": "cp",
        "formula": "pb"
       },
       {
-       "type": "damage",
-       "applies_to": "self",
-       "dice": {
-        "count": 10,
-        "sides": 8
+       "type": "state",
+       "name": "heaven_returned_injury",
+       "label": "Heaven-Returned Injury",
+       "applies_to": "target",
+       "duration": "until_removed",
+       "maximum_hp": {
+        "formula": "double_pb",
+        "lose": true
+       }
+      },
+      {
+       "type": "resource_capacity",
+       "applies_to": "target",
+       "resource_id": "cp",
+       "bonus": "pb",
+       "lose": true,
+       "duration": "until_removed"
+      },
+      {
+       "type": "state",
+       "name": "nine_needles_field",
+       "label": "Nine Needles Field",
+       "applies_to": "target",
+       "duration": "one_minute",
+       "harmful": false,
+       "rule": {
+        "death_save_mode": {
+         "mode": "ADVANTAGE"
+        },
+        "condition_immunities_below": [
+         "possessed",
+         "no_cp_regain"
+        ],
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "double_pb",
+          "once_per_round": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "Physician's Burden",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lose maximum Qi equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "resource_capacity",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "bonus": "double_pb",
+           "lose": true,
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Gain 2 levels of Exhaustion",
+         "effects": [
+          {
+           "type": "exhaustion",
+           "applies_to": "self",
+           "amount": 2
+          }
+         ]
+        },
+        {
+         "label": "Take 10d8 Force damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "self",
+           "damage_types": [
+            "force"
+           ],
+           "unreducible": true,
+           "dice": {
+            "count": 10,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "label": "A Hidden Meridian Injury: lose maximum Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "resource_capacity",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "bonus": "pb",
+           "lose": true,
+           "duration": "until_removed"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Rebuild the Ruined Cultivator",
+     "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "count": "all",
+       "choose_instance": false,
+       "categories": [
+        "cultivation",
+        "maximum"
+       ],
+       "source_cl_at_most_mine": true
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Cultivation Check",
+        "default_dc": 15
        },
-       "damage_types": [
-        "force"
+       "on_success": "suppress",
+       "success_rounds": 10,
+       "on_failure": "suppress",
+       "source_cl_at_most_mine": false,
+       "categories": [
+        "cultivation",
+        "maximum"
        ]
-      }
-     ]
-    },
-    {
-     "label": "Call Back the Dead (2 Exhaustion)",
-     "effects": [
-      {
-       "type": "soul_return",
-       "applies_to": "target",
-       "exhaustion": 2,
-       "max_hp_divisor": 4,
-       "minute_gate": false,
-       "within": "scene"
       },
       {
-       "type": "gain_resource",
+       "type": "state",
+       "name": "nine_needles_field",
+       "label": "Nine Needles Field",
        "applies_to": "target",
-       "resource_id": "resource:core.qi",
-       "formula": "pb"
+       "duration": "one_minute",
+       "harmful": false,
+       "rule": {
+        "death_save_mode": {
+         "mode": "ADVANTAGE"
+        },
+        "condition_immunities_below": [
+         "possessed",
+         "no_cp_regain"
+        ],
+        "damage_resistance_rules": [
+         {
+          "kind": "reduction",
+          "amount": "double_pb",
+          "once_per_round": true
+         }
+        ]
+       }
       },
       {
-       "type": "exhaustion",
-       "applies_to": "self",
-       "amount": 2
-      }
-     ]
-    },
-    {
-     "label": "Call Back the Dead (record the other price)",
-     "effects": [
-      {
-       "type": "soul_return",
-       "applies_to": "target",
-       "exhaustion": 2,
-       "max_hp_divisor": 4,
-       "minute_gate": false,
-       "within": "scene"
-      },
-      {
-       "type": "gain_resource",
-       "applies_to": "target",
-       "resource_id": "resource:core.qi",
-       "formula": "pb"
+       "type": "choose_effects",
+       "name": "Physician's Burden",
+       "count": 1,
+       "options": [
+        {
+         "label": "Lose maximum Qi equal to twice your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "resource_capacity",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "bonus": "double_pb",
+           "lose": true,
+           "duration": "until_removed"
+          }
+         ]
+        },
+        {
+         "label": "Gain 2 levels of Exhaustion",
+         "effects": [
+          {
+           "type": "exhaustion",
+           "applies_to": "self",
+           "amount": 2
+          }
+         ]
+        },
+        {
+         "label": "Take 10d8 Force damage",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "self",
+           "damage_types": [
+            "force"
+           ],
+           "unreducible": true,
+           "dice": {
+            "count": 10,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "label": "A Hidden Meridian Injury: lose maximum Qi equal to your Proficiency Bonus",
+         "effects": [
+          {
+           "type": "resource_capacity",
+           "applies_to": "self",
+           "resource_id": "resource:core.qi",
+           "bonus": "pb",
+           "lose": true,
+           "duration": "until_removed"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
-   ]
+   ],
+   "target": {
+    "kind": "any_creature",
+    "count": 1,
+    "text": "One living creature, or yourself"
+   }
   }
  }
 }

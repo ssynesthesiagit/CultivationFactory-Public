@@ -276,7 +276,6 @@ class HistoricalBoundaryProjection(StrictModel):
     record_sequence: int | None = None
     transaction_id: str | None = None
     step_label: str
-    canonical_state_sha256: str | None = None
 
 
 class CombatPresentationProjection(StrictModel):
@@ -833,7 +832,6 @@ class CombatPresentationProjector:
                 record_sequence=boundary.get("record_sequence"),
                 transaction_id=boundary.get("transaction_id"),
                 step_label=str(boundary.get("step_label") or f"Historical step {boundary['boundary_index']}"),
-                canonical_state_sha256=boundary.get("canonical_state_sha256"),
             )
         return CombatPresentationProjection(
             match_id=match_id,

@@ -19,6 +19,10 @@ from typing import Any
 
 def remove_instance(ctx: Any, holder: Any, kind: str, key: str, item: Any) -> None:
     if kind == "condition":
+        from .typed_executor import removal_refused
+
+        if removal_refused(ctx):
+            return
         ctx.engine._remove_condition_instance(holder, key, ctx.source, actor_id=ctx.actor.entity_id,
             payload={"condition_id": item.condition_id, "instance_id": key, "reason": "ENDED"}, expected=item)
         if key not in holder.conditions:

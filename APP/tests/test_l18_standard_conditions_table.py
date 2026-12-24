@@ -7,6 +7,7 @@ from tests.h1_support import ROOT, sheet
 from tests.lock2_support import act
 from tests.placement_support import PLACEMENT_SQUARE, square_of
 from tests.tabletop_support import LEFT, RIGHT, table_fight
+from tests.persistence_support import replays
 
 
 def _commit(table, match_id, source, target=None):
@@ -58,8 +59,7 @@ def test_stunned_keeps_speed_and_movement_in_a_saved_table(tmp_path):
     assert any(c.condition_id == "condition:typed.stunned" for c in target.conditions.values())
     assert loaded.engine._effective_speed(target) == target.speed_ft
     assert state["menu"]["moves"], "Stunned must not remove legal movement"
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
@@ -112,5 +112,4 @@ def test_poisoned_grapple_escape_check_is_disadvantaged_after_reload(tmp_path):
               and e.source_definition_id and "escape" in e.source_definition_id]
     assert len(checks) == 1
     assert checks[0].payload["actor"]["mode"] == "DISADVANTAGE"
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

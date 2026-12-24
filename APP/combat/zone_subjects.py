@@ -7,6 +7,8 @@ def allowed(engine, zone, actor, spec):
     from .zones import terrain_triggers
     from .physiology import physiology_zone_recipient_allowed
 
+    if spec.get("exclude_owner") and actor.entity_id == zone.owner_id:  # "a chosen ally", never the user
+        return False
     if spec.get("while") or spec.get("unless"):  # a part of the area that works only while its owner is (not) in that state
         from .event_filters import _in_state
 

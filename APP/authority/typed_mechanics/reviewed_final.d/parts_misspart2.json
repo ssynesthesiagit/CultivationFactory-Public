@@ -904,10 +904,11 @@
   "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#ruinous_tread": {
    "text_sha256": "58cb152b3dcd721db6af19b6795ddeda802d3cb80db0690522cf5937c214b650",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "button": true
    },
    "cost": [],
    "range": {
@@ -922,10 +923,27 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "state",
+     "name": "ruinous_tread",
+     "label": "Ruinous Tread: the ground you walk off shatters",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "trail": {
+      "name": "Shattered ground",
+      "terrain": "shattered ground",
+      "difficult": "all",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:86",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "free": true
   },
   "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#alter_terrain": {
    "text_sha256": "fd8680e93992e667a9b6ecf74c1b334923f0edd7ef0ea586ab18dc6d406c73ec",
@@ -949,17 +967,41 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:87",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.berserker.shatter_earth_ruin"
+     ],
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Trenches and berms",
+       "duration": "until_removed",
+       "wall": {
+        "ring": "outside",
+        "cover": "half",
+        "height_ft": 5,
+        "see_through": true,
+        "blocks_movement": false,
+        "difficult": true,
+        "material": "stone"
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism": {
    "text_sha256": "df574a7794af6026a8cbbe8e3e83a216b3a4ec801d0ec4566ef27aff2fa6be39",
    "activation": {
-    "economy": "passive",
+    "economy": "no_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "button": true
    },
    "cost": [],
    "range": {
@@ -974,15 +1016,45 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "adrenaline",
+     "name": "Adrenaline",
+     "second_while": "war_god_incarnation"
+    },
+    {
+     "type": "state",
+     "name": "adrenaline",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "ac_bonus",
+     "applies_to": "self",
+     "flat": -2,
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "state",
+     "name": "atavism",
+     "label": "Atavism: counts as a Beast too",
+     "applies_to": "self",
+     "duration": "until_start_of_next_turn",
+     "rule": {
+      "also_kind": "beast"
+     }
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:88",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "free": true
   },
   "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain#break_the_bad_nail": {
    "text_sha256": "fe3a71f64f4343fc0882baa77a731f710a82f5d68519af296431784938442de4",
    "activation": {
-    "economy": "no_action",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "printed_action_type"
@@ -997,8 +1069,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "touch",
+    "feet": 5
    },
    "area": null,
    "use_limit": null,
@@ -1008,10 +1080,104 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "spend_mark",
+     "mark": "Forge Mark",
+     "applies_to": "self",
+     "within_ft": 30,
+     "count": 1
+    },
+    {
+     "type": "suppress_area",
+     "pick_within_ft": 5,
+     "of": "trap",
+     "end": true
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:108",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "upgrades": [
+    {
+     "of": [
+      "BLACKSMITH_BASE_EXPOSE_THE_FLAW"
+     ],
+     "options": [
+      {
+       "label": "Expose the Flaw",
+       "effects": []
+      },
+      {
+       "label": "Break the Bad Nail: its weapon loses Reach",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "if_failed_by",
+         "min": 1,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "jammed",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "condition_data": {
+            "label": "Broken shaft: no Reach until repaired",
+            "rule": {
+             "weapon_loses": [
+              "reach"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Break the Bad Nail: its weapon cannot shoot or be thrown",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "if_failed_by",
+         "min": 1,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "jammed",
+           "applies_to": "target",
+           "duration": "until_removed",
+           "condition_data": {
+            "label": "Jammed: cannot shoot or throw until repaired",
+            "rule": {
+             "weapon_loses": [
+              "ammunition",
+              "thrown"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain#quench_against_the_grain": {
    "text_sha256": "5b6cc7e1d4d11add49f44a612874aaf1d25da6111a715f28e8f356f93ce7adcd",
@@ -1063,7 +1229,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:98",
    "origin": "reviewed",
    "upgrades": [
@@ -1127,6 +1293,32 @@
            "min_cl": 11
           }
          ]
+        },
+        {
+         "type": "condition",
+         "condition": "forge_fitted",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "condition_data": {
+          "label": "Forge-Fitted Weapon: counts as magical",
+          "rule": {
+           "magical_attacks": true
+          }
+         }
+        },
+        {
+         "type": "condition",
+         "condition": "forge_fitted_reroll",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "condition_data": {
+          "label": "Forge-Fitted Weapon: one damage die rolled again",
+          "rule": {
+           "damage_reroll": {
+            "dice": 1
+           }
+          }
+         }
         }
        ]
       }
@@ -2055,8 +2247,8 @@
     ]
    ],
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "touch",
+    "feet": 5
    },
    "area": null,
    "use_limit": null,
@@ -2066,28 +2258,95 @@
     "concentration": false
    },
    "target": null,
-   "effects": [
+   "effects": null,
+   "automation_coverage": "FULL",
+   "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:146",
+   "origin": "reviewed",
+   "options": [
     {
-     "type": "spend_mark",
-     "mark": "Forge Mark",
-     "applies_to": "self",
-     "within_ft": 5,
-     "count": 1
+     "label": "A creature's gear or a Construct",
+     "target": {
+      "kind": "enemy"
+     },
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Forge Mark",
+       "applies_to": "target",
+       "within_ft": 5,
+       "count": 1
+      },
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "INT",
+        "skill": "Smith's Tools",
+        "label": "Intelligence (Smith's Tools)"
+       },
+       "target_check": {
+        "kind": "dc",
+        "basis": "save_dc",
+        "label": "its Save DC"
+       },
+       "on_success": [
+        {
+         "type": "if_creature_kind",
+         "applies_to": "target",
+         "kinds": [
+          "construct"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 7,
+            "sides": 8
+           }
+          }
+         ]
+        },
+        {
+         "type": "suppress_item",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
+      }
+     ]
     },
     {
-     "type": "object_damage",
-     "dice": {
-      "count": 7,
-      "sides": 8
+     "label": "A Barrier or object",
+     "target": {
+      "kind": "point"
      },
-     "damage_types": [
-      "force"
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Forge Mark",
+       "applies_to": "self",
+       "within_ft": 30,
+       "count": 1
+      },
+      {
+       "type": "object_damage",
+       "dice": {
+        "count": 7,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
      ]
     }
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:146",
-   "origin": "reviewed"
+   ]
   },
   "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#ring_test_the_artifact": {
    "text_sha256": "687fb45b354a1bff1e338ff2128de460efb28f9daf869248290f8a8639ab3db6",
@@ -2209,9 +2468,38 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:149",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "answers": [
+    {
+     "name": "Anvil Remembers the Disciple",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An ally you trained with is damaged",
+      "trigger_reading": [
+       {
+        "kind": "ally_damaged",
+        "range_ft": 1000
+       }
+      ]
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 1000
+     },
+     "free": true,
+     "once": "fight",
+     "once_group": "anvil_remembers",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "ally",
+       "formula": "pb"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.blood.shared_veins_bloodline_reading_rites#shared_veins": {
    "text_sha256": "1dae663ac7204eae2e7a433860fb6f0a96b3905b18c7a3130d311792990c1488",
@@ -2573,23 +2861,52 @@
     "requirement": null,
     "source": "printed_action_type"
    },
-   "cost": [],
+   "cost": null,
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "self"
    },
    "area": null,
-   "use_limit": "once_per_long_rest",
+   "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "instant"
    },
    "target": null,
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "limit": "once_per_scene",
+     "optional": true,
+     "name": "Thousand-Night Repose at your last Long Rest",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "pb",
+       "choice_name": "Thousand-Night Repose: up to PB allies",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "4*pb"
+        },
+        {
+         "type": "exhaustion",
+         "applies_to": "target",
+         "amount": -1
+        }
+       ],
+       "choose": false,
+       "exclude_self": true
+      }
+     ]
+    }
+   ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:141",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "preparation_time": "1 hour"
   },
   "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#crooked_cup_procession": {
    "text_sha256": "81d41d2d97902adfaf5cbe24a3506d668b0dff00b033a700dc986639381b12b2",
@@ -2966,7 +3283,7 @@
    "text_sha256": "37ab5341340bfeb47e1eea08f6c13d1fd88883d50b7410127d3db1d95cb51516",
    "activation": {
     "economy": "reaction",
-    "trigger": "When an enemy moves 30 feet or takes the Dash action",
+    "trigger": "When an enemy moves 30 feet, takes the Dash action, teleports, or crosses three of your Foundation Spaces",
     "requirement": null,
     "source": "printed_action_type",
     "trigger_events": null,
@@ -2980,6 +3297,13 @@
       "range_ft": 120
      },
      {
+      "kind": "moved",
+      "at_step": true,
+      "crosses": "set foundation",
+      "min_move_ft": 15,
+      "range_ft": 120
+     },
+     {
       "kind": "creature_acted",
       "range_ft": 120,
       "where": {
@@ -2987,6 +3311,10 @@
         "system:combat.dash"
        ]
       }
+     },
+     {
+      "kind": "teleported",
+      "range_ft": 120
      }
     ]
    },
@@ -3062,7 +3390,7 @@
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:133",
    "origin": "reviewed"
   },
@@ -3667,8 +3995,26 @@
       }
      },
      {
-      "kind": "forced_moved",
-      "range_ft": 60
+      "kind": "creature_save_failed",
+      "range_ft": 60,
+      "where": {
+       "by": "self",
+       "of": [
+        "TAL_ICE_RIME_HOOK",
+        "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance"
+       ]
+      }
+     },
+     {
+      "kind": "creature_save_failed",
+      "range_ft": 60,
+      "where": {
+       "by": "self",
+       "of": [
+        "TAL_ICE_RIME_HOOK",
+        "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance"
+       ]
+      }
      }
     ]
    },
@@ -3973,7 +4319,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:99",
    "origin": "reviewed"
   },
@@ -4134,7 +4480,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:75",
    "origin": "reviewed"
   },
@@ -4262,7 +4608,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
    "origin": "reviewed"
   },
@@ -4310,7 +4656,7 @@
     },
     {
      "type": "extra_targets",
-     "count": "any",
+     "count": "double_pb",
      "who": "ally",
      "exclude_self": true,
      "range_ft": 60,
@@ -4330,7 +4676,8 @@
    ],
    "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
-   "origin": "reviewed"
+   "origin": "reviewed",
+   "preparation_time": "10 minutes"
   },
   "tianxia.talent.poison.serious_ingrained_toxin_stages_treating_serious_ingrained_toxin#serious_ingrained_toxin_stages": {
    "text_sha256": "bc5f8907cc74b5cad92c77dd2f2b8fa8efd3ead2a8486a36a9938dcf784c9e73",
@@ -4354,7 +4701,7 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "RIDERS_ONLY",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:106",
    "origin": "reviewed"
   },
@@ -6343,9 +6690,7 @@
       "kind": "save",
       "next": false,
       "against": [
-       "unwilling_teleportation",
        "unwilling_spatial_transport",
-       "category:unwilling_teleportation",
        "category:unwilling_spatial_transport"
       ]
      },
@@ -6572,7 +6917,7 @@
      "label": "Star-Drawn Projectile",
      "duration": "until_end_of_turn",
      "rule": {
-      "cover_ignored": true
+      "half_cover_ignored": true
      },
      "range_for": {
       "STARS_BASE_STARBOLT": 150,
@@ -6621,7 +6966,7 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:78",
    "origin": "reviewed",
    "modifier": null
@@ -7359,6 +7704,178 @@
        ]
       }
      ]
+    },
+    {
+     "of": [
+      "tianxia.talent.wax.wax_tomb_seal_talent"
+     ],
+     "options": [
+      {
+       "label": "Wax Tomb + Unmelting Scripture",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 8
+           },
+           "damage_types": [
+            "fire",
+            "bludgeoning"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "concentration"
+          },
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "duration": "concentration"
+          },
+          {
+           "type": "bound_object",
+           "kind": "shell",
+           "name": "Wax Tomb",
+           "material": "wax",
+           "ac": "12+pb",
+           "hp": "10+3*cl",
+           "guards": [
+            "restrained",
+            "blinded"
+           ],
+           "resist": [
+            "BLUDGEONING",
+            "PIERCING",
+            "SLASHING"
+           ],
+           "immune": [
+            "POISON",
+            "PSYCHIC",
+            "FIRE"
+           ]
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "restrained",
+            "blinded"
+           ],
+           "kind": "save",
+           "abilities": [
+            "STR"
+           ],
+           "name": "Wax Tomb"
+          },
+          {
+           "type": "periodic_damage_state",
+           "name": "Wax Tomb",
+           "label": "Wax Tomb: 3d8 Fire at the start of each of its turns while Restrained",
+           "applies_to": "target",
+           "duration": "concentration",
+           "requires_condition": "restrained",
+           "damage": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 3,
+              "sides": 8
+             },
+             "damage_types": [
+              "fire"
+             ]
+            }
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "Impressed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          },
+          {
+           "type": "mark",
+           "mark": "Wax Tomb",
+           "applies_to": "target",
+           "duration": {
+            "kind": "concentration"
+           }
+          },
+          {
+           "type": "state",
+           "name": "wax_tomb",
+           "label": "Wax Tomb",
+           "applies_to": "self",
+           "duration": "concentration"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          },
+          {
+           "type": "zone",
+           "zone_spec": {
+            "shape": "square",
+            "size_ft": 5,
+            "center": "impact",
+            "difficult": "hostile",
+            "obscured": null,
+            "duration": {
+             "kind": "concentration"
+            },
+            "triggers": [
+             {
+              "on": [
+               "enter",
+               "start"
+              ],
+              "who": "hostile",
+              "effects": [
+               {
+                "type": "mark",
+                "mark": "Impressed",
+                "applies_to": "target",
+                "duration": {
+                 "kind": "one_minute"
+                }
+               }
+              ]
+             }
+            ]
+           },
+           "profile": {
+            "counts_as": "soft wax"
+           }
+          }
+         ],
+         "max_size_cells": 3
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ]
+      }
+     ]
     }
    ]
   },
@@ -7645,7 +8162,9 @@
         "sides": 10
        },
        "on_hit_bonus": null,
-       "damage_types": "force"
+       "damage_types": [
+        "force"
+       ]
       }
      ]
     },
@@ -7720,7 +8239,7 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:61",
    "origin": "reviewed"
   },

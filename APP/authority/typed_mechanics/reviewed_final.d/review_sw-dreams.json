@@ -1576,19 +1576,7 @@
    "text_sha256": "e852f59a5053ed5334944e1019a2941df65a0bdc6fe224cb890f90cf72d1d908",
    "effects": [],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [],
-    "scope": "any_attack",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "enemies gain no Advantage from you being Prone, Grappled, nonmagically Restrained, or squeezing",
-    "martial_focus": true,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "requirement": null,
@@ -1604,7 +1592,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

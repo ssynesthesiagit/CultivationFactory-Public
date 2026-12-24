@@ -9,6 +9,7 @@ from combat.lighting import ambient
 from combat.match_ambient import AMBIENT_EVENT
 from tests.auto11_service_support import play
 from tests.lighting_support import ALLY, FOE, OWNER, ambient_light, fight, light, map_document
+from tests.persistence_support import replays
 
 DAY = ambient_light("day")
 DARKVISION = [{"sense": "darkvision", "range_ft": 60}]
@@ -35,9 +36,7 @@ def test_a_mid_fight_night_is_one_recorded_event_that_replays_to_the_same_state(
     live = engine.state.model_dump(mode="json")
     reloaded = type(combat)(combat.source_root, combat.userdata_root)._load_session(mid)
     assert reloaded.engine.state.model_dump(mode="json") == live, "a cold reload must rebuild the same state"
-    assert reloaded.verify()["status"] == "PASS"
-    assert reloaded.mechanical.replay()["status"] == "PASS"
-    assert combat.verify(mid)["status"] == combat.replay(mid)["status"] == "PASS"
+    assert replays(reloaded)
 
 
 # Lead test 2: an arena with indoor_level keeps roofed squares at that level after a GM sets only time_of_day.

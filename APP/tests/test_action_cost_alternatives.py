@@ -27,7 +27,7 @@ POOLS = ("qi", "stamina", "resonance", "martial_focus")
 GREAT_SAGE_KEY, GREAT_SAGE = "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form", "Great Sage Equal to Heaven"
 GREAT_SAGE_QI = GREAT_SAGE + " (12 Qi)"
 ROOT_HEWING_KEY = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility"
-SEVER_KEY, SEVER = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility", "Sever the Standard"
+SEVER_KEY, SEVER = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility", "Fu (Short Axe) attack: Sever the Standard"
 
 
 def _paid(costs):
@@ -110,8 +110,9 @@ def _root_hewing(**kw):
     return _bundle(AXES, ["TAL_AXES_HEWING_STRIKE", ROOT_HEWING_KEY], AXE_KIT, **kw)
 
 
-def test_a_way_that_pays_martial_focus_and_a_pool():
+def test_a_way_that_pays_martial_focus_and_a_pool(monkeypatch):
     """"2 CP, or Expend Focus + 1 CP": the second way is one row costing both."""
+    monkeypatch.setattr("combat.terrain_materials.commands", lambda engine, who: True)  # a foe with a standard to sever
     bundle = _bundle(AXES, [SEVER_KEY], AXE_KIT)
     assert _ways(bundle, SEVER) == {SEVER: [("qi", 2)], SEVER + " (Martial Focus + 1 Qi)": [("martial_focus", 1), ("qi", 1)]}
     assert _lost(_engine(bundle), SEVER + " (Martial Focus + 1 Qi)")[0] == {"martial_focus": 1, "qi": 1}
@@ -153,7 +154,7 @@ def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
         bundle = _bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, primary=primary, cl=15)
         assert all("capped" not in row for row in bundle["modifiers"]), label
         seen[label] = _augmented(bundle)
-    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 13  # the needle has two buttons
+    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 14  # the needle has three buttons
     both = _ways(_bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, cl=15), "")
     assert both["Demon Seed"] == [("qi", 1)] and both["Demon Seed (1 Stamina)"] == [("stamina", 1)]
     assert both["Demon Seed + Daemonic Augment: Add +PB damage"] == [("qi", 2)]

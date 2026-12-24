@@ -245,7 +245,7 @@ def test_a_wall_section_has_the_texts_ac_and_hit_points_and_breaks_open():
     me = engine.state.actors[ME]
     zone = _cast_wall(engine, "Raise the Load-Bearing Wall", (4, 6))  # its range is 5 feet
     row = docket_walls.stats(zone)
-    assert row == {"ac": 16, "hp": 50, "scope": "section", "threshold": 0, "immune": ["POISON", "PSYCHIC"], "vulnerable": [], "resist_mundane": []}  # 30 + 2 x CL 10
+    assert row == {"ac": 16, "hp": 50, "scope": "section", "threshold": 0, "immune": ["POISON", "PSYCHIC"], "vulnerable": [], "resist_mundane": [], "holds_once": False, "panel_ft": None}  # 30 + 2 x CL 10
     section = next(cell for cell in zone.affected_cells if (cell.x, cell.y) == (4, 6))
     engine.state.round_number += 1
     _my_turn(engine)
@@ -382,7 +382,7 @@ def test_a_counter_expressing_a_reaction_runs_on_that_reactions_trigger_and_othe
     rows = {row["name"]: row for row in bundle["typed_reactions"]}
     counter = rows["Arrow-Turning Counter"]
     assert counter["kind"] == "ally_hit" and counter.get("forged") and counter["costs"] == [{"resource_id": QI, "amount": 3}]
-    assert [e["type"] for e in counter["effects"]][:1] == ["damage_modifier"]  # what Arrow-Turning Breath prints
+    assert [e["type"] for e in counter["effects"]][:1] == ["negate_attack"]  # what Arrow-Turning Breath prints
     assert any(e["type"] == "save" for e in counter["effects"])  # the Minor Hindrance augment, behind its save
     assert "Death Counter" in bundle["diagnostics"]["skipped"]["reaction"]  # no trigger on the record: the GM's
     assert rows["Written Counter"]["kind"] == "hit"  # a trigger written on the record

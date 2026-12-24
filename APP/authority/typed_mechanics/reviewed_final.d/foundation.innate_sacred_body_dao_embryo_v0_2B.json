@@ -34,7 +34,26 @@
      "type": "extra_damage",
      "applies_to": "target",
      "formula": "pb+key",
-     "inherit_damage_type": true
+     "inherit_damage_type": true,
+     "on_hit_bonus": null
+    },
+    {
+     "type": "condition",
+     "condition": "sacred_dao_strike",
+     "applies_to": "target",
+     "duration": "until_start_of_your_next_turn",
+     "condition_data": {
+      "label": "Sacred-Dao Strike: cannot move, topple or hold the one who struck it",
+      "rule": {
+       "cannot_on_you": [
+        "forced_movement",
+        "prone",
+        "grappled",
+        "restrained",
+        "teleport"
+       ]
+      }
+     }
     }
    ],
    "activation": {
@@ -68,7 +87,7 @@
    "target": {
     "text": "One hostile creature you hit"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.no_beginning_guard": {
@@ -166,7 +185,7 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "foundation.innate_sacred_body_dao_embryo_v0_2B.refined_origin_bell_resonance": {
    "text_sha256": "a4ace5cc901683919bc904b8d0bdad9cbdfe95bc37ad319499899992083b35f9",

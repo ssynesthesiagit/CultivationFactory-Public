@@ -852,6 +852,7 @@
           "type": "mark",
           "applies_to": "target",
           "mark": "Thread Line",
+          "stacking": "PB",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -913,6 +914,7 @@
             "type": "mark",
             "applies_to": "target",
             "mark": "Thread Line",
+            "stacking": "PB",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -981,6 +983,7 @@
             "type": "mark",
             "applies_to": "target",
             "mark": "Thread Line",
+            "stacking": "PB",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -1048,6 +1051,7 @@
             "type": "mark",
             "applies_to": "target",
             "mark": "Thread Line",
+            "stacking": "PB",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -1128,6 +1132,7 @@
             "type": "mark",
             "applies_to": "target",
             "mark": "Thread Line",
+            "stacking": "PB",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -1199,42 +1204,44 @@
        ]
       }
      ],
-     "else_effects": []
-    },
-    {
-     "type": "save",
      "applies_to": "enemies_in_area",
-     "ability": "dex",
-     "dc": "technique_save_dc",
-     "on_fail": [
+     "otherwise": [
       {
-       "type": "damage",
+       "type": "save",
        "applies_to": "target",
-       "dice": {
-        "count": 6,
-        "count_formula": null,
-        "sides": 8,
-        "bonus": null,
-        "bonus_formula": null
-       },
-       "flat": 0,
-       "formula": "none",
-       "damage_types": [
-        "slashing"
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "slashing"
+         ],
+         "duration": "instant",
+         "origin": "reviewed"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "restrained",
+         "duration": "concentration",
+         "origin": "reviewed"
+        }
        ],
-       "duration": "instant",
-       "origin": "reviewed"
-      },
-      {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "restrained",
-       "duration": "until_start_of_your_next_turn",
+       "on_success": [],
        "origin": "reviewed"
       }
-     ],
-     "on_success": [],
-     "origin": "reviewed"
+     ]
     },
     {
      "type": "zone"
@@ -1751,56 +1758,6 @@
   "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom": {
    "effects": [
     {
-     "type": "state",
-     "name": "ten_thousand_thread_domain",
-     "applies_to": "self",
-     "duration": "one_minute",
-     "rule": {
-      "mark_limit": {
-       "marks": [
-        "thread line"
-       ],
-       "plus": "pb"
-      }
-     }
-    },
-    {
-     "type": "ac_bonus",
-     "applies_to": "self",
-     "flat": 3,
-     "duration": "one_minute"
-    },
-    {
-     "type": "zone",
-     "follows_owner": true,
-     "difficult": "hostile",
-     "triggers": [
-      {
-       "on": [
-        "start"
-       ],
-       "who": "hostile",
-       "requires_mark": "Thread Line",
-       "effects": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 4,
-          "sides": 10
-         },
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "force",
-          "psychic",
-          "slashing"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
@@ -1876,7 +1833,119 @@
      ]
     }
    ],
-   "options": null,
+   "options": [
+    {
+     "label": "Action",
+     "effects": [
+      {
+       "type": "state",
+       "name": "ten_thousand_thread_domain",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "mark_limit": {
+         "marks": [
+          "thread line"
+         ],
+         "plus": "pb"
+        }
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 3,
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "follows_owner": true,
+       "difficult": "hostile",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "requires_mark": "Thread Line",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force",
+            "psychic",
+            "slashing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Bonus Action",
+     "economy": "bonus_action",
+     "effects": [
+      {
+       "type": "state",
+       "name": "ten_thousand_thread_domain",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "rule": {
+        "mark_limit": {
+         "marks": [
+          "thread line"
+         ],
+         "plus": "pb"
+        }
+       }
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "flat": 3,
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "follows_owner": true,
+       "difficult": "hostile",
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "requires_mark": "Thread Line",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force",
+            "psychic",
+            "slashing"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "action",
@@ -3406,7 +3475,8 @@
      "harmful": true,
      "select": "beneficial",
      "count": "all",
-     "on_success": "end"
+     "on_success": "end",
+     "spares_secret": true
     },
     {
      "type": "healing_reduction",

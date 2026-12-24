@@ -18,6 +18,7 @@ from typing import Any
 
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section
 
+from . import chosen_system
 from .typed_executor import rules
 from .display_text import ends_sentence, one_paragraph, plain
 
@@ -57,9 +58,21 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't take Reactions")
     if rule.get("speed_zero"):
         lines.append("Its Speed is 0")
+    if rule.get("speed_halved"):
+        lines.append("Its Speed is halved")
     if rule.get("attacks_have") in mode:
         qualifier = ' while it can see the source of its fear' if rule.get('roll_modes_require_source_visible') else ''
         lines.append(f"Its attack rolls have {mode[rule['attacks_have']]}{qualifier}")
+    if rule.get("ranged_attacks_have") in mode:
+        lines.append(f"Its ranged attack rolls have {mode[rule['ranged_attacks_have']]}")
+    if rule.get("ranged_attacked_with") in mode:
+        lines.append(f"Ranged attack rolls against it have {mode[rule['ranged_attacked_with']]}")
+    if rule.get("held_to_nearest_foe"):
+        lines.append("Its attacks against any but its nearest foe have Disadvantage, and it can't willingly move farther from that foe")
+    if rule.get("bars_system"):
+        lines.append("It can't use " + ("any of its cultivation" if rule["bars_system"] is True else "its " + _listed([chosen_system.label(system) for system in rule["bars_system"]])))
+    if rule.get("bars_named"):
+        lines.append(f"It can't use an ability of {', '.join(rule['bars_named'])}")
     if rule.get("attacks_beyond"):
         lines.append(f"Its attacks at anyone more than {rule['attacks_beyond']['feet']} feet away have {mode[rule['attacks_beyond']['mode']]}")
     if rule.get("attacks_others_have") in mode:
@@ -93,14 +106,16 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         # A condition that names its resisted kinds, as data rather than as prose (the damage_defenses reader is
         # combat/ext/standard_conditions.condition_defenses): say which, so the pill tells the player what it does.
         lines.append("It takes half damage from " + _listed(kinds) + " damage")
+    if rule.get("no_vulnerability"):
+        lines.append("It is not vulnerable to " + _listed([str(kind).title() for kind in rule["no_vulnerability"]]) + " damage")
     if "poisoned" in (rule.get("condition_immunities") or ()):
         lines.append("It can't become Poisoned")
     if rule.get("no_cp_regain"):
-        lines.append("It can't regain CP (Qi, Stamina, Resonance)")
+        lines.append("It can't regain CP (Qi, Stamina, Resonance)" + _one_system(rule["no_cp_regain"]))
     if rule.get("cost_plus"):
         plus = rule["cost_plus"]
-        lines.append({"next": "Its next technique costs", "first_each_turn": "The first technique it pays for each turn costs"}.get(
-            plus.get("only"), "Its techniques cost") + f" {abs(plus['amount'])} {'more' if plus['amount'] > 0 else 'fewer'} Cultivation Points")
+        lines.append({"next": f"Its next {'spoken ' if plus.get('voiced') else ''}technique costs", "first_each_turn": "The first technique it pays for each turn costs"}.get(
+            plus.get("only"), "Its techniques cost") + f" {abs(plus['amount'])} {'more' if plus['amount'] > 0 else 'fewer'} Cultivation Points" + _one_system(plus))
     if rule.get("cp_cap"):
         cap = rule["cp_cap"]
         lines.append(f"It can't spend more than {cap['most']} Cultivation Points " + ("in one turn" if cap.get("per") == "turn" else "on one technique")
@@ -122,8 +137,30 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"It can't spend {pools}")
     if rule.get("fall_damage_immune"):
         lines.append("It takes no falling damage")
+    if rule.get("death_saves_held"):
+        lines.append("Damage causes it no failed death saving throws")
+    if rule.get("traced"):
+        lines.append(f"Whoever caused this knows where it is within {rule['traced']} feet")
+    if rule.get("sees_from"):
+        lines.append("It also sees and hears from the place of its creatures")
+    if turned := rule.get("damage_turned"):
+        lines.append(("Its next technique's damage" if turned.get("first") else "Its damage")
+                     + " becomes " + _listed([kind.title() for kind in turned["into"]]) + (" damage" if len(turned["into"]) == 1 else " damage, whichever it chooses"))
+    if rule.get("reroll_damage"):
+        lines.append("It rolls the lowest damage dice of its techniques again")
+    if names := rule.get("condition_immunities_below"):
+        if states := [name.title() for name in names if name != "no_cp_regain"]:
+            lines.append("Nobody of a lower Cultivation Level can make it " + _listed(states))
+        if "no_cp_regain" in names:
+            lines.append("Nobody of a lower Cultivation Level can stop it from regaining CP")
     if rule.get("no_unseen_advantage"):
         lines.append("Being unseen gives it no Advantage on attack rolls against whoever caused this or their allies")
+    if rule.get("farther_ft"):
+        lines.append(f"Its targets count as {rule['farther_ft']} feet farther away for its attacks and hostile techniques")
+    if rule.get("approach_extra_ft"):
+        lines.append(f"Every 5 feet it moves toward another creature costs {rule['approach_extra_ft']} extra feet")
+    if rule.get("away_extra_ft"):
+        lines.append(f"Every 5 feet it moves away from that creature costs {rule['away_extra_ft']} extra feet")
     if rule.get("step_extra_ft"):
         lines.append(f"Every 5 feet it moves costs {rule['step_extra_ft']} extra feet")
     if rule.get("searched_from_outside") in mode:
@@ -142,18 +179,28 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"{mode[rule['searched_beyond']['mode']]} on Perception checks to find it from {rule['searched_beyond']['feet']} feet or farther")
     if rule.get("hide_inside"):
         lines.append(f"It can Hide inside your {_listed(rule['hide_inside']).title()} even while seen")
+    if rule.get("damage_becomes"):
+        lines.append(f"All damage you deal is {rule['damage_becomes']} damage")
+    if rule.get("unhindered"):
+        lines.append("Nothing hostile can hinder you with a condition or a penalty")
     if rule.get("unharmed_by"):
         lines.append(f"Your {_listed(rule['unharmed_by']).title()} neither harms nor hinders it")
     if rule.get("muffles"):
         lines.append("Disadvantage to hear it; its heavy armor gives no Stealth Disadvantage")
     if rule.get("no_teleport"):
         lines.append("It can't teleport, and can't be teleported or summoned")
+    if rule.get("no_harm_to"):
+        lines.append("It can't aim a hostile action at the creature named to it")
+    if rule.get("no_crossing"):
+        lines.append(f"It can't willingly cross the edge of the {rule['no_crossing'].title()}")
     if "target_within_ft" in rule:
         lines.append(f"It can affect only creatures within {rule['target_within_ft']} feet of it")
     if rule.get("flight_disabled"):
         lines.append("It can't fly" + (" unless it can hover" if rule.get("flight_disabled_unless_hover") else ""))
     if rule.get("teleport_save"):
-        lines.append(f"It can't teleport without passing a {_ability(rule['teleport_save']['ability'])} save")
+        kept = rule["teleport_save"]
+        lines.append("It can't teleport" + (f" more than {kept['beyond_ft']} feet away" if kept.get("beyond_ft") else "")
+                     + (" without passing a Cultivation Check" if kept.get("check") else f" without passing a {_ability(kept['ability'])} save"))
     if rule.get("holds_fast"):
         lines.append("It can't be pushed or pulled by anyone whose save DC isn't higher than that of whoever anchored it")
     if rule.get("no_willing_teleport") and not rule.get("no_teleport"):
@@ -181,15 +228,24 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't turn Invisible")
     if {"visual_concealment", "sound_reliance"} <= set(rule.get("hiding_denied") or ()):
         lines.append("It can't Hide")
+    if rule.get("blind_to_source"):
+        lines.append("It can't see whoever caused this")
+    if rule.get("loses_senses"):
+        lines.append("It has lost " + _listed(rule["loses_senses"]))
     if rule.get("no_hide_near_source_ft"):
         lines.append(f"It can't Hide within {rule['no_hide_near_source_ft']} feet of whoever caused this without Total Cover")
     if rule.get("immunity_as_resistance"):
-        lines.append("Its damage Immunities count as Resistance")
+        named = rule["immunity_as_resistance"]
+        lines.append("Its damage Immunities count as Resistance" if named is True else f"Its Immunity to {_listed(named)} damage counts as Resistance")
     if rule.get("no_advantage_against_source"):
         lines.append("It can't have Advantage on attack rolls against whoever caused this")
     companions = {"no_temp_hp": "It can't gain Temporary Hit Points", "no_invisible": "It can't turn Invisible"}
     lines.extend(companions[name] for name in rule.get("companions") or [] if name in companions)
     return lines
+
+
+def _one_system(rule: Any) -> str:
+    return f" (only its {chosen_system.label(rule['of'])})" if isinstance(rule, dict) and rule.get("of") else ""
 
 
 def _listed(words: list[str]) -> str:

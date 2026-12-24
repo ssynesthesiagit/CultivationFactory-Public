@@ -476,7 +476,10 @@ _FORMULAS = {"pb": "your Proficiency Bonus",
              "key_ability_modifier": "your Path key ability modifier",
              "2*key": "twice your Path key ability modifier",
              "level": "your Cultivation Level",
-             "2*cl": "twice your Cultivation Level"}
+             "2*cl": "twice your Cultivation Level",
+             "trigger_damage": "the damage dealt",
+             "half_trigger": "half the damage dealt",
+             "mount_str": "your mount's Strength modifier"}
 # "you gains" is not a word: the second person takes the plain verb.
 _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become "),
                   ("regains ", "regain "), ("moves ", "move "), ("is pushed ", "are pushed "),
@@ -485,7 +488,8 @@ _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become
 
 def _distance(value: Any) -> str:
     """A printed distance in words: a number of feet, or a share of the mover's own Speed."""
-    words = {"speed": "its Speed", "half_speed": "half its Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement"}
+    words = {"speed": "its Speed", "half_speed": "half its Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement",
+             "half_trigger": "half as far as it was moved"}
     return words.get(value) or (f"{int(value)} feet" if value else "")
 
 
@@ -519,6 +523,10 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     if kind == "if_lower_cl":
         children = _outcomes(effect.get("effects"), typed, who=who)
         return children and f"if {who} is {'less than' if effect.get('unless') else 'at least'} {effect['by']} Cultivation Levels below you, " + _join(children)
+    if kind == "lasts":
+        return _join(_outcomes(effect.get("effects"), typed, who=who))
+    if kind == "choose_system":
+        return f"you choose one system of cultivation {who} uses, and " + _join(_outcomes(effect.get("effects"), typed, who=who))
     if kind == "mark":
         name = _words(effect.get("mark"))
         if not name:
@@ -1230,8 +1238,14 @@ this module turns such a line into data:
    "skills": {"STR": "Athletics", "DEX": "Acrobatics"},     a skill per ability ("a Strength (Athletics) or Dexterity
                                                             (Acrobatics) check": the Way of Chains's Escape Attempts; C15)
    "help": true,                                            a creature next to the held one may use its own Action instead
-   "cultivation": true,                                     a Cultivation Check in place of the ability check
+   "cultivation": true,                                     a Cultivation Check in place of the ability check ("or": whichever is better)
+   "price": [effects],                                     what each try costs the held creature first ("advantage": true, the roll it buys)
+   "keeps_hold": true,                                     success only gives "on_success"; the hold goes on
+   "on_success": [effects],                                 what getting free gives the held creature besides
+   "frees_another_by": 5,                                   beating the DC by this much frees one more creature held this way
    "on_fail": [effects],                                    what each failed try does to the held creature
+   "damages": "5*pb",                                      a success only deals this Force damage (the roller's own numbers)
+                                                            to the object that keeps the hold ("bound_object")
    "end_of_turn": true,                                     also a free attempt at the end of each of the held creature's turns
    "name": "Constellation Prison"}                          how the button and the log name the hold
 
@@ -1338,9 +1352,18 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
         if row.get("skill_proficiency"):
             data["skill_proficiency"] = 1
         if row.get("cultivation"):
-            data["cultivation"] = 1
+            data["cultivation"] = "or" if row["cultivation"] == "or" else 1
+        for name in ("price", "keeps_hold", "advantage"):
+            if row.get(name):
+                data[name] = row[name]
+        if row.get("on_success"):
+            data["on_success"] = row["on_success"]
+        if row.get("frees_another_by"):
+            data["frees_another_by"] = int(row["frees_another_by"])
         if row.get("on_fail"):
             data["on_fail"] = row["on_fail"]
+        if row.get("damages"):
+            data["damages"] = row["damages"]
         data["label"] = _describe(data, "Bonus Action" if row.get("bonus") else "Action")
         ctx.engine._apply_condition(subject, OPTION, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
 
@@ -1437,6 +1460,9 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
             return chance ** 2
         return chance
 
+    if data.get("price"):
+        payer = engine.state.actors[record.source_actor_id]
+        run_effects(zones.context(engine, payer, record.source_definition_id, numbers_of(engine, payer), [held]), data["price"])
     ability = abilities[0]
     if len(abilities) > 1:
         ability = max(abilities, key=preference)
@@ -1456,7 +1482,7 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
         live_grips = [held.conditions[iid] for iid in data.get("guards") or []
                       if iid in held.conditions]
         success = resolve_escape_save(engine, held, ability, dc,
-                                      record.source_definition_id, live_grips)
+                                      record.source_definition_id, live_grips, **({"extra_mode": "ADVANTAGE"} if data.get("advantage") else {}))
     else:
         check_ctx = copy(ctx)
         check_ctx.actor = roller
@@ -1466,7 +1492,8 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
                                          numbers={"ability_mods": {ability: bonus}})
         if data.get("cultivation"):
             own = numbers_of(engine, roller)
-            bonus = int(own["pb"]) + int(own["key_mod"])
+            cultivated = int(own["pb"]) + int(own["key_mod"])
+            bonus = max(bonus, cultivated) if data["cultivation"] == "or" else cultivated
         success = resolve_escape_check(
             check_ctx, {"bonus": bonus},
             dc, grips, tuple(sorted(hazards)), target_id=held.entity_id, source_id=record.source_definition_id,
@@ -1477,7 +1504,17 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
         if assistance.condition_id == ASSIST and assistance.data.get("escape_record") == key:
             remove_instance(engine, held, iid, ctx.source)
     who = held.display_name if roller is held else f"{roller.display_name} helps {held.display_name}, who"
-    if success:
+    if success and data.get("damages"):
+        from .object_interaction import KEY, formula
+        from .objects import deal
+
+        for obj in list(engine.state.objects.values()):
+            if not obj.destroyed and set(data["guards"]) & set(((obj.component or {}).get(KEY) or {}).get("conditions") or ()):
+                deal(engine, roller, obj, [(formula(data["damages"], numbers_of(engine, roller)), "FORCE")], ctx.source)
+    if success and data.get("keeps_hold"):
+        payer = engine.state.actors[record.source_actor_id]
+        run_effects(zones.context(engine, payer, record.source_definition_id, numbers_of(engine, payer), [held]), data["on_success"])
+    elif success:
         from .posture import escaped, how_for
 
         freed = [held.conditions[iid] for iid in data.get("guards") or [] if iid in held.conditions]
@@ -1489,12 +1526,43 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
         note(engine, ctx.source, roller, f"{who} breaks free of {data.get('name') or 'the hold'}.", targets=[held])
         escaped(engine, held, freed, how_for(ability, held, roller), by=roller, source=ctx.source,
                 way="save" if data.get("kind") == "save" else "check")
+        owner = engine.state.actors[record.source_actor_id]
+        if data.get("on_success"):
+            run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_success"])
+        if data.get("frees_another_by") and _last_check(engine) >= dc + data["frees_another_by"]:
+            _free_another(ctx, roller, held, record)
     else:
         note(engine, ctx.source, roller, f"{who} fails to break free of {data.get('name') or 'the hold'}.", targets=[held])
         if data.get("on_fail"):
             owner = engine.state.actors[record.source_actor_id]
             run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_fail"])
     return success
+
+
+def _last_check(engine: Any) -> int:
+    return next(event.payload["actor"]["total"] for event in reversed(engine.events) if event.event_type == "CHECK_ROLLED")
+
+
+def _free_another(ctx: Any, roller: Any, held: Any, record: Any) -> None:
+    """The roller also ends the same hold on one other creature it can perceive."""
+    from .condition_requirements import remove_instance
+    from .needle import ask, checkpoint_id
+    from .senses import perceives
+
+    engine = ctx.engine
+    same = {other.entity_id: (key, row) for other in engine.state.actors.values() if other is not held and perceives(engine, roller, other)
+            for key, row in options(other) if live(other, row) and row.source_definition_id == record.source_definition_id
+            and row.source_actor_id == record.source_actor_id}
+    if not same:
+        return
+    picked = ask(engine, ctx.intent, checkpoint_id(engine, "escape_another", roller.entity_id), roller, "choice:needle.escape_another", list(same),
+                 labels={one: engine.state.actors[one].display_name for one in same}, preferred=list(same)[:1],
+                 prompt=f"{record.data['name']}: choose one other creature to free as well.")
+    for one in picked or []:
+        other, (key, row) = engine.state.actors[one], same[one]
+        for iid in [*(iid for iid in row.data["guards"] if iid in other.conditions), key]:
+            remove_instance(engine, other, iid, ctx.source)
+        note(engine, ctx.source, roller, f"{roller.display_name} frees {other.display_name} of {record.data['name']} too.", targets=[other])
 
 
 def _sweep(engine: Any, actor: Any) -> None:

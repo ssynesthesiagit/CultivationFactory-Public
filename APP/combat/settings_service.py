@@ -107,14 +107,7 @@ def match_batch(table, match_id, actor_id, sources, request_id, *, kind=BATCH_KI
     cached = cache.get(match_id)
     session = None
     if cached and cached[0] == fingerprint:
-        try:
-            # Reuse mechanical state only while the saved inputs are intact.
-            # Current engine and policy source edits require no saved approval.
-            table.combat.persistence._load_lock_genesis(cached[1].store)
-        except Exception:
-            cache.pop(match_id, None)
-        else:
-            session = cached[1]
+        session = cached[1]
     if session is None:
         session = table.combat._load_session(match_id)
     engine = session.engine

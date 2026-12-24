@@ -104,6 +104,10 @@ def speed(engine, actor, mode, *, native=None, rows=None, route_speed=0,
     """
     if mode not in MODES:
         raise ValueError('Unknown movement Speed')
+    if mode != 'walk':
+        from .typed_executor import condition_rules
+        if any(rule.get('special_speeds_lost') for rule in condition_rules(actor)):
+            return 0
     if mode != 'walk' and rows is None:
         if mode == 'fly':
             from .flight import profile
@@ -184,6 +188,8 @@ def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
             # include_all_movement_bonus is inert: no all-Speeds provider remains (STRIPALL).
             halves = {m.movement_mode for m in actor.modifiers.values()
                       if m.target_field == 'speed_halved' and not m.consumed}
+            if halved_by_state(engine, actor):
+                halves.add(None)
             before_keyed = feet // 2 if None in halves else feet
             if apply_keyed:
                 # Adjust the mode's complete Speed, including a mounted base,
@@ -233,13 +239,20 @@ def _compose(engine, actor, mode, *, native=None, rows=None, route_speed=0,
         before_keyed = feet
         if apply_keyed:
             feet = max(0, feet + motion.speed_adjustment(engine, actor, movement_mode=mode)) if feet > 0 else 0
-            if any(m.target_field == 'speed_halved' and m.movement_mode == mode and not m.consumed
-                   for m in actor.modifiers.values()):
+            if halved_by_state(engine, actor) or any(m.target_field == 'speed_halved' and m.movement_mode == mode and not m.consumed
+                                                     for m in actor.modifiers.values()):
                 feet //= 2
         return SpeedReading(carry.speed_limit(engine, actor, feet), keyed_zero=before_keyed > 0 and feet == 0)
     finally:
         if entered:
             composing().discard(key)
+
+
+def halved_by_state(engine, actor):
+    """Whether a state it bears halves every Speed (the rule word ``speed_halved``)."""
+    from .typed_executor import condition_rules
+
+    return any(row.get('speed_halved') for row in condition_rules(actor, engine=engine))
 
 
 def choose_mode(ctx, row, chooser):

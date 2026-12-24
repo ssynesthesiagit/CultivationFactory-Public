@@ -3,6 +3,7 @@
 from combat.gate5_service import CombatService
 
 from tests.tabletop_support import ALLY, LEFT, table_fight
+from tests.persistence_support import replays
 
 
 GREATER_INVISIBILITY = "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility"
@@ -31,8 +32,7 @@ def test_greater_invisibility_can_target_an_ally_and_survives_table_reload(tmp_p
     loaded = CombatService(combat.source_root, tmp_path)._load_session(match_id)
     ally = loaded.engine.state.actors[ALLY]
     assert any("invisible" in row.condition_id for row in ally.conditions.values())
-    assert loaded.verify()["status"] == "PASS"
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_greater_invisibility_can_target_its_willing_caster(tmp_path):

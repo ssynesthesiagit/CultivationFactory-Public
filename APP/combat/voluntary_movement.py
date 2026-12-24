@@ -24,10 +24,26 @@ def _blocking_conditions():
             if isinstance(rule, dict) and rule.get("no_approach")}
 
 
+def nearest_foes(engine, actor, at=None):
+    """The hostile creatures it perceives that stand nearest to it: more than one when they are equally near."""
+    from .target_knowledge import can_see
+
+    feet = {other.entity_id: engine._distance_actor_to_actor(actor, other, actor_position=at or actor.position)
+            for other in engine.state.actors.values()
+            if other.active and other.team_id != actor.team_id and can_see(engine, actor, other)}
+    return tuple(engine.state.actors[key] for key in sorted(feet) if feet[key] == min(feet.values()))
+
+
+def held_to_nearest(actor):
+    """A state's or condition's rule ``held_to_nearest_foe``: Disadvantage on attacks against any other creature, and no
+    willing step farther from the nearest one."""
+    return any(((c.data or {}).get("rule") or {}).get("held_to_nearest_foe") for c in actor.conditions.values())
+
+
 def fear_sources(engine, actor):
     """Resolve owned conditions, without treating remembered positions as sight."""
     blocking = _blocking_conditions()
-    return tuple(engine.state.actors[aid] for aid in sorted({
+    return (nearest_foes(engine, actor) if held_to_nearest(actor) else ()) + tuple(engine.state.actors[aid] for aid in sorted({
         approach_source_id(c) for c in actor.conditions.values()
         if c.condition_id[len('condition:typed.'):] in blocking and approach_source_id(c) in engine.state.actors}))
 
@@ -61,6 +77,11 @@ def blocking_source(engine, actor, previous, destination, *, sources=None):
     sources = fear_sources(engine, actor) if sources is None else sources
     if not sources:
         return None
+    if held_to_nearest(actor):
+        foes = nearest_foes(engine, actor, previous)
+        if foes and all(engine._distance_actor_to_actor(actor, foe, actor_position=destination)
+                        > engine._distance_actor_to_actor(actor, foe, actor_position=previous) for foe in foes):
+            return foes[0]
     from .target_knowledge import can_see
     viewer = actor if actor.position == previous else actor.model_copy(update={'position': previous})
     for source in sources:
@@ -140,7 +161,7 @@ def approach_restriction(engine: Any, actor: Any, start: Any, destination: Any) 
 # next step moves nearer. A typed movement and a forced push or pull are not
 # "willingly move" and are untouched. attack_bar gives the next attack against
 # that creature Disadvantage. Tethers: data {"tether_ft": n} (anchored at the
-# applying creature while it is active, or with "tether_here": true to where it stood; {"tied_together_ft": n}: to every other
+# applying creature while it is active, or with "tether_here": true to where it stood, with "tether_mark" at the nearest other bearer of that mark of the applier's; {"tied_together_ft": n}: to every other
 # creature the same use holds), or register_tether(condition_id, reader)
 # for a plug-in's own saved shape; tether/tether_to read every shape.
 
@@ -172,6 +193,10 @@ def plain_tether(engine: Any, condition: Any, holder: Any = None) -> tuple[Any, 
 
         return Position(**condition.data["tether_at"]), length
     anchor = engine.state.actors.get(condition.source_actor_id or "")
+    if condition.data.get("tether_mark"):
+        from .action_geometry import marked_partner
+
+        anchor = marked_partner(engine, condition.source_actor_id, condition.data["tether_mark"], holder)
     return (anchor.position, length) if anchor is not None and anchor.active else None
 
 
@@ -192,23 +217,23 @@ def tether_to(engine: Any, holder: Any, held: Any) -> int | None:
 
 
 def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
-    """Ask the caster which eligible ally this effect protects; decline is inert."""
-    if row.get("avoid") != "ally":
+    """Ask the caster which creature the other may not come closer to: an ally, or "any" (itself included); decline is inert."""
+    if row.get("avoid") not in ("ally", "any"):
         return ctx.actor
     engine = ctx.engine
     from . import stealth
     from . import needle
 
     allies = sorted((other for other in engine.state.actors.values()
-                     if other.active and other.team_id == ctx.actor.team_id
-                     and other.entity_id not in (ctx.actor.entity_id, subject.entity_id)
+                     if other.active and other is not subject
+                     and (row["avoid"] == "any" or other.team_id == ctx.actor.team_id and other is not ctx.actor)
                      and stealth.sees(engine, subject, other)),
                     key=lambda other: (engine._distance_actor_to_actor(subject, other), other.entity_id))
     ids = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, 'RED_LINE_ALLY', ctx.source, subject.entity_id),
         ctx.actor, 'choice:needle.red_line_ally', [a.entity_id for a in allies],
         labels={a.entity_id: a.display_name for a in allies},
-        prompt=f"Headsman's Red Line: {ctx.action.display_name} — choose an ally protected from {subject.display_name}",
-        name="Headsman's Red Line", target_id=subject.entity_id, maximum=1, allow_decline=True)
+        prompt=f"{ctx.action.display_name}: whom may {subject.display_name} not move closer to?",
+        name=ctx.action.display_name, target_id=subject.entity_id, maximum=1, allow_decline=True)
     return engine.state.actors[ids[0]] if ids else None
 
 
@@ -252,7 +277,14 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
                          and any(c.data.get("tied_together_ft") and (c.source_definition_id, c.source_actor_id) == (held.source_definition_id, held.source_actor_id)
                                  for c in other.conditions.values()) for other in engine.state.actors.values()):
             return False  # too far from another creature on the same chain
+    from . import zones
+
     for held in actor.conditions.values():
+        if edge := ((held.data or {}).get("rule") or {}).get("no_crossing"):  # the edge of an area named like this
+            for zone in zones.owned(engine, engine.state.actors[held.source_actor_id], edge):
+                if any(zones._inside(engine, actor, zone, step) != zones._inside(engine, actor, zone)
+                       for step in (*candidate.canonical_path, candidate.destination)):
+                    return False
         if held.condition_id != CONDITION:
             continue
         avoided = engine.state.actors.get(str((held.data or {}).get("avoid") or ""))

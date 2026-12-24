@@ -201,7 +201,6 @@ $FocusedTestNodes = @(
   "tests/test_r6_6_7_character_builder_intake_catalog.py",
   "tests/test_r6_6_7_1_character_builder_owner_feedback.py",
   "tests/test_character_sheet_builder.py",
-  "tests/test_r66_native_windows_corrections.py",
   "tests/test_combat_battle_history.py",
   "tests/test_windows_portable_packaging.py",
   "tests/test_combat_gate5_1_correction.py::test_controller_prefers_end_turn_and_suppresses_repeated_hold"

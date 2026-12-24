@@ -92,11 +92,16 @@ def test_a_capture_needs_three_stones_around_the_target():
 
 
 # Smoke that changes its scent must change what those standing in it feel, at once.
-def test_a_standing_area_follows_the_state_it_depends_on():
+def test_a_standing_area_follows_the_state_it_depends_on(monkeypatch):
+    from tests.test_powers_points_masks import choose
+
+    choose(monkeypatch, "Bitter Smoke")
     f = fight(SMOKE + "foundational_incenses", SMOKE + "layered_fragrance", SMOKE + "mobile_censer")
-    press(f, "Foundational Incenses: Around you: Bitter Smoke")
+    press(f, "Foundational Incenses: Around yourself")
     before = {c.condition_id for c in f.ally.conditions.values()}
-    press(f, "Layer Calming Sandalwood")
+    choose(monkeypatch, "Calming Sandalwood")
+    f.me.turn_flags.clear()
+    press(f, "Layered Fragrance")
     assert {c.condition_id for c in f.ally.conditions.values()} - before
 
 
@@ -126,10 +131,11 @@ def test_only_a_blow_cut_to_half_feeds_the_vessel():
     assert held == [0, 1]
 
 
-# Paying for certainty: the owner's own miss becomes a hit.
+# Paying for certainty: the attack declared next hits, whatever the die would have said.
 def test_certainty_turns_a_miss_into_a_hit():
     f = fight(Q + "divination_cultivator.feature.inevitable_strike", KIAI)
     f.next_round()
+    f.me_uses("Inevitable Strike: Inevitable Strike: your next attack hits")
     f.me_misses()
     assert f.foe.current_hp < 2000 and f.pool("qi") == 15
 

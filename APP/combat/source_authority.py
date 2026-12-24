@@ -156,7 +156,7 @@ def cultivation_check(ctx, condition, label):
         opposing = numbers(ctx.engine, source)
         dc = 10 + int(opposing.get("pb") or source.proficiency_bonus) + int(opposing.get("key_mod", 3))
     dc = int(dc)
-    roll = ctx.engine.roll_check(actor_id=ctx.actor.entity_id,
+    roll = ctx.engine.roll_check(actor_id=ctx.actor.entity_id, skill="Cultivation Check",
         modifier=int(ctx.numbers.get("pb") or 2) + int(ctx.numbers.get("key_mod") or 0),
         reason=f"CHECK:{ctx.source}:source_expression")
     ctx.engine._record_roll(roll)

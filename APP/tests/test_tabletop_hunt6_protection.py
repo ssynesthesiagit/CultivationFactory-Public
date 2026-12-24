@@ -2,6 +2,7 @@ from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.lock2_support import act
 from tests.tabletop_support import LEFT, ALLY, RIGHT, HOLD, table_fight, on_hold, answer_action
+from tests.persistence_support import replays
 
 
 def test_bone_ward_prompt_names_the_ally_and_pending_damage(monkeypatch, tmp_path):
@@ -19,7 +20,7 @@ def test_bone_ward_prompt_names_the_ally_and_pending_damage(monkeypatch, tmp_pat
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     resolved = [e for e in loaded.engine.events if e.event_type == "REACTION_RESOLVED" and e.actor_id == LEFT]
     assert resolved and resolved[-1].payload["pending_before"] == 8
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
 
 
 def test_explicit_damage_recipient_selects_its_window():

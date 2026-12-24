@@ -86,6 +86,9 @@ def test_ancient_desolate(stage):
     f = Fight(fid, stage)
     rolls(f, 20, condition="prone")
     assert f.pool() == 1  # a Saint-Body resistance roll
+    f = Fight(fid, stage)
+    # Saint-Body Frame: +PB on a failing roll, once a round; the next one is Refuse Heaven-Lock (PB + key).
+    assert [rolls(f, 10, condition="prone")["total"] for _ in range(2)] == [10 + 2 + 4, 10 + 2 + 6]
     f = Fight(fid, stage, held=1)
     n = len(f.e.events)
     assert rolls(f, 6, condition="grappled")["success"]  # Refuse Heaven-Lock: PB + key on a failed resistance roll
@@ -689,7 +692,7 @@ def test_ash_born(monkeypatch):
     _cast(f, "Scorching")
     new = f.e.events[seen:]
     assert (sum(x.payload["hp_damage"] for x in new if x.event_type == "DAMAGE_COMMITTED")
-            - sum(x.payload["total"] for x in new if x.event_type == "DAMAGE_ROLLED")) == 6  # Ash-Remnant Strike
+            - sum(x.payload["total"] for x in new if x.event_type == "DAMAGE_ROLLED")) == 6 + 2  # Ash-Remnant Strike, and the art's own key modifier once a turn
     assert "condition:typed.no_healing" in [c.condition_id for c in f.foe.conditions.values()]  # Smothering Remnant
     f.next_round()
     f.me.resources[f._pool()] = 1

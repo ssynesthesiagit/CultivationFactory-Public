@@ -695,116 +695,106 @@
    "use_limit": "once_per_week",
    "effects": [
     {
-     "ability": "none",
+     "type": "state",
+     "name": "the_blow",
+     "label": "The Blow Heaven Refused to Receive",
      "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-     "flat": 0,
-     "formula": "none",
-     "on": "the attack roll",
-     "origin": "model_v2",
-     "roll_target": {
-      "kind": "attack",
-      "preview": {
-       "group": "attack",
-       "kind": "attack"
-      }
-     },
-     "type": "advantage"
+     "duration": "this_attack"
     },
     {
+     "type": "deny_reactions_against",
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
+     "type": "attack",
      "attack_kind": "cultivation_melee",
      "count": 1,
+     "advantage": true,
      "on_hit": [
       {
        "type": "ignore_resistance",
        "applies_to": "target",
        "damage_types": [
-        "force"
+        "force",
+        "bludgeoning",
+        "piercing",
+        "slashing"
        ]
       },
       {
-       "ability": "none",
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
+       "type": "extra_damage",
        "applies_to": "target",
-       "condition": "none",
        "damage_types": [
         "force"
        ],
        "dice": {
-        "bonus": null,
-        "bonus_formula": null,
         "count": 19,
-        "count_formula": null,
         "sides": 10
-       },
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "on_hit_bonus": null,
-       "origin": "model_v2",
-       "type": "extra_damage"
+       }
       },
       {
+       "type": "save",
        "ability": "con",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "distance_ft": 0,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
        "on_fail": [
         {
-         "ability": "none",
-         "applies_to": "target",
+         "type": "condition",
          "condition": "stunned",
-         "damage_types": [],
-         "distance_ft": 0,
-         "duration": "until_end_of_your_next_turn",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-         "flat": 0,
-         "formula": "none",
-         "on": "",
-         "origin": "model_v2",
-         "type": "condition"
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
         }
-       ],
-       "on_success": [],
-       "origin": "model_v2",
-       "type": "save"
+       ]
+      },
+      {
+       "type": "mark",
+       "mark": "Battered",
+       "applies_to": "target",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Exertion",
+       "group": "Exertion",
+       "count": 3,
+       "result": "was hit",
+       "free": true
       }
      ],
      "on_miss": [
       {
        "type": "half_damage",
-       "applies_to": "target"
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ],
+         "dice": {
+          "count": 19,
+          "sides": 10
+         }
+        }
+       ]
       },
       {
-       "ability": "none",
+       "type": "forced_movement",
        "applies_to": "target",
-       "condition": "none",
-       "damage_types": [],
-       "direction": "away",
        "distance_ft": 20,
-       "duration": "instant",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:144",
-       "flat": 0,
-       "formula": "none",
-       "on": "",
-       "origin": "model_v2",
-       "type": "forced_movement"
+       "direction": "away"
       }
-     ],
-     "origin": "model_v2",
-     "type": "attack"
+     ]
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.the_blow"
     }
    ],
    "activation": {
@@ -814,8 +804,13 @@
     "trigger": null
    },
    "range": {
-    "feet": 5,
-    "kind": "reach"
+    "weapon_delivery": {
+     "kind": "melee",
+     "unarmed": true,
+     "special_attack": true
+    },
+    "feet": null,
+    "kind": null
    },
    "cost": [
     [
@@ -829,7 +824,8 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   }
+   },
+   "automation_coverage": "FULL"
   },
   "TAL_BERSERKER_LEG_SMASHER": {
    "text_sha256": "fd07d65f5aca9a5d53e229eb56a652730680b1e07f37af942382c35f71a5a621",
@@ -1732,6 +1728,18 @@
      "type": "on_summon",
      "summon": "mount",
      "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": 25,
+       "duration": "one_minute"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "ignore_difficult",
+       "duration": "one_minute"
+      },
       {
        "type": "ac_bonus",
        "applies_to": "target",

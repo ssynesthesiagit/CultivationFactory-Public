@@ -75,8 +75,11 @@ def reduce(engine: Any, target: Any, amount: int, source_id: str) -> int:
 
 def on_turn_ended(engine: Any, actor: Any) -> None:
     for row in _waiting(actor):
-        if row.data["due"] > actor.turns_started or not actor.active:
-            continue
-        engine._remove_condition_instance(actor, row.instance_id, row.source_definition_id)
-        engine._commit_damage(actor, row.data["amount"], "UNTYPED", CONDITION, row.data["from"], None, reaction_depth=0,
-                              damage_label=row.data["name"])
+        if row.data["due"] <= actor.turns_started and actor.active:
+            land(engine, actor, row)
+
+
+def land(engine: Any, actor: Any, row: Any) -> None:
+    engine._remove_condition_instance(actor, row.instance_id, row.source_definition_id)
+    engine._commit_damage(actor, row.data["amount"], "UNTYPED", CONDITION, row.data["from"], None, reaction_depth=0,
+                          damage_label=row.data["name"])

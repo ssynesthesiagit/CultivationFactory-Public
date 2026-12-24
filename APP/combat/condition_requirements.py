@@ -37,15 +37,17 @@ def condition_name(condition_id: object) -> str:
 def condition_present(actor: object, requirement: object) -> bool:
     """True when ``actor`` carries the condition named by ``requirement``.
 
-    A "condition:" requirement must match the carried id exactly, as it always
-    has. Any other requirement is a plain name and matches the name segment of a
+    A "condition:" requirement must match the carried id exactly; "condition:typed.state.a|b" is
+    met by either state. Any other requirement is a plain name and matches the name segment of a
     carried id.
     """
     required = str(requirement or "")
     if not required:
         return False
     if required.startswith("condition:"):
-        return any(condition.condition_id == required for condition in actor.conditions.values())
+        scope, _, names = required.rpartition(".")
+        wanted = {f"{scope}.{name}" for name in names.split("|")}
+        return any(condition.condition_id in wanted for condition in actor.conditions.values())
     return any(condition_name(condition.condition_id) == required
                for condition in actor.conditions.values())
 
@@ -91,7 +93,21 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
             if isinstance(row.get('amount'), str):  # "reduce it by PB": of whoever grants it
                 row['amount'] = formula_value(row['amount'], numbers_of(engine, engine.state.actors[condition.source_actor_id]))[0]
             rows.append(row)
+    shooter = engine.state.actors.get(source_actor_id)
+    if shooter is not None and shooter is not target and _ranged(typed):
+        from .attack_modes import crossed_areas
+
+        for zone, rule in crossed_areas(engine, shooter, target):  # "Resistance to Fire damage against ranged attacks passing through"
+            if kind in (rule.get('resist') or ()):
+                rows.append({'feature_id': zone.trigger_profile.get('name') or zone.zone_id, 'kind': 'resistance', 'damage_types': [kind]})
     return rows
+
+
+def _ranged(typed):
+    from .attack_delivery import is_ranged
+    from .typed_reactions import _source_attack_kinds
+
+    return any(is_ranged(kind, typed.get('range_ft'), typed.get('weapon')) for kind in _source_attack_kinds(typed))
 
 
 def critical_condition(engine, attacker, target, spec, roll, intent):

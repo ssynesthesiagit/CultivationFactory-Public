@@ -7,6 +7,7 @@ from combat.tabletop import ButtonStore
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 ANCHOR = "CHAINS_BASE_ANCHOR_THE_LINK"
 PROJECTS = ("aaa11111", "aaa22222", "aaa33333")
@@ -101,7 +102,7 @@ def push(service, table, mid, target, *, ai=False, monkeypatch=None):
             mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
         if result["status"] == "COMMITTED":
             loaded = CombatService(ROOT, service.userdata_root)._load_session(mid)
-            assert loaded.mechanical.replay()["status"] == "PASS"
+            assert replays(loaded)
             return loaded.engine, prompts
         assert result["status"] == "REACTION_REQUIRED"
         assert service._load_session(mid).engine.state.model_dump(mode="json") == before

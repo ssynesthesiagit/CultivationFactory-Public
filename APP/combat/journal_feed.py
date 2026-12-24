@@ -33,7 +33,7 @@ polling the same endpoint unchanged.
 is provably the same append-only stream: the same inode, at least as many bytes
 as were parsed, and the remembered tail bytes still sitting at the remembered
 offset. A rewritten, truncated, replaced or deleted journal (a torn record
-recovered by ``Gate3MatchStore.scan_journal``, a replaced save, a deleted
+recovered by the ordinary load, a replaced save, a deleted
 match) invalidates and is read again from the start. What is remembered lives in
 this module for the life of the process, so a rebuilt ``TabletopService`` keeps
 using it (it is still the same journal on the same disk), and only a process

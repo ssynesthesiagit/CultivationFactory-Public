@@ -295,7 +295,7 @@ def test_half_damage_on_a_missed_attack():
     before = f.foe.current_hp
     script(f.e, (2,) + (4,) * 40)
     use(f.e, next(a.display_name for a in f.e.action_catalog.values() if "blow" in a.source_definition_id and a.owner_id == ME), FOE)
-    assert before - f.foe.current_hp == (4 + 19 * 4) // 2  # its weapon die and 19d10
+    assert before - f.foe.current_hp == 19 * 4 // 2  # half the 19d10, without the weapon die
 
 
 DRUNK, RHYTHM = T + "drunken_style.", "TAL_DRUNKEN_STYLE_"

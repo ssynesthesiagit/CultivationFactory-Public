@@ -19,6 +19,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop import ButtonStore
 from combat.tabletop_service import TabletopService
 from tests.h1_support import sheet as compiled_sheet
+from tests.persistence_support import replays
 
 APP = pathlib.Path(__file__).resolve().parents[1]
 PORTABLE_ROOT = pathlib.Path(os.environ.get(
@@ -125,9 +126,7 @@ def committed_state(service: CombatService, mid: str) -> dict:
     first = service._load_session(mid).engine.state.model_dump(mode="json")
     reloaded = CombatService(service.source_root, service.userdata_root)._load_session(mid)
     assert reloaded.engine.state.model_dump(mode="json") == first
-    verify = reloaded.verify()
-    replay = reloaded.mechanical.replay()
-    assert verify["canonical_state_sha256"] == replay["canonical_state_sha256"]
+    assert replays(reloaded)
     return first
 
 

@@ -457,7 +457,10 @@ _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "tianxia.subpath.qi.mercurial_cultivator.feature.quicksilver_step",  # its own 60-foot teleport: aimed at a square, not at a target
     "tianxia.tradition.spirit.law_of_near_and_far.feature.collapse_the_interval",  # its own 120-foot teleport
     "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.sword_seed",  # prints Touch for binding a real sword only
-    "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.heaven_weight_descent",  # printed Self: it aims at the creature it lands on
+    "tianxia.subpath.qi.incense_cultivator.feature.incense_pavilion",  # a ritual laid before the fight, around its user
+    "tianxia.subpath.qi.onmyoji.feature.spirit_ward",  # the same
+    "tianxia.talent.blacksmith.seven_hammer_revision_quench",  # a Reaction: its rule row holds the 30 feet
+    "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern",  # measured from the Lantern, which its user carries
 }
 
 

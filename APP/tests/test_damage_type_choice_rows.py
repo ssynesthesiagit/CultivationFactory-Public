@@ -78,6 +78,7 @@ def _roll(monkeypatch, effect: dict) -> tuple[int, str, list[list[str]]]:
     monkeypatch.setattr(executor, "_roll", lambda ctx, spec, reason, **kwargs: 7)
     ctx = SimpleNamespace(
         damage_cache={}, targets=[object()], target=None, typed={}, engine=SimpleNamespace(),
+        actor=SimpleNamespace(conditions={}),
         critical_hit=False, numbers={}, dice=lambda *args, **kwargs: None,
     )
     total, damage_type = executor._damage_roll(ctx, effect)

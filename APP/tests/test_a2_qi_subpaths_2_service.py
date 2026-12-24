@@ -7,6 +7,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests import auto11_service_support as S
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 PILL = 'tianxia.subpath.qi.alchemical_cultivator.feature.explosive_pill'
 ME, ALLY, FOE = S.THIEF, S.ALLY, S.VICTIM
 QI = 'resource:core.qi'
@@ -42,7 +43,7 @@ def fight(tmp_path, *, dc=30, cl=16, nonbreather=False, automatic=False, foe_pos
 
 def cold(svc,mid):
     other = CombatService(svc.source_root,svc.userdata_root)
-    assert other.replay(mid)['status'] == 'PASS'
+    assert replays(other._load_session(mid))
     engine = S.engine(other,mid)
     assert engine.state.model_dump(mode='json') == S.engine(svc,mid).state.model_dump(mode='json')
     assert not any(e.source_definition_id == 'ext:combat.ext.qi_subpaths_2' for e in engine.events)

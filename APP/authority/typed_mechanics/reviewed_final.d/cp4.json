@@ -593,8 +593,22 @@
      "attack_kind": "cultivation_melee",
      "strike_with": "weapon",
      "count": 1,
-     "auto_hit": true,
      "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "weapon_damage": true
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "flat": 24,
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ],
+     "on_miss": [
       {
        "type": "damage",
        "applies_to": "target",
@@ -767,6 +781,14 @@
      ],
      "range_for": {
       "tianxia.talent.ink.combat_strokes_mobility#ink_step": 60
+     },
+     "rule": {
+      "mark_limit": {
+       "marks": [
+        "ink mark"
+       ],
+       "double": true
+      }
      }
     },
     {
@@ -884,55 +906,58 @@
      "applies_to": "enemies_in_area",
      "on_fail": [
       {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 16,
-        "sides": 10
-       },
-       "damage_types": [
-        "force",
-        "fire"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
-      },
-      {
        "type": "if_creature_kind",
+       "applies_to": "target",
        "kinds": [
         "construct"
        ],
        "effects": [
         {
-         "type": "ignore_resistance",
+         "type": "condition",
+         "condition": "iron_named",
          "applies_to": "target",
-         "damage_types": [
-          "force",
-          "fire"
-         ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+         "duration": "until_end_of_turn",
+         "condition_data": {
+          "label": "Its iron is named: no Immunity",
+          "rule": {
+           "immunity_as_resistance": true
+          }
+         }
         },
         {
-         "type": "extra_damage",
+         "type": "damage",
          "applies_to": "target",
-         "dice": {
-          "count": 2,
-          "sides": 10
-         },
          "damage_types": [
           "force",
           "fire"
          ],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+         "dice": {
+          "count": 18,
+          "sides": 10
+         },
+         "ignore_resistance": true
         }
        ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+       "else": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "force",
+          "fire"
+         ],
+         "dice": {
+          "count": 16,
+          "sides": 10
+         }
+        }
+       ]
       },
       {
        "type": "ac_bonus",
        "applies_to": "target",
        "flat": -3,
-       "duration": "until_removed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+       "duration": "until_removed"
       },
       {
        "type": "roll_modifier",
@@ -940,12 +965,10 @@
        "roll": "attack",
        "amount": -3,
        "consume": "held",
-       "duration": "until_removed",
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+       "duration": "until_removed"
       }
      ],
-     "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+     "on_success": []
     },
     {
      "type": "roll_modifier",
@@ -953,8 +976,7 @@
      "roll": "attack",
      "amount": 3,
      "consume": "held",
-     "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+     "duration": "one_minute"
     },
     {
      "type": "roll_modifier",
@@ -962,11 +984,23 @@
      "roll": "damage",
      "amount": 3,
      "consume": "held",
+     "duration": "one_minute"
+    },
+    {
+     "type": "shatter_barriers"
+    },
+    {
+     "type": "state",
+     "name": "named_iron",
+     "label": "The First Hammer: weapons ignore Resistance",
+     "applies_to": "allies_in_area",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:178"
+     "rule": {
+      "ignores_resistance": true
+     }
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": {
     "shape": "emanation",
     "size_ft": 60
@@ -1206,21 +1240,6 @@
      },
      "section": "all",
      "until": "end_of_your_next_turn",
-     "on_success": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "dice": {
-        "count": 8,
-        "sides": 8
-       },
-       "damage_types": [
-        "force",
-        "slashing"
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:134"
-      }
-     ],
      "construct": {
       "on_success": [
        {
@@ -1233,16 +1252,19 @@
         "damage_types": [
          "force",
          "slashing"
-        ],
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:134"
+        ]
        }
       ],
       "on_failure": []
      },
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:134"
+     "wall_dice": {
+      "count": 8,
+      "sides": 8
+     },
+     "lower_cl": true
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -1297,7 +1319,10 @@
        "rule": {
         "healing_denied": true,
         "no_cp_regain": true,
-        "immunity_as_resistance": true
+        "immunity_as_resistance": true,
+        "cost_plus": {
+         "amount": 2
+        }
        },
        "turn_start_effects": [
         {
@@ -1314,6 +1339,18 @@
          "duration": "instant"
         }
        ]
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "dao_disease"
+       ],
+       "kind": "check",
+       "cultivation": true,
+       "abilities": [
+        "CON"
+       ],
+       "name": "The disease in its Dao"
       }
      ],
      "on_success": [
@@ -1335,11 +1372,25 @@
        "condition": "sickened",
        "applies_to": "target",
        "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "dao_attrition",
+       "applies_to": "target",
+       "duration": "until_end_of_your_next_turn",
+       "condition_data": {
+        "label": "Techniques cost 2 more Cultivation Points",
+        "rule": {
+         "cost_plus": {
+          "amount": 2
+         }
+        }
+       }
       }
      ]
     }
    ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.core_metal_supremacy#command_the_hidden_blade": {
    "text_sha256": "fd500f1f496a14b717091b3eaaebecb8d4247a35422f55aad0e02181f5ac60ce",

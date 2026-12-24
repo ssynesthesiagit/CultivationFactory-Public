@@ -2545,49 +2545,84 @@
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#venom_in_the_wound": {
    "effects": [
     {
-     "type": "if_target_state",
-     "applies_to": "target",
-     "conditions": [
-      "bleeding"
-     ],
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "subject": "bloodied|bleeding",
      "effects": [
       {
-       "type": "next_d20_mode",
-       "applies_to": "target",
-       "mode": "DISADVANTAGE",
-       "kinds": [
-        "save"
+       "type": "paid_option",
+       "name": "Venom in the Wound: spend 2 CP",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 2
+         }
+        ]
        ],
-       "duration": "until_end_of_current_turn"
-      }
-     ]
-    },
-    {
-     "type": "save",
-     "applies_to": "target",
-     "ability": "con",
-     "dc": "technique_save_dc",
-     "on_fail": [
-      {
-       "type": "mark",
-       "mark": "Toxin Burden",
-       "applies_to": "target",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "stacking": "PB"
-      }
-     ],
-     "on_success": [
-      {
-       "type": "mark",
-       "mark": "Dose Mark",
-       "applies_to": "target",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       },
-       "stacking": "PB"
+       "effects": [
+        {
+         "type": "if_target_state",
+         "applies_to": "target",
+         "conditions": [
+          "bleeding"
+         ],
+         "effects": [
+          {
+           "type": "next_d20_mode",
+           "applies_to": "target",
+           "mode": "DISADVANTAGE",
+           "kinds": [
+            "save"
+           ],
+           "duration": "until_end_of_current_turn"
+          }
+         ]
+        },
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Toxin Burden",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           },
+           "stacking": "PB"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Dose Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           },
+           "stacking": "PB"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -2595,40 +2630,17 @@
    "options": null,
    "modifier": null,
    "activation": {
-    "economy": "no_action",
-    "trigger": "When you damage a creature that is Bloodied or bleeding",
+    "economy": "passive",
+    "trigger": null,
     "requirement": null,
     "source": "model_v2",
-    "trigger_reading": [
-     {
-      "kind": "own_hit",
-      "where": {
-       "by": "self",
-       "subject": "bloodied"
-      }
-     },
-     {
-      "kind": "own_hit",
-      "where": {
-       "by": "self",
-       "subject": "bleeding"
-      }
-     }
-    ],
+    "trigger_reading": null,
     "trigger_events": null,
     "modifies": null
    },
    "range": null,
    "area": null,
-   "cost": [
-    [
-     {
-      "amount": 2,
-      "amount_formula": null,
-      "resource": "cp"
-     }
-    ]
-   ],
+   "cost": [],
    "use_limit": null,
    "duration": {
     "kind": "instant",
@@ -2640,7 +2652,7 @@
    "after": null,
    "min_cp_cost": null,
    "automation_coverage": "FULL",
-   "free": true
+   "free": null
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition": {
    "effects": [],

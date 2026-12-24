@@ -191,6 +191,6 @@ def test_you_or_an_ally_rows_answer_the_reactors_own_event():
 
     rows = [{"feature_id": "GUARD", "block": "generic", "kind": "ally_damaged", "includes_self": True},
             {"feature_id": "ONLY_ALLY", "block": "generic", "kind": "ally_damaged", "includes_self": False}]
-    engine = SimpleNamespace(typed_reaction_rows={"actor:me": rows}, state=SimpleNamespace(actors={"actor:me": None}))
+    engine = SimpleNamespace(typed_reaction_rows={"actor:me": rows}, state=SimpleNamespace(actors={"actor:me": SimpleNamespace(entity_id="actor:me", team_id="team:me", conditions={})}))
     assert [row["feature_id"] for row in typed_reactions._generic_rows(engine, "actor:me", "damaged")] == ["GUARD"]
     assert len(typed_reactions._generic_rows(engine, "actor:me", "ally_damaged")) == 2

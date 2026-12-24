@@ -2910,7 +2910,7 @@
   },
   "TAL_ILLUSION_CREATE_FIGMENT": {
    "text_sha256": "082bcb0a2ff367cdad69bebce323e5a36f2d42cc92c00c308e0c35c76595cca3",
-   "compiled_by_plugin": true,
+   "compiled_by_plugin": null,
    "modifier": null,
    "effects": [],
    "activation": {
@@ -2919,7 +2919,52 @@
     "requirement": null,
     "source": "reviewed_final"
    },
-   "options": null,
+   "options": [
+    {
+     "label": "Sight",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "name": "Figment",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Sound",
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "name": "Figment",
+       "duration": "concentration"
+      }
+     ]
+    },
+    {
+     "label": "Sight and sound",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 1
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "name": "Figment",
+       "duration": "concentration"
+      }
+     ]
+    }
+   ],
    "range": {
     "kind": "feet",
     "feet": 60
@@ -3292,42 +3337,237 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "area": {
     "shape": "sphere",
     "size_ft": 15
    },
    "options": [
     {
-     "label": "Forward Stance",
+     "label": "Projected Command Banner",
      "effects": [
       {
+       "type": "zone",
+       "name": "Command Banner",
+       "at_once": 1,
+       "size_while": [
+        [
+         "advancing_standard",
+         20
+        ],
+        [
+         "imperial_standard",
+         40
+        ]
+       ],
+       "inside": [
+        {
+         "id": "forward",
+         "who": "ally",
+         "name": "Forward Stance",
+         "modifiers": [
+          {
+           "field": "speed_ft",
+           "operation": "ADD",
+           "value": 5
+          }
+         ],
+         "while": "banner_forward|imperial_standard"
+        },
+        {
+         "id": "guarded",
+         "who": "ally",
+         "name": "Guarded Stance",
+         "modifiers": [
+          {
+           "field": "armor_class_vs_reactions",
+           "operation": "ADD",
+           "value": 1
+          }
+         ],
+         "while": "banner_guarded|imperial_standard"
+        },
+        {
+         "id": "steady",
+         "who": "ally",
+         "name": "Steady Stance",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone"
+           ]
+          }
+         },
+         "while": "banner_steady|imperial_standard"
+        },
+        {
+         "id": "signal",
+         "who": "ally",
+         "name": "Clear Signal Stance",
+         "rule": {
+          "check_bonus": {
+           "perception": 1
+          }
+         },
+         "while": "banner_signal|imperial_standard"
+        },
+        {
+         "id": "imperial",
+         "who": "ally",
+         "name": "Imperial Standard of Heaven",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone",
+            "forced_movement"
+           ]
+          },
+          "ignore_difficult": true
+         },
+         "modifiers": [
+          {
+           "field": "armor_class",
+           "operation": "ADD",
+           "value": 1
+          }
+         ],
+         "while": "imperial_standard"
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "while": "advancing_standard",
+         "id": "advance_together",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true,
+           "optional": true
+          }
+         ]
+        }
+       ],
+       "centre_object": {
+        "ac": "14",
+        "hp": "3*cl",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       }
+      },
+      {
        "type": "state",
-       "name": "banner_forward",
+       "name": "command_banner",
        "applies_to": "self",
        "duration": {
         "kind": "hours",
         "amount": 8
        },
-       "label": "Forward Stance",
+       "label": "Command Banner",
        "ends": [
+        "banner_forward",
         "banner_guarded",
         "banner_steady",
         "banner_signal"
        ]
       },
       {
-       "type": "state",
-       "name": "command_banner",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Command Banner"
-      },
+       "type": "choose_effects",
+       "name": "Banner Stance",
+       "count": 1,
+       "options": [
+        {
+         "label": "Forward Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_forward",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Forward Stance"
+          }
+         ]
+        },
+        {
+         "label": "Guarded Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_guarded",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Guarded Stance"
+          }
+         ]
+        },
+        {
+         "label": "Steady Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_steady",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Steady Stance"
+          }
+         ]
+        },
+        {
+         "label": "Clear Signal Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_signal",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Clear Signal Stance"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Real banner you carry",
+     "effects": [
       {
        "type": "zone",
+       "name": "Command Banner",
+       "at_once": 1,
+       "size_while": [
+        [
+         "advancing_standard",
+         20
+        ],
+        [
+         "imperial_standard",
+         40
+        ]
+       ],
        "inside": [
         {
          "id": "forward",
@@ -3340,7 +3580,20 @@
            "value": 5
           }
          ],
-         "while": "banner_forward"
+         "while": "banner_forward|imperial_standard"
+        },
+        {
+         "id": "guarded",
+         "who": "ally",
+         "name": "Guarded Stance",
+         "modifiers": [
+          {
+           "field": "armor_class_vs_reactions",
+           "operation": "ADD",
+           "value": 1
+          }
+         ],
+         "while": "banner_guarded|imperial_standard"
         },
         {
          "id": "steady",
@@ -3355,7 +3608,7 @@
            ]
           }
          },
-         "while": "banner_steady"
+         "while": "banner_steady|imperial_standard"
         },
         {
          "id": "signal",
@@ -3366,347 +3619,240 @@
            "perception": 1
           }
          },
-         "while": "banner_signal"
+         "while": "banner_signal|imperial_standard"
+        },
+        {
+         "id": "imperial",
+         "who": "ally",
+         "name": "Imperial Standard of Heaven",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "frightened",
+            "prone",
+            "forced_movement"
+           ]
+          },
+          "ignore_difficult": true
+         },
+         "modifiers": [
+          {
+           "field": "armor_class",
+           "operation": "ADD",
+           "value": 1
+          }
+         ],
+         "while": "imperial_standard"
         }
        ],
-       "at_once": 1,
-       "name": "Command Banner"
-      }
-     ]
-    },
-    {
-     "label": "Guarded Stance",
-     "effects": [
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "while": "advancing_standard",
+         "id": "advance_together",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "no_opportunity_attacks": true,
+           "optional": true
+          }
+         ]
+        }
+       ],
+       "follows_owner": true
+      },
       {
        "type": "state",
-       "name": "banner_guarded",
+       "name": "command_banner",
        "applies_to": "self",
        "duration": {
         "kind": "hours",
         "amount": 8
        },
-       "label": "Guarded Stance",
+       "label": "Command Banner",
        "ends": [
         "banner_forward",
+        "banner_guarded",
         "banner_steady",
         "banner_signal"
        ]
       },
       {
-       "type": "state",
-       "name": "command_banner",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Command Banner"
-      },
-      {
-       "type": "zone",
-       "inside": [
+       "type": "choose_effects",
+       "name": "Banner Stance",
+       "count": 1,
+       "options": [
         {
-         "id": "forward",
-         "who": "ally",
-         "name": "Forward Stance",
-         "modifiers": [
+         "label": "Forward Stance",
+         "effects": [
           {
-           "field": "speed_ft",
-           "operation": "ADD",
-           "value": 5
+           "type": "state",
+           "name": "banner_forward",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Forward Stance"
           }
-         ],
-         "while": "banner_forward"
+         ]
         },
         {
-         "id": "steady",
-         "who": "ally",
-         "name": "Steady Stance",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "frightened",
-            "prone"
-           ]
+         "label": "Guarded Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_guarded",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Guarded Stance"
           }
-         },
-         "while": "banner_steady"
+         ]
         },
         {
-         "id": "signal",
-         "who": "ally",
-         "name": "Clear Signal Stance",
-         "rule": {
-          "check_bonus": {
-           "perception": 1
+         "label": "Steady Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_steady",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Steady Stance"
           }
-         },
-         "while": "banner_signal"
+         ]
+        },
+        {
+         "label": "Clear Signal Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_signal",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Clear Signal Stance"
+          }
+         ]
         }
-       ],
-       "at_once": 1,
-       "name": "Command Banner"
-      }
-     ]
-    },
-    {
-     "label": "Steady Stance",
-     "effects": [
-      {
-       "type": "state",
-       "name": "banner_steady",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Steady Stance",
-       "ends": [
-        "banner_forward",
-        "banner_guarded",
-        "banner_signal"
        ]
-      },
-      {
-       "type": "state",
-       "name": "command_banner",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Command Banner"
-      },
-      {
-       "type": "zone",
-       "inside": [
-        {
-         "id": "forward",
-         "who": "ally",
-         "name": "Forward Stance",
-         "modifiers": [
-          {
-           "field": "speed_ft",
-           "operation": "ADD",
-           "value": 5
-          }
-         ],
-         "while": "banner_forward"
-        },
-        {
-         "id": "steady",
-         "who": "ally",
-         "name": "Steady Stance",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "frightened",
-            "prone"
-           ]
-          }
-         },
-         "while": "banner_steady"
-        },
-        {
-         "id": "signal",
-         "who": "ally",
-         "name": "Clear Signal Stance",
-         "rule": {
-          "check_bonus": {
-           "perception": 1
-          }
-         },
-         "while": "banner_signal"
-        }
-       ],
-       "at_once": 1,
-       "name": "Command Banner"
       }
-     ]
-    },
-    {
-     "label": "Clear Signal Stance",
-     "effects": [
-      {
-       "type": "state",
-       "name": "banner_signal",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Clear Signal Stance",
-       "ends": [
-        "banner_forward",
-        "banner_guarded",
-        "banner_steady"
-       ]
-      },
-      {
-       "type": "state",
-       "name": "command_banner",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Command Banner"
-      },
-      {
-       "type": "zone",
-       "inside": [
-        {
-         "id": "forward",
-         "who": "ally",
-         "name": "Forward Stance",
-         "modifiers": [
-          {
-           "field": "speed_ft",
-           "operation": "ADD",
-           "value": 5
-          }
-         ],
-         "while": "banner_forward"
-        },
-        {
-         "id": "steady",
-         "who": "ally",
-         "name": "Steady Stance",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "frightened",
-            "prone"
-           ]
-          }
-         },
-         "while": "banner_steady"
-        },
-        {
-         "id": "signal",
-         "who": "ally",
-         "name": "Clear Signal Stance",
-         "rule": {
-          "check_bonus": {
-           "perception": 1
-          }
-         },
-         "while": "banner_signal"
-        }
-       ],
-       "at_once": 1,
-       "name": "Command Banner"
-      }
-     ]
+     ],
+     "range": {
+      "kind": "self"
+     }
     }
    ],
    "while_active": [
     {
-     "name": "Change Banner Stance: Forward Stance",
-     "state": "command_banner",
+     "name": "Change Banner Stance",
      "economy": "no_action",
      "effects": [
       {
        "type": "state",
-       "name": "banner_forward",
+       "name": "command_banner",
        "applies_to": "self",
        "duration": {
         "kind": "hours",
         "amount": 8
        },
-       "label": "Forward Stance",
+       "label": "Command Banner",
        "ends": [
+        "banner_forward",
         "banner_guarded",
         "banner_steady",
         "banner_signal"
        ]
-      }
-     ],
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     }
-    },
-    {
-     "name": "Change Banner Stance: Guarded Stance",
-     "state": "command_banner",
-     "economy": "no_action",
-     "effects": [
+      },
       {
-       "type": "state",
-       "name": "banner_guarded",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Guarded Stance",
-       "ends": [
-        "banner_forward",
-        "banner_steady",
-        "banner_signal"
+       "type": "choose_effects",
+       "name": "Banner Stance",
+       "count": 1,
+       "options": [
+        {
+         "label": "Forward Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_forward",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Forward Stance"
+          }
+         ]
+        },
+        {
+         "label": "Guarded Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_guarded",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Guarded Stance"
+          }
+         ]
+        },
+        {
+         "label": "Steady Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_steady",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Steady Stance"
+          }
+         ]
+        },
+        {
+         "label": "Clear Signal Stance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "banner_signal",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 8
+           },
+           "label": "Clear Signal Stance"
+          }
+         ]
+        }
        ]
       }
      ],
-     "use_limit": "once_per_turn",
      "range": {
       "kind": "self"
-     }
-    },
-    {
-     "name": "Change Banner Stance: Steady Stance",
-     "state": "command_banner",
-     "economy": "no_action",
-     "effects": [
-      {
-       "type": "state",
-       "name": "banner_steady",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Steady Stance",
-       "ends": [
-        "banner_forward",
-        "banner_guarded",
-        "banner_signal"
-       ]
-      }
-     ],
+     },
      "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     }
-    },
-    {
-     "name": "Change Banner Stance: Clear Signal Stance",
-     "state": "command_banner",
-     "economy": "no_action",
-     "effects": [
-      {
-       "type": "state",
-       "name": "banner_signal",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 8
-       },
-       "label": "Clear Signal Stance",
-       "ends": [
-        "banner_forward",
-        "banner_guarded",
-        "banner_steady"
-       ]
-      }
-     ],
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     }
+     "activation": {
+      "needs": "standing command banner"
+     },
+     "unless_state": "imperial_standard"
     }
    ]
   },
@@ -3718,9 +3864,14 @@
      "type": "extra_targets",
      "who": "ally",
      "count": "any",
-     "range_ft": 20,
+     "range_ft": 120,
      "sight": false,
-     "choose": false,
+     "choose": true,
+     "prefer": "all",
+     "automatic_recipients": "allies_and_self",
+     "requires_state": [
+      "inside command banner"
+     ],
      "effects": [
       {
        "type": "temp_hp",
@@ -3741,7 +3892,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": "standing command banner"
    },
    "cost": [
     [
@@ -3758,27 +3910,65 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.banner_cultivator.feature.advancing_standard": {
    "text_sha256": "cc8122b64a9880e7124987760d05fd60758bc1d0f54492702a2409858926b413",
    "modifier": null,
    "effects": [
     {
+     "type": "state",
+     "name": "advancing_standard",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Advancing Standard"
+    },
+    {
      "type": "on_event",
      "event": "damaged",
      "by": "ally",
      "on": "enemy",
-     "by_within_ft": 20,
      "limit": "once_per_turn",
      "once_group": "formation_maneuver",
      "while": "advancing_standard",
+     "self": "inside command banner",
      "effects": [
       {
        "type": "choose_effects",
        "name": "Formation Maneuver",
        "count": 1,
        "options": [
+        {
+         "label": "Move the ally 5 feet",
+         "effects": [
+          {
+           "type": "on_doer",
+           "effects": [
+            {
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "no_opportunity_attacks": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Give the ally Temporary Hit Points",
+         "effects": [
+          {
+           "type": "on_doer",
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
         {
          "label": "Push it 5 feet",
          "effects": [
@@ -3802,46 +3992,21 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         },
         {
-         "label": "Move the ally 5 feet",
+         "label": "Move the Banner 10 feet",
          "effects": [
           {
-           "type": "extra_targets",
-           "count": 1,
-           "who": "ally",
-           "exclude_self": true,
-           "range_ft": 20,
-           "effects": [
-            {
-             "type": "movement",
-             "applies_to": "target",
-             "distance_ft": 5,
-             "no_opportunity_attacks": true
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Give the ally Temporary Hit Points",
-         "effects": [
-          {
-           "type": "extra_targets",
-           "count": 1,
-           "who": "ally",
-           "exclude_self": true,
-           "range_ft": 20,
-           "effects": [
-            {
-             "type": "temp_hp",
-             "applies_to": "target",
-             "formula": "pb"
-            }
-           ]
+           "type": "move_typed_area",
+           "applies_to": "self",
+           "area_source": "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard",
+           "distance_ft": 10,
+           "choice": "raise_the_standard",
+           "label": "Move your Command Banner"
           }
          ]
         }
@@ -3855,104 +4020,10 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": "standing command banner"
    },
-   "options": [
-    {
-     "label": "Forward Standard",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "triggers": [
-        {
-         "on": [
-          "start"
-         ],
-         "who": "ally",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "target",
-           "distance_ft": 5,
-           "no_opportunity_attacks": true
-          }
-         ]
-        }
-       ],
-       "inside": [
-        {
-         "id": "banner_forward",
-         "who": "ally",
-         "name": "Forward Standard",
-         "modifiers": [
-          {
-           "field": "speed_ft",
-           "operation": "ADD",
-           "value": 5
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "advancing_standard",
-       "label": "Advancing Standard",
-       "applies_to": "self",
-       "duration": "one_minute"
-      }
-     ]
-    },
-    {
-     "label": "Steady Standard",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "triggers": [
-        {
-         "on": [
-          "start"
-         ],
-         "who": "ally",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "target",
-           "distance_ft": 5,
-           "no_opportunity_attacks": true
-          }
-         ]
-        }
-       ],
-       "inside": [
-        {
-         "id": "banner_steady",
-         "who": "ally",
-         "name": "Steady Standard",
-         "rule": {
-          "save_against": {
-           "mode": "ADVANTAGE",
-           "against": [
-            "frightened",
-            "prone"
-           ]
-          }
-         }
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "advancing_standard",
-       "label": "Advancing Standard",
-       "applies_to": "self",
-       "duration": "one_minute"
-      }
-     ]
-    }
-   ],
+   "options": [],
    "cost": [
     [
      {
@@ -3967,13 +4038,29 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "area": {
-    "shape": "emanation",
-    "size_ft": 20,
-    "follows_owner": true,
-    "centered_on_self": true
-   }
+   "automation_coverage": "FULL",
+   "area": null,
+   "while_active": [
+    {
+     "name": "Move the Command Banner",
+     "economy": "no_action",
+     "effects": [
+      {
+       "type": "move_typed_area",
+       "applies_to": "self",
+       "area_source": "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard",
+       "distance_ft": 30,
+       "choice": "raise_the_standard",
+       "label": "Move your Command Banner"
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "state": "advancing_standard",
+     "use_limit": "once_per_turn"
+    }
+   ]
   },
   "tianxia.subpath.qi.banner_cultivator.feature.fourfold_formation": {
    "text_sha256": "993679e9115a77a0d53e96c0c1531d8ec8488b200e221c20b4137b011e6daa72",
@@ -4074,7 +4161,24 @@
     "source": "model_v2",
     "trigger_reading": {
      "kind": "ally_turn_start",
-     "reading": "An ally begins its turn inside the aura of your Command Banner"
+     "reading": "An ally begins its turn inside the aura of your Command Banner",
+     "where": {
+      "subject": "inside command banner"
+     }
+    },
+    "trigger_events": [
+     {
+      "kind": "ally_turn_start"
+     }
+    ],
+    "trigger_qualifiers": {
+     "requires_resource": null,
+     "requires_zone_los": null,
+     "min_move_ft": 0,
+     "movement_measure": null,
+     "includes_self": false,
+     "reactor_hears": false,
+     "once": "round"
     }
    },
    "cost": [
@@ -4092,63 +4196,570 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.banner_cultivator.feature.raise_the_standard"
+     ],
+     "set": {
+      "options": [
+       {
+        "label": "Projected Command Banner",
+        "effects": [
+         {
+          "type": "zone",
+          "name": "Command Banner",
+          "at_once": 1,
+          "size_while": [
+           [
+            "advancing_standard",
+            20
+           ],
+           [
+            "imperial_standard",
+            40
+           ]
+          ],
+          "inside": [
+           {
+            "id": "forward",
+            "who": "ally",
+            "name": "Forward Stance",
+            "modifiers": [
+             {
+              "field": "speed_ft",
+              "operation": "ADD",
+              "value": 5
+             }
+            ],
+            "while": "banner_forward|imperial_standard"
+           },
+           {
+            "id": "guarded",
+            "who": "ally",
+            "name": "Guarded Stance",
+            "modifiers": [
+             {
+              "field": "armor_class_vs_reactions",
+              "operation": "ADD",
+              "value": 1
+             }
+            ],
+            "while": "banner_guarded|imperial_standard"
+           },
+           {
+            "id": "steady",
+            "who": "ally",
+            "name": "Steady Stance",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "frightened",
+               "prone"
+              ]
+             }
+            },
+            "while": "banner_steady|imperial_standard"
+           },
+           {
+            "id": "signal",
+            "who": "ally",
+            "name": "Clear Signal Stance",
+            "rule": {
+             "check_bonus": {
+              "perception": 1
+             }
+            },
+            "while": "banner_signal|imperial_standard"
+           },
+           {
+            "id": "imperial",
+            "who": "ally",
+            "name": "Imperial Standard of Heaven",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "frightened",
+               "prone",
+               "forced_movement"
+              ]
+             },
+             "ignore_difficult": true
+            },
+            "modifiers": [
+             {
+              "field": "armor_class",
+              "operation": "ADD",
+              "value": 1
+             }
+            ],
+            "while": "imperial_standard"
+           }
+          ],
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "ally",
+            "while": "advancing_standard",
+            "id": "advance_together",
+            "effects": [
+             {
+              "type": "movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "no_opportunity_attacks": true,
+              "optional": true
+             }
+            ]
+           }
+          ],
+          "centre_object": {
+           "ac": "14",
+           "hp": "3*cl",
+           "immune": [
+            "POISON",
+            "PSYCHIC"
+           ]
+          }
+         },
+         {
+          "type": "state",
+          "name": "command_banner",
+          "applies_to": "self",
+          "duration": {
+           "kind": "hours",
+           "amount": 8
+          },
+          "label": "Command Banner",
+          "ends": [
+           "banner_forward",
+           "banner_guarded",
+           "banner_steady",
+           "banner_signal"
+          ]
+         },
+         {
+          "type": "choose_effects",
+          "name": "Banner Stance",
+          "count": 2,
+          "options": [
+           {
+            "label": "Forward Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_forward",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Forward Stance"
+             }
+            ]
+           },
+           {
+            "label": "Guarded Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_guarded",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Guarded Stance"
+             }
+            ]
+           },
+           {
+            "label": "Steady Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_steady",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Steady Stance"
+             }
+            ]
+           },
+           {
+            "label": "Clear Signal Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_signal",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Clear Signal Stance"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Real banner you carry",
+        "effects": [
+         {
+          "type": "zone",
+          "name": "Command Banner",
+          "at_once": 1,
+          "size_while": [
+           [
+            "advancing_standard",
+            20
+           ],
+           [
+            "imperial_standard",
+            40
+           ]
+          ],
+          "inside": [
+           {
+            "id": "forward",
+            "who": "ally",
+            "name": "Forward Stance",
+            "modifiers": [
+             {
+              "field": "speed_ft",
+              "operation": "ADD",
+              "value": 5
+             }
+            ],
+            "while": "banner_forward|imperial_standard"
+           },
+           {
+            "id": "guarded",
+            "who": "ally",
+            "name": "Guarded Stance",
+            "modifiers": [
+             {
+              "field": "armor_class_vs_reactions",
+              "operation": "ADD",
+              "value": 1
+             }
+            ],
+            "while": "banner_guarded|imperial_standard"
+           },
+           {
+            "id": "steady",
+            "who": "ally",
+            "name": "Steady Stance",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "frightened",
+               "prone"
+              ]
+             }
+            },
+            "while": "banner_steady|imperial_standard"
+           },
+           {
+            "id": "signal",
+            "who": "ally",
+            "name": "Clear Signal Stance",
+            "rule": {
+             "check_bonus": {
+              "perception": 1
+             }
+            },
+            "while": "banner_signal|imperial_standard"
+           },
+           {
+            "id": "imperial",
+            "who": "ally",
+            "name": "Imperial Standard of Heaven",
+            "rule": {
+             "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+               "frightened",
+               "prone",
+               "forced_movement"
+              ]
+             },
+             "ignore_difficult": true
+            },
+            "modifiers": [
+             {
+              "field": "armor_class",
+              "operation": "ADD",
+              "value": 1
+             }
+            ],
+            "while": "imperial_standard"
+           }
+          ],
+          "triggers": [
+           {
+            "on": [
+             "start"
+            ],
+            "who": "ally",
+            "while": "advancing_standard",
+            "id": "advance_together",
+            "effects": [
+             {
+              "type": "movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "no_opportunity_attacks": true,
+              "optional": true
+             }
+            ]
+           }
+          ],
+          "follows_owner": true
+         },
+         {
+          "type": "state",
+          "name": "command_banner",
+          "applies_to": "self",
+          "duration": {
+           "kind": "hours",
+           "amount": 8
+          },
+          "label": "Command Banner",
+          "ends": [
+           "banner_forward",
+           "banner_guarded",
+           "banner_steady",
+           "banner_signal"
+          ]
+         },
+         {
+          "type": "choose_effects",
+          "name": "Banner Stance",
+          "count": 2,
+          "options": [
+           {
+            "label": "Forward Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_forward",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Forward Stance"
+             }
+            ]
+           },
+           {
+            "label": "Guarded Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_guarded",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Guarded Stance"
+             }
+            ]
+           },
+           {
+            "label": "Steady Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_steady",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Steady Stance"
+             }
+            ]
+           },
+           {
+            "label": "Clear Signal Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_signal",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Clear Signal Stance"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "range": {
+         "kind": "self"
+        }
+       }
+      ],
+      "while_active": [
+       {
+        "name": "Change Banner Stance",
+        "economy": "no_action",
+        "effects": [
+         {
+          "type": "state",
+          "name": "command_banner",
+          "applies_to": "self",
+          "duration": {
+           "kind": "hours",
+           "amount": 8
+          },
+          "label": "Command Banner",
+          "ends": [
+           "banner_forward",
+           "banner_guarded",
+           "banner_steady",
+           "banner_signal"
+          ]
+         },
+         {
+          "type": "choose_effects",
+          "name": "Banner Stance",
+          "count": 2,
+          "options": [
+           {
+            "label": "Forward Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_forward",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Forward Stance"
+             }
+            ]
+           },
+           {
+            "label": "Guarded Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_guarded",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Guarded Stance"
+             }
+            ]
+           },
+           {
+            "label": "Steady Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_steady",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Steady Stance"
+             }
+            ]
+           },
+           {
+            "label": "Clear Signal Stance",
+            "effects": [
+             {
+              "type": "state",
+              "name": "banner_signal",
+              "applies_to": "self",
+              "duration": {
+               "kind": "hours",
+               "amount": 8
+              },
+              "label": "Clear Signal Stance"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "range": {
+         "kind": "self"
+        },
+        "use_limit": "once_per_turn",
+        "activation": {
+         "needs": "standing command banner"
+        },
+        "unless_state": "imperial_standard"
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.banner_cultivator.feature.imperial_standard_of_heaven": {
    "text_sha256": "ddf912f60ef01a6ff6bb9b350ded2f2ecf6ace90ffca5342ff3e69bea5886009",
    "modifier": null,
    "effects": [
     {
-     "type": "zone",
-     "applies_to": "creatures_in_area",
-     "inside": [
+     "type": "state",
+     "name": "imperial_standard",
+     "applies_to": "self",
+     "duration": "one_minute",
+     "label": "Imperial Standard of Heaven",
+     "free_use": [
       {
-       "id": "imperial_standard",
-       "who": "ally",
-       "name": "Imperial Standard of Heaven",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "frightened",
-          "prone",
-          "forced_movement"
-         ]
-        },
-        "ignore_difficult": true
-       },
-       "modifiers": [
-        {
-         "field": "speed_ft",
-         "operation": "ADD",
-         "value": 5
-        },
-        {
-         "field": "armor_class",
-         "operation": "ADD",
-         "value": 1
-        }
-       ]
+       "of": [
+        "Rally the Line"
+       ],
+       "once": "round",
+       "costless": true,
+       "keep_economy": true
       }
      ]
     },
     {
      "type": "state",
-     "name": "imperial_standard",
-     "label": "Imperial Standard of Heaven",
+     "name": "advancing_standard",
      "applies_to": "self",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "label": "Advancing Standard"
     },
     {
      "type": "on_event",
      "event": "own_turn_start",
+     "by": "self",
      "while": "imperial_standard",
      "effects": [
       {
        "type": "extra_targets",
        "count": 2,
        "who": "ally",
-       "range_ft": 40,
+       "range_ft": 120,
+       "choose": true,
        "allow_decline": true,
        "effects": [
         {
@@ -4165,7 +4776,6 @@
      "type": "on_event",
      "event": "hit",
      "by": "ally",
-     "by_within_ft": 40,
      "on": "enemy",
      "limit": "once_per_round",
      "while": "imperial_standard",
@@ -4174,8 +4784,10 @@
        "type": "extra_targets",
        "count": 1,
        "who": "ally",
-       "range_ft": 40,
+       "range_ft": 120,
        "exclude_self": true,
+       "exclude_doer": true,
+       "choose": true,
        "allow_decline": true,
        "effects": [
         {
@@ -4193,7 +4805,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": "standing command banner"
    },
    "cost": [
     [
@@ -4210,17 +4823,65 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "area": {
-    "shape": "emanation",
-    "size_ft": 40,
-    "follows_owner": true,
-    "centered_on_self": true
-   }
+   "automation_coverage": "FULL",
+   "area": null,
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.banner_cultivator.feature.fourfold_formation"
+     ],
+     "while": "imperial_standard",
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "qi",
+         "amount": 1
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   "answers": [
+    {
+     "name": "Standard Cannot Fall",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An ally in the aura would drop to 0 Hit Points",
+      "trigger_reading": {
+       "kind": "ally_drop_to_zero",
+       "range_ft": 120,
+       "includes_self": true,
+       "where": {
+        "while": "imperial_standard",
+        "subject": "inside command banner"
+       }
+      }
+     },
+     "cost": [],
+     "use_limit": "text:once per creature per scene",
+     "free": true,
+     "effects": [
+      {
+       "type": "hold_at_1hp",
+       "applies_to": "ally",
+       "keep": 1
+      },
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true,
+       "optional": true
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.space.sovereign_dimensional_arts#cut_the_road_behind_you": {
    "text_sha256": "b8ccde083cfa71b7cf7edc431480ef0e44b9b8e755019455f4db118804a2950a",
-   "compiled_by_plugin": true,
+   "compiled_by_plugin": null,
    "modifier": null,
    "effects": [],
    "activation": {
@@ -4243,7 +4904,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.talent.space.safe_return_mark_bonus_action_1_min_1_cp": {
    "text_sha256": "2c480ecf05f0a954fd285dddc4c02f7dff3ec5f2a9a96587f505e48e01a57ce9",
@@ -4288,7 +4949,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "area": {
     "shape": "cube",
     "size_ft": 5,

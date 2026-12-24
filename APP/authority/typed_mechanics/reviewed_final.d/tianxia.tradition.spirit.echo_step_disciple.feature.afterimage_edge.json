@@ -8,29 +8,118 @@
      "type": "on_event",
      "event": "moved",
      "by": "self",
-     "on": "self",
-     "least": 10,
      "own_turn": true,
+     "least": 10,
+     "limit": "once_per_turn",
      "effects": [
       {
-       "type": "state",
-       "name": "echo_position",
-       "label": "Echo Position",
-       "applies_to": "self",
-       "duration": {
-        "kind": "until_end_of_your_next_turn"
-       }
+       "type": "choose_effects",
+       "name": "Record the Killing Step",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "The space you set out from",
+         "effects": [
+          {
+           "type": "zone",
+           "applies_to": "creatures_in_area",
+           "name": "Echo Position",
+           "mark": "Echo Position",
+           "at_once": "pb",
+           "distance_ft": 5,
+           "duration": "until_end_of_your_next_turn",
+           "centered_on_self": true,
+           "area": {
+            "shape": "cube",
+            "size_ft": 5,
+            "centered_on_self": true
+           },
+           "center": "left"
+          }
+         ]
+        },
+        {
+         "label": "The space where you stand",
+         "effects": [
+          {
+           "type": "zone",
+           "applies_to": "creatures_in_area",
+           "name": "Echo Position",
+           "mark": "Echo Position",
+           "at_once": "pb",
+           "distance_ft": 5,
+           "duration": "until_end_of_your_next_turn",
+           "centered_on_self": true,
+           "area": {
+            "shape": "cube",
+            "size_ft": 5,
+            "centered_on_self": true
+           }
+          }
+         ]
+        }
+       ]
       }
-     ],
-     "limit": "once_per_turn",
-     "once_group": "afterimage_edge.1"
+     ]
     },
     {
      "type": "on_event",
-     "event": "own_hit",
+     "event": "own_turn_start",
      "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "echo_strike",
+       "applies_to": "self",
+       "duration": "turn",
+       "label": "Strike From the Echo ready",
+       "lends_origin": {
+        "type": "origin_choice",
+        "mark": "Echo Position",
+        "reach_ft": 20,
+        "of": [
+         "weapon",
+         "unarmed",
+         "tianxia.path.spirit_awakening.feature.mind_spike"
+        ],
+        "uses_up": true,
+        "then": [
+         {
+          "type": "paid_option",
+          "name": "Step Through the Opening",
+          "ways": [
+           [
+            {
+             "resource_id": "resource:core.resonance",
+             "amount": 1
+            }
+           ]
+          ],
+          "effects": [
+           {
+            "type": "teleport",
+            "applies_to": "self",
+            "distance_ft": 25,
+            "no_opportunity_attacks": true,
+            "where": "origin"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
      "mark": "Resonance",
-     "while": "echo_position",
+     "own_turn": true,
+     "self": "elsewhere",
+     "limit": "once_per_turn",
      "effects": [
       {
        "type": "damage",
@@ -41,48 +130,7 @@
        ],
        "formula": "key_ability_modifier"
       }
-     ],
-     "limit": "once_per_turn",
-     "once_group": "afterimage_edge.2"
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
-     "by": "self",
-     "while": "echo_position",
-     "effects": [
-      {
-       "type": "paid_option",
-       "name": "Step Through the Opening",
-       "ways": [
-        [
-         {
-          "resource_id": "resource:core.resonance",
-          "amount": 1
-         }
-        ]
-       ],
-       "effects": [
-        {
-         "type": "teleport",
-         "applies_to": "self",
-         "distance_ft": 20,
-         "no_opportunity_attacks": true
-        }
-       ]
-      },
-      {
-       "type": "end_effect",
-       "applies_to": "self",
-       "conditions": [
-        "state.echo_position"
-       ],
-       "select": "any",
-       "count": "all"
-      }
-     ],
-     "limit": "once_per_turn",
-     "once_group": "afterimage_edge.3"
+     ]
     }
    ],
    "options": null,
@@ -106,7 +154,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

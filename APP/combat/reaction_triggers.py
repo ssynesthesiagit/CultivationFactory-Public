@@ -58,12 +58,15 @@ RUNNABLE_KINDS = frozenset({
     "creature_acted", "reaction_used", "own_ability", "creature_d20", "creature_nat", "own_d20_fail", "own_save_succeeded",
     "creature_attack_missed", "creature_turn_start", "ally_turn_start", "own_turn_start", "enters_range", "leaves_reach",
     "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
-    "initiative", "grapple_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
+    "initiative", "grapple_failed", "strength_contest_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8 (owner 2026-09-26): another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
-    "moved", "teleported", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
+    "moved", "teleported", "stood_up", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
     # Riders lane 2 (2026-09-29): a creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
     "became_hidden",
+    # A creature opens a lasting area; {"walled": true} reads a Barrier with Hit Points only (zones.place_zone).
+    "area_made",
     "temp_hp_gained", "cp_restored", "benefit_gained",
+    "teleported_another", "stole",  # the actor teleported somebody else, took an object from somebody. on_event rows only.
     # EVENTSEAM1 (owner 2026-12-08): a mark is spent. combat/typed_executor.block_spend_mark emits it
     # after the mark is removed, so an on_event rider can read "when you spend X Mark".
     "spend_mark",
@@ -71,6 +74,8 @@ RUNNABLE_KINDS = frozenset({
     "turn_start", "turn_end", "mark_applied", "effect_ended",
     # A Foundation's or Aspect's pool gains its point (pressure.generate). on_event rows only.
     "pool_gained",
+    "save_forced",  # it makes a creature save, before the roll
+    "pool_full",  # it would gain a point of a pool that is at its maximum
     # The Way of Unmaking: an Overdraw was made, a Ruin Backlash was suffered (unmaking.py). on_event rows only.
     "overdraw", "ruin_backlash",
     # A contest is decided, seen from whoever made it (a feint, a disarm, a theft): actor, subject its opponent. on_event rows only.
@@ -86,13 +91,19 @@ RUNNABLE_KINDS = frozenset({
     # A creature walks past another, through its space or within 5 feet: at each step (typed_reactions.on_passed), actor the walker. on_event rows only.
     "passed",
     # A creature walked out of another's reach: the other side of leaves_reach, actor the walker. on_event rows only.
-    "left_reach",
+    "left_reach", "entered_reach",
+    # A creature phasing through matter comes out of it, or can go no further inside and is moved out (combat/phasing.py). on_event rows only.
+    "emerged", "ejected",
     # A trap goes off, or only clicks (combat/traps.py).
     "trap_triggered", "trap_clicked",
-    # A wall is struck, or broken (effect_cover._damage): actor whoever did it, subject the wall's owner.
-    "structure_damaged", "structure_destroyed",
+    # A wall is struck, about to break, or broken (effect_cover._damage): actor whoever did it, subject the wall's owner.
+    "structure_damaged", "structure_destroyed", "structure_would_break", "cracked",
     # A creature moved through another's space (creature_passage.entered): actor the mover, subject the one passed.
     "passed_through",
+    # A creature steps over a line between two joined areas (joined_areas.stepped). on_event rows only.
+    "line_crossed",
+    # A creature failed a death saving throw, before the failure counts (life_state.death_save).
+    "death_save_failed",
     # A creature starts a fall of 10 feet or more (falling.settle), before it drops.
     "starts_falling",
     # The character unraveled a pattern, or stopped a technique as it was cast. on_event rows only.

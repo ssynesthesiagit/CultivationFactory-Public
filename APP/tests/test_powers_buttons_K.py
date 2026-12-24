@@ -54,7 +54,7 @@ def test_option_reads_only_its_own_printed_section():
     """A sibling option's terrain clause once laid stray difficult ground under every option."""
     f = fight("calligraphy_cultivator.feature.heaven_s_script")
     press(f, "Heaven’s Script: Heaven’s Seal")
-    assert not zones.typed_zones(f.e) and has(f, FOE, "teleport_bound")
+    assert not zones.typed_zones(f.e) and has(f, FOE, "heavens_seal")
 
 
 def test_wall_stands_and_ignores_damage_under_its_threshold():
@@ -87,12 +87,13 @@ def test_summon_arrives_with_its_printed_bodies():
 def test_revival_is_offered_only_for_the_dead():
     """Raising the living, or not raising the dead, both show at the table."""
     f = fight("meridian_physician.feature.heaven_returning_nine_needles")
-    label = "Heaven-Returning Nine Needles: Call Back the Dead"
+    label = "Heaven-Returning Nine Needles: Call Back the Recently Dead"
     assert not buttons(f, label)
+    full = actor(f, ALLY).maximum_hp
     actor(f, ALLY).current_hp = 0
     life_state.die(f.e, actor(f, ALLY), "test", FOE)
     press(f, label, target=ALLY)
-    assert actor(f, ALLY).current_hp == actor(f, ALLY).maximum_hp // 4
+    assert actor(f, ALLY).current_hp == full // 4 and actor(f, ALLY).maximum_hp < full
 
 
 def test_attack_with_dice_and_its_rider():
@@ -145,3 +146,16 @@ def test_passage_lands_only_beside_its_second_anchor():
     press(f, "Light the Way", " at 8,3")
     ends = {(c.destination.x, c.destination.y) for c in buttons(f, "Lantern Passage")}
     assert ends == {(x, y) for x in (7, 8, 9) for y in (2, 3, 4)}
+
+
+# Why: "within 30 feet of a lantern" was read as "of a marked partner", so the reaction was never offered.
+def test_a_soul_is_held_only_beside_a_lantern():
+    held = []
+    for square in (" at 3,7", " at 8,3"):
+        f = fight("lantern_keeper.feature.hold_the_departing_soul", "lantern_keeper.feature.light_the_way")
+        actor(f, ALLY).position = actor(f, ALLY).position.model_copy(update={"x": 13, "y": 3})
+        press(f, "Light the Way", square)
+        actor(f, ALLY).current_hp = 5
+        f.foe_hits(damage=24, who=ALLY, reach=80)
+        held.append(has(f, ALLY, "soul_anchored"))
+    assert held == [False, True]

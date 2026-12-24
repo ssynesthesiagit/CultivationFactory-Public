@@ -8,6 +8,7 @@ from combat.tabletop import ButtonStore
 from tests.h1_support import ROOT, sheet
 from tests.tabletop_support import LEFT, ALLY, RIGHT, PROJECTS
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 
 def fight(tmp_path, talents, *, right_types=(), rider=False, right_rider=False, mode="MANUAL", ask=True, walls=None):
@@ -49,5 +50,5 @@ def send(table, mid, label, *, target=None):
 
 def reload(combat, tmp_path, mid):
     session = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert session.mechanical.replay()['status'] == 'PASS'
+    assert replays(session)
     return session.engine

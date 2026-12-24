@@ -35,7 +35,48 @@
         "kind": "until_removed"
        },
        "stacking": 3
+      },
+      {
+       "type": "read_creature",
+       "applies_to": "target"
       }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "name": "Blood-Moon Mark",
+     "limit": "once_per_turn",
+     "once_group": "b3.6",
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Blood-Moon Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": 3
+      },
+      {
+       "type": "read_creature",
+       "applies_to": "target"
+      }
+     ],
+     "technique": true,
+     "aspects": [
+      "tianxia.aspect.sabers"
+     ],
+     "without": [
+      "saber"
      ]
     },
     {
@@ -110,7 +151,28 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "name": "Read the Execution Line",
+     "economy": "bonus_action",
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "target": {
+      "kind": "enemy",
+      "requires_mark": "Blood-Moon Mark",
+      "text": "One creature bearing your Blood-Moon Mark"
+     },
+     "effects": [
+      {
+       "type": "read_creature",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.sever_the_returning_breath": {
    "text_sha256": "3effcdf490c7d1e247f647720af0d1d84d7476246702250e027e21b29f7eefc2",
@@ -131,530 +193,741 @@
      "mark": "Blood-Moon Mark",
      "effects": [
       {
-       "type": "choose_effects",
-       "name": "Sever the Returning Breath",
-       "count": 1,
-       "options": [
+       "type": "if_marked",
+       "mark": "Blood-Moon Mark",
+       "at": 1,
+       "effects": [
         {
-         "label": "Close the Wound",
-         "effects": [
+         "type": "choose_effects",
+         "name": "Sever the Returning Breath",
+         "count": 1,
+         "options": [
           {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 1
+           "label": "Close the Wound: no Hit Points or Temporary Hit Points",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "deny_temp_hp",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "mark",
+             "mark": "Wound Closed",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             }
+            }
+           ]
           },
+          {
+           "label": "Cut the Step: Speed 15 feet less",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Cut the Hand: no Reactions, Disadvantage on its next weapon attack",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "attack rolls",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "roll_target": {
+              "kind": "attack",
+              "next": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Breath: its next technique costs 2 more",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "condition",
+             "condition": "next_cost_dearer",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn",
+             "condition_data": {
+              "label": "Its next technique costs 2 more CP",
+              "rule": {
+               "cost_plus": {
+                "amount": 2,
+                "only": "next"
+               }
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Channel: it cannot use techniques of one damage type",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "choose_effects",
+             "name": "Cut the Channel",
+             "count": 1,
+             "options": [
+              {
+               "label": "The channel of Slashing damage",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "cut_channel",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "condition_data": {
+                  "label": "Cannot use a technique that deals only Slashing damage",
+                  "rule": {
+                   "bars_damage_types": [
+                    "slashing"
+                   ]
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "label": "The channel of Necrotic damage",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "cut_channel",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "condition_data": {
+                  "label": "Cannot use a technique that deals only Necrotic damage",
+                  "rule": {
+                   "bars_damage_types": [
+                    "necrotic"
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
+        }
+       ]
+      },
+      {
+       "type": "if_marked",
+       "mark": "Blood-Moon Mark",
+       "at": 2,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Sever the Returning Breath",
+         "count": 2,
+         "options": [
+          {
+           "label": "Close the Wound: no Hit Points or Temporary Hit Points",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "deny_temp_hp",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "mark",
+             "mark": "Wound Closed",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Step: Speed 15 feet less",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Cut the Hand: no Reactions, Disadvantage on its next weapon attack",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "attack rolls",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "roll_target": {
+              "kind": "attack",
+              "next": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Breath: its next technique costs 2 more",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "condition",
+             "condition": "next_cost_dearer",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn",
+             "condition_data": {
+              "label": "Its next technique costs 2 more CP",
+              "rule": {
+               "cost_plus": {
+                "amount": 2,
+                "only": "next"
+               }
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Channel: it cannot use techniques of one damage type",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "choose_effects",
+             "name": "Cut the Channel",
+             "count": 1,
+             "options": [
+              {
+               "label": "The channel of Slashing damage",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "cut_channel",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "condition_data": {
+                  "label": "Cannot use a technique that deals only Slashing damage",
+                  "rule": {
+                   "bars_damage_types": [
+                    "slashing"
+                   ]
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "label": "The channel of Necrotic damage",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "cut_channel",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "condition_data": {
+                  "label": "Cannot use a technique that deals only Necrotic damage",
+                  "rule": {
+                   "bars_damage_types": [
+                    "necrotic"
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
+        }
+       ]
+      },
+      {
+       "type": "if_marked",
+       "mark": "Blood-Moon Mark",
+       "at": 3,
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Sever the Returning Breath",
+         "count": 3,
+         "options": [
+          {
+           "label": "Close the Wound: no Hit Points or Temporary Hit Points",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "deny_temp_hp",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "mark",
+             "mark": "Wound Closed",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Step: Speed 15 feet less",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -15,
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Cut the Hand: no Reactions, Disadvantage on its next weapon attack",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN"
+            },
+            {
+             "type": "disadvantage",
+             "applies_to": "target",
+             "on": "attack rolls",
+             "duration": "until_start_of_next_turn",
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "roll_target": {
+              "kind": "attack",
+              "next": true
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Breath: its next technique costs 2 more",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "condition",
+             "condition": "next_cost_dearer",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn",
+             "condition_data": {
+              "label": "Its next technique costs 2 more CP",
+              "rule": {
+               "cost_plus": {
+                "amount": 2,
+                "only": "next"
+               }
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Cut the Channel: it cannot use techniques of one damage type",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Blood-Moon Mark",
+             "applies_to": "target",
+             "count": 1
+            },
+            {
+             "type": "mark",
+             "mark": "Sentence Delivered",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_current_turn"
+             },
+             "stacking": 9
+            },
+            {
+             "type": "choose_effects",
+             "name": "Cut the Channel",
+             "count": 1,
+             "options": [
+              {
+               "label": "The channel of Slashing damage",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "cut_channel",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "condition_data": {
+                  "label": "Cannot use a technique that deals only Slashing damage",
+                  "rule": {
+                   "bars_damage_types": [
+                    "slashing"
+                   ]
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "label": "The channel of Necrotic damage",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "cut_channel",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "condition_data": {
+                  "label": "Cannot use a technique that deals only Necrotic damage",
+                  "rule": {
+                   "bars_damage_types": [
+                    "necrotic"
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
+        }
+       ]
+      },
+      {
+       "type": "if_marked",
+       "mark": "Sentence Delivered",
+       "least": 2,
+       "effects": [
+        {
+         "type": "if_marked",
+         "mark": "Wound Closed",
+         "least": 1,
+         "effects": [
           {
            "type": "healing_reduction",
            "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "until_end_of_next_turn",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
           },
           {
            "type": "deny_temp_hp",
            "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "until_end_of_next_turn",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN"
           }
          ]
         },
         {
-         "label": "Cut the Step",
-         "effects": [
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
           {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
+           "type": "rolled_burn",
+           "name": "Moonlit Hemorrhage",
            "applies_to": "target",
-           "count": 1
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -15,
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        },
-        {
-         "label": "Cut the Hand",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 1
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "damage_type": "necrotic",
            "duration": "until_start_of_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
-          },
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "attack rolls",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "roll_target": {
-            "kind": "attack",
-            "next": true
-           }
           }
-         ]
-        },
-        {
-         "label": "Cut the Breath",
-         "effects": [
+         ],
+         "on_success": [
           {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
+           "type": "damage",
            "applies_to": "target",
-           "count": 1
-          },
-          {
-           "type": "condition",
-           "condition": "next_cost_dearer",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN",
-           "condition_data": {
-            "label": "Its next technique costs 2 more CP",
-            "rule": {
-             "cost_plus": {
-              "amount": 2,
-              "only": "next"
-             }
-            }
-           }
-          }
-         ]
-        },
-        {
-         "label": "Close the Wound and Cut the Step",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 2
-          },
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN"
-          },
-          {
-           "type": "deny_temp_hp",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN"
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -15,
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "rolled_burn",
-             "name": "Moonlit Hemorrhage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "damage_type": "necrotic",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
+           "damage_types": [
+            "necrotic"
            ],
-           "on_success": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic"
-             ],
-             "dice": {
-              "count": 1,
-              "sides": 8
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Close the Wound and Cut the Hand",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 2
-          },
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN"
-          },
-          {
-           "type": "deny_temp_hp",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN"
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          },
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "attack rolls",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "roll_target": {
-            "kind": "attack",
-            "next": true
+           "dice": {
+            "count": 1,
+            "sides": 8
            }
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "rolled_burn",
-             "name": "Moonlit Hemorrhage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "damage_type": "necrotic",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic"
-             ],
-             "dice": {
-              "count": 1,
-              "sides": 8
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Close the Wound and Cut the Breath",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 2
-          },
-          {
-           "type": "healing_reduction",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN"
-          },
-          {
-           "type": "deny_temp_hp",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN"
-          },
-          {
-           "type": "condition",
-           "condition": "next_cost_dearer",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN",
-           "condition_data": {
-            "label": "Its next technique costs 2 more CP",
-            "rule": {
-             "cost_plus": {
-              "amount": 2,
-              "only": "next"
-             }
-            }
-           }
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "rolled_burn",
-             "name": "Moonlit Hemorrhage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "damage_type": "necrotic",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic"
-             ],
-             "dice": {
-              "count": 1,
-              "sides": 8
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Cut the Step and Cut the Hand",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 2
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -15,
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          },
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "attack rolls",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "roll_target": {
-            "kind": "attack",
-            "next": true
-           }
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "rolled_burn",
-             "name": "Moonlit Hemorrhage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "damage_type": "necrotic",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic"
-             ],
-             "dice": {
-              "count": 1,
-              "sides": 8
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Cut the Step and Cut the Breath",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 2
-          },
-          {
-           "type": "speed",
-           "applies_to": "target",
-           "flat": -15,
-           "duration": "until_start_of_your_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          },
-          {
-           "type": "condition",
-           "condition": "next_cost_dearer",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN",
-           "condition_data": {
-            "label": "Its next technique costs 2 more CP",
-            "rule": {
-             "cost_plus": {
-              "amount": 2,
-              "only": "next"
-             }
-            }
-           }
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "rolled_burn",
-             "name": "Moonlit Hemorrhage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "damage_type": "necrotic",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic"
-             ],
-             "dice": {
-              "count": 1,
-              "sides": 8
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Cut the Hand and Cut the Breath",
-         "effects": [
-          {
-           "type": "spend_mark",
-           "mark": "Blood-Moon Mark",
-           "applies_to": "target",
-           "count": 2
-          },
-          {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
-          },
-          {
-           "type": "disadvantage",
-           "applies_to": "target",
-           "on": "attack rolls",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN",
-           "roll_target": {
-            "kind": "attack",
-            "next": true
-           }
-          },
-          {
-           "type": "condition",
-           "condition": "next_cost_dearer",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn",
-           "expires_on": "END_OF_HOLDER_NEXT_TURN",
-           "condition_data": {
-            "label": "Its next technique costs 2 more CP",
-            "rule": {
-             "cost_plus": {
-              "amount": 2,
-              "only": "next"
-             }
-            }
-           }
-          },
-          {
-           "type": "save",
-           "ability": "con",
-           "dc": "technique_save_dc",
-           "applies_to": "target",
-           "on_fail": [
-            {
-             "type": "rolled_burn",
-             "name": "Moonlit Hemorrhage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "damage_type": "necrotic",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            }
-           ],
-           "on_success": [
-            {
-             "type": "damage",
-             "applies_to": "target",
-             "damage_types": [
-              "necrotic"
-             ],
-             "dice": {
-              "count": 1,
-              "sides": 8
-             }
-            }
-           ]
           }
          ]
         }
-       ],
-       "allow_decline": true
+       ]
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Sentence Delivered",
+       "applies_to": "target",
+       "all": true
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Wound Closed",
+       "applies_to": "target",
+       "all": true
       }
-     ]
+     ],
+     "name": "Sever the Returning Breath"
     }
    ],
    "options": [],
@@ -665,7 +938,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.execution_threshold": {
    "text_sha256": "287fcb33485bdcfa13965cca722000a93327c2a0cf0855d9fa0a15245be93b85",
@@ -675,6 +948,11 @@
     "modifies": null
    },
    "effects": [
+    {
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "reach_ft": 30
+    },
     {
      "type": "attack",
      "attack_kind": "weapon",
@@ -686,18 +964,6 @@
        "weapon_damage": true
       },
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "slashing",
-        "necrotic"
-       ],
-       "dice": {
-        "count": 5,
-        "sides": 8
-       }
-      },
-      {
        "type": "if_target_state",
        "bloodied": true,
        "conditions": [
@@ -706,12 +972,17 @@
         "restrained",
         "reaction_denied"
        ],
+       "states": [
+        "spent",
+        "sealed",
+        "lower 6"
+       ],
        "effects": [
         {
          "type": "disadvantage",
          "applies_to": "target",
          "on": "saving throws",
-         "duration": "until_end_of_turn",
+         "duration": "until_end_of_current_turn",
          "roll_target": {
           "kind": "save",
           "next": true
@@ -726,22 +997,139 @@
        "applies_to": "target",
        "on_fail": [
         {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing",
+          "necrotic"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 8
+         }
+        },
+        {
          "type": "choose_effects",
          "name": "Execution Wound",
          "count": 1,
          "options": [
+          {
+           "label": "Severed Limb",
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Severed Limb",
+             "count": 1,
+             "options": [
+              {
+               "label": "Arm: Disadvantage on attacks",
+               "effects": [
+                {
+                 "type": "disadvantage",
+                 "applies_to": "target",
+                 "on": "attack rolls",
+                 "duration": "until_removed",
+                 "roll_target": {
+                  "kind": "attack"
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Leg: Speed halved",
+               "effects": [
+                {
+                 "type": "speed",
+                 "applies_to": "target",
+                 "halved": true,
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Wing: cannot fly",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "severed_wing",
+                 "applies_to": "target",
+                 "duration": "until_removed",
+                 "condition_data": {
+                  "label": "Wing severed: cannot fly",
+                  "rule": {
+                   "flight_disabled": true
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Ruined Organ",
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Ruined Organ",
+             "count": 1,
+             "options": [
+              {
+               "label": "Eyes: Blinded",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "blinded",
+                 "applies_to": "target",
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Ears: Deafened",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "deafened",
+                 "applies_to": "target",
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Throat or jaw: cannot speak",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "severed_jaw",
+                 "applies_to": "target",
+                 "duration": "until_removed",
+                 "condition_data": {
+                  "label": "Throat ruined: cannot speak",
+                  "rule": {
+                   "silenced": true
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
           {
            "label": "Closed Meridian: no Cultivation Points regained",
            "effects": [
             {
              "type": "ongoing",
              "condition": "closed_meridian",
+             "label": "Closed Meridian: regains no Cultivation Points",
              "applies_to": "target",
-             "duration": "one_minute",
+             "duration": "until_removed",
              "rule": {
               "no_cp_regain": true
              },
-             "label": "Closed Meridian",
              "repeat_save": {
               "ability": "CON",
               "when": "end"
@@ -750,17 +1138,42 @@
            ]
           },
           {
-           "label": "Moon-Sealed Healing: no Hit Points regained",
+           "label": "Broken Weapon Channel: no techniques through a weapon",
+           "effects": [
+            {
+             "type": "ongoing",
+             "condition": "broken_weapon_channel",
+             "label": "Broken Weapon Channel: no techniques delivered with a weapon",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "rule": {
+              "bars_techniques": [
+               "weapon"
+              ]
+             },
+             "repeat_save": {
+              "ability": "CON",
+              "when": "end"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Moon-Sealed Healing: no Hit Points regained for 1 minute",
            "effects": [
             {
              "type": "ongoing",
              "condition": "moon_sealed_healing",
+             "label": "Moon-Sealed Healing: regains no Hit Points",
              "applies_to": "target",
-             "duration": "one_minute",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             },
              "rule": {
               "healing_denied": true
              },
-             "label": "Moon-Sealed Healing",
              "repeat_save": {
               "ability": "CON",
               "when": "end"
@@ -773,6 +1186,9 @@
        ],
        "on_success": [
         {
+         "type": "half_damage"
+        },
+        {
          "type": "healing_reduction",
          "applies_to": "target",
          "duration": "until_start_of_next_turn",
@@ -784,7 +1200,7 @@
        "type": "spend_mark",
        "mark": "Blood-Moon Mark",
        "applies_to": "target",
-       "count": 3
+       "all": true
       }
      ]
     }
@@ -804,7 +1220,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "weapon"
    },
@@ -812,13 +1228,48 @@
     "kind": "one_creature",
     "requires_mark": "Blood-Moon Mark",
     "mark_count": 3
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.write_the_first_sentence"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "aimed",
+       "by": "self",
+       "on": "enemy",
+       "mark": "Blood-Moon Mark",
+       "mark_count": 3,
+       "name": "Executioner's Accuracy",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "condemned",
+         "applies_to": "target",
+         "duration": "until_end_of_current_turn",
+         "condition_data": {
+          "label": "Condemned: no Half Cover or invisibility against its executioner",
+          "rule": {
+           "half_cover_ignored": true,
+           "no_benefit_from": [
+            "invisible"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.sever_body_and_cultivation": {
    "text_sha256": "bdc8c293204c59c0137c8dfca82435b980477ea344d251980eba2730919eac1f",
    "activation": {
     "economy": "passive",
-    "trigger": "Moon-Edged Sentence hits a Condemned target"
+    "trigger": null
    },
    "effects": [],
    "options": [],
@@ -829,7 +1280,431 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.execution_threshold"
+     ],
+     "set": {
+      "effects": [
+       {
+        "type": "origin_choice",
+        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+        "reach_ft": 30
+       },
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "strike_with": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         },
+         {
+          "type": "paid_option",
+          "name": "Cultivation Severance instead of an Execution Wound",
+          "ways": [
+           [
+            {
+             "resource_id": "resource:core.qi",
+             "amount": 3
+            }
+           ]
+          ],
+          "effects": [
+           {
+            "type": "state",
+            "name": "cultivation_severance",
+            "applies_to": "self",
+            "duration": "until_end_of_current_turn",
+            "label": "Cultivation Severance"
+           }
+          ]
+         },
+         {
+          "type": "if_target_state",
+          "bloodied": true,
+          "conditions": [
+           "incapacitated",
+           "unconscious",
+           "restrained",
+           "reaction_denied"
+          ],
+          "states": [
+           "spent",
+           "sealed",
+           "lower 6"
+          ],
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "saving throws",
+            "duration": "until_end_of_current_turn",
+            "roll_target": {
+             "kind": "save",
+             "next": true
+            }
+           }
+          ]
+         },
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing",
+             "necrotic"
+            ],
+            "dice": {
+             "count": 5,
+             "sides": 8
+            }
+           },
+           {
+            "type": "if_state",
+            "names": [
+             "cultivation_severance"
+            ],
+            "effects": [
+             {
+              "type": "choose_effects",
+              "name": "Cultivation Severance",
+              "count": 1,
+              "options": [
+               {
+                "label": "Sever Aspect: one Aspect and all its talents",
+                "effects": [
+                 {
+                  "type": "if_target_state",
+                  "states": [
+                   "lower 6"
+                  ],
+                  "effects": [
+                   {
+                    "type": "suppress_system",
+                    "applies_to": "target",
+                    "of": [
+                     "aspect"
+                    ],
+                    "duration": "scene"
+                   }
+                  ],
+                  "otherwise": [
+                   {
+                    "type": "suppress_system",
+                    "applies_to": "target",
+                    "of": [
+                     "aspect"
+                    ],
+                    "duration": {
+                     "kind": "minutes",
+                     "amount": 1,
+                     "concentration": false
+                    },
+                    "repeat_save": {
+                     "ability": "CHA",
+                     "when": "end"
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Sever Core Function: Golden Core, Nascent Soul, Domain Armament, Subpath or Path resource",
+                "effects": [
+                 {
+                  "type": "suppress_system",
+                  "applies_to": "target",
+                  "of": [
+                   "golden_core",
+                   "nascent_soul",
+                   "domain_armament",
+                   "resource",
+                   "subpath"
+                  ],
+                  "duration": {
+                   "kind": "minutes",
+                   "amount": 1,
+                   "concentration": false
+                  }
+                 }
+                ]
+               },
+               {
+                "label": "Sever Soul from Vessel: break a possession or borrowed body",
+                "effects": [
+                 {
+                  "type": "end_effect",
+                  "applies_to": "target",
+                  "conditions": [
+                   "possessed",
+                   "possessing"
+                  ],
+                  "kinds": [
+                   "possession"
+                  ],
+                  "select": "any"
+                 }
+                ]
+               },
+               {
+                "label": "Sever Life from Body (within your Execution Threshold)",
+                "effects": [
+                 {
+                  "type": "if_target_state",
+                  "bloodied": true,
+                  "conditions": [
+                   "incapacitated",
+                   "unconscious",
+                   "restrained",
+                   "reaction_denied"
+                  ],
+                  "states": [
+                   "spent",
+                   "sealed",
+                   "lower 6"
+                  ],
+                  "effects": [
+                   {
+                    "type": "if_target_state",
+                    "states": [
+                     "lower 6"
+                    ],
+                    "effects": [
+                     {
+                      "type": "reduce_to_zero",
+                      "applies_to": "target",
+                      "dies": true
+                     }
+                    ],
+                    "otherwise": [
+                     {
+                      "type": "reduce_to_zero",
+                      "applies_to": "target",
+                      "failures": 2
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "choose_effects",
+              "name": "Execution Wound",
+              "count": 1,
+              "options": [
+               {
+                "label": "Severed Limb",
+                "effects": [
+                 {
+                  "type": "choose_effects",
+                  "name": "Severed Limb",
+                  "count": 1,
+                  "options": [
+                   {
+                    "label": "Arm: Disadvantage on attacks",
+                    "effects": [
+                     {
+                      "type": "disadvantage",
+                      "applies_to": "target",
+                      "on": "attack rolls",
+                      "duration": "until_removed",
+                      "roll_target": {
+                       "kind": "attack"
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "label": "Leg: Speed halved",
+                    "effects": [
+                     {
+                      "type": "speed",
+                      "applies_to": "target",
+                      "halved": true,
+                      "duration": "until_removed"
+                     }
+                    ]
+                   },
+                   {
+                    "label": "Wing: cannot fly",
+                    "effects": [
+                     {
+                      "type": "condition",
+                      "condition": "severed_wing",
+                      "applies_to": "target",
+                      "duration": "until_removed",
+                      "condition_data": {
+                       "label": "Wing severed: cannot fly",
+                       "rule": {
+                        "flight_disabled": true
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Ruined Organ",
+                "effects": [
+                 {
+                  "type": "choose_effects",
+                  "name": "Ruined Organ",
+                  "count": 1,
+                  "options": [
+                   {
+                    "label": "Eyes: Blinded",
+                    "effects": [
+                     {
+                      "type": "condition",
+                      "condition": "blinded",
+                      "applies_to": "target",
+                      "duration": "until_removed"
+                     }
+                    ]
+                   },
+                   {
+                    "label": "Ears: Deafened",
+                    "effects": [
+                     {
+                      "type": "condition",
+                      "condition": "deafened",
+                      "applies_to": "target",
+                      "duration": "until_removed"
+                     }
+                    ]
+                   },
+                   {
+                    "label": "Throat or jaw: cannot speak",
+                    "effects": [
+                     {
+                      "type": "condition",
+                      "condition": "severed_jaw",
+                      "applies_to": "target",
+                      "duration": "until_removed",
+                      "condition_data": {
+                       "label": "Throat ruined: cannot speak",
+                       "rule": {
+                        "silenced": true
+                       }
+                      }
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "label": "Closed Meridian: no Cultivation Points regained",
+                "effects": [
+                 {
+                  "type": "ongoing",
+                  "condition": "closed_meridian",
+                  "label": "Closed Meridian: regains no Cultivation Points",
+                  "applies_to": "target",
+                  "duration": "until_removed",
+                  "rule": {
+                   "no_cp_regain": true
+                  },
+                  "repeat_save": {
+                   "ability": "CON",
+                   "when": "end"
+                  }
+                 }
+                ]
+               },
+               {
+                "label": "Broken Weapon Channel: no techniques through a weapon",
+                "effects": [
+                 {
+                  "type": "ongoing",
+                  "condition": "broken_weapon_channel",
+                  "label": "Broken Weapon Channel: no techniques delivered with a weapon",
+                  "applies_to": "target",
+                  "duration": "until_removed",
+                  "rule": {
+                   "bars_techniques": [
+                    "weapon"
+                   ]
+                  },
+                  "repeat_save": {
+                   "ability": "CON",
+                   "when": "end"
+                  }
+                 }
+                ]
+               },
+               {
+                "label": "Moon-Sealed Healing: no Hit Points regained for 1 minute",
+                "effects": [
+                 {
+                  "type": "ongoing",
+                  "condition": "moon_sealed_healing",
+                  "label": "Moon-Sealed Healing: regains no Hit Points",
+                  "applies_to": "target",
+                  "duration": {
+                   "kind": "minutes",
+                   "amount": 1,
+                   "concentration": false
+                  },
+                  "rule": {
+                   "healing_denied": true
+                  },
+                  "repeat_save": {
+                   "ability": "CON",
+                   "when": "end"
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           },
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Blood-Moon Mark",
+          "applies_to": "target",
+          "all": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.blood_moon_falls_on_the_condemned": {
    "text_sha256": "fe0079a461a4bbd2537ed389d9678571ede4b26f3e692147c36ecf987a39bac1",
@@ -840,35 +1715,566 @@
    },
    "effects": [
     {
+     "type": "origin_choice",
+     "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
+     "reach_ft": 60
+    },
+    {
+     "type": "target_cover_ignored",
+     "applies_to": "target",
+     "duration": "this_attack"
+    },
+    {
      "type": "attack",
      "attack_kind": "weapon",
      "strike_with": "weapon",
      "count": 1,
+     "advantage": true,
      "on_hit": [
       {
        "type": "damage",
-       "weapon_damage": true
+       "weapon_damage": true,
+       "ignore_resistance": true
       },
       {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [
-        "slashing",
-        "necrotic"
-       ],
-       "dice": {
-        "count": 10,
-        "sides": 10
-       }
+       "type": "choose_effects",
+       "name": "Final Sentence",
+       "count": 1,
+       "options": [
+        {
+         "label": "Death",
+         "effects": [
+          {
+           "type": "if_target_state",
+           "states": [
+            "lower 6"
+           ],
+           "effects": [
+            {
+             "type": "if_target_state",
+             "bloodied": true,
+             "conditions": [
+              "incapacitated",
+              "unconscious",
+              "restrained",
+              "reaction_denied"
+             ],
+             "states": [
+              "spent",
+              "sealed",
+              "lower 6"
+             ],
+             "effects": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "slashing",
+                "necrotic"
+               ],
+               "dice": {
+                "count": 10,
+                "sides": 10
+               },
+               "ignore_resistance": true
+              },
+              {
+               "type": "reduce_to_zero",
+               "applies_to": "target",
+               "dies": true
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "save",
+               "ability": "con",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "slashing",
+                  "necrotic"
+                 ],
+                 "dice": {
+                  "count": 10,
+                  "sides": 10
+                 },
+                 "ignore_resistance": true
+                },
+                {
+                 "type": "if_target_state",
+                 "bloodied": true,
+                 "conditions": [
+                  "incapacitated",
+                  "unconscious",
+                  "restrained",
+                  "reaction_denied"
+                 ],
+                 "states": [
+                  "spent",
+                  "sealed",
+                  "lower 6"
+                 ],
+                 "effects": [
+                  {
+                   "type": "reduce_to_zero",
+                   "applies_to": "target",
+                   "dies": true
+                  }
+                 ],
+                 "otherwise": [
+                  {
+                   "type": "reduce_to_zero",
+                   "applies_to": "target",
+                   "failures": 2
+                  },
+                  {
+                   "type": "ongoing",
+                   "condition": "wound_kept_open",
+                   "label": "No Hit Points regained",
+                   "applies_to": "target",
+                   "duration": "until_start_of_your_next_turn",
+                   "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                   "rule": {
+                    "healing_denied": true
+                   }
+                  }
+                 ]
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "half_damage"
+                },
+                {
+                 "type": "ongoing",
+                 "condition": "wound_kept_open",
+                 "label": "No Hit Points regained",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn",
+                 "rule": {
+                  "healing_denied": true
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "otherwise": [
+            {
+             "type": "save",
+             "ability": "con",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "damage",
+               "applies_to": "target",
+               "damage_types": [
+                "slashing",
+                "necrotic"
+               ],
+               "dice": {
+                "count": 10,
+                "sides": 10
+               },
+               "ignore_resistance": true
+              },
+              {
+               "type": "if_target_state",
+               "bloodied": true,
+               "conditions": [
+                "incapacitated",
+                "unconscious",
+                "restrained",
+                "reaction_denied"
+               ],
+               "states": [
+                "spent",
+                "sealed",
+                "lower 6"
+               ],
+               "effects": [
+                {
+                 "type": "reduce_to_zero",
+                 "applies_to": "target",
+                 "dies": true
+                }
+               ],
+               "otherwise": [
+                {
+                 "type": "reduce_to_zero",
+                 "applies_to": "target",
+                 "failures": 2
+                },
+                {
+                 "type": "ongoing",
+                 "condition": "wound_kept_open",
+                 "label": "No Hit Points regained",
+                 "applies_to": "target",
+                 "duration": "until_start_of_your_next_turn",
+                 "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                 "rule": {
+                  "healing_denied": true
+                 }
+                }
+               ]
+              }
+             ],
+             "on_success": [
+              {
+               "type": "half_damage"
+              },
+              {
+               "type": "ongoing",
+               "condition": "wound_kept_open",
+               "label": "No Hit Points regained",
+               "applies_to": "target",
+               "duration": "until_end_of_next_turn",
+               "rule": {
+                "healing_denied": true
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Core Execution: one cultivation system",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 10,
+            "sides": 10
+           },
+           "ignore_resistance": true
+          },
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "duration": "until_removed"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "suppress_system",
+             "applies_to": "target",
+             "duration": "until_end_of_next_turn"
+            },
+            {
+             "type": "condition",
+             "condition": "next_cost_dearer",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "condition_data": {
+              "label": "Its next technique costs 5 more CP",
+              "rule": {
+               "cost_plus": {
+                "amount": 5,
+                "only": "next"
+               }
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Moonlit Dismemberment: up to three structures",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 10,
+            "sides": 10
+           },
+           "ignore_resistance": true
+          },
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Structures severed",
+             "count": 3,
+             "options": [
+              {
+               "label": "Arm: Disadvantage on attacks",
+               "effects": [
+                {
+                 "type": "disadvantage",
+                 "applies_to": "target",
+                 "on": "attack rolls",
+                 "duration": "until_removed",
+                 "roll_target": {
+                  "kind": "attack"
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Leg: Speed halved",
+               "effects": [
+                {
+                 "type": "speed",
+                 "applies_to": "target",
+                 "halved": true,
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Wing: cannot fly",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "severed_wing",
+                 "applies_to": "target",
+                 "duration": "until_removed",
+                 "condition_data": {
+                  "label": "Wing severed: cannot fly",
+                  "rule": {
+                   "flight_disabled": true
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Eyes: Blinded",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "blinded",
+                 "applies_to": "target",
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Ears: Deafened",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "deafened",
+                 "applies_to": "target",
+                 "duration": "until_removed"
+                }
+               ]
+              },
+              {
+               "label": "Throat or jaw: cannot speak",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "severed_jaw",
+                 "applies_to": "target",
+                 "duration": "until_removed",
+                 "condition_data": {
+                  "label": "Throat ruined: cannot speak",
+                  "rule": {
+                   "silenced": true
+                  }
+                 }
+                }
+               ]
+              }
+             ],
+             "allow_decline": true
+            }
+           ],
+           "on_success": [
+            {
+             "type": "choose_effects",
+             "name": "Structure disabled",
+             "count": 1,
+             "options": [
+              {
+               "label": "Arm: Disadvantage on attacks",
+               "effects": [
+                {
+                 "type": "disadvantage",
+                 "applies_to": "target",
+                 "on": "attack rolls",
+                 "duration": "until_end_of_next_turn",
+                 "roll_target": {
+                  "kind": "attack"
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Leg: Speed halved",
+               "effects": [
+                {
+                 "type": "speed",
+                 "applies_to": "target",
+                 "halved": true,
+                 "duration": "until_end_of_next_turn"
+                }
+               ]
+              },
+              {
+               "label": "Wing: cannot fly",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "severed_wing",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn",
+                 "condition_data": {
+                  "label": "Wing severed: cannot fly",
+                  "rule": {
+                   "flight_disabled": true
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "label": "Eyes: Blinded",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "blinded",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn"
+                }
+               ]
+              },
+              {
+               "label": "Ears: Deafened",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "deafened",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn"
+                }
+               ]
+              },
+              {
+               "label": "Throat or jaw: cannot speak",
+               "effects": [
+                {
+                 "type": "condition",
+                 "condition": "severed_jaw",
+                 "applies_to": "target",
+                 "duration": "until_end_of_next_turn",
+                 "condition_data": {
+                  "label": "Throat ruined: cannot speak",
+                  "rule": {
+                   "silenced": true
+                  }
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "End the Return: regeneration and every return from death",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "necrotic"
+           ],
+           "dice": {
+            "count": 10,
+            "sides": 10
+           },
+           "ignore_resistance": true
+          },
+          {
+           "type": "save",
+           "ability": "cha",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "ongoing",
+             "condition": "return_severed",
+             "label": "Return severed: no regeneration, no death prevention",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             },
+             "rule": {
+              "death_prevention_denied": true,
+              "no_regeneration": true
+             }
+            }
+           ],
+           "on_success": [
+            {
+             "type": "ongoing",
+             "condition": "return_severed",
+             "label": "Return severed: no regeneration, no death prevention",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN",
+             "rule": {
+              "death_prevention_denied": true,
+              "no_regeneration": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "spend_mark",
        "mark": "Blood-Moon Mark",
        "applies_to": "target",
-       "count": 3
+       "all": true
       }
      ],
-     "advantage": true
+     "on_miss": [
+      {
+       "type": "spend_mark",
+       "mark": "Blood-Moon Mark",
+       "applies_to": "target",
+       "count": 1
+      }
+     ]
     }
    ],
    "options": [],
@@ -890,7 +2296,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "target": {
     "kind": "one_creature",
     "requires_mark": "Blood-Moon Mark",

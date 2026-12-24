@@ -14,6 +14,7 @@ from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_context import build_decision_context
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, sheet
+from tests.persistence_support import replays
 
 
 ME = "actor:factory.height_ai"
@@ -48,7 +49,7 @@ def _manual(session, kind):
 def _cold(data, mid):
     service = CombatService(ROOT, data)
     session = service._load_session(mid)
-    assert session.verify()["status"] == session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     return service, session
 
 

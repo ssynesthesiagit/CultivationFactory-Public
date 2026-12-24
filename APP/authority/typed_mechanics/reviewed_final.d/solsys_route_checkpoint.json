@@ -8,25 +8,18 @@
     "trigger": "An attack roll hits you and would deal damage.",
     "requirement": null,
     "source": "printed_action_type",
-    "classification": {
-     "kinds": [
-      "hit"
-     ]
+    "classification": null,
+    "trigger_reading": {
+     "kind": "damaged",
+     "where": {
+      "attack": true
+     }
     }
    },
    "effects": [
     {
-     "ability": "none",
-     "applies_to": "self",
-     "condition": "none",
-     "damage_types": [],
-     "distance_ft": 0,
-     "duration": "instant",
-     "flat": 0,
-     "formula": "none",
-     "on": "",
-     "origin": "model_v2",
-     "type": "half_damage"
+     "type": "half_damage",
+     "applies_to": "self"
     },
     {
      "type": "repeat_save",
@@ -38,10 +31,33 @@
      "count": 1
     },
     {
-     "type": "movement",
+     "type": "creature_passage",
      "applies_to": "self",
-     "distance_ft": 5,
-     "no_opportunity_attacks": true
+     "duration": "until_end_of_current_turn",
+     "no_oa": "crossed"
+    },
+    {
+     "type": "if_state",
+     "applies_to": "self",
+     "states": [
+      "in_water|inside moon's pull"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ]
     }
    ],
    "cost": [
@@ -59,7 +75,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   }
  }
 }

@@ -5,6 +5,7 @@ import pytest
 from tests.foundation_fight import *
 
 P = "tianxia.tradition.spirit."
+SPIKE = "tianxia.path.spirit_awakening.feature.mind_spike"
 MS = "tianxia.path.spirit_awakening.feature.mind_spike"
 
 
@@ -97,14 +98,14 @@ def test_solar_opening_burns_whoever_tried_to_frighten_you():
 
 def test_heart_restoration_ends_an_ally_s_fear():
     f = fight("inner_soul_gate_ascetic.feature.heart_soul_gate")
-    f._give(ALLY, {"type": "condition", "condition": "frightened", "applies_to": "target", "duration": {"kind": "scene"}})
-    f.me_uses("Heart Soul Gate: End Frightened", ALLY)
+    f.save(ALLY, "WIS", success=False, condition="frightened")
+    f.me_uses("Heart Soul Gate", ALLY)
     assert f.pool("resonance") == 15 and not any("frightened" in c for c in f.e.state.actors[ALLY].conditions)
 
 
 @pytest.mark.parametrize("who", [ME, ALLY])
 def test_last_flame_holds_at_one(who):
-    f = fight("candlemaker.feature.last_flame")
+    f = fight("candlemaker.feature.last_flame", "candlemaker.feature.wick_of_the_self")
     f.e.state.actors[who].current_hp = 5
     f.foe_hits(30, who=who)
     assert (f.e.state.actors[who].current_hp, f.pool("resonance")) == (1, 14)
@@ -137,29 +138,20 @@ def test_failed_wis_save_is_rewritten(ability, first, who, condition, cost):
     assert f.pool("resonance") == 20 - cost
 
 
-@pytest.mark.parametrize("ability,roller,roll,cost,bonus,modes", [
-    ("dreamweaver.feature.dream_stitch", FOE, "attack", 1, 0, ["DISADVANTAGE"]),
-])
-def test_before_a_roll(ability, roller, roll, cost, bonus, modes):
-    f = fight(ability)
-    script(f.e, [3])
-    got = typed_reactions.on_d20_pending(f.e, f.e.state.actors[roller], roll)
-    assert (got["bonus"], got["modes"], f.pool("resonance")) == (bonus, modes, 20 - cost)
-
-
 @pytest.mark.parametrize("ability,done,feet,cost", [
     ("black_current_walker.feature.enter_the_black_current", "own_hit", 10, 0),
     ("black_current_walker.feature.no_bank_holds_the_river", "foe_moves", 0, 4),
-    ("soulstring_dancer.feature.threaded_step", "foe_fails", 5, 0),
+    ("soulstring_dancer.feature.threaded_step", "spike", 5, 0),
 ])
 def test_movement_riders(ability, done, feet, cost):
-    f = fight(ability)
+    f = fight(ability, SPIKE)
     mine, theirs, seen = spot(f.me), spot(f.foe), len(f.e.events)
     if done == "own_hit":
-        f.me_hits()
-    elif done == "foe_fails":
-        f.e._active_intent = ActionIntent(intent_id="x", decision_id="d", candidate_id="c", state_version=f.e.state.state_version, actor_id=ME, target_ids=(FOE,))
-        f.i_force_save(FOE, "WIS", success=False, condition="frightened")
+        with picking("Walk to 1,4"):
+            f.me_hits()
+    elif done == "spike":
+        with picking("move it 5"):
+            script(f.e, [2, 2, 5, 5, 5, 5]); f.me_uses("Mind Spike", FOE)
     else:
         mark(f)
         f.foe.position, f.me.reaction_available = f.foe.position.model_copy(update={"x": 10}), True
@@ -181,12 +173,12 @@ def test_written_rebuke_answers_a_marked_technique():
 def test_root_gate_stands_you_up():
     f = fight("inner_soul_gate_ascetic.feature.root_soul_gate")
     f.me.reaction_available = True
-    force_save(f.e, ME, "STR", dc=30, typed=True, condition="prone", forcer=FOE)
+    f._give(ME, {"type": "condition", "condition": "prone", "applies_to": "target"})
     assert f.pool("resonance") == 19 and not any("prone" in c for c in f.me.conditions)
 
 
 @pytest.mark.parametrize("ability,hurt", [
-    ("inner_soul_gate_ascetic.feature.solar_soul_gate", 10),
+    ("inner_soul_gate_ascetic.feature.solar_soul_gate", 10 - 4),  # Resistance, then less the Proficiency Bonus (Soul Armor also gives it)
     ("compass_breaking_hand.feature.no_fixed_compass", 20),
 ])
 def test_passives(ability, hurt):

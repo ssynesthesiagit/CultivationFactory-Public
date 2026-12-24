@@ -98,26 +98,177 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Corrosive Distillate (authority/bible/02_aspects_of_the_dao/02_alchemy.md:72)."
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "ALCHEMY_BASE_FIELD_FORMULA"
+     ],
+     "by_label": {
+      "Corrosive": {
+       "on_fail": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": -2,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     }
+    }
    ]
   },
   "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#seven_flavor_furnace": {
    "text_sha256": "60f9fcb9408a7a7818ddf5717c1caa0242f0966ef6eedbf7a50348a7aa52c6c4",
-   "effects": [],
-   "modifier": {
-    "effects": [],
-    "group": "Volatile",
-    "limit": "none",
-    "optional": true,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_aspect_technique",
-    "source": "model_v2",
-    "targets": [],
-    "when": "use"
-   },
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Seven-Flavor Furnace",
+       "count": 3,
+       "options": [
+        {
+         "label": "Acid",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_acid",
+           "label": "Alchemy may deal Acid",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "acid"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Cold",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_cold",
+           "label": "Alchemy may deal Cold",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "cold"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Fire",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_fire",
+           "label": "Alchemy may deal Fire",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "fire"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Lightning",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_lightning",
+           "label": "Alchemy may deal Lightning",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "lightning"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Necrotic",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_necrotic",
+           "label": "Alchemy may deal Necrotic",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "necrotic"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Poison",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_poison",
+           "label": "Alchemy may deal Poison",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "poison"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Radiant",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_radiant",
+           "label": "Alchemy may deal Radiant",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "radiant"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Thunder",
+         "effects": [
+          {
+           "type": "state",
+           "name": "seven_flavor_thunder",
+           "label": "Alchemy may deal Thunder",
+           "applies_to": "self",
+           "duration": "scene",
+           "swap_types": {
+            "aspect": "tianxia.aspect.alchemy",
+            "type": "thunder"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "by": "self"
+    }
+   ],
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -131,7 +282,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   }
  }
 }

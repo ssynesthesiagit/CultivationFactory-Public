@@ -15,6 +15,7 @@ from combat.diagnostics import CombatGate1Error
 from combat.targeting import line_of_effect
 from combat.object_interaction import FLAG
 from tests.test_zones import SHEET
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 ME, FOE = 'actor:factory.door-owner', 'actor:factory.door-foe'
@@ -54,8 +55,7 @@ def choices(session, operation=None):
 def cold(tmp_path, session):
     loaded = CombatService(ROOT, tmp_path)._load_session(session.match_id)
     assert loaded.engine.state.model_dump(mode='json') == session.engine.state.model_dump(mode='json')
-    assert loaded.verify()['status'] == 'PASS'
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
     return loaded
 
 

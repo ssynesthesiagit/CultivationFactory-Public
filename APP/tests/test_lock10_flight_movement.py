@@ -5,6 +5,7 @@ from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, ME, FOE, duel
 from tests.tabletop_support import table_fight, on_hold, HOLD, LEFT
 from tests.lock2_support import act
+from tests.persistence_support import replays
 
 
 def grant(engine, actor, speed=30, **data):
@@ -120,4 +121,4 @@ def test_table_flight_altitude_and_allowance_survive_reload(monkeypatch, tmp_pat
     assert token["altitude_ft"] == 10 and token["fly_speed_ft"] == 30
     assert token["hover"] is True
     assert token["flying_movement_remaining_ft"] == 20
-    assert loaded.verify()["status"] == loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)

@@ -69,6 +69,18 @@
            }
           }
          ]
+        },
+        {
+         "label": "Fly 20 feet during your turn",
+         "effects": [
+          {
+           "type": "state",
+           "name": "draconic_flight",
+           "applies_to": "self",
+           "duration": "until_removed",
+           "label": "Draconic Passage: fly 20 feet during your turn"
+          }
+         ]
         }
        ],
        "pick": "azure_dragon"
@@ -203,15 +215,16 @@
     },
     {
      "type": "on_event",
-     "event": "healed",
+     "event": "support",
      "by": "self",
-     "on": "any",
+     "on": "team",
      "limit": "once_per_turn",
+     "name": "Auspicious Presence",
      "once_group": "b4.8",
      "effects": [
       {
-       "type": "healing",
-       "applies_to": "target",
+       "type": "add_support",
+       "applies_to": "self",
        "formula": "pb"
       }
      ],
@@ -697,6 +710,144 @@
       }
      ],
      "pick": "demon_ancestry"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "draconic_flight",
+     "effects": [
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 20,
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       },
+       "expires_on": "END_OF_CURRENT_TURN"
+      },
+      {
+       "type": "soft_fall",
+       "range_ft": 0,
+       "feet_per_round": 60,
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
+      }
+     ],
+     "pick": "azure_dragon"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_succeeded",
+     "limit": "once_per_turn",
+     "once_group": "lineage_resonance",
+     "on": "self",
+     "by": "enemy",
+     "against": [
+      "damage:acid",
+      "damage:cold",
+      "damage:fire",
+      "damage:lightning",
+      "damage:poison",
+      "damage:thunder"
+     ],
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "azure_dragon"
+    },
+    {
+     "type": "on_event",
+     "event": "forced_moved",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "lineage_resonance",
+     "on": "enemy",
+     "least": 10,
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "kunpeng"
+    },
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "lineage_resonance",
+     "on": "enemy",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.ancestral_resonance",
+       "flat": 1
+      }
+     ],
+     "pick": "heavenly_serpent"
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "enemy",
+     "on": "self",
+     "answered_with": [
+      "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening"
+     ],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_opportunity_attacks": true
+      }
+     ],
+     "pick": "nine_tailed_fox"
+    },
+    {
+     "type": "on_event",
+     "event": "effect_ended",
+     "on": "enemy",
+     "condition": "restrained",
+     "by": "self",
+     "of": [
+      "system:combat.expiration",
+      "tianxia.subpath.qi.bloodline_cultivator.feature.bloodline_art"
+     ],
+     "mark": "Ancestral Coil",
+     "name": "Ancestral Coil: hold it another round",
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 1
+      }
+     ],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "restrained",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       }
+      }
+     ],
+     "pick": "heavenly_serpent"
     }
    ],
    "activation": {
@@ -711,7 +862,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": null,
    "answers": [
     {
@@ -770,70 +921,41 @@
        "formula": "pb"
       }
      ],
-     "pick": "force psychic"
+     "pick": "force psychic",
+     "unless_state": "ancestral_surge"
+    },
+    {
+     "name": "Lineage Resistance (Ancestral Surge)",
+     "activation": {
+      "economy": "no_action",
+      "trigger": "You take damage of your affinity",
+      "trigger_reading": [
+       {
+        "kind": "damaged",
+        "damage_types": [
+         "$bloodline_affinity"
+        ]
+       }
+      ]
+     },
+     "free": true,
+     "use_limit": "once_per_round",
+     "effects": [
+      {
+       "type": "damage_modifier",
+       "applies_to": "self",
+       "formula": "double_pb"
+      }
+     ],
+     "pick": "force psychic",
+     "unless_state": null,
+     "state": "ancestral_surge"
     }
    ]
   },
   "tianxia.talent.blood.blood_armament": {
    "text_sha256": "743348d4a5906077603a1a76a221e25421415b85ce1c8992f4c7ea3c3f3afbfb",
-   "effects": [
-    {
-     "type": "hp_cost",
-     "amount": 1
-    },
-    {
-     "type": "state",
-     "name": "blood_armament",
-     "applies_to": "self",
-     "duration": {
-      "kind": "hours",
-      "amount": 1
-     },
-     "label": "Blood Armament"
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
-     "by": "self",
-     "weapon": true,
-     "melee": true,
-     "subject": "bloodied",
-     "while": "blood_armament",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "damage_types": [
-        "necrotic"
-       ],
-       "dice": {
-        "count": 1,
-        "sides": 4
-       },
-       "dice_by_cl": [
-        [
-         1,
-         4,
-         1,
-         4
-        ],
-        [
-         5,
-         9,
-         1,
-         6
-        ],
-        [
-         10,
-         20,
-         1,
-         8
-        ]
-       ]
-      }
-     ]
-    }
-   ],
+   "effects": null,
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -863,7 +985,273 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "As a straight sword",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_dao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_duan_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_qiang"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_guandao_yanyuedao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jie_bian"
+      },
+      {
+       "type": "state",
+       "name": "blood_armament_jian",
+       "label": "Blood Armament: a straight sword",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "As a sabre",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_duan_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_qiang"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_guandao_yanyuedao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jie_bian"
+      },
+      {
+       "type": "state",
+       "name": "blood_armament_dao",
+       "label": "Blood Armament: a sabre",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "As a dagger",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_dao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_qiang"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_guandao_yanyuedao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jie_bian"
+      },
+      {
+       "type": "state",
+       "name": "blood_armament_duan_jian",
+       "label": "Blood Armament: a dagger",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "As a spear",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_dao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_duan_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_guandao_yanyuedao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jie_bian"
+      },
+      {
+       "type": "state",
+       "name": "blood_armament_qiang",
+       "label": "Blood Armament: a spear",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "As a great blade",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_dao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_duan_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_qiang"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jie_bian"
+      },
+      {
+       "type": "state",
+       "name": "blood_armament_guandao_yanyuedao",
+       "label": "Blood Armament: a great blade",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    },
+    {
+     "label": "As a chain whip",
+     "effects": [
+      {
+       "type": "hp_cost",
+       "amount": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_dao"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_duan_jian"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_qiang"
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.blood_armament_guandao_yanyuedao"
+      },
+      {
+       "type": "state",
+       "name": "blood_armament_jie_bian",
+       "label": "Blood Armament: a chain whip",
+       "applies_to": "self",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

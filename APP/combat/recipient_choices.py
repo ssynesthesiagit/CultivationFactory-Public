@@ -434,7 +434,7 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
     from .target_selection import target_count
 
     _cap = target_count(ctx, spec) if spec.get("count") else None
-    cap = len(ids) if _cap is None else _cap
+    cap = len(ids) if _cap is None else _cap - ctx.damage_cache.get("_targets_used", 0)
     maximum = min(max(0, cap), len(ids))
     roster = ", ".join(labels[key] for key in ids) or "no creatures"
     allies = ", ".join(row.display_name for row in candidates

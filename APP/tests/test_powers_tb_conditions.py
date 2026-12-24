@@ -162,7 +162,7 @@ def test_spending_brings_the_backlash_to_the_poisoned_only():
     for who, spent, dealt in ((f.foe, "resource:core.stamina", 6), (f.foe, QI, 6), (f.foe, "resource:core.martial_focus", 0), (f.ally, QI, 0)):
         before = who.current_hp
         script(f.e, [3, 3])
-        on_event(f.e, {"kind": "paid", "actor": who, "subject": who, "source_id": "test", "spent": (spent,)})
+        on_event(f.e, {"kind": "paid", "actor": who, "subject": who, "source_id": "test", "spent": (spent,), "amounts": {spent: 1}})
         assert before - who.current_hp == dealt, spent
 
 

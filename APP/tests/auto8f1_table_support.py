@@ -18,6 +18,7 @@ from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.fixture_actions import apply_transform
+from tests.persistence_support import replays
 
 OWNER = FACTORY_ACTOR_PREFIX + "auto8-owner"
 FOE = FACTORY_ACTOR_PREFIX + "auto8-foe"
@@ -251,5 +252,4 @@ def reload_identical(combat, match_id, userdata):
     state = session.engine.state.model_dump(mode="json")
     fresh = CombatService(combat.source_root, userdata)._load_session(match_id).engine.state.model_dump(mode="json")
     assert state == fresh, "a fresh service must load the stored fight to the same state"
-    assert session.verify()["status"] == "PASS"
-    assert session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)

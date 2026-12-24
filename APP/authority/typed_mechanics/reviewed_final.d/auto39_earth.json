@@ -98,9 +98,10 @@
      "applies_to": "self",
      "duration": "until_start_of_your_next_turn",
      "condition_data": {
-      "label": "Mule-Shoulder: ignores difficult terrain",
+      "label": "Mule-Shoulder: ignores difficult terrain, moved half as far",
       "rule": {
-       "ignore_difficult": true
+       "ignore_difficult": true,
+       "forced_movement_half": true
       }
      }
     }
@@ -111,7 +112,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": "once_per_short_rest"
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers": {

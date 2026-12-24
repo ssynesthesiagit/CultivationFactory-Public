@@ -3,6 +3,7 @@ so a data change that stops a feature firing or changes its price or number is c
 import pytest
 
 from tests.foundation_fight import *
+from combat.movement_speeds import speed
 from tests.h1_support import use
 
 P = "tianxia.tradition.spirit."
@@ -98,20 +99,23 @@ def test_eyes_in_the_wings_presses_once_a_round(how):
 def test_burn_away_ends_the_chosen_affliction():
     f = spirit("seraphic_molter.feature.burn_away_the_lesser_self")
     f.save(ME, "WIS", success=False, condition="frightened")
-    press(f, "Burn Away the Lesser Self: Frightened")
+    with picking("Frightened"):
+        press(f, "Burn Away the Lesser Self")
     assert not has(f.me, "frightened") and f.me.resources[RES] == 25
 
 
 def test_shielding_pinions_once_each_turn_and_only_three_types():
     f = spirit("seraphic_molter.feature.wingless_ascent")
-    press(f, "Wingless Ascent")
+    with picking("Shielding Pinions"):  # one of the three ways of each turn
+        press(f, "Wingless Ascent")
     less = f.me.proficiency_bonus + 2  # Wisdom +2 on this sheet
     f.foe_hits(20, "PSYCHIC")
     f.foe_hits(20, "PSYCHIC")
     f.e.state.current_actor_id = ME
     ready(f.e)
-    for _ in range(3):  # my turn, then the others': the ward is given again when mine starts
-        use(f.e, "End turn", actor_id=f.e.state.current_actor_id)
+    with picking("Shielding Pinions"):
+        for _ in range(3):  # my turn, then the others': the ward is given again when mine starts
+            use(f.e, "End turn", actor_id=f.e.state.current_actor_id)
     f.foe_hits(20, "NECROTIC")
     f.foe_hits(20, "SLASHING")
     assert taken(f) == [20 - less, 20, 20 - less, 20]
@@ -122,10 +126,11 @@ def test_shielding_pinions_once_each_turn_and_only_three_types():
 
 @pytest.mark.parametrize("line,kind,flies", [("Kitsune, resist fire", "FIRE", True), ("Kappa, resist cold", "COLD", False)])
 def test_true_yokai_form(line, kind, flies):
-    f = spirit("yokai_channeler.feature.true_yokai_form")
+    f = Fight([P + "yokai_channeler.feature.true_yokai_form", P + "yokai_channeler.feature.yokai_mask#" + line.split(",")[0].lower()])
+    f.me.resources[RES] = f.me.resource_maximums[RES] = 30
     press(f, "True Yokai Form: " + line)
     f.foe_hits(20, kind)
-    assert taken(f) == [10] and has(f.me, "general_flight") is flies and f.me.resources[RES] == 24
+    assert taken(f) == [10] and (speed(f.e, f.me, "fly") > 0) is flies and f.me.resources[RES] == 24
 
 
 @pytest.mark.parametrize("ability,start,pools,name,hp_pb,fly,strike", [
@@ -138,14 +143,18 @@ def test_summoned_helper(ability, start, pools, name, hp_pb, fly, strike):
     made = next(a for i, a in f.e.state.actors.items() if i not in (ME, ALLY, FOE))
     assert made.display_name.startswith(name) and made.current_hp == hp_pb * f.me.proficiency_bonus and made.fly_speed_ft == fly
     assert f.me.resources[RES] == 20 and not f.me.resources.get("resource:named.soul_fragment")
+    made.position = f.foe.position.model_copy(update={"x": f.foe.position.x + 1})
     f.e.state.current_actor_id = ME
     ready(f.e)
-    use(f.e, "Command " + name)
-    made.position = f.foe.position.model_copy(update={"x": f.foe.position.x + 1})
-    f.e.state.current_actor_id, made.action_available = made.entity_id, True
     before = f.foe.current_hp
-    script(f.e, (15, 15, 5, 5, 5, 5))  # two d20 (it flanks), then the damage dice
-    use(f.e, next(n for n in buttons(f) if strike in n), FOE, actor_id=made.entity_id)
+    if name == "Warden-Wraith":  # the wraith strikes by my Bonus Action
+        script(f.e, (15, 15, 5, 5, 5, 5))
+        use(f.e, next(n for n in buttons(f) if strike in n), FOE)
+    else:
+        use(f.e, "Command " + name)
+        f.e.state.current_actor_id, made.action_available = made.entity_id, True
+        script(f.e, (15, 15, 5, 5, 5, 5))  # two d20 (it flanks), then the damage dice
+        use(f.e, next(n for n in buttons(f) if strike in n), FOE, actor_id=made.entity_id)
     assert before - f.foe.current_hp == 22  # 4d10 (all fives) + Wisdom 2
 
 

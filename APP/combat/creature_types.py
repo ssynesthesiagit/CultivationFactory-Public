@@ -107,7 +107,7 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
         return None
     for identity in candidate.target_ids:
         target = engine.state.actors.get(identity)
-        if target is None or not any(group and all(has_type(target, label) for label in group) for group in groups):
+        if target is None or not any(group and all(matches(target, label, actor) for label in group) for group in groups):
             return False
     return None
 
@@ -150,14 +150,26 @@ def labels(actor: Any) -> set[str]:
         return set()
 
 
-def matches(actor: Any, kinds: Any) -> bool:
-    """Match explicit printed kinds, their listed compound members, or Radiance's Unclean classification."""
+def matches(actor: Any, kinds: Any, by: Any = None) -> bool:
+    """Match explicit printed kinds, their listed compound members, or Radiance's Unclean classification. A creature that counts
+    as another kind as well (rule ``also_kind``) counts as whichever is better for it against ``by``."""
+    from .typed_executor import condition_rules
+
     if actor is None:
         return False
-    have = labels(actor)
+    also = [rule["also_kind"] for rule in condition_rules(actor) if rule.get("also_kind")]
+    if also and by is not None:
+        either = [_matches(labels(actor), actor, kinds), _matches(frozenset(map(_norm, also)), actor, kinds)]
+        return any(either) if by.team_id == actor.team_id else all(either)
+    return _matches(labels(actor), actor, kinds)
+
+
+def _matches(have: Any, actor: Any, kinds: Any) -> bool:
     # A summon is a summon whatever its stat block prints (Undead, Construct): "summon" is its kind, not a printed label.
     if actor.summon is not None:
         have = have | {"summon"}
+    if "living" in (kinds or ()):  # "a living creature": no undead, ghost or construct
+        return not have & {"undead", "ghost", "construct"}
     if not have:
         return False
     wanted: set[str] = set()
@@ -218,7 +230,7 @@ def if_creature_kind(ctx: Any, row: dict[str, Any]) -> None:
     used = bool(key and ctx.actor.turn_flags.get(key))
     chosen, others = [], []
     for subject in pool:
-        if not used and matches(subject, kinds):
+        if not used and matches(subject, kinds, ctx.actor):
             chosen.append(subject)
             if key:
                 used = True  # once per turn: the first matching target takes it, the rest take ``else``
@@ -279,9 +291,10 @@ def kind_subject_allowed(ctx: Any, row: Any, subject: Any) -> bool | None:
 
 
 def kind_candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    rows = [row for row in (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or [])
-            if isinstance(row, dict) and (row.get("unless_kind") or row.get("only_kind"))]
-    if not rows:
+    typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    rows = [row for row in typed.get("effects") or []
+            if isinstance(row, dict) and (row.get("unless_kind") or row.get("only_kind")) and not str(row.get("applies_to")).endswith("_in_area")]
+    if not rows or typed.get("area"):  # an area picks out the kinds among whoever stands in it; its user is no target
         return None
     subjects = [engine.state.actors[t] for t in (getattr(candidate, "target_ids", None) or ()) if t in engine.state.actors]
     return False if all(_blocked(engine, actor, row, subjects) for row in rows) else None

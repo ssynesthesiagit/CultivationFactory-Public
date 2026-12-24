@@ -8,6 +8,7 @@ from tests.tabletop_support import table_fight, LEFT, ROOT
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate2_runtime_models import Position
 import pytest
+from tests.persistence_support import replays
 
 
 def test_two_cell_range_plateau_through_table_commits(tmp_path):
@@ -38,7 +39,7 @@ def test_two_cell_range_plateau_through_table_commits(tmp_path):
     else:
         raise AssertionError('The movement segment did not finish')
     assert visited == list(cells)
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize('boundary', ['TURN_STARTED', 'TURN_ENDED', 'REACTION_RESOLVED',
@@ -96,7 +97,7 @@ def test_table_ai_plateau_does_not_revisit_endpoints_and_reload_keeps_history(tm
     else:
         raise AssertionError('The turn did not finish')
     assert moves > 0
-    assert session.verify()['status'] == session.mechanical.replay()['status'] == 'PASS'
+    assert replays(session)
 
 
 def force_d20(monkeypatch, value):
@@ -202,7 +203,7 @@ def test_hazard_damage_resets_earlier_endpoints_through_table_reload(tmp_path, m
     assert loaded.engine.state.actors[actor_id].position == Position(x=1, y=4)
     assert build_decision_context(loaded.engine, policy, for_ai=True).movement_endpoints == (
         Position(x=1, y=4), Position(x=3, y=4))
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
 
 
 @pytest.mark.parametrize('destination', [0, 2])
@@ -221,4 +222,4 @@ def test_old_ground_crossing_and_intermediate_destination_stay_eligible(tmp_path
     commit_move(table, mid, candidate)
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert loaded.engine.state.actors[actor_id].position == candidate.destination
-    assert loaded.verify()['status'] == loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)

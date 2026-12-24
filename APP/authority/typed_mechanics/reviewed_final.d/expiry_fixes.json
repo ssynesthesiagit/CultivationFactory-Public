@@ -336,7 +336,7 @@
    },
    "target": null,
    "text_sha256": "dc57eed86972662069de4482faf7bb6bd6246ee229d397757073057ee757df6d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons": {
    "text_sha256": "9c793ba1a7386276c7bb8569f39433a1d2b554cb7192b6266c183060b2e6c687",
@@ -363,9 +363,17 @@
        "origin": "parser"
       },
       {
-       "type": "condition",
-       "applies_to": "target",
-       "condition": "disarmed"
+       "type": "if_target_state",
+       "states": [
+        "wielding metal"
+       ],
+       "effects": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "disarmed"
+        }
+       ]
       },
       {
        "type": "lose_concentration",
@@ -648,7 +656,8 @@
        ],
        "count": "all",
        "on_success": "suppress",
-       "until": "holder"
+       "until": "holder",
+       "spares_secret": true
       },
       {
        "type": "deny_effects",
@@ -1223,12 +1232,6 @@
           "no_ally_help": true
          }
         }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage",
-         "applies_to": "target"
-        }
        ]
       }
      ]
@@ -1754,70 +1757,39 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Heart's Rebuke"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [
-     {
-      "roll_target": {
-       "kind": "save",
-       "next": true,
-       "against": [],
-       "abilities": [
-        "INT",
-        "WIS",
-        "CHA"
-       ],
-       "preview": {
-        "kind": "save",
-        "group": "the next intelligence, wisdom, or charisma saving throw it makes against the triggering creature"
-       },
-       "inside": {
-        "saves": [
-         "INT",
-         "WIS",
-         "CHA"
-        ]
-       }
-      },
-      "type": "advantage",
-      "applies_to": "ally",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "the next Intelligence, Wisdom, or Charisma saving throw it makes against the triggering creature",
-      "duration": "until_end_of_next_turn",
-      "evidence": "APP/authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md:4749",
-      "origin": "model_v2"
-     }
-    ],
-    "cost": [
-     [
-      {
-       "amount": 1,
-       "amount_formula": null,
-       "resource": "devotion"
-      }
-     ]
-    ]
-   },
+   "modifier": null,
    "activation": {
     "economy": "reaction",
     "trigger": "A creature within 60 feet damages, charms, frightens, possesses, spiritually manipulates, forcibly moves, or inflicts a Spirit Scar, Soul Wound, defining-memory injury, identity injury, grief effect, despair effect, or another effect expressly labeled a major emotional wound on a Vow-Marked creature",
     "requirement": null,
-    "source": "model_v2"
+    "source": "model_v2",
+    "trigger_reading": [
+     {
+      "kind": "ally_damaged",
+      "any_subject": true,
+      "mark_on": "subject",
+      "range_ft": 60,
+      "requires_mark": "Vow Mark"
+     },
+     {
+      "kind": "ally_condition_gained",
+      "conditions": [
+       "charmed",
+       "frightened"
+      ],
+      "any_subject": true,
+      "mark_on": "subject",
+      "range_ft": 60,
+      "requires_mark": "Vow Mark"
+     },
+     {
+      "kind": "ally_forced_moved",
+      "any_subject": true,
+      "mark_on": "subject",
+      "range_ft": 60,
+      "requires_mark": "Vow Mark"
+     }
+    ]
    },
    "range": null,
    "area": null,
@@ -1840,7 +1812,8 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "reaction_target": "causer"
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.beast_king_s_technique": {
    "text_sha256": "a6c8ad689127921ff783a85c26c08dd664ea542ee39a836fbd4a1b38b3171d97",
@@ -1854,19 +1827,6 @@
     {
      "type": "on_event",
      "event": "own_hit",
-     "by": "self",
-     "costs": [
-      {
-       "resource_id": "resource:core.stamina",
-       "amount": 1
-      }
-     ],
-     "of": [
-      "unarmed",
-      "weapon"
-     ],
-     "limit": "once_per_turn",
-     "once_group": "beast_king_s_technique:king",
      "effects": [
       {
        "type": "choose_effects",
@@ -1877,623 +1837,260 @@
          "label": "Tiger: 2d8 more damage",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_tiger"
-           ],
-           "effects": [
-            {
-             "type": "extra_damage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "inherit_damage_type": true
-            }
-           ]
+           "type": "extra_damage",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "inherit_damage_type": true
           }
-         ]
+         ],
+         "while": "beast_aspect_tiger"
         },
         {
-         "label": "Crane: Move 15 feet",
+         "label": "Crane: move 15 feet",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_crane"
-           ],
-           "effects": [
-            {
-             "type": "movement",
-             "applies_to": "self",
-             "distance_ft": 15,
-             "no_opportunity_attacks": true
-            }
-           ]
+           "type": "rider_step",
+           "distance_ft": 15,
+           "no_oa": true,
+           "label": "Crane"
           }
-         ]
+         ],
+         "while": "beast_aspect_crane"
         },
         {
-         "label": "Serpent: No Reactions, Speed -10",
+         "label": "Serpent: no Reactions, Speed 10 feet less",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_serpent"
-           ],
-           "effects": [
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn"
-            }
-           ]
+           "type": "reaction_denied",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "speed",
+           "flat": -10,
+           "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "while": "beast_aspect_serpent"
         },
         {
-         "label": "Ox: Strength save: push 15 or Prone",
+         "label": "Ox: Strength save against a 15-foot push or Prone",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_ox"
-           ],
-           "effects": [
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "on_fail": [
             {
-             "type": "save",
-             "ability": "str",
-             "dc": "technique_save_dc",
-             "applies_to": "target",
-             "on_fail": [
+             "type": "choose_effects",
+             "name": "Ox",
+             "count": 1,
+             "options": [
               {
-               "type": "choose_effects",
-               "name": "Ox",
-               "count": 1,
-               "options": [
+               "label": "Push 15 feet",
+               "effects": [
                 {
-                 "label": "Push 15 feet",
-                 "effects": [
-                  {
-                   "type": "forced_movement",
-                   "applies_to": "target",
-                   "distance_ft": 15,
-                   "direction": "away"
-                  }
-                 ]
-                },
+                 "type": "forced_movement",
+                 "distance_ft": 15,
+                 "direction": "away"
+                }
+               ]
+              },
+              {
+               "label": "Knock Prone",
+               "effects": [
                 {
-                 "label": "Knock Prone",
-                 "effects": [
-                  {
-                   "type": "condition",
-                   "applies_to": "target",
-                   "condition": "prone"
-                  }
-                 ]
+                 "type": "condition",
+                 "condition": "prone"
                 }
                ]
               }
-             ],
-             "on_success": [
-              {
-               "type": "forced_movement",
-               "applies_to": "target",
-               "distance_ft": 5,
-               "direction": "away"
-              }
              ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "forced_movement",
+             "distance_ft": 5,
+             "direction": "away"
             }
            ]
           }
-         ]
+         ],
+         "while": "beast_aspect_ox"
         },
         {
          "label": "Turtle: Temporary Hit Points and +1 AC",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_turtle"
-           ],
-           "effects": [
-            {
-             "type": "temp_hp",
-             "applies_to": "self",
-             "formula": "2*pb"
-            },
-            {
-             "type": "ac_bonus",
-             "applies_to": "self",
-             "flat": 1,
-             "duration": "until_start_of_next_turn"
-            }
-           ]
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "2*pb"
+          },
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "until_start_of_next_turn"
           }
-         ]
+         ],
+         "while": "beast_aspect_turtle"
         },
         {
-         "label": "Wolf: An ally moves 10 feet and aims",
+         "label": "Wolf: an ally moves 10 feet and aims",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_wolf"
-           ],
+           "type": "extra_targets",
+           "count": 1,
+           "range_ft": 30,
+           "who": "ally",
+           "exclude_self": true,
            "effects": [
             {
-             "type": "extra_targets",
-             "count": 1,
-             "range_ft": 30,
-             "who": "ally",
-             "effects": [
-              {
-               "type": "movement",
-               "applies_to": "target",
-               "distance_ft": 10,
-               "no_opportunity_attacks": true
-              },
-              {
-               "type": "advantage",
-               "applies_to": "target",
-               "roll_target": {
-                "kind": "attack",
-                "next": true
-               },
-               "on": "the roll",
-               "duration": "until_start_of_next_turn"
-              }
-             ]
+             "type": "movement",
+             "applies_to": "target",
+             "distance_ft": 10,
+             "no_oa": true
+            },
+            {
+             "type": "advantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "attack",
+              "next": true,
+              "vs": "first"
+             },
+             "on": "its next attack against that target",
+             "duration": "until_end_of_next_turn"
             }
            ]
           }
-         ]
+         ],
+         "while": "beast_aspect_wolf"
         },
         {
          "label": "Ape: Grapple or Shove it",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_ape"
-           ],
-           "effects": [
+           "type": "disadvantage",
+           "on": "its save against this",
+           "duration": "until_end_of_turn",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "abilities": [
+             "STR",
+             "DEX"
+            ]
+           }
+          },
+          {
+           "type": "choose_effects",
+           "name": "Ape",
+           "count": 1,
+           "options": [
             {
-             "type": "disadvantage",
-             "applies_to": "target",
-             "on": "its save against this",
-             "duration": "until_end_of_turn",
-             "roll_target": {
-              "kind": "save",
-              "next": true,
-              "abilities": [
-               "STR",
-               "DEX"
-              ]
-             }
+             "label": "Grapple",
+             "effects": [
+              {
+               "type": "save",
+               "ability": "STR_OR_DEX",
+               "dc": "technique_save_dc",
+               "on_fail": [
+                {
+                 "type": "condition",
+                 "condition": "grappled",
+                 "until_escape": true
+                }
+               ],
+               "on_success": []
+              }
+             ]
             },
             {
-             "type": "choose_effects",
-             "name": "Ape",
-             "count": 1,
-             "options": [
+             "label": "Shove 5 feet",
+             "effects": [
               {
-               "label": "Grapple",
-               "effects": [
+               "type": "save",
+               "ability": "STR_OR_DEX",
+               "dc": "technique_save_dc",
+               "on_fail": [
                 {
-                 "type": "save",
-                 "ability": "str",
-                 "dc": "technique_save_dc",
-                 "applies_to": "target",
-                 "on_fail": [
-                  {
-                   "type": "condition",
-                   "applies_to": "target",
-                   "condition": "grappled"
-                  }
-                 ],
-                 "on_success": []
+                 "type": "forced_movement",
+                 "distance_ft": 5,
+                 "direction": "away"
                 }
-               ]
-              },
+               ],
+               "on_success": []
+              }
+             ]
+            },
+            {
+             "label": "Shove Prone",
+             "effects": [
               {
-               "label": "Shove 5 feet",
-               "effects": [
+               "type": "save",
+               "ability": "STR_OR_DEX",
+               "dc": "technique_save_dc",
+               "on_fail": [
                 {
-                 "type": "save",
-                 "ability": "str",
-                 "dc": "technique_save_dc",
-                 "applies_to": "target",
-                 "on_fail": [
-                  {
-                   "type": "forced_movement",
-                   "applies_to": "target",
-                   "distance_ft": 5,
-                   "direction": "away"
-                  }
-                 ],
-                 "on_success": []
+                 "type": "condition",
+                 "condition": "prone"
                 }
-               ]
-              },
-              {
-               "label": "Shove Prone",
-               "effects": [
-                {
-                 "type": "save",
-                 "ability": "str",
-                 "dc": "technique_save_dc",
-                 "applies_to": "target",
-                 "on_fail": [
-                  {
-                   "type": "condition",
-                   "applies_to": "target",
-                   "condition": "prone"
-                  }
-                 ],
-                 "on_success": []
-                }
-               ]
+               ],
+               "on_success": []
               }
              ]
             }
            ]
           }
-         ]
+         ],
+         "while": "beast_aspect_ape"
         },
         {
-         "label": "Falcon: Move 20 feet, also through the air",
+         "label": "Falcon: move 20 feet, also through the air",
          "effects": [
           {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_falcon"
-           ],
-           "effects": [
-            {
-             "type": "movement",
-             "applies_to": "self",
-             "distance_ft": 20,
-             "no_opportunity_attacks": true
-            }
-           ]
+           "type": "general_flight",
+           "applies_to": "self",
+           "speed_ft": 20,
+           "state": "falcon_leap",
+           "duration": "until_end_of_turn"
+          },
+          {
+           "type": "rider_step",
+           "distance_ft": 20,
+           "no_oa": true,
+           "label": "Falcon"
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.falcon_leap"
           }
-         ]
+         ],
+         "while": "beast_aspect_falcon"
         }
-       ]
+       ],
+       "unlike": true
       }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_hit",
+     ],
      "by": "self",
+     "of": [
+      "unarmed",
+      "weapon"
+     ],
      "costs": [
       {
        "resource_id": "resource:core.stamina",
        "amount": 1
       }
      ],
-     "of": [
-      "unarmed",
-      "weapon"
-     ],
-     "while": "sovereign_of_ten_thousand_beasts",
-     "hits": {
-      "least": 2
-     },
      "limit": "once_per_turn",
-     "once_group": "beast_king_s_technique:king2",
-     "effects": [
-      {
-       "type": "choose_effects",
-       "name": "Beast King's Technique",
-       "count": 1,
-       "options": [
-        {
-         "label": "Tiger: 2d8 more damage",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_tiger"
-           ],
-           "effects": [
-            {
-             "type": "extra_damage",
-             "applies_to": "target",
-             "dice": {
-              "count": 2,
-              "sides": 8
-             },
-             "inherit_damage_type": true
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Crane: Move 15 feet",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_crane"
-           ],
-           "effects": [
-            {
-             "type": "movement",
-             "applies_to": "self",
-             "distance_ft": 15,
-             "no_opportunity_attacks": true
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Serpent: No Reactions, Speed -10",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_serpent"
-           ],
-           "effects": [
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn"
-            },
-            {
-             "type": "speed",
-             "applies_to": "target",
-             "flat": -10,
-             "duration": "until_start_of_next_turn"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Ox: Strength save: push 15 or Prone",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_ox"
-           ],
-           "effects": [
-            {
-             "type": "save",
-             "ability": "str",
-             "dc": "technique_save_dc",
-             "applies_to": "target",
-             "on_fail": [
-              {
-               "type": "choose_effects",
-               "name": "Ox",
-               "count": 1,
-               "options": [
-                {
-                 "label": "Push 15 feet",
-                 "effects": [
-                  {
-                   "type": "forced_movement",
-                   "applies_to": "target",
-                   "distance_ft": 15,
-                   "direction": "away"
-                  }
-                 ]
-                },
-                {
-                 "label": "Knock Prone",
-                 "effects": [
-                  {
-                   "type": "condition",
-                   "applies_to": "target",
-                   "condition": "prone"
-                  }
-                 ]
-                }
-               ]
-              }
-             ],
-             "on_success": [
-              {
-               "type": "forced_movement",
-               "applies_to": "target",
-               "distance_ft": 5,
-               "direction": "away"
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Turtle: Temporary Hit Points and +1 AC",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_turtle"
-           ],
-           "effects": [
-            {
-             "type": "temp_hp",
-             "applies_to": "self",
-             "formula": "2*pb"
-            },
-            {
-             "type": "ac_bonus",
-             "applies_to": "self",
-             "flat": 1,
-             "duration": "until_start_of_next_turn"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Wolf: An ally moves 10 feet and aims",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_wolf"
-           ],
-           "effects": [
-            {
-             "type": "extra_targets",
-             "count": 1,
-             "range_ft": 30,
-             "who": "ally",
-             "effects": [
-              {
-               "type": "movement",
-               "applies_to": "target",
-               "distance_ft": 10,
-               "no_opportunity_attacks": true
-              },
-              {
-               "type": "advantage",
-               "applies_to": "target",
-               "roll_target": {
-                "kind": "attack",
-                "next": true
-               },
-               "on": "the roll",
-               "duration": "until_start_of_next_turn"
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Ape: Grapple or Shove it",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_ape"
-           ],
-           "effects": [
-            {
-             "type": "disadvantage",
-             "applies_to": "target",
-             "on": "its save against this",
-             "duration": "until_end_of_turn",
-             "roll_target": {
-              "kind": "save",
-              "next": true,
-              "abilities": [
-               "STR",
-               "DEX"
-              ]
-             }
-            },
-            {
-             "type": "choose_effects",
-             "name": "Ape",
-             "count": 1,
-             "options": [
-              {
-               "label": "Grapple",
-               "effects": [
-                {
-                 "type": "save",
-                 "ability": "str",
-                 "dc": "technique_save_dc",
-                 "applies_to": "target",
-                 "on_fail": [
-                  {
-                   "type": "condition",
-                   "applies_to": "target",
-                   "condition": "grappled"
-                  }
-                 ],
-                 "on_success": []
-                }
-               ]
-              },
-              {
-               "label": "Shove 5 feet",
-               "effects": [
-                {
-                 "type": "save",
-                 "ability": "str",
-                 "dc": "technique_save_dc",
-                 "applies_to": "target",
-                 "on_fail": [
-                  {
-                   "type": "forced_movement",
-                   "applies_to": "target",
-                   "distance_ft": 5,
-                   "direction": "away"
-                  }
-                 ],
-                 "on_success": []
-                }
-               ]
-              },
-              {
-               "label": "Shove Prone",
-               "effects": [
-                {
-                 "type": "save",
-                 "ability": "str",
-                 "dc": "technique_save_dc",
-                 "applies_to": "target",
-                 "on_fail": [
-                  {
-                   "type": "condition",
-                   "applies_to": "target",
-                   "condition": "prone"
-                  }
-                 ],
-                 "on_success": []
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Falcon: Move 20 feet, also through the air",
-         "effects": [
-          {
-           "type": "if_state",
-           "names": [
-            "beast_aspect_falcon"
-           ],
-           "effects": [
-            {
-             "type": "movement",
-             "applies_to": "self",
-             "distance_ft": 20,
-             "no_opportunity_attacks": true
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
+     "once_group": "beast_king",
+     "optional": true,
+     "name": "Beast King's Technique"
     }
    ],
    "modifier": null,
@@ -2504,7 +2101,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.magma.furnace_step_bonus_action_1_cp": {
    "text_sha256": "bba425645e51c573fb5cd966a9a391c85ba5cd52fef5d772fe113f7bbfa2e1a1",
@@ -2583,6 +2180,16 @@
       "kind": "rounds",
       "amount": 1
      }
+    },
+    {
+     "type": "state",
+     "name": "above_the_reach",
+     "label": "Out of reach of those 10 feet below",
+     "applies_to": "self",
+     "duration": "until_end_of_turn",
+     "rule": {
+      "no_oa_below_ft": 10
+     }
     }
    ],
    "cost": [
@@ -2598,7 +2205,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "use_limit": "once_per_turn",
    "range": {
     "kind": "self"
@@ -2702,7 +2309,136 @@
   },
   "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.break_the_rank": {
    "text_sha256": "3c49176b3bd9effdf0291615dc61eda6121fd36d16798bed9a04382d2c145d32",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "subject": "linked",
+     "optional": true,
+     "limit": "once_per_turn",
+     "once_group": "break_rank",
+     "name": "Break the Rank",
+     "with": [
+      "halberd"
+     ],
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "severed_link",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Severed from its formation",
+          "rule": {
+           "cut_off": true,
+           "no_ally_help": true,
+           "no_remote_origin": true
+          }
+         },
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "directed_forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "optional": true
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "flickering_link",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Its links flicker: no shared Reactions, no remote origin",
+          "rule": {
+           "no_ally_help": true,
+           "no_remote_origin": true
+          }
+         },
+         "duration": "until_end_of_current_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "hit",
+     "by": "self",
+     "on": "enemy",
+     "subject": "linked",
+     "optional": true,
+     "limit": "once_per_turn",
+     "once_group": "break_rank",
+     "name": "Break the Rank",
+     "of": [
+      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
+     ],
+     "costs": [
+      {
+       "resource_id": "resource:core.qi",
+       "amount": 2
+      }
+     ],
+     "effects": [
+      {
+       "type": "save",
+       "ability": "cha",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "severed_link",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Severed from its formation",
+          "rule": {
+           "cut_off": true,
+           "no_ally_help": true,
+           "no_remote_origin": true
+          }
+         },
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "directed_forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "optional": true
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "flickering_link",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Its links flicker: no shared Reactions, no remote origin",
+          "rule": {
+           "no_ally_help": true,
+           "no_remote_origin": true
+          }
+         },
+         "duration": "until_end_of_current_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -2718,7 +2454,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action": {
    "target": null,
@@ -2781,6 +2517,28 @@
        "duration": {
         "kind": "until_start_of_your_next_turn"
        }
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.sword_drawing_stance"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "weapon": true,
+     "with": [
+      "sword"
+     ],
+     "while": "sword_drawing_stance",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.sword_drawing_stance"
       }
      ]
     }

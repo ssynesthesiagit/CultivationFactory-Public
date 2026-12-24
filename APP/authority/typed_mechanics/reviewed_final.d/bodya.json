@@ -252,6 +252,10 @@
      "count": 1,
      "on_hit": [
       {
+       "type": "damage",
+       "weapon_damage": true
+      },
+      {
        "type": "if_marked",
        "mark": "Battered",
        "at": "hit",
@@ -311,7 +315,15 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "range": {
+    "weapon_delivery": {
+     "kind": "melee",
+     "family": null,
+     "unarmed": true,
+     "special_attack": true
+    }
+   }
   }
  }
 }

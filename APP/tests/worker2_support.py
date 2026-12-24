@@ -10,6 +10,7 @@ from combat.tabletop_service import TabletopService
 from tests.fixture_actions import apply_transform
 from tests.h1_support import ROOT, allow_fixture_none_actions, sheet
 from tests.table_act_support import act, end_turn
+from tests.persistence_support import replays
 
 OWNER = "actor:factory.worker2-owner"
 ALLY = "actor:factory.worker2-ally"
@@ -155,7 +156,7 @@ def settle(table, mid, cid, picks=None, decline_after=None, *, choices=None, aut
 def reload(tmp_path, mid):
     """Cold-reload the saved fight and assert its replay still passes."""
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.mechanical.replay()['status'] == 'PASS'
+    assert replays(loaded)
     return loaded.engine
 
 

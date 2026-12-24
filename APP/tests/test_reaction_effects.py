@@ -127,7 +127,7 @@ def test_gain_resource_clamps_to_the_maximum_and_does_not_spend_a_free_rows_reac
     assert reactor.resources["resource:core.qi"] == 20  # clamped: +5 would have been 23
     assert not reactor.reaction_available  # unchanged: GATHER_RESOLVE never touches it (it is free)
     gained = [e for e in engine.events if e.source_definition_id == "GATHER_RESOLVE" and e.event_type == "RESOURCE_GAINED"]
-    assert gained and gained[-1].payload == {"resource_id": "resource:core.qi", "requested": 5, "gained": 2, "current": 20}
+    assert gained and gained[-1].payload == {"resource_id": "resource:core.qi", "requested": 5, "gained": 2, "current": 20, "by": REACTOR}
 
 
 def test_a_generated_resource_can_then_be_spent_by_a_real_reaction():

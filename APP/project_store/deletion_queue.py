@@ -63,12 +63,13 @@ def project_matches(db, project_ids):
     """Read persisted fight bindings without loading/replaying or repairing saves.
 
     MatchLock/Genesis cover portable combatants; FactoryIntegration covers
-    factory teams (including opponents). Missing/unknown completion is unsafe.
-    Malformed bindings refuse deletion rather than guess whose fight it is.
+    factory teams (including opponents). A file that cannot be read names nobody,
+    and a fight saved by an earlier version cannot be finished any more, so it
+    never holds a deletion up.
     """
     if not project_ids:
         return {}
-    from combat.diagnostics import CombatGate1Error
+    from combat.gate3_models import STORAGE_SCHEMA_VERSION
     root = PermanentProjectDeletion(db)
     directory = root.checked("Combat/Matches")
     result = {pid: [] for pid in project_ids}
@@ -80,88 +81,23 @@ def project_matches(db, project_ids):
             continue
         documents = {}
         for name in ("MatchLock.json", "GenesisState.json", "FactoryIntegration.json", "PortableRuntimeAuthority.json"):
-            path = root.checked((match / name).relative_to(root.root))
-            if path.exists():
-                try:
-                    documents[name] = json.loads(path.read_bytes())
-                except (ValueError, OSError):
-                    refuse("A saved fight's character bindings could not be read. Ask the owner to check the saved fights before deleting.")
-        try:
-            validate_bindings(documents, match.name)
-        except (ValueError, TypeError, KeyError, FoundryError, CombatGate1Error):
-            refuse("A saved fight's character bindings are missing or invalid. Ask the owner to check the saved fights before deleting.")
+            try:
+                documents[name] = json.loads(root.checked((match / name).relative_to(root.root)).read_bytes())
+            except (ValueError, OSError):
+                pass
         members = [pid for pid in project_ids if any(_mentions_project(doc, pid) for doc in documents.values())]
         if not members:
             continue
-        path = root.checked((match / "Manifest.json").relative_to(root.root))
-        try:
-            complete = json.loads(path.read_bytes()).get("status") == "COMPLETE"
-        except (ValueError, OSError, AttributeError):
-            complete = False
+        complete = documents.get("MatchLock.json", {}).get("storage_schema_version") != STORAGE_SCHEMA_VERSION
+        if not complete:
+            path = root.checked((match / "Manifest.json").relative_to(root.root))
+            try:
+                complete = json.loads(path.read_bytes()).get("status") == "COMPLETE"
+            except (ValueError, OSError):
+                complete = False
         for pid in members:
             result[pid].append((match.name, complete))
     return result
-
-
-def validate_bindings(documents, directory_name):
-    """Validate identity/participant authority only; never load or repair a fight."""
-    from combat.gate3_storage import encode_match_directory_name
-    lock = documents["MatchLock.json"]
-    genesis = documents["GenesisState.json"]
-    if not isinstance(lock, dict) or not isinstance(genesis, dict):
-        raise ValueError("missing identity")
-    match_id = lock.get("match_id")
-    if (not isinstance(match_id, str) or not match_id
-            or directory_name not in {encode_match_directory_name(match_id), match_id}
-            or lock.get("schema") != "TianxiaCombatMatchLock.v1"
-            or genesis.get("schema") != "TianxiaCombatGenesis.v1"
-            or genesis.get("match_id") != match_id):
-        raise ValueError("unknown identity")
-    actors = lock.get("actor_ids")
-    state = genesis.get("state")
-    if (not isinstance(actors, list) or not actors
-            or any(not isinstance(a, str) or not a for a in actors)
-            or len(set(actors)) != len(actors)
-            or not isinstance(state, dict) or state.get("match_id") != match_id
-            or not isinstance(state.get("actors"), dict)
-            or set(state["actors"]) != set(actors)
-            or any(not isinstance(a, dict) or a.get("entity_id") != key
-                   for key, a in state["actors"].items())):
-        raise ValueError("unknown participants")
-    for actor_id in actors:
-        if actor_id.startswith("actor:factory."):
-            identifier(actor_id[len("actor:factory."):])
-    portable_actors = {a for a in actors if a.startswith("portable-character:")}
-    if portable_actors and "PortableRuntimeAuthority.json" not in documents:
-        raise ValueError("missing portable ownership")
-    if "FactoryIntegration.json" in documents:
-        doc = documents["FactoryIntegration.json"]
-        if (not isinstance(doc, dict) or doc.get("schema") != "TianxiaFactoryCombatIntegration.v1"
-                or doc.get("match_id") != match_id
-                or not isinstance(doc.get("participant_control_modes"), dict)
-                or not doc["participant_control_modes"]
-                or any(a not in actors or not isinstance(mode, str) or not mode
-                       for a, mode in doc["participant_control_modes"].items())):
-            raise ValueError("unknown integration")
-        if "factory_match" in doc:
-            factory = doc["factory_match"]
-            if not isinstance(factory, dict) or not isinstance(factory.get("project_ids"), list) or not factory["project_ids"]:
-                raise ValueError("unknown factory bindings")
-            for pid in factory["project_ids"]:
-                identifier(pid)
-                if "actor:factory." + pid not in actors:
-                    raise ValueError("factory participant mismatch")
-            if "opponent_actor_ids" in factory and (not isinstance(factory["opponent_actor_ids"], list)
-                    or any(a not in actors for a in factory["opponent_actor_ids"])):
-                raise ValueError("unknown opponents")
-    if "PortableRuntimeAuthority.json" in documents:
-        from combat.portable_runtime_authority import PortableRuntimeAuthority
-        authority = PortableRuntimeAuthority.model_validate(documents["PortableRuntimeAuthority.json"])
-        identifier(authority.project_id)
-        if authority.runtime_actor_id not in actors:
-            raise ValueError("portable participant mismatch")
-        if portable_actors != {authority.runtime_actor_id}:
-            raise ValueError("unknown portable ownership")
 
 
 class ProjectDeletionQueue:

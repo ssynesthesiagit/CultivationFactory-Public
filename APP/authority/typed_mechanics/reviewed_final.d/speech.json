@@ -254,7 +254,8 @@
        "select": "beneficial",
        "count": "all",
        "on_success": "suppress",
-       "until": "holder"
+       "until": "holder",
+       "spares_secret": true
       },
       {
        "type": "mark",
@@ -361,6 +362,16 @@
       "amount": 6,
       "amount_formula": null,
       "resource": "cp"
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     },
+     {
+      "resource": "stamina",
+      "amount": 6
      }
     ]
    ],

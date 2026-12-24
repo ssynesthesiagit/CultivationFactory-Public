@@ -7,6 +7,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from combat.tabletop import ButtonStore
 from tests.h1_support import sheet
+from tests.persistence_support import replays
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ["11111111", "22222222", "33333333", "44444444"]
@@ -103,5 +104,5 @@ def advance(table, mid, actor):
 
 def reload(tmp_path, mid):
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     return loaded.engine

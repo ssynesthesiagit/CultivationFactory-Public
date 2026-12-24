@@ -8,6 +8,7 @@ from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, sheet
 from tests.r1i_service_support import FOE, candidate, fixture
+from tests.persistence_support import replays
 
 CASTER = FACTORY_ACTOR_PREFIX + "l21-caster"
 OTHER = FACTORY_ACTOR_PREFIX + "l21-other"
@@ -84,7 +85,7 @@ def _end(table, mid):
 def _reload(tmp_path, mid):
     combat = CombatService(ROOT, tmp_path)
     session = combat._load_session(mid)
-    assert session.mechanical.replay()["status"] == "PASS"
+    assert replays(session)
     return combat, TabletopService(combat, tmp_path), session.engine
 
 
@@ -105,7 +106,7 @@ def test_charged_needle_does_not_ride_lightning_lash_after_table_reload(tmp_path
         tmp_path, ["TAL_LIGHTNING_LIGHTNING_LASH", "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle"], seed="L21-NEEDLE")
     commit(candidate(table, match_id, "Lightning Lash: Flash", FOE))
     loaded = CombatService(ROOT, tmp_path)._load_session(match_id)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     assert not any(e.source_definition_id.endswith("CHARGED_NEEDLE") for e in loaded.engine.events)
     lash_events = [e.event_type for e in loaded.engine.events if "Lightning Lash" in e.source_definition_id]
     assert "SAVE_ROLLED" not in lash_events
@@ -118,7 +119,7 @@ def test_flash_advantage_is_applied_once_after_table_reload(tmp_path):
         tmp_path, ["TAL_LIGHTNING_LIGHTNING_LASH", "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp"], seed="L21-FLASH")
     commit(candidate(table, match_id, "Lightning Lash: Flash", FOE))
     loaded = CombatService(ROOT, tmp_path)._load_session(match_id)
-    assert loaded.mechanical.replay()["status"] == "PASS"
+    assert replays(loaded)
     modifiers = [e for e in loaded.engine.events if e.event_type == "MODIFIER_APPLIED" and FOE in e.target_ids
                  and e.payload.get("target_field") == "incoming_attack_mode" and e.payload.get("value") == "ADVANTAGE"]
     assert not modifiers  # neither Lightning Lash nor Flash Reveal prints Advantage

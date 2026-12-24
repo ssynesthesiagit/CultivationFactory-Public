@@ -919,7 +919,581 @@
    },
    "target": null,
    "text_sha256": "0862609e0667283abd2e3911ee1d9a21f3997b198c1ed027570f032bdc891e6d",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "WATER_BASE_SHAPE_CURRENT"
+     ],
+     "while": "court_of_endless_tide",
+     "set": {
+      "options": [
+       {
+        "label": "Flowing Current (Water Source)",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "difficult": "hostile",
+          "obscured": false,
+          "effect_slot": "shape_current_form",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Soaked",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "name": "Flowing Current",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         },
+         {
+          "type": "rider_targets",
+          "area_only": true,
+          "count": 1,
+          "minimum": 0,
+          "harmful": true,
+          "applies_to": "target",
+          "prompt": "Flowing Current: which creature does the Current drag?",
+          "cast_only": true,
+          "effects": [
+           {
+            "type": "save",
+            "ability": "str",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "choose_effects",
+              "name": "Flowing Current",
+              "count": 1,
+              "result": "failed its save",
+              "options": [
+               {
+                "label": "Push 10 ft",
+                "effects": [
+                 {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "away",
+                  "distance_ft": 10
+                 }
+                ]
+               },
+               {
+                "label": "Pull 10 ft",
+                "effects": [
+                 {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "toward",
+                  "distance_ft": 10
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "cost": []
+       },
+       {
+        "label": "Mist Basin (Water Source)",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "obscured": "light",
+          "difficult": false,
+          "effect_slot": "shape_current_form",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Soaked",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "name": "Mist Basin",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         }
+        ],
+        "cost": []
+       },
+       {
+        "label": "Cleansing Basin (Water Source)",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "obscured": false,
+          "difficult": false,
+          "effect_slot": "shape_current_form",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "ally",
+            "per_round": true,
+            "effects": [
+             {
+              "type": "choose_effects",
+              "name": "Cleansing Basin",
+              "count": 1,
+              "result": "stands in the Basin",
+              "allow_decline": true,
+              "options": [
+               {
+                "label": "End Soaked",
+                "effects": [
+                 {
+                  "type": "spend_mark",
+                  "mark": "Soaked",
+                  "applies_to": "target"
+                 }
+                ]
+               },
+               {
+                "label": "Put out flames",
+                "effects": [
+                 {
+                  "type": "end_effect",
+                  "applies_to": "target",
+                  "conditions": [
+                   "burning"
+                  ],
+                  "select": "any",
+                  "count": 1
+                 }
+                ]
+               },
+               {
+                "label": "Advantage on the next save against poison, disease, smoke or heat",
+                "effects": [
+                 {
+                  "type": "advantage",
+                  "applies_to": "target",
+                  "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_TARGET_NEXT_TURN",
+                  "roll_target": {
+                   "kind": "save",
+                   "next": true,
+                   "against": [
+                    "poisoned",
+                    "disease",
+                    "smoke",
+                    "heat",
+                    "contamination"
+                   ]
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "name": "Cleansing Basin",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         }
+        ],
+        "cost": []
+       },
+       {
+        "label": "Pressure Basin (Water Source)",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "obscured": false,
+          "difficult": false,
+          "effect_slot": "shape_current_form",
+          "keep_inferred_triggers": true,
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "first_each_round": true,
+            "effects": [
+             {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "distance_ft": 0,
+              "on_fail": [
+               {
+                "type": "speed",
+                "applies_to": "target",
+                "flat": -10,
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ],
+              "on_success": [],
+              "origin": "elements-review"
+             },
+             {
+              "type": "mark",
+              "mark": "Soaked",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "name": "Pressure Basin",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         }
+        ],
+        "cost": []
+       },
+       {
+        "label": "Flowing Current",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "difficult": "hostile",
+          "obscured": false,
+          "effect_slot": "shape_current_form",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Soaked",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "name": "Flowing Current",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         },
+         {
+          "type": "rider_targets",
+          "area_only": true,
+          "count": 1,
+          "minimum": 0,
+          "harmful": true,
+          "applies_to": "target",
+          "prompt": "Flowing Current: which creature does the Current drag?",
+          "cast_only": true,
+          "effects": [
+           {
+            "type": "save",
+            "ability": "str",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "choose_effects",
+              "name": "Flowing Current",
+              "count": 1,
+              "result": "failed its save",
+              "options": [
+               {
+                "label": "Push 10 ft",
+                "effects": [
+                 {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "away",
+                  "distance_ft": 10
+                 }
+                ]
+               },
+               {
+                "label": "Pull 10 ft",
+                "effects": [
+                 {
+                  "type": "forced_movement",
+                  "applies_to": "target",
+                  "direction": "toward",
+                  "distance_ft": 10
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Mist Basin",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "obscured": "light",
+          "difficult": false,
+          "effect_slot": "shape_current_form",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Soaked",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "name": "Mist Basin",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Cleansing Basin",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "obscured": false,
+          "difficult": false,
+          "effect_slot": "shape_current_form",
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "ally",
+            "per_round": true,
+            "effects": [
+             {
+              "type": "choose_effects",
+              "name": "Cleansing Basin",
+              "count": 1,
+              "result": "stands in the Basin",
+              "allow_decline": true,
+              "options": [
+               {
+                "label": "End Soaked",
+                "effects": [
+                 {
+                  "type": "spend_mark",
+                  "mark": "Soaked",
+                  "applies_to": "target"
+                 }
+                ]
+               },
+               {
+                "label": "Put out flames",
+                "effects": [
+                 {
+                  "type": "end_effect",
+                  "applies_to": "target",
+                  "conditions": [
+                   "burning"
+                  ],
+                  "select": "any",
+                  "count": 1
+                 }
+                ]
+               },
+               {
+                "label": "Advantage on the next save against poison, disease, smoke or heat",
+                "effects": [
+                 {
+                  "type": "advantage",
+                  "applies_to": "target",
+                  "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+                  "duration": "until_start_of_next_turn",
+                  "expires_on": "START_OF_TARGET_NEXT_TURN",
+                  "roll_target": {
+                   "kind": "save",
+                   "next": true,
+                   "against": [
+                    "poisoned",
+                    "disease",
+                    "smoke",
+                    "heat",
+                    "contamination"
+                   ]
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "name": "Cleansing Basin",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Pressure Basin",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "distance_ft": 10,
+          "duration": "concentration",
+          "origin": "elements-review",
+          "obscured": false,
+          "difficult": false,
+          "effect_slot": "shape_current_form",
+          "keep_inferred_triggers": true,
+          "triggers": [
+           {
+            "on": [
+             "enter",
+             "start"
+            ],
+            "who": "hostile",
+            "first_each_round": true,
+            "effects": [
+             {
+              "type": "save",
+              "ability": "str",
+              "dc": "technique_save_dc",
+              "applies_to": "target",
+              "distance_ft": 0,
+              "on_fail": [
+               {
+                "type": "speed",
+                "applies_to": "target",
+                "flat": -10,
+                "duration": "until_start_of_next_turn",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ],
+              "on_success": [],
+              "origin": "elements-review"
+             },
+             {
+              "type": "mark",
+              "mark": "Soaked",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "name": "Pressure Basin",
+          "mark": "Water Basin",
+          "at_once": "pb+1",
+          "profile": {
+           "counts_as": "water basin"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger": {
    "effects": [
@@ -1331,45 +1905,35 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "on": "enemy",
+     "types": [
+      "lightning"
+     ],
+     "attack": true,
+     "walked_ft": 30,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "on_hit_bonus": null
+      }
+     ]
     }
    ],
-   "modifier": {
-    "effects": [
-     {
-      "effects": [
-       {
-        "applies_to": "target",
-        "damage_types": [
-         "lightning"
-        ],
-        "dice": {
-         "count": 2,
-         "sides": 8
-        },
-        "duration": "instant",
-        "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:125",
-        "on_hit_bonus": null,
-        "origin": "riders-lane1",
-        "type": "extra_damage"
-       }
-      ],
-      "min_ft": 30,
-      "once_per_turn": "lightning_wings",
-      "type": "if_moved"
-     }
-    ],
-    "group": "",
-    "limit": "none",
-    "optional": false,
-    "precondition": "",
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "scope": "any_attack",
-    "source": "model_v2",
-    "targets": [
-     "Conductive Strike"
-    ],
-    "when": "hit"
-   },
+   "modifier": null,
    "activation": {
     "economy": "passive",
     "trigger": null,

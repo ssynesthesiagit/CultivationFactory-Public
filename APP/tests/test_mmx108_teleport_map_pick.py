@@ -174,8 +174,8 @@ def test_cancelling_the_teleport_leaves_the_creature_where_it_was(tmp_path):
 
 
 # ------------------------------------------------------------------ nothing else changed
-def test_an_ai_creature_is_still_never_asked():
-    """The lane is player-facing: an AI teleport keeps its own behaviour, so AI fights replay unchanged."""
+def test_an_ai_creature_picks_its_own_square():
+    """The computer's teleport is a choice the game answers itself, never a question for a player."""
     from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, ReactionDecision
     from combat.gate4_engine import Gate4ControllerEngine
     from tests.generic_reactions_support import FOE, foe_bundle
@@ -204,17 +204,17 @@ def test_an_ai_creature_is_still_never_asked():
     asked = []
 
     def choose(request):
-        asked.append(request["legal_option_ids"])
-        return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
-                                reaction_source_id=request["reaction_source_id"], selection="USE"), None
+        asked.append(request["extension_choice"])
+        return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"], reaction_source_id=request["reaction_source_id"],
+                                selection="USE", option_ids=tuple(request["extension_choice"]["preferred_option_ids"])), None
 
     engine.set_reaction_provider(choose)
     candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == action.source_definition_id)
     engine.execute_intent(ActionIntent(intent_id="mmx108ai", decision_id=candidate.decision_id,
                                        candidate_id=candidate.candidate_id, state_version=candidate.state_version,
                                        actor_id=OWNER, target_ids=candidate.target_ids, option_ids=candidate.option_ids))
-    assert not asked, f"an AI combatant was asked to pick its own teleport destination: {asked}"
-    assert (engine.state.actors[OWNER].position.x, engine.state.actors[OWNER].position.y) == (3, 6)
+    assert asked and all(choice["automatic_use"] for choice in asked), asked
+    assert (engine.state.actors[OWNER].position.x, engine.state.actors[OWNER].position.y) != (3, 6)
 
 
 def test_the_table_client_picks_a_teleport_square_on_the_main_map():

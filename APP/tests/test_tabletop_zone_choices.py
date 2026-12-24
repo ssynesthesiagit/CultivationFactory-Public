@@ -54,7 +54,7 @@ def test_disorienting_darkness_shape_saves_on_moving_in_and_through(monkeypatch)
     assert set(trigger["on"]) == {"enter", "traverse"}
     save = trigger["effects"][0]
     assert save["type"] == "save" and save["ability"] == "int" and save["dc"] == "technique_save_dc"
-    assert [row["type"] for row in save["on_fail"]] == ["forced_movement", "stop_movement"]
+    assert [row["type"] for row in save["on_fail"]] == ["forced_movement", "choose_effects", "stop_movement"]  # the choice is from CL 10
     # The sheet line the player reads must use plain words for the moments, never the engine's "traverse".
     chosen = next(action for action in engine.action_catalog.values()
                   if (action.parameters or {}).get("shape_talents") == ["tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness"])

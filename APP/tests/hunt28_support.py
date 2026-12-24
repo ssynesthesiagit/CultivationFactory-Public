@@ -2,7 +2,7 @@
 import json
 import zipfile
 
-from combat.gate3_reducer import canonical_state_document
+from tests.persistence_support import replays
 from combat.factory_compiler import compile_character
 from combat.gate4_adapters import ManualControllerAdapter
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -125,5 +125,5 @@ def send(combat, table, mid, cid, auto, answers=(), *, actor=OWNER):
 
 def reload(combat, mid):
     fresh = CombatService(ROOT, combat.userdata_root)._load_session(mid)
-    assert fresh.mechanical.replay()['state'] == canonical_state_document(fresh.engine.state)
+    assert replays(fresh)
     return fresh.engine

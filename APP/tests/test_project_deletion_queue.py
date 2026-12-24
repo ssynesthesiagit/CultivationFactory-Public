@@ -169,8 +169,9 @@ def test_unfinished_run_refused_at_startup_and_shown(fresh_db):
     assert app.state.project_deletion_queue.hidden_cards()[0]["deletion_reason"]
 
 
-@pytest.mark.parametrize("complete", [False, True])
-def test_fight_bindings_block_unfinished_and_preserve_finished(fresh_db, complete, persisted_bindings):
+# A fight saved by an earlier version cannot be finished any more: it must not keep a character for ever.
+@pytest.mark.parametrize("saved,complete", [("unfinished", False), ("finished", True), ("earlier version", True)])
+def test_only_a_fight_that_can_still_be_finished_blocks_deletion(fresh_db, saved, complete, persisted_bindings):
     seed(fresh_db, state="saved_draft")
     match = fresh_db.settings.data_dir / "Combat/Matches/scratch-fight"
     match.mkdir(parents=True)
@@ -180,7 +181,10 @@ def test_fight_bindings_block_unfinished_and_preserve_finished(fresh_db, complet
             "match_id": "scratch-fight",
             "participant_control_modes": {a: "MANUAL" for a in docs["MatchLock.json"]["actor_ids"]}}
     (match / name).write_text(json.dumps(data))
-    (match / "Manifest.json").write_text(json.dumps({"status": "COMPLETE" if complete else "ACTIVE"}))
+    (match / "Manifest.json").write_text(json.dumps({"status": "COMPLETE" if saved == "finished" else "ACTIVE"}))
+    if saved == "earlier version":
+        docs["MatchLock.json"]["storage_schema_version"] = "TianxiaCombatMatchStorage.v1"
+        (match / "MatchLock.json").write_text(json.dumps(docs["MatchLock.json"]))
     preserved = capture_preserved(fresh_db)
     request(fresh_db)
     result = ProjectDeletionQueue(fresh_db).process_at_startup()[0]

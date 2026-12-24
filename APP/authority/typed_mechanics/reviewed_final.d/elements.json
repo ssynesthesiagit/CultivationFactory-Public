@@ -514,7 +514,22 @@
      "area": {
       "shape": "cone",
       "size_ft": 15,
-      "centered_on_self": true
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "3ffd2f8155e34170886ed53b99c78d6d1bcc8b0833514f7f7a63634350a5f71c": "hostile"
+       },
+       "cues": {
+        "enemy": false,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
      },
      "effects": [
       {
@@ -582,15 +597,25 @@
     {
      "label": "Around a Basin",
      "range": {
-      "kind": "feet",
-      "feet": 60
+      "kind": "self",
+      "feet": 0
      },
      "area": {
       "shape": "sphere",
       "size_ft": 10,
-      "centered_on_self": false
+      "centered_on_self": true
      },
      "effects": [
+      {
+       "type": "origin_choice",
+       "area_source": "WATER_BASE_SHAPE_CURRENT",
+       "only": true
+      },
+      {
+       "type": "origin_choice",
+       "area_source": "tianxia.talent.water.court_of_the_endless_tide_domain",
+       "only": true
+      },
       {
        "type": "save",
        "ability": "str",
@@ -1840,11 +1865,39 @@
      "by": "self",
      "effects": [
       {
-       "type": "state",
-       "name": "water_breathing",
-       "label": "Water Breathing",
-       "applies_to": "allies",
-       "duration": "one_hour"
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "pb",
+       "choose": false,
+       "range_ft": 1000,
+       "sight": false,
+       "effects": [
+        {
+         "type": "state",
+         "name": "water_breathing",
+         "label": "Water Breathing",
+         "applies_to": "target",
+         "duration": "one_hour"
+        },
+        {
+         "type": "condition",
+         "condition": "rain_drinker",
+         "applies_to": "target",
+         "duration": "one_hour",
+         "condition_data": {
+          "label": "Drinking the Rain: Swim Speed equal to Speed",
+          "passive_traits": [
+           {
+            "kind": "movement_speed_grant",
+            "mode": "swim",
+            "basis": "walk",
+            "numerator": 1,
+            "denominator": 1
+           }
+          ]
+         }
+        }
+       ]
       }
      ]
     }
@@ -1957,26 +2010,24 @@
    },
    "effects": [
     {
-     "roll_target": {
-      "kind": "check",
-      "checks": [
-       "Athletics"
-      ],
-      "preview": {
-       "kind": "check",
-       "group": "to climb"
-      },
-      "inside": {
-       "exclude": true
-      }
-     },
-     "type": "advantage",
+     "type": "zone",
+     "name": "Earthen Handhold",
      "applies_to": "creatures_in_area",
-     "ability": "str",
-     "on": "to climb",
      "duration": "one_minute",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:62",
-     "origin": "elements-review"
+     "inside": [
+      {
+       "id": "earthen_handhold",
+       "who": "any",
+       "name": "Earthen Handhold",
+       "rule": {
+        "fall_damage_half": true,
+        "climb_check_modes": [
+         "ADVANTAGE"
+        ]
+       },
+       "reading": "Advantage on Athletics to climb here, and a fall that ends here deals half damage."
+      }
+     ]
     }
    ],
    "activation": {
@@ -1987,11 +2038,15 @@
    },
    "cost": [],
    "duration": {
-    "amount": 1,
-    "concentration": false,
-    "kind": "minutes"
+    "kind": "minutes",
+    "amount": 1
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "area": {
+    "shape": "cube",
+    "size_ft": 10,
+    "recipients": "all"
+   }
   },
   "tianxia.talent.earth.furrow_shield_earth_response": {
    "text_sha256": "55f8a64cc9e779ddacdb4ebb6f615356f29fd7a47d6375454516f3fe17d205c0",
@@ -2025,7 +2080,10 @@
         "group": "earth_response",
         "name": "Earth Response",
         "per": "round",
-        "second_while": "court_of_bearing_ground"
+        "second_while": [
+         "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+         "incarnation_of_the_patient_mountain"
+        ]
        },
        {
         "type": "ac_bonus",

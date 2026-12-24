@@ -71,11 +71,11 @@
      "type": "zone",
      "applies_to": "creatures_in_area",
      "duration": "one_minute",
+     "name": "Dream Harvest Field",
      "inside": [
       {
        "id": "dream_harvest",
        "who": "hostile",
-       "name": "Dream Harvest Field",
        "rule": {
         "difficult": true
        }
@@ -107,193 +107,267 @@
            }
           },
           {
-           "type": "if_target_state",
-           "states": [
+           "type": "if_state",
+           "target_states": [
             "nightmare_seed"
            ],
-           "applies_to": "target",
            "effects": [
             {
-             "type": "condition",
-             "condition": "dazed",
+             "type": "state",
+             "name": "drowsing",
+             "label": "Drowsing: an Action or a Bonus Action, no Reactions",
              "applies_to": "target",
              "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
-            },
-            {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_start_of_next_turn",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "expires_on": "START_OF_TARGET_NEXT_TURN",
+             "rule": {
+              "one_act": true,
+              "no_reactions": true
+             }
             }
-           ]
-          },
-          {
-           "type": "ongoing",
-           "condition": "nightmare_seed",
-           "applies_to": "target",
-           "duration": "one_minute",
-           "turn_start_effects": [
-            {
-             "type": "save",
-             "ability": "wis",
-             "dc": "technique_save_dc",
-             "applies_to": "target",
-             "on_fail": [
-              {
-               "type": "choose_effects",
-               "name": "Nightmare Manifestation",
-               "count": 1,
-               "options": [
-                {
-                 "label": "Falling: Speed halved, no Fly Speed",
-                 "effects": [
-                  {
-                   "type": "speed",
-                   "applies_to": "target",
-                   "halved": true,
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  },
-                  {
-                   "type": "condition",
-                   "condition": "nightmare_falling",
-                   "applies_to": "target",
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN",
-                   "condition_data": {
-                    "label": "Falling",
-                    "rule": {
-                     "flight_disabled": true
-                    }
-                   }
-                  }
-                 ]
-                },
-                {
-                 "label": "Voicelessness",
-                 "effects": [
-                  {
-                   "type": "condition",
-                   "condition": "silenced",
-                   "applies_to": "target",
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  }
-                 ]
-                },
-                {
-                 "label": "Helpless Witness",
-                 "effects": [
-                  {
-                   "type": "reaction_denied",
-                   "applies_to": "target",
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  },
-                  {
-                   "type": "disadvantage",
-                   "applies_to": "target",
-                   "on": "the next saving throw",
-                   "roll_target": {
-                    "kind": "save",
-                    "next": true,
-                    "abilities": [],
-                    "against": []
-                   },
-                   "duration": "until_start_of_next_turn",
-                   "expires_on": "START_OF_TARGET_NEXT_TURN"
-                  }
-                 ]
-                },
-                {
-                 "label": "Teeth in the Dark",
-                 "effects": [
-                  {
-                   "type": "damage",
-                   "applies_to": "target",
-                   "damage_types": [
-                    "psychic"
-                   ],
-                   "dice": {
-                    "count": 2,
-                    "sides": 8
-                   }
-                  }
-                 ]
-                }
-               ],
-               "result": "failed its Wisdom saving throw"
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "type": "paid_option",
-           "name": "Feed the Field",
-           "limit": "once_per_round",
-           "ways": [
-            []
            ],
-           "effects": [
+           "otherwise": [
             {
-             "type": "choose_effects",
-             "name": "Feed the Field",
-             "count": 1,
-             "options": [
+             "type": "if_target_state",
+             "applies_to": "target",
+             "states": [
+              "not nightmare_seed"
+             ],
+             "harmful": true,
+             "effects": [
               {
-               "label": "Gain one Nightmare Essence",
+               "type": "if_lower_cl",
+               "by": 6,
                "effects": [
                 {
-                 "type": "gain_resource",
-                 "applies_to": "self",
-                 "flat": 1,
-                 "resource_id": "resource:named.nightmare_essence"
+                 "type": "disadvantage",
+                 "applies_to": "target",
+                 "on": "its first save against the Seed",
+                 "roll_target": {
+                  "kind": "save",
+                  "next": true,
+                  "against": [
+                   "nightmare_seed"
+                  ]
+                 },
+                 "duration": "one_minute"
                 }
                ]
               },
               {
-               "label": "Regain 2 Qi",
-               "effects": [
+               "type": "ongoing",
+               "condition": "nightmare_seed",
+               "applies_to": "target",
+               "condition_label": "Nightmare Seed",
+               "duration": "one_minute",
+               "turn_start_effects": [
                 {
-                 "type": "gain_resource",
-                 "applies_to": "self",
-                 "flat": 2,
-                 "resource_id": "resource:core.qi"
-                }
-               ]
-              },
-              {
-               "label": "Temporary Hit Points for yourself",
-               "effects": [
-                {
-                 "type": "temp_hp",
-                 "applies_to": "self",
-                 "formula": "double_pb"
-                }
-               ]
-              },
-              {
-               "label": "Temporary Hit Points for one ally",
-               "effects": [
-                {
-                 "type": "extra_targets",
-                 "count": 1,
-                 "effects": [
+                 "type": "save",
+                 "ability": "wis",
+                 "dc": "technique_save_dc",
+                 "applies_to": "target",
+                 "on_fail": [
                   {
-                   "type": "temp_hp",
-                   "applies_to": "target",
-                   "formula": "double_pb"
+                   "type": "choose_effects",
+                   "name": "Nightmare Manifestation",
+                   "count": 1,
+                   "options": [
+                    {
+                     "label": "Pursuit: it cannot move closer to a creature you choose",
+                     "effects": [
+                      {
+                       "type": "movement_bar",
+                       "applies_to": "target",
+                       "avoid": "any",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Falling: Speed halved and no flight",
+                     "effects": [
+                      {
+                       "type": "speed",
+                       "applies_to": "target",
+                       "halved": true,
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      },
+                      {
+                       "type": "state",
+                       "name": "nightmare_falling",
+                       "label": "Falling",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN",
+                       "rule": {
+                        "flight_disabled": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Voicelessness: no audible techniques",
+                     "effects": [
+                      {
+                       "type": "condition",
+                       "condition": "silenced",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Helpless Witness: no Reactions, Disadvantage on its next save",
+                     "effects": [
+                      {
+                       "type": "reaction_denied",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      },
+                      {
+                       "type": "disadvantage",
+                       "applies_to": "target",
+                       "on": "the next saving throw",
+                       "roll_target": {
+                        "kind": "save",
+                        "next": true
+                       },
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN"
+                      }
+                     ]
+                    },
+                    {
+                     "label": "False Awakening: its next Action or Bonus Action waits until the end of the turn",
+                     "effects": [
+                      {
+                       "type": "state",
+                       "name": "false_awakening",
+                       "label": "False Awakening",
+                       "applies_to": "target",
+                       "duration": "until_start_of_next_turn",
+                       "expires_on": "START_OF_TARGET_NEXT_TURN",
+                       "rule": {
+                        "puts_off": true
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "label": "Teeth in the Dark: 2d8 Psychic",
+                     "effects": [
+                      {
+                       "type": "damage",
+                       "applies_to": "target",
+                       "damage_types": [
+                        "psychic"
+                       ],
+                       "dice": {
+                        "count": 2,
+                        "sides": 8
+                       }
+                      }
+                     ]
+                    }
+                   ],
+                   "result": "failed its Wisdom saving throw"
                   }
                  ],
-                 "who": "ally",
-                 "range_ft": 90
+                 "on_success": [
+                  {
+                   "type": "mark",
+                   "mark": "Seed Waking",
+                   "applies_to": "target",
+                   "stacking": 4,
+                   "duration": {}
+                  },
+                  {
+                   "type": "if_lower_cl",
+                   "by": 6,
+                   "effects": [
+                    {
+                     "type": "if_marked",
+                     "mark": "Seed Waking",
+                     "least": 4,
+                     "applies_to": "target",
+                     "effects": [
+                      {
+                       "type": "remove_condition",
+                       "applies_to": "target",
+                       "condition": "nightmare_seed"
+                      },
+                      {
+                       "type": "spend_mark",
+                       "mark": "Seed Waking",
+                       "applies_to": "target",
+                       "all": true
+                      }
+                     ]
+                    }
+                   ],
+                   "otherwise": [
+                    {
+                     "type": "if_state",
+                     "applies_to": "self",
+                     "names": [
+                      "nightmare_sovereign"
+                     ],
+                     "effects": [
+                      {
+                       "type": "if_marked",
+                       "mark": "Seed Waking",
+                       "least": 4,
+                       "applies_to": "target",
+                       "effects": [
+                        {
+                         "type": "remove_condition",
+                         "applies_to": "target",
+                         "condition": "nightmare_seed"
+                        },
+                        {
+                         "type": "spend_mark",
+                         "mark": "Seed Waking",
+                         "applies_to": "target",
+                         "all": true
+                        }
+                       ]
+                      }
+                     ],
+                     "otherwise": [
+                      {
+                       "type": "if_marked",
+                       "mark": "Seed Waking",
+                       "least": 3,
+                       "applies_to": "target",
+                       "effects": [
+                        {
+                         "type": "remove_condition",
+                         "applies_to": "target",
+                         "condition": "nightmare_seed"
+                        },
+                        {
+                         "type": "spend_mark",
+                         "mark": "Seed Waking",
+                         "applies_to": "target",
+                         "all": true
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ],
+                 "save_categories": [
+                  "nightmare_seed"
+                 ]
                 }
                ]
               }
-             ],
-             "result": "failed its saving throw"
+             ]
             }
            ]
           }
@@ -303,10 +377,91 @@
            "type": "half_damage",
            "applies_to": "target"
           }
+         ],
+         "save_categories": [
+          "dream"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "on": "any",
+     "against": [
+      "dream",
+      "illusion",
+      "charmed",
+      "frightened",
+      "sleep",
+      "unconscious",
+      "emotion",
+      "nightmare_seed",
+      "dream_prison"
+     ],
+     "subject": "inside Dream Harvest Field",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Feed the Field",
+       "count": 1,
+       "options": [
+        {
+         "label": "Gain one Nightmare Essence",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.nightmare_essence"
+          }
+         ]
+        },
+        {
+         "label": "Regain 2 Qi",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 2,
+           "resource_id": "resource:core.qi"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points for yourself",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points for one ally",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "ally",
+           "range_ft": 90,
+           "exclude_self": true,
+           "effects": [
+            {
+             "type": "temp_hp",
+             "applies_to": "target",
+             "formula": "double_pb"
+            }
+           ]
+          }
          ]
         }
        ],
-       "per_round": true
+       "result": "failed its saving throw"
       }
      ]
     }
@@ -333,19 +488,13 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
    "answers": [
     {
-     "activation": {
-      "economy": "reaction",
-      "trigger": "You are targeted by an attack",
-      "trigger_reading": {
-       "kind": "attacked"
-      }
-     },
+     "name": "Nightmare Body",
      "cost": [
       [
        {
@@ -354,65 +503,91 @@
        }
       ]
      ],
-     "use_limit": "once_per_round",
-     "options": [
-      {
-       "label": "Resistance to the triggering damage",
-       "effects": [
-        {
-         "type": "resistance",
-         "applies_to": "self",
-         "damage_types": [
-          "acid",
-          "bludgeoning",
-          "cold",
-          "fire",
-          "force",
-          "lightning",
-          "necrotic",
-          "piercing",
-          "poison",
-          "psychic",
-          "radiant",
-          "slashing",
-          "thunder",
-          "void"
-         ],
-         "duration": "triggering_attack"
+     "activation": {
+      "economy": "reaction",
+      "state": "nightmare_sovereign",
+      "trigger": "When you are targeted by an attack or hostile effect",
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "self_only": true,
+        "where": {
+         "while": "nightmare_sovereign"
         }
-       ]
-      },
-      {
-       "label": "Move 15 feet",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "self",
-         "distance_ft": 15,
-         "no_opportunity_attacks": true
+       },
+       {
+        "kind": "technique_targets",
+        "where": {
+         "by": "enemy",
+         "while": "nightmare_sovereign"
         }
-       ]
-      },
+       }
+      ]
+     },
+     "effects": [
       {
-       "label": "Dream images",
-       "effects": [
+       "type": "choose_effects",
+       "name": "Nightmare Body",
+       "count": 1,
+       "options": [
         {
-         "type": "save",
-         "ability": "wis",
-         "dc": "technique_save_dc",
-         "applies_to": "attacker",
-         "on_fail": [
+         "label": "Resistance to the damage",
+         "effects": [
           {
-           "type": "negate_attack"
+           "type": "resistance_next",
+           "applies_to": "self",
+           "damage_types": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder",
+            "void"
+           ],
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Move 15 feet",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "self",
+           "distance_ft": 15,
+           "no_opportunity_attacks": true
+          }
+         ]
+        },
+        {
+         "label": "It strikes a dream image",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "negate_attack"
+            }
+           ],
+           "on_success": []
           }
          ]
         }
        ]
       }
-     ],
-     "effects": [],
-     "state": "nightmare_sovereign",
-     "name": "Nightmare Body"
+     ]
     }
    ],
    "while_active": [
@@ -420,28 +595,31 @@
      "name": "Dream-Eating Eclipse",
      "economy": "no_action",
      "state": "nightmare_sovereign",
-     "use_limit": "text:once per scene",
+     "use_limit": "once_per_scene",
      "range": {
-      "kind": "self"
+      "feet": 40
      },
-     "area": {
-      "shape": "emanation",
-      "size_ft": 40
+     "target": {
+      "kind": "self"
      },
      "effects": [
       {
-       "type": "save",
-       "ability": "wis",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 99,
+       "range_ft": 40,
+       "exclude_self": true,
+       "requires_state": [
+        "nightmare_seed"
+       ],
+       "choice_name": "Dream-Eating Eclipse",
+       "effects": [
         {
-         "type": "if_target_state",
-         "states": [
-          "nightmare_seed"
-         ],
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
          "applies_to": "target",
-         "effects": [
+         "on_fail": [
           {
            "type": "damage",
            "applies_to": "target",
@@ -459,34 +637,154 @@
            "applies_to": "target",
            "duration": "until_end_of_your_next_turn",
            "expires_on": "END_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "ongoing",
+           "condition": "dream_prison",
+           "applies_to": "target",
+           "rule": {
+            "speed_zero": true,
+            "cant_see": true,
+            "cant_hear": true
+           },
+           "condition_label": "Shared Nightmare Prison",
+           "base_condition": "incapacitated",
+           "duration": "one_minute"
+          },
+          {
+           "type": "state",
+           "name": "eclipse_prison",
+           "label": "Eclipse Prison",
+           "applies_to": "target",
+           "duration": "one_minute"
+          },
+          {
+           "type": "spend_resource",
+           "applies_to": "target",
+           "resource_id": "cp",
+           "formula": "pb",
+           "regained_as": "resource:core.qi",
+           "without": [
+            {
+             "type": "state",
+             "name": "eaten_dream",
+             "label": "Dream-Eating Eclipse: lower maximum Hit Points",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "maximum_hp": {
+              "dice": {
+               "count": 3,
+               "sides": 8
+              },
+              "lose": true
+             }
+            }
+           ]
           }
-         ]
-        }
-       ],
-       "on_success": [
-        {
-         "type": "if_target_state",
-         "states": [
-          "nightmare_seed"
          ],
-         "applies_to": "target",
-         "effects": [
+         "on_success": [
           {
            "type": "half_damage",
            "applies_to": "target"
           },
           {
-           "type": "condition",
-           "condition": "dazed",
+           "type": "state",
+           "name": "drowsing",
+           "label": "Drowsing: an Action or a Bonus Action, no Reactions",
            "applies_to": "target",
            "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
+           "rule": {
+            "one_act": true,
+            "no_reactions": true
+           }
+          }
+         ],
+         "save_categories": [
+          "dream"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Harvest the Defining Dream",
+     "economy": "no_action",
+     "state": "nightmare_sovereign",
+     "use_limit": "once_per_turn",
+     "range": {
+      "feet": 1000
+     },
+     "target": {
+      "kind": "enemy",
+      "count": 1,
+      "text": "A creature in the Eclipse Prison"
+     },
+     "activation": {
+      "needs_target": "eclipse_prison"
+     },
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Harvest the Defining Dream",
+       "count": 1,
+       "options": [
+        {
+         "label": "Steal one defining dream",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Stolen Dream",
+           "applies_to": "target",
+           "stacking": 9,
+           "duration": {}
+          }
+         ]
+        },
+        {
+         "label": "Suppress one Path, Subpath, Method or Aspect power",
+         "effects": [
+          {
+           "type": "ability_lockout",
+           "applies_to": "target",
+           "pick": "any",
+           "only": [
+            "dream",
+            "mind",
+            "illusion",
+            "sleep",
+            "nightmare",
+            "emotion",
+            "heart",
+            "fear",
+            "charm"
+           ],
+           "mode": "barred",
+           "duration": "one_minute"
+          }
+         ]
+        },
+        {
+         "label": "Turn one stolen dream into two Nightmare Essence",
+         "effects": [
+          {
+           "type": "spend_mark",
+           "mark": "Stolen Dream",
+           "applies_to": "target",
+           "count": 1
           },
           {
-           "type": "reaction_denied",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.nightmare_essence"
+          },
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.nightmare_essence"
           }
          ]
         }

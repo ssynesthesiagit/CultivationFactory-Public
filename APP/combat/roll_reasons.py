@@ -117,6 +117,7 @@ def standing(engine, actor):
     from .condition_requirements import roll_rules
     rows = []
     fields = {'attacks_have': 'Your attacks', 'melee_attacks_have': 'Your melee attacks',
+              'ranged_attacks_have': 'Your ranged attacks', 'ranged_attacked_with': 'Ranged attacks against you',
               'attacks_others_have': 'Your attacks against creatures other than your grappler',
               'attacked_with': 'Attacks against you', 'attacked_with_if_attacker_visible': 'Attacks against you when you see the attacker',
               'attacked_within_5ft': 'Attacks against you from within 5 feet',

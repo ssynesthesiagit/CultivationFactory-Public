@@ -71,13 +71,6 @@ class Gate4ControllerEngine(Gate2Engine):
             actor = self.state.actors.get(kwargs.get("actor_id") or "")
             if actor is not None:
                 unmaking.after_strain_gained(self, actor, str(args[0]) if args else "strain")
-        if event_type == "CONDITION_REMOVED" and (kwargs.get("payload") or {}).get("condition_id") == "condition:typed.ruin_channel" \
-                and (kwargs.get("payload") or {}).get("checkpoint"):
-            from . import unmaking  # a Ruin Channel that ends unspent costs PB self-damage
-
-            actor = self.state.actors.get(kwargs.get("actor_id") or "")
-            if actor is not None:
-                unmaking.channel_fizzled(self, actor, int(actor.turn_flags.get("ruin_channel_round_pb") or 2))
         if event_type in ("DAMAGE_COMMITTED", "TURN_ENDED"):
             from . import pressure  # Foundation resources: Golden Sea Pulse (owner 2026-09-28)
 
@@ -428,11 +421,6 @@ class Gate4ControllerEngine(Gate2Engine):
             condition_text.ac(self, target), armour.guard_broken_armor_class(self, target),
             refinement_ac(self, target), penalty_instances.armor_class(self, target),
             armour.shield_ac_take_back(self, target)))
-
-    def _resolve_leave_reach(self, mover, previous, nxt, intent, *, ignore_oa_from=()):
-        from . import motion
-        motion.leaving_reach(self, mover, previous, nxt)  # Current Between Steps
-        return super()._resolve_leave_reach(mover, previous, nxt, intent, ignore_oa_from=ignore_oa_from)
 
     def _raw_cover_bonus_actor_to_actor(self, actor, target):
         # Three-Quarters Cover (docket 2026-09-28): a line through a Dune Wall or Wind Wall gives +5, not the grid's +2
