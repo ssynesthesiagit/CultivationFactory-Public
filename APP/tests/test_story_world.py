@@ -174,9 +174,10 @@ def test_every_background_draws_a_complete_mortal():
 
 def test_a_father_who_never_was_is_out_of_the_passage_before_anything_is_built_on_it(play):
     who = play.born()
-    seen = play.act(who, 'The agent waits. "Your father climbed," he says, "and never came down."', "WRONG | their father climbed the stair | their father drowned", 'The agent waits. "Your father drowned," he says.', "TIME | 5 minutes")
+    seen = play.act(who, 'The agent waits. "Your father climbed," he says, "and never came down."', "WRONG | their father climbed the stair | their father drowned", '2 "Your father drowned," he says.', "TIME | 5 minutes")
     assert "that their father climbed the stair\nWhat is so: their father drowned" in play.asked[-2]
-    assert "Your father drowned" in play.asked[-1] and "never came down" not in play.asked[-1] + str(seen)
+    assert '1 The agent waits.\n2 "Your father' in play.asked[-2] and 'The agent waits. "Your father drowned," he says.' in play.asked[-1] and "never came down" not in play.asked[-1] + str(seen)
+    assert roots.pieces('He nods. "Your father drowned. He was drunk." The bell rings.') == ["He nods.", '"Your father drowned. He was drunk."', "The bell rings."]
     kin = play.game.world.thing(who["player"])["data"]["kin_names"][0]
     assert kin in str(play.act(who, f"A carter asks after {kin}.", "TIME | 5 minutes"))
     seen = play.act(who, f"A boy looks for a girl called {kin}.", "ANOTHER WOMAN", "TIME | 5 minutes")
@@ -944,6 +945,10 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     comes(play, who, "bouts")
     seen = play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="Watch")
     assert seen["fight"]["mine"] is None and seen["you"]["name"] not in str(seen["fight"])
+    coin, (names, pays) = seen["you"]["coin"], (seen["fight"]["names"], seen["fight"]["bet"]["pays"])
+    seen = play.act(who, f"{names[0]} loses | 20", "Down.", "TIME | 1 minute", text=f"I bet twenty that {names[0]} loses.")
+    assert seen["you"]["coin"] - coin == 100 * round(20 * (pays[1] - 1)) > 0 and f"had 20 GT on {names[1]}, and is paid" in play.asked[-2]
+    assert coin + 100 * round(20 * (pays[1] - 1)) - play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="bet 0 30")["you"]["coin"] == 3000
     assert not play.act(who, "The street.", "TIME | 1 minute\nGO | Kiln Street | wet | Baizha")["fight"]  # and it goes on without them
 
 

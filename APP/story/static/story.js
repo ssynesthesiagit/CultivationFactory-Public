@@ -282,9 +282,17 @@ function choice(text, { dao, shadow }) {
 
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
-  const { sides, names, mine, joins, bout, match, over } = view.fight, does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
+  const { sides, names, mine, joins, bout, bet, match, over } = view.fight, does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
   return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
-    el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]));
+    el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]), bet && wager(names, bet));
+}
+
+/** Money on one of two others, before they begin. */
+function wager(names, { unit, has, pays }) {
+  const stake = el("input", { id: "stake", type: "number", min: 1, max: has, required: true, inputMode: "numeric" });
+  return el("details", {}, el("summary", {}, "Watch with a bet on it"), el("form", { className: "blows", onsubmit: event => { event.preventDefault(); send("fight", `bet ${event.submitter.value} ${stake.value}`); } },
+    el("label", { htmlFor: "stake" }, `How much, of your ${has} ${unit}, and on whom?`), stake,
+    el("div", { className: "act-row" }, ...names.map((name, side) => el("button", { value: side }, `${name}, pays ${pays[side]} for 1`)))));
 }
 
 /** What is being sold right now. Whoever names the most has it, for a little more than the next one was ready to pay. */

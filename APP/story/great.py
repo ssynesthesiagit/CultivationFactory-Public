@@ -24,7 +24,7 @@ ENTERS = """({name} has put their name down for {event}, at {at}. {rules}
 Write how {name} comes in, what the place is like, who watches, and how {foe} looks {name} over. No blow falls yet.)"""
 LOOKS_ON = """({name} has come to watch {event}, at {at}. {rules}
 {pairs}
-Write how {name} comes in and finds a place, what it is like there, who else watches and what they say of those who fight today, and how the first two walk in. No blow falls yet.)"""
+Write how {name} comes in and finds a place, what it is like there, who else watches and what they say of those who fight today, and how {front} and {foe}, who go first, walk in. No blow falls yet.)"""
 RULES = "It is {clock}. {about} Eight go against each other, two by two, each bout until one is down, and whoever wins goes on against the next winner, until one is left. That one takes home the {prize} The first round:"
 PAID = " {host} has {pay} written down for {name}."
 LOSES = " With that {name} is out of {event}, and {foe} goes on."
@@ -146,7 +146,7 @@ def enter(scene, marks: list[dict], how: str) -> str:
     one["data"]["ring"] = ring | {"field": [each["id"] for each in field], "front": field[0]["id"]}
     _next(scene, field[1])
     known = lambda each: each["name"] if each is one else f"{each['name']} ({each['about'].rstrip('.')})"
-    return (ENTERS if plays else LOOKS_ON).format(name=one["name"], event=event["name"], at=event["at"], foe=field[1]["name"], pairs="\n".join(f"- {known(first)} against {known(other)}" for first, other in zip(field[::2], field[1::2])),
+    return (ENTERS if plays else LOOKS_ON).format(name=one["name"], event=event["name"], at=event["at"], front=field[0]["name"], foe=field[1]["name"], pairs="\n".join(f"- {known(first)} against {known(other)}" for first, other in zip(field[::2], field[1::2])),
                                                   rules=RULES.format(clock=clock_label(world.now), about=event["about"], prize=treasures.told([prize])))
 
 

@@ -490,7 +490,7 @@ class Table:
     # A fight
 
     def _board(self, scene: gm.Scene, how: str) -> dict | None:
-        """The fight goes on the board, for the player to fight there, or for the game, which then says how it went. "0" and "1" step in on that side of two others."""
+        """The fight goes on the board, for the player to fight there, or for the game, which then says how it went. "0" and "1" step in on that side of two others, "bet 0 20" lays so much on it."""
         world, now = self.world, scene.party["data"]["fight"]
         self._prepare(scene)
         if how == "board":
@@ -499,6 +499,8 @@ class Table:
                     self.made[one].result()
             self._keep_sheets()
             now["match"] = world.bodies.match(self._people(scene), self._ground(scene.place))
+        elif how.startswith("bet"):
+            now["bet"], how = [int(number) for number in how.split()[1:]], ""
         elif how:
             fight.joins(scene, int(how))
         if how:

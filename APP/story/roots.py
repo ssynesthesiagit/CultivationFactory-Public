@@ -16,7 +16,7 @@ KIN = "father|mother|parents?|brothers?|sisters?|sons?|daughters?|child|children
 TOUCHED = re.compile(rf"\b(?:{KIN}|village|hometown|born|raised|grew up|childhood|came from|come from|years ago|when you were|before you came)\b", re.I)
 TITLE = re.compile(r"\b(?:Second |Third |Old |Quarter )?(?:Uncle|Aunt|Auntie|Brother|Sister|Cousin|Father|Mother|Grandfather|Grandmother) [A-Z]\w+")  # what half the town is called
 YOU = re.compile(r"\byou(?:r|rs|'re|'ve)?\b", re.I)
-SENTENCE = re.compile(r'(?<=[.!?])["”]?\s+')
+SENTENCE = re.compile(r'(?:(?<=[.!?])|(?<=[.!?]["”]))\s+')
 
 HELD = "Settled: {settled}\nPassage: {passage}\nAnswer:"
 _REN = "Pei Ren, man of 19, from the salt pans at Oxbow. Pei Ren wants to pay off a debt. Family: Mother, Shu, rakes salt; a sister, Nian, married into the next village. Father, Dong, drowned nine years ago."
@@ -54,19 +54,41 @@ NAMESAKE = """You check a story that is told to "you". The family of "you" is se
     (_REN, "\"Four of you to a bunk,\" says Overseer Dong. He counts the heads again and gets the same number.", "Dong", "ANOTHER MAN")))
 WHO = 'root ::= "KIN" | "ANOTHER MAN" | "ANOTHER WOMAN"'
 SHAPE = 'root ::= "SO" | "WRONG |" cell " |" cell\ncell ::= (" they " | " their " | " nobody ") [^|*—\\n]+'
-PARAGRAPH = 'root ::= ([^ P|*—\\n] | "P" [^a]) [^|*—\\n]+'  # or it begins with "Paragraph:"
-AMISS = "Paragraph: {part}\nWrong in it: that {said}\nWhat is so: {so}\nPut right:"
-RIGHT = """You put one thing right in a story that is told to "you". You get a paragraph, what is wrong in it about the past of "you", and what is so. Write the paragraph again. What was said wrongly of their kin is now said of somebody else: a man, a woman, whoever has the next bunk. Only where that makes no sense does it say what is so. All other sentences stay as they are, word for word.
 
-""" + "\n\n".join(AMISS.format(part=part, said=said, so=so) + " " + answer for part, said, so, answer in (
+
+def pieces(part: str) -> list[str]:
+    """A paragraph, sentence by sentence. What somebody says in one go stays together, and so do its quotation marks."""
+    out: list[str] = []
+    for sentence in SENTENCE.split(part):
+        if out and out[-1].count('"') % 2:
+            out[-1] += " " + sentence
+        else:
+            out.append(sentence)
+    return out
+
+
+def _numbered(part: str) -> str:
+    return "\n".join(f"{number} {piece}" for number, piece in enumerate(pieces(part), 1))
+
+
+CHANGED = '''root ::= one ("\\n" one)*
+one ::= {each}
+speaks ::= told? ("\\"" told "\\"" told?)+
+told ::= [^"|*—\\n]+'''
+AMISS = "{part}\nWrong in it: that {said}\nWhat is so: {so}\nPut right:"
+RIGHT = """You put one thing right in a story that is told to "you". You get a paragraph in numbered pieces, what is wrong in it about the past of "you", and what is so. Write again only the pieces that have it wrong, each after its number. What was said wrongly of their kin is now said of somebody else: a man, a woman, whoever has the next bunk. Only where that makes no sense does it say what is so.
+
+""" + "\n\n".join(AMISS.format(part=_numbered(part), said=said, so=so) + "\n" + answer for part, said, so, answer in (
     ("The rope-maker lays his knife down. \"Your father went up that stair and never came down,\" he says. \"I sold him the rope. Forty feet, and he never paid.\" He holds out his hand.", "their father climbed the stair and never came back", "their father, Dong, drowned nine years ago and never climbed",
-     "The rope-maker lays his knife down. \"A man went up that stair in spring and never came down,\" he says. \"I sold him the rope. Forty feet, and he never paid. You sleep in his bunk.\" He holds out his hand."),
+     "2 \"A man went up that stair in spring and never came down,\" he says."),
     ("You sleep badly. Your brother used to hum in the dark, and the pipe in the wall hums like him. Toward morning somebody tries the door.", "they had a brother who hummed in the dark", "they have no brother and were raised by the kiln master, old Fu",
-     "You sleep badly. The man in the next bunk hums in the dark, and the pipe in the wall hums like him. Toward morning somebody tries the door."),
+     "2 The man in the next bunk hums in the dark, and the pipe in the wall hums like him."),
     ("You know rope. Your father twisted it on the quay at Lin, and you turned the wheel until you were ten. This one will hold.", "their father made rope on the quay at Lin", "they come from a lime kiln and were raised by the kiln master, old Fu",
-     "You know rope. Old Fu hauled lime with it, and you spliced what the kiln burnt through. This one will hold."),
-    ("\"Two silver for the name of whoever carried her out,\" the bailiff says. \"It was your uncle, Shen Po. Everybody on the quay knows it.\" He dips his brush and waits.", "their uncle, Shen Po, carried her out", "they have no uncle",
-     "\"Two silver for the name of whoever carried her out,\" the bailiff says. \"It was a man called Shen Po. Everybody on the quay knows it, and you were on the quay.\" He dips his brush and waits.")))
+     "2 Old Fu hauled lime with it, and you spliced what the kiln burnt through."),
+    ("\"Two silver for the name of whoever carried her out,\" the bailiff says. \"It was your uncle, Shen Po. He is your mother's brother, and everybody on the quay knows it.\" He dips his brush and waits.", "their uncle, Shen Po, carried her out", "they have no uncle",
+     "2 \"It was a man called Shen Po. He slept three bunks from you, and everybody on the quay knows it.\""),
+    ("You were born on the salt pans, and your eyes know this light. The guard holds a hand over his.", "they were born on the salt pans", "they were left at a lime kiln as a baby and were raised there",
+     "1 You grew up beside the white of a lime kiln, and your eyes know this light.")))
 
 
 def settled(one: dict) -> list[str]:
@@ -89,5 +111,10 @@ def right(one: dict, known: list[str], passage: str, ask) -> str:
             held = ask(JUDGE, HELD.format(settled=slip, passage=parts[at]), SHAPE).split(" | ")
             if held[0] == "SO":
                 break
-            parts[at] = ask(RIGHT, AMISS.format(part=parts[at], said=held[1].rstrip("."), so=held[2]), PARAGRAPH).strip()
+            said = pieces(parts[at])
+            each = " | ".join(f'"{number} " ' + ("speaks" if '"' in piece else "told") for number, piece in enumerate(said, 1))
+            for changed in ask(RIGHT, AMISS.format(part=_numbered(parts[at]), said=held[1].rstrip("."), so=held[2]), CHANGED.format(each=each)).split("\n"):
+                number, _, now = changed.partition(" ")
+                said[int(number) - 1] = now.strip()
+            parts[at] = " ".join(said)
     return "\n\n".join(parts)

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, days, great, mind, mortal, standing, treasures, war
+from . import arts, bets, days, great, mind, mortal, standing, treasures, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
@@ -74,6 +74,7 @@ OVER = "{beaten} {are} down, beaten and breathing, and the bout is over. Everybo
 MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide{when}."
 HURT = "{hurt}, on the side that won, {are} on the ground too, and alive, and {winner} sees to them."
 DRAWN = "Both sides are spent, and neither could bring the other down. They have let go of each other, and nothing is settled."
+FELL = "The last of both sides went down in the same moment. Nobody has won, all of them lie there breathing, and nothing is settled."
 MANY = " Among so many, tell closely what is near {name}, and of the rest what they see of it between two breaths."
 COUNTS = {word: count for word, count in COUNT.items() if count > 1} | {"score": 20, "two hundred": 200, "three hundred": 300}
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
@@ -113,8 +114,12 @@ def watched(scene) -> dict | None:
 
 
 def looks(scene, words: str, ask) -> tuple[str, str] | None:
-    """Do the player's own words let two others fight it out?"""
-    return ("fight", "") if watched(scene) and ask(LOOKS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES" else None
+    """Do the player's own words let two others fight it out, with or without a bet on one of them?"""
+    if not (now := watched(scene)):
+        return None
+    if now["bout"] and (bet := bets.said(scene, [listed(fighters(scene, side)) for side in now["sides"]], words, ask)):
+        return "fight", bet
+    return ("fight", "") if ask(LOOKS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES" else None
 
 
 def strikes(scene, words: str, ask) -> str:
@@ -287,7 +292,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     if one in everybody and not (won is not None and one in beaten) and left[one["id"]]["hp"] <= 0:
         mortal.heal(one, 1)  # the others have seen to them
     if won is None:
-        end = DRAWN
+        end = DRAWN if any(left[each["id"]]["hp"] > 0 for each in everybody) else FELL
     else:
         winner = next(each for each in winners if left[each["id"]]["hp"] > 0)
         bonds = [world.bond(each["id"], one["id"]) for each in beaten]
@@ -317,6 +322,8 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     used = {art["name"]: art["about"] for art in (*(art for each in everybody for art in (*arts.known(each), *arts.form(each))), *things)}
     if at_war:
         end += war.fought(scene, marks, [fought, *beside])
+    if "bet" in now:
+        end += bets.settle(scene, marks, now["bet"], sides, [[level(each) for each in side] for side in sides], won)
     in_it, many = one in everybody, len(everybody) > 2
     scene.tells = ORDER.format(name=name, words=360 if at_war else 320 if many or beside else 220, saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many
     return TOLD.format(ours=listed(sides[0]), foes=listed(sides[1]), by="" if in_it else BY.format(name=name), story=fought["story"], end="How it ended: " + end,
@@ -377,6 +384,6 @@ def view(scene) -> dict | None:
     if not now or now["who"] != scene.actor["id"]:
         return None
     sides, match = [fighters(scene, ids) for ids in now["sides"]], now.get("match")
-    shown = [", ".join(f"{one['name']}, level {one['body']['level'] if 'body' in one else one['data']['level']}" for one in side) for side in sides]
+    shown = [", ".join(f"{one['name']}, level {level(one)}" for one in side) for side in sides]
     return {"sides": shown, "names": [listed(side) for side in sides], "mine": next((number for number, side in enumerate(sides) if scene.actor in side), None), "bout": now["bout"],
-            "joins": not now["bout"] and may(scene, True), "match": match, "actor": match and scene.world.bodies.actor(scene.actor), "over": bool(match) and scene.world.bodies.over(match)}
+            "bet": bets.view(scene, now, [[level(one) for one in side] for side in sides]) if watched(scene) else None, "joins": not now["bout"] and may(scene, True), "match": match, "actor": match and scene.world.bodies.actor(scene.actor), "over": bool(match) and scene.world.bodies.over(match)}
