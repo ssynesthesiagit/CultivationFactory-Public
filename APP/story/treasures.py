@@ -16,7 +16,8 @@ from . import arts, mortal
 
 SAINT = 5  # the level from which on what is found is of the second grade
 KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2}
-OWNED = {True: 1 / 3, False: 1 / 15}  # whether somebody new has one: with qi, and without
+OWNED = {True: 1 / 3, False: 1 / 4}  # whether somebody new has one: with qi, and without
+STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultivator some old curio
 LIES = 1 / 6  # a place nobody has been to before has one that nobody knows of
 FOUND = {1: 0.1, 2: 0.25, 3: 0.5}  # an errand leads to one, by how dangerous it is
 YES = 'root ::= "YES" | "NO"'
@@ -40,16 +41,23 @@ SEARCHES = """You read what a player says their character does and answer one qu
     ("I run my hand along the wall behind the shelf", "YES"),
     ("I read the notice on the board", "NO"),
     ("I look around for anything that has been left here", "YES")))
-WHOSE = """You read a passage of a story that is told to "you" and answer one question about a thing in it: who has it when the passage ends? Whoever has it so far keeps it while they only touch, show, offer or name it, and until somebody else has it in their hands. If the passage is about another thing, nothing changes. NOBODY means that it lies there.
+REST = re.compile(r" (?:of|for|that|who|you|with|without|on|in|from|off|to|the|nobody|everyone|heard|looking|fed|cut|signed|dated|broken in)\b.*", re.I)
+WHOSE = """You read a passage of a story that is told to "you" and answer one question about a thing in it: does it pass into other hands? Say in a few words where it still is or where it is now, when the passage ends, and then who has it. That is NO if nothing has changed: as long as it is only touched, shown, offered, named or priced, as long as it lies where it lay, and if the passage is about another thing. It is NOBODY if it is left behind.
 
 """ + "\n\n".join(f"The thing: {thing}\nWho has it so far: {has}\nBefore: {before}\nPassage: {passage}\nAnswer: {answer}" for thing, has, before, passage, answer in (
-    ("Sect-Signal Lantern", "NOBODY", "I take the lantern off its hook", "The hook gives with a small complaint, and the lantern is heavier than it looks. Behind you the old man goes on snoring.", "YOU"),
-    ("Sect-Signal Lantern", "Old Fei", "I ask what he wants for the lantern", "Old Fei turns the lantern so that the light runs up his sleeve. \"For this? More than you have,\" he says.", "Old Fei"),
-    ("Hidden-Sheath Jian", "NOBODY", "I look under the boards", "Under the third board, in oiled cloth, lies a sword: the Hidden-Sheath Jian. Nobody has touched it for years.", "NOBODY"),
-    ("Hidden-Sheath Jian", "NOBODY", "I leave it where it is", "Deng has seen it too. He is on his knees before you can speak, and when he stands up the jian is under his arm.", "Deng"),
-    ("Hidden-Sheath Jian", "Deng", "I tell him to listen", "Something scrapes along the outside of the door. Deng's hand goes to the jian, and he looks at you.", "Deng"),
-    ("Hidden-Sheath Jian", "Deng", "I slide it out from under his arm", "Deng turns over and goes on breathing. The jian is colder than the room, and it pulls to the left. Nobody has moved.", "YOU"),
-    ("Folded-Sleeve Satchel", "Hu Lan", "I pay her what she asks", "Hu Lan counts twice. Then she pushes the satchel across the table with one finger and looks at something else.", "YOU")))
+    ("Sect-Signal Lantern", "NOBODY", "I take the lantern off its hook", "The hook gives with a small complaint, and the lantern is heavier than it looks. Behind you the old man goes on snoring.", "now in your hand | YOU"),
+    ("Sect-Signal Lantern", "Old Fei", "I ask what he wants for the lantern", "Old Fei turns the lantern so that the light runs up his sleeve. \"For this? More than you have,\" he says.", "still in Old Fei's hands | NO"),
+    ("Hidden-Sheath Jian", "NOBODY", "I look under the boards", "Under the third board, in oiled cloth, lies a sword: the Hidden-Sheath Jian. Nobody has touched it for years.", "still under the board | NO"),
+    ("Hidden-Sheath Jian", "NOBODY", "I leave it where it is", "Deng has seen it too. He is on his knees before you can speak, and when he stands up the jian is under his arm.", "now under Deng's arm | Deng"),
+    ("Hidden-Sheath Jian", "Deng", "I tell him to listen", "Something scrapes along the outside of the door. Deng's hand goes to the jian, and he looks at you.", "still at Deng's side | NO"),
+    ("Hidden-Sheath Jian", "Deng", "I slide it out from under his arm", "Deng turns over and goes on breathing. The jian is colder than the room, and it pulls to the left. Nobody has moved.", "now in your hand while Deng sleeps | YOU"),
+    ("Horn Comb of the Second Wife", "Widow Tan", "I ask what she has and what it costs", "Widow Tan goes along the row with one finger. \"The lamp, two silver. Horn Comb of the Second Wife, nine copper.\" By the door the porter puts down his load. \"What does this one want?\" he says.", "still for sale in Widow Tan's row | NO"),
+    ("Horn Comb of the Second Wife", "YOU", "I ask her what she would give me for the comb", "Widow Tan holds it to the light, turns it over and lays it down between you. \"Four copper,\" she says. \"Three, if you go on looking at me like that.\"", "still yours and not sold | NO"),
+    ("Horn Comb of the Second Wife", "YOU", "I sell her the comb for the four copper", "Four coins go down on the wood, one after another, and the comb goes into the row beside the lamp. The porter has come closer. \"That comb,\" he says to you. \"I saw it first. Half of what she paid is mine.\"", "now sold and in Widow Tan's row | Widow Tan"),
+    ("Sect-Signal Lantern", "YOU", "I set it down by the gate and run", "Behind you the lantern burns on beside the gate, small, and then smaller. The boatman has already cast off.", "now by the gate without you | NOBODY"),
+    ("Folded-Sleeve Satchel", "Hu Lan", "I hold out my hand for the satchel", "Hu Lan looks at your hand. Then she passes the satchel over your head to Old Fei. \"He carried me when I was sick,\" she says.", "now given to Old Fei | Old Fei"),
+    ("Folded-Sleeve Satchel", "YOU", "I give the satchel to Old Fei and tell him to keep it", "For a while Old Fei says nothing. His thumb goes back and forth over the buckle. Hu Lan stares at the place on your shoulder where the strap was.", "now given to Old Fei | Old Fei"),
+    ("Folded-Sleeve Satchel", "Hu Lan", "I pay her what she asks", "Hu Lan counts twice. Then she pushes the satchel across the table with one finger and looks at something else.", "now in front of you and paid for | YOU")))
 HEALS = re.compile(r"regains? `?(\d+d\d+(?: \+ \d+)?)`? Hit Points")
 RETURNS = re.compile(r"Regain expended CP, Stamina, or Resonance equal to (twice )?your Proficiency Bonus")
 
@@ -80,7 +88,7 @@ def _english(weapon: dict) -> str:
 
 def noun(item: dict) -> str:
     """What people call it for short: the lantern."""
-    return item["name"].partition(" of ")[0].split()[-1].lower()
+    return REST.sub("", item["name"]).split()[-1].lower()
 
 
 def spoken(item: dict, words: str) -> bool:
@@ -101,9 +109,16 @@ def there(world) -> set[str]:
     return {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='item'")}
 
 
+def made(spec: dict, uses: int = 0) -> dict:
+    """This one of the Bible's: what it is called, what it does, what it is worth, and how much of it there is."""
+    data = {"treasure": spec, **({"uses": uses} if uses else {})}
+    return {"name": _record(json.dumps(spec))["name"], "about": _about(spec), "worth": price({"data": data}), "data": data}
+
+
 def draw(dice: random.Random, level: int, kind: str = "", taken=()) -> dict:
-    """Any one of them: what it is called, what it is, its price in gold taels, and how much of it."""
-    grade, kind = "Saint" if level >= SAINT else "Spiritual", kind or dice.choices(list(KINDS), KINDS.values())[0]
+    """Any one of them, sooner one that is not ``taken``. Mortals come by what mortals make and dread, and nobody forges a weapon of that grade."""
+    kind = kind or dice.choices(list(KINDS), (KINDS if level else {**KINDS, "weapon": 0}).values())[0]
+    grade = "Saint" if level >= SAINT else "Spiritual" if level or kind == "weapon" else "Mortal"
     if kind == "weapon":
         weapon = dice.choice(owner_items.catalog()["weapon"]["chassis"])["item_id"]
         stuff = dice.choice([row for row in owner_items.weapon_choices(weapon, grade, None, [])["materials"] if row["grade"] in ("Mortal", grade)])["material_id"]
@@ -112,16 +127,20 @@ def draw(dice: random.Random, level: int, kind: str = "", taken=()) -> dict:
         spec["name"] = _english(_record(json.dumps(spec)))
     else:
         every = [row["name"] for row in owner_items.catalog()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
-        spec = {"kind": kind, "item_name": dice.choice([name for name in every if kind == "consumable" or name not in taken] or every)}
-    has = _record(json.dumps(spec))
-    return {"name": has["name"], "about": _about(spec), "worth": has["value_gt"] if "value_gt" in has else has["batch_price_gt"] // has["batch_quantity"],
-            "data": {"treasure": spec, **({"uses": min(has["batch_quantity"], dice.randint(1, 3))} if kind == "consumable" else {})}}
+        spec = {"kind": kind, "item_name": dice.choice([name for name in every if name not in taken] or every)}
+    return made(spec, min(_record(json.dumps(spec))["batch_quantity"], dice.randint(1, 3)) if kind == "consumable" else 0)
 
 
 def price(item: dict) -> int:
-    """In gold taels, for as much of it as there is."""
+    """In copper cash, for as much of it as there is."""
     has = record(item)
-    return has["value_gt"] if "value_gt" in has else has["batch_price_gt"] // has["batch_quantity"] * item["data"]["uses"]
+    return round(100 * has["value_gt"]) if "value_gt" in has else max(1, round(100 * has["batch_price_gt"] / has["batch_quantity"] * item["data"]["uses"]))
+
+
+def keepsake(world) -> dict:
+    """The odd thing that somebody brings from home."""
+    one = draw(mortal.chance, 0, "wondrous", there(world))
+    return {"name": one["name"], "text": text(one)}
 
 
 def lay(world, one: dict, holder: int, region: str) -> int:
@@ -131,7 +150,9 @@ def lay(world, one: dict, holder: int, region: str) -> int:
 
 def perhaps(world, chance: float, level: int, holder: int, region: str) -> int | None:
     """Somebody new, or a new place, may have one."""
-    return lay(world, draw(mortal.chance, level, taken=there(world)), holder, region) if mortal.chance.random() < chance else None
+    if mortal.chance.random() >= chance:
+        return None
+    return lay(world, draw(mortal.chance, int(not level) if mortal.chance.random() < STRAY else level, taken=there(world)), holder, region)
 
 
 def label(item: dict) -> str:
@@ -197,18 +218,20 @@ def spend(scene, use: dict) -> list[dict]:
 
 
 def passed(scene, passage: str, ask) -> list[dict]:
-    """A treasure that comes up in a passage may be in other hands when it ends, also if no record says so. What the party has, it keeps, unless a record says otherwise."""
+    """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so."""
     marks: list[dict] = []
-    around = [*(one for one in scene.living if one["id"] != scene.actor["id"]), *scene.people()]
     before = next((line["text"] for line in reversed(scene.lines) if line["kind"] == "you"), "")
-    near = among([item for where in (scene.place, *scene.people()) for item in scene.items(where["id"])])
+    around = [scene.place, *scene.living, *scene.people()]
+    called = lambda one: {scene.place["id"]: ["NOBODY"], scene.actor["id"]: ["YOU"]}.get(one["id"]) or [one["name"], one["name"].split()[-1]]
+    near = among([item for where in around for item in scene.items(where["id"])])
     hidden = {item["id"] for item in unknown(scene, near)}
     for item in near:
-        if item["id"] not in hidden and spoken(item, passage):
-            has = "NOBODY" if item["holder"] == scene.place["id"] else scene.world.thing(item["holder"])["name"]
-            who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {has}\nBefore: {before}\nPassage: {passage}\nAnswer:",
-                      "root ::= " + " | ".join(json.dumps(name, ensure_ascii=False) for name in ("YOU", "NOBODY", *(one["name"] for one in around))))
-            if who not in ("NOBODY", has):
+        if item["id"] not in hidden and (item["id"] in scene.moved or spoken(item, passage)):
+            has = scene.world.thing(item["holder"])
+            hands = {name: one for one in ([has, scene.moved[item["id"]]] if item["id"] in scene.moved else around) for name in called(one)}  # it may come back to whoever had it
+            who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {called(has)[0]}\nBefore: {before}\nPassage: {passage}\nAnswer:",
+                      "root ::= (\"still \" | \"now \") [^|\\n.,:;?()—]+ \" | \" (" + " | ".join(json.dumps(name, ensure_ascii=False) for name in ("NO", *hands)) + ")").rpartition(" | ")[2]
+            if who != "NO" and hands[who]["id"] != has["id"]:
                 with scene.world.saving():
-                    scene.on_item(marks, item["name"], "", who)
+                    scene.hand(marks, item, hands[who])
     return marks

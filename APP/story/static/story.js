@@ -182,7 +182,7 @@ async function birth({ world, background = "", spent = null, past = null, drawn 
       el("p", { className: "points-how" }, "A step up to 13 costs 1 point, to 14 or 15 it costs 2."),
       el("label", { htmlFor: "rise" }, `${life.background} adds`, lifts),
       el("dl", {}, hp, field("Trained in", life.trained.join(", ")),
-        field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")))),
+        field(`Insight: ${life.insight.name}`, life.insight.text), field("Carries", life.equipment.join(", ")), field(`From home: ${life.keepsake.name}`, life.keepsake.text))),
     el("div", { className: "birth-how" }, el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "sex" }, "Sex", sex), el("label", { htmlFor: "beside" }, "Start", beside)),
     el("div", { className: "birth-act" }, wrong, other, begin)));
   if (drawn) write.focus({ preventScroll: true }); else scrollTo(0, 0);

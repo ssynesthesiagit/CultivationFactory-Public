@@ -1,6 +1,6 @@
-# Wondrous Treasures, Immortal Artifacts & Treasure Sets (244 Entries, 9 Sets)
+# Wondrous Treasures, Immortal Artifacts & Treasure Sets (456 Entries, 9 Sets)
 
-All **244 canonical Tianxia Wondrous Treasures, Set Pieces & Immortal Artifacts**—robes, flying gourds, jade bells, storage rings, sect banners, formation plates, ability-enhancing regalia, matched Treasure Sets, and immortal heirlooms—organized by Grade.
+All **456 canonical Tianxia Wondrous Treasures, Set Pieces & Immortal Artifacts**—robes, flying gourds, jade bells, storage rings, sect banners, formation plates, ability-enhancing regalia, matched Treasure Sets, and immortal heirlooms—organized by Grade.
 
 ---
 
@@ -41,7 +41,577 @@ Cultivators wear magical regalia across distinct **body slots** modeled on class
 
 ---
 
-## Spiritual Treasures (80)
+## Mortal Treasures (113)
+
+### Grudge Compass
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Metal, Karma, The Hidden Eye*
+
+The needle points to the nearest person within 1 mile who is angry with you. You have to work out why by yourself.
+
+### Left Shoe of a Lost Child
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: The Hidden Eye, Karma, Spirit*
+
+Set it down at a crossroads and the toe turns toward the nearest lost child within 1 mile. It has never been claimed.
+
+### Thirsty Wishbone
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 CC · *Aspects: Water, Harvest, Source*
+
+Hold it by both ends and it snaps when you stand above drinkable water, however deep. It knits together again overnight.
+
+### Magpie Thimble
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Metal, Scoundrel, The Hidden Eye*
+
+Worn on a finger, it itches when silver or gold is hidden within 10 feet. It cannot tell a buried hoard from a wedding ring in a pocket.
+
+### Blind Man's Red Thread
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Thread, Space, Darkness*
+
+Tie the end to a door, and until dawn you can feel your way back to that door from anywhere, through dark, smoke or maze. Only you can see or touch the thread.
+
+### Pawnbroker's Kind Eye
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Glass, Karma, The Hidden Eye*
+
+Look at any object through this loupe and you see the face of the last person who loved it.
+
+### Truffle Pig's Nose Ring
+**Grade:** Mortal · **Type:** Wondrous Item (Face / Brow) · **Attunement:** No Attunement · **Appraisal:** 6 ST · *Aspects: Beastmastery, Harvest, Earth*
+
+Worn in your own nose, it lets you smell mushrooms, money and fresh graves within 60 feet.
+
+### Well Frog Whistle
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 CC · *Aspects: Sound, Earth, Water*
+
+Blow it over a well, shaft or pit, and a frog answers from the bottom, once for every 10 feet of depth.
+
+### Map of Unhappy Places
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Ink, Space, Karma*
+
+It draws itself as you travel, true to the last step, and marks only the places where you were unhappy.
+
+### Fishhook for Other People's Keys
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Thread, Scoundrel, Metal*
+
+Let it down on a string through a grate, window or crack and it comes up with the nearest small metal thing.
+
+### Blotter of the Last Letter
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Ink, Talismans, The Hidden Eye*
+
+Pressed to a desk, it shows the last page that was written there, back to front.
+
+### Needle Looking for Its Thread
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 6 ST · *Aspects: Thread, Metal, Water*
+
+Float it in a bowl beside one piece of a torn or broken thing and it points to the other piece, if that lies within 5 miles.
+
+### Tin Rooster That Faces Trouble
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Metal, Air, Fate*
+
+Fixed to a roof, it turns a full day ahead to face the direction the next uninvited visitor will come from.
+
+### Duck That Follows
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 CC · *Aspects: Puppetry, Jester, Wood*
+
+This wooden duck on wheels rolls after the last person who touched it, day and night, at a slow walk. A closed door stops it, and it waits there.
+
+### Lamp for Dropped Things
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 ST · *Aspects: Light, Fire, The Hidden Eye*
+
+In its light every small thing lost on the floor glints: coins, keys, teeth, earrings.
+
+### Hat Everyone Remembers
+**Grade:** Mortal · **Type:** Wondrous Item (Head) · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Illusion, Beauty, Scoundrel*
+
+Anyone who meets you while you wear it can describe the hat perfectly and your face not at all.
+
+### Blanket of No Interest
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Shadow, Illusion, Scoundrel*
+
+While you sit under it in a public place, only people who came looking for you notice you. Standing up ends it.
+
+### Ferryman's Penny
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Death, Shadow, Metal*
+
+With this coin under your tongue, the dead take you for one of their own. You cannot speak while it is there.
+
+### Pocket That Keeps a Secret
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Space, Thread, Scoundrel*
+
+Sewn into a coat, it hides one thing no bigger than a plum from any searching hand. It gives the thing back only after you have told somebody what it is.
+
+### Slippers of the Second Son
+**Grade:** Mortal · **Type:** Wondrous Item (Feet) · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Shadow, Scoundrel, Athletics*
+
+In any house you do not own, your steps make no sound. In your own house they squeak.
+
+### Cough in a Box
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 ST · *Aspects: Sound, Scoundrel, Jester*
+
+Lift the lid and somebody is heard to cough at any spot you choose within 60 feet.
+
+### Moustache of Minor Office
+**Grade:** Mortal · **Type:** Wondrous Item (Face / Brow) · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Illusion, Authority, Jester*
+
+While you wear it, strangers assume that you work here. It falls off the first time you shout.
+
+### Auntie's Umbrella
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 6 ST · *Aspects: Shadow, Illusion, Darkness*
+
+Under it you cast the shadow of a stout old woman, and anyone who sees only your shadow or your outline is sure of it.
+
+### Mouse-Door Chalk
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Space, Earth, Ink*
+
+Draw a door no taller than your hand on any wall, and things small enough for it can pass through until the chalk is wiped away.
+
+### Scarecrow's Left Glove
+**Grade:** Mortal · **Type:** Wondrous Item (Hands) · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Illusion, Puppetry, Harvest*
+
+Stand still with your arms out and people see a scarecrow. Crows see you, and come to look.
+
+### The Ugly Pot
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 CC · *Aspects: Earth, Illusion, Jester*
+
+Nobody can bear to look at it for long, so nobody has ever stolen it or wondered what is inside.
+
+### Shell That Heard the Quarrel
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Sound, Water, Karma*
+
+Laid on a table, it repeats in a whisper the last angry words that were spoken in that room.
+
+### Eavesdropper's Cracked Teacup
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Sound, Scoundrel, Earth*
+
+Held to a wall, it lets you hear the next room as if you were sitting in it. The people there can hear you breathe.
+
+### Gossip's Paper Fan
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Air, Sound, Beauty*
+
+Fan yourself in a crowd for 10 minutes and you catch the one rumour that most people there are repeating.
+
+### Cricket That Counts
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Sound, Beastmastery, The Hidden Eye*
+
+Hold its cage to a door and it chirps once for everyone breathing on the other side.
+
+### Bell Without a Tongue
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Sound, Spirit, Karma*
+
+It rings by itself when somebody in the room swallows what they were about to say.
+
+### Grandmother's Bad Knee
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 ST · *Aspects: Weather, Medicine, Fate*
+
+This knob of old bone aches in your hand a full day before rain, flood or soldiers.
+
+### Kettle That Hates Liars
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 GT · *Aspects: Fire, Water, Karma*
+
+It goes off the boil when somebody in the room tells a lie. It does not say who.
+
+### Eldest-First Teapot
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Water, Life, Sect Stewardship*
+
+Its spout turns toward the oldest person at the table, however young they look.
+
+### Frog on the Doorstep
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Sound, Earth, Protection*
+
+This clay frog croaks the name of anyone who crosses the doorstep, if it has ever heard the name.
+
+### The Quarrelling Door Gods
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Ink, Protection, Sound*
+
+When anything crosses the doorway at night, these two painted generals wake and argue loudly about whether to let it in.
+
+### Grumbling Spoon
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Water, Sound, Beauty*
+
+Stir somebody's tea with it and they tell you what has annoyed them most today.
+
+### Sparrow Tin
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Beastmastery, Air, Karma*
+
+Feed the sparrows from it every morning for a week, and from then on they come and tell you who has been asking about you.
+
+### Tin Monkey That Claps
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Jester, Sound, Metal*
+
+It claps, slowly, when somebody in the room is flattering you.
+
+### Ticket to Wherever
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Space, Ink, Scoundrel*
+
+Show it and any ferryman, carter or driver takes you aboard without asking the fare. You go where they were going.
+
+### Stick That Falls Toward Supper
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 ST · *Aspects: Fate, Wood, Life*
+
+Let it drop at a crossroads and it points to the nearest roof where you would be taken in tonight.
+
+### Dead Postman's Boots
+**Grade:** Mortal · **Type:** Wondrous Item (Feet) · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Space, Athletics, Death*
+
+While you carry a letter for somebody, you always know the road to them. The boots pinch until it is delivered.
+
+### Folding Puddle
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Water, Thread, Space*
+
+It folds up like a handkerchief, and shaken out it is a puddle of clean water 5 feet across and an inch deep.
+
+### One-Eyed Lantern
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Light, Darkness, Scoundrel*
+
+It lights up everything within 20 feet, and only the person holding it can see the light.
+
+### Bell of the Donkey Who Lived
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Sound, Beastmastery, Earth*
+
+The animal that wears it refuses to step on any ground, ice or bridge that would give way.
+
+### Pebble From Your Mother's Yard
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 CC · *Aspects: Earth, Karma, Dreams*
+
+While you carry it, no art can make you forget where you were born or who lived there with you.
+
+### Straw Sandals of the Man Who Left
+**Grade:** Mortal · **Type:** Wondrous Item (Feet) · **Attunement:** No Attunement · **Appraisal:** 2 ST · *Aspects: Athletics, Air, Karma*
+
+While you wear them, nobody asks where you are going. You cannot turn back the way you came until you have slept.
+
+### Postmaster's Dented Horn
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Sound, Authority, Space*
+
+Blow it at a crossroads and the next cart, barge or horseman going your way stops for you.
+
+### Tile From a Roof That Never Leaked
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 CC · *Aspects: Earth, Water, Protection*
+
+Laid on any roof, tent or boat awning, it keeps the whole of it dry.
+
+### Snail Who Knows the City
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Beastmastery, Ink, Shadow*
+
+Put it on a street map and name a place, and within the hour its trail shows the way there that the fewest people use.
+
+### Doorstep You Can Carry
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Earth, Protection, Spirit*
+
+Lay this worn stone in front of your camp, and whatever comes in the night, thief or ghost, feels obliged to knock.
+
+### Abacus of the Dead Shopkeeper
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 GT · *Aspects: Metal, Death, Sect Stewardship*
+
+While a price is being argued, the beads slide to the least the seller would take.
+
+### Haggler's Loose Tooth
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Beauty, Scoundrel, Sound*
+
+Suck on it during a bargain and the other side names a price first.
+
+### The Fair Knife
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 GT · *Aspects: Metal, Karma, Authority*
+
+Whatever you cut in two with it comes apart into halves of exactly equal worth. It does not cut anything living.
+
+### Pebble of What Is Owed
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Karma, Gravity, Earth*
+
+Hand it to somebody who owes you and they can neither lose it nor give it away. It gains a pound a day until they pay.
+
+### Seal of a Very Dull Office
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 6 GT · *Aspects: Ink, Authority, Illusion*
+
+Any paper stamped with it looks so tedious that no clerk, guard or inspector reads past the first line.
+
+### Matchmaker's Eyebrow Pencil
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Beauty, Ink, Karma*
+
+While your brows are drawn with it, people cannot help telling you whom they fancy, if you ask.
+
+### Purse With a Hole in It
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 CC · *Aspects: Karma, Space, Thread*
+
+A coin put in it turns up within the day in the pocket of somebody who needs it more.
+
+### Unlucky Coin
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 CC · *Aspects: Fate, Karma, Metal*
+
+Whoever carries it loses every wager. It can be given away, and it cannot be thrown away.
+
+### Cheat's Knucklebone Dice
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Fate, Death, Scoundrel*
+
+Whisper a number and they roll it. The third time in one evening, they tell the table.
+
+### Moth-Eaten Dragon Banner
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 10 GT · *Aspects: Authority, Warleader, Thread*
+
+Unfurl it and ordinary people who see it kneel before they have thought about it. Owning it is a hanging matter.
+
+### Toothpick of a Great General
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Warleader, Authority, Wood*
+
+With it in the corner of your mouth, you have Advantage on Charisma (Intimidation) checks against anyone who has ever been a soldier.
+
+### Brush That Cannot Lie
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 GT · *Aspects: Ink, Karma, Talismans*
+
+Its ink fades at once from any sentence the writer knows to be false.
+
+### Brush of a Familiar Hand
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 GT · *Aspects: Ink, Illusion, Dreams*
+
+Whoever reads what you write with it sees the handwriting of somebody they trust. You do not learn whose.
+
+### Frog-Mouthed Padlock
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Metal, Sound, Jester*
+
+It has no keyhole. It opens for a compliment that it has not heard before.
+
+### Basket That Goes to Market
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Puppetry, Wood, Sect Stewardship*
+
+Leave it at the door overnight with a list and some coins, and by morning it has done the shopping. It is honest and haggles badly.
+
+### Cup of Small Oaths
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Karma, Water, Blood*
+
+Two people drink from it and make a promise. To the one who breaks it, everything tastes of vinegar for a year.
+
+### Button Off the Emperor's Coat
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Authority, Jester, Illusion*
+
+Show it, and everyone present argues for 10 minutes about whether it is real.
+
+### Second-Best Bowl
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 CC · *Aspects: Spirit, Death, Life*
+
+A ghost or spirit that accepts food in it finishes the bowl before it does anything else.
+
+### Comb for Drowned Hair
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 6 ST · *Aspects: Water, Death, Beauty*
+
+A ghost whose hair you comb sits still and talks to you for as long as you keep combing.
+
+### Supper Bell for the Dead
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Sound, Death, Spirit*
+
+Ring it at dusk over a laid table and every ghost in the house comes to sit down. They expect to be fed.
+
+### Gravedigger's Patient Cup
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Death, Water, Spirit*
+
+Fill it with wine and leave it on a grave overnight. In the morning one word stands in the dregs, the one the dead person most wants said.
+
+### Spectacles of the Late Magistrate
+**Grade:** Mortal · **Type:** Wondrous Item (Face / Brow) · **Attunement:** No Attunement · **Appraisal:** 5 GT · *Aspects: Death, Glass, Authority*
+
+Through the left lens you see every ghost within 30 feet, even an invisible one. Through the right lens they see you.
+
+### Umbrella for Fox Weddings
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Weather, Spirit, Beauty*
+
+Open it when rain falls in sunshine, and any spirits abroad take you for an invited guest. Guests bring a present.
+
+### Salt Dog
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 CC · *Aspects: Spirit, Protection, Water*
+
+This palm-sized dog of pressed salt barks once when something that is not human comes into the room. Keep it dry.
+
+### Mirror With an Auntie in It
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Mirror, Spirit, The Hidden Eye*
+
+The old woman in the glass answers one question a day about anything she can see from there. She likes to hang near a window.
+
+### Drowned Man's Whistle
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Water, Death, Sound*
+
+Blow it beside a river, lake or well, and something that died in that water answers. You cannot choose who.
+
+### Gallows Nail
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Death, Karma, Metal*
+
+Driven in above a door, it weeps a drop of rust when somebody who has killed walks under it.
+
+### Nightlight for Small Ghosts
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 CC · *Aspects: Light, Death, Life*
+
+The ghost of a child will follow this little lamp wherever you carry it.
+
+### Collar of the Cat Who Stayed
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Death, Spirit Companions, Protection*
+
+Sleep with it in your hand and an unseen cat lies on your feet until dawn. It hisses when anybody comes into the room.
+
+### Chair That Is Taken
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 ST · *Aspects: Spirit, Wood, Sect Stewardship*
+
+A ghost or spirit that sits down in it can be seen by everyone until it gets up. The living find it very hard.
+
+### Spoon of Nearly Enough
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Life, Alchemy, Karma*
+
+A pot stirred with it feeds one more person than it should.
+
+### Grandfather Radish
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Harvest, Life, Verdant Growth*
+
+Eat half of it and it is whole again by morning. It is only ever radish.
+
+### Candle Fed on Stories
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Light, Dreams, Sound*
+
+It never burns down while somebody beside it is telling a story. It goes out when the story gets dull.
+
+### Blanket From a Burned House
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 ST · *Aspects: Fire, Dreams, Thread*
+
+Nobody who sleeps under it is ever cold. They all dream of the same fire.
+
+### Handkerchief for Other People's Tears
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Water, Spirit, Beauty*
+
+Dry somebody's tears with it and their sorrow stays in the cloth. Whoever washes it weeps for them.
+
+### Broom for Tired Hosts
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Air, Sect Stewardship, Jester*
+
+Sweep toward the door and your guests remember something they have to do at home.
+
+### Pillow With Somebody's Dream in It
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Dreams, Spirit, Thread*
+
+Sleep on it and you dream the last dream of whoever slept on it before you.
+
+### Belt of Borrowed Suppers
+**Grade:** Mortal · **Type:** Wondrous Item (Waist) · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Hunger, Life, Karma*
+
+You need no food while it is buckled, for up to ten days. When you take it off, you must eat everything you missed.
+
+### Jar That Keeps One Smell
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 ST · *Aspects: Air, Dreams, Alchemy*
+
+Open it beside anything with a smell and shut it again, and that smell is still fresh in ten years. Homesick people and spirits pay well for the right one.
+
+### Beads of Nearly Lost Patience
+**Grade:** Mortal · **Type:** Wondrous Item (Neck) · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Karma, Radiance, Spirit*
+
+Count them through before you answer, and nothing said to you in the next hour can make you lose your temper.
+
+### Peony That Reads the Room
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Flowers, Beauty, The Hidden Eye*
+
+Pinned to your clothes, this paper flower blushes when somebody near you wants you and turns black when somebody near you wants you dead.
+
+### Lullaby Box
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Music, Dreams, Sound*
+
+Anybody already tired who hears the tune to its end falls asleep. It lasts three minutes, and you are listening too.
+
+### Thunder in a Snuffbox
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Lightning, Sound, Jester*
+
+Lift the lid and a clap of thunder is heard for a mile around. It hurts nobody.
+
+### Drum That Keeps Someone's Time
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 GT · *Aspects: Sound, Life, Spirit*
+
+Touch it to a person, and from then on it beats softly with their heart, however far away they are. It stops when they do.
+
+### Clock That Has Started Again
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Water, Death, Fate*
+
+This water clock has stood dry for years. It drips when somebody under the same roof has less than a day to live.
+
+### Book With No Last Page
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Ink, Dreams, Scoundrel*
+
+Anyone who can read and opens it goes on reading for an hour, unless they are shaken. The ending has been torn out.
+
+### Mourner's Onion
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 CC · *Aspects: Water, Beauty, Jester*
+
+With it in your sleeve you can weep whenever you like, and nobody doubts your tears.
+
+### Kite With an Official's Face
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 4 ST · *Aspects: Air, Authority, Ink*
+
+People who see it overhead go indoors, and they stay there while it flies.
+
+### The Unbelieved Feather
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Fate, Air, Sound*
+
+Each morning it tells you one true thing that you did not know. Nobody you tell will believe you.
+
+### Thumb of Lu the Unwilling
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Death, Ink, Scoundrel*
+
+This dried thumb leaves a print that every registry accepts. It belongs to a man whom nobody has ever found.
+
+### Coin That Asks You Back
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 ST · *Aspects: Fate, Metal, Dreams*
+
+It lands as it likes. While it is in the air, you know for certain which side you are hoping for.
+
+### Tiger Cub's Milk Tooth
+**Grade:** Mortal · **Type:** Wondrous Item (Neck) · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Beastmastery, Protection, Life*
+
+Beasts of Small size or smaller will not attack you while you wear it.
+
+### The Brick That Comes Back
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Earth, Weapons, Jester*
+
+Thrown (range 20/60), it deals `1d6` bludgeoning damage, and it is back in your sleeve at the start of your next turn.
+
+### Grandmother's Pot Lid
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Shield, Metal, Protection*
+
+Held in one hand, it gives you +2 AC against ranged attacks.
+
+### Spur of a Champion Rooster
+**Grade:** Mortal · **Type:** Wondrous Item (Feet) · **Attunement:** No Attunement · **Appraisal:** 3 GT · *Aspects: Berserker, Beastmastery, Metal*
+
+While you have half your Hit Points or fewer, your melee attacks deal 2 extra damage.
+
+### Shoes of a Famous Coward
+**Grade:** Mortal · **Type:** Wondrous Item (Feet) · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Athletics, Scoundrel, Air*
+
+On any turn in which you do not attack, your Speed rises by 10 feet.
+
+### Wrestler's Belly Band
+**Grade:** Mortal · **Type:** Wondrous Item (Waist) · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Wrestling, Brute, Life*
+
+You have Advantage on checks and saving throws against being moved or knocked Prone.
+
+### Cheat's Sandy Sleeve
+**Grade:** Mortal · **Type:** Wondrous Item (Wrists) · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Sand, Scoundrel, Jester*
+
+As a Bonus Action, flick sand at a creature within 5 feet. It must succeed on a DC 10 Dexterity saving throw or have Disadvantage on its next attack roll.
+
+### Smith's Last Nail
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 5 ST · *Aspects: Metal, Blacksmith, Weapons*
+
+Hammered into the grip of a weapon, it keeps anyone from knocking or pulling that weapon out of your hand.
+
+### Drummer Boy's Broken Stick
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 1 GT · *Aspects: Warleader, Sound, Music*
+
+As an Action, beat it on anything hard, and one ally within 60 feet who hears it gets up from Prone.
+
+### Clay Goose of the East Gate
+**Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 2 GT · *Aspects: Earth, Sound, Protection*
+
+It honks at trouble before trouble arrives, so nobody within 10 feet of it can be surprised.
+
+### Sash of the Last One Standing
+**Grade:** Mortal · **Type:** Wondrous Item (Waist) · **Attunement:** No Attunement · **Appraisal:** 5 GT · *Aspects: Guardian, Retribution, Thread*
+
+When the last of your allies who was still up goes down, you have Advantage on attack rolls until the end of your next turn.
+
+
+---
+
+## Spiritual Treasures (179)
 
 ### Source-Stone Sorting Tray
 **Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Source, Earth, Harvest*
@@ -612,6 +1182,501 @@ The flute reproduces voice only. It does not grant languages, memories, command 
 The tile has 1 charge and regains it at dawn.
 As a 10-minute ritual outdoors, expend the charge to gather a light natural rain over a 100-foot-radius area for 10 minutes. The effect fails beneath a sealed roof, underground without a natural opening, or in an environment where liquid water cannot exist.
 The rain extinguishes ordinary Tiny flames, fills open containers with clean rainwater, and grants Advantage on checks made to conceal tracks by washing away dust or loose soil. It does not create a storm or overcome magical fire.
+
+### Regret Needle
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Fate, Metal, Space*
+
+Hold it where two roads part and it points down the one you would regret not taking. It says nothing about surviving it.
+
+### Skull of a Good Dog
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Beastmastery, Spirit Companions*
+
+Name a thing you have held before and throw the skull into the dark. By dawn it is back with that thing in its teeth, if the thing lay within 10 miles and a dog could carry it.
+
+### Bucket of the Old Well
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Water, Space, Source*
+
+Let it down any well and it comes up holding the last thing that was dropped there, however long ago.
+
+### Lamp of Yesterday's Shadows
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Shadow, Light, Time*
+
+Lit in an empty room, it throws on the walls the shadows of everyone who was there the night before, doing what they did.
+
+### Map With Teeth
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Blood, Ink, Hunger*
+
+Feed it a drop of somebody's blood and for an hour it shows where they are, within 100 miles. Folding it up hungry is a mistake.
+
+### Hand in the Stone
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Earth, Source, Spirit*
+
+A hand sticks out of this block of pale rock. Hold it and ask what has happened on the ground you stand on, and it squeezes once for yes and twice for no.
+
+### Late Mirror
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Mirror, Time, The Hidden Eye*
+
+It shows whatever stood in front of it one hour ago.
+
+### Cat of Cold Ash
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ash, Fire, Spirit Companions*
+
+Set beside a cold hearth, this small grey cat coughs up the last thing that was burned there, whole again. It cannot manage anything bigger than a book.
+
+### Guest Book of the Empty Inn
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Karma, Sect Stewardship*
+
+Left in a building for one night, it fills with the true names of everyone who slept there in the past month.
+
+### Glass Eye for Statues
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Glass, Earth, The Hidden Eye*
+
+Set it in the face of any statue and you see what the statue sees whenever you close your own left eye.
+
+### Spyglass With the Wrong Morning
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Time, Glass, Fate*
+
+Through it you see for one breath how a place will look at this hour tomorrow. People who look at their own house regret it.
+
+### Chess Set of Two Dead Masters
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Strategy, Death, Warleader*
+
+Set up the pieces to stand for a quarrel, a siege or a wedding, and overnight the two ghosts play it out. In the morning the board shows how it will most likely end.
+
+### String of a Kite That Came Back
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Thread, Air, Space*
+
+Tied around somebody's wrist, it tells you which way they went and how far, up to 100 miles. You feel it when the string is cut.
+
+### Cloak of the Uncounted
+**Grade:** Spiritual · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Illusion, Shadow, Ink*
+
+Every count of the people present comes out one short, and you are the one left out.
+
+### Nail for Hanging Up Your Face
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Illusion, Scoundrel, Metal*
+
+Hang your face on it and go out without one, and nobody who meets you can recognise or describe you. Anybody who finds the nail can put your face on.
+
+### Door Without a House
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Space, Protection, Wood*
+
+Lean this narrow red door against a wall and it opens on a closet that holds four people. From inside you can hear knocking, and never who it is.
+
+### Jar for One Shadow
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Shadow, Darkness, Sealing*
+
+While your shadow is shut in it, you have Advantage on Dexterity (Stealth) checks. Spirits see what is missing and do not trust you.
+
+### Inkstone of the Blotted Name
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Karma, Dreams*
+
+Write somebody's name and blot it, and until the next dawn nobody can bring that name to mind. They all know they have forgotten something.
+
+### Birdcage for One Sound
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Sound, Space, Sealing*
+
+Open it and name a sound you can hear, such as a gong or a loose stair, and nobody hears that sound again until you let it out. It holds one.
+
+### Robe of the Painted Guest
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Ink, Illusion, Space*
+
+Step into any painting taller than you are and stay there, painted, for as long as you like. Whatever happens to the painting happens to you.
+
+### Veil of the Expected Guest
+**Grade:** Spiritual · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Illusion, Beauty, Thread*
+
+Whoever sees you takes you for the person they were expecting, until you lift it. You do not know who that is.
+
+### Shawl of Undisturbed Dust
+**Grade:** Spiritual · **Type:** Wondrous Item (Shoulders) · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ash, Shadow, Illusion*
+
+While its dust is left unbrushed, no art can tell how strong you are or what treasures you carry. Servants find it very hard to leave alone.
+
+### Picnic Cloth of the Last Good Day
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Dreams, Protection, Life*
+
+Nobody who means you harm can find you while you sit on it. It ends when somebody on the cloth mentions what you are running from.
+
+### Potted Ears
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Verdant Growth, Sound, The Hidden Eye*
+
+This fungus grows one ear every night. Pick it and leave it somewhere, and until the next dawn you hear what it hears by putting your own ear to the pot.
+
+### Pillow That Talks to Houses
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Dreams, Earth, Spirit*
+
+Sleep on it in any house and the house tells you one thing that was done there. Old houses like to start at the beginning.
+
+### Interpreter's Silver Tongue
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Sound, Metal, Karma*
+
+Laid over your own tongue, it lets you speak and understand every language that is spoken around you. You cannot tell a lie in any of them.
+
+### Zither With One Nerve
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Music, Sound, Spirit*
+
+Its single string hums when somebody within 30 feet hides a strong feeling, and the note tells you whether it is love, fear, greed or grief.
+
+### Skull of a Pedantic Scholar
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Ink, Sound*
+
+It corrects every mistake of history, law or grammar that it hears, aloud and at once. It is always right.
+
+### Paper Knife for Sealed Letters
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Metal, Dreams*
+
+Pass it over a sealed letter and you have read it, with the seal unbroken. The writer dreams of your face that night.
+
+### Earring That Burns
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Sound, Karma, The Hidden Eye*
+
+It grows warm when somebody within a mile says your name, and hot when they mean you harm.
+
+### Bell Heard by One Person
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Sound, Space, Spirit*
+
+Say a name and ring it, and that person hears one clear note, wherever they are.
+
+### Sandals of the Shorter Way
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Space, Athletics, Dreams*
+
+A journey of a day or more takes you, and anyone walking in your footsteps, half the time. None of you remember anything you saw on the road.
+
+### Walnut-Shell Boat
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Water, Space, Karma*
+
+On water it is a boat for six, and on land it is half a walnut. It leaks while two people aboard are not speaking to each other.
+
+### Saddle That Fits Anything
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Beastmastery, Spirit Companions, Armaments*
+
+Any beast that lets you put it on can be ridden, whether carp, crane or giant toad. It has to be asked.
+
+### Sedan Chair of Four Paper Men
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Puppetry, Ink, Talismans*
+
+Four paper bearers carry one passenger at a brisk walk, day and night, without tiring. They will not go out in the rain.
+
+### Sixty Feet of Road
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Space, Earth, Sect Stewardship*
+
+Unrolled over swamp, sand or a gap, it is 60 feet of good paved road, wide enough for a cart. Somewhere else, 60 feet of road is missing.
+
+### Bell of the Nine Lost Horses
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Sound, Space*
+
+Ring it on an empty road at night and a cart without a driver stops for you. It takes you as far as it can before cockcrow, and it is rude to look at the other passengers.
+
+### Key to a House That Burned Down
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Fire, Space, Dreams*
+
+Turned in any door after midnight, it opens on the front hall of that house as it used to be, with beds for ten. Everyone must be out before cockcrow.
+
+### Magpie Feather for Parted Lovers
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Air, Karma, Beauty*
+
+Laid at the edge of a gap up to 60 feet wide, it calls a bridge of magpies. They carry only people who are on their way to somebody they love.
+
+### Bracelet of Nine Breaths
+**Grade:** Spiritual · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Air, Water, Life*
+
+Each of its nine beads lets you go 10 minutes without air. They fill again while you sleep beside an open window.
+
+### Tomb Robber's Polite Shovel
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Earth, Death, Scoundrel*
+
+It digs ten times as fast as it should and makes no sound. It stops by itself a hand's width above anybody buried.
+
+### Scroll of the Unpainted Horse
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Imbuement, Spirit Companions*
+
+Paint a horse on it and the horse steps out and carries you until sunrise. It is exactly as good as your painting.
+
+### Table for Shaking Hands Across
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Wood, Authority*
+
+Two people who strike a bargain across it can each feel, for a year, whether the other is still keeping it.
+
+### Purse That Makes Change
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Space, Spirit*
+
+Put in something you cannot hold, such as a memory, a birthday or your singing voice, and it comes out as a coin that any spirit will honour. You have it back when you have the coin back.
+
+### Tag That Tells the Price
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Ink, Beauty*
+
+Tied to a thing, it shows what the owner would truly give it up for. That is often something other than money.
+
+### Chopsticks of the Long Truce
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Protection, Sect Stewardship*
+
+While they lie crossed on a table, nobody who has eaten there can draw a weapon on anybody else who has. Anyone at the table can uncross them.
+
+### Wine Jar of Equal Footing
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Water, Alchemy, Karma*
+
+Everyone who drinks from it tonight is exactly as drunk as you are.
+
+### Auctioneer's Little Hammer
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Authority, Sound, Wood*
+
+Knock it on a table and name a thing, and everyone in the room who wants it says aloud what they would pay.
+
+### Steelyard for Weighing Promises
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Metal, Gravity*
+
+Let somebody speak a promise into its pan, and the beam shows how much they mean it.
+
+### Ledger of Small Kindnesses
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Ink, Spirit*
+
+It writes down every favour done to you or by you, and what is still owed. Spirits accept it as proof.
+
+### Stool of the Accused
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Authority, Karma, Wood*
+
+Nobody can tell a lie while sitting on it. Anybody can stand up whenever they like, and people draw their own conclusions.
+
+### Reprieve Rope
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Thread, Karma, Chains*
+
+Tied around somebody who did not do what they are accused of, it comes undone by itself.
+
+### Needle for Mending Quarrels
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Thread, Karma, Beauty*
+
+Stitch together the sleeves of two people who have quarrelled, and neither can leave the room until one of them says sorry.
+
+### Begging Bowl Nobody Can Rob
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Life, Protection*
+
+Whatever lies in it can be taken out only when its owner gives it freely.
+
+### Homesick Stove
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Fire, Alchemy, Dreams*
+
+Whatever is cooked on it tastes to each guest like the best meal of their life. They will tell you about that day, if you let them.
+
+### Tea Set With One Cup Too Many
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Spirit, Water, Death*
+
+Fill the extra cup and the ghost or spirit of the place sits down with you, in plain sight and on its best behaviour, until the pot is empty.
+
+### Lantern for Walking the Dead Home
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Light, Spirit*
+
+By night a corpse gets up and follows whoever carries it, quietly and in small hops. It lies down when the lantern goes out or when it is home.
+
+### Umbrella With a Girl in It
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Shadow, Spirit Companions*
+
+A shy ghost lives in its shade, and she will look through a wall for you and tell you what is there. She forgets nothing that is said to her.
+
+### Nail That Keeps a Ghost In
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Metal, Sealing*
+
+Drive it into the floor of a haunted room and the ghost cannot leave that room until the nail is pulled. It knows who drove it in.
+
+### Brush From the Court Below
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Ink, Authority*
+
+Write a dead person's name on their own grave marker and they answer your questions truthfully until sunrise. For every answer, you owe them a true one of your own.
+
+### Half a Fox's Smile
+**Grade:** Spiritual · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Spirit, Illusion, Beastmastery*
+
+While you wear this half mask, spirits take you for one of their own. So do dogs.
+
+### Hourglass of the Overworked Clerk
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Time, Sand, Ink*
+
+Turn it and you do an hour of quiet work in one minute. You are as tired and hungry as if it had been a day.
+
+### Comb for Fog
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Thread, Weather, Smoke*
+
+Draw it through fog, smoke or moonlight and you have up to 30 feet of cloth made of it, which lasts until sunrise.
+
+### Bottle of Kept Weather
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Weather, Space, Air*
+
+Uncork it outdoors and it takes in the weather. Uncork it again anywhere, and for an hour the same weather fills the 100 feet around you.
+
+### Wooden Clerk
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Puppetry, Ink, Sect Stewardship*
+
+Set before a book, it copies the whole of it in one night without a mistake. It writes its own opinion in the margins.
+
+### Ring of the Fair Trade
+**Grade:** Spiritual · **Type:** Ring · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Karma, Dreams, Spirit*
+
+Give it one happy memory, and for the next hour you are proficient with any one skill, tool or language you name. At night you can hear it humming the memory.
+
+### Crow With a Key for a Beak
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Metal, Puppetry, Scoundrel*
+
+This iron crow opens any ordinary lock. Then it caws, loudly enough to wake the house.
+
+### Physician's Unkind Abacus
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Medicine, Life, Fate*
+
+Held over a sick or wounded person, it counts the days they will live if nothing is done.
+
+### Fishing Rod for Dreams
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Dreams, Thread, Water*
+
+Cast it over a sleeper and you pull out one thing they are dreaming of. It lasts until they wake.
+
+### Painting of a Night Market
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Space, Illusion*
+
+Push a coin through the paper and a painted seller hands you something ordinary worth that much, hot if it is food. They close at dawn.
+
+### Tortoise Who Has Read It
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Life, Spirit Companions*
+
+It has read every book you can name and answers truthfully, at one word an hour.
+
+### Drum of the Regiment That Never Came Home
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Warleader, Sound, Death*
+
+Beat it and for 10 minutes everyone within a mile hears a hundred soldiers marching closer.
+
+### Ratcatcher's Dreadful Flute
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Music, Beastmastery, Sound*
+
+Every rat within a mile follows you while you play. You have to keep walking.
+
+### Screen With a Restless Tiger
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Ink, Beastmastery, Guardian*
+
+At night the painted tiger walks the house and chases out anybody who does not smell of the family. In the morning, check that it is back.
+
+### Stone With a Heartbeat
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Source, Earth, Life*
+
+Something is asleep in it, and its heart quickens before yours does: you have Advantage on Initiative rolls and cannot be surprised. One day it will hatch.
+
+### Umbrella That Would Rather Be a Bird
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Air, Weather, Athletics*
+
+Opened as you fall, it lets you glide 10 feet across for every 5 feet down and land unhurt. In a strong wind, the wind decides where.
+
+### Barefoot Stepping Stones
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Space, Earth, Athletics*
+
+As a Bonus Action, step onto one of these two flat stones and off the other, if they lie within 120 feet of each other. You arrive barefoot.
+
+### Bell That Calls You Back
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Sound, Spirit, Life*
+
+As an Action, ring it and call a creature within 60 feet by name. It repeats one saving throw, with Advantage, against being Charmed, Frightened, Unconscious or possessed.
+
+### God of a Very Small Place
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Spirit, Life, Protection*
+
+This thumb-high god rules the 5 feet around it, and nobody dies there: a creature at 0 Hit Points in that space is Stable. It likes to be told how well it rules.
+
+### Gourd With a Thirst for Fire
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Fire, Space, Hunger*
+
+As an Action, it drinks every flame in a 10-foot cube within 30 feet, and as a later Action it pours them out in a 15-foot cone. Creatures in the cone make a DC 13 Dexterity saving throw, taking `3d6` fire damage, or half as much on a success.
+
+### Candle of Short Years
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Light, Radiance, Life*
+
+Disguises, illusions and borrowed faces fail within 10 feet of its flame. You age a year for every hour it burns.
+
+### Retired Sword
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Sword, Protection, Karma*
+
+While it is in your hand you have +2 AC, and you cannot attack with it. It has had enough.
+
+### Coffin for One Wound
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Death, Blood, Life*
+
+As an Action, touch this foot-long coffin to a creature, which regains `3d8` Hit Points while the wound goes into the coffin. It takes no other wound until somebody opens it, and whoever opens it takes that much damage.
+
+### Splinter of the Tree Heaven Missed
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Lightning, Wood, Tribulation*
+
+You have Resistance to lightning damage. Lightning aimed at anyone within 10 feet of you strikes you instead.
+
+### Skin That Snake Auntie Left
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Beastmastery, Wrestling, Flowing River*
+
+As a Bonus Action, slip out of any grapple, net or bonds and leave the skin behind. Getting back into it takes 10 minutes.
+
+### Fan of Come Here and Go Away
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Air, Force, Beauty*
+
+As an Action, wave it at a creature within 30 feet. It must succeed on a DC 13 Strength saving throw or be moved 15 feet toward you or away from you, as you choose.
+
+### Rope That Used to Be a Snake
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Chains, Beastmastery, Thread*
+
+As an Action, throw it at a creature within 30 feet, which must succeed on a DC 13 Dexterity saving throw or be Restrained, repeating the save at the end of each of its turns. Afterwards the rope will not move again until it has had an egg.
+
+### Boots of a Thief Who Got Away
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Scoundrel, Athletics, Air*
+
+Your Speed rises by 10 feet, and you provoke no Opportunity Attacks on a turn in which you have not attacked.
+
+### Worry Stone With a Thumbprint
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Spirit, Earth, Karma*
+
+As a Bonus Action, rub it and stop being Frightened. It keeps that fear, and takes no other, until somebody else picks it up and is Frightened for 1 minute.
+
+### Stone Lion Without a Partner
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Earth, Guardian, Protection*
+
+As an Action, set it down in a doorway and it grows until nobody can pass whom you have not named. It has AC 15 and 40 Hit Points, and it sulks at the sight of a pair.
+
+### Sworn Siblings' Cups
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Karma, Blood, Life*
+
+Until the next sunrise, two people who drink from this pair together split evenly all damage that either of them takes.
+
+### Vest of the First Blow
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Protection, Thread, Death*
+
+The first hit against you in each fight deals half damage. The vest sighs.
+
+### Hood of the Courteous Executioner
+**Grade:** Spiritual · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Death, Warleader, Authority*
+
+When you reduce a creature to 0 Hit Points, each enemy within 30 feet must succeed on a DC 13 Wisdom saving throw or be Frightened of you until the end of your next turn.
+
+### Cicada for Playing Dead
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Life, Earth, Death*
+
+When you drop to 0 Hit Points, enemies take you for dead, and after 1 minute you wake with 1 Hit Point. The cicada then has to lie in the ground for a month.
+
+### Frying Pan of the Ninth Abbot
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Radiance, Brute, Alchemy*
+
+Swung in both hands, it deals `1d10` bludgeoning damage, and `1d8` more radiant damage to a ghost or Undead creature. It fed nine generations of monks and takes their side.
+
+### Ember That Eats Secrets
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Radiance, Light, Sealing*
+
+Whisper it a secret and it burns for 1 hour, during which a ghost or Undead creature must succeed on a DC 13 Wisdom saving throw to come within 10 feet of you. It has never repeated one, and it does not accept the same one twice.
+
+### Gong From the Bottom of the Lake
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Sound, Water, Force*
+
+As an Action, strike it, and each enemy within 10 feet must succeed on a DC 13 Constitution saving throw or take `1d8` thunder damage. A little lake water runs out of the crack every time.
+
+### Banner of Not One Step Back
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Warleader, Guardian, Thread*
+
+As an Action, plant it. Allies within 15 feet of it cannot be moved against their will or knocked Prone.
+
+### Mortar of the Moon Rabbit
+**Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Moon, Alchemy, Medicine*
+
+Herbs ground in it by moonlight make one dose, good until the next moonrise, that restores `2d4 + 2` Hit Points as a Bonus Action.
 
 
 ---

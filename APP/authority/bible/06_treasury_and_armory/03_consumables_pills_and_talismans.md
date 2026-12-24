@@ -1,11 +1,236 @@
-# Consumables, Pills, Elixirs & Talismans (90 Entries)
+# Consumables, Pills, Elixirs & Talismans (179 Entries)
 
-Alchemical pills, breakthrough draughts, spiritual talismans, incense sticks, and battle consumables priced in **Gold Taels (GT)** by standard crafting batch.
+Alchemical pills, breakthrough draughts, spiritual talismans, incense sticks, curios and offerings, and battle consumables priced in **Gold Taels (GT)** by standard crafting batch—Mortal consumables are also priced in **Copper Cash (CC)** and **Silver Taels (ST)** (`10 CC = 1 ST`, `10 ST = 1 GT`).
 
 
 ---
 
-## Spiritual Consumables (45)
+## Mortal Consumables (44)
+
+### Ghost-Month Dumpling
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action to offer · **Price:** 2 CC per 1 dumpling · *Aspects: Death, Spirit, Life*
+
+A ghost that eats it tells you how it died.
+
+### Paper Bride
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** 10-minute rite at a grave · **Price:** 5 ST per 1 figure · *Aspects: Death, Ink, Karma*
+
+Burn it at the grave of a man who died unmarried, and he does you one favour that a ghost can do.
+
+### Farewell Noodles
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Eat before a journey · **Price:** 4 CC per 1 bowl · *Aspects: Life, Karma, Space*
+
+For a month afterwards you can always find your way back to the table where you ate them.
+
+### Candle for a Missing Person
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action; burns for 1 hour · **Price:** 3 ST per 1 candle · *Aspects: Light, Life, Death*
+
+Say a name as you light it. The flame burns gold if that person is alive and blue if they are dead.
+
+### Toffee of Silence
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action to offer · **Price:** 2 CC per 3 pieces · *Aspects: Alchemy, Sound, Jester*
+
+Whoever chews it cannot open their mouth for 10 minutes.
+
+### Pinch of Father's Tobacco
+**Grade:** Mortal · **Family:** Incense · **Activation:** Action; burns for 10 minutes · **Price:** 2 ST per 3 pinches · *Aspects: Smoke, Authority, Dreams*
+
+Everybody who smells the smoke behaves as if their father had just come in.
+
+### Ants' Wages
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Left at an anthill overnight · **Price:** 5 CC per 3 lumps · *Aspects: Beastmastery, Earth, Scoundrel*
+
+Leave this lump of sugar and name one small thing in the nearest house. By morning the ants have carried it out to you.
+
+### Egg of the Easy Door
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action · **Price:** 1 GT per 2 eggs · *Aspects: Space, Life, Scoundrel*
+
+Crack it on an ordinary lock and the lock opens. It leaves yolk on everything.
+
+### Red Packet With Nothing in It
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action to give · **Price:** 5 ST per 1 packet · *Aspects: Karma, Beauty, Ink*
+
+Whoever accepts it feels until the next sunset that they owe you something.
+
+### Rat Passport
+**Grade:** Mortal · **Family:** Talismans and Seals · **Activation:** Action; read aloud · **Price:** 3 ST per 2 papers · *Aspects: Beastmastery, Ink, Scoundrel*
+
+Read it to a rat and the rat shows you its own way into the building.
+
+### Rain Debt Slip
+**Grade:** Mortal · **Family:** Talismans and Seals · **Activation:** Action; burn · **Price:** 2 ST per 3 slips · *Aspects: Weather, Karma, Talismans*
+
+Rain does not fall on you today. Tomorrow you get your share and today's.
+
+### Toast to the Next Man
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Drink at the start of an evening · **Price:** 2 ST per 1 cup · *Aspects: Alchemy, Karma, Jester*
+
+Drink all you like tonight and stay sober. The last person you clinked cups with has the hangover.
+
+### Three-Day Egg
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action · **Price:** 3 CC per 2 eggs · *Aspects: Alchemy, Life, Earth*
+
+It feeds you for three days. Everything with a nose can find you for just as long.
+
+### Blank Letter of Condolence
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action to give · **Price:** 4 ST per 1 letter · *Aspects: Ink, Death, Beauty*
+
+Whoever opens it reads the words they needed after the worst day of their life, and they let you in.
+
+### Third-Act Pill
+**Grade:** Mortal · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 8 ST per 2 pills · *Aspects: Alchemy, Death, Jester*
+
+For 10 minutes you have no breath, no pulse and no warmth, and cannot move. You hear everything that is said about you.
+
+### Sausage of Undying Friendship
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action to offer · **Price:** 4 CC per 2 sausages · *Aspects: Beastmastery, Alchemy, Spirit Companions*
+
+Any dog that eats it is your friend for life.
+
+### Paper Boat for Asking the River
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Set afloat at dusk · **Price:** 5 ST per 1 boat · *Aspects: Water, Ink, Spirit*
+
+Write a question on it and let it go, and an answer washes up by morning. The river knows only what has happened on the water.
+
+### Midnight Ink
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Used to write · **Price:** 4 ST per 1 bottle · *Aspects: Ink, Illusion, Scoundrel*
+
+Everything written with it leaves the page at midnight.
+
+### Overnight Hair Tonic
+**Grade:** Mortal · **Family:** Pills and Elixirs · **Activation:** Rub in before sleep · **Price:** 3 ST per 1 bottle · *Aspects: Alchemy, Life, Beauty*
+
+By morning your hair or your beard has grown to your waist.
+
+### Another Man's Sweat
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action · **Price:** 4 ST per 1 vial · *Aspects: Alchemy, Beastmastery, Scoundrel*
+
+Dab it on, and until you wash, every nose that hunts you follows somebody else.
+
+### Snowball With a Shout in It
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action; throw to 60 feet · **Price:** 3 CC per 3 snowballs · *Aspects: Ice, Sound, Jester*
+
+Shout into it and throw, and the shout comes out where it breaks. It keeps in straw until spring.
+
+### Genuine Tear in a Bottle
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action to offer · **Price:** 1 GT per 1 bottle · *Aspects: Water, Karma, Spirit*
+
+Most spirits will do one small favour for it. They can always tell a genuine one.
+
+### Somebody Else's Night's Sleep
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** 1 minute · **Price:** 1 GT per 1 packet · *Aspects: Dreams, Karma, Life*
+
+Unfold the paper and one night without sleep does you no harm. Whoever sold it is still awake.
+
+### Carp That Swallowed a Letter
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action; put in a river · **Price:** 2 ST per 1 carp · *Aspects: Water, Beastmastery, Ink*
+
+Feed it your letter and name a town on the same water. Somebody there catches it within three days.
+
+### Honey for the Kitchen God
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** 1 minute at a shrine · **Price:** 3 ST per 1 pot · *Aspects: Spirit, Beauty, Life*
+
+Smear it on the lips of any shrine statue, and whatever lives there speaks only well of you until the new moon.
+
+### Three Matches for an Empty House
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action; burns for 1 minute · **Price:** 5 ST per 3 matches · *Aspects: Fire, Dreams, Light*
+
+While one burns, you see the room as it was on the happiest day anybody had in it.
+
+### Ox Tears
+**Grade:** Mortal · **Family:** Pills and Elixirs · **Activation:** Action; rub on the eyelids · **Price:** 5 ST per 2 doses · *Aspects: Death, Spirit, The Hidden Eye*
+
+Until sunrise you see ghosts and unseen spirits as plainly as people. They can tell.
+
+### Jar of One Summer Afternoon
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action · **Price:** 1 GT per 1 jar · *Aspects: Fire, Dreams, Light*
+
+Open it and for an hour the room is a warm afternoon, with insects. Cold spirits will pay almost anything for one.
+
+### Beggar's Clay Token
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action to give · **Price:** 5 CC per 1 token · *Aspects: Karma, The Hidden Eye, Scoundrel*
+
+Give it to any beggar and name a person. By evening you know where the beggars of the town last saw them.
+
+### Stranger's Wedding Candy
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action to offer · **Price:** 2 CC per 5 pieces · *Aspects: Beauty, Karma, Scoundrel*
+
+Hand it round and you are treated as a guest at any celebration you have walked into.
+
+### Stink of the Eel Boats
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action · **Price:** 2 ST per 1 jar · *Aspects: Air, Water, Poison*
+
+Break it and everybody leaves the room, except people who grew up on a barge.
+
+### Pouch of Applause
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Action · **Price:** 4 ST per 1 pouch · *Aspects: Sound, Jester, Beauty*
+
+Open it in a crowd and they love whatever you do for the next 10 minutes.
+
+### Small Star From a Rice Field
+**Grade:** Mortal · **Family:** Curios and Offerings · **Activation:** Wish at night · **Price:** 5 GT per 1 star · *Aspects: Stars, Fate, Harvest*
+
+Make one wish that is worth less than a gold tael, and it has come true by morning.
+
+### Doll That Answers for You
+**Grade:** Mortal · **Family:** Single-Use Escape Treasures · **Activation:** 1 minute · **Price:** 1 GT per 1 doll · *Aspects: Puppetry, Spirit, Karma*
+
+Give it your name, and the next ghost, curse or summons that comes for you takes the doll instead.
+
+### Box of False Dawn
+**Grade:** Mortal · **Family:** Single-Use Escape Treasures · **Activation:** Action · **Price:** 1 GT per 1 box · *Aspects: Sound, Light, Death*
+
+A cock crows when you open it. Every ghost within 60 feet must succeed on a DC 10 Wisdom saving throw or leave until the next nightfall.
+
+### Salt That Must Be Counted
+**Grade:** Mortal · **Family:** Single-Use Escape Treasures · **Activation:** Action; spill within 10 feet · **Price:** 1 ST per 3 handfuls · *Aspects: Spirit, Earth, Protection*
+
+One ghost or Undead creature within 10 feet must succeed on a DC 10 Wisdom saving throw or spend its next turn counting the grains.
+
+### Firecrackers for Frightening Winter
+**Grade:** Mortal · **Family:** Combat Pellets · **Activation:** Action; throw to 30 feet · **Price:** 4 ST per 3 strings · *Aspects: Fire, Sound, Spirit*
+
+Every Beast, ghost and spirit within 10 feet of the bang must succeed on a DC 10 Wisdom saving throw or use its Reaction to run its Speed away from it.
+
+### Bees in a Bamboo Tube
+**Grade:** Mortal · **Family:** Combat Pellets · **Activation:** Action; throw to 30 feet · **Price:** 5 ST per 2 tubes · *Aspects: Beastmastery, Poison, Air*
+
+One creature must succeed on a DC 10 Constitution saving throw or have Disadvantage on attack rolls until the end of its next turn.
+
+### Night Market Pepper
+**Grade:** Mortal · **Family:** Combat Pellets · **Activation:** Action; blow at a creature within 5 feet · **Price:** 3 ST per 3 pinches · *Aspects: Fire, Poison, Air*
+
+The creature must succeed on a DC 10 Constitution saving throw or sneeze too hard to take Reactions until the end of your next turn.
+
+### Mooncake From Last Year
+**Grade:** Mortal · **Family:** Combat Pellets · **Activation:** Action; throw (range 20/60) · **Price:** 1 CC per 1 cake · *Aspects: Moon, Earth, Jester*
+
+On a hit it deals `1d8` bludgeoning damage and finally breaks. Nobody has managed to eat one.
+
+### Ditch Doctor's Mud
+**Grade:** Mortal · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 2 ST per 3 handfuls · *Aspects: Earth, Medicine, Life*
+
+Packed into the wound of a dying creature, it makes them Stable. A little grass grows in the scar.
+
+### Toad Plaster
+**Grade:** Mortal · **Family:** Pills and Elixirs · **Activation:** Bonus Action · **Price:** 4 ST per 2 plasters · *Aspects: Poison, Medicine, Beastmastery*
+
+You repeat one saving throw against being Poisoned. You smell of toad for a week.
+
+### Auntie's Black Bone Soup
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action · **Price:** 5 ST per 1 bowl · *Aspects: Life, Medicine, Alchemy*
+
+You regain `1d6` Hit Points. She watches until you finish.
+
+### Butcher's Courage
+**Grade:** Mortal · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Bonus Action · **Price:** 3 ST per 2 cups · *Aspects: Alchemy, Berserker, Blood*
+
+For 1 hour you have Advantage on saving throws against being Frightened. You also volunteer for things.
+
+
+---
+
+## Spiritual Consumables (90)
 
 ### Black-Dregs Smoke Pellet
 **Grade:** Spiritual · **Family:** Combat Pellets · **Activation:** Action; throw to 60 feet · **Price:** 200 GT per 4 pellets · *Aspects: Alchemy, Smoke, Darkness*
@@ -303,6 +528,231 @@ You cannot move through occupied spaces or terrain you could not normally enter.
 
 For 1 hour, the target can breathe air and water and can speak normally underwater.
 The target does not gain a Swim Speed or protection from deep-water pressure.
+
+### Spoonful of Forgetting Soup
+**Grade:** Spiritual · **Family:** Poisons · **Activation:** Action to administer · **Price:** 200 GT per 3 spoonfuls · *Aspects: Dreams, Death, Water*
+
+Whoever swallows it must succeed on a DC 13 Wisdom saving throw or forget the last hour for good.
+
+### Candle for the Child You Were
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; burns for 10 minutes · **Price:** 200 GT per 2 candles · *Aspects: Light, Dreams, Time*
+
+You sit across from yourself at ten years old, who answers one question about anything you have forgotten. They have a question for you, too.
+
+### Ink for One Reader
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Used to write · **Price:** 200 GT per 3 bottles · *Aspects: Ink, Sealing, The Hidden Eye*
+
+Only the person you name while writing can see the words.
+
+### Pit of a Stolen Peach
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; plant in soil · **Price:** 200 GT per 2 pits · *Aspects: Verdant Growth, Life, Harvest*
+
+Within a minute it is a 40-foot peach tree, strong enough to climb and heavy with fruit. The owner of the orchard will hear of it.
+
+### Prepaid Funeral
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; burn · **Price:** 200 GT per 1 envelope · *Aspects: Death, Karma, Illusion*
+
+For one day, everyone who knows you has heard that you are dead. Some of them come to the funeral.
+
+### Cousin Powder
+**Grade:** Spiritual · **Family:** Poisons · **Activation:** Action; blow at a creature within 5 feet · **Price:** 200 GT per 3 pinches · *Aspects: Dreams, Beauty, Illusion*
+
+The creature must succeed on a DC 13 Wisdom saving throw or remember you, for one day, as a cousin it has not seen in years. It also remembers what you owe it.
+
+### Locksmith's Pill
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 200 GT per 4 pills · *Aspects: Alchemy, Metal, Scoundrel*
+
+For 1 hour ordinary locks open at your touch. So do your belt, your pack and every door you lean on.
+
+### Pill of Eighty Years
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 200 GT per 4 pills · *Aspects: Alchemy, Life, Time*
+
+Until the next sunrise you look and sound as you will at eighty.
+
+### Fruit of Both Ages
+**Grade:** Spiritual · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action · **Price:** 200 GT per 2 fruits · *Aspects: Life, Time, Verdant Growth*
+
+Eat the red half and you are ten years younger until the new moon, or eat the white half and you are ten years older. Nobody will say what happens if you eat both.
+
+### Bean of the One Good Lie
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 200 GT per 3 beans · *Aspects: Karma, Beauty, Alchemy*
+
+The next lie you tell is believed by everyone who hears it. The next true thing you say is not.
+
+### Incense That Goes Looking
+**Grade:** Spiritual · **Family:** Incense · **Activation:** Action; burns for 1 hour · **Price:** 200 GT per 2 sticks · *Aspects: Smoke, Alchemy, The Hidden Eye*
+
+Burn it with a hair from somebody's head and the smoke drifts toward that person, through keyholes and over walls.
+
+### News Sheet Dated Tomorrow
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** 1 minute to read · **Price:** 200 GT per 1 sheet · *Aspects: Fate, Ink, Time*
+
+It reports what this town will be talking about tomorrow evening. The lower half has been torn off.
+
+### Salt From a Dead Sea
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** 1 minute to pour · **Price:** 200 GT per 2 bags · *Aspects: Water, Earth, Sealing*
+
+Poured in a line up to 100 feet long, it keeps water from crossing that line until the next sunrise.
+
+### Genuine Ghost Money
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action to offer · **Price:** 200 GT per 5 notes · *Aspects: Death, Karma, Spirit*
+
+A ghost that is paid with it leaves what it haunts alone until the next new moon.
+
+### Bribe for a River
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; throw into the water · **Price:** 200 GT per 2 jade fish · *Aspects: Water, Flowing River, Karma*
+
+For 10 minutes the river holds back its water, and you can walk across the bed. It counts who came through.
+
+### Toll for a Mountain
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; pour on bare rock · **Price:** 200 GT per 2 cups · *Aspects: Earth, Spirit, Alchemy*
+
+Until sunset the mountain keeps its stones, its snow and its bad paths still for you and your companions.
+
+### Favour Signed in Advance
+**Grade:** Spiritual · **Family:** Talismans and Seals · **Activation:** 1 minute to write · **Price:** 200 GT per 1 contract · *Aspects: Karma, Spirit, Ink*
+
+A spirit signed this blank sheet long ago and has forgotten it. Write a favour of ten words or fewer and the spirit comes, keeps every word of it, and wants the paper back.
+
+### Mooncake Broken in Two
+**Grade:** Spiritual · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Action; shared by two people · **Price:** 200 GT per 3 cakes · *Aspects: Moon, Spirit, Sound*
+
+For one day the two who shared it can whisper to each other over any distance.
+
+### Moth That Eats Names
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action · **Price:** 200 GT per 2 moths · *Aspects: Ink, Hunger, Karma*
+
+Let it out on a page and it eats one name, from that page and from every copy of it.
+
+### Chalk for a Window
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** 1 minute to draw · **Price:** 200 GT per 3 sticks · *Aspects: Earth, Space, Light*
+
+Draw a window on a wall up to 5 feet thick, and for 1 hour you can see through it. It is a window from the other side as well.
+
+### Kite for Carrying Off Sickness
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** 10-minute rite outdoors · **Price:** 200 GT per 2 kites · *Aspects: Air, Medicine, Disease*
+
+Write an illness on it, fly it and cut the string, and the illness leaves with the kite. Whoever picks the kite up has it.
+
+### Lotus Lantern for Unfinished Business
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Set afloat at dusk · **Price:** 200 GT per 2 lanterns · *Aspects: Death, Water, Light*
+
+Name a dead person and say one sentence to them. By morning one sentence has come back.
+
+### Vinegar of Old Jealousy
+**Grade:** Spiritual · **Family:** Poisons · **Activation:** Action to add to food or drink · **Price:** 200 GT per 3 doses · *Aspects: Poison, Karma, Beauty*
+
+Two people who taste it at the same table make DC 13 Wisdom saving throws. Until tomorrow, each who fails is sure that the other is hiding something.
+
+### Perfume of the Vanished Concubine
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; open within 10 feet of a creature · **Price:** 200 GT per 3 vials · *Aspects: Beauty, Dreams, Flowers*
+
+The creature must succeed on a DC 13 Wisdom saving throw or think and talk of nothing but somebody it has lost, for 10 minutes.
+
+### Soap of the Clean Slate
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** 1 minute · **Price:** 200 GT per 3 bars · *Aspects: Water, Karma, Purification*
+
+Wash with it and every trace on you is gone: blood, scent, ink, sect marks and any art that was following you.
+
+### Coin for the Road Under the Hill
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Pay at dusk · **Price:** 200 GT per 2 coins · *Aspects: Space, Earth, Spirit*
+
+Knock on any hill and pay, and a road beneath it brings you out of another hill within 50 miles by dawn. Eat nothing on the way.
+
+### Paper Moon
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Action; hang up outdoors · **Price:** 200 GT per 2 moons · *Aspects: Moon, Ink, Illusion*
+
+For one night there is a full moon over the mile around you. Tides, beasts and spirits believe in it.
+
+### Ticket to the Ghost Opera
+**Grade:** Spiritual · **Family:** Curios and Offerings · **Activation:** Burn at midnight on an empty stage · **Price:** 200 GT per 1 ticket · *Aspects: Death, Music, The Hidden Eye*
+
+Name a place and a night, and the dead perform what truly happened there. Do not clap.
+
+### Rice for a Thousand Guests
+**Grade:** Spiritual · **Family:** Spirit Wines and Medicinal Foods · **Activation:** 1 hour to cook · **Price:** 200 GT per 1 grain · *Aspects: Harvest, Life, Sect Stewardship*
+
+Boiled, this one grain feeds a thousand people. If fewer come, somebody has to eat the rest before morning.
+
+### Slightly Crumpled Paper Soldier
+**Grade:** Spiritual · **Family:** Single-Use Escape Treasures · **Activation:** Reaction when an attack hits you · **Price:** 200 GT per 2 soldiers · *Aspects: Talismans, Ink, Guardian*
+
+The paper soldier steps in front of you, salutes and is hit instead.
+
+### Sugar Figure With Your Face
+**Grade:** Spiritual · **Family:** Single-Use Escape Treasures · **Activation:** Reaction when you take fire damage · **Price:** 200 GT per 2 figures · *Aspects: Fire, Alchemy, Puppetry*
+
+The figure melts, and you take none of that damage.
+
+### Wine of the Seventh Step
+**Grade:** Spiritual · **Family:** Spirit Wines and Medicinal Foods · **Activation:** Bonus Action · **Price:** 200 GT per 2 cups · *Aspects: Alchemy, Space, Void*
+
+This turn you can walk seven steps (35 feet) through walls and anything else in the way. Stopping inside something throws you back to where you started.
+
+### Stolen Moment
+**Grade:** Spiritual · **Family:** Single-Use Escape Treasures · **Activation:** Bonus Action · **Price:** 200 GT per 1 moment · *Aspects: Time, Space, Scoundrel*
+
+Everyone else stands still while you move up to your Speed and pick up, put down or open one thing. Nobody can react to it.
+
+### Cloud on a String
+**Grade:** Spiritual · **Family:** Single-Use Escape Treasures · **Activation:** Action · **Price:** 200 GT per 2 clouds · *Aspects: Air, Weather, Athletics*
+
+For 10 minutes you have a Fly Speed of 30 feet. Then the cloud rains itself out and sets you down.
+
+### Pouch of Frog Weather
+**Grade:** Spiritual · **Family:** Combat Pellets · **Activation:** Action; throw to 60 feet · **Price:** 200 GT per 2 pouches · *Aspects: Weather, Water, Jester*
+
+For 1 minute it rains frogs in a 20-foot radius, which becomes Difficult Terrain. Creatures there are Deafened by the frogs.
+
+### Hornets in a Silk Bag
+**Grade:** Spiritual · **Family:** Combat Pellets · **Activation:** Action; throw to 60 feet · **Price:** 200 GT per 2 bags · *Aspects: Beastmastery, Poison, Barrage*
+
+For 1 minute hornets fill a 10-foot radius around the bag. A creature that enters or starts its turn there takes `2d6` piercing damage.
+
+### Pebble of Bad Conscience
+**Grade:** Spiritual · **Family:** Combat Pellets · **Activation:** Action; throw to 60 feet · **Price:** 200 GT per 4 pebbles · *Aspects: Karma, Gravity, Earth*
+
+One creature must succeed on a DC 13 Charisma saving throw or have its Speed reduced to 0 until the end of its next turn. It has remembered something.
+
+### Dragon's Milk Tooth
+**Grade:** Spiritual · **Family:** Combat Pellets · **Activation:** Action · **Price:** 200 GT per 3 teeth · *Aspects: Fire, Dragon, Life*
+
+Bite on it and breathe fire in a 15-foot cone. Creatures there make a DC 13 Dexterity saving throw, taking `4d6` fire damage, or half as much on a success.
+
+### Giant's Toenail
+**Grade:** Spiritual · **Family:** Formation Consumables · **Activation:** Action; plant within 30 feet · **Price:** 200 GT per 2 clippings · *Aspects: Earth, Protection, Brute*
+
+A wall of horn 30 feet long and 10 feet high grows out of the ground and stands for 10 minutes. It gives Total Cover and has AC 13 and 40 Hit Points.
+
+### Pill of the Stone Heart
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Bonus Action · **Price:** 200 GT per 4 pills · *Aspects: Alchemy, Earth, Spirit*
+
+For 1 hour you cannot be Charmed or Frightened. You also cannot be kind, and people notice.
+
+### Somebody's Courage
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Bonus Action · **Price:** 200 GT per 3 vials · *Aspects: Alchemy, Berserker, Karma*
+
+You gain 10 Temporary Hit Points and stop being Frightened. Somebody sold this, and has not been the same since.
+
+### Wax for Both Ears
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 200 GT per 4 pairs · *Aspects: Wax, Sound, Protection*
+
+For 1 hour you are Deafened, you have Resistance to thunder damage, and nothing that has to be heard can affect you.
+
+### Bandage Cut From a Saint's Sleeve
+**Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Action · **Price:** 200 GT per 3 bandages · *Aspects: Medicine, Radiance, Thread*
+
+The creature you bind regains `3d8` Hit Points. It glows for the next hour and cannot Hide.
+
+### After-You Talisman
+**Grade:** Spiritual · **Family:** Talismans and Seals · **Activation:** Action; one creature within 60 feet · **Price:** 200 GT per 3 talismans · *Aspects: Talismans, Beauty, Sect Stewardship*
+
+The creature must succeed on a DC 13 Wisdom saving throw or insist that everyone else go first: it moves to last in the Initiative order.
+
+### Talisman of Exchanged Places
+**Grade:** Spiritual · **Family:** Talismans and Seals · **Activation:** Bonus Action; one creature within 30 feet · **Price:** 200 GT per 3 talismans · *Aspects: Talismans, Space, Illusion*
+
+You and the creature swap places. An unwilling creature that succeeds on a DC 13 Charisma saving throw stays where it is.
 
 
 ---

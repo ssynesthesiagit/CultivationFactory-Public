@@ -127,11 +127,11 @@ class Dice:
         return 50.0 if known in walk.choices["aspect"] else 10.0 if known in walk.have["aspects"] else 0.1
 
     def graded(self, walk: Any, option: dict[str, Any]) -> float:
-        """The finer treasures more often, and those made for the character's Aspects."""
+        """The finer treasures more often, those made for the character's Aspects, and what mortals make as seldom as other goods for copper."""
         if "price" in option:
             return 1.5 ** (self.hand(walk, option["line"]) - 10) if option["group"] == "Weapons" else 0.02
         made_for = set(walk.menus.treasures[option["id"]].get("aspect_influences") or ()) & {path_access.access()[key]["name"] for key in walk.have["aspects"]}
-        return 3.0 ** ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial").index(option["group"]) * (10.0 if made_for else 1.0)
+        return {"Mortal": 0.02, "Spiritual": 3.0, "Saint": 9.0, "Sovereign": 27.0, "Imperial": 81.0}[option["group"]] * (10.0 if made_for else 1.0)
 
     def _subpath(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return (6.0 if option["group"] == "Open" else 1.0) * (0.2 + len(walk.menus.subpath_aspects[option["id"]] & walk.have["aspects"]))
