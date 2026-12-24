@@ -22,7 +22,6 @@ LAST = "Now the end of it, 70 words at most: the storm has nothing more to ask a
 FAILED = "THE TRIBULATION ends here, and {name} has not come through it. " + CAME + " Then, in 80 words, how the gate inside them shuts again, what the storm has left of the place where they sat, and who comes to look."
 OFFER = """The storm waits for an answer. Each of the four is one: something said to the shape, admitted, given up, refused or done to it. Each is what a different kind of person would answer, for a real reason and at a real cost. At least one owns what is true in it, at least one turns it away, and none is hinted to be right."""
 YOU = " Tell it to {name} as \"you\" from the first sentence to the last: your answer, your chest, your mat."
-RECORDS = ""  # the game knows how it went
 SETTLED = ["TIME", "REST", "GO", "COIN", "HEAL", "EVENT", "FIGHT"]
 JUDGE = """You judge one answer in a story about people who are tried by Heaven. Something true is held against somebody, and they answer it. There are two verdicts.
 FACED: the answer admits that it is true and theirs, or takes the cost of it on themselves.
@@ -108,7 +107,7 @@ def last(one: dict) -> bool:
     return one["data"]["storm"]["part"] == len(SHAPES)
 
 
-def after(scene, called: list[list[str]], stumbles: int) -> list[dict]:
+def after(scene, stumbles: int) -> list[dict]:
     """Move the storm on by the passage just recorded. Returns what the player should be told."""
     one, data, trying = scene.actor, scene.actor["data"], scene.actor["data"]["storm"]
     over, through = lost(one, stumbles), last(one)

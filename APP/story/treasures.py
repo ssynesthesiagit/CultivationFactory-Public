@@ -21,16 +21,17 @@ STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultiva
 LIES = 1 / 6  # a place nobody has been to before has one that nobody knows of
 FOUND = {1: 0.1, 2: 0.25, 3: 0.5}  # an errand leads to one, by how dangerous it is
 YES = 'root ::= "YES" | "NO"'
-USED = """You read what a player says their character does, and which things the character has that can be used only once. Which one do they use here? Swallowing, burning, breaking, throwing and putting on somebody is use. Showing, giving away, selling, holding ready and asking about it is none. Answer with its name, or NOTHING.
+USED = """You read what a player says their character does, and which things the character has that can be used only once. Which one do they use here, and on whom: on "me", or on somebody who is there? Taking or swallowing a pill, burning, breaking, throwing, putting on somebody and giving to somebody who needs it now is use. Showing, giving to keep, selling, holding ready and asking about it is none. Answer with its name and theirs, or NOTHING.
 
-""" + "\n\n".join(f"The things: {things}\nWhat they do: {does}\nAnswer: {answer}" for things, does, answer in (
-    ("Nine-Breath Recovery Pill", "I swallow the Nine-Breath Recovery Pill and wait for my hands to stop shaking", "Nine-Breath Recovery Pill"),
-    ("Nine-Breath Recovery Pill", "I show him the Recovery Pill and ask what it is worth", "NOTHING"),
-    ("Smoke-Step Escape Bead", "I crush the bead and run for the stair", "Smoke-Step Escape Bead"),
-    ("Smoke-Step Escape Bead", "I keep my thumb on the bead, ready", "NOTHING"),
-    ("Water-Breathing Talisman", "I stick the talisman on Hu Lan's back before she goes under", "Water-Breathing Talisman"),
-    ("Water-Breathing Talisman", "I give Hu Lan the talisman to keep", "NOTHING"),
-    ("Smoke-Step Escape Bead; Moon-Dew Clarity Tea", "I pour us both a cup of the clarity tea and leave the bead with Hu Lan", "Moon-Dew Clarity Tea")))
+""" + "\n\n".join(f"There: {there}\nThe things: {things}\nBefore: {before}\nWhat they do: {does}\nAnswer: {answer}" for there, things, before, does, answer in (
+    ("Hu Lan", "Nine-Breath Recovery Pill", "The cut has opened again, and your sleeve is wet to the elbow.", "I take the pill and wait for my hands to stop shaking", "Nine-Breath Recovery Pill | me"),
+    ("Hu Lan; Old Fei", "Nine-Breath Recovery Pill", "\"What have you got there?\" says Old Fei.", "I show him the Recovery Pill and ask what it is worth", "NOTHING"),
+    ("Hu Lan; Old Fei", "Nine-Breath Recovery Pill", "Old Fei lies where the beam has left him. Hu Lan looks at you, and at your hands.", "I give the old man the pill. Breathe", "Nine-Breath Recovery Pill | Old Fei"),
+    ("nobody", "Smoke-Step Escape Bead", "The boots stop outside the door.", "I crush the bead and run for the stair", "Smoke-Step Escape Bead | me"),
+    ("Old Fei", "Smoke-Step Escape Bead", "Old Fei counts his coins a second time.", "I keep my thumb on the bead, ready", "NOTHING"),
+    ("Old Fei; Hu Lan", "Water-Breathing Talisman", "The rope creaks. Hu Lan is already up to her knees in the well.", "I stick the talisman on her back before she goes under", "Water-Breathing Talisman | Hu Lan"),
+    ("Old Fei; Hu Lan", "Water-Breathing Talisman", "\"And if I have to go down there again?\" says Hu Lan.", "I give her the talisman to keep", "NOTHING"),
+    ("Hu Lan", "Smoke-Step Escape Bead; Moon-Dew Clarity Tea", "Hu Lan puts the kettle back on the coals.", "I pour myself a cup of the clarity tea and leave the bead with Hu Lan", "Moon-Dew Clarity Tea | me")))
 SEARCHES = """You read what a player says their character does and answer one question: do they search the place they are in, or look into, under or behind something there, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
@@ -189,19 +190,21 @@ def called(scene, words: str, ask) -> tuple[str, dict | None]:
     if not (mine := [item for item in among(scene.items(one["id"])) if spoken(item, words)]):
         return "", None
     once = {item["name"]: item for item in mine if "uses" in item["data"]}
-    used = ask(USED, f"The things: {'; '.join(once)}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(name, ensure_ascii=False) for name in (*once, "NOTHING"))) if once else ""
+    there = {other["name"]: other for other in (*scene.living, *scene.people()) if other["id"] != one["id"]}
+    names = lambda some: " | ".join(json.dumps(name, ensure_ascii=False) for name in some)
+    used, _, whom = ask(USED, f"There: {'; '.join(there) or 'nobody'}\nThe things: {'; '.join(once)}\nBefore: {' '.join(scene.last.split()[-60:])}\nWhat they do: {words}\nAnswer:",
+                        f'root ::= "NOTHING" | ({names(once)}) " | " ({names(("me", *there))})').partition(" | ") if once else ("", "", "")
     item = once.get(used) or max(mine, key=lambda item: len(said & set(re.findall(r"\w+", item["name"].lower()))))
     says = text(item)
     if used != item["name"]:
         return f"({one['name']} has the {item['name']}. What it does, and no more: {says})", None
-    use = {"item": item["id"], "name": item["name"], "heals": 0, "returns": 0}
+    on = there.get(whom, one)
+    use = {"item": item["id"], "name": item["name"], "on": on["id"], "heals": 0}
     if heals := HEALS.search(says):
         use["heals"] = mortal.roll(heals[1].replace(" ", ""))[0]
-    if returns := RETURNS.search(says):
-        use["returns"] = min(one["data"].get("spent", 0), one["body"]["pb"] * (2 if returns[1] else 1))
     left = item["data"]["uses"] - 1
-    came = f" It gives back {use['heals']} hit points." * bool(use["heals"])
-    return f"({one['name']} uses the {item['name']} now, and has {left or 'none'} left. It works, and there is nothing to roll for.{came} What it does, and no more: {says})", use
+    came = f" It gives {on['name']} back {use['heals']} hit points." * bool(use["heals"])
+    return f"({one['name']} uses the {item['name']}{f' on {whom}' if on is not one else ''} now, and has {left or 'none'} left. It works, and there is nothing to roll for.{came} What it does, and no more: {says})", use
 
 
 def _leave(world, item: dict, left: int) -> dict:
@@ -223,15 +226,15 @@ def fought(scene, one: dict, pieces: dict[str, int]) -> list[dict]:
 
 
 def spend(scene, use: dict) -> list[dict]:
-    """One use of it is gone, and what it did for the body counts."""
-    one, item = scene.actor, scene.world.thing(use["item"])
+    """One use of it is gone, and what it did for the body of a player's character counts."""
+    one, item = next((one for one in scene.living if one["id"] == use["on"]), None), scene.world.thing(use["item"])
     marks = [_leave(scene.world, item, item["data"]["uses"] - 1)]
-    if use["heals"]:
+    if one and use["heals"]:
         mortal.heal(one, use["heals"])
         marks.append({"type": "heal", "text": f"{one['name']} recovers {use['heals']}: {mortal.hp(one)} of {one['body']['hp']} HP"})
-    if use["returns"]:
-        one["data"]["spent"] -= use["returns"]
-        marks.append({"type": "heal", "text": f"+{use['returns']} {one['body']['pool']}"})
+    if one and (returns := RETURNS.search(text(item))) and (back := min(one["data"].get("spent", 0), one["body"]["pb"] * (2 if returns[1] else 1))):
+        one["data"]["spent"] -= back
+        marks.append({"type": "heal", "text": f"+{back} {one['body']['pool']}"})
     return marks
 
 
