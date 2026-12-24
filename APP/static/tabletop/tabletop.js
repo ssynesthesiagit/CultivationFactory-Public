@@ -126,6 +126,7 @@ const board = createBoard($("#ttViewport"), {
   onTokenPointerDown: (id, event) => onTokenPointerDown(id, event),
   onReady: () => app.state && renderTokens(),
   onView: () => phone?.markEdges(),
+  atRest: () => Boolean(app.state?.presentation?.terminal),
 }, {rightDragMeasures: true});
 phone = createPhone({app, board, actors: () => actors(), actorById: id => actorById(id), actingId: () => presentation()?.current_actor_id, isOwned: actor => isOwnedActor(actor), liveOf: actor => liveOf(actor),
   teamIndex: actor => teamIndex(actor), faceOf: actor => faceOf(actor), select: id => selectActor(id), hint: (...words) => hint(...words),
@@ -310,6 +311,7 @@ function applyViewerChange() {
     renderInspector();
     renderHighlights();
     renderActionBar();
+    phone.update();
     broadcastActors();
     renderPip();
     showThinking();

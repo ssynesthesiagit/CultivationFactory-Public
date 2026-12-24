@@ -1,7 +1,7 @@
 // Living areas. Each area is its true shape: the distance to the edge (squares, negative inside) drives the look, so a
 // circle is a circle. `under` lies on the ground beneath the creatures, `over` drifts above them. Colours are premultiplied;
 // alpha 0 adds light.
-import {LIT} from "./bake.js";
+import {LIT, ROOFED} from "./bake.js";
 export const AREA_V = `#version 300 es
 precision highp float;
 in vec2 corner; out vec2 at; uniform vec4 uBox; uniform vec4 uView;
@@ -13,6 +13,7 @@ in vec2 at; out vec4 o;
 uniform sampler2D uScene, uNoise, uOut; uniform vec2 uSize; uniform float uTime, uSeed, uShow; uniform int uKind;
 uniform vec4 uA, uB; uniform vec4 uOutBox; uniform vec3 uTone, uDeep; uniform vec4 uK; uniform float uSelf, uAbove; uniform sampler2D uHigh, uCrown; uniform vec4 uGrow;
 ${LIT}
+// the noise repeats every 1, so an angle reads it a whole number of times around (N*.15915); anything else tears where the circle closes
 float n(vec2 p){ return texture(uNoise,p).r; } float n2(vec2 p){ return texture(uNoise,p).g; }
 float sm(vec2 p){ return textureLod(uNoise,p,3.2).r; } float md(vec2 p){ return textureLod(uNoise,p,1.6).g; }   // the same noise without its fine grain
 float cell(vec2 p){ return texture(uNoise,p).b; } float crack(vec2 p){ return texture(uNoise,p).a; }
@@ -48,10 +49,10 @@ void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard;
   vec4 c=${kind}(at,dist(at),uTime)*keep; float a=clamp(c.a,0.,1.); vec3 r=max(c.rgb,0.); if(uSelf<.5&&a>.003){ vec3 k=r/a; r*=clamp(shine(vec3(.6),at)/.6,0.,2.); }
   vec3 b=${kind === "over" ? "vec3(.35)" : "shine(texture(uScene,at/uSize).rgb,at)"}*(1.-a);
   r=r/(1.+r*.10); o=vec4(sqrt(b*b+r)-b,a); }`;
-// The true border: a fine bright line with a soft glow inside it. Over crowns and roofs it is drawn once more.
-export const EDGE = HEAD + `uniform vec4 uEdge;
+// The true border: a fine bright line with a soft glow inside it. Over crowns it is drawn once more, over a house only as far as its roof lets one look in.
+export const EDGE = HEAD + `uniform vec4 uEdge; ${ROOFED}
 void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard; float d=dist(at), w=max(fwidth(d),.012), keep=max(seen(at),texture(uOut,(at-uOutBox.xy)/uOutBox.zw).g); if(uB.w<50.) keep*=1.-smoothstep(uB.w-.06,uB.w+.10,textureLod(uHigh,at/uSize,0.).r); if(d>.3||d<-1.4) discard; keep*=grown(at)*(uGrow.w<0.?uGrow.w*uGrow.w:1.);
-  float line=smoothstep(w*1.0+.012,.008,abs(d+.02)), glow=exp(min(d,0.)*3.6)*step(d,.0)*.20, dark=smoothstep(.13,.02,abs(d+.02))*.30; if(uAbove>.5) keep*=smoothstep(.05,.5,texture(uCrown,at/uSize).a);
+  float line=smoothstep(w*1.0+.012,.008,abs(d+.02)), glow=exp(min(d,0.)*3.6)*step(d,.0)*.20, dark=smoothstep(.13,.02,abs(d+.02))*.30; if(uAbove>.5) keep*=smoothstep(.05,.5,texture(uCrown,at/uSize).a)*(texture(uHouse,at/uSize).r>0.?1.-roofed(at):1.);
   if(barred(at)>shape(at)) keep*=.5;   // where a wall or a tree cuts it off, the border is quieter
   float a=max(line*.85,max(glow,dark))*uEdge.a*keep; vec3 c=uEdge.rgb*max(line*.85,glow)*uEdge.a*keep; o=vec4(c,a); }`;
 
@@ -179,8 +180,8 @@ export const LOOKS = {
     vec4 under(vec2 p, float d, float t){ vec2 q=p-uA.xy; float R=max(uB.x,1.), r=length(q), a=atan(q.y,q.x), e=-d, in_=smoothstep(-.05,.25,e); int k=int(uK.x+.5); vec3 c=ground(p)*uTone*exp(-max(d,0.)*2.2)*.9; if(d>.6) return vec4(c*uK.y,0.);
       float fog=smoothstep(.35,.80,sm(p*.16+vec2(t*.013,uSeed))*.6+md(p*.27-vec2(t*.017,t*.01))*.45), v=fog*(k==0?.42:k==1?.22:k==2?.10:.40), rim=exp(-pow((e-.10)*3.2,2.))*.55; vec3 tone=uTone;
       if(k==0){ for(int i=0;i<3;i++){ float f=float(i); vec2 s=rot(2.2*(1.-exp(-r*.14))-t*(.10+.03*f)+f*2.1)*q; v+=smoothstep(.10,.0,abs(sm(s*.11+f*.31+vec2(t*.006))-.5))*.42; } }
-      if(k==1){ float ray=md(vec2(a*.95,t*.025+uSeed))*.6+sm(vec2(a*2.6,-t*.02))*.5; v+=smoothstep(.45,.85,ray)*.9*smoothstep(R,.2*R,r)+exp(-r*r*.5)*.8; }
-      if(k==2){ for(int i=0;i<2;i++){ float f=float(i), rad=R*(i==0?.86:.52), dir=i==0?1.:-1., wide=i==0?.62:.5, N=floor(6.283*rad/.72), u=(a+dir*t*.07)/6.283*N, id=floor(u); vec2 g=vec2(fract(u)-.5,(r-rad)/wide); float h=hash(vec2(id,f*7.)), h2=fract(h*17.), s=0.;
+      if(k==1){ float ray=md(vec2(a*.95493,t*.025+uSeed))*.6+sm(vec2(a*2.54648,-t*.02))*.5; v+=smoothstep(.45,.85,ray)*.9*smoothstep(R,.2*R,r)+exp(-r*r*.5)*.8; }
+      if(k==2){ for(int i=0;i<2;i++){ float f=float(i), rad=R*(i==0?.86:.52), dir=i==0?1.:-1., wide=i==0?.62:.5, N=floor(6.283*rad/.72), u=(a+dir*t*.07)/6.28318*N, id=mod(floor(u),N); vec2 g=vec2(fract(u)-.5,(r-rad)/wide); float h=hash(vec2(id,f*7.)), h2=fract(h*17.), s=0.;
           s=max(s,smoothstep(.055,.02,abs(g.x-(h-.5)*.2))*step(abs(g.y),.32)); s=max(s,smoothstep(.07,.02,abs(g.y-(h2-.5)*.4+g.x*(h-.5)))*step(abs(g.x),.30)); s=max(s,smoothstep(.07,.02,abs(g.y+.27*sign(h-.5)))*step(abs(g.x),.22)*step(.3,h2)); s=max(s,smoothstep(.06,.02,abs(length(g-vec2(0.,(h2-.5)*.3))-.16))*step(.6,h));
           v+=s*(1.7+.7*sin(t*1.4+h*20.)); v+=smoothstep(.040,.008,abs(abs(r-rad)-wide*.55))*1.5; } v+=smoothstep(.05,.01,abs(r-R*.30))*.9; }
       if(k==3){ v*=.5; for(int l=0;l<2;l++){ vec2 g=p*(l==0?1.1:2.6)+float(l)*3.1; vec2 id=floor(g); float h=hash(id), s=length(fract(g)-.5-vec2(h-.5,fract(h*9.)-.5)*.7); v+=step(.45,h)*(smoothstep(.05,.0,s)*2.6+.0035/(s*s+.004))*(.35+.65*pow(.5+.5*sin(t*(1.+h)+h*50.),2.)); } }
@@ -189,8 +190,8 @@ export const LOOKS = {
       vec4 o_=vec4(ground(p)*(1.-uK.z),1.)*in_*step(.01,uK.z)*uK.z; o_.rgb+=c*(1.-in_)*uK.y; o_.rgb+=tone*(v+rim+.04)*in_*uK.y; return o_; }`,
     over: `vec4 over(vec2 p, float d, float t){ if(d>.1) return vec4(0.); vec2 g=p*1.05+vec2(sin(t*.6+p.y)*.2,t*.28); vec2 id=floor(g); float s=hash(id), r=length(fract(g)-.5-vec2(s-.5,fract(s*7.)-.5)*.6); return vec4(uTone*(smoothstep(.05,.0,r)*2.2+.0016/(r*r+.004))*step(.72,s)*(.5+.5*sin(t*2.+s*40.))*uK.y*smoothstep(.1,-.4,d),0.); }`},
   wind: {reach: .8, under: `
-    float gust(vec2 p, float t){ vec2 q=p-uA.xy; bool round_=uKind==0||uKind==4||uKind>4||uKind==3; float x, y; if(round_){ float r=length(q); x=atan(q.y,q.x)*2.2-t*1.1+r*.35; y=r; } else { x=dot(q,uA.zw)-t*3.2; y=dot(q,vec2(-uA.w,uA.z)); }
-      float v=0.; for(int l=0;l<3;l++){ float f=float(l), z=(l==0?1.1:l==1?2.0:3.4); float row=y*z+(sm(vec2(x*.05,f*.3))-.5)*2.4, id=floor(row), h=hash(vec2(id,f*5.+uSeed)); float s=sm(vec2(x*.085*(1.+h)+h*7.,h)); v+=smoothstep(.52,.74,s)*smoothstep(.5,.05,abs(fract(row)-.5))*(l==0?.5:.4); } return v; }
+    float gust(vec2 p, float t){ vec2 q=p-uA.xy; bool round_=uKind==0||uKind==4||uKind>4||uKind==3; float x, y; if(round_){ float r=length(q); x=atan(q.y,q.x)*3.1831-t*1.6+r*.5; y=r; } else { x=dot(q,uA.zw)*1.6-t*5.; y=dot(q,vec2(-uA.w,uA.z)); }
+      float v=0.; for(int l=0;l<3;l++){ float f=float(l), z=(l==0?1.1:l==1?2.0:3.4); float row=y*z+(sm(vec2(x*.05,f*.3))-.5)*2.4, id=floor(row), h=hash(vec2(id,f*5.+uSeed)); float s=sm(vec2(x*.05*floor(1.+h*2.)+h*7.,h)); v+=smoothstep(.52,.74,s)*smoothstep(.5,.05,abs(fract(row)-.5))*(l==0?.5:.4); } return v; }
     vec4 under(vec2 p, float d, float t){ float in_=smoothstep(.25,-.55,d); if(in_<=0.) return vec4(0.); float g=gust(p,t), veil_=smoothstep(.35,.8,sm(p*.18+vec2(t*.05,0.)))*.14; vec4 c=vec4(0.,0.,0.,.07*in_); return lay(c,vec4(uTone,1.)*clamp(g*.62+veil_,0.,.9)*in_); }`,
     over: `vec4 over(vec2 p, float d, float t){ float g=gust(p+.4,t*1.15+5.); vec2 q=p*.9+uA.zw*0.; vec4 c=vec4(uTone,1.)*g*.34*smoothstep(.1,-.6,d); vec2 id=floor(q-vec2(t*1.4,t*.5)); float s=hash(id); vec2 o2=fract(q-vec2(t*1.4,t*.5))-.5-vec2(s-.5,fract(s*9.)-.5)*.6; float a=t*3.+s*9.; o2=rot(a)*o2; return lay(c,vec4(uDeep,1.)*smoothstep(1.,.7,length(o2/vec2(.10,.05)))*step(.86,s)*smoothstep(.0,-.5,d)*.9); }`},
   web: {reach: .4, under: `
@@ -243,7 +244,7 @@ void main(){ float t=uB.x, S=uB.y, fade=1.-t; vec2 q=at-uA.zw, dir=uA.zw-uA.xy; 
   else if(uBurst==4||uBurst==5){ vec2 p=at-uA.xy; float x=dot(p,dir), y=dot(p,vec2(-dir.y,dir.x)); if(uBurst==4){ float w=S*(.10+.05*sin(uTime*30.))*sin(3.1416*min(t*1.15,1.)); y+=(n(vec2(x*.12-uTime*.9,uB.z))-.5)*.35; float in_=smoothstep(-.1,.2,x)*smoothstep(L+.12,L-.1,x); c+=(hot*smoothstep(w,.0,abs(y))*2.+uTint*w*w*.6/(y*y+w*w*.6))*in_*(.8+.4*n(vec2(x*.3-uTime*2.,.5)))+hot*exp(-dot(q,q)*5.)*fade*1.2; }
     else { float k=min(t/.72,1.), h=k*L; vec2 m=vec2(x-h,y); float tail=smoothstep(h-1.7*S,h,x)*step(x,h); if(t<.74) c+=hot*exp(-dot(m,m)*38./(S*S))*2.4+uTint*tail*tail*smoothstep(.16*S*tail+.01,.0,abs(y+(n(vec2(x*.4,uTime))-.5)*.10))*1.3+uTint*exp(-dot(m,m)*5.)*.5; else { float z=(t-.74)/.26; c+=hot*exp(-r*r*9.)*(1.-z)*2.+uTint*smoothstep(.10,.0,abs(r-z*S*.9))*(1.-z)*1.2; } } }
   else if(uBurst==6){ float m=n(vec2(a*.4775,uB.z+r*.10)), R=S*(1.-pow(fade,3.))*(.72+.56*m), in_=smoothstep(R,R*.25,r)*fade*fade; c+=hot*smoothstep(.22+.16*fade,.0,abs(r-R))*fade*fade*(.6+1.9*m)+uTint*in_*(.3+1.6*n(at*.45+uB.z-dir*t*.3))+hot*exp(-r*r*5./(S*S))*pow(fade,3.)*1.8; }
-  else if(uBurst==7){ float R=S*(.35+.75*(1.-fade*fade)), k=n(vec2(a*.9,r*.3-t*.2)+uB.z); al=smoothstep(.42*S,.0,abs(r-R))*smoothstep(.25,.7,k)*fade*.75; c=vec3(.42,.36,.28)*al; }
+  else if(uBurst==7){ float R=S*(.35+.75*(1.-fade*fade)), k=n(vec2(a*.95493,r*.3-t*.2)+uB.z); al=smoothstep(.42*S,.0,abs(r-R))*smoothstep(.25,.7,k)*fade*.75; c=vec3(.42,.36,.28)*al; }
   else if(uBurst==9){ float R=S*.95, cellx=abs(fract(a/6.28318*14.+floor(r*7.)*.5)-.5); c+=uTint*(smoothstep(.07,.0,abs(r-R))*1.4+smoothstep(R,R*.6,r)*smoothstep(R*.35,R,r)*(.25+.5*smoothstep(.1,.0,cellx)))*fade; }
   else { float x=dot(q,dir), y=dot(q,vec2(-dir.y,dir.x)); y+=x*x*.25; c+=vec3(.55,.6,.65)*smoothstep(.05,.0,abs(y-.25))*smoothstep(.8,.0,abs(x-mix(-.8,1.,t)))*fade; }
   c=max(c,0.); al=max(al,1.-exp(-max(c.r,max(c.g,c.b))*1.1)); c/=1.+c*.22;   // what shines brightly also covers, so its colour holds in daylight

@@ -206,10 +206,12 @@ export const VEIL = `${FRAME} uniform sampler2D uMap; ${LIT}
 void main(){ o=veil(at,smoothstep(.97,.6,texture(uMap,at/uSize).a)); }`;
 // Crowns and roofs above the creatures; they thin out over anyone standing below. A roof opens for who is in its house,
 // a room that is seen from outside shows through it (uHome.x), and a house once seen keeps its roof out of the dark (uHome.y).
-export const CANOPY = `${FRAME} uniform sampler2D uMap, uHouse; uniform vec3 uUnder[32]; uniform int uCount; uniform float uFade[32]; uniform vec2 uHome[32]; ${LIT}
-void main(){ vec4 c=texture(uMap,at/uSize); if(c.a<.004) discard; int place=int(texture(uHouse,at/uSize).r*255.+.5), house=place&127; vec2 home=uHome[house]; float k=1.;
+export const ROOFED = `uniform sampler2D uHouse; uniform float uFade[32]; uniform vec2 uHome[32];
+float roofed(vec2 p){ int place=int(texture(uHouse,p/uSize).r*255.+.5), house=place&127; return uFade[house]*(place>127?1.-uHome[house].x*smoothstep(.65,1.,seen(p)):1.); }`;
+export const CANOPY = `${FRAME} uniform sampler2D uMap; uniform vec3 uUnder[32]; uniform int uCount; ${LIT} ${ROOFED}
+void main(){ vec4 c=texture(uMap,at/uSize); if(c.a<.004) discard; float k=1.;
   for(int i=0;i<uCount;i++) k=min(k,smoothstep(uUnder[i].z*.95,uUnder[i].z*1.9,length(at-uUnder[i].xy)));
-  c*=mix(.16,1.,k)*uFade[house]*(place>127?1.-home.x*smoothstep(.65,1.,seen(at)):1.); c.rgb=shine(c.rgb/max(c.a,.001),at)*c.a; vec4 v=veil(at,0.)*(1.-home.y); o=vec4(c.rgb*(1.-v.a)+v.rgb*c.a,c.a); }`;
+  c*=mix(.16,1.,k)*roofed(at); c.rgb=shine(c.rgb/max(c.a,.001),at)*c.a; vec4 v=veil(at,0.)*(1.-uHome[int(texture(uHouse,at/uSize).r*255.+.5)&127].y); o=vec4(c.rgb*(1.-v.a)+v.rgb*c.a,c.a); }`;
 
 // Things that can move, break or open: lit pictures with a soft shadow, many at once.
 export const THING_V = `#version 300 es

@@ -18,7 +18,6 @@ def rope(): return mat(tex="rough_wood", scale=3, tint=(1.4, 1.1, .7))
 def clay(c): return mat(tex="worn_rock_natural_01", scale=2, tint=tuple(q * 2.2 for q in c), rough=.35)
 def ring(n, r, a0=0.0): return [(r * cos(a0 + TAU * i / n), r * sin(a0 + TAU * i / n), a0 + TAU * i / n) for i in range(n)]
 def heap(n, step): return [(step * math.sqrt(i) * cos(i * 2.4), step * math.sqrt(i) * sin(i * 2.4), i) for i in range(n)]
-def cyl(r, h, m, at=None, sides=28, top=None): return lathe([(.0, 0), (r, 0), (r if top is None else top, h), (.0, h)], m, sides, at, smooth=False)
 def ball(r, m, at, squash=1.0): return lathe([(r * sin(pi * i / 10), r * squash * -cos(pi * i / 10)) for i in range(11)], m, 20, at)
 def post(x, y, h, r, m, y1=None, x1=None): return tube([(x, y, 0), (x if x1 is None else x1, y if y1 is None else y1, h)], r, m)
 def flat(sx, sy, color, z=.012, wave=.01): return sheet(lambda u, t: ((u - .5) * sx, (t - .5) * sy, z + wave * sin(u * 23) * sin(t * 17)), 60, 60, color)

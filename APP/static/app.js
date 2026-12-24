@@ -3717,7 +3717,6 @@ function renderCombatMatch() {
   renderCombatEvents();
   combatSetMobileTab(combatMobileTab);
   combatSetDiagnostic({
-    diagnostics: combatMatch.diagnostics,
     presentation_findings: state.findings,
     presentation_schema: state.schema,
     history_read_only: combatHistory?.read_only,

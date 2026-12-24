@@ -228,22 +228,26 @@ def test_writer_race_during_decision_discards_session_and_reacquires(tmp_path, m
         assert (combat._match_dir(mid) / name).read_bytes() == (ordinary._match_dir(mid) / name).read_bytes()
 
 
-def test_a_step_stopped_halfway_is_finished_before_the_seat_goes_on(tmp_path):
+def test_a_step_stopped_halfway_is_dropped_and_chosen_again(tmp_path):
     combat, table, mid, ai = boundary(tmp_path)
     session = combat._load_session(mid)
+    saved = [combat._match_dir(mid) / name for name in ("Journal.ndjson", "ControllerJournal.ndjson")]
+    before = [path.read_bytes() for path in saved]
     choice = combat.controller.choose_primary_action(combat.ai_decision_context(session))
     with stopped_halfway():
         session.execute_controller_choice(choice, controller=combat.controller, policy_library=combat.policies)
+    assert all(path.read_bytes() != old for path, old in zip(saved, before))
     fresh = CombatService(ROOT, tmp_path)
     table = TabletopService(fresh, tmp_path)
-    runner = SeatRunner(table, background=False)
-    try:
-        runner.drive(mid)
-    except Exception as error:
-        pytest.fail(repr(getattr(error, "diagnostic", error)))
-    assert runner.status(mid)["acquisitions"] == 1
+    assert table.fights.session(mid).engine.state.state_version == session.engine.state.state_version
+    assert [path.read_bytes() for path in saved] == before
+    SeatRunner(table, background=False).drive(mid)
     assert table.state(mid)["menu"]["manual"]
     verified(fresh, mid)
+    # No step counts twice, and the numbers of the lines go on where the saved ones ended.
+    for path in saved:
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        assert [row["record_sequence"] for row in rows] == list(range(1, len(rows) + 1))
 
 
 def test_error_is_observable_does_not_retry_until_explicit_start(tmp_path, monkeypatch):

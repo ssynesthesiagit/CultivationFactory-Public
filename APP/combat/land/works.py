@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 from .nature import between, chambers
-from .parts import BUSY, PROPS, centre, corner, corners, fields, grow, heaps, house, huts, inside, lamps, patches, planks, road, shores, walkway
+from .parts import BUSY, PROPS, centre, corner, corners, fields, grow, hazards, heaps, house, huts, inside, lamps, patches, planks, road, shores, walkway
 from .rooms import furnish
 from .shapes import away, blob, normals, rectangle, ribbon, smooth, trace
 from .site import CLIFF, DATA, DRESS, LANE, PAVED, ROOM, SOLID, STANDING, START, WATER
@@ -234,7 +234,7 @@ def stage(s):
         s.wall([(inner, .5), (inner, 2)], look)
         s.wall([(inner, 4), (inner, deep + .5)], look)
         s.mark_rect(inner - 1.6, 1.8, inner + 1.6, 4.2, LANE)
-        s.ground(s.pick(s.place["floors"]), area=rectangle(a, .5, b, deep + .3))
+        s.ground(s.pick(s.place["floors"]), area=rectangle(a, .5, b, deep + .3), bit=PAVED)
         furnish(s, a + .5, 1, b - a - 1, deep - 1.1, kinds[k % len(kinds)], side)
     if not indoors:
         s.wall([(x0 - .5, .5), (x1 + .5, .5)], look)
@@ -243,6 +243,8 @@ def stage(s):
     pairs(s, s.place["stage_things"], [(x0 + 2.2, 3), (x1 - 2.2, 3)])
     if plan["centre"] != "none":
         centre(s, *s.middle, plan["centre"])
+    if indoors:
+        hazards(s)
     # Seats in blocks, a way between them.
     seat = s.place["seats"]
     dx, dy = seat["step"]
@@ -335,7 +337,6 @@ def canals(s):
             y = rng.uniform(.15, .85) * h
             if not s.near(x, y, 2.4, LANE):
                 s.put(name, x, y, rot=90, avoid=LANE | PAVED | STANDING, scale=row["wide"] / PROPS[name]["h"] * .8)
-    s.scatter(s.place["afloat"], .5, 3.4, lambda x, y: s.has(x, y, WATER) and not s.near(x, y, 1.2, LANE), STANDING | LANE | PAVED, (.9, 1.05), DRESS)
     if s.place.get("fields"):
         fields(s, s.place["fields"], 1 + w // 16)
     for bed in beds[:across]:   # posts and lanterns along the quays
@@ -344,7 +345,7 @@ def canals(s):
                 s.put(rng.choice(s.place["quay"]), x, y + rng.uniform(-.5, .5), rot=0, avoid=STANDING | LANE | START | WATER)
     corners(s, 3 + w // 10)
     lamps(s, s.lanes, 6, s.place.get("lamp", "stone_lantern"), 1.7)
-    shores(s)
+    shores(s, .5)
     grow(s, .9)
 
 
@@ -373,6 +374,7 @@ def aisles(s):
     s.ground(s.pick(s.place["court"]), area=rectangle(1.6, 1.6, w - 1.6, h - 1.6))
     shell(s, look, [round(h / 2)])
     kinds = [r["kind"] for r in plan["buildings"] for _ in range(r["count"])] or [row.get("room", "store")]
+    hazards(s)
     reach = DATA["centres"][plan["centre"]]["reach"]
     heart = plan["centre"] != "none" and [box for box in boxes if math.dist((box[2] + uw / 2, box[3] + uh / 2), s.middle) < max(uw, uh) * .62 + (reach > 2.2)]
     for i, j, x, y in boxes:
@@ -459,7 +461,7 @@ def ledges(s):
     for i in (0, 1):
         s.starts[i] = tuple(spots[i][:2])
     s.middle = tuple(max((spots[k] for k in rows[2] or rows[0]), key=lambda c: c[2] * c[3])[:2])
-    decks = {k for k in range(2, len(spots)) if row["cliff"] and (k in rows[0] or rng.random() < .5)}
+    decks = {k for k in range(2, len(spots)) if row["cliff"] and k in rows[0] or rng.random() < row["decks"]}
     side = {k: 1 if k in rows[0] else -1 if k in rows[1] else 0 for k in decks}   # the open side, a house stands on the other
     foot = lambda k: (spots[k][0], spots[k][1] + side.get(k, 0) * (spots[k][3] - 1.8))
     walk = []
@@ -533,6 +535,9 @@ def ledges(s):
         huts(s)
     corners(s, 2 + w // 20)
     lamps(s, s.lanes, 8, s.place.get("lamp", "stone_lantern"), 1.6)
+    shores(s)
+    for x, y, a, b in (spots[k] for k in decks):   # nothing grows on boards
+        s.mark_rect(x - a, y - b, x + a, y + b, PAVED)
     grow(s, 1.2)
 
 
@@ -583,9 +588,11 @@ def floors(s):
         spot = plan["clutter"] and s.open_spot(1.2, x + a / 2, mid, spread=a / 2 - 2)
         if spot:
             corner(s, plan["clutter"][k % len(plan["clutter"])], *spot, 1.4)
+    hazards(s)
     for one, two in zip(boxes, boxes[1:]):
         for y in stairs:
             s.ground(s.place["boards"], area=rectangle(one[0] + wide - .5, y - 1, two[0] + .5, y + 1), bit=PAVED)
             s.put("marble_steps", (one[0] + wide + two[0]) / 2, y, rot=90, scale=.9, avoid=0, mark=DRESS)
     lamps(s, s.lanes, 7, s.place["lamp"], 1.6)
     s.cluster(s.place["litter"], w / 2, top / 2, w * .4, w // 8, STANDING)
+    heaps(s, s.place["litter"], w // 5)

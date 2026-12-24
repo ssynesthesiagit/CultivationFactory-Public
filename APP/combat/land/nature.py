@@ -64,8 +64,8 @@ def pools(s):
     else:
         level = sorted(noise.at(x + .5, y + .5, size) for x in range(s.w) for y in range(s.h))[int(s.w * s.h * (1 - row["share"]))]
         reach = DATA["centres"][s.plan["centre"]]["reach"]
-        dry = s.lanes[:1] if liquid == "water" else s.lanes
-        field = lambda x, y: min(clear(x, y), (noise.at(x, y, size) - level) * size * 2.2, min(away(line, x, y) for line in dry) - 2.2, math.dist((x, y), s.middle) - reach - 1.5)
+        dry = s.lanes[:row.get("dry", 1)] if liquid == "water" else s.lanes
+        field = lambda x, y: min(clear(x, y), (noise.at(x, y, size) - level) * size * 2.2, min((away(line, x, y) for line in dry), default=99) - 2.2, math.dist((x, y), s.middle) - reach - 1.5)
     lake(s, field, liquid)
     if liquid == "water":
         for line in s.lanes:
@@ -265,7 +265,7 @@ def cave(s):
     if (plan["water"] == "pond" or liquid != "water") and not great:
         for x, y, u, v in ([kept.pop(0)] if kept else []) + ([spots[rng.choice(rows[0] + rows[1])]] if liquid != "water" or not kept else []):
             pond(s, x, y + (0 if (x, y) in kept else rng.choice((-1, 1)) * v * .45), u * .55, v * .45, liquid)
-    for k, (x, y, u, v) in enumerate(kept[:6] if plan["clutter"] else ()):   # every side chamber holds something
+    for k, (x, y, u, v) in enumerate((spots[2:] if great else kept)[:6] if plan["clutter"] else ()):   # every side chamber holds something
         spot = s.open_spot(1.2, x, y, BUSY, 60, max(u, v))
         if spot:
             corner(s, plan["clutter"][k % len(plan["clutter"])], *spot, 1.8)
@@ -274,7 +274,7 @@ def cave(s):
             track(s, line)
     for loop in [hall, *isles]:
         feet(s, loop, s.place["rocks"], .8)
-    corners(s, 1 + s.w // 24)
+    corners(s, 2 + s.w // 16)
     lamps(s, s.lanes, 9, s.place.get("lamp", "standing_torch"), 1.7)
     shores(s)
     grow(s)
@@ -339,4 +339,3 @@ def isles(s):
     lamps(s, s.lanes, 9, s.place.get("lamp", "stone_lantern"), 1.8)
     shores(s)
     grow(s, 1.3)
-    s.scatter(s.place.get("afloat", {}), .05, 4, lambda x, y: s.has(x, y, WATER) and not s.near(x, y, 1.6, LANE | SOLID | PAVED), STANDING | LANE, (.8, 1.2), DRESS)

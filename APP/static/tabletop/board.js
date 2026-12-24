@@ -94,7 +94,7 @@ export function initials(name) {
 }
 
 
-// Optional handlers: onView(), whenever the view moves; onReady(), when the painted battlefield is first shown.
+// Optional handlers: onView(), whenever the view moves; atRest(), true once the fight is over: weather and areas stand still; onReady(), when the painted battlefield is first shown.
 // options.rightDragMeasures (default false): when true, a right-button press is left to the map ruler
 // (ruler.js) and never pans the board. The table sets it; the map editor has no ruler, so right-drag still pans there.
 export function createBoard(viewport, handlers = {}, options = {}) {
@@ -105,7 +105,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   const layer = (name, tag = "svg") => tag === "svg" ? svg("svg", {class: `tt-layer ${name}`, preserveAspectRatio: "none"}, board) : el(tag, name, board);
   const ruleSvg = layer("tt-terrain"), hatchSvg = layer("tt-zone-lines"), markSvg = layer("tt-marks"), rememberedSvg = layer("tt-remembered-layer");
   const objectLayer = layer("tt-tokens tt-objects", "div"), tokenLayer = layer("tt-tokens", "div");
-  const over = el("canvas", "tt-scene", board);
+  const over = el("canvas", "tt-scene", board), air = el("canvas", "tt-scene", board);   // air: rain, snow and mist
   const roofMarkSvg = layer("tt-marks tt-roof-marks"), highLayer = layer("tt-tokens tt-tokens-high", "div");
   const zoneLabels = layer("tt-zone-labels", "div"), fx = layer("tt-fx", "div"), draftSvg = layer("tt-draft");
 
@@ -119,7 +119,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   let closedRoofTops = new Map();
   let solid = new Set();      // "x,y" squares filled by rock, masonry or a trunk: an area ends at them without a hole
   let baked = "[]", litLamps = [], aim = null;
-  const scene = createSceneView(under, over, {cell: CELL, live: liveScene, ready: () => { drawThings(); handlers.onReady?.(); }});
+  const scene = createSceneView(under, over, air, {cell: CELL, live: liveScene, ready: () => { drawThings(); handlers.onReady?.(); }});
 
   // Where a token stands on the screen this very moment, in squares; the browser glides its node along the same path.
   function standing(entry) {
@@ -147,7 +147,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       const [x, y] = standing(source);
       shifts.push([id, [x - source.data.x, y - source.data.y]]);
     }
-    return {moving, creatures, lamps, shifts};
+    return {moving, rest: handlers.atRest?.(), creatures, lamps, shifts};
   }
 
   function displayedCreature(entry) {
@@ -188,11 +188,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       // own outline, so a perceived one stays on top as a marker (object-presentation.js); a hidden door never
       // qualifies, so fog is never lifted. A perceived creature also stays crisp when the viewer looks in through a
       // door. Neither overrides data.hidden from server perception.
-      const marker = under && doorMarkerAboveRoof(data);
-      if (node.classList.contains("is-roof-marker") !== marker) {
-        node.classList.toggle("is-roof-marker", marker);
-        showMarker(entry, marker);
-      }
+      const marker = doorMarkerAboveRoof(data) && roofRegions.some((r,i) => opacities[i] === 1 && belowRoof(r, displayed, map.roofs));   // under a see-through roof the door itself is seen
+      const stands = marker && (data.open ? "open" : "shut");
+      if ((entry.marker || false) !== stands) { entry.marker = stands; node.classList.toggle("is-roof-marker", marker); showMarker(entry, marker); }
       const perceived = !data.object && !data.item && !roofView.gm && roofView.seen && !data.hidden;
       const high = !data.object && !data.item && (creatureHeightFt(displayed) >= HIGH_FT || onRoof(map, displayed));
       entry.above = high && !under;
@@ -209,7 +207,8 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     face.style.background = prop ? `url("${pictureOf(`props/${prop.files[0].file}.webp`)}") top / 100% 200%` : "";
     const {x, y} = entry.data, house = prop && roofRegions.find(r => r.inside.has(`${x},${y}`));
     const out = house && [[0, 1], [0, -1], [1, 0], [-1, 0]].find(([dx, dy]) => !house.inside.has(`${x + dx},${y + dy}`));
-    face.style.transform = prop ? `translate(${(out || [0, 0]).map(v => `${v * .45 * CELL}px`)}) rotate(${Number(entry.data.rotation) || 0}deg)` : "";
+    const turn = Number(entry.data.rotation) || 0, c = Math.cos(turn * Math.PI / 180) / 2, s = Math.sin(turn * Math.PI / 180) / 2, swung = entry.data.open ? [-c - s, c - s] : [0, 0];   // as the leaf below it swings (scene/map.js)
+    face.style.transform = prop ? `translate(${swung.map((v, i) => `${(v + (out || [0, 0])[i] * .45) * CELL}px`)}) rotate(${turn + (entry.data.open ? 90 : 0)}deg)` : "";
   }
 
   // The rules laid over the picture as tinted squares: movement, hazards, cover, walls.
@@ -1212,6 +1211,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     zoomBy(Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY);
   }, {passive: false});
   viewport.addEventListener("contextmenu", event => event.preventDefault());
+  viewport.addEventListener("pointermove", scene.wake);
   viewport.addEventListener("pointerdown", event => {
     if (handlers.onPointerDown?.(event, cellAt(event.clientX, event.clientY, {continuous: true})) === true) return;
     // With the ruler on the table, the right button measures (ruler.js) or opens the browser menu and

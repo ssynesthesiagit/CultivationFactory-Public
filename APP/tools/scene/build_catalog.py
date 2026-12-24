@@ -55,5 +55,5 @@ taken = sorted({g["src"] for g in SRC.values()} - {"clouds"} | {p["from"] for p 
 own = sorted(p["label"] for p in ROWS if "script" in p)
 (OUT / "SOURCES.md").write_text("# Where the scene pictures come from\n\nPoly Haven, licence CC0 (free for any use):\n\n"
     + "".join(f"- {name}: https://polyhaven.com/a/{name}\n" for name in taken)
-    + "\nOur own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:\n\n" + "".join(f"- {label}\n" for label in own))
+    + "\nOur own models, made by APP/tools/scene/models.py, models_places.py and models_trades.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:\n\n" + "".join(f"- {label}\n" for label in own))
 print({k: len(v) for k, v in catalog.items()}, round(sum(f.stat().st_size for f in OUT.rglob("*.webp")) / 1e6, 1), "MB")

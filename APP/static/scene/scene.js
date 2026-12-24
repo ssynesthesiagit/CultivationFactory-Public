@@ -21,12 +21,12 @@ const key = (x, y) => x + y * 4096;
 const spread = (points, i) => { const v = points.map(p => p[i]); return [Math.min(...v), Math.max(...v)]; };
 const linear = hex => [1, 3, 5].map(i => (parseInt((hex.length < 7 ? hex.replace(/\w/g, "$&$&") : hex).slice(i, i + 2), 16) / 255) ** 2);
 
-export function createScene(under, over, {base = "/static/scene/", catalog, pxPerSquare = 128, budget = 11e6, lost = () => {}} = {}) {
+export function createScene(under, over, air, {base = "/static/scene/", catalog, pxPerSquare = 128, budget = 11e6, lost = () => {}} = {}) {
   const canvas = new OffscreenCanvas(2, 2);
   canvas.addEventListener("webglcontextlost", lost, {once: true});
   const gl = canvas.getContext("webgl2", {alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: "low-power"});
   gl.getExtension("EXT_color_buffer_float"); gl.getExtension("EXT_color_buffer_half_float");   // some phones only have the second
-  const show = [under, over].map(c => c.getContext("bitmaprenderer"));
+  const show = [under, over, air].map(c => c.getContext("bitmaprenderer"));
   const ground = Object.fromEntries(catalog.ground.map(g => [g.id, g])), props = Object.fromEntries([...catalog.props, ...catalog.walls].map(p => [p.id, p]));
   const roofs = Object.fromEntries(catalog.roofs.map(p => [p.id, p])), corners = gl.createBuffer(), programs = new Map();
   gl.bindBuffer(gl.ARRAY_BUFFER, corners);
@@ -196,6 +196,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     drop(diff, relief, mask, color, normal, ...[...sheets.values()].flat());
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     if (!map || marks === shut || map.width !== width || map.height !== height || map.ground !== next.ground) wipe(next);
+    if (!WEATHERS[next.weather]) show[2].transferFromImageBitmap(null);
     map = next; fades = [1, ...fields.filter(f => f.house).map((f, i) => fades[i + 1] ?? 1)];
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     return {px, fetched: t1 - t0, painted: performance.now() - t1, bytes: W * H * 4 * 2 * 4 / 3};
@@ -316,7 +317,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     moveLamps(sources);
   }
   function moveLamps(sources) {
-    const list = sources.slice(0, 24);
+    const list = [...sources].sort((a, b) => b.reach - a.reach).slice(0, 24);   // the furthest-reaching ones, if there are more
     lamps.count = list.length;
     if (list.length) { lamps.at = list.flatMap(l => [l.x, l.y, l.reach, l.full]); lamps.color = list.flatMap(l => linear(l.color || "#fff1c4")); }
   }
@@ -472,15 +473,19 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     stamp(kind, [to[0] - m, to[1] - m, to[0] + m, to[1] + m], {uKind: 0, uA: [...to, ...d > .1 ? [x / d, y / d] : [Math.cos(turn), Math.sin(turn)]], uB: [size * .75, 0, 0, 99], uSeed: Math.random(), uOut: open, uOutBox: [0, 0, 1, 1]}, {rays, drops});
   }
   const alive = time => bursts.length > 0 || leaving.length > 0 || areas.some(a => !(time - a.had.born > BIRTH * pace(a.look))) || performance.now() / 1000 < easing + .1 || sight.from !== sight.to && (sight.since === null || time - sight.since < .28);
-  const moving = () => areas.length > 0 || Boolean(WEATHERS[map?.weather]);
+  // What moves by itself, and how many milliseconds may pass between two pictures of it: "all" the scene, or only the "air" (mist drifts slowly).
+  const moving = () => areas.length ? {what: "all", every: 30} : WEATHERS[map?.weather] ? {what: "air", every: map.weather === "mist" ? 60 : 30} : null;
 
-  // view = {x, y, w, h}: the squares the canvases show; pixels = [w, h] of both canvases; time in seconds.
-  function draw(view, pixels, time) {
+  // view = {x, y, w, h}: the squares the canvases show; pixels = [w, h] of the canvases; time in seconds; what = "air": only the weather, which lies on a sheet of its own.
+  function draw(view, pixels, time, what = "all") {
     if (!map) return;
     const [w, h] = pixels, size = [map.width, map.height], uView = [view.x, view.y, 1 / view.w, 1 / view.h], all = [0, 0, ...size];
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     sight.since ??= time;
     const flow = Math.min((time - sight.since) / .26, 1), shared = {uNoise: noise, uSize: size, uView, uSeenA: sight.from, uSeenB: sight.to, uSeenMix: flow * flow * (3 - 2 * flow), uKnown: sight.known, uLevel: lamps.level, uLamp: lamps.at, uLampC: lamps.color.map(v => v * (sun.lamp || 1)), uLamps: lamps.count};
+    const clear = () => { gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }, put = k => show[k].transferFromImageBitmap(canvas.transferToImageBitmap());
+    if (WEATHERS[map.weather]) { clear(); use("weather", AREA_V, WEATHER, {...shared, uHouse: houses, uFade: fades, uBox: all, uTime: time, uWeather: WEATHERS[map.weather]}); quad(); put(2); }
+    if (what === "air") return;
     leaving = leaving.filter(had => { if (!had.gone) { had.gone = time; const {row} = had; if (row.leaves) stamp(row.leaves, had.box.map((v, i) => v + row.shift[i % 2]), {uOut: had.out, uOutBox: had.outBox.map((v, i) => v + (row.shift[i] || 0)), ...row.values, uA: row.values.uA.map((v, i) => v + (row.shift[i] || 0))}); } if (time - had.gone < DEATH * pace(had.row.look)) return true; drop(had.out); return false; });
     for (const a of areas) a.had.born ??= time;
     const shows = [...leaving.map(had => ({...had.row, had, fade: 1 - (time - had.gone) / DEATH / pace(had.row.look), grow: -1 + (time - had.gone) / DEATH / pace(had.row.look)})), ...areas.map(a => ({...a, fade: Math.min((time - a.had.born) / BIRTH / pace(a.look), 1), grow: Math.min((time - a.had.born) / BIRTH / pace(a.look), 1)}))].map(a => ({...a, box: a.had.box.map((v, i) => v + a.shift[i % 2])})).filter(a => a.box[0] < view.x + view.w && a.box[2] > view.x && a.box[1] < view.y + view.h && a.box[3] > view.y);
@@ -491,7 +496,7 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
     };
     bursts = bursts.filter(b => { b.start ??= time + b.wait / 1000; if (b.mark && time >= b.start) { spot(b); delete b.mark; } return time < b.start + b.ms / 1000; });
     ["under", "over"].forEach((side, k) => {
-      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      clear();
       if (!k) { use("show", AREA_V, SHOW, {...shared, uMap: still, uMarks: marks, uBox: all, uGrid: grid}); quad(); }
       for (const a of shows) if (!a.above) area(a, a.look + side, null);
       if (!k) {
@@ -502,14 +507,13 @@ export function createScene(under, over, {base = "/static/scene/", catalog, pxPe
         const near = creatures.slice(0, 32);
         use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0], uCount: near.length, uFade: fades, uHome: homes}); quad();
         for (const a of shows) if (a.above) { area(a, a.look + "under", null); area(a, a.look + "over", null); if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 0}); }
-          else if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 1});
+          else if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 1, uHouse: houses, uFade: fades, uHome: homes});
         for (const b of bursts) if (time >= b.start) {
           const m = b.size * 1.7 + .5, box = [Math.min(b.from[0], b.to[0]) - m, Math.min(b.from[1], b.to[1]) - m, Math.max(b.from[0], b.to[0]) + m, Math.max(b.from[1], b.to[1]) + m];
           use("burst", AREA_V, BURST, {uNoise: noise, uView, uBox: box, uA: [...b.from, ...b.to], uB: [(time - b.start) / b.ms * 1000, b.size, b.seed, 0], uTint: linear(b.tint).map(v => v * 1.4), uBurst: BURSTS[b.kind], uTime: time}); quad();
         }
       }
-      if (k && WEATHERS[map.weather]) { use("weather", AREA_V, WEATHER, {...shared, uHouse: houses, uFade: fades, uBox: all, uTime: time, uWeather: WEATHERS[map.weather]}); quad(); }
-      show[k].transferFromImageBitmap(canvas.transferToImageBitmap());
+      put(k);
     });
   }
   return {load, draw, burst, alive, moving, setAreas, setSight, setLight, moveLamps, gl,

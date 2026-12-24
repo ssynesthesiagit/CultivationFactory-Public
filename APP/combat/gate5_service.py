@@ -263,7 +263,7 @@ class CombatService:
         self._standalone_fights = None
         self.policies = PolicyLibrary(self.source_root, actor_policy=self._dao_policy_for_actor)
         self.persistence = Gate4Persistence(self.source_root, self.userdata_root,
-            policy_library=self.policies, engine_inputs=self._reconstructed_inputs)
+                                            engine_inputs=self._reconstructed_inputs)
         self.presenter = CombatPresentationProjector(self.source_root)
         self.ai_provider = ai_provider
         self.combat_root = self.userdata_root / "Combat"
@@ -3499,7 +3499,6 @@ class CombatService:
             "recent_events": [event.model_dump(mode="json") for event in session.engine.events[-40:]],
             "controller_records": self._controller_rows(session),
             "final_summary": self.final_summary(session.match_id, session=session) if state.terminal_result is not None else None,
-            "diagnostics": session.diagnostics,
         }
 
     def set_controller_mode(self, match_id: str, *, actor_id: str, controller_mode: str) -> dict[str, Any]:
@@ -4372,11 +4371,10 @@ class CombatService:
                     record = record.model_copy(update={"diagnostics": (*record.diagnostics, recovery)})
                 if selected.metadata.get('placement_picker') and executing_intent.placement_destination is None:
                     # The square must be on the intent before submit_intent writes
-                    # PREPARE: recovery replays that intent, so a square chosen
-                    # only during the live play would be lost or re-chosen after
-                    # a crash. Resolve it from the supplied answers on a clone
-                    # (the preview path, which also enumerates any later manual
-                    # checkpoint's menu), then play the resolved intent live.
+                    # PREPARE, so the saved step says where it went. Resolve it
+                    # from the supplied answers on a clone (the preview path, which
+                    # also enumerates any later manual checkpoint's menu), then
+                    # play the resolved intent live.
                     preplayed = True
                     try:
                         preplayed_result = self._run_preview(session, metadata, base_intent, reactions)

@@ -2,10 +2,6 @@
 
 Each case plays a real fight between two made-up characters and looks at the move that is chosen, not at its numbers.
 """
-import json
-import shutil
-from contextlib import contextmanager
-
 import pytest
 
 from combat import placement_menu
@@ -17,7 +13,7 @@ from combat.gate5_service import CombatService
 from combat.work_budget import WorkBudget
 from factory_authoring.aspect_dao import character_dao, controller_policy
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
-from tests.persistence_support import played_again, replays, stopped_halfway
+from tests.persistence_support import replays
 
 BESIDE = {"x": 4, "y": 6}
 FAR = {"x": 10, "y": 5}
@@ -212,42 +208,3 @@ def test_a_spent_work_budget_keeps_every_area_ability_and_every_square(tmp_path,
     assert all(c.metadata.get("placement_evaluation") for c in bounded.legal_candidates if c.metadata.get("placement_picker"))
     assert len(calls) <= len(roots) * (len(context.actors) + 1), "it looks no further after the budget is spent"
     assert exact(engine, roots[0], Position(x=FAR["x"] - 1, y=FAR["y"], z=0)) is not None
-
-
-def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_path, monkeypatch):
-    data = tmp_path / "interrupted"
-    combat, mid, session = fight(data, ["FIRE_TAL_FLAME_LASH"], foe_at={"x": 3, "y": 7})
-    thoughts = []
-
-    @contextmanager
-    def mood(value):
-        def cost(worth, costs):
-            thoughts.append(value)
-            return value
-        with monkeypatch.context() as patch:
-            patch.setattr(Worth, "cost", cost)
-            yield
-
-    with mood(-10000):
-        choice = combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))[0]
-        # The same save and the same written choice, without the interruption.
-        shutil.copytree(data, tmp_path / "normal")
-        normal_service = CombatService(ROOT, tmp_path / "normal")
-        normal = normal_service._load_session(mid)
-        normal.execute_controller_choice(choice, controller=normal_service.controller,
-                                         policy_library=normal_service.policies)
-        with stopped_halfway():
-            session.execute_controller_choice(choice, controller=combat.controller, policy_library=combat.policies)
-    journal = session.controller_journal_path
-    prepared = json.loads(journal.read_text().splitlines()[-1])
-    assert prepared["record_type"] == "CONTROLLER_PREPARE"
-    with mood(10000):
-        # The fighter would weigh the same moment differently now, and does not think again.
-        combat._derived.clear()
-        assert combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))[0].record != choice.record
-        thought = len(thoughts)
-        recovered = CombatService(ROOT, data)._load_session(mid)
-        assert replays(recovered) and played_again(recovered) == played_again(normal)
-        rows = [json.loads(line) for line in journal.read_text().splitlines()]
-        assert rows[-2] == prepared and rows[-1]["record_type"] == "CONTROLLER_COMMIT"
-        assert len(thoughts) == thought

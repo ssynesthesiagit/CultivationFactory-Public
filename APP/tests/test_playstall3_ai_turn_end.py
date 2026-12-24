@@ -99,7 +99,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
 
 def test_seat_runner_advances_and_ends_mastermind_turn_past_unseen_ally(tmp_path, monkeypatch):
     combat, table, mid = _setup_unseen_ally_search_state(tmp_path, monkeypatch)
-    # A move onto the square of an ally it cannot see is among its choices, and binds again for recovery.
+    # A move onto the square of an ally it cannot see is among its choices.
     session = combat._load_session(mid)
     context = combat.ai_decision_context(session, progress_guard=True)
     selected = next(c for c in combat._legal_candidates(session, knowledge_only=True)
@@ -107,7 +107,6 @@ def test_seat_runner_advances_and_ends_mastermind_turn_past_unseen_ally(tmp_path
     intent = combat.controller.choose_primary_action(context.model_copy(update={"legal_candidates": (selected,)})).intent
 
     assert session.engine.candidates_for_intent(intent) == (selected,)
-    assert session.engine.bind_recorded_move(intent, selected.model_dump(mode="json")) == selected
 
     providers = tmp_path / "providers.json"
     providers.write_text(json.dumps({"providers": []}), encoding="utf-8")

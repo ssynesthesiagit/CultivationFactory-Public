@@ -122,8 +122,14 @@ def lathe(profile, material, sides=40, at=None, power=None, lift=0.0, smooth=Tru
     for j in range(n - 1):
         for i in range(seg):
             f.append((j * seg + i, j * seg + (i + 1) % seg, (j + 1) * seg + (i + 1) % seg, (j + 1) * seg + i))
-    f.append(tuple(range(seg))[::-1]); f.append(tuple(range((n - 1) * seg, n * seg)))
+    if profile[0][1] == profile[-1][1] and profile[0][0] and profile[-1][0]:   # a ring: closed below, open in the middle
+        f += [((n - 1) * seg + i, (n - 1) * seg + (i + 1) % seg, (i + 1) % seg, i) for i in range(seg)]
+    else:
+        f.append(tuple(range(seg))[::-1]); f.append(tuple(range((n - 1) * seg, n * seg)))
     return add(v, f, material, smooth=smooth, at=at)
+
+
+def cyl(r, h, m, at=None, sides=28, top=None): return lathe([(.0, 0), (r, 0), (r if top is None else top, h), (.0, h)], m, sides, at, smooth=False)
 
 
 def tube(points, r, material, radii=None):
@@ -951,7 +957,7 @@ def workbench(rnd, v):
 
 def anvil(rnd, v):
     lathe([(.36, 0), (.33, .5)], mat(tex="chinese_cedar_bark", scale=.8, tint=(.8, .65, .5)), 20)
-    lathe([(.0, .5), (.33, .5)], mat(color=(.45, .32, .18)), 20)
+    cyl(.33, .01, mat(color=(.45, .32, .18)), place(z=.5), 20)
     i = IRON()
     box(.34, .2, .1, i, place(z=.5), .02); box(.2, .14, .12, i, place(z=.6), .02); box(.6, .22, .13, i, place(z=.72), .02)
     tube([(.28, 0, .79), (.42, 0, .8), (.6, 0, .82)], .07, i, [1, .8, .1])
@@ -1025,7 +1031,7 @@ def bench(rnd, v, stone=False):
 
 def drum(rnd, v):
     r = mat(tex="rough_wood", scale=1, tint=(1.5, .3, .22))
-    lathe([(.55, .35), (.68, .6), (.7, .8), (.68, 1.0), (.55, 1.25)], r, 48)
+    lathe([(.55, .35), (.68, .6), (.7, .8), (.68, 1.0), (.55, 1.23)], r, 48)
     lathe([(.0, 1.25), (.5, 1.25), (.57, 1.2)], mat(color=(.78, .68, .5), rough=.6), 48)
     for i in range(26):
         a = TAU * i / 26

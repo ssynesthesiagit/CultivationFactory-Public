@@ -126,13 +126,17 @@ class Site:
             return False
         for j, i in under:
             self.grid[j][i] |= (SOLID if look["solid"] else DRESS) if mark is None else mark
+        same = [p for p in self.props if p["id"] == look["id"]]   # the look whose nearest twin is furthest away
+        variant = max(range(len(look["files"])), key=lambda k: min((math.dist((p["x"], p["y"]), (x, y)) for p in same if p["variant"] == k), default=99) + self.rng.random())
         self.props.append({"id": look["id"], "x": round(min(self.w - .01, max(0, x)), 2), "y": round(min(self.h - .01, max(0, y)), 2), "rot": rot, "scale": round(scale, 2),
-                           "variant": self.rng.randrange(9)})
+                           "variant": variant})
         if look["id"] in DATA["glow"]:
             self.light(x, y, *DATA["glow"][look["id"]])
         return True
 
     def light(self, x, y, bright, color):
+        if any(l["color"] == color and l["bright_ft"] >= bright and math.dist((l["x"], l["y"]), (x, y)) < 3 for l in self.lights):   # a row of stoves is one light
+            return
         self.lights.append({"x": int(min(self.w - 1, max(0, x))), "y": int(min(self.h - 1, max(0, y))), "bright_ft": bright, "dim_ft": bright * 2, "color": color, "name": "Light"})
 
     def scatter(self, table, per, gap=0., where=None, avoid=STANDING, size=(.85, 1.15), mark=None, drift=6., box=None):

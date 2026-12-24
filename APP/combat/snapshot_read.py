@@ -11,13 +11,13 @@ class PresentationSession:
 
 
 def load(combat, match_id):
-    """The fight as it stands, or None while a step is being saved or has to be finished first (the ordinary load does it)."""
+    """The fight as it stands, or None while a step is being saved or an unfinished one has to be dropped first (the ordinary load does it)."""
     persistence = combat.persistence
     before = combat._fingerprint(match_id)
     store = Gate3MatchStore(persistence.userdata_root, match_id)
     _lock, genesis = persistence._load_lock_genesis(store)
-    records, trailing = store.read_journal()
-    if persistence._journal_needs_recovery(records, trailing):
+    records, unfinished = store.read_journal()
+    if unfinished:
         return None
     state, events, rolls, commanded = persistence.saved_position(store, genesis, records)
     engine = persistence._engine_from_loaded(state, events, rolls, commanded_cui_this_turn=commanded)

@@ -13,7 +13,7 @@ from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import models_places as models
+import models_trades as models
 
 DL, OUT, *ONLY = sys.argv[sys.argv.index("--") + 1:]
 DL, OUT = Path(DL), Path(OUT)
@@ -177,14 +177,17 @@ def fixed(a):
 
 
 def variants(spec):
-    """Yield the objects of each variant, in a scene that shows nothing else."""
-    if "script" in spec:
-        for v in range(spec.get("variants", 1)):
-            bpy.ops.wm.read_factory_settings(use_empty=True)
-            models.start(DL)
-            getattr(models, spec["script"])(random.Random(v * 77 + 5), v, **{k: fixed(a) for k, a in spec.get("args", {}).items()})
-            yield [o for o in bpy.context.scene.objects if o.type in ("MESH", "CURVE")]
-        return
+    """Yield the objects of each variant, in a scene that shows nothing else. A row may name both a download and further looks we build ourselves."""
+    if "from" in spec:
+        yield from picked(spec)
+    for v in range(spec.get("variants", 1) if "script" in spec else 0):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        models.start(DL)
+        getattr(models, spec["script"])(random.Random(v * 77 + 5), v, **{k: fixed(a) for k, a in spec.get("args", {}).items()})
+        yield [o for o in bpy.context.scene.objects if o.type in ("MESH", "CURVE")]
+
+
+def picked(spec):
     bpy.ops.wm.open_mainfile(filepath=str(DL / spec["from"] / f"{spec['from']}.blend"))
     allobj = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE")]
     for o in bpy.data.objects:
