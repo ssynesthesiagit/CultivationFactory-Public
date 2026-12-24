@@ -495,11 +495,6 @@ def area_previews(engine, actor, action, rows):
     return previews
 
 
-def choice_options(engine, intent, checkpoint, reactor_id, choice_id, context):
-    from .needle import option_spec
-    return option_spec(choice_id, context, CHOICE)
-
-
 def map_pick(engine, choice, context):
     if context.get('reaction_source_id') == CHOICE:
         import json

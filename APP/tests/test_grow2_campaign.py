@@ -293,7 +293,6 @@ def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):
     monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
         "owner_character_sheet": sheet(), "display_owner_character_sheet": sheet(),
         "sections": {"abilities_statistics": {"data": sheet()["ability_scores_and_statistics"]}}})
-    monkeypatch.setattr(app.state.character_creation, "recovery", lambda _: {})
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         headers = {"X-Foundry-Token": client.get("/api/session").json()["token"]}

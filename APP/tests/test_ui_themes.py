@@ -9,8 +9,7 @@
 - rules that set both a text and a background colour stay readable (4.5:1) in the dark styles.
 - review fixes (OPUSUI1f1): Reduce motion switches animations off (toasts stay readable), table/sheet/map editor
   text follows Text size, and the Settings contrast check covers small (faint) text for built-in and custom colours.
-- review fixes (OPUSUI1f3): a refused save is reported in Settings (not shown as saved), and hovered builder step hints
-  stay readable (and are part of the Settings contrast check).
+- review fixes (OPUSUI1f3): a refused save is reported in Settings (not shown as saved).
   Rendered versions of these checks are in test_ui_themes_browser.py (opt-in, CF_UI_BROWSER=1).
 """
 from __future__ import annotations
@@ -241,64 +240,3 @@ console.log(JSON.stringify(results));
     for name, case in out.items():
         for pair in ["faint/panel", "faint/bg", "muted/panel", "muted/bg", "muted/tile"]:
             assert case["ratios"][pair] >= 4.5, (name, pair, case)
-
-
-# ---------------------------------------------------------------- review fixes (OPUSUI1f2)
-def _rule_body(css: str, selector: str) -> dict[str, str]:
-    """Declarations of every rule naming `selector`; a later rule wins property by property, as in the cascade."""
-    return dict(d for s, b in rules(css) if selector in [x.strip() for x in s.split(",")] for d in declarations(b))
-
-
-@pytest.mark.parametrize("style", STYLES)
-def test_active_builder_step_hints_are_readable(style):
-    """Active-step hints (.75rem) inherit the step's accent fill; Night Lacquer's soft text was 3.24:1 on it."""
-    tokens = style_block(style)
-    css = (STATIC / "styles.css").read_text(encoding="utf-8")
-    fill = _resolve(_rule_body(css, ".owner-step.is-active")["background"], tokens, {}, tokens["--cf-bg"])
-    hint = _resolve(_rule_body(css, ".owner-step.is-active small")["color"], tokens, {}, fill)
-    assert fill == tokens["--cf-accent"]
-    assert _contrast(hint, fill) >= 4.5, (style, hint, fill, round(_contrast(hint, fill), 2))
-    assert ("on-accent-soft", "accent") in {(fg, bg) for fg, bg, _ in SETTINGS_PAIRS}
-
-
-@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
-def test_custom_colours_keep_active_step_hints_readable(tmp_path):
-    """Review counterexample: Night Lacquer with only Text = #909090 derived soft hint text #f1c8c0 (3.25:1 on the accent)."""
-    world = NODE_HARNESS[:NODE_HARNESS.index("const out = {};")]
-    script = world + r"""
-const results = {};
-for (const [name, style, custom] of [['textOnly', 'lacquer', { text: '#909090' }], ['redAccent', 'lacquer', { accent: '#c8402f' }],
-                                     ['orangeAccent', 'ember', { accent: '#e0823c' }], ['darkAccent', 'classic', { accent: '#1f5b47' }],
-                                     ['midAccent', 'celestial', { accent: '#3a7bd5' }]]) {
-  const w = makeWorld({ style, custom });
-  const t = w.A.tokens();
-  results[name] = { soft: t['on-accent-soft'], onAccent: w.A.contrast(t['on-accent'], t.accent),
-                    soft_ratio: w.A.contrast(t['on-accent-soft'], t.accent) };
-}
-console.log(JSON.stringify(results));
-"""
-    harness = tmp_path / "accent_hints.cjs"
-    harness.write_text(script, encoding="utf-8")
-    result = subprocess.run(["node", str(harness), str(STATIC / "themes.css"), str(STATIC / "appearance-boot.js"), "[]"],
-                            check=True, capture_output=True, text=True, timeout=30)
-    out = json.loads(result.stdout)
-    assert out["textOnly"]["soft"] != "#f1c8c0"
-    for name, case in out.items():
-        # A mid-tone accent can leave even button text below 4.5:1 (Settings reports that); hints are never worse.
-        assert case["soft_ratio"] >= min(4.5, case["onAccent"]), (name, case)
-        if name != "midAccent":
-            assert case["soft_ratio"] >= 4.5, (name, case)
-
-
-# ---------------------------------------------------------------- review fixes (OPUSUI1f3)
-@pytest.mark.parametrize("style", STYLES)
-def test_hovered_inactive_builder_step_hints_are_readable(style):
-    """Hovering an inactive step paints it --cf-tile; its .75rem faint hints were 4.22:1 on that in Night Lacquer."""
-    tokens = style_block(style)
-    css = (STATIC / "styles.css").read_text(encoding="utf-8")
-    fill = _resolve(_rule_body(css, ".owner-step:hover:not(:disabled)")["background"], tokens, {}, tokens["--cf-bg"])
-    hint = _resolve(_rule_body(css, ".owner-step:hover:not(:disabled):not(.is-active) small")["color"], tokens, {}, fill)
-    assert fill == tokens["--cf-tile"]
-    assert _contrast(hint, fill) >= 4.5, (style, hint, fill, round(_contrast(hint, fill), 2))
-    # Settings checks the same pair, so its all-clear covers this surface (and warns for custom colours).
-    assert (hint == tokens["--cf-muted"]) and ("muted", "tile") in {(fg, bg) for fg, bg, _ in SETTINGS_PAIRS}

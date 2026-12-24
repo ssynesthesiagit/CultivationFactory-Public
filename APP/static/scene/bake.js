@@ -103,7 +103,7 @@ void main(){ if(texture(uPic,uv).a<.35) discard; float h=uRise.x+texture(uSurf,u
 // 3. Light: sun from the upper left, shadows by walking towards it through the height map, darker corners, warm and cool tones.
 export const LIGHT = `#version 300 es
 precision highp float;
-in vec2 at; out vec4 o; uniform vec2 uSize; uniform sampler2D uColor, uNormal, uHeight, uNoise;
+in vec2 at; out vec4 o; uniform vec2 uSize; uniform sampler2D uColor, uNormal, uHeight, uNoise, uHouse;
 uniform float uCanopy; uniform vec3 uSun, uSky; uniform float uSlope; uniform vec2 uTo;
 void main(){
   vec2 p=at/uSize; vec4 c=texture(uColor,p); vec3 s=texture(uNormal,p).rgb;
@@ -118,10 +118,12 @@ void main(){
     hit=max(hit,smoothstep(-soft,soft*.35,k.g-z)*(uCanopy>0.?1.:smoothstep(.36,.5,z/max(k.g,.01))));
     lit=min(lit,1.-hit);
   }
+  // A room under a roof has its own even light: it is only looked at with the roof off.
+  float room=uCanopy>0.?0.:step(.5,texture(uHouse,p).r); lit=max(lit,room*.8);
   float occ=0.;
   for(int i=0;i<14;i++){ float a=float(i)*2.39996+jit*6.28, d=.07+1.15*pow(float(i)/14.,1.5); vec2 q=(at+vec2(cos(a),sin(a))*d)/uSize;
     vec2 k=textureLod(uHeight,q,0.).rg; float top=uCanopy>0.?k.g:max(k.r,0.); occ+=clamp((top-h)/(d*1.1+.14),0.,1.); 
-    if(uCanopy<=0.) occ+=clamp(k.g-h,0.,1.)*.22; }
+    if(uCanopy<=0.) occ+=clamp(k.g-h,0.,1.)*.22*(1.-room); }
   occ=exp(-occ/14.*1.9);
   vec2 n=(s.xy-.5)*2.*vec2(1.,-1.); vec3 N3=normalize(vec3(n,sqrt(max(.06,1.-dot(n,n)))));
   vec3 L=normalize(vec3(to,uSlope)); float d=max(dot(N3,L),0.)/L.z;
@@ -177,9 +179,9 @@ void main(){ vec3 c, r=vec3(.5); vec2 n; float h, d=F(at), a;
   else if(uKind==1){ ground(at,uSpan,c,r); h=built(at); a=smoothstep(.0,.03,d); n=(r.xy-.5)*vec2(1.,-1.); float lip=smoothstep(.30,.27,d); c*=mix(.92,1.12,lip)*mix(1.,.55,smoothstep(.025,.0,abs(d-.285))); }
   else { ground(at,uSpan,c,r); h=rock(at,r.z); vec2 e=vec2(.06,0.); n=-vec2(rock(at+e,r.z)-rock(at-e,r.z),rock(at+e.yx,r.z)-rock(at-e.yx,r.z))/.12*.34; n=n/(1.+length(n)*.62);
     a=smoothstep(uRise.x+.06,uRise.x+.26,h); float top=smoothstep(uRise.x+uRise.y*.62,uRise.x+uRise.y*.86,h), wide=log2(float(textureSize(uDiff,0).x)*.42/uSpan), grain=N(vec2(dot(at,vec2(.8,.6)),dot(at,vec2(-.6,.8))*3.)*.35+uSeed);
-    vec3 far=textureLod(uDiff,vec3(at/uSpan,uTex),wide).rgb*uTint; float grey=dot(far,vec3(.3,.59,.11));
-    vec3 worn=mix(far,vec3(grey),.35)*1.42+(c-far)*.55, face=mix(c,vec3(grey)*vec3(.95,.97,1.05),.4)*(1.15+.9*grain)*mix(1.45,.8,smoothstep(-.35,.35,dot(n,vec2(.78,.63))));   // the top is pale and worn, the face dark and broken
-    c=mix(face,worn,top); n+=(r.xy-.5)*vec2(1.,-1.)*mix(.9,.35,top); c=mix(c,c*vec3(.74,.88,.56),smoothstep(.56,.74,N(at*.13+.2))*top*.6); }
+    vec3 far=textureLod(uDiff,vec3(at/uSpan,uTex),wide).rgb*uTint; float grey=dot(far,vec3(.3,.59,.11)), pale=smoothstep(.26,.38,grey);   // snow needs no lightening and bears no moss
+    vec3 worn=mix(far,vec3(grey),.35)*mix(1.42,1.,pale)+(c-far)*.55, face=mix(c,vec3(grey)*vec3(.95,.97,1.05),.4)*(1.15+.9*grain)*mix(1.45,.8,smoothstep(-.35,.35,dot(n,vec2(.78,.63))));   // the top is pale and worn, the face dark and broken
+    c=mix(face,worn,top); n+=(r.xy-.5)*vec2(1.,-1.)*mix(.9,.35,top); c=mix(c,c*vec3(.74,.88,.56),smoothstep(.56,.74,N(at*.13+.2))*top*.6*(1.-pale)); }
   if(a<.02) discard;
   ${part === "paint" ? "oColor=vec4(c*a,a); oNormal=vec4((n*.5*vec2(1.,-1.)+.5)*a,uKind==0?a:0.,a);" : "oHigh=uCanopy>0.?vec4(0.,h,0.,1.):vec4(h,0.,0.,1.);"}
 }`;
@@ -202,11 +204,12 @@ void main(){ vec3 c=shine(texture(uMap,at/uSize).rgb,at); vec2 w=fwidth(at), g=a
   c=mix(c,mix(c+.09,c*.50,smoothstep(.10,.30,dot(c,vec3(.33)))),l*uGrid); o=vec4(c,1.); }`;
 export const VEIL = `${FRAME} uniform sampler2D uMap; ${LIT}
 void main(){ o=veil(at,smoothstep(.97,.6,texture(uMap,at/uSize).a)); }`;
-// Crowns and roofs above the creatures; they thin out over anyone standing below, a roof opens for who is in its house.
-export const CANOPY = `${FRAME} uniform sampler2D uMap, uHouse; uniform vec3 uUnder[32]; uniform int uCount; uniform float uFade[32]; ${LIT}
-void main(){ vec4 c=texture(uMap,at/uSize); if(c.a<.004) discard; int house=int(texture(uHouse,at/uSize).r*255.+.5); float k=1.;
+// Crowns and roofs above the creatures; they thin out over anyone standing below. A roof opens for who is in its house,
+// a room that is seen from outside shows through it (uHome.x), and a house once seen keeps its roof out of the dark (uHome.y).
+export const CANOPY = `${FRAME} uniform sampler2D uMap, uHouse; uniform vec3 uUnder[32]; uniform int uCount; uniform float uFade[32]; uniform vec2 uHome[32]; ${LIT}
+void main(){ vec4 c=texture(uMap,at/uSize); if(c.a<.004) discard; int place=int(texture(uHouse,at/uSize).r*255.+.5), house=place&127; vec2 home=uHome[house]; float k=1.;
   for(int i=0;i<uCount;i++) k=min(k,smoothstep(uUnder[i].z*.95,uUnder[i].z*1.9,length(at-uUnder[i].xy)));
-  c*=mix(.16,1.,k)*uFade[house]; c.rgb=shine(c.rgb/max(c.a,.001),at)*c.a; vec4 v=veil(at,0.); o=vec4(c.rgb*(1.-v.a)+v.rgb*c.a,c.a); }`;
+  c*=mix(.16,1.,k)*uFade[house]*(place>127?1.-home.x*smoothstep(.65,1.,seen(at)):1.); c.rgb=shine(c.rgb/max(c.a,.001),at)*c.a; vec4 v=veil(at,0.)*(1.-home.y); o=vec4(c.rgb*(1.-v.a)+v.rgb*c.a,c.a); }`;
 
 // Things that can move, break or open: lit pictures with a soft shadow, many at once.
 export const THING_V = `#version 300 es

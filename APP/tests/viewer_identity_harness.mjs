@@ -7,7 +7,7 @@ import {createBoard, initials, treeCells, CELL} from '../static/tabletop/board.j
 import {heightFeet, flightText} from '../static/tabletop/flight-ui.js';
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from '../static/tabletop/fog_view.js';
 import {isModelSeat, modelOwner, serverDriving} from '../static/tabletop/seats.js';
-import {centerlineTerrain, opacityGrid, perceivedCells, perceivedObjects, tokenHiddenByFog, tokenSensePresentation, wallCells} from '../static/tabletop/vision.js';
+import {centerlineTerrain, opacityGrid, perceivedCells, perceivedObjects, tokenHiddenByFog, tokenSensePresentation, placedWallCells, wallCells} from '../static/tabletop/vision.js';
 import {wallSightCells} from '../static/tabletop/zones.js';
 import {blockerSegments, visibilityPolygons} from '../static/tabletop/fog_polygon.js';
 import {emptyMemory, loadMemory, memoryKey} from '../static/tabletop/fog_memory.js';
@@ -51,7 +51,7 @@ export function actor(id, position, extra = {}) {
     defenses:[{defense_id:'defense:armor_class',value:12}], ...extra};
 }
 export const OUT = {x:20,y:15}, IN = {x:4,y:4};
-const village = JSON.parse(readFileSync(new URL('../combat/maps/builtin-willow-village-compound.json', import.meta.url), 'utf8'));
+const village = JSON.parse(readFileSync(new URL('./fixtures/maps/willow-village.json', import.meta.url), 'utf8'));
 export function tableState(roster, {matchId = 'match', sequence = 1, perception = null, map = village} = {}) {
   const width = map.width_squares ?? map.width, height = map.height_squares ?? map.height;
   return {last_sequence:sequence, items:[], objects:[], menu:null,
@@ -104,7 +104,7 @@ export function createTableHarness({viewId = 'view-one', storage = memoryStorage
     viewerStore, viewId, resolveViewerIdentity, isPrimaryFighter, mintViewId, isValidViewId,
     createViewerStore, DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers,
     modelOwner, isModelSeat, serverDriving, initials, treeCells, centerlineTerrain, opacityGrid, perceivedCells, perceivedObjects,
-    tokenHiddenByFog, tokenSensePresentation, wallCells, wallSightCells, blockerSegments, visibilityPolygons,
+    tokenHiddenByFog, tokenSensePresentation, placedWallCells, wallCells, wallSightCells, blockerSegments, visibilityPolygons,
     altitudeVisibilityPolygons, altitudeFogKey, viewerEye,
     tableObjectTokens, decisionChanged, retainMenuInspection, combineLightPayloads, compactStatePath,
     TEAM_HEX:{0:'#fff',1:'#000',2:'#aaa'}, enc:encodeURIComponent,

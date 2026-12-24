@@ -41,7 +41,7 @@ def test_real_ai_execution_refusal_is_readable_and_retryable(tmp_path):
     class RefusingSession:
         def __getattr__(self, name):
             return getattr(original, name)
-        def execute_controller_choice(self, *args, **kwargs):
+        def submit_intent(self, *args, **kwargs):
             raise error('GATE2_PASSAGE_NO_EXIT', 'No free space remains along this movement; choose a different move.',
                         phase='INTENT_VALIDATION', subsystem='GATE2_ENGINE',
                         recommended_action='Choose another move.', recovery=RecoveryDisposition.RETRY)

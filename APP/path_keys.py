@@ -25,8 +25,8 @@ ABILITY_NAMES = {
     "STR": "Strength", "DEX": "Dexterity", "CON": "Constitution",
     "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma",
 }
-# The creator's bounded choice that records one pick per Path ID.
-CHOICE_FIELD = "path_key_ability_by_path_id"
+
+
 BODY_REFINING = "tianxia.path.body_refining"
 _AUTHORITY = Path(__file__).resolve().parent / "non_aspect_authority" / "authority"
 
@@ -109,13 +109,6 @@ def checked(path_id: str, value: Any = None) -> str:
             details={"path_id": path_id, "key_ability": value, "options": list(options)}, status_code=409,
         )
     return code
-
-
-def proposal_key(rows, path_id: str) -> str:
-    """The key ability a Stage 2 proposal's path_acquisition row records for a Path."""
-    row = next((row for row in rows or () if isinstance(row, Mapping) and row.get("kind") == "path_acquisition"
-                and row.get("record_id") == path_id), {})
-    return checked(path_id, (row.get("parameters") or {}).get("key_ability"))
 
 
 def event_key(event: Mapping[str, Any]) -> str:

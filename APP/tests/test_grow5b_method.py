@@ -262,7 +262,6 @@ def test_http_preview_commit_sheet_reload_and_undo(tmp_path, monkeypatch):
     monkeypatch.setattr(app.state.character_sheets, "sheet", lambda _: {
         "owner_character_sheet": method_sheet(), "display_owner_character_sheet": method_sheet(),
         "sections": {"abilities_statistics": {"data": method_sheet()["ability_scores_and_statistics"]}}})
-    monkeypatch.setattr(app.state.character_creation, "recovery", lambda _: {})
     prefix = f"/api/tabletop/characters/{PID}/advancement"
     with TestClient(app) as client:
         headers = {"X-Foundry-Token": client.get("/api/session").json()["token"]}

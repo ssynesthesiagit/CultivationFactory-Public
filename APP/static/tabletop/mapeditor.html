@@ -8,6 +8,7 @@
   <title>Maps · Tianxia Character Foundry</title>
   <link rel="stylesheet" href="/static/tabletop/tabletop.css?v=tablelook1">
   <link rel="stylesheet" href="/static/tabletop/mapeditor.css?v=tablelook1">
+  <link rel="stylesheet" href="/static/tabletop/new-map.css">
 </head>
 <body class="tt-app me-app">
   <header class="tt-top">
@@ -22,6 +23,7 @@
     </label>
     <span id="meDirty" class="tt-sub"></span>
     <div class="tt-top-tools">
+      <button id="meMake" class="tt-tool" type="button" title="Describe a place or pick one, and get a finished map">Make a map…</button>
       <button id="meUndo" class="tt-tool" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
       <button id="meRedo" class="tt-tool" type="button" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
       <button id="meFit" class="tt-tool" type="button">Fit</button>

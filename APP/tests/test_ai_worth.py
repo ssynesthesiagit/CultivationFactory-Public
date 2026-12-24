@@ -225,6 +225,7 @@ def test_a_step_stopped_halfway_is_finished_with_the_choice_written_down(tmp_pat
     assert prepared["record_type"] == "CONTROLLER_PREPARE"
     with mood(10000):
         # The fighter would weigh the same moment differently now, and does not think again.
+        combat._derived.clear()
         assert combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))[0].record != choice.record
         thought = len(thoughts)
         recovered = CombatService(ROOT, data)._load_session(mid)

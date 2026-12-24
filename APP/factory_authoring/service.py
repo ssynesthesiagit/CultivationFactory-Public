@@ -4,8 +4,6 @@ import json
 import os
 import re
 import shutil
-import stat
-import secrets
 from collections.abc import Mapping
 from copy import deepcopy
 from pathlib import Path
@@ -18,6 +16,7 @@ from ai_provider.service import GM_TACTICAL_AUTHORING_PURPOSE, LOCAL_GM_AUTHORIN
 from non_aspect_authority.foundation_mechanics import has_acquired_foundation
 from non_aspect_authority.method_mechanics import has_acquired_method
 from character_sheet.service import CharacterSheetService
+from factory_authoring.immortal_art_mechanics import validate_immortal_action_candidate
 from factory_authoring.command4_actions import (
     Command4ActionProducer,
     _issue_authenticated_constructed_immortal_source,
@@ -118,6 +117,188 @@ def _advanced_system_state(value: Any, *, present_state: str, system: str) -> di
     if isinstance(value, dict) and value:
         return deepcopy(value)
     return {"state": "none", "source_backed": False, "reason": f"No {system} projection is present."}
+
+
+_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
+_LOCKED_SOURCE_FIELD = "unambiguous_locked_mechanics_source"
+_LOCKED_SOURCE_KEYS = frozenset({"path", "anchor", "sha256"})
+
+
+def _is_hash(value: Any) -> bool:
+    return isinstance(value, str) and bool(_HASH_RE.fullmatch(value))
+
+
+def _response_error(code: str, message: str, *, details: Any = None) -> FoundryError:
+    return FoundryError(code, message, details=details)
+
+
+def _locked_source_mapping(candidate: Mapping[str, Any]) -> dict[str, str] | None:
+    """Check the archive locator and packet ID shape before resolving ownership."""
+
+    needs_locked_source = _LOCKED_SOURCE_FIELD in (candidate.get("missing_fields") or [])
+    source = candidate.get("source")
+    if source is None:
+        if needs_locked_source:
+            raise _response_error(
+                "COMMAND4_LOCKED_SOURCE_INVALID",
+                "A locked-source candidate must carry one sealed source mapping.",
+                details={"record_id": candidate.get("record_id")},
+            )
+        return None
+    if not isinstance(source, Mapping) or set(source) != _LOCKED_SOURCE_KEYS:
+        raise _response_error(
+            "COMMAND4_LOCKED_SOURCE_INVALID",
+            "A locked source mapping must contain exactly path, anchor, and sha256.",
+            details={"record_id": candidate.get("record_id")},
+        )
+    path = source.get("path")
+    anchor = source.get("anchor")
+    digest = source.get("sha256")
+    source_path = Path(path) if isinstance(path, str) else None
+    if (
+        source_path is None
+        or not path.strip()
+        or source_path.is_absolute()
+        or ".." in source_path.parts
+        or not isinstance(anchor, str)
+        or not anchor.strip()
+        or not _is_hash(digest)
+    ):
+        raise _response_error(
+            "COMMAND4_LOCKED_SOURCE_INVALID",
+            "A sealed locked source mapping must use a relative path, nonblank anchor, and lower-case SHA-256.",
+            details={"record_id": candidate.get("record_id")},
+        )
+    packet_ids = candidate.get("source_packet_ids")
+    if needs_locked_source and (
+        not isinstance(packet_ids, list)
+        or not packet_ids
+        or any(not isinstance(packet_id, str) or not packet_id.strip() for packet_id in packet_ids)
+        or len(packet_ids) != len(set(packet_ids))
+    ):
+        raise _response_error(
+            "COMMAND4_LOCKED_SOURCE_INVALID",
+            "A locked source mapping must bind one or more unique nonblank source packet IDs.",
+            details={"record_id": candidate.get("record_id")},
+        )
+    return {"path": path, "anchor": anchor, "sha256": digest} if _LOCKED_SOURCE_FIELD in (candidate.get("missing_fields") or []) else None
+
+
+def _resolve_constructed_immortal_source_proof(
+    db: Database,
+    project_id: str,
+    candidate: Mapping[str, Any],
+    packets: Mapping[str, Mapping[str, Any]] | list[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Re-derive one Immortal Art binding and its exact creation packet proof.
+
+    The same proof is needed when the Factory workspace is first assembled and
+    when a detached Command 4 workspace is later consumed.  Keep the
+    validation here so neither caller can promote a copied binding dictionary
+    without rechecking the project-locked record and acquisition evidence.
+    """
+
+    record_id = candidate.get("record_id")
+    packet_ids = candidate.get("source_packet_ids")
+    if (
+        not isinstance(packet_ids, list)
+        or not packet_ids
+        or any(not isinstance(packet_id, str) or not packet_id.strip() for packet_id in packet_ids)
+        or len(packet_ids) != len(set(packet_ids))
+    ):
+        raise FoundryError(
+            "COMMAND4_IMMORTAL_ACQUISITION_MISMATCH",
+            "The Immortal Art must retain one or more unique creation packets.",
+            details={"record_id": record_id},
+        )
+
+    packet_by_id: dict[str, Mapping[str, Any]] = {}
+    if isinstance(packets, Mapping):
+        packet_by_id = {
+            str(packet_id): packet
+            for packet_id, packet in packets.items()
+            if isinstance(packet_id, str) and isinstance(packet, Mapping)
+        }
+    elif isinstance(packets, list):
+        for packet in packets:
+            if not isinstance(packet, Mapping):
+                continue
+            packet_id = packet.get("packet_id")
+            if not isinstance(packet_id, str) or not packet_id.strip():
+                continue
+            if packet_id in packet_by_id:
+                raise FoundryError(
+                    "COMMAND4_IMMORTAL_ACQUISITION_MISMATCH",
+                    "The Immortal Art creation packet registry contains a duplicate packet ID.",
+                    details={"record_id": record_id, "packet_id": packet_id},
+                )
+            packet_by_id[packet_id] = packet
+    else:
+        raise FoundryError(
+            "COMMAND4_IMMORTAL_ACQUISITION_MISMATCH",
+            "The Immortal Art creation packet registry is unavailable.",
+            details={"record_id": record_id},
+        )
+
+    # Keep the structural check adjacent to the authoritative validator.  A
+    # plausible path/hash on a card is never enough to enter this proof path.
+    _locked_source_mapping(candidate)
+    constructed = validate_immortal_action_candidate(db, project_id, candidate)
+    if not isinstance(constructed, Mapping):
+        raise FoundryError(
+            "COMMAND4_IMMORTAL_SOURCE_INVALID",
+            "The Immortal Art lacks a rederived project-locked source binding.",
+            details={"record_id": record_id},
+        )
+    source = constructed.get("source")
+    if not isinstance(source, Mapping):
+        raise FoundryError(
+            "COMMAND4_IMMORTAL_SOURCE_INVALID",
+            "The rederived Immortal Art source binding is malformed.",
+            details={"record_id": record_id},
+        )
+    for packet_id in packet_ids:
+        packet = packet_by_id.get(packet_id)
+        if (
+            not isinstance(packet, Mapping)
+            or packet.get("record_id") != record_id
+            or packet.get("record_hash") != candidate.get("record_hash")
+            or packet.get("advancement_kind") != "immortal_art_creation"
+        ):
+            raise FoundryError(
+                "COMMAND4_IMMORTAL_ACQUISITION_MISMATCH",
+                "The Immortal Art must retain its exact creation packet and record commitment.",
+                details={"record_id": record_id, "packet_id": packet_id},
+            )
+        evidence = packet.get("source_evidence")
+        if (
+            not isinstance(evidence, list)
+            or len(evidence) != 1
+            or not isinstance(evidence[0], Mapping)
+            or any(
+                evidence[0].get(key) != source[field]
+                for key, field in (
+                    ("source_path", "path"),
+                    ("source_hash", "sha256"),
+                    ("source_anchor", "anchor"),
+                )
+            )
+        ):
+            raise FoundryError(
+                "COMMAND4_IMMORTAL_ACQUISITION_MISMATCH",
+                "The creation packet must retain the Art's exact published-source identity.",
+                details={"record_id": record_id, "packet_id": packet_id},
+            )
+    return {
+        **deepcopy(dict(source)),
+        "project_id": project_id,
+        "source_packet_ids": list(packet_ids),
+        "constructed_immortal_source_binding": deepcopy(dict(constructed)),
+        "acquisition_packet_sha256": {
+            packet_id: sha256_json(packet_by_id[packet_id])
+            for packet_id in packet_ids
+        },
+    }
 
 
 class FactoryAuthoringWorkspaceService:
@@ -530,17 +711,6 @@ class FactoryAuthoringWorkspaceService:
                 "The selected source snapshot exceeds the bounded GM authoring request size.",
             )
         return system_message, prompt_text
-
-    @classmethod
-    def gm_tactical_contract(cls) -> dict[str, Any]:
-        """Expose the existing schema and wire purpose without duplicating them."""
-        return {
-            "purpose": _GM_AUTHORING_PURPOSE,
-            "response_schema_name": _GM_RESPONSE_SCHEMA_NAME,
-            "response_schema": deepcopy(_GM_RESPONSE_SCHEMA),
-            "response_schema_max_output_tokens": LOCAL_GM_AUTHORING_MAX_OUTPUT_TOKENS,
-            "max_request_bytes": 65_536,
-        }
 
     @classmethod
     def _actual_profile_from_response(
@@ -1169,8 +1339,7 @@ class FactoryAuthoringWorkspaceService:
             raise FoundryError("GM_AUTHORING_PROVIDER_INVALID", "GM tactical authoring requires the selected local provider or the Agent bridge.")
         snapshot = sheet_response.get("owner_character_sheet")
         source = self._selected_record_snapshot(project_id, int(project["revision"]), snapshot or {})
-        from character_creation.candidate_gm_authoring import CandidateGMAuthoringService
-        from factory_authoring.composite_controller import CompositeControllerAuthoring, _canonical_wire_bytes
+        from factory_authoring.composite_controller import CompositeControllerAuthoring, _canonical_wire_bytes, server_response
 
         prepared = CompositeControllerAuthoring(workspace_service=self).prepare(
             project_id,
@@ -1215,7 +1384,7 @@ class FactoryAuthoringWorkspaceService:
             if not isinstance(completion_sha256, str) or sha256_bytes(raw_response.encode("utf-8")) != completion_sha256:
                 raise FoundryError("GM_AUTHORING_PROVIDER_EVIDENCE_INVALID", "The provider completion hash does not match its composite response bytes.")
             validated = CompositeControllerAuthoring._validate_response(prepared, dict(parsed))
-            response, profile_extension = CandidateGMAuthoringService._server_response(
+            response, profile_extension = server_response(
                 prepared,
                 validated,
                 selected_record_ids=list(source["record_ids"]),
@@ -1838,8 +2007,6 @@ class FactoryAuthoringWorkspaceService:
                     "constructed_immortal_source_binding": deepcopy(binding),
                 }
                 try:
-                    from .command4_provider import _resolve_constructed_immortal_source_proof
-
                     proof = _resolve_constructed_immortal_source_proof(
                         self.db,
                         project["project_id"],

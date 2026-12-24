@@ -34,9 +34,8 @@
     ["muted", "bg", "Secondary text on the page background"],
     ["faint", "panel", "Small labels and hints on panels"],
     ["faint", "bg", "Small labels and hints on the page background"],
-    ["muted", "tile", "Hints under a builder step when the pointer is over it"],
+    ["muted", "tile", "Secondary text on tiles"],
     ["on-accent", "accent", "Button text on the accent colour"],
-    ["on-accent-soft", "accent", "Hints under the highlighted step on the accent colour"],
     ["accent-text", "panel", "Accent-coloured words on panels"],
     ["debuff-text", "debuff-bg", "Debuff labels (harmful conditions)"],
     ["buff-text", "buff-bg", "Buff labels (helpful effects)"]

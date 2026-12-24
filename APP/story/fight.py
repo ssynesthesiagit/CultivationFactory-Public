@@ -13,7 +13,7 @@ import re
 from . import arts, bets, days, great, mind, mortal, standing, treasures, war
 from .world import COUNT, DAY, listed
 
-BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
+BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
 CASES = (  # somebody's own words, and who fights whom with them, if anybody does
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan blocks the door with her sabre across her knees.", "I kick the stool from under her and go for her throat.", "me | Shen Lan | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu asks what happened to your hand.", "I tell him about the night I stabbed a man at the ferry.", ""),
@@ -32,6 +32,8 @@ CASES = (  # somebody's own words, and who fights whom with them, if anybody doe
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi have drawn on each other, and neither moves.", "I step in and cut at Brother Qi's wrist.", "me, Shen Lan | Brother Qi | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Nobody will say who took the knife.", "All three of them go for one another and I get out of the way.", "Shen Lan | Brother Qi, Cook Hu | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Twenty of your sect stand behind you, and thirty bandits come over the wall.", "We take our spears and run at them.", "me, twenty disciples | thirty bandits | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Two bailiffs with cudgels have shut the gate behind the three of you.", "We go at them together!", "me, Shen Lan, Brother Qi | two bailiffs with cudgels | blood"),
+    ("Cook Hu, Shen Lan", "Pirates come over the side with hooks. The dozen disciples on deck look at you.", "\"Kill them all!\"", "me, a dozen disciples | the pirates | blood"),
     ("Cook Hu, Shen Lan", "The bridge is empty in the rain.", "Two guards meet me there and draw on each other over a purse. I let them.", "the first guard | the second guard | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "The bandits stand in the yard with their cudgels up.", "I get over the wall before one of them can hit me.", ""),
     ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "Brother Qi | Shen Lan | bout"))
@@ -76,7 +78,7 @@ HURT = "{hurt}, on the side that won, {are} on the ground too, and alive, and {w
 DRAWN = "Both sides are spent, and neither could bring the other down. They have let go of each other, and nothing is settled."
 FELL = "The last of both sides went down in the same moment. Nobody has won, all of them lie there breathing, and nothing is settled."
 MANY = " Among so many, tell closely what is near {name}, and of the rest what they see of it between two breaths."
-COUNTS = {word: count for word, count in COUNT.items() if count > 1} | {"score": 20, "two hundred": 200, "three hundred": 300}
+COUNTS = {word: count for word, count in COUNT.items() if count > 1} | {"score": 20, "two dozen": 24, "dozens of": 36, "scores of": 60, "two hundred": 200, "three hundred": 300, "hundreds of": 300}
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
 PARTS = re.compile(r", (?:and )?| and | & ")
 CROWD = re.compile(rf"^(?:(?:the|some|an?|about|over|nearly|(?:band|troop|group|crowd) of) )*(\d+|{'|'.join(sorted(COUNTS, key=len, reverse=True))})(?:-\w+)? (?:other |more )?(.+)$", re.I)

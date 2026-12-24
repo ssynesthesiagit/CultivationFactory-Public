@@ -7,10 +7,6 @@ from copy import deepcopy
 import pytest
 
 from app.core import FoundryError, sha256_json
-from character_creation.custom_training_source_authority import (
-    build_custom_training_source_record,
-    normalize_custom_training_source,
-)
 from projector.service import ProjectionService
 from projector.v3_bridge import (
     _recorded_art_projection_rows,
@@ -230,71 +226,6 @@ def test_later_source_access_resolves_manuals_none_but_prior_source_cannot_be_ov
     with pytest.raises(FoundryError) as exc:
         service._apply_event(after, _typed_none_event(event_id="event.none.later", sequence=3))
     assert exc.value.code == "TYPED_NONE_CONTRADICTS_TRAINING_SOURCE_ACCESS"
-
-
-def test_custom_training_source_access_projects_only_authenticated_locked_record():
-    target = _target_record()
-    normalized = normalize_custom_training_source({
-        "route_id": "owner_supplied_custom_training_source",
-        "owner_confirmation_id": "owner-confirmation.synthetic",
-        "display_name": "Owner Confirmed Archive",
-        "summary": "A bounded owner-confirmed training source.",
-        "source_text": "The owner supplied this source text.",
-        "source_anchor": "synthetic.custom-training-source",
-        "access_mode": "owner-confirmed-study",
-        "training_types": ["recorded_art"],
-        "target_record_ids": [target["record_id"]],
-    })
-    record = build_custom_training_source_record(normalized)
-    payload = _training_source_access_calculation_payload(
-        record=record,
-        access_mode="owner-confirmed-study",
-        published_access_modes=["owner-confirmed-study"],
-        training_types=["recorded_art"],
-        target_record_ids=[target["record_id"]],
-    )
-    event = {
-        "event_id": "event.custom-source.alpha",
-        "sequence": 1,
-        "subject": {
-            "record_id": record["record_id"],
-            "content_type": record["content_type"],
-            "display_name": record["display_name"],
-        },
-        "advancement": {
-            "kind": "training_source_access",
-            "target_cl": 1,
-            "details": {},
-            "calculation": {
-                "rule_id": record["compatibility"]["factory"]["stage2_authority"]["rule_id"],
-                "formula": None,
-                "inputs": deepcopy(payload),
-                "outputs": deepcopy(payload),
-                "trace": {},
-            },
-            "training_transaction": None,
-            "none_state": None,
-        },
-        "content_binding": {
-            **deepcopy(record["content_binding"]),
-            "record_hash": record["record_hash"],
-        },
-        "created_records": [record["record_id"]],
-        "updated_records": [],
-        "retired_records": [],
-    }
-    locked_records = {record["record_id"]: record, target["record_id"]: target}
-    rows, indexes = _training_source_projection_rows(
-        [event],
-        event_records={event["event_id"]: record},
-        locked_records=locked_records,
-        packet_by_event={event["event_id"]: "packet.custom-source.alpha"},
-    )
-    assert indexes == {event["event_id"]: 0}
-    assert rows[0]["source_id"] == record["record_id"]
-    assert rows[0]["source_packet_ids"] == ["packet.custom-source.alpha"]
-    assert rows[0]["contents"]["recorded_arts"] == [target["record_id"]]
-
 
 
 def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallback():

@@ -30,7 +30,7 @@ from contracts.canonical import (
     canonical_project_document,
     canonical_project_hash,
 )
-from contracts.registry import ContractValidationError, SchemaRegistry
+from contracts.registry import SchemaRegistry
 from security.integrity import IntegrityService
 
 ALLOWED_DRAFT_EVENT_TYPES = {
@@ -118,14 +118,6 @@ def _retire_selection(state: dict[str, Any], record_id: str) -> None:
     if record_id not in state["retired_record_ids"]:
         state["retired_record_ids"].append(record_id)
         state["retired_record_ids"].sort()
-
-
-# Source of a user lock the builder wrote from a form default or a computed
-# value, not from owner input. CharacterBuilderService.create_project sets it
-# when it writes the lock; _has_owner_input reads it. Locks without it count as
-# owner input whenever they hold content.
-BUILDER_DEFAULT_LOCK_SOURCE = "builder-default"
-EDIT_BRIEF_FINISHED_MESSAGE = "A finished character changes through advancement, not Edit brief."
 
 
 class ProjectStore:
@@ -238,19 +230,6 @@ class ProjectStore:
                 raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
             return self._lifecycle_projection(self._builder_lifecycle_row(conn, project_id))
 
-    def save_builder_draft(self, project_id: str) -> dict[str, Any]:
-        with self.db.transaction() as conn:
-            exists = conn.execute("SELECT 1 FROM projects WHERE project_id=?", (project_id,)).fetchone()
-            if not exists:
-                raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-            row = self._builder_lifecycle_row(conn, project_id)
-            if row is None:
-                return self._lifecycle_projection(None)
-            if row["persistence_state"] == "completed":
-                return self._lifecycle_projection(row)
-            self._set_builder_lifecycle(conn, project_id, "saved_draft", source="owner_save_draft")
-            return self._lifecycle_projection(self._builder_lifecycle_row(conn, project_id))
-
     def mark_builder_completed(self, project_id: str, *, source: str = "character_build_completed") -> dict[str, Any]:
         with self.db.transaction() as conn:
             exists = conn.execute("SELECT 1 FROM projects WHERE project_id=?", (project_id,)).fetchone()
@@ -263,124 +242,6 @@ class ProjectStore:
 
     # Tables whose rows exist only because the owner acted in the builder.
     OWNER_INPUT_TABLES = ("character_creation_runs", "character_creation_brief_edits")
-
-    @staticmethod
-    def _has_content(value: Any) -> bool:
-        if isinstance(value, dict):
-            return any(ProjectStore._has_content(item) for item in value.values())
-        if isinstance(value, (list, tuple)):
-            return any(ProjectStore._has_content(item) for item in value)
-        if isinstance(value, str):
-            return bool(value.strip())
-        return value is not None and value is not False and value != 0
-
-    @classmethod
-    def _owner_typed_lock(cls, lock: dict[str, Any]) -> bool:
-        if not isinstance(lock.get("field"), str) or lock.get("source") == BUILDER_DEFAULT_LOCK_SOURCE:
-            return False
-        return cls._has_content(lock.get("value"))
-
-    @classmethod
-    def _has_owner_input(cls, conn, project_id: str) -> bool:
-        """True when the owner has typed or chosen anything in this project.
-
-        Owner input is a user lock the owner filled in (name, concept, typed
-        source, locked choices, planning and gear preferences, ability scores,
-        sheet edits) plus build runs and brief edits. A lock the builder wrote
-        from a default or a computed value carries BUILDER_DEFAULT_LOCK_SOURCE
-        and never counts. The project's own records (custom training sources,
-        constructed arts) count. Used by discard to decide between keeping and
-        deleting.
-        """
-        row = conn.execute("SELECT project_json FROM projects WHERE project_id=?", (project_id,)).fetchone()
-        if row is None:
-            return False
-        project = json.loads(row["project_json"] or "{}")
-        for lock in project.get("user_locks") or []:
-            if isinstance(lock, dict) and cls._owner_typed_lock(lock):
-                return True
-        if any(
-            conn.execute(f"SELECT 1 FROM {table} WHERE project_id=? LIMIT 1", (project_id,)).fetchone() is not None
-            for table in cls.OWNER_INPUT_TABLES
-        ):
-            return True
-        return conn.execute(
-            "SELECT 1 FROM project_own_records WHERE project_id=? LIMIT 1", (project_id,),
-        ).fetchone() is not None
-
-    def discard_temporary_project(self, project_id: str, *, reason: str) -> dict[str, Any]:
-        with self.db.transaction() as conn:
-            row = self._builder_lifecycle_row(conn, project_id)
-            if row is None or row["persistence_state"] != "temporary":
-                raise FoundryError(
-                    "CHARACTER_BUILDER_PROJECT_NOT_TEMPORARY",
-                    "Only the current temporary character can be discarded by the guided builder.",
-                    details={"project_id": project_id},
-                    status_code=409,
-                )
-            active_run = conn.execute(
-                "SELECT run_id,status FROM character_creation_runs WHERE project_id=? AND status IN ('PREPARING_REQUEST','WAITING_FOR_RESPONSE','READY_FOR_REVIEW','NEEDS_REVIEW') ORDER BY created_at DESC LIMIT 1",
-                (project_id,),
-            ).fetchone()
-            if active_run:
-                raise FoundryError(
-                    "CHARACTER_BUILDER_ACTIVE_RUN_REQUIRES_OWNER_DECISION",
-                    "This temporary character has an incomplete build. Resume it or explicitly cancel the build before starting over.",
-                    details={"project_id": project_id, "run_id": active_run["run_id"], "status": active_run["status"]},
-                    status_code=409,
-                )
-            has_attempt_history = conn.execute(
-                "SELECT 1 FROM character_creation_attempt_history WHERE project_id=? LIMIT 1",
-                (project_id,),
-            ).fetchone() is not None
-            # Start Over never destroys owner input. Anything the owner gave
-            # (a name, concept, locked choice, sheet edit or build run) keeps the
-            # project as a Saved Draft, exactly like recoverable attempt history.
-            # Only a truly empty temporary character is deleted.
-            if has_attempt_history or self._has_owner_input(conn, project_id):
-                # A cancelled/replaced run is recoverable evidence.  Retain the
-                # project as a non-temporary draft instead of allowing the
-                # historical project CASCADE to erase immutable attempts.
-                retention = "attempt_history" if has_attempt_history else "owner_input"
-                self._set_builder_lifecycle(
-                    conn,
-                    project_id,
-                    "saved_draft",
-                    source=f"owner_discard_retained_{retention}",
-                )
-                # Provider runs reference the attempts the project cascade would erase,
-                # so they go only on the attempt-history path. Owner-input drafts are
-                # not deleted and keep their runs.
-                if has_attempt_history:
-                    conn.execute("DELETE FROM ai_provider_runs WHERE project_id=?", (project_id,))
-                return {
-                    "project_id": project_id,
-                    "discarded": True,
-                    "retained": True,
-                    "reason": reason,
-                    "retention": retention,
-                }
-            # HF2 snapshot rows are immutable by default. This one-transaction
-            # authorization is created only after the explicit temporary marker
-            # is verified. Triggers still reject every other deletion path.
-            conn.execute(
-                "INSERT INTO character_builder_temporary_delete_authorizations(project_id,reason,authorized_at) VALUES(?,?,?)",
-                (project_id, reason, utcnow()),
-            )
-            # The optional provider run table intentionally uses RESTRICT. Remove
-            # only rows belonging to this exact temporary project before the
-            # project-scoped CASCADE. No unrelated project or owner data is touched.
-            conn.execute("DELETE FROM ai_provider_runs WHERE project_id=?", (project_id,))
-            deleted = conn.execute("DELETE FROM projects WHERE project_id=?", (project_id,)).rowcount
-            if deleted != 1:
-                raise FoundryError(
-                    "CHARACTER_BUILDER_TEMPORARY_DELETE_FAILED",
-                    "The temporary character could not be removed safely.",
-                    details={"project_id": project_id, "reason": reason},
-                    status_code=500,
-                )
-            conn.execute("DELETE FROM character_builder_temporary_delete_authorizations WHERE project_id=?", (project_id,))
-        return {"project_id": project_id, "discarded": True, "reason": reason}
 
     def cleanup_temporary_projects(self, *, reason: str) -> dict[str, Any]:
         with self.db.transaction() as conn:
@@ -515,48 +376,6 @@ class ProjectStore:
             (project_id,),
         )]
 
-    def add_server_locked_records(self, project_id: str, records: list[dict[str, Any]]) -> dict[str, Any]:
-        """Store the offered records (initial Methods) that no rules pack holds."""
-        normalized = [record for record in records if isinstance(record, dict)]
-        if not normalized:
-            return self.get_project(project_id)
-        with self.db.transaction() as conn:
-            project = conn.execute(
-                "SELECT project_id FROM projects WHERE project_id=?",
-                (project_id,),
-            ).fetchone()
-            if not project:
-                raise FoundryError("PROJECT_NOT_FOUND", "No character project has that ID.", status_code=404)
-            for record in normalized:
-                record_id = record.get("record_id")
-                binding = record.get("content_binding") if isinstance(record.get("content_binding"), dict) else {}
-                if not isinstance(record_id, str) or binding.get("pack_id") != "tianxia.non_aspect.authority":
-                    raise FoundryError(
-                        "PROJECT_SERVER_LOCK_RECORD_INVALID",
-                        "Only authenticated non-Aspect authority projections may be added to a project snapshot.",
-                        details={"record_id": record_id},
-                        status_code=409,
-                    )
-                self._validate_or_raise(
-                    record,
-                    boundary="server_locked_record_create",
-                    family="rules_catalog_record",
-                    key=record_id,
-                    conn=conn,
-                )
-                conn.execute(
-                    "INSERT OR REPLACE INTO project_own_records(project_id,record_id,pack_id,pack_version,record_hash,record_json) VALUES(?,?,?,?,?,?)",
-                    (
-                        project_id,
-                        record_id,
-                        binding["pack_id"],
-                        binding["pack_version"],
-                        record["record_hash"],
-                        canonical_json(record),
-                    ),
-                )
-        return self.get_project(project_id)
-
     def _validate_constructed_art_record(self, record: dict[str, Any]) -> dict[str, Any]:
         """Authenticate one constructed record with the correct authority root."""
         from character_creation.constructed_arts.records import (
@@ -640,23 +459,8 @@ class ProjectStore:
         user_locks: list[dict[str, Any]] | None = None,
         source_evidence: list[dict[str, Any]] | None = None,
         builder_persistence_state: str | None = None,
-        project_id_override: str | None = None,
     ) -> dict[str, Any]:
-        if project_id_override is None:
-            project_id = str(uuid.uuid4())
-        else:
-            try:
-                project_id = str(uuid.UUID(str(project_id_override)))
-            except (TypeError, ValueError, AttributeError) as exc:
-                raise FoundryError(
-                    "PROJECT_ID_OVERRIDE_INVALID",
-                    "A fixture project ID override must be a canonical UUID.",
-                ) from exc
-            if project_id != str(project_id_override):
-                raise FoundryError(
-                    "PROJECT_ID_OVERRIDE_INVALID",
-                    "A fixture project ID override must use canonical lowercase UUID form.",
-                )
+        project_id = str(uuid.uuid4())
         now = utcnow()
         with self.db.transaction() as conn:
             resolved = [
@@ -783,8 +587,6 @@ class ProjectStore:
         self,
         project_id: str,
         locks: list[dict[str, Any]],
-        *,
-        _require_unstarted_character_creation: bool = False,
     ) -> dict[str, Any]:
         """Append immutable Stage 1 user locks before a prompt is generated.
 
@@ -801,18 +603,6 @@ class ProjectStore:
             if prompt_count:
                 raise FoundryError("USER_LOCKS_ALREADY_ENVELOPED", "User locks cannot be changed after a Stage 1 prompt has been generated. Create a new project or retain the existing prompt audit trail.")
             self._refuse_early_foundation_locks(old_locks=json.loads(row["project_json"]).get("user_locks") or [], new_locks=locks)
-            if _require_unstarted_character_creation:
-                event_count = conn.execute("SELECT COUNT(*) FROM events WHERE project_id=?", (project_id,)).fetchone()[0]
-                run_count = conn.execute(
-                    "SELECT COUNT(*) FROM character_creation_runs WHERE project_id=?", (project_id,),
-                ).fetchone()[0]
-                if event_count or run_count:
-                    raise FoundryError(
-                        "CATALOG_CHOICE_LOCK_CREATION_ALREADY_STARTED",
-                        "Canonical catalog choices must be frozen before any creation run or advancement event exists.",
-                        details={"event_count": event_count, "creation_run_count": run_count},
-                        status_code=409,
-                    )
             old = json.loads(row["project_json"])
             existing = list(old.get("user_locks") or [])
             existing_ids = {x.get("lock_id") for x in existing}
@@ -840,61 +630,6 @@ class ProjectStore:
             conn.execute("UPDATE projects SET working_name=?,status=?,revision=?,updated_at=?,project_json=?,canonical_project_hash=?,canonical_schema_version=?,contract_status='valid' WHERE project_id=?",
                          (updated["name"], updated["status"], new_revision, updated["updated_at"], canonical_json(updated), canonical_project_hash(updated), updated["schema_version"], project_id))
         return self.get_project(project_id)
-
-    @staticmethod
-    def require_unfinished_creation_brief(conn, project_id: str) -> None:
-        if conn.execute(
-            """SELECT 1 FROM character_builder_project_lifecycle
-               WHERE project_id=? AND persistence_state='completed'
-               UNION ALL
-               SELECT 1 FROM character_creation_runs
-               WHERE project_id=? AND (status='CLEAN_AND_FINALIZED' OR final_revision IS NOT NULL)
-               UNION ALL
-               SELECT 1 FROM events WHERE project_id=?
-               LIMIT 1""",
-            (project_id, project_id, project_id),
-        ).fetchone():
-            raise FoundryError("CG1_EDIT_BRIEF_FINISHED", EDIT_BRIEF_FINISHED_MESSAGE, status_code=409)
-
-    def apply_creation_brief_edit(
-        self, conn, project_id: str, *, expected_revision: int,
-        working_name: str, quality_target: str, user_locks: list[dict[str, Any]],
-    ) -> int:
-        """Replace the unfinished project's locks with a validated form in one revision."""
-        self.require_unfinished_creation_brief(conn, project_id)
-        row = conn.execute(
-            "SELECT revision, project_json FROM projects WHERE project_id=?", (project_id,),
-        ).fetchone()
-        if not row or row["revision"] != expected_revision:
-            raise FoundryError(
-                "CG1_EDIT_BRIEF_STALE", "The saved brief changed. Reopen Edit brief and try again.", status_code=409,
-            )
-        project = json.loads(row["project_json"])
-        prior = {lock["field"]: lock for lock in project["user_locks"]}
-        revision = expected_revision + 1
-        replacement = []
-        for index, lock in enumerate(user_locks, start=1):
-            field = lock["field"]
-            old = prior.get(field)
-            if old and old["value"] == lock["value"] and old.get("source") == lock.get("source"):
-                replacement.append(old)
-            else:
-                replacement.append({
-                    **lock,
-                    "lock_id": old["lock_id"] if old else f"lock.stage1.{revision}.{index}",
-                    "created_revision": revision,
-                })
-        project.update(name=working_name, user_locks=replacement, revision=revision, updated_at=utcnow())
-        self._validate_or_raise(
-            project, boundary="creation_brief_edit", family="character_project", key=project_id, conn=conn,
-        )
-        conn.execute(
-            """UPDATE projects SET working_name=?, quality_target=?, revision=?, updated_at=?,
-                   project_json=?, canonical_project_hash=? WHERE project_id=?""",
-            (project["name"], quality_target, revision, project["updated_at"],
-             canonical_json(project), canonical_project_hash(project), project_id),
-        )
-        return revision
 
     def materialize_server_derived_user_lock(
         self,
@@ -1110,19 +845,13 @@ class ProjectStore:
         authority_service: Any | None = None,
         method_version: str | None = None,
         foundation_version: str | None = None,
-        prefetched_row: Any = None,
     ) -> dict[str, Any] | None:
-        """Resolve one locked record of a project.
-
-        ``prefetched_row`` lets a caller that already read the row's
-        ``record_hash``/``record_json`` (one batched query over the project)
-        skip the per-record read.
-        """
+        """Resolve one locked record of a project."""
         if method_version is not None and record_id.startswith("METHOD-"):
             return self._resolve_project_locked_method_version_after_proof(
                 conn, project_id, record_id, method_version, authority_service=authority_service,
             )
-        row = prefetched_row if prefetched_row is not None else conn.execute(
+        row = conn.execute(
             "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
             (project_id, record_id),
         ).fetchone()

@@ -201,7 +201,7 @@ def test_forging_refuses_mortal_realm_known_limit_and_unknown_talents(authority)
     import subprocess
 
     source = (ROOT / "static/app.js").read_text(encoding="utf-8")
-    formatter = source[source.index("function ownerDiagnosticMessage("):source.index("function recordGuidedDiagnostic(")]
+    formatter = source[source.index("function ownerDiagnosticMessage("):source.index("function plainAPIError(")]
     diagnostic = {"code": unknown.value.code, "details": unknown.value.details}
     script = formatter + """
 const diagnostic = JSON.parse(process.argv[1]);

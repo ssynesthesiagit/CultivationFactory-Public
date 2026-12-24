@@ -12,7 +12,7 @@ from typing import Any, Iterable
 from canonical_catalog import CanonicalCatalogAuthorityService
 from bible_sections import STORE_PATH as BIBLE_SECTION_STORE, section_store
 from contracts.canonical import core_catalog_record
-from contracts.registry import SchemaRegistry, ContractValidationError
+from contracts.registry import SchemaRegistry
 from content_packs.identity import PACK_HASH_SENTINEL
 from content_packs.membership import record_shipped_pack
 from aspect_component_authority import build_aspect_automatic_component_authority
@@ -1547,44 +1547,6 @@ class CatalogService:
                     diagnostics.append({"row_id": row["row_id"], "record_id": row["record_id"], "diagnostics": report["diagnostics"]})
         return {"schema_version": "TianxiaFoundry.RulesCatalogRecord.v1", "total": total, "valid": valid, "invalid": invalid, "diagnostics": diagnostics}
 
-    def legal_choices(self, *, content_type: str | None = None, include_test: bool = False) -> list[dict[str, Any]]:
-        # Record publication/selection are immutable within-pack metadata.  A
-        # Content Pack's mutable lifecycle and immutable trust receipt decide
-        # whether those records may be offered to a new/global choice context.
-        clauses = [
-            "r.publication_state='published'",
-            "r.selected_authority=1",
-            "p.lifecycle_state='published'",
-        ]
-        params: list[Any] = []
-        if content_type:
-            clauses.append("r.content_type=?")
-            params.append(content_type)
-        authority_clause = """(
-            p.authority='canonical'
-            OR (p.authority='published-extension' AND receipt.trust_state IN ('trusted_signed','human_trusted_exact_archive'))
-        """
-        if include_test:
-            authority_clause += " OR p.authority='test-only'"
-        authority_clause += ")"
-        clauses.append(authority_clause)
-        with self.db.connection() as conn:
-            return [
-                dict(r)
-                for r in conn.execute(
-                    f"""SELECT r.record_id,r.display_name,r.content_type,r.pack_id,r.pack_version,r.record_hash
-                         FROM catalog_records r
-                         JOIN content_packs p
-                           ON p.pack_id=r.pack_id AND p.version=r.pack_version
-                         LEFT JOIN content_pack_install_receipts receipt
-                           ON receipt.pack_id=p.pack_id AND receipt.version=p.version
-                          AND receipt.canonical_content_hash=p.pack_hash
-                         WHERE {' AND '.join(clauses)}
-                         ORDER BY r.display_name""",
-                    params,
-                )
-            ]
-
     @staticmethod
     def _effective_catalog_with_conn(
         conn: sqlite3.Connection,
@@ -1714,4 +1676,3 @@ class CatalogService:
                 include_test=include_test,
                 include_replaced=include_replaced,
             )
-

@@ -17,50 +17,6 @@ class CreateProjectRequest(StrictModel):
     source_evidence: list[dict[str, Any]] = Field(default_factory=list)
 
 
-class ExactEvidenceRecordRequest(StrictModel):
-    evidence_id: str = Field(min_length=1, max_length=500)
-    authority_type: str = Field(min_length=1, max_length=120)
-    canonical_content_id: str = Field(min_length=1, max_length=500)
-    predicate_id: str = Field(min_length=1, max_length=500)
-    source_record_id: str = Field(min_length=1, max_length=1000)
-    source_hash: str = Field(pattern="^[0-9a-f]{64}$")
-
-
-class CharacterSheetCreateRequest(StrictModel):
-    acquisition_choices: dict[str, str] = Field(default_factory=dict)
-    working_name: str = Field(default="", max_length=240)
-    concept: str = Field(default="", max_length=12000)
-    target_cl: int = Field(default=15, ge=1, le=20)
-    power_band: str = Field(default=DEFAULT_POWER_BAND, min_length=1, max_length=100)
-    source_reference: str | None = Field(default=None, max_length=2000)
-    creation_mode: str = Field(default="quick", pattern="^(quick|detailed)$")
-    generation_route: str = Field(default="player", pattern="^(player|ai_bootstrap)$")
-    ability_scores: dict[str, int | None] = Field(default_factory=dict)
-    selections: dict[str, list[str]] = Field(default_factory=dict)
-    aspect_priority_ids: list[str] = Field(default_factory=list)
-    talent_priority_ids: list[str] = Field(default_factory=list)
-    method_planning_mode: str | None = Field(default=None, pattern="^(AUTO|PREFERENCE|EXACT|HARD_LOCK)$")
-    method_preference_id: str | None = Field(default=None, min_length=1, max_length=100)
-    method_route_choice: str | None = Field(default=None, min_length=1, max_length=100)
-    method_learning_note: str | None = Field(default=None, max_length=500)
-    gear_preference_ids: list[str] = Field(default_factory=list, max_length=6)
-    # Seeded autogeneration: the seed alone makes every build choice, no AI.
-    autogen_seed: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._:-]{1,64}$")
-    # Defensive Discipline (CL1 build choices): feature id -> option id, checked by the creation service.
-    feature_choices: dict[str, str] = Field(default_factory=dict, max_length=40)
-    canonical_aspect_ids: list[str] | None = None
-    aspect_free_talent_grants: dict[str, str] | None = None
-    ordinary_talent_ids: list[str] | None = None
-    evidence_ids: list[ExactEvidenceRecordRequest] = Field(default_factory=list)
-    background_route_ids: dict[str, Any] = Field(default_factory=dict)
-
-    def creation_form(self) -> dict[str, Any]:
-        form = self.model_dump()
-        form["access_source_records"] = form.pop("evidence_ids")
-        form["feature_choices"] = form["feature_choices"] or None
-        return form
-
-
 class OwnerItemSpecRequest(StrictModel):
     """An item the owner makes on the Items tab (owner 2026-09-24)."""
 
@@ -88,18 +44,6 @@ class OwnerItemChoicesRequest(StrictModel):
     grade: str = Field(min_length=1, max_length=40)
     material_id: str | None = Field(default=None, max_length=200)
     chosen_ids: list[str] = Field(default_factory=list, max_length=12)
-
-
-class CharacterBuilderMethodCompatibilityRequest(StrictModel):
-    """Canonical Path requirements for the owner compatibility check."""
-
-    selected_path_ids: list[str] = Field(default_factory=list, max_length=3)
-
-
-class CanonicalCatalogChoiceLockRequest(StrictModel):
-    acquired_aspect_ids: list[str]
-    free_talent_grants: dict[str, str]
-    ordinary_talent_ids: list[str]
 
 
 class NS1RStateUpdateRequest(StrictModel):
@@ -308,26 +252,6 @@ class AIAgentRejectRequest(StrictModel):
     reason: str = Field(min_length=1, max_length=500)
 
 
-class LocalAIDetectRequest(StrictModel):
-    """Optional bounded port override used by deterministic local probes/tests."""
-
-    ports: list[int] | None = Field(default=None, min_length=1, max_length=20)
-
-
-class LocalAISelectRequest(StrictModel):
-    endpoint: str = Field(min_length=1, max_length=2048)
-    model: str = Field(min_length=1, max_length=100)
-    provider_id: str = Field(default="local", pattern="^(local|lemonade)$")
-
-
-class LocalAIManagedSelectRequest(StrictModel):
-    model: str = Field(default="Qwen3-4B-GGUF", min_length=1, max_length=100)
-
-
-class LocalAIPrepareRequest(StrictModel):
-    model: str = Field(default="Qwen3-4B-GGUF", min_length=1, max_length=100)
-
-
 class AIProviderKeyRequest(StrictModel):
     api_key: str = Field(min_length=8, max_length=512)
 
@@ -375,19 +299,6 @@ class GMAuthoringRatificationRequest(StrictModel):
     """Consume a server-issued GM ratification challenge."""
 
     receipt_id: str = Field(min_length=1, max_length=240, pattern=r"^gm-receipt\.[0-9a-f]{64}$")
-    challenge_id: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-    nonce: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
-
-
-class CandidateGMAuthoringApprovalChallengeRequest(StrictModel):
-    """Issue an exact-byte owner challenge for a captured GM candidate."""
-
-    ttl_seconds: int = Field(default=300, ge=1, le=900)
-
-
-class CandidateGMAuthoringApprovalRequest(StrictModel):
-    """Consume a server-issued candidate GM approval challenge."""
-
     challenge_id: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
     nonce: str = Field(min_length=1, max_length=240, pattern=r"^[A-Za-z0-9._:-]+$")
 
@@ -586,70 +497,6 @@ class CombatAIIntentValidateRequest(StrictModel):
 class CombatAIIntentExecuteRequest(CombatAIIntentValidateRequest):
     validation_token: str = Field(min_length=8, max_length=100)
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
-
-class CharacterCreationProviderSelection(StrictModel):
-    provider_id: str = Field(min_length=1, max_length=100)
-    account_cli_preset_id: str | None = Field(default=None, min_length=1, max_length=100)
-    endpoint: str | None = Field(default=None, max_length=2048)
-
-
-class CharacterCreationStartRequest(StrictModel):
-    provider_selection: CharacterCreationProviderSelection | None = None
-    required_forged_design_ids: list[str] | None = Field(default=None, max_length=2)
-    execution_mode: str = Field(pattern="^(MANUAL_CHAT|STANDARD_API|AUTO_FINALIZE_WHEN_CLEAN)$")
-    idempotency_key: str = Field(min_length=8, max_length=160, pattern=r"^[A-Za-z0-9._:-]+$")
-    combat_ready: bool = False
-    # Omitted requests retain the legacy full-plan route.  The DCC route is
-    # only pinned here; its inactive activation gate is enforced server-side.
-    controller_route: Literal[
-        "LEGACY_FULL_PLAN",
-        "DETERMINISTIC_CREATIVE_CONTROLLER",
-    ] = "LEGACY_FULL_PLAN"
-
-class CharacterCreationManualResponseRequest(StrictModel):
-    response_text: str = Field(min_length=1, max_length=2_000_000)
-    request_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    prior_attempt_id: str | None = None
-
-class CharacterCreationDecisionResolutionRequest(StrictModel):
-    decision_id: str = Field(min_length=16, max_length=200)
-    field: str = Field(min_length=1, max_length=240)
-    slot_id: str | None = Field(default=None, max_length=120)
-    # Decisions are typed operations over the immutable response projection.
-    # ``replace_slot_value`` is the compatibility default for existing owner
-    # clients; multi-value slots must provide an explicit target or use add /
-    # remove / list replacement semantics server-side.
-    operation: str = Field(
-        default="replace_slot_value",
-        pattern=r"^(replace_slot_value|replace_slot_list|add_slot_value|remove_slot_value|set_field|set_milestone_choice)$",
-    )
-    target_value: Any = None
-    value: Any
-    request_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    response_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    content_lock_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
-
-class CharacterCreationDescriptiveFieldsRequest(StrictModel):
-    name: str | None = Field(default=None, max_length=240)
-    title: str | None = Field(default=None, max_length=120)
-    concept: str | None = Field(default=None, max_length=12000)
-
-class CharacterCreationPreferenceRequest(StrictModel):
-    execution_mode: str = Field(pattern="^(MANUAL_CHAT|STANDARD_API|AUTO_FINALIZE_WHEN_CLEAN)$")
-
-class CharacterCreationReviseRequest(StrictModel):
-    owner_notes: str = Field(default="", max_length=4000)
-
-
-class CharacterCreationEditBriefPrepareRequest(StrictModel):
-    owner_notes: str = Field(default="", max_length=4000)
-    brief: dict[str, Any] = Field(default_factory=dict)
-    form: CharacterSheetCreateRequest | None = None
-
-
-class CharacterCreationEditBriefSubmitRequest(StrictModel):
-    edit_id: str = Field(min_length=8, max_length=200)
-
 
 # Tabletop (owner 2026-09-25): human-played combat on a MapTool-style table.
 class TabletopSettingsRequest(StrictModel):

@@ -155,13 +155,6 @@ def creation_features(path_ids):
             for row in records[path]["compatibility"]["factory"]["stage2_authority"]["progression_by_cl"]["1"]["features"]]
 
 
-def creation_refusal(row):
-    """The plain-words refusal for a Path feature a new character has not answered (finding 4)."""
-    if any("defensive_discipline" in option["grants"] for option in row["options"]):
-        return f"Choose your Defensive Discipline for {row['name']} before creating the character."
-    return f"Choose the build option for {row['name']} before creating the character."
-
-
 def resolve(features, selections, *, required=True, existing=None):
     """The recorded picks for these features. A new level must answer every feature (required=True). A level already
     in a character's history may have no pick (it was levelled before the choice existed): required=False records

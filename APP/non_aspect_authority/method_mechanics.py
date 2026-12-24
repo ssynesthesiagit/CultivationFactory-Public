@@ -10,22 +10,13 @@ from collections.abc import Mapping
 import re
 from typing import Any
 
-from app.core import FoundryError, canonical_json, sha256_json
+from app.core import FoundryError, sha256_json
 
 
 METHOD_MECHANICS_SCHEMA = "TianxiaFoundry.MethodMechanicalAuthority.v1"
 METHOD_MECHANICS_PACK_VERSION = "0.6.0-mechanics.1"
-_INITIAL_METHOD_MECHANICS_POLICY_V1 = {
-    "schema": "TianxiaFoundry.InitialMethodMechanicsPolicy.v1",
-    "selected_primary_method": "activate_after_acquisition",
-    "resource_maximum": "source_typed_profiles",
-    "refill_current": False,
-}
-INITIAL_METHOD_MECHANICS_POLICY = {
-    **_INITIAL_METHOD_MECHANICS_POLICY_V1,
-    "schema": "TianxiaFoundry.InitialMethodMechanicsPolicy.v2",
-    "record_version": METHOD_MECHANICS_PACK_VERSION,
-}
+
+
 _PATH_RESOURCES = {
     "BODY_REFINING": ("tianxia.resource.stamina", "Stamina"),
     "QI_CULTIVATION": ("tianxia.resource.qi", "Qi"),
@@ -44,30 +35,6 @@ def has_acquired_method(method: Any) -> bool:
         and method.get("state") in {"acquired", "active"}
         and bool(method.get("record_id"))
     )
-
-
-def uses_initial_method_mechanics(request: dict[str, Any]) -> bool:
-    """Read an authenticated request's version, preserving historical absence."""
-    authority = request.get("server_owned_authority") or {}
-    if not isinstance(authority, dict):
-        raise FoundryError("CG1_METHOD_MECHANICS_POLICY_INVALID", "The frozen server authority must be an object.")
-    if "initial_method_mechanics_policy" not in authority:
-        return False
-    if canonical_json(authority["initial_method_mechanics_policy"]) not in {
-        canonical_json(_INITIAL_METHOD_MECHANICS_POLICY_V1),
-        canonical_json(INITIAL_METHOD_MECHANICS_POLICY),
-    }:
-        raise FoundryError("CG1_METHOD_MECHANICS_POLICY_INVALID", "The frozen Method mechanics policy is unsupported or changed.")
-    return True
-
-
-def initial_method_record_version(request: dict[str, Any]) -> str | None:
-    """Select an installed derivation from an exact authenticated policy.
-
-    Historical v1 explicitly meant the first mechanics derivation. Absence
-    retains the source snapshot's version; it never means the newest version.
-    """
-    return METHOD_MECHANICS_PACK_VERSION if uses_initial_method_mechanics(request) else None
 
 
 def compile_method_mechanics(method: dict[str, Any], registry_sha256: str) -> dict[str, Any]:

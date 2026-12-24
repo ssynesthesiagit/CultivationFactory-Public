@@ -22,18 +22,6 @@ class PackSeal:
     membership_snapshot_hash: str
     records: tuple[dict[str, Any], ...]
 
-    def lock_row(self) -> dict[str, str]:
-        return {
-            "pack_id": self.pack_id,
-            "version": self.version,
-            "pack_hash": self.pack_hash,
-            "record_set_hash": self.record_set_hash,
-            "payload_files_hash": self.payload_files_hash,
-            "install_receipt_hash": self.install_receipt_hash,
-            "membership_snapshot_hash": self.membership_snapshot_hash,
-        }
-
-
 def semantic_hash(record: dict[str, Any]) -> str:
     return normalized_record_bytes(canonical_json(record).encode("utf-8"))[2]
 

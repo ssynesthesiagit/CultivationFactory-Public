@@ -19,9 +19,10 @@ const WOODS = {broadleaf: ["broadleaf", "oak", "beech", "broadleaf", "camphor", 
 // Marks that lie in the ground itself.
 const PATCHES = {cracked_earth: "cracked_mud", fissure: "cracked_mud", scorch_crater: "burned", raked_gravel: "raked_sand", dune_ripples: "dunes", sand_drift: "dunes", footprints: "trampled_mud", snow_drift: "drifted_snow"};
 // Painted map terrain that is ground, not an effect.
-const TERRAIN = {water: "stream", mud: "mud", ice: "ice", frost: "thin_snow", sand: "sand", ash: "ash_field", stone: "great_blocks", rubble: "scree", grave: "grave_earth", cracked: "cracked_mud", bamboo: "bamboo_litter", lava: "burned", thorns: "forest_mud", vines: "moss"};
+const TERRAIN = {water: "stream", mud: "mud", ice: "ice", frost: "thin_snow", sand: "sand", ash: "ash_field", stone: "great_blocks", rubble: "scree", grave: "grave_earth", cracked: "cracked_mud", bamboo: "bamboo_litter", thorns: "forest_mud", vines: "moss"};
 export const BAKED = new Set(Object.keys(TERRAIN));
 const GROWN = {bamboo: ["bamboo", .62, .52], thorns: ["briar", .6, .8], vines: ["creeper", .6, .8], rubble: ["stones", .3, .8], grave: ["bones", .06, .7]};
+const PAVED = /^(stone|tile|wood)_floor$/;   // a floor someone laid, unlike a forest floor
 const HOUSE = {red_palace: "red_tiles", white_plaster: "grey_tiles", timber_lattice: "thatch", grey_brick: "grey_tiles", rammed_earth: "reed_thatch"};
 export const lightOf = map => { const time = map.ambient?.time_of_day; return ["dawn", "day", "dusk", "night", "underground"].includes(time) ? time : "day"; };
 
@@ -32,17 +33,19 @@ export function sceneMap(map, catalog, terrainZones = []) {
   const spread = (id, cells, share, scale) => cells.forEach(([x, y]) => { if (random(x, y, 3) < share) put(id, x + .5 + (random(x, y, 4) - .5) * .6, y + .5 + (random(x, y, 5) - .5) * .6, {scale: scale * (.8 + random(x, y, 6) * .4)}); });
 
   for (const row of map.floors || []) if (!row.from_features && ground.has(row.style)) features.push({look: ground.get(row.style).id, cells: row.cells.map(at)});
-  for (const row of map.features || []) if (ground.has(row.floor)) features.push({look: ground.get(row.floor).id, ...(row.path ? {path: row.path, width: row.width} : {area: row.area})});
   for (const zone of terrainZones) {
     if (TERRAIN[zone.material]) features.push({look: TERRAIN[zone.material], cells: zone.cells});
     if (GROWN[zone.material]) spread(GROWN[zone.material][0], zone.cells, ...GROWN[zone.material].slice(1));
   }
 
-  const laid = f => /_floor$/.test(ground.get(f.look).family) ? 1 : 0;
-  features.sort((a, b) => laid(a) - laid(b));   // planks and paving lie over water and soil
+  const laid = f => PAVED.test(ground.get(f.look).family);
+  features.sort((a, b) => laid(a) - laid(b));   // painted squares: planks and paving lie over water and soil
+  // Drawn shapes lie on each other in their own order, as the rules read them.
+  for (const row of map.features || []) if (ground.has(row.floor)) features.push({look: ground.get(row.floor).id, ...(row.path ? {path: row.path, width: row.width} : {area: row.area})});
 
+  const rock = map.ambient?.time_of_day === "underground" ? "dark_rock" : /^red_/.test(base.id) ? "red_earth" : base.family === "sand" && base.id !== "ash_field" ? "red_sand" : /snow|ice/.test(base.id) ? "thin_snow" : /cave|dark_rock|ash|burned|volcan/.test(base.id) ? "dark_rock" : "rock";
   // Walls: a thin or one-square wall is a strip of masonry along its middle, a thick one a mass.
-  const taken = new Map(), rocks = [], stone = /floor$/.test(base.family);
+  const taken = new Map(), rocks = [], stone = PAVED.test(base.family);
   const rects = [];
   for (const wall of map.walls || []) if (!wall.from_props) for (const piece of wallPieces(wall, map.openings || [])) {
     const p = piece.points, look = wall.look || (stone ? "grey_brick" : "ruined_stone"), ft = wallHeightFt(wall);
@@ -56,6 +59,9 @@ export function sceneMap(map, catalog, terrainZones = []) {
       else if (look === "rock_cliff" || (Math.min(w, h) > 1.5 && !HOUSE[look])) rects.push({look, x0, y0, x1, y1, ft});
       else if (Math.min(w, h) > 1.5) { const cells = squares(x0, y0, x1, y1); masses.push({kind: "roof", look: HOUSE[look], cells, base: Math.min(ft / 5, 2.4), high: 1.6}); }
       else rects.push({look, x0, y0, x1, y1, ft, strip: true});
+    } else if (piece.shape === "area") {   // an outline at the map's edge runs on beyond it
+      const out = (v, limit) => v <= 0 ? -3 : v >= limit ? limit + 3 : v, natural = look === "rock_cliff" || !stone && !wall.look;
+      masses.push({kind: natural ? "rock" : "built", look: natural ? rock : look === "jade_marble" ? "jade_floor" : "great_blocks", outline: p.map(([x, y]) => [out(x, width), out(y, height)]), high: Math.min(ft / 5, 3.2)});
     } else for (let i = 1; i < p.length; i++) strips.push({look, from: p[i - 1], to: p[i]});
   }
   for (const r of rects) for (const c of squares(r.x0, r.y0, r.x1, r.y1)) taken.set(c.join(), r);
@@ -67,7 +73,6 @@ export function sceneMap(map, catalog, terrainZones = []) {
     };
     strips.push({look: r.look, from: wide ? [r.x0 - reach(-1), cy] : [cx, r.y0 - reach(-1)], to: wide ? [r.x1 + reach(1), cy] : [cx, r.y1 + reach(1)]});
   }
-  const rock = base.family === "sand" ? "red_sand" : /snow|ice/.test(base.id) ? "pale_rock" : base.id === "cave_floor" ? "dark_rock" : "rock";
   // Cliff pieces that touch are one cliff.
   for (const list of joined(rocks.map(r => ({...r, cells: squares(r.x0, r.y0, r.x1, r.y1)})))) {
     const {look, ft} = list[0], natural = look === "rock_cliff" || (!list[0].look || look === "ruined_stone") && !stone;
@@ -106,7 +111,7 @@ export function sceneMap(map, catalog, terrainZones = []) {
 
   // A laid floor runs on under the walls around it.
   const under = new Set([...taken.keys(), ...(map.objects || []).filter(o => /wall|door|gate|window/.test(o.kind)).map(o => `${o.x},${o.y}`)]);
-  for (const f of features) if (f.cells && /_floor$/.test(ground.get(f.look).family)) {
+  for (const f of features) if (f.cells && laid(f)) {
     const own = new Set(f.cells.map(c => c.join()));
     f.cells = [...f.cells, ...[...under].filter(k => !own.has(k)).map(k => k.split(",").map(Number)).filter(([x, y]) => [-1, 0, 1].some(dy => [-1, 0, 1].some(dx => own.has(`${x + dx},${y + dy}`))))];
   }
@@ -114,7 +119,7 @@ export function sceneMap(map, catalog, terrainZones = []) {
   const houses = detectRoofRegions(map).filter(region => roofSettings(region, map.roofs).enabled), open = new Set((map.roofs?.openings || []).map(o => `${o.x},${o.y}`));
   for (const region of houses) {
     const set = roofSettings(region, map.roofs), wall = region.wall_height_ft / 5;
-    masses.push({kind: "roof", canopy: true, look: (roofs.get(set.style) || roofs.get("grey")).id, cells: region.footprint.filter(c => !open.has(c.join())), base: wall, high: Math.max(set.height_ft / 5 - wall, .6)});
+    masses.push({kind: "roof", canopy: true, look: (roofs.get(set.style) || roofs.get("grey")).id, rooms: region.cells, cells: region.footprint.filter(c => !open.has(c.join())), base: wall, high: Math.max(set.height_ft / 5 - wall, .6)});
   }
   return {width, height, ground: base.id, features, props: out, masses, houses, flow: [1, .25],
     walls: strips.map(s => ({id: (walls.get(s.look) || walls.get("grey_brick") || catalog.walls[0]).id, from: s.from, to: s.to}))};

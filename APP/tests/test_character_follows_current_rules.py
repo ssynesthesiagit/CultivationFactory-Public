@@ -17,17 +17,7 @@ def test_finished_character_shows_a_rule_changed_later(tmp_path):
     settings = Settings.from_env(Path(__file__).resolve().parents[1], tmp_path / "userdata")
     ProductBootstrapService(settings).run()
     app = create_app(settings)
-    project_id = app.state.character_builder.create_project(
-        working_name="Current Rules", concept="A saber healer who cultivates poison",
-        target_cl=1, power_band="standard", source_reference=None, creation_mode="detailed",
-        generation_route="ai_bootstrap", ability_scores={}, selections={}, autogen_seed="QB-AAA111",
-    )["project_id"]
-    app.state.character_builder.commit_normal_first_cycle_catalog_choices(project_id)
-    run = app.state.character_creation.start(
-        project_id, execution_mode="STANDARD_API", idempotency_key="current-rules",
-        controller_route="DETERMINISTIC_CREATIVE_CONTROLLER",
-    )
-    assert app.state.character_creation.finalize(run["run_id"])["status"] == "CLEAN_AND_FINALIZED"
+    project_id = app.state.creation.make({"id": "current-rules", "level": 1, "power": "heroic", "choices": {}})
 
     with TestClient(app) as client:
         def origin_rows():

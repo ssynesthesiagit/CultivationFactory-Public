@@ -112,7 +112,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   const view = {x: 0, y: 0, zoom: 1};
   let map = {width: 20, height: 14};
   const tokens = new Map();  // id -> {node, data}
-  let roofKey = '', roofRegions = [], roofFades = [];
+  let roofKey = '', roofRegions = [], roofFades = [], roofsDrawn = '';
   let heightCards = new Map(), heightKey = '';
   let roofView = {gm: true, viewers: [], enabled: true, seen: null};
   let openRoofCells = new Set();
@@ -172,8 +172,14 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     closedRoofTops = new Map(roofRegions.filter((region,i)=>opacities[i]>0)
       .flatMap(region=>[...region.inside].map(key=>[key,roofSettings(region,map.roofs).height_ft])));
     // The painted roofs are the enabled ones, in this order (scene/map.js).
-    const fades = opacities.filter((_, i) => roofSettings(roofRegions[i], map.roofs).enabled);
-    if (fades.join() !== roofFades.join()) { roofFades = fades; scene.setRoofs(fades); }
+    // Through a door or window the room shows, unless someone looks down on the roof itself; a house whose walls were
+    // seen shows its roof.
+    const {seen, explored} = roofView, at = ([x, y]) => y * map.width + x;
+    const roofs = roofRegions.map((region, i) => ({fade: opacities[i], set: roofSettings(region, map.roofs), region})).filter(row => row.set.enabled)
+      .map(({fade, set, region}) => ({fade, open: Boolean(seen) && viewers.every(v => creatureHeightFt(v) < set.height_ft),
+        known: Boolean(seen) && region.footprint.some(c => seen[at(c)] || explored?.[at(c)])}));
+    const drawn = JSON.stringify(roofs);
+    if (drawn !== roofsDrawn) { roofsDrawn = drawn; roofFades = roofs.map(r => r.fade); scene.setRoofs(roofs); }
     for (const entry of tokens.values()) {
       const {node, data} = entry;
       const displayed = displayedCreature(entry);
@@ -195,13 +201,15 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     }
     scene.request();
   }
-  // A door seen on a closed roof shows its own picture.
+  // A door seen on a closed roof shows its own picture, out at the eaves on the side one enters from.
   function showMarker(entry, on) {
     const face = entry.node.querySelector(".tt-token-face"), prop = on && scene.catalog?.byName.get(entry.data.kind);
     // The upper half of the file is the picture; the marker takes its shape.
     face.style.inset = prop ? `${50 - 50 * prop.h / prop.w}% 0` : "";
     face.style.background = prop ? `url("${pictureOf(`props/${prop.files[0].file}.webp`)}") top / 100% 200%` : "";
-    face.style.transform = prop ? `rotate(${Number(entry.data.rotation) || 0}deg)` : "";
+    const {x, y} = entry.data, house = prop && roofRegions.find(r => r.inside.has(`${x},${y}`));
+    const out = house && [[0, 1], [0, -1], [1, 0], [-1, 0]].find(([dx, dy]) => !house.inside.has(`${x + dx},${y + dy}`));
+    face.style.transform = prop ? `translate(${(out || [0, 0]).map(v => `${v * .45 * CELL}px`)}) rotate(${Number(entry.data.rotation) || 0}deg)` : "";
   }
 
   // The rules laid over the picture as tinted squares: movement, hazards, cover, walls.
@@ -264,7 +272,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     if (roofKey !== nextRoofKey) {
       roofKey = nextRoofKey;
       roofRegions = detectRoofRegions(map);
-      roofFades = [];
+      roofsDrawn = '';
       setRoofView();
     }
     const nextHeightKey = nextRoofKey + JSON.stringify([map.trees, map.ruleTerrain || map.terrain, map.materials]);
@@ -770,7 +778,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   // from an earlier session, read from the saved fog record, used once to seed the accumulator.
   const fogKeep = {};         // the last cut, kept while the sight stays the same (fog_presentation.js)
   function setFog(seen, explored = null, geometry = {}, saved = null) {
-    setRoofView({seen});
+    setRoofView({seen, explored});
     zoneSeen = seen;
     updateSightBlockers(geometry);
     if (!seen) { fogKeep.cut = null; scene.setSight(null, null); return; }
@@ -1116,7 +1124,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   }
 
   // ------------------------------------------------------------ pan and zoom
-  function clampZoom(value) { return Math.min(4, Math.max(0.15, value)); }
+  function clampZoom(value) { return Math.min(4, Math.max(0.08, value)); }
 
   // Fit holds while the viewport changes size (the action bar growing, panels, fullscreen, the window)
   // until the player zooms, pans or centres the view themselves (FITRESIZE1).

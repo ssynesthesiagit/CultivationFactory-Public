@@ -11,18 +11,17 @@ The saber family is the owner-editable groups list in combat/rules/weapon_specia
 proficiency uses), not a word in the weapon's name: the Zhan Ma Dao is a greatsword in the sword group.
 """
 
-from types import SimpleNamespace
 
 import pytest
 
 from combat.factory_compiler import compile_character
-from combat.gate2_runtime_models import ActionIntent, ReactionDecision
+from combat.gate2_runtime_models import ActionIntent
 from combat.gate4_engine import Gate4ControllerEngine
 from combat.gate5_service import CombatService
 from tests.saber_support import DAO, bundle as _bundle, cast as _cast, damage_rolls as _damage_rolls, engine as _engine
 from tests.test_carry import KIT
 from tests.test_pressure import FOUNDATION
-from tests.test_reaction_ask_binding import FOE, ME, RESPONSE, ROOT, _commit, _foe_attack, _foe_turn
+from tests.test_reaction_ask_binding import FOE, ME, RESPONSE, ROOT, _ask_all, _foe_attack, _foe_turn, _play
 from tests.test_zones import SHEET
 
 FORWARD_CUT = "tianxia.talent.sabers.forward_cut_entry_action_0_cp"
@@ -89,8 +88,7 @@ def _fight(tmp_path, *, ask=True, damage_guard=True):
                                    roster_setup={"primary_actor_ids": [ME, FOE],
                                                  "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
-    if ask:
-        engine.typed_ask_reactors = frozenset({ME})  # a player controls ME with Ask me reactions
+    engine.typed_ask_reactors = frozenset({ME} if ask else ())  # a player controls ME with Ask me reactions
     _foe_turn(engine)
     # The choices are the subject here, not the dice.
     engine.state.actors[FOE].saving_throws.update({"STR": -100, "DEX": -100})
@@ -132,22 +130,6 @@ def _pick_prone(context):
     return "USE", (next((o for o in options if "TURN_THE_FOOT" in o or o == "prone"), options[0]),)
 
 
-def _ask(service, engine, intent, choose):
-    """What the table does for an AI step: ask until every prompt is answered."""
-    answers, asked = {}, []
-    for _ in range(20):
-        needed = service._ask_during_ai_step(SimpleNamespace(engine=engine), SimpleNamespace(intent=intent), answers)
-        if needed is None:
-            return answers, asked
-        context = needed.context
-        asked.append(context)
-        selection, option_ids = choose(context)
-        answers[(context.checkpoint, context.reactor_id, context.reaction_source_id)] = ReactionDecision(
-            checkpoint=context.checkpoint, reactor_id=context.reactor_id,
-            reaction_source_id=context.reaction_source_id, selection=selection, option_ids=tuple(option_ids))
-    raise AssertionError("the prompts never ended")
-
-
 def _held(engine, actor_id):
     return {row.condition_id for row in engine.state.actors[actor_id].conditions.values()}
 
@@ -162,8 +144,7 @@ def test_prone_pick_waits_for_ten_feet_of_movement(tmp_path, feet):
     service, engine, _bundle = _fight(tmp_path)
     _walk(engine, feet)
     intent = _miss(engine)
-    answers, _asked = _ask(service, engine, intent, _pick_prone)
-    _commit(service, engine, intent, answers)
+    _ask_all(service, engine, intent, _pick_prone)
     assert ("condition:typed.prone" in _held(engine, FOE)) == (feet == 10)
     assert [f"moved {feet} feet; 10 feet are required" in note for note in _notes(engine)] == [True] * (feet < 10)
 
@@ -172,7 +153,7 @@ def test_ai_takes_the_first_menu_option(tmp_path):
     service, engine, _bundle = _fight(tmp_path, ask=False, damage_guard=False)
     _walk(engine, 10)
     speed = engine._effective_speed(engine.state.actors[FOE])
-    _commit(service, engine, _miss(engine), {})
+    assert _play(service, engine, _miss(engine), {}) is None
     assert engine._effective_speed(engine.state.actors[FOE]) == speed - 10  # Turn the Foot's first: Speed -10
 
 

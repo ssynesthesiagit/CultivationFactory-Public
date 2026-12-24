@@ -3,7 +3,6 @@
 import json
 from pathlib import Path
 
-from character_creation.creative_controller.linear_menus import _Candidate, _path_legal
 from factory_authoring.path_access import blocked, can_learn
 
 BODY, QI = "tianxia.path.body_refining", "tianxia.path.qi_cultivation"
@@ -22,12 +21,3 @@ def test_body_refining_does_not_project_qi_without_an_exception():
     assert "projects Qi" in blocked(ERUPTION, [BODY])
     assert blocked(ERUPTION, [QI]) is None and blocked(ERUPTION, [BODY, QI]) is None
     assert blocked("TAL_AXES_HEWING_STRIKE", [BODY]) is None  # a weapon attack
-
-
-def test_the_builder_drops_what_the_path_cannot_take_but_never_strands_a_menu():
-    committed = {"by_slot": {"path_choice": [BODY]}}
-    options = [_Candidate((ERUPTION,), "Volcanic Eruption"), _Candidate(("TAL_AXES_HEWING_STRIKE",), "Hewing Strike")]
-    assert [c.cue for c in _path_legal({}, {}, committed, "ordinary_talent", options, 1)] == ["Hewing Strike"]
-    only = [_Candidate((ERUPTION,), "Volcanic Eruption")]
-    assert _path_legal({}, {}, committed, "ordinary_talent", only, 1) == only  # nothing else to take: left as it was
-    assert _path_legal({}, {}, {"by_slot": {}}, "ordinary_talent", options, 1) == options  # no Path chosen yet

@@ -7,7 +7,7 @@ import {installDOM} from './objects_dom_stub.mjs';
 
 test('building overrides, styles, undo/redo and save use the production editor',async()=>{
   const dom=installDOM(readFileSync(new URL('../static/tabletop/mapeditor.html',import.meta.url),'utf8'));
-  const map=JSON.parse(readFileSync(new URL('../combat/maps/builtin-willow-village-compound.json',import.meta.url),'utf8'));
+  const map=JSON.parse(readFileSync(new URL('./fixtures/maps/willow-village.json',import.meta.url),'utf8'));
   let saved;
   globalThis.fetch=async(path,options={})=>{
     let result;

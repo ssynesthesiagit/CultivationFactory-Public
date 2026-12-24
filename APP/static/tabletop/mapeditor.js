@@ -9,16 +9,18 @@ import {installGlossary} from "./newcomer.js?v=olddata1";
 installGlossary();
 import {createBoard, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
 import {CATALOG as SCENE} from "./scene-view.js";
+import {BAMBOO, boardMap, startTokens, objectToken} from "./map-doc.js";
+import {openNewMap} from "./new-map.js";
 import {gallery, pictureOf} from "./gallery.js";
 import {propRules} from "./props.js";
-import {opacityGrid, rasterizeWalls, visibleCells, bambooStands, mapCenterlines} from "./vision.js?v=rel6-2";
+import {opacityGrid, rasterizeWalls, visibleCells} from "./vision.js?v=rel6-2";
 import {previewTerrainZones} from "./mapeditor-zones.js?v=ruler1";
 import {editorLightPreview} from "./mapeditor-light.js?v=lightpreview1";
 import {createObjectTokenPointerHandler} from "./object-delete.js?v=r24";
 import {createMapHistory} from "./map-history.js?v=r24";
 import {editorObjectStats, objectFacing} from "./object-presentation.js?v=rel6-2";
 import {arrangeObjects, layoutTokenFields, nudgeFor, squareRoom} from "./object-arrange.js?v=sol201";
-import {OPENING_KINDS, snapOpening, nearestOpeningSpot, rotateObject, openingRotation, openingOffset} from './wall-openings.js?v=sol195';
+import {OPENING_KINDS, snapOpening, nearestOpeningSpot, rotateObject} from './wall-openings.js?v=sol195';
 import {detectRoofRegions, roofSettings, setBuildingWallHeight} from './roof-regions.js?v=rel6-2';
 import {editRoofField, writeRoofOpening, removeRoofOpening, roofOpeningKey} from './roof-editor.js?v=rel6-2';
 import {wallHeightFt, roofHeightFt, heightInput, authorSceneryHeights, sceneryHeightFt, sceneryHeightText} from './map-heights.js';
@@ -26,8 +28,6 @@ import {wallHeightFt, roofHeightFt, heightInput, authorSceneryHeights, sceneryHe
 const $ = selector => document.querySelector(selector);
 const DRAW_TOOLS = new Set(["rect", "circle", "line", "freeform"]);
 const KEYS = {v: "pan", r: "rect", c: "circle", l: "line", d: "freeform", x: "erase", 1: "start1", 2: "start2", t: "terrain", m: "material", g: "prop", o: "object", y: "eye"};
-// Bamboo patches are this named terrain (combat/rules/terrain.json: difficult, lightly obscured), painted by the Material tool.
-const BAMBOO = "terrain:bamboo thicket";
 // Named terrain a map may be painted with (GET /api/tabletop/terrains; combat/rules/terrain.json).
 let TERRAINS = [];
 // What every ground kind is called and what it does, from the same endpoint, so hovering a square in
@@ -72,15 +72,9 @@ function blankMap() {
 }
 
 // ------------------------------------------------------------------ rendering
-function cellsFromTerrain(type) {
-  return (editor.doc.terrain || []).filter(row => row.type === type).flatMap(row => row.cells);
-}
-
 function render({fit = false} = {}) {
   const doc = editor.doc;
-  const {width_squares: width, height_squares: height} = doc;
-  const standing = propRules(doc.props, SCENE.byName, width, height), trees = [...(doc.trees || []), ...standing.trees];
-  const cells = rasterizeWalls([...doc.walls, ...standing.walls], width, height, doc.objects);
+  const {width_squares: width, height_squares: height} = doc, {cells, map} = boardMap(doc, OBJECT_DEFAULTS.presets), {centerlineCells} = map;
   const selected = (doc.objects || []).find(o=>o.id===editor.selectedObject);
   $('#meObjectSelected').textContent = selected ? `Selected: ${OBJECT_KINDS[selected.kind] || 'Object'}` : 'Click a placed object to edit it.';
   $('#meObjectRotate').disabled = !selected;
@@ -88,44 +82,9 @@ function render({fit = false} = {}) {
   $('#meObjectAddHere').disabled = !selected;
   $('#meObjectOpen').disabled = !selected || !OPENING_KINDS.has(selected.kind);
   $('#meObjectOpen').checked = selected ? selected.door_open === 1 || selected.blocks === false : false;
-  // A tree's trunk blocks movement and sight like a wall square (the server does the same: combat/tabletop.py rasterize).
-  const walled = new Set(cells.blocked.map(([x, y]) => `${x},${y}`));
-  for (const cell of trees.filter(t => sceneryHeightFt(t, 'tree') > 0 && !t.base_altitude_ft).flatMap(treeCells)) if (!walled.has(cell.join(","))) { walled.add(cell.join(",")); cells.blocked.push(cell); }
-  // A large bamboo stand blocks sight (combat/tabletop.py rasterize does the same).
-  const hidden = new Set(cells.sight.map(([x, y]) => `${x},${y}`));
-  const bambooGround = new Set((doc.materials || []).filter(row => row.material === BAMBOO
-    && sceneryHeightFt(row, 'material') > 0 && !row.base_altitude_ft).flatMap(row => row.cells.map(c => c.join(','))));
-  for (const [x, y, size] of bambooStands(doc.materials)) {
-    for (let dy = 0; dy < size; dy += 1) for (let dx = 0; dx < size; dx += 1) {
-      const key = `${x + dx},${y + dy}`;
-      if (bambooGround.has(key) && !walled.has(key) && !hidden.has(key)) { hidden.add(key); cells.sight.push([x + dx, y + dy]); }
-    }
-  }
   editor.cells = cells;
-  const centerlineCells = mapCenterlines({...doc, trees, walls: [...doc.walls, ...standing.walls]}, OBJECT_DEFAULTS.presets || {});
-  // Mounted closed objects fill the opening with the same full-cell barrier
-  // used by objects.blocking_zones at the table; an open leaf contributes none.
-  for (const object of doc.objects || []) if (object.mount_axis && object.blocks !== false && object.door_open !== 1 && !object.z && sceneryHeightFt(object, 'object') > 0) {
-    if (!cells.blocked.some(([x,y])=>x===object.x&&y===object.y)) cells.blocked.push([object.x,object.y]);
-  }
-  board.setMap({
-    width, height, centerlineCells, ambient: doc.ambient,
-    background: doc.background?.asset ? {url: `/api/tabletop/map-assets/${doc.background.asset}`, opacity: doc.background.opacity ?? 1, fit: doc.background.fit}
-      : {url: null, opacity: 1, style: doc.background?.style || "flagstone", seed: doc.background?.seed || 1},
-    display: {gridOpacity: doc.display?.grid_opacity ?? 0.35},
-    walls: doc.walls.map(wall => ({...wall})), openings: doc.objects || [],
-    objects: doc.objects || [],
-    roofs: doc.roofs,
-    trees: doc.trees || [],
-    props: doc.props || [],
-    cells: {blocked: $("#meGhost").checked ? cells.blocked : [], sight: $("#meGhost").checked ? cells.sight : [],
-            cover: [...cellsFromTerrain("SIMPLE_COVER"), ...standing.terrain.flatMap(row => row.cells)], hazard: cellsFromTerrain("QI_HAZARD"), difficult: cellsFromTerrain("DIFFICULT")},
-    ruleTerrain: doc.terrain || [],
-    materials: doc.materials || [],
-    ground: GROUND,
-    floors: (doc.materials || []).filter(row => row.material.startsWith("floor:")).map(row => ({style: row.material.slice(6), cells: row.cells, from_features: row.from_features})),
-    features: doc.features || [],
-  });
+  if ($("#meGhost").checked) Object.assign(map.cells, cells);
+  board.setMap({...map, ground: GROUND});
   // Named terrain painted on the map, drawn exactly as the fight's own areas will be.
   board.setLight(doc.display?.run_ambient ? editorLightPreview(doc) : null, null, {preview: true});
   // The controls show the document they edit, not whatever the HTML or the previous map left in them.
@@ -139,35 +98,22 @@ function render({fit = false} = {}) {
   board.setZones(previewTerrainZones(doc.materials, TERRAINS, doc.natural_haze === true));
   $("#meTerrainDC").value = doc.terrain_numbers?.save_dc ?? 13;
   $("#meTerrainPB").value = doc.terrain_numbers?.pb ?? 2;
-  const starts = [];
-  for (const [team, spots] of Object.entries(doc.starts || {})) {
-    spots.forEach(([sx, sy], index) => {
-      const moving = editor.moving?.team === team && editor.moving.index === index ? editor.moving.cell : null;
-      const [x, y] = moving || [sx, sy];
-      starts.push({id: `${team}:${index}`, x, y, label: team === "team1" ? "1" : "2", name: `${team === "team1" ? "Team 1" : "Team 2"} start ${index + 1}`,
-      color: team === "team1" ? "#5fb8e8" : "#e8795f", hp: 1, maxHp: 1});
-    });
-  }
+  const starts = startTokens(doc).map(row => {
+    const [x, y] = editor.moving && row.id === `${editor.moving.team}:${editor.moving.index}` ? editor.moving.cell : [row.x, row.y];
+    return {...row, x, y};
+  });
   // Objects sharing a square are laid out by object-arrange.js (seeded by the map and the square, so the table matches).
   const layouts = objectLayouts();
   for (const object of doc.objects || []) {
-    const facing = objectFacing(object, editor.cells.blocked);
-    const presetName = object.name || OBJECT_KINDS[object.kind] || object.kind;
-    const stats = editorObjectStats(object, presetName, OBJECT_DEFAULTS);
-    const rotation = object.mount_axis ? openingRotation(object) : object.rotation;
+    const name = object.name || OBJECT_KINDS[object.kind] || object.kind, token = objectToken(object, name, cells.blocked);
     let layout = layouts.get(object.id);
     if (layout && editor.nudging?.id === object.id && editor.nudging.point) {  // follows the pointer while dragged
       const {point} = editor.nudging;
       layout = {...layout, cx: Math.max(layout.radius, Math.min(1 - layout.radius, point.x - object.x)),
                 cy: Math.max(layout.radius, Math.min(1 - layout.radius, point.y - object.y))};
     }
-    starts.push({id: `object:${object.id}`, x: object.x, y: object.y, name: object.name || OBJECT_KINDS[object.kind] || object.kind,
-      kind: object.kind, open: object.door_open === 1 || object.blocks === false, state: object.state,
-      interaction: object.interaction, door_locked: object.door_locked, door_jammed: object.door_jammed,
-      rotation, ...openingOffset(object), facing, label: "▣", object: true,
-      ...stats, color: "#a08a5c", selected: object.id === editor.selectedObject && Boolean(layout?.shared),
-      height_ft: sceneryHeightFt(object, 'object'), altitude_ft: (object.z || 0) * 5,
-      ...layoutTokenFields(layout, {rotation, facing})});
+    starts.push({...token, ...editorObjectStats(object, name, OBJECT_DEFAULTS), selected: object.id === editor.selectedObject && Boolean(layout?.shared),
+      ...layoutTokenFields(layout, token)});
   }
   board.setTokens(starts);
   drawOpeningPreview();
@@ -764,7 +710,7 @@ async function loadList(selected) {
   const {maps, builtin, object_defaults} = await api("/api/tabletop/maps");
   OBJECT_DEFAULTS = object_defaults || {};
   rebuildObjectPicker($("#meObjectSearch").value);
-  select.innerHTML = `<option value="new">— New map —</option>`
+  select.innerHTML = `<option value="new">— Empty map —</option>`
     + (maps.length ? `<optgroup label="Your maps">${maps.map(row => `<option value="map:${row.map_id}">${escapeHtml(row.display_name)} (${row.width_squares}×${row.height_squares})</option>`).join("")}</optgroup>` : "")
     + `<optgroup label="Start from a built-in arena">${builtin.map(row => `<option value="builtin:${escapeHtml(row.arena_id)}">Copy of ${escapeHtml(row.display_name)}</option>`).join("")}</optgroup>`;
   select.value = selected || "new";
@@ -789,16 +735,26 @@ async function open(value) {
       const doc = await api(`/api/tabletop/builtin-maps/${value.slice(8)}`);
       editor.doc = {...doc, map_id: null, display_name: `Copy of ${doc.display_name}`};
     }
-    editor.doc = ownRows(editor.doc);
-    editor.doc.terrain ||= [];
-    editor.doc.materials ||= [];
-    editor.doc.terrain_numbers ||= {save_dc: 13, pb: 2};
-    authorSceneryHeights(editor.doc);
-    editor.history = []; editor.future = []; editor.dirty = value !== "new" && !value.startsWith("map:"); editor.eye = null;
-    render({fit: true});
+    take(editor.doc, value !== "new" && !value.startsWith("map:"));
     window.history.replaceState(null, "", editor.doc.map_id ? `/tabletop/maps?map=${enc(editor.doc.map_id)}` : "/tabletop/maps");
   } catch (error) { toast(error.message, true); }
 }
+
+function take(doc, dirty) {
+  editor.doc = ownRows(doc);
+  editor.doc.terrain ||= [];
+  editor.doc.materials ||= [];
+  editor.doc.terrain_numbers ||= {save_dc: 13, pb: 2};
+  authorSceneryHeights(editor.doc);
+  editor.history = []; editor.future = []; editor.dirty = dirty; editor.eye = null;
+  render({fit: true});
+}
+
+$("#meMake").addEventListener("click", () => openNewMap({
+  kept: saved => loadList(editor.doc.map_id ? `map:${editor.doc.map_id}` : "new"),
+  edit: doc => { if (!editor.dirty || confirm("Discard unsaved changes to this map?")) take(doc, true); },
+  fight: saved => { location.href = `/tabletop?map=${enc(saved.map_id)}`; },
+}).catch(error => toast(error.message, true)));
 
 async function save() {
   const doc = {...editor.doc};

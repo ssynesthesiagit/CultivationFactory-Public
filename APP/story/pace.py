@@ -74,11 +74,14 @@ TURNS = (
     "somebody with an office takes notice, and asks {name} first", "what {name} was after is not to be had any more, and something dearer is",
     "it has to be now, much sooner than anybody said", "the blame for it falls on {name}, and the others let it",
     "the weakest one there stops giving way", "what it is really about comes out, and it is much older than today",
+    "something gives way that everybody trusted: a floor, a rope, a door, somebody's temper", "something is there that only looks like a person, and it has been listening",
+    "the weather, the water or the dark gets there first", "a body decides it: somebody bleeds, faints, is sick or strikes out",
     "somebody offers {name} something to look away", "somebody who had nothing to do with it is hurt over it")
 
 NEXT = """That matter is over and stays behind. The story goes on {when}, somewhere else: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
-HAND = """Then a new matter is at hand, one of its own, and it cannot wait: {matter} Tie it to something that {name} has done here or owns, or to their home and family as they stand in the RECORDS. All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 100 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
+HAND = """Then a new matter is at hand, one of its own, and it cannot wait: {matter}{tie} All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 100 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
 {record}"""
+TIES = (" Tie it to something that {name} has done here.", " Tie it to something that {name} carries or can do.", " Tie it to their home and family as they stand in the RECORDS.", *[" It has nothing to do with anything that has happened so far."] * 2)
 WANTS = "{who} wants something of {name}. It is about {stake}. Going about it, they {how}."
 BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a profit."
 OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
@@ -87,8 +90,16 @@ STAKES = (
     "something that was done in {name}'s name without their knowing", "a job that pays far too well and has to be done at once", "somebody who has to be hidden, or handed over",
     "a death that nobody will admit to having seen", "a secret that {name} could sell, or keep", "an insult before witnesses that cannot be left standing",
     "something forbidden that is for sale, and cheap", "a cure that two people need, where there is enough for one", "an old wrong between others, from long before {name} came here",
-    "a paper with a seal on it that says something untrue", "somebody weak who is made to pay for somebody strong", "a bet that a whole street has its money on",
-    "a wedding, an adoption or a burial that one side wants stopped")
+    "a beast that was sold as tame and has just stopped being so", "somebody weak who is made to pay for somebody strong", "a bet that a whole street has its money on",
+    "a wedding, an adoption or a burial that one side wants stopped", "something with too many legs that has settled under a floor where children sleep",
+    "a hunt that starts within the hour and is one pair of hands short", "a guest whom nobody invited, who throws the wrong shadow and has asked for {name}",
+    "a voice in a well, a wall or a stove, which knows something about {name}", "somebody who fed, married or adopted a thing that only looks like a person, and now it wants its due",
+    "a door, a cellar or a path that was not there yesterday", "a ruin that lies open until tomorrow, with somebody already inside", "a walk by night to a place where people do not go alone",
+    "a root, a mushroom or a flower that opens for one hour, on ground that does not like visitors", "a way to move one's qi that works, and what it has done to somebody who tried it",
+    "a contest of strength, nerve or drinking that has got out of hand", "a roof, a boat or a rope that is giving way this minute, with people on it",
+    "a fire, a flood or a fever that will be here before any help is", "somebody's heart, which they have lost to {name}, or to the worst possible person",
+    "a friend or a brother who has been somebody else since last week", "a feast where the wrong dish, the wrong guest or the wrong toast would ruin a family",
+    "a dream that three people had in the same night, with {name} in it")
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 
 BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among those who have come to climb. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start up. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
@@ -226,7 +237,7 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
     if not who:
         place, _, about = scene.corners()[0].partition(": ")
         matter = WANTS.format(who="Somebody new", name=name, stake=_fresh(data, "stakes", STAKES).format(name=name), how=dice.choice(mind.HOW))
-        return HAND.format(matter=matter, name=name, record=f"Somebody new could be: {dice.choice(scene.strangers())}"), {"name": place, "about": about}, {}
+        return HAND.format(matter=matter, tie=_tie(name), name=name, record=f"Somebody new could be: {dice.choice(scene.strangers())}"), {"name": place, "about": about}, {}
     how, others = mind.HOW[mind.does(who, "asking", world.bond(who["id"], one["id"]))], [each for each in there if each["id"] != who["id"]]
     record, more = scene.person(who, True), {"who": who["id"]}
     if promise:
@@ -236,7 +247,12 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
         matter, record = BETWEEN.format(deal=deal["text"], name=name), f"{record}\n{scene.person(deal['other'], True)}"
     else:
         matter = WANTS.format(who=who["name"], name=name, stake=_fresh(data, "stakes", STAKES).format(name=name), how=how)
-    return HAND.format(matter=matter, name=name, record=record), world.thing(who["place"]), more
+    return HAND.format(matter=matter, tie="" if promise else _tie(name), name=name, record=record), world.thing(who["place"]), more
+
+
+def _tie(name: str) -> str:
+    """What the next matter has to do with the character. Often nothing, or a story goes around in circles."""
+    return mortal.chance.choice(TIES).format(name=name)
 
 
 def go(scene, leap: dict) -> list[dict]:

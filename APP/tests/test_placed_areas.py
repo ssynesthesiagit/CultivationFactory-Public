@@ -157,13 +157,13 @@ def test_the_table_preview_draws_the_placed_line_where_it_will_land():
 CASTER = "actor:factory.left"
 FAR = "actor:factory.right"
 NEAR = "actor:factory.foe2"
-ORIGIN = Position(x=2, y=5)      # the west end of row 5, the one row of the shipped board with no obstacles
+ORIGIN = Position(x=2, y=5)      # the west end of row 5
 AIM = Position(x=11, y=5)        # 45 ft away: well past Resonant Shatter's own 30-foot length, room for the
 NEAR_SQUARE = Position(x=2, y=4) # whole shape to run east to x=17, and clear line of sight to AIM
 
 
 def _service(tmp_path, talent, aspect, *, foes, seed):
-    """A real fight on the shipped 20x14 board: the caster and ``foes`` opponents, all under manual control."""
+    """A real fight on open ground, 20x14: the caster and ``foes`` opponents, all under manual control."""
     sheet = {**SHEET, "aspects_and_talents": {"aspect_record_ids": [aspect], "learned_talent_record_ids": [talent]}}
     for project in ("left", "right", "foe2"):
         folder = tmp_path / "portable_characters" / project
@@ -174,8 +174,9 @@ def _service(tmp_path, talent, aspect, *, foes, seed):
 
     service = CombatService(ROOT, tmp_path)
     actor_ids = [CASTER, FAR, NEAR][:1 + foes]
+    service.tabletop_maps.save({"map_id": "open-ground", "display_name": "Open ground", "width_squares": 20, "height_squares": 14})
     match_id = service.create_factory_match(
-        project_ids=["left"], opponent_actor_ids=actor_ids[1:], match_seed=seed,
+        project_ids=["left"], opponent_actor_ids=actor_ids[1:], match_seed=seed, arena_id="battlefield:map.open-ground",
         control_modes={actor: "MANUAL" for actor in actor_ids},
     )["match_id"]
     return service, match_id, service._load_session(match_id)

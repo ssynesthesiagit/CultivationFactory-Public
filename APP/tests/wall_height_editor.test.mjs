@@ -7,7 +7,7 @@ import {installDOM} from './objects_dom_stub.mjs';
 
 test('wall, building and roof height controls save, undo and reload',async()=>{
   const dom=installDOM(readFileSync(new URL('../static/tabletop/mapeditor.html',import.meta.url),'utf8'));
-  const map=JSON.parse(readFileSync(new URL('../combat/maps/builtin-willow-village-compound.json',import.meta.url)));
+  const map=JSON.parse(readFileSync(new URL('./fixtures/maps/willow-village.json',import.meta.url)));
   map.objects.push({id:'test-window',kind:'window',x:3,y:4,axis:'v',height_ft:10});
   let saved;
   globalThis.fetch=async(path,options={})=>{

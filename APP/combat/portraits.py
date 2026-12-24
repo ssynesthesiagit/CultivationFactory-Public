@@ -17,7 +17,6 @@ import os
 import re
 import struct
 import subprocess
-import tempfile
 import threading
 import time
 import urllib.error
@@ -64,8 +63,7 @@ class TokenStore:
             raise TabletopError("CHARACTER_UNKNOWN", "Unknown character.", 404)
         return self.root / f"{project_id}.png"
 
-    def save(self, project_id: str, raw: bytes, *, overwrite: bool = True) -> str:
-        """Save a PNG; ``overwrite=False`` atomically preserves a concurrent owner's save."""
+    def save(self, project_id: str, raw: bytes) -> str:
         limit = MAX_TOKEN_BYTES * (3 if self.kind == "picture" else 1)
         if not raw or len(raw) > limit:
             raise TabletopError("TABLETOP_TOKEN_INVALID", f"A {self.kind} image must be at most {limit // (1024 * 1024)} MB.", 422)
@@ -73,23 +71,7 @@ class TokenStore:
         if not (64 <= width <= 4096 and 64 <= height <= 4096):
             raise TabletopError("TABLETOP_TOKEN_INVALID", f"A {self.kind} must be between 64 and 4096 pixels across.", 422)
         self.root.mkdir(parents=True, exist_ok=True)
-        if overwrite:
-            _atomic_write(self.path(project_id), raw)
-        else:
-            # Publish a complete image with link(2)'s atomic no-replace semantics.
-            descriptor, name = tempfile.mkstemp(dir=self.root, prefix=".token-")
-            temporary = Path(name)
-            try:
-                with os.fdopen(descriptor, "wb") as handle:
-                    handle.write(raw)
-                    handle.flush()
-                    os.fsync(handle.fileno())
-                try:
-                    os.link(temporary, self.path(project_id))
-                except FileExistsError:
-                    pass
-            finally:
-                temporary.unlink(missing_ok=True)
+        _atomic_write(self.path(project_id), raw)
         return self.url(project_id) or ""
 
     def delete(self, project_id: str) -> None:

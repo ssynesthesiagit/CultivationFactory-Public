@@ -15,7 +15,6 @@ from .sources import bible_provenance, dao_aspect_section, native_source_catalog
 
 NATIVE_COMMITMENT_KIND = "native_path_progression_commitment_v1"
 _APP = Path(__file__).resolve().parents[2]
-NATIVE_SOURCE_IDS = tuple(native_source_catalog(_APP)["features"])
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:

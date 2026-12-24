@@ -40,20 +40,16 @@ def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=
     if spec_override is not None:
         specs = [spec_override]
     else:
-        from .turn_uses import funding_options
-        from .life_state import _options as life_options
         from .typed_executor import parent_options
-        from .needle import _options as needle_options
+        from .needle import asked_options
         from .effect_kinds import options as paid_options
-        from .placement_menu import choice_options as placement_options
         from .save_adjustments import repeat_choices
         from .alternative_payments import options as spend_options
         from .targeting import willing_options
         args = (engine, intent, checkpoint, reactor_id, reaction_id, trigger)
         specs = [spec for spec in (
-            funding_options(*args), life_options(*args), parent_options(*args), needle_options(*args),
-            paid_options(*args), placement_options(*args), repeat_choices(*args), spend_options(*args),
-            typed_options(*args), willing_options(*args)) if spec is not None]
+            asked_options(engine, reactor_id, trigger), parent_options(*args), paid_options(*args),
+            repeat_choices(*args), spend_options(*args), willing_options(*args)) if spec is not None]
     if not specs:
         return False, None
     if len(specs) != 1:
@@ -126,14 +122,3 @@ def zone_choice_owners(engine: Any) -> tuple[str, ...]:
             elif owner == "recipient":
                 owners.update(engine.state.actors)
     return tuple(sorted(owners))
-
-
-# ---- folded from combat/ext/typed_choice.py ----
-CHOICE = "choice:typed."
-
-
-def typed_options(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_id: str,
-                  context: dict[str, Any]) -> dict[str, Any] | None:
-    """Every typed reaction choice (id "choice:typed.*"), through the shared Needle transport's own spec."""
-    from .needle import option_spec
-    return option_spec(choice_id, context, CHOICE)

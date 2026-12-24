@@ -13,14 +13,14 @@ from typing import Any
 
 import pytest
 
+from app.api import create_app
 from app.core import sha256_json
-from character_builder import CharacterBuilderService
 from character_creation.choice_snapshot import materialize_choice_snapshot
-from character_creation.service import CharacterCreationExecutionService
 from character_sheet.service import (
     CharacterSheetService,
     _COMPLETE_CHARACTER_PATH_NESTED_FIELDS,
 )
+from non_aspect_authority import NonAspectAuthorityService
 from project_store.service import ProjectStore
 from projector.v3_bridge import (
     _authenticated_path_feature_payload,
@@ -28,7 +28,6 @@ from projector.v3_bridge import (
     _dynamic_display_contract,
     _record_feature_source,
 )
-from stage1.service import Stage1ClipboardService
 
 
 BODY_PATH = "tianxia.path.body_refining"
@@ -349,50 +348,33 @@ def _occurrences(
 @pytest.fixture(scope="module")
 def occurrence_cases(catalog_environment) -> dict[str, dict[str, Any]]:
     db = catalog_environment["db"]
-    cases: dict[str, dict[str, Any]] = {}
-    for name, subpath_id in (("oni", ONI_BLOOD), ("bone", BONE_MONARCH)):
-        created = CharacterBuilderService(db).create_project(
-            working_name=f"Item 6 earned occurrence {name}",
-            concept="Authenticated Path and Subpath occurrence projection regression.",
-            target_cl=10,
-            power_band="standard",
-            source_reference=None,
-            creation_mode="detailed",
-            ability_scores={},
-            selections={
-                "path_choice": [BODY_PATH, QI_PATH],
-                "subpath_choice": [subpath_id],
-                # Keep the Insight subject in the same authenticated project
-                # snapshot as the Path milestones.  It remains a planning
-                # preference here; the synthetic event history below is what
-                # proves the actual milestone occurrence.
-                "insight_priorities": [CULTIVATION_INSIGHT_ID],
-            },
-            generation_route="ai_bootstrap",
-        )
-        project_id = created["project_id"]
-        creator = CharacterCreationExecutionService(
-            db,
-            stage1=Stage1ClipboardService(db),
-            provider=None,
-            project_store=ProjectStore(db),
-        )
-        # The occurrence fixture only needs the authenticated project snapshot.
-        # Completing this deliberately two-Path blueprint would ask the real
-        # initial-creation compiler to select a Method that is not present in
-        # the pinned fixture corpus; that is unrelated to the event-history
-        # projection under test.  create_project has already sealed the choice
-        # snapshot, so use the same proof-bound read as the production path.
-        project = ProjectStore(db).get_project(project_id)["project"]
-        records = creator._locked_records_for_project(project_id)
-        assert BODY_PATH in records and QI_PATH in records and subpath_id in records
-        cases[name] = {
+    state = create_app(catalog_environment["settings"]).state
+    project_id = state.creation.make({
+        "id": "earned-occurrences", "level": 10, "power": "supporting",
+        "choices": {"path": [BODY_PATH, QI_PATH]},
+    })
+    store, authority = ProjectStore(db), NonAspectAuthorityService(db)
+    project = store.get_project(project_id)["project"]
+    wanted = (BODY_PATH, QI_PATH, ONI_BLOOD, BONE_MONARCH, CULTIVATION_INSIGHT_ID)
+    with db.connection() as conn:
+        records = {
+            row["record_id"]: store._resolve_locked_record_after_proof(
+                conn, project_id, row["record_id"], authority_service=authority
+            )
+            for row in conn.execute(
+                "SELECT record_id FROM project_locked_records WHERE project_id=?", (project_id,)
+            ).fetchall()
+            if row["record_id"].startswith(wanted)
+        }
+    return {
+        name: {
             "project": project,
             "records": records,
             "subpath_id": subpath_id,
             "factory_root": catalog_environment["root"],
         }
-    return cases
+        for name, subpath_id in (("oni", ONI_BLOOD), ("bone", BONE_MONARCH))
+    }
 
 
 def _display_payload(case: dict[str, Any], occurrences: list[dict[str, Any]], history: dict[str, Any]) -> dict[str, Any]:

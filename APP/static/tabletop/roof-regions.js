@@ -21,10 +21,10 @@ export function roofMapKey(map) {
 export function detectRoofRegions(map) {
   const key = roofMapKey(map);
   if (cache.has(key)) return cache.get(key);
-  const {width, height} = map;
-  const structuralWalls = (map.walls || []).map(wall => ({wall,
+  const {width, height} = map, walls = (map.walls || []).filter(wall => !wall.from_props && wallHeightFt(wall) >= 5);   // furniture and railings hold up no roof
+  const structuralWalls = walls.map(wall => ({wall,
     cells: [...wallCells(wall, width, height)].map(i => keyOf(i % width, Math.floor(i / width)))}));
-  const raster = rasterizeWalls(map.walls || [], width, height); // do not cut doors out
+  const raster = rasterizeWalls(walls, width, height); // do not cut doors out
   const barriers = new Set([...raster.blocked, ...raster.sight].map(c => keyOf(...c)));
   for (const o of map.objects || []) if (['wall_section', 'door', 'gate', 'portcullis'].includes(o.kind))
     barriers.add(keyOf(o.x, o.y));

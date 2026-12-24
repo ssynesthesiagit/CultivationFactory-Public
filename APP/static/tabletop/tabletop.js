@@ -28,7 +28,7 @@ import {createHoverCard} from "./hovercard.js?v=barheight-4";
 import {decisionChanged} from "./pending-decision.js?v=live-b3";
 import {offerSavedFightRemoval} from "../saved_fight_unavailable.js?v=p20261010-06";
 import {CELL, createBoard, initials, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
-import {opacityGrid, lineOfSight, perceivedCells, perceivedObjects, tokenHiddenByFog, tokenSensePresentation, wallCells, centerlineTerrain} from "./vision.js?v=rel6-2";
+import {opacityGrid, lineOfSight, perceivedCells, perceivedObjects, tokenHiddenByFog, tokenSensePresentation, placedWallCells, centerlineTerrain} from "./vision.js?v=rel6-2";
 import {wallSightCells} from "./zones.js?v=sol124-r25x2";
 import {emptyMemory, ghostCells, memoryKey, recordSeen} from "./fog_memory.js?v=ghostmark1bf2";
 import {createFogMemoryStore, indexedMemoryBackend} from "./fog_memory_store.js";
@@ -41,6 +41,7 @@ import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter} from "./limits.js?v=r25";
 import {applyPick, fighterPicker} from "./fighter-picker.js?v=sol197";
+import {openNewMap} from "./new-map.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
 import {altitudeVisibilityPolygons, altitudeFogKey, viewerEye} from './fog-altitude.js?v=loslines3f8';
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from "./fog_view.js?v=uirel-1";
@@ -820,7 +821,7 @@ function fogGeometry(seen) {
   const treeKeys = new Set(map.trees.flatMap(treeCells).map(([x, y]) => `${x},${y}`));
   const wallKeys = new Set();
   const walls = map.walls.map(wall => {
-    const cells = [...wallCells(wall, map.width, map.height)].map(index => [index % map.width, Math.floor(index / map.width)]);
+    const cells = [...placedWallCells(wall, map.width, map.height, [], map.walls)].map(index => [index % map.width, Math.floor(index / map.width)]);
     cells.forEach(([x, y]) => wallKeys.add(`${x},${y}`));
     return {...wall, occluder: app.state.terrain_occlusion_policy === 'cross-v1' ? wall.occluder : 'cell', cells};
   });
@@ -2169,6 +2170,34 @@ function takeTargetChoice(choice, clickedId = null) {
   return targeting.resolve(act(choice.option.candidate_id));
 }
 
+// A door says how it stands and offers what may be done with it. The menu lists only which door actions there are;
+// the doors within reach are asked for here.
+async function askDoor(object) {
+  await Promise.all((app.menu?.actions || []).filter(group => group.lazy && group.source_definition_id.startsWith("system:door.")).map(expandGroup));
+  const door = doorMenu(object, app.menu, app.state);
+  const step = selectedMoves().some(row => row.destination.x === object.x && row.destination.y === object.y);
+  if (!door.options.length && step) return onCellClick(object);
+  const node = $("#ttHint");
+  node.hidden = false;
+  node.replaceChildren();
+  const text = document.createElement('span');
+  text.textContent = door.message;
+  node.appendChild(text);
+  const offer = (label, run) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      if (app.busy || refuseCoveredView()) return;
+      hint(null);
+      void run();
+    });
+    node.appendChild(button);
+  };
+  if (step) offer("Step into the doorway", () => onCellClick(object));
+  for (const option of door.options) offer(option.label, () => actOnce(option.candidate_id));
+}
+
 function onTokenClick(id, event) {
   if (!app.state) return;
   // Tokens cover squares too (including a Large chooser's own legal destination).
@@ -2181,26 +2210,8 @@ function onTokenClick(id, event) {
   if (String(id).startsWith("item:")) return;  // a dropped weapon marker
   if (String(id).startsWith("object:") && !app.targeting) {
     if (refuseCoveredView()) return false;
-    const door = doorMenu(objectById(id), app.menu, app.state);
-    if (!door) return;
-    const node = $("#ttHint");
-    node.hidden = false;
-    node.replaceChildren();
-    const text = document.createElement('span');
-    text.textContent = door.message;
-    node.appendChild(text);
-    for (const option of door.options) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = option.label;
-      button.addEventListener('click', () => {
-        if (app.busy || refuseCoveredView()) return;
-        hint(null);
-        void actOnce(option.candidate_id);
-      });
-      node.appendChild(button);
-    }
-    return;
+    const object = objectById(id);
+    return object?.interaction === "simple_door" ? askDoor(object) : onCellClick(board.cellAt(event.clientX, event.clientY));
   }
   if (app.targeting) {
     const targeting = app.targeting;
@@ -2242,6 +2253,7 @@ function selectActor(id) {
   renderTokens();
   renderInspector();
 }
+
 
 async function onCellClick(cell) {
   if (!cell) return;
@@ -4146,6 +4158,20 @@ async function buildFightBuilder() {
   };
   mapSelect.addEventListener("change", describeArena);
   describeArena();
+  const newMap = document.createElement("button");
+  newMap.type = "button";
+  newMap.className = "tt-tool";
+  newMap.textContent = "New map…";
+  const mapOf = saved => ({...saved, arena_id: `battlefield:map.${saved.map_id}`});
+  newMap.addEventListener("click", () => openNewMap({
+    kept: saved => {
+      const row = mapOf(saved);
+      maps.maps.unshift(row);
+      mapSelect.prepend(new Option(`${row.display_name} (${row.width_squares}×${row.height_squares})`, row.arena_id));
+    },
+    edit: async doc => { const saved = await api("/api/tabletop/maps", {body: {map: doc}}); location.href = `/tabletop/maps?map=${enc(saved.map_id)}`; },
+    fight: saved => { mapSelect.value = mapOf(saved).arena_id; describeArena(); },
+  }).catch(error => toast(error.message, true)));
   const create = document.createElement("button");
   create.type = "button";
   create.className = "tt-tool tt-primary";
@@ -4250,7 +4276,10 @@ async function buildFightBuilder() {
   const answers = document.createElement("div");
   answers.className = "tt-answers";
   answers.append(openCreated, create);
-  foot.append(labelled("Map", mapSelect), labelled("Name of the fight", name), arenaDescription, answers);
+  const mapPick = document.createElement("div");
+  mapPick.className = "tt-map-pick";
+  mapPick.append(labelled("Map", mapSelect), newMap);
+  foot.append(mapPick, labelled("Name of the fight", name), arenaDescription, answers);
   host.append(teams, presetBar(sides, name, mapSelect, characters, describeArena), foot);
 }
 
@@ -4668,7 +4697,15 @@ document.addEventListener("visibilitychange", () => {
   // A link made for one fighter chooses that fighter, unless this screen has chosen already.
   if (matchId && params.get("actor") && !viewerStore.read(matchId)) viewerStore.bindPlayer(matchId, [params.get("actor")]);
   if (matchId) await loadMatch(matchId);
-  else { renderActionBar(); openLobby(); }
+  else {
+    renderActionBar();
+    const lobby = openLobby(), map = params.get("map");
+    if (map) lobby.then(() => {   // the map editor sent someone here to fight on it
+      const select = $(".tt-map-pick select");
+      select.value = `battlefield:map.${map}`;
+      select.dispatchEvent(new Event("change"));
+    });
+  }
   void loadDice();
   window.tabletop = {app, board, act, autoStep, loadMatch, runButton, useGroup};  // for smoke tests
 })();
