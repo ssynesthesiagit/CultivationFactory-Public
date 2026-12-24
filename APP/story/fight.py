@@ -11,42 +11,41 @@ import json
 import re
 
 from . import arts, days, great, mind, mortal, standing, treasures, war
-from .world import DAY, listed
+from .world import COUNT, DAY, listed
 
-BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
-JUDGE = """You read what somebody in a story does next, and answer one question: does a fight start with it, with weapons, with blows or with an art that harms?
-FIGHT | who | blood: they go at that person, or set out to.
-FIGHT | who | bout: the same, but the two have agreed on a bout, or it is asked for as a bout, a duel or a friendly fight.
-OTHERS: others fight or are about to, and they are not in it themselves. They look on, or have two of them fight a bout.
-NO: anything else. They ask somebody to hurt another one. They stop a fight or walk away from it, talk of one, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
-
-""" + "\n\n".join(f"There: {there}\nBefore: {before}\nNow: {now}\nAnswer: {answer}" for there, before, now, answer in (
-    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan blocks the door with her sabre across her knees.", "I kick the stool from under her and go for her throat.", "FIGHT | Shen Lan | blood"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu asks what happened to your hand.", "I tell him about the night I stabbed a man at the ferry.", "NO"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi says you hold your spear like a broom.", "I ask him to show me, one bout, first to fall. Then I come at him.", "FIGHT | Brother Qi | bout"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi has Cook Hu by the collar.", "I hit Cook Hu before he can say my name.", "FIGHT | Cook Hu | blood"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu tells Brother Qi that the rice is gone.", "I walk up to Shen Lan, ask for a duel and lash out at them before they can answer.", "FIGHT | Shen Lan | bout"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Nobody in the yard speaks.", "I draw my sword so that all of them can see it, and wait.", "NO"),
-    ("Cook Hu, Shen Lan, Brother Qi", "The practice post stands in the rain.", "I strike the post until my knuckles bleed.", "NO"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi both want the last bowl.", "The two of them go at each other with fists and I lean on the wall and watch.", "OTHERS"),
-    ("Cook Hu", "Two disciples circle each other in the yard. One has a scar on his chin, the other is a girl with a spear.", "I stay and watch them fight it out", "OTHERS"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Three guards come up the stairs with cudgels.", "Shen Lan and Brother Qi take them on. I hold the lamp for them.", "OTHERS"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan is bored.", "I tell Shen Lan to break Cook Hu's arm.", "NO"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "OTHERS")))
-STRUCK = '"NO" | "OTHERS" | "FIGHT | " ({names}) " | " ("bout" | "blood")'
-SIDES = """You read a story in which it comes to blows between others while somebody looks on. Say who fights whom: everybody on the one side | everybody on the other side | bout or blood. People who go at each other stand on different sides. A bout is a duel, a trial or practice; anything else is blood.
-Call them by name. Somebody without a name is called by what they are, a disciple, a guard, a carter, and by what can be seen of them: the disciple with the scar, three guards with cudgels.
-
-""" + "\n\n".join(f"There: {there}\nBefore: {before}\nNow: {now}\nAnswer: {answer}" for there, before, now, answer in (
+BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
+CASES = (  # somebody's own words, and who fights whom with them, if anybody does
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan blocks the door with her sabre across her knees.", "I kick the stool from under her and go for her throat.", "me | Shen Lan | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu asks what happened to your hand.", "I tell him about the night I stabbed a man at the ferry.", ""),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi says you hold your spear like a broom.", "I ask him to show me, one bout, first to fall. Then I come at him.", "me | Brother Qi | bout"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi has Cook Hu by the collar.", "I hit Cook Hu before he can say my name.", "me | Cook Hu | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu tells Brother Qi that the rice is gone.", "I walk up to Shen Lan, ask for a duel and lash out at them before they can answer.", "me | Shen Lan | bout"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Nobody in the yard speaks.", "I draw my sword so that all of them can see it, and wait.", ""),
+    ("Cook Hu, Shen Lan, Brother Qi", "The practice post stands in the rain.", "I strike the post until my knuckles bleed.", ""),
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi both want the last bowl.", "The two of them go at each other with fists and I lean on the wall and watch.", "Shen Lan | Brother Qi | blood"),
     ("Cook Hu, Shen Lan", "Two disciples circle each other in the yard. One man has a scar on his chin, the other is a girl with a spear. The scarred man spits.", "I bet a copper on the scar and watch them fight it out", "the disciple with the scar on his chin | the disciple with the spear | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Three guards come up the stairs with cudgels.", "Shen Lan and Brother Qi take them on. I hold the lamp for them.", "Shen Lan, Brother Qi | three guards with cudgels | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan is bored.", "I tell Shen Lan to break Cook Hu's arm.", ""),
+    ("Cook Hu, Shen Lan", "Two guards hold a carter by the ears at the gate.", "I run at the two of them with my spear low.", "me | two guards | blood"),
     ("Cook Hu, Shen Lan", "There is one cart left in the yard.", "Four carters and two clerks from the tax house go at each other over it. I watch from the stairs.", "four carters | two clerks from the tax house | blood"),
     ("Cook Hu, Shen Lan", "The wine is gone.", "The porters start a brawl among themselves. I eat my rice and watch.", "three porters | three other porters | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi have drawn on each other, and neither moves.", "I step in and cut at Brother Qi's wrist.", "me, Shen Lan | Brother Qi | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Nobody will say who took the knife.", "All three of them go for one another and I get out of the way.", "Shen Lan | Brother Qi, Cook Hu | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Twenty of your sect stand behind you, and thirty bandits come over the wall.", "We take our spears and run at them.", "me, twenty disciples | thirty bandits | blood"),
     ("Cook Hu, Shen Lan", "The bridge is empty in the rain.", "Two guards meet me there and draw on each other over a purse. I let them.", "the first guard | the second guard | blood"),
-    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "Brother Qi | Shen Lan | bout")))
-AGAINST = 'root ::= "Answer: " side " | " side " | " ("bout" | "blood")\nside ::= [a-zA-Z] [a-zA-Z\', -]{1,80}'
+    ("Cook Hu, Shen Lan, Brother Qi", "The bandits stand in the yard with their cudgels up.", "I get over the wall before one of them can hit me.", ""),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "Brother Qi | Shen Lan | bout"))
+ASKED = "There: {there}\nBefore: {before}\nNow: {now}\nAnswer:"
+JUDGE = """You read what somebody in a story does next, and answer one question: does a fight start with it, with weapons, with blows or with an art that harms?
+BLOWS: they go at somebody, or set out to, alone or with others. Or others go at each other while they look on, or because they have them do it.
+NO: anything else. They ask somebody to hurt another one. They stop a fight or walk away from it, talk of one, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
+
+""" + "\n\n".join(ASKED.format(there=there, before=before, now=now) + (" BLOWS" if sides else " NO") for there, before, now, sides in CASES)
+SIDES = """You read a story in which it comes to blows. Say who fights whom: everybody on the one side | everybody on the other side | bout or blood. People who go at each other stand on different sides, and whoever goes at one of two who fight already stands with the other one. A bout is a duel, a trial or practice; anything else is blood.
+Call them by name, and call the one who says "I" me, if they are in it themselves. Somebody without a name is called by what they are, a disciple, a guard, a carter, and by what can be seen of them: the disciple with the scar, three guards with cudgels. Of many, say how many.
+
+""" + "\n\n".join(ASKED.format(there=there, before=before, now=now) + f" {sides}" for there, before, now, sides in CASES if sides)
+AGAINST = 'root ::= "Answer: " side " | " side " | " ("bout" | "blood")\nside ::= [a-zA-Z] [a-zA-Z0-9\', -]{1,80}'
 LOOKS = """Two people in a story are about to fight, and somebody stands by. You read what that one does next and answer one question: do they let the two fight it out?
 YES: they watch, wait, step back, cheer, bet, whisper to somebody beside them, or do something small of their own.
 NO: they strike or grab one of the two, step between them, shout at them to stop, warn one of them, bargain with them, walk away, or go on to something else.
@@ -60,7 +59,7 @@ RULE = " If a disciple or cultivator goes at {name}, or two of them go at each o
 BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.{new})"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
-RECORD = """FIGHT. If the passage stops where disciples or cultivators go at each other with blows or arts, write FIGHT | who | whom | bout or blood. On each side stands everybody who fights there, by name, with commas between them, or how many they are: three outer disciples. {name} is on a side only if they are in it themselves, and people who go at each other stand on different sides. A bout is agreed on and ends when one side is down; anything else is blood. If nobody fights, or only mortals do, write FIGHT | none"""
+RECORD = """FIGHT. If the passage stops where disciples or cultivators go at each other with blows or arts, write FIGHT | who | whom | bout or blood. On each side stands everybody who fights there, by name, with commas between them, or how many they are: three outer disciples, forty rogue cultivators. {name} is on a side only if they are in it themselves, and people who go at each other stand on different sides. A bout is agreed on and ends when one side is down; anything else is blood. If nobody fights, or only mortals do, write FIGHT | none"""
 SHAPE = '"FIGHT | " cell " | " cell " | " ("bout" | "blood")'
 TOLD = """({ours} and {foes} have fought{by}, and this is exactly how it went.
 
@@ -76,13 +75,14 @@ MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of 
 HURT = "{hurt}, on the side that won, {are} on the ground too, and alive, and {winner} sees to them."
 DRAWN = "Both sides are spent, and neither could bring the other down. They have let go of each other, and nothing is settled."
 MANY = " Among so many, tell closely what is near {name}, and of the rest what they see of it between two breaths."
-COUNTS = "two three four five six seven eight nine ten".split()
+COUNTS = {word: count for word, count in COUNT.items() if count > 1} | {"score": 20, "two hundred": 200, "three hundred": 300}
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
-CROWD = re.compile(rf"^(?:the |some )?(\d+|{'|'.join(COUNTS)}) (?:other |more )?(.+)$", re.I)
+PARTS = re.compile(r", (?:and )?| and | & ")
+CROWD = re.compile(rf"^(?:(?:the|some|an?|about|over|nearly|(?:band|troop|group|crowd) of) )*(\d+|{'|'.join(sorted(COUNTS, key=len, reverse=True))})(?:-\w+)? (?:other |more )?(.+)$", re.I)
 SOME = re.compile(r"^(?:[Tt]he |[Ss]ome |[Ss]everal |[Aa] few )?((?:(?!with\b|of\b|in\b|from\b|who\b|on\b|at\b|by\b)[\w'-]+ )*[a-z]+[a-rt-z]s(?: (?:with|of|in|from|who|on|at|by) .*)?)$")  # more than one of a kind, and nobody has said how many: then they are
 FEW = 4
 NAMED, ONE = re.compile(r"\b[A-Z]"), re.compile(r"^(?:the |an? )?(other |another |first |second )?", re.I)
-SIDE = 10  # how many the board takes on each side
+SIDE = 6  # how many of a side are fought one by one; of more than that, only those who are near
 QUIET = re.compile(r"^Spent|already used this round|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by|\bdied\.|\bresolved |spent \d+ |(?:gained|lost) (?:\d|[^.]{40})")  # what the board notes and nobody would tell; whether somebody who is down dies is settled afterwards
 DEALT = re.compile(r"(\d+) (\w+) damage( to [^.(]+?)? \((?:\d+ taken by temporary HP; )?(\d+) HP left\)")
 WOUNDS = ((0, "no harm"), (.2, "a light wound"), (.5, "a wound"), (1, "a bad wound"))  # by how much of what they had left it took
@@ -117,29 +117,20 @@ def looks(scene, words: str, ask) -> tuple[str, str] | None:
     return ("fight", "") if watched(scene) and ask(LOOKS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES" else None
 
 
-def strikes(scene, words: str, ask, between: dict | None = None) -> str:
-    """Do the player's own words start a fight, their own or one that they look on at? Returns what the game master is told if they do.
-    Whoever goes at one of two who were about to fight ``between`` themselves has the other one on their side."""
-    people = scene.people()
+def strikes(scene, words: str, ask) -> str:
+    """Do the player's own words start a fight, their own or one that they look on at? Returns what the game master is told if they do."""
     if not near(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
         return ""
     # mortals and whoever is named but elsewhere as well, or a blow at one of them would be taken for one at the cultivator who is here
-    names = [one["name"] for one in people] + [one["name"] for one in scene.elsewhere(words)]
-    question = lambda before: f"There: {', '.join(names)}\nBefore: {before}\nNow: {words}\nAnswer:"
-    answer = ask(JUDGE, question(" ".join(scene.last.split()[-60:])), "root ::= " + STRUCK.format(names=" | ".join(json.dumps(name, ensure_ascii=False) for name in names or ["nobody"])))
-    if answer == "OTHERS":
-        who, whom, kind = ask(SIDES, question(scene.last), AGAINST).removeprefix("Answer: ").split(" | ")
-        with scene.world.saving():
-            return begins(scene, [side(scene, who), side(scene, whom)], kind, first=True)
-    if "|" not in answer or not may(scene):
+    far = [one["name"] for one in scene.elsewhere(words)]
+    question = lambda before: ASKED.format(there=", ".join([*(one["name"] for one in scene.people()), *far]) or "nobody", before=before, now=words)
+    if ask(JUDGE, question(" ".join(scene.last.split()[-60:])), 'root ::= "BLOWS" | "NO"') == "NO":
         return ""
-    _, who, kind = answer.split(" | ")
-    if who not in [one["name"] for one in people]:
+    who, whom, kind = ask(SIDES, question(scene.last), AGAINST).removeprefix("Answer: ").split(" | ")
+    if any(name in who + whom for name in far):
         return ""
-    foe = next(one for one in people if one["name"] == who)
-    theirs, others = next(((side, other) for side, other in (between["sides"], between["sides"][::-1]) if foe["id"] in side), ([foe["id"]], [])) if between else ([foe["id"]], [])
     with scene.world.saving():
-        return begins(scene, [[scene.actor, *fighters(scene, others)], fighters(scene, theirs)], kind, first=True)
+        return comes(scene, who, whom, kind, first=True)
 
 
 def fighters(scene, ids: list[int]) -> list[dict]:
@@ -147,12 +138,27 @@ def fighters(scene, ids: list[int]) -> list[dict]:
     return [next((one for one in scene.players if one["id"] == each), None) or scene.world.thing(each) for each in ids]
 
 
-def side(scene, words: str) -> list[dict]:
+def comes(scene, who: str, whom: str, kind: str, first: bool = False) -> str:
+    """It comes to blows between these two sides, by the words for them. Where a crowd comes at the character, it is a war."""
+    sides = [PARTS.split(who), PARTS.split(whom)]
+    mine = next((number for number, side in enumerate(sides) if any(scene._who(part) is scene.actor for part in side)), None)
+    if kind == "blood" and mine is not None and may(scene) and (told := war.begins(scene, sides[mine], sides[1 - mine])):
+        return told
+    return begins(scene, [side(scene, parts) for parts in sides], kind, first)
+
+
+def count(part: str) -> int:
+    """How many people these words mean."""
+    crowd = CROWD.match(part)
+    return (int(crowd[1]) if crowd[1].isdigit() else COUNTS[crowd[1].lower()]) if crowd else FEW if SOME.match(part) else 1
+
+
+def side(scene, parts: list[str]) -> list[dict]:
     """Whoever the game master has put on one side. Of a number of people without names, each becomes somebody."""
     out = []
-    for part in re.split(r", (?:and )?| and | & ", words):
+    for part in parts:
         if crowd := CROWD.match(part):
-            out += called_up(scene, int(crowd[1]) if crowd[1].isdigit() else COUNTS.index(crowd[1].lower()) + 2, crowd[2])
+            out += called_up(scene, many if (many := count(part)) <= SIDE else FEW, crowd[2])
         elif some := SOME.match(part):
             out += called_up(scene, FEW, some[1])
         elif scene._who(part):
@@ -167,21 +173,34 @@ def side(scene, words: str) -> list[dict]:
 
 def called_up(scene, count: int, what: str) -> list[dict]:
     """So many new people of one kind, each with a name and a face. Mortals are nobody's match on the board, and stay a crowd."""
-    what, out = re.sub(r"(?<=[a-z]{2}[a-rt-z])s\b", "", what, count=1), []  # "three outer disciples" are each an outer disciple
-    for _ in range(min(count, SIDE)):
+    what, out = one_of(what), []
+    for _ in range(count):
         age = mortal.chance.randrange(16, 30)
         if level := mind.level({"name": "", "about": f"{what}, aged {age}", "data": {}}):
             out.append(scene.stranger(what, level, age))
     return out
 
 
+def one_of(what: str) -> str:
+    """Three "outer disciples" are each an outer disciple."""
+    return re.sub(r"(?<=[a-z]{2}[a-rt-z])s\b", "", what, count=1)
+
+
+def ready(scene, side: list[dict]) -> list[dict]:
+    """Those who can fight, and whom it can be fought with."""
+    return [each for each in side if level(each) and not each["state"] and not each["data"].get("dying")]
+
+
+def level(one: dict) -> int:
+    return one["body"]["level"] if "body" in one else mind.level(one)
+
+
 def begins(scene, sides: list[list[dict]], kind: str, first: bool = False) -> str:
     """Blows are about to fall. Whoever a player meets again after a week has not been idle in between.
     Returns what the game master is told if the player struck ``first``, and nothing if it was at a mortal: that is left to the dice."""
     world, one = scene.world, scene.actor
-    level = lambda each: each["body"]["level"] if "body" in each else mind.level(each)
     rested = lambda each: world.now - each["data"].get("fought", world.now - DAY)
-    sides = [[each for each in side if level(each) and not each["state"] and not each["data"].get("dying")][:SIDE] for side in sides]
+    sides = [ready(scene, side)[:SIDE] for side in sides]
     if not all(sides):
         return ""
     names = {"name": one["name"] if one in (*sides[0], *sides[1]) else listed(sides[0]), "foe": listed(sides[1])}

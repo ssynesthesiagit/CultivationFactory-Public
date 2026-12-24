@@ -15,6 +15,16 @@ import threading
 import time
 
 HOUR, DAY = 60, 1440
+COUNT = {word: number for number, word in enumerate("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)} \
+    | {word: number for number, word in zip(range(20, 101, 10), "twenty thirty forty fifty sixty seventy eighty ninety hundred".split())} | {"dozen": 12, "an": 1, "a": 1}
+
+
+def counted(number: int) -> str:
+    """Thirty-four for 34, up to a hundred."""
+    names = {number: word for word, number in reversed(COUNT.items())}
+    return names.get(number) or f"{names[number - number % 10]}-{names[number % 10]}"
+
+
 # How long news takes to reach people elsewhere, by how far it carries. "here" stays with those who saw it.
 NEWS_DELAY = {"town": HOUR, "region": 3 * DAY, "world": 14 * DAY}
 SPAN = 1_000_000  # the things of each world are numbered from here on, so that a number alone says which world it is in

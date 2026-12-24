@@ -1,10 +1,10 @@
 """A war: two crowds go at each other, and the character stands in the middle of one of them.
 
-The land's file says who comes to blows, where and over what (regions/*_wars.md); one breaks out in every second season. Of the whole
-crowd the game fights out what is near the character, blow by blow like any other fight (fight.py): the knot they stand in, and the
-one on either side of it. The rest is counted. Every push costs both sides people, and it costs them more or less by how it goes near
-the character. After three pushes it is decided, and everybody hears of it. Whoever goes down or walks off has the rest of it go on
-without them, as it does when no player goes out at all.
+The land's file says who comes to blows, where and over what (regions/*_wars.md); one breaks out in every second season. It is a war as
+well when anywhere in the story a crowd comes at the character. Of the whole crowd the game fights out what is near the character, blow by
+blow like any other fight (fight.py): the knot they stand in, and the one on either side of it. The rest is counted. Every push costs both
+sides people, and it costs them more or less by how it goes near the character. After three pushes it is decided, and everybody hears of
+it. Whoever goes down or walks off has the rest of it go on without them, as it does when no player goes out at all.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import days, mind, mortal, standing, treasures
+from . import days, fight, mind, mortal, standing, treasures
 from .world import DAY, HOUR, clock_label, listed
 
 PUSHES = 3
@@ -33,10 +33,12 @@ DEAD = " {dead} {are} dead."
 COUNT = " Of the {ours[0]} on this side {ours[1]} are still standing, and of the {theirs[0]} who came against them {theirs[1]}."
 QUIET = " Then the others draw back a little, and for an hour it is quiet: people drink, tie cloth around what bleeds and call names. Next {foes} will come at {name}.{leads} Tell in a few sentences what else {name} sees of all this from where they stand, and end the passage in that quiet. Nobody comes on yet."
 LEADS = " {who} leads them all, and carries this: {prize}"
-ENDS = " That was the last push, and this side has {how}. What people will say of it: {result} What was behind it all comes out now, in one thing that {name} sees or hears: {why}{paid} Tell how it ends all around {name}, and stop among those who are left."
-PAID = " {clerk} has {pay} written down for {name}."
+ENDS = " That was the last push, and this side has {how}. What people will say of it: {result}{behind} Tell how it ends all around {name}, and stop among those who are left."
+BEHIND = " What was behind it all comes out now, in one thing that {name} sees or hears: {why} {clerk} has {pay} written down for {name}."
 WITHOUT_THEM = " The rest of it goes over them and on, without {name}."
-NOW = "({event}, at {at}: it is quiet between two pushes. {ours} are still standing on this side and {theirs} on the other. {foes} are over there, will come at {name} next, and wait for the sign; nobody comes on in this passage. What is behind it, known to you alone until it is over: {why})"
+NOW = "({event}, at {at}: {when}. {ours} are still standing on this side and {theirs} on the other. {foes} are over there, will come at {name} next, and wait for the sign; nobody comes on in this passage.{behind})"
+YET = " What is behind it, known to you alone until it is over: {why}"
+CAME = ("At {place}, {ours} had to give way to {theirs}.", "At {place}, {theirs} had to give way to {ours}.")
 
 
 @lru_cache(maxsize=8)
@@ -64,34 +66,54 @@ def _near(scene, step: int) -> int:
 
 
 def _close(scene, war: dict) -> list[dict]:
-    """Whoever has gone down is replaced, on both sides. Returns who is new near the character. In the last push the one who leads the others comes too."""
+    """Whoever has gone down is replaced, on both sides, as long as somebody is left. Returns who is new near the character. In the last push the one who leads the others comes too."""
     world, one, new = scene.world, scene.actor, []
+    knots = war["knots"] = war["knots"] + [[[], []] for _ in NEAR[len(war["knots"]):]]
+    there = lambda side: sum((knot[side] for knot in knots), [])
     for number, steps in enumerate(NEAR):
-        ours, foes = war["knots"][number]
-        if len(ours) <= (number == 0):  # nobody but the character
-            for each in standing.company(scene, [_near(scene, step) for step in steps], but=[who for knot in war["knots"] for who in knot[0]], friends=True):
+        ours, foes = knots[number]
+        if len(ours) - (not number) < len(steps):
+            for each in _beside(scene, war, [_near(scene, step) for step in steps[len(ours) - (not number):]][:max(0, war["left"][0] - len(there(0)))], there(0)):
                 ours.append(each["id"])
                 war["homes"][str(each["id"])] = each["place"]
                 new += [each] * (not number)
-        if not foes:
-            for at, step in enumerate(steps):
-                leads = not number and not at and war["push"] == PUSHES - 1
-                level = _near(scene, 1 if leads else step)
-                each = scene.stranger(war["leads" if leads else "kind"], level, 14 + 4 * level + mortal.chance.randrange(8))
-                if leads:
-                    war["leader"] = each["id"]
-                    treasures.lay(world, treasures.draw(mortal.chance, level, taken=treasures.there(world)), each["id"], scene.land["key"])
+        if ours and len(foes) < len(steps):
+            leads = not number and not foes and war["push"] == PUSHES - 1
+            for at, step in enumerate(steps[len(foes):][:max(not foes, war["left"][1] - len(there(1)))]):
+                each = _leader(scene, war) if leads and not at else _come(scene, war["kind"], _near(scene, step))
                 foes.append(each["id"])
-                war["homes"][str(each["id"])] = None
+                war["homes"].setdefault(str(each["id"]), None)
                 new += [each] * (not number)
+    knots[:] = [knot for knot in knots if all(knot)]
     for each in new:
         world.change(each["id"], place=scene.place["id"])
         world.learns(scene.ids, each["id"])
-    for each in sum((foes for _, foes in war["knots"][1:]), []):  # they are in the crowd, and nobody whom the character could speak to
+    for each in sum((foes + ("mine" in war) * ours for ours, foes in knots[1:]), []):  # they are in the crowd, and nobody whom the character could speak to
         world.change(each, place=None)
     war["until"] = world.now + STAYS
     scene.party["data"]["fight"] = {"who": one["id"], "sides": [list(side) for side in war["knots"][0]], "bout": False}
     return new
+
+
+def _beside(scene, war: dict, levels: list[int], but: list[int]) -> list[dict]:
+    """Whoever steps up on this side: from the town, or from the crowd that the character came with."""
+    if "why" in war:
+        return standing.company(scene, levels, but=but, friends=True)
+    return [_come(scene, war["mine"], level) for level in levels if war["mine"]]
+
+
+def _come(scene, what: str, level: int) -> dict:
+    return scene.stranger(what, level, 14 + 4 * level + mortal.chance.randrange(8))
+
+
+def _leader(scene, war: dict) -> dict:
+    """The one who leads the others, and carries something."""
+    world, level = scene.world, _near(scene, 1)
+    each = world.thing(war["leader"]) if "leader" in war else _come(scene, war["leads"], level)
+    war["leader"] = each["id"]
+    if not treasures.among(scene.items(each["id"])):
+        treasures.lay(world, treasures.draw(mortal.chance, level, taken=treasures.there(world)), each["id"], scene.land["key"])
+    return each
 
 
 def off(world, one: dict) -> None:
@@ -108,7 +130,27 @@ def _known(people: list[dict]) -> str:
     return "; ".join(f"{each['name']} ({each['about'].rstrip('.')})" for each in people)
 
 
-# Going out, and each push
+# How it begins, and each push
+
+def begins(scene, ours: list[str], theirs: list[str]) -> str:
+    """Somewhere in the story more people come at the character than can be fought one by one. It is no war if they are only a few, or have no qi, or stand in another realm."""
+    world, one, place = scene.world, scene.actor, scene.place
+    few = lambda side: [part for part in side if fight.count(part) <= fight.SIDE]
+    crowd = lambda side: next((fight.CROWD.match(part)[2] for part in side if part not in few(side)), "")
+    rank = lambda what: mind.level({"name": "", "about": f"{fight.one_of(what)}, aged 20", "data": {}}) if what else 0
+    if not (they := crowd(theirs)) or not rank(they) or rank(they) // 5 != one["body"]["level"] // 5:
+        return ""
+    friends, known = ([each for each in fight.ready(scene, fight.side(scene, few(side))) if each is not one] for side in (ours, theirs))
+    for each in (*friends, *known):
+        world.change(each["id"], data={**each["data"], "level": mind.level(each)})
+    strong = [sum(map(fight.count, side)) for side in (ours, theirs)]
+    words = [listed([one if scene._who(part) is one else {"name": part} for part in side]) for side in (ours, theirs)]
+    one["data"]["war"] = war = {"event": "The battle", "place": place["name"], "at": place["id"], "kind": fight.one_of(they), "leads": f"leader of the {they}", "mine": fight.one_of(mine) if rank(mine := crowd(ours)) else "",
+                                "ends": [end.format(place=place["name"], ours=words[0], theirs=words[1]) for end in CAME], "strong": strong, "left": list(strong), "push": 0, "homes": {str(each["id"]): each["place"] for each in known},
+                                "knots": [[[one["id"], *(each["id"] for each in friends)], [each["id"] for each in known[1:]]]]} | ({"leader": known[0]["id"]} if known else {})
+    _close(scene, war)
+    return fight.BEGUN.format(name=one["name"], foe=_names(world, war["knots"][0][1]), new=f" They are the first of {words[1]}.")
+
 
 def goes(scene, marks: list[dict]) -> str:
     """The character goes out with the others, to where it will come to blows."""
@@ -117,7 +159,7 @@ def goes(scene, marks: list[dict]) -> str:
     world.set("clock", max(world.now, world.now // DAY * DAY + war["hour"] * HOUR))
     days.over(world, war["place"], world.now // DAY)
     scene.on_go(marks, war["place"])
-    one["data"]["war"] = war = war | {"why": mortal.chance.choice(war["whys"]), "at": scene.place["id"], "left": list(war["strong"]), "push": 0, "homes": {}, "knots": [[[one["id"]], []], [[], []], [[], []]]}
+    one["data"]["war"] = war = war | {"why": mortal.chance.choice(war["whys"]), "at": scene.place["id"], "left": list(war["strong"]), "push": 0, "homes": {}, "knots": [[[one["id"]], []]]}
     new, foes = _close(scene, war), war["knots"][0][1]
     return GOES.format(name=one["name"], event=war["event"], at=war["place"], clock=clock_label(world.now), about=war["about"], why=war["why"], ours=war["strong"][0], theirs=war["strong"][1],
                        beside=_known([each for each in new if each["id"] not in foes]), foes=_known([each for each in new if each["id"] in foes]),
@@ -142,20 +184,24 @@ def fought(scene, marks: list[dict], fights: list[dict]) -> str:
         if how["won"] is not None:
             knot[not how["won"]] = []
     _push(war, edge, downs)
+    war["left"] = [max(left, sum(len(knot[side]) for knot in war["knots"])) for side, left in enumerate(war["left"])]  # whoever still stands near the character has not fallen in the count
     if fights[0]["won"] == 1:
         ends(scene)
         return told + WITHOUT_THEM.format(name=name)
     told += COUNT.format(ours=(war["strong"][0], war["left"][0]), theirs=(war["strong"][1], war["left"][1]))
-    if war["push"] == PUSHES:
+    if war["push"] == PUSHES or not war["left"][1]:
         held = _held(war)
         for each in war["knots"][0][0][1:]:
             if not world.thing(each)["state"]:
                 world.feels(each, one["id"], 2, f"stood beside them at {war['place']}")
-        pay = kind["pay"][2 + held]
-        standing.pay(scene, marks, pay, war["event"])
+        behind = ""
+        if "why" in war:
+            pay = kind["pay"][2 + held]
+            standing.pay(scene, marks, pay, war["event"])
+            behind = BEHIND.format(name=name, why=war["why"], clerk=kind["clerk"], pay=f"{pay} {kind['unit']}")
         marks.append({"type": "got" if held else "gone", "text": war["ends"][held]})
         ends(scene, scene.ids)
-        return told + ENDS.format(how="held" if held else "lost", result=war["ends"][held], name=name, why=war["why"], paid=PAID.format(clerk=kind["clerk"], pay=f"{pay} {kind['unit']}", name=name))
+        return told + ENDS.format(how="held" if held else "lost", result=war["ends"][held], name=name, behind=behind)
     mortal.rest(one, False)
     world.set("clock", world.now + HOUR)
     new, (leader, *_) = _close(scene, war), war["knots"][0][1]
@@ -202,15 +248,15 @@ def _held(war: dict) -> bool:
 def passes(world, land: dict, war: dict, at: int, about=()) -> None:
     """It goes on to its end by itself, and people hear of it. Somebody from here may not come home."""
     spot = world.named(war["place"], "place")
-    if war["push"] < PUSHES:
+    if "whys" in war and war["push"] < PUSHES:
         went = [one for kind in land["standing"].values() if "clerk" in kind for one in days.able(world, land, world.named(kind["at"], "place")["id"]) if not days.needed(world, land, one)]
         if went and mortal.chance.random() < DIES[0]:
             one = mortal.chance.choice(went)
             world.change(one["id"], f"Killed in {war['event']}", state="dead")
             world.bodies.end(one)
             world.happened(f"{one['name']} went out to {war['event']} and was killed at {war['place']}.", place=spot["id"], region=land["key"], reach="town", about=(one["id"],), at=at)
-        while war["push"] < PUSHES:
-            _push(war, mortal.chance.uniform(*WITHOUT))
+    while war["push"] < PUSHES:
+        _push(war, mortal.chance.uniform(*WITHOUT))
     result = war["ends"][_held(war)]
     world.happened(result, place=spot["id"], region=land["key"], reach="region", about=about, at=at)
     world.note(spot["id"], result.rstrip("."))
@@ -230,7 +276,8 @@ def ends(scene, about=()) -> None:
 
 def now(world, one: dict) -> str:
     war = one["data"]["war"]
-    return NOW.format(event=war["event"], at=war["place"], ours=war["left"][0], theirs=war["left"][1], foes=_names(world, war["knots"][0][1]), name=one["name"], why=war["why"])
+    return NOW.format(event=war["event"], at=war["place"], when="it is quiet between two pushes" if war["push"] else "nobody has struck yet", ours=war["left"][0], theirs=war["left"][1],
+                      foes=_names(world, war["knots"][0][1]), name=one["name"], behind=YET.format(why=war["why"]) if "why" in war else "")
 
 
 def view(war: dict) -> dict:
