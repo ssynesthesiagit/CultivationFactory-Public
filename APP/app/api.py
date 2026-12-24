@@ -507,7 +507,7 @@ def create_app(
                     "name": made["display_name"] if made else project["working_name"] or project["project_id"],
                     "path": made and (made["path_summary"] or " · ".join(filter(None, (made["path"], made["subpath"])))),
                     "level": made and made["cultivation_level"],
-                    "updated_at": made["edited_at"] if made else project["updated_at"],
+                    "updated_at": max(project["updated_at"], (made or {}).get("edited_at") or ""),
                 })
         cards.sort(key=lambda card: (card["has_sheet"], card["updated_at"]), reverse=True)
         return cards

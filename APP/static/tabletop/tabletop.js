@@ -604,7 +604,7 @@ function render(state, {fit = false} = {}) {
       && state.last_sequence <= app.state?.last_sequence && !state.presentation?.terminal) return;
   retainMenuInspection(app.state, state);
   app.state = state;
-  app.receivedState = {shown: state, received};
+  app.receivedState = {shown: state, received, seats: JSON.stringify(app.seatStatus)};
   reconcileViewerIdentity();
   if ($("#ttViewerPicker")?.open) openViewerPicker();
   if (!state.pending_action) {
@@ -3253,19 +3253,22 @@ async function readTableState(matchId, fog = app.fog, includeMenu = true) {
   }
 }
 
-// Observing an unchanged human menu must not cancel an in-progress target pick.
+// An unchanged table is not drawn again: that would cancel a target pick and keep the weather awake.
 // Compare the whole public state so changes without an event (prompts, seats,
 // sight or a suspended action) still get the normal render path.
 function renderObservedState(state) {
   if (reconcileViewerIdentity() && app.state) renderTokens();
   // Compare against the state as received, not the movement-expanded copy render() stored.
-  const shown = app.receivedState?.shown === app.state ? app.receivedState.received : app.state;
-  if (app.menu?.manual && app.state && JSON.stringify(state) === JSON.stringify(shown)) {
-    // Keep the player's rules, focus, scroll and target pick intact. Playback
-    // is separate from combat state; only its existing status text can change.
-    const dock = app.docks.get(app.menu.actor_id);
-    if (dock) dock.note.textContent = pausedNote();
-    return;
+  const drawn = app.receivedState?.shown === app.state ? app.receivedState : {received: app.state};
+  if (app.state && JSON.stringify(state) === JSON.stringify(drawn.received)) {
+    if (app.menu?.manual) {
+      // Keep the player's rules, focus, scroll and target pick intact. Playback
+      // is separate from combat state; only its existing status text can change.
+      const dock = app.docks.get(app.menu.actor_id);
+      if (dock) dock.note.textContent = pausedNote();
+      return;
+    }
+    if (drawn.seats === JSON.stringify(app.seatStatus)) return scheduleAutoPlay();
   }
   render(state);
 }

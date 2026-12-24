@@ -1787,9 +1787,9 @@ class CombatService:
             stat = pointer.stat()
             key = (stat.st_mtime_ns, stat.st_size, self._table_name(pointer.stem), self._table_overlay_key(pointer.stem))
             cached = cache.get(pointer)
-            edited = edited_at(pointer, self.userdata_root / "tabletop_buttons" / f"{pointer.stem}.json")
+            overlay = self.userdata_root / "tabletop_buttons" / f"{pointer.stem}.json"
             if cached and cached[0] == key:
-                rows.append({**cached[1], "paths": list(cached[1]["paths"]), "edited_at": edited})
+                rows.append({**cached[1], "paths": list(cached[1]["paths"]), "edited_at": edited_at(cached[1]["edited_at"], overlay)})
                 continue
             try:
                 sheet = self._factory_owner_sheet(pointer.stem, refresh=False)  # a list row needs no rebuild
@@ -1799,9 +1799,9 @@ class CombatService:
             row = {"project_id": pointer.stem, "actor_id": FACTORY_ACTOR_PREFIX + pointer.stem,
                    "display_name": identity.get("display_name") or identity.get("name") or pointer.stem,
                    "cultivation_level": identity.get("cultivation_level"),
-                   **card_fields(sheet)}
+                   "edited_at": sheet.get("changed_at"), **card_fields(sheet)}
             cache[pointer] = (key, row)
-            rows.append({**row, "paths": list(row["paths"]), "edited_at": edited})
+            rows.append({**row, "paths": list(row["paths"]), "edited_at": edited_at(row["edited_at"], overlay)})
         return rows
 
     def factory_arenas(self, *, include_retired: bool = False) -> dict[str, dict[str, Any]]:

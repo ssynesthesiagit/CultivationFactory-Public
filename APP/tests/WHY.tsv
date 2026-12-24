@@ -266,7 +266,6 @@ APP/tests/test_reaction_weapon_strike.py	Bare reaction attacks use reactor's own
 APP/tests/test_rec1_p1cr2_workflow_recovery.py	each AI provider profile keeps its own key	APP/ai_provider/secrets.py:APIProviderSecretStore
 APP/tests/test_rec1_p1cr4_path_subpath_provenance.py	subpath milestones need their owning Path; one free starting talent per Aspect	APP/stage2/service.py:_completion_blockers
 APP/tests/test_reference_not_imported.py	Retired add-ons in reference never load into APP again	owner order 2026-12-07
-APP/tests/test_region_wall_rendering_node.py	Walls, fog and board visuals render correctly on table	APP/static/tabletop/fog_polygon.js:visibilityPolygons
 APP/tests/test_retired_maps.py	Retired maps unpickable for new fights; sealed fights still load	APP/combat/tabletop.py:TabletopMapStore
 APP/tests/test_review_sw-chains.py	Printed Chains corrections resolve in isolated fights	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:96
 APP/tests/test_review_sw-death.py	Death, Destruction and Disease abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/16_death.md:93

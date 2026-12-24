@@ -2023,7 +2023,7 @@ class ProjectStore:
             )
         with self.db.transaction() as conn:
             if conn.execute("SELECT 1 FROM projects WHERE project_id=?", (project_id,)).fetchone():
-                raise FoundryError("PROJECT_ALREADY_EXISTS", "This character is already here.")
+                raise FoundryError("PROJECT_ALREADY_EXISTS", "This character is already here. If you deleted it, it is under “Show deleted characters”.")
             conn.execute(
                 """INSERT INTO projects(project_id,working_name,status,revision,created_at,updated_at,target_factory_version,
                 target_candidate_schema_version,catalog_build_hash,quality_target,project_json,
