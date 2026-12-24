@@ -1,21 +1,23 @@
-"""Treasures: the Bible's own weapons, wonders and pills, lying about in the world.
+"""Treasures: the Bible's own weapons, wonders and pills, and the Story's own strange things, lying about in the world.
 
 A treasure is a thing like any other, so it can be found, bought, given away, stolen, or buried for the next life. Its ``treasure``
-says which of the Bible's it is, and what it does stands there alone. Whoever holds it has it on their sheet, and with it in a fight.
-What is used up has a number of ``uses``, and the game counts them.
+says which one it is, and what it does stands there alone. Whoever holds one of the Bible's has it on their sheet, and with it in a fight.
+What is used up has a number of ``uses``, and the game counts them. The strange things (``strange.md``) are from before the Empire: they
+do something odd, and nothing in a fight.
 """
 from __future__ import annotations
 
 from functools import lru_cache
 import json
+from pathlib import Path
 import random
 import re
 
 from factory_authoring import owner_items
-from . import arts, mortal
+from . import arts, book, mortal
 
 SAINT = 5  # the level from which on what is found is of the second grade
-KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2}
+KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2, "strange": 2}
 OWNED = {True: 1 / 3, False: 1 / 4}  # whether somebody new has one: with qi, and without
 STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultivator some old curio
 LIES = 1 / 6  # a place nobody has been to before has one that nobody knows of
@@ -64,9 +66,17 @@ HEALS = re.compile(r"regains? `?(\d+d\d+(?: \+ \d+)?)`? Hit Points")
 RETURNS = re.compile(r"Regain expended CP, Stamina, or Resonance equal to (twice )?your Proficiency Bonus")
 
 
+@lru_cache(maxsize=1)
+def strange() -> dict[str, dict]:
+    """The strange things by name: what one looks like, what it does, and its price."""
+    every = (title.split(" | ") + [" ".join(says)] for _, title, says in book.cases(Path(__file__).with_name("strange.md")))
+    return {name: {"name": name, "text": says, "value_gt": int(worth.removesuffix(" GT"))} for name, worth, says in every}
+
+
 @lru_cache(maxsize=None)
 def _record(spec: str) -> dict:
-    return owner_items.make_item(json.loads(spec))["record"]
+    asked = json.loads(spec)
+    return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
 
 def record(item: dict) -> dict:
@@ -101,6 +111,8 @@ def spoken(item: dict, words: str) -> bool:
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
+    if spec["kind"] == "strange":
+        return has["text"]
     if "chassis" not in has:
         return arts.short(arts.plain(has["text"]), has["name"])
     return f"A weapon, made of {has['material']['name']}. " + " ".join(arts.short(arts.plain(one["text"]), one["name"]) for one in has["enchantments"])
@@ -128,7 +140,7 @@ def draw(dice: random.Random, level: int, kind: str = "", taken=()) -> dict:
                 "enchantment_ids": [dice.choice(owner_items.weapon_choices(weapon, grade, stuff, [])["enchantments"])["enchantment_id"]]}
         spec["name"] = _english(_record(json.dumps(spec)))
     else:
-        every = [row["name"] for row in owner_items.catalog()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
+        every = list(strange()) if kind == "strange" else [row["name"] for row in owner_items.catalog()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
         spec = {"kind": kind, "item_name": dice.choice([name for name in every if name not in taken] or every)}
     return made(spec, min(_record(json.dumps(spec))["batch_quantity"], dice.randint(1, 3)) if kind == "consumable" else 0)
 

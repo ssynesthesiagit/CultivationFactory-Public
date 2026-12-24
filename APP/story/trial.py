@@ -57,12 +57,12 @@ def _events(key: str) -> dict[str, list[tuple[str, str]]]:
 
 def begin(world, one: dict, line: int, land: dict) -> None:
     """``line`` is where the climb starts in the story; everything after it is read at the end.
-    The way up is empty: whoever others met on theirs is gone from there, and so is what was noted of it. Those who live by their fists have a life of their own."""
+    The way up is empty: whoever others met on theirs has never been there, and what was noted of it is struck. The dead stay, and so do those who live by their fists."""
     every, stages = _events(land["key"]), land["trial"]
     for place in (found for spot in stages for found in world.things("kind='place' AND name=?", spot["place"])):
         world.forget(place["id"])
-        for each in world.things("kind='person' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
-            world.change(each["id"], place=None)
+        for each in world.things("kind='person' AND state='' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
+            world.strike(each["id"])
     one["data"].update(trial="climbing", climb={"event": 0, "stumbles": 0, "from": line, "events": [each for spot in stages for each in mortal.chance.sample(every[spot["place"]], EVENTS // len(stages))]})
 
 

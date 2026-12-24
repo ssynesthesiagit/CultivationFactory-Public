@@ -148,7 +148,7 @@ def able(world: World, land: dict, near: int, low: int = 1, top: int = 4) -> lis
 def offered(world: World, where: str, at: int, level: int) -> list[dict]:
     """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet."""
     dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
-    kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
+    kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon", "strange"))]
     every = [next(one for one in iter(lambda: treasures.draw(dice, max(level, 1), kind), None) if "uses" in one["data"] or one["name"] not in there) for kind in kinds[:LOTS]]
     return sorted(every, key=lambda one: one["worth"])
 

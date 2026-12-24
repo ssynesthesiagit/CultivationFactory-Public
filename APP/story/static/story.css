@@ -237,8 +237,8 @@ dt { color: var(--cf-muted); }
 .tick { display: flex; gap: var(--space-3); align-items: center; min-height: 32px; }
 .tick input { flex: none; width: 18px; min-height: 0; height: 18px; accent-color: var(--cf-accent); }
 .group details { padding: var(--space-2) 0; border-top: 1px solid var(--cf-line); }
-.group summary { color: var(--cf-muted); cursor: pointer; }
-.group summary strong { color: var(--cf-text); font-weight: 600; }
+:is(.group, .blind) summary { color: var(--cf-muted); cursor: pointer; }
+:is(.group, .blind) summary strong { color: var(--cf-text); font-weight: 600; }
 .group details p { margin: var(--space-2) 0; white-space: pre-line; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; padding: var(--space-2) 0; border: 0; border-top: 1px solid var(--cf-line); border-radius: 0; color: var(--cf-muted); font-weight: 400; line-height: 1.45; text-align: left; }
 .row strong { color: var(--cf-text); font-weight: 600; }

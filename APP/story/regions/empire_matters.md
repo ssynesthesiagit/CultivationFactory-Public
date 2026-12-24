@@ -268,6 +268,18 @@ drawn, and comes out when the matter turns.
 - The cats are holding it down by looking at it. When the first one is carried off, it comes up a step.
 - It is the king of the rats, old, blind and courteous. He would like to surrender, and has found nobody whom he could do it to.
 
+## {who} has put the rent for a whole house into a blind stone at the Stone Yard, and it lies under the saw, cut halfway and grey so far. They cannot bring themselves to say cut, and have no money left to say stop. They want {name} to come and say it for them. If there is something in it, a quarter of that is {name}'s. If there is nothing in it, eleven people sleep in the street tonight, and one of them is ninety.
+- The sawyer knows what is in it by the sound, and has sent a boy running to somebody who will offer for it as it lies.
+- It is the other people's rent. They have known it for an hour, and are on their way to the yard.
+
+## A blind stone has lain behind a cookshop for twelve years, and people sat on it. Since yesterday it is warm. The cook wants to sell it to the Stone Yard, which offers two gold. {who} sits on it and will not get up: it moves, says {who}, and it is afraid. They want {name} to help carry it off tonight, before the cart comes, and offer their winter coat for that. The cook has gone to fetch his brothers.
+- It is about to hatch, and it has taken {who} for its mother.
+- {who} has had a pan of coals under it since yesterday. The cook's savings are in the hollow, and {who} is the only one who knows it.
+
+## Forty households of Ladle Lane have put their money together for one big blind stone, and {who} has to keep the purse until the Stone Yard opens: six gold, nearly all of it in copper. Two of the forty want theirs back and have brought knives. The others would kill them for it. {who} wants {name}, whom neither side knows, to sit on the purse until then, and pays a silver for it.
+- There have been washers in the purse since noon. {who} needs somebody else to have been the last who had it.
+- The yard has sold that stone already, to somebody who knows what is in it, and has told nobody in the lane.
+
 # The sect
 
 ## The count of the outer dormitory has come out one too many again, and lots have been drawn for who stays awake and finds out which of the sleepers is not one of them. It has fallen on {name}. {who} was holding the bag. Whoever finds out is let off the paddies until the new moon. The last one who tried says that there is nobody, and has asked to sleep in the stable.
@@ -359,3 +371,57 @@ drawn, and comes out when the matter turns.
 ## Somebody with {name}'s name died here a year ago, and {who} has looked after the grave. A little money for it comes every month from {name}'s home. {who} would like to know now for whom they have been burning incense. They could go on with it, they say, if {name} had a reason to be dead, and they would share.
 - Somebody has told {name}'s home that {name} is dead, and has been keeping the larger part of the money.
 - There is somebody in the grave. They came here before {name} did, for the same reason, and the name was given to them for the journey.
+
+# In a stone
+
+## A man in a robe that nobody has worn since before the Empire steps out of the stone, thin, polite and covered in dust, and asks {name}, whose stone it was, what year it is. He takes {name} for the one who was to wake him, and holds out a ring for the trouble. {who} has already sent for the Audit, which pays two gold for whatever comes out of a stone alive. Until they come he has to be somewhere else, and he knows nobody else here.
+- He went into the stone to wait until nobody was left who knew his name. He has just told it to {name}.
+- Forty others lie in the stones around here, and he means to wake them all. He says so quite openly if anybody asks.
+
+## In the cut lies a child's hand, as grey as the stone around it, and when {name} bends over it, it takes hold of one finger. It is warm, and it does not let go. {who} wants to know where to set the saw so that the rest comes out whole, and only {name} can feel what the hand does when the blade comes near. A butcher in the crowd offers to settle it with one blow, for eight silver, before whatever it is has all of {name}.
+- It holds on because somebody is pulling at it from the other side.
+- There is no child. This is how the thing in there fishes.
+
+## A grey dog climbs out of the stone, shakes itself and sits down on {name}'s foot. By the fence an old man has begun to cry: he had that dog as a boy, seventy years ago. He wants it back, and offers the house he lives in for it. The dog growls at him. {who} says that by the rule of the yard it belongs to whoever paid, and that {name} has to say it now, for the old man has taken hold of its neck.
+- The old man drowned it, and it has the better memory of the two.
+- Since he lost it the old man has not been able to die, and that is what he wants it for.
+
+## A shoot comes out of the cut, black and wet, and while everybody looks at it, it goes up through the awning. It bears already: one fruit, as red as a lamp, low enough for {name}'s hand. The roots have {who} by both feet and have reached the house next door, where people are asleep. If somebody picks the fruit, it stops, shouts {who}; that is how the old sawyers told it. They did not tell what happens to the one who picks it.
+- It stops for whoever eats the fruit, and goes on growing in them, very slowly.
+- An old sawyer is in the trunk. He has been holding it back all these years, and his arms are tired.
+
+## A ball of black water rolls out of the stone, as big as a head, and stays round. There is a town in it with lamps in the windows, and when {name} holds it to one eye, somebody in there waves, and points up at {name}. A woman in gloves offers four gold for it, now, unseen. The ball has a crack and has begun to drip, and with each drop a lamp goes out in it. {who} knows how to close such a crack, and wants half for it.
+- The town is Baizha, after the lock has broken. The one who waves is {name}.
+- The woman comes from in there. She has saved for eleven years to go home, and there will be nothing left to go home to.
+
+## In the stone lies a bronze coffin as long as a forearm, and somebody in it is knocking, politely, three times and then a pause. The yard has gone quiet. {who} will not touch it. A priest from the crowd says that it has to be in the ground again before dark, and has laid hold of one end. A dealer lays three gold on the block if it is opened here. The bolt is on the inside, and {name}, whose stone it was, has the thing on their knees.
+- Whoever is in it wants to know whether it is safe yet. The last one who said yes was the priest's teacher.
+- The knocking is a name, and it is the priest's, from before he took his vows.
+
+## There is a voice in the stone, and it has begun to read out the names of everybody in the yard, one after the other, each with a number. A porter has eleven thousand. The man beside him has three. It goes in the order in which they stand, and {name} stands at the end. {who} can wall it up again with wet lime, if {name}, whose stone it is, says so. Half of the yard wants that. The other half wants to hear its number and has begun to push.
+- It is the number of days they have left. The man with the three has understood it, and he has a knife and somebody he hates.
+- It is what each of them owes. The voice belonged to a clerk of an older empire, and he is coming to collect.
+
+## The stone opens like a cupboard, and in it stands a table a hand high, laid for four, with the soup still steaming. The chairs have been pushed back, and those who sat there have run off between the feet of the crowd. People are trying to catch them already, for {who} has shouted that they bring a gold apiece, whole. Something pulls at {name}'s trouser leg, out of breath. It wants {name}, to whom the house belongs now, to call off the crowd, and asks what the rent is going to be.
+- They walled themselves in, long ago, to get away from something, and it has just noticed that the door is open.
+- They have emptied three palaces that way. Nobody in the crowd has their purse any more.
+
+## The stone falls into two halves, and the cut faces are black mirrors. Everybody in the yard can be seen in them except for one porter, who stands in the middle and has begun to sweat. Whoever is not in there is not alive, say the old people, and somebody has fetched a rope. The porter begs {name}, whose stone it is, to break both halves. {who} has a buyer who pays four gold for them unbroken.
+- He died this morning under a barrel on the lock. He has come to work because his wage is due tomorrow, and there are children.
+- The mirrors show who is still going to be here in a year. He has a berth on tonight's boat, and is the only one.
+
+## In the stone sits a grey heart as big as a bucket, and it has begun to beat. With each beat everybody in the yard sits down, whether they want to or not, and it is getting quicker. {who} hangs on to the saw frame and shouts for {name}, whose stone it was, to get it out of here, there is a cart. But a sick man has crawled in from the street and laid his hand on it, and his cough has stopped, and others are coming in at the gate behind him.
+- It takes the beats that it gives to the sick from the others in the yard, and has begun with the smallest.
+- The rest of what it belongs to lies under the yard, and has heard it.
+
+## The stone was hollow, and in the hollow lies a letter, brown with age, addressed to {name} in {name}'s own handwriting. An inspector of the Jade Curtain, with a green cap and excellent manners, happens to stand beside the block and holds out his hand: such things are to be handed in. He mentions a relative of {name}'s by name. Nobody has opened the letter yet. {who} says quietly that there is a stove in the back.
+- It says which stone should never be cut. It was this one.
+- The inspector found one as well, years ago, in his own hand, and has never dared to tell anybody. He only wants to know whether both say the same.
+
+## Grey bees come out of the cut, slowly, like people who have slept too long, and settle on {name}: on the arms, on the neck, on one eyelid. They do not sting. A beekeeper in the crowd has gone white and says that they have chosen, and that one must not run. The honey in the stone smells so good that two porters have put their arms in up to the shoulder, and cannot get them out again. {who} wants {name}, whom the bees obey, to call them off, and offers a third of the honey for it.
+- They are looking for somewhere to live, and {name} is warm and has room.
+- The honey is what is left of the last one they chose. It has begun to answer the two porters.
+
+## A woman lies asleep in the stone, in a coat of white feathers, and on her brow is written in red: do not wake her before the water is back. A collector of rarities wants her for his hall, just as she is, and has laid ten gold on the block. {who} has read the writing out twice and looks over at the canal. She has begun to dream, and everybody in the yard smells the same sea. {name}, whose stone it was, has to say what becomes of her, and the collector's men have brought a crate.
+- As long as she sleeps, the sea stays where it is.
+- She wrote that herself, in order to be left in peace. She has been awake since the first cut, and listens to what {name} says.

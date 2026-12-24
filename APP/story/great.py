@@ -40,7 +40,7 @@ BID = "({event} goes on. The {lot} {came} Write the bidding as it is done here, 
 THEN = "Then the next thing is brought: {lot} Stop there; nobody bids on it yet."
 CLOSES = "That was the last of it, and the lamps are put out."
 LOOKS = "({event} is at this, and nobody bids on it in this passage: {lot})"
-FOLLOWS = "({foe}, who was outbid for the {what}, has followed {name} and wants it, and will take it by force or by threat. This passage brings them, close and concrete. Stop at the moment before {name} decides.)"
+FOLLOWS = "({foe}, who wanted the {what} and went away without it, has followed {name}, and will take it by force or by threat. This passage brings them, close and concrete. Stop at the moment before {name} decides.)"
 BIDS = """You read what a player says their character does in a sale and answer one question: up to how much does the character bid now, as a number? NOTHING if they only look, talk, wait or ask.
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
@@ -81,7 +81,7 @@ def page(scene) -> str:
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:
     """What is held today, for words that go there: its name, the kind of turn it is, what it may be called, and no price."""
-    if busy(scene) or not (day := coming(scene)) or day["left"] or day["what"] == "opening":
+    if busy(scene) or not (day := coming(scene)) or day["left"] or day["what"] == "opening" or not standing.home(scene):
         return {}
     where = f"{day['name']} {day['at']} "
     if day["what"] == "sale":
@@ -225,9 +225,7 @@ def bid(scene, marks: list[dict], most: str) -> str:
         marks.append({"type": "got", "text": f"{one['name']} now carries: {lot['name']}"})
         came = f"was opened at {asked} {unit}, and {name} has it for {paid}, and has it in their hands now. " + (f"{rival['name']} went along up to {limit} and had to let it go." if limit >= asked else "Nobody else wanted it.")
         if limit >= asked:
-            world.feels(rival["id"], one["id"], -2, f"was outbid by them for the {lot['name']}")
-            if mind.does(rival, "weaker", world.bond(rival["id"], one["id"])) == 0:
-                one["data"]["followed"] = {"who": rival["id"], "what": lot["name"]}
+            envies(scene, rival, lot["name"])
     elif limit >= asked:
         paid = max(asked, up_to + step)
         world.learns(scene.ids, days.takes(world, rival, lot, "sale", _event(scene, "sale"), world.now))
@@ -242,6 +240,14 @@ def bid(scene, marks: list[dict], most: str) -> str:
         _part(scene, one["data"].pop("sale"))
         after = CLOSES
     return BID.format(event=sale["event"], lot=lot["name"], came=came, after=after)
+
+
+def envies(scene, rival: dict, what: str) -> None:
+    """Somebody else wanted what the character has now, and may not leave it at that."""
+    world, one = scene.world, scene.actor
+    world.feels(rival["id"], one["id"], -2, f"wanted the {what}, which they have now")
+    if mind.does(rival, "weaker", world.bond(rival["id"], one["id"])) == 0:
+        one["data"]["followed"] = {"who": rival["id"], "what": what}
 
 
 def snatched(scene, name: str) -> dict | None:
