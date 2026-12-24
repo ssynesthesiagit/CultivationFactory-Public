@@ -13,7 +13,7 @@ from pathlib import Path
 import random
 import re
 
-from . import book, mind, mortal, spirits, treasures, war
+from . import book, mind, mortal, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -24,6 +24,7 @@ GRUDGE = -6  # from here on, force means a killing
 GRACE = 3 * DAY  # how long a promise may be late before it is broken
 GREAT = {3: "sale", 8: "bouts", 13: "opening", 18: "sale", 23: "war", 28: "opening"}  # the days of two seasons on which something is held, or opens, or breaks out
 GROWS = 1 / 20  # how often on a day somebody in the land comes a level further
+WALKS = 1 / 12  # and how often somebody sets out for one of the far places
 
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
 
@@ -88,6 +89,7 @@ def go_on(world: World, land: dict, embed) -> None:
             for _ in range(MEETINGS):
                 _meeting(world, land, day * DAY, told)
             _grows(world, land, day * DAY)
+            _walks(world, land, day * DAY)
             if signs:
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
@@ -144,12 +146,37 @@ def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> N
 
 def _grows(world: World, land: dict, at: int) -> None:
     """Now and then somebody has come a level further by their own work, and it gets harder every time. Nobody waits for a player, and nobody keeps up with one."""
-    there = [one for one in people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and 0 < mind.level(one) < 4]
+    there = [one for one in people(world, land) if "being" in one["data"] and not {"spirit", "keeps"} & one["data"].keys() and 0 < mind.level(one) < 4]
     if there and mortal.chance.random() < GROWS:
         one = mortal.chance.choices(there, [1 / mind.level(each) for each in there])[0]
         level = mind.level(one) + 1
         world.change(one["id"], data={**one["data"], "level": level})
         world.happened(f"{one['name']} has come through to {mortal.rung(level)}.", place=one["place"], region=land["key"], reach="town", about=(one["id"],), at=at)
+
+
+def _walks(world: World, land: dict, at: int) -> None:
+    """Now and then somebody sets out for a far place. Whoever it is too hard for stays there, with all they had, until somebody comes and finds it."""
+    town = world.named(land["start"], "place")["id"]
+    if mortal.chance.random() >= WALKS or not (there := [one for one in able(world, land, town) if not needed(world, land, one)]):
+        return
+    one = mortal.chance.choice(there)
+    beyond = {title: max(0, road["level"] - mind.level(one)) for title, road in roads.every(land["key"]).items() if road["level"] - mind.level(one) < 5}
+    title = mortal.chance.choices(list(beyond), [1 / (1 + far) ** 2 for far in beyond.values()])[0]
+    road, came = roads.every(land["key"])[title], mortal.chance.random()
+    if came > .95 - .15 * beyond[title]:
+        place = roads.there(world, land["key"], road)
+        for item in world.things("kind='item' AND holder=? AND state=''", one["id"]):
+            world.change(item["id"], f"{one['name']} died with it", holder=place["id"])
+        world.change(one["id"], f"Went to {title} and never came back", state="dead", place=place["id"])
+        world.bodies.end(one)
+        text = f"{one['name']} went to {title} and should have been back long ago. Nobody expects them any more."
+    elif came < .4:
+        prize = treasures.draw(mortal.chance, treasures.carried(road["level"]), taken=treasures.there(world))
+        treasures.lay(world, prize, one["id"], land["key"])
+        text = f"{one['name']} has come back from {title} with {treasures.the(prize['name'])}."
+    else:
+        text = f"{one['name']} has come back from {title} with empty hands, and sleeps with the lamp lit."
+    world.happened(text, place=town, region=land["key"], reach="town", about=(one["id"],), at=at)
 
 
 def able(world: World, land: dict, near: int, low: int = 1, top: int = 4) -> list[dict]:
@@ -191,8 +218,8 @@ def _held(world: World, land: dict, day: int) -> None:
 
 def takes(world: World, one: dict, prize: dict, what: str, event: dict, at: int) -> int:
     """Somebody has this now, and people talk about it."""
-    how = {"bouts": "won {event} and took home the {prize}", "sale": "bought the {prize} at {event}", "opening": "came back with the {prize} from where it had opened for a day, and will not say what it was like"}[what]
-    world.happened(f"{one['name']} {how.format(event=event['name'], prize=prize['name'])}.", place=world.named(event["at"], "place")["id"], region=one["region"], reach="town", about=(one["id"],), at=at)
+    how = {"bouts": "won {event} and took home {prize}", "sale": "bought {prize} at {event}", "opening": "came back with {prize} from where it had opened for a day, and will not say what it was like"}[what]
+    world.happened(f"{one['name']} {how.format(event=event['name'], prize=treasures.the(prize['name']))}.", place=world.named(event["at"], "place")["id"], region=one["region"], reach="town", about=(one["id"],), at=at)
     return treasures.lay(world, prize, one["id"], one["region"])
 
 

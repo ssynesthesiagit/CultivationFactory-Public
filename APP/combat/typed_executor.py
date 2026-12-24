@@ -5765,8 +5765,11 @@ def block_ac_bonus(ctx: Context, effect: dict[str, Any]) -> None:
     if effect.get("duration") == "triggering_attack":
         from .attack_provenance import grant
         spec = ctx.typed.get("triggering_attack_spec")
-        if spec is None:
-            raise ValueError("Attack-only AC requires the triggering attack spec")
+        if spec is None:  # a technique forged from such an answer answers nothing itself: it guards against the next attack
+            from .penalty_instances import next_attack_ac_apply
+            next_attack_ac_apply(ctx, {"applies_to": effect.get("applies_to"), "amount": effect["amount"],
+                                       "duration": "until_start_of_your_next_turn", "expires_on": "START_OF_SOURCE_NEXT_TURN"})
+            return
         if spec.get("ignores_ac_reactions"):  # the attack says so itself
             return
         for subject in _default_subject(ctx, effect, harmful=False):

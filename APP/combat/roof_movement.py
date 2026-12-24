@@ -7,6 +7,7 @@ ordinary walls never draw a check. Grid routes include the step onto the roof.
 """
 from dataclasses import dataclass
 from contextlib import contextmanager
+from itertools import product
 import heapq
 
 from .gate2_runtime_models import Position
@@ -331,9 +332,16 @@ def can_hold(engine, actor, at=None):
 
 
 def step_allowed(engine, actor, previous, destination, *, observed=False, occupied=None):
+    from .creature_passage import volume_geometry
+    return (step_held(engine, actor, previous, destination)
+            and engine.grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
+                occupied_cells=occupied if occupied is not None else volume_geometry(engine, actor, observed=observed)[0]))
+
+
+def step_held(engine, actor, previous, destination):
+    """The creature has ground or a grip at both ends of this step; whether its body fits is ``step_allowed``'s question."""
     from .falling import supported
     from .flight import profile as flight_profile
-    from .creature_passage import volume_geometry
     if not eligible(engine, actor):
         return False
     if destination.z > previous.z and not flight_profile(engine, actor).can_ascend:
@@ -345,12 +353,9 @@ def step_allowed(engine, actor, previous, destination, *, observed=False, occupi
     aided_edge = scope is not None and (previous, destination) in tuple(zip(scope[1], scope[1][1:]))
     if delta[2] and (delta[0] or delta[1]) and not (aided_edge or profile(engine, actor).virtual_wall):
         return False  # climb the face, then step onto the top; no diagonal wall clipping
-    if not engine.grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
-            occupied_cells=occupied if occupied is not None else volume_geometry(engine, actor, observed=observed)[0]):
-        return False
-    before, after = supported(engine, actor, previous), supported(engine, actor, destination)
     if aided_edge:
-        return True  # the physical aid supplies handholds; volume was checked above
+        return True  # the physical aid supplies handholds
+    before, after = supported(engine, actor, previous), supported(engine, actor, destination)
     if delta[2]:
         return bool(faces(engine, actor, previous) and faces(engine, actor, destination))
     return (before or bool(faces(engine, actor, previous))) and (after or bool(faces(engine, actor, destination)))
@@ -410,11 +415,17 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     virtual = profile(engine, actor).virtual_wall
     ceiling = max((roof.walk_ft // 5 for roof in surfaces(engine, actor)), default=0)
     if virtual:
-        ceiling = max(ceiling, actor.position.z + allowance // engine.grid.square_size_ft)
+        air = actor.position.z + allowance // engine.grid.square_size_ft
+        from . import candidate_knowledge
+        if candidate_knowledge.active(engine):
+            from .flight_decision import highest_useful
+            air = min(air, highest_useful(engine, actor))
+        ceiling = max(ceiling, air)
     bar = approach_bar(engine, actor)
     # Read-only search: this mover's occupancy and passage cost are fixed for every edge, so price them once.
     from .creature_passage import geometry, volume_geometry
     from .motion import repriced
+    from .typed_executor import condition_rules
     occupied = volume_geometry(engine, actor, observed=True)[0]
     with repriced(engine, actor):
         passage_difficult = volume_geometry(engine, actor)[1]
@@ -430,39 +441,68 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
 
     def squares_to_a_face(x, y):
         return min(max(left - x, x - right, top - y, y - bottom, 0) for left, right, top, bottom in boxes)
-    edge_cache = {}
     def position(cell):
         key = cell[:3]
         if key not in positions:
             positions[key] = Position(x=key[0], y=key[1], z=key[2])
         return positions[key]
-    while queue:
-        spent, cell = heapq.heappop(queue)
-        if spent != costs[cell] or spent >= allowance:
-            continue
-        a = position(cell)
-        for dx, dy, dz in offsets:
-            xyz = (cell[0] + dx, cell[1] + dy, cell[2] + dz)
-            if not (0 <= xyz[0] < engine.grid.width and 0 <= xyz[1] < engine.grid.height and 0 <= xyz[2] <= ceiling):
+    footprint = engine._footprint(actor)
+    corners = {offset: tuple(side for side in product(*({0, n} for n in offset)) if any(side) and side != offset) for offset in offsets}
+    legal, stances, steps = {}, {}, {}
+
+    def fits(xyz):
+        if xyz not in legal:
+            legal[xyz] = 0 <= xyz[2] <= ceiling and engine.grid.volume_legal(xyz, footprint=footprint, occupied_cells=occupied)
+        return legal[xyz]
+
+    # What a step takes from the square it leaves; two squares alike in this share their steps into a third. A single
+    # square's own ground is all a small creature enters; a route's own aid and a price for coming nearer go by the exact step.
+    exact = route_capability(engine, actor) is not None or any(
+        rule.get('approach_extra_ft') or rule.get('away_extra_ft') for rule in condition_rules(actor))
+
+    def stance(xyz):
+        if xyz not in stances:
+            at = position(xyz)
+            stances[xyz] = (supported(engine, actor, at), bool(faces(engine, actor, at, include_virtual=False)),
+                            on_walkway(engine, at), not at.z, xyz if exact else None)
+        return stances[xyz]
+
+    def step(here, there, offset):
+        """(whether it climbs, its price, how much movement may be spent by its end), or None where there is no hold."""
+        key = (there, stance(here), offset if reach > 1 else offset[2] != 0)
+        if key not in steps:
+            a, b = position(here), position(there)
+            steps[key] = (flight.edge_mode(engine, actor, a, b, 'climb') == 'climb',
+                          flight._step_cost(engine, actor, a, b, 'climb', difficult, passage_difficult),
+                          edge_limit(a, b)) if step_held(engine, actor, a, b) else None
+        return steps[key]
+    with repriced(engine, actor):
+        while queue:
+            spent, cell = heapq.heappop(queue)
+            if spent != costs[cell] or spent >= allowance:
                 continue
-            if not cell[3] and not virtual and spent + foot * (1 + squares_to_a_face(*xyz[:2])) > allowance:
-                continue  # still on the ground, and from there no wall is in reach
-            b = position(xyz)
-            mode = flight.edge_mode(engine, actor, a, b, 'climb')
-            nxt = (*xyz, cell[3] or mode == 'climb')
-            key = (cell[:3], xyz)
-            if key not in edge_cache:
-                edge_cache[key] = step_allowed(engine, actor, a, b, observed=True, occupied=occupied)
-            if not edge_cache[key] or (bar is not None and bar(a, b) is not None):
-                continue
-            cost = spent + flight.step_cost(engine, actor, a, b, 'climb', difficult, passage_difficult=passage_difficult)
-            if cost > edge_limit(a, b):
-                continue
-            if cost < costs.get(nxt, allowance + 1):
-                costs[nxt], parents[nxt], predecessors[nxt] = cost, cell, {cell}
-                heapq.heappush(queue, (cost, nxt))
-            elif cost == costs.get(nxt):
-                predecessors[nxt].add(cell)
+            here = cell[:3]
+            for offset in offsets:
+                there = (here[0] + offset[0], here[1] + offset[1], here[2] + offset[2])
+                if not fits(there):
+                    continue
+                if not cell[3] and not virtual and spent + foot * (1 + squares_to_a_face(*there[:2])) > allowance:
+                    continue  # still on the ground, and from there no wall is in reach
+                found = step(here, there, offset)
+                if found is None:
+                    continue
+                climbs, price, limit = found
+                nxt, cost = (*there, cell[3] or climbs), spent + price
+                if (cost > limit or costs.get(nxt, cost) < cost
+                        or not all(fits((here[0] + x, here[1] + y, here[2] + z)) for x, y, z in corners[offset])
+                        or offset[2] and engine.grid.roof_step_blocked(here, there, footprint)
+                        or bar is not None and bar(position(here), position(there)) is not None):
+                    continue
+                if costs.get(nxt) == cost:
+                    predecessors[nxt].add(cell)
+                else:
+                    costs[nxt], parents[nxt], predecessors[nxt] = cost, cell, {cell}
+                    heapq.heappush(queue, (cost, nxt))
     from types import MappingProxyType
     selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
                              MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}

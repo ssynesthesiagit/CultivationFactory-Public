@@ -142,3 +142,19 @@ def test_attack_only_ac_option_still_grants_ac_against_the_triggering_attack():
     engine.typed_ask_reactors = {REACTOR}
     offered = [row for row in typed_reactions._rows(engine, REACTOR, "generic") if row["kind"] == "ally_attacked"]
     assert {row["name"] for row in offered} == {"Warning Bell (test) — AC Bonus", "Warning Bell (test) — Move"}
+
+
+def test_a_ward_forged_from_an_answer_to_attacks_guards_against_the_next_one():
+    """A Ward is used as an Action, so it answers no attack: the AC of Flowing Response waits for the next one, once."""
+    from tests.foundation_fight import ME, Fight
+
+    talent = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    f = Fight([talent], qi=9, forged=[{
+        "technique_id": "forged:ward", "name": "Flowing Response Ward", "base_form": {"form_id": "ward"}, "action_type": "action",
+        "primary_aspect_effect": {"talent_id": talent}, "cp_cost": {"final": 1}, "design_policy": "single_resolution_v1"}])
+    faced = lambda: [e.payload["target_ac"] for e in f.e.events if e.event_type == "ATTACK_ROLLED"][-1]
+    f.me_uses("Flowing Response Ward", ME)
+    f.foe_hits()
+    guarded = faced()
+    f.foe_hits()
+    assert guarded == faced() + 4  # its Proficiency Bonus, spent on the first attack

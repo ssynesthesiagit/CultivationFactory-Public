@@ -256,7 +256,7 @@ def hp(one: dict) -> int:
 
 
 def check(one: dict, skill: str, difficulty: str, edge: str = "") -> dict:
-    """A d20 test. ``skill`` is a skill or an ability."""
+    """A d20 test. ``skill`` is a skill or an ability. A 20 always does it, so that nothing is quite out of reach."""
     has, number = one["body"], re.search(r"\d+", difficulty)
     dc = int(number[0]) if number else next((value for word, value in EASE.items() if word in difficulty.lower()), 13)
     named = next((name for name in SKILLS if name.lower() == skill.strip().lower()), None)
@@ -268,7 +268,7 @@ def check(one: dict, skill: str, difficulty: str, edge: str = "") -> dict:
     fell = [chance.randint(1, 20) for _ in range(2 if tilt else 1)]
     kept = (max if tilt == "advantage" else min)(fell)
     return {"skill": named or ability, "ability": ability, "dc": dc, "dice": fell, "kept": kept, "bonus": bonus,
-            "total": kept + bonus, "edge": tilt, "passed": kept + bonus >= dc}
+            "total": kept + bonus, "edge": tilt, "passed": kept == 20 or kept + bonus >= dc}
 
 
 def hurt(one: dict, amount: int) -> str:
@@ -314,6 +314,7 @@ def rest(one: dict, long: bool) -> None:
     data, has = one["data"], one["body"]
     if long:
         data.update(hurt=0, dice=0, spent=0, breaths=0)
+        data.pop("dying", None)
         return
     while data.get("hurt") and data.get("dice", 0) < max(1, has["level"]):
         data["dice"] = data.get("dice", 0) + 1

@@ -776,7 +776,7 @@ def annotate(engine, candidates, actor_id, known_actors, *, budget=None):
     # until its real execution records the new observation.
     from .candidate_knowledge import query
     ids = frozenset(other.entity_id for other in current)
-    with query(view, perceived_actor_ids=ids):
+    with query(view, perceived_actor_ids=ids), candidate_pass(view):
         return _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, budget=budget)
 
 
