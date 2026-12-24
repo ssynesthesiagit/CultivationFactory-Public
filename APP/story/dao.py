@@ -37,6 +37,8 @@ PULL = """
 DAO is what {name}'s Dao pulls them to here: something only a person like this would do, as plain and concrete a deed as the others. Do not speak of the Dao or use its images. {name}'s Dao: {dao} The truth under it: {principle}"""
 SHADOW = """
 SHADOW is the same Dao gone wrong: a plain deed that is tempting here, and that someone else would pay for. What it turns into: {shadow}"""
+AWAY = """
+AWAY leaves all of this where it is and goes after something else that {name} wants for themselves: where to, and what for."""
 AGAIN = """{sheet}
 
 WHAT {NAME} DID SINCE THEIR DAO WAS LAST READ, as it was written down
@@ -139,21 +141,22 @@ def read(answer: str) -> dict:
     return {"dao": dao, "ways": [{"name": name, "why": why} for name, why in ways.items()]}
 
 
-def pulls(one: dict) -> list[str]:
+def pulls(one: dict, free: bool) -> list[str]:
     """What each of the four choices is. A Dao takes one of them, and its shadow another once the character has gone far.
-    Until somebody who has lived before has a new Dao, the old one still pulls."""
-    if not one["data"].get("dao"):
-        return ["CHOICE"] * 3 + ["DAO" if "past" in one["data"] else "CHOICE"]
-    return ["CHOICE", "CHOICE", "DAO", "SHADOW"] if sum(one["data"]["leaned"].values()) >= FAR else ["CHOICE", "CHOICE", "CHOICE", "DAO"]
+    Until somebody who has lived before has a new Dao, the old one still pulls. Whoever is free to go is offered that as well."""
+    data = one["data"]
+    kinds = ["DAO"] * bool(data.get("dao") or "past" in data) + ["SHADOW"] * bool(data.get("dao") and sum(data["leaned"].values()) >= FAR) + ["AWAY"] * free
+    return ["CHOICE"] * (4 - len(kinds)) + kinds
 
 
-def four(one: dict) -> tuple[str, str]:
+def four(one: dict, free: bool) -> tuple[str, str]:
     """The four choices to ask for, and the shape of the answer."""
-    kinds, data = pulls(one), one["data"]
+    kinds, data = pulls(one, free), one["data"]
     asked = "\n".join(f"{kind} | I ..." for kind in kinds)
     if "DAO" in kinds:
         mine = {"name": one["name"], **(data if data.get("dao") else data["past"])}
         asked = (asked + PULL + (SHADOW if "SHADOW" in kinds else "")).format(**{**aspects()[mine["aspect"]], "name": mine["name"], "dao": mine["dao"]})
+    asked += AWAY.format(name=one["name"]) * free
     return asked, "root ::= " + ' "\\n" '.join(f'"{kind} | I " deed' for kind in kinds) + "\ndeed ::= [^\\n.,;:—]+"
 
 

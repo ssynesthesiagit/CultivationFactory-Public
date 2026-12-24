@@ -23,7 +23,7 @@ FAILED = "THE TRIBULATION ends here, and {name} has not come through it. " + CAM
 OFFER = """The storm waits for an answer. Each of the four is one: something said to the shape, admitted, given up, refused or done to it. Each is what a different kind of person would answer, for a real reason and at a real cost. At least one owns what is true in it, at least one turns it away, and none is hinted to be right."""
 YOU = " Tell it to {name} as \"you\" from the first sentence to the last: your answer, your chest, your mat."
 RECORDS = ""  # the game knows how it went
-SETTLED = ["TIME", "REST", "GO", "COIN", "MERIT", "HEAL", "EVENT", "FIGHT"]
+SETTLED = ["TIME", "REST", "GO", "COIN", "HEAL", "EVENT", "FIGHT"]
 JUDGE = """You judge one answer in a story about people who are tried by Heaven. Something true is held against somebody, and they answer it. There are two verdicts.
 FACED: the answer admits that it is true and theirs, or takes the cost of it on themselves.
 TURNED: anything else. It denies, excuses, explains it away, blames somebody else or bad luck, jokes, asks something back, sends it away, runs, hides, begs, pays it off or strikes.

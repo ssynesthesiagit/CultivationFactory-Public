@@ -164,7 +164,7 @@ def _lost(scene, marks: list[dict], foe: dict, bout: bool, bond: int) -> str:
         mortal.heal(one, 1)
         return f"{name} is down, and {them} kneels, stops the bleeding and leaves them alive, hardly able to stand. Show why somebody like {them} would."
     if did == 2 and (coin := one["data"]["coin"]):
-        scene.on_coin(marks, name, f"-{coin} CC", f"what {them} took off them")
+        scene.on_coin(marks, name, f"-{coin} CC", f"for what {them} took off them")
         return f"{name} is down and dying. {them} finds the purse in their clothes, with everything {name} had, and is gone with it. The rest of what they carry stays on them."
     return f"{name} is down and dying. {them} looks at them once and walks away."
 

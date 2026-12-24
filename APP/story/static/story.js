@@ -420,6 +420,7 @@ function prose(text) {
   const names = known();
   const find = names.size && new RegExp(`(?<![\\p{L}\\p{N}])(${[...names.keys()].sort((a, b) => b.length - a.length).map(one => one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gu");
   return text.split(/\n\s*\n|\n/).filter(part => part.trim()).map(part => {
+    if (part.startsWith("◇ ")) return el("p", { className: "arrive" }, part.slice(2)); // the story has gone on to another day or place
     const line = el("p");
     let from = 0;
     if (find) for (const hit of part.matchAll(find)) {

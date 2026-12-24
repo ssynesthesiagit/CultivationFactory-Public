@@ -24,12 +24,12 @@ HUNTED = 60  # one in so many free turns, for every point of heat, brings somebo
 KINDS = {
     "disciple": {"offers": "ON THE DUTY BOARD at the {at}, and there are no other duties today", "unit": "merit", "pay": {1: 3, 2: 5, 3: 9}, "costs": {"pill": 12, "reading": 4, "chamber": 8},
                  "took": "has taken a duty from the board", "along": "is sent along",
-                 "won": "the way back to the {at}, where {clerk} asks one dry question and writes down {pay}. If {name} left it undone, {clerk} writes nothing",
-                 "lost": "the way back to the {at}, where {clerk} asks one dry question and writes nothing"},
+                 "won": "{name} stands before {clerk} at the {at}, who asks one dry question and, whatever they make of it, writes down {pay}. If {name} left it undone, {clerk} writes nothing",
+                 "lost": "{name} stands before {clerk} at the {at}, who asks one dry question and writes nothing"},
     "sectless": {"offers": "JOBS THAT {clerk} HAS at {at}, and there are no others today", "unit": "GT", "pay": {1: 8, 2: 20, 3: 45}, "costs": {"pill": 50, "reading": 5, "chamber": 20},
                  "took": "has taken a job from {clerk}", "along": "comes along for a share of their own",
-                 "won": "the way back to {at}, where {clerk} asks one dry question and counts out {pay}. If {name} left it undone, {clerk} pays nothing",
-                 "lost": "the way back to {at}, where {clerk} asks one dry question and pays nothing"},
+                 "won": "{name} stands before {clerk} at {at}, who asks one dry question and, whatever they make of it, counts out {pay}. If {name} left it undone, {clerk} pays nothing",
+                 "lost": "{name} stands before {clerk} at {at}, who asks one dry question and pays nothing"},
     "refused": {"offers": "OTHER WAYS TO QI THAT PEOPLE AT {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to qi, now that the sect has turned them away", "along": "is the one who knows it",
                 "won": "the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it. If {name} left it undone, the body stays shut instead, and this way closes for good",
                 "lost": "the body stays shut, and this way closes for {name} for good"},
@@ -125,8 +125,8 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         every |= {f"Sell {item['name']}": ("sell", item["name"]) for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and"}
-    if not any(said & set(re.findall(r"\w+", names.lower())) for _, names in every.values()):
-        return None
+    if not (every := {one: (turn, names) for one, (turn, names) in every.items() if said & set(re.findall(r"\w+", names.lower()))}):
+        return None  # only what they have named can be meant
     name = ask(TAKES, f"The things: {'; '.join(every)}\nWhat they do: {words}\nAnswer:", "root ::= " + " | ".join(json.dumps(one, ensure_ascii=False) for one in ("NOTHING", *every)))
     return (every[name][0], name.removeprefix("Sell ")) if name in every else None
 
@@ -252,7 +252,7 @@ def has(scene) -> int | float:
 def pay(scene, marks: list[dict], amount: int | float, what: str) -> None:
     """Merit for a disciple, coin for anybody else; what they pay is below 0."""
     kind = of(scene)
-    (scene.on_merit if kind["unit"] == "merit" else scene.on_coin)(marks, scene.actor["name"], f"{amount:+g} {kind['unit']}", what)
+    (scene.on_merit if kind["unit"] == "merit" else scene.on_coin)(marks, scene.actor["name"], f"{amount:+g} {kind['unit']}", f"for {what}")
 
 
 def swallow(scene, marks: list[dict]) -> str:
