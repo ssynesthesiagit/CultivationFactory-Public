@@ -123,7 +123,7 @@ const board = createBoard($("#ttViewport"), {
   onTokenClick: (id, event) => onTokenClick(id, event),
   onTokenDoubleClick: id => { if (!String(id).startsWith("item:") && !String(id).startsWith("object:")) openSheetFor(id); },
   onTokenPointerDown: (id, event) => onTokenPointerDown(id, event),
-  onFloorReady: () => refreshFloorMemory(),
+  onReady: () => app.state && renderTokens(),
   onView: () => phone?.markEdges(),
 }, {rightDragMeasures: true});
 phone = createPhone({app, board, actors: () => actors(), actorById: id => actorById(id), actingId: () => presentation()?.current_actor_id, isOwned: actor => isOwnedActor(actor), liveOf: actor => liveOf(actor),
@@ -156,12 +156,6 @@ function wireMapRuler(viewport) {
 }
 const ruler = wireMapRuler($("#ttViewport"));
 
-// Ground-image decoding can finish between table renders. Snapshot through the
-// normal path using only the latest seen squares, identity and perceived objects.
-function refreshFloorMemory() {
-  if (app.fogMemoryInputs) board.setRemembered(rememberFog(...app.fogMemoryInputs));
-}
-
 function toast(message, error = false) {
   const node = document.createElement("div");
   node.className = `tt-toast${error ? " is-error" : ""}`;
@@ -186,10 +180,6 @@ function setTheme(style) {
 function showStyle() {
   $("#ttTheme").value = currentStyle();
   app.dice?.setTheme?.(diceTheme());
-  if (board.map?.background?.style === 'plain') {
-    board.setMap(board.map);
-    refreshFloorMemory();
-  }
 }
 
 function diceTheme() {
@@ -386,7 +376,7 @@ function openViewerPicker(selectedIds = null) {
 function mapFromState(state) {
   const battlefield = state.presentation.battlefield;
   const table = state.map || {};
-  const {walls, features} = unsealShapes(table);
+  const {walls, features, props} = unsealShapes(table);
   const regions = battlefield.terrain_regions || [];
   const background = table.background || {};
   return {
@@ -394,8 +384,7 @@ function mapFromState(state) {
     ambient: Object.values(state.light || {})[0]?.ambient || table.ambient,
     background: background.asset ? {url: `/api/tabletop/map-assets/${background.asset}`, opacity: (background.opacity_pct ?? 100) / 100, fit: background.fit}
       : {url: null, opacity: 1, style: background.style || "flagstone", seed: background.seed || 1},
-    display: {gridOpacity: (table.display?.grid_opacity_pct ?? 35) / 100, detail: (table.display?.detail_pct ?? 100) / 100, gridColor: table.display?.grid_color,
-              blend: (table.display?.blend_pct ?? 0) / 100},
+    display: {gridOpacity: (table.display?.grid_opacity_pct ?? 35) / 100},
     walls,
     openings: table.openings || [],
     objects: table.objects || [],  // authored layout, independent of breaches/fog
@@ -409,25 +398,15 @@ function mapFromState(state) {
     // can name its material (owner 2026-09-30; combat/ground_text.py on the state payload).
     ground: state.ground || {},
     trees: table.trees || [],  // trees planted in the map editor (their trunks are in blocked_cells)
-    decor: table.decor || [],  // map decoration (decor-art.js): only the look, never a rule
+    props,  // what they do in the fight is already in the walls, trees and terrain marked from_props
     centerlineCells: centerlineTerrain(regions, state.terrain_occlusion_policy),
     cells: {
       blocked: battlefield.blocked_cells || [], cover: battlefield.cover_cells || [], hazard: battlefield.hazard_cells || [],
       difficult: battlefield.difficult_cells || [],
-      // A bamboo stand painted on the map shows that it blocks sight by its own look; the sight tint over it made a box
-      // around it.
-      // Every square that blocks sight, for the fog; sightGhost is the ones drawn with a tint (not under a painted bamboo
-      // stand, whose own look shows it).
+      // Every square that blocks sight, for the fog.
       sight: regions.filter(region => region.terrain_type === "SIGHT_BLOCKED").flatMap(region => region.cells),
-      sightGhost: regions.filter(region => region.terrain_type === "SIGHT_BLOCKED").flatMap(region => region.cells)
-        .filter(cell => !groveCells(state).has(`${cell.x},${cell.y}`)),
     },
   };
-}
-
-function groveCells(state) {
-  return new Set((state.presentation.zones || []).filter(zone => zone.trigger_profile?.shape === "painted" && zone.trigger_profile?.visual?.material === "bamboo")
-    .flatMap(zone => zone.affected_cells || []).map(cell => `${cell.x},${cell.y}`));
 }
 
 // ------------------------------------------------------------------ loading and rendering
@@ -487,12 +466,6 @@ async function loadMatch(matchId) {
     app.seatStatus = null;
     // Seats and providers load beside the state; neither can fail the fight's opening (each catches its own errors).
     const seats = Promise.all([loadSeats(), app.providers?.length ? null : loadProviders()]);
-    // The initial history needs neither the state read, the seat read nor the first paint: start it
-    // beside them so the server works while this page reads and paints the board, instead of after
-    // the whole synchronous render (measured at about 15 s on the opening path). It is still awaited
-    // and shown below, after that same render and in the same order as before.
-    const everythingPromise = api(`/api/tabletop/matches/${enc(matchId)}/events?after=0`);
-    everythingPromise.catch(() => {});  // handled again by the await below; this covers the reads and paint in between
     binding?.actor_ids?.forEach(id => sheetFor(id)); // the slowest read, and your buttons wait for it
     const state = await readTableState(matchId, fog, false);
     await seats;
@@ -500,7 +473,9 @@ async function loadMatch(matchId) {
     // The state provides the first paint and its cursor; the initial history can arrive later.
     // render resolves the stored binding before the first map or token is drawn.
     render(state, {fit: true});
-    const everything = await everythingPromise;
+    // The whole history is a long read that would keep the server from giving out the map and its pictures: it comes after them.
+    await board.firstMap;
+    const everything = await api(`/api/tabletop/matches/${enc(matchId)}/events?after=0`);
     if (!isCurrent()) return false;
     app.lastSequence = Math.max(app.lastSequence, everything.last_sequence || 0);
     const first = state.presentation.initiative_order?.map(actorById).filter(Boolean).map(actor => actor.display_name).join(", ");
@@ -643,7 +618,7 @@ function render(state, {fit = false} = {}) {
   // explicit role before setMap/setTokens can use that default, even under cover.
   board.setRoofView({gm: isGMView(), viewers: [], enabled: !isGMView() || !$("#ttRoofs")?.classList.contains('is-off'),
     seen: isGMView() ? null : new Uint8Array(map.width * map.height)});
-  const key = JSON.stringify([map.width, map.height, map.walls, map.terrainRegions, map.objects, map.trees, map.decor, map.background.url, map.cells.blocked, map.cells.sight, map.centerlineCells, map.floors.length]);
+  const key = JSON.stringify([map.width, map.height, map.walls, map.terrainRegions, map.objects, map.trees, map.props, map.background.url, map.cells.blocked, map.cells.sight, map.centerlineCells, map.floors.length]);
   if (key !== app.mapKey) {
     board.setMap(map);
     app.mapKey = key;
@@ -901,17 +876,14 @@ function rememberFog(seen, displayedActors, perceivedObjectIds) {
   const next = recordSeen(memory, seen, index => {
     const x = index % width, y = Math.floor(index / width);
     return {
-      terrain: board.terrainAt(x, y),
       zones: board.zonesAt(x, y),
       blockers: board.blockersAt(x, y),
-      floor: board.floorRecordAt(x, y),
-      scenery: board.sceneryRecordAt(x, y),
       tokens: enemies.filter(actor => Math.floor(actor.position.x) === x && Math.floor(actor.position.y) === y)
         .map(actor => ({id: actor.entity_id, name: actor.display_name, label: initials(actor.display_name),
           color: TEAM_HEX[teamIndex(actor)] || TEAM_HEX[0], image: tokenImage(actor), x, y})),
       objects: objects.filter(row => row.x === x && row.y === y).map(row => {
-        const art = board.objectArtRecordAt(row.id);
-        return {id: row.id, name: row.name, kind: row.kind, x, y, ...(art ? {art} : {})};
+        const thing = board.thingAt(row.id);   // its picture as it was seen: turned, open, in its place
+        return {id: row.id, name: row.name, kind: row.kind, x, y, ...(thing ? {thing} : {})};
       }),
     };
   }, {visibleTokenIds: displayedActors.filter(actor => !unseenByViewers(actor)).map(actor => actor.entity_id),
@@ -931,24 +903,7 @@ function rememberFog(seen, displayedActors, perceivedObjectIds) {
   try { preferenceStorage?.setItem(tokenIdsKey(app.matchId, app.fog), JSON.stringify([...rememberedIds].slice(0, 400))); }
   catch { /* optional: the next read then asks for nothing and purges nothing by identity */ }
   const ghosts = ghostCells(next, seen);
-  // A remembered square the viewer no longer sees is drawn from its record only if what is perceived there has changed.
-  const changed = ghosts.filter(index => {
-    const record = next.cells[index], x = index % width, y = Math.floor(index / width);
-    // Compare with what is really there now, not with what is perceived now: an unseen square perceives no objects, so a
-    // perceived-only list would mark every remembered square with objects as changed. Equal state means the live art
-    // shows exactly the remembered look, so this reveals nothing.
-    const liveObjects = (app.state.objects || []).filter(row => row.hp > 0 && row.x === x && row.y === y)
-      .map(row => ({id: row.id, name: row.name, kind: row.kind, x, y}));
-    // A zone is compared by its id, owner and name, not by colour: the colour an area is outlined in depends on whether
-    // its owner is on the roster, which is not something the viewer saw on the square. A different area (another
-    // caster's Darkness, same name) is a real change and keeps the remembered square over the live one.
-    const zoneIdentity = zones => zones.map(zone => [zone.id, zone.owner, zone.name]);
-    const objectIdentity = rows => (rows || []).map(row => [row.id, row.name, row.kind, row.x, row.y]);
-    return (Object.hasOwn(record, 'scenery') && record.scenery !== board.sceneryRecordAt(x, y)) ||
-      JSON.stringify([record.terrain, zoneIdentity(record.zones || []), objectIdentity(record.objects)])
-      !== JSON.stringify([board.terrainAt(x, y), zoneIdentity(board.zonesAt(x, y)), objectIdentity(liveObjects)]);
-  });
-  return {cells: next.cells, ghosts, changed, width};
+  return {cells: next.cells, ghosts};
 }
 
 // Invisible or Hidden (owner 2026-09-29): with fog on, a fighter off the viewing side is left off the map unless one of the
@@ -1052,15 +1007,14 @@ function renderTokens() {
   board.setRoofView({viewers: roofAudience(displayedActors),
     gm: isGMView(), enabled: !isGMView() || !$("#ttRoofs")?.classList.contains('is-off'), seen});
   board.setFog(seen, app.explored, fogGeometry(seen), app.savedExplored);
-  // Only authored map lights are painted on the light-field canvas. A creature's or zone's own light
-  // ({radius_ft, color, level}) is drawn by the board as a .tt-light node that follows its token.
+  // The map's own lights; a creature's or an area's light ({radius_ft, color, level}) the board takes from its row.
   const lightSources = app.state.map?.lights || [];
   const lightViewers = fogAudience();
   const lightPayloads = app.state.light || {};
   // Shared view combines the selected viewers' own fields (order-independent). GM view has no viewer, so it shows no
   // creature's field: a borrowed first-actor field would light the GM's Dark squares for a Darkvision creature.
   const lightPayload = isGMView() ? null : combineLightPayloads(lightViewers.map(viewer => lightPayloads[viewer.entity_id ?? viewer.id]));
-  board.setLight(lightPayload, seen, {gm: isGMView(), sources: lightSources, display: app.state.map?.display || {}});
+  board.setLight(lightPayload, seen, {sources: lightSources});
   app.fogMemoryInputs = [seen, displayedActors, objectPerceived];  // snapshot taken by refresh after zones and tokens
   // This is the only release of the HTML's initial cover, after tokens, fog and
   // roofs all reflect the same validated identity in this synchronous render.
@@ -1636,7 +1590,10 @@ function renderHighlights({tokens = true} = {}) {
     highlights.areas = targeting.areas.map(option => option.area.center);
     highlights.moves = targeting.destinations.map(option => option.destination);
     const hovered = app.hoverCell && targeting.areas.find(option => option.area.center.x === app.hoverCell.x && option.area.center.y === app.hoverCell.y);
-    if (hovered) highlights.areaCells = hovered.area.affected_cells || [];
+    if (hovered) {
+      highlights.areaCells = hovered.area.affected_cells || [];
+      highlights.aim = {centre: hovered.area.center, from: actorById(targeting.actorId)?.position};
+    }
     highlights.targets = [...targeting.byTarget.keys()].map(id => {
       const target = actorById(id);
       if (target) return {...target.position, ...tokenGeometry(target)};
@@ -3686,13 +3643,14 @@ async function playEventBatch(result, {finalizePause = false} = {}) {
   const events = (result.events || []).filter(row => row.event_sequence == null || row.event_sequence > app.lastSequence);
   appendFeed(events);
   const dice = new Map((result.dice || []).map(row => [row.roll_id, row]));
-  const positions = new Map(actors().map(actor => [actor.entity_id, actor.position]));
+  const positions = new Map(actors().map(actor => [actor.entity_id, actor.position])), strike = board.strikes(events);
   // Every step plays at the one pace, also when several arrive together: each shows its walk and its first four rolls.
   let rolled = 0, step = null;
   for (const row of events) {
     if (app.matchId !== matchId) return;
     if (row.raw?.transaction_id !== step) { step = row.raw?.transaction_id; rolled = 0; }
     const payload = row.raw?.payload || {};
+    strike(row);
     if (row.event_type === "MOVEMENT_COMMITTED" && Array.isArray(payload.path)) {
       // The fight has committed this move, so it is drawn once along the path it recorded: a steady walk, or a blink
       // for a teleport. Nothing moves before this, so there is no jump and no replay (owner 2026-10-03).
@@ -3724,10 +3682,6 @@ async function playEventBatch(result, {finalizePause = false} = {}) {
       const meta = {label: roll.label, modifier: roll.modifier, total: roll.total, kind: roll.kind, discarded: roll.discarded,
                     critical: roll.kind === "attack" && natural === 20, fumble: roll.kind === "attack" && natural === 1,
                     mode: roll.mode || "NORMAL", mode_sources: roll.mode_sources || []};
-      if (row.event_type === "ATTACK_ROLLED") {
-        const from = positions.get(row.actor_id), to = positions.get(row.target_ids?.[0]);
-        if (from && to) board.flashLine(from, to, "attack");
-      }
       await app.dice.roll(roll.groups, meta);
       if (row.event_type === "ATTACK_ROLLED" && payload.provisional_hit === false) {
         const to = positions.get(row.target_ids?.[0]);
@@ -3742,7 +3696,7 @@ async function playEventBatch(result, {finalizePause = false} = {}) {
       if (to) board.floatText(to.x, to.y, payload.hp_damage ? `−${payload.hp_damage}` : "0", payload.hp_damage ? "damage" : "miss");
     } else if (row.event_type === "HEALING_APPLIED") {
       const to = positions.get(row.target_ids?.[0] || row.actor_id);
-      if (to) board.floatText(to.x, to.y, `+${payload.amount ?? payload.healed ?? ""}`, "heal");
+      if (to) board.floatText(to.x, to.y, `+${payload.amount ?? payload.after - payload.before}`, "heal");
     }
   }
   if (app.matchId !== matchId) return;

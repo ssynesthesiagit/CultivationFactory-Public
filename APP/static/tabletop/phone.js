@@ -67,7 +67,6 @@ export function createPhone(table) {
     board.closeHoverCard();
     moved = touches.size > 1;
     start = middle();
-    board.element.classList.remove("is-gliding");
     returning = false;
     clearTimeout(holding);
     const {clientX, clientY} = event, tokenId = tokenUnder(event);
@@ -129,18 +128,18 @@ export function createPhone(table) {
     const {width, height} = board.viewport.getBoundingClientRect(), free = height - covered;
     const spots = focus.map(actor => ({x: actor.position.x, y: actor.position.y, size: actor.footprint?.width_cells || 1}));
     if (!spots.length) return board.fit();
-    board.element.classList.add("is-gliding");
-    setTimeout(() => board.element.classList.remove("is-gliding"), 200);
-    const ends = axis => [Math.min(...spots.map(s => s[axis])), Math.max(...spots.map(s => s[axis] + s.size))];
-    const [[left, right], [top, bottom]] = [ends("x"), ends("y")];
-    const zoom = Math.max(ZOOM, Math.min(1, width / ((right - left + .6) * CELL), free / ((bottom - top + .6) * CELL)));
-    board.zoomBy(zoom / board.view.zoom);
-    // Too far apart for one picture: lean towards the others and keep the first just inside.
-    const centre = (from, to, first, size) => {
-      const room = size / (CELL * zoom), most = room < to - from + .5 ? Math.max(0, room / 2 - 1.2) : Infinity;
-      return Math.min(first + most, Math.max(first - most, (from + to) / 2 - .5));
-    };
-    board.centerOn(centre(left, right, spots[0].x, width), centre(top, bottom, spots[0].y, free) + covered / 2 / (CELL * zoom));
+    board.glide(() => {
+      const ends = axis => [Math.min(...spots.map(s => s[axis])), Math.max(...spots.map(s => s[axis] + s.size))];
+      const [[left, right], [top, bottom]] = [ends("x"), ends("y")];
+      const zoom = Math.max(ZOOM, Math.min(1, width / ((right - left + .6) * CELL), free / ((bottom - top + .6) * CELL)));
+      board.zoomBy(zoom / board.view.zoom);
+      // Too far apart for one picture: lean towards the others and keep the first just inside.
+      const centre = (from, to, first, size) => {
+        const room = size / (CELL * zoom), most = room < to - from + .5 ? Math.max(0, room / 2 - 1.2) : Infinity;
+        return Math.min(first + most, Math.max(first - most, (from + to) / 2 - .5));
+      };
+      board.centerOn(centre(left, right, spots[0].x, width), centre(top, bottom, spots[0].y, free) + covered / 2 / (CELL * zoom));
+    });
   }
 
   // Whoever acts now, with the fighter they matter to: the nearest foe on your turn, you on theirs.

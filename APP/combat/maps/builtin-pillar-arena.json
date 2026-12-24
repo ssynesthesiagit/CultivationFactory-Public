@@ -15,12 +15,7 @@
   "style": "dark_stone",
   "seed": 1701
  },
- "display": {
-  "grid_opacity": 0.23,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.45
- },
+ "display": {"grid_opacity": 0.23},
  "walls": [
   {
    "id": "north-wall",

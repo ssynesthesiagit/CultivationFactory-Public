@@ -25,7 +25,7 @@ OBJECTS = [
     # Stacked crate and barrel, each marked as filling the square (the placement's own "blocks", an existing rule key).
     {"id": 1, "kind": "crate", "x": SHARED[0], "y": SHARED[1], "blocks": True, "nudge": [6, -4]},
     {"id": 2, "kind": "barrel", "x": SHARED[0], "y": SHARED[1], "blocks": True},
-    # Two tiny cushions and a look-only decor piece: nothing here blocks.
+    # Two tiny cushions and a prayer mat: nothing here blocks.
     {"id": 3, "kind": "meditation_cushion", "x": SOFT[0], "y": SOFT[1]},
     {"id": 4, "kind": "meditation_cushion", "x": SOFT[0], "y": SOFT[1]},
 ]
@@ -34,7 +34,7 @@ OBJECTS = [
 def _map(**extra):
     return {"display_name": "SOL201 Storeroom", "width_squares": 18, "height_squares": 12,
             "starts": {"team1": [[3, 5]], "team2": [[15, 10]]},
-            "decor": [{"kind": "prayer_mat", "x": SOFT[0], "y": SOFT[1], "seed": 7}],
+            "props": [{"id": "prayer_mat", "x": SOFT[0] + .5, "y": SOFT[1] + .5}],
             "objects": OBJECTS, **extra}
 
 
@@ -111,7 +111,7 @@ def test_shared_square_rules_targeting_and_destruction_through_the_real_fight_an
     crate, barrel = "object:map.1", "object:map.2"
     assert {crate, barrel, "object:map.3", "object:map.4"} <= set(engine.state.objects)
 
-    # The square blocks (any blocking object), the cushions-and-decor square does not.
+    # The square blocks (any blocking object), the cushions-and-mat square does not.
     assert _blocked(engine, SHARED) and not _sight_through(engine, SHARED)
     assert not _blocked(engine, SOFT) and _sight_through(engine, SOFT)
 

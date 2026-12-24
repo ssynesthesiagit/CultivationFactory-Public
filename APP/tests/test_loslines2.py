@@ -170,18 +170,16 @@ def test_talisman_wall_maple_shrine_copy_commit_reload_and_fog(tmp_path):
     result = node("""
 import {readFileSync} from 'node:fs';
 import {blockerSegments,visibilityPolygons,fogPointVisible} from './static/tabletop/fog_polygon.js';
-import {sightBlockerLines,blockerCellStrokes} from './static/tabletop/los-lines.js';
+import {sightBlockerLines,blockerCells} from './static/tabletop/los-lines.js';
 const {wall,zones}=JSON.parse(readFileSync(0,'utf8'));
 const geometry={sources:[wall]}, segments=blockerSegments(geometry);
 const polygons=visibilityPolygons([{x:2.5,y:6.5}],segments,12,12);
-const strokes=[...blockerCellStrokes(sightBlockerLines(geometry,zones,null),12,12).values()].flat();
+const strokes=[...blockerCells(sightBlockerLines(geometry,zones,null),12,12).values()].flat();
 console.log(JSON.stringify({near:fogPointVisible(4.25,6.5,12,12,[],polygons),
- far:fogPointVisible(4.75,6.5,12,12,[],polygons),names:strokes.map(s=>s.name),colors:strokes.map(s=>s.color)}));
+ far:fogPointVisible(4.75,6.5,12,12,[],polygons),names:strokes.map(s=>s.name)}));
 """, {'wall':wall,'zones':initial['presentation']['zones']})
     assert result['near'] and not result['far']
     assert set(result['names']) == {'Scripture Wall'}
-    zone = next(z for z in initial['presentation']['zones'] if z['trigger_profile'].get('name')=='Scripture Wall')
-    assert set(result['colors']) == {zone['trigger_profile']['color']}
     menu = initial['menu']
     assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],initial['last_sequence'])['status']=='COMMITTED'
     cold = TabletopService(CombatService(APP,tmp_path),tmp_path).state(mid,fog=True)

@@ -116,7 +116,7 @@ export function roofSettings(region, settings = {}) {
   const override = (settings.regions || []).find(row => region.inside.has(keyOf(row.x, row.y)));
   return {enabled: settings.enabled !== false && override?.enabled !== false,
     height_ft: roofHeightFt({...settings, ...override}, region.wall_height_ft ?? defaults.wall_ft),
-    style: (override?.style || settings.style) === 'red' ? 'red' : 'grey',
+    style: override?.style || settings.style || 'grey',
     climb_check: ['slippery', 'few_handholds'].includes(override?.climb_check ?? settings.climb_check)
       ? override?.climb_check ?? settings.climb_check : 'none'};
 }

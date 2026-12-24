@@ -58,7 +58,6 @@ test('roof height, climbing surface and apertures save/reopen through real edito
   $('meRoofOpeningKind').value = 'skylight'; $('meRoofOpeningOpen').checked = false;
   await $('meRoofOpeningSave').click();
   assert.deepEqual(editor.doc.roofs.openings, [{x: 3, y: 3, kind: 'skylight', open: false}]);
-  assert.match(board.element.querySelector('[data-roof]').innerHTML, /Closed skylight: glass blocks passage/);
   await reopen();
   assert.equal($('meRoofOpeningKind').value, 'skylight');
   assert.equal($('meRoofOpeningOpen').checked, false);

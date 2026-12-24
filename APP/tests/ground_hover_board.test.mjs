@@ -264,16 +264,13 @@ const FIRE_TERRAIN_ZONE = {
     numbers: {save_dc: 13, pb: 2, cl: 1}},
 };
 
-test('mixed sight-mode bamboo preview retains both stands and hover effects on repeated board rendering', async () => {
+test('mixed sight-mode bamboo preview keeps the hover effects of both stands on repeated board rendering', async () => {
   const materials=['cell','centerline'].map((occluder,i)=>({material:'terrain:bamboo thicket',occluder,cells:[[1+i*3,2]]}));
   const rows=previewTerrainZones(materials,[{name:'bamboo thicket',label:'Bamboo Thicket',difficult:true,obscured:'light',material:'bamboo'}]);
   assert.equal(new Set(rows.map(row=>row.zone_id)).size,2);
-  const {viewport,board,document}=build({zones:rows});
-  const scenery=document.querySelectorAll('.tt-zone-ground').length;
-  assert.ok(scenery>=2,'both stands retain scenery');
+  const {viewport,board}=build({zones:rows});
   for(let pass=0;pass<3;pass++) {
     board.setZones(pass % 2 ? [...rows].reverse() : rows,{round:1});
-    assert.equal(document.querySelectorAll('.tt-zone-ground').length,scenery);
     for(const x of [1,4]) {
       const armed=await hover(viewport,board,x,2); armed.elapse(2000);
       const items=tipOf(viewport).querySelectorAll('.tt-zone-tip-item');

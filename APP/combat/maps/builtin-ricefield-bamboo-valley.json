@@ -15,12 +15,7 @@
   "style": "marsh",
   "seed": 33001
  },
- "display": {
-  "grid_opacity": 0.12,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.4
- },
+ "display": {"grid_opacity": 0.12},
  "walls": [
   {
    "id": "hut-nw-n",
@@ -439,43 +434,13 @@
    "height_ft": 25
   }
  ],
- "decor": [
-  {
-   "kind": "prayer_flags",
-   "x": 31,
-   "y": 9,
-   "seed": 33101
-  },
-  {
-   "kind": "prayer_flags",
-   "x": 31,
-   "y": 23,
-   "seed": 33102
-  },
-  {
-   "kind": "reeds",
-   "x": 14,
-   "y": 8,
-   "seed": 33111
-  },
-  {
-   "kind": "reeds",
-   "x": 42,
-   "y": 8,
-   "seed": 33112
-  },
-  {
-   "kind": "reeds",
-   "x": 14,
-   "y": 22,
-   "seed": 33113
-  },
-  {
-   "kind": "reeds",
-   "x": 42,
-   "y": 22,
-   "seed": 33114
-  }
+ "props": [
+  {"id": "prayer_flags", "x": 31.63, "y": 9.68, "rot": 323, "scale": 1.06, "variant": 5},
+  {"id": "prayer_flags", "x": 31.65, "y": 23.57, "rot": 241, "scale": 1.01, "variant": 2},
+  {"id": "reeds", "x": 14.42, "y": 8.58, "rot": 110, "scale": 1.0, "variant": 1},
+  {"id": "reeds", "x": 42.42, "y": 8.49, "rot": 166, "scale": 0.97, "variant": 4},
+  {"id": "reeds", "x": 14.45, "y": 22.35, "rot": 237, "scale": 1.09, "variant": 3},
+  {"id": "reeds", "x": 42.33, "y": 22.38, "rot": 143, "scale": 1.01, "variant": 4}
  ],
  "starts": {
   "team1": [

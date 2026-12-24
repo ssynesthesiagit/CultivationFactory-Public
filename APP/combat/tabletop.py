@@ -63,8 +63,8 @@ def occluder_mode(row: dict, default: str = 'cell') -> str:
 def wall_sight_class(wall: dict) -> str:
     """What a drawn wall is for sight: 'wall' or 'object'.
 
-    A filled circle is a round object standing on the floor -- a boulder, pillar, brazier or well -- and the wall
-    art already draws it as one (static/tabletop/wall-art.js circleWallMarkup). It keeps every movement cell but
+    A filled circle is a round object standing on the floor -- a boulder, pillar, brazier or well -- and is
+    drawn as one (static/scene/map.js). It keeps every movement cell but
     blocks sight through the shared centre plus, so its rock stays readable (owner 2026-10-23). Every other wall,
     round or not, keeps its footprint; an authored ``occluder: 'cell'`` or ``sight_class: 'wall'`` says so
     explicitly (a round tower). This resolved field is what the table and the editor read; neither looks at shape,
@@ -81,54 +81,26 @@ def wall_sight_class(wall: dict) -> str:
 GRID_LIMITS = {"width": (6, 80), "height": (6, 60)}
 ASSET_TYPES = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp"}
 MAX_ASSET_BYTES = 12 * 1024 * 1024
-BACKGROUND_STYLES = ("flagstone", "tiles", "wood", "grass", "sand", "cave", "snow", "plain",  # static/tabletop/textures.js
-                     "lava_rock", "marsh", "bamboo", "dirt_road", "marble", "dark_stone", "ice", "shallows", "mountain", "graveyard",
-                     # biome floors (owner 2026-10-08), only the look like every floor
-                     "jungle", "forest_loam", "scree_ground", "dunes", "snowfield", "swamp_mud", "temple_court", "packed_dirt",
-                     "churned_earth",
-                     # indoor floors/tiles and grass/forest variants (owner 2026-10-08, SON202), only the look like
-                     # every floor: static/tabletop/floor-art-indoor.js
-                     "wood_palace", "tatami", "clay_tile", "glazed_green_tile", "lacquer_red", "jade_marble",
-                     "herringbone_brick", "hex_stone", "bamboo_slat", "taiji_medallion", "cloud_stone", "alchemy_scorch",
-                     "sutra_hall_wood", "formation_floor", "temple_moss_flagstone", "rug_geometric", "rug_lotus",
-                     "grass_meadow", "grass_autumn", "grass_lawn", "grass_wildflower", "grass_trampled", "grass_alpine",
-                     "forest_pine_needle", "forest_moss", "forest_fern", "forest_leaf_litter", "forest_mushroom_loam",
-                     "forest_root_tangle")
+# What a map may be made of: the pictures the table can paint (static/scene/catalog.json, written by tools/scene).
+SCENE = json.loads((Path(__file__).resolve().parents[1] / "static" / "scene" / "catalog.json").read_text(encoding="utf-8"))
+
+
+def _scene_rows(kind: str) -> dict[str, dict[str, Any]]:
+    """Every name a picture goes by, its own id last so that an id always means itself."""
+    rows = SCENE[kind]
+    return {**{name: row for row in rows for name in row.get("aka", ())}, **{row["id"]: row for row in rows}}
+
+
+GROUNDS, PROPS, WALLS = _scene_rows("ground"), _scene_rows("props"), _scene_rows("walls")
+BACKGROUND_STYLES, WALL_LOOKS = tuple(GROUNDS), tuple(WALLS)
 MAX_WALLS = 400
 MAX_POINTS = 2000
-MAX_TREES = 300
-# How a tree looks; static/tabletop/tree-art.js draws them. Only the look:
-# every kind keeps the same trunk rules. A tree saved without a look is the broadleaf it has always been.
-# Biome decoration (owner 2026-10-08 asset packs; static/tabletop/decor-art.js). DECOR_KINDS are look-only pieces kept
-# in the map's `decor` list and never read by a rule. DECOR_RULE_LOOKS are pieces that ARE ordinary cover or difficult
-# terrain rows, only drawn differently: they are accepted as terrain `look` values and nothing else.
-# tests/test_sol196_map_art.py checks both lists against decor-art.js.
-DECOR_KINDS = ("fern", "mushrooms", "leaf_litter", "forest_bush", "wildflowers", "mountain_shrub", "fissure",
-               "dune_ripples", "barrel_cactus", "bleached_bones", "dry_scrub", "frozen_puddle", "snowy_shrub",
-               "footprints", "reeds", "lily_pads", "cattails", "murky_pool", "swamp_mushrooms", "prayer_flags",
-               "koi_pond_edge", "prayer_mat", "bonsai_pot", "baskets", "pottery", "broken_weapons", "torn_banner",
-               "shield_pile", "arrows_in_ground", "scorch_crater", "grass_tufts", "puddle", "autumn_leaves",
-               "spring_blossoms", "alpine_flowers", "cracked_earth", "oasis_pool", "snow_tufts", "bog_tufts",
-               "swamp_puddle", "raked_gravel", "plum_petals", "flower_planter", "mud_puddle", "trampled_grass",
-               "spirit_herbs", "formation_flags", "beast_nest", "broken_immortal_sword", "spirit_spring")
-DECOR_RULE_LOOKS = ("fallen_log", "stump", "mossy_rock", "crag", "cliff_edge", "cairn", "loose_gravel",
-                    "boulder_pair", "cactus", "sandstone", "sand_drift", "ice_shards", "snow_drift", "snowy_rock",
-                    "icicle_pillar", "mangrove_roots", "rotten_log", "stone_lantern", "incense_burner",
-                    "offering_table", "market_stall", "sack_pile", "hay_bale", "water_well", "wooden_fence",
-                    "handcart", "brazier", "spear_rack", "war_drum", "log_pile", "rock_slab", "desert_rocks",
-                    "snowy_log", "stone_bench", "bronze_cauldron", "firewood_stack", "caltrops", "palisade",
-                    "qi_crystals", "array_stone", "sect_gate_pillar", "jade_stele")
-MAX_DECOR = 600
+TREE_LOOKS = tuple(name for name, row in PROPS.items() if row["kind"] in ("tree", "bamboo"))
+TERRAIN_LOOKS = (*PROPS, *GROUNDS)
+MAX_PROPS = 1500
 TERRAIN_TYPES = ("SIMPLE_COVER", "QI_HAZARD", "DIFFICULT", "WATER")
-TERRAIN_LOOKS = ("rice_tufts", "boulder", "bamboo_clump", "broken_tiles", "lantern", "low_wall", "pillar_rubble",
-                 "roots", "rubble", "scree", "statue_plinth", "stones", *DECOR_RULE_LOOKS)
 MAX_FEATURES = 60
 FEATURE_LINES = 16  # feature_coverage measures each square on this many horizontal lines
-# How a wall looks (owner 2026-10-08, static/tabletop/wall-art.js WALL_LOOKS). Only the look: what a wall blocks is
-# its `blocks` field and its squares come from its geometry. A wall saved without a look is drawn as it always was.
-WALL_LOOKS = ("rammed_earth", "grey_brick", "red_palace", "white_plaster", "timber_lattice", "bamboo_fence",
-              "stone_rampart", "jade_marble", "ruined_stone", "formation_barrier", "rock_cliff")
-TREE_LOOKS = ("broadleaf", "maple", "cherry", "willow", "pine", "snowy_pine", "dead", "ancient", "bamboo_stand", "golden_bamboo")
 MAX_OBJECTS = 200
 NUDGE_LIMIT = 40  # hundredths of a square an object may be nudged from its arranged spot
 
@@ -220,7 +192,9 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         raise TabletopError("MAP_SIZE_INVALID", f"Grid height must be {low}–{high} squares.")
     walls: list[dict[str, Any]] = []
     points_total = 0
-    for index, wall in enumerate(document.get("walls") or []):
+    props, standing = _props(document.get("props"), width, height)
+    own = lambda key: [row for row in document.get(key) or [] if not (isinstance(row, dict) and row.get("from_props"))]
+    for index, wall in enumerate([*own("walls"), *standing["walls"]]):
         if not isinstance(wall, dict):
             raise TabletopError("MAP_WALL_INVALID", "Each wall must be an object.")
         shape = str(wall.get("shape") or "")
@@ -237,6 +211,8 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
                       "filled": bool(wall.get("filled", shape != "line")), "blocks": blocks})
         if wall.get("look") in WALL_LOOKS:
             walls[-1]["look"] = wall["look"]
+        if wall.get("from_props"):
+            walls[-1]["from_props"] = True
         # One place resolves what every wall is for sight. A round object standing on the floor (a filled circle)
         # keeps its movement cells but is seen through the shared centre plus; a wall, round or not, keeps its
         # footprint. The resolved kind and occluder are explicit in the payload: clients and the editor read them
@@ -287,7 +263,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
             spots.append([int(x), int(y)])
         starts[team] = spots[:12]
     terrain = []
-    for region in [*(row for row in document.get("terrain") or [] if not row.get("from_features")),
+    for region in [*(row for row in own("terrain") if not row.get("from_features")), *standing["terrain"],
                    *({"type": kind, "cells": cells, "from_features": True} for layer, kind, cells in feature_rows
                      if layer == "terrain")]:
         kind = str(region.get("type") or "")
@@ -298,6 +274,8 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
             normalized = {"type": kind, "cells": [list(cell) for cell in cells]}
             if region.get("from_features"):
                 normalized["from_features"] = True
+            if region.get("from_props"):
+                normalized["from_props"] = True
             from .terrain_materials import material_tag
             if region.get('material'):
                 normalized['material'] = material_tag(region['material'])
@@ -311,8 +289,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
             look = region.get("look")
             if isinstance(look, str) and look in TERRAIN_LOOKS:
                 normalized["look"] = look
-                # A biome piece may be turned (the editor's Turn control): only its look, never a rule.
-                if look in DECOR_RULE_LOOKS and region.get("rotation") in (90, 180, 270):
+                if region.get("rotation") in (90, 180, 270):
                     normalized["rotation"] = region["rotation"]
             normalized.update(_scenery_span({**normalized, **{key: region[key]
                 for key in ("height_ft", "base_altitude_ft") if key in region}}, "terrain"))
@@ -330,7 +307,7 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
     numbers = document.get("terrain_numbers") or {}
     # Trees (owner 2026-09-28): a trunk of one square, or two by two for a great tree, inside the map.
     trees = []
-    for value in document.get("trees") or []:
+    for value in [*own("trees"), *standing["trees"]]:
         if not isinstance(value, dict):
             continue
         try:
@@ -342,6 +319,8 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
             trees.append({"x": x, "y": y, "size": size, "seed": _seed(value.get("seed"))})
             if value.get("look") in TREE_LOOKS and value.get("look") != "broadleaf":
                 trees[-1]["look"] = value["look"]
+            if value.get("from_props"):
+                trees[-1]["from_props"] = True
             trees[-1]['occluder'] = occluder_mode(value, 'centerline')
             trees[-1].update(_scenery_span({**trees[-1], **{key: value[key]
                 for key in ("height_ft", "base_altitude_ft") if key in value}}, "tree"))
@@ -351,19 +330,6 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         world_sources = normalize_world_sources(document.get('world_sources'), width, height)
     except ValueError as exc:
         raise TabletopError('MAP_WORLD_SOURCE_INVALID', str(exc)) from exc
-    decor = []
-    for value in document.get("decor") or []:
-        if not isinstance(value, dict) or value.get("kind") not in DECOR_KINDS or len(decor) >= MAX_DECOR:
-            continue
-        try:
-            x, y = int(value.get("x")), int(value.get("y"))
-        except (TypeError, ValueError):
-            continue
-        if 0 <= x < width and 0 <= y < height:
-            row = {"kind": value["kind"], "x": x, "y": y, "seed": _seed(value.get("seed"))}
-            if value.get("rotation") in (90, 180, 270):
-                row["rotation"] = value["rotation"]
-            decor.append(row)
     try:
         travel_regions = normalize_travel_regions(document.get('travel_regions', []), width, height)
         from .route_environment import normalize as normalize_routes
@@ -392,17 +358,15 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
                        "fit": "stretch" if background.get("fit") == "stretch" else "cover",
                        "style": background.get("style") if background.get("style") in BACKGROUND_STYLES else "flagstone",
                        "seed": _seed(background.get("seed"))},
-        "display": {"grid_opacity": _unit(display.get("grid_opacity"), 0.35), "detail": _unit(display.get("detail"), 1.0),
-                    "grid_color": str(display.get("grid_color") or "#d8c9a3")[:20],
-                    # how softly painted floors fade into each other
-                    "blend": _unit(display.get("blend"), 0.0),
+        "display": {"grid_opacity": _unit(display.get("grid_opacity"), 0.35),
                     # the editor's preview toggle is part of the saved map, so reopening it keeps the setting
                     "run_ambient": display.get("run_ambient") is True},
         "walls": walls,
         # A tree's trunk blocks movement and sight like a wall square; its canopy is only the look.
-        "trees": trees[:MAX_TREES],
-        # Decoration: only the look (static/tabletop/decor-art.js); no rule ever reads it. Absent when there is none.
-        **({"decor": decor} if decor else {}),
+        "trees": trees,
+        # Things that stand or lie on the map, anywhere in a square. What one does is said once, in the catalog, and is
+        # expanded above into trees, walls and cover marked from_props.
+        **({"props": props} if props else {}),
         "starts": starts,
         "terrain": terrain,
         **({"travel_regions": travel_regions} if travel_regions else {}),
@@ -531,6 +495,38 @@ def _whole(value: Any, default: int, low: int, high: int) -> int:
         return max(low, min(high, int(value)))
     except (TypeError, ValueError):
         return default
+
+
+def _props(rows: Any, width: int, height: int) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+    """The props of a map, and what they do there: a trunk stands like a planted tree, a tall solid thing like a round
+    wall, a low one gives cover on the squares it lies on. static/tabletop/props.js says the same in the editor."""
+    props: list[dict[str, Any]] = []
+    standing: dict[str, list[dict[str, Any]]] = {"trees": [], "walls": [], "terrain": []}
+    for value in (rows or [])[:MAX_PROPS]:
+        look = PROPS.get(value.get("id"))
+        x, y = round(float(value["x"]), 2), round(float(value["y"]), 2)
+        if not look or not (0 <= x < width and 0 <= y < height):
+            continue
+        scale, turn = round(float(value.get("scale") or 1), 2), int(value.get("rot") or 0) % 360
+        props.append({"id": look["id"], "x": x, "y": y, "rot": turn, "scale": scale, "variant": int(value.get("variant") or 0)})
+        solid = look["solid"] if isinstance(look["solid"], list) else [look["solid"] * 2] * 2
+        wide, high = (side * scale for side in solid)
+        base = {"height_ft": max(1, int(look["height_ft"] * scale + 0.5)), "from_props": True}
+        if look["kind"] in ("tree", "bamboo") and wide:
+            size = 2 if wide >= 1.4 else 1
+            corner = [max(0, min(limit - size, int(at - (size - 1) / 2))) for at, limit in ((x, width), (y, height))]
+            standing["trees"].append({"x": corner[0], "y": corner[1], "size": size, "look": look["id"], **base})
+        elif look["sight"] == "blocks" and wide:
+            reach = max(wide, high) / 2
+            standing["walls"].append({"id": f"prop-{len(props)}", "shape": "circle", "points": [[x, y], [min(x + reach, width), y]] if x + reach <= width else [[x, y], [x - reach, y]],
+                                      "filled": True, "blocks": "sight_and_movement", **base})
+        elif look["sight"] == "low":
+            cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+            cells = [[u, v] for v in range(height) for u in range(width)
+                     if abs((u + .5 - x) * cos + (v + .5 - y) * sin) <= max(.5, wide / 2)
+                     and abs((v + .5 - y) * cos - (u + .5 - x) * sin) <= max(.5, high / 2)]
+            standing["terrain"].append({"type": "SIMPLE_COVER", "cells": cells or [[int(x), int(y)]], **base})
+    return props, standing
 
 
 def _scenery_span(row: dict[str, Any], family: str) -> dict[str, int]:
@@ -911,7 +907,7 @@ BAMBOO = "terrain:bamboo thicket"
 
 
 def bamboo_stands(document: dict[str, Any]) -> list[tuple[int, int, int]]:
-    """Squares painted with bamboo that grow together into one large stand, found exactly as static/tabletop/zonepaint.js M.bamboo draws them: every whole 3x3 block, then
+    """Squares painted with bamboo that grow together into one large stand, found exactly as static/tabletop/vision.js bambooStands finds them: every whole 3x3 block, then
     every whole 2x2 block, taking top-left corners in reading order. (x, y, size) each."""
     cells = sorted({(int(x), int(y)) for row in document.get("materials") or [] if row.get("material") == BAMBOO for x, y in row.get("cells") or []},
                    key=lambda cell: (cell[1], cell[0]))
@@ -1207,10 +1203,7 @@ def table_section(document: dict[str, Any]) -> dict[str, Any]:
         "background": {"asset": background.get("asset"), "opacity_pct": int(round(float(background.get("opacity", 1.0)) * 100)),
                        "fit": background.get("fit") or "cover", "style": background.get("style") or "flagstone",
                        "seed": int(background.get("seed") or 1)},
-        "display": {"grid_opacity_pct": int(round(float(display.get("grid_opacity", 0.35)) * 100)),
-                    "detail_pct": int(round(float(display.get("detail", 1.0)) * 100)),
-                    "grid_color": display.get("grid_color") or "#d8c9a3",
-                    "blend_pct": int(round(float(display.get("blend", 0.0)) * 100))},
+        "display": {"grid_opacity_pct": int(round(float(display.get("grid_opacity", 0.35)) * 100))},
         **({'openings': [{key: obj[key] for key in ('kind', 'x', 'y', 'mount_axis', 'mount_line')}
                          for obj in document.get('objects', []) if 'mount_axis' in obj]}
            if any('mount_axis' in obj for obj in document.get('objects', [])) else {}),
@@ -1222,7 +1215,9 @@ def table_section(document: dict[str, Any]) -> dict[str, Any]:
            if document.get("ambient_regions") else {}),
         "trees": [dict(tree) for tree in document.get("trees") or []],
         "materials": [dict(row) for row in document.get("materials") or [] if row["material"] == BAMBOO],
-        **({"decor": [dict(row) for row in document["decor"]]} if document.get("decor") else {}),
+        # Whole numbers only: places in hundredths of a square, size in percent.
+        **({"props": [{**row, "x": round(row["x"] * 100), "y": round(row["y"] * 100), "scale": round(row["scale"] * 100)}
+                      for row in document["props"]]} if document.get("props") else {}),
         # Floor patches (a named terrain is drawn as the fight's own area).
         "floors": [{"style": row["material"].split(":", 1)[1], "cells": [list(cell) for cell in row["cells"]],
                     **{key: row[key] for key in ("from_features",) if key in row}}
@@ -1233,7 +1228,7 @@ def table_section(document: dict[str, Any]) -> dict[str, Any]:
                           **({"width": int(round(row["width"] * 1000))} if "width" in row else {})}
                          for row in document["features"]]} if document.get("features") else {}),
         "terrain": [{"type": row["type"], **({"look": row["look"]} if row.get("look") else {}),
-                     **{key: row[key] for key in ('material', 'sealed', 'from_features') if key in row},
+                     **{key: row[key] for key in ('material', 'sealed', 'from_features', 'from_props') if key in row},
                      **_scenery_span(row, "terrain"),
                      **({"rotation": row["rotation"]} if row.get("rotation") else {}),
                      "cells": [list(cell) for cell in row["cells"]]} for row in document.get("terrain") or []],
@@ -1277,9 +1272,7 @@ def battlefield_as_map(arena: dict[str, Any]) -> dict[str, Any]:
                      for feature in tabletop.get("features") or []],
         "background": {"asset": background.get("asset"), "fit": background.get("fit"), "style": background.get("style"), "seed": background.get("seed"),
                        "opacity": background["opacity_pct"] / 100 if "opacity_pct" in background else background.get("opacity", 1.0)},
-        "display": {"grid_color": display.get("grid_color"),
-                    "grid_opacity": display["grid_opacity_pct"] / 100 if "grid_opacity_pct" in display else display.get("grid_opacity", 0.35),
-                    "detail": display["detail_pct"] / 100 if "detail_pct" in display else display.get("detail", 1.0)},
+        "display": {"grid_opacity": display["grid_opacity_pct"] / 100 if "grid_opacity_pct" in display else display.get("grid_opacity", 0.35)},
         "terrain": terrain,
         **({'catch_dc': arena['catch_dc']} if arena.get('catch_dc') is not None else {}),
         "objects": arena.get("map_objects") or [],

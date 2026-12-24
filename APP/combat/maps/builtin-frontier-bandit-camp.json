@@ -15,12 +15,7 @@
   "style": "mountain",
   "seed": 40211
  },
- "display": {
-  "grid_opacity": 0.2,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.35
- },
+ "display": {"grid_opacity": 0.2},
  "walls": [
   {
    "id": "fort-w",
@@ -259,97 +254,22 @@
    "height_ft": 20
   }
  ],
- "decor": [
-  {
-   "kind": "mountain_shrub",
-   "x": 30,
-   "y": 6,
-   "seed": 567
-  },
-  {
-   "kind": "mountain_shrub",
-   "x": 7,
-   "y": 9,
-   "seed": 355
-  },
-  {
-   "kind": "mountain_shrub",
-   "x": 38,
-   "y": 20,
-   "seed": 1077
-  },
-  {
-   "kind": "mountain_shrub",
-   "x": 5,
-   "y": 20,
-   "seed": 648
-  },
-  {
-   "kind": "mountain_shrub",
-   "x": 40,
-   "y": 26,
-   "seed": 1277
-  },
-  {
-   "kind": "mountain_shrub",
-   "x": 10,
-   "y": 21,
-   "seed": 742
-  },
-  {
-   "kind": "arrows_in_ground",
-   "x": 22,
-   "y": 27,
-   "seed": 1072
-  },
-  {
-   "kind": "arrows_in_ground",
-   "x": 30,
-   "y": 18,
-   "seed": 915
-  },
-  {
-   "kind": "arrows_in_ground",
-   "x": 12,
-   "y": 11,
-   "seed": 478
-  },
-  {
-   "kind": "broken_weapons",
-   "x": 13,
-   "y": 12,
-   "seed": 520
-  },
-  {
-   "kind": "broken_weapons",
-   "x": 31,
-   "y": 13,
-   "seed": 783
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 9,
-   "y": 19,
-   "seed": 671
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 35,
-   "y": 12,
-   "seed": 806
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 18,
-   "y": 5,
-   "seed": 382
-  },
-  {
-   "kind": "dry_scrub",
-   "x": 26,
-   "y": 26,
-   "seed": 1095
-  }
+ "props": [
+  {"id": "thicket", "x": 30.53, "y": 6.35, "rot": 230, "scale": 0.91, "variant": 2},
+  {"id": "thicket", "x": 7.53, "y": 9.57, "rot": 292, "scale": 0.97, "variant": 6},
+  {"id": "thicket", "x": 38.65, "y": 20.5, "rot": 243, "scale": 1.03, "variant": 7},
+  {"id": "thicket", "x": 5.34, "y": 20.49, "rot": 168, "scale": 0.97, "variant": 6},
+  {"id": "thicket", "x": 40.32, "y": 26.62, "rot": 239, "scale": 0.97, "variant": 8},
+  {"id": "thicket", "x": 10.32, "y": 21.5, "rot": 218, "scale": 0.96, "variant": 3},
+  {"id": "arrows", "x": 22.65, "y": 27.55, "rot": 307, "scale": 1.08, "variant": 0},
+  {"id": "arrows", "x": 30.41, "y": 18.63, "rot": 61, "scale": 0.92, "variant": 1},
+  {"id": "arrows", "x": 12.67, "y": 11.61, "rot": 295, "scale": 1.03, "variant": 4},
+  {"id": "broken_weapons", "x": 13.46, "y": 12.31, "rot": 64, "scale": 1.04, "variant": 4},
+  {"id": "broken_weapons", "x": 31.34, "y": 13.65, "rot": 44, "scale": 0.91, "variant": 4},
+  {"id": "thicket", "x": 9.54, "y": 19.57, "rot": 225, "scale": 0.93, "variant": 4},
+  {"id": "thicket", "x": 35.39, "y": 12.4, "rot": 44, "scale": 0.93, "variant": 0},
+  {"id": "thicket", "x": 18.63, "y": 5.48, "rot": 189, "scale": 0.98, "variant": 0},
+  {"id": "thicket", "x": 26.69, "y": 26.57, "rot": 302, "scale": 0.93, "variant": 8}
  ],
  "starts": {
   "team1": [

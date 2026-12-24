@@ -208,30 +208,6 @@ test('a teleport waits the stylesheet fade interval before relocation', async ()
     'a quick teleport waits for the fade too, instead of 60ms');
 });
 
-test('the glow a creature carries blinks with it, instead of sliding and breathing through the blink', async () => {
-  const {board, node, glow} = table({light: {radius_ft: 20, color: '#ffd28a', level: 'bright'}});
-  assert.ok(glow, 'the torch has a glow drawn on the board');
-  const lit = timeline(glow);
-  const token = timeline(node);
-
-  await board.animateMove('a', [{x: 1, y: 1}, {x: 9, y: 9}], {stepMs: 1, teleport: true});
-
-  const litSquares = lit.filter(event => event.what === 'square');
-  assert.equal(litSquares.length, 2, 'the glow follows the creature to the committed square and nowhere else');
-  assert.ok(litSquares[0].classes.includes('is-blinking'), 'and it changes square while the blink is on it');
-  assert.ok(token.find(event => event.what === 'add is-blinking' && event.classes.includes('is-blinking')),
-    'the creature blinks at the same time as its glow');
-  assert.ok(!glow.classList.contains('is-blinking'), 'and the glow is back when the blink is over');
-
-  // The stub cannot paint, so the declarations that stop the glow from sliding or breathing through the blink are
-  // checked against the stylesheet that draws it. A torch's glow is otherwise lit and slides across every square it
-  // passes, while the creature carrying it blinks.
-  const lightFade = cssDecl('.tt-light.is-blinking', 'transition');
-  assert.match(lightFade, /transform 0s/, 'a blinking glow does not transition its transform');
-  assert.match(cssDecl('.tt-light.is-blinking', 'animation'), /none/,
-    'and its breathing animation is switched off, because an animation outranks the plain opacity: 0 blink rule');
-});
-
 test('a move that takes over mid-blink is what is left on the board', async () => {
   const {board, node} = table();
 
@@ -272,11 +248,12 @@ test('suspended teleport frames finish on visibility changes or a bounded fallba
     // Hide before relocation, during either frame wait, or leave a visible tab with all callbacks withheld.
     for (const hideAt of [0, 1, 2, null]) {
       globalThis.requestAnimationFrame = original.request;
-      const {board, node, glow} = table({light: {radius_ft: 20, color: '#ffd28a', level: 'bright'}});
+      const {board, node} = table();
       await delay(10); // finish the light's unrelated entry frames before withholding relocation frames
       document.hidden = hideAt === 0;
       const callbacks = [], activeFrames = new Set(), listeners = new Set();
       globalThis.requestAnimationFrame = callback => {
+        if (callback.name === 'tick') return 0;   // the painter's next picture is not part of the move
         callbacks.push(callback);
         activeFrames.add(callbacks.length);
         return callbacks.length;
@@ -292,7 +269,7 @@ test('suspended teleport frames finish on visibility changes or a bounded fallba
       };
       const walked = record(node);
       const flushed = [];
-      for (const member of [node, glow]) Object.defineProperty(member, 'offsetWidth', {
+      for (const member of [node]) Object.defineProperty(member, 'offsetWidth', {
         configurable: true,
         get: () => { flushed.push({member, transform: member.style.transform, blinking: member.classList.contains('is-blinking')}); return 64; },
       });
@@ -322,7 +299,7 @@ test('suspended teleport frames finish on visibility changes or a bounded fallba
         })]);
       } finally { clearTimeout(deadlineTimer); }
       assert.deepEqual(walked, [{x: 9, y: 9}], 'the committed action is placed once');
-      for (const member of [node, glow]) {
+      for (const member of [node]) {
         assert.ok(!member.classList.contains('is-blinking'));
         assert.equal(member.style.transitionDuration, '');
         assert.ok(flushed.some(row => row.member === member && row.transform === member.style.transform && row.blinking),

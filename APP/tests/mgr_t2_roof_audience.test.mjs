@@ -76,7 +76,7 @@ test('GM transparency/toggle and perceived/unperceived masks remain on existing 
   assert.equal(t.opacity(),'1');
   assert.equal(t.board.tokenNode('seen').classList.contains('is-hidden'),false);
   assert.equal(t.board.tokenNode('unseen').classList.contains('is-hidden'),true);
-  assert.equal(t.board.tokenNode('seen').parentNode.classList.contains('tt-roof-interior'),false);
+  assert.equal(t.board.tokenNode('seen').parentNode.classList.contains('tt-tokens-high'),true);
   const seen=t.board.element.querySelectorAll('[data-roof]')[0];
   assert.equal(t.app.explored[4*t.board.map.width+4],1);
   assert.equal(t.visibility()[4*t.board.map.width+4],1,'allied cells still contribute perception');

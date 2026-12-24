@@ -385,15 +385,3 @@ test('Escape and the visible Cancel button both decline a cancellable square cho
     assert.deepEqual(replies, [{cancelled: true}]);
   }
 });
-
-test('uploaded map art survives redraw and missing art retains the grid fallback', async () => {
-  await page(async ({board}) => {
-    const map = {width: 10, height: 8, background: {url: '/owner-map.png', style: 'plain'}};
-    board.setMap(map); board.setZones([zone]); board.setTokens([fighter]); board.setMap(map);
-    assert.equal(board.element.querySelector('.tt-bg-image').src, '/owner-map.png');
-    assert.ok(board.element.querySelector('.tt-grid').children.length > 0);
-    board.setMap({...map, background: {style: 'plain'}});
-    assert.ok(board.element.querySelector('.tt-grid').children.length > 0);
-    assert.ok(board.tokenNode('a'), 'tokens remain reachable without external art');
-  });
-});

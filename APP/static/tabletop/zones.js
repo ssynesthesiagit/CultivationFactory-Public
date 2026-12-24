@@ -3,7 +3,7 @@
 // The engine decides what a zone does (combat rules; presentation.zones).  This module only
 // reads a zone and answers display questions: which material to paint, where its edge runs,
 // what its tooltip says.  Pure functions with no DOM, tested with `node --test` (zones.test.mjs);
-// the painting itself is zonepaint.js and the layers are board.js.
+// the painting itself is static/scene and the layers are board.js.
 import {effectText, saveName} from "./zone-text.js?v=r25x2";
 
 // Materials the rules can name in trigger_profile.visual.material.  Anything else paints as
@@ -49,12 +49,11 @@ export function zoneList(zones) {
 // Map terrain is identified by explicit scenery metadata (or the legacy map
 // owner and source), not by shape: techniques and blockers also use that shape.
 // The rules overlay restores
-// ordinary edges, movement marks, and names; walls keep their distinct wall rims.
+// ordinary edges, movement marks, and names.
 export function zonePresentation(zone, rulesOverlay = false) {
   const mapTerrain = (zone?.owner_id === null && zone?.trigger_profile?.map === true)
     || zone?.source_definition_id === "system:battlefield.terrain";
-  const wall = Boolean(zone?.trigger_profile?.wall);
-  return {mapTerrain, hatch: Boolean(rulesOverlay), label: Boolean(rulesOverlay), softRim: !rulesOverlay && !mapTerrain && !wall};
+  return {mapTerrain, hatch: Boolean(rulesOverlay), label: Boolean(rulesOverlay)};
 }
 
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;

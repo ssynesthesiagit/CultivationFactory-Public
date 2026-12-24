@@ -1,0 +1,551 @@
+# Where the scene pictures come from
+
+Poly Haven, licence CC0 (free for any use):
+
+- GothicBed_01: https://polyhaven.com/a/GothicBed_01
+- WoodenChair_01: https://polyhaven.com/a/WoodenChair_01
+- WoodenTable_01: https://polyhaven.com/a/WoodenTable_01
+- aerial_beach_01: https://polyhaven.com/a/aerial_beach_01
+- aerial_grass_rock: https://polyhaven.com/a/aerial_grass_rock
+- anthurium_botany_01: https://polyhaven.com/a/anthurium_botany_01
+- antique_ceramic_vase_01: https://polyhaven.com/a/antique_ceramic_vase_01
+- bamboo_wall: https://polyhaven.com/a/bamboo_wall
+- bark_debris_01: https://polyhaven.com/a/bark_debris_01
+- boulder_01: https://polyhaven.com/a/boulder_01
+- brass_pot_01: https://polyhaven.com/a/brass_pot_01
+- brick_floor_003: https://polyhaven.com/a/brick_floor_003
+- brick_moss_001: https://polyhaven.com/a/brick_moss_001
+- brick_wall_10: https://polyhaven.com/a/brick_wall_10
+- brown_mud: https://polyhaven.com/a/brown_mud
+- brown_mud_03: https://polyhaven.com/a/brown_mud_03
+- brown_mud_dry: https://polyhaven.com/a/brown_mud_dry
+- brown_mud_leaves_01: https://polyhaven.com/a/brown_mud_leaves_01
+- brown_mud_rocks_01: https://polyhaven.com/a/brown_mud_rocks_01
+- burned_ground_01: https://polyhaven.com/a/burned_ground_01
+- calathea_orbifolia_01: https://polyhaven.com/a/calathea_orbifolia_01
+- celandine_01: https://polyhaven.com/a/celandine_01
+- ceramic_pot: https://polyhaven.com/a/ceramic_pot
+- checkered_pavement_tiles: https://polyhaven.com/a/checkered_pavement_tiles
+- chinese_armchair: https://polyhaven.com/a/chinese_armchair
+- chinese_cabinet: https://polyhaven.com/a/chinese_cabinet
+- chinese_cedar_bark: https://polyhaven.com/a/chinese_cedar_bark
+- chinese_commode: https://polyhaven.com/a/chinese_commode
+- chinese_console_table: https://polyhaven.com/a/chinese_console_table
+- chinese_screen_panels: https://polyhaven.com/a/chinese_screen_panels
+- chinese_sofa: https://polyhaven.com/a/chinese_sofa
+- chinese_stool: https://polyhaven.com/a/chinese_stool
+- chinese_tea_table: https://polyhaven.com/a/chinese_tea_table
+- clay_plaster: https://polyhaven.com/a/clay_plaster
+- coast_land_rocks_02: https://polyhaven.com/a/coast_land_rocks_02
+- coast_land_rocks_03: https://polyhaven.com/a/coast_land_rocks_03
+- coast_rocks_05: https://polyhaven.com/a/coast_rocks_05
+- coast_sand_rocks_02: https://polyhaven.com/a/coast_sand_rocks_02
+- cobblestone_floor_03: https://polyhaven.com/a/cobblestone_floor_03
+- cobblestone_floor_08: https://polyhaven.com/a/cobblestone_floor_08
+- cobblestone_square: https://polyhaven.com/a/cobblestone_square
+- concrete_moss: https://polyhaven.com/a/concrete_moss
+- cracked_red_ground: https://polyhaven.com/a/cracked_red_ground
+- crystalline_iceplant: https://polyhaven.com/a/crystalline_iceplant
+- dandelion_01: https://polyhaven.com/a/dandelion_01
+- dark_rock: https://polyhaven.com/a/dark_rock
+- dark_wooden_planks: https://polyhaven.com/a/dark_wooden_planks
+- dead_quiver_trunk: https://polyhaven.com/a/dead_quiver_trunk
+- dead_tree_trunk: https://polyhaven.com/a/dead_tree_trunk
+- dead_tree_trunk_02: https://polyhaven.com/a/dead_tree_trunk_02
+- didelta_spinosa: https://polyhaven.com/a/didelta_spinosa
+- dining_table: https://polyhaven.com/a/dining_table
+- dirt_floor: https://polyhaven.com/a/dirt_floor
+- dirty_carpet: https://polyhaven.com/a/dirty_carpet
+- dry_branches_medium_01: https://polyhaven.com/a/dry_branches_medium_01
+- dry_decay_leaves: https://polyhaven.com/a/dry_decay_leaves
+- farm_furrows: https://polyhaven.com/a/farm_furrows
+- fern_02: https://polyhaven.com/a/fern_02
+- fir_sapling: https://polyhaven.com/a/fir_sapling
+- fir_sapling_medium: https://polyhaven.com/a/fir_sapling_medium
+- fir_tree_01: https://polyhaven.com/a/fir_tree_01
+- flower_gazania: https://polyhaven.com/a/flower_gazania
+- flower_heliophila: https://polyhaven.com/a/flower_heliophila
+- flower_ursinia: https://polyhaven.com/a/flower_ursinia
+- forest_leaves_02: https://polyhaven.com/a/forest_leaves_02
+- forest_leaves_03: https://polyhaven.com/a/forest_leaves_03
+- forrest_ground_01: https://polyhaven.com/a/forrest_ground_01
+- ganges_river_pebbles: https://polyhaven.com/a/ganges_river_pebbles
+- gothic_statue: https://polyhaven.com/a/gothic_statue
+- granite_tile: https://polyhaven.com/a/granite_tile
+- grass_medium_01: https://polyhaven.com/a/grass_medium_01
+- grass_path_2: https://polyhaven.com/a/grass_path_2
+- gravel_floor_02: https://polyhaven.com/a/gravel_floor_02
+- gravelly_sand: https://polyhaven.com/a/gravelly_sand
+- grey_roof_tiles: https://polyhaven.com/a/grey_roof_tiles
+- herringbone_brick: https://polyhaven.com/a/herringbone_brick
+- hexagonal_concrete_paving: https://polyhaven.com/a/hexagonal_concrete_paving
+- horse_statue_01: https://polyhaven.com/a/horse_statue_01
+- island_tree_01: https://polyhaven.com/a/island_tree_01
+- island_tree_02: https://polyhaven.com/a/island_tree_02
+- jacaranda_tree: https://polyhaven.com/a/jacaranda_tree
+- jug_01: https://polyhaven.com/a/jug_01
+- katana_stand_01: https://polyhaven.com/a/katana_stand_01
+- kite_shield: https://polyhaven.com/a/kite_shield
+- laminate_floor_02: https://polyhaven.com/a/laminate_floor_02
+- large_castle_door: https://polyhaven.com/a/large_castle_door
+- large_iron_gate: https://polyhaven.com/a/large_iron_gate
+- large_pebbles: https://polyhaven.com/a/large_pebbles
+- large_square_pattern_01: https://polyhaven.com/a/large_square_pattern_01
+- leafy_grass: https://polyhaven.com/a/leafy_grass
+- leaves_forest_ground: https://polyhaven.com/a/leaves_forest_ground
+- leipoldtia_schultzei: https://polyhaven.com/a/leipoldtia_schultzei
+- long_white_tiles: https://polyhaven.com/a/long_white_tiles
+- marble_01: https://polyhaven.com/a/marble_01
+- marble_bust_01: https://polyhaven.com/a/marble_bust_01
+- marble_mosaic_tiles: https://polyhaven.com/a/marble_mosaic_tiles
+- marble_tiles: https://polyhaven.com/a/marble_tiles
+- medieval_blocks_05: https://polyhaven.com/a/medieval_blocks_05
+- monastery_stone_floor: https://polyhaven.com/a/monastery_stone_floor
+- moon_meteor_01: https://polyhaven.com/a/moon_meteor_01
+- moon_rock_01: https://polyhaven.com/a/moon_rock_01
+- mossy_cobblestone: https://polyhaven.com/a/mossy_cobblestone
+- mossy_rock: https://polyhaven.com/a/mossy_rock
+- mud_cracked_dry_03: https://polyhaven.com/a/mud_cracked_dry_03
+- namaqualand_boulder_02: https://polyhaven.com/a/namaqualand_boulder_02
+- namaqualand_boulder_03: https://polyhaven.com/a/namaqualand_boulder_03
+- namaqualand_boulder_04: https://polyhaven.com/a/namaqualand_boulder_04
+- namaqualand_boulder_05: https://polyhaven.com/a/namaqualand_boulder_05
+- namaqualand_boulder_06: https://polyhaven.com/a/namaqualand_boulder_06
+- namaqualand_cliff_01: https://polyhaven.com/a/namaqualand_cliff_01
+- namaqualand_rocks_01: https://polyhaven.com/a/namaqualand_rocks_01
+- namaqualand_stones_01: https://polyhaven.com/a/namaqualand_stones_01
+- nettle_plant: https://polyhaven.com/a/nettle_plant
+- ornate_war_hammer: https://polyhaven.com/a/ornate_war_hammer
+- painted_wooden_nightstand: https://polyhaven.com/a/painted_wooden_nightstand
+- patterned_brick_floor: https://polyhaven.com/a/patterned_brick_floor
+- pebble_ground_01: https://polyhaven.com/a/pebble_ground_01
+- periwinkle_plant: https://polyhaven.com/a/periwinkle_plant
+- picke_dirty_01: https://polyhaven.com/a/picke_dirty_01
+- pine_roots: https://polyhaven.com/a/pine_roots
+- pine_sapling_medium: https://polyhaven.com/a/pine_sapling_medium
+- pine_sapling_small: https://polyhaven.com/a/pine_sapling_small
+- pine_tree_01: https://polyhaven.com/a/pine_tree_01
+- potted_plant_01: https://polyhaven.com/a/potted_plant_01
+- quiver_tree_01: https://polyhaven.com/a/quiver_tree_01
+- raked_dirt: https://polyhaven.com/a/raked_dirt
+- red_sand: https://polyhaven.com/a/red_sand
+- rock_boulder_dry: https://polyhaven.com/a/rock_boulder_dry
+- rock_face_03: https://polyhaven.com/a/rock_face_03
+- rock_ground_02: https://polyhaven.com/a/rock_ground_02
+- rock_moss_set_01: https://polyhaven.com/a/rock_moss_set_01
+- rock_moss_set_02: https://polyhaven.com/a/rock_moss_set_02
+- rock_pitted_mossy: https://polyhaven.com/a/rock_pitted_mossy
+- rock_tile_floor: https://polyhaven.com/a/rock_tile_floor
+- rocks_ground_01: https://polyhaven.com/a/rocks_ground_01
+- rocky_gravel: https://polyhaven.com/a/rocky_gravel
+- rocky_trail: https://polyhaven.com/a/rocky_trail
+- roof_slates_02: https://polyhaven.com/a/roof_slates_02
+- root_cluster_01: https://polyhaven.com/a/root_cluster_01
+- root_cluster_02: https://polyhaven.com/a/root_cluster_02
+- roots: https://polyhaven.com/a/roots
+- rough_wood: https://polyhaven.com/a/rough_wood
+- round_wooden_table_01: https://polyhaven.com/a/round_wooden_table_01
+- rubble: https://polyhaven.com/a/rubble
+- rusted_spade_01: https://polyhaven.com/a/rusted_spade_01
+- sand_01: https://polyhaven.com/a/sand_01
+- sand_03: https://polyhaven.com/a/sand_03
+- searsia_burchellii: https://polyhaven.com/a/searsia_burchellii
+- searsia_lucida: https://polyhaven.com/a/searsia_lucida
+- shrub_02: https://polyhaven.com/a/shrub_02
+- shrub_04: https://polyhaven.com/a/shrub_04
+- shrub_sorrel_01: https://polyhaven.com/a/shrub_sorrel_01
+- slate_floor_02: https://polyhaven.com/a/slate_floor_02
+- snow_01: https://polyhaven.com/a/snow_01
+- snow_02: https://polyhaven.com/a/snow_02
+- snow_field_aerial: https://polyhaven.com/a/snow_field_aerial
+- spinning_wheel_01: https://polyhaven.com/a/spinning_wheel_01
+- square_tiles: https://polyhaven.com/a/square_tiles
+- stone_fire_pit: https://polyhaven.com/a/stone_fire_pit
+- stony_dirt_path: https://polyhaven.com/a/stony_dirt_path
+- tatami_mat: https://polyhaven.com/a/tatami_mat
+- terrain_red_01: https://polyhaven.com/a/terrain_red_01
+- thatch_roof_angled: https://polyhaven.com/a/thatch_roof_angled
+- throw_pillows_01: https://polyhaven.com/a/throw_pillows_01
+- treasure_chest: https://polyhaven.com/a/treasure_chest
+- tree_small_02: https://polyhaven.com/a/tree_small_02
+- tree_stump_01: https://polyhaven.com/a/tree_stump_01
+- tree_stump_02: https://polyhaven.com/a/tree_stump_02
+- vintage_cabinet_01: https://polyhaven.com/a/vintage_cabinet_01
+- vintage_day_bed: https://polyhaven.com/a/vintage_day_bed
+- volcanic_rock_tiles: https://polyhaven.com/a/volcanic_rock_tiles
+- weathered_planks: https://polyhaven.com/a/weathered_planks
+- weed_plant_02: https://polyhaven.com/a/weed_plant_02
+- wicker_basket_01: https://polyhaven.com/a/wicker_basket_01
+- wild_rooibos_bush: https://polyhaven.com/a/wild_rooibos_bush
+- wine_barrel_01: https://polyhaven.com/a/wine_barrel_01
+- withered_grass: https://polyhaven.com/a/withered_grass
+- wood_floor_deck: https://polyhaven.com/a/wood_floor_deck
+- wood_floor_worn: https://polyhaven.com/a/wood_floor_worn
+- wooden_axe: https://polyhaven.com/a/wooden_axe
+- wooden_bookshelf_worn: https://polyhaven.com/a/wooden_bookshelf_worn
+- wooden_broom: https://polyhaven.com/a/wooden_broom
+- wooden_bucket_01: https://polyhaven.com/a/wooden_bucket_01
+- wooden_bucket_02: https://polyhaven.com/a/wooden_bucket_02
+- wooden_crate_01: https://polyhaven.com/a/wooden_crate_01
+- wooden_crate_02: https://polyhaven.com/a/wooden_crate_02
+- wooden_display_shelves_01: https://polyhaven.com/a/wooden_display_shelves_01
+- wooden_ladder_02: https://polyhaven.com/a/wooden_ladder_02
+- wooden_lantern_01: https://polyhaven.com/a/wooden_lantern_01
+- wooden_military_crate: https://polyhaven.com/a/wooden_military_crate
+- wooden_picnic_table: https://polyhaven.com/a/wooden_picnic_table
+- wooden_stool_01: https://polyhaven.com/a/wooden_stool_01
+- wooden_table_02: https://polyhaven.com/a/wooden_table_02
+- worn_rock_natural_01: https://polyhaven.com/a/worn_rock_natural_01
+
+Our own models, made by APP/tools/scene/models.py and models_places.py (their surfaces come from the materials above):
+
+- Alchemist's table
+- Alchemy furnace
+- Ancestor tablets
+- Anchor
+- Anvil
+- Apple tree
+- Arched wooden bridge
+- Archery target
+- Armour on a stand
+- Army tent
+- Array flags
+- Arrows in the ground
+- Ballista
+- Bamboo clump
+- Bamboo fence
+- Bamboo shoots
+- Banana plant
+- Banyan
+- Bare tree
+- Bare tree in snow
+- Bare young tree
+- Barrel cactus
+- Barricade
+- Basket of apples
+- Basket of chillies
+- Basket of fish
+- Basket of greens
+- Basket of oranges
+- Battering ram
+- Bear pelt
+- Beast cage
+- Beast nest
+- Beast ribcage
+- Bed
+- Bed of red herbs
+- Beehives
+- Bird cages
+- Black armour on a stand
+- Black boulders
+- Black stone wall
+- Bleached bones
+- Block of ice
+- Blood altar
+- Blue array plate
+- Blue carpet
+- Blue parasol
+- Blue portal
+- Blue spirit lamp
+- Bolts of cloth
+- Bone fence
+- Bonsai
+- Boulders in snow
+- Brazier
+- Broken brick wall
+- Broken cart wheel
+- Broken chair
+- Broken column
+- Broken gravestone
+- Broken immortal sword
+- Broken pier
+- Broken table
+- Broken weapons
+- Bronze bell
+- Bronze crane
+- Bronze ding
+- Bronze incense burner
+- Bubbling cauldron
+- Burial jars
+- Burnt tree
+- Burnt wagon
+- Cairn
+- Caltrops
+- Camphor tree
+- Candle stand
+- Candles
+- Capstan
+- Cargo hatch
+- Catapult
+- Cattails
+- Cauldron of red brew
+- Cell bars
+- Chains
+- Cherry in bloom
+- Chicken coop
+- Clay oven
+- Clay pots
+- Clipped hedge
+- Closed coffin
+- Closed trapdoor
+- Cloth stall
+- Coil of rope
+- Covered boat
+- Covered wagon
+- Crab traps
+- Crater
+- Creepers
+- Cypress
+- Dark pit
+- Date palm
+- Dock boards
+- Door
+- Dragon pillar
+- Driftwood
+- Dry stone wall
+- Duelling platform
+- Dumpling kitchen
+- Eight-sided platform
+- Empty mine cart
+- Fallen blue banner
+- Fallen maple leaves
+- Fallen petals
+- Fallen red banner
+- Fallen shields
+- Fallen statue
+- Fallen warrior
+- Fire pit
+- Fire vent
+- Firewood
+- Fish rack
+- Fish stall
+- Fishing net
+- Floating rock
+- Floor grate
+- Flower planter
+- Formation barrier
+- Formation drawn on the ground
+- Fruit cart
+- Fruit stall
+- Gate
+- Giant mushrooms
+- Giant ribcage
+- Glowing floor plate
+- Glowing mushrooms
+- Glowing spirit grass
+- Gold ore
+- Golden array plate
+- Golden bamboo
+- Golden ginkgo
+- Golden pavilion roof
+- Golden seated statue
+- Grain sacks
+- Grave mound
+- Gravestone
+- Great blue crystal
+- Great green crystal
+- Great lily pads
+- Great mountain gate
+- Great red crystal
+- Green pavilion roof
+- Grey brick wall
+- Grey pelt
+- Half-buried jars
+- Hammock
+- Hand cart
+- Hanging iron cage
+- Harbour crane
+- Hay bale
+- Haystack
+- Heap of boulders
+- Heap of earth
+- Heap of skulls
+- Herb rack
+- Herb stall
+- Hitching rail
+- Ice pillar
+- Ice spikes
+- Ice wall
+- Iron bars
+- Iron ore
+- Jade balustrade
+- Jade coffin
+- Jade dragon pillar
+- Junk under sail
+- Junk without sails
+- Laid feast table
+- Lattice wall
+- Lattice window
+- Lever
+- Light green beech
+- Line of lanterns
+- Loaded mine cart
+- Loaded sled
+- Log pile
+- Log pile in snow
+- Log raft
+- Log wall
+- Long lattice fence
+- Long raft
+- Long red carpet
+- Long rowing boat
+- Loom
+- Lotus pads
+- Low stone wall
+- Lying sword
+- Mangrove
+- Marble fountain
+- Marble steps
+- Market stall
+- Medicine cabinet
+- Medicine garden bed
+- Meditation cushion
+- Meditation platform
+- Millstone
+- Mine rails
+- Mine support
+- Mooring posts
+- Mossy stone wall
+- Mountain gate
+- Mulberry
+- Mushrooms
+- Noodle kitchen
+- Notice board
+- Oak
+- Obsidian
+- Offering table
+- Open coffin
+- Open grave
+- Open trapdoor
+- Open wagon
+- Opened sarcophagus
+- Pale block wall
+- Palisade
+- Paper money
+- Peach in bloom
+- Piece of stone wall
+- Pier
+- Pit with spikes
+- Portcullis
+- Pottery stall
+- Prayer banner
+- Prayer flags
+- Prayer wheel
+- Pressure plate
+- Puddle
+- Rack
+- Rammed earth wall
+- Red array plate
+- Red brick wall
+- Red carpet
+- Red coffin
+- Red lantern post
+- Red maple
+- Red palace wall
+- Red palanquin
+- Red parasol
+- Red pillar
+- Red portal
+- Red toadstools
+- Reeds
+- Ripe grain
+- Rock ridge
+- Roofed gate pillar
+- Round carpet
+- Rowboat
+- Rubble
+- Sand drift
+- Sandbags
+- Sandstone wall
+- Sarcophagus
+- Scarecrow
+- Sharpened stakes
+- Ship's mast
+- Ship's rail
+- Ship's wheel
+- Short pier
+- Shrine platform
+- Shrine roof
+- Siege ladder
+- Signal fire
+- Signpost
+- Silver spirit tree
+- Simple grave
+- Six-cornered pavilion roof
+- Skeleton
+- Snowdrift
+- Snowman
+- Snowy cedar
+- Snowy stone wall
+- Spice stall
+- Spider eggs
+- Spider web
+- Spirit crystals
+- Spirit herbs
+- Spirit spring
+- Spirit stone heap
+- Spirit stone lamp
+- Square shaft
+- Stack of barrels
+- Stack of crates
+- Stalagmites
+- Standing torch
+- Statue plinth
+- Stocks
+- Stone altar
+- Stone bench
+- Stone fountain
+- Stone guardian
+- Stone lantern
+- Stone pillar
+- Stone rampart
+- Stone steps
+- Stone table and stools
+- Stone table with a game board
+- Stone tablet
+- Stone turtle
+- Stone weights
+- Straw dummy
+- Swamp tree with hanging moss
+- Sword grave
+- Swords in the ground
+- Tall cedar
+- Tea table
+- Temple gong
+- Thorn canes
+- Three hay bales
+- Training stakes
+- Tumbleweed
+- Turtle with stone tablet
+- Vat with lotus
+- Vegetable rows
+- Violet spirit tree
+- Wall with green tiles
+- War drum
+- Washing line
+- Watchtower
+- Water lilies
+- Water trough
+- Water vat
+- Weapon rack
+- Weapon seller's stall
+- Weathered stone sage
+- Web in a corner
+- Well
+- Wheelbarrow
+- White dead tree
+- White garden wall
+- White lantern post
+- White plum in bloom
+- Willow
+- Wind-worn sandstone
+- Wine jars
+- Wine rack
+- Wooden bench
+- Wooden fence
+- Wooden man
+- Wooden steps
+- Workbench
+- Writing desk
+- Yellow parasol
+- Zither

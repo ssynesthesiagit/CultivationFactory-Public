@@ -15,12 +15,7 @@
   "style": "grass_alpine",
   "seed": 21208
  },
- "display": {
-  "grid_opacity": 0.12,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.42
- },
+ "display": {"grid_opacity": 0.12},
  "walls": [
   {
    "id": "west-north",
@@ -303,103 +298,23 @@
    "occluder": "centerline"
   }
  ],
- "decor": [
-  {
-   "kind": "prayer_flags",
-   "x": 18,
-   "y": 7,
-   "seed": 21500
-  },
-  {
-   "kind": "prayer_flags",
-   "x": 29,
-   "y": 7,
-   "seed": 21501
-  },
-  {
-   "kind": "prayer_flags",
-   "x": 19,
-   "y": 19,
-   "seed": 21502
-  },
-  {
-   "kind": "prayer_flags",
-   "x": 30,
-   "y": 19,
-   "seed": 21503
-  },
-  {
-   "kind": "reeds",
-   "x": 20,
-   "y": 3,
-   "seed": 21504
-  },
-  {
-   "kind": "reeds",
-   "x": 25,
-   "y": 6,
-   "seed": 21505
-  },
-  {
-   "kind": "reeds",
-   "x": 22,
-   "y": 14,
-   "seed": 21506
-  },
-  {
-   "kind": "reeds",
-   "x": 28,
-   "y": 18,
-   "seed": 21507
-  },
-  {
-   "kind": "reeds",
-   "x": 21,
-   "y": 24,
-   "seed": 21508
-  },
-  {
-   "kind": "reeds",
-   "x": 25,
-   "y": 30,
-   "seed": 21509
-  },
-  {
-   "kind": "alpine_flowers",
-   "x": 7,
-   "y": 4,
-   "seed": 21510
-  },
-  {
-   "kind": "alpine_flowers",
-   "x": 6,
-   "y": 16,
-   "seed": 21511
-  },
-  {
-   "kind": "alpine_flowers",
-   "x": 14,
-   "y": 29,
-   "seed": 21512
-  },
-  {
-   "kind": "alpine_flowers",
-   "x": 40,
-   "y": 4,
-   "seed": 21513
-  },
-  {
-   "kind": "alpine_flowers",
-   "x": 43,
-   "y": 16,
-   "seed": 21514
-  },
-  {
-   "kind": "alpine_flowers",
-   "x": 34,
-   "y": 29,
-   "seed": 21515
-  }
+ "props": [
+  {"id": "prayer_flags", "x": 18.61, "y": 7.49, "rot": 239, "scale": 0.94, "variant": 7},
+  {"id": "prayer_flags", "x": 29.5, "y": 7.44, "rot": 198, "scale": 1.08, "variant": 1},
+  {"id": "prayer_flags", "x": 19.49, "y": 19.59, "rot": 176, "scale": 0.98, "variant": 5},
+  {"id": "prayer_flags", "x": 30.63, "y": 19.36, "rot": 175, "scale": 0.97, "variant": 8},
+  {"id": "reeds", "x": 20.6, "y": 3.32, "rot": 99, "scale": 1.04, "variant": 2},
+  {"id": "reeds", "x": 25.69, "y": 6.63, "rot": 164, "scale": 0.96, "variant": 1},
+  {"id": "reeds", "x": 22.46, "y": 14.48, "rot": 213, "scale": 1.03, "variant": 3},
+  {"id": "reeds", "x": 28.67, "y": 18.5, "rot": 63, "scale": 0.92, "variant": 3},
+  {"id": "reeds", "x": 21.34, "y": 24.65, "rot": 291, "scale": 1.01, "variant": 5},
+  {"id": "reeds", "x": 25.58, "y": 30.36, "rot": 261, "scale": 0.99, "variant": 5},
+  {"id": "celandine", "x": 7.33, "y": 4.41, "rot": 160, "scale": 0.93, "variant": 0},
+  {"id": "celandine", "x": 6.58, "y": 16.69, "rot": 116, "scale": 1.0, "variant": 0},
+  {"id": "celandine", "x": 14.57, "y": 29.34, "rot": 297, "scale": 0.93, "variant": 6},
+  {"id": "celandine", "x": 40.44, "y": 4.31, "rot": 43, "scale": 0.96, "variant": 1},
+  {"id": "celandine", "x": 43.42, "y": 16.67, "rot": 180, "scale": 1.02, "variant": 6},
+  {"id": "celandine", "x": 34.59, "y": 29.4, "rot": 59, "scale": 1.1, "variant": 8}
  ],
  "starts": {
   "team1": [

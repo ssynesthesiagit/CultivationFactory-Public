@@ -48,14 +48,13 @@
           <button class="me-tool" type="button" data-tool="circle" title="Circle wall (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/></svg><span>Circle</span></button>
           <button class="me-tool" type="button" data-tool="line" title="Straight wall (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/></svg><span>Line</span></button>
           <button class="me-tool" type="button" data-tool="freeform" title="Freeform wall: drag to draw (D)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-9 6-9 8-3s5 6 10-4"/></svg><span>Freeform</span></button>
-          <button class="me-tool" type="button" data-tool="erase" title="Click a wall or object to delete it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19h11M5 14l8-9 6 5-8 9H8l-3-3z"/></svg><span>Eraser</span></button>
+          <button class="me-tool" type="button" data-tool="erase" title="Click a wall, scenery or a light to delete it (X)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19h11M5 14l8-9 6 5-8 9H8l-3-3z"/></svg><span>Eraser</span></button>
           <button class="me-tool" type="button" data-tool="start1" title="Team 1 start spots (1). Extra fighters start next to these spots."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9.5l2.5-1.5v8"/></svg><span>Team 1</span></button>
           <button class="me-tool" type="button" data-tool="start2" title="Team 2 start spots (2). Extra fighters start next to these spots."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 10a2.5 2.5 0 0 1 5 0c0 2-5 3.5-5 6h5"/></svg><span>Team 2</span></button>
           <button class="me-tool" type="button" data-tool="terrain" title="Paint terrain squares (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg><span>Terrain</span></button>
           <button class="me-tool" type="button" data-tool="material" title="Paint floors and named terrain (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 11 13M9 12l3 3c0 4-3 5-8 5 2-2 1-3 2-5s2-3 3-3z"/></svg><span>Material</span></button>
-          <button class="me-tool" type="button" data-tool="tree" title="Plant trees and paint bamboo (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 16l3-2M7 15a4 4 0 0 1-1-7.5 6 6 0 0 1 12 0A4 4 0 0 1 17 15z"/></svg><span>Trees</span></button>
+          <button class="me-tool" type="button" data-tool="prop" title="Place trees, rocks, furniture and other scenery (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 16l3-2M7 15a4 4 0 0 1-1-7.5 6 6 0 0 1 12 0A4 4 0 0 1 17 15z"/></svg><span>Scenery</span></button>
           <button class="me-tool" type="button" data-tool="object" title="Place doors, gates, pillars, crates ... that can be destroyed (O)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 21V4h12v17M14.5 12v1.5"/></svg><span>Objects</span></button>
-          <button class="me-tool" type="button" data-tool="decor" title="Place scenery from the biome packs: ferns, rocks, stalls, braziers ... (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12C7 12 5 9 5 5c4 0 7 2 7 7zM12 14c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>Decor</span></button>
           <button class="me-tool" type="button" data-tool="eye" title="Test vision from a square (Y)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C7 5 17 5 21.5 12 17 19 7 19 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span>Vision</span></button>
           <button class="me-tool" type="button" data-tool="light" title="Place or move a light source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Light</span></button>
           <button class="me-tool" type="button" data-tool="ambient" title="Paint ambient light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><span>Paint light</span></button>
@@ -82,9 +81,7 @@
             <option value="sight">Sight only (curtain, mist, screen)</option>
           </select>
         </label>
-        <label class="me-row">Look
-          <select id="meWallLook"></select>
-        </label>
+        <div id="meWallLook" aria-label="What the wall is made of"></div>
         <label class="me-row">Wall height <input id="meWallHeight" class="me-input me-num" type="number" min="0" step="1" value="10"> ft</label>
         <label class="me-row">Shape
           <select id="meFill"><option value="filled">Filled</option><option value="outline">Outline only</option></select>
@@ -97,26 +94,20 @@
       <section class="tt-card" id="meMaterialOptions">
         <h2 class="tt-card-title">Materials</h2>
         <label class="me-row">Paint <select id="meMaterial"></select></label>
+        <div id="meFloors" aria-label="Floor to paint"></div>
         <p class="tt-muted me-note" id="meMaterialNote">Floors change only the look. Named terrain also works in fights: difficult ground, obscurement, and what moving through it does.</p>
         <label class="me-row" title="The difficulty of saving throws against this map's named terrain. This terrain has no creature as its creator.">Terrain saving throw DC
           <input id="meTerrainDC" type="number" min="5" max="30" step="1" style="width: 4.5em"></label>
         <label class="me-row" title="The map's named terrain uses this proficiency bonus to calculate damage, such as Shattered Glass. It does not change a creature's proficiency bonus.">Terrain proficiency bonus
           <input id="meTerrainPB" type="number" min="2" max="9" step="1" style="width: 4.5em"></label>
       </section>
-      <section class="tt-card" id="meTreeOptions">
-        <h2 class="tt-card-title">Trees</h2>
-        <label class="me-row">Plant
-          <select id="meTreeKind">
-            <option value="tree">Large tree (click)</option>
-            <option value="great">Great tree, 2×2 trunk (click)</option>
-            <option value="bamboo">Bamboo patch (drag to paint)</option>
-            <option value="clear">Remove trees and bamboo (drag)</option>
-          </select>
-        </label>
-        <label class="me-row">Kind
-          <select id="meTreeLook"></select>
-        </label>
-        <p class="tt-muted me-note">A trunk blocks movement and sight like a wall; the canopy is only the look. Bamboo costs twice as much movement and makes sight-based Perception checks harder (Disadvantage). Click a tree again to remove it.</p>
+      <section class="tt-card" id="mePropOptions">
+        <h2 class="tt-card-title">Scenery</h2>
+        <div id="meProps" aria-label="Scenery to place"></div>
+        <p class="tt-muted me-note" id="mePropNote"></p>
+        <label class="me-row">Turn <input id="mePropTurn" class="me-input me-num" type="number" min="0" max="359" step="15" value="0"> °</label>
+        <label class="me-row">Size <input id="mePropSize" type="range" min="0.5" max="1.6" step="0.05" value="1"></label>
+        <label class="tt-check"><input id="mePropVary" type="checkbox" checked> Vary size and turn a little</label>
       </section>
       <section class="tt-card">
         <h2 class="tt-card-title">Scenery heights</h2>
@@ -143,16 +134,6 @@
         <p class="tt-muted me-note">Placed objects can be attacked and destroyed in a fight. Closed doors and gates block movement and sight; opening one clears its square. A window placed in a wall also blocks the opening unless you check Open. Barricades, wall sections, pillars, statues, ice blocks and carts fill their square until destroyed. Numbers come from the 2024 object tables (armor class by material, hit points by size; immune to poison and psychic). Click an object to select it, then rotate or remove it above.</p>
         <p class="tt-muted me-note">Small things can share a square: a 5-foot square holds up to 4 tiny objects (a cushion, a sack), 2 small ones (a crate, a barrel), 1 small and 2 tiny, or 1 medium or large object on its own. Click a free spot in the square, Shift+click an object, or use "Add picked object beside it"; they are arranged to look natural, and you can drag one to nudge it within its square. Each object keeps its own rules: the square blocks movement and sight if any object in it does, and attacking one object leaves the others standing. Decor pieces take no space.</p>
       </section>
-      <section class="tt-card" id="meDecorOptions">
-        <h2 class="tt-card-title">Decor</h2>
-        <label class="me-row">Place
-          <select id="meDecorKind"></select>
-        </label>
-        <label class="me-row">Turn
-          <select id="meDecorTurn"><option value="0">As drawn</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
-        </label>
-        <p class="tt-muted me-note">Scenery only changes the look, except pieces marked (cover) or (difficult): those are ordinary cover (+2 AC) or difficult ground (each foot of movement costs one extra foot), the same as the Terrain tool. Click a placed piece with this tool to remove it.</p>
-      </section>
       <section class="tt-card" id="meTerrainOptions">
         <h2 class="tt-card-title">Terrain</h2>
         <label class="me-row">Paint
@@ -163,27 +144,20 @@
             <option value="ERASE">Erase terrain</option>
           </select>
         </label>
-        <label class="me-row">Looks like
-          <select id="meTerrainLook" title="Choose how these rules squares look on the map; Auto uses the floor material"></select>
-        </label>
       </section>
       <section class="tt-card">
         <h2 class="tt-card-title">Background</h2>
-        <label class="me-row">Floor <select id="meStyle" title="A built-in painted floor, used when no image is uploaded"></select></label>
-        <div class="me-row"><button id="meReseed" class="tt-tool" type="button" title="Paint the same floor style with a new pattern">New pattern</button></div>
+        <div id="meStyle" aria-label="Ground of the map"></div>
         <div class="me-row">
           <label class="tt-tool me-upload">Upload image<input id="meUpload" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
           <button id="meClearBg" class="tt-tool" type="button">Remove</button>
         </div>
         <label class="me-row">Fit <select id="meFit2"><option value="cover">Cover the map</option><option value="stretch">Stretch to the grid</option></select></label>
         <label class="me-row">Opacity <input id="meOpacity" type="range" min="0" max="1" step="0.05"></label>
-        <label class="me-row">Detail <input id="meDetail" type="range" min="0" max="1" step="0.05" title="Lower = softer, darker background so tokens stand out"></label>
         <label class="me-row">Grid lines <input id="meGrid" type="range" min="0" max="1" step="0.05"></label>
-        <label class="me-row">Blend edges <input id="meBlend" type="range" min="0" max="1" step="0.05" title="How softly painted floors fade into each other (0 = hard square edges)"></label>
-        <label class="me-row">Grid colour <input id="meGridColor" type="color"></label>
         <label class="me-row">Roof for <select id="meRoofBuilding"><option value="all">All buildings</option></select></label>
         <label class="me-row"><input id="meRoofEnabled" type="checkbox" checked> Tiled roof (uncheck for an open-air courtyard)</label>
-        <label class="me-row">Roof tiles <select id="meRoofStyle"><option value="grey">Grey clay tiles</option><option value="red">Red glazed tiles</option></select></label>
+        <label class="me-row">Roof tiles <select id="meRoofStyle"></select></label>
         <label class="me-row">Building wall height <input id="meBuildingHeight" class="me-input me-num" type="number" min="0" step="1" value="10"> ft</label>
         <label class="me-row">Roof top above ground <input id="meRoofHeight" class="me-input me-num" type="number" min="0" step="1" value="15"> ft</label>
         <label class="me-row">Climbing wall <select id="meRoofClimbCheck"><option value="none">Ordinary (no check)</option><option value="slippery">Slippery (Athletics DC 15)</option><option value="few_handholds">Few handholds (Athletics DC 15)</option></select></label>

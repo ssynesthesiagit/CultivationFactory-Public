@@ -30,23 +30,23 @@ test('building overrides, styles, undo/redo and save use the production editor',
   building.value='4,4';await building.dispatch('change');
   const enabled=dom.querySelector('#meRoofEnabled');enabled.checked=false;await enabled.dispatch('change');
   assert.deepEqual(editor.doc.roofs.regions,[{x:4,y:4,enabled:false}]);
-  const style=dom.querySelector('#meRoofStyle');style.value='red';await style.dispatch('change');
-  assert.equal(editor.doc.roofs.regions[0].style,'red');
-  assert.equal(board.element.querySelectorAll('[data-roof]')[0].style.opacity,'0');
+  const style=dom.querySelector('#meRoofStyle');style.value='red_tiles';await style.dispatch('change');
+  assert.equal(editor.doc.roofs.regions[0].style,'red_tiles');
+  assert.equal(board.roofs.length,4);
   await dom.querySelector('#meUndo').click();assert.equal(editor.doc.roofs.regions[0].style,undefined);
-  await dom.querySelector('#meRedo').click();assert.equal(editor.doc.roofs.regions[0].style,'red');
+  await dom.querySelector('#meRedo').click();assert.equal(editor.doc.roofs.regions[0].style,'red_tiles');
   await window.mapEditor.save();assert.deepEqual(saved.roofs,editor.doc.roofs);
   building.value='all';await building.dispatch('change');enabled.checked=false;await enabled.dispatch('change');
   assert.equal(editor.doc.roofs.enabled,false);
-  assert.ok(board.element.querySelectorAll('[data-roof]').every(n=>n.style.opacity==='0'));
+  assert.ok(board.roofs.length===0);
 
   // A colour edit while globally hidden must not save a local hide.
   building.value='30,5';await building.dispatch('change');
-  style.value='red';await style.dispatch('change');
+  style.value='red_tiles';await style.dispatch('change');
   await window.mapEditor.save();await window.mapEditor.open('map:roof-copy');
-  assert.deepEqual(editor.doc.roofs.regions.find(r=>r.x===30),{x:30,y:5,style:'red'});
+  assert.deepEqual(editor.doc.roofs.regions.find(r=>r.x===30),{x:30,y:5,style:'red_tiles'});
   building.value='all';await building.dispatch('change');enabled.checked=true;await enabled.dispatch('change');
-  assert.equal(board.element.querySelectorAll('[data-roof]')[2].style.opacity,'0.28');
+  assert.equal(board.roofs.every(cover=>cover===.28),true);
 
   // An enabled-only edit must keep inheriting future global colours.
   building.value='15,4';await building.dispatch('change');
@@ -54,8 +54,8 @@ test('building overrides, styles, undo/redo and save use the production editor',
   enabled.checked=true;await enabled.dispatch('change');
   await window.mapEditor.save();await window.mapEditor.open('map:roof-copy');
   assert.deepEqual(editor.doc.roofs.regions.find(r=>r.x===15),{x:15,y:4,enabled:true});
-  building.value='all';await building.dispatch('change');style.value='red';await style.dispatch('change');
+  building.value='all';await building.dispatch('change');style.value='red_tiles';await style.dispatch('change');
   await window.mapEditor.save();await window.mapEditor.open('map:roof-copy');
   building.value='15,4';await building.dispatch('change');
-  assert.equal(style.value,'red');
+  assert.equal(style.value,'red_tiles');
 });

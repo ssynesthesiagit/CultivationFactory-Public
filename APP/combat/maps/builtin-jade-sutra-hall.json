@@ -16,12 +16,7 @@
   "style": "sutra_hall_wood",
   "seed": 21209
  },
- "display": {
-  "grid_opacity": 0.12,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.42
- },
+ "display": {"grid_opacity": 0.12},
  "walls": [
   {
    "id": "hall-north",
@@ -205,37 +200,12 @@
   }
  ],
  "trees": [],
- "decor": [
-  {
-   "kind": "prayer_mat",
-   "x": 6,
-   "y": 18,
-   "seed": 21500
-  },
-  {
-   "kind": "prayer_mat",
-   "x": 17,
-   "y": 18,
-   "seed": 21501
-  },
-  {
-   "kind": "prayer_mat",
-   "x": 28,
-   "y": 18,
-   "seed": 21502
-  },
-  {
-   "kind": "bonsai_pot",
-   "x": 1,
-   "y": 10,
-   "seed": 21503
-  },
-  {
-   "kind": "bonsai_pot",
-   "x": 30,
-   "y": 13,
-   "seed": 21504
-  }
+ "props": [
+  {"id": "cushion", "x": 6.48, "y": 18.38, "rot": 151, "scale": 0.91, "variant": 1},
+  {"id": "cushion", "x": 17.66, "y": 18.5, "rot": 5, "scale": 1.05, "variant": 5},
+  {"id": "cushion", "x": 28.32, "y": 18.64, "rot": 110, "scale": 1.07, "variant": 0},
+  {"id": "bonsai", "x": 1.62, "y": 10.33, "rot": 211, "scale": 0.93, "variant": 7},
+  {"id": "bonsai", "x": 30.6, "y": 13.46, "rot": 37, "scale": 1.06, "variant": 7}
  ],
  "starts": {
   "team1": [

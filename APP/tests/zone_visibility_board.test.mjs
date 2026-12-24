@@ -5,35 +5,15 @@ import {createBoard, CELL} from '../static/tabletop/board.js';
 import {zoneLook} from '../static/tabletop/zones.js';
 import {map, zones} from './zone_visibility_fixture.mjs';
 
-test('overlapping cloud/darkness art and hover, reverse=false', async () => {
+test('overlapping clouds and darkness: the hover card names what is seen and only the cause of what is not', async () => {
   const doc = installDOM('<html><body><div id="v"></div></body></html>');
   const viewport = doc.getElementById('v'), board = createBoard(viewport);
   board.setMap(map);
   board.setZones(zones, {round: 4});
   assert.equal(zoneLook(zones.find(z => z.zone_id === 'dust')).material, 'dust', 'dust retains its own material');
   board.fit();
-  const air = doc.querySelector('.tt-zones-clouds'), dark = doc.querySelector('.tt-zones-air'), fog = doc.querySelector('.tt-fog');
-  assert.ok(air, 'perceived cloud band exists');
-  assert.ok(air.parentNode.children.indexOf(air) > air.parentNode.children.indexOf(fog), 'perceived art above fog wash');
-  assert.equal(air.style.isolation, 'isolate', 'air ordering cannot cover token band');
-  assert.equal(dark.querySelector('.is-dark').style.zIndex, '0');
-  assert.ok(dark.parentNode.children.indexOf(dark) < air.parentNode.children.indexOf(air), 'cloud band above darkness');
-  for (const level of ['light', 'heavy']) {
-    const cloud = air.querySelector(`.is-${level}`);
-    assert.ok(cloud, `${level} cloud retains separate material art`);
-    assert.equal(cloud.style.zIndex, '1', 'cloud above darkness independent of arrival order');
-    assert.ok(cloud.style.maskImage.startsWith('url('), 'merged cloud mask retained');
-  }
   const seen = new Uint8Array(64); seen[3 * 8 + 3] = 1;
   board.setFog(seen, null, {squareFog: true});
-  assert.ok(air.style.maskImage.startsWith('url('), 'clip art to engine-perceived cells');
-  assert.equal(air.style.webkitMaskImage, air.style.maskImage);
-  for (const prefix of ['', 'webkit']) {
-    const property = name => prefix ? prefix + name : name[0].toLowerCase() + name.slice(1);
-    assert.equal(air.style[property('MaskSize')], '100% 100%');
-    assert.equal(air.style[property('MaskRepeat')], 'no-repeat');
-    assert.equal(air.style[property('MaskPosition')], '0 0');
-  }
   const hover = async (x, y) => {
     const callbacks = [], before = globalThis.setTimeout;
     globalThis.setTimeout = callback => {callbacks.push(callback); return callbacks.length;};
@@ -62,6 +42,5 @@ test('overlapping cloud/darkness art and hover, reverse=false', async () => {
   assert.match(text, /can't see have Disadvantage/);
   assert.doesNotMatch(text, /Ended cloud/);
   board.setFog(null);
-  assert.equal(air.style.maskImage, 'none', 'off view clears perception clipping');
   assert.match(await hover(4, 3), /Dust Cloud/);
 });

@@ -196,13 +196,11 @@ test("opening an old-format fight clears previous controls, stops autoplay, and 
   assert.equal(h.app.busy, true);
   dialog().keep.onclick();
   assert.equal(await pending, false);
-  // The refused open itself now reads history and state once each: the history read starts
-  // beside the state read (F8), before the state outcome is known, so both are refused here.
+  // The refused open reads the state once; the long history read comes only after a map to show.
   // What must stay impossible is any later request from the closed fight's stale controls.
   const settled = h.requests.length;
-  assert.equal(settled, 2, "history and state were each read once for the refused open");
-  assert.match(h.requests[0].url, /\/events\?after=0/, "the history read started first");
-  assert.match(h.requests[1].url, /\/state\?/, "the state read followed");
+  assert.equal(settled, 1, "only the state was read for the refused open");
+  assert.match(h.requests[0].url, /\/state\?/);
   assert.equal(h.app.busy, false);
   assert.equal(h.context.lobbies, 1);
   assert.equal(h.context.autoplays, 0);
@@ -228,7 +226,7 @@ test("a supported fight loads and current event history still opens without a di
   assert.equal(nodes.filter(node => node.tag === "dialog").length, before);
 });
 
-test("the table stays working until the initial history is shown, and history starts with the state read", async () => {
+test("the table stays working until the initial history is shown, and the long history read never delays the map", async () => {
   // Opening paints the board before the history arrives; the painted table must not look settled
   // (body.is-working clear) while its log is still empty, and the history read must already be under
   // way while the state read is still outstanding.
@@ -248,11 +246,13 @@ test("the table stays working until the initial history is shown, and history st
   try {
     const pending = h.context.loadMatch("current");
     await tick(); await tick();
-    assert.equal(eventsRequested, true, "history was not requested while the state read was still outstanding");
+    assert.equal(eventsRequested, false, "the history read was started before the map was there");
     assert.equal(h.context.renders, 0);
     finishState();
     for (let i = 0; i < 10 && !h.context.renders; i++) await tick();
     assert.equal(h.context.renders, 1, "the first paint finished");
+    await tick();
+    assert.equal(eventsRequested, true);
     assert.deepEqual(fed, [], "history has not arrived yet");
     assert.equal(classes.has("is-working"), true, "the painted table looks settled while its log is still empty");
     finishEvents({events: [{sequence: 1}], last_sequence: 2});

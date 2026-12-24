@@ -1,5 +1,4 @@
 // Shared map-object presentation helpers for the editor preview and combat table.
-import {OBJECT_FACE} from "./object-art.js?v=sol201";
 import {openingRotation, openingOffset} from './wall-openings.js?v=sol195';
 import {arrangeObjects, layoutTokenFields} from "./object-arrange.js?v=sol201";
 import {AFTERIMAGE_DETAIL, isAfterimageMarker} from "./afterimage-ghost.js";
@@ -62,12 +61,12 @@ export function tableObjectTokens(objects, targetIds, blockedCells, seen, width,
     return {
       id: object.id, x: object.x, y: object.y, name: object.name, kind: object.kind,
       open: object.open, state: object.state, rotation,
-      // The table row's door state drives the leaf, padlock and bar marks (object-art.js) and the hover text.
+      // The table row's door state drives the picture and badge and the hover text.
       interaction: object.interaction, door_locked: object.door_locked, door_jammed: object.door_jammed,
       // A door's hover text says what a player can do with it in plain words (door-interaction.js).
       ac: object.ac,
       ...openingOffset(object),
-      facing, label: object.label || OBJECT_FACE[object.kind] || "▣", object: true,
+      facing, label: object.label || "▣", object: true,
       // An Afterimage is drawn as a generic ghost (afterimage-ghost.js): no HP, no name plate, a fixed owner-neutral card.
       afterimage: isAfterimageMarker(object),
       detail: isAfterimageMarker(object) ? AFTERIMAGE_DETAIL

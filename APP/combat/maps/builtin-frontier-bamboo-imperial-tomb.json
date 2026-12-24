@@ -15,12 +15,7 @@
   "style": "bamboo",
   "seed": 60433
  },
- "display": {
-  "grid_opacity": 0.1,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.5
- },
+ "display": {"grid_opacity": 0.1},
  "walls": [
   {
    "id": "tomb-w",
@@ -277,61 +272,16 @@
    "height_ft": 20
   }
  ],
- "decor": [
-  {
-   "kind": "fern",
-   "x": 7,
-   "y": 12,
-   "seed": 442
-  },
-  {
-   "kind": "fern",
-   "x": 40,
-   "y": 28,
-   "seed": 1335
-  },
-  {
-   "kind": "fern",
-   "x": 13,
-   "y": 5,
-   "seed": 317
-  },
-  {
-   "kind": "fern",
-   "x": 34,
-   "y": 31,
-   "seed": 1344
-  },
-  {
-   "kind": "fern",
-   "x": 16,
-   "y": 32,
-   "seed": 1139
-  },
-  {
-   "kind": "fern",
-   "x": 43,
-   "y": 20,
-   "seed": 1142
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 20,
-   "y": 8,
-   "seed": 495
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 27,
-   "y": 27,
-   "seed": 1137
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 11,
-   "y": 26,
-   "seed": 900
-  }
+ "props": [
+  {"id": "fern", "x": 7.36, "y": 12.5, "rot": 124, "scale": 0.93, "variant": 7},
+  {"id": "fern", "x": 40.37, "y": 28.31, "rot": 341, "scale": 1.03, "variant": 3},
+  {"id": "fern", "x": 13.61, "y": 5.4, "rot": 120, "scale": 1.03, "variant": 2},
+  {"id": "fern", "x": 34.49, "y": 31.36, "rot": 144, "scale": 0.99, "variant": 3},
+  {"id": "fern", "x": 16.48, "y": 32.42, "rot": 113, "scale": 0.97, "variant": 3},
+  {"id": "fern", "x": 43.62, "y": 20.5, "rot": 312, "scale": 1.01, "variant": 8},
+  {"id": "spirit_herbs", "x": 20.58, "y": 8.63, "rot": 315, "scale": 0.96, "variant": 8},
+  {"id": "spirit_herbs", "x": 27.47, "y": 27.59, "rot": 120, "scale": 1.02, "variant": 2},
+  {"id": "spirit_herbs", "x": 11.5, "y": 26.35, "rot": 189, "scale": 0.98, "variant": 0}
  ],
  "starts": {
   "team1": [

@@ -12,7 +12,6 @@ NODE_TESTS = [
     "static/tabletop/board-terrain.test.mjs",
     "static/tabletop/fog_memory_board.test.mjs",
     "static/tabletop/objects.test.mjs",
-    "static/tabletop/region-wall-art.test.mjs",
     "static/tabletop/board.test.mjs",
     "static/tabletop/occluders.test.mjs",
     "static/tabletop/fog_polygon.test.mjs",
@@ -21,18 +20,11 @@ NODE_TESTS = [
 # query strings yet. Declare the resources used by these offline harnesses so
 # their CI snapshot contains the same modules as the working tree.
 CACHE_BUSTED_RESOURCES = [
-    "static/tabletop/art-kit.js",
-    "static/tabletop/decor-place.js",
     "static/tabletop/feed-presentation.js",
     "static/tabletop/map-height-cards.js",
     "static/tabletop/map-history.js",
     "static/tabletop/object-arrange.js",
-    "static/tabletop/object-art-catalog.js",
     "static/tabletop/object-delete.js",
-    "static/tabletop/remembered_scenery.js",
-    "static/tabletop/scenery-raster.js",
-    "static/tabletop/wall-object-art.js",
-    "static/tabletop/zonepaint.js",
 ]
 
 

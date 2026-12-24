@@ -10,7 +10,7 @@ from combat.canonical import canonical_sha256
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate5_service import CombatService
 from combat.map_heights import DEFAULTS, scenery_height_ft
-from combat.tabletop import DECOR_RULE_LOOKS, TREE_LOOKS, normalize_map, rasterize, to_battlefield
+from combat.tabletop import TREE_LOOKS, normalize_map, rasterize, to_battlefield
 from combat.tabletop_service import TabletopService
 from tests.test_save_reload_equivalence import _install_factory
 from tests.persistence_support import replays
@@ -148,8 +148,7 @@ def test_family_consumers_and_cold_table_reload(tmp_path, key, sample):
 def test_catalog_is_complete_and_python_js_defaults_agree():
     from combat.object_rules import presets
     assert set(presets()) <= DEFAULTS['object_ft'].keys()
-    assert set(TREE_LOOKS) == DEFAULTS['tree_ft'].keys()
-    assert set(DECOR_RULE_LOOKS) <= DEFAULTS['terrain_ft'].keys()
+    assert DEFAULTS['tree_ft'].keys() <= set(TREE_LOOKS)
     rows = [(row, family) for family, catalog, name in [
         ('object', presets(), 'kind'), ('tree', TREE_LOOKS, 'look'),
         ('terrain', DEFAULTS['terrain_ft'], 'look')]

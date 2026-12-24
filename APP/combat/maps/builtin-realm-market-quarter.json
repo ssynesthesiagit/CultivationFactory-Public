@@ -16,12 +16,7 @@
   "style": "flagstone",
   "seed": 6201
  },
- "display": {
-  "grid_opacity": 0.25,
-  "detail": 1.0,
-  "grid_color": "#e4d9c3",
-  "blend": 0.25
- },
+ "display": {"grid_opacity": 0.25},
  "walls": [
   {
    "id": "west-yard-west",

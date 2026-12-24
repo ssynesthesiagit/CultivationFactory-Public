@@ -16,15 +16,9 @@ from pathlib import Path
 import pytest
 
 APP = Path(__file__).resolve().parents[1]
-# The board needs this shared drawing module even when the test map has no
-# artwork. Declare the runtime asset explicitly so snapshots made by older
-# exporters (which miss URL-suffixed transitive imports) remain runnable.
-BOARD_RUNTIME_ASSETS = ("static/tabletop/art-kit.js",)
 
 
-def _node_test(script: str, *, assets=()) -> None:
-    for asset in assets:
-        assert (APP / asset).is_file(), f"Missing board runtime asset: {asset}"
+def _node_test(script: str) -> None:
     result = subprocess.run(["node", "--test", "--test-reporter=tap", str(APP / script)], cwd=APP, capture_output=True, text=True)
     # The public CI collector retains the first error line. Keep the failed
     # Node case there as well as the full TAP context below it.
@@ -44,4 +38,4 @@ def test_hover_card_scrolls_stays_put_and_owns_its_own_id():
 
 
 def test_map_card_dismissal_and_two_cards_in_one_document():
-    _node_test("tests/hovercard_board_dom.test.mjs", assets=BOARD_RUNTIME_ASSETS)
+    _node_test("tests/hovercard_board_dom.test.mjs")

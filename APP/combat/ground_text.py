@@ -34,7 +34,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
-from .tabletop import BACKGROUND_STYLES
+from .tabletop import GROUNDS
 from .zones import terrain_rules
 
 # What a creature caught in terrain does when it enters or starts its turn there.
@@ -109,8 +109,7 @@ def floor_reading(style: str) -> dict[str, Any]:
     mistakes a nice texture for a rule. The claim is about the paint alone -- a named terrain or a
     wall on the same square is a rule of its own and is listed above this line, so the card never
     says a square "changes nothing" while naming what it does."""
-    name = str(style or "").replace("_", " ").strip().title() or "Ground"
-    return {"name": f"{name} floor",
+    return {"name": GROUNDS[style]["label"] if style in GROUNDS else "Ground",
             "lines": ["Painted ground: this square is drawn as that material, and the paint is only "
                       "the look. On its own it costs no movement, gives no cover and deals no "
                       "damage; whatever this square really does comes from the terrain or the wall "
@@ -222,7 +221,7 @@ def catalog() -> dict[str, dict[str, Any]]:
     ``"cell:<kind>"`` / ``"structure:<kind>"``. Built once and shared read-only; the state payload
     and the map editor's terrain endpoint both reference it."""
     out: dict[str, dict[str, Any]] = dict(CELL_READINGS)
-    for style in BACKGROUND_STYLES:
+    for style in GROUNDS:
         out[f"floor:{style}"] = floor_reading(style)
     for name, rule in (terrain_rules().get("terrains") or {}).items():
         out[f"terrain:{name}"] = terrain_reading(name, rule if isinstance(rule, dict) else {})

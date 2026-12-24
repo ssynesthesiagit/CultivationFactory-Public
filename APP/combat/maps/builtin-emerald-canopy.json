@@ -15,12 +15,7 @@
   "style": "jungle",
   "seed": 21207
  },
- "display": {
-  "grid_opacity": 0.12,
-  "detail": 1.0,
-  "grid_color": "#d8c9a3",
-  "blend": 0.42
- },
+ "display": {"grid_opacity": 0.12},
  "walls": [],
  "trees": [
   {
@@ -824,115 +819,25 @@
    "occluder": "centerline"
   }
  ],
- "decor": [
-  {
-   "kind": "fern",
-   "x": 6,
-   "y": 5,
-   "seed": 21500
-  },
-  {
-   "kind": "fern",
-   "x": 14,
-   "y": 5,
-   "seed": 21501
-  },
-  {
-   "kind": "fern",
-   "x": 20,
-   "y": 6,
-   "seed": 21502
-  },
-  {
-   "kind": "fern",
-   "x": 40,
-   "y": 5,
-   "seed": 21503
-  },
-  {
-   "kind": "fern",
-   "x": 48,
-   "y": 5,
-   "seed": 21504
-  },
-  {
-   "kind": "fern",
-   "x": 8,
-   "y": 13,
-   "seed": 21505
-  },
-  {
-   "kind": "fern",
-   "x": 18,
-   "y": 12,
-   "seed": 21506
-  },
-  {
-   "kind": "fern",
-   "x": 38,
-   "y": 13,
-   "seed": 21507
-  },
-  {
-   "kind": "fern",
-   "x": 49,
-   "y": 13,
-   "seed": 21508
-  },
-  {
-   "kind": "fern",
-   "x": 7,
-   "y": 26,
-   "seed": 21509
-  },
-  {
-   "kind": "fern",
-   "x": 47,
-   "y": 25,
-   "seed": 21510
-  },
-  {
-   "kind": "fern",
-   "x": 16,
-   "y": 35,
-   "seed": 21511
-  },
-  {
-   "kind": "fern",
-   "x": 44,
-   "y": 35,
-   "seed": 21512
-  },
-  {
-   "kind": "spirit_spring",
-   "x": 28,
-   "y": 24,
-   "seed": 21513
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 26,
-   "y": 24,
-   "seed": 21514
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 30,
-   "y": 24,
-   "seed": 21515
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 27,
-   "y": 26,
-   "seed": 21516
-  },
-  {
-   "kind": "spirit_herbs",
-   "x": 29,
-   "y": 26,
-   "seed": 21517
-  }
+ "props": [
+  {"id": "fern", "x": 6.52, "y": 5.53, "rot": 204, "scale": 1.03, "variant": 4},
+  {"id": "fern", "x": 14.38, "y": 5.44, "rot": 58, "scale": 1.01, "variant": 1},
+  {"id": "fern", "x": 20.47, "y": 6.52, "rot": 40, "scale": 1.08, "variant": 5},
+  {"id": "fern", "x": 40.43, "y": 5.55, "rot": 75, "scale": 1.01, "variant": 3},
+  {"id": "fern", "x": 48.32, "y": 5.52, "rot": 33, "scale": 1.08, "variant": 3},
+  {"id": "fern", "x": 8.59, "y": 13.58, "rot": 45, "scale": 0.99, "variant": 5},
+  {"id": "fern", "x": 18.67, "y": 12.58, "rot": 48, "scale": 0.95, "variant": 8},
+  {"id": "fern", "x": 38.52, "y": 13.42, "rot": 326, "scale": 0.92, "variant": 0},
+  {"id": "fern", "x": 49.63, "y": 13.55, "rot": 10, "scale": 0.99, "variant": 6},
+  {"id": "fern", "x": 7.55, "y": 26.58, "rot": 263, "scale": 1.09, "variant": 5},
+  {"id": "fern", "x": 47.34, "y": 25.54, "rot": 194, "scale": 1.07, "variant": 1},
+  {"id": "fern", "x": 16.39, "y": 35.45, "rot": 283, "scale": 0.97, "variant": 8},
+  {"id": "fern", "x": 44.45, "y": 35.45, "rot": 92, "scale": 0.95, "variant": 3},
+  {"id": "spring", "x": 28.43, "y": 24.32, "rot": 52, "scale": 0.95, "variant": 1},
+  {"id": "spirit_herbs", "x": 26.51, "y": 24.33, "rot": 46, "scale": 1.1, "variant": 8},
+  {"id": "spirit_herbs", "x": 30.49, "y": 24.46, "rot": 290, "scale": 1.04, "variant": 0},
+  {"id": "spirit_herbs", "x": 27.64, "y": 26.59, "rot": 29, "scale": 0.93, "variant": 0},
+  {"id": "spirit_herbs", "x": 29.53, "y": 26.54, "rot": 94, "scale": 0.99, "variant": 0}
  ],
  "starts": {
   "team1": [

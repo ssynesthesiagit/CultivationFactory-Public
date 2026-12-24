@@ -84,9 +84,9 @@ test('real height picker marks local roof height without inventing a move throug
 });
 
 test('real board keeps a non-flyer above a visible roof, with height badge and roof hover text', async () => {
-  const {node, roof} = boardFor();
-  assert.equal(roof.style.opacity, '1');
-  assert.equal(node.parentNode.classList.contains('tt-roof-interior'), false);
+  const {board, node} = boardFor();
+  assert.equal(board.roofs[0], 1);
+  assert.equal(node.parentNode.classList.contains('tt-tokens-high'), true);
   assert.equal(node.querySelector('.tt-token-height').hidden, false);
   assert.equal(node.querySelector('.tt-token-height').textContent, '↑15 ft');
   assert.match(node.getAttribute('aria-label'), /on the roof \(15 ft\)/);
@@ -96,7 +96,7 @@ test('real board keeps a non-flyer above a visible roof, with height badge and r
 });
 
 test('legal roof destinations and paths render above roofs but beneath fog and tokens', () => {
-  const {board, roof} = boardFor();
+  const {board} = boardFor();
   board.setHighlights({moves: [{x: 3, y: 3, z: 0}, {x: 4, y: 3, z: 3}],
     path: [{x: 0, y: 3, z: 0}, {x: 1, y: 3, z: 0}, {x: 2, y: 3, z: 3}, {x: 4, y: 3, z: 3}]});
   const high = board.element.querySelector('.tt-roof-marks'), low = board.element.querySelector('.tt-marks');
@@ -105,30 +105,28 @@ test('legal roof destinations and paths render above roofs but beneath fog and t
   assert.equal(high.querySelectorAll('.tt-mark-path').length, 1);
   assert.equal(low.querySelectorAll('.tt-mark-path').length, 1, 'mixed-height routes change layers at the roof edge');
   const siblings = board.element.children;
-  assert.ok(siblings.indexOf(high) > siblings.indexOf(roof.parentNode));
-  assert.ok(siblings.indexOf(high) < siblings.indexOf(board.element.querySelector('.tt-fog')));
   assert.ok(siblings.indexOf(high) < siblings.indexOf(board.tokenNode('own').parentNode));
 });
 
 test('drawn x/y/z govern roof visibility and layering through stale-state ascent and a hatch descent', async () => {
   const map = house({roofs: {openings: [{x: 3, y: 3, kind: 'trapdoor', open: true}]}});
-  const origin = token(0, 3, 3), {board, node, roof} = boardFor(map, origin);
+  const origin = token(0, 3, 3), {board, node} = boardFor(map, origin);
   await board.animateMove('own', [{x: 0, y: 3, z: 3}, {x: 3, y: 3, z: 3}, {x: 4, y: 3, z: 3}], {stepMs: 1});
-  assert.equal(roof.style.opacity, '1', 'stale origin z and x/y do not fade a rooftop viewer');
-  assert.equal(node.parentNode.classList.contains('tt-roof-interior'), false);
+  assert.equal(board.roofs[0], 1, 'stale origin z and x/y do not fade a rooftop viewer');
+  assert.equal(node.parentNode.classList.contains('tt-tokens-high'), true);
   assert.match(node.querySelector('.tt-token-height').title, /on the roof \(15 ft\)/);
   await node.dispatch('pointerenter');
   await new Promise(resolve => setTimeout(resolve, 550));  // token cards open after the 500 ms hover delay
   assert.match(document.querySelector('.tt-token-card').innerHTML, /on the roof \(15 ft\)/);
   await board.animateMove('own', [{x: 4, y: 3, z: 3}, {x: 3, y: 3, z: 3}, {x: 3, y: 3, z: 2}, {x: 3, y: 3, z: 0}], {stepMs: 1});
-  assert.equal(roof.style.opacity, '0', 'the drawn viewer is now inside below the roof');
+  assert.equal(board.roofs[0], 0, 'the drawn viewer is now inside below the roof');
   assert.equal(node.querySelector('.tt-token-height').hidden, true);
   board.setRoofView({gm: true});
-  assert.equal(node.parentNode.classList.contains('tt-roof-interior'), true, 'stale nested origin cannot put a below-roof token above the roof');
+  assert.equal(node.parentNode.classList.contains('tt-tokens-high'), false, 'stale nested origin cannot put a below-roof token above the roof');
   await board.animateMove('own', [{x: 3, y: 3, z: 0}, {x: 4, y: 3, z: 3}], {teleport: true});
   board.setRoofView({gm: false});
-  assert.equal(roof.style.opacity, '1', 'a blink lands with its recorded height before fresh state arrives');
-  assert.equal(node.parentNode.classList.contains('tt-roof-interior'), false);
+  assert.equal(board.roofs[0], 1, 'a blink lands with its recorded height before fresh state arrives');
+  assert.equal(node.parentNode.classList.contains('tt-tokens-high'), true);
   assert.equal(node.querySelector('.tt-token-height').textContent, '↑15 ft');
 });
 

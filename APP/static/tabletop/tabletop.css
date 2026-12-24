@@ -7,9 +7,6 @@
   --text: var(--cf-text); --muted: var(--cf-muted); --accent: var(--cf-accent-text); --accent-2: var(--cf-gold);
   --danger: var(--cf-debuff); --ok: var(--cf-buff); --good: var(--cf-buff);
   --team-0: #5fb8e8; --team-1: #e8795f; --team-2: #c9a2ff; --team-3: #e8d25f;
-  --floor-1: color-mix(in srgb, var(--cf-text) 6%, var(--cf-bg)); --floor-2: color-mix(in srgb, var(--cf-text) 9%, var(--cf-bg));
-  --floor-line: color-mix(in srgb, var(--cf-text) 5%, transparent);
-  --wall-fill: #6d6a63; --wall-edge: #25221f; --wall-joint: color-mix(in srgb, var(--cf-shadow) 35%, transparent);
   --sight: #6fd0e0; --glow: color-mix(in srgb, var(--cf-accent) 55%, transparent);
   --font: var(--cf-font-body); --font-display: var(--cf-font-display);
 }
@@ -211,68 +208,40 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-viewport { overflow: hidden; touch-action: none; cursor: default; user-select: none; }
 .tt-viewport.is-panning { cursor: grabbing; }
 .tt-board { position: absolute; left: 0; top: 0; transform-origin: 0 0; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
-.tt-bg, .tt-layer, .tt-tokens, .tt-fog, .tt-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tt-layer, .tt-fog, .tt-fx, .tt-bg { pointer-events: none; }
-.tt-bg { overflow: hidden; background: var(--floor-1); }
-.tt-bg-image { width: 100%; height: 100%; display: block; }
-/* Plain ground's themed wash and grid live in plain-ground.js so saved crops
-   include the same opaque backdrop as the live canvas, including patch edges. */
-/* Ground washes, not boxes.  Each of these is drawn as one <rect> per square (board.js drawCells), so a stroke on any of
-   them put a border round every single square and the ground read as a grid laid over the map.  The washes are
-   translucent and butt exactly against each other, so a contiguous patch of them now reads as one stretch of ground
-   with no line down any side of it.  tests/test_terrain_no_frames.py keeps them borderless. */
-.tt-cell-cover { fill: rgba(107, 212, 154, .22); }
-.tt-cell-hazard { fill: rgba(190, 90, 255, .25); }
-.tt-cell-difficult { fill: rgba(200, 150, 80, .2); }
-.tt-cell-blocked { fill: var(--wall-fill); }
-.tt-cell-blocked-ghost { fill: rgba(0,0,0,.18); }
-.tt-cell-sight-ghost { fill: rgba(111, 208, 224, .08); }
-/* The shared board also renders outside .tt-app (previews and exports). Keep
-   the existing themed stone, but never let missing theme variables turn it black. */
-.tt-stone-base { fill: var(--wall-fill, #6d6a63); }
-.tt-stone-joints { stroke: var(--wall-joint, rgba(0,0,0,.35)); stroke-width: .03; fill: none; }
-.tt-wall { vector-effect: none; }
-.tt-wall-solid.tt-wall-filled { fill: url(#tt-stone); stroke: var(--wall-edge, #25221f); stroke-width: .08; }
-.tt-wall-solid.tt-wall-outline, .tt-wall-solid.tt-wall-line { fill: none; stroke: var(--wall-fill); stroke-width: .22; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 .04px #000); }
-.tt-wall-sight { fill: rgba(111, 208, 224, .14); stroke: var(--sight); stroke-width: .08; stroke-dasharray: .25 .15; }
-.tt-wall-sight.tt-wall-line, .tt-wall-sight.tt-wall-outline { fill: none; stroke-width: .16; }
+.tt-layer, .tt-tokens, .tt-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tt-layer, .tt-fx, .tt-scene { pointer-events: none; }
+/* The painted battlefield (scene-view.js): one canvas under the tokens, one over them, always just the visible part. */
+.tt-board { background: #14150f; }
+.tt-scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; transition: opacity .3s; }
+.tt-scene.is-ready { opacity: 1; }
+/* The rules overlay: one wash per kind, with no frame round each square. */
+.tt-cell-cover { fill: rgba(107, 212, 154, .26); }
+.tt-cell-hazard { fill: rgba(190, 90, 255, .28); }
+.tt-cell-difficult { fill: rgba(200, 150, 80, .28); }
+.tt-cell-blocked { fill: rgba(230, 90, 70, .24); }
+.tt-cell-sight { fill: rgba(111, 208, 224, .2); }
+/* Outlines of walls: only while the map editor draws, moves or removes them. */
+.tt-wall { fill: none; stroke: var(--accent); stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; }
 .tt-mark-move { fill: rgba(95, 184, 232, .16); stroke: rgba(95, 184, 232, .55); stroke-width: .03; }
 .tt-mark-path { fill: none; stroke: var(--accent); stroke-width: .08; stroke-dasharray: .2 .12; stroke-linecap: round; }
-/* What the area reaches is bright; the squares it could also go to stay quiet. */
-.tt-mark-area { fill: rgba(232, 100, 70, .5); stroke: #fff; stroke-width: .05; }
 .tt-mark-center { fill: rgba(232, 121, 95, .4); stroke: rgba(255, 255, 255, .6); stroke-width: .02; cursor: pointer; }
 .tt-mark-target { fill: none; stroke: var(--danger); stroke-width: .07; stroke-dasharray: .3 .12; animation: tt-spin 3s linear infinite; transform-box: fill-box; transform-origin: center; }
 .tt-mark-line { stroke: var(--accent); stroke-width: .05; stroke-dasharray: .15 .1; }
 .tt-mark-line.is-blocked { stroke: var(--danger); }
 @keyframes tt-spin { to { transform: rotate(360deg); } }
-.tt-flash { stroke-width: .12; stroke-linecap: round; animation: tt-flash .7s ease-out forwards; }
-.tt-flash-attack { stroke: var(--danger); }
-.tt-flash-heal { stroke: var(--ok); }
-@keyframes tt-flash { from { opacity: 1; } to { opacity: 0; stroke-width: .02; } }
-.tt-fog { image-rendering: auto; }
-.tt-remembered-layer { pointer-events: none; }
-/* Saved ground is composed at full brightness below the fog canvas. That one
-   wash dims both saved and unchanged ground and feathers only the frontier. */
-.tt-remembered-tile { fill: #07090e; }
-.tt-remembered-art { opacity: 1; }
-.tt-remembered-zone { opacity: 0.35; }
-.tt-remembered-mark { fill: rgba(220,220,220,0.8); font: 600 .3px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; }
 
 .tt-tokens { pointer-events: none; }
-.tt-roof-interior { isolation: isolate; }
-.tt-roofs { overflow: visible; }
-.tt-roof { transition: opacity 180ms ease-out; }
-@media (prefers-reduced-motion: reduce) { .tt-roof { transition: none; } }
 .tt-token { position: absolute; left: 0; top: 0; width: 64px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer;
   pointer-events: auto; transition: transform .18s ease, opacity .18s ease; --tt-team: var(--accent); }
 .tt-token-ring { position: absolute; inset: 5px; border-radius: 50%; border: 4px solid var(--tt-team); box-shadow: 0 3px 10px rgba(0,0,0,.6), inset 0 0 0 2px rgba(0,0,0,.35); }
 /* Known location without sight: keep the portrait subtle and the ring distinct. */
 .tt-token.is-sensed .tt-token-ring { border-style: dashed; opacity: .7; }
 .tt-token.is-sensed .tt-token-face { opacity: .5; }
-/* Token glyphs (face letters, badges, the condition counter) are sized to the 64px token and keep fixed px sizes: they follow the map zoom, not Text size. */
-.tt-token-face { position: absolute; inset: 9px; border-radius: 50%; display: grid; place-items: center; font: 800 20px var(--font-display);
-  color: #fff; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tt-team) 60%, #fff), color-mix(in srgb, var(--tt-team) 55%, #000));
-  background-size: cover; background-position: center; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+/* Token glyphs (face letters, badges, the condition counter) are sized to the 64px token and keep fixed px sizes: they follow the map zoom, not Text size.
+   Face letters grow against the zoom as far as the disc has room, so two initials stay readable on a phone. */
+.tt-token-face { position: absolute; inset: 9px; border-radius: 50%; display: grid; place-items: center; font: 800 clamp(24px, calc(13px / var(--tt-zoom, 1)), 33px)/1 var(--font);
+  color: #fff; background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--tt-team) 48%, #0c1016), color-mix(in srgb, var(--tt-team) 20%, #0c1016));
+  background-size: cover; background-position: center; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
 .tt-token-hp { position: absolute; left: 8px; right: 8px; bottom: 0; height: 6px; border-radius: 3px; background: rgba(0,0,0,.65); overflow: hidden; }
 .tt-token-hp i { display: block; height: 100%; }
 .tt-token-hp i.hp-high { background: var(--ok); } .tt-token-hp i.hp-mid { background: #e8c35f; } .tt-token-hp i.hp-low { background: var(--danger); }
@@ -436,13 +405,8 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
   .tt-token, .tt-token .tt-token-ring, .tt-float, .tt-mark-target, .tt-token.is-targetable .tt-token-ring { animation: none !important; transition: none !important; }
 }
 
-.tt-token-face { letter-spacing: -.02em; }
-.tt-token-face:is([data-long]) { font-size: 16px; }
-.tt-bg-floor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tt-bg-floor[hidden] { display: none; }
-/* Walls stand up off painted floors. */
-.tt-walls { filter: drop-shadow(0 5px 5px rgba(0,0,0,.6)) drop-shadow(0 0 2px rgba(0,0,0,.7)); }
-.tt-app { --wall-fill: #4f4b45; }
+.tt-token-face { letter-spacing: -.04em; }
+.tt-token-face:is([data-long]) { font-size: clamp(17px, calc(10px / var(--tt-zoom, 1)), 23px); }
 
 /* A weapon knocked away by a Disarm (owner 2026-09-26): a small marker under the fighters; clicks pass through to the square. */
 .tt-token.is-item { pointer-events: none; z-index: 0; }
@@ -452,17 +416,6 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 
 
 /* ---------- zones and lights (owner 2026-09-27) */
-/* The zone and light layers must not form stacking contexts of their own: lights and some
-   materials blend (screen) with the painted floor underneath. */
-.tt-zones, .tt-lights { position: absolute; inset: 0; pointer-events: none; }
-/* The light field canvas fills its glow container; the creature and zone glows are DOM nodes drawn above it. */
-.tt-lights > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tt-zone { position: absolute; overflow: hidden; pointer-events: none; transition: opacity .5s ease;
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.tt-zone > canvas, .tt-zone-fill { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tt-zone-tile { position: absolute; background-repeat: repeat; will-change: transform; }
-.tt-zone-edge, .tt-zone-label, .tt-light { transition: opacity .5s ease; }
-.tt-zone-enter, .tt-zone-leave { opacity: 0 !important; }
 .tt-zone-halo { fill: none; stroke: rgba(0,0,0,.55); stroke-width: .14; stroke-linejoin: miter; }
 .tt-zone-outline { fill: none; stroke-width: .055; stroke-linejoin: miter; }
 /* Walls raised by abilities (owner 2026-09-27): a hard dark rim where no one walks through, a broken
@@ -482,13 +435,7 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
   border: .1em solid var(--tt-zone-team, #c9a45c); box-shadow: 0 .1em .4em rgba(0,0,0,.5); }
 .tt-zone-label.is-inside { transform: translate(-50%, 18%); }
 .tt-zone-label-hover { opacity: 0; transition: opacity .15s ease; }
-.tt-zone-edge-natural { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tt-zone-team, #fff) 38%, transparent)); }
-.tt-zone-edge-natural .tt-zone-halo { opacity: .16; }
-.tt-zone-edge-natural .tt-zone-outline { opacity: .38; stroke-width: .055; }
 .tt-zone-label-hover.is-hovered { opacity: 1; }
-.tt-light { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
-  transition: transform .18s ease, opacity .5s ease; animation: tt-light-breathe 5s ease-in-out infinite alternate; }
-.tt-light.is-dim { animation-duration: 7s; }
 /* The hover cards themselves are the shared .tt-hovercard (hovercard.css): a scroll box that takes the pointer. This file
    only styles the words, and it is linked after hovercard.css, so these looks win while the rules there still apply. */
 .tt-zone-tip, .tt-token-card { max-width: 20rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: var(--cf-panel); color: var(--cf-text); box-shadow: 0 6px 18px color-mix(in srgb, var(--cf-shadow) 50%, transparent); font-size: var(--text-xs); line-height: 1.4; text-align: left; }
@@ -499,27 +446,6 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-zone-tip span { display: block; color: var(--cf-muted); }
 .tt-zone-tip-item + .tt-zone-tip-item, .tt-card-companion { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--cf-line); }
 .tt-square-coord { margin-top: var(--space-1); color: var(--cf-muted); }
-
-/* Animation: transforms and opacity only, so the compositor moves layers without repainting. */
-.tt-anim-drift { animation: tt-zone-drift linear infinite; }
-/* Fractional tile motion returns along the same path, easing to rest at each reversal. */
-.tt-anim-sway { animation: tt-zone-drift ease-in-out infinite alternate; }
-.tt-anim-flicker { animation: tt-zone-flicker ease-in-out infinite; }
-.tt-anim-pulse { animation: tt-zone-pulse ease-in-out infinite alternate; }
-.tt-anim-flash { animation: tt-zone-flash linear infinite; }
-.tt-anim-spin { animation: tt-zone-spin linear infinite; }
-.tt-anim-ripple { animation: tt-zone-ripple ease-out infinite; }
-@keyframes tt-zone-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--tt-dx, 0px), var(--tt-dy, 0px), 0); } }
-@keyframes tt-zone-flicker { 0%, 100% { opacity: 1; } 17% { opacity: .62; } 33% { opacity: .92; } 51% { opacity: .5; } 68% { opacity: .96; } 84% { opacity: .66; } }
-@keyframes tt-zone-pulse { from { opacity: var(--tt-lo, .45); } to { opacity: var(--tt-hi, 1); } }
-@keyframes tt-zone-flash { 0%, 22%, 100% { opacity: .14; } 2% { opacity: 1; } 5% { opacity: .3; } 8% { opacity: .95; } }
-@keyframes tt-zone-spin { to { transform: rotate(360deg); } }
-@keyframes tt-zone-ripple { from { transform: scale(.8); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
-@keyframes tt-light-breathe { from { opacity: .86; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .tt-zone-fx, .tt-light { animation: none !important; }
-  .tt-anim-flash { opacity: .6; }
-}
 
 /* ---------- token hover card and condition marker */
 .tt-token-card, .tt-card-companion, .tt-card-conds { display: grid; gap: var(--space-1); }
@@ -577,7 +503,7 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 /* A door, gate, pillar or crate standing on the map (combat/ext/objects.py): a square token with hit points; it is only ever aimed at. */
 .tt-token.is-object .tt-token-ring { border-radius: 6px; border-style: solid; }
 .tt-token.is-object .tt-token-face { border-radius: 4px; font-size: 20px; background: rgba(78, 62, 40, .9); }
-.tt-token.is-object .tt-token-ring, .tt-token.is-object .tt-token-hp, .tt-token.is-object .tt-token-name, .tt-token.is-object .tt-token-badge, .tt-token.is-object .tt-token-conds { display: none; }
+.tt-token.is-object .tt-token-ring, .tt-token.is-object .tt-token-hp, .tt-token.is-object .tt-token-name, .tt-token.is-object .tt-token-conds { display: none; }
 .tt-token.is-object.is-targetable .tt-token-face { filter: drop-shadow(0 0 3px var(--danger)) drop-shadow(0 0 6px var(--danger)); }
 .tt-token.is-object .tt-token-face { inset: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
 
@@ -586,22 +512,9 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 .tt-token.is-pending .tt-token-ring { animation: tt-pending 1.1s ease-in-out infinite; }
 .tt-token.is-moving { z-index: 2; }
 .tt-token.is-moving .tt-token-ring { box-shadow: 0 4px 14px rgba(0, 0, 0, .7), inset 0 0 0 2px rgba(0, 0, 0, .35); }
-.tt-token.is-blinking, .tt-light.is-blinking { opacity: 0; }
-/* A teleport blinks rather than sliding, and the glow the creature carries blinks with it: both keep transform 0s, so
-   neither can be seen crossing the squares between, and the light's breathing animation is switched off because an
-   animation outranks a plain opacity rule and would leave the glow lit through the blink. The fade is the length the
-   board waits (BLINK_FADE_MS in board.js) before it puts the creature on the committed square. */
-.tt-token.is-blinking, .tt-light.is-blinking { transition: transform 0s, opacity .18s ease; }
-.tt-light.is-blinking { animation: none; }
-.tt-object-art { display: block; width: 100%; height: 100%; overflow: visible; }
-/* A perceived door painted over a drawn roof (board.js): a slight shadow lifts the leaf off the tiles so the marker
-   reads on the building outline, without a UI box or frame round it. */
-.tt-token.is-object.is-roof-marker .tt-token-face { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6)); }
-.tt-object-art > g, .tt-object-art > circle, .tt-object-art > rect { fill: #8a6847; stroke: #d0b07b; stroke-width: 2; stroke-linejoin: round; }
-.tt-object-art path { fill: none; stroke: #d0b07b; stroke-linecap: round; stroke-linejoin: round; }
-.tt-object-art .tt-art-leaf { stroke: #8f5e32; stroke-width: 5; }
-.tt-object-art .tt-art-arc { fill: none; stroke: #d3b17a; stroke-width: 1.5; }
-.tt-wall.tt-wall-door-join { stroke-linecap: butt; }
+/* A teleport blinks rather than sliding: the creature is moved while it cannot be seen. The fade is the length the board
+   waits (BLINK_FADE_MS in board.js) before it puts the creature on the committed square. */
+.tt-token.is-blinking { opacity: 0; transition: transform 0s, opacity .18s ease; }
 .tt-token.is-object .tt-token-name { max-width: 84px; }
 /* An Afterimage (afterimage-ghost.js): a translucent humanoid ghost with a soft cool glow and a faint shimmer. No ring,
    HP bar, name plate or height badge, so it reads as a picture left behind, not a creature or an object. */

@@ -11,13 +11,10 @@
 
 export const FOOTPRINT_FILL = {tiny: 1, small: 2, medium: 4, large: 4};
 export const SQUARE_CAPACITY = 4;
-// Radius (in squares) of the floor patch a shared object covers, and the share of the 64x64 drawing its art fills.
+// Radius (in squares) of the floor patch a shared object covers.
 export const FOOTPRINT_RADIUS = {tiny: 0.22, small: 0.285, medium: 0.36, large: 0.42};
-// How much of its 64x64 drawing each shareable prop fills (the larger of width and height, measured from object-art.js
-// in Chromium), so a sack and a crate of one footprint are drawn at the floor size they really cover. Others: 0.75.
-const ART_SPAN = {crate: 0.72, barrel: 0.72, chest: 0.72, banner: 0.84, rope: 0.79, vine: 1.14, incense_burner: 0.8,
-  meditation_cushion: 0.63, stone_lantern: 0.93, woven_basket: 0.73, grain_sack: 0.49, war_brazier: 0.83, camp_banner: 0.9,
-  ammo_crate: 1.11, blacksmith_anvil: 0.81, steamer_trunk: 0.86};
+// A picture is laid down a little longer than its square (scene/map.js thing).
+const PICTURE_SPAN = 1.12;
 const MAX_TURN = 11;     // degrees of rotation jitter either way
 const MAX_SHIFT = 0.06;  // squares of position jitter either way
 export const NUDGE_LIMIT = 40;
@@ -159,7 +156,7 @@ export function arrangeSquare(items, seedKey) {
     row.cy += (ty - row.cy) * low;
   }
   for (const {item, radius, cx, cy, turn} of placed) {
-    out.set(item.id, {cx, cy, radius, scale: Math.min(1, (2 * radius) / (ART_SPAN[item.kind] || 0.75)), turn, shared: true});
+    out.set(item.id, {cx, cy, radius, scale: Math.min(1, (2 * radius) / PICTURE_SPAN), turn, shared: true});
   }
   return out;
 }

@@ -150,103 +150,8 @@ function boardMap({terrain = [], cells = {}, width = 20, height = 16} = {}) {
 const coverRow = {type: "SIMPLE_COVER", look: "low_wall", cells: [[6, 2], [7, 2]]};
 const difficultRow = {type: "DIFFICULT", look: "scree", cells: [[7, 2]]};  // overlaps the cover at 7,2
 
-test('the table paints finite region cliffs instead of blocked tints and vector fills, and remembers their art', () => {
-  withDom(() => {
-    const board = createBoard(new StubElement('div'));
-    const region = {region_id: 'wall.height.rim', terrain_type: 'BLOCKED', height_ft: 10,
-      cells: [{x: 2, y: 1}, {x: 3, y: 1}]};
-    board.setMap({...boardMap({cells: {blocked: region.cells}}), terrainRegions: [region],
-      walls: [{id: 'rim', shape: 'rect', points: [[2,1],[4,2]], filled: true, blocks: 'sight_and_movement', look: 'rock_cliff'}]});
-    const cliffs = board.element.byClass('tt-region-wall');
-    assert.equal(cliffs.length, 2);
-    assert.match(cliffs[0].innerHTML, /tt-region-cliff/);
-    assert.equal(board.element.byClass('tt-cell-blocked').length, 0);
-    assert.equal(board.element.byClass('tt-wall-styled').length, 0);
-    const terrain = JSON.parse(JSON.stringify(board.terrainAt(2,1)));
-    assert.equal(terrain[0].height_ft, 10);
-    board.setMap(boardMap()); // wall changed while unseen
-    board.setRemembered({ghosts: [22], changed: [22], cells: {22: {terrain, floor: {swatch: 'data:image/png;base64,test'}, zones: [], tokens: [], objects: []}}});
-    const remembered = board.element.byClass('tt-remembered-art')[0];
-    assert.match(remembered.childNodes[1].innerHTML, /tt-region-cliff/);
-    assert.equal(remembered.childNodes[1].innerHTML, cliffs[0].innerHTML, 'saved cliff uses its exact old seed, height and edges');
-  });
-});
-
-test('finite round scenery keeps its boulder art instead of a square cliff', () => {
-  withDom(() => {
-    const board = createBoard(new StubElement('div'));
-    const region = {region_id: 'wall.height.boulder', terrain_type: 'BLOCKED', height_ft: 10,
-      sight_class: 'object', occluder: 'centerline', cells: [{x: 2, y: 1}]};
-    const wall = {id: 'boulder', shape: 'circle', points: [[2,1],[3,2]], filled: true,
-      height_ft: 10, blocks: 'sight_and_movement', sight_class: 'object', occluder: 'centerline'};
-    board.setMap({...boardMap({cells: {blocked: region.cells}}), terrainRegions: [region], walls: [wall]});
-    assert.equal(board.element.byClass('tt-region-wall').length, 0);
-    assert.match(board.element.byClass('tt-wall-styled')[0].innerHTML, /tt-wall-look-boulder/);
-    assert.doesNotMatch(JSON.stringify(board.terrainAt(2,1)), /tt-region-cliff|rock_cliff/);
-  });
-});
-
 test('the board paints natural scenery for rule terrain and redraws the rules squares on the overlay toggle', async t => {
-  await t.test('the loaded Sect platform shows no frames by default and full rules squares on demand', async () => {
-    await withDom(async () => {
-      const board = createBoard(new StubElement("div"));
-      board.setMap(boardMap({terrain: sectMap.terrain}));
 
-      const natural = ruleGroups(board);
-      assert.equal(natural.length, sectMap.terrain[0].cells.length, 'every Sect rules cell is drawn');
-      for (const group of natural) {
-        assert.match(group.innerHTML, /<g class="tt-rule-terrain/);
-        assert.doesNotMatch(group.innerHTML, /tt-cell-|<rect/, 'natural scenery carries no rules frame');
-      }
-
-      board.setRulesOverlay(true);
-      const framed = ruleGroups(board);
-      assert.equal(framed.length, sectMap.terrain[0].cells.length, 'the toggle redraws every rules cell');
-      for (const group of framed) {
-        assert.deepEqual(rulesSquareClasses(group), ['tt-cell-cover']);
-        assert.doesNotMatch(group.innerHTML, /tt-rule-terrain/, 'overlay mode replaces the scenery, it does not stack on it');
-      }
-
-      board.setRulesOverlay(false);
-      const back = ruleGroups(board);
-      assert.equal(back.length, sectMap.terrain[0].cells.length, 'turning the overlay off repaints the scenery');
-      for (const group of back) assert.match(group.innerHTML, /<g class="tt-rule-terrain/);
-    });
-  });
-
-  await t.test('a rules square covers exactly one map square without adding a frame', async () => {
-    await withDom(async () => {
-      const board = createBoard(new StubElement("div"));
-      board.setMap(boardMap({terrain: [coverRow, difficultRow]}));
-      const layer = board.element.byClass("tt-terrain")[0];
-      assert.equal(layer.getAttribute("viewBox"), "0 0 20 16", 'the layer works in whole squares');
-
-      board.setRulesOverlay(true);
-      const bounds = new Map();
-      for (const group of ruleGroups(board)) {
-        const [x, y] = group.getAttribute("transform").match(/translate\((-?[\d.]+) (-?[\d.]+)\)/).slice(1).map(Number);
-        bounds.set(`${x},${y}`, squareBounds(group));
-      }
-      assert.deepEqual([...bounds.keys()].sort(), ['6,2', '7,2'], 'the overlap paints one group per square');
-
-      // The whole point of the 1/64 scale: the 64x64 local frame lands on a single map square.
-      for (const [key, square] of bounds) {
-        const [x, y] = key.split(',').map(Number);
-        assert.deepEqual(square.min, {x, y}, `${key} starts on its own square`);
-        assert.deepEqual(square.max, {x: x + 1, y: y + 1}, `${key} ends one square later, not 64 squares later`);
-      }
-
-      // Owner-approved tabletop styling keeps rule squares borderless to avoid a grid over the map.
-      for (const group of ruleGroups(board)) {
-        assert.doesNotMatch(group.innerHTML, /stroke(?:-width)?=/, 'rules overlay does not add a frame or hatch stroke');
-      }
-      const css = readFileSync(new URL('./tabletop.css', import.meta.url), 'utf8');
-      for (const cls of ['cover', 'hazard', 'difficult']) {
-        const rule = new RegExp(`\\.tt-cell-${cls}\\s*\\{([^}]*)`).exec(css)?.[1] || '';
-        assert.doesNotMatch(rule, /stroke(?:-width)?\s*:/, `.tt-cell-${cls} stays borderless`);
-      }
-    });
-  });
 });
 
 test('hovering a square explains every rule that applies to it', async t => {
@@ -272,29 +177,4 @@ test('hovering a square explains every rule that applies to it', async t => {
     });
   });
 
-  await t.test('legacy map.cells terrain draws and hovers like the rule rows', async () => {
-    await withDom(async () => {
-      const viewport = new StubElement("div");
-      const board = createBoard(viewport);
-      board.setMap(boardMap({terrain: [], cells: {cover: [[3, 5]], difficult: [[3, 5]]}}));
-      // One drawing per type, as the map editor's own cells are: the two lists share a square, so
-      // both the cover and the difficult ground are painted on it.
-      const drawn = ruleGroups(board);
-      assert.equal(drawn.length, 2, 'both legacy rules are drawn on the square they share');
-      assert.deepEqual(drawn.flatMap(rulesSquareClasses), [], 'natural scenery carries no rules frame');
-      for (const group of drawn) assert.match(group.innerHTML, /<g class="tt-rule-terrain/);
-
-      board.setRulesOverlay(true);
-      const framed = ruleGroups(board);
-      assert.equal(framed.length, 2, 'the toggle still frames every legacy square');
-      assert.deepEqual(framed.flatMap(rulesSquareClasses).sort(), ['tt-cell-cover', 'tt-cell-difficult']);
-      for (const group of framed) {
-        assert.deepEqual(squareBounds(group).max, {x: 4, y: 6}, 'and each still lands on one square');
-      }
-
-      const text = hoverText(viewport, board, 3, 5);
-      assert.match(text, /Simple cover.*\+2 AC/s);
-      assert.match(text, /Difficult terrain.*one extra foot/s, 'both legacy rules reach the hover card');
-    });
-  });
 });

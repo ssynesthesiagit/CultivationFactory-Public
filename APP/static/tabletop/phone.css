@@ -137,7 +137,6 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
 
 /* ---------- the map: brighter squares to step on, and fighters outside the picture */
 .tt-mark-move { fill: rgba(95, 184, 232, .3); stroke: rgba(150, 212, 245, .85); }
-.tt-board.is-gliding { transition: transform 180ms ease-out; }
 .tt-edges > button { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 4px; border: 0; background: none; }
 .tt-edges .tt-face { width: 36px; height: 36px; box-shadow: 0 2px 8px var(--cf-shadow); }
 
@@ -152,4 +151,4 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
   .tt-table .tt-dock-body { inset: 0 0 60px; max-height: none; }
   .tt-table .tt-aim { grid-area: 1 / 2; width: 330px; align-self: stretch; z-index: 8; max-height: none; border-radius: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .tt-app :is(.tt-story, .tt-corner, #ttAim, .tt-dock-body, .tt-reaction) { animation: none; } .tt-board.is-gliding { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tt-app :is(.tt-story, .tt-corner, #ttAim, .tt-dock-body, .tt-reaction) { animation: none; } }

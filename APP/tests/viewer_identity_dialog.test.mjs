@@ -279,7 +279,7 @@ test('the complete production table binds b, replaces private facts on rebinding
   assert.equal(dom.body.classList.contains('is-viewer-pending'), false);
   assert.equal(board.tokenNode('b').classList.contains('is-hidden'), false);
   assert.equal(board.tokenNode(other).classList.contains('is-hidden'), true);
-  assert.equal(board.element.querySelector('[data-roof]').style.opacity, '0', 'the confirmed occupant opens its building');
+  assert.equal(board.roofs[0], 0, 'the confirmed occupant opens its building');
   const reloaded = createViewerStore({viewId:'boot-view',storage});
   assert.deepEqual(reloaded.read('dialog-boot').actor_ids, ['b']);
   assert.ok(calls.filter(call => call.path.includes('/state?')).every(call => call.path.includes('fog=true')));
