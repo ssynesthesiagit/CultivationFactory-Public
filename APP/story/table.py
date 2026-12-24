@@ -11,13 +11,13 @@ from combat.busy import busy
 from . import arts, book, dao, days, fight, gm, great, mind, models, mortal, pace, realm, roots, souls, standing, treasures, trial
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label
 
-# What the game itself has settled before a passage of this kind is told, so that no record may count it again
+# What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
 SETTLED = {
     "rest": ["TIME", "REST", "HEAL"],
     "sleep": ["TIME", "REST", "HEAL", "GO"],
     "open": ["COIN", "GO"],
     "errand": ["GO"],
-    "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT"],
+    "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
     "vow": ["COIN", "GO", "ITEM"],
     "practise": ["TIME", "REST", "HEAL"],
     "pill": ["TIME", "REST", "COIN"],
@@ -243,7 +243,7 @@ class Table:
                         settled = tried.SETTLED if tried else ["TIME", "REST", "GO", "FIGHT"] if leap else SETTLED.get(kind, [])
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, bool(leap), comes)
                         scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "next": beat.get("next", player_id), "asked": asked, "stumbles": trial.failed(rolls), "errand": bool(errand), "mercy": mercy,
-                                                              "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL"] if used else [])}
+                                                              "settled": settled + (["TIME", "REST"] if errand else []) + (["COIN"] if great.busy(scene) or errand and standing.pays(errand) else []) + (["HEAL", "USES"] if used else [])}
                     scene.keep()
                     self._playing(party_id)
             except Exception as problem:  # the browser gets its text back and the reason
@@ -320,7 +320,8 @@ class Table:
             scene.keep()
         scene.present(told[1], self._judge)
         scene.ranks(told[1], self._judge)
-        changed = ([] if "COIN" in owed.get("settled", ()) else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge)
+        settled = owed.get("settled", ())
+        changed = ([] if "COIN" in settled else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge, "USES" in settled)
         with world.saving():
             self._marks(party_id, changed)
             scene.keep()

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, great, mind, mortal, standing
+from . import arts, great, mind, mortal, standing, treasures
 from .world import DAY
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hit|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|chok\w+|strangl\w+|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+)\b", re.I)
@@ -44,7 +44,7 @@ What these arts are: {used}
 {end})"""
 ORDER = """Now tell that fight as {name} went through it, 220 words at most, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you". It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No number and no round is ever mentioned, and nothing happens that is not written there."""
 MIDDLE = 8  # rounds that are told one by one; of a longer fight, the first two and the last three
-QUIET = re.compile(r"^Spent|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by")  # what the board notes and nobody would tell
+QUIET = re.compile(r"^Spent|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by|\bdied\.")  # what the board notes and nobody would tell; whether somebody who is down dies is settled afterwards
 WON = {True: -1, False: -2}  # what the beaten feel, after a bout and after blood
 HATE = -3  # how somebody feels about the character who may well come to blows with them
 WEEK = 7 * DAY
@@ -122,12 +122,15 @@ def after(scene, marks: list[dict], foe: dict, bout: bool, fought: dict) -> str:
     data, has, level, name = one["data"], one["body"], foe["data"]["level"], one["name"]
     bond = world.bond(foe["id"], one["id"])
     data.update(hurt=has["hp"] - fought["hp"], spent=has["most"] - fought["left"])
+    things = treasures.among([*scene.items(one["id"]), *scene.items(foe["id"])])
+    marks += treasures.fought(scene, one, fought["pieces"][0])
+    treasures.fought(scene, foe, fought["pieces"][1])
     foe["data"]["fought"] = world.now
     world.change(foe["id"], data=foe["data"])
     what = "a bout" if bout else "a fight"
     result = {True: f"{name} beat {foe['name']}", False: f"{foe['name']} beat {name}", None: f"{name} and {foe['name']} fought and neither could beat the other"}[fought["won"]]
     world.happened(f"{result} in {what} at {place['name']}.", place=place["id"], region=scene.party["region"], reach="town", about=[*scene.ids, *(each["id"] for each in scene.people()), foe["id"]])
-    marks.append({"type": "got" if fought["won"] else "gone", "text": f"{result} in {fought['rounds']} rounds"})
+    marks.append({"type": "got" if fought["won"] else "gone", "text": f"{result} in {fought['rounds']} round{'s' * (fought['rounds'] != 1)}"})
     if fought["won"]:
         world.feels(foe["id"], one["id"], WON[bout], f"was beaten by them in {what}")
         marks += standing.gain(one, GAIN["rival" if bond <= HATE else "fight"] * level)
@@ -143,7 +146,7 @@ def after(scene, marks: list[dict], foe: dict, bout: bool, fought: dict) -> str:
             data["errand"]["failed"] += 1
         end = _lost(scene, marks, foe, bout, bond)
     end += great.fought(scene, marks, foe, fought["won"])
-    story, used = fought["story"], {each["name"]: each["about"] for each in (*arts.known(one), *arts.known(foe), *arts.form(one), *arts.form(foe))}
+    story, used = fought["story"], {each["name"]: each["about"] for each in (*arts.known(one), *arts.known(foe), *arts.form(one), *arts.form(foe), *things)}
     return TOLD.format(name=name, foe=foe["name"], story=story, end="How it ended: " + end, used=" ".join(f"{art}: {about}" for art, about in used.items() if art in story) or "none but their hands and weapons.")
 
 

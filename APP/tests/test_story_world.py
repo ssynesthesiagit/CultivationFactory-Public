@@ -51,7 +51,7 @@ class Sheets:
         self.kept.pop(one["data"].get("project"), None)
 
     def bears(self, one, items):
-        self.borne[one["name"]] = [item["name"] for item in items if "uses" not in item["data"]]
+        self.borne[one["name"]] = [item["name"] for item in items]
 
     # Fights: how the next one goes is set by the test
 
@@ -73,7 +73,7 @@ class Sheets:
         return False
 
     def fought(self, one, match):
-        return {"rounds": 3, "story": "ROUND 1\nKuang Ren:\n  Iron Palm.", **self.goes}
+        return {"rounds": 3, "story": "ROUND 1\nKuang Ren:\n  Iron Palm.", "pieces": [{}, {}], **self.goes}
 
 
 LEFT = pace.left
@@ -89,8 +89,8 @@ def play(tmp_path, monkeypatch):
         if talk[-1].startswith(gm.OFFER[:60]) and coming not in gm.OFFERS:
             return ""
         for judge, said, otherwise in ((fight.JUDGE, "FIGHT", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
-                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "YES", "NO"), (treasures.WHOSE, "now", "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay
+                                       (treasures.SEARCHES, "YES", "NO"), (treasures.USED, "YES", "NO"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
         if system == pace.TURNS_TO:
@@ -686,6 +686,7 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
 
 
 def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who, world = disciple(play, coin=500)
     sheets, blows = play.game.world.bodies, ("Kuang Ren swings at you.", "TIME | 1 minute\nPERSON | Kuang Ren | a tall disciple, twenty-two | | here\nFIGHT | Kuang Ren | blood")
@@ -693,10 +694,17 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert "FIGHT | who" in play.asked[-1] and (seen["fight"]["foe"], seen["fight"]["level"], seen["fight"]["match"]) == ("Kuang Ren", 2, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
     assert sheets.fights == [("Kuang Ren", 2, "YARD", True)] and seen["fight"]["match"] == "MATCH-1"
-    sheets.goes = {"won": True, "hp": 3, "left": 1}
+    ren, pill = world.named("Kuang Ren", "person"), {"kind": "consumable", "item_name": "Nine-Breath Recovery Pill"}
+    with world.saving():
+        mine, more, his = (treasures.lay(world, treasures.made(pill, uses), holder, "empire") for uses, holder in ((1, who["player"]), (3, who["player"]), (2, ren["id"])))
+        for one in (mine, more, his):
+            world.learns([who["player"]], one)
+    sheets.goes = {"won": True, "hp": 3, "left": 1, "story": "ROUND 1\nKuang Ren:\n  Iron Palm.\n  Nine-Breath Recovery Pill.", "pieces": [{"nine_breath_recovery_pill": 2}, {"nine_breath_recovery_pill": 1}]}
     before = seen["standing"]["attained"]
-    seen = play.act(who, "He falls.", "TIME | 1 minute", kind="fight", text="")
-    ren, me = world.named("Kuang Ren", "person"), world.thing(who["player"])["data"]
+    seen = play.act(who, "He falls. The pill burns away before you can take another.", "TIME | 1 minute", kind="fight", text="")
+    me = world.thing(who["player"])["data"]
+    assert [world.thing(one)["data"]["uses"] for one in (mine, more, his)] == [0, 2, 1] and "Nine-Breath Recovery Pill: " in play.asked[-2]  # both used what they carried, and the game master is told what it does
+    assert (world.thing(more)["holder"], world.thing(his)["holder"]) == (who["player"], ren["id"])  # what is left stays where it was
     assert "Iron Palm." in play.asked[-2] and "is for" in play.asked[-2] and not seen["fight"] and len(sheets.fights) == 1
     assert (me["hurt"], me["spent"]) == (sheets.of(world.thing(who["player"]))["hp"] - 3, 1) and world.bond(ren["id"], who["player"]) == -2
     seen = play.act(who, "He limps away.", "TIME | 1 minute", text="I let him go.")

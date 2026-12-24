@@ -90,14 +90,14 @@ input:is([type="checkbox"], [type="radio"]) { flex: none; width: 18px; height: 1
 .roll-log .is-natural-20 b { color: var(--cf-ok-text); }
 .roll-log .is-natural-1 b { color: var(--cf-danger-text); }
 
-.main { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0; min-height: 0; }
-.tabs { display: flex; gap: var(--space-5); overflow-x: auto; border-bottom: 1px solid var(--cf-line); scrollbar-width: none; }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tabs { display: flex; flex: none; gap: var(--space-5); overflow-x: auto; border-bottom: 1px solid var(--cf-line); scrollbar-width: none; }
 .tabs [role="tab"] { flex: none; min-height: 40px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--cf-muted); font-weight: 600; }
 .tabs [role="tab"]:hover { color: var(--cf-text); }
 .tabs [aria-selected="true"] { border-color: var(--cf-accent); color: var(--cf-text); }
 .tabs :focus-visible { outline-offset: -2px; }
 #tab-checks { display: none; }
-.panels { overflow-y: auto; padding-bottom: var(--space-6); outline: none; }
+.panels { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: var(--space-6); outline: none; }
 .panels > :not(#panel-fight) { padding-top: var(--space-4); }
 
 /* ---------- Fight: what you can do ---------- */

@@ -314,8 +314,11 @@ class OwnerItemStore:
                                         indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         temporary.replace(path)
 
-    def give(self, project_id: str, spec: dict[str, Any], library: "CustomItemLibrary | None" = None) -> dict[str, Any]:
+    def give(self, project_id: str, spec: dict[str, Any], library: "CustomItemLibrary | None" = None, pieces: int | None = None) -> dict[str, Any]:
+        """``pieces``: how many of a consumable, if not the whole batch it is sold in."""
         item = make_item(spec, library)
+        if pieces:
+            item["record"] = {**item["record"], "batch_quantity": pieces}
         entry = {"item_uid": "item." + uuid.uuid4().hex[:12], "given_at": _now(), **item}
         with self._lock:
             items = self.items(project_id)

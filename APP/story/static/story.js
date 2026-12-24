@@ -133,14 +133,15 @@ async function birth({ world, background = "", spent = null, past = null, drawn 
     } catch (problem) { wrong.textContent = problem.message; write.disabled = begin.disabled = other.disabled = told.readOnly = false; write.textContent = offer(); }
   });
   const wrong = el("p", { className: "wrong", role: "alert" });
-  const begin = button(past ? "Open your eyes" : "Begin this life", async () => {
+  const starts = past ? "Open your eyes" : "Begin this life";
+  const begin = button(starts, async () => {
     slip.classList.add("stamped");
     begin.disabled = other.disabled = true;
     if (beside.value) begin.textContent = "Walking over to them";
     try {
       const [made] = await Promise.all([call("/lives", { life: { ...now(), who: told.value.trim() }, party: Number(beside.value) || null, past: past?.id, world: world.number }), new Promise(done => setTimeout(done, 700))]);
       location.hash = made.player;
-    } catch (problem) { wrong.textContent = problem.message; begin.disabled = other.disabled = false; slip.classList.remove("stamped"); }
+    } catch (problem) { wrong.textContent = problem.message; begin.disabled = other.disabled = false; begin.textContent = starts; slip.classList.remove("stamped"); }
   }, "primary");
   const other = button(past ? "Look for another body" : "Draw another life", () => birth({ world, background: kinds.value, past, who: own() }));
   const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));

@@ -202,12 +202,28 @@ def called(scene, words: str, ask) -> tuple[str, dict | None]:
     return f"({one['name']} uses the {item['name']} now, and has {left or 'none'} left. It works, and there is nothing to roll for.{came} What it does, and no more: {says})", use
 
 
+def _leave(world, item: dict, left: int) -> dict:
+    world.change(item["id"], "" if left else "Used up", data={**item["data"], "uses": left}, state="" if left else "gone")
+    return {"type": "gone", "text": f"{item['name']}: {f'{left} left' if left else 'used up'}"}
+
+
+def fought(scene, one: dict, pieces: dict[str, int]) -> list[dict]:
+    """What a fight has left of the pills and charms that somebody took into it."""
+    marks, has = [], [item for item in among(scene.items(one["id"])) if "uses" in item["data"]]
+    for kind, left in pieces.items():
+        same = [item for item in has if record(item)["consumable_id"].endswith("." + kind)]
+        gone = sum(item["data"]["uses"] for item in same) - left
+        for item in same:
+            if took := min(gone, item["data"]["uses"]):
+                marks.append(_leave(scene.world, item, item["data"]["uses"] - took))
+                gone -= took
+    return marks
+
+
 def spend(scene, use: dict) -> list[dict]:
     """One use of it is gone, and what it did for the body counts."""
-    world, one, item = scene.world, scene.actor, scene.world.thing(use["item"])
-    left = item["data"]["uses"] - 1
-    world.change(item["id"], "" if left else "Used up", data={**item["data"], "uses": left}, state="" if left else "gone")
-    marks = [{"type": "gone", "text": f"{item['name']}: {f'{left} left' if left else 'used up'}"}]
+    one, item = scene.actor, scene.world.thing(use["item"])
+    marks = [_leave(scene.world, item, item["data"]["uses"] - 1)]
     if use["heals"]:
         mortal.heal(one, use["heals"])
         marks.append({"type": "heal", "text": f"{one['name']} recovers {use['heals']}: {mortal.hp(one)} of {one['body']['hp']} HP"})
@@ -217,13 +233,14 @@ def spend(scene, use: dict) -> list[dict]:
     return marks
 
 
-def passed(scene, passage: str, ask) -> list[dict]:
-    """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so."""
+def passed(scene, passage: str, ask, counted: bool) -> list[dict]:
+    """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so.
+    A pill or charm that has just been used comes up because of that, and what is left of it is counted already."""
     marks: list[dict] = []
     before = scene.before()[1]
     around = [scene.place, *scene.living, *scene.people()]
     called = lambda one: {scene.place["id"]: ["NOBODY"], scene.actor["id"]: ["YOU"]}.get(one["id"]) or [one["name"], one["name"].split()[-1]]
-    near = among([item for where in around for item in scene.items(where["id"])])
+    near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not (counted and "uses" in item["data"])]
     hidden = {item["id"] for item in unknown(scene, near)}
     for item in near:
         if item["id"] not in hidden and (item["id"] in scene.moved or spoken(item, passage)):

@@ -115,13 +115,13 @@ class Bodies:
             self.state.project_deletion_queue.request(project, requested_by="story", confirmation=project)
 
     def bears(self, one: dict, treasures: list[dict]) -> None:
-        """The weapons and wonders that they carry are on their sheet, and those they no longer have are off it."""
+        """The treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it."""
         project, on = one["data"]["project"], one["data"].setdefault("bears", {})
-        has = {str(item["id"]): item["data"]["treasure"] for item in treasures if "uses" not in item["data"]}
+        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))
         for item in has.keys() - on.keys():
-            on[item] = self.owned.give(project, has[item])["item_uid"]
+            on[item] = self.owned.give(project, has[item]["treasure"], pieces=has[item].get("uses"))["item_uid"]
 
     # Growing
 
@@ -227,7 +227,8 @@ class Bodies:
         while not self.over(match):
             self.table.auto_step(match, 10**9)
         end = combat.final_summary(match)
-        mine, won = next(row for row in end["actors"] if row["entity_id"] == me), end["terminal_result"].get("winning_team_id")
+        (mine, theirs), won = sorted((row for row in end["actors"] if row["primary_combatant"]), key=lambda row: row["entity_id"] != me), end["terminal_result"].get("winning_team_id")
+        pieces = lambda who: {key.removeprefix("resource:item."): left for key, left in who["resources_remaining"].items() if key.startswith("resource:item.")}
         return {"won": won and won == mine["team_id"], "rounds": end["rounds"], "hp": mine["final_hp"]["current"], "left": mine["resources_remaining"].get("resource:core." + one["body"]["pool"].lower(), 0),
-                "story": fight.story(self.table.events(match, 0)["events"])}
+                "pieces": [pieces(mine), pieces(theirs)], "story": fight.story(self.table.events(match, 0)["events"])}
 
