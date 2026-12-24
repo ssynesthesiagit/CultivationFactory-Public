@@ -142,6 +142,7 @@ def _copy_pending(value, memo):
         result = type(value)(value)
         memo[key] = result
         return result
+    return value
 
 
 

@@ -20,6 +20,7 @@ import time
 import uuid
 
 from combat import fight_stream, journal_feed
+from combat.control_modes import ai_controlled
 from combat.gate3_storage import Gate3MatchStore
 from combat.gate4_models import ReactionContext
 from combat.tabletop import TabletopError
@@ -1207,6 +1208,8 @@ class SeatRunner:
         session = self.table.fights.session(mid)
         if session.engine.state.terminal_result is not None:
             return None
+        if fight_stream.abandoned(mid) and all(ai_controlled(session.engine, actor) for actor in session.engine.state.actors.values() if actor.active):
+            return None  # nobody watches and nobody plays; the page starts it again when it is opened
         decision = self.table.combat.decision(mid, session=session, table_header=True)
         context = decision["context"]
         pending = self.table._pending_action(mid, context)

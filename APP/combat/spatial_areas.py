@@ -45,6 +45,14 @@ class _Spread:
 
     def reaches(self, engine, grid, vertex, aim, area, target):
         from .typed_executor import in_area
+        cell = point(aim)  # an open straight walk from the middle settles it; only something in the way needs the full spread
+        while cell != target and target not in self.seen:
+            nxt = tuple(a + (b > a) - (b < a) for a, b in zip(cell, target))
+            if not (in_area(engine, vertex, aim, position(nxt), area) and grid.volume_step_legal(cell, nxt)):
+                break
+            cell = nxt
+        if cell == target:
+            return True
         while target not in self.seen and self.queue:
             cell = self.queue.popleft()
             for delta in _OFFSETS:
