@@ -19,7 +19,7 @@ export function decisionNode(row, open = false) {
   if (!row.options) return h("li", {class: `tt-thought${row.failed ? " is-fallback" : ""}`}, h("p", null, row.text),
     row.instead && h("small", null, `The built-in AI would have chosen: ${row.instead}`),
     row.model && h("small", null, `${row.model}, ${row.seconds} s`));
-  const [chosen, ...others] = row.options, best = chosen.score, more = row.weighed - row.options.length;
+  const [chosen, ...others] = row.options, best = Math.max(...row.options.map(option => option.score)), more = row.weighed - row.options.length;
   return h("li", {class: "tt-thought"}, h("details", {open},
     h("summary", null, choice(chosen, best), h("span", {class: "tt-why"}, row.why)),
     chosen.reasons.length > 0 && reasons(chosen),

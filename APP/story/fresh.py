@@ -14,7 +14,7 @@ import re
 from threading import Lock
 from typing import NamedTuple
 
-from . import atlas, book, mortal, trial
+from . import atlas, book, mortal, trial, war
 
 LOW, MANY = 4, 4  # when fewer than so many of a kind are waiting, so many are written
 NAME = 80  # so many letters of a text tell it from every other
@@ -73,6 +73,13 @@ Then what everybody has seen, in one line of 30 to 55 words: only the last step,
 Then three lines, for {did}, {second} and {third}, each in five parts with | between them: the name, what they do in the town, the two things that are known of them, and one sentence why people suspect them, such as what they have gained by it, said before it or could have done. The first four parts stand behind the number here, and you copy them as they are. {did} looks no more guilty than the other two.
 Then four lines with a dash, for what can be found out one after the other. Each has three parts with | between them: what it shows, then the place where that is, named as on a map, such as a room, a yard, a shop or a stretch of road, and then in 25 to 50 words what is there, as something that one can see, touch, smell, read or be told. The first shows how it was done: the tool itself, or what it has left behind. The second and the third begin with one of the two things that are known of {did}, and each is a trace that only somebody can have left of whom that is true. They lie at two places where {did} has been according to the truth. The fourth shows why it was done, and fits only what {did} does in the town. None of the four says what it means: whoever reads it has to draw the conclusion. None of them names {did}, {second} or {third}, and the first three do not mention what any of the three does in the town, or show one of them: they say "somebody" and "they" of whoever did it.
 Then one line that begins with "If nobody finds out:": what people tell each other when it has come to its end and nobody has been caught. It names none of the three."""
+WAR = """A war in this land is one night or one morning in which some dozens of people, or whatever else it is, come to one place in or near {start}, and everybody who can stand goes out to meet them. Everybody knows that they are coming.
+First its name, two to five words.
+Then one line with two parts and | between them: what one of those who come is, and what the one who leads them is. Each says what one sees of them and what they fight with, in 6 to 16 words, without a name, a number or a rank of cultivation.
+Then one line that begins with "Before:", 20 to 40 words: what people have been saying for days, what has been seen of them, and what this side does about it.
+Then one line of 45 to 75 words, on the day itself: who has come and how, what they want of exactly this place, why nobody can let them have it, and who has called everybody out.
+Then three lines with a dash, 15 to 35 words each: what may really be behind it. Each of them turns the war over, they exclude each other, and they say plainly who did what and why.
+Then one line that begins with "Held:" and one that begins with "Lost:", 15 to 30 words each: what is said everywhere after a fight in which many have died on both sides, if this side has held the place, and if it has lost it. Whatever these say has to be true whichever of the three was behind it."""
 
 SEX = re.compile(r"\b(s?he|his|hers?|him|\w*woman|\w*man|wife|widow|\w*daughter|son|\w*mother|brother|sister|lady|lord|bride|beauty|nun|monk|priest|boy|girl|child|twins|couple)\b")  # what the game rolls
 DEEP = ("What lives there could be got the better of by a beginner with courage", "What lives there kills most of those who go in", "What lives there has killed strong cultivators, and what they carried lies about at the mouth",
@@ -207,6 +214,21 @@ def kinds(key: str) -> dict[str, Kind]:
                     lambda one: "\n".join([f"## {one['title']}", one["truth"], one["about"], *(" | ".join((f"{{{name}}}", *what)) for name, what in one["who"].items()), _dashed([" | ".join(clue) for clue in one["clues"]]), f"If nobody finds out: {one['end']}"]),
                     rolls, reads)
 
+    def battle() -> Kind:
+        def rolls() -> dict:
+            place, ours = chance.choice([name for name in about if name not in (land["start"], land["sect"])]), chance.randint(9, 15) * 5
+            theirs = ours + chance.randint(0, 4) * 5
+            return {"place": place, "hour": chance.randint(4, 23), "strong": [ours, theirs], "made": f"At {place}: {about[place]} It is they who come, {theirs} of them: {roll('Hosts')}. What may be behind it: {roll('Turns')}, or: {roll('Motives')}"}
+
+        def reads(rolled: dict, head: str, rows: list[str], ways: list[str]) -> dict | None:
+            if len(rows) != 5 or len(ways) != 3 or rows[0].count(" | ") != 1 or [rows[at].split(" ")[0] for at in (1, 3, 4)] != ["Before:", "Held:", "Lost:"] or "{" in " ".join((head, *rows, *ways)):
+                return None
+            kind, leads = rows[0].rstrip(".").split(" | ")
+            before, held, lost = (rows[at].partition(": ")[2] for at in (1, 3, 4))
+            return {"event": head, **{part: rolled[part] for part in ("place", "hour", "strong")}, "kind": kind, "leads": leads, "about": rows[2], "whys": ways, "before": before, "ends": [lost, held]}
+
+        return Kind(WAR.format(**said), set(), war.wars(key), lambda one: "\n".join((f"## {one['event']}", f"{one['kind']} | {one['leads']}", f"Before: {one['before']}", one["about"], _dashed(one["whys"]), f"Held: {one['ends'][1]}", f"Lost: {one['ends'][0]}")), rolls, reads)
+
     for stage in land["trial"]["stages"]:
         out[f"trial {stage.get('lot', stage['place'])}"] = event(stage)
     if "along" in land["trial"]:
@@ -214,14 +236,14 @@ def kinds(key: str) -> dict[str, Kind]:
     for part, (where, who) in MATTERS.items():
         if any(row[0] == part for row in book.matters(key)) and (part != "In a stone" or "stones" in land):
             out[part] = matter(part, where, who)
-    out["mystery"] = riddle()
+    out |= {"mystery": riddle(), "war": battle()}
     for kind, where in ERRANDS.items():
         out[kind] = errand(kind, where)
     return out | {"hidden": place()}
 
 
 def name(one) -> str:
-    return one["title"] if isinstance(one, dict) else one[1][:NAME]
+    return one.get("title") or one["event"] if isinstance(one, dict) else one[1][:NAME]
 
 
 class Shelf:
