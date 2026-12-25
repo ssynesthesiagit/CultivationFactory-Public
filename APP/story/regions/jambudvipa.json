@@ -6,7 +6,7 @@
   "line": "Sixty cities, nine hundred gods and nobody in charge. What you say aloud before witnesses is a wall, and people live behind it.",
   "looks": "ancient India, saris, dhotis and turbans, carved stone temples",
   "map": {
-    "size": [1248, 2096],
+    "size": [1248, 2096], "scale": 3.4,
     "home": [48.3, 72.2],
     "world": [24.2, 92.9],
     "town": "Navadvara",
@@ -14,7 +14,7 @@
     "lost": {"Kingdom of the Monkeys": "jambudvipa", "The Library That Is Burning": "world"},
     "sheet": {"name": "Painted Map of Jambudvipa", "value_gt": 40, "text": "The land with its cities, on cotton stiff with paint. Round each wall runs one line in the colour of that city's law, and the map maker has written beside it what one must not do there."},
     "none": "God-Dealer Potti in Banyan Market sells painted ones, dear, with a god thrown in. A map maker went to the Kingdom of the Monkeys to put it on his, and the monkeys have it now.",
-    "by": "by river boat and on foot, from pilgrims' inn to pilgrims' inn",
+    "by": "by river boat and ox cart, from pilgrims' inn to pilgrims' inn",
     "works": "they rowed, carried a rich pilgrim's bed after him and washed pots in every inn on the way"
   },
   "speech": ["Jambu speech"],
@@ -67,9 +67,9 @@
   },
   "crossings": {
     "empire": {
-      "title": "Sail to Shenzhou", "days": 40, "fare": 700, "by": "in a pepper ship around the whole coast of the jungle, and then up the canal by barge",
+      "title": "Sail to Shenzhou", "by": "in a pepper ship around the whole coast of the jungle, and then up the canal by barge",
       "work": "they pumped, picked beetles out of the pepper and sat up with the captain, who talks at night",
-      "about": "Five weeks along a coast that is one green wall, with drums behind it in the evening. The pepper ships sew their planks together with rope, so they creak like a basket, and everybody on board sneezes. Then a customs house on stilts, where each passenger is written down, and four days up the canal behind an ox.",
+      "about": "Nine weeks along a coast that is one green wall, with drums behind it in the evening. The pepper ships sew their planks together with rope, so they creak like a basket, and everybody on board sneezes. Then a customs house on stilts, where each passenger is written down, and four days up the canal behind an ox.",
       "sights": [
         "in the evening somebody on the shore begins to sing, a whole village by the sound of it, and the crew take off their caps and answer the last line",
         "a canoe comes out of the green wall with medicine to sell, and the woman in it looks at each passenger's neck for a while and gives one of them a root for nothing",
@@ -84,9 +84,9 @@
       ]
     },
     "yamato": {
-      "title": "Sail to Yamato", "days": 50, "fare": 900, "by": "in a pepper ship straight over the open sea, with the stars and a crow to steer by",
+      "title": "Sail to Yamato", "by": "in a pepper ship straight over the open sea, with the stars and a crow to steer by",
       "work": "they pumped, picked beetles out of the pepper and sat up with the captain, who talks at night",
-      "about": "Seven weeks of open water in a ship whose planks are sewn with rope. There is a goat, a box of gods, and a crow that is let fly each morning to see whether it comes back. Then the sea turns grey, it grows cold, and out of a clear sky comes a little ash.",
+      "about": "Sixteen weeks of open water in a ship whose planks are sewn with rope. There is a goat, a box of gods, and a crow that is let fly each morning to see whether it comes back. Then the sea turns grey, it grows cold, and out of a clear sky comes a little ash.",
       "sights": [
         "the crow stays away for a whole day, and the captain is so relieved when it comes back that he apologises to it",
         "on the ninth night the sea is so still that all the stars lie in it, and a sailor who leaned out to touch one has to be fished up",
@@ -95,18 +95,16 @@
         "a rice ship of the islanders passes close by, and her crew look at the sewn planks, the goat and the garlands, and bow in deep sympathy",
         "something under the ship breathes out, warm, smelling of flowers, and everybody on board dreams of the same house",
         "the goat walks up to one passenger every morning and looks into their face, and the crew have begun to avoid that passenger",
-        "fine grey ash begins to fall on the forty-fifth day, and an old woman takes some of it for flour and draws a doorstep with it on the planks",
+        "fine grey ash begins to fall on the hundred and tenth day, and an old woman takes some of it for flour and draws a doorstep with it on the planks",
         "a fishing boat comes alongside, and a man in it holds up his arm, which is full of cuts, and waits for somebody on board to hold up theirs",
         "the sailors count the passengers at dusk and at dawn, aloud, and once they begin again from the beginning"
       ]
     },
     "steppe": {
       "title": "Go over the roof to the Northern Steppe",
-      "days": 44,
-      "fare": 680,
       "by": "up through the cloud on foot, and then over the high passes with the Salt Riders and their yaks",
       "work": "they led a yak each, rubbed its feet with fat and carried its pepper over the bad places",
-      "about": "It goes up. For two weeks it is still green, and drips, and people put on one after another the coats that are hanging in the trees. Then the Salt Riders take over, with yaks, tea and few words, and for three weeks it goes over passes on which there is only wind and flags. On the far side lies the grass, brown and gold, down to the edge of the world, and somebody always says: is that all?",
+      "about": "It goes up. For four weeks it is still green, and drips, and people put on one after another the coats that are hanging in the trees. Then the Salt Riders take over, with yaks, tea and few words, and for six weeks it goes over passes on which there is only wind and flags. On the far side lies the grass, brown and gold, down to the edge of the world, and somebody always says: is that all?",
       "sights": [
         "in the trees below the snow line hang thousands of coats, and two sisters quarrel over a red one until they find a note in the pocket, and hang it up again",
         "the elephants turn back at the first frost, and one of them lays her trunk on each traveller's head in turn, and lingers over one of them",

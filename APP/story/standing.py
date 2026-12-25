@@ -228,7 +228,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and", "with", "for", "from", "who", "that", "into", "until"}
     if kind and not scene.stays:
-        every |= {road["title"]: ("errand", road["title"], f"{atlas.label(atlas.away(scene, road))} away") for road in roads.every(scene.land["key"]).values() if roads.called(road["title"], words)}
+        every |= {road["title"] + atlas.walks(words): ("errand", road["title"], atlas.long(atlas.away(scene, road))) for road in roads.every(scene.land["key"]).values() if roads.called(road["title"], words)}
     if not (every := {one: row for one, row in every.items() if said & set(re.findall(r"\w+", row[1].lower()))}):
         return None  # only what they have named can be meant, and "take" names nothing
     things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())
@@ -247,10 +247,12 @@ def again(scene, marks: list[dict], title: str) -> str:
 
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told."""
+    title, foot = atlas.how(title)
     world, one, hired = scene.world, scene.actor, away(scene)
     kind, errand, back = gives(scene, hired), _open(scene, hired)[title], base(scene)
     town = world.town(world.named(back, "place")["id"])
-    if far := "at" in errand and atlas.away(scene, errand):
+    if far := "at" in errand:
+        far, by, how = atlas.sets_out(scene, marks, errand, foot, 2)
         kind, place = kind | ROAD, roads.there(world, scene.land["key"], errand)
         scene.passes(world.now + far * DAY)
     if errand["who"]:
@@ -270,7 +272,7 @@ def take(scene, marks: list[dict], title: str) -> str:
         one["data"]["errand"] |= {"level": errand["level"], "days": far, "back": back, "find": roads.prize(scene, errand, place)}
         scene.on_go(marks, title)
         world.change(mate["id"], place=place["id"])
-        return (f"({one['name']} {kind['took']}: {title}, {atlas.label(far)} away, {errand['by']}. {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
+        return (f"({one['name']} {kind['took']}: {title}, {atlas.label(far)} away, {by}. {how} {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
                 f"people said when they heard where the two of them were going. Then how they come to it, what it looks like and who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
     one["data"]["errand"] |= {"town": hired} if hired else {}
     one["data"]["served"] = [*one["data"].get("served", []), title][-len(_given(scene, kind)) // (2 if "pay" in kind else 1):]

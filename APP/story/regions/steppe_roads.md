@@ -4,7 +4,7 @@ the place: their name, what one sees of them, and what only the game master is t
 wrong there. One of those is drawn for each journey, and the next journey finds another.
 
 ## The Whistling Bones
-1 | 42.1 67.2 | on foot or on horseback, with wool in the ears
+1 | 42.1 67.2 | over the grass, with wool in the ears
 Granny Two-Notes | A tiny old woman of 77 in a coat of rib bones, who plays the skeletons like flutes by walking between them. | She is tuning them. When all of them are in tune the herd will get up again, and she is short of one bone, a human one, from the left forearm.
 A whole herd of something very large lies here, so long dead that only the ribs still stand, in rows, higher than tents. In an east wind it whistles a tune, and whoever has heard it through goes on whistling it.
 - The tune has changed. It has words since the last moon, and it is somebody's travel plan.

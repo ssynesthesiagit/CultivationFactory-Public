@@ -5,7 +5,7 @@ Then that person: their name, what one sees of them, and what only the game mast
 ## Xiazhou
 2 | 67.6 69.7 | by barge down the canal
 Madam Fei of the Lining | A woman of 63 with a very straight back, a closed umbrella and ink under one nail. | She has arranged eleven deaths and four hundred marriages, and dreams only about the marriages. She wants an heir for the business who does not enjoy it.
-A sweet green town of umbrella makers and matchmakers, two days by barge from Baizha. Its registered phase is Wood, and it rains on it for two hundred days of the year, in a refined way.
+A sweet green town of umbrella makers and matchmakers, three days by barge from Baizha. Its registered phase is Wood, and it rains on it for two hundred days of the year, in a refined way.
 - Under the seven bridges stand people with nice manners who can arrange things: a husband, an accident, a better birth hour.
 - The great umbrella works by the west gate is boarded up. At night there is light between the boards, and the watch looks the other way.
 - Girls are taught here to marry upward. They learn to pour tea, to weep on one side and to read a contract upside down.
@@ -19,7 +19,7 @@ The dye works of the Empire, four days by barge from Baizha. The river runs in f
 - The songs are filthy and the coughs are bad. Whoever has died of it is said to have gone up into the pattern.
 
 ## Wufeng
-3 | 58.2 69.1 | on foot along the river, and then down into the bowl
+3 | 58.2 69.1 | along the river, and then down into the bowl
 Smoke-Reader Jin | A thin man of 70 on a flat roof, with a slate and a cushion, who points instead of nodding. | He can read in the standing smoke who is cooking for one more than usual. He sells it to the green caps, and has never told them about his own niece.
 The Windless, a town in a bowl between hills. The smoke of each chimney stands upright over it for a week, so that one sees the town a day before one gets there, like a wood without leaves.
 - People speak very softly, since nothing carries a word away here, and one may walk into somebody's sentence from yesterday.
@@ -59,7 +59,7 @@ Yongjing, nine days from Baizha: a million people inside three walls, on a bank 
 - Along the south wall of the palace sits a street full of people waiting for their number, some of them in the third generation.
 
 ## Jade Seal City
-9 | 58.4 57.9 | on foot over the ridge, or by barge round it
+9 | 58.4 57.9 | over the ridge, or by barge round it
 Keeper of Impressions Hua | A person of 58 in grey gloves, who has not touched anything with a bare hand for thirty years. | One of the nine moulds in the vault is empty, and has been since before their time. They have reported it every year, and every year the report has come back with the seal of that mould on it.
 Where the Lesser River comes out of the hills. The Throne's seals are cut here, and nothing in the Empire is true until a piece of this city has been pressed on it. Its registered phase is Earth, and even the sparrows are ringed.
 - Everybody wears their own seal round the neck. A house, a promise and a kiss can be stamped, and in better families they are.
@@ -67,7 +67,7 @@ Where the Lesser River comes out of the hills. The Throne's seals are cut here, 
 - Forgers are not hanged here. They are given a good salary and a room without a window.
 
 ## Donglin
-8 | 60.5 52.7 | by barge and on foot, to where the trees begin
+8 | 60.5 52.7 | by barge, and then to where the trees begin
 Great-Aunt Lu | A woman of 84 in moss-green silk, with a list of everybody in her head. | She is the only one who still knows which forty families once married the wood for real, and she has begun to forget. She would tell it to somebody whose great-grandmother is of no interest.
 The old clans' town at the edge of the forest, six days from Baizha: dark timber, moss, forty halls with forty family trees.
 - A stranger is served tea and asked one question: whose are you.
@@ -123,7 +123,7 @@ Nine Forts, though only six are lived in: a string of walled camps with a road b
 - Horses are traded over the wall in baskets, a leg at a time, says a joke here, and the riders from the other side tell the same one.
 
 ## Guankou
-6 | 48.9 74.2 | on foot up the Long River to the pass
+6 | 48.9 74.2 | up the Long River to the pass
 Mule-Mother Sha | A squat woman of 61 who walks between two mules, holding on to both. | She has taken people over the pass for forty years and knows the place where one must not look to the left. She has looked. She would like to tell somebody what she saw, and it must be somebody who will not go there.
 Pass Mouth, the last town before the western mountains. It has one street, which goes up, and all that is not tied on rolls down it.
 - Caravans form here in the morning: tea, salt, pilgrims, people with a price on them who are going to become monks.
@@ -139,7 +139,7 @@ Yellow Well, the town of the Dust, where a sea was once. The houses are dug into
 - The storytellers of Huangjing are the best in the Empire, for there is nothing here that could interrupt them.
 
 ## Qianjie
-11 | 49.7 81.3 | on foot into the western mountains
+11 | 49.7 81.3 | into the western mountains
 Water-Carrier Liang | A man of 38 with calves like jars, whose family has carried water up the same steps for thirty generations. | He has noticed that the sect at the top has been empty since the winter. The water is still drunk every day. He goes on carrying it up, and has told no one.
 Thousand Steps, a town that is one stair with houses on it. The great sects live above the clouds, and what they need goes up on people's backs: water, rice, brides, news.
 - Every third door sells bandages, second-hand robes and charms against the neighbours' sect.
@@ -147,7 +147,7 @@ Thousand Steps, a town that is one stair with houses on it. The great sects live
 - Boys and girls who were turned away at some gate or other sit on the steps in rows, sorted by gates, and do not speak to one another.
 
 ## Luzhen
-8 | 56.4 78.5 | on foot over the red hills
+8 | 56.4 78.5 | over the red hills
 Kiln-Sister Hong | A woman of 34 without eyebrows, whose sleeves are of leather and whose voice is hoarse. | The caldera under the town breathes in every forty days. She has kept the book on it since her mother died, and it has become thirty-nine, and thirty-eight.
 Furnace Town, on the rim of the western Lotus Caldera: a red basin full of terraces, and on each of them lotuses that grow in hot mud and glow at dusk. Fire over Earth, says the board at the gate, no singing in the rain.
 - The best crucibles come from here, and the best burn doctors.
@@ -155,7 +155,7 @@ Furnace Town, on the rim of the western Lotus Caldera: a red basin full of terra
 - Lotus seeds pop in the pan, and glow in the belly for an hour. Children show it to each other in the dark.
 
 ## Heshan
-3 | 64.2 79.9 | on foot, southward through the bamboo
+3 | 64.2 79.9 | southward through the bamboo
 Abbot Wu the Unordained | A cheerful fat man of 59 in a monk's robe with a duelling scar, who has never been in a monastery. | He bought the temple with stolen money to hide in it for a winter, thirty years ago. Then the first prayer was answered.
 Crane Hill, a town of temples. Each guild, family and quarrel has endowed one, there are three hundred, and forty of them have a god in it.
 - Bells ring at all hours, each a little before the next one, for the first to ring gets the offerings.
@@ -163,7 +163,7 @@ Crane Hill, a town of temples. Each guild, family and quarrel has endowed one, t
 - The cranes for which it is named are of wood, and are repainted each spring. In the autumn of the great flood they were gone for three days.
 
 ## Zhangmu
-4 | 76.3 75.4 | by barge, and then on foot through the camphor woods
+4 | 76.3 75.4 | by barge, and then through the camphor woods
 Chest-Maker Gan | A slow man of 47 who smells so clean that one's eyes water. | Last year he was ordered to build a chest the size of a room, without a keyhole outside, but with one inside.
 Camphor, a woodcutters' town in woods that keep off every insect, moth and ghost. The wedding chests of the whole Empire come from here, and most of its coffins.
 - Everything keeps here. There is bread on the altar from the time of the hundred kingdoms, and one may smell at it for a copper.
@@ -219,7 +219,7 @@ Red Sun, the seat of the Sun family at the edge of the jungle: red walls, red ba
 - Each evening the jungle has come a hand closer, and each morning two hundred men with knives push it back.
 
 ## Heiquan
-4 | 62.5 88.1 | on foot through the southern woods
+4 | 62.5 88.1 | through the southern woods
 Ink-Mistress Bao | A small woman of 72 who is black in every wrinkle and has very white teeth. | The ink from the bottom of the spring writes what is so and not what one wants to write. She waters it down before she sells it, for everybody's sake.
 Black Spring, a town around a hole in the rock out of which ink comes, cold, the best there is. Half of all the laws of the Empire have come out of this hole.
 - Cattle, dogs and children are grey up to the belly. Washing is hung out for the look of it.

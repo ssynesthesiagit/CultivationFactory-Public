@@ -16,7 +16,7 @@ from .world import DAY, HOUR, clock_label, listed
 WORTH = {"take": 200, "hand": 100}  # attainment points, times the level of the master
 DONE = 99  # the level from which one may ask again, once one has won
 PAGE = "SCHOOLS WITH A SIGNBOARD that people here speak of: {names}. Whoever has qi may ask there for the board over the door, and it takes two bouts: with the best pupil and then with the master. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there."
-GOES = """({name} has gone to {hall}, {away} {by}, to ask for its signboard. {about} Over the door hangs {board}. {master} keeps the school: {looks} It is {clock}. By custom nobody here may refuse, and it takes two bouts: the first with the best pupil, {pupil} ({known}), the second with {master}.
+GOES = """({name} has gone to {hall}, {away} {by}, to ask for its signboard. {how} {about} Over the door hangs {board}. {master} keeps the school: {looks} It is {clock}. By custom nobody here may refuse, and it takes two bouts: the first with the best pupil, {pupil} ({known}), the second with {master}.
 Tell the way there in one or two sentences. Then how {name} comes in and says what they have come for, who looks up, and how {pupil} gets ready. No blow falls yet.)"""
 NEXT = " With that the best pupil is out of it. {between}. {name} has an hour to get their breath back. Then {master} stands up, and the passage ends as {name} and {master} face each other. No blow of theirs falls yet."
 WINS = " With that {hall} is beaten, and everybody there has seen it. {master} takes down the signboard of {hall}, {board}, and holds it out to {name} with both hands. By custom {name} may carry it off, and then there is no school here any more, or hand it back. Stop there, before {name} has said or done anything about it: the signboard is still {master}'s."
@@ -76,9 +76,11 @@ def _words(scene, one: dict) -> dict:
 
 
 def goes(scene, marks: list[dict], title: str) -> str:
-    """The character walks there and asks for the board."""
+    """The character goes there and asks for the board."""
+    title, foot = atlas.how(title)
     world, one, hall = scene.world, scene.actor, every(scene.land["key"])[title]
-    place, far, home = _there(scene, hall), atlas.away(scene, hall), standing.base(scene)
+    place, home = _there(scene, hall), standing.base(scene)
+    far, by, how = atlas.sets_out(scene, marks, hall, foot, 2)
     master, pupil = (world.thing(place["data"][who]) for who in ("keeper", "pupil"))
     scene.passes(world.now + far * DAY)
     scene.on_go(marks, title)
@@ -87,7 +89,7 @@ def goes(scene, marks: list[dict], title: str) -> str:
         world.learns(scene.ids, each["id"])
     one["data"]["hall"] = {"event": title, "at": place["id"], "until": world.now + DAY, "round": 0, "days": far, "home": home}
     _faces(scene, pupil["id"])
-    return GOES.format(**_words(scene, one) | {"pupil": pupil["name"], "known": pupil["about"].rstrip("."), "away": atlas.label(far), "clock": clock_label(world.now)})
+    return GOES.format(**_words(scene, one) | {"pupil": pupil["name"], "known": pupil["about"].rstrip("."), "away": atlas.label(far), "by": by, "how": how, "clock": clock_label(world.now)})
 
 
 def fought(scene, marks: list[dict], won: bool) -> str:
@@ -143,7 +145,7 @@ def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may do about it: its name, the kind of turn it is, by which words one knows it, and what it takes."""
     if now := scene.actor["data"].get("hall"):
         return {"Take the signboard": ("sign", "take signboard board carry keep mine", "the school is gone then"), "Hand the signboard back": ("sign", "hand give signboard board back hang return leave", "the school goes on")} if now["round"] == 2 else {}
-    return {title: ("hall", title, f"{atlas.label(atlas.away(scene, hall))} away, to fight for its signboard") for title, hall in every(scene.land["key"]).items() if roads.called(title, words) and standing.of(scene) and not great.busy(scene) and not _shut(scene, hall)}
+    return {title + atlas.walks(words): ("hall", title, f"to fight for its signboard, {atlas.long(atlas.away(scene, hall))}") for title, hall in every(scene.land["key"]).items() if roads.called(title, words) and standing.of(scene) and not great.busy(scene) and not _shut(scene, hall)}
 
 
 def now(scene, one: dict) -> str:
@@ -168,5 +170,5 @@ def known(world, one: dict) -> list[str]:
 def view(scene) -> list[dict]:
     """For the map, and for the player who is there."""
     here = scene.actor["data"].get("hall", {})
-    return [{key: hall[key] for key in ("title", "about", "by", "level", "days", "away", "at", "dao", "master", "board")} | {
-        "rung": mortal.rung(hall["level"]), "shut": _shut(scene, hall), "now": hall["title"] == here.get("event") and here["round"] + 1} for hall in atlas.known(scene, every(scene.land["key"]))]
+    return [{key: hall[key] for key in ("title", "about", "by", "level", "days", "walk", "fare", "poor", "at", "dao", "master", "board")} | {
+        "rung": mortal.rung(hall["level"]), "shut": _shut(scene, hall), "now": hall["title"] == here.get("event") and here["round"] + 1} for hall in atlas.known(scene, every(scene.land["key"]), 2)]

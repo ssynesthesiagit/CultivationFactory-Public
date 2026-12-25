@@ -58,7 +58,7 @@ Between: They count aloud from the flash to the thunder, everybody together, and
 Lesson: to be somewhere else between the flash and the thunder
 
 ## The Widows' School
-5 | 66.0 72.4 | Way of Weapons | through the cedar valley, on foot, since horses will not go
+5 | 66.0 72.4 | Way of Weapons | through the cedar valley, where horses will not go
 Widow Tsune | A woman of 49 in undyed cotton with a man's long sword on the wrong side. | Her husband is alive. He lives two valleys on with a potter, and she put the sword up in his name so that she would never have to say it.
 Widow of about 30 in undyed cotton, with a sword that is too long for her
 Thirty women live here, and each of them carries the sword that came home without its owner. Nobody speaks between the gate and the last post. The bouts are quite silent too, and whoever cries out has lost, even if they are winning. Afterwards there is soup, and then they talk all night.

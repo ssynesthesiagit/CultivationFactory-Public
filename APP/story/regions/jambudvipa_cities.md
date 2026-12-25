@@ -43,7 +43,7 @@ Here a judge sits in every bath. All disputes are heard naked, in hot water, bec
 - The advocates are the cleanest people in the country, and it is said that it does not help.
 
 ## Manalur
-6 | 46.2 80.9 | on foot, southward along the shore
+6 | 46.2 80.9 | southward along the shore
 Finger-Speaker Ezhil | A girl of 17 with very quick hands, who sings loudly as soon as it strikes noon. | One of the gods has not finished his sentence since the spring. She is the one who writes them down, and it is a list, and people from the city are on it.
 Everybody is silent here until noon, so that the gods can finish what they were saying. Then a gong is struck, and all of it breaks loose at once.
 - In the mornings one hears a whole city sweeping, cooking and quarrelling with its hands.
@@ -51,7 +51,7 @@ Everybody is silent here until noon, so that the gods can finish what they were 
 - Merchants from elsewhere come in the morning, since nobody can bargain them down.
 
 ## Ilanji
-3 | 55.8 82.1 | on foot, through the pepper gardens
+3 | 55.8 82.1 | through the pepper gardens
 Baker Thangam | A woman of 49 white with flour, who listens with her head to one side and gives change in advice. | She has been collecting the opinions that people pay with. In one jar there are three hundred, all about the same person, and nobody has ever seen that person here.
 In this town one pays for bread with an opinion. For an old one there is a crust, and for a new one a whole cake.
 - People stand in the queue and mutter, for on the way they have forgotten what they think.
@@ -59,7 +59,7 @@ In this town one pays for bread with an opinion. For an old one there is a crust
 - There is a market for opinions that are slightly used, on the steps behind the temple.
 
 ## Nettipuram
-9 | 50.0 87.4 | on foot, and then up a great many steps
+9 | 50.0 87.4 | inland, and then up a great many steps
 Stair-Priest Dandapani | A man of 68 with knees like mangoes, who counts under his breath. | He counts the steps every day. There is one more every time somebody dies on them, and he has been sweeping one since yesterday that has the shape of his foot.
 Seven temples and no houses. People live on the stairs between them, each family on its step, and move up when somebody dies.
 - One knows what a person is worth from the number. Lovers meet on landings.
@@ -83,7 +83,7 @@ A town at the end of a causeway of salt. It stays above the flood as long as sal
 - People from here salt their tea, and at a farewell they lick each other's cheek.
 
 ## Sindhuvara
-7 | 41.8 58.5 | on foot, northward along the pilgrims' road
+7 | 41.8 58.5 | northward along the pilgrims' road
 Milestone-Carver Kallan | A man of 42 with grey lashes from the dust, who can only speak in short sentences. | The milestones on one stretch add up to more than there is road. He has walked it, and in between there was an inn, and he was not hungry when he came home.
 A city on the road, where every pilgrim passes once in his life in one direction and once in the other. Sandals are made here, and prayers, and blisters are cut open for nothing.
 - The road goes through the middle of the temple, and the god has got used to it.
@@ -115,7 +115,7 @@ Iron Harbour, a city of smelters on red hills. The steel that comes from here ha
 - The oxen of the bellows work to a song that has no end, and they notice if one leaves out a verse.
 
 ## Dantapura
-8 | 33.1 43.1 | on foot, westward along the old wall road
+8 | 33.1 43.1 | westward along the old wall road
 Relic-Warden Sudanta | A bald man of 59 who smiles with his mouth closed. | The Tooth has begun to grow. Around it, in the golden box, there is by now a jaw.
 City of the Tooth. In the temple a tooth lies in nine boxes, one in another, and nobody is in agreement about whose it was. Eleven wars have been fought for it, and it has been stolen, given away, swallowed and come back.
 - Once a year it rides through the city on an elephant, in the smallest box, and people smile at it with all they have.
@@ -131,7 +131,7 @@ Terraces, canals and hanging gardens. Every plant in the city has a name, a numb
 - Villages have been punished because a seed from here was found in somebody's shoe.
 
 ## Uttarmath
-12 | 48.1 49.5 | on foot, two weeks to the north
+12 | 48.1 49.5 | straight to the north
 Teacher Kattalai | A man of 62, so thin that he casts two narrow shadows, who stands sideways out of habit. | The wall grows inward by a hand every year. He has worked out the year in which it will meet in the middle, and what will be standing there then, and has been told not to teach it.
 The strict city: a wall forty paces thick that grows by a hand every year, on the inside. Streets have become lanes and lanes have become slits, and the people are thin and go sideways.
 - Everything is forbidden that has not been asked for in writing. People are proud of it.
@@ -171,7 +171,7 @@ The Copper House, a harbour in the east whose roofs, gates and gutters are of be
 - The harbour tax is taken in old kettles.
 
 ## Garudanest
-15 | 71.9 40.2 | on foot to the foot of the cliff, and then up baskets, if they are let down
+15 | 71.9 40.2 | to the foot of the cliff, and then up baskets, if they are let down
 Wind-Warden Shyena | A straight-backed woman of 44 with a white scarf and a stare from above. | Her own grandparents came from below. She has had the page cut out, and somebody has sent it to her, folded into a bird.
 A city on cliffs. Whoever lives higher is worth more. The city's pattern sees to it that people get used to it: down below one is tired, and on top one feels that one is right.
 - Punishments are given in storeys. Being thrown down is the last, and is meant legally, and also the other way.
@@ -179,7 +179,7 @@ A city on cliffs. Whoever lives higher is worth more. The city's pattern sees to
 - An upper quarter once broke off and fell into the jungle, with the people in it. One does not look down on that side.
 
 ## Kushasthala
-8 | 29.0 37.6 | on foot, westward through the dry country
+8 | 29.0 37.6 | westward through the dry country
 Grass-Cutter Darbha | A woman of 33 with fine cuts on both hands, who sits down on nothing without looking at it. | She has cut the grass for the seats of all the temples since she was a child. This spring a seat stayed warm in one of them, and nobody had been sitting there.
 Place of the Grass, a windy town on a plain of sacred grass as sharp as a razor. All the temples have their seats and rings woven here. A vow that has been made on this grass cuts if one breaks it.
 - The people walk in straight lines, on paths as wide as a foot.
@@ -187,7 +187,7 @@ Place of the Grass, a windy town on a plain of sacred grass as sharp as a razor.
 - Snakes are greeted. They live here too and hold themselves to the paths.
 
 ## Chandrapura
-9 | 39.7 34.4 | on foot, and one arrives in the evening
+9 | 39.7 34.4 | through the dust, and one arrives in the evening
 Moon-Midwife Indumati | A woman of 58 with silver rings on her thumbs, who washes her hands before and after every sentence. | The deepest well has shown a moon on nights when there was none. She has had it covered. A child was born on one of those nights, and it does not throw a reflection.
 City of the moon wells. Each of the thirty wells holds the moon a little longer than the sky does, and the water takes away a fever, or qi that has gone the wrong way.
 - The city lives at night and by the moon. At full moon all prices double.
@@ -235,7 +235,7 @@ The Threshold Market, where caravans, rivers, jungle paths and beast trails meet
 - In one night, long ago, every door, gate and mirror in the city opened at the same time. Gatekeepers have been feared like executioners since then.
 
 ## Sudarshana
-9 | 18.5 27.9 | on foot, west to where the maps get vague
+9 | 18.5 27.9 | west to where the maps get vague
 Boundary-Wheeler Chakri | A man of 37 with a throwing ring on each arm, who cannot leave a round thing alone. | The boundary stones towards the west have been found on this side of the ditch, every morning, for a month. He carries them back. He carries them less far each time.
 Fair to See, the last city before the western wilds. It is round, on nine rings, every house is white, and the people have made it as pretty as they can, on the side that one sees from out there.
 - The young people throw a sharp ring with a hole in it, that comes back, and one can tell the careless ones by their hands.
@@ -243,7 +243,7 @@ Fair to See, the last city before the western wilds. It is round, on nine rings,
 - Every evening the whole city goes round the wall once, on foot, in its best clothes, and talks loudly.
 
 ## Ashmaka
-14 | 46.2 27.5 | on foot over the iron plateau, getting heavier
+14 | 46.2 27.5 | over the iron plateau, getting heavier
 Burden-Judge Bharavi | A square man of 52 who sits on the ground, since chairs have given up. | He passed the inner gate as a young man, light as a leaf, and was made a judge for it. He had forgotten what he had done. It came back to him last week.
 A black city on a plateau of iron. In its gates one feels what one has on one's conscience, as weight. Some walk through and some crawl, and nobody laughs, because everybody looks after somebody.
 - Body refiners come from everywhere to walk the great ring with it, and lie about what they are carrying.
@@ -259,7 +259,7 @@ A republic held together by sworn words. It has no king, and nobody has missed o
 - Enemies come here to sign, and sit in the same tea house afterwards, and are civil.
 
 ## Pushpusti
-6 | 42.1 20.9 | on foot through the flower fields
+6 | 42.1 20.9 | through the flower fields
 Garland-Mother Malli | A woman of 65 with a needle in her mouth, who can tell by a flower who picked it. | Two garlands have been ordered for the same morning, a wedding one and a funeral one, by the same hand, and the names are the same too.
 A city that grows flowers. All the garlands of the north come from here, for gods, brides, elephants and corpses, and leave at night, in wet cloths, at a run.
 - One smells it a day before one gets there. The bees have right of way.
@@ -291,7 +291,7 @@ It began as an inn. By now it is a city of courtyards, each with a well, a gate 
 - Camels, mules, elephants, and at one gate a stall for whatever else somebody may have come on.
 
 ## Kundavana
-8 | 21.4 17.3 | on foot, northwest into the jasmine woods
+8 | 21.4 17.3 | northwest into the jasmine woods
 Hermit-Mayor Vanaspati | A shaggy man of 60 in bark cloth who was elected because he did not want to be, and is hiding. | The trees have been standing closer together since he took office. He thinks it is affection. A woodcutter thinks that they are listening.
 Jasmine Wood, a city without a wall. It has a wood instead, planted in a pattern, and whoever does not know the pattern walks through it for three days and comes out where he went in.
 - Hermits live here in great numbers, and there is a waiting list for solitude.
@@ -299,7 +299,7 @@ Jasmine Wood, a city without a wall. It has a wood instead, planted in a pattern
 - By night the blossoms open all at once, and one hears it.
 
 ## Chayapura
-8 | 70.5 23.7 | on foot between the rivers, from tree to tree
+8 | 70.5 23.7 | between the rivers, from tree to tree
 Shade-Collector Tamas | A pale cool man of 45 with an umbrella, a bell and a very long tape measure. | Shade is taxed by the hour. One household has been paying for a tree that was felled in his father's time, and the shade is still there.
 City of Shade, under nine trees that were planted before there was a wall. The branches are streets. As long as nobody cuts a root it is as cool there as in a cellar.
 - Shade is rented by the hour, and a bell says when one has to move on. The poor go with the sun, in a long line, all day.
@@ -363,7 +363,7 @@ A city of merchant princes round one golden scale. It weighs anything that is la
 - The princes have themselves weighed in public each New Year. Whoever has got lighter is no longer greeted.
 
 ## Matrika-Nagara
-10 | 52.9 30.5 | on foot, past milestones that one should not read aloud
+10 | 52.9 30.5 | past milestones that one should not read aloud
 Signwriter Ekakshara | A man of 47 with ink up to his elbows and a bandage over his mouth, who answers on a slate. | He has learned one word that he should not know. It is under the bandage, and it wants to be said.
 A city of scribes, where a sign that the right hand has written in the right place does what it says. SHUT will keep a door shut against an army. Spelling is a matter for the watch.
 - Most of the people there cannot read. They pay somebody to tell them what is written on their own house.
@@ -387,7 +387,7 @@ For most of the year it is an empty field with a wall round it, and five times a
 - Between the fairs eleven people live there, and each of them is the mayor.
 
 ## Jalasreni
-6 | 24.0 31.5 | on foot from well to well, and one brings one's own bucket
+6 | 24.0 31.5 | from well to well, and one brings one's own bucket
 Well-Keeper Trisha | A lean woman of 61 with a rope burn round each palm, who listens at the well before she lets anybody drink. | The seventh well has been dry for two years. She fills it herself at night, out of the first.
 A dry city on seven public wells that are joined deep down. The water remembers who drew too much, and comes up more slowly for their grandchildren.
 - One drinks by rank, from the first well down to the seventh, and people have married for a better rope.
@@ -403,7 +403,7 @@ An island city on a reef, in which everything has its value set down: cargo, eye
 - Whoever thinks that they have been valued too low may appeal. It is done by diving.
 
 ## Vidyagrama
-4 | 37.7 55.3 | on foot, along a road with rules of grammar cut into the milestones
+4 | 37.7 55.3 | along a road with rules of grammar cut into the milestones
 Examiner Pandu the Lenient | A man of 55 with cotton in both nostrils, who has let nobody through since the rains. | He sat the examination thirty-one times himself, and passed by a mistake in the lists. He has been looking all his life for whoever was struck off in his place.
 The cheap town for examinations. Whoever cannot pay for Tasila learns there, nine to a room, in halls that sharpen the memory until it hurts.
 - Cheating brings on a nosebleed. One can tell from the washing on the roofs how the term is going.
@@ -427,7 +427,7 @@ A city of locks. The river climbs through it in fourteen chambers, and whoever h
 - If two families cannot agree they are put into an empty lock together, and the water is let in slowly.
 
 ## Sindurapura
-6 | 44.9 15.7 | on foot, by the red road, on which brides have the right of way
+6 | 44.9 15.7 | by the red road, on which brides have the right of way
 Judge Kumkuma | A woman of 59 with a red parting and three knives in her belt, who lets people finish speaking. | She cut herself loose from a husband who does not know it. He writes to her every month from some war, and she answers.
 The ground there knows what binds two people: a marriage mark, a child taken in at the fire, a widow's claim. Whoever lies about it gets red soles.
 - In the Severance Yard one can be cut loose from anybody, a husband, a mother, a lord, a twin. The knife is blunt on purpose.

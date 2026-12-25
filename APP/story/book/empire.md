@@ -81,7 +81,7 @@ Each household owes one body for two years, or 20 GT instead. The levy digs, mar
 Nine great cities sit on the Long Canal: Changping of the dye works, Donglin of the old clans, Hekou that ran out of ore, and the rest. Grain goes down the canal and bodies come up it. Each has walls, a red archive hall, a white tower of the Granary and a field outside the gate where the unclaimed are put.
 
 ## Travel and distances
-Barges carry most people: 3 CC a day on deck with your own blanket. A post horse is 1 ST a stage. From Baizha it is two days by barge to Xiazhou, four to Changping, nine to the capital, three on foot to the hills. Bandits work the roads by night and toll-men by day. A traveller alone is assumed to have nobody who will come looking.
+Barges carry most people: 3 CC a day on deck with your own blanket. A post horse is 1 ST a stage. From Baizha it is three days by barge to Xiazhou, seven to Changping, seventeen to the capital. Whoever walks needs four times as long, and most people walk. Bandits work the roads by night and toll-men by day. A traveller alone is assumed to have nobody who will come looking.
 
 ## Prices of food and lodging
 A steamed bun or a bowl of plain noodles is 1 CC, noodles with meat 2 CC, a proper dinner 5 CC, a jar of rice wine 3 CC. A bunk is 2 CC a night, a private room 6 CC, a good inn 2 ST. In the cheapest places a rope is strung along the wall to sleep against, and it is untied at dawn.
@@ -373,7 +373,7 @@ An untaxed root lives on work that nobody may know was done: ghosts, salt, runaw
 # The wide Empire
 
 ## The size of the Empire
-A courier with a red flag and fresh horses needs forty-one days from the Salt Coast to the last fort in the north, and arrives with orders that have been withdrawn on the way. There are nine provinces, nine hundred walled towns, of which a painted map shows thirty, eleven thousand bridges and a number of subjects that the Audit knows to the last one and does not publish. Most people never go farther from home than they can carry a pig. What lies beyond that they have from bargemen, from the theatre and from the tax. Every other province is known to be full of thieves. One's own is full of relatives.
+A courier with a red flag and fresh horses needs twenty-five days from the Salt Coast to the last fort in the north, and arrives with orders that have been withdrawn on the way. There are nine provinces, nine hundred walled towns, of which a painted map shows thirty, eleven thousand bridges and a number of subjects that the Audit knows to the last one and does not publish. Most people never go farther from home than they can carry a pig. What lies beyond that they have from bargemen, from the theatre and from the tax. Every other province is known to be full of thieves. One's own is full of relatives.
 
 ## The nine provinces
 Children learn them on their fingers: the Canal Country, the Seat of the Throne, the Antler Woods, the Bright Province, the Red South, the Salt Coast, the Thousand Stairs, the Dust, the Cold Commandery. That makes nine, and the tenth finger stays up. A child who asks what it is for gets it folded down by the teacher, gently, and is given something else to do. Secret: there were ten provinces. One was struck from the rolls with everybody in it, a hundred and six years ago, and the Vermilion Audit still sets a place for its delegate at the yearly table, because the seating plan is older than the edict.
