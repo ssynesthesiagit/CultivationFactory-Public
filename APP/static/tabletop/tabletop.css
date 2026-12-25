@@ -391,7 +391,8 @@ body:not([data-drawer="log"]) .tt-side-body:has(> #ttActionBar > .tt-dock) + .tt
 .tt-map-pick select { width: 100%; }
 .tt-builder-foot label { display: grid; gap: var(--space-1); color: var(--cf-muted); font-size: var(--text-xs); }
 .tt-builder-foot label > * { color: var(--cf-text); font-size: var(--text-sm); }
-.tt-builder-foot > :is(p, .tt-answers) { grid-column: 1 / -1; margin: 0; }
+.tt-builder-foot p { margin: var(--space-1) 0 0; }
+.tt-builder-foot > .tt-answers { grid-column: 1 / -1; }
 .tt-builder-foot .tt-primary { min-width: 10rem; min-height: 40px; }
 .tt-saved { display: grid; gap: var(--space-2); }
 .tt-saved-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; border-radius: var(--cf-radius); background: var(--cf-panel); }

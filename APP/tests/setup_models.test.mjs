@@ -12,7 +12,7 @@ import {renderBindings} from './render_bindings.mjs';
 
 class Element {
   constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this._value = ''; this.selectors = new Map(); this.dataset = {}; this.style = {setProperty() {}}; }
-  set value(value) { this._value = this.tag === 'select' && this.options && !this.options.some(o => o.value === value) ? '' : value; }
+  set value(value) { this._value = this.tag === 'select' && this.options && !this.options.some(o => o.value === String(value)) ? '' : value; }
   get value() { return this._value; }
   set innerHTML(html) {
     this.children = [];

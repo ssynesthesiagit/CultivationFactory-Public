@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from combat.daoheart.skill import MASTER
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServiceError
 from combat.land import make_map
 from combat.tabletop import MAP_PREFIX
@@ -25,6 +26,11 @@ AT_ONCE = 4
 
 def actor(one: dict) -> str:
     return FACTORY_ACTOR_PREFIX + one["data"]["project"]
+
+
+def skill(one: dict) -> int:
+    """How well the computer plays them (combat/daoheart/skill.py): by their own realm and years, whoever they meet. A player's character is always played as well as it can be."""
+    return MASTER if one["kind"] == "player" else min(MASTER, 2 + one["data"]["level"] // 5 + (one["data"].get("age", 0) >= 30))
 
 
 def over(combat: CombatService, match: str) -> bool:
@@ -41,7 +47,8 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, caught: 
     try:
         match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught])["match_id"]
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught],
+            computer_skill={actor(one): skill(one) for one in (*ours, *foes)})["match_id"]
     finally:
         maps.delete(land)
     combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in (*ours, *foes)})

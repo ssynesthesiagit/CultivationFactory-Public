@@ -4184,14 +4184,19 @@ async function buildFightBuilder() {
   mapSelect.innerHTML = [...(maps.maps || []).map(row => `<option value="${escapeHtml(row.arena_id)}">${escapeHtml(row.display_name)} (${row.width_squares}×${row.height_squares})</option>`),
     ...(maps.builtin || []).map(row => `<option value="${escapeHtml(row.arena_id)}">${escapeHtml(row.display_name)} (built-in)</option>`)].join("");
   if (maps.default_arena_id) mapSelect.value = maps.default_arena_id;
-  const arenaDescription = document.createElement("p");
-  arenaDescription.className = "tt-muted";
-  const describeArena = () => {
+  const skillSelect = document.createElement("select");
+  skillSelect.innerHTML = COMPUTER_SKILLS.map(([title], index) => `<option value="${index + 1}">${title}</option>`).join("");
+  skillSelect.value = COMPUTER_SKILLS.length;
+  const [arenaDescription, skillDescription] = [0, 1].map(() => document.createElement("p"));
+  arenaDescription.className = skillDescription.className = "tt-muted";
+  const describe = () => {
     arenaDescription.textContent = [...(maps.maps || []), ...(maps.builtin || [])]
       .find(row => row.arena_id === mapSelect.value)?.description || "";
+    skillDescription.textContent = COMPUTER_SKILLS[skillSelect.value - 1][1];
   };
-  mapSelect.addEventListener("change", describeArena);
-  describeArena();
+  mapSelect.addEventListener("change", describe);
+  skillSelect.addEventListener("change", describe);
+  describe();
   const newMap = document.createElement("button");
   newMap.type = "button";
   newMap.className = "tt-tool";
@@ -4204,7 +4209,7 @@ async function buildFightBuilder() {
       mapSelect.prepend(new Option(`${row.display_name} (${row.width_squares}×${row.height_squares})`, row.arena_id));
     },
     edit: async doc => { const saved = await api("/api/tabletop/maps", {body: {map: doc}}); location.href = `/tabletop/maps?map=${enc(saved.map_id)}`; },
-    fight: saved => { mapSelect.value = mapOf(saved).arena_id; describeArena(); },
+    fight: saved => { mapSelect.value = mapOf(saved).arena_id; describe(); },
   }).catch(error => toast(error.message, true)));
   const create = document.createElement("button");
   create.type = "button";
@@ -4265,6 +4270,7 @@ async function buildFightBuilder() {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid),
           control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, prefight,
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
+          computer_skill: Object.fromEntries(all.map(pid => [FACTORY + pid, Number(skillSelect.value)])),
         }});
         pendingSetup = {matchId: view.match_id, modelSeats, resolved: new Set()};
       }
@@ -4314,9 +4320,22 @@ async function buildFightBuilder() {
   const mapPick = document.createElement("div");
   mapPick.className = "tt-map-pick";
   mapPick.append(labelled("Map", mapSelect), newMap);
-  foot.append(mapPick, labelled("Name of the fight", name), arenaDescription, answers);
-  host.append(teams, presetBar(sides, name, mapSelect, characters, describeArena), foot);
+  const described = (field, line) => {
+    const box = document.createElement("div");
+    box.append(field, line);
+    return box;
+  };
+  foot.append(described(mapPick, arenaDescription), described(labelled("How well the computer plays", skillSelect), skillDescription), labelled("Name of the fight", name), answers);
+  host.append(teams, presetBar(sides, name, mapSelect, skillSelect, characters, describe), foot);
 }
+
+// The levels of combat/daoheart/skill.py, from 1 on.
+const COMPUTER_SKILLS = [
+  ["Common", "Thinks of a move or two, often picks the wrong one and does not look after its friends."],
+  ["Trained", "Thinks of a few good moves and still misjudges many."],
+  ["Seasoned", "Thinks of most good moves and makes small mistakes."],
+  ["Master", "Sees every good move and has the whole fight in mind."],
+];
 
 // Both team and whole-setup saves share restoration state and member snapshots.
 function updatePresetSaveButtons(side) {
@@ -4420,7 +4439,7 @@ function singleTeamBar(side, characters, refreshers, sideName) {
 
 // Saved team setups: sides, who plays each fighter, their buffs before the
 // fight, the map and the fight name, kept by the Factory under its data folder.
-function presetBar(sides, fightName, mapSelect, characters, onArenaChange = () => {}) {
+function presetBar(sides, fightName, mapSelect, skillSelect, characters, describe) {
   const bar = document.createElement("details");
   bar.className = "tt-presets";
   bar.innerHTML = `<summary>Saved setups: both sides, map and name</summary><div><select data-preset aria-label="Saved setups"><option value="">— saved setups —</option></select>
@@ -4444,7 +4463,8 @@ function presetBar(sides, fightName, mapSelect, characters, onArenaChange = () =
     if (!preset) return toast("Choose a saved setup first.", true);
     const restores = preset.teams.map((members, index) => fillSavedTeam(sides[index], members, known));
     if (preset.arena_id && [...mapSelect.options].some(option => option.value === preset.arena_id)) mapSelect.value = preset.arena_id;
-    onArenaChange();
+    skillSelect.value = preset.computer_skill || COMPUTER_SKILLS.length;
+    describe();
     fightName.value = preset.fight_name || "";
     const results = await Promise.all(restores);
     const missing = results.reduce((sum, result) => sum + result.missing, 0);
@@ -4459,7 +4479,7 @@ function presetBar(sides, fightName, mapSelect, characters, onArenaChange = () =
     if (!title || !title.trim()) return;
     if (presets.some(row => row.name === title.trim()) && !confirm(`Replace the saved setup “${title.trim()}”?`)) return;
     try {
-      const saved = await api("/api/tabletop/team-presets", {body: {preset: {name: title, teams, arena_id: mapSelect.value || null, fight_name: fightName.value.trim() || null}}});
+      const saved = await api("/api/tabletop/team-presets", {body: {preset: {name: title, teams, arena_id: mapSelect.value || null, fight_name: fightName.value.trim() || null, computer_skill: Number(skillSelect.value)}}});
       await refresh(saved.name);
       toast(`Saved “${saved.name}”.`);
     } catch (error) { toast(error.message, true); }

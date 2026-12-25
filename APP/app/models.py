@@ -76,6 +76,7 @@ class CombatFactoryMatchRequest(StrictModel):
     # AI's best two (combat/prefight.py).
     prefight: dict[str, list[str]] | None = None
     surprised: list[str] | None = None  # the actor ids of the fighters taken by Surprise (combat/fight_setup.py)
+    computer_skill: dict[str, int] | None = None  # how well the computer plays a fighter, by actor id (combat/daoheart/skill.py)
 
 
 class CombatFactoryLineupRequest(StrictModel):

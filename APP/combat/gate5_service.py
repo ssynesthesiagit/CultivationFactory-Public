@@ -1020,6 +1020,7 @@ class CombatService:
         # Area defaults depend on who controls the caster. Read existing metadata
         # directly: legacy metadata synthesis can write files during a load.
         session.engine.typed_control_modes = dict(metadata.get("participant_control_modes") or {}) if metadata else {}
+        session.engine.computer_skill = (metadata or {}).get("computer_skill") or {}
         # Plain read-only policy data for a resolving placement's second stage;
         # no method replacement and no extra fight-state or execution authority.
         session.engine.placement_policies = {
@@ -1055,13 +1056,16 @@ class CombatService:
     def _local_choice(self, session, candidates):
         """The one place where a computer-played fighter chooses its next action; a player's answer finds the choice again."""
         from .read_queries import candidate_pass
-        key = self._state_key(session)
-        chosen = self._derived_get(key, "local_choice") if key is not None else None
+        actor_id, engine = candidates[0].actor_id, session.engine
+        # A suggestion for a person is always as good as it can be.
+        skill = getattr(engine, "computer_skill", {}).get(actor_id) if getattr(engine, "typed_control_modes", {}).get(actor_id) == "LOCAL_AUTO" else None
+        key, name = self._state_key(session), ("local_choice", skill)
+        chosen = self._derived_get(key, name) if key is not None else None
         if chosen is not None:
             return chosen
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
             context = self.ai_decision_context(session, progress_guard=True, candidates=candidates)
-            choice = self.controller.choose_primary_action(context)
+            choice = self.controller.choose_primary_action(context, **({"skill": skill} if skill else {}))
         from .ai_thinking import named_options
         from .gate4_engine import recovery_provenance
         selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
@@ -1074,7 +1078,7 @@ class CombatService:
             "scored_alternatives": tuple(s for s in record.scored_alternatives if (s.candidate_id, s.option_ids) in kept),
             "diagnostics": (*record.diagnostics, named, *((recovery,) if recovery else ()))})})
         if key is not None:
-            self._derived_put(key, "local_choice", (choice, candidates, recovery))
+            self._derived_put(key, name, (choice, candidates, recovery))
         return choice, candidates, recovery
 
     def _catalog_with_factory_fighters(self, match_id: str, *, engine,
@@ -1310,6 +1314,7 @@ class CombatService:
         prefight: dict[str, list[str]] | None = None,
         starts: dict[str, dict[str, int]] | None = None,
         surprised: list[str] | None = None,
+        computer_skill: dict[str, int] | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (playtest combat).
 
@@ -1319,6 +1324,7 @@ class CombatService:
         Factory fighters default to the local AI driven by their Dao policy.
         `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": 1}.
         `surprised` names the fighters taken by Surprise, by actor id.
+        `computer_skill` says how well the computer plays a fighter, by actor id (combat/daoheart/skill.py); without it as a master.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
 
@@ -1386,7 +1392,7 @@ class CombatService:
                     positions[aid] = {"x": spot[0], "y": spot[1]}
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                               control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                              maximum_rounds=maximum_rounds, surprised=surprised)
+                                              maximum_rounds=maximum_rounds, surprised=surprised, computer_skill=computer_skill)
         fixture_positions = {aid: (spot.x, spot.y) for aid, spot in grid.starting_positions.items() if aid in opponents}
         occupied: set[tuple[int, int]] = set()
         for aid, pos in fixture_positions.items():
@@ -1439,7 +1445,7 @@ class CombatService:
             positions[aid] = {'x': spot[0], 'y': spot[1]}
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                          maximum_rounds=maximum_rounds, surprised=surprised)
+                                          maximum_rounds=maximum_rounds, surprised=surprised, computer_skill=computer_skill)
 
     def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, team_number: int) -> None:
         """Refuse incomplete setup before the engine or persistence sees it."""
@@ -1561,7 +1567,7 @@ class CombatService:
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,
-                              match_seed, display_name, maximum_rounds, surprised=None) -> dict[str, Any]:
+                              match_seed, display_name, maximum_rounds, surprised=None, computer_skill=None) -> dict[str, Any]:
         from .settings_service import presets_for_roster
         presets = presets_for_roster(self, primary)
         seed = (match_seed or f"FACTORY-{secrets.token_hex(12)}").strip()[:200]
@@ -1585,6 +1591,7 @@ class CombatService:
             "display_name": (display_name or f"{' & '.join(names)} — test fight").strip()[:240],
             "battlefield_id": arena["stable_id"],
             "participant_control_modes": modes,
+            "computer_skill": computer_skill or {},
             "ui_preferences": {},
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],

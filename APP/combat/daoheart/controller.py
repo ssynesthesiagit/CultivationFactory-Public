@@ -21,6 +21,7 @@ from .eyes import jot
 from .lens import Memory, view, wasteful
 from .nature import C, drawn
 from .past import about, chapter, feeling, person
+from .skill import MASTER, SKILLS, slips
 from .soul import Soul
 from .why import why
 
@@ -65,13 +66,13 @@ class DaoheartController(LocalDeterministicController):
                 out[person(i)] = {"won": 0 if won is None else 1 if won == team else -1, "people": {person(j): p for j, p in told[i].items() if person(j)}, "feeling": [round(float(x), 3) for x in kept]}
         return out
 
-    def choose_primary_action(self, ctx):
+    def choose_primary_action(self, ctx, skill=MASTER):
         scored = super().choose_primary_action(ctx)
         raw, best = jot(ctx, scored.record)
-        i, reason = self._pick(ctx, raw, best)
+        i, reason = self._pick(ctx, raw, best, SKILLS[skill])
         return self._played(ctx, scored, raw["cands"][i], reason) if i != best or reason else scored
 
-    def _pick(self, ctx, raw, best):
+    def _pick(self, ctx, raw, best, skill):
         if ctx.match_id not in self.fights: self.fights[ctx.match_id] = {}, {}, self._past(ctx.match_id)
         sides, asked, past = self.fights[ctx.match_id]; self.fights.move_to_end(ctx.match_id)
         if len(self.fights) > FIGHTS: self.fights.popitem(last=False)
@@ -90,14 +91,17 @@ class DaoheartController(LocalDeterministicController):
         if len(raw["cands"]) < 2 or me[2] or not me[3]:
             memory.see(raw)
         else:
-            o = view(raw, memory, self.dial); friends = [streams[a] for a in o["seat"][1:] if raw["rel"][a] == "A" and a in streams][:2]
+            o = view(raw, memory, self.dial); friends = [streams[a] for a in o["seat"][1:] if raw["rel"][a] == "A" and a in streams][:2] if skill["team"] else []
+            if not skill["whole"] and raw["r"] > 1 and not memory.me[raw["me"]]["count"]: stream = np.zeros(self.soul.H, np.float32)  # a new turn, and what was before is gone
             o["again"][best] = False; no = o["hits"] | o["again"] | wasteful(raw, best)  # a friend in the way; pacing up and down; a good blow thrown away
             if no.all(): no[:] = False
-            settled = lambda y: np.where(no, -99.0, y + WORTH * o["prior"] + TEAM * o["cand"][:, C["focus"]])
-            y, streams[raw["me"]] = self.soul.think(o, stream, friends); y = settled(y); i, before = int(y.argmax()), None
+            settled = lambda y: np.where(no, -99.0, y + WORTH * o["prior"] + TEAM * skill["team"] * o["cand"][:, C["focus"]])
+            y, streams[raw["me"]] = self.soul.think(o, stream, friends); y, lift = settled(y), None
             if o["past"].any():  # what it would have done, had it forgotten: only what the past decided is given as the reason
-                plain = settled(self.soul.think({**o, "past": 0 * o["past"]}, stream, friends)[0]); y = drawn(y, o["cand"], o["pull"] * ~no); i = int(y.argmax()); lift = y - plain
-                if lift[i] - (lift[plain.argmax()] if plain.argmax() != i else lift[~no].mean()) > .5: before = memory.said[raw["me"]].get(o["seat"][o["target"][i]])
+                plain = settled(self.soul.think({**o, "past": 0 * o["past"]}, stream, friends)[0]); y = drawn(y, o["cand"], o["pull"] * ~no)
+                lift = y - plain; lift -= lift[plain.argmax()] if plain.argmax() != y.argmax() else lift[~no].mean()
+            if skill["slip"]: y = slips(y, o["prior"] + 4 * o["pull"], o["cand"], no, skill, f"{ctx.decision_id}|{raw['me']}")
+            i = int(y.argmax()); before = memory.said[raw["me"]].get(o["seat"][o["target"][i]]) if lift is not None and lift[i] > .5 else None
             reason = why(raw, o, i, best, memory, {a.entity_id: a.display_name for a in ctx.actors}, before)
         memory.did(raw, raw["cands"][i])
         if past and raw["me"] in streams:
