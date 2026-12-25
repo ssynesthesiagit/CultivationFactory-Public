@@ -59,7 +59,10 @@ DC_TO_STAY = 10  # 5.5e: DC 10 Dexterity saving throw to stay in the saddle
 
 # ------------------------------------------------------------------------------------------------ who is riding whom
 def _condition(actor: Any, condition_id: str) -> Any | None:
-    return next((row for row in actor.conditions.values() if row.condition_id == condition_id), None)
+    for row in actor.conditions.values():
+        if row.condition_id == condition_id:
+            return row
+    return None
 
 
 def mount_of(engine: Any, rider: Any) -> Any | None:
@@ -161,7 +164,8 @@ def controlled(mount: Any) -> bool:
 
 
 def _cells(engine: Any, actor: Any) -> set[tuple[int, int]]:
-    return set(engine._actor_cells(actor))
+    """Its own squares: a rider's are the ones it sits on, inside the mount's (the space it fights from is the whole mount's: Gate2Engine._space)."""
+    return set(engine._footprint(actor).occupied_cells(actor.position))
 
 
 def _say(engine: Any, actor: Any, text: str) -> None:
@@ -561,7 +565,7 @@ def _role_open(engine: Any, actor: Any, mount: Any, candidate: Any, role: str, a
             return False
         if (target.summon or {}).get("owner") != actor.entity_id or not (target.summon or {}).get("mountable"):
             return False
-        if len(engine._actor_cells(actor)) >= len(engine._actor_cells(target)):
+        if len(_cells(engine, actor)) >= len(_cells(engine, target)):
             return False  # 5.5e: at least one size larger
         return _walk_speed(engine, actor) > 0 and actor.movement_remaining_ft >= _cost(engine, actor)
     if role == "down":

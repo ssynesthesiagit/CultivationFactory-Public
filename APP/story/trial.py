@@ -15,7 +15,7 @@ EVENTS, STUMBLES = 6, 3  # the trial's length, and the failed rolls that end it
 SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
 
 FRAME = """THE TRIAL of the {sect}, in {place}. {about} What it does, known to you alone: {work}
-Until the trial is over these rules outrank the ones above. {name} is "you". {name} does not rest here, and nobody comes to the rescue. A CHECK is only for a thing their body or their nerve could fail at; what they say, ask, give, refuse or walk away from simply happens.
+Until the trial is over these rules outrank the ones above. {name} is "you". {name} does not rest here, and nobody comes to the rescue.
 """
 CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 70 words at most. It was their answer, whatever it was, and it is over."
 STAY = " Stop there; you will be asked for the rest."

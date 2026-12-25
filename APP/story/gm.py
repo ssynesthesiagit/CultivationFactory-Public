@@ -34,10 +34,10 @@ HOW TO WRITE
 - A mortal has no qi and no arts, only wits, hands and a little training. A cultivator has the arts written down for them, which do what is said there, up close and in the flesh; anything else they try with qi stays a warmth under the skin.
 
 DICE
-The game rolls all dice, never you. If the player tries something that could fail and failing would matter, or danger comes at them, answer with this one line and nothing else:
+The game rolls all dice, never you, and says when. If it asks you for a CHECK, answer with this one line and nothing else:
 CHECK | skill | difficulty number | what is at stake | plain, advantage or disadvantage | harm if it fails
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; or a bare ability (STR for a brawl, CON to endure).
-Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a fist or a fall, 1d6 a knife, 1d8 a sword, 2d6 worse; none for whatever is only said, seen or known. Nobody is hurt without a CHECK. Ordinary talk, looking around and safe work need no check. When you are given a roll, write what it leads to; a failure must cost something.
+Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a fist or a fall, 1d6 a knife, 1d8 a sword, 2d6 worse; none for whatever is only said, seen or known. Nobody is hurt without a CHECK. When you are given a roll, write what it leads to; a failure must cost something.
 
 EXAMPLE of a passage
 You row. By the middle of the river your palms are open, and the ferryman has told you the whole of it: last night he carried a man over who paid in temple silver and did not get out on the other side. He shows you the coin. "The magistrate's people will be at the landing," he says. "They will ask whoever was in my boat."
@@ -130,9 +130,8 @@ HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
 BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
 HOPELESS = "21"
 TONGUE = 60 * DAY  # after so long among them, a stranger speaks as people do in a land
-TOLD_OR_CHECK = PROSE + 'root ::= prose | "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
+CHECK = PROSE + 'root ::= "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
     f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))
-CHECK = TOLD_OR_CHECK.replace("root ::= prose | ", "root ::= ")
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
@@ -159,6 +158,30 @@ PAID = """You read a passage of a story that is told to "you" and keep the purse
 CHANGE = '''root ::= "nothing as " what " | 0" | ("paid for " | "given to " | "lost to ") what " | -" coin (" " [+-] coin)? | "got for " what " | +" coin (" " [+-] coin)?
 what ::= [^|\\n.,:;?()—]+
 coin ::= [1-9] [0-9]? [0-9]? " " (%s)'''
+RISKED = """You read what somebody does at one moment of a story. Do the dice decide how it goes: DICE or NO?
+DICE: they try something that could go wrong here, and it would cost them something if it did. They slip past, hide, steal, climb, jump, run, fight, force, carry or hold on, bear pain or fear, treat a wound, search for what is hidden, read what is hard to read, use qi on what resists it, or bring somebody by a lie, a threat, a plea or haggling to what that one does not want.
+NO: it simply happens, and what others make of it is theirs to say. They ask, answer, tell the truth, say what they think, offer, agree, refuse, help, give, pay the price that was named, take what lies there for them, sign, promise, set out for a place, look, listen, wait, eat, rest, or do work that they know.
+
+""" + "\n\n".join(f"Before: {before}\nWhat they do: {does}\nAnswer: {answer}" for before, does, answer in (
+    ("\"Three copper,\" says the hat seller. \"For you, three.\"", "I pay her and ask who wore it before me", "NO"),
+    ("\"Three copper,\" says the hat seller. \"For you, three.\"", "I tell her that it is worth one, and that everybody on this street knows it", "DICE"),
+    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I tell him that the captain has sent me for the lamp", "DICE"),
+    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I tell him the truth, that my brother lies in there with a fever", "NO"),
+    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I walk back to the inn and wait for the morning", "NO"),
+    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I look for a place where the wall is lower and climb over", "DICE"),
+    ("The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I ask what is in the jar", "NO"),
+    ("The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I put the jar under my coat while she counts", "DICE"),
+    ("Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I sit down beside him and give him the rest of my water", "NO"),
+    ("Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I cut the cloth off and clean the wound", "DICE"),
+    ("\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I refuse, and tell him what I think of his ledger", "NO"),
+    ("\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I sign, and take the silver that lies beside the paper", "NO"),
+    ("\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I sign with somebody else's name", "DICE"),
+    ("The letter has been in the water, and half of the ink has run. The boy watches your face.", "I try to make out who wrote it", "DICE"),
+    ("The letter has been in the water, and half of the ink has run. The boy watches your face.", "I tell the boy that his father is dead", "NO"),
+    ("Mu Qing carries the buckets up from the river, two at a time.", "I take one of them and go up with her", "NO"),
+    ("Mu Qing carries the buckets up from the river, two at a time.", "I offer her my silver for the name of the one who hired her", "NO"),
+    ("Mu Qing carries the buckets up from the river, two at a time.", "I want to try my luck, and go down to the gambling house", "NO"),
+    ("The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I throw the purse over the wall and run", "DICE"))) + "\n"
 PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
 
 """ + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (

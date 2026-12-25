@@ -160,7 +160,7 @@ def test_starting_rider_at_corner_shares_large_mount_space():
     rider, mount = engine.state.actors[ME], engine.state.actors[MOUNT]
     assert mount.active and mount.summon["status"] == "present"
     assert (mount.position.x, mount.position.y) == (0, 0)
-    assert set(engine._actor_cells(rider)) < set(engine._actor_cells(mount))
+    assert set(engine._actor_cells(rider)) == set(engine._actor_cells(mount))
     from combat.mounts import mount_of
     assert mount_of(engine, rider) is mount
 

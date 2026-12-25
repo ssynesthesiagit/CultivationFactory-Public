@@ -93,6 +93,7 @@ def ask(words: str, model: dict) -> dict:
     from story import models
     from ..busy import busy
     with busy():
-        said = json.loads(models.ask(model, FORM, [words], heat=.6, shape=grammar()))
+        text = models.ask(model, FORM, [words], heat=.6, shape=grammar())
+    said = json.loads(text[text.index("{"):text.rindex("}") + 1])  # some models put words or a code block around it
     return {**{key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]},
-            "buildings": [row for row in said["buildings"] if row["kind"] in ROOMS], "clutter": [theme for theme in said["clutter"] if theme in CLUTTER]}
+            "buildings": [{"count": 1, "ruined": False, **row} for row in said.get("buildings", []) if row["kind"] in ROOMS], "clutter": [theme for theme in said.get("clutter", []) if theme in CLUTTER]}

@@ -110,7 +110,7 @@ def failed_lines(e):
 def test_the_rider_starts_on_a_2x2_mount_sharing_its_space(plain_bundle):
     e = fight(plain_bundle)
     me, mount, _ = actors(e)
-    assert len(cells(e, mount)) == 4 and cells(e, me) < cells(e, mount)
+    assert len(cells(e, mount)) == 4 and cells(e, me) == cells(e, mount)
     assert mounts.mount_of(e, me) is mount and mounts.rider_of(e, mount) is me and mounts.controlled(mount)
     e._assert_invariants()
     assert not failed_lines(e)
@@ -127,7 +127,7 @@ def test_the_mount_follows_the_riders_move_at_the_mounts_speed(plain_bundle):
     me, mount, _ = actors(e)
     assert me.movement_remaining_ft == 60  # the Warhorse's Speed, not the rider's 30
     walk(e, (3, 9))
-    assert (me.position.x, me.position.y) == (3, 9) and cells(e, me) < cells(e, mount)
+    assert (me.position.x, me.position.y) == (3, 9) and cells(e, me) == cells(e, mount)
     assert me.movement_remaining_ft == 45
     e._assert_invariants()
     assert not failed_lines(e)
@@ -177,7 +177,7 @@ def test_dismounting_and_mounting_cost_half_the_riders_speed(plain_bundle):
     e._assert_invariants()
     assert any("half of its Speed: 15 ft" in line for line in riders(e))
     take(e, "Mount")
-    assert mounts.mount_of(e, me) is mount and cells(e, me) < cells(e, mount)
+    assert mounts.mount_of(e, me) is mount and cells(e, me) == cells(e, mount)
     assert me.movement_remaining_ft == 60  # a Controlled Mount: the mount's Speed
     e._assert_invariants()
 
@@ -213,7 +213,7 @@ def test_a_rider_who_passes_the_save_is_carried_along(plain_bundle):
     saves(e, 10)
     push_mount(e)
     assert mounts.mount_of(e, me) is mount and (mount.position.x, mount.position.y) != before
-    assert cells(e, me) < cells(e, mount) and not any(c.condition_id == mounts.PRONE for c in me.conditions.values())
+    assert cells(e, me) == cells(e, mount) and not any(c.condition_id == mounts.PRONE for c in me.conditions.values())
     e._assert_invariants()
     assert any("makes the DC 10 Dexterity save" in line for line in riders(e)) and not failed_lines(e)
 
