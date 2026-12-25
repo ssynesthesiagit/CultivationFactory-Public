@@ -1,7 +1,7 @@
 """Aspect Insights: what each one does in a small fight, with its number, and that it stays quiet otherwise."""
 import pytest
 
-from combat import typed_reactions
+from combat import typed_reactions, zones
 from tests.foundation_fight import Fight, force_save
 from tests.h1_support import (ALLY, FOE, ME, ROOT, Gate4ControllerEngine, bundle, foe_bundle, ready, script,
                               use)
@@ -85,6 +85,8 @@ def test_epidemic_master_slows_a_newly_infected_creature(owned):
 def step_through_shards(f):
     f.e.state.current_actor_id = ME
     script(f.e, [1, 1, 1] + [4] * 40)
+    source = next(c for c in f.e.action_catalog if "cinderglass_shards" in c)
+    zones.place(f.e, f.me, source=source, tag="obsidian", cells=[f.foe.position], name="Obsidian Terrain", terrain=["obsidian terrain"])
     start = len(f.e.events)
     use(f.e, f"Cinderglass Shards at {f.foe.position.x},{f.foe.position.y}", None)
     for _ in range(3):
@@ -180,8 +182,8 @@ def lightning_body(choice):
     return f
 
 
-@pytest.mark.parametrize("order", [("Unarmed Strike", "Lightning Lash: Arc"),
-                                   ("Lightning Lash: Arc", "Unarmed Strike")], ids=["strike-first", "lash-first"])
+@pytest.mark.parametrize("order", [("Unarmed Strike", "Lightning Lash"),
+                                   ("Lightning Lash", "Unarmed Strike")], ids=["strike-first", "lash-first"])
 def test_lightning_god_shock_adds_one_d8_a_turn(order):
     f = lightning_body("Shock")
     body = []

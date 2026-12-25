@@ -380,7 +380,25 @@
        "resource_id": "resource:core.qi",
        "formula": "pb"
       }
-     ]
+     ],
+     "once_group": "qi_devourer"
+    },
+    {
+     "type": "on_event",
+     "event": "any_drop_to_zero",
+     "on": "enemy",
+     "within_ft": 60,
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.qi",
+       "formula": "pb"
+      }
+     ],
+     "once_group": "qi_devourer",
+     "subject": "hit this fight"
     }
    ],
    "modifier": null,
@@ -461,7 +479,7 @@
     ],
     "when": "use",
     "optional": true,
-    "limit": "once_per_scene",
+    "limit": "none",
     "precondition": "",
     "effects": [],
     "options": [
@@ -503,7 +521,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -681,14 +699,16 @@
          "applies_to": "self",
          "roll_target": {
           "kind": "check",
-          "checks": [],
-          "against": [
-           "forced_movement",
-           "prone"
+          "checks": [
+           "ALL"
           ]
          },
          "on": "checks against forced movement and being knocked Prone",
-         "duration": "one_minute"
+         "duration": "one_minute",
+         "hazards": [
+          "forced_movement",
+          "prone"
+         ]
         },
         {
          "type": "advantage",

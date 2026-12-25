@@ -117,10 +117,10 @@ def test_black_claw_step_climb_route_and_speed_cap(tmp_path, setup):
 def test_storm_step_paralyzed_during_triggering_action_commit_reload(tmp_path):
     """lock7-punishment-aegis, approved L7aegis2.review.md: no strike while Paralyzed."""
     combat, table, mid, send, commit = fixture(tmp_path, [STORM, "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow"],
-        foe_ac=0, bundle_transform=immobilize_on_action("Lightning Lash: Jolt", "paralyzed"))
+        foe_ac=0, bundle_transform=immobilize_on_action("Lightning Lash", "paralyzed"))
     before = combat._load_session(mid).engine.state.actors[OWNER].model_copy(deep=True)
     sequence = combat._load_session(mid).engine.state.event_sequence
-    cid = candidate(table, mid, "Lightning Lash: Jolt", FOE)
+    cid = candidate(table, mid, "Lightning Lash", FOE)
     answers, seen = [], []
     for _ in range(12):
         result = send(cid, answers)

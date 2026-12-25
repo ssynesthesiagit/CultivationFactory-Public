@@ -2506,8 +2506,11 @@
      "duration": "concentration",
      "rule": {
       "save_against": {
+       "mode": "ADVANTAGE",
        "against": [
-        "unwilling_spatial_transport"
+        "unwilling_spatial_transport",
+        "banishment",
+        "forced_transformation"
        ]
       }
      }

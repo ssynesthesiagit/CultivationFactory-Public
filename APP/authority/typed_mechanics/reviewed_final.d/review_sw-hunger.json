@@ -2012,7 +2012,9 @@
         }
        ]
       }
-     ]
+     ],
+     "obscured": "light",
+     "difficult": "hostile"
     }
    ],
    "options": null,
@@ -2804,7 +2806,7 @@
            "mark": "False Premise",
            "applies_to": "target",
            "duration": {
-            "kind": "one_minute"
+            "kind": "until_start_of_your_next_turn"
            }
           },
           {
@@ -2866,21 +2868,7 @@
     }
    ],
    "options": null,
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Illusion talents"
-    ],
-    "scope": "any_aspect_technique",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "Illusion",
-    "precondition": "",
-    "add_range_ft": 30,
-    "effects": []
-   },
+   "modifier": null,
    "activation": {
     "economy": "action",
     "trigger": null,

@@ -3,520 +3,159 @@
  "mechanics": {
   "TAL_LIGHTNING_LIGHTNING_LASH": {
    "text_sha256": "461de9ac49db726d336aba2c68f494f9b4c7f8f031c635addc692c0796fec176",
-   "effects": [],
-   "options": [
+   "effects": [
     {
-     "label": "Charge",
-     "effects": [
+     "type": "attack",
+     "attack_kind": "cultivation",
+     "object_target": "unattended",
+     "count": 1,
+     "on_hit": [
       {
-       "type": "attack",
-       "attack_kind": "cultivation",
-       "object_target": "unattended",
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "flat": 0,
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "instant",
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
+       "origin": "structure",
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         20,
+         4,
+         8
+        ]
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Lightning Lash",
+       "result": "hit",
        "count": 1,
-       "on_hit": [
+       "options": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-         "origin": "structure",
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           20,
-           4,
-           8
-          ]
+         "label": "Gain 1 Charge",
+         "effects": [
+          {
+           "type": "gain_resource",
+           "applies_to": "self",
+           "flat": 1,
+           "resource_id": "resource:named.thunder_charge",
+           "duration": "instant"
+          }
          ]
         },
         {
-         "type": "choose_effects",
-         "name": "Lightning Lash",
-         "result": "hit",
-         "count": 1,
-         "options": [
+         "label": "Conductive until the end of your next turn",
+         "effects": [
           {
-           "label": "Gain 1 Charge",
+           "type": "mark",
+           "mark": "Conductive",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      },
+      {
+       "type": "choose_effects",
+       "name": "Arc",
+       "result": "hit",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+         "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+         "costs": [
+          [
+           "resource:named.thunder_charge",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "hostile",
+           "exclude_first": true,
+           "range_from_user": false,
+           "within_ft_of_first": 10,
+           "within_ft_of_first_by_cl": [
+            [
+             1,
+             4,
+             10
+            ],
+            [
+             5,
+             9,
+             15
+            ],
+            [
+             10,
+             14,
+             20
+            ],
+            [
+             15,
+             20,
+             30
+            ]
+           ],
+           "prefer": "all_hostile",
            "effects": [
             {
-             "type": "gain_resource",
-             "applies_to": "self",
-             "flat": 1,
-             "resource_id": "resource:named.thunder_charge",
-             "duration": "instant"
-            }
-           ]
-          },
-          {
-           "label": "Conductive until the end of your next turn",
-           "effects": [
-            {
-             "type": "mark",
-             "mark": "Conductive",
+             "type": "damage",
              "applies_to": "target",
-             "duration": {
-              "kind": "until_end_of_your_next_turn"
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "type": "choose_effects",
-         "name": "Arc",
-         "result": "hit",
-         "count": 1,
-         "allow_decline": true,
-         "options": [
-          {
-           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
-           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
-           "costs": [
-            [
-             "resource:named.thunder_charge",
-             1
-            ]
-           ],
-           "effects": [
-            {
-             "type": "extra_targets",
-             "count": 1,
-             "who": "hostile",
-             "exclude_first": true,
-             "range_from_user": false,
-             "within_ft_of_first": 10,
-             "within_ft_of_first_by_cl": [
-              [
-               1,
-               4,
-               10
-              ],
-              [
-               5,
-               9,
-               15
-              ],
-              [
-               10,
-               14,
-               20
-              ],
-              [
-               15,
-               20,
-               30
-              ]
+             "damage_types": [
+              "lightning"
              ],
-             "prefer": "all_hostile",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "lightning"
-               ],
-               "formula": "pb"
-              }
-             ]
+             "formula": "pb"
             }
-           ]
+           ],
+           "mark_reach": {
+            "mark": "Conductive",
+            "ft": 10
+           }
           }
          ]
         }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-       "origin": "structure"
+       ]
       }
-     ]
-    },
-    {
-     "label": "Jolt",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation",
-       "object_target": "unattended",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-         "origin": "structure",
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           20,
-           4,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "choose_effects",
-         "name": "Arc",
-         "result": "hit",
-         "count": 1,
-         "allow_decline": true,
-         "options": [
-          {
-           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
-           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
-           "costs": [
-            [
-             "resource:named.thunder_charge",
-             1
-            ]
-           ],
-           "effects": [
-            {
-             "type": "extra_targets",
-             "count": 1,
-             "who": "hostile",
-             "exclude_first": true,
-             "range_from_user": false,
-             "within_ft_of_first": 10,
-             "within_ft_of_first_by_cl": [
-              [
-               1,
-               4,
-               10
-              ],
-              [
-               5,
-               9,
-               15
-              ],
-              [
-               10,
-               14,
-               20
-              ],
-              [
-               15,
-               20,
-               30
-              ]
-             ],
-             "prefer": "all_hostile",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "lightning"
-               ],
-               "formula": "pb"
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "Flash",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation",
-       "object_target": "unattended",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-         "origin": "structure",
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           20,
-           4,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "choose_effects",
-         "name": "Arc",
-         "result": "hit",
-         "count": 1,
-         "allow_decline": true,
-         "options": [
-          {
-           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
-           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
-           "costs": [
-            [
-             "resource:named.thunder_charge",
-             1
-            ]
-           ],
-           "effects": [
-            {
-             "type": "extra_targets",
-             "count": 1,
-             "who": "hostile",
-             "exclude_first": true,
-             "range_from_user": false,
-             "within_ft_of_first": 10,
-             "within_ft_of_first_by_cl": [
-              [
-               1,
-               4,
-               10
-              ],
-              [
-               5,
-               9,
-               15
-              ],
-              [
-               10,
-               14,
-               20
-              ],
-              [
-               15,
-               20,
-               30
-              ]
-             ],
-             "prefer": "all_hostile",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "lightning"
-               ],
-               "formula": "pb"
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-       "origin": "structure"
-      }
-     ]
-    },
-    {
-     "label": "Arc",
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation",
-       "object_target": "unattended",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "flat": 0,
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "lightning"
-         ],
-         "duration": "instant",
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-         "origin": "structure",
-         "dice_by_cl": [
-          [
-           1,
-           4,
-           1,
-           8
-          ],
-          [
-           5,
-           9,
-           2,
-           8
-          ],
-          [
-           10,
-           14,
-           3,
-           8
-          ],
-          [
-           15,
-           20,
-           4,
-           8
-          ]
-         ]
-        },
-        {
-         "type": "choose_effects",
-         "name": "Arc",
-         "result": "hit",
-         "count": 1,
-         "allow_decline": true,
-         "options": [
-          {
-           "label": "Spend 1 Charge: arc PB lightning to one other enemy",
-           "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
-           "costs": [
-            [
-             "resource:named.thunder_charge",
-             1
-            ]
-           ],
-           "effects": [
-            {
-             "type": "extra_targets",
-             "count": 1,
-             "who": "hostile",
-             "exclude_first": true,
-             "range_from_user": false,
-             "within_ft_of_first": 10,
-             "within_ft_of_first_by_cl": [
-              [
-               1,
-               4,
-               10
-              ],
-              [
-               5,
-               9,
-               15
-              ],
-              [
-               10,
-               14,
-               20
-              ],
-              [
-               15,
-               20,
-               30
-              ]
-             ],
-             "prefer": "all_hostile",
-             "effects": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "lightning"
-               ],
-               "formula": "pb"
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ],
-       "on_miss": [],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
-       "origin": "structure"
-      }
-     ]
+     ],
+     "on_miss": [],
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:37",
+     "origin": "structure"
     }
    ],
    "activation": {
@@ -926,7 +565,7 @@
      "type": "ac_bonus",
      "applies_to": "self",
      "flat": 2,
-     "duration": "instant"
+     "duration": "triggering_attack"
     },
     {
      "type": "damage",
@@ -1030,7 +669,11 @@
           "lightning"
          ]
         }
-       ]
+       ],
+       "mark_reach": {
+        "mark": "Conductive",
+        "ft": 10
+       }
       }
      ],
      "on": "enemy",
@@ -1423,7 +1066,11 @@
          ],
          "formula": "pb"
         }
-       ]
+       ],
+       "mark_reach": {
+        "mark": "Conductive",
+        "ft": 10
+       }
       }
      ]
     },

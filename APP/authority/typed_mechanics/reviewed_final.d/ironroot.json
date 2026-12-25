@@ -2513,7 +2513,9 @@
       "where": {
        "answered_with": [
         "SHIELD_BASE_ACTIVE_DEFENSE",
-        "TAL_SHIELD_COVER_ALLY"
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "melee": true,
        "weapon": true
@@ -2524,7 +2526,9 @@
       "where": {
        "answered_with": [
         "SHIELD_BASE_ACTIVE_DEFENSE",
-        "TAL_SHIELD_COVER_ALLY"
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "melee": true,
        "weapon": true

@@ -7,7 +7,7 @@ it is not saved on modifiers and never changes their historical wire shape.
 from contextlib import contextmanager
 
 TOKENS = frozenset({'ADVANTAGE', 'DISADVANTAGE', 'ADVANTAGE:flanking', 'ADVANTAGE:unseen', 'DISADVANTAGE:invisible',
-                    'DISADVANTAGE:blinded', 'DISADVANTAGE:obscured', 'DISADVANTAGE:prone',
+                    'DISADVANTAGE:blinded', 'DISADVANTAGE:obscured', 'DISADVANTAGE:dark', 'DISADVANTAGE:prone',
                     'DISADVANTAGE:long_range', 'DISADVANTAGE:weather',
                     'DISADVANTAGE:close',  # a ranged attack beside an enemy
                     'ADVANTAGE:hindered'})  # the target is Prone, Grappled or Restrained
@@ -193,6 +193,10 @@ def geometry_modes(engine, actor, target, ranged, *, provenance=None):
     sight = (provenance or {}).get('_obscuration')
     if sight is None:
         sight = zones.attack_modes(engine, actor, target)
+    if ('DISADVANTAGE' in sight
+            and 'DISADVANTAGE:dark' in removed(engine, actor, target, ranged, roll_attack(engine, actor, target))
+            and 'DISADVANTAGE' not in zones.attack_modes(engine, actor, target, lit=True)):  # only dim light or darkness
+        sight = tuple(mode for mode in sight if mode != 'DISADVANTAGE')
     result = [(mode, 'obscured' if mode == 'DISADVANTAGE' else 'unseen', None) for mode in sight]
     if ranged is True:
         result.extend((mode, '', reason) for mode, reason in crossing_modes(engine, actor, target))

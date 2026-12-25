@@ -121,6 +121,8 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
     if aspects:
         bases = [k for k, m in mods.items() if m.get("aspect_id") in aspects and m.get("kind") == "base_ability"]
         out["aspects_and_talents"] = {"aspect_record_ids": aspects, "learned_talent_record_ids": talents, "automatic_aspect_component_record_ids": bases}
+        if "tianxia.aspect.weather" in aspects:  # a sheet here knows every Weather Sign
+            out["aspects_and_talents"]["weather_signs"] = ["wind", "rain", "cold", "heat", "dry", "thunder"]
     if kit:
         out["equipment"] = [kit]
     if forged:

@@ -43,7 +43,6 @@ Inert for creatures without labels and for abilities without these rows. Stored 
 ``once_per_turn`` key (a bool), cleared with the user's turn flags. Owned ``unarmed_kind_bonus`` rows instead
 store a round/current-actor string: their limit applies separately on each creature's turn, including reactions.
 """
-import copy
 import dataclasses
 from collections.abc import Mapping
 from typing import Any
@@ -84,32 +83,6 @@ def has_type(actor: Any, label: str) -> bool:
     """Case-insensitive exact printed-label query; no inferred classifications."""
     wanted = ' '.join(label.split()).casefold()
     return any(value.casefold() == wanted for value in types_for(actor))
-
-
-def compile_target_types(action: Any, info: dict[str, Any]) -> Any | None:
-    typed = (action.parameters or {}).get('typed') or {}
-    source = typed.get('source')
-    if source not in info['owned_ids']:
-        return None
-    target = ((info.get('mechanics') or {}).get(source) or {}).get('target') or {}
-    if not isinstance(target, dict) or not target.get('creature_types_any'):
-        return None
-    parameters = copy.deepcopy(action.parameters)
-    parameters['typed']['target'] = copy.deepcopy(target)
-    return action.model_copy(update={'parameters': parameters})
-
-
-def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    if action is None or action.owner_id != actor.entity_id:
-        return None
-    groups = (((action.parameters or {}).get('typed') or {}).get('target') or {}).get('creature_types_any')
-    if not groups:
-        return None
-    for identity in candidate.target_ids:
-        target = engine.state.actors.get(identity)
-        if target is None or not any(group and all(matches(target, label, actor) for label in group) for group in groups):
-            return False
-    return None
 
 
 UNCLEAN = ("undead", "demon", "fiend", "corrupted spirit", "possession entity", "possessed", "possessing", "unclean")
@@ -276,15 +249,15 @@ def for_kind(ctx: Any, effect: dict[str, Any], subject: Any, amount: int) -> int
     return amount * row.get("times", 1)
 
 
-def _fits(engine: Any, subject: Any, wanted: Any) -> bool:
+def _fits(engine: Any, actor: Any, subject: Any, wanted: Any) -> bool:
     from .ability_checks import ability_modifier
 
     kinds, instinct = (wanted["kinds"], wanted.get("instinct")) if isinstance(wanted, dict) else (wanted, False)
-    return matches(subject, kinds) and not (instinct and ability_modifier(subject, "INT", engine=engine) > -3)
+    return matches(subject, kinds, actor) and not (instinct and ability_modifier(subject, "INT", engine=engine) > -3)
 
 
 def _blocked(engine: Any, actor: Any, row: Any, subjects: list[Any]) -> bool:
-    if isinstance(row, dict) and row.get("only_kind") and subjects and all(not _fits(engine, subject, row["only_kind"]) for subject in subjects):
+    if isinstance(row, dict) and row.get("only_kind") and subjects and all(not _fits(engine, actor, subject, row["only_kind"]) for subject in subjects):
         return True
     gate = row.get("unless_kind") if isinstance(row, dict) else None
     if not isinstance(gate, dict) or not subjects:

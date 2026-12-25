@@ -58,7 +58,8 @@
      "Dirty Trick",
      "Steal"
     ],
-    "when": "use"
+    "when": "use",
+    "economy": "bonus_action"
    },
    "activation": {
     "economy": "passive",

@@ -140,10 +140,8 @@ def test_delivery_technique_is_hidden_when_its_bow_has_explicitly_zero_arrows(tm
     combat, table, match_id = table_fight(tmp_path, talents, cl=11, kit=zero)
     before = combat._load_session(match_id)
     technique = next(row for row in before.engine.action_catalog.values()
-                     if "thousand_spark_volley" in row.source_definition_id.lower())
-    assert technique.parameters["typed"].get("delivered_by")
-    assert not any("thousand_spark_volley" in group["source_definition_id"].lower()
-                   for group in table.state(match_id)["menu"]["actions"])
+                     if "thousand_spark_volley" in row.source_definition_id.lower() and row.parameters["typed"].get("delivered_by"))
+    assert not any(group["label"].startswith("Thousand-Spark Volley: Weapon attack") for group in table.state(match_id)["menu"]["actions"])
     loaded = combat._load_session(match_id)
     assert not any(event.source_definition_id == technique.source_definition_id
                    and event.event_type in {"RESOURCE_SPENT", "ACTION_DECLARED"} for event in loaded.engine.events)

@@ -867,11 +867,10 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": [
-        "puppet_theater",
-        "thousand_puppets",
-        "thousand_puppets"
-       ]
+       "second_while": {
+        "puppet_theater": 1,
+        "thousand_puppets": 2
+       }
       },
       {
        "type": "response_use",
@@ -949,11 +948,10 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": [
-        "puppet_theater",
-        "thousand_puppets",
-        "thousand_puppets"
-       ]
+       "second_while": {
+        "puppet_theater": 1,
+        "thousand_puppets": 2
+       }
       },
       {
        "type": "response_use",
@@ -1002,11 +1000,10 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": [
-        "puppet_theater",
-        "thousand_puppets",
-        "thousand_puppets"
-       ]
+       "second_while": {
+        "puppet_theater": 1,
+        "thousand_puppets": 2
+       }
       },
       {
        "type": "response_use",

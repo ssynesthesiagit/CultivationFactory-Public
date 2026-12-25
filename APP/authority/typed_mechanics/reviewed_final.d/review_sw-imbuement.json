@@ -639,23 +639,7 @@
      ]
     }
    ],
-   "modifier": {
-    "schema": "TianxiaFoundry.TypedModifier.v1",
-    "source": "model_v2",
-    "targets": [
-     "Place Mandate",
-     "Fray Mandate",
-     "Counter-Mandate"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": false,
-    "limit": "none",
-    "group": "",
-    "precondition": "",
-    "effects": [],
-    "add_range_ft": 90
-   },
+   "modifier": null,
    "activation": {
     "economy": "bonus_action",
     "trigger": null,
@@ -704,6 +688,17 @@
         "count": 1
        }
       ]
+     }
+    },
+    {
+     "of": [
+      "IMBUEMENT_BASE_COUNTER_MANDATE"
+     ],
+     "set": {
+      "range": {
+       "kind": "feet",
+       "feet": 120
+      }
      }
     }
    ],

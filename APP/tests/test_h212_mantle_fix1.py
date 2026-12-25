@@ -67,7 +67,7 @@ def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike)
     assert any(m.target_field == "typed_on_hit" for m in engine.state.actors[OWNER].modifiers.values())
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
-    settle(table, mid, candidate(combat, mid, "Lightning Lash: Jolt", target=FOE).candidate_id)
+    settle(table, mid, candidate(combat, mid, "Lightning Lash", target=FOE).candidate_id)
     assert len(mantle_rolls(combat._load_session(mid).engine)) == 1, "a Lightning Lash hit carries the Mantle bonus"
     turn(table, mid, FOE)
     turn(table, mid, OWNER)

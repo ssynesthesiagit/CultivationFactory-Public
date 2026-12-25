@@ -201,7 +201,27 @@
     "economy": "reaction",
     "trigger": "A creature within reach hits you with a melee attack, Grapples you, or begins its turn Grappling you.",
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "trigger_reading": [
+     {
+      "kind": "hit",
+      "melee_only": true,
+      "source_within_reach": true
+     },
+     {
+      "kind": "condition_gained",
+      "conditions": [
+       "grappled"
+      ]
+     },
+     {
+      "kind": "creature_turn_start",
+      "where": {
+       "actor": "grappling",
+       "self": "grappled"
+      }
+     }
+    ]
    },
    "header_economy": true,
    "cost": [
@@ -252,6 +272,14 @@
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3643"
       },
       {
+       "type": "mark",
+       "mark": "Thorn Wound",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
        "type": "unless_grappling_user",
        "effects": [
         {
@@ -285,7 +313,8 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "85d577bab422e2bed2bf7869ef9ac294d9addfb070501b5109e3cc7a9be4c016",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "after": "condition_applied"
   },
   "tianxia.subpath.body.black_thorn_demon_body.feature.impaling_garden": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -371,6 +400,14 @@
         "kind": "until_start_of_next_turn"
        },
        "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:3656"
+      },
+      {
+       "type": "mark",
+       "mark": "Thorn Wound",
+       "applies_to": "creatures_in_area",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
       }
      ],
      "on_success": [
@@ -3779,7 +3816,7 @@
          "applies_to": "target",
          "harmful": true,
          "duration": {
-          "kind": "until_start_of_next_turn"
+          "kind": "until_start_of_its_next_turn"
          }
         },
         {
@@ -3813,7 +3850,7 @@
              "ignore_difficult": true
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -8738,7 +8775,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -8801,7 +8838,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -11798,7 +11835,9 @@
      },
      {
       "kind": "enters_range",
-      "range_ft": 5
+      "range_ft": 5,
+      "self_only": true,
+      "at_step": true
      }
     ]
    },

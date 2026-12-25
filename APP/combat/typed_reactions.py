@@ -277,7 +277,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                     continue
                 if ("unarmored" in needs and armor) or ("no_heavy_armor" in needs and armor == "heavy"):
                     continue  # "while benefiting from Unarmored Defense" / "not wearing Heavy armor"
-                if ("armored" in needs and not armor) or ("medium_or_heavy_armor" in needs and armor not in ("medium", "heavy")) \
+                if ("armored" in needs and not armor) or ("armored_or_shielded" in needs and not (armor or shield)) or ("medium_or_heavy_armor" in needs and armor not in ("medium", "heavy")) \
                         or ("no_shield" in needs and shield):
                     continue  # "while wearing armor", "medium or heavy armor", "not wielding a Shield" (owner 2026-09-28)
                 passives.append({**row, "kind": str(entry.get("kind") or "resistance"),
@@ -1109,7 +1109,7 @@ def additional_defenses(engine, target, damage_type, source_definition_id, sourc
     return rows
 
 
-def immunity_as_resistance(engine, typed, target, kind, source_actor_id):
+def immunity_as_resistance(engine, typed, target, kind, source_actor_id, source_id):
     """Whether Immunity to this damage counts as Resistance: the damaging ability says so on its
     ``ignore_resistance`` row, a condition on the target does (rule ``immunity_as_resistance``: true, or
     the damage types it is about), or all damage of this type
@@ -1118,7 +1118,7 @@ def immunity_as_resistance(engine, typed, target, kind, source_actor_id):
 
     source = engine.state.actors.get(source_actor_id)
     if source is not None and any(row.get("immunity_as_resistance") and kind in row["damage_types"]
-                                  for row in attack_defenses(engine, source, target, "ignore_resistance", typed, typed.get("source"))):
+                                  for row in attack_defenses(engine, source, target, "ignore_resistance", typed, typed.get("source") or source_id)):
         return True
     return any(row.get("type") == "ignore_resistance" and row.get("immunity_as_resistance")
                and kind in [str(t).upper() for t in row.get("damage_types") or []] for row in _walk_effects(typed.get("effects") or [])) \
@@ -1182,7 +1182,7 @@ def _defenses(engine: Any, target: Any, damage_type: str, source_definition_id: 
                          or (row.get('immune_below_cl') and 0 < source_cl < row['immune_below_cl'])]
     immune = bool(immunity_modifiers or immunity_features) and not any(kind in rule.get("immunity_lost", ()) for rule in condition_rules(target))
     # Immunity that counts as Resistance cannot be ignored like an ordinary Resistance.
-    as_resistance = immune and immunity_as_resistance(engine, typed, target, kind, source_actor_id)
+    as_resistance = immune and immunity_as_resistance(engine, typed, target, kind, source_actor_id, source_definition_id)
     immune = immune and not as_resistance
     # Next-instance Resistance is one source-owned group, possibly covering several
     # damage types. Queries remain pure; defend consumes all types in a matching
@@ -2233,6 +2233,8 @@ def _attack_ok(engine: Any, owner: Any, row: dict[str, Any], attacker: Any, targ
         return False
     if not answerable(engine, owner, attacker, spec, row):
         return False
+    if row.get("effects") and not _attack_ac(spec, row):
+        return False  # its AC is all it has to give
     return _generic_kind_ok(row, ranged=ranged, melee=not ranged) and (not row.get("where") or fits(
         engine, owner, row["where"], {"actor": attacker, "subject": target, "source_id": spec.get("source_definition_id"), "ranged": ranged}))
 
@@ -2566,7 +2568,8 @@ def attack_reaches(engine: Any, reactor: Any, other: Any | None, effect: dict[st
         limit = int(range_ft or 60)
     else:
         from .attack_reach import maximum
-        limit = maximum(engine, reactor, action, base=action.reach_ft or 5, reaction=True)
+        limit = maximum(engine, reactor, action, base=action.reach_ft or 5, reaction=True,
+                        opportunity=getattr(engine, "_typed_oa_attacker", None) == reactor.entity_id)
     from .action_geometry import distance
 
     return distance(engine, reactor, other) <= limit
@@ -3037,6 +3040,13 @@ def _keep_ac(engine: Any, subject: Any, row: dict[str, Any], amount: int) -> Non
                              expires_on=token("start", subject.entity_id, subject.turns_started + turns) if turns else "START_OF_SELF_NEXT_TURN")
 
 
+def _attack_ac(spec: dict[str, Any], row: dict[str, Any]) -> list[Any]:
+    """The row's effects that count against this attack: one that ignores "AC-boosting reactions" leaves out their AC
+    and what follows the miss."""
+    effects = row.get("effects") or []
+    return [e for e in effects if e.get("type") != "ac_bonus" and not _miss_dependent(e)] if spec.get("ignores_ac_reactions") else effects
+
+
 def _state_effects(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     """A reaction's effects, with what stands under "if_state" laid open for the state the reactor is in."""
     from .typed_executor import state_holds
@@ -3210,7 +3220,7 @@ def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any
                     continue
                 penalty_effects = [e for e in row.get("effects") or []
                                    if isinstance(e, dict) and e.get("type") == "attack_modifier" and e.get("applies_to") == "attacker"]
-                ac_amount = sum(_ac_amount(engine, bystander, row, e) for e in row.get("effects") or []
+                ac_amount = sum(_ac_amount(engine, bystander, row, e) for e in _attack_ac(spec, row)
                                 if isinstance(e, dict) and e.get("type") == "ac_bonus")
                 penalty = sum(_generic_amount(engine, bystander, row, e) for e in penalty_effects)
                 reduction_effects = [e for e in row.get("effects") or [] if isinstance(e, dict)
@@ -3414,7 +3424,7 @@ def _on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any]
             # the way ac_bonus is (engine._add_modifier below).
             penalty_effects = [e for e in row.get("effects") or []
                                if isinstance(e, dict) and e.get("type") == "attack_modifier" and e.get("applies_to") == "attacker"]
-            for effect in row.get("effects") or []:
+            for effect in _attack_ac(spec, row):
                 if isinstance(effect, dict) and effect.get("type") == "ac_bonus":
                     ac_amount += _ac_amount(engine, target, row, effect)
             penalty = sum(_generic_amount(engine, target, row, e) for e in penalty_effects)
@@ -4304,7 +4314,7 @@ def _save_damage_scale_effect(row: dict[str, Any]) -> dict[str, Any] | None:
     """The row's ``save_damage_scale`` effect (OLDDATAODFORM1): a printed
     "take 0 damage on a success, half on a failure" answer to your own saving
     throw. ``on_success``/``on_failure`` each name the triggering effect's
-    damage after this save: "none", "half" or "full" (the ordinary outcome). ``flat_by_cl`` adds to the save;
+    damage after this save: "none", "half" or "full" (the ordinary outcome). ``shield_bonus`` adds the Shield Bonus to the save;
     ``behind_face``: it also covers every ally its owner's Shield Face protects from this; ``then`` runs on a success."""
     return next((e for e in row.get("effects") or [] if isinstance(e, dict)
                  and e.get("type") == "save_damage_scale"
@@ -4365,7 +4375,8 @@ def _offer_save_damage_scale(engine: Any, target: Any, ability: str, source_id: 
                 if not _spend_generic(engine, owner, row):
                     continue
                 spend_reaction(engine, owner, row)
-                bonus = next((amount for low, high, amount in scale.get("flat_by_cl") or [] if low <= row["numbers"]["cl"] <= high), 0)
+                from .armour import shield_bonus_earning
+                bonus = shield_bonus_earning(engine, owner) if scale.get("shield_bonus") else 0
                 receipt = {"feature_id": row["feature_id"], "on_success": str(scale["on_success"]), "on_failure": str(scale["on_failure"]),
                            "bonus": bonus, "row": row, "then": scale.get("then")}
                 receipts[(target.entity_id, source_id)] = receipt
@@ -5610,6 +5621,7 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
         on_own_event(engine, roller, other, "own_d20_fail", accept=lambda row: _roll_limits_ok(row, roll_kind, ability, conditions))
     elif roll_kind == "save":
         on_own_event(engine, roller, other, "own_save_succeeded", against=conditions, ability=ability,
+                     damage_type=next((tag[len("damage:"):] for tag in sorted(conditions) if tag.startswith("damage:")), None),
                      accept=lambda row: _roll_limits_ok({**row, "rolls": []}, "save", ability, conditions))
 
 
@@ -5742,11 +5754,15 @@ def on_technique_start(engine: Any, actor: Any, targets: list[Any], typed: dict[
     those out) or the actor's own targeting choices beyond what typed_executor already resolved."""
     # EVENTSEAM2: on_event rows hear the technique itself (no Reaction spent); the Reaction offers follow.
     from . import speech, suppression, zones
+    from .typed_executor import help_barred
 
     pending = (getattr(engine, "_typed_pending_technique", None) or {}).get("context")
     on_event(engine, {"kind": "technique_used", "actor": actor, "subject": actor, "typed": typed,
                       "source_id": typed.get("option_of") or typed.get("source"),
                       "via": pending.source if pending is not None else None})
+    for target in targets:
+        if target is not None and help_barred(engine, actor, target):
+            on_event(engine, {"kind": "aid_barred", "actor": actor, "subject": target, "source_id": typed.get("option_of") or typed.get("source")})
     zones.on_moment(engine, actor, "technique")
     suppression.technique_starts(engine, actor, targets, typed)
     if speech.stifled(engine, actor, typed):
@@ -5860,10 +5876,11 @@ def anchor_holds(engine: Any, holder: Any, source: Any, what: str) -> bool:
     return False
 
 
-def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft: int) -> int:
+def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft: int, *, moved: bool = False) -> int:
     """Checkpoint FORCED_MOVEMENT: before a typed push or pull moves ``mover``, its own forced_moved reaction (and a "you or an ally" row), then
     a Factory ally's ally_forced_moved reaction within its range, may answer. Each reactor answers once; a forced_movement
-    effect reduces the distance, every other effect runs. Returns the distance left."""
+    effect reduces the distance, every other effect runs. Returns the distance left. ``moved``: asked again once the move is
+    over, for a Reaction that answers then ("after the triggering effect resolves", after: "event")."""
     _expire_marks(engine)
     typed = getattr(engine, "typed_actor_ids", set())
     if unmoored(mover):
@@ -5872,19 +5889,22 @@ def on_forced_movement(engine: Any, mover: Any, source: Any | None, distance_ft:
     from .event_filters import fits
     from .source_compilation import forced_distance as standing_forced_cut
 
-    # a standing cut, no Reaction (rider lane 9: Mountain-Rooted Rim's "reduce forced movement ... by 10 feet")
-    remaining = max(0, remaining - int(standing_forced_cut(engine, mover, source, remaining) or 0))
-    if distance_ft and not remaining:
-        on_own_event(engine, mover, source, "push_stopped")
-    if source is not None and source is not mover:
-        if anchor_holds(engine, mover, source, "moved") or _stands_fast(engine, mover, source):
-            return 0
+    if not moved:
+        # a standing cut, no Reaction (rider lane 9: Mountain-Rooted Rim's "reduce forced movement ... by 10 feet")
+        remaining = max(0, remaining - int(standing_forced_cut(engine, mover, source, remaining) or 0))
+        if distance_ft and not remaining:
+            on_own_event(engine, mover, source, "push_stopped")
+        if source is not None and source is not mover:
+            if anchor_holds(engine, mover, source, "moved") or _stands_fast(engine, mover, source):
+                return 0
     offers = [(mover, "forced_moved")] if mover.entity_id in typed else []
     offers += [(other, "ally_forced_moved") for other in _ally_candidates(engine, mover)]
     for reactor, kind in offers:
         if remaining <= 0:
             break
         for row in _ordered_generic_rows(engine, reactor.entity_id, kind):
+            if (row.get("after") == "event") != moved:
+                continue
             try:
                 ally = kind == "ally_forced_moved"
                 if ally and not _ally_row_ok(engine, reactor, source, mover, row):

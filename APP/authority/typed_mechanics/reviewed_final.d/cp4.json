@@ -47,12 +47,7 @@
      "label": "A construct",
      "target": {
       "kind": "enemy",
-      "text": "One construct",
-      "creature_types_any": [
-       [
-        "construct"
-       ]
-      ]
+      "text": "One construct"
      },
      "effects": [
       {
@@ -64,6 +59,9 @@
        },
        "damage_types": [
         "lightning"
+       ],
+       "only_kind": [
+        "construct"
        ]
       }
      ]
@@ -1084,7 +1082,7 @@
      "type": "gain_resource",
      "applies_to": "target",
      "flat": 1,
-     "resource_id": "resource:core.qi",
+     "resource_id": "cp",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:116"
     },
     {

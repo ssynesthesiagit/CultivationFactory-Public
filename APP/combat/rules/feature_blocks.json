@@ -733,6 +733,9 @@
      "kind": "resistance",
      "damage_types": [
       "LIGHTNING"
+     ],
+     "requires": [
+      "unarmored"
      ]
     }
    ]
@@ -786,6 +789,22 @@
      "block": "object_damage",
      "on": "attack",
      "weapon": "unarmed",
+     "needs_any": [
+      "unattended",
+      "temporary_barrier",
+      "cart",
+      "structure",
+      "formation_anchor"
+     ],
+     "multiplier": 2,
+     "once_per_turn": true,
+     "needs_condition": "condition:typed.state.edge_form",
+     "label": "Folded Edge"
+    },
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "melee",
      "needs_any": [
       "unattended",
       "temporary_barrier",

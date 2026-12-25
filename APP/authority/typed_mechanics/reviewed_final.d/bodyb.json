@@ -1339,102 +1339,17 @@
      "of": [
       "MUSIC_BASE_KEEP_THE_MEASURE"
      ],
-     "set": {
-      "options": [
+     "zone": {
+      "inside": [
        {
-        "label": "March",
-        "effects": [
+        "id": "battle_cadence",
+        "who": "ally",
+        "name": "Battle Cadence",
+        "modifiers": [
          {
-          "type": "state",
-          "name": "keep_the_measure",
-          "applies_to": "self",
-          "duration": "one_minute",
-          "ends_if_incapacitated": true
-         },
-         {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "follows_owner": true,
-          "duration": "one_minute",
-          "triggers": [
-           {
-            "on": [
-             "start"
-            ],
-            "who": "ally",
-            "name": "March",
-            "effects": [
-             {
-              "type": "roll_modifier",
-              "applies_to": "target",
-              "roll": "attack",
-              "amount": 1,
-              "consume": "next",
-              "duration": "until_end_of_current_turn"
-             }
-            ]
-           }
-          ],
-          "inside": [
-           {
-            "id": "march",
-            "who": "ally",
-            "name": "Keep the Measure: March",
-            "reading": "Allies gain +15 ft Speed and +1 to hit on their first attack each turn.",
-            "modifiers": [
-             {
-              "field": "speed_ft",
-              "operation": "ADD",
-              "value": 15
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "label": "Calm",
-        "effects": [
-         {
-          "type": "state",
-          "name": "keep_the_measure",
-          "applies_to": "self",
-          "duration": "one_minute",
-          "ends_if_incapacitated": true
-         },
-         {
-          "type": "zone",
-          "applies_to": "creatures_in_area",
-          "follows_owner": true,
-          "duration": "one_minute",
-          "triggers": [],
-          "inside": [
-           {
-            "id": "calm",
-            "who": "ally",
-            "name": "Keep the Measure: Calm",
-            "reading": "Allies gain +1 to saving throws against Frightened and Charmed, and to keep Concentration.",
-            "rule": {
-             "save_bonus": {
-              "bonus": 1,
-              "abilities": [],
-              "against": [
-               "frightened",
-               "charmed",
-               "concentration"
-              ]
-             }
-            },
-            "modifiers": [
-             {
-              "field": "speed_ft",
-              "operation": "ADD",
-              "value": 10
-             }
-            ]
-           }
-          ]
+          "field": "speed_ft",
+          "operation": "ADD",
+          "value": 10
          }
         ]
        }

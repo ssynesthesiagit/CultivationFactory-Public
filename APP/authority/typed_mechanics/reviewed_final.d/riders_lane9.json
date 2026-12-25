@@ -3663,7 +3663,29 @@
    "effects": [
     {
      "type": "negate_attack",
-     "contest": "check"
+     "contest": "check",
+     "on_success": [
+      {
+       "type": "choose_effects",
+       "name": "Reflecting Gate",
+       "count": 1,
+       "options": [
+        {
+         "label": "Negate it",
+         "effects": []
+        },
+        {
+         "label": "Redirect it to another target",
+         "effects": [
+          {
+           "type": "redirect_hit",
+           "range_ft": "attack"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -5246,7 +5268,7 @@
    },
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -6706,7 +6728,6 @@
        "amount": 1
       }
      ],
-     "while": "recluse_at_court_incarnation",
      "effects": [
       {
        "type": "with_reaction",
@@ -9478,6 +9499,14 @@
          ]
         }
        }
+      },
+      {
+       "type": "mark",
+       "mark": "False Premise",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       }
       }
      ],
      "on_success": [],
@@ -9730,18 +9759,7 @@
      "ability": "dex",
      "on_success": "none",
      "on_failure": "full",
-     "flat_by_cl": [
-      [
-       1,
-       10,
-       2
-      ],
-      [
-       11,
-       20,
-       3
-      ]
-     ]
+     "shield_bonus": true
     }
    ],
    "modifier": null,
@@ -10091,7 +10109,9 @@
      "by_within_ft": 30,
      "answered_with": [
       "SHIELD_BASE_ACTIVE_DEFENSE",
-      "TAL_SHIELD_COVER_ALLY"
+      "TAL_SHIELD_COVER_ALLY",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+      "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
      ],
      "while": "court_of_turning_faces",
      "effects": [
@@ -10209,7 +10229,8 @@
       ]
      ],
      "formula": "none",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:46"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/62_shield.md:46",
+     "duration": "triggering_attack"
     }
    ],
    "modifier": null,
@@ -10234,7 +10255,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "after": "roll"
   },
   "tianxia.talent.shield.extensive_defense_focus_no_action": {
    "text_sha256": "392c9bd8fa9dbcd994f2572d7f48e52a6162782fb56c6c69301e61e3cbce1d6a",
@@ -10829,7 +10851,9 @@
       "where": {
        "answered_with": [
         "SHIELD_BASE_ACTIVE_DEFENSE",
-        "TAL_SHIELD_COVER_ALLY"
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "melee": false,
        "weapon": true
@@ -10840,7 +10864,9 @@
       "where": {
        "answered_with": [
         "SHIELD_BASE_ACTIVE_DEFENSE",
-        "TAL_SHIELD_COVER_ALLY"
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "melee": false,
        "weapon": true
@@ -10921,7 +10947,9 @@
      "watcher": "any_creature",
      "answered_with": [
       "SHIELD_BASE_ACTIVE_DEFENSE",
-      "TAL_SHIELD_COVER_ALLY"
+      "TAL_SHIELD_COVER_ALLY",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+      "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
      ],
      "limit": "once_per_round",
      "once_group": "second_answer"
@@ -10943,7 +10971,9 @@
      "watcher": "any_creature",
      "answered_with": [
       "SHIELD_BASE_ACTIVE_DEFENSE",
-      "TAL_SHIELD_COVER_ALLY"
+      "TAL_SHIELD_COVER_ALLY",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+      "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
      ],
      "limit": "once_per_round",
      "once_group": "second_answer"
@@ -11091,7 +11121,10 @@
       "kind": "missed",
       "where": {
        "answered_with": [
-        "SHIELD_BASE_ACTIVE_DEFENSE"
+        "SHIELD_BASE_ACTIVE_DEFENSE",
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "by_within_ft": 5
       }
@@ -11100,7 +11133,10 @@
       "kind": "ally_missed",
       "where": {
        "answered_with": [
-        "SHIELD_BASE_ACTIVE_DEFENSE"
+        "SHIELD_BASE_ACTIVE_DEFENSE",
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "by_within_ft": 5
       }
@@ -14197,7 +14233,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "on_success": [
@@ -14268,7 +14304,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "on_success": [
@@ -14346,7 +14382,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "on_success": [
@@ -14431,7 +14467,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "on_success": [
@@ -14886,10 +14922,19 @@
        "label": "Two boons: AC and soak",
        "effects": [
         {
-         "type": "ac_bonus",
-         "applies_to": "self",
-         "flat": 1,
-         "duration": "one_minute"
+         "type": "if_target_state",
+         "of": "self",
+         "states": [
+          "not heavy_armor"
+         ],
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "one_minute"
+          }
+         ]
         },
         {
          "type": "damage_reduction",
@@ -14909,10 +14954,19 @@
        "label": "Two boons: AC and mark",
        "effects": [
         {
-         "type": "ac_bonus",
-         "applies_to": "self",
-         "flat": 1,
-         "duration": "one_minute"
+         "type": "if_target_state",
+         "of": "self",
+         "states": [
+          "not heavy_armor"
+         ],
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "one_minute"
+          }
+         ]
         },
         {
          "type": "state",

@@ -2863,7 +2863,7 @@
      "type": "general_flight",
      "applies_to": "self",
      "speed_ft": "walk",
-     "hover": true,
+     "hover": false,
      "duration": {
       "kind": "rounds",
       "amount": 1
@@ -3497,7 +3497,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           },

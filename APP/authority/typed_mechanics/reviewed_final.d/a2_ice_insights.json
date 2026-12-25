@@ -275,6 +275,18 @@
           "resource_id": "resource:core.qi",
           "amount": 2
          }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 2
+         }
         ]
        ],
        "effects": [

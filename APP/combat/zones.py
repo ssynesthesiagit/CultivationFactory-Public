@@ -1746,7 +1746,11 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     # What an area does to a creature is one general kind of delivery (a standing area, named by its
     # zone id), so a printed "damage from an environmental hazard" limit can tell an area from a
     # creature's own attack. Transient and restored; combat/ext/damage_context.py.
-    with damage_context.delivering(engine, typed["source"], hazard=damage_context.AREA, area=zone.zone_id):
+    # A blow the area itself strikes (a trap's dart) starts from the area: its reach and cover are measured from there.
+    from .action_geometry import _area_origin, activate
+    strikes = any(effect.get("type") == "attack" for effect in typed["effects"])
+    with damage_context.delivering(engine, typed["source"], hazard=damage_context.AREA, area=zone.zone_id), \
+            activate(engine, owner, ctx.source, {**_area_origin(zone, None), "fixed": 1} if strikes else None, action=action):
         from . import typed_executor
         typed_executor.run_effects(ctx, typed["effects"])
     if zone.trigger_profile.get("trap"):
@@ -1955,12 +1959,13 @@ def attack_mode(engine: Any, attacker: ActorState, target: ActorState) -> str | 
     return modes[0] if len(modes) == 1 else None
 
 
-def attack_modes(engine: Any, attacker: ActorState, target: ActorState) -> tuple[str, ...]:
+def attack_modes(engine: Any, attacker: ActorState, target: ActorState, *, lit: bool = False) -> tuple[str, ...]:
     """Pure uncancelled obscuration contributions for selective removal.
 
     Being unable to see the target and being unseen by it are independent. Keep
     both until the native removal policy runs; attack_mode retains the original
     combined result for callers that do not remove individual contributions.
+    ``lit`` answers as if the map's light let everyone see (areas and walls still count).
     """
     from . import lighting
 
@@ -1978,7 +1983,7 @@ def attack_modes(engine: Any, attacker: ActorState, target: ActorState) -> tuple
     # its own direction only: the attacker's sense lets it see the target; the target's sense does not help it.
     # Light contributes only when the map declares a lighting model. On legacy maps, a failed physical sight ray
     # must not become a new attack modifier; sight-blocking retains its existing independent rules.
-    light_declared = lighting.declared(engine)
+    light_declared = not lit and lighting.declared(engine)
     dark_target = (light_declared and lighting.creature_heavily_obscured(engine, attacker, target)
                    and not senses.sees_into_dark(engine, attacker, target))
     dark_attacker = (light_declared and lighting.creature_heavily_obscured(engine, target, attacker)
@@ -2092,12 +2097,35 @@ def hidden_from(engine: Any, viewer: ActorState, target: ActorState, *, sight_on
 
 
 
-def hides_squares(engine: Any, viewer: ActorState) -> bool:
-    """Whether any area could keep a square from this viewer (hidden_from): darkness, a heavy cloud, an obscuring wall,
-    or an area that bars this viewer's sight."""
-    return bool(_heavy(engine)
-                or any((zone.trigger_profile.get("wall") or {}).get("obscures") for zone in typed_zones(engine))
-                or any(condition.condition_id == CONDITION for condition in viewer.conditions.values()))
+def _squares_inside(engine: Any, zone: ZoneState) -> frozenset[tuple[int, int]]:
+    """The map squares whose floor, or roof, lies in the area: one answer for every eye."""
+    from .spatial_areas import positions_inside_zone
+
+    def places(x, y):
+        roof = engine.grid.roof_height_at(x, y)
+        return ((x, y, 0),) if roof is None else ((x, y, 0), (x, y, int(roof // 5)))
+    return shared_query(engine, ('zone_squares', id(zone)), lambda: frozenset(
+        (x, y) for y in range(engine.grid.height) for x in range(engine.grid.width)
+        if positions_inside_zone(engine, places(x, y), zone)), refs=(zone,))
+
+
+def dark_squares(engine: Any, viewer: ActorState | None) -> frozenset[tuple[int, int]] | None:
+    """The only squares that can be Dark for this viewer through an area (dark_cell): those inside darkness or a heavy cloud.
+    None: any square, for the viewer stands in an area that is dark to look out of."""
+    heavy = _heavy(engine)
+    if viewer is not None and any((zone.trigger_profile.get("visual") or {}).get("sees") == "inward" and _inside(engine, viewer, zone)
+                                  for zone in heavy):
+        return None
+    return frozenset().union(*(_squares_inside(engine, zone) for zone in heavy))
+
+
+def hidden_squares(engine: Any, viewer: ActorState) -> frozenset[tuple[int, int]] | None:
+    """The only squares an area could keep from this viewer (hidden_from). None: any square, for a wall hides what is behind it,
+    or the viewer's sight is barred or dark."""
+    if (any((zone.trigger_profile.get("wall") or {}).get("obscures") for zone in typed_zones(engine))
+            or any(condition.condition_id == CONDITION for condition in viewer.conditions.values())):
+        return None
+    return dark_squares(engine, viewer)
 
 
 def observer_blocked(engine: Any, viewer: ActorState, target: ActorState, *, sight_only: bool = False) -> bool:

@@ -4,7 +4,27 @@
       "block": "mark_caps",
       "caps": {
         "charged": "pb"
-      }
+      },
+      "also": [
+        {
+          "block": "d20_rewrite",
+          "rules": [
+            {
+              "name": "Conductive: +1 to hit",
+              "rolls": [
+                "attack"
+              ],
+              "who": "self",
+              "aspect": "tianxia.aspect.lightning",
+              "other": "marked conductive",
+              "op": "bonus",
+              "bonus": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

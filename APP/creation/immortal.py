@@ -167,14 +167,39 @@ class Workshop:
 
     def gives(self, key: str) -> str:
         """What a source does, in a few words."""
-        source, zones = self.sources[key], []
-        need = self.needs(source)
-        told = lambda rows: action_text._outcomes([row for row in immortal._walk(rows) if row.get("type") not in ("attack", "save", "zone", "half_damage")], {"effects": rows, "numbers": self.numbers})
-        for row in (row for row in immortal._walk(source["effects"]) if row.get("type") == "zone"):
-            spec = row.get("zone_spec") or row
-            deeds = dict.fromkeys(line for trigger in spec.get("triggers") or [] for line in told(trigger["effects"]))
-            zones.append(f"a lasting place{', ' + str(spec['size_ft']) + ' feet' if spec.get('size_ft') else ''}{': ' + '; '.join(deeds) if deeds else ''}")
-        return "; ".join(dict.fromkeys([*([need] if need else []), *told(source["effects"]), *zones]))
+        source = self.sources[key]
+        effects, area = source["effects"], source.get("area") or {}
+        size = f"{area['size_ft']}-foot {action_text._SHAPES.get(area.get('shape'), area.get('shape'))}" if area.get("size_ft") else ""
+        whom = {"allies_in_area": "each ally", "enemies_in_area": "each foe"}.get(effects[0].get("applies_to") if effects else None, "each creature")
+        does = self._told(effects, {"effects": effects, "numbers": self.numbers, "place": size, "name": source["name"]})
+        where = f"{whom} in a {size}" if size and does and not any(row.get("type") == "zone" for row in effects) else ""
+        return "; ".join(dict.fromkeys(filter(None, [self.needs(source), where, *does])))
+
+    def _told(self, rows: Iterable[dict[str, Any]], typed: dict[str, Any], start: str = "") -> list[str]:
+        """What these rows do, with the roll that decides over it. ``start``: how a save begins inside another sentence."""
+        said: list[str] = []
+        for row in (row for row in rows or [] if isinstance(row, dict)):
+            kind = row.get("type")
+            if kind == "attack":
+                said += [f"on a hit, {action_text._join(hits)}"] if (hits := self._told(row.get("on_hit"), typed, "it makes a ")) else []
+            elif kind == "save":
+                fail, good = (self._told(row.get(key), typed, "it makes a ") for key in ("on_fail", "on_success"))
+                if row.get("on_fail") and not fail:
+                    fail = [f"{typed['name']} takes hold"]
+                half = any(each.get("type") == "half_damage" for each in row.get("on_success") or [])
+                if fail or good:
+                    said.append(f"{start}{action_text._ability(row.get('ability'))} save{' or ' + action_text._join(fail) if fail else ''}{', half damage on a success' if half else ''}{'; on a success, ' + action_text._join(good) if good else ''}".strip())
+            elif kind == "zone":
+                spec = row.get("zone_spec") or row
+                deeds = dict.fromkeys(line for trigger in spec.get("triggers") or [] for line in self._told(trigger.get("effects"), typed))
+                said.append(f"a lasting {typed['place'] or 'place'}{': ' + '; '.join(deeds) if deeds else ''}")
+            elif kind == "extra_damage":
+                hits = [line for line in action_text._outcomes([{**row, "type": "damage", "applies_to": "target"}], typed) if "equal to 0" not in line]
+                hits += self._told(row.get("effects"), typed, "it makes a ")
+                said += [f"on each hit, {action_text._join(hits)}"] if hits else []
+            elif kind != "half_damage":
+                said += action_text._outcomes([row], typed) or [line for key in ("effects", "on_hit", "on_fail", "on_success", "then") for line in self._told(row.get(key), typed, start)]
+        return action_text._one_blow(said)
 
     @staticmethod
     def needs(source: dict[str, Any]) -> str:

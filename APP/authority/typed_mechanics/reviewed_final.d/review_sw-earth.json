@@ -1016,7 +1016,8 @@
      "flat": 0,
      "formula": "pb",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/23_equipment.md:67",
-     "origin": "reviewed"
+     "origin": "reviewed",
+     "duration": "triggering_attack"
     }
    ],
    "options": null,

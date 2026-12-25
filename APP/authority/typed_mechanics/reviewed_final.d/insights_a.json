@@ -263,6 +263,41 @@
         }
        ]
       }
+     ],
+     "once_group": "frozen_golden_core"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "self",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "if_target_state",
+       "states": [
+        "speed 0"
+       ],
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ],
+       "otherwise": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ],
+     "once_group": "frozen_golden_core",
+     "types": [
+      "cold"
      ]
     }
    ],

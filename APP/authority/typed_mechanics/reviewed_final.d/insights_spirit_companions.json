@@ -17,7 +17,6 @@
     "trigger_reading": [
      {
       "kind": "ally_damaged",
-      "subject_relation": "own_summon",
       "range_ft": 30
      }
     ]
@@ -39,7 +38,8 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0afcd57b00349bff214e18e84d658776cfb5e54b1e9287e13851a437616dc98f",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "subject_relation": "own_summon"
   }
  }
 }

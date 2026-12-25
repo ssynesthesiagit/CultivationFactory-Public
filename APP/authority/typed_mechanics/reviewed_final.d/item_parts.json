@@ -1274,11 +1274,8 @@
    "text_sha256": "bac83de627da7a5cbe005e013f90a29b645b1314291bdce3932b8b8c06cb4f9c",
    "effects": [
     {
-     "type": "redirect_attack"
-    },
-    {
-     "type": "swap_places",
-     "applies_to": "ally"
+     "type": "redirect_hit",
+     "swap": true
     }
    ],
    "activation": {
@@ -1287,13 +1284,12 @@
     "requirement": null,
     "source": "manual_review_required",
     "trigger_reading": {
-     "kind": "ally_attacked",
+     "kind": "ally_hit",
      "range_ft": 5
     }
    },
    "range": {
-    "kind": "feet",
-    "feet": 5
+    "kind": "self"
    },
    "area": null,
    "cost": [],
@@ -2217,7 +2213,7 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     }
@@ -3103,20 +3099,67 @@
   },
   "tianxia.treasure.material.moon_silver": {
    "text_sha256": "5fd6bc8a158f8e0e0c2e61f3ce5cbad4f40239c7fba7a6d0c29d71158123cb07",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "self",
+       "light": {
+        "bright_ft": 0,
+        "dim_ft": 5,
+        "magical": true
+       },
+       "duration": "special"
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
+    "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "options": [
+    {
+     "label": "Put out the blade's light",
+     "effects": [
+      {
+       "type": "put_out_lights",
+       "within_ft": 1,
+       "magical": true
+      }
+     ]
+    },
+    {
+     "label": "Shed the blade's light",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "self",
+       "light": {
+        "bright_ft": 0,
+        "dim_ft": 5,
+        "magical": true
+       },
+       "duration": "special"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.treasure.material.sun_copper": {
    "text_sha256": "238c81b55a1f36aed35706cac7824327037badcb12ba5a36b3537f21a3972d77",
@@ -3493,7 +3536,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.material.deepsea_cold_iron": {
    "text_sha256": "6fad7ad6e9900204875b9c636bf57f22e7ef80bc4015693363d90ed84ef68852",
@@ -3827,7 +3870,51 @@
   },
   "tianxia.treasure.material.demon_heart_iron": {
    "text_sha256": "298093ec47c69de796484271246a50a5744ff62b6e433fdb61b8b386eddf4938",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "types": [
+      "necrotic"
+     ],
+     "with": [
+      "$item"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "self",
+     "types": [
+      "necrotic"
+     ],
+     "of": [
+      "tianxia.treasure.enchantment.devouring_furnace_mark",
+      "tianxia.treasure.enchantment.calamity_hungry_edge"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic"
+       ],
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -3840,7 +3927,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.material.mirror_sea_silver": {
    "text_sha256": "c1c6a2c4b463f9522b7cebc002cfe40d6b84ca7540b923ce174ad8e29177556b",
@@ -4982,7 +5069,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "weapon_hits": [
     {
      "type": "damage",
@@ -5746,20 +5833,44 @@
   },
   "tianxia.treasure.enchantment.life_burning_overload": {
    "text_sha256": "996b089b807469a8523bbfc015e5e7c9c7a912a0724ccfe45155bafb1a833e0f",
-   "effects": [],
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "damage_types": [
+      "fire",
+      "necrotic"
+     ],
+     "owner_chooses_type": true,
+     "hit_dice": 1,
+     "times": 2,
+     "recoil": true
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
+    "economy": "no_action",
+    "trigger": "You hit with the weapon: expend a Hit Die",
     "requirement": null,
-    "source": "manual_review_required"
+    "source": "manual_review_required",
+    "trigger_reading": {
+     "kind": "own_hit",
+     "where": {
+      "with": [
+       "$item"
+      ]
+     }
+    }
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "free": true
   },
   "tianxia.treasure.enchantment.vitality_returning_inscription": {
    "text_sha256": "8617a0dc3bd37f077082823f513437687a038cd1b7c7fa2f7c5355010f9e5dda",
@@ -5914,24 +6025,50 @@
    "text_sha256": "939b4af9fadf3d3021317d15d5bb6261c62e6bfb7e6edb2b442cde2f8fa62381",
    "effects": [
     {
-     "type": "damage",
-     "applies_to": "target",
-     "damage_types": [
-      "acid",
-      "cold",
-      "fire",
-      "lightning",
-      "poison",
-      "thunder",
-      "force",
-      "necrotic",
-      "psychic",
-      "radiant"
+     "type": "use_kept",
+     "resource_id": "resource:named.calamity_charge",
+     "count": "paid",
+     "each": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "$kind"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_save_succeeded",
+     "by": "self",
+     "against": [
+      "damage:acid",
+      "damage:cold",
+      "damage:fire",
+      "damage:lightning",
+      "damage:poison",
+      "damage:thunder",
+      "damage:force",
+      "damage:necrotic",
+      "damage:psychic",
+      "damage:radiant"
      ],
-     "dice": {
-      "count": 2,
-      "sides": 8
-     }
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "keep_kind",
+       "resource_id": "resource:named.calamity_charge",
+       "from": "choice",
+       "among": [
+        "$triggering_type"
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -5963,7 +6100,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.treasure.enchantment.sword_light_missile_inscription": {
@@ -6803,7 +6940,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.enchantment.weapon_spirit_seed": {
    "text_sha256": "e88293dcffd238b2755bc5402f825652d15249053d8fcce4d4b5736082a74f24",

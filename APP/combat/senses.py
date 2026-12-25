@@ -709,7 +709,7 @@ def floor_seen(engine: Any, viewer: Any, *, skip: Any = ()) -> tuple[tuple[int, 
 
     A bare square has no conditions, so only the walls, the light and the areas that hide something tell one square
     from another. The walls answer first, for all squares at once; then the light, and only a dark square asks which
-    senses the creature has. ``perceives`` itself is needed only where an area hides something."""
+    senses the creature has. ``perceives`` itself is needed only inside an area that hides something."""
     from . import lighting, zones
 
     if not viewer.active or not engine._looks_on(viewer):
@@ -724,19 +724,20 @@ def floor_seen(engine: Any, viewer: Any, *, skip: Any = ()) -> tuple[tuple[int, 
     if skip:
         squares = tuple(cell for cell in squares if cell not in skip)
     blinded = set(rules().get("blinded_conditions") or ())
-    if (viewer.position.z or zones.hides_squares(engine, viewer)
-            or any(condition.condition_id in blinded or ((condition.data or {}).get("rule") or {}).get("eyes_away")
-                   for condition in viewer.conditions.values())):
-        return tuple(cell for cell in squares
-                     if perceives(engine, viewer, cell_probe(Position(x=cell[0], y=cell[1]))))
-    if not lighting.declared(engine):
-        return squares
+    own_eyes = not any(
+        condition.condition_id in blinded or ((condition.data or {}).get("rule") or {}).get("eyes_away")
+        for condition in viewer.conditions.values())
+    hidden = zones.hidden_squares(engine, viewer) if own_eyes else None
+    dark = lighting.declared(engine)
 
-    def through_the_dark(x, y):
-        floor = cell_probe(Position(x=x, y=y))
+    def seen(cell):
+        floor = cell_probe(Position(x=cell[0], y=cell[1]))
+        if hidden is None or cell in hidden:
+            return perceives(engine, viewer, floor)
         return (lighting.seen_level(engine, viewer, floor.position) > lighting.DARK
                 or _sees_into_dark(engine, viewer, floor, of(engine, viewer, seen=floor)))
-    return tuple(cell for cell in squares if lighting.base(engine, *cell) > lighting.DARK or through_the_dark(*cell))
+    return tuple(cell for cell in squares if hidden is not None and cell not in hidden
+                 and (not dark or lighting.base(engine, *cell) > lighting.DARK) or seen(cell))
 
 
 @pure

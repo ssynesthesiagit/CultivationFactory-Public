@@ -599,7 +599,7 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
         if result["total"] and not result["destroyed"]:
             if spent:
                 _set_marks(engine, obj, _unmarked(obj.component, spent).get(MARK_KEY) or {}, source, obj.zone.owner_id)
-            _leaves_marks(engine, actor, obj)
+            _leaves_marks(engine, actor, obj, source)
         return result
     from .control_flow import CheckpointError
     from .asset_anchor_runtime import one_area_hit_per_pool
@@ -660,7 +660,7 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
 
         on_event(engine, {"kind": "structure_destroyed", "actor": actor, "subject": actor, "source_id": source, "struck_with": source})
     if taken > 0 and not destroyed:
-        _leaves_marks(engine, actor, after)
+        _leaves_marks(engine, actor, after, source)
     return {**result, "destroyed": destroyed}
 
 
@@ -707,10 +707,11 @@ def _with_marks(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]
     return spent, packets, tuple(kind for mark_id in spent for kind in marks[mark_id].get("ignores") or ())
 
 
-def _leaves_marks(engine: Any, actor: Any, obj: Any) -> None:
-    """What this creature marks by damaging it: its "object_damage" rows ``"on": "damaged"`` ({"mark": an object_mark's words, "dice_by_cl"})."""
+def _leaves_marks(engine: Any, actor: Any, obj: Any, source: str) -> None:
+    """What this creature marks by damaging it: its "object_damage" rows ``"on": "damaged"`` ({"mark": an object_mark's words, "dice_by_cl"},
+    "of": only with these abilities)."""
     for row in _rows(engine, actor.entity_id, "damaged") if actor is not None else ():
-        if allows(obj, row):
+        if allows(obj, row) and (not row.get("of") or any(name in source for name in row["of"])):
             mark_object(engine, actor, obj, {**row["mark"], **(dice_for_cl(row.get("dice_by_cl"), row["cl"]) or {})}, row["feature_id"])
 
 

@@ -3030,7 +3030,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "instant",
+     "duration": "triggering_attack",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:58",
      "origin": "model_v2"
     },
@@ -3320,7 +3320,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "instant",
+     "duration": "triggering_attack",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:59",
      "origin": "model_v2"
     },

@@ -12,7 +12,7 @@ The aimed creature is the default, not an instruction to affect additional creat
 target that cannot perceive the user is left out (the aimed one too: nothing happens to it).  Nothing else about the effects changes, so each target
 makes its own saving throw.  ``within_ft_of_first`` additionally requires each chosen creature to stand within that many feet of the aimed creature
 (and never to be it), for a clause that picks the extra creature next to the first one rather than next to the user; the aimed creature keeps its
-own effects either way.  ``within_ft_of_first_by_cl`` replaces that distance in a Cultivation Level band ("15 feet at CL 11"), read the same way as
+own effects either way.  ``mark_reach`` ({"mark", "ft"}): so much farther when either of the two bears that mark of the user.  ``within_ft_of_first_by_cl`` replaces that distance in a Cultivation Level band ("15 feet at CL 11"), read the same way as
 ``range_ft_by_cl``.  ``choose``: false takes every one of them unasked ("creatures within 10 feet of it": a burst).  ``behind_first``
 ({"shape": "cone", "size_ft": 15}) takes the creatures in that area running on behind the aimed one, away from the user; ``half_damage``: they
 take half.  ``chain``: one after the other, each measured from the one before ("leap to up to PB targets, each within 30 feet
@@ -177,6 +177,11 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
     def away(other: Any) -> int:  # from where the technique starts now, which need not be the user
         return engine.grid.distance_between_cell_sets_ft(engine._effect_volume(actor), engine._actor_volume(other))
 
+    def jump(other: Any) -> int:  # "Your arcs jump +10 feet farther when chaining to or from" a marked creature
+        longer = row.get("mark_reach")
+        marked = longer and any(mark_condition_id(longer["mark"], actor.entity_id) == c.condition_id for one in (first, other) for c in one.conditions.values())
+        return int(near_first) + (longer["ft"] if marked else 0)
+
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
         if behind is not None and (other is first or not behind(other)):
@@ -232,7 +237,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = ()) -> list[Any]:
         # No "who" test here: the pool below already went through the one selector (target_selection),
         # which is the single relation filter for hostile/ally/self/any.
         return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach) and (
-            not near_first or (first is not None and other is not first and engine._distance_actor_to_actor(first, other) <= int(near_first))) and (
+            not near_first or (first is not None and other is not first and engine._distance_actor_to_actor(first, other) <= jump(other))) and (
             not sight or other is actor or (stealth.sees(engine, other, actor) and engine._line_of_sight_actor_to_actor(actor, other)))
 
     if row.get("held"):  # whoever the user holds in a space of its own

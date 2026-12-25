@@ -20,9 +20,13 @@
      "no_opportunity_attacks": true
     },
     {
-     "attack_kind": "cultivation_melee",
+     "attack_kind": "unarmed",
      "count": 1,
      "on_hit": [
+      {
+       "type": "damage",
+       "weapon_damage": true
+      },
       {
        "ability": "none",
        "applies_to": "target",
@@ -87,14 +91,31 @@
      ],
      "on_miss": [],
      "origin": "model_v2",
-     "type": "attack"
+     "type": "attack",
+     "strike_with": "unarmed"
     }
    ],
    "activation": {
     "economy": "reaction",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": "A hostile creature within 60 feet moves you, misses you with a melee attack, or damages you with a melee attack."
+    "trigger": "A hostile creature within 60 feet moves you, misses you with a melee attack, or damages you with a melee attack.",
+    "trigger_reading": [
+     {
+      "kind": "missed",
+      "melee_only": true,
+      "range_ft": 60
+     },
+     {
+      "kind": "damaged",
+      "melee_only": true,
+      "range_ft": 60
+     },
+     {
+      "kind": "forced_moved",
+      "range_ft": 60
+     }
+    ]
    },
    "use_limit": "once_per_round",
    "duration": {
@@ -102,7 +123,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "after": "event"
   }
  }
 }

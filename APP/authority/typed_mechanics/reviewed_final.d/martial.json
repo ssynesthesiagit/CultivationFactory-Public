@@ -126,7 +126,7 @@
        "on_hit": [
         {
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
+         "duration": "until_start_of_its_next_turn",
          "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:33",
          "flat": -10,
          "type": "speed"
@@ -1147,10 +1147,12 @@
          "modifier_once_period": "turn"
         },
         {
-         "applies_to": "self",
-         "duration": "until_start_of_next_turn",
-         "flat": 1,
-         "type": "ac_bonus",
+         "applies_to": "target",
+         "type": "mark",
+         "mark": "Spear Guard",
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         },
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:choice",
          "modifier_once_period": "turn"
         }
@@ -1625,8 +1627,9 @@
     "trigger_events": [
      {
       "kind": "enters_range",
-      "range_ft": "reach",
-      "self_only": true
+      "self_only": true,
+      "melee_reach": true,
+      "at_step": true
      },
      {
       "kind": "enters_range",
@@ -4454,7 +4457,10 @@
       "kind": "missed",
       "where": {
        "answered_with": [
-        "SHIELD_BASE_ACTIVE_DEFENSE"
+        "SHIELD_BASE_ACTIVE_DEFENSE",
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "weapon": true
       }
@@ -4463,7 +4469,10 @@
       "kind": "ally_missed",
       "where": {
        "answered_with": [
-        "SHIELD_BASE_ACTIVE_DEFENSE"
+        "SHIELD_BASE_ACTIVE_DEFENSE",
+        "TAL_SHIELD_COVER_ALLY",
+        "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+        "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
        ],
        "weapon": true
       }
@@ -4783,21 +4792,7 @@
    "modifier": null,
    "options": null,
    "target": {
-    "text": "Ghost, undead, or possessing spirit",
-    "creature_types_any": [
-     [
-      "ghost"
-     ],
-     [
-      "undead"
-     ],
-     [
-      "incorporeal undead"
-     ],
-     [
-      "possessing spirit"
-     ]
-    ]
+    "text": "Ghost, undead, or possessing spirit"
    },
    "duration": {
     "kind": "minutes",
@@ -4861,7 +4856,13 @@
       }
      ],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:98"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:98",
+     "only_kind": [
+      "ghost",
+      "undead",
+      "incorporeal undead",
+      "possessing spirit"
+     ]
     }
    ]
   },

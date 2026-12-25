@@ -122,84 +122,48 @@
      "of": [
       "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp"
      ],
-     "set": {
-      "effects": [],
-      "options": [
-       {
-        "label": "plain",
-        "effects": [
+     "options": [
+      {
+       "label": "Usual",
+       "effects": []
+      },
+      {
+       "label": "with Circuit Lock",
+       "cost": [
+        [
          {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "applies_to": "target",
-          "on_fail": [
-           {
-            "type": "mark",
-            "mark": "Throttled Current",
-            "applies_to": "target",
-            "duration": {
-             "kind": "until_start_of_next_turn"
-            }
-           }
-          ]
+          "resource": "cp",
+          "amount": 2
          }
         ]
-       },
-       {
-        "label": "with Circuit Lock",
-        "cost": [
-         [
+       ],
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
           {
-           "resource": "cp",
-           "amount": 2
-          }
-         ]
-        ],
-        "effects": [
-         {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "applies_to": "target",
-          "on_fail": [
-           {
-            "type": "mark",
-            "mark": "Throttled Current",
-            "applies_to": "target",
-            "duration": {
-             "kind": "until_start_of_next_turn"
-            }
-           }
-          ]
-         },
-         {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "applies_to": "target",
-          "on_fail": [
-           {
-            "type": "condition",
-            "condition": "circuit_lock",
-            "applies_to": "target",
-            "condition_data": {
-             "label": "Circuit Lock: no single technique of more Cultivation Points than the weaver's Proficiency Bonus",
-             "rule": {
-              "cp_cap": {
-               "most": "pb"
-              }
+           "type": "condition",
+           "condition": "circuit_lock",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Circuit Lock: no single technique of more Cultivation Points than the weaver's Proficiency Bonus",
+            "rule": {
+             "cp_cap": {
+              "most": "pb"
              }
-            },
-            "duration": "until_end_of_your_next_turn"
-           }
-          ],
-          "on_success": []
-         }
-        ]
-       }
-      ]
-     }
+            }
+           },
+           "duration": "until_end_of_your_next_turn"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
     }
    ]
   },

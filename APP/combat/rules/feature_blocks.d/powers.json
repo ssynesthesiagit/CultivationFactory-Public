@@ -187,7 +187,8 @@
    "every_time": true,
    "covers": {
     "features": [
-     "SHIELD_BASE_ACTIVE_DEFENSE"
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_COVER_ALLY"
     ]
    },
    "while_state": "extensive_defense",
@@ -501,7 +502,7 @@
       "prone"
      ],
      "requires": [
-      "armored"
+      "armored_or_shielded"
      ]
     }
    ],
@@ -628,52 +629,6 @@
       "indestructible"
      ],
      "label": "Formation-Smasher Palm"
-    },
-    {
-     "block": "object_damage",
-     "on": "attack",
-     "weapon": "unarmed",
-     "needs_any": [
-      "temporary_barrier",
-      "formation_anchor"
-     ],
-     "forbids": [
-      "artifact",
-      "immortal",
-      "immortal_material",
-      "secret_protection",
-      "world_law_barrier",
-      "indestructible"
-     ],
-     "needs_condition": "condition:typed.state.formation_breaker",
-     "once_per_turn": true,
-     "ignore_threshold": true,
-     "ignore_resistance": true,
-     "add_cl": 3,
-     "label": "Formation-Breaking Blow"
-    },
-    {
-     "block": "object_damage",
-     "on": "attack",
-     "weapon": "unarmed",
-     "needs_any": [
-      "temporary_barrier",
-      "formation_anchor"
-     ],
-     "forbids": [
-      "artifact",
-      "immortal",
-      "immortal_material",
-      "secret_protection",
-      "world_law_barrier",
-      "indestructible"
-     ],
-     "needs_condition": "condition:typed.state.formation_breaker",
-     "once_per_turn": true,
-     "ignore_threshold": true,
-     "ignore_resistance": true,
-     "add_cl": 3,
-     "label": "Formation-Breaking Blow"
     },
     {
      "block": "object_damage",
@@ -2931,13 +2886,15 @@
    "block": "d20_rewrite",
    "rules": [
     {
-     "name": "Stable Core Refinement (Perfected)",
+     "name": "Stable Core Refinement",
      "op": "bonus",
      "bonus": [
       "pb"
      ],
      "costs": [
-      {}
+      {
+       "qi": 1
+      }
      ],
      "reaction": true,
      "against": [
@@ -2948,9 +2905,7 @@
       "pressure:origin_theft",
       "category:meridian_sealing",
       "category:qi_theft"
-     ],
-     "limit": "round",
-     "self": "perfected_stable_core"
+     ]
     },
     {
      "name": "Stable Core Refinement (Perfected)",
@@ -3070,6 +3025,7 @@
     "unattended"
    ],
    "add_pb": true,
+   "once_per_turn": true,
    "label": "Tempered Knuckles",
    "keeps_compiling": true,
    "also": [
@@ -3081,6 +3037,7 @@
       "temporary_barrier"
      ],
      "add_pb": true,
+     "once_per_turn": true,
      "label": "Tempered Knuckles"
     }
    ]
@@ -3202,22 +3159,6 @@
       "DISADVANTAGE:obscured"
      ],
      "while_state": "one_breath_obscured",
-     "keeps_compiling": true
-    },
-    {
-     "block": "attack_mode_removal",
-     "remove": [
-      "DISADVANTAGE:close"
-     ],
-     "while_state": "one_breath_close",
-     "keeps_compiling": true
-    },
-    {
-     "block": "attack_mode_removal",
-     "remove": [
-      "DISADVANTAGE:close"
-     ],
-     "while_state": "one_breath_close",
      "keeps_compiling": true
     },
     {
@@ -4689,9 +4630,41 @@
   },
   "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit": {
    "block": "object_damage",
-   "on": "attack",
+   "on": "upgrade",
+   "of": [
+    "WATER_BASE_WATER_LASH"
+   ],
    "double": true,
-   "label": "Cutting Current"
+   "add_dice_by_cl": [
+    [
+     1,
+     10,
+     1,
+     8
+    ],
+    [
+     11,
+     40,
+     2,
+     8
+    ]
+   ],
+   "label": "Cutting Current",
+   "keeps_compiling": true
+  },
+  "insight.eroding-current": {
+   "block": "object_damage",
+   "on": "damaged",
+   "of": [
+    "WATER_BASE_WATER_LASH",
+    "tianxia.talent.water.living_current_water_pressure#pressure_lance"
+   ],
+   "mark": {
+    "mark": "Scouring Erosion",
+    "doubles": "water"
+   },
+   "label": "Eroding Current",
+   "keeps_compiling": true
   },
   "tianxia.talent.berserker.extended_exertion_executioner_beat_down#executioner": {
    "block": "d20_rewrite",
@@ -4787,7 +4760,7 @@
       "check"
      ],
      "skills": [
-      "Stealth"
+      "stealth"
      ],
      "op": "reroll",
      "limit": "fight",
@@ -5640,7 +5613,29 @@
      "ft": "speed",
      "while": "condition:typed.state.gate_8"
     }
-   ]
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Heaven-Defying Gate",
+       "rolls": [
+        "attack"
+       ],
+       "who": "self",
+       "of": [
+        "unarmed"
+       ],
+       "while": "gate_8",
+       "when": "before",
+       "op": "advantage"
+      }
+     ]
+    }
+   ],
+   "keeps_compiling": true
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.chain_body_integration": {
    "block": "mark_caps",
@@ -6239,203 +6234,6 @@
        }
       ]
      }
-    },
-    {
-     "name": "Exact Counterweight: Intent, by its Debt",
-     "who": "team",
-     "range_ft": 30,
-     "abilities": [
-      "INT",
-      "WIS",
-      "CHA"
-     ],
-     "while": "court_of_equal_heaven",
-     "op": "bonus",
-     "bonus": [],
-     "dice_by_cl": [
-      [
-       1,
-       20,
-       1,
-       6
-      ]
-     ],
-     "costs": [
-      {
-       "resonance": 2
-      }
-     ],
-     "reaction": true,
-     "then": {
-      "always": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "hostile",
-        "range_ft": 60,
-        "effects": [
-         {
-          "type": "spend_mark",
-          "mark": "Debt: Intent"
-         }
-        ],
-        "bearing_mark": "Debt: Intent",
-        "choose": false
-       }
-      ],
-      "success": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "hostile",
-        "range_ft": 60,
-        "effects": [
-         {
-          "type": "menu",
-          "id": "counter_pressure",
-          "name": "Spiritual Pressure",
-          "label": "Spiritual Pressure",
-          "count": 1,
-          "cast_only": true,
-          "options": [
-           "Heavy Soul",
-           "Stilled Intent",
-           "Shaken Purpose",
-           "Repelled Heart",
-           "Opened Spirit"
-          ],
-          "default": [
-           "Heavy Soul"
-          ]
-         },
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
-          "option": "Heavy Soul",
-          "menu": "counter_pressure"
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
-          "option": "Stilled Intent",
-          "menu": "counter_pressure"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
-          },
-          "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
-          "option": "Shaken Purpose",
-          "menu": "counter_pressure"
-         },
-         {
-          "type": "held_at_distance",
-          "applies_to": "target",
-          "mode": "closer",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
-          "option": "Repelled Heart",
-          "menu": "counter_pressure"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "abilities": [
-            "INT",
-            "WIS",
-            "CHA"
-           ],
-           "against": [
-            "category:spirit_feature"
-           ]
-          },
-          "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
-          "option": "Opened Spirit",
-          "menu": "counter_pressure"
-         },
-         {
-          "type": "mark",
-          "mark": "Measure Answered",
-          "duration": {
-           "kind": "until_end_of_turn"
-          }
-         }
-        ]
-       }
-      ]
-     },
-     "other": "marked debt: intent",
-     "limit": "round",
-     "once_group": "answered_debt"
-    },
-    {
-     "name": "Exact Counterweight: Motion, by its Debt",
-     "who": "team",
-     "range_ft": 30,
-     "abilities": [
-      "STR",
-      "DEX"
-     ],
-     "while": "court_of_equal_heaven",
-     "op": "advantage",
-     "costs": [
-      {
-       "resonance": 2
-      }
-     ],
-     "reaction": true,
-     "then": {
-      "always": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "hostile",
-        "range_ft": 60,
-        "effects": [
-         {
-          "type": "spend_mark",
-          "mark": "Debt: Motion"
-         }
-        ],
-        "bearing_mark": "Debt: Motion",
-        "choose": false
-       }
-      ],
-      "success": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "hostile",
-        "range_ft": 60,
-        "effects": [
-         {
-          "type": "mark",
-          "mark": "Measure Answered",
-          "duration": {
-           "kind": "until_end_of_turn"
-          }
-         }
-        ]
-       }
-      ]
-     },
-     "other": "marked debt: motion",
-     "limit": "round",
-     "once_group": "answered_debt"
     },
     {
      "name": "Exact Counterweight: Intent, by its Debt",
@@ -10166,6 +9964,19 @@
        ],
        "who": "team",
        "range_ft": 30,
+       "wider": [
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ],
        "while": "standard_coordinated_reflexes",
        "op": "reroll",
        "when": "fail",
@@ -10233,6 +10044,19 @@
        ],
        "who": "team",
        "range_ft": 30,
+       "wider": [
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ],
        "while": "standard_fortifying_phalanx",
        "op": "reroll",
        "when": "fail",
@@ -10297,6 +10121,19 @@
        ],
        "who": "team",
        "range_ft": 30,
+       "wider": [
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ],
        "while": "standard_militant_will",
        "op": "reroll",
        "when": "fail",
@@ -10361,6 +10198,19 @@
      ],
      "who": "ally",
      "range_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ],
      "op": "plain",
      "costs": [
       {
@@ -14835,6 +14685,31 @@
       "powered": true
      },
      "min_cl": 18
+    },
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "$pick"
+     ],
+     "where": {
+      "of": [
+       "insight.elemental-mastery"
+      ]
+     },
+     "min_cl": 12
+    },
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "$pick"
+     ],
+     "immunity_as_resistance": true,
+     "where": {
+      "of": [
+       "insight.elemental-mastery"
+      ]
+     },
+     "min_cl": 18
     }
    ]
   },
@@ -14852,7 +14727,8 @@
      "while": "flash_duel",
      "other": "marked charged|marked conductive",
      "weapon": [
-      "melee"
+      "melee",
+      "unarmed form"
      ]
     }
    ],
@@ -15674,12 +15550,12 @@
       "check"
      ],
      "skills": [
-      "Cultivation Check",
-      "Arcana",
-      "History",
-      "Investigation",
-      "Nature",
-      "Religion"
+      "cultivation check",
+      "arcana",
+      "history",
+      "investigation",
+      "nature",
+      "religion"
      ],
      "op": "bonus",
      "dice_by_cl": [
@@ -15747,7 +15623,7 @@
       "check"
      ],
      "skills": [
-      "Stealth"
+      "stealth"
      ],
      "who": "self",
      "self": [
@@ -16694,7 +16570,36 @@
       }
      ],
      "uses": 5,
-     "limit": "fight"
+     "limit": "fight",
+     "then": {
+      "success": [
+       {
+        "type": "mark",
+        "mark": "Karmic Debt",
+        "applies_to": "target"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Karmic Debt",
+     "who": "ally",
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "when": "good",
+     "op": "penalty",
+     "spend_mark": "Karmic Debt",
+     "dice_by_cl": [
+      [
+       1,
+       30,
+       1,
+       6
+      ]
+     ]
     }
    ]
   },
@@ -16869,6 +16774,25 @@
     "surprised"
    ],
    "keeps_compiling": true
+  },
+  "SPEAR_BASE_SPEAR_THRUST": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Spear Thrust: +1 AC against the target",
+     "rolls": [
+      "attack"
+     ],
+     "who": "enemy",
+     "when": "hit",
+     "roller": "marked Spear Guard",
+     "op": "bonus",
+     "bonus": [
+      1
+     ]
+    }
+   ]
   }
  }
 }

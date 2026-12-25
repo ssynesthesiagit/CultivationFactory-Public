@@ -50,6 +50,7 @@ from .effect_rows import walk_effects as _walk
 from .gate2_runtime_models import ActionDefinition, ActorTemplate, DiceSpec, EconomyKind, ResourceDefinition
 from .on_hit_data import require_on_hit
 from .body_variants import BESIDE, REACH, inward, path_synergies, reach_of_rules, reaction_reach
+from .chosen_system import system_of
 from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
 from .action_variants import choice, cost_delta, variant, variant_name, with_variant
@@ -1439,8 +1440,8 @@ def of_level(node: Any, cl: int) -> Any:
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
-    distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides, "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
-    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do, "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
+    distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
+    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name), "to_events" to what its own triggers do, "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button with that word in its label ("before" and after its "effects", and what a failed or a
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at. An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
     from .effect_cover import walls_of
@@ -1513,9 +1514,11 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
             for row in _walk([*record["effects"], *((record.get("modifier") or {}).get("effects") or [])]):
                 if row.get("type") and _turn_edge(row):
                     row["turns"] = upgrade["turns"]
-        if upgrade.get("plus_picks"):  # "two of them at once": more of the talents its menu offers
+        if upgrade.get("modifier_options"):
+            record["modifier"] = {**record["modifier"], "options": [*record["modifier"]["options"], *upgrade["modifier_options"]]}
+        if upgrade.get("plus_picks"):  # "two of them at once": more of the talents its menu offers, or of the choices of the "menu" with this name
             for row in _walk(record["effects"]):
-                if row.get("type") == "choose_effects" and row.get("riders"):
+                if row.get("type") == "choose_effects" and (row.get("riders") or row["name"] == upgrade.get("menu")):
                     row["count"] += upgrade["plus_picks"]
         if upgrade.get("prepare"):
             for row in _walk(record["effects"]):
@@ -1545,11 +1548,12 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         record["options"] = [*(record.get("options") or []), *({**option, "effects": _joined(act, option["effects"])} for option in options if option["label"] not in has and option not in again)]
         record["effects"] = standing  # every button does all of the act; what answers an event stays the record's own
     for target, upgrade in ((target, upgrade) for upgrade in owned for target in upgrade["of"] if target in ids):
-        for part in ("zone", "attack", "shield_face"):  # last: every button the others added makes the changed area, attack or Face too
-            for effect in _walk([*changed[target]["effects"], *(changed[target].get("options") or []), *(changed[target].get("while_active") or [])]) if upgrade.get(part) else ():
+        for part, words in {**{part: upgrade.get(part) or {} for part in ("zone", "attack", "shield_face")}, **(upgrade.get("rows") or {})}.items():
+            # last: every button the others added makes the changed area, attack or Face too
+            for effect in _walk([*changed[target]["effects"], *(changed[target].get("options") or []), *(changed[target].get("while_active") or [])]) if words else ():
                 if effect.get("type") == part:
                     effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) else copy.deepcopy(more)
-                                   for key, more in upgrade[part].items()})
+                                   for key, more in words.items()})
         for word, more in (upgrade.get("by_label") or {}).items():
             for option in changed[target].get("options") or []:
                 if word in option["label"]:
@@ -1654,13 +1658,13 @@ def with_picks(ids: list[str], mechanics: dict[str, Any], sheet: dict[str, Any])
     return {**mechanics, **filled}
 
 
-def while_active(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+def while_active(ids: list[str], mechanics: dict[str, Any], cl: int) -> tuple[list[str], dict[str, Any]]:
     """The owned abilities with what an ability offers only while it runs beside them.
 
     Each ``while_active`` row is an ability of its own ("while active, as your Action ..."): the ``state`` it needs on its user, its
     ``name``, and its own economy, cost, range, area, limit and effects (``activation``: when it answers something; ``same_use``: it spends the use of the ability it belongs to). An owned ability a form makes free or quicker is
     ``free_use`` (turn_uses) instead. An ``upgrades`` row with ``while`` changes an owned ability only in that state: the state
-    offers the changed one (``strike``: _form_strike, ``set``: other parts of the record) in place of the usual one."""
+    offers the changed one (``strike``: _form_strike, and every word of upgraded) in place of the usual one."""
     beside: dict[str, Any] = {}
     changed: dict[str, Any] = {}
     for key in ids:
@@ -1673,8 +1677,11 @@ def while_active(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str], 
                 if target not in ids:
                     continue
                 usual = mechanics[target]
-                own = {**usual, "effects": [effect for effect in usual.get("effects") or [] if effect.get("type") != "on_event"],  # standing rules stay the usual one's
-                       **(row.get("set") or {}), "form_of": target, "state": row["while"]}
+                form = {**usual, "effects": [effect for effect in usual.get("effects") or [] if effect.get("type") != "on_event"]}  # standing rules stay the usual one's
+                parts = {target: {**form, "upgrades": []}}
+                parts[key] = {**parts.get(key, {}), "upgrades": [{**row, "of": [target], "while": None}]}  # a form may change the ability it is part of
+                own = {**upgraded([target, key], parts, cl)[target],
+                       "form_of": target, "state": row["while"]}
                 if row.get("strike"):
                     own.update(effects=_form_strike(own["effects"], row["strike"]), options=[
                         {**option, "effects": _form_strike(option["effects"], row["strike"])} for option in usual.get("options") or []] or None)
@@ -2016,7 +2023,8 @@ def _costs_and_ways(mechanic: dict[str, Any], primary: str, pb: int, action_id: 
     extra: list[ResourceDefinition] = []
     limit: list[tuple[str, int]] = []
     if _fight_limited(mechanic):  # owner ruling 2026-09-29: scene/day/week/rest limits are one use per fight
-        counter, cost = _uses_of(action_id.split("+")[0] if mechanic.get("same_use") else action_id,
+        own = mechanic.get("same_use")  # True: the ability this belongs to; a record id: that ability's use
+        counter, cost = _uses_of(own if isinstance(own, str) else action_id.split("+")[0] if own else action_id,
                                  pb if re.match(r"(text:)?pb times per (scene|\w+ rest)", str(mechanic["use_limit"]).lower())
                                  else 2 if "twice" in mechanic["use_limit"] else 1)
         extra.append(counter)
@@ -2632,7 +2640,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
     ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], int(numbers["cl"])) for key in ids if key in mechanics}}
-    ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])))
+    ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])), int(numbers["cl"]))
     ids, mechanics = with_imprints(ids, mechanics)
     mechanics = with_repeats(ids, mechanics)
     mechanics = inward(ids, mechanics, owner_sheet)
@@ -3766,7 +3774,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # transform sees the previous one's replacement; None keeps the current action.
     from .equipment_properties import compile_ammunition
     from .area_safety import aim_at_any_square
-    from .creature_types import compile_target_types
     from .ability_checks import seal_escape_choices
     from .observer_information import declaration_choices
     from .object_interaction import inspection_target
@@ -3795,8 +3802,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         if (changed := aim_at_any_square(action, action_info)) is not None:
             action = changed
         if (changed := aspect_numbers(action, action_info)) is not None:
-            action = changed
-        if (changed := compile_target_types(action, action_info)) is not None:
             action = changed
         if (changed := label_riders(action, action_info)) is not None:
             action = changed
@@ -4160,8 +4165,10 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
         typed = row.parameters.get("typed")
         # What a running ability offers ("while active, as your Action ...") has a Range of its own beside its parent's.
         mechanic = (mechanics.get(str(typed.get("source") or "")) or mechanics.get(str(typed.get("option_of") or ""))) if isinstance(typed, dict) else None
+        reach = next((option["range"] for option in (mechanic or {}).get("options") or [] if option.get("range") and option["label"] == typed.get("option_label")),
+                     (mechanic or {}).get("range")) or {}  # an option's own Range before the ability's
         conducted = typed.get("weapon_delivery") if isinstance(typed, dict) else None
-        delivery = conducted or (mechanic or {}).get("weapon_delivery") or ((mechanic or {}).get("range") or {}).get("weapon_delivery")
+        delivery = conducted or (mechanic or {}).get("weapon_delivery") or reach.get("weapon_delivery")
         if not delivery or typed.get("weapon") is not None or row.resolution_kind != "TYPED" \
                 or any(effect.get("strike_with") == "armament" for effect in typed.get("effects") or []):  # the floating Armament strikes, no weapon in hand
             out.append(row)
@@ -4237,11 +4244,15 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
         if (conducted or {}).get("longer"):
             new_typed["range_ft"] = max(int(new_typed["range_ft"] or 0), int(conducted["longer"]))
             delivery_range = max(delivery_range, new_typed["range_ft"])
-        if (mechanic.get("range") or {}).get("overrides_weapon"):
+        if reach.get("overrides_weapon"):
             # A reviewed technique can print a shorter normal/long range than its delivering weapon.
-            normal = int(mechanic["range"]["feet"])
-            delivery_range = int(mechanic["range"].get("long_feet") or normal)
+            normal = int(reach["feet"])
+            delivery_range = int(reach.get("long_feet") or normal)
             new_typed.update(range_ft=normal, long_range_ft=delivery_range)
+        if reach.get("at_most_ft"):  # "weapon range or 120 ft, whichever is lower"
+            most = int(reach["at_most_ft"])
+            delivery_range = min(delivery_range, most)
+            new_typed.update({key: min(int(new_typed[key]), most) for key in ("range_ft", "long_range_ft") if new_typed.get(key)})
         if paid_ft and RESOURCE_IDS["qi"] in dict(row.costs):
             delivery_range += paid_ft
             for key in ("range_ft", "long_range_ft"):
@@ -6252,8 +6263,6 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
 # ------------------------------------------------------------------ modifiers (owner 2026-09-25)
 MAX_VARIANTS_PER_ABILITY = 12
 MAX_VARIANTS = 120
-# A "Choose one" ability's printed menu, capped the same way as variants (owner 2026-09-26).
-MAX_OPTIONS_PER_ABILITY = 6
 
 
 def _norm_name(value: Any) -> str:
@@ -6747,7 +6756,7 @@ def _meets_requirements(row: dict[str, Any], requires: dict[str, Any] | None) ->
     typed = row.get("typed") or {}
     if requires.get("joins_aspects") and not row["mechanic"].get("joins_aspects"):
         return False
-    if requires.get("aspects") and typed.get("aspect") not in requires["aspects"]:
+    if requires.get("aspects") and typed.get("aspect") not in requires["aspects"] and system_of(str(typed.get("source"))) not in requires["aspects"]:
         return False
     if requires.get("has_area") and not typed.get("area"):
         return False
@@ -7115,7 +7124,7 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
         # A modifier whose printed text is a menu (Daemonic Augment: add PB to one damage roll, or Disadvantage
         # on one Concentration save, or 5 more feet of movement): one choice per option, never all at once
         # and never merged in always-on, since picking is the rule (owner 2026-09-26).
-        for index, option in enumerate(menu[:MAX_OPTIONS_PER_ABILITY]):
+        for index, option in enumerate(menu):
             # A menu option may carry its own modifier fields (geometry, dice,
             # timing, etc.). Absent this optional overlay, legacy menus retain
             # their shared fields and append only the option's effects.

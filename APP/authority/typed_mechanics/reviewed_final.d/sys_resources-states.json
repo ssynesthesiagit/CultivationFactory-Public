@@ -1426,7 +1426,10 @@
      "type": "state",
      "name": "court_of_moving_banners",
      "label": "Court of Moving Banners",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "range_for": {
+      "tianxia.talent.warleader.coordinated_aid": 60
+     }
     },
     {
      "type": "prolong",
@@ -3176,7 +3179,7 @@
    "use_limit": "text:once per creature per long rest",
    "range": {
     "kind": "feet",
-    "feet": 30,
+    "feet": 60,
     "text": "Empty-Sleeve Hand range"
    },
    "target": {

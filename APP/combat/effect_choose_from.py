@@ -194,6 +194,10 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return all(idle(engine, actor, subject, row) for row in rows)
     if kind == "remove_condition" and effect.get("applies_to") == "target":
         return not any(engine._has_condition(subject, f"condition:typed.{name}") for name in effect.get("conditions") or [effect["condition"]])
+    if kind == "stabilize":
+        return subject.life_state != "DYING"
+    if kind == "choose_willing" and effect.get("target_only"):
+        return all(idle(engine, actor, subject, row) for row in effect["effects"])
     if kind == "exhaustion" and effect.get("applies_to") == "target":
         from .typed_executor import level
         return effect["amount"] < 0 and not level(subject)
@@ -269,6 +273,7 @@ def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str
     used this fight instead; "$used" in the effects is the one picked.
     ``{"own": [<the same names>], "effects": [...]}``: each such ability of the user's own that costs something it can pay and is aimed at
     one creature (``cost_at_most``: in all).
+    ``{"buttons_of": [<ability ids>], "effects": [...]}``: each button of these abilities that is for a foe, or for a friend, as the subject is.
     ``{"traits": true, "effects": [...]}``: each Damage Resistance, Condition Immunity, special Speed or sense, regeneration and CP recovery the
     subject has; "$name" in the effects is its name, "$trait" the rule that takes it away.
     """
@@ -290,6 +295,12 @@ def live_options(ctx: Any, subject: Any, spec: dict[str, Any]) -> list[tuple[str
                  if action.costs and key.split("+")[0] != ctx.source.split("+")[0] and action.target_kind in ("HOSTILE_ENTITY", "ANY_CREATURE") and not action.radius_ft
                  and sum(amount for _, amount in action.costs) <= spec.get("cost_at_most", 99)
                  and ctx.engine._can_pay(ctx.actor, action.costs, source_id=key) and _names(action.parameters.get("typed") or {}) & set(spec["own"])}
+        return [(key, action.display_name, None, json.loads(json.dumps(spec["effects"]).replace("$used", key))) for key, action in known.items()]
+
+    if spec.get("buttons_of"):
+        foe = subject.team_id != ctx.actor.team_id
+        known = {key: action for key in ctx.actor.action_ids for action in [ctx.engine.action_catalog[key]]
+                 if (action.parameters.get("typed") or {}).get("source") in spec["buttons_of"] and (action.target_kind == "HOSTILE_ENTITY") == foe}
         return [(key, action.display_name, None, json.loads(json.dumps(spec["effects"]).replace("$used", key))) for key, action in known.items()]
 
     if spec.get("traits"):

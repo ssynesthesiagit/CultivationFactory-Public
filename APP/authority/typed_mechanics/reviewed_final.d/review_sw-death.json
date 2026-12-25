@@ -822,7 +822,7 @@
        "effects": [
         {
          "type": "gain_resource",
-         "resource_id": "resource:core.qi",
+         "resource_id": "cp",
          "formula": "pb",
          "applies_to": "self"
         }
@@ -1058,21 +1058,7 @@
     "concentration": false
    },
    "target": {
-    "text": "undead, ghost, or possessing entity",
-    "creature_types_any": [
-     [
-      "ghost"
-     ],
-     [
-      "undead"
-     ],
-     [
-      "undead creature"
-     ],
-     [
-      "possessing entity"
-     ]
-    ]
+    "text": "undead, ghost, or possessing entity"
    },
    "effects": [
     {
@@ -1133,7 +1119,13 @@
        "origin": "model_v2"
       }
      ],
-     "origin": "model_v2"
+     "origin": "model_v2",
+     "only_kind": [
+      "ghost",
+      "undead",
+      "undead creature",
+      "possessing entity"
+     ]
     }
    ],
    "options": null,

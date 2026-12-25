@@ -178,7 +178,6 @@ def _candidate_rules():
         terrain_patches.clear_allowed,
         terrain_materials.source_in_range,
         creature_types.kind_candidate_allowed,
-        creature_types.candidate_allowed,
         technique_interception.candidate_alignment,
         dazed_one_action,
         dazed_move_blocked,

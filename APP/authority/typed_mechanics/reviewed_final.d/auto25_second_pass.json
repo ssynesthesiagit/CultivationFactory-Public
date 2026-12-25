@@ -247,19 +247,6 @@
               }
              }
             ]
-           },
-           {
-            "label": "No Advantage until your next turn",
-            "effects": [
-             {
-              "type": "mark",
-              "mark": "Missing Beat",
-              "applies_to": "target",
-              "duration": {
-               "kind": "until_start_of_your_next_turn"
-              }
-             }
-            ]
            }
           ]
          }

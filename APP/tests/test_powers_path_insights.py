@@ -41,7 +41,7 @@ def source(f, aspect):
 
 
 def publish(f, kind, src):
-    typed_reactions.on_event(f.e, {"kind": kind, "actor": f.me, "subject": f.foe, "source_id": src, "amount": 2})
+    typed_reactions.on_event(f.e, {"kind": kind, "actor": f.me, "subject": f.foe, "source_id": src, "amount": 2, "spent": [QI]})
 
 
 TELEPORT = [{"type": "teleport", "applies_to": "target", "distance_ft": 10}]

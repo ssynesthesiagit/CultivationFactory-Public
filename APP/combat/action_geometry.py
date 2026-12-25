@@ -202,6 +202,7 @@ def origins(engine, actor, action):
             continue
         if row.get('area_source') or row.get('area'):
             from . import zones
+            from .area_safety import suppressed
             from .event_filters import arms_used
             from .gate2_engine import _areas_of, in_leash
 
@@ -209,7 +210,7 @@ def origins(engine, actor, action):
             areas = _areas_of(engine, maker, row['area_source']) if row.get('area_source') else zones.owned(engine, maker, row['area'])
             struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
             out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere')), **({'lent': row['lent']} if row.get('lent') else {})} for zone in areas
-                       if in_leash(engine, zone, zone.center) and not (row.get('another') and zone.zone_id in struck)
+                       if in_leash(engine, zone, zone.center) and not suppressed(zone) and not (row.get('another') and zone.zone_id in struck)
                        and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue
         lent = {'lent': row['lent']} if row.get('lent') and row.get('uses_up') else {}

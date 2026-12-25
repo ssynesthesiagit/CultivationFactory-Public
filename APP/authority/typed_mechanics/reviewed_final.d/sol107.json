@@ -486,7 +486,7 @@
              ],
              "amount": "-1d4",
              "consume": "next",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [],
@@ -511,7 +511,7 @@
              ],
              "amount": "-1d4",
              "consume": "next",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [],
@@ -559,7 +559,7 @@
                ]
               }
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           },
@@ -593,7 +593,7 @@
                  ]
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               }
              ],
              "on_fail": []
@@ -661,7 +661,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -10,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
@@ -672,7 +672,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -5,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "unless_kind": {
@@ -723,7 +723,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -10,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
@@ -734,7 +734,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -5,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "unless_kind": {
@@ -783,12 +783,12 @@
              ],
              "amount": "-1d6",
              "consume": "next",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             },
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
@@ -800,7 +800,7 @@
              ],
              "amount": "-1d4",
              "consume": "next",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "unless_kind": {
@@ -828,12 +828,12 @@
              ],
              "amount": "-1d6",
              "consume": "next",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             },
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
@@ -845,7 +845,7 @@
              ],
              "amount": "-1d4",
              "consume": "next",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "unless_kind": {
@@ -899,7 +899,7 @@
              ]
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "on_success": [

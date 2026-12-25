@@ -153,12 +153,19 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
     if len(path) > 1 and actor.active:
         zones.on_moved(engine, actor, path[0], actor.position, forced=True, triggers=False)
     if actor.active and (len(path) > 1 or blocked is not None):
-        from .typed_reactions import on_event
         start, end = path[0], path[-1]
-        on_event(engine, {'kind': 'forced_moved', 'actor': engine.state.actors.get(source_actor_id), 'subject': actor,
-                          'source_id': source, 'amount': (len(path)-1)*engine.grid.square_size_ft, 'blocked': blocked is not None, 'pushed': pushed,
-                          'heading': ((end.x > start.x) - (end.x < start.x), (end.y > start.y) - (end.y < start.y))})
+        _was_moved(engine, actor, engine.state.actors.get(source_actor_id), source, (len(path)-1)*engine.grid.square_size_ft,
+                   blocked=blocked is not None, pushed=pushed,
+                   heading=((end.x > start.x) - (end.x < start.x), (end.y > start.y) - (end.y < start.y)))
     return path, blocked
+
+
+def _was_moved(engine, actor, by, source, distance_ft, **details):
+    """A creature has been moved against its will: what follows from it, then the Reactions that answer once it is over."""
+    from .typed_reactions import on_event, on_forced_movement
+
+    on_event(engine, {'kind': 'forced_moved', 'actor': by, 'subject': actor, 'source_id': source, 'amount': distance_ft, **details})
+    on_forced_movement(engine, actor, by, distance_ft, moved=True)
 
 
 def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None):
@@ -166,7 +173,6 @@ def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None)
     ``avoid``: ground squares that do not count. ``near``: the space nearest to that place, not to where it stands."""
     from . import zones
     from .terrain_materials import placement_legal
-    from .typed_reactions import on_event
 
     start = actor.position
     spaces = sorted((start.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)),
@@ -179,5 +185,4 @@ def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None)
     engine._append_event('MOVEMENT_COMMITTED', source, actor_id=actor.entity_id, payload={
         'destination': spot.model_dump(mode='json'), 'path': [p.model_dump(mode='json') for p in (start, spot)], 'cost_ft': 0, 'forced': True})
     zones.on_moved(engine, actor, start, spot, forced=True, triggers=False)
-    on_event(engine, {'kind': 'forced_moved', 'actor': by, 'subject': actor, 'source_id': source,
-                      'amount': engine.grid.distance_ft(start, spot)})
+    _was_moved(engine, actor, by, source, engine.grid.distance_ft(start, spot))

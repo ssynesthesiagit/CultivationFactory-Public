@@ -967,8 +967,12 @@ def _effect_refused(ctx: Context, effect: dict[str, Any]) -> bool:
 HINDRANCES = frozenset({"condition", "ongoing", "mark", "disadvantage", "reaction_denied", "speed", "vulnerability", "healing_reduction", "roll_modifier"})
 
 
-def _help_barred(ctx: Context, bar: Any) -> bool:
-    return bool(bar) and (bar is True or any(bears_mark(ctx.actor, maker, bar) for maker in ctx.engine.state.actors))
+def help_barred(engine: Any, helper: ActorState, who: ActorState) -> bool:
+    """"Its allies cannot buff, heal or aid it"; a mark's name: only those who bear that mark cannot."""
+    if who is helper or who.team_id != helper.team_id or not who.conditions:
+        return False
+    bars = [rule["no_ally_help"] for rule in condition_rules(who) if rule.get("no_ally_help")]
+    return any(bar is True or any(bears_mark(helper, maker, bar) for maker in engine.state.actors) for bar in bars)
 
 
 def _default_subject(ctx: Context, effect: dict[str, Any], *, harmful: bool) -> list[ActorState]:
@@ -980,9 +984,8 @@ def _default_subject(ctx: Context, effect: dict[str, Any], *, harmful: bool) -> 
         subjects = [who for who in subjects if not who.conditions or not any(rule.get("unhindered") for rule in condition_rules(who))]
     if harmful:  # Total Cover on every side (a cocoon): nothing from outside reaches it, only its shell
         subjects = [who for who in subjects if who is ctx.actor or not who.conditions or effect_cover.granted(ctx.engine, ctx.actor.entity_id, who) < effect_cover.TOTAL]
-    if not harmful:  # "its allies cannot buff, heal or aid it"; a mark's name: only those who bear that mark cannot
-        subjects = [who for who in subjects if who is ctx.actor or who.team_id != ctx.actor.team_id or not who.conditions
-                    or not any(_help_barred(ctx, rule.get("no_ally_help")) for rule in condition_rules(who))]
+    if not harmful:
+        subjects = [who for who in subjects if not help_barred(ctx.engine, ctx.actor, who)]
     # The one target selector (combat/target_selection.py): a row's printed
     # filter or count is typed data on the effect itself, never a per-ability
     # effect. Absent target_select, the declared roster above is returned as is.
@@ -1625,7 +1628,7 @@ PHYSICAL = {"BLUDGEONING", "PIERCING", "SLASHING"}
 def types_from(ctx: Context, effect: dict[str, Any]) -> list[str]:
     """The damage types an effect takes over (``types_from``): "attack": of the attack being answered; "trigger": of the damage being answered; "last": of the damage its
     user dealt last; "weapon": of the weapon the technique is used with; "deals <name>": the one its user's state gives that name (its rule's "deals": {name: type}); "kept <name>": those the units kept under that name stand for (kept_kinds.py, ``as``: unit to types).
-    ``physical_or``: this type is open too when they are only Bludgeoning, Piercing or Slashing."""
+    ``physical_or``: this type is open too, and comes first, when they are only Bludgeoning, Piercing or Slashing."""
     if effect["types_from"] == "attack":
         spec = ctx.typed["triggering_attack_spec"]
         kinds = [str(kind).upper() for kind in spec.get("damage_types") or [spec["damage_type"]]]
@@ -1646,7 +1649,7 @@ def types_from(ctx: Context, effect: dict[str, Any]) -> list[str]:
     else:
         kinds = [next(event.payload["damage_type"] for event in reversed(ctx.engine.events)
                       if event.event_type == "DAMAGE_COMMITTED" and event.actor_id == ctx.actor.entity_id)]
-    return [*kinds, effect["physical_or"].upper()] if effect.get("physical_or") and PHYSICAL.issuperset(kinds) else kinds
+    return [effect["physical_or"].upper(), *kinds] if effect.get("physical_or") and PHYSICAL.issuperset(kinds) else kinds
 
 
 def swapped_types(ctx: Context, kinds: list[str]) -> list[str]:
@@ -1845,7 +1848,7 @@ def _damage_roll(ctx: Context, effect: dict[str, Any]) -> tuple[int, str]:
             for low, high, scaled in effect.get("formula_by_cl") or []:
                 if int(low) <= int(ctx.numbers.get("cl") or 1) <= int(high):
                     formula = scaled
-            dice = ctx.dice(spec, flat=int(effect.get("flat") or 0) + take_activation_bonus(ctx, "potency"), formula=formula)
+            dice = ctx.dice(spec, flat=effect_flat(effect, ctx.numbers) + take_activation_bonus(ctx, "potency"), formula=formula)
             # inherit_damage_type: the added damage takes the triggering hit's settled type
             # (_inherited_damage_type), not a fixed list of its own.
             inherited = _inherited_damage_type(ctx) if effect.get("inherit_damage_type") else None
@@ -2158,12 +2161,29 @@ def block_damage(ctx: Context, effect: dict[str, Any]) -> None:
         ctx.actor.turn_flags[flag] = True
     from .creature_types import for_kind
 
+    if effect.get("hit_dice"):
+        return _spent_die_damage(ctx, effect)
     amount, damage_type = _damage_roll(ctx, effect)
     subjects = _default_subject(ctx, effect, harmful=True)
     with simultaneous(ctx, subjects):
         for subject in subjects:
             delivery = damage_effect_context(ctx, effect)
             _deal(delivery, subject, for_kind(ctx, effect, subject, amount), damage_type, divisor=ctx.damage_divisor)
+
+
+def _spent_die_damage(ctx: Context, effect: dict[str, Any]) -> None:
+    """"Expend one Hit Die and roll it": the target takes "times" the number as more damage; "recoil": the user takes the
+    number itself, which nothing reduces or prevents. No Hit Die left: nothing happens."""
+    rolled = _spent_hit_dice(ctx, effect, ctx.actor, "HIT_DIE")
+    if not rolled:
+        return
+    targets = _default_subject(ctx, effect, harmful=True)
+    choices = damage_choices(effect)
+    kind = str(owner_damage_type(ctx, effect, choices, targets) or choices[0]).upper()
+    for subject in targets:
+        _deal(damage_effect_context(ctx, effect), subject, rolled * effect.get("times", 1), kind)
+    if effect.get("recoil"):
+        _deal(damage_effect_context(ctx, {**effect, "unreducible": True}), ctx.actor, rolled, kind)
 
 
 def _sustainers(ctx: Context, subject: ActorState) -> list[ActorState]:
@@ -2505,7 +2525,7 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
     if forced:
         failed = override == "failure"
     typed_reactions.after_d20(ctx.engine, subject, "save", success=not failed, natural=getattr(roll, "natural_result", None),
-                              other=ctx.actor, ability=choice, conditions=named)
+                              other=ctx.actor, ability=choice, conditions=plug_in_named)
     # The save's own source names the cause ("against your Beauty talent"): the on_event seam reads it.
     typed_reactions.on_creature_event(ctx.engine, subject, "creature_save_failed" if failed else "creature_save_succeeded",
                                       source_id=ctx.source, via=ctx.damage_source, by=ctx.actor, ability=choice, against=against)
@@ -2966,7 +2986,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
         effect = {**effect, "attack_kind": blow["attack_kind"], "on_hit": [*blow["on_hit"], *(effect.get("on_hit") or [])]}
     elif own_strike and not ctx.typed.get("weapon"):
         from .weapon_delivery import with_own_strike
-        ctx = with_own_strike(ctx, own_strike)
+        ctx = with_own_strike(ctx, own_strike, effect.get("range_ft"))
     from .carry import floating_blow
     ctx, effect = floating_blow(ctx, effect)
     if ctx.typed.get("weapon_source_id"):  # read by event_filters: which weapon a power struck with
@@ -2999,7 +3019,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 spent(ctx.engine, ctx.actor, damage["damage_types_from"], picked, ctx.source)
             if picked is not None:
                 return str(picked).upper()
-        return choose_damage_type(ctx, kinds, [strike_target])
+        return turned_type(ctx, _turned(ctx, choose_damage_type(ctx, kinds, [strike_target]), [strike_target]))
 
     # Roll-only contributions depend on live state at each confirmed strike,
     # after attack-roll choices/reactions. Never cache them in sequence dice.
@@ -4231,7 +4251,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
         if not subject.active:
             continue
         again = any(held.condition_id == condition_id for held in subject.conditions.values())
-        cap = mark_capacity(ctx, name, subject)
+        # A mark placed with its own number ("challenge up to PB enemies at once") may stand on that many.
+        cap = ctx.formula(effect["limit"]) if effect.get("limit") else mark_capacity(ctx, name, subject)
         # An owner's choice of which mark a full limit replaces (combat/ext/mark_choices) and a counted stacking mark
         # (combat/mark_limits.py) place the mark themselves: True from either means it is placed.
         answers = (choose_replacement(ctx, effect, subject, expires, data), stacked(ctx, effect, subject, expires, data))
@@ -4872,16 +4893,18 @@ def block_movement(ctx: Context, effect: dict[str, Any]) -> None:
     explicit_disengage = token in (None, 0)
     distance = movement_distance(ctx.engine, ctx.actor.entity_id, ctx.source, ctx.actor.entity_id, distance)
     movement_committed(ctx.engine, ctx.actor.entity_id, ctx.source, ctx.actor.entity_id, distance)
-    if distance > 0 and ctx.engine.state.current_actor_id != ctx.actor.entity_id:
-        # In a Reaction there is no turn to spend the feet in: it moves now.
+    away = ctx.engine.state.current_actor_id != ctx.actor.entity_id
+    if distance > 0 and (away or effect.get("mode") == "fly"):
+        # In a Reaction there is no turn to spend the feet in, and only this movement goes through the air: it moves now.
         from .granted_movement import step
         from .paid_relocation import player_controls
 
         if player_controls(ctx.engine, ctx.actor):
-            step(ctx, {"distance_ft": distance, "no_oa": bool(effect.get("no_opportunity_attacks"))})
-        else:
+            step(ctx, {"distance_ft": distance, "no_oa": bool(effect.get("no_opportunity_attacks")), "mode": effect.get("mode")})
+            return
+        if away:
             block_reaction_move(ctx, {"distance_ft": distance, "direction": effect.get("direction", "away")})
-        return
+            return
     ctx.actor.movement_remaining_ft += distance
     if token == "speed":
         from .flight import dash
@@ -5389,6 +5412,9 @@ def block_healing(ctx: Context, effect: dict[str, Any]) -> None:
     pool = effect.get("from_resource")
     rolled = 0 if pool else _roll(ctx, ctx.dice(_effect_dice(ctx, effect), flat=effect_flat(effect, ctx.numbers),
                                                 formula=effect.get("formula")), "HEALING", preserve_sign=True)
+    from .roll_modifiers import roll_modifiers as held_roll_modifiers
+
+    rolled += sum(held["amount"] for held in held_roll_modifiers(ctx.engine, ctx.actor, "healing", ctx.source))
     rolled = _at_most(ctx, effect, rolled)
     if effect.get("into_resource"):
         # "The result becomes stored healing": the pool's own maximum caps it.
@@ -5424,7 +5450,7 @@ def block_healing(ctx: Context, effect: dict[str, Any]) -> None:
             ctx.engine._heal(subject, amount, ctx.source, ctx.actor.entity_id, notify_healed=True)
 
 
-def _spent_hit_dice(ctx: Context, effect: dict[str, Any], subject: ActorState) -> int:
+def _spent_hit_dice(ctx: Context, effect: dict[str, Any], subject: ActorState, label: str = "HEALING") -> int:
     """"A willing ally spends up to N Hit Dice": N of its own dice (one for each Cultivation Level; a d12 for Body Refining,
     else a d8) and the row's own bonus. Nothing is rolled once they are gone."""
     from .needle import numbers_of
@@ -5437,9 +5463,9 @@ def _spent_hit_dice(ctx: Context, effect: dict[str, Any], subject: ActorState) -
     subject.turn_flags[key] = spent + count
     sides = 12 if "resource:core.stamina" in subject.resource_maximums else 8
     dice = ctx.dice({"count": count, "sides": sides}, formula=effect.get("formula"))
-    healed = _roll(ctx, dice, "HEALING", preserve_sign=True)
+    healed = _roll(ctx, dice, label, preserve_sign=True)
     if effect.get("reroll_ones") and healed == count + dice.modifier:  # every die shows a 1
-        healed = _roll(ctx, dice, "HEALING", preserve_sign=True)
+        healed = _roll(ctx, dice, label, preserve_sign=True)
     return healed
 
 
@@ -5976,8 +6002,10 @@ def ranged_attack_crowded(ctx: Context) -> bool:
     """Pure nearby-hostile rule shared by strike resolution and target previews.
 
     A ranged attack has Disadvantage while a nearby hostile can see the attacker
-    and is not Incapacitated (the existing 2024 rule).
+    and is not Incapacitated (the existing 2024 rule). What an area shoots is not shot by its owner.
     """
+    if ctx.damage_cache.get("_delayed_zone") is not None:
+        return False
     from .typed_reactions import _source_attack_kinds
 
     from .attack_delivery import is_ranged
@@ -8229,6 +8257,11 @@ def level(actor: Any) -> int:
     return 0
 
 
+def counted_level(actor: Any) -> int:
+    """The Exhaustion level its rolls and Speed suffer from: its own, with what holds it higher or lower ("exhaustion_level")."""
+    return max(0, level(actor) + condition_exhaustion_level(actor))
+
+
 def locked_level(engine: Any, actor: Any) -> int:
     """Scene-protected levels shared by mandatory recovery costs and ordinary cures."""
     if engine.state.terminal_result is not None:
@@ -8315,17 +8348,17 @@ def _apply_exhaustion_effect(ctx: Any, effect_row: dict[str, Any]) -> None:
 
 
 def _exhaustion_save_penalty(ctx: Any, subject: Any, ability: str, named: set[str]) -> dict[str, Any] | None:
-    lvl = max(0, level(subject) + condition_exhaustion_level(subject))
+    lvl = counted_level(subject)
     return {"bonus": -2 * lvl} if lvl else None
 
 
 def _exhaustion_attack_penalty(ctx: Any, actor: Any) -> int | None:
-    lvl = max(0, level(actor) + condition_exhaustion_level(actor))
+    lvl = counted_level(actor)
     return -2 * lvl if lvl else None
 
 
 def _exhaustion_check_penalty(ctx: Any, actor: Any) -> int | None:
-    lvl = max(0, level(actor) + condition_exhaustion_level(actor))
+    lvl = counted_level(actor)
     return -2 * lvl if lvl else None
 
 

@@ -100,7 +100,8 @@
        "applies_to": "self",
        "duration": "concentration"
       }
-     ]
+     ],
+     "pick": "wind"
     },
     {
      "label": "Rain",
@@ -144,7 +145,8 @@
        "applies_to": "self",
        "duration": "concentration"
       }
-     ]
+     ],
+     "pick": "rain"
     },
     {
      "label": "Cold",
@@ -202,7 +204,8 @@
        "applies_to": "self",
        "duration": "concentration"
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Heat",
@@ -256,7 +259,8 @@
        "applies_to": "self",
        "duration": "concentration"
       }
-     ]
+     ],
+     "pick": "heat"
     },
     {
      "label": "Dry",
@@ -298,7 +302,8 @@
        "applies_to": "self",
        "duration": "concentration"
       }
-     ]
+     ],
+     "pick": "dry"
     },
     {
      "label": "Thunder",
@@ -348,7 +353,8 @@
        "applies_to": "self",
        "duration": "concentration"
       }
-     ]
+     ],
+     "pick": "thunder"
     }
    ],
    "upgrades": [
@@ -363,7 +369,8 @@
       }
      }
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   }
  }
 }

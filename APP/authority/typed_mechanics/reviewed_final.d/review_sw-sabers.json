@@ -2976,7 +2976,8 @@
      "duration": "one_minute",
      "range_for": {
       "TAL_SCOUNDREL_DIRTY_TRICK": 90,
-      "TAL_SCOUNDREL_STEAL": 90
+      "TAL_SCOUNDREL_STEAL": 90,
+      "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique": 90
      }
     },
     {

@@ -207,7 +207,6 @@
         "free": true,
         "once": "round",
         "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
-        "requires_self_mark": "Kindled Mark",
         "effects": [
           {
             "type": "damage",

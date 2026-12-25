@@ -39,7 +39,7 @@ def lowest(engine, attacker, target, spec, *, typed_ctx=None):
         answers.append(typed_ctx.attack_effect.get("lowest_critical", 20))  # printed on this very attack
         from .roll_modifiers import critical_ranges
         from .typed_executor import _attack_weapon
-        held = critical_ranges(attacker, _attack_weapon(typed_ctx, typed_ctx.attack_effect))
+        held = critical_ranges(engine, attacker, _attack_weapon(typed_ctx, typed_ctx.attack_effect), target.entity_id)
         if NEVER in held:
             return NEVER
         answers.extend(held)

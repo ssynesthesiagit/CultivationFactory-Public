@@ -151,7 +151,9 @@ def cut_short(ctx: Any, row: dict[str, Any]) -> None:
     from .movement_paths import to_nearest_space
 
     for creature in _default_subject(ctx, row, harmful=True):
-        way = next(event.payload["path"] for event in reversed(ctx.engine.events) if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == creature.entity_id)
+        walk = ctx.engine.movement_scope(creature.entity_id)
+        way = [space.model_dump() for space in walk["way"]] if walk else next(
+            event.payload["path"] for event in reversed(ctx.engine.events) if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == creature.entity_id)
         middle = way[len(way) // 2] if len(way) > 2 else {axis: (way[0].get(axis, 0) + way[-1].get(axis, 0)) // 2 for axis in ("x", "y", "z")}
         to_nearest_space(ctx.engine, creature, ctx.source, by=ctx.actor, near=Position.model_validate(middle))
 

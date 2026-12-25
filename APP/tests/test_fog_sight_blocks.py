@@ -45,7 +45,7 @@ def test_a_typed_attack_row_is_grouped_as_an_attack_whatever_its_source():
 
     attack = [{"type": "attack", "count": 1}]
     rows = [
-        ("action:typed.eff2854975.TAL_LIGHTNING_LIGHTNING_LASH#opt0", "Lightning Lash: Charge", "ACTION", attack, "attacks"),
+        ("action:typed.eff2854975.TAL_LIGHTNING_LIGHTNING_LASH", "Lightning Lash", "ACTION", attack, "attacks"),
         ("action:typed.x.weapon.jian", "Jian attack", "ACTION", attack, "attacks"),
         ("action:typed.x.natural.unarmed_strike", "Unarmed Strike attack", "ACTION", attack, "attacks"),
         ("action:typed.x.TAL_SOME_ZONE", "Some Zone", "ACTION", [{"type": "mark", "mark": "Charged"}], "actions"),

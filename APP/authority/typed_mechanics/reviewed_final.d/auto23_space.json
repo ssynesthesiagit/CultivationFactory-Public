@@ -325,13 +325,14 @@
      }
     ]
    ],
-   "use_limit": "text:once per week.",
+   "use_limit": "once_per_week",
    "duration": {
     "amount": null,
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "same_use": "tianxia.talent.space.void_between_worlds"
   },
   "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
    "text_sha256": "f879d7f0fa6110a0f40685b4ea1c74d6df75c61da7556e1ed573ee5cefdc2781",

@@ -318,8 +318,7 @@
      "range": {
       "weapon_delivery": {
        "kind": "melee",
-       "family": "sword",
-       "special_attack": true
+       "family": "sword"
       }
      },
      "effects": [
@@ -1706,7 +1705,9 @@
             "applies_to": "target",
             "duration": "instant",
             "expires_on": "UNTIL_SHORT_REST",
-            "rule": {}
+            "rule": {
+             "concentration_mode": "DISADVANTAGE"
+            }
            }
           ]
          },

@@ -396,7 +396,7 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
     return False
 # ---------------------------------------------------------------- next-roll modifier records
 # One record for every printed "modify a later roll" rider: an amount (a number, "pb" or a dice
-# string), the roll it changes (attack, damage, save, check, or the holder's own save_dc; a row naming "rolls" instead of
+# string), the roll it changes (attack, damage, healing, save, check, or the holder's own save_dc; a row naming "rolls" instead of
 # "roll" holds ONE record that the next roll of any listed kind spends, for printed "its next
 # attack roll, ability check, or saving throw" dice), an optional scope (which source or
 # target it applies against, which save categories or damage types), how it is spent (the next
@@ -406,7 +406,7 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
 # ends when its state ends and a saved fight reloads it unchanged (plain strings, numbers, lists).
 ROLL_RECORD = "condition:typed.roll_modifier"
 # "attacked": an attack made against the creature; its amount counts for the creature, like Armor Class.
-ROLLS = frozenset({"attack", "attacked", "damage", "save", "check", "critical", "save_dc"})
+ROLLS = frozenset({"attack", "attacked", "damage", "healing", "save", "check", "critical", "save_dc"})
 
 
 def _names(value: Any) -> list[str]:
@@ -426,10 +426,10 @@ def _name_matches(wanted: Any, actual: str | None) -> bool:
     return False
 
 
-def _record_matches(data: dict[str, Any], source: str | None, target: str | None,
+def _record_matches(data: dict[str, Any], sources: tuple[str | None, ...], target: str | None,
                     against: Any, damage_type: str | None, weapon: str | None = None) -> bool:
     scope = data.get("scope") if isinstance(data.get("scope"), dict) else {}
-    if not _name_matches(scope.get("source"), source) or not _name_matches(scope.get("target"), target):
+    if not any(_name_matches(scope.get("source"), name) for name in sources) or not _name_matches(scope.get("target"), target):
         return False
     if scope.get("not_target") and target in (None, scope["not_target"]):
         return False
@@ -534,10 +534,17 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
                                     expires_on=expires, data={**record, "expires": record["expires"] or expires or ""})
 
 
-def critical_ranges(attacker: Any, weapon: str | None) -> list[int]:
-    """The critical ranges a lasting "critical" row gives this weapon's attacks: 19 for "crits on 19-20", 21 for "cannot"."""
-    rows = [held.data or {} for held in attacker.conditions.values() if held.condition_id == ROLL_RECORD]
-    return [int(row["lowest"]) for row in rows if row.get("roll") == "critical" and _record_matches(row, None, None, None, None, weapon)]
+def critical_ranges(engine: Any, attacker: Any, weapon: str | None, target: str) -> list[int]:
+    """The critical ranges a "critical" row gives this weapon's attacks on ``target``: 19 for "crits on 19-20", 21 for "cannot".
+    A "next" one is spent by the attack that reads it."""
+    from .condition_requirements import remove_instance
+
+    held = [c for c in attacker.conditions.values() if c.condition_id == ROLL_RECORD and (c.data or {}).get("roll") == "critical"
+            and _record_matches(c.data, (None,), target, None, None, weapon)]
+    for c in held:
+        if c.data.get("consume") == "next":
+            remove_instance(engine, attacker, c.instance_id, c.source_definition_id or "system:roll_modifier.consumed")
+    return [int(c.data["lowest"]) for c in held]
 
 
 def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = None, *, target: str | None = None,
@@ -554,18 +561,20 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     a roll; "next" is removed here, exactly once.
     """
     from .creature_types import matches
+    from .effect_endings import ability_of
     from .typed_reactions import _typed
 
     answers: list[dict[str, Any]] = []
     if creature is None or roll not in ROLLS:
         return answers
+    sources = (source, ability_of(engine, source))  # a scope names the action, or the ability it belongs to
     records = [(held, dict(held.data or {})) for held in creature.conditions.values() if held.condition_id == ROLL_RECORD]
     # An area gives those inside it its rule's "rolls" records for as long as they stay ("+2 to attack rolls").
     records += [(held, {**row, "consume": "held"}) for held in creature.conditions.values()
                 for row in ((held.data or {}).get("rule") or {}).get("rolls") or []]
     for held, data in records:
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
-        if roll not in kinds or not _record_matches(data, source, target, against, damage_type, weapon):
+        if roll not in kinds or not _record_matches(data, sources, target, against, damage_type, weapon):
             continue
         if roll == "save_dc" and (target is None) == bool(data.get("kinds") or data.get("against")):
             continue  # the DC is raised for everyone at once, or for each creature of these "kinds" and each save "against" this

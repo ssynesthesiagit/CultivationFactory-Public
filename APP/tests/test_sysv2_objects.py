@@ -36,6 +36,8 @@ def build(aspect, talents, axe=False, path=(), base=(), cl=None):
     sheet = {**SHEET, "equipment": [{"starting_kit": kit}],
              "aspects_and_talents": {"aspect_record_ids": [aspect] if aspect else [], "automatic_aspect_component_record_ids": list(base),
                                      "learned_talent_record_ids": list(talents)}}
+    if aspect == "tianxia.aspect.weather":  # the gates need their Signs
+        sheet["aspects_and_talents"]["weather_signs"] = ["wind", "rain"]
     if cl is not None:
         sheet["identity"] = {**sheet["identity"], "cultivation_level": cl}
     if path:

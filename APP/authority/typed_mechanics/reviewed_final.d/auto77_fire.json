@@ -52,7 +52,7 @@
       {
        "type": "gain_resource",
        "applies_to": "self",
-       "resource_id": "resource:core.qi",
+       "resource_id": "cp",
        "formula": "pb"
       }
      ]

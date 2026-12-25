@@ -9,8 +9,8 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    ("beast_ally", "spirit"); for another creature also range_ft and see
                    (or_mark: the range also counts from whatever bears this mark of the owner)
   when             bad (default: a friend's roll failed or a foe's succeeded), hit (an attack roll that hits the owner),
-                   hits (the owner's own attack roll, when it hits),
-                   natural (a friend's 1, a foe's 20), before (whatever the die shows, which the question does not tell; it
+                   hits (the owner's own attack roll, when it hits), natural (a friend's 1, a foe's 20),
+                   good (a friend's success, a foe's failure), before (whatever the die shows, which the question does not tell; it
                    never counts as a natural 1 or 20)
   abilities, skills, against, concentration, own_talent      which rolls qualify; "against" names conditions, causes,
                    an ability's id or "aspect:hunger" for all that comes from one Aspect; or_blast: beside "against", a
@@ -30,7 +30,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
   other            a state the other creature must be in, an attack's or check's target or whoever forced the save ("marked"; the
                    states of combat/event_filters.py)
   on_me            only a roll made against the owner: a Search for it
-  op               reroll (default), advantage, disadvantage, better (roll again, the owner keeps the die they like),
+  op               reroll (default), advantage, disadvantage, penalty (what a bonus would add is taken off; a price the roller pays), better (roll again, the owner keeps the die they like),
                    set (a friend's die becomes a 20, a foe's a 1; "value" names another number, "stored" a die the owner
                    rolled and kept, which is offered while it is good for the owner, or the owner's pool that holds a die
                    rolled earlier), succeed (a foe fails), bonus,
@@ -69,6 +69,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .event_filters import widest
 from . import blessings
 from .cultivation_access import cl
 from .paid_relocation import activation
@@ -209,6 +210,8 @@ def _signed(engine: Any, row: dict[str, Any], actor: Any, roller: Any, roll: Any
 
         fixed = fixed // 2 if roll_skill_proficiency(engine, roller, roll) else fixed
     bonus = fixed + (count * sides if rolled is None else rolled) + sum(amount for state, amount in row["bonus_while"] if _in_state(engine, actor, actor, state))
+    if row["op"] == "penalty":
+        return -bonus
     return bonus if roller.team_id == actor.team_id else eased(engine, roller, -bonus) if rolled is not None else -bonus
 
 
@@ -333,13 +336,13 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         kept = _kept(actor, row, friend)
         if row.get("stored") and (kept is None or (kept[1] > 10) is not friend):
             return False
-    elif result is not (not friend):
+    elif result is not (friend if row["when"] == "good" else not friend):
         return False
     if row["op"] == "plain" and not row.get("bonus") and not _hampered(roll, friend):
         return False
     if row.get("limit") and _used(engine, actor, row, roller) >= row["uses"]:
         return False
-    if not own and row.get("range_ft") and user is actor and gap_ft(engine, actor, roller, row.get("or_mark")) > row["range_ft"]:
+    if not own and row.get("range_ft") and user is actor and gap_ft(engine, actor, roller, row.get("or_mark")) > widest(engine, actor, row, "range_ft"):
         return False
     if not own and row.get("see") and not stealth.sees(engine, actor, roller):
         return False
@@ -435,7 +438,7 @@ def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: 
     if op == "plain":
         if _hampered(roll, friend):
             roll = roll.model_copy(update={"mode": "NORMAL", "natural_result": roll.dice[0], "total": roll.dice[0] + roll.modifier})
-    elif op != "bonus":
+    elif op not in ("bonus", "penalty"):
         mode = op.upper() if op in ("advantage", "disadvantage") else "NORMAL" if row.get("mode") or row.get("low_die") else roll.mode
         if row.get("straight") and mode == "DISADVANTAGE":
             mode = "NORMAL"
@@ -502,7 +505,7 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
         if row.get("stored"):
             engine._remove_condition(actor, _kept(actor, row, roller.team_id == actor.team_id)[0], source)
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={
-            "operation": row["op"] if row["op"] in ("bonus", "succeed", "set", "plain", "none") else "reroll", "original": roll.model_dump(mode="json"),
+            "operation": row["op"] if row["op"] in ("bonus", "penalty", "succeed", "set", "plain", "none") else "reroll", "original": roll.model_dump(mode="json"),
             "result": result.model_dump(mode="json"), "user_id": actor.entity_id, "rule": row["key"],
             "success": succeeded(engine, context, result)})
     return result
@@ -527,7 +530,7 @@ def rewrite(engine: Any, roll: Any) -> Any:
     while True:
         for actor, row in rows:
             option = (actor.entity_id, row["feature_id"], row["name"])  # one printed option is asked once, however many entries spell it out
-            if option in done or (rerolled and row["op"] in _DICE):
+            if option in done or (rerolled and (row["op"] in _DICE or row["when"] == "good")):  # not the roll that made the debt
                 continue
             price = _price(actor, row)
             if price is None or not _qualifies(engine, actor, row, roller, context, roll) or not _matters(
