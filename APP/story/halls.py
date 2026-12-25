@@ -28,7 +28,7 @@ TAKES = "({name} takes the signboard of {hall}: {board}. From now on they have i
 BACK = "({name} hands the signboard of {hall} back. {master} hangs it up again and says nothing for a while. Then they cut a notch into their own left arm: they owe {name} something from now on, and anybody can read it. {name} stays until the evening and is shown what no guest is shown: {lesson}. Show that closely, and how it feels in the body when it comes right for the first time. {way})"
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def every(region: str) -> dict[str, dict]:
     file = mortal.REGIONS / f"{region}_halls.md"
     keys = ("title", "level", "left", "top", "dao", "by", "keeper", "master", "looks", "pupil", "about", "board", "between", "lesson")
@@ -48,7 +48,9 @@ def _shut(scene, hall: dict) -> str:
         return "You handed the signboard back. They owe you something there, and nobody asks twice."
     if asked and asked >= level:
         return "You lost there. You may ask again once you have come a level further."
-    return "" if hall["level"] // 5 <= level // 5 else "It is a whole realm above you. They would give you tea and send you home."
+    if hall["level"] // 5 > level // 5:
+        return "It is a whole realm above you. They would give you tea and send you home."
+    return great.FIRST if great.waits(scene) else ""
 
 
 def _there(scene, hall: dict) -> dict:

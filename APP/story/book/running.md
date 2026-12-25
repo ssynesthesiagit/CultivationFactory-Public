@@ -50,3 +50,6 @@ Sitting still to feel qi, breathing as a cheap manual says, comes to nothing on 
 
 ## When the player does nothing
 Bring the nearest want to them. Someone sits down uninvited, a debt comes due, a door opens by mistake, news arrives, the bell is late. Use somebody the RECORDS already hold before anybody new. The world keeps its own hours, and people go on with their plans while the character sleeps.
+
+## Asking the way, and maps
+Anybody points out a place that is a day or two off, for nothing, with landmarks. What lies further away is hearsay: a direction, a road, somebody who has been there. A painted map is dear, a dealer in odd things has one, and nobody hands over theirs out of kindness. Officials, clans and captains who own one keep it out of sight, and to be caught copying it is a matter for the watch. Somebody who has a map unrolls it, and everyone in the room gets up to look.

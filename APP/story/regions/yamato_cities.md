@@ -106,7 +106,7 @@ Northwood, a town that lies under the snow for five months. People go from house
 - They leave by the upstairs window in the first month and by the roof in the second.
 - On the longest night masked men go round and ask in a roar whether there are any lazy children here. There have been families who said yes.
 
-## Hateno
+## Saihate
 6 | 77.7 49.2 | on foot to where the road stops
 Medium Osore | A blind woman of 60 with a string of black beads as long as a fishing line, who smells of cold stone. | The dead speak through her, and she does not hear what they say. People have been coming out of her hut very pale lately, all with the same answer.
 At the End, the last town of the big island. Behind it lie a lake that nothing lives in, and hills of yellow stone from which steam comes, and that is where the dead go, on foot, through the main street.

@@ -101,7 +101,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The FIRST line is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -176,13 +176,17 @@ def _turn(scene, words: str) -> str:
 
 @lru_cache(maxsize=8)
 def _written(key: str) -> list[tuple[str, str, list[str]]]:
-    """What people want of a character in this land, or "everywhere": where it fits, the matter, and what may be behind it."""
-    return book.cases(mortal.REGIONS / f"{key}_matters.md")
+    """What people want of a character in this land, and everywhere: where it fits, the matter, and what may be behind it."""
+    out = []
+    for land in mortal.lands(key):
+        own = book.cases(mortal.REGIONS / f"{land}_matters.md")
+        out = [row for row in out if row[0] not in {part for part, *_ in own}] + own
+    return out + book.cases(mortal.REGIONS / "everywhere_matters.md")
 
 
 def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "") -> dict:
     """A matter from these parts that this world has not seen yet, and what is behind it. Once it has seen them all, they come again."""
-    seen, every = world.setting("matters") or [], [row for land in (key, "everywhere") for row in _written(land) if row[0] in parts]
+    seen, every = world.setting("matters") or [], [row for row in _written(key) if row[0] in parts]
     part, text, ways = mortal.chance.choice([row for row in every if row[1] not in seen] or every)
     told, behind = (words.format(who=who, name=name, way=way) for words in (text, mortal.chance.choice(ways)))
     return {"matter": text, "text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}

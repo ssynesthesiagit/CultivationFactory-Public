@@ -22,7 +22,7 @@ FAR = "FAR PLACES that people here speak of, and nobody goes there without need:
 MANY = 8  # as many of them do people speak of
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def every(region: str) -> dict[str, dict]:
     return {title: {**road, "place": title, "hours": 12, "danger": 3, "who": "", "wrongs": road["lines"]} for title, road in atlas.read(region, "roads").items()}
 
@@ -75,9 +75,9 @@ def page(scene) -> str:
 
 
 def called(title: str, words: str) -> bool:
-    """Have they named this place? With a gate and a bell around every corner, one word of a long name does not mean a journey of days."""
+    """Have they named this place? With a gate and a bell around every corner, one word of a name does not mean a journey of days."""
     name = _said(title)
-    return 2 * len(name & _said(words)) >= len(name)
+    return 2 * len(name & _said(words)) > len(name)
 
 
 def _said(words: str) -> set[str]:

@@ -100,7 +100,8 @@ def begun(scene) -> str:
 def tells(land: dict, climb: dict) -> str:
     """What whoever is in it can see of how it stands, besides the count."""
     held = land["trial"]
-    return " ".join(line.format(along=climb.get("along"), left=held.get("left", [""] * EVENTS)[max(climb["event"], 1) - 1]) for line in held.get("tells", []))
+    count = [held["count"].format(left=held["left"][max(climb["event"], 1) - 1])] if "left" in held else []
+    return " ".join([line.format(along=climb.get("along")) for line in held.get("tells", [])] + count)
 
 
 def words(scene) -> dict:
@@ -113,7 +114,7 @@ def words(scene) -> dict:
     moved = f"They are still in {after['place']}." if after is spot else (f"Hours have gone by, and it is {after['hour']}. The trial has taken them from {spot['place']} to {after['place']}, the next part of it. "
                                                                            f"{after['about']} What it does: {after['work']} Open with how they come in there.")
     if "left" in held:
-        moved += f" Of the {held['left'][0]} who began, {held['left'][coming]} are still in it."
+        moved += " " + held["count"].format(left=held["left"][coming])
     later = next((each["hour"] for each in stages[stages.index(spot) + 1:]), "dawn")
     along = "\n" + held["along"]["is"].format(name=name, along=climb["along"]) if climb.get("along") else ""  # none for whoever began before there was one
     return {**spot, "is": held["is"], "along": along, "end": held["end"].format(name=name, host=land["host"]),

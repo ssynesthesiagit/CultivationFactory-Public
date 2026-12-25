@@ -306,7 +306,7 @@ function choice(text, { dao, shadow }) {
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
   const { sides, names, mine, joins, bout, sprung, bet, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), sprung.trim(), " ", over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : ""),
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), sprung.trim(), " ", over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : ""),
     el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]), bet && wager(names, bet));
 }
 
@@ -649,6 +649,7 @@ function standing() {
   const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, shelf, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
   const free = home && !errand && !view.you.storm && !document.querySelector("#composer").hidden;
   const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
+  const caves = view.caves.toSorted((a, b) => b.mine - a.mine), mine = caves.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
   return [kind === "refused" ? el("p", {}, "Qi can be reached by other ways. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
     needed ? el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}`) : el("p", {}, level ? "The next step is the Core Formation Realm." : "Your qi is settling."),
@@ -659,7 +660,7 @@ function standing() {
   ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm, and three things step out of it that know what you have done. Each wants an answer. Rest first."),
     el("p", {}, `It takes ten hours and one roll${ripe.gate ? " against 20" : ""}. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
     el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
-    el("div", { className: "act-row" }, button(words.mat, () => goes("mat")), bought(chamber, costs.chamber, () => goes("chamber")))) : null,
+    el("div", { className: "act-row" }, button(mine ? "Try in your cave" : words.mat, () => goes("mat")), bought(chamber, costs.chamber, () => goes("chamber")))) : null,
   errand ? null : group(words.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
     el("p", { className: "muted" }, `${one.place}, ${one.hours} hours. ${one.pay && `${one.pay}. `}${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`),
     free && button(words.take, () => send("errand", one.title)))), words.empty(view.standing)),
@@ -667,6 +668,9 @@ function standing() {
     el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours in ${the(books)}, to find out`), question,
       el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
     needed ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null,
+  caves.length ? group("Caves", caves.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about), one.lives && el("p", {}, `In it lives ${one.lives}`),
+    el("p", { className: "muted" }, `${one.mine ? "Yours" : `${one.holder} holds it, ${one.rung}`}. A night in it gives ${one.gives} attainment.${one.shut && !one.mine ? ` ${one.shut}` : ""}`),
+    free && !one.shut && button("Set your spade before it", () => send("cave", one.title))))) : null,
   free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
 }
 

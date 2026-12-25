@@ -56,7 +56,7 @@ CROWD = {"grey": "who laughs, who looks away, and who is already buying the next
 WAKES = """({how}, and {stone} opens under the saw. It is {clock}. What was in it is alive. {matter} Open with the last of the cut: the two halves, the breath that everybody holds, and how it comes out, close up. Then write the rest of this just as it stands here, with all of it said outright, in speech: who wants what, what {name} gets for it, and what happens otherwise. 130 words at most, in two or three paragraphs. Stop before {name} answers.)"""
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def _written(key: str) -> dict[str, dict[str, list[str]]]:
     """The beds, skins, signs and first cuts of this land's stones."""
     parts: dict[str, dict[str, list[str]]] = {}

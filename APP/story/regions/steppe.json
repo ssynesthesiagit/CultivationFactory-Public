@@ -133,6 +133,25 @@
         "people sit in a roadside inn with their shoes on the threshold, and one of the drivers goes out to be sick"
       ]
     },
+    "ladder": {
+      "title": "Ride to the Silver Ladder and go over the pass",
+      "days": 17,
+      "fare": 260,
+      "by": "with a salt caravan across the grass, by night, and then on foot over the Shouting Pass",
+      "work": "they led camels by night, scraped salt off everything and carried water up to the pass",
+      "about": "Fifteen nights over the grass with the salt caravan, which goes by the star that does not move. Under the star there is a scratch in the sky, and people say that it is a ladder. Then the ground stands up, all at once, white, as if somebody had folded it, and the camels will go no farther. The rest is on foot, over a pass at which one has to shout one's name.",
+      "sights": [
+        "the lead camel stops at midnight and lets something go by that is long and has no sound to it, and the driver counts under his breath up to ninety",
+        "a rider holds his hand up against the mountains and says that they were one finger high when he was a boy, and that they are two now",
+        "at every camp a saucer of salt is put out on the side toward the mountains, and in the morning it has been licked clean",
+        "an old woman in the last tent asks whether it is true that they hang themselves up to sleep there, and gives each of them a felt sole for the soul to stand on",
+        "the scratch in the sky lights up for a moment, all the way, as if somebody had run a wet finger along it",
+        "the grass stops at a line, and along the line lie the bones of horses that would not go across, and beside them the saddles, taken off carefully",
+        "at night the ground breathes, and the camel drivers lie on it and breathe along, and say that it is good for the back",
+        "the pass calls out a name before anybody has shouted, and a man in the middle of the caravan turns round without a word and goes home",
+        "a customs clerk of the Empire sits in a hut with his back to them, stamps whatever is pushed under his elbow, and asks whether it is still there"
+      ]
+    },
     "yamato": {
       "title": "Go over the ice to Yamato",
       "days": 38,

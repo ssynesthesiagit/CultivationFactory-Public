@@ -81,7 +81,7 @@ Those who grow by feeding on people are called demonic, and every land kills the
 People believe the soul drinks a bowl of forgetting and comes round again. Strong souls are said to spill a little. Families watch newborns for a dead grandfather's scowl, and there are old monsters who shop for a body to be born in. A cultivator past Foundation may truly leave something for the next life to find. Whoever sits up on the washer's table is called twice-born: people leave a door open for them and take the children away. Secret: a soul from the Foundation Realm spills nothing. It wakes in somebody who has just died, with the whole of its memory, and by an old law that no office likes to quote it has inherited its own debts.
 
 ## The four lands
-Shenzhou, the Empire, rules by paper and the Five Phases. The Great Northern Steppe rides under the open sky and counts oaths. Yamato, over the sea, holds that the body is the only honest scripture. Jambudvipa, behind the mountains and the great jungle in the south-west, is a country of ancient walled cities raised by formations, of many gods and many answers. Each believes the others are damned, and trades with them.
+Shenzhou, the Empire, rules by paper and the Five Phases. The Great Northern Steppe rides under the open sky and counts oaths. Yamato, over the sea, holds that the body is the only honest scripture. Jambudvipa, behind the mountains and the great jungle in the south-west, is a country of ancient walled cities raised by formations, of many gods and many answers. Each believes the others are damned, and trades with them. Between the Empire and the Steppe stands a white range that both have on their maps and neither has ever ruled. The Empire says Silver Ladder and files it, the Steppe says that the ground is asleep there and leaves salt out for it, and the people who live inside it say neither, and rent out rooms.
 
 ## The jungle clans and chakra
 Between the Empire and the formation cities lies the great jungle, and its people live by something other than qi. They call it chakra: life that has been eaten, breathed, sung or grieved over until the flesh keeps it. It turns in wheels inside the body. A healer there reads a pulse the way a clerk reads a letter, and a hunter fasts three days beside the beast they mean to eat, out of manners. A wheel that turns too hard makes its owner all hunger, all grief or all song. The Empire calls these people barbarians and buys their medicine, and every few years a Sun lord borrows a song or a cure from them and comes back to teach it to them. They find it very funny that anyone would sit still to grow strong.
@@ -284,3 +284,61 @@ Cats see everybody who is in the room. Dogs know who will die, and sit down besi
 
 ## Dreams and what they mean
 Teeth: somebody of the family will travel. Water in the house: money. Fire: more money, with a lawsuit. One's own funeral is excellent. A dead relative who says nothing is only visiting; if they ask for shoes one should put out shoes. To dream of a door one does not know, three nights in a row, should be reported to somebody, though to whom is a matter of opinion. In all lands the sellers of dream books agree on this much. They leave out the one in which one is being looked for by somebody carrying a lamp who calls one by a wrong name, since so many people come and ask about it.
+
+# How qi behaves
+
+## Qi goes where there is a difference
+Everything that qi does begins with a slope. It runs from the high ground to the low, from the warm side of a wall to the cold one, from a full house into an empty one. Where nothing differs from anything else it lies still and is of no use, which is why nobody has ever cultivated in a cellar full of cotton. Whoever wants much of it looks for an edge: a shore, a threshold, the hour between two watches, the first day after a quarrel. Masters seat a pupil half in the shade. Old women set the cradle where the draught turns.
+
+## Qi remembers a shape
+What has gone the same way often enough goes there by itself. So a path that three hundred disciples have walked round every morning turns slowly without them, and a hand that has drawn one talisman ten thousand times draws it in its sleep, on the blanket. Tools take on the habit of whoever used them. Houses do as well, which one notices on moving in. Forgetting is harder for qi than for people, and a hall in which somebody was betrayed has to be danced in for a year before one can sleep there.
+
+## Qi answers a pattern before it answers strength
+A child who hums the right three notes opens a door against which a strong man has broken his shoulder. That is why weak people grow old in this trade and strong ones often do not. Pattern can be a step, a knot, a seating order, a street plan, a rhyme; what counts is that it is kept exactly, and that it fits the place. Formations are nothing else: furniture that has been put where qi trips over it. A mistake in one is polite for years, and then it is not.
+
+## Qi will not be two things at once
+Someone who swears to a thing and does its opposite has a leak, and it shows: cold hands, bad milk, a lamp that goes out when they come in. The body forgives a great deal, and it does not forgive being told that it is somewhere else. Most injuries in cultivation are contradictions that were pushed on with. A healer of the better kind asks fewer questions about the meridians than about the marriage. Two arts that despise each other can be kept in one body for about as long as two cats in one sack.
+
+## Places that teach
+Some ground makes one better at something just by one's being on it for a while. People rate it on their fingers. One finger: the soup tastes of more there. Two: one sleeps well and wakes with an answer. Three: a village has a sage every generation and is used to it. Four: sects quarrel over it. Five: a sect is sitting on it. A whole hand and one more has been seen twice, and both times nothing grew there afterwards. Such ground asks for nothing as long as one takes no more than it offers. Whoever wrings it has the thing in their dreams from then on.
+
+# Doors in the world
+
+## Folded ground
+In some places there is more land than there is room for. A man walks round a hill in an hour and through it in nine days. People call it folded ground, a gourd, a pocket, heaven under the stone, by the land they come from. It happens by itself where two strong veins cross and push up a crease, and it can be made, by somebody in one of the high realms, with a needle, a great deal of time and something that they have to leave in it. A pocket has its own weather. It mostly keeps the season in which it was closed.
+
+## How a fold opens
+Every fold has a seam, and every seam has a habit. One opens at low water in the ninth month. One opens if somebody walks backwards through it with a full cup. One opens to weeping, and people have stood in front of it for days being cheerful by mistake. Signs that one is near: birds that fly up to a certain line and turn, a shadow with a corner in it, an echo that arrives before the call. The door is as wide as whoever made it thought was polite. It shuts by its own clock, and it has never once waited.
+
+## What a fold does to those inside
+Time runs crooked there, in most of them slowly, in a few fast. One buys an old friend at the seam a drink with coins that are not struck any more. Whoever eats from the ground there belongs to it a little: nails grow slower, letters come out in the old spelling. The strong cannot get in at all, or they get in and the walls creak, and so the great send people whom the seam does not mind. The sensible ones go in roped together, count aloud, touch nothing that is laid out as if for guests, and leave when somebody first says that it is quite nice here.
+
+## What is kept in folds
+What somebody could not bear to lose, and what somebody could not bear to have near them. Gardens, mostly, run wild, with herbs as old as dynasties. One summer afternoon, with a bench. A library whose reader has starved. A battle that both sides had agreed to take outside. A daughter, asleep, with a note. Small ones are carried about: a gourd with a cellar in it, a sleeve with a stable, a painted screen behind which one can sleep for the price of a room. Those who sell them do not mention what has moved in since.
+
+## Ground one does not enter
+Every land has places that are left alone, and they come in kinds. There is ground that takes years, and one sees it by the visitors' hair. There are fields where a battle has not been told that it is over. There are nests of peoples who were here before and have only turned over. There are stairs on which somebody failed at the last step, and Heaven still looks there out of habit. There are tombs of books, which read aloud in one's own voice. And there are inns by the road where one arrives, eats well, and has gone on for ninety years when one's horse has just finished its hay. Each has a price at the door, and each could be mended by somebody who would pay it. So far everybody has only bought the ticket.
+
+- The inn that lasts ninety years has moved closer to a road that people use. > Somebody has come home whom his granddaughter buried, asking what is for supper. > Three travellers praise the same new inn, and each describes another valley. > A horse has walked into town alone, well fed, with a bill round its neck.
+- One of the folds has begun to unfold. There will be more land here than there was, and it has an owner. > A surveyor has measured the same field on two days and has gone to the temple. > The echo at the edge of the fields answers questions. > A spring wind blew all night out of a crack in a wall, with petals in it, and it is the wrong month.
+- Somebody is sewing. There is a new seam near the road, neat, with small stitches, and it is not finished. > A needle as long as an arm was found stuck in the air at chest height. It could not be pulled out. > People take a detour behind the mill now and cannot say why. > An old man bought up all the red thread in the market and asked whether anybody knew of a quiet place that nobody would miss.
+
+# Lands beyond the maps
+
+## What the painted maps leave out
+A painted map shows the greatest cities, the coast as it pleased the patron, and dragons where the painter was tired. For each town on it there are thirty more that nobody paid to have put in. Good ones are dear, because an army can be led by them, so each clan, temple and governor keeps its own under lock and buys up the others. Every painter hides one mistake in the sheet by which they would recognise a copy. It may be a river. Whoever has none asks the way, like everybody, and gets it by landmarks that were taken down in their grandfather's time.
+
+## The God-Corpse Labyrinth
+Far to the west, behind the desert, something lay down before there were people, and what lay down is larger than a province. The canyons there are cut in a stone with a grain like flesh. It is supposed to have been a god, and nobody can say of what. Those who go in for a while come out able to do a thing that no school teaches, and with a mark somewhere that is not theirs: a second pulse, an old grief, a habit of standing up when a certain wind blows. In the caravanserais at the edge people do not ask whether one has slept in there. They ask who is speaking.
+
+## The Desert of Screaming Bones
+Where heaven's lightning has struck down those who wanted to go up, one beside the other for three thousand years, the sand has turned to glass, and the glass to sand again. The wind goes through what is left of them. By day it sounds like shouting in another street. At night one can make out the names, and they are mostly calling for a teacher. Glass from there is worth its weight in silver for tribulation bowls. The people who gather it stuff their ears with wax, work in pairs, and have a law that nobody may answer.
+
+## Zeteng
+A country of vines and clocks south of the jungle, say the pepper captains, who have it from people who had it from a parrot. There they build with living creepers that are taught to hold, and everybody has an insect that keeps a secret for them. The Empire's archive has it filed under errors. Now and then something from there turns up in a market: a comb that is still growing, a bitter blue seed, a letter in knots. Those who know most about it buy such things at once, without haggling, and put them into salt.
+
+## The deep where the leviathans go
+East of the last islands the sea floor falls away, and the lead goes down until there is no more rope. Ships cross there with the bell wrapped in cloth. Water comes up in slow hills without wind. Below, very large, something moves from left to right, and it takes from the evening until the next noon. Nobody throws anything overboard. Everybody dreams the same dream that week, and it is told only to the ship's cat. Captains who have crossed three times are allowed to sit at the front in any temple of the coast, and mostly look at the floor.
+
+## Lands nobody has come back from
+Beyond the ice there is a light. Beyond the desert there is a wall, with somebody walking on it. Beyond the ocean there is, by all accounts, more ocean, and then a smell of bread. In every generation some prince fits out an expedition, with a painter, a priest and four hundred people. The painter's last sheet mostly comes home in a bottle. It is well done, and shows the four hundred from behind.

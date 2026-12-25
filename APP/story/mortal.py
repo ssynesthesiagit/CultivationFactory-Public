@@ -13,7 +13,7 @@ from weapon_requirements import owned_weapon_requirements
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
-LANDS = ("empire", "yamato", "jambudvipa", "steppe")  # where somebody can be born; everybody counts the years by the first of them
+LANDS = ("empire", "ladder", "yamato", "jambudvipa", "steppe")  # where somebody can be born; everybody counts the years by the first of them
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 SKILLS = {
     "Athletics": "STR", "Acrobatics": "DEX", "Sleight of Hand": "DEX", "Stealth": "DEX", "Arcana": "INT", "History": "INT",
@@ -69,7 +69,14 @@ def insights() -> dict[str, dict]:
 
 @lru_cache(maxsize=8)
 def region(key: str) -> dict:
-    return json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8"))
+    """A land as its file has it. One that lies ``within`` another has everything from there that it does not have itself."""
+    own = json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8"))
+    return region(own["within"]) | own if "within" in own else own
+
+
+def lands(key: str) -> list[str]:
+    """The land, after the one that it lies within, if there is one."""
+    return [*filter(None, [region(key).get("within")]), key]
 
 
 @lru_cache(maxsize=8)
@@ -84,8 +91,10 @@ def _births(key: str) -> dict[str, dict[str, list[list[str]]]]:
 
 def births(key: str, background: str) -> dict[str, list[list[str]]]:
     """The homes, the reasons to take the trial and the families that fit a background. A home or a reason that tells of kin has them behind it."""
-    every = _births(key)
-    own, common = every.get(background, {}), every["Anybody"]
+    own, common = {}, {}
+    for every in map(_births, lands(key)):  # what a land within another says of anybody goes before what the other says of a background
+        common |= every["Anybody"]
+        own = {part: rows for part, rows in own.items() if part not in every["Anybody"]} | every.get(background, {})
     return {**common, **own, **({"reason": [one for one in common["reason"] if len(one) == 1]} if "kin" in own and "reason" not in own else {})}
 
 

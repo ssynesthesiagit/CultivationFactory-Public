@@ -73,7 +73,7 @@ def known(scene, every: dict[str, dict]) -> list[dict]:
     charted, world = scene.land["key"] in maps(scene), scene.world
     told = "" if charted else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
     rows = [{**one, "days": (far := away(scene, one)), "away": label(far)} for one in every.values()]
-    return [one for one in rows if charted or one["days"] <= NEAR or one["title"].lower() in told]
+    return [one for one in rows if charted or one["days"] <= NEAR or re.search(rf"\b{re.escape(one['title'].lower())}\b", told)]
 
 
 def pages(region: str) -> list[tuple[str, str]]:
