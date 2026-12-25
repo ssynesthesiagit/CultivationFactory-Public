@@ -424,12 +424,15 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)  # and nobody fails three times
     who = play.born()
     play.act(who, "Cold floor.", "TIME | 1 minute", text="I look for a bunk.")
+    mills = [f"## {name}\nA wheel in the dark.\nIt turns for as long as somebody tells it something true.\n- It slows down before {{name}}.\n- A miller asks {{name}} for a lie.\n{own}It grinds a name." for name, own in (("Registry Hall", "- OWN PAST: "), ("The Truth Mill", "- OWN PAST: "), ("The Old Mill", "- OWN PAST: "), ("The Half Mill", ""))]  # the first is a place where people live, the last has no event of its own
+    play.game.world.fresh.write("empire", "place at afternoon", lambda *_: "\n".join(mills))
     play.act(who, "The first step.", "TIME | 1 minute", kind="climb")
     life = play.game.world.thing(who["player"])["data"]
     events = life["climb"]["events"] = [[mark, text] for mark, (_, text) in zip("-+" * 3, life["climb"]["events"])]
     play.game.world.change(who["player"], data=life)
     assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."  # a question outside the story brings no next event
-    parts = {1: "◇ Afternoon, The Ledger Room\n\n", 3: "◇ Nightfall, The Night Field\n\n", 5: "◇ At dawn\n\n"}  # a line stands where the next part of the trial begins
+    assert {"It turns for as long as somebody tells it something true."} == {spot["work"] for spot in life["climb"]["stages"] if spot["place"] == "The Truth Mill"} and "place at afternoon" in play.game.world.fresh.lacks("empire")
+    parts = {1: "◇ Afternoon, The Truth Mill\n\n", 3: "◇ Nightfall, The Night Field\n\n", 5: "◇ At dawn\n\n"}  # a line stands where the next part of the trial begins
     for number in range(trial.EVENTS):
         seen = play.act(who, *["WORD"] * (number % 2), f"Outcome {number}.", f"Event {number}.", "TIME | 1 minute", text=f"Deed {number}.")
         assert (seen["lines"][-2]["kind"] == "roll") == (not number % 2)  # there is nothing to roll for in a word given
@@ -460,7 +463,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
 def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypatch):
     monkeypatch.setattr(routes, "Bodies", lambda *_: Sheets())
     read = []
-    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: read.extend(texts) or [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(models, "embed", lambda texts, patience: read.extend(texts) or [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(table.Table, "play", lambda *_, **__: None)
     monkeypatch.setattr(models, "ready", lambda row: False)
     app = FastAPI()
@@ -491,8 +494,16 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one] and not app.state.living_in_story("theirs")
     assert app.state.living_in_story("a person's") == keeper["name"]
     game, land = table.Table(tmp_path / "story", Sheets(), 2), mortal.region("empire")
+    begun()
     with game.world.turn:
-        days.go_on(game.world, land, game._embed)
+        game.world.set("lived empire", game.world.now // 1440 - 1)
+        game._go_on(land)
+        one = next(iter(game.told[0]))
+        before = game.world.thing(one)["data"]["being"]
+        game._read()
+        read.clear()
+        game._ripen()
+        assert game.world.thing(one)["data"]["being"] != before and not game.told and not read  # nobody waits until everybody is changed by the month, and it has all been read by then
     dealt = [row["at"] // 1440 for row in game.world.rows("SELECT at FROM event ORDER BY at")]
     assert game.world.now // 1440 - dealt[0] == days.PAST - 1 and len(dealt) > 2 * days.PAST and not game.world.setting("signs")
     with game.world.saving():
@@ -777,6 +788,8 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     start = world.now // 1440
     named = lambda words: [title for title, (kind, *_) in crossing.meant(gm.Scene(world, who["party"], who["player"]), words).items() if kind == "travel"]
     assert (named("I sit down by the gate."), named("I travel home.")) == ([], ["Baizha"])  # one word of a town's name does not mean the town
+    abroad = lambda words: [title for title, (kind, *_) in crossing.meant(gm.Scene(world, who["party"], who["player"]), words).items() if kind == "cross"]
+    assert (abroad("I take the silver."), abroad("I climb the ladder to the loft."), abroad("I set out for the Silver Ladder.")) == ([], [], [mortal.region("empire")["crossings"]["ladder"]["title"]]) and len(abroad("I look for a ship.")) == len(mortal.LANDS) - 1
     seen = play.act(who, "The barge again.", "TIME | 1 hour", kind="travel", text="Baizha")
     assert (seen["place"]["name"], world.now // 1440, seen["you"]["coin"], seen["map"]["in"]) == ("Merit Hall", start + town["days"], (left := 1000 - 40 * town["days"] - 40 * far["days"]), "")
     walk, start = next(one for one in seen["cities"] if one["title"] == "Changping"), world.now // 1440
@@ -1653,6 +1666,8 @@ def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatc
     monkeypatch.setattr(mortal, "chance", random.Random(1))
     assert all(kind.books and kind.rolls() for land in mortal.LANDS for kind in fresh.kinds(land).values())
     riddle = fresh.kinds("empire")["mystery"]
+    for part in (kind for land in mortal.LANDS for name, kind in fresh.kinds(land).items() if name.startswith("place at")):
+        assert all(part.reads({}, *next(fresh._blocks(part.shows(one))))["work"] == one["work"] for one in part.form)
     shown = riddle.shows(riddle.books[1])
     assert riddle.reads({}, *next(fresh._blocks(shown))) == riddle.books[1] and "| walks with a stick |" in shown
     for wrong in (shown.replace("| walks with a stick |", "| lisps |", 1), shown.replace("a mat where somebody", "a mat where the bonesetter"),

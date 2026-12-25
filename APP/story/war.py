@@ -53,7 +53,8 @@ def breaks(world, land: dict, at: int) -> dict:
     this, known = str(at // DAY // (2 * days.SEASON)), world.setting(f"war {land['key']}", {})
     if this not in known:
         known = dict([*known.items()][-1:]) | {this: world.fresh.take(land["key"], "war")}
-        world.set(f"war {land['key']}", known)
+        with world.saving():  # a page only looks, and what it was shown has to hold
+            world.set(f"war {land['key']}", known)
     return known[this]
 
 

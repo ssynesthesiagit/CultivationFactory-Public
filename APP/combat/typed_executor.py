@@ -2906,6 +2906,13 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
     elif own_strike and not ctx.typed.get("weapon"):
         from .weapon_delivery import with_own_strike
         ctx = with_own_strike(ctx, own_strike, effect.get("range_ft"))
+    elif ctx.typed.get("unarmed_option"):
+        from .carry import weapon_allowed
+        from .weapon_delivery import with_own_strike
+        if weapon_allowed(ctx.engine, ctx.actor, ctx.action, effect=effect) is False:
+            # The weapon cannot be used now (a hand holds a creature, or it lies on the ground): the attacks left are made with what is ready.
+            ctx = with_own_strike(ctx, "weapon")
+            effect = {**ctx.engine.action_catalog[ctx.typed["weapon_source_id"]].parameters["typed"]["effects"][0], "count": effect["count"]}
     from .carry import floating_blow
     ctx, effect = floating_blow(ctx, effect)
     if ctx.typed.get("weapon_source_id"):  # read by event_filters: which weapon a power struck with

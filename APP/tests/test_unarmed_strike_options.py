@@ -154,6 +154,21 @@ def test_remaining_unarmed_attacks_commit_fixed_strength_damage_and_replay(tmp_p
     assert replays(loaded)
 
 
+def test_a_two_handed_weapon_is_no_use_while_a_hand_holds_somebody(tmp_path, monkeypatch):
+    """A Grapple takes a hand, so the attacks left are unarmed (they used to be dropped without a word), and the
+    computer counts what those can do, not the weapon's damage."""
+    combat, table, mid = fight(tmp_path, mids=[EXTRA_ATTACK], kit={"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.zhan_ma_dao"}]}})
+    grapple = candidate(combat, mid, lambda c: c.display_name == "Grapple" and tuple(c.target_ids) == (FOE,))
+    hit_dice(monkeypatch, save_roll=3)
+    assert send(combat, table, mid, grapple)["status"] == "COMMITTED"
+    engine = reload(tmp_path, mid)
+    assert [event.payload["hp_damage"] for event in rolls(engine, grapple.source_definition_id, "DAMAGE_COMMITTED")] == [1 + STR_MOD] * (ORDINARY_ATTACKS - 1)
+    for who in ("end", "end"):
+        assert act(table, mid, who)["status"] == "COMMITTED"
+    shove = candidate(combat, mid, lambda c: c.display_name == "Shove: Prone" and tuple(c.target_ids) == (FOE,))
+    assert shove.metadata["expected_damage"] == (1 + STR_MOD) * (ORDINARY_ATTACKS - 1)
+
+
 def test_the_attacks_after_a_shove_are_rolled_exactly_as_many_as_the_attack_action_leaves(tmp_path, monkeypatch):
     """The option replaces one attack, so the shove is committed and the rolls that follow are exactly the
     Attack action's remaining attacks, rolled with the weapon's own to-hit.

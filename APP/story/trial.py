@@ -65,18 +65,30 @@ def events(key: str) -> dict[str, list[tuple[str, str]]]:
 
 
 def begin(world, one: dict, line: int, land: dict) -> None:
-    """``line`` is where the trial starts in the story; everything after it is read at the end.
-    Its places are empty: whoever others met in theirs has never been there, and what was noted of it is struck. The dead stay, and so do those who live by their fists."""
-    draw, stages, along = lambda lot: world.fresh.take(land["key"], f"trial {lot}"), land["trial"]["stages"], land["trial"].get("along")
-    for place in (found for spot in stages for found in world.things("kind='place' AND name=?", spot["place"])):
+    """``line`` is where the trial starts in the story; everything after it is read at the end. Some of its places are others for everybody who takes it.
+    The rest are empty: whoever others met in theirs has never been there, and what was noted of it is struck. The dead stay, and so do those who live by their fists."""
+    draw, stages, along = lambda lot: world.fresh.take(land["key"], f"trial {lot}"), [], land["trial"].get("along")
+    for spot in land["trial"]["stages"]:
+        new = _another(world, land, spot) if "changes" in spot else {}
+        happens = mortal.chance.sample(new["lot"], spot["events"]) if new else [draw(spot.get("lot", spot["place"])) for _ in range(spot["events"])]
+        stages.append({**spot, **new, "events": happens})
+    for place in (found for spot in stages for found in world.things("kind='place' AND name=? AND region=?", spot["place"], land["key"])):
         world.forget(place["id"])
         for each in world.things("kind='person' AND state='' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
             world.strike(each["id"])
     one["data"].pop("against", None)  # whoever would not take it has thought better of it
     called = lambda lean: mortal.called(land, mortal.chance, lean)["name"]
     one["data"].update(trial="climbing", climb={
-        "event": 0, "stumbles": 0, "from": line, "events": [draw(spot.get("lot", spot["place"])) for spot in stages for _ in range(spot["events"])],
+        "event": 0, "stumbles": 0, "from": line, "events": [event for spot in stages for event in spot["events"]],
+        "stages": [{"place": spot["place"], "about": spot["about"], "work": spot["work"], "hour": spot["hour"], "events": len(spot["events"])} for spot in stages],
         "along": "\n".join(each.format(name=one["name"], man=called("m"), woman=called("f")) for _, each in (draw(along["lot"]) for _ in range(along["count"]))) if along else ""})
+
+
+def _another(world, land: dict, spot: dict) -> dict:
+    """What stands in the place of this one today. A name that is taken is passed over: people live there."""
+    while (new := world.fresh.take(land["key"], f"place at {spot['hour']}"))["place"] != spot["place"] and world.named(new["place"], "place", land=land["key"]):
+        pass
+    return new
 
 
 def true(scene, coming: int) -> list[str]:
@@ -87,9 +99,9 @@ def true(scene, coming: int) -> list[str]:
     return (random.Random(start).sample(every, len(every)) * EVENTS)[coming * 3:][:3]
 
 
-def stage(land: dict, number: int) -> dict:
+def stage(climb: dict, number: int) -> dict:
     """Where event ``number`` happens."""
-    return [spot for spot in land["trial"]["stages"] for _ in range(spot["events"])][number - 1]
+    return [spot for spot in climb["stages"] for _ in range(spot["events"])][number - 1]
 
 
 def begun(scene) -> str:
@@ -107,8 +119,8 @@ def tells(land: dict, climb: dict) -> str:
 def words(scene) -> dict:
     """What the prompts have to know. ``event`` is the last one written, 0 before the first."""
     land, climb = scene.land, scene.actor["data"]["climb"]
-    held, stages = land["trial"], land["trial"]["stages"]
-    spot, after = stage(land, max(climb["event"], 1)), stage(land, min(climb["event"] + 1, EVENTS))
+    held, stages = land["trial"], climb["stages"]
+    spot, after = stage(climb, max(climb["event"], 1)), stage(climb, min(climb["event"] + 1, EVENTS))
     coming, name = min(climb["event"], EVENTS - 1), scene.actor["name"]
     mark, event = climb["events"][coming]
     moved = f"They are still in {after['place']}." if after is spot else (f"Hours have gone by, and it is {after['hour']}. The trial has taken them from {spot['place']} to {after['place']}, the next part of it. "
@@ -177,7 +189,7 @@ def after(scene, stumbles: int) -> list[dict]:
         data["trial"] = "weighing"
         scene.on_time(marks, "until dawn")
     else:
-        before, spot = stage(land, max(climb["event"], 1)), stage(land, climb["event"] + 1)
+        before, spot = stage(climb, max(climb["event"], 1)), stage(climb, climb["event"] + 1)
         climb["event"] += 1
         if spot is not before:
             scene.on_go(marks, spot["place"], spot["about"], land["sect"])

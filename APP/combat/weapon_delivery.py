@@ -292,6 +292,17 @@ def with_own_strike(ctx, strike, reach_ft=None):
         **({} if reach_ft or own.get("range_ft") else {"parameters": {**ctx.action.parameters, "range_from_action": pick.source_definition_id}})}))
 
 
+def damage_left(engine, actor, action):
+    """The average damage of the attacks left after a Grapple or Shove, made with what the fighter can use now (typed_executor does the same)."""
+    from .carry import weapon_allowed
+    expected = int(action.parameters.get("expected_damage") or 0)
+    left = next((row for row in action.parameters["typed"]["effects"] if row["type"] == "attack"), None)
+    if left is None or weapon_allowed(engine, actor, action, effect=left) is not False:
+        return expected
+    strike = own_strike(engine, actor, "weapon").parameters
+    return int(strike["expected_damage"]) * left["count"] // int(strike["typed"]["effects"][0].get("count") or 1)
+
+
 def is_weapon_hit(ctx, attack):
     return delivery_kind(ctx.typed, attack, ctx.action.parameters) == 'weapon'
 

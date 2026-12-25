@@ -69,11 +69,11 @@ def born(world: World, everybody: list[dict], embed) -> None:
             treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
 
 
-def go_on(world: World, land: dict, embed) -> None:
-    """Let every day happen that has gone by since the last time."""
+def go_on(world: World, land: dict, embed) -> dict[int, list[str]]:
+    """Let every day happen that has gone by since the last time. Returns who has lived through what, for ripens."""
     today, lives = world.now // DAY, f"lived {land['key']}"
     if (lived := world.setting(lives, today - PAST)) == today:
-        return
+        return {}
     told: dict[int, list[str]] = {}
     since = range(max(lived, today - PAST) + 1, today + 1)
     town = lru_cache(maxsize=None)(lambda place: world.town(world.named(place, "place")["id"]))
@@ -104,8 +104,13 @@ def go_on(world: World, land: dict, embed) -> None:
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
         world.set(lives, today)
-    changed = {person: world.thing(person) for person in told}
-    mind.lives([(changed[person], line) for person, lines in told.items() for line in lines], embed)
+    return told
+
+
+def ripens(world: World, told: dict[int, list[str]], embed) -> None:
+    """What they have lived through makes everybody a little different. It takes a while after a month, and nobody has to wait for it."""
+    changed = {person: one for person in told if (one := world.thing(person))}  # a trial may have taken somebody out of the world since
+    mind.lives([(one, line) for person, one in changed.items() for line in told[person]], embed)
     with world.saving():
         for person, one in changed.items():
             world.change(person, data=one["data"])

@@ -353,7 +353,7 @@ Each allied city has a white tower with a lotus on it. If famine comes the seal 
 Each dawn the bell is struck, and whoever stands in the court may climb. The season lasts as long as the Granary needs hands, and this year it has not closed. Registering costs 1 ST at window three. Anyone unregistered may sign at the foot for triple, payable if they live. One in ten is kept. The rest come down by noon, or by night, or in a basket.
 
 ## What people say the trial is
-Everyone has a version: a thousand steps that grow heavier, a room with a ledger, a night in a field. Those who failed describe different things and quarrel over it, and one of them has not slept since. Those who passed are never seen again to ask. All agree on this much: it is no test of strength, and it seems to know who you are.
+Everyone has a version: a stair that grows heavier, then a room with a ledger, or a night in a field, or neither. Those who failed describe different things and quarrel over it, and one of them has not slept since. Those who passed are never seen again to ask. All agree on this much: it is no test of strength, and it seems to know who you are.
 
 ## Steward Ning
 Ning measures as others blink: rice, steps, people. The same courtesy goes to a beggar and a duke. Ning answers questions truthfully and very narrowly, and looks relieved when someone asks the wrong one. Ning writes down each climber's next of kin, and when there is none, the brush stops for a moment before it makes a small neat mark.
