@@ -8,6 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
+from combat.body_variants import inward_line
 from factory_authoring.record_display import record_display
 from rule_files import rule_json
 from . import mortal
@@ -30,11 +31,12 @@ SAID = 45  # words the game master gets for an art
 
 
 @lru_cache(maxsize=None)
-def art(key: str) -> dict:
-    """One art: its name, its price, what the player reads and what the game master is told."""
-    one, text = rule_json(RECORD)["mechanics"][key], record_display(key)["text"]
+def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
+    """One art: its name, its price, what the player reads and what the game master is told. A Body Refiner's qi stays in the body, and the art works as their body has it."""
+    one, text, inward = rule_json(RECORD)["mechanics"][key], record_display(key)["text"], inward_line(key, paths, insights) or ""
+    within = inward and f"Through their own body, {inward.partition(': ')[2].rstrip('.').replace('you', 'them')}: "
     paid = [part["amount"] or 2 for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", "qi", "stamina", "resonance")]
-    return {"key": key, "name": one["name"], "cost": sum(paid), "text": text, "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]),
+    return {"key": key, "name": one["name"], "cost": sum(paid), "text": f"{inward}\n{text}".strip(), "about": within + (TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"])),
             "harms": any(part["type"] in ("attack", "save", "damage") for part in one.get("effects") or [])}
 
 
@@ -67,7 +69,7 @@ def gist(about: str) -> str:
 def known(one: dict) -> list[dict]:
     """What the path and the Aspects brought by themselves, and what was learned since."""
     path = lambda key: key.startswith("tianxia.path.")
-    own = [art(key) for key in one["body"]["arts"] if (key.rpartition(".feature.")[2] in TOLD if path(key) else key.startswith("tianxia.") or not NO_ART.search(art(key)["name"]))]
+    own = [art(key, *one["body"]["walks"]) for key in one["body"]["arts"] if (key.rpartition(".feature.")[2] in TOLD if path(key) else key.startswith("tianxia.") or not NO_ART.search(art(key)["name"]))]
     return list({each["name"]: each for each in own}.values())
 
 
@@ -77,7 +79,7 @@ def form(one: dict) -> list[dict]:
 
 
 def open_to(one: dict) -> list[dict]:
-    return [art(key) | {"asks": one["body"]["asks"].get(key, [])} for key in one["body"]["open"]]
+    return [art(key, *one["body"]["walks"]) | {"asks": one["body"]["asks"].get(key, [])} for key in one["body"]["open"]]
 
 
 def left(one: dict) -> int:

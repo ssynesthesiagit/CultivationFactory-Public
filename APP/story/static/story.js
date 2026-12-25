@@ -373,9 +373,9 @@ function reading() {
   }
   /** What hangs on the way and on home: the arts, each to be taken once. */
   function arts() {
-    const { pool } = PATHS[path.chosen];
-    home.fill(homes().map(one => ({ ...priced(one.art, pool, one.way), key: one.id })));
-    const of = homes().find(one => one.id === home.chosen), free = (keys, ...not) => keys.filter(key => ![of.art.key, ...not].includes(key)).map(key => view.offer.arts[key]);
+    const { pool } = PATHS[path.chosen], known = view.offer.arts[path.chosen];
+    home.fill(homes().map(one => ({ ...priced({ ...known[one.art], name: one.name }, pool, one.way), key: one.id })));
+    const of = homes().find(one => one.id === home.chosen), free = (keys, ...not) => keys.filter(key => ![of.art, ...not].includes(key)).map(key => known[key]);
     first.fill(free(open().arts).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
     second.fill([...free(open().arts, first.chosen).map(one => priced(one, pool)), ...of.way === way().name ? [] : free(of.arts[path.chosen], first.chosen).map(one => priced(one, pool, of.way))]);
   }
