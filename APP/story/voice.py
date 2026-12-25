@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 from contextlib import suppress
 from http.client import HTTPConnection, HTTPException
+import os
 from pathlib import Path
 from socket import SHUT_RDWR
 import subprocess
@@ -25,6 +26,8 @@ CARD = 0  # as Vulkan counts them. The painter has the other one
 IDLE = 900
 VOICES = {"baritone": "A deep, warm man", "elder": "An old man by the fire", "lady": "A calm woman", "night": "A husky young woman"}
 MP3 = ("ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-", "-b:a", "160k", "-flush_packets", "1", "-f", "mp3")  # a browser takes a stream in pieces of 32 KB: with fewer bits to the second one waits longer for the first word
+SECOND = 20_000  # so many bytes of it
+LETTERS = 15  # that are read in a second
 PAUSE = bytes(24000)  # half a second of silence
 
 _starting, _speaking = Lock(), Lock()  # it says one thing at a time
@@ -63,6 +66,7 @@ class Reading:
         self.path, self.text, self.voice, self.over = path, text, voice, False
         self.listeners: set[tuple] = set()  # the player, and which of their requests
         self.line = None  # to the voice
+        self.began = 0.0
         self.part = path.with_suffix(".part")
         self.part.write_bytes(b"")
 
@@ -70,6 +74,7 @@ class Reading:
         with _speaking, busy():
             if _rest:
                 _rest.cancel()
+            self.began = time.monotonic()
             sound = subprocess.Popen([*MP3, str(self.part)], stdin=subprocess.PIPE)
             try:
                 whole = all(self._say(paragraph, sound.stdin) for paragraph in paragraphs(self.text))
@@ -98,6 +103,13 @@ class Reading:
                 return True
             time.sleep(0.1)  # it is still finishing a word that nobody waits for any more
         return False
+
+    def ahead(self, spoken: float) -> bool:
+        """Whether one can listen from here to the end without a pause, with so many seconds spoken. On a busy computer the voice is hardly faster than the listener and needs a lead, but nobody waits for more than ten seconds of it."""
+        if self.over or not self.began:
+            return self.over
+        pace = spoken / (time.monotonic() - self.began)
+        return spoken > min(10, 2 + max(0, len(self.text) / LETTERS * (1 - 0.95 * pace)))
 
     def leave(self, *who: tuple) -> None:
         """Somebody has stopped listening. After the last one the voice is cut off, so that it is free for something else."""
@@ -131,6 +143,8 @@ async def listen(player: int, path: Path, text: str, voice: str) -> AsyncIterato
         Thread(target=reading.read, daemon=True).start()
     try:
         with reading.part.open("rb") as sound:
+            while not reading.ahead(os.fstat(sound.fileno()).st_size / SECOND):
+                await asyncio.sleep(0.1)
             while True:
                 over = reading.over
                 if piece := sound.read(65536):

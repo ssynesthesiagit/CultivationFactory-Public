@@ -7,6 +7,7 @@ import io
 import itertools
 import random
 import threading
+import time
 from types import SimpleNamespace
 from urllib.parse import parse_qs
 
@@ -380,11 +381,14 @@ def test_whoever_turns_to_another_passage_hears_it_at_once_and_what_was_read_is_
     gone, other = [], tmp_path / "voice" / "line-2-lady.mp3"
     server = ThreadingHTTPServer(("127.0.0.1", 0), Voice)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    for name, value in (("AT", server.server_address), ("MP3", ("cp", "/dev/stdin")), ("PAUSE", b"-"), ("_sleep_later", lambda: None)):
+    for name, value in (("AT", server.server_address), ("MP3", ("cp", "/dev/stdin")), ("PAUSE", b"-"), ("SECOND", 2), ("_sleep_later", lambda: None)):
         monkeypatch.setattr(voice, name, value)
     asyncio.run(hear())
     server.shutdown()
     assert gone == [b""] and [file.name for file in other.parent.iterdir()] == [other.name] and other.read_bytes() == b"Short.-The end.-"
+    minute = voice.Reading(tmp_path / "voice" / "line-3-lady.mp3", "a" * 900, "lady")
+    minute.began = time.monotonic() - 10
+    assert [minute.ahead(spoken) for spoken in (7, 10, 13)] == [False, True, True]  # slower than one listens, as fast, faster
 
 
 def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):
