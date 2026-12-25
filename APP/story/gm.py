@@ -53,6 +53,12 @@ Then, in two or three, who {name} is, what they left and why they came.
 Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
+WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator without a sect, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+First, in two or three sentences, {place} as {name} comes along it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
+Then, in two or three, who {name} is, what they left and why.
+Then, in three: they had set out to climb in the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never climbed. Tell two things that {name} did on the way there or since, to two different people, each a deed that shows what kind of person this is, one of them hard to be proud of, and what came of each.
+Last, in three: how qi came to them all the same, some months ago: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
+Nobody speaks to {name} yet, and nothing happens yet."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
 JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 90 words at most together.
 First, in two or three sentences, who {name} is, what they left and why they came to the trial of the {sect}.
@@ -545,10 +551,18 @@ class Scene:
         return {ref: f"- {pages[ref]}" + (f"{'' if 'Secret:' in pages[ref] else ' Secret:'} {truths[ref]}" if ref in truths else "")
                 for ref in [ref for ref in dict.fromkeys(refs) if ref in pages][:most]}
 
+    @property
+    def out(self) -> bool:
+        """Is this outside the land's town and its sect, on the road or beyond it?"""
+        return self.world.town(self.place["id"]) not in {self.world.town(self.world.named(name, "place")["id"]) for name in (self.land["start"], self.land["sect"])}
+
     def corners(self) -> list[str]:
-        """Places nobody has been to yet, and what is going on there."""
+        """Places nobody has been to yet, as long as there are any, and what is going on there."""
         draw, world = random.Random(self.lines[-1]["id"] if self.lines else self.party["id"]), self.world
-        spots = [spot for spot in self.land["corners"] if not world.named(spot.partition(":")[0], "place")]
+        every = self.land["wayside" if self.out else "corners"]
+        spots = [spot for spot in every if not world.named(spot.partition(":")[0], "place")] or every
+        if self.out:  # what goes on there is said with each of them
+            return [f"{spot}." for spot in draw.sample(spots, min(len(spots), 2))]
         return [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, min(len(spots), 2)), draw.sample(self.land["goings"], 2))]
 
     def strangers(self) -> list[str]:

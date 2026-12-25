@@ -111,7 +111,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (realm.JUDGE, "FACED", "NO"), (souls.JUDGE, "YES", "NO"), (trial.ANSWERS, "WORD DOWN", "BODY"), (trial.GOES, "DOWN", "UP"), (gm.PRESENT, "YES", "NO"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "YES", "NO"), (pace.SLEEPS, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -488,7 +488,7 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
 def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1)
     slipped, fall = (["CHECK | Athletics | 16 | the step", *told, "TIME | 1 minute"] for told in (["You slip.", "The next step."], ["You fall."]))
-    for climb, hour in (([slipped, slipped, fall], 20), ([["DOWN", "You go down.", "TIME | 1 minute"]], 14)):
+    for climb, hour in (([slipped, slipped, fall], 20), ([["DOWN", "You leave her there.", "The next step.", "TIME | 1 minute"], ["DOWN", "DOWN", "You go down.", "TIME | 1 minute"]], 14)):
         who = play.born()
         play.act(who, "The first step.", "TIME | 1 minute\nPERSON | Old Bo | a porter, sixty | | here\nFACT | The Four Thousand Steps | the rope is torn", kind="climb")
         assert "Old Bo" not in play.asked[-2] and "the rope is torn" not in play.asked[-2]  # nobody waits there from the climb before
@@ -637,6 +637,18 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     scene_is(play, who, 1)
     play.act(who, "It is done.", "She has come.", "TIME | 1 minute")
     assert "the time is up for a promise. you to Senior Sister Kuang: sweep the terrace" in play.asked[-2] and world.now >= promised
+
+
+def test_a_wanderer_begins_on_the_road_with_qi_of_their_own(play):
+    game, land = play.game, mortal.region("empire")
+    who = play._run(("The tow road.", "TIME | 1 minute"), lambda: game.begin({**slip.drawn(game.world, "empire"), "road": True}))
+    seen, aspect = game.view(who["party"], who["player"]), next(iter(dao.aspects()))
+    assert (seen["you"]["trial"], seen["place"]["name"] in mortal.outside(land)) == ("weighing", True) and seen["you"]["way"] in standing.errands("empire", "ways")
+    purse, seen = seen["you"]["coin"], play.act(who, f"DAO | You go on.\nASPECT | {aspect} | You went.", kind="weigh")
+    kit = seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1].split()
+    seen = play.act(who, "You remember.", "Somebody waits there.", "TIME | 1 hour\nGO | Baizha\nCOIN | you | +50 SP | found", kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))
+    assert "\n\n◇ " in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm") and (seen["you"]["trial"], seen["you"]["level"], seen["you"]["coin"]) == ("sectless", 1, purse + mortal.COINS[kit[1]] * int(kit[0]))
+    assert seen["place"]["name"] in {spot.partition(":")[0] for spot in land["wayside"]} and gm.Scene(game.world, who["party"], who["player"]).out  # the first matter comes along the road, and not in the town
 
 
 def disciple(play, aspect="Way of Air", learned=(), **data):

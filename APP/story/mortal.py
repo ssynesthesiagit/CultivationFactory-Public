@@ -100,6 +100,12 @@ def regions() -> list[dict]:
     return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "sect")} for land in LANDS]
 
 
+def outside(land: dict) -> list[str]:
+    """The places of a land that lie outside its town and its sect, out on the road."""
+    town = next(place["in"] for place in land["places"] if place["name"] == land["start"])
+    return [place["name"] for place in land["places"] if not place.get("in") and place["name"] not in (town, land["sect"])]
+
+
 def rank(one: dict, land: dict) -> str:
     """What somebody is in this land. The robe of another land's sect counts for nothing here, and whoever was turned away there may still climb."""
     stands = one["data"]["trial"]
