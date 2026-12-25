@@ -252,8 +252,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "current_cover": int(cover),
             "guesses": guesses,
-            # How hurt and how well guarded a foe in sight looks: life left, most life, Armor Class.
-            "foes": [[foe.entity_id, foe.current_hp + foe.temporary_hp, foe.maximum_hp, ac_now(engine, foe)]
+            # How hurt and how well guarded a foe in sight looks: life left (none once it is down), most life, Armor Class.
+            "foes": [[foe.entity_id, foe.current_hp and foe.current_hp + foe.temporary_hp, foe.maximum_hp, ac_now(engine, foe)]
                      for foe in sorted((engine.state.actors[a.entity_id] for a in foes), key=lambda a: a.entity_id)]}
 
 

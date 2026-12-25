@@ -410,7 +410,8 @@ class Scene:
         has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in self.items(one["id"])]
         return f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else ""
 
-    def person(self, one: dict, fully: bool) -> str:
+    def person(self, one: dict, fully: bool, meaning: list[float] | None = None) -> str:
+        """How the game master sees somebody. ``meaning`` is that of what is going on, which decides what comes back to them."""
         world = self.world
         text = f"- {one['name']}: {one['about']}"
         if level := mind.level(one):
@@ -429,7 +430,7 @@ class Scene:
         if older := one["data"].get("older"):
             text += " Their life so far, which only you know: " + " ".join(older[-3:])
             text += f" What drives them, which shows in what they do and is never said: {dao.aspects()[one['data']['dao']]['shadow' if one['data']['wrong'] else 'principle']}"
-        if past := [row for row in world.remembers(one["id"], 12) if self.lines and row["at"] < self.lines[0]["at"]][-3:]:  # what came later stands in the story
+        if past := world.calls_up(one["id"], meaning, self.lines[0]["at"]) if self.lines else []:  # what came later stands in the story
             text += " Remembers: " + " ".join(f"{row['text']} ({ago(world.now - row['at'])})" for row in past)
         return text
 
@@ -493,7 +494,7 @@ class Scene:
         out.append("WHERE AND WHEN\n" + "\n".join(here))
         lying = world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
         hidden = treasures.unknown(self, treasures.among(lying))
-        out.append("HERE\n" + ("\n".join([*(self.person(one, False) for one in self.apart), *(self.person(one, True) for one in with_them)]) or "- nobody known by name")
+        out.append("HERE\n" + ("\n".join([*(self.person(one, False) for one in self.apart), *(self.person(one, True, meaning) for one in with_them)]) or "- nobody known by name")
                    + (("\nLying here: " + ", ".join(item["name"] for item in lying if item not in hidden)) if len(lying) > len(hidden) else "")
                    + ("\nHidden here, and known to you alone until you are told that it is found: " + treasures.told(hidden) if hidden else ""))
         self.shown = {one["id"] for one in (*with_them, *self.apart, *dead, *kept, place, *self.players)}, pages
@@ -511,7 +512,7 @@ class Scene:
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
-        out = [self.person(one, True) for one in self.apart if named(one["name"], action)] + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.world.recall(action, meaning, self.books) if ref not in pages], MORE).values())
+        out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.world.recall(action, meaning, self.books) if ref not in pages], MORE).values())
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:

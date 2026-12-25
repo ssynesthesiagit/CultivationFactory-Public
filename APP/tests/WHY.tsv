@@ -78,6 +78,7 @@ APP/tests/test_cost_alternatives.py	printed or-cost paid one way only in fights	
 APP/tests/test_d20_rewrites.py	Every kind of change to a rolled d20 is offered, paid once and changes the result	APP/combat/d20_rewrite.py
 APP/tests/test_damage_roll_replacements.py	damage replacement keeps original roll and flat bonuses	APP/combat/damage_roll_replacements.py:apply
 APP/tests/test_damage_type_choice_rows.py	printed damage type choice made by damage chooser	APP/combat/typed_executor.py:choose_damage_type
+APP/tests/test_daoheart_view.py	What a computer fighter knows of people out of sight, of life left, of friends in the way of a blow and of what holds somebody	APP/combat/daoheart/lens.py
 APP/tests/test_deafened.py	deafened creature skipped by abilities needing hearing	owner order 2026-09-26
 APP/tests/test_defensive_discipline_cold_reload.py	recorded discipline pick rescues save after reload	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_door_interaction.py	door open close actions work at table and reload	APP/combat/object_interaction.py:interact

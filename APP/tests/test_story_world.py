@@ -610,6 +610,10 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     told = " ".join(gm.Scene(world, who["party"], who["player"])._older("White-Glove Sui", None, set()))  # to somebody who has only heard the name
     assert len(first) >= 4 and all(f"{one['name']} (" in told.split("For sale at their counter")[1] for one in first)
     with world.saving():
+        long_ago = [world.happened(text, place=two[0]["place"], region="empire", about=[two[0]["id"]], at=day * gm.DAY) for day, text in enumerate(("His boat burned.", "He bought a net.", "The boat was mended.", "He sold the net.", "It rained."), -99)]
+        world.keep_vectors([f"e{one}" for one in long_ago], [[near] + [0.0] * 767 for near in (1.0, 0.0, 1.0, 0.0, 0.0)])
+    assert [row["text"] for row in world.calls_up(two[0]["id"], [1.0] + [0.0] * 767, -90 * gm.DAY)] == ["His boat burned.", "The boat was mended.", "It rained."]  # what fits now, and the last thing
+    with world.saving():
         world.add("person", "Shen Po", "A cook.", region="empire", place=world.named("White-Glove Sui", "person")["place"])
     away = lambda text: [one["name"] for one in gm.Scene(world, who["party"], who["player"]).elsewhere(text)]
     assert (away("Shen pulls the rope."), away("Shen Po pulls the rope.")) == ([], ["Shen Po"])  # the one who is here is meant, unless the other's full name is said

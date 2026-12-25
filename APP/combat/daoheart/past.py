@@ -28,11 +28,11 @@ def chapter(events, people, owner, far):
         p, src = e["payload"], owner.get(e["actor_id"], e["actor_id"]); dst = next((t for t in e["target_ids"] or () if t in people), None)
         if dst is None or src not in people or src == dst: continue
         if e["event_type"] == "DAMAGE_COMMITTED":
-            hp, had = (p.get("hp_damage") or 0) + (p.get("temporary_hp_absorbed") or 0), p.get("hp_before") or 0
+            real, shield, had = p.get("hp_damage") or 0, p.get("temporary_hp_absorbed") or 0, p.get("hp_before") or 0; hp = real + shield
             if not hp: continue
-            took = min(hp, had) if had else hp; life[dst] = max(0, had - hp)
+            took = min(real, had) + shield if had else hp; life[dst] = max(0, had - real)
             dealt[src, dst] = dealt.get((src, dst), 0) + took; blow[src, dst] = max(blow.get((src, dst), 0), took)
-            if 0 < had <= hp: felled.add((src, dst))
+            if 0 < had <= real: felled.add((src, dst))
         elif e["event_type"] in HEALED:
             hp = max(0, (p.get("after") or 0) - (p.get("before") or 0)); healed[src, dst] = healed.get((src, dst), 0) + hp
             if e["event_type"] == "HEALING_APPLIED":
