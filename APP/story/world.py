@@ -214,15 +214,16 @@ class World:
             "SELECT text FROM (SELECT id,text FROM note WHERE thing=? AND kind=? ORDER BY id DESC LIMIT ?) ORDER BY id",
             thing_id, kind, limit)]
 
-    def named(self, name: str, kind: str | None = None, *, near: int | None = None) -> dict | None:
-        """The record a name means: the same name first, then a part of one, nearest to the scene first. The dike above the old lock is not the old lock."""
+    def named(self, name: str, kind: str | None = None, *, near: int | None = None, land: str | None = None) -> dict | None:
+        """The record a name means: the same name first, then a part of one, nearest to the scene first. The dike above the old lock is not the old lock.
+        A place lies in the ``land`` they are in, and one that is days away goes by its whole name."""
         wanted = plain(name)
         if not wanted:
             return None
-        rows = self.things("kind=?" if kind else "kind!='promise' AND ?=''", kind or "")
+        rows = [row for row in self.things("kind=?" if kind else "kind!='promise' AND ?=''", kind or "") if row["kind"] != "place" or land in (None, row["region"])]
         exact = [row for row in rows if plain(row["name"]) == wanted]
         words = set(wanted.split())
-        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (words <= have or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"]))))]
+        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (words <= have or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"])))) and "keeper" not in row["data"]]
         order = lambda row: (row["state"] in GONE, row["place"] != near, -row["id"])
         here = [row for row in partly if near is not None and row["place"] == near]
         return min(exact or here or (partly if len(partly) == 1 else []), key=order, default=None)

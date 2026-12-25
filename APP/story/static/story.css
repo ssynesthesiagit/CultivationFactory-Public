@@ -267,6 +267,7 @@ button.row:hover strong { color: var(--cf-link-hover); }
 .stamp { --face: var(--cf-panel); --edge: var(--cf-text); position: absolute; min-width: 24px; min-height: 24px; padding: 0 3px; border-radius: 2px; font-size: var(--text-xs); font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
 .stamp, .stamp:is(:hover, :active):not(:disabled) { border: 1.5px solid var(--edge); background: var(--face); translate: -50% -50%; }
 .stamp::after { position: absolute; inset: -7px; content: ""; } /* room for a thumb */
+.stamp.hall, .stamp.hall:is(:hover, :active):not(:disabled) { min-height: 30px; padding-top: 3px; border-top-width: 5px; border-radius: 0; }
 .stamp.above { --face: var(--cf-gold-text); --edge: var(--face); color: var(--cf-panel); }
 .stamp.over { --face: var(--cf-danger-text); --edge: var(--face); color: var(--cf-panel); }
 .stamp[aria-current="true"] { outline: 2px solid var(--cf-text); outline-offset: 2px; }

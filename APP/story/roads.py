@@ -27,14 +27,18 @@ def every(region: str) -> dict[str, dict]:
             for title, days, level, bearing, by, keeper, about, wrongs in re.findall(r"^## (.+)\n(\d+) \| (\d+) \| (\d+) \| (.+)\n(.+)\n(.+)\n((?:- .+\n?)+)", text, re.M)}
 
 
+def kept(world, region: str, name: str, about: str, keeper: str, own: dict) -> dict:
+    """A place days away in this world, with whoever keeps it. Both have been there all along, and a passage may have named the place before anybody came."""
+    found = world.things("kind='place' AND region=? AND name=?", region, name)
+    place = found[0] if found else world.thing(world.add("place", name, region=region))
+    if "keeper" not in place["data"]:
+        who, looks, hidden = keeper.split(" | ")
+        world.change(place["id"], about=about, place=None, data={"keeper": world.add("person", who, looks, hidden=hidden, place=place["id"], region=region, data=own | {"keeps": place["id"]})})
+    return world.thing(place["id"])
+
+
 def there(world, region: str, road: dict) -> dict:
-    """The place in this world, with whoever keeps it. Both have been there all along."""
-    if not (found := world.things("kind='place' AND name=?", road["title"])):
-        place = world.add("place", road["title"], road["about"], region=region)
-        name, about, hidden = road["keeper"].split(" | ")
-        world.change(place, data={"keeper": world.add("person", name, about, hidden=hidden, place=place, region=region, data={"level": road["level"], "keeps": place})})
-        found = [world.thing(place)]
-    return found[0]
+    return kept(world, region, road["title"], road["about"], road["keeper"], {"level": road["level"]})
 
 
 def hard(level: int, one: dict) -> int:
@@ -66,6 +70,16 @@ def prize(scene, road: dict, place: dict) -> int:
 
 def page(scene) -> str:
     return "" if scene.actor["data"].get("errand") else FAR.format(names=", ".join(f"{road['title']} ({away(road)})" for road in every(scene.land["key"]).values()))
+
+
+def called(title: str, words: str) -> bool:
+    """Have they named this place? With a gate and a bell around every corner, one word of a long name does not mean a journey of days."""
+    name = _said(title)
+    return 2 * len(name & _said(words)) >= len(name)
+
+
+def _said(words: str) -> set[str]:
+    return set(re.findall(r"\w{3,}", words.lower())) - {"the", "and", "with", "for", "from", "who", "that", "into", "until", "without"}
 
 
 def away(road: dict) -> str:

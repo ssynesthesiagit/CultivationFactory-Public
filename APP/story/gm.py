@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, crossing, days, fight, great, mind, mortal, roads, roots, souls, standing, stones, treasures
+from . import arts, book, crossing, days, fight, great, halls, mind, mortal, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -403,6 +403,7 @@ class Scene:
             out.append(f"who came for the trial of the {self.land['sect']}, has never climbed and asks for another way to qi. What keeps them from the trial: {data['against'].rstrip('.')}")
         elif means := self.land["standing"].get(rank, {}).get("is"):
             out.append(means + f"; {data.get('merit', 0)} merit to their name there" * (rank == "disciple"))
+        out += halls.known(self.world, one)
         if data.get("path") in self.land["paths"]:
             out.append(f"on the path of {data['path']}. {self.land['paths'][data['path']]}")
         if home["key"] != self.land["key"]:
@@ -478,7 +479,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (standing.offers(self), great.page(self), stones.page(self), roads.page(self), crossing.page(self)))
+        out += filter(None, (standing.offers(self), great.page(self), stones.page(self), roads.page(self), halls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -642,7 +643,7 @@ class Scene:
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = self._known(name, "place")
         if not found:
-            parent = world.named(inside, "place") if inside else None
+            parent = self._known(inside, "place") if inside else None
             if not parent and inside:
                 parent = world.thing(world.add("place", inside, region=self.party["region"]))
             parent_id = parent["id"] if parent else world.town(self.place["id"])
@@ -661,7 +662,7 @@ class Scene:
     def _known(self, name: str, kind: str) -> dict | None:
         """The record of this kind with this name; something only heard of until now becomes one."""
         world = self.world
-        found = world.named(name, kind, near=self.place["id"])
+        found = world.named(name, kind, near=self.place["id"], land=self.land["key"])
         if not found and (found := next((row for row in world.things("kind='rumour'") if plain(row["name"]) == plain(name)), None)):  # Cai Mo's lane is not Cai Mo
             world.change(found["id"], kind=kind)
         return found
@@ -671,7 +672,7 @@ class Scene:
         if self._who(name) or world.named(name, "player"):
             return
         away = where and not re.search(r"\bhere\b", where.lower())
-        spot = world.named(where, "place") if away else self.place
+        spot = world.named(where, "place", land=self.land["key"]) if away else self.place
         found = self._known(name, "person")
         if found:
             fields = {"place": spot["id"] if spot else found["place"]}
@@ -722,7 +723,7 @@ class Scene:
 
     def on_leaves(self, marks, name, where="", *_) -> None:
         if found := self.world.named(name, "person", near=self.place["id"]):
-            spot = self.world.named(where, "place") if where else None
+            spot = self.world.named(where, "place", land=self.land["key"]) if where else None
             self.world.change(found["id"], f"Left {self.place['name']}: {where}", place=spot["id"] if spot else None)
 
     def _holder(self, who: str) -> dict:
@@ -787,7 +788,7 @@ class Scene:
         return world.thing(world.add("person", name, f"{what}, {words}", place=home or self.place["id"], region=self.party["region"], data={"level": level}))
 
     def _about(self, name: str) -> dict | None:
-        return self._who(name) or self.world.named(name, near=self.place["id"])
+        return self._who(name) or self.world.named(name, near=self.place["id"], land=self.land["key"])
 
     def on_fact(self, marks, name, text="", *_) -> None:
         found = self._about(name) or {"id": self.world.add("rumour", name, region=self.party["region"])}

@@ -292,7 +292,7 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), blind(), ...offered.map(text => choice(text, last))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => choice(text, last))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -305,8 +305,8 @@ function choice(text, { dao, shadow }) {
 
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
-  const { sides, names, mine, joins, bout, bet, match, over } = view.fight, does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : ""),
+  const { sides, names, mine, joins, bout, bet, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : ""),
     el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]), bet && wager(names, bet));
 }
 
@@ -371,7 +371,7 @@ function pick(label, rows, change = () => {}) {
   return all;
 }
 const asked = art => art.asks.map(one => ({ key: one.id, name: one.name, means: "" }));  // an art that leaves something to whoever learns it
-const priced = (one, pool, from = "") => ({ key: one.key, name: from ? `${one.name}, of the ${from}` : one.name, means: `${one.cost ? `It takes ${one.cost} ${pool}. ` : ""}${one.about}` });
+const priced = (one, pool, from = "") => ({ key: one.key, name: from ? `${one.name}, of the ${from}` : one.name, means: `${one.cost ? `It takes ${one.cost} ${pool}. ` : ""}${one.inward ? `${one.inward} ` : ""}${one.about}` });
 
 /** The Dao the trial read and the ways it opens. The player takes one of them, and with it a path, a scripture, gear or coin, and three arts. */
 function reading() {
@@ -527,6 +527,7 @@ function byItself() {
   told("Reading with this device's own voice");
   document.querySelector("#halt").hidden = true;
   if (window.PhoneVoice) return PhoneVoice.speak(text);
+  if (!window.speechSynthesis) return told("There is no voice right now");
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), { lang: "en-US", onend: done, onerror: () => line === aloud && told("There is no voice right now") }));
 }
 
@@ -556,6 +557,12 @@ function known() {
   }
   for (const [part, id] of parts) if (id && !names.has(part)) names.set(part, id);
   return view.names = names;
+}
+/** A school is beaten, and its board is held out. */
+function signboard() {
+  const hall = view.halls.find(one => one.now === 3);
+  return hall && el("section", { className: "blows" }, el("p", {}, el("strong", {}, `${hall.title} is beaten. `), `${hall.master} holds out the signboard to you. Take it, and there is no school there any more. Hand it back, and they owe you something, and show you what they show nobody.`),
+    el("div", { className: "act-row" }, button("Take the signboard", () => send("sign", "take"), "primary"), button("Hand it back", () => send("sign", "hand"))));
 }
 
 function now(live) {
@@ -687,13 +694,14 @@ const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("s
 const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
   el("div", { className: "act-row" }, idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
-  const { known, practice, open, insights, method, foundation } = view.arts;
+  const { known, practice, lesson, open, insights, method, foundation } = view.arts;
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
     el("p", { className: "muted" }, `Your scripture is the ${method}.`),
     foundation && el("section", { className: "group" }, el("h3", {}, `Foundation: ${foundation.name}`), el("p", {}, foundation.about), does(foundation)),
     ...insights.map(one => el("section", { className: "group" }, el("h3", {}, `Insight: ${one.name}`), el("p", {}, one.text))),
     idle && practice > 0 && open.length ? el("section", { className: "group" }, el("h3", {}, "What you could learn"),
       el("p", { className: "muted" }, `Practice takes days, and a roll decides whether it was enough. You can still learn ${practice} this way before your next level.`),
+      lesson && el("p", {}, `You were shown ${lesson}. With that the next one takes a day, and you roll twice and keep the better one.`),
       el("ul", {}, open.map(one => { const of = pick("Of these, yours", asked(one)); return art(one, of, button("Practise it", () => send("practise", `${one.name}=${of.chosen}`))); }))) : null];
 }
 
@@ -744,25 +752,28 @@ function here() {
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];
 }
 
-/** The land, drawn, with the far places on it. Each has the level it has, whoever comes; the colour says what that means for this character. */
+/** The land, drawn, with the far places and the schools on it. Each has the level it has, whoever comes; the colour says what that means for this character. */
 let road = "";
 function map() {
-  const { roads, crossings, region, standing, you: { level, max_hp, storm } } = view, on = standing?.errand, realm = level => Math.floor(level / 5) + (level > 0);
-  const one = roads.find(each => each.title === road) || roads.find(each => each.title === on?.title) || roads.find(each => !each.walked) || roads[0];
+  const { roads, halls, crossings, region, standing, you: { level, max_hp, storm } } = view, every = [...roads, ...halls], on = standing?.errand || halls.find(one => one.now), realm = level => Math.floor(level / 5) + (level > 0);
+  const one = every.find(each => each.title === road) || every.find(each => each.title === on?.title) || roads.find(each => !each.walked) || roads[0];
   const land = el("div", { className: "land" });
   land.innerHTML = `<svg viewBox="0 0 400 520" aria-hidden="true"><use href="/story/static/land-${region.key}.svg#land"></use></svg>`;
-  land.append(...roads.map(each => {
+  land.append(...every.map(each => {
     const far = (each.days / 20) ** .42, way = each.bearing * Math.PI / 180;
-    const seal = el("button", { type: "button", className: `stamp ${realm(each.level) > realm(level) ? "over" : each.level > level ? "above" : ""}`, title: each.title, ariaLabel: `${each.title}, level ${each.level}`, ariaCurrent: String(each === one), onclick: () => { road = each.title; side(); } }, each.level);
+    const seal = el("button", { type: "button", className: `stamp ${each.board ? "hall" : ""} ${realm(each.level) > realm(level) ? "over" : each.level > level ? "above" : ""}`, title: each.title, ariaLabel: `${each.title}, level ${each.level}`, ariaCurrent: String(each === one), onclick: () => { road = each.title; side(); } }, each.level);
     seal.style.left = `${(200 + 175 * far * Math.sin(way)) / 4}%`; seal.style.top = `${(270 - 225 * far * Math.cos(way)) / 5.2}%`;
     return seal;
   }));
   return [land, el("section", { className: "group" }, el("h2", {}, one.title), el("p", { className: "muted" }, `${one.away.replace(/^a/, "A")} away, ${one.by}`), el("p", {}, one.about),
+    ...one.board ? [el("p", {}, `Over the door: ${one.board}. They teach the ${one.dao}.`),
+      el("p", {}, `Whoever asks for the board fights two bouts: the best pupil first, then ${one.master}, who has come as far as ${one.rung}. If you lose, you go home with a bar cut into your arm. If you win, the board is yours, to take or to hand back.`),
+      one.shut && standing ? el("p", { className: "muted" }, one.shut) : null] : [
     el("p", {}, `What lives there has come as far as ${one.rung}. Every move is a roll against `, el("strong", {}, one.hard), one.hard > 20 ? ", and a 20 on the die always does it" : "", `. Fail two of three, and you go home with nothing.`),
     one.harm ? el("p", {}, "Every failure costs ", el("strong", {}, one.harm), ` hit points. You have ${max_hp}.`) : null,
-    el("p", {}, `What can be found there is of the ${one.grade} grade.${one.walked ? " You have come through it before." : ""}`),
-    on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out for it who has the trial still ahead.") : storm || document.querySelector("#composer").hidden ? null : button("Set out", () => send("errand", one.title), "primary")),
-    el("p", { className: "muted" }, "The number is the level of a place, and it stays what it is, however far you come. Gold is above you. Red is a whole realm above you."),
+    el("p", {}, `What can be found there is of the ${one.grade} grade.${one.walked ? " You have come through it before." : ""}`)],
+    on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out for it who has the trial still ahead.") : storm || one.shut || document.querySelector("#composer").hidden ? null : one.board ? button("Ask for the signboard", () => send("hall", one.title), "primary") : button("Set out", () => send("errand", one.title), "primary")),
+    el("p", { className: "muted" }, "The number is the level of a place, and it stays what it is, however far you come. Gold is above you. Red is a whole realm above you."), halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null,
     group("The other lands", crossings.map(way => el("li", { className: "entry" }, el("strong", {}, way.name), el("p", {}, way.line), el("p", { className: "muted" }, `${way.days} days away, ${way.by}. The fare is ${way.fare}${way.works ? ", and whoever has not got it works for it on the way" : ""}. What you are here counts for nothing there, and it waits for you until you come back.`),
       on || storm || document.querySelector("#composer").hidden ? null : button(way.title, () => send("cross", way.title)))))];
 }

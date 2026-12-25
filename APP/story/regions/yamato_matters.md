@@ -118,6 +118,38 @@ drawn, and comes out when the matter turns.
 - It is new in that shrine and very eager. It would do the same for {name}, and has already heard something that {name} said on the way.
 - The wishes come true because {who}'s old aunt sits behind the shrine and has decided to teach them something.
 
+## {who} is to go up to the castle tomorrow for the seven years, in place of a merchant's child, for nine gold that were paid in advance. The gold is spent. They have just heard that the merchant's child has gone up already, last night, out of shame, and is standing in the yard there under {who}'s name. {who} wants {name} to come up with them and help to get one of the two out again before the count at sunrise, and does not much mind which.
+- The merchant's child has never been so happy, and has bribed the gate so as not to be fetched.
+- Something has answered in the merchant's child in the very first night. The castle has already written the letter that comes with the rice.
+
+## The one who stands for a village by the trees has sat down. They are sitting on a wet stone not far from here, since this morning, quite cheerful, and say that they will get up in a moment. {who} has run all the way from there with a ham and four silver. The village wants {name} to stand at the last field for one night, until somebody has thought of something good to tell the old one.
+- There was a letter. Somebody read it aloud to the old one by mistake, and has not dared to say so to the village.
+- What comes out of the trees that night walks up to the last field, sees that it is somebody else, and asks with real concern how they are.
+
+## There is light under {who}'s fingernails. They wear a glove on that hand, and have asked {name} for a second one. The house was empty, they say, and so they offered it, and now there are perhaps two days left, and they would like to spend them on one thing that they have wanted to do for thirty years. It is four hours from here. A priest is going from door to door and asking who has bought gloves.
+- What has moved in is very young and afraid of the dark. It would come out again if somebody showed it another house.
+- They want to burn down a certain mill, with nobody in it. There is somebody in it.
+
+## {who} has found a pot at the crossroads, a very good one, and has cooked in it, and the pot has said something about the soup. It has been a hundred years old since midnight. It knows who threw it out, and wants to be carried there tonight with the lid on. {who} is afraid of it and afraid to put it down, and offers {name} the best thing in the house for taking the other handle.
+- It wants to say sorry. It was in that kitchen when something happened, and has kept the lid on it for sixty years.
+- The family has been expecting it. They have a new house, and in the floor of it there is a hole of just that size.
+
+## {who} is carrying a signboard down the road under a coat, and has to stop every hour to be sick. They won it yesterday, to their own surprise, from the school where they had learned everything. Eleven pupils with bundles are walking behind them, forty paces back, and when {who} stops, they stop. Nobody has said a word since yesterday. {who} wants {name} to go back there and ask them what they want.
+- They want to be taught. The master had always wished that the school should go to whoever beat them, and nobody has found the courage to explain it to {who}.
+- The master has been dead since last night. They have drawn lots for who has to tell {who}, and the one with the short straw cannot do it.
+
+## {who} has a letter with a ribbon. A school is invited to show its art before the Shogun, the master and the three best pupils, in new sandals. The master has broken a hip, and there were only ever two pupils, of whom {who} is one. Nobody has ever heard of anybody saying no. They have until tomorrow evening to find a master and a third, and the inspector who brought the letter is sitting over his tea and looking at {name}'s shoulders.
+- The inspector knows quite well that there is no school left. He has a list to fill, and a family in Hoshigura.
+- The other pupil has asked for the invitation. They have read the cheerful letters that come home from there, and believe them.
+
+## {who} has bet that {name} can break a post with the forehead. It was said in drink before forty people, and it is a temple post, as thick as a thigh. The old man who is usually asked for such things has a cold. There are three gold on it, of which {who} has two. The forty people have begun to sit down in rows.
+- The post is rotten inside. The temple needs a new one, and the priest has been putting such bets into people's heads for a month.
+- The old man has no cold. He has felt something knock back from inside that post, and will not say so before people.
+
+## {who} was the best of their year at the castle, and has the knees of somebody of ninety. A young person with very good shoulders has come to them today with a present, and has asked to be taught exactly the same. {who} wants {name} to push them, in front of the young one, so that they go down as badly as they really do, and it has to look like nothing. They pay a silver, and will not be thanked.
+- The young one is {who}'s child and does not know it. {who} has known it since they saw them stand.
+- The young one knows about the knees. Somebody at the castle has sent them, to find out whether {who} tells people how it is done.
+
 # A town
 
 ## The lord's rice is being given out, and it is short: there are sixty people in the row, and the sack is down to twenty bowls. {who} has the ladle and has just seen it. They want {name} to begin a quarrel, any quarrel, a loud one, so that the row breaks up before anybody counts. {who} would take the blows for it later. The ones at the back are the old people and have already begun to look at the sack.

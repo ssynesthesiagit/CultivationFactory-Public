@@ -80,7 +80,7 @@ def begin(one: dict, embed, others: list[str]) -> None:
         return _begin_spirit(one, embed, others)
     [said] = meanings([f"{one['name']}, {one['about']} {one['hidden']}"], embed)
     near = lambda past: sum(a * b for a, b in zip(said, net["raised"][past]["means"]))
-    own.update(background=max(net["raised"], key=near), age=aged(one["about"]), dao=mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
+    own.update(background=max(net["raised"], key=near), age=aged(one["about"]), dao=own.get("dao") or mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
     own.update(older=[], being=[0.0] * len(net["hear.bias"]))
     for heard in (net["raised"][own["background"]]["heard"], net["daos"][dao.aspects()[own["dao"]]["key"]][own["wrong"]]):
         own["being"] = live(own["being"], heard)

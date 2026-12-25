@@ -9,7 +9,7 @@ import threading
 
 from combat.busy import busy
 
-from . import arts, book, crossing, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, souls, standing, stones, treasures, trial, voice, war
+from . import arts, book, crossing, dao, days, fight, gm, great, ground, halls, mind, models, mortal, pace, pictures, realm, roads, roots, souls, standing, stones, treasures, trial, voice, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -21,18 +21,18 @@ SETTLED = {
     "again": ["GO", "HEAL"],
     "join": ["COIN", "GO"],
     "part": ["COIN"],
-    "fight": ["FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
+    "fight": ["TIME", "FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
     "vow": ["COIN", "GO", "ITEM"],
     "practise": ["TIME", "REST", "HEAL"],
     "pill": ["TIME", "REST", "COIN"],
     "buy": ["TIME", "REST", "COIN", "ITEM"],
-    **dict.fromkeys(("bouts", "sale", "bid", "sell", "war", "yard", "stone", "cut", "deal"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"]),
+    **dict.fromkeys(("bouts", "sale", "bid", "sell", "war", "yard", "stone", "cut", "deal", "hall", "sign"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"]),
     "study": ["TIME", "REST", "GO", "COIN"],
     "rise": ["TIME", "REST", "GO", "COIN", "HEAL"],
     "settle": ["TIME", "REST", "HEAL"],
     "cross": ["TIME", "REST", "GO", "COIN"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
-ROOM = {"cross": "230 words at most, in four"}  # a passage of this kind has more to tell than the others
+ROOM = {"cross": "230 words at most, in four", **dict.fromkeys(("hall", "sign"), "200 words at most, in three or four")}  # a passage of this kind has more to tell than the others
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}, still in the middle of what the last passage of the story tells. In the pages above "you" is {there}, and what "you" did there was done by {there}. Tell how {name} comes in there and what they find: what kind of place it is, where {there} is and what {there} is in the middle of, said so plainly that somebody who has not read the pages above can follow. What is at hand there is at hand for both of them from now on.)"""
 
@@ -238,7 +238,7 @@ class Table:
                     return self._show(party_id, busy=False)
                 dropped = None if kind in ("fight", "ask") or great.waits(scene) else scene.party["data"].pop("fight", None)
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
-                meant = meant or kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene)))
+                meant = meant or kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene) | halls.meant(scene, text)))
                 if meant and kind == "you":
                     kind, text = meant
                 if kind == "sleep" and scene.actor["data"].get("dao"):
@@ -760,6 +760,12 @@ class Table:
     def _deal(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, stones.cut, True)
 
+    def _hall(self, party_id: int, scene: gm.Scene, title: str) -> str:
+        return self._told_and_marked(party_id, scene, halls.goes, title)
+
+    def _sign(self, party_id: int, scene: gm.Scene, how: str) -> str:
+        return self._told_and_marked(party_id, scene, halls.decides, how)
+
     def _study(self, party_id: int, scene: gm.Scene, question: str) -> str:
         return self._told_and_marked(party_id, scene, standing.study, question, self._about(question))
 
@@ -881,7 +887,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
-            "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),
                     "mods": {key: mortal.signed(mortal.mod(score)) for key, score in one["body"]["scores"].items()},
@@ -899,7 +905,7 @@ class Table:
     def _held(self, one: dict) -> bool:
         """Whether a character is in the middle of something that nobody walks into or out of: a trial, a waking, a storm, a fight or a great day."""
         data = one["data"]
-        return data["trial"] in ("climbing", "weighing", "offered") or bool({"storm", "open", "ring", "sale", "war"} & data.keys()) or "fight" in self.world.thing(data["party"])["data"]
+        return data["trial"] in ("climbing", "weighing", "offered") or bool({"storm", "open", "ring", "sale", "war", "hall"} & data.keys()) or "fight" in self.world.thing(data["party"])["data"]
 
     def _offered(self, data: dict, odd: dict) -> dict:
         """Everything that somebody chooses when they wake, and what people in this land make of the ``odd`` paths."""
