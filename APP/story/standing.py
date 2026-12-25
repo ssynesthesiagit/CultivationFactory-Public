@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, dao, days, mind, mortal, realm, roads, treasures, trial
+from . import arts, atlas, dao, days, mind, mortal, realm, roads, treasures, trial
 from .world import DAY, HOUR, clock_label
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -150,6 +150,11 @@ def home(scene) -> bool:
     return world.town(scene.place["id"]) in {world.town(world.named(place, "place")["id"]) for place in (of(scene)["at"], scene.land["start"])}
 
 
+def base(scene) -> str:
+    """Where they set out from and come back to: the city they are in, or home."""
+    return atlas.here(scene).get("title") or of(scene)["at"]
+
+
 def board(scene) -> list[dict]:
     """The three errands on offer. Duties and jobs are new every day; the ways stay until they have been tried, or whoever knows one is gone."""
     data, world, every = scene.actor["data"], scene.world, list(errands(scene.land["key"], of(scene)["errands"]).values())
@@ -195,7 +200,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and", "with", "for", "from", "who", "that", "into", "until"}
     if kind:
-        every |= {road["title"]: ("errand", road["title"], f"{roads.away(road)} away") for road in roads.every(scene.land["key"]).values() if roads.called(road["title"], words)}
+        every |= {road["title"]: ("errand", road["title"], f"{atlas.label(atlas.away(scene, road))} away") for road in roads.every(scene.land["key"]).values() if roads.called(road["title"], words)}
     if not (every := {one: row for one, row in every.items() if said & set(re.findall(r"\w+", row[1].lower()))}):
         return None  # only what they have named can be meant, and "take" names nothing
     things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())
@@ -215,26 +220,28 @@ def again(scene, marks: list[dict], title: str) -> str:
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told."""
     world, one, kind, every = scene.world, scene.actor, of(scene), _open(scene)
-    errand, town = every[title], world.town(world.named(kind["at"], "place")["id"])
-    if far := "days" in errand:
+    errand, back = every[title], base(scene)
+    town = world.town(world.named(back, "place")["id"])
+    if far := "at" in errand and atlas.away(scene, errand):
         kind, place = kind | ROAD, roads.there(world, scene.land["key"], errand)
-        scene.passes(world.now + errand["days"] * DAY)
+        scene.passes(world.now + far * DAY)
     if errand["who"]:
         mate = world.named(errand["who"], "person")
     else:
         able = [other for other in world.things("kind='person' AND state='' AND place IS NOT NULL AND region=?", scene.land["key"])
                 if world.town(other["place"]) == town and "being" in other["data"] and other["data"]["age"] < 50]
         if far:  # whoever thinks the most of them
-            mate = max((other for other in able if not days.needed(world, scene.land, other)), key=lambda other: (world.bond(other["id"], one["id"]), mortal.chance.random()))
+            mate = max((other for other in able if not days.needed(world, scene.land, other)), key=lambda other: (world.bond(other["id"], one["id"]), mortal.chance.random()), default=None) or scene.stranger(
+                f"Knows every road around {back}", levels(scene, 1)[0], mortal.chance.randrange(19, 45), town)
         else:
             mate = mortal.chance.choice([other for other in able if other["name"] in kind.get("mates", ())] or able)
     wrong = roads.wrong(world, errand) if far else mortal.chance.choice(errand["wrongs"])
     one["data"]["errand"] = {"title": title, "mate": mate["id"], "from": mate["place"], "wrong": wrong, "part": 0, "failed": 0, "until": world.now + errand["hours"] * HOUR}
     if far:
-        one["data"]["errand"] |= {"level": errand["level"], "find": roads.prize(scene, errand, place)}
+        one["data"]["errand"] |= {"level": errand["level"], "days": far, "back": back, "find": roads.prize(scene, errand, place)}
         scene.on_go(marks, title)
         world.change(mate["id"], place=place["id"])
-        return (f"({one['name']} {kind['took']}: {title}, {roads.away(errand)} {errand['by']}. {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
+        return (f"({one['name']} {kind['took']}: {title}, {atlas.label(far)} away, {errand['by']}. {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
                 f"people said when they heard where the two of them were going. Then how they come to it, what it looks like and who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
     one["data"]["served"] = [*one["data"].get("served", []), title][-len(errands(scene.land["key"], kind["errands"])) // (2 if "pay" in kind else 1):]
     scene.on_go(marks, errand["place"])
@@ -272,7 +279,7 @@ def now(scene) -> str:
                 find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.does(rival, "weaker", world.bond(rival["id"], one["id"]))])
                 world.change(rival["id"], place=scene.place["id"])
     errand = _open(scene)[on["title"]]
-    frame = _far(scene, errand, mate, on["wrong"]) if "days" in errand else FRAME
+    frame = _far(scene, errand, mate, on["wrong"]) if "at" in errand else FRAME
     return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "mate": mate["name"], "about": errand["about"], "how": how, "what": find and treasures.told([there])}) + ")"
 
 
@@ -283,17 +290,17 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
     if not on or on["part"] < PASSAGES - 1:
         return "", ""
     errand, name = _open(scene)[on["title"]], scene.actor["name"]
-    if far := "days" in errand:
-        kind = kind | ROAD
+    if far := "at" in errand:
+        kind = kind | ROAD | {"at": on["back"]}
     end = kind["won" if on["failed"] + trial.failed(rolls) < SPOILT else "lost"].format(**kind | {"name": name, "pay": _worth(kind, errand)})
     if "pay" not in kind and not far:
         return THEN.format(end=end), ""
-    when = clock_label(max(scene.world.now, on["until"]) + errand.get("days", 0) * DAY)
+    when = clock_label(max(scene.world.now, on["until"]) + on.get("days", 0) * DAY)
     return BACK.format(when=when, name=name, mate=scene.world.thing(on["mate"])["name"], back="done at" if errand["place"] == kind["at"] else "back from", place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
 
 
 def _worth(kind: dict, errand: dict) -> str:
-    return f"{kind['pay'][errand['danger']]} {kind['unit']}" if "pay" in kind and "days" not in errand else ""
+    return f"{kind['pay'][errand['danger']]} {kind['unit']}" if "pay" in kind and "at" not in errand else ""
 
 
 def _heat(scene, more: int = 0) -> int:
@@ -331,7 +338,7 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool) -> list[dic
         return marks  # this one is over when they have come to, and its end is still to be told, also if somebody saved them at once
     on["part"] += 1
     errand = _open(scene)[on["title"]]
-    back = errand.get("days", 0) * DAY
+    back = on.get("days", 0) * DAY
     world.set("clock", max(world.now, on["until"] - errand["hours"] * HOUR * (PASSAGES - on["part"]) // PASSAGES))  # a quarter of its time for each
     left = any(row[0] == "LEFT" for row in called)
     if on["part"] < PASSAGES and not left:
@@ -341,7 +348,7 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool) -> list[dic
     world.set("clock", max(world.now, on["until"]) + back)
     done = not left and on["failed"] < SPOILT
     if back:
-        return marks + _home(scene, errand, done)
+        return marks + _home(scene, errand, done, on["back"])
     if "pay" not in kind:
         if done:
             data.update(trial="weighing", way=on["title"])
@@ -363,17 +370,17 @@ def alone(scene, one: dict) -> None:
     """Whoever was out with somebody who has just died goes home without them."""
     if not (on := one["data"].get("errand")):
         return
-    world, far = scene.world, _open(scene)[on["title"]].get("days", 0)
+    world, far = scene.world, on.get("days", 0)
     del one["data"]["errand"]
     world.change(on["mate"], place=on["from"])
     if far:
         world.happened(f"{world.thing(on['mate'])['name']} came back from {on['title']} without {one['name']}.", place=on["from"], region=scene.party["region"], reach="region", about=(on["mate"], one["id"]), at=world.now + far * DAY)
 
 
-def _home(scene, road: dict, done: bool) -> list[dict]:
+def _home(scene, road: dict, done: bool, back: str) -> list[dict]:
     """Back from a far place, with whatever they have found there."""
     one, marks = scene.actor, []
-    scene.on_go(marks, of(scene)["at"])
+    scene.on_go(marks, back)
     for each in scene.living:
         mortal.rest(each, True)
     if not done:
@@ -418,14 +425,16 @@ def says(scene, amount: int | float) -> str:
 
 
 def shelf(scene) -> list[dict]:
-    """What else is for sale this week: something to use up, a wonder, a weapon, an old curio or a strange thing, and one that hardly anybody can pay for, each until it is sold."""
+    """What else is for sale this week: something to use up, a wonder, a weapon, an old curio or a strange thing, and one that hardly anybody can pay for, each until it is sold.
+    And the map of the land, for whoever has none."""
     kind, world = of(scene), scene.world
     week = random.Random(f"{world.reign} {kind['at']} {world.now // DAY // 7}")
     some, wonder, weapon = (treasures.draw(week, 1, each) for each in ("consumable", "wondrous", "weapon"))
     far = treasures.draw(week, 2, week.choice(("wondrous", "weapon")), (wonder["name"],))
     every = [treasures.made(some["data"]["treasure"], 1), wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"], far["name"])), far]  # what is used up is sold one by one
-    there = treasures.there(world)
-    return [{**each, "cost": cost(scene, each["worth"])} for each in every if "uses" in each["data"] or each["name"] not in there]
+    there, land = treasures.there(world), scene.land["key"]
+    sheet = [treasures.made({"kind": "map", "land": land})] if land not in atlas.maps(scene) else []
+    return [{**each, "cost": cost(scene, each["worth"])} for each in sheet + [each for each in every if "uses" in each["data"] or each["name"] not in there]]
 
 
 def shelved(scene, name: str) -> dict | None:

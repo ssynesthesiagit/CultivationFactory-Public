@@ -5,26 +5,26 @@ failed one draws blood if the place is beyond them, and what they can bring back
 into a place of the next realm. Hardly any of them comes home, and whoever does has something that nobody at home has ever seen.
 
 A road is an errand (standing.py) with days before and after it, open to everybody who has the trial behind them. The places,
-whoever keeps them and what may be wrong there are in ``regions/*_roads.md``. The world's own people walk them too (days.py).
+whoever keeps them and what may be wrong there are in ``regions/*_roads.md``, and how far they are follows from the map (atlas.py).
+The world's own people walk them too (days.py).
 """
 from __future__ import annotations
 
 from functools import lru_cache
 import re
 
-from . import mortal, treasures
+from . import atlas, mortal, treasures
 from .world import DAY
 
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
 WORTH = 200  # attainment points for coming through, times the level of the place
-FAR = "FAR PLACES that people here speak of: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there."
+FAR = "FAR PLACES that people here speak of, and nobody goes there without need: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there."
+MANY = 8  # as many of them do people speak of
 
 
 @lru_cache(maxsize=4)
 def every(region: str) -> dict[str, dict]:
-    text = (mortal.REGIONS / f"{region}_roads.md").read_text(encoding="utf-8")
-    return {title: {"title": title, "place": title, "hours": 12, "danger": 3, "who": "", "days": int(days), "level": int(level), "bearing": int(bearing), "by": by, "keeper": keeper, "about": about, "wrongs": re.findall(r"^- (.+)$", wrongs, re.M)}
-            for title, days, level, bearing, by, keeper, about, wrongs in re.findall(r"^## (.+)\n(\d+) \| (\d+) \| (\d+) \| (.+)\n(.+)\n(.+)\n((?:- .+\n?)+)", text, re.M)}
+    return {title: {**road, "place": title, "hours": 12, "danger": 3, "who": "", "wrongs": road["lines"]} for title, road in atlas.read(region, "roads").items()}
 
 
 def kept(world, region: str, name: str, about: str, keeper: str, own: dict) -> dict:
@@ -63,13 +63,15 @@ def wrong(world, road: dict) -> str:
 
 
 def prize(scene, road: dict, place: dict) -> int:
-    """What can be found there: what somebody has left who never came back, or something of the place's own grade."""
-    left = treasures.unknown(scene, treasures.among(scene.items(place["id"])))
-    return left[0]["id"] if left else treasures.lay(scene.world, treasures.draw(mortal.chance, treasures.carried(road["level"]), taken=treasures.there(scene.world)), place["id"], scene.land["key"])
+    """What can be found there: what somebody has left who never came back, a map that they have none of yet, or something of the place's own grade."""
+    if left := treasures.unknown(scene, treasures.among(scene.items(place["id"]))):
+        return left[0]["id"]
+    land = atlas.lost(scene, road["title"])
+    return treasures.lay(scene.world, treasures.made({"kind": "map", "land": land}) if land else treasures.draw(mortal.chance, treasures.carried(road["level"]), taken=treasures.there(scene.world)), place["id"], scene.land["key"])
 
 
 def page(scene) -> str:
-    return "" if scene.actor["data"].get("errand") else FAR.format(names=", ".join(f"{road['title']} ({away(road)})" for road in every(scene.land["key"]).values()))
+    return "" if scene.actor["data"].get("errand") else FAR.format(names=atlas.nearest(scene, every(scene.land["key"]), MANY))
 
 
 def called(title: str, words: str) -> bool:
@@ -82,13 +84,9 @@ def _said(words: str) -> set[str]:
     return set(re.findall(r"\w{3,}", words.lower())) - {"the", "and", "with", "for", "from", "who", "that", "into", "until", "without"}
 
 
-def away(road: dict) -> str:
-    return "a day" if road["days"] == 1 else f"{road['days']} days"
-
-
 def view(scene) -> list[dict]:
     """For the map."""
     one = scene.actor
-    return [{key: road[key] for key in ("title", "about", "by", "level", "bearing", "days")} | {
-        "away": away(road), "rung": mortal.rung(road["level"]), "hard": hard(road["level"], one), "harm": harm(road["level"], one),
-        "grade": treasures.GRADES[treasures.carried(road["level"])], "walked": road["title"] in one["data"].get("walked", [])} for road in every(scene.land["key"]).values()]
+    return [{key: road[key] for key in ("title", "about", "by", "level", "at", "days", "away")} | {
+        "rung": mortal.rung(road["level"]), "hard": hard(road["level"], one), "harm": harm(road["level"], one),
+        "grade": treasures.GRADES[treasures.carried(road["level"])], "walked": road["title"] in one["data"].get("walked", [])} for road in atlas.known(scene, every(scene.land["key"]))]

@@ -3,7 +3,7 @@
 Every turn the game looks up the pages that matter and hands them to the game master, who never has to search.
 A page is a ``## Title`` and the paragraph under it. What follows ``Secret:`` is for the game master alone.
 Lines that start with ``- `` are possible answers to a mystery: each new world draws one from every block of them.
-The far places of a land (``regions/*_roads.md``) are pages too.
+The far places and the cities of a land are pages too (atlas.py).
 An answer may be followed by the signs it gives of itself, each after `` > ``. They become news one after another (days.py).
 """
 from __future__ import annotations
@@ -11,6 +11,8 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 import re
+
+from . import atlas, mortal
 
 BOOK, REGIONS = Path(__file__).with_name("book"), Path(__file__).with_name("regions")
 ANSWERS = re.compile(r"(?:^- [^\n]+\n?)+", re.M)
@@ -33,9 +35,7 @@ def ref(book: str, title: str) -> str:
 
 def _written() -> list[tuple[str, str, str]]:
     return [(file.stem, title.strip(), text) for file in sorted(BOOK.glob("*.md"))
-            for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [
-        (file.stem.removesuffix("_roads"), title, f"{about} It is {days} day{'s' * (days != '1')} from the town, {by}.") for file in sorted(REGIONS.glob("*_roads.md"))
-        for title, days, by, about in re.findall(r"^## (.+)\n(\d+) \|.*\| (.+)\n.+\n(.+)$", file.read_text(encoding="utf-8"), re.M)]
+            for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [(land, title, text) for land in mortal.LANDS for title, text in atlas.pages(land)]
 
 
 def pages() -> dict[str, str]:

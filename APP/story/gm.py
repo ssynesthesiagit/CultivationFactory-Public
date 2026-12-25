@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, crossing, danger, days, fight, great, halls, mind, mortal, roads, roots, souls, standing, stones, treasures
+from . import arts, atlas, book, crossing, danger, days, fight, great, halls, mind, mortal, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -548,14 +548,19 @@ class Scene:
                 for ref in [ref for ref in dict.fromkeys(refs) if ref in pages][:most]}
 
     @property
+    def city(self) -> dict:
+        """The city they have travelled to, if they are in one."""
+        return atlas.here(self)
+
+    @property
     def out(self) -> bool:
-        """Is this outside the land's town and its sect, on the road or beyond it?"""
-        return self.world.town(self.place["id"]) not in {self.world.town(self.world.named(name, "place")["id"]) for name in (self.land["start"], self.land["sect"])}
+        """Is this outside the land's towns and its sect, on the road or beyond it?"""
+        return not self.city and self.world.town(self.place["id"]) not in {self.world.town(self.world.named(name, "place")["id"]) for name in (self.land["start"], self.land["sect"])}
 
     def corners(self) -> list[str]:
         """Places nobody has been to yet, as long as there are any, and what is going on there."""
         draw, world = random.Random(self.lines[-1]["id"] if self.lines else self.party["id"]), self.world
-        every = self.land["wayside" if self.out else "corners"]
+        every = [spot.rstrip(".") for spot in self.city["lines"]] if self.city else self.land["wayside" if self.out else "corners"]
         spots = [spot for spot in every if not world.named(spot.partition(":")[0], "place")] or every
         if self.out:  # what goes on there is said with each of them
             return [f"{spot}." for spot in draw.sample(spots, min(len(spots), 2))]
@@ -635,7 +640,7 @@ class Scene:
                 parent = world.thing(world.add("place", inside, region=self.party["region"]))
             parent_id = parent["id"] if parent else world.town(self.place["id"])
             found = world.thing(world.add("place", name, about, place=parent_id, region=self.party["region"]))
-            treasures.perhaps(world, treasures.LIES, int(world.town(found["id"]) != world.town(world.named(self.land["start"], "place")["id"])), found["id"], self.party["region"])  # what lies about in the town is mortal
+            treasures.perhaps(world, treasures.LIES, int(not self.city and world.town(found["id"]) != world.town(world.named(self.land["start"], "place")["id"])), found["id"], self.party["region"])  # what lies about in a town is mortal
         elif about and not found["about"]:
             world.change(found["id"], about=about)
         if found["id"] != self.place["id"]:

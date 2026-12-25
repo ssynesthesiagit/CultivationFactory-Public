@@ -53,7 +53,7 @@ NUMBER = re.compile(r"\d|\b(?:bid|offer|raise|tall(?:y|ies)|merit|gold|taels?|(?
 def coming(scene) -> dict | None:
     """The next great day for somebody of this standing, and how many days are left until then."""
     world, kind, data = scene.world, standing.of(scene), scene.actor["data"]
-    if not kind or "bouts" not in kind:
+    if not kind or "bouts" not in kind or scene.city:
         return None
     for left in range(days.SEASON):
         what = days.great(at := world.now + left * DAY)

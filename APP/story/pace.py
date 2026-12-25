@@ -101,7 +101,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The FIRST line is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "cross": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign"), 0)}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -273,7 +273,7 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
     if not (who and "being" in who["data"]):
         promise = None
         known = [(1 + 2 * abs(world.bond(each["id"], one["id"])) + 2 * (each["id"] in met)) * (days.SELDOM if "spirit" in each["data"] else 1) for each in there]  # whoever has had to do with the character comes back
-        who = dice.choices(there, known)[0] if there and dice.random() < 4 / 5 else None
+        who = dice.choices(there, known)[0] if there and dice.random() < min(4, len(there)) / 5 else None
     new = "" if who else dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
     called = who["name"] if who else new.partition(",")[0]
     more = drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The road" if scene.out else "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
@@ -306,7 +306,7 @@ def go(scene, leap: dict) -> list[dict]:
     if leap["night"]:
         scene.on_rest(marks, "long")
     world.set("clock", leap["at"])
-    town = "" if scene.out else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # out on the road the next thing lies further along it
+    town = "" if scene.out or scene.city else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # on the road the next thing lies further along it, and in a city it is somewhere in that city
     scene.on_go([], leap["place"]["name"], leap["place"]["about"], town)
     begins(scene, leap)
     if "promise" in leap:

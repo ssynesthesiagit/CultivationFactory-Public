@@ -138,7 +138,7 @@ class Bodies:
     def bears(self, one: dict, treasures: list[dict]) -> None:
         """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it."""
         project, on = one["data"]["project"], one["data"].setdefault("bears", {})
-        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] != "strange"}
+        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))
         for item in has.keys() - on.keys():

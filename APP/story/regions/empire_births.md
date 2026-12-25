@@ -2,7 +2,7 @@ Where a life comes from, why it takes the trial and whom it has, for each backgr
 A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
-home | Xiazhou, a salt town two days down the canal
+home | Xiazhou, a town of umbrella makers two days down the canal
 home | the Sixth Ward of Changping, where the dye works drain
 home | a tenant farm outside Lianshui
 home | the barge Fourth Daughter, wherever she was moored
@@ -266,7 +266,7 @@ home | a block-printer's loft in Changping
 
 ## Wandering Healer
 home | the road, and a room in Lianshui when it rains
-home | Xiazhou, a salt town two days down the canal
+home | Xiazhou, a town of umbrella makers two days down the canal
 reason | Nineteen names are on the list of lost patients, and eleven of them drank from the same river.
 reason | Told a rich family the truth about a death, and they have paid for another truth since.
 reason | The last page of the teacher's notes says only: ask at the Granary.

@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, danger, dao, days, fight, gm, great, ground, halls, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
+from story import arts, atlas, book, danger, dao, days, fight, gm, great, ground, halls, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -556,17 +556,18 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     world, sui = play.game.world, play.game.world.named("White-Glove Sui", "person")["id"]  # deals in odd things, and has more every morning
     counter = lambda: world.things("kind='item' AND holder=?", sui)
     first = counter()
+    odd = next(one for one in first if one["data"]["treasure"]["kind"] != "map")  # a map that is sold is drawn again by the next morning
     told = " ".join(gm.Scene(world, who["party"], who["player"])._older("White-Glove Sui", None, set()))  # to somebody who has only heard the name
     assert len(first) >= 4 and all(f"{one['name']} (" in told.split("For sale at their counter")[1] for one in first)
     with world.saving():
         world.add("person", "Shen Po", "A cook.", region="empire", place=world.named("White-Glove Sui", "person")["place"])
     away = lambda text: [one["name"] for one in gm.Scene(world, who["party"], who["player"]).elsewhere(text)]
     assert (away("Shen pulls the rope."), away("Shen Po pulls the rope.")) == ([], ["Shen Po"])  # the one who is here is meant, unless the other's full name is said
-    you, short = play.game.view(who["party"], who["player"])["you"], treasures.noun(first[0])
+    you, short = play.game.view(who["party"], who["player"])["you"], treasures.noun(odd)
     assert told.split("For sale at their counter")[1].count(f", more than {you['name']} has:") == sum(treasures.price(one) > you["coin"] for one in first) > 0
-    assert treasures.spoken(first[0], f"I take the {short}.") and not treasures.spoken(first[0], f"I have a {short} and a daughter.")
+    assert treasures.spoken(odd, f"I take the {short}.") and not treasures.spoken(odd, f"I have a {short} and a daughter.")
     with world.saving():
-        world.change(first[0]["id"], holder=who["player"])
+        world.change(odd["id"], holder=who["player"])
     play.act(who, "White gloves.", "TIME | 1 day")
     assert len(counter()) == len(first) and len({one["name"] for one in [*first, *counter()]}) == len(first) + 1
 
@@ -733,10 +734,53 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert len(standing.board(scene)) >= 3
 
 
+def charts(world, who, land):
+    with world.saving():
+        world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "map", "land": land}), who["player"], land))
+
+
+def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    for land in mortal.LANDS:
+        roads_, cities, sheet = atlas.read(land, "roads"), atlas.read(land, "cities"), mortal.region(land)["map"]
+        assert len(cities) >= 20 and not roads_.keys() & cities.keys() and set(sheet["painted"]) <= roads_.keys() | cities.keys() and sheet["lost"].keys() <= roads_.keys()
+        assert all(0 < share < 100 for one in (*roads_.values(), *cities.values(), *halls.every(land).values()) for share in one["at"])
+    who, world = disciple(play, merit=12, coin=100)
+    seen = play.game.view(who["party"], who["player"])
+    assert not seen["map"]["charted"] and {one["title"] for one in seen["cities"]} == {"Baizha", "Xiazhou"} and "has no map of the land" in play.asked[-2]
+    seen = play.act(who, "It smells of glue.", "TIME | 1 minute", kind="buy", text=seen["standing"]["shelf"][0]["name"])
+    assert seen["standing"]["merit"] == 2 and seen["map"]["charted"] and not seen["map"]["world_charted"] and "Map" not in seen["standing"]["shelf"][0]["name"]
+    assert (len(seen["cities"]), len(seen["roads"])) == (len(atlas.read("empire", "cities")) + 1, len(atlas.read("empire", "roads")))
+
+    town, start = next(one for one in seen["cities"] if one["title"] == "Xiazhou"), world.now // 1440
+    keeper = atlas.read("empire", "cities")["Xiazhou"]["keeper"].partition(" |")[0]
+    scene_is(play, who, 2)
+    seen = play.act(who, "A barge, and a town.", "TIME | 1 hour", text="I travel to Xiazhou.")
+    assert (seen["place"]["name"], world.now // 1440, seen["you"]["coin"], seen["map"]["in"]) == ("Xiazhou", start + town["days"], 100 - 20 * town["days"], "Xiazhou")
+    assert "has never been here" in play.asked[-2] and world.named(keeper, "person")["place"] == seen["place"]["id"] and next(one for one in seen["cities"] if one["here"])["title"] == "Xiazhou"
+    seen = play.act(who, "A lane.", "TIME | 1 minute\nGO | Rope Lane | tar and hemp")
+    assert seen["place"]["in"] == "Xiazhou" and not gm.Scene(world, who["party"], who["player"]).out  # a town of its own, with corners of its own
+    far = min(seen["roads"], key=lambda one: one["days"])
+    monkeypatch.setattr(roads, "harm", lambda *_: "")
+    start = world.now // 1440
+    seen = play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=far["title"])
+    assert (seen["place"]["name"], world.now // 1440) == (far["title"], start + far["days"])
+    seen = play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")
+    assert seen["place"]["name"] == "Xiazhou" and world.now // 1440 >= start + 2 * far["days"]  # a trip ends where it began
+    start = world.now // 1440
+    seen = play.act(who, "The barge again.", "TIME | 1 hour", kind="travel", text="Baizha")
+    assert (seen["place"]["name"], world.now // 1440, seen["you"]["coin"], seen["map"]["in"]) == ("Merit Hall", start + town["days"], 100 - 40 * town["days"], "")
+    seen = play.act(who, "Mud.", "TIME | 1 hour", kind="travel", text="Changping")  # four days, and no money left for them
+    assert "had no money for the fare and worked for it" in play.asked[-2] and seen["you"]["coin"] == 100 - 40 * town["days"]
+
+
 def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play)
+    assert {one["title"] for one in play.game.view(who["party"], who["player"])["roads"]} == {"The Reed Sea", "The Ninth Kiln"}  # of the others they have not heard yet
+    charts(world, who, "empire")
     far = {one["title"]: one for one in play.game.view(who["party"], who["player"])["roads"]}
     near, beyond = far["The Reed Sea"], far["The Nine Fallen Halls"]
     play.act(who, "You wade in.", f"TIME | 1 minute\nGO | {beyond['title']} | mud and a door")  # a passage may take them there by its own word, and the place is the same one
@@ -1123,7 +1167,7 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert len(has(play.act(who, f"{pill['name']} | {friend['name']}", "She swallows.", "TIME | 1 minute", text="I put the last pill on her tongue."))) == 1
     assert not has(play.act(who, "Minor Qi-Returning Pill | Old Hu", "He swallows.", "TIME | 1 minute", text="I give Old Hu the other pill."))  # he has no Qi that the game counts
     assert "dying" not in world.thing(friend["id"])["data"]  # it works on whoever gets it
-    wonder, blade, curio, far = seen["standing"]["shelf"][1:]
+    wonder, blade, curio, far = seen["standing"]["shelf"][2:]
     seen = play.act(who, "It is cold, for nine merit.", "TIME | 1 minute", text=f"I pay for the {blade['name']}.")
     assert blade["cost"] == {"text": "50 merit", "can": True} and curio["cost"]["text"] == "1 merit" and far["cost"] == {"text": "500 merit", "can": False} and seen["standing"]["merit"] == 10
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
@@ -1300,6 +1344,7 @@ def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, m
     assert all(len(halls.every(land)) == 10 * (land == "yamato") and all(one["dao"] in dao.aspects() for one in halls.every(land).values()) for land in mortal.LANDS)
     who, world = disciple(play)
     play.act(who, "Grey water.", "TIME | 1 hour", "What was before.", kind="cross", text=mortal.region("empire")["crossings"]["yamato"]["title"])
+    charts(world, who, "yamato")
     my, home, day = world.thing(who["player"])["name"], mortal.region("yamato")["standing"]["sectless"]["at"], lambda: world.now // 1440
     hall = lambda seen, title: next(one for one in seen["halls"] if one["title"] == title)
     fights = lambda said: (play.act(who, said, "TIME | 2 days", kind="fight", text=""), play.asked[-2])
