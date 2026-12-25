@@ -5,6 +5,7 @@ from concurrent.futures import Future
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import itertools
+from math import dist
 import random
 import threading
 import time
@@ -593,7 +594,15 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     monkeypatch.setattr(mind, "like", lambda being: [[0.0] * 4, [0.0, 0.0, 0.0, 99.0], [0.0] * 4])  # stubborn, before the weak
     play.act(who, "Old Shen sits down in the boat.", "TIME | 1 minute", text="I wave to Shen.")
     assert "Old Shen has a will of their own. Without being asked they refuse" in play.asked[-2] and before["older"][-1] in play.asked[-2]
+    assert dao.aspects()[before["dao"]]["shadow" if before["wrong"] else "principle"] in play.asked[-2]  # and what lies under it
     assert play.game.world.named("Old Shen", "person")["data"]["being"] != before["being"]  # it has become part of who they are
+    two = [play.game.world.named(name, "person") for name in ("Old Shen", "White-Glove Sui")]
+    del two[0]["data"]["root"]  # he comes from a world that was saved before anybody had one
+    apart = lambda: dist(*(one["data"]["being"] for one in two))
+    different = apart()
+    for _ in range(40):
+        mind.lives([(one, "It rains.") for one in two], play.game._embed)
+    assert apart() > different / 2  # after forty scenes together they are still two people
     world, sui = play.game.world, play.game.world.named("White-Glove Sui", "person")["id"]  # deals in odd things, and has more every morning
     counter = lambda: world.things("kind='item' AND holder=?", sui)
     first = counter()

@@ -818,7 +818,7 @@ const laid = (mark, [left, top]) => { mark.style.left = `${left}%`; mark.style.t
 /** The land with its cities, far places and schools, or all of Tianxia with the lands one can go to: painted, for whoever has earned the map, and otherwise the names that they have heard. Each place has the level it has, whoever comes; the colour says what that means for this character. */
 let road = "", abroad = false;
 function map() {
-  const { roads, halls, cities, crossings, stays, region, map: sheet, standing, you: { level, max_hp, storm } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => Math.floor(level / 5) + (level > 0), busy = storm || document.querySelector("#composer").hidden;
+  const { roads, halls, cities, crossings, stays, region, map: sheet, standing, you: { level, max_hp, storm, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => Math.floor(level / 5) + (level > 0), busy = storm || trial === "climbing" || document.querySelector("#composer").hidden;
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
   const days = many => many === 1 ? "a day" : `${many} days`, set = (kind, one) => !one.days ? button("Go in", () => send(kind, one.title), "primary") : el("div", { className: "ways" }, one.poor ? null : button(`Ride there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
   if (abroad) {
