@@ -311,10 +311,9 @@ def _release(engine: Any, actor: Any, roll: Any, dc: int | None) -> int | None:
             floor, reach = int(rule.get("floor") or 0), int(rule.get("release_range_ft") or 0)
             if not reach or roll.natural_result >= floor or roll.total + floor - roll.natural_result < dc:
                 continue
-            if engine._distance_actor_to_actor(bearer, actor) > reach or not typed_reactions._can_react(engine, bearer):
-                continue
             row = {"feature_id": condition.source_definition_id, "ask": True}
-            if not typed_reactions._consent(engine, row, bearer, CHECKPOINT):
+            if (engine._distance_actor_to_actor(bearer, actor) > reach or not typed_reactions._can_react(engine, bearer, row)
+                    or not typed_reactions._consent(engine, row, bearer, CHECKPOINT)):
                 continue
             with activation(engine, bearer, condition.source_definition_id):
                 typed_reactions._open(engine, row, bearer, (actor.entity_id,), CHECKPOINT)

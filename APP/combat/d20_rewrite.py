@@ -346,7 +346,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if not own and row.get("see") and not stealth.sees(engine, actor, roller):
         return False
-    return not row.get("reaction") or _can_react(engine, user)
+    return not row.get("reaction") or _can_react(engine, user, row)
 
 
 def _matters(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any, open_rows: list) -> bool:
