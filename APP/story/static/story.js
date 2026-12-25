@@ -305,8 +305,8 @@ function choice(text, { dao, shadow }) {
 
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
-  const { sides, names, mine, joins, bout, bet, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : ""),
+  const { sides, names, mine, joins, bout, sprung, bet, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, "");
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${sides[1 - mine]}. `), sprung.trim(), " ", over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : ""),
     el("div", { className: "act-row" }, ...over ? [rest("Go on")] : mine === null ? [does("Watch", "", "primary"), ...joins ? names.map((name, side) => does(`Step in for ${name}`, String(side))) : []] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]), bet && wager(names, bet));
 }
 
@@ -833,7 +833,8 @@ async function route() {
   threshold();
 }
 await session();
-addEventListener("popstate", () => { document.body.classList.remove("side-open"); document.querySelectorAll("#board, #large").forEach(one => one.remove()); });
+addEventListener("popstate", ({ state }) => { document.body.classList.toggle("side-open", state === "sheet"); // a picture opened from the journal goes back to it
+  document.querySelectorAll("#board, #large").forEach(one => one.remove()); });
 addEventListener("hashchange", route);
 showMasters();
 await route();

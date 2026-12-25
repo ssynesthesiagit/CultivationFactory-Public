@@ -143,7 +143,7 @@ def begins(scene, ours: list[str], theirs: list[str]) -> str:
                                 "ends": [end.format(place=place["name"], ours=words[0], theirs=words[1]) for end in CAME], "strong": strong, "left": list(strong), "push": 0, "homes": {str(each["id"]): each["place"] for each in known},
                                 "knots": [[[one["id"], *(each["id"] for each in friends)], [each["id"] for each in known[1:]]]]} | ({"leader": known[0]["id"]} if known else {})
     _close(scene, war)
-    return fight.BEGUN.format(name=one["name"], foe=_names(world, war["knots"][0][1]), new=f" They are the first of {words[1]}.")
+    return fight.BEGUN.format(name=one["name"], foe=_names(world, war["knots"][0][1]), sprung="", new=f" They are the first of {words[1]}.")
 
 
 def goes(scene, marks: list[dict]) -> str:

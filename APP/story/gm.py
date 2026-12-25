@@ -1,4 +1,4 @@
-"""One turn at the table: remember, ask the game master, roll, save.
+"""One turn at the table: remember, roll, ask the game master, save.
 
 The model has three jobs a turn, one at a time. It writes a short passage, then, while the player reads, four things to do next
 and one record line for each thing in the passage that is new or changed. Those record lines are the only way anything enters the world, and the next turn's prompt is built from the world, so
@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, book, crossing, days, fight, great, halls, mind, mortal, roads, roots, souls, standing, stones, treasures
+from . import arts, book, crossing, danger, days, fight, great, halls, mind, mortal, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -34,10 +34,7 @@ HOW TO WRITE
 - A mortal has no qi and no arts, only wits, hands and a little training. A cultivator has the arts written down for them, which do what is said there, up close and in the flesh; anything else they try with qi stays a warmth under the skin.
 
 DICE
-The game rolls all dice, never you, and says when. If it asks you for a CHECK, answer with this one line and nothing else:
-CHECK | skill | difficulty number | what is at stake | plain, advantage or disadvantage | harm if it fails
-Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; or a bare ability (STR for a brawl, CON to endure).
-Difficulty: 10 easy, 13 fair, 16 hard, 19 very hard. Harm is dice or none: 1d4 a fist or a fall, 1d6 a knife, 1d8 a sword, 2d6 worse; none for whatever is only said, seen or known. Nobody is hurt without a CHECK. When you are given a roll, write what it leads to; a failure must cost something.
+The game rolls all dice. It decides how hard a thing is, who strikes, who falls and what a failure costs, and you are told how it went. Tell that and nothing milder. What has failed has failed: nobody turns up to save them, no lucky accident makes up for it, and whoever was against them makes use of it. Nobody at the table is hurt, healed or killed unless it is written there.
 
 EXAMPLE of a passage
 You row. By the middle of the river your palms are open, and the ferryman has told you the whole of it: last night he carried a man over who paid in temple silver and did not get out on the other side. He shows you the coin. "The magistrate's people will be at the landing," he says. "They will ask whoever was in my boat."
@@ -93,7 +90,7 @@ SECRET | name | something only you know
 FEELS | person | +1 | why, toward the character acting (from -3 to +3, only if it changed)
 PROMISE | who gives it to whom, such as Mei to Old Shen | what they will do | when: today dusk, tomorrow noon, in 3 days, no day named
 DONE | words of the promise | kept or broken
-HEAL | who | 1d4 | what was done for the wound: a salve, a bandage, a doctor's needle (only for a wound that gets better; a fresh one needs no line, the game has counted it)
+HEAL | who | what was done for the wound: a salve, a bandage, a doctor's needle (only for a wound that gets better, once between two nights; a fresh one needs no line, the game has counted it)
 REST | short or long
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
@@ -102,14 +99,14 @@ ASIDE = """That is said to you, outside the story. Answer it in one to three sen
 COIN | character | +2 CC | charged twice
 ITEM | name | what it is | who has it
 GONE | person or item | what became of it
-HEAL | who | 1d4 | how
+HEAL | who | how
 FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2}
 OFFERS = ("FIRST", "SECOND", "THIRD", "FOURTH", "DAO", "SHADOW", "AWAY")
-RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
+RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 
 # Shapes a local model cannot write outside of. The others go by the words alone.
@@ -119,7 +116,7 @@ run ::= [^.!?|—*\\n]*
 first ::= [A-MP-Z] [a-z' ] | "N" [a-np-z] | "O" [a-jl-z' ]
 next ::= [^ "N|—*\\n] | "N" [a-np-z]
 cell ::= [^|\\n]+
-"""  # a paragraph starts like a sentence, never like a CHECK or with "Okay"; outside of speech no sentence starts with "Not" or "No" (nor "Now": the model writes such a word in pieces)
+"""  # a paragraph starts like a sentence, never like a record or with "Okay"; outside of speech no sentence starts with "Not" or "No" (nor "Now": the model writes such a word in pieces)
 TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
 ARRIVED = """root ::= some "\\n\\n" {me} " " one (" " one)? "\\n\\n" some "\\n\\n" some
@@ -127,11 +124,7 @@ some ::= one " " one (" " one)?""" + ONE
 JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
 HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
-BODILY = ["Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))]  # only these can hurt
-HOPELESS = "21"
 TONGUE = 60 * DAY  # after so long among them, a stranger speaks as people do in a land
-CHECK = PROSE + 'root ::= "CHECK | " (bodily rest ("none" | [1-4] "d" ("4" | "6" | "8")) | other rest "none")\nrest ::= " | " [1-2] [0-9] " | " cell " | " ("plain" | "advantage" | "disadvantage") " | "' + "".join(
-    f"\n{kind} ::= " + " | ".join(f'"{name}"' for name in names) for kind, names in (("bodily", BODILY), ("other", [name for name in (*mortal.SKILLS, "Intelligence", "Wisdom", "Charisma") if name not in BODILY])))
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
@@ -158,30 +151,6 @@ PAID = """You read a passage of a story that is told to "you" and keep the purse
 CHANGE = '''root ::= "nothing as " what " | 0" | ("paid for " | "given to " | "lost to ") what " | -" coin (" " [+-] coin)? | "got for " what " | +" coin (" " [+-] coin)?
 what ::= [^|\\n.,:;?()—]+
 coin ::= [1-9] [0-9]? [0-9]? " " (%s)'''
-RISKED = """You read what somebody does at one moment of a story. Do the dice decide how it goes: DICE or NO?
-DICE: they try something that could go wrong here, and it would cost them something if it did. They slip past, hide, steal, climb, jump, run, fight, force, carry or hold on, bear pain or fear, treat a wound, search for what is hidden, read what is hard to read, use qi on what resists it, or bring somebody by a lie, a threat, a plea or haggling to what that one does not want.
-NO: it simply happens, and what others make of it is theirs to say. They ask, answer, tell the truth, say what they think, offer, agree, refuse, help, give, pay the price that was named, take what lies there for them, sign, promise, set out for a place, look, listen, wait, eat, rest, or do work that they know.
-
-""" + "\n\n".join(f"Before: {before}\nWhat they do: {does}\nAnswer: {answer}" for before, does, answer in (
-    ("\"Three copper,\" says the hat seller. \"For you, three.\"", "I pay her and ask who wore it before me", "NO"),
-    ("\"Three copper,\" says the hat seller. \"For you, three.\"", "I tell her that it is worth one, and that everybody on this street knows it", "DICE"),
-    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I tell him that the captain has sent me for the lamp", "DICE"),
-    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I tell him the truth, that my brother lies in there with a fever", "NO"),
-    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I walk back to the inn and wait for the morning", "NO"),
-    ("The guard leans on the gate and yawns. \"Nobody goes in after dark.\"", "I look for a place where the wall is lower and climb over", "DICE"),
-    ("The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I ask what is in the jar", "NO"),
-    ("The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I put the jar under my coat while she counts", "DICE"),
-    ("Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I sit down beside him and give him the rest of my water", "NO"),
-    ("Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I cut the cloth off and clean the wound", "DICE"),
-    ("\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I refuse, and tell him what I think of his ledger", "NO"),
-    ("\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I sign, and take the silver that lies beside the paper", "NO"),
-    ("\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I sign with somebody else's name", "DICE"),
-    ("The letter has been in the water, and half of the ink has run. The boy watches your face.", "I try to make out who wrote it", "DICE"),
-    ("The letter has been in the water, and half of the ink has run. The boy watches your face.", "I tell the boy that his father is dead", "NO"),
-    ("Mu Qing carries the buckets up from the river, two at a time.", "I take one of them and go up with her", "NO"),
-    ("Mu Qing carries the buckets up from the river, two at a time.", "I offer her my silver for the name of the one who hired her", "NO"),
-    ("Mu Qing carries the buckets up from the river, two at a time.", "I want to try my luck, and go down to the gambling house", "NO"),
-    ("The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I throw the purse over the wall and run", "DICE"))) + "\n"
 PRESENT = """You read a passage of a story that is told to "you" and answer one question about somebody who is named in it: are they with you when it ends, YES or NO?
 
 """ + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
@@ -218,7 +187,7 @@ def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
     for number, line in enumerate(lines):
         if found := RECORD.match(line):
             records.append([found[1], *(part.strip(" *`") for part in found[2].split("|"))])
-            below = found[1] != "CHECK"  # after a roll the model may repeat the call before its passage
+            below = True
         elif re.match(r"^\s*(={3,}|-{3,}|\*{3,}|RECORDS:?)\s*$", line):
             below = True
         elif not below and not (partly and number == len(lines) - 1 and re.match(r"^[=*A-Z |-]{0,9}$", line)):
@@ -261,7 +230,7 @@ def answer(scene: Scene) -> str:
     return f"""root ::= ([^Y.!?\\n|] | "Yes" | "You " | "Your ") rest more | "You're right" rest "\\n" record
 more ::= (" " [^.!?\\n|] rest)? (" " [^.!?\\n|] rest)?
 rest ::= [^.!?\\n|]* [.!?]+ ["”*)]*
-record ::= "COIN | " {_names(scene)} " | +" [1-9] [0-9]* " " ("CC" | "ST" | "GT") " | " cell | "ITEM | " cell " | " cell " | " cell | "GONE | " cell " | " cell | "HEAL | " cell " | " [1-4] "d" [468] " | " cell | "FACT | " cell " | " cell | "DONE | " cell " | " ("kept" | "broken")
+record ::= "COIN | " {_names(scene)} " | +" [1-9] [0-9]* " " ("CC" | "ST" | "GT") " | " cell | "ITEM | " cell " | " cell " | " cell | "GONE | " cell " | " cell | "HEAL | " cell " | " cell | "FACT | " cell " | " cell | "DONE | " cell " | " ("kept" | "broken")
 {CELL}"""
 
 
@@ -320,6 +289,8 @@ class Scene:
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
+        self.fell = self.cause = ""  # whether the character has gone down in this turn, "dying" or "dead", and what has killed them
+        self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
 
     @property
     def rank(self) -> str:
@@ -346,13 +317,6 @@ class Scene:
 
     def people(self, place: dict | None = None) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
-
-    def against(self, skill: str, difficulty: str, stake: str) -> str:
-        """How hard a thing is. In a far place that is the place's own to say. A mortal who lays hands on a cultivator, or would slip past one, has next to no chance, whatever the game master makes of it."""
-        if self.far:
-            return str(roads.hard(self.far, self.actor))
-        beneath = not self.actor["body"]["level"] and self.actor["data"]["trial"] != "climbing" and skill in BODILY
-        return HOPELESS if beneath and any(mind.level(one) and named(one["name"], stake) for one in self.people()) else difficulty
 
     @property
     def far(self) -> int:
@@ -407,7 +371,7 @@ class Scene:
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         if rare := treasures.among(things):
-            lines.append("Treasures, which do what is said here and nothing more; if one gives Advantage on something, a CHECK for that is at advantage: " + treasures.told(rare))
+            lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pool"]:
             lines += arts.sheet(one)
         if data.get("dao"):
@@ -651,11 +615,11 @@ class Scene:
         for one in self.living:
             mortal.rest(one, True)
 
-    def wound(self, one: dict, dice: str) -> tuple[str, str]:
-        """Hurt a character. Returns how it left them, in a word and in a sentence. It counts once the turn is saved."""
+    def wound(self, one: dict, dice: str) -> str:
+        """Hurt a character. Returns how it left them. It counts once the turn is saved."""
         amount, _ = mortal.roll(dice)
-        end = mortal.hurt(one, amount)
-        return end, f"{one['name']} takes {amount} damage and " + {
+        self.fell = end = mortal.hurt(one, amount)
+        return f"{one['name']} takes {amount} damage and " + {
             "": f"has {mortal.hp(one)} of {one['body']['hp']} HP left", "dying": "is down, dying", "dead": "is killed"}[end]
 
     def on_time(self, marks, much, *_) -> None:
@@ -789,6 +753,7 @@ class Scene:
         world = self.world
         if self._who(name):
             return  # a player character dies only by the dice
+        spared = self.party["data"].get("unrecorded", {}).get("mercy") or ()
         found = world.named(name, "person", near=self.place["id"]) or self._item(name)
         if found and "uses" not in found["data"]:  # those the game counts by itself
             dead = found["kind"] == "person" and re.search(r"dead|died|kill|slain|drown|execut", why.lower())
@@ -797,6 +762,8 @@ class Scene:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
             if dead:
                 world.bodies.end(found)
+                if found["id"] in spared or named(self.actor["name"], why) or re.search(r"\byou\b", why):
+                    danger.avenged(self, found)
                 for item in self.items(found["id"]):  # what they had is there for whoever takes it
                     world.change(item["id"], f"{found['name']} died with it", holder=(self.began if found["place"] == self.began["id"] else self.place)["id"])
 
@@ -868,11 +835,13 @@ class Scene:
                             reach="town", about=[*self.ids, *(person["id"] for person in self.people())])
         standing.alone(self, one)
 
-    def on_heal(self, marks, who, much="", how="", *_) -> None:
+    def on_heal(self, marks, who, *_) -> None:
+        """Hands and herbs do a little for a wound, once until the next night. Whoever is dying they bring back each time."""
         one = self._who(who)
-        if one and (dice := mortal.dice(much)) and one["state"] != "dead":
-            amount, _ = mortal.roll(dice)
+        if one and one["state"] != "dead" and (one["data"].get("dying") or one["data"].get("hurt") and not one["data"].get("tended")):
+            amount, _ = mortal.roll("1d4")
             mortal.heal(one, amount)
+            one["data"]["tended"] = True
             marks.append({"type": "heal", "text": f"{one['name']} recovers {amount}: {mortal.hp(one)} of {one['body']['hp']} HP"})
 
     def on_rest(self, marks, length="short", *_) -> None:

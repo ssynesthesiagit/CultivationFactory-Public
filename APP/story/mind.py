@@ -164,10 +164,15 @@ def around(scene, words: str) -> list[dict]:
     return [one for one in minds if named(one["name"], words.title())] or [one for one in minds if named(one["name"], scene.last)]
 
 
+def before(one: dict, player: dict) -> str:
+    """Who stands before them, when there is nothing to ask."""
+    return "stronger" if one["data"]["age"] < 15 or player["body"]["level"] >= max(1, level(one)) else "weaker"
+
+
 def will(scene, one: dict, words: str) -> str:
     """How somebody here acts of their own accord, now that the player has said or done this."""
     player = scene.actor
-    pressed = "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else "stronger" if one["data"]["age"] < 15 or player["body"]["level"] >= max(1, level(one)) else "weaker"
+    pressed = "asking" if "?" in words or {"ask", "beg", "please"} & set(plain(words).split()) else before(one, player)
     return HOW[does(one, pressed, scene.world.bond(one["id"], player["id"]))]
 
 

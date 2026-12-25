@@ -136,7 +136,7 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     counted = "a day" if days == 1 else f"{days} days"
     scene.on_time(marks, f"{days} days")
     mortal.rest(one, True)
-    roll = mortal.check(one, "Cultivation", str(10 + has["learned"]), "advantage" if shown else "")
+    roll = mortal.check(one, "Cultivation", 10 + has["learned"], "advantage" if shown else "")
     if roll["passed"]:
         data.pop("lesson", None)
         scene.world.bodies.learn(one, f"{new['key']}={which}")
