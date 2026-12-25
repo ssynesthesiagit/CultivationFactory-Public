@@ -157,6 +157,7 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   old.sides[1].surprised.checked = true;
   await old.create.click();
   assert.deepEqual(old.posts.at(-1).surprised, ["actor:factory.b"], "a side taken by surprise names its fighters");
+  assert.deepEqual(old.posts.at(-1).computer_skill, {"actor:factory.a": 4, "actor:factory.c": 4, "actor:factory.b": 4}, "the computer plays as a master unless somebody chooses");
 
   // New way: click the slot face / "+ Add fighter", then a card in the picker.
   const now = await builder();

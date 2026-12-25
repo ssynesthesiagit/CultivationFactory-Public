@@ -114,15 +114,16 @@ async function main() {
   await bars[0].querySelector('[data-team-delete]').events.click();
   assert.ok(!saved.some(row => row.name === 'First team'));
   assert.ok(!bars[1].querySelector('[data-team]').children.some(row => row.value === 'First team'));
-  const fightName = node(), map = node(); map.options = [{value: 'arena'}];
+  const fightName = node(), map = node(), skill = node(); ctx.COMPUTER_SKILLS = Array(4); map.options = [{value: 'arena'}];
   let describedArena = null;
-  const wholeSetupBar = ctx.presetBar([left, right], fightName, map, chars, () => { describedArena = map.value; });
+  const wholeSetupBar = ctx.presetBar([left, right], fightName, map, skill, chars, () => { describedArena = map.value; });
   await settle();
   wholeSetupBar.querySelector('[data-preset]').value = 'Old setup';
   await wholeSetupBar.querySelector('[data-preset-load]').events.click();
   assert.equal(left.slots[0].who.value, 'a'); assert.equal(right.slots[0].who.value, 'b');
   assert.equal(fightName.value, 'Old fight'); assert.equal(map.value, 'arena');
   assert.equal(describedArena, 'arena', 'loading a saved setup refreshes the selected arena description');
+  assert.equal(skill.value, 4, 'a setup from before the choice plays as it always did');
   // Real asynchronous restoration: saves must not capture an unresolved snapshot.
   for (const picks of [['cast'], []]) {
     saved.push({name: 'Deferred', members: [{pid: 'a', mode: 'MANUAL', prefight: picks}]});
@@ -233,7 +234,7 @@ async function main() {
   assert.ok(textIn(entry.buffs).some(text => /Saved setup choices were updated/.test(text)));
   // Actual builder mounts a team bar on each panel and retains the whole setup bar.
   assert.match(body('buildFightBuilder'), /box.appendChild\(singleTeamBar\(side, characters, teamBars, title\)\)/);
-  assert.match(body('buildFightBuilder'), /host.append\(teams, presetBar\(sides, name, mapSelect, characters, describeArena\), foot\)/);
+  assert.match(body('buildFightBuilder'), /host.append\(teams, presetBar\(sides, name, mapSelect, skillSelect, characters, describe\), foot\)/);
   console.log('team saves: existing flows, delayed/failed restoration, empty casts, setup guards and stale responses PASS');
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

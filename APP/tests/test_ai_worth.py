@@ -228,3 +228,16 @@ def test_whoever_was_struck_down_remembers_by_whom_but_not_after_a_friendly_bout
     assert any(pages[person(OWNER)]["feeling"]), "what it felt in that process came back to the Story"
     assert page["won"] == -1 and about([page], [OWNER])[1][OWNER]["felled"]
     assert "felled" not in about([{**page, "bout": True}], [OWNER])[1][OWNER]
+
+
+# ---- how well it plays
+def test_a_fights_level_counts_for_the_computer_and_not_for_a_suggestion(tmp_path, monkeypatch):
+    combat, mid, session = fight(tmp_path)
+    combat._write_metadata(mid, {**combat._read_metadata(mid, session), "computer_skill": {OWNER: 1}})
+    asked, choose = [], combat.controller.choose_primary_action
+    monkeypatch.setattr(combat.controller, "choose_primary_action", lambda ctx, skill=4: asked.append(skill) or choose(ctx, skill))
+    for mode in ("MANUAL", "LOCAL_AUTO"):
+        combat.set_controller_mode(mid, actor_id=OWNER, controller_mode=mode)
+        session = combat._load_session(mid)
+        combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))
+    assert asked == [4, 1]

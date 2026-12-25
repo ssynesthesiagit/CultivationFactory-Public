@@ -263,10 +263,9 @@ def _decision_context(
     known_actors = actors_for(engine, viewer) if known_actors is None else known_actors
     annotation_budget = None
     if for_ai:
-        from .ai_tiers import effective_tier
-        if effective_tier(viewer, getattr(engine, "ai_tier_overrides", {})) == "MASTERMIND" and not viewer.summon:
+        if not viewer.summon:
             # Deterministic checkpoint budget: the same state yields the same
-            # annotations on any host. None (ordinary tiers) is unbounded.
+            # annotations on any host. None is unbounded.
             from .ai_mastermind import FLIGHT_STEPS
             from .work_budget import WorkBudget
             annotation_budget = WorkBudget(FLIGHT_STEPS)
