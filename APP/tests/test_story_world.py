@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
+from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, fresh, gm, great, ground, halls, hidden, mind, models, mortal, mysteries, pace, pictures, realm, roads, roots, routes, signs, slip, souls, standing, stones, table, treasures, trial, voice, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -93,7 +93,7 @@ class Sheets:
         return {"won": self.goes["won"], "rounds": 3, "story": self.goes.get("story", "ROUND 1\nKuang Ren:\n  Iron Palm."), "each": ends}
 
 
-LEFT = pace.left
+LEFT, DAWNS = pace.left, signs.dawns
 
 
 def begun():
@@ -144,6 +144,7 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1)))  # the first afternoon, nothing before it
     monkeypatch.setattr(hidden, "falls", lambda chance: False)  # nor does anybody stumble on anything
     monkeypatch.setattr(mysteries, "BEGINS", 0)  # and nothing happens that nobody can explain
+    monkeypatch.setattr(signs, "dawns", lambda scene: None)  # the day's sign stands on the page only where a test looks at it
     monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
 
     class Play:
@@ -656,19 +657,25 @@ def unthreatened(world, who):
 def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_later(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(pace, "left", LEFT)
+    monkeypatch.setattr(signs, "dawns", DAWNS)
     who, last = play.born(), "TIME | 3 days\nGO | The Moon | far"
     behind = play.game.world.thing(who["party"])["data"]["behind"]  # the first evening is a written matter, and so is what is behind it
     play.act(who, "She names a price.", "TIME | 5 minutes")
     assert "is done in this passage, all of it and with its result" in play.asked[-2] and f"does not know: {behind} Keep it back in this passage" in play.asked[-2]
+    one = play.game.world.thing(who["player"])
+    day = signs.of(play.game.world, one)
     play.act(who, "Somebody pays more.", "TIME | 5 minutes")
     assert "Here the matter turns" in play.asked[-2] and f"so plainly that nobody could miss it: {behind.rstrip('.')}" in play.asked[-2]
+    assert day["cast"]["turns"][day["line"]].format(name=one["name"]) in play.asked[-2]  # in the way that the hour of the day's sign has it
     seen = play.act(who, "The bunk is hers.", "Somebody sits down.", "AWAY | I stand up.", last)
     place, told = seen["place"]["name"], next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")
     assert "This is the end of the matter" in play.asked[-4] and play.asked[-2].endswith("Somebody sits down.") and seen["clock"] == "Day 1, evening" and place not in ("Three Lanterns House", "The Moon")
+    assert any(day["cast"]["shape"] in asked for asked in play.asked[-3:]) and (day["becomes"]["shape"] in play.asked[-4]) == any(day["moves"])
     assert told == f"The bunk is hers.\n\n◇ That evening, {place}\n\nSomebody sits down."  # the page makes a heading of the line in the middle
     scene_is(play, who, 1)
     seen = play.act(who, "He pays.", "The bell.", last)
     assert seen["gate"] and seen["clock"] == "Day 2, early morning" and "Then the bell is struck" in play.asked[-2]
+    assert [line["data"]["hanzi"] for line in seen["lines"] if line["kind"] == "sign"] == [day["cast"]["hanzi"], seen["sign"]["hanzi"]]  # each day shows its sign once
     seen = play.act(who, "She lets go of your sleeve.", "Now, or tomorrow?", "AWAY | I go home.", last)
     assert seen["gate"] and "now, or tomorrow with the next ones?" in play.asked[-3]
     play.act(who, "The road.", "TIME | 5 minutes", text="I go home.")
@@ -868,6 +875,7 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     corner = every[seen["place"]["name"]]
     assert corner["about"] in play.asked[-2] and seen["place"]["in"] == mortal.region("empire")["sect"] and seen["standing"]["home"]  # around the corner from home is still at home
     assert (shown(seen)[corner["title"]]["level"], shown(seen)[corner["title"]]["days"]) == ("?", 0)
+    monkeypatch.setattr(signs, "dawns", lambda scene: None)  # the day's sign stands on the page only where a test looks at it
     monkeypatch.setattr(pace, "left", lambda *_: 99)
     start, town = world.now // 1440, next(one for one in seen["cities"] if one["title"] == "Xiazhou")
     seen = play.act(who, "The road, and a hole in it.", "TIME | 1 minute", kind="travel", text="Xiazhou, on foot")

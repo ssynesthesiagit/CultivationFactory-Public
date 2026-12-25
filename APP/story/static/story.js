@@ -421,7 +421,13 @@ function forming() {
 }
 const does = one => el("details", {}, el("summary", {}, "What it does"), one.does.map(each => el("p", {}, el("strong", {}, `${each.name}. `), each.text)));
 const PATHS = { "Body Refining": { pool: "Stamina", means: "Flesh and bone become the weapon." }, "Qi Cultivation": { pool: "Qi", means: "You breathe in the world's qi and shape it." }, "Spirit Awakening": { pool: "Resonance", means: "The soul wakes, and you hear things." } };
-const hexagram = lines => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map(whole => el("i", { className: whole ? "" : "broken" })).reverse());
+const hexagram = (lines, moves = [], hour) => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map((whole, at) => el("i", { className: `${whole ? "" : "broken"} ${moves[at] ? "moves" : ""} ${at === hour ? "hour" : ""}`.trim() })).reverse());
+
+/** What the day stands under, and what it turns into. The page says no more about it than the old book would. */
+function omen({ lines, moves, line, hanzi, name, seen, becomes }, how = "") {
+  const sign = (figure, title, text) => el("div", { className: "sign" }, figure, el("div", {}, el("strong", {}, title), el("p", {}, text)));
+  return el("section", { className: `omen ${how}` }, sign(hexagram(lines, moves, line), `${hanzi} ${name}`, seen), becomes && sign(hexagram(becomes.lines), `It turns into ${becomes.hanzi} ${becomes.name}`, becomes.seen));
+}
 
 async function before() {
   const box = document.querySelector("#scroll"), from = box.scrollHeight - box.scrollTop;
@@ -440,6 +446,7 @@ function drawn(lines) {
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
     else if (line.kind === "roll") out.push(rolled(line.data));
+    else if (line.kind === "sign") out.push(...line.who === view.you.id ? [omen({ ...line.data, line: undefined }, "dawns")] : []);
     else if (line.data?.type === "dao") out.push(el("div", { className: `turning ${line.data.how === "wrong" ? "shadow" : ""}` }, el("p", {}, { further: "Your Dao deepens", against: "Your Dao turns", wrong: "Your Dao darkens" }[line.data.how]),
       el("p", { className: "dao" }, line.data.dao), el("p", { className: "muted" }, line.data.why)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to qi, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
@@ -736,6 +743,7 @@ function you() {
   return [one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
   view.way ? el("section", { className: "group my-way" }, hexagram(one.wrong ? view.way.dark : view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", {}, one.dao), el("p", { className: "muted" }, view.way.principle))) : null,
+  one.state !== "dead" && group("This day", [el("li", {}, omen(view.sign))]),
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
     view.arts ? el("p", {}, el("strong", {}, `${view.arts.pool.left} of ${view.arts.pool.most}`), ` ${view.arts.pool.name}`) : null),

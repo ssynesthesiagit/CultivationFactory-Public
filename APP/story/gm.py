@@ -357,7 +357,7 @@ class Scene:
         """Everything said so far: summaries of the old, the recent word for word."""
         old = self.world.rows(f"SELECT text FROM ({recaps(self.party)} ORDER BY id DESC LIMIT 8) ORDER BY id")
         parts = ["EARLIER", *(row["text"] for row in old)] if old else []
-        recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
+        recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside", "sign")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
 
     def sheet(self, one: dict) -> str:
