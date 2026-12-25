@@ -4,7 +4,7 @@ The places and scales of these numbers belong to the trained network (heart.npz)
 """
 import math, re
 import numpy as np
-from .nature import C, CF, COMP, WF, dao_vector, deeds_of, doubt, style_of, tempers
+from .nature import C, CF, COMP, PF, WF, dao_vector, deeds_of, doubt, pull_of, style_of, tempers
 
 BAD = ("prone", "restrain", "stun", "paraly", "fright", "grappl", "incapac", "dazed", "blind", "slow", "charm", "poison", "root", "bound", "petrif", "staggered", "silenced", "immobil", "exhaust", "speed_zero")
 SEATS = 8
@@ -33,7 +33,7 @@ def wasteful(raw, best):
 
 class Memory:
     """What one side remembers of a fight. Friends tell each other what they saw; nothing comes from the other side."""
-    def __init__(s): s.blows, s.top, s.mark, s.me, s.burnt = {}, -1, {}, {}, set()
+    def __init__(s): s.blows, s.top, s.mark, s.me, s.burnt, s.far, s.past, s.said = {}, -1, {}, {}, set(), {}, {}, {}  # far: from how far everybody was seen to strike; past, said: what each fighter knows of the others from before (past.py)
 
     def mine(s, i): return s.me.setdefault(i, {"used": {}, "turn": {}, "last": None, "target": None, "many": {}, "count": 0, "round": None, "hp": None, "shown": 0.0, "style": None, "walked": False})
 
@@ -42,9 +42,11 @@ class Memory:
     def restore(s, i, was): s.me[i], s.mark[i] = was
 
     def see(s, raw):
+        at = {a[0]: a[9:12] for a in raw["actors"]}
         for e in raw["ev"]:
             if e[0] in s.blows: continue
             s.blows[e[0]] = e; s.top = max(s.top, e[0]); src, dst, hp, source = e[1:]
+            if hp and src in at and dst in at and src != raw["me"]: s.far[src] = max(s.far.get(src, 0), cells(at[src], at[dst]))  # from how far it was seen to strike
             # An art that was seen to hurt a friend is not used near one again (view).
             if hp and src != dst and (source or "").startswith("action:") and raw["rel"].get(src) in ("S", "A") and raw["rel"].get(dst) in ("S", "A"): s.burnt.add(art(source))
         m = s.mine(raw["me"])
@@ -135,6 +137,9 @@ def view(raw, mem, dial):
             spots = [act[t][9:12] for t in tl] + ([c["d"]] if c["d"] else []); hits[k] |= any(cells(z, f[9:12]) <= 3 for z in spots for f in live_p)
     tem = tempers(raw["pol"]["role"])[2 if hurt >= .8 else 1 if hurt >= .6 else 0]; deeds = deeds_of(X, who, glob, tgt); style = style_of(deeds, tem, X)
     m["style"] = {(c["id"], c["o"]): float(z) for c, z in zip(raw["cands"], style)}
+    past = np.zeros((SEATS, PF), np.float32)
+    for i, numbers in mem.past.get(me, {}).items():
+        if i in at: past[at[i]] = numbers
     prior = -np.minimum(8, (top - np.array([c["tot"] for c in raw["cands"]], np.float32)) / (25 + .25 * top))
-    return dict(cand=X, who=who, there=there, me=glob, dao=np.concatenate([dao_vector(raw["pol"]), tem]).astype(np.float32), target=tgt, prior=prior.astype(np.float32), hits=hits,
+    return dict(cand=X, past=past, pull=pull_of(X, past[tgt], tem), who=who, there=there, me=glob, dao=np.concatenate([dao_vector(raw["pol"]), tem]).astype(np.float32), target=tgt, prior=prior.astype(np.float32), hits=hits,
                 seat=[a[0] for a in seat], temper=tem, deeds=deeds, again=np.array([m["walked"] and c["k"] == "MOVE" for c in raw["cands"]]))

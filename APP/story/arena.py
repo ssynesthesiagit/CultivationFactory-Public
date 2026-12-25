@@ -39,11 +39,13 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, caught: 
     maps = combat.tabletop_maps
     land = maps.save(make_map(ground["plan"], ground["seed"]))["map_id"]
     try:
-        return combat.create_factory_match(
+        match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
             starts={actor(one): {"current_hp": mortal.hp(one), "cp": arts.left(one)} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(one) for one in (*ours, *foes) if one["id"] in caught])["match_id"]
     finally:
         maps.delete(land)
+    combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in (*ours, *foes)})
+    return match
 
 
 def play(combat: CombatService, table: TabletopService, sides: list[list[dict]], match: str) -> dict:
@@ -55,13 +57,13 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
                 combat.set_controller_mode(match, actor_id=actor(one), controller_mode="LOCAL_AUTO")
     while not over(combat, match):
         combat.local_step(match, include_match=False)
-    end = combat.final_summary(match)
+    end, pages = combat.final_summary(match), combat.controller.remember(combat._load_session(match).engine)
     rows, winner = {row["entity_id"]: row for row in end["actors"]}, end["terminal_result"].get("winning_team_id")
 
     def left(one: dict) -> dict:
         row = rows[actor(one)]
         has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
-        return {"hp": row["final_hp"]["current"], "left": has.get(f"core.{one['body']['pool'].lower()}", 0) if "body" in one else 0, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}}
+        return {"hp": row["final_hp"]["current"], "left": has.get(f"core.{one['body']['pool'].lower()}", 0) if "body" in one else 0, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
 
     return {"won": next((number for number, side in enumerate(sides) if rows[actor(side[0])]["team_id"] == winner), None), "rounds": end["rounds"],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}
