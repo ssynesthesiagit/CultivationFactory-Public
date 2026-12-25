@@ -9,7 +9,8 @@ Rules and where each comes from
     collision and invariant checks that the pair may overlap (core: the rider's cells must lie inside the mount's).
   * Mounting and dismounting (5.5e core rules, Mounted Combat): "During your move, you can mount a creature that is
     within 5 feet of you or dismount. Doing so costs an amount of movement equal to half your Speed." (rounded down). The
-    creature must be at least one size larger (a Large creature carries a Medium rider). Cavalry Adept ("mount or dismount
+    creature must be at least one size larger (a Large creature carries a Medium rider), so a rider who grows as big as the
+    mount steps down. Cavalry Adept ("mount or dismount
     without spending movement", owner) is a Cultivation Insight the typed authority does not carry, so it is not automated.
   * Controlled and independent mounts (5.5e): a trained mount ridden under its rider's control keeps its own turn to the rider's
     (its initiative matches, it moves as directed, and only Dash, Disengage and Dodge are open to it); an untrained one is an
@@ -271,6 +272,18 @@ def dismount(engine: Any, rider: Any, mount: Any, *, fall: bool = False, why: st
         _move(engine, rider, spot, why=SRC, extra={"thrown_from": mount.entity_id})
         engine._apply_condition(rider, PRONE, SRC, mount.entity_id, expires_on="STAND_UP")
     _say(engine, rider, why or f"{rider.display_name} dismounts from {mount.display_name}.")
+
+
+def outgrown(engine: Any, rider: Any, width: int) -> None:
+    """A mount is at least one size larger than its rider (5.5e): whoever grows as big as theirs steps down beside it first."""
+    mount = mount_of(engine, rider)
+    if mount is None or width < engine._footprint(mount).width_cells:
+        return
+    spot = _landing(engine, rider, mount)
+    if spot is not None:
+        unbind(engine, rider, mount)
+        _move(engine, rider, spot, why=SRC, extra={"dismounting": mount.entity_id}, forced=False)
+        _say(engine, rider, f"{rider.display_name} grows too big for {mount.display_name} and steps down.")
 
 
 def _move(engine: Any, actor: Any, destination: Any, *, why: str, extra: dict[str, Any] | None = None,
