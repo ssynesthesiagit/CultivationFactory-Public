@@ -201,6 +201,8 @@ def _name_values(numbers=None, ability_mods=None, weapon=None, *, execution=Fals
               'con': convert(numbers.get('con_mod', default)), 'con_mod': convert(numbers.get('con_mod', default))}
     if values['pb'] is not None:
         values['half_pb'] = values['pb'] // 2
+    if values['cl'] is not None:
+        values['cl_x5'] = values['cl'] * 5
     # ``pool_spent`` is the variable a spend_pool_scaled row publishes to its nested effects
     # (combat/resource_costs.py puts it in those effects' numbers), and ``speed`` is the one the
     # movement and target-count readers supply from the actor's effective Speed. Each resolves only

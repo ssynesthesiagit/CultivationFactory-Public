@@ -300,6 +300,24 @@ def test_a_way_through_a_barrier_opens_only_when_the_strike_breaks_it():
         assert (f.me.position.x, f.foe.current_hp < f.foe.maximum_hp) == (end, cut)
 
 
+def test_a_rush_needs_speed_and_never_ends_inside_a_creature(monkeypatch):
+    """A held fighter stopped on its foe's square, and no later save of that fight could be read."""
+    from combat import typed_reactions
+
+    def hold(engine, actor, *_):
+        engine._apply_condition(actor, HELD, "test", FOE, expires_on="END_OF_SCENE", data={})
+
+    for held, end in ((True, 1), (False, 3)):
+        f = fighter("still_water_draw_body.feature.heaven_divided_before_sound", kit=DAO)
+        stand(f, (1, 6), (4, 6))
+        if held:
+            hold(f.e, f.me)
+        monkeypatch.setattr(typed_reactions, "on_passed", lambda engine, actor, cell: hold(engine, actor) if cell.x == 4 else None)
+        aim(f, "Heaven Divided Before Sound", 10, 6)
+        assert f.me.position.x == end, held
+        f.e._assert_invariants()
+
+
 def test_replacing_two_attacks_leaves_the_rest_and_is_offered_once_a_turn():
     """The limit was lost once the Attack action itself was spent."""
     f = fighter("still_water_draw_body.feature.one_breath_three_horizons", "tianxia.path.body_refining.feature.extra_attack", kit=DAO)

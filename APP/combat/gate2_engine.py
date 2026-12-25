@@ -3980,15 +3980,10 @@ class Gate2Engine:
     # Atomic mutation helpers and invariants
     # ------------------------------------------------------------------
     def _spend_costs(self,actor:ActorState,costs:Iterable[tuple[str,int]],source_id:str) -> None:
-        quoted = self.effective_costs(actor, source_id, costs)
-        from .cost_reductions import cut_pools, cut_used, next_cut
-        costs = tuple(costs)
-        cut = next_cut(self, actor, source_id)
-        pools = cut_pools(cut[1]) if cut else ()
-        listed = sum(amount for rid, amount in costs if rid in pools)
+        from .cost_reductions import cut_used, quote
+        quoted, used = quote(self, actor, source_id, costs)
         for rid,amount in quoted:self._spend_resource(actor,rid,amount,source_id)
-        if listed:
-            cut_used(self, actor, cut[0], listed - sum(amount for rid, amount in quoted if rid in pools), source_id)
+        for what, points in used:cut_used(self, actor, what, points, source_id)
 
     def effective_costs(self, actor, source_id, listed_costs, *, reduced_costs=None):
         """Public pure cost query for native and plug-in affordability/payment."""

@@ -642,12 +642,9 @@ class CombatPresentationProjector:
             placeholder = never_entered_play(actor)
             action_keys = [] if placeholder or not include_actions else list(actor.get("action_ids") or [])
             reaction_keys = [] if placeholder or not include_actions else list(actor.get("reaction_ids") or [])
-            for candidate in () if placeholder else candidates:
-                if candidate.actor_id == actor_id and not any(
-                    candidate.source_definition_id in {key, (ACTIONS.get(key).source_definition_id if ACTIONS.get(key) else key)}
-                    for key in action_keys
-                ):
-                    action_keys.append(candidate.source_definition_id)
+            offered = () if placeholder else dict.fromkeys(
+                candidate.source_definition_id for candidate in candidates if candidate.actor_id == actor_id)
+            action_keys += [source for source in offered if source not in action_keys]
             action_defs: list[ActionDefinitionProjection] = []
             seen_action_ids: set[str] = set()
             for action_key in [*action_keys, *reaction_keys]:

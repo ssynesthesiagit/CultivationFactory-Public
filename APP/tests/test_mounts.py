@@ -287,11 +287,15 @@ def test_mount_dash_disengage_and_dodge_are_offered_once_and_the_riders_own_dash
     assert me.turn_flags.get("disengaged") and "Your mount: Disengage" not in names(e)
 
 
-def test_mount_dodge_puts_dodge_on_the_mount(full_bundle):
+def test_mount_dodge_puts_dodge_on_the_mount(full_bundle, monkeypatch):
     e = fight(full_bundle)
     _, mount, _ = actors(e)
+    told = []
+    from combat import typed_reactions
+    monkeypatch.setattr(typed_reactions, "on_own_event", lambda engine, who, other, kind, **more: told.append((who.entity_id, kind, more.get("action"))))
     take(e, "Your mount: Dodge")
     assert any(c.condition_id == "condition:core.dodge" for c in mount.conditions.values())
+    assert (mount.entity_id, "own_action", "dodge") in told  # what answers a companion's own Dodge hears of it
 
 
 

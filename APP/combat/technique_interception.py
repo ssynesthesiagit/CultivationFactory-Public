@@ -497,7 +497,3 @@ def consent(engine: Any, row: dict, reactor: Any, checkpoint: str) -> bool | Non
         prompt_context=action_context(engine, caster, source, caster),
         prompt=f"{row.get('name', 'Technique response')}: {caster.display_name} uses {action.display_name}. Spend your Reaction and {quote(row.get('costs') or [])}? A failed Constitution save stops that technique with its cost spent; a success gives its attacks Disadvantage and its targets Advantage on saves. Decline to let it resolve normally.")
     return 'answer' in chosen
-
-
-def choosers(engine: Any) -> tuple[str, ...]:
-    return tuple(aid for aid, rows in engine.typed_reaction_rows.items() if any(owns_result(row) for row in rows))

@@ -12,9 +12,10 @@ to be read. The dice have the last word, so nobody is ever sure of anyone. The g
 """
 from __future__ import annotations
 
+from bisect import bisect
 from functools import lru_cache
 import json
-from math import exp, tanh
+from math import exp, sumprod, tanh
 from pathlib import Path
 import re
 
@@ -70,7 +71,8 @@ def lived(world) -> list[str]:
 
 def _new(whens, count: int, others: list[str]) -> list[str]:
     """Drawn by lot, and first of all what has happened to nobody here yet."""
-    return sorted(mortal.chance.sample(list(whens), len(whens)), key=lambda when: sum(year.startswith(when) for year in others))[:count]
+    met = sorted(others)
+    return sorted(mortal.chance.sample(list(whens), len(whens)), key=lambda when: bisect(met, when + "\uffff") - bisect(met, when))[:count]
 
 
 def begin(one: dict, embed, others: list[str]) -> None:
@@ -79,7 +81,7 @@ def begin(one: dict, embed, others: list[str]) -> None:
     if "spirit" in own:
         return _begin_spirit(one, embed, others)
     [said] = meanings([f"{one['name']}, {one['about']} {one['hidden']}"], embed)
-    near = lambda past: sum(a * b for a, b in zip(said, net["raised"][past]["means"]))
+    near = lambda past: sumprod(said, net["raised"][past]["means"])
     own.update(background=max(net["raised"], key=near), age=aged(one["about"]), dao=own.get("dao") or mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
     own.update(older=[], being=[0.0] * len(net["hear.bias"]))
     for heard in (net["raised"][own["background"]]["heard"], net["daos"][dao.aspects()[own["dao"]]["key"]][own["wrong"]]):
@@ -118,7 +120,7 @@ def network() -> dict:
 
 
 def times(rows: list[list[float]], x: list[float], plus: list[float] | None = None) -> list[float]:
-    return [sum(a * b for a, b in zip(row, x)) + more for row, more in zip(rows, plus or [0.0] * len(rows))]
+    return [sumprod(row, x) + more for row, more in zip(rows, plus or [0.0] * len(rows))]
 
 
 def hear(sentence: list[float]) -> list[float]:

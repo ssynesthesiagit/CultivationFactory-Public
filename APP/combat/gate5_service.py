@@ -924,8 +924,7 @@ class CombatService:
         # Control mode changes the movement menu (manual jumps versus AI ground
         # movement) without advancing the journal. Keep those menus distinct.
         modes = tuple(sorted(getattr(session.engine, "typed_control_modes", {}).items()))
-        viewers = tuple(sorted(getattr(session.engine, "typed_ask_reactors", ())))
-        return session.match_id, (loaded[0], modes, viewers)
+        return session.match_id, (loaded[0], modes)
 
     def presentation_session(self, session: Gate4PersistentSession):
         """The engine that just played a step, for drawing its result, unless someone else's step is saved after it
@@ -1355,21 +1354,10 @@ class CombatService:
         session.engine.placement_policies = {
             state.current_actor_id: self.policies.for_actor(state.current_actor_id)[0].model_dump(mode='json')
         } if state.current_actor_id in state.actors else {}
-        session.engine.typed_ask_reactors = frozenset()
-        from .choice_checkpoints import zone_choice_owners
-        from .needle import manual_inline_choice_owners
-        from .technique_interception import choosers
-        from .save_context import potential_targets
-        choice_reactors = {*zone_choice_owners(session.engine), *manual_inline_choice_owners(session.engine),
-                           *choosers(session.engine), *potential_targets(session.engine)}
-        if metadata is not None and (
-                state.setup_tasks or choice_reactors or any(row.get("ask") for rows in (getattr(session.engine, "typed_reaction_rows", {}) or {}).values() for row in rows)
-                or any(row.get("choice_owner") for rows in (getattr(session.engine, "typed_passive_rows", {}) or {}).values() for row in rows)
-                or any(self._condition_choice_owner(session.engine, actor, c)
-                       for actor in session.engine.state.actors.values() for c in actor.conditions.values())):
-            # Only a fight with an Ask me character reads its control modes here (reading a legacy match's metadata
-            # writes it, and loading must stay read-only).
-            session.engine.typed_ask_reactors = self._ask_reactors(metadata, session, choice_reactors)
+        # A fighter played by hand answers its own questions, on every creature's turn.
+        session.engine.typed_ask_reactors = frozenset(
+            actor_id for actor_id in state.actors
+            if self._mode_for_actor(metadata, session, actor_id) in MANUAL_SUBMIT_MODES) if metadata else frozenset()
 
     def _reconstructed_inputs(self, engine):
         """Pure load/recovery inputs, without recursively opening persistence."""
@@ -1417,28 +1405,6 @@ class CombatService:
         if key is not None:
             self._derived_put(key, "local_choice", (choice, candidates, recovery))
         return choice, candidates, recovery
-
-    @staticmethod
-    def _condition_choice_owner(engine: Any, actor: Any, condition: Any) -> bool:
-        """Read-only ownership for persisted grants: a condition that asks, or an active step grant."""
-        from .zones import step_choice_owner
-        return bool(condition.data.get("choice_owner")) or step_choice_owner(engine, actor, condition) is True
-
-    def _ask_reactors(self, metadata: dict[str, Any], session: Gate4PersistentSession,
-                      choice_reactors: set[str]) -> frozenset[str]:
-        """Owner 2026-09-26 (step 16): the Factory fighters set to Ask me that a player controls in this fight. Their
-        reactions pause the fight for an answer (combat/typed_reactions.py _consent); an AI-controlled one reacts as
-        Auto. Empty for every other fight, so AI steps there run once, as before."""
-        rows = getattr(session.engine, "typed_reaction_rows", {}) or {}
-        passives = getattr(session.engine, "typed_passive_rows", {}) or {}
-        return frozenset(actor_id for actor_id in session.engine.state.actors
-                         if (actor_id in choice_reactors or any(task.actor_id == actor_id for task in session.engine.state.setup_tasks)
-                             or any(row.get("ask") for row in rows.get(actor_id, []))
-                             or any(row.get("choice_owner") for row in passives.get(actor_id, []))
-                             or any(self._condition_choice_owner(session.engine, session.engine.state.actors[actor_id], c)
-                                    for c in session.engine.state.actors[actor_id].conditions.values()))
-                         and self._mode_for_actor(metadata, session, actor_id) in MANUAL_SUBMIT_MODES)
-
 
     def _catalog_with_factory_fighters(self, match_id: str, *, engine,
                                        include_actions: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:

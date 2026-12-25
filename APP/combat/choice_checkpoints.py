@@ -96,29 +96,3 @@ def roll_modes(base, results):
     modes = {base} - {"NORMAL", None}
     modes.update(r.get("mode") for r in results if isinstance(r, dict) and r.get("mode") in {"ADVANTAGE", "DISADVANTAGE"})
     return next(iter(modes)) if len(modes) == 1 else "NORMAL"
-
-
-# ---- folded from combat/ext/effect_choices.py (ENGINEIN4B): zone-trigger choice owners. ----
-from typing import Any
-
-
-
-def zone_choice_owners(engine: Any) -> tuple[str, ...]:
-    """Potential owners of explicit, persisted zone-trigger choices.
-
-    No ability IDs or prose inference. The service filters this result by each
-    actor's recorded control mode before probing an AI action for player input.
-    """
-    owners = set()
-    for zone in engine.state.zones.values():
-        if not zone.active:
-            continue
-        for trigger in (zone.trigger_profile or {}).get("triggers") or []:
-            if not isinstance(trigger, dict):
-                continue
-            owner = trigger.get("choice_owner")
-            if owner == "source" and zone.owner_id in engine.state.actors:
-                owners.add(zone.owner_id)
-            elif owner == "recipient":
-                owners.update(engine.state.actors)
-    return tuple(sorted(owners))

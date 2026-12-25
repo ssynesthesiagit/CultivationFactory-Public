@@ -386,13 +386,15 @@ def _roll_name(engine: Any, context: dict[str, Any]) -> str:
 
 def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any,
              price: list[tuple[str, int]]) -> bool:
-    """The AI decides for itself; a player who wants to be asked gets the ordinary Use / Pass question."""
+    """The AI decides for itself. Somebody played by hand is asked Use / Pass on its own turn, and on the others' turns
+    when its Reactions are set to Ask me."""
     from .typed_reactions import _consent
 
     if not price and not row.get("reaction") and row.get("limit") in (None, "target_turn"):
         return True  # always there: "+2 AC against it"
     chooser = _user(engine, row, actor, roller)
-    if chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ()):
+    if (chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ())
+            or not (row.get("ask") or engine.state.current_actor_id == chooser.entity_id)):
         return _worth_it(engine, actor, row, roller, context, roll)
     from .decision_text import costs_text
 

@@ -463,6 +463,7 @@ def refund(engine, actor, resource_id, amount, cost_source_id):
 from typing import Any, NamedTuple
 
 from .destination_labels import destination_label, same_square_heights
+from .read_queries import pure
 
 #: What a destination question produced. ``square`` is the chosen cell, or None to stay put; ``asked`` says a
 #: player was actually put on the spot (True for both using a square and declining to). A caller that has to word
@@ -475,6 +476,7 @@ DESTINATION_CHOICES = ("choice:needle.teleport_destination", "choice:needle.reac
                        "choice:needle.subject_destination")
 
 
+@pure
 def destinations(engine: Any, actor: Any, feet: int, *, where: Any = None, action: Any = None,
                  viewer: Any = None, requires_sight: bool = True,
                  include_altitude: bool = False) -> list[Any]:
@@ -484,6 +486,7 @@ def destinations(engine: Any, actor: Any, feet: int, *, where: Any = None, actio
             if _candidate_allows(engine, actor, cell, action)]
 
 
+@pure
 def landings(engine: Any, actor: Any, feet: int, *, where: Any = None, action: Any = None,
              viewer: Any = None, requires_sight: bool = True,
              include_altitude: bool = False) -> list[Any]:

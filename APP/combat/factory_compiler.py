@@ -1410,7 +1410,7 @@ def _foundation_feature_ids(owner_sheet: dict[str, Any]) -> list[str]:
     return [row["id"] for row in owned_features(owner_sheet)]
 
 
-_AMOUNTS = ("damage", "extra_damage", "damage_modifier", "temp_hp", "healing", "add_support")
+_AMOUNTS = ("damage", "extra_damage", "damage_modifier", "temp_hp", "healing", "add_support", "repair")
 
 
 def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1485,9 +1485,12 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                 if feet:
                     feet[_FEET[feet["type"]]] += upgrade["plus_ft"]
         if upgrade.get("plus_range_ft"):
-            reach = record["range"]
-            reach["feet"] += upgrade["plus_range_ft"]
-            reach["feet_by_cl"] = [[low, high, feet + upgrade["plus_range_ft"]] for low, high, feet in reach.get("feet_by_cl") or []] or None
+            for reach in [part["range"] for part in (record, *(record.get("options") or [])) if (part.get("range") or {}).get("feet")]:
+                reach["feet"] += upgrade["plus_range_ft"]
+                reach["feet_by_cl"] = [[low, high, feet + upgrade["plus_range_ft"]] for low, high, feet in reach.get("feet_by_cl") or []] or None
+            for event in record["activation"].get("trigger_events") or []:  # what a Reaction answers is as far away
+                if event.get("range_ft"):
+                    event["range_ft"] += upgrade["plus_range_ft"]
         for row in _walk([*record["effects"], *(record.get("options") or [])]) if upgrade.get("damage_types") else ():
             if row.get("type") == "damage":
                 row["damage_types"] = [*row["damage_types"], *(kind for kind in upgrade["damage_types"] if kind not in row["damage_types"])]
@@ -3594,11 +3597,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     opportunity = next(a for a in actions if a.source_definition_id == opportunity.source_definition_id)
     # Only the reaction uses it: neither the attack nor a version of it with a modifier is an action of one's own turn.
     actions = [a for a in actions if not (a.parameters.get("typed") or {}).get("opportunity_of")]
-    # Existing choice-owner metadata makes the reactor's manual choice visible
-    # even when the active creature is controlled by AI.
     paid_owners = {choice["id"]: choice["name"] for action in [*actions, opportunity]
                   for choice in (action.parameters.get("typed") or {}).get("paid_hit_choices") or []}
-    blocks["passives"].extend({"feature_id": key, "name": name, "block": "paid_hit", "choice_owner": True}
+    blocks["passives"].extend({"feature_id": key, "name": name, "block": "paid_hit"}
                               for key, name in paid_owners.items())
     if core_rows:
         by_id = {row["id"]: row for row in core_rows}
@@ -3775,7 +3776,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .equipment_properties import compile_ammunition
     from .area_safety import aim_at_any_square
     from .ability_checks import seal_escape_choices
-    from .observer_information import declaration_choices
     from .object_interaction import inspection_target
     from .alternative_payments import option_payment
     from .recipient_choices import chosen_area_scale, weapon_roster_action
@@ -3806,8 +3806,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         if (changed := label_riders(action, action_info)) is not None:
             action = changed
         if (changed := seal_escape_choices(action, action_info)) is not None:
-            action = changed
-        if (changed := declaration_choices(action, action_info)) is not None:
             action = changed
         if (changed := inspection_target(action, action_info)) is not None:
             action = changed
@@ -3935,6 +3933,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     blocks["passives"] = [*(row for row in blocks["passives"] if row not in paid_events),
                           *(row for row in reactions if row["block"] == "on_event")]
     reactions = [row for row in reactions if row["block"] != "on_event"]
+    if reaction_plan["mode"] == "ask":
+        blocks["passives"] = [{**row, "ask": True} if row["block"] == "d20_rewrite" else row for row in blocks["passives"]]
     # Value the delivered effects after weapon binding, variants and extension
     # transforms. Saved bundles are deserialized by register_bundle unchanged;
     # this hint is published only when a character is freshly compiled.
@@ -4907,7 +4907,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
                          "who": trigger.get("who") or "hostile",
                          **({"roster": str(trigger["who"]).strip().lower()} if trigger.get("who") else {}),
                          "effects": copy.deepcopy(trigger.get("effects") or []),
-                         **{key: copy.deepcopy(trigger[key]) for key in ("per_round", "first_each_round", "first_entrant", "once_per_creature", "requires_mark", "requires_kind", "choice_owner", "within_ft", "while", "is", "all_areas", "exclude_owner") if key in trigger}})
+                         **{key: copy.deepcopy(trigger[key]) for key in ("per_round", "first_each_round", "first_entrant", "once_per_creature", "requires_mark", "requires_kind", "within_ft", "while", "is", "all_areas", "exclude_owner") if key in trigger}})
     blocks = _area_blocks_for_cl(area, (typed.get("numbers") or {}).get("cl"))
     # The parts a choose-N menu's options give the area (combat/effect_eligibility.py zone_parts): the picked options' own rules for
     # who is inside, difficult ground, obscurement and enter/start effects.

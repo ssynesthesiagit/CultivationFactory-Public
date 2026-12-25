@@ -76,10 +76,11 @@ def go_on(world: World, land: dict, embed) -> None:
         return
     told: dict[int, list[str]] = {}
     since = range(max(lived, today - PAST) + 1, today + 1)
+    town = lru_cache(maxsize=None)(lambda place: world.town(world.named(place, "place")["id"]))
     with world.saving():
         for day in since:
             spirits.arrive(world, land, day)
-            _comes(world, land, day * DAY)
+            _comes(world, land, day * DAY, town)
     born(world, people(world, land), embed)
     with world.saving():
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning, and always the maps
@@ -114,9 +115,8 @@ def people(world: World, land: dict) -> list[dict]:
     return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
-def _comes(world: World, land: dict, at: int) -> None:
+def _comes(world: World, land: dict, at: int, town) -> None:
     """Whoever dies or goes away leaves a room empty, and after some days somebody moves in whom nobody there knows."""
-    town = lambda place: world.town(world.named(place, "place")["id"])
     here = [one for one in people(world, land) if "spirit" not in one["data"]]
     now, lived, rooms = Counter(world.town(one["place"]) for one in here), Counter(town(one["at"]) for one in land["people"]), {}
     for row in land["newcomers"]:

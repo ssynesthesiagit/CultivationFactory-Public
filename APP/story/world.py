@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import array
 from contextlib import closing, contextmanager
+from functools import lru_cache
 import json
+from math import sumprod
 from pathlib import Path
 import re
 import sqlite3
@@ -67,6 +69,7 @@ def listed(people: list[dict]) -> str:
     return f"{', '.join(most)} and {last}" if most else last
 
 
+@lru_cache(maxsize=4096)
 def plain(name: str) -> str:
     return re.sub(r"\W+", " ", name.lower().removeprefix("the ").removeprefix("a ").removeprefix("an ")).strip()
 
@@ -220,13 +223,15 @@ class World:
         wanted = plain(name)
         if not wanted:
             return None
-        rows = [row for row in self.things("kind=?" if kind else "kind!='promise' AND ?=''", kind or "") if row["kind"] != "place" or land in (None, row["region"])]
-        exact = [row for row in rows if plain(row["name"]) == wanted]
-        words = set(wanted.split())
-        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (words <= have or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"])))) and "keeper" not in row["data"]]
+        rows = [row for row in self.rows(f"SELECT id,kind,name,state,place,region FROM thing WHERE {"kind=?" if kind else "kind!='promise' AND ?=''"}", kind or "") if row["kind"] != "place" or land in (None, row["region"])]
         order = lambda row: (row["state"] in GONE, row["place"] != near, -row["id"])
+        if exact := [row for row in rows if plain(row["name"]) == wanted]:
+            return self.thing(min(exact, key=order)["id"])
+        words = set(wanted.split())
+        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (words <= have or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"])))) and "keeper" not in self.thing(row["id"])["data"]]
         here = [row for row in partly if near is not None and row["place"] == near]
-        return min(exact or here or (partly if len(partly) == 1 else []), key=order, default=None)
+        found = min(here or (partly if len(partly) == 1 else []), key=order, default=None)
+        return found and self.thing(found["id"])
 
     def town(self, place_id: int | None) -> int | None:
         """The outermost place this one lies in."""
@@ -319,7 +324,7 @@ class World:
         if meaning:
             near = []
             for row in self.rows(f"SELECT ref,v FROM vector WHERE {shelf}"):
-                near.append((sum(a * b for a, b in zip(meaning, array.array("f", row["v"]))), row["ref"]))
+                near.append((sumprod(meaning, array.array("f", row["v"])), row["ref"]))
             for place, (_, ref) in enumerate(sorted(near, reverse=True)[:40]):
                 score[ref] = score.get(ref, 0) + 1 / (10 + place)
         return sorted(score, key=score.get, reverse=True)[:limit]

@@ -174,32 +174,8 @@ def damage_geometry(engine, target_id, source_id, source_actor_id):
 # heuristic, not a forecast of conditional bonuses, modes or later reactions.
 # No roll, reaction resource or one-use modifier is consumed while choosing.
 # choice_text may name "{actor}" (the creature using the action) and "{subject}" (the creature asked).
-# Shared helper module: shi_pressure_points uses has_target_choice to enroll
-# defenders of authority-backed seals for the service's AI-step choice probe.
 from typing import Any
 
-
-
-def has_target_choice(effects: list[dict[str, Any]]) -> bool:
-    """Pure opt-in query shared with shi_pressure_points for its authority-backed seal rows."""
-    def contains(value: Any) -> bool:
-        if isinstance(value, dict):
-            return bool(value.get("type") == "save" and value.get("target_choice")) or any(
-                contains(child) for child in value.values())
-        return isinstance(value, (list, tuple)) and any(contains(child) for child in value)
-
-    return contains(effects)
-
-
-from .catalog_queries import catalog_fact
-
-
-def potential_targets(engine: Any) -> tuple[str, ...]:
-    """Enroll potential defenders for AI-step probes; actual checkpoints decide who is asked."""
-    if not catalog_fact(engine, "target_choice", lambda catalog: any(
-            has_target_choice((action.parameters.get("typed") or {}).get("effects") or []) for action in catalog.values())):
-        return ()
-    return tuple(engine.state.actors)
 
 
 def target_choice(ctx: Any, subject: Any, effect: dict[str, Any], options: list[str]) -> str | None:

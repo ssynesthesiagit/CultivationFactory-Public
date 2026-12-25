@@ -136,35 +136,6 @@ def asked_options(engine: Any, reactor_id: str, context: dict[str, Any]) -> dict
     return spec
 
 
-def manual_inline_choice_owners(engine: Any) -> tuple[str, ...]:
-    """Enroll manual participants only when a compiled action opts into inline choices.
-
-    The action row advertises ``typed.manual_inline_choice`` when execution can
-    ask another participant for a transactional choice. The service probes
-    these possible owners and prompts only at a reached checkpoint. A compiled
-    scene check stays hidden for every seat until a provider opts it in
-    (``scene_check_relevant``), so it must not enroll anyone while dormant.
-    """
-    from .tabletop_service import MANUAL_MODES
-    modes = getattr(engine, "typed_control_modes", None) or {}
-    manual = sorted(actor_id for actor_id, mode in modes.items()
-                    if mode in MANUAL_MODES and actor_id in engine.state.actors)
-    if not manual:
-        return ()
-    actions = [action for action in (getattr(engine, "action_catalog", {}) or {}).values()
-               if bool((((action.parameters or {}).get("typed")) or {}).get("manual_inline_choice"))]
-    owners = []
-    for actor_id in manual:
-        actor = engine.state.actors[actor_id]
-        for action in actions:
-            purpose = (action.parameters or {}).get("scene_check_purpose")
-            if purpose:
-                continue
-            owners.append(actor_id)
-            break
-    return tuple(owners)
-
-
 def riding_cost(engine: Any, chooser: Any) -> str:
     """The price of the action being resolved right now, as the table reads it.
 

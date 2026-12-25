@@ -936,7 +936,6 @@
        "who": "hostile",
        "id": "thousand_monkey_uprising",
        "name": "Thousand-Monkey Uprising",
-       "choice_owner": "source",
        "effects": [
         {
          "type": "if_not_marked",

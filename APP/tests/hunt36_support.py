@@ -24,7 +24,7 @@ IRON = 'tianxia.path.body_refining.feature.iron_fist'
 
 
 def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, foe_hp=1000, foe_ac=1, right=(), primary="Qi",
-          positions=None, checks=False, right_effects=None, legacy_hidden=False, cl=15, stamina=None,
+          positions=None, checks=False, right_effects=None, cl=15, stamina=None,
           actor_template_overrides=None):
     bundles = []
     for aid, mids in ((LEFT, owned), (RIGHT, right)):
@@ -51,10 +51,6 @@ def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, f
                 if resource["resource_id"] == "resource:core.stamina":
                     resource["maximum"] = resource["initial"] = stamina
         setup_effects = effects if aid == LEFT else right_effects
-        if legacy_hidden:
-            for row in bundle["typed_passives"]:
-                if row.get("kind") == "hidden_strike":
-                    row.pop("choice_owner", None)
         if setup_effects is not None:
             action = copy.deepcopy(next(a for a in bundle["action_catalog"] if a["resolution_kind"] == "TYPED"))
             action.update(source_definition_id=f"action:test.h36.{aid}", display_name="Test setup", economy="ACTION", target_kind="SELF", costs=[], range_ft=60)

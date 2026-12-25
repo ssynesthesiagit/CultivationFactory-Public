@@ -129,7 +129,7 @@ def test_the_augment_toggle_tooltip_reads_as_two_lines(tmp_path):
         # Greater Darkness costs 1 CP when used; selecting its setting is free.
         assert "Choosing this option takes no action and costs nothing" in description, description
         if label.endswith("Greater Darkness"):
-            assert "Greater Darkness (+1 CP)" in description, description
+            assert description.startswith("+1 CP\n"), description
         assert "NoneConcentration" not in description, f"{label} runs two header lines together: {description[:200]!r}"
         assert "no action or resource" not in description.casefold(), description[:200]
 
