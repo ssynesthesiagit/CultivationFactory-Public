@@ -23,40 +23,16 @@ def town(s):
     level = lambda x: mid + (step if x > bend else 0)
     s.starts = [(4.2, level(0)), (s.w - 4.2, level(s.w))]
     s.middle = (s.w / 2 + rng.uniform(-3, 3), mid + step / 2)
-    kinds = [row["kind"] for row in plan["buildings"] for _ in range(row["count"])] or ["home"]
-    ruined = {row["kind"] for row in plan["buildings"] if row["ruined"]}
     line = smooth([(0, level(0)), (bend - 5, level(0)), (bend + 5, level(s.w)), (s.w, level(s.w))])
     s.lane(line, street - 2.4)
     s.begin(min(2.9, street / 2 - 1))
-    alleys, plots = [], []
     river = plan["water"] in ("river", "stream")
     canal = s.w * rng.choice((.36, .64)) if river else None
-    for north in (True, False):
-        x = rng.randint(1, 3)
-        while x < s.w - 5:
-            w = rng.randint(6, 9)
-            if x + w > s.w - 1:
-                w = s.w - 1 - x
-            if w < 5:
-                break
-            if canal and x < canal + 4 and x + w > canal - 4:
-                x = math.ceil(canal + 4)
-                continue
-            front = (min if north else max)(level(x), level(x + w)) + (-1 if north else 1) * street / 2
-            room = int(front - back) if north else int(s.h - back - front)
-            h = min(rng.randint(6, 9), room - rng.randint(0, 1))
-            if h >= 5:
-                y = math.floor(front) - h if north else math.ceil(front)
-                plots.append((x, y, w, h, "s" if north else "n"))
-            gap = rng.choice((0, 1, 1, 2, 3))
-            alleys += [x + w + gap / 2] if gap >= 2 else []
-            x += w + gap
+    plots, alleys = fronts(s, lambda x: level(x) - street / 2, lambda x: level(x) + street / 2, back, canal)
     for y in (1.6, s.h - 1.6):   # the back lanes
         s.lane(smooth([(1.6, level(0)), (1.4, y + (2 if y < s.h / 2 else -2)), (4, y), (s.w - 4, y), (s.w - 1.4, y + (2 if y < s.h / 2 else -2)), (s.w - 1.6, level(s.w))]), 2.6)
     patches(s, 8, (2, 4))
-    for x in alleys:
-        s.ground(s.place["road"] if rng.random() < .3 else "gravel", path=[(x, 1), (x + rng.uniform(-.3, .3), level(x)), (x, s.h - 1)], width=1.6)
-        s.mark_line([(x, 0), (x, s.h)], 1.6, LANE)
+    passages(s, alleys, level)
     s.ground(s.place["road"], path=line, width=street - .6, bit=PAVED)
     if river:
         course = smooth([(canal + rng.uniform(-1, 1), -1), (canal, level(canal) - 5), (canal, level(canal) + 5), (canal + rng.uniform(-1, 1), s.h + 1)], 1.)
@@ -64,19 +40,7 @@ def town(s):
     s.measure()
     rng.shuffle(plots)
     square = min(plots, key=lambda p: abs(p[0] + p[2] / 2 - s.middle[0])) if plots and plan["centre"] not in ("none", "arch") and plan["space"] != "tight" else None
-    for i, plot in enumerate(plots):
-        x, y, w, h, side = plot
-        if plot is square or any(s.has(u, v, START | WATER) for u in range(x, x + w + 1) for v in range(y, y + h + 1)):
-            continue
-        kind = kinds[i % len(kinds)]
-        house(s, x, y, w, h, side, kind, ruined=kind in ruined)
-        front = y + h if side == "s" else y
-        out = 1 if side == "s" else -1
-        yard(s, x, y if side == "s" else y + h, w, -out)
-        if "front" in DATA["rooms"][kind]:
-            wares(s, x, front, w, out, kind)
-        if plan["lights"] != "none":
-            s.put("lantern_post", x + .3, front + out * .5, rot=0, avoid=SOLID | START)
+    settle(s, [plot for plot in plots if plot is not square])
     if square:   # one plot stays free: a little square with something at its centre
         x, y, w, h, side = square
         s.ground(rng.choice(("flagstones", "herringbone", "patterned_brick")), area=rectangle(x, y, x + w, y + h), bit=PAVED)
@@ -88,18 +52,132 @@ def town(s):
         centre(s, s.middle[0], level(s.middle[0]), "arch")
     if plan["water"] == "pond":
         dig(s, 2.4, 2)
-    stalls = [name for theme in plan["clutter"] if DATA["clutter"][theme].get("street") for name in DATA["clutter"][theme]["big"]]
+    stalls = trades(s)
     for x, side in [(x + rng.uniform(-1, 1), side) for side in (-1, 1) for x in range(7, s.w - 6, 4) if rng.random() < .7] if stalls else ():   # stalls stand in the street itself, back to the houses
         name = rng.choice(stalls)
         y = level(x) + side * (street / 2 - PROPS[name]["h"] / 2 - .25)
         if s.put(name, x, y, rot=(180 if side > 0 else 0) + rng.randint(-5, 5), avoid=STANDING | START | WATER):
-            s.cluster({"crate": 1, "basket": 2, "apple_basket": 1, "stool": 1, "cabbage_basket": 1, "sacks": 1}, x, y, 1.8, rng.randint(2, 4), STANDING | START | WATER)
-            if rng.random() < .3:
-                s.put(rng.choice(("red_parasol", "blue_parasol", "yellow_parasol")), x + rng.choice((-2, 2)), y - side * .6, avoid=STANDING | START)
+            around(s, x, y, -side)
     for _ in range(3):
         x = rng.uniform(8, s.w - 8)
-        s.put(rng.choice(("cart", "produce_cart", "covered_wagon", "open_wagon", "palanquin")), x, level(x) + rng.uniform(-street / 4, street / 4), rot=rng.choice((0, 180)) + rng.randint(-20, 20), avoid=STANDING | START | WATER)
+        s.put(rng.choice(CARTS), x, level(x) + rng.uniform(-street / 4, street / 4), rot=rng.choice((0, 180)) + rng.randint(-20, 20), avoid=STANDING | START | WATER)
     corners(s, 5)
+    shores(s)
+    grow(s)
+
+
+CARTS = ("cart", "produce_cart", "covered_wagon", "open_wagon", "palanquin")
+
+
+def fronts(s, upper, lower, back, canal=None):
+    """Plots side by side along both sides of a street whose edges run at upper(x) and lower(x), and the alleys between."""
+    rng, alleys, plots = s.rng, [], []
+    for north in (True, False):
+        x = rng.randint(1, 3)
+        while x < s.w - 5:
+            w = rng.randint(6, 9)
+            if x + w > s.w - 1:
+                w = s.w - 1 - x
+            if w < 5:
+                break
+            if canal and x < canal + 4 and x + w > canal - 4:
+                x = math.ceil(canal + 4)
+                continue
+            edge = [(upper if north else lower)(x + k) for k in range(w + 1)]
+            front = min(edge) if north else max(edge)
+            room = int(front - back) if north else int(s.h - back - front)
+            h = min(rng.randint(6, 9), room - rng.randint(0, 1))
+            if h >= 5:
+                y = math.floor(front) - h if north else math.ceil(front)
+                plots.append((x, y, w, h, "s" if north else "n"))
+            gap = rng.choice((0, 1, 1, 2, 3))
+            alleys += [x + w + gap / 2] if gap >= 2 else []
+            x += w + gap
+    return plots, alleys
+
+
+def passages(s, alleys, level):
+    for x in alleys:
+        s.ground(s.place["road"] if s.rng.random() < .3 else "gravel", path=[(x, 1), (x + s.rng.uniform(-.3, .3), level(x)), (x, s.h - 1)], width=1.6)
+        s.mark_line([(x, 0), (x, s.h)], 1.6, LANE)
+
+
+def settle(s, plots):
+    """The plan's buildings on those plots, each with its yard behind and its wares and lantern before the door."""
+    kinds = [row["kind"] for row in s.plan["buildings"] for _ in range(row["count"])] or ["home"]
+    ruined = {row["kind"] for row in s.plan["buildings"] if row["ruined"]}
+    for i, (x, y, w, h, side) in enumerate(plots):
+        if any(s.has(u, v, START | WATER) for u in range(x, x + w + 1) for v in range(y, y + h + 1)):
+            continue
+        kind = kinds[i % len(kinds)]
+        house(s, x, y, w, h, side, kind, ruined=kind in ruined)
+        front, out = (y + h, 1) if side == "s" else (y, -1)
+        yard(s, x, y if side == "s" else y + h, w, -out)
+        if "front" in DATA["rooms"][kind]:
+            wares(s, x, front, w, out, kind)
+        if s.plan["lights"] != "none":
+            s.put("lantern_post", x + .3, front + out * .5, rot=0, avoid=SOLID | START)
+
+
+def trades(s):
+    """The stalls the plan's little scenes bring to a street."""
+    return [name for theme in s.plan["clutter"] if DATA["clutter"][theme].get("street") for name in DATA["clutter"][theme]["big"]]
+
+
+def around(s, x, y, out):
+    """What stands about a stall, whose front looks to `out`."""
+    s.cluster({"crate": 1, "basket": 2, "apple_basket": 1, "stool": 1, "cabbage_basket": 1, "sacks": 1}, x, y, 1.8, s.rng.randint(2, 4), STANDING | START | WATER)
+    if s.rng.random() < .3:
+        s.put(s.rng.choice(("red_parasol", "blue_parasol", "yellow_parasol")), x + s.rng.choice((-2, 2)), y + out * .6, avoid=STANDING | START)
+
+
+def market(s):
+    """A street that widens into a market place and closes again: houses along both curved sides, rows of stalls back to
+    back down the middle, and a way between every two rows."""
+    rng, plan, w, h = s.rng, s.plan, s.w, s.h
+    mid, narrow = h / 2 + rng.uniform(-1, 1), 5.4
+    wide = h * {"open": .62, "mixed": .56, "tight": .48}[plan["space"]]
+    rise = lambda t: max(0, min(1, t)) ** 2 * (3 - 2 * max(0, min(1, t)))
+    half = lambda x: (narrow + (wide - narrow) * rise((x / w - .1) / .22) * rise((.9 - x / w) / .22)) / 2
+    s.starts, s.middle = [(4.2, mid), (w - 4.2, mid)], (w / 2 + rng.uniform(-1.5, 1.5), mid)
+    rows = max(1, int((wide - 2.6) / 5.8))
+    apart = (wide - 1) / (rows + 1)
+    for k in range(rows + 1):   # the ways between the rows of stalls
+        off = (k - rows / 2) * apart
+        s.lane([(x, mid + off * (half(x) * 2 - narrow) / (wide - narrow)) for x in range(4, w - 3)], 2.6)
+    s.begin(2.4)
+    canal = w * rng.choice((.17, .83)) if plan["water"] in ("river", "stream") else None
+    plots, alleys = fronts(s, lambda x: mid - half(x), lambda x: mid + half(x), 1 if h < 30 else 2, canal)
+    patches(s, 8, (2, 4))
+    passages(s, alleys, lambda x: mid)
+    edge = [x * w / 30 for x in range(31)]
+    lens = lambda by: [(x, mid - half(x) - by) for x in edge] + [(x, mid + half(x) + by) for x in reversed(edge)]
+    s.ground(s.place["road"], area=lens(.1), bit=PAVED)
+    s.ground(rng.choice(("flagstones", "herringbone", "patterned_brick")), area=[(x, y) for x, y in lens(-1.6) if .2 < x / w < .8])
+    if canal:
+        water(s, smooth([(canal + rng.uniform(-1, 1), -1), (canal, mid - 5), (canal, mid + 5), (canal + rng.uniform(-1, 1), h + 1)], 1.), 1.9 if plan["water"] == "river" else .9, s.lanes[:1])
+    s.measure()
+    if plan["centre"] == "arch":   # the gate stands where the street opens
+        centre(s, w * rng.choice((.17, .83)) if not canal else w - canal, mid, "arch")
+    elif plan["centre"] != "none":
+        centre(s, s.middle[0], mid + (rows % 2 - 1) * apart / 2, plan["centre"])
+    if plan["water"] == "pond":
+        dig(s, 2.2, 1.8)
+    settle(s, plots)
+    stalls = DATA["clutter"]["market"]["big"] + DATA["clutter"]["wares"]["big"] + trades(s)
+    for k in range(rows):
+        y, name = mid + (k - (rows - 1) / 2) * apart, None
+        for x in range(round(w * .25), round(w * .77), 3):
+            if rng.random() < .15:   # a gap to slip through
+                continue
+            for side in (-1, 1):
+                name = name if name and rng.random() < .35 else rng.choice(stalls)
+                if s.put(name, x + rng.uniform(-.3, .3), y + side * (PROPS[name]["h"] / 2 + .1), rot=(0 if side > 0 else 180) + rng.randint(-3, 3), avoid=STANDING | START | WATER):
+                    around(s, x, y + side * .8, side)
+    for _ in range(2 + w // 30):
+        x = rng.uniform(w * .1, w * .9)
+        s.put(rng.choice(CARTS), x, mid + rng.uniform(-.8, .8) * half(x), rot=rng.choice((0, 180)) + rng.randint(-20, 20), avoid=STANDING | START | WATER | LANE)
+    corners(s, 4)
     shores(s)
     grow(s)
 
@@ -152,7 +230,7 @@ def compound(s):
     house(s, cx - wide // 2, top, wide, deep, "s", halls[0], look, roof, halls[0] in ruined)
     s.put("marble_steps", cx, top + deep + .35, rot=0, avoid=0, mark=DRESS)
     for side in (-1, 1):
-        s.put(rng.choice(("statue", "bronze_ding")) if side < 0 else s.props[-1]["id"], cx + side * 3.2, top + deep + 1, rot=0, avoid=STANDING)
+        s.put(rng.choice(("guardian_lion", "guardian_lion", "statue", "bronze_ding")) if side < 0 else s.props[-1]["id"], cx + side * 3.2, top + deep + 1, rot=0, avoid=STANDING)
     room = (cx - wide // 2) - (x0 + 1) - 1
     spots = [(x0 + 1, top, min(9, room), deep - 1, "s"), (x1 - 1 - min(9, room), top, min(9, room), deep - 1, "s")]
     if s.h >= 40:

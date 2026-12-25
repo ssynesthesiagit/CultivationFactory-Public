@@ -6151,17 +6151,6 @@
   {
    "id": "light-29",
    "name": "Light",
-   "x": 7,
-   "y": 22,
-   "bright_ft": 5,
-   "dim_ft": 10,
-   "magical": false,
-   "lit": true,
-   "color": "#b9a6ff"
-  },
-  {
-   "id": "light-30",
-   "name": "Light",
    "x": 19,
    "y": 11,
    "bright_ft": 5,
@@ -6171,7 +6160,7 @@
    "color": "#b9a6ff"
   },
   {
-   "id": "light-31",
+   "id": "light-30",
    "name": "Light",
    "x": 26,
    "y": 5,
@@ -6182,7 +6171,7 @@
    "color": "#7fe8d0"
   },
   {
-   "id": "light-32",
+   "id": "light-31",
    "name": "Light",
    "x": 10,
    "y": 23,
@@ -6193,7 +6182,7 @@
    "color": "#7fe8d0"
   },
   {
-   "id": "light-33",
+   "id": "light-32",
    "name": "Light",
    "x": 27,
    "y": 0,
@@ -6204,7 +6193,7 @@
    "color": "#7fe8d0"
   },
   {
-   "id": "light-34",
+   "id": "light-33",
    "name": "Light",
    "x": 28,
    "y": 15,
@@ -6215,7 +6204,7 @@
    "color": "#7fe8d0"
   },
   {
-   "id": "light-35",
+   "id": "light-34",
    "name": "Light",
    "x": 29,
    "y": 5,
@@ -6226,7 +6215,7 @@
    "color": "#7fe8d0"
   },
   {
-   "id": "light-36",
+   "id": "light-35",
    "name": "Light",
    "x": 18,
    "y": 0,
@@ -6237,7 +6226,7 @@
    "color": "#7fe8d0"
   },
   {
-   "id": "light-37",
+   "id": "light-36",
    "name": "Light",
    "x": 27,
    "y": 20,
@@ -6248,18 +6237,7 @@
    "color": "#8fc4ff"
   },
   {
-   "id": "light-38",
-   "name": "Light",
-   "x": 28,
-   "y": 20,
-   "bright_ft": 5,
-   "dim_ft": 10,
-   "magical": false,
-   "lit": true,
-   "color": "#b9a6ff"
-  },
-  {
-   "id": "light-39",
+   "id": "light-37",
    "name": "Light",
    "x": 14,
    "y": 6,
@@ -6270,29 +6248,7 @@
    "color": "#8fc4ff"
   },
   {
-   "id": "light-40",
-   "name": "Light",
-   "x": 11,
-   "y": 8,
-   "bright_ft": 5,
-   "dim_ft": 10,
-   "magical": false,
-   "lit": true,
-   "color": "#8fc4ff"
-  },
-  {
-   "id": "light-41",
-   "name": "Light",
-   "x": 27,
-   "y": 1,
-   "bright_ft": 5,
-   "dim_ft": 10,
-   "magical": false,
-   "lit": true,
-   "color": "#b9a6ff"
-  },
-  {
-   "id": "light-42",
+   "id": "light-38",
    "name": "Light",
    "x": 0,
    "y": 17,
@@ -6303,7 +6259,7 @@
    "color": "#8fc4ff"
   },
   {
-   "id": "light-43",
+   "id": "light-39",
    "name": "Light",
    "x": 26,
    "y": 23,
@@ -6314,7 +6270,7 @@
    "color": "#b9a6ff"
   },
   {
-   "id": "light-44",
+   "id": "light-40",
    "name": "Light",
    "x": 10,
    "y": 9,

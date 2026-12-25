@@ -87,6 +87,7 @@ export function createSceneView(under, over, air, {cell, live, ready = () => {}}
     setAreas: set("areas", "setAreas"), setThings: set("things", "setThings"), setRoofs: set("roofs", "setRoofs"), setGrid: set("grid", "setGrid"),
     setSight: set("sight", "setSight"), setLight: set("light", "setLight"),
     wipe() { scene?.wipe(); },
+    mark(rows) { rows.forEach(row => scene?.mark(row)); request(); },
     burst(row) { if (scene && !loading && !document.hidden && !still()) { scene.burst(row); request(); } },
     get catalog() { return CATALOG; },
   };

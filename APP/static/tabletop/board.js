@@ -4,7 +4,7 @@
 import {createSceneView} from "./scene-view.js";
 import {pictureOf} from "./gallery.js";
 import {areaRow, aimRow} from "../scene/areas.js";
-import {strikes as strikePictures} from "./strikes.js";
+import {strikes as strikePictures, traces} from "./strikes.js";
 import {BAKED, thing} from "../scene/map.js";
 import {doorMarkerAboveRoof} from "./object-presentation.js?v=rel6-2";
 import {afterimageGhostArt} from "./afterimage-ghost.js";
@@ -1110,17 +1110,22 @@ export function createBoard(viewport, handlers = {}, options = {}) {
 
   // The short pictures of a batch of events (strikes.js), each played when the table reaches its event: strikes(events)(row).
   // Only what the viewers can see is shown.
+  const middle = at => [at.x + .5, at.y + .5];
+  function struckAt(id) {
+    const entry = tokens.get(id), size = entry?.data.size || 1, at = entry && (entry.drawn || entry.data);
+    return entry && !entry.data.hidden ? {x: at.x + (size - 1) / 2, y: at.y + (size - 1) / 2, size, flesh: !entry.data.object && !entry.data.summoned} : undefined;
+  }
   function strikes(events) {
-    const pictures = strikePictures(events, id => {
-      const entry = tokens.get(id), size = entry?.data.size || 1, at = entry && (entry.drawn || entry.data);
-      return entry && !entry.data.hidden ? {x: at.x + (size - 1) / 2, y: at.y + (size - 1) / 2, size, flesh: !entry.data.object && !entry.data.summoned} : undefined;
-    });
-    const shown = at => !zoneSeen || zoneSeen[Math.floor(at.y) * map.width + Math.floor(at.x)], middle = at => [at.x + .5, at.y + .5];
+    const pictures = strikePictures(events, struckAt);
+    const shown = at => !zoneSeen || zoneSeen[Math.floor(at.y) * map.width + Math.floor(at.x)];
     return row => {
       for (const {from, to, ...look} of pictures(row))
         if (to && shown(to) && (!from || shown(from))) scene.burst({...look, to: middle(to), from: middle(from || to)});
     };
   }
+
+  // The marks a fight has left before this page opened it.
+  function recall(events) { scene.mark(traces(events, struckAt).map(({from, to, mark}) => ({mark, to: middle(to), from: middle(from || to)}))); }
 
   function setDraft(builder) {
     draftSvg.replaceChildren();
@@ -1308,7 +1313,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   measure();
   applyView();
   return {
-    element: board, viewport, setMap, setTokens, setRoofView, closeHoverCard, setZones, setRulesOverlay, setMovementExplanation, animateMove, setHighlights, setFog, setLight, setRemembered, showTip, hideTip, zonesAt, blockersAt, thingAt, strikes, glide, floatText, setDraft,
+    element: board, viewport, setMap, setTokens, setRoofView, closeHoverCard, setZones, setRulesOverlay, setMovementExplanation, animateMove, recall, setHighlights, setFog, setLight, setRemembered, showTip, hideTip, zonesAt, blockersAt, thingAt, strikes, glide, floatText, setDraft,
     wipe: scene.wipe, firstMap: scene.first, zoomBy, fit, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
     tokenNode: id => tokens.get(id)?.node,
   };

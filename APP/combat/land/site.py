@@ -135,7 +135,8 @@ class Site:
         return True
 
     def light(self, x, y, bright, color):
-        if any(l["color"] == color and l["bright_ft"] >= bright and math.dist((l["x"], l["y"]), (x, y)) < 3 for l in self.lights):   # a row of stoves is one light
+        near = 7 if bright <= 5 else 3   # a row of stoves is one light, and of a field of small crystals only some shine
+        if any(l["color"] == color and l["bright_ft"] >= bright and math.dist((l["x"], l["y"]), (x, y)) < near for l in self.lights):
             return
         self.lights.append({"x": int(min(self.w - 1, max(0, x))), "y": int(min(self.h - 1, max(0, y))), "bright_ft": bright, "dim_ft": bright * 2, "color": color, "name": "Light"})
 

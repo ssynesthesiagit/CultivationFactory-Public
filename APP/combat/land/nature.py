@@ -172,6 +172,25 @@ def chambers(s, gap=0.):
     return spots, links, rows
 
 
+def galleries(s):
+    """A mine: two long galleries, the hall of the shaft between them, and straight cross cuts. As `chambers` gives them."""
+    rng, w, h = s.rng, s.w, s.h
+    count, small = {32: 2, 44: 3}.get(w, 4), lambda: rng.uniform(1.4, 1.8)
+    spots = [[5.8, h * rng.uniform(.44, .56), 4.4, 3.6], [w - 5.8, h * rng.uniform(.44, .56), 4.4, 3.6]]
+    rows = ([], [], [])
+    for row, y in ((0, max(3.6, h * .14)), (1, h - max(3.6, h * .14))):
+        for k in range(count):
+            rows[row].append(len(spots))
+            spots.append([w * (.22 + .56 * k / (count - 1)) + rng.uniform(-1.5, 1.5), y + rng.uniform(-.5, .5), small(), small()])
+    links = [pair for row in rows[:2] for pair in zip([0, *row], [*row, 1])]
+    rows[2].append(len(spots))
+    spots.append([w / 2 + rng.uniform(-2, 2), h / 2, *(max(3.4, side * rng.uniform(.11, .13)) for side in (w, h * 1.2))])
+    links += [(rows[2][0], j) for j in (rng.choice(rows[0]), rng.choice(rows[1]), 0, 1)]
+    if count > 2:   # cross cuts from one gallery to the other
+        links += [(rows[0][k], rows[1][k]) for k in (0, -1)]
+    return spots, links, rows
+
+
 def trails(s, reach):
     """Ways that do not simply go round the middle: two that cross in a clearing, or one that winds and one that cuts
     through. The heart of the place lies in a clearing of its own beside them."""
@@ -202,7 +221,8 @@ def between(s, a, b, sway=1.6):
 def cave(s):
     """Chambers joined by passages; the rock around them is one mass that ends where the map ends."""
     rng, plan, noise = s.rng, s.plan, s.noise
-    spots, links, rows = chambers(s)
+    spots, links, rows = galleries(s) if s.place.get("rails") else chambers(s)
+    width, sway, uneven = s.place.get("tunnels", ((2., 2.7), 1.6, 2.4))
     liquid = s.place.get("liquid", "water")
     great = s.h > 28 and rng.random() < s.place.get("lake", 0)   # one wide cavern with a lake, the ways lead round it
     for i in (0, 1):
@@ -211,9 +231,11 @@ def cave(s):
     tunnels = []
     for a, b in links:
         if not great or a not in rows[2]:
-            line = between(s, spots[a], spots[b])
-            tunnels.append((line, rng.uniform(2., 2.7)))
-            if a not in rows[2]:
+            line = between(s, spots[a], spots[b], sway)
+            tunnels.append((line, rng.uniform(*width)))
+            if a in rows[2]:   # a chamber may hold what it likes, the passage to it stays free
+                line = [p for p in line if math.dist(p, spots[a][:2]) > max(spots[a][2:])]
+            if len(line) > 1:
                 s.lane(line, 2.8)
     s.begin(3.1)
     if great:
@@ -232,7 +254,7 @@ def cave(s):
         half = 1.9 if plan["water"] == "river" else .8
         course = wander((x + rng.uniform(-3, 3), -2), (x + rng.uniform(-3, 3), s.h + 2), 2.4, rng, step=1.)
         tunnels.append(([p for p in course if 3.5 < p[1] < s.h - 3.5], half + 1.5))
-    rough = lambda x, y: (noise.at(x, y, 3.2) - .5) * 2.4
+    rough = lambda x, y: (noise.at(x, y, 3.2) - .5) * uneven
     edge = lambda x, y: min(x - .7, s.w - .7 - x, y - .7, s.h - .7 - y, solid_at(x, y) + rough(x, y))
     loops = trace(edge, s.w, s.h, 1.)
     hall, isles = loops[0][0], [loop for loop, hole in loops if hole and len(loop) > 5]
@@ -270,7 +292,7 @@ def cave(s):
         if spot:
             corner(s, plan["clutter"][k % len(plan["clutter"])], *spot, 1.8)
     if s.place.get("rails"):
-        for line in s.lanes[:2] + s.lanes[-1:]:
+        for line in s.lanes[:len(rows[0]) + 1] + s.lanes[-1:]:
             track(s, line)
     for loop in [hall, *isles]:
         feet(s, loop, s.place["rocks"], .8)

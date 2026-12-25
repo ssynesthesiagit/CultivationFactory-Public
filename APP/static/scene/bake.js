@@ -17,8 +17,9 @@ float noise(vec2 p){ return texture(uNoise,p).r; }
 // Fine detail steps back behind its own blurred self, so creatures and effects stand out from the ground.
 vec3 calm(vec3 c, vec3 wide, float k){ return wide+(c-wide)*k; }
 // A picture without visible repeats: three randomly shifted and turned copies, blended where their relief is highest.
-void tile(int layer, vec2 p, float span, bool hex, out vec3 c, out vec3 r){
-  vec2 dx=dFdx(p), dy=dFdy(p); float wide=log2(float(textureSize(uDiff,0).x)*(hex?1.1:.42)/span);
+// px: how much ground one pixel covers. A pixel's neighbours may have left this layer out, so no differences between them here.
+void tile(int layer, vec2 p, float px, float span, bool hex, out vec3 c, out vec3 r){
+  vec2 dx=vec2(px/span,0.), dy=dx.yx; float wide=log2(float(textureSize(uDiff,0).x)*(hex?1.1:.42)/span);
   if(!hex){ c=calm(textureGrad(uDiff,vec3(p,layer),dx,dy).rgb,textureLod(uDiff,vec3(p,layer),wide).rgb,.52); r=calm(textureGrad(uRelief,vec3(p,layer),dx,dy).rgb,vec3(.5),.72); return; }
   vec2 s=mat2(1.,0.,-.57735,1.1547)*p*2.6; vec2 b=floor(s); vec3 t=vec3(fract(s),0.); t.z=1.-t.x-t.y;
   vec2 v[3]; vec3 w;
@@ -31,18 +32,19 @@ void tile(int layer, vec2 p, float span, bool hex, out vec3 c, out vec3 r){
   vec3 k=pow(w,vec3(4.))*(.25+vec3(rs[0].z,rs[1].z,rs[2].z)); k=pow(k,vec3(1.6)); k/=k.x+k.y+k.z;
   c=calm(cs[0]*k.x+cs[1]*k.y+cs[2]*k.z,soft,.46); r=calm(rs[0]*k.x+rs[1]*k.y+rs[2]*k.z,vec3(.5),.55);
 }
+vec2 stray(vec2 p){ return (vec2(noise(p*.11),noise(p*.11+.5))-.5)*4.2+(vec2(noise(p*.43+.7),noise(p*.43+.2))-.5)*1.5; }   // borders wander
 float mask(int i, vec2 p){ return texture(uMask,vec3((p+2.)/(uSize+4.),i)).r; }
 void main(){
-  vec3 c, r; tile(uTex[0], at/uSpan[0], uSpan[0], uHex[0]>0., c, r); c*=uTint[0];
+  vec3 c, r; float px=length(dFdx(at)); tile(uTex[0], at/uSpan[0], px, uSpan[0], uHex[0]>0., c, r); c*=uTint[0];
   float n1=noise(at*.11), n2=noise(at*.031+.3), n3=noise(at*.43+.7), wet=0.;
   vec2 lip=vec2(0.);
-  float water=uKind[0]==1?1.:0., wm=water, ice=uKind[0]==2?1.:0., im=ice; vec2 stray=(vec2(n1,noise(at*.11+.5))-.5)*4.2+(vec2(n3,noise(at*.43+.2))-.5)*1.5;   // borders wander
+  float water=uKind[0]==1?1.:0., wm=water, ice=uKind[0]==2?1.:0., im=ice;
+  const vec2 E=vec2(.02,0.); vec2 to=stray(at), toX=stray(at+E), toY=stray(at+E.yx);
   for(int i=1;i<uCount;i++){
-    float e=uEdge[i], m=mask(i,at+stray*e); if(m<.004) continue;
-    vec3 c2, r2; tile(uTex[i], at/uSpan[i], uSpan[i], uHex[i]>0., c2, r2); c2*=uTint[i];
+    float e=uEdge[i], m=mask(i,at+to*e); if(m<.004) continue;
+    vec3 c2, r2; tile(uTex[i], at/uSpan[i], px, uSpan[i], uHex[i]>0., c2, r2); c2*=uTint[i];
     float k=m-.5+(noise(at*1.3)-.5)*.5*e+(r2.z-r.z)*(e>.3?.7:.12), soft=.03+e*.13; k=smoothstep(-soft,soft,k);
-    vec2 g=vec2(dFdx(m),-dFdy(m))/max(length(dFdx(at)),1e-5);   // the rim of a path or bed is a small slope
-    lip+=g*uSink[i]*4.;
+    lip+=vec2(mask(i,at+E+toX*e)-m,m-mask(i,at+E.yx+toY*e))/E.x*uSink[i]*4.;   // the rim of a path or bed is a small slope
     c=mix(c,c2,k); r=mix(r,r2,k);
     water=mix(water,uKind[i]==1?1.:0.,k); wm=uKind[i]==1?max(wm,m):wm*(1.-k);
     ice=mix(ice,uKind[i]==2?1.:0.,k); im=uKind[i]==2?max(im,m):im*(1.-k);
@@ -100,7 +102,8 @@ in vec2 uv; in vec2 at; out vec4 o; uniform sampler2D uPic, uSurf; uniform vec2 
 void main(){ if(texture(uPic,uv).a<.35) discard; float h=uRise.x+texture(uSurf,uv).b*uRise.y;
   o=uCanopy>0.?vec4(0.,h,0.,1.):vec4(h,0.,0.,1.); }`;
 
-// 3. Light: sun from the upper left, shadows by walking towards it through the height map, darker corners, warm and cool tones.
+// 3. Light: sun from the upper left, shadows by walking towards it through the height map (its exact
+// heights: blended at the rim of a roof they would be a thin fence of their own), darker corners, warm and cool tones.
 export const LIGHT = `#version 300 es
 precision highp float;
 in vec2 at; out vec4 o; uniform vec2 uSize; uniform sampler2D uColor, uNormal, uHeight, uNoise, uHouse;
@@ -113,7 +116,7 @@ void main(){
   const int N=128; float far=uCanopy>0.?3.2:7.5;
   for(int i=0;i<N;i++){
     float t=(float(i)+grain)/float(N); t=t*t*far+.02; vec2 q=(at+to*t)/uSize; if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) break;
-    vec2 k=textureLod(uHeight,q,0.).rg; float z=h+t*uSlope, soft=.05+t*.16;
+    vec2 k=texelFetch(uHeight,ivec2(q*vec2(textureSize(uHeight,0))),0).rg; float z=h+t*uSlope, soft=.05+t*.16;
     float hit=smoothstep(-soft,soft*.35,k.r-z);
     hit=max(hit,smoothstep(-soft,soft*.35,k.g-z)*(uCanopy>0.?1.:smoothstep(.36,.5,z/max(k.g,.01))));
     lit=min(lit,1.-hit);

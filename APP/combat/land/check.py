@@ -197,17 +197,20 @@ def mend(doc, starts, rng, place, rounds=6):
         if "sight lines too blocked" in wrong:
             away.update(i for i in study.stands if rng.random() < .2)
         extra = []
+        shut = study.shut | study.deep | r["_"]["_ways"]
         if "sight lines too open" in wrong:
             extra += [("tall", rng.choice(r["_"]["_ground"])) for _ in range(study.w * study.h // 90)]
         for k, count in enumerate(r["cover"]):
             if count < 6 or count * 4 + 8 < max(r["cover"]):
-                extra += [("low", (homes[k][0] + (1 if k == 0 else -1) * rng.uniform(3, 6), homes[k][1] + rng.uniform(-5, 5))) for _ in range(5)]
+                x, y = homes[k]
+                room = [(u, v) for u in range(1, study.w - 1) for v in range(1, study.h - 1) if (u, v) not in shut and 3 <= max(abs(u - x), abs(v - y)) and math.dist((u, v), (x, y)) <= REACH - 1]
+                extra += [("low", c) for c in rng.sample(room, min(5, len(room)))]
         doc["props"] = [p for i, p in enumerate(doc["props"]) if i not in away]
         moved += len(away)
         walked = {tuple(c) for side in sides for c in side}
         for kind, (x, y) in extra:
             c = int(x), int(y)
-            if not (1 <= x < study.w - 1 and 1 <= y < study.h - 1) or c in study.shut | study.deep | r["_"]["_ways"] or any(max(abs(c[0] - u), abs(c[1] - v)) < 3 for u, v in (homes if kind == "low" else walked)):
+            if not (1 <= x < study.w - 1 and 1 <= y < study.h - 1) or c in shut or any(max(abs(c[0] - u), abs(c[1] - v)) < 3 for u, v in ([] if kind == "low" else walked)):
                 continue
             name = rng.choice(place.get("cover", {}).get(kind) or DATA["cover"][kind].get(place["layout"], DATA["cover"][kind]["wild"]))
             doc["props"].append({"id": name, "x": c[0] + .5, "y": c[1] + .5, "rot": rng.choice((0, 90, 180, 270)), "scale": 1, "variant": rng.randrange(9)})

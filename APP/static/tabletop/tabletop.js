@@ -484,6 +484,7 @@ async function loadMatch(matchId) {
     const first = state.presentation.initiative_order?.map(actorById).filter(Boolean).map(actor => actor.display_name).join(", ");
     appendTableLine(`Fight started on ${state.presentation.battlefield.display_name}. Initiative: ${first || "—"}.`);
     appendFeed(everything.events);
+    board.recall(everything.events);
     if (pickerSelection) openViewerPicker(pickerSelection);
     app.loadingMatch = null;
     // With nobody chosen yet the question waits: choosing fighters asks it (applyViewerChange).
