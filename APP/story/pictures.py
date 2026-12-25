@@ -18,25 +18,27 @@ APART = 4  # so many passages at least from one picture to the next
 ALWAYS = ("open", "vow", "cross")  # a life begins, qi wakes, a new land: these are painted without asking whether
 WORTH = """You choose which moments of a story get a picture. Few do: the first sight of somebody or of a place that one would remember, something strange to behold, the end of a fight, a breakthrough, a farewell. \
 Talk, bargaining, walking, waiting, sleep and small tricks get NO.
-For a picture, name who is in it: one or two of the people listed, or nobody if it shows a place. Then say in one or two sentences what one sees, for a painter who knows neither the story nor its names: \
-who does what, in what place, with what around them, in what light. Call those you have named by their names, and say of anybody else what they look like. Only what the eye sees, no sounds, no thoughts, no speech and no writing. Everybody is dressed.
+For a picture, name who is in it: the one or two of the people listed who matter most, never three, or nobody if it shows a place. Then say in one to three sentences what one sees, for a painter who knows neither the story nor its names: \
+who does what, in what place, with what around them, in what light. Call those one or two by their names, and nobody else. If others are there as well, say without a name how their hair and clothes differ from those; if not, say that nobody else is there. Only what the eye sees, no sounds, no thoughts, no speech and no writing. Everybody is dressed.
 
 """
 ASKED = "People: {}\nPassage: {}\nAnswer:"
 SHOWN = (
-    ("Lu Shan (you), Aunt Fen", "Aunt Fen counts the coins twice and pushes one back. \"This one is lead,\" she says. You put another one down.", "NO"),
-    ("Lu Shan (you), Old Bei", "The cave opens, and Old Bei holds up the lamp. The whole hall is full of umbrellas, thousands, all open, all hanging in the air a hand above the water. Nothing holds them. One turns slowly.",
-     "PICTURE | Lu Shan, Old Bei | Lu Shan stares upward at the edge of black water in a huge cave, and Old Bei beside him holds up a lamp. Thousands of open paper umbrellas float in the dark air above the water, lit warm from below."),
-    ("Shen Lan (you)", "You walk until noon. The road is dry, and there is nobody on it but a man with a goat, who nods.", "NO"),
-    ("Shen Lan (you), Ferryman Gu", "You climb out of the river on hands and knees. Behind you the ferry is burning down to the water, and Ferryman Gu stands in it up to the waist and salutes.",
-     "PICTURE | Shen Lan, Ferryman Gu | Shen Lan kneels soaked on a muddy river bank at night and looks back. Behind her a wooden ferry burns on the water, and Ferryman Gu stands beside it up to the waist with one hand raised in salute."),
-    ("Kuang Ren (you), Sister Mo", "\"No,\" says Sister Mo. \"Ask me again after the harvest.\" She goes on shelling beans.", "NO"),
-    ("Kuang Ren (you)", "◇ Dawn, the Upper Gate\n\nThe gate is as high as a pine and has no wall beside it. Snow lies on one side of it, and on the other side it is summer.",
+    ("Lu Shan (you, a man), Aunt Fen", "Aunt Fen counts the coins twice and pushes one back. \"This one is lead,\" she says. You put another one down.", "NO"),
+    ("Lu Shan (you, a man), Old Bei", "The cave opens, and Old Bei holds up the lamp. The whole hall is full of umbrellas, thousands, all open, all hanging in the air a hand above the water. Nothing holds them. One turns slowly.",
+     "PICTURE | Lu Shan, Old Bei | Lu Shan stares upward at the edge of black water in a huge cave, and Old Bei beside him holds up a lamp. Thousands of open paper umbrellas float in the dark air above the water, lit warm from below. Nobody else is there."),
+    ("Shen Lan (you, a woman)", "You walk until noon. The road is dry, and there is nobody on it but a man with a goat, who nods.", "NO"),
+    ("Shen Lan (you, a woman), Ferryman Gu", "You climb out of the river on hands and knees. Behind you the ferry is burning down to the water, and Ferryman Gu stands in it up to the waist and salutes.",
+     "PICTURE | Shen Lan, Ferryman Gu | Shen Lan kneels soaked on a muddy river bank at night and looks back. Behind her a wooden ferry burns on the water, and Ferryman Gu stands beside it up to the waist with one hand raised in salute. Nobody else is there."),
+    ("Shen Lan (you, a woman), Warden Hu", "The bell stops. Forty people in the yard go down on their knees at once, and only you are still standing. Warden Hu puts down his brush and looks at you for the first time.",
+     "PICTURE | Shen Lan, Warden Hu | Shen Lan stands alone in a wide stone yard in grey morning light, and Warden Hu looks up at her from a writing table. Around them kneel forty people with shaved heads in plain undyed smocks, their faces to the ground."),
+    ("Kuang Ren (you, a man), Sister Mo", "\"No,\" says Sister Mo. \"Ask me again after the harvest.\" She goes on shelling beans.", "NO"),
+    ("Kuang Ren (you, a man)", "◇ Dawn, the Upper Gate\n\nThe gate is as high as a pine and has no wall beside it. Snow lies on one side of it, and on the other side it is summer.",
      "PICTURE | nobody | A single red gate as tall as a pine tree stands alone on a mountain ridge at dawn, with no wall beside it. On its left lies deep snow, on its right green summer grass with flowers."),
 )
 JUDGE = WORTH + "\n\n".join(f"{ASKED.format(people, passage)} {answer}" for people, passage, answer in SHOWN)
 SEEN = r'"PICTURE | " ("nobody" | who (", " who)?) " | " [A-Z] [^|"\n]{{60,360}} "."' "\nwho ::= {}"
-LOOKS = """You describe the people of a story for a painter who will paint them often, in other places and on other days. One sentence of 25 to 40 words: man, woman or what else they are, about how old, build, face, hair, and the clothes from collar to boots with their colours, as people wore them in that land. \
+LOOKS = """You describe the people of a story for a painter who will paint them often, in other places and on other days. One sentence of 25 to 40 words: man, woman or what else they are, about how old, build, face, hair, and the clothes from collar to boots with their colours, as people wore them in that land. Skin is fair, tan, brown or dark. \
 Keep to what is told of their looks, and choose the rest yourself so that they are easy to know again. What they were doing when somebody saw them does not belong in it, and neither do their name and the place.
 
 Land: old Japan
@@ -50,6 +52,7 @@ Told: the boy from the well
 twelve, wet to the knees, holds out a bucket
 A man.
 Answer: A boy of twelve, thin and long-legged, with big ears, a chipped front tooth and black curls, in a buttoned white cotton tunic, a faded red sash, wide brown trousers and worn leather sandals."""
+SEX = {"f": "A woman", "m": "A man"}
 PORTRAIT = "Solo, full body, standing, whole figure visible from head to feet, plain pale background. {}"
 
 
@@ -59,7 +62,7 @@ def moment(scene, kind: str, passage: str, ask) -> dict | None:
         return None
     people = {one["name"]: one for one in [*scene.living, *scene.people()]}
     shape = SEEN.format(" | ".join(json.dumps(name, ensure_ascii=False) for name in people))
-    listed = ", ".join(name + " (you)" * (one is scene.actor) for name, one in people.items())
+    listed = ", ".join(f"{name} (you, {SEX[one['data']['lean']].lower()})" if one is scene.actor else name for name, one in people.items())
     answer = ask(JUDGE, ASKED.format(listed, passage), "root ::= " + '"NO" | ' * (kind not in ALWAYS) + shape)
     if answer == "NO":
         return None
@@ -75,7 +78,7 @@ def portrait(scene, one: dict, folder: Path, ask) -> tuple[Path, str]:
     if drawn := one["kind"] == "player" and scene.world.bodies.drawn(one):
         return drawn
     if "looks" not in data:
-        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], {"f": "A woman.", "m": "A man."}.get(data.get("lean")), data.get("who"), WORN["backgrounds"].get(re.sub(r"\W+", "_", data.get("background", "").lower()))]
+        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"{SEX[data['lean']]}." if "lean" in data else None, data.get("who"), WORN["backgrounds"].get(re.sub(r"\W+", "_", data.get("background", "").lower()))]
         data["looks"] = ask(LOOKS, "\n".join(filter(None, told)) + "\nAnswer:", r'root ::= [A-Z] [^"\n]{80,320} "."')
         with scene.world.saving():
             scene.world.change(one["id"], data=data)

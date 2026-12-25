@@ -5,7 +5,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import mortal, pace
+from . import great, mortal, pace
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -30,7 +30,7 @@ def page(scene) -> str:
 
 def meant(scene) -> dict:
     """What the player's own words can mean, for standing.meant."""
-    return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(way)) for title, way in every(scene).items()}
+    return {title: ("cross", f"{mortal.region(way['to'])['name']} {mortal.region(way['to'])['native']} ship sail sea caravan sledge passage", _worth(way)) for title, way in every(scene).items()} if not great.busy(scene) else {}
 
 
 def view(scene) -> list[dict]:

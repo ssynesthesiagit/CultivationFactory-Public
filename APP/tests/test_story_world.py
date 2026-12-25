@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, book, dao, days, fight, gm, great, ground, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
+from story import arts, book, dao, days, fight, gm, great, ground, halls, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -353,7 +353,7 @@ def test_a_moment_worth_it_is_painted_and_whoever_comes_back_looks_the_same(play
     assert painted == [("Solo, full body, standing, whole figure visible from head to feet, plain pale background. Bent, in blue.", []), ("Solo, full body, standing, whole figure visible from head to feet, plain pale background. Thin, in grey.", []),
                        ("the person on the left bars a gate with a broom, and the person on the right looks up at the person on the left.", [str(mo["id"]), str(me["id"])])]
     line = seen["pictures"]["lines"][0]
-    assert mo["face"] and seen["you"]["face"] and next(one for one in seen["lines"] if one["id"] == line)["data"]["picture"] and f"{me['name']} (you), Granny Mo" in play.asked[-3]
+    assert mo["face"] and seen["you"]["face"] and next(one for one in seen["lines"] if one["id"] == line)["data"]["picture"] and f"{me['name']} (you, {pictures.SEX[me['data']['lean']].lower()}), Granny Mo" in play.asked[-3]
     play.act(who, "She sweeps.", "TIME | 5 minutes")  # so soon after a picture, nobody asks about another
     card[0] = None  # somebody plays on the card: the story goes on without a picture
     assert play.act(who, "She burns the broom.", "TIME | 5 minutes", "PICTURE | Granny Mo | Granny Mo holds a burning broom.")["pictures"]["lines"] == [line]
@@ -709,6 +709,7 @@ def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
     who, world = disciple(play)
     far = {one["title"]: one for one in play.game.view(who["party"], who["player"])["roads"]}
     near, beyond = far["The Reed Sea"], far["The Nine Fallen Halls"]
+    play.act(who, "You wade in.", f"TIME | 1 minute\nGO | {beyond['title']} | mud and a door")  # a passage may take them there by its own word, and the place is the same one
     assert (near["hard"], near["harm"], near["grade"], beyond["hard"], beyond["harm"], beyond["grade"]) == (13, "", "Spiritual", 47, "12d4", "Sovereign")
     start, fell = world.now, iter([20, 1, 20, 1, 20])
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: next(fell, 10) if high == 20 else low)
@@ -729,6 +730,7 @@ def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
     seen = play.act(who, "You come to with it in your hand.", "Home.", "TIME | 1 hour", "now in your hand | YOU", kind="cling")  # by whatever name: nobody has said its own
     assert world.thing(find)["holder"] == who["player"] and "errand" not in seen["you"]
     assert (world.now, seen["place"]["name"]) == (start + 16 * 1440 + 720, mortal.region("empire")["standing"]["disciple"]["at"]) and seen["you"]["hp"] == seen["you"]["max_hp"]
+    assert play.act(who, "A door.", "TIME | 1 minute\nGO | The Halls | lamps")["place"]["name"] == "The Halls"  # a part of a far name is another place
 
 
 def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play, monkeypatch):
@@ -1186,6 +1188,56 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     seen = play.act(who, "They laugh.", "TIME | 1 minute", text=f"I bet twenty on {names[0]}.")  # nothing to lay, so there is no bet to ask about
     assert seen["lines"][-1]["text"] == "They laugh." and seen["you"]["coin"] == 5
     assert not play.act(who, "The street.", "TIME | 1 minute\nGO | Kiln Street | wet | Baizha")["fight"]  # and it goes on without them
+
+
+def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    assert all(len(halls.every(land)) == 10 * (land == "yamato") and all(one["dao"] in dao.aspects() for one in halls.every(land).values()) for land in mortal.LANDS)
+    who, world = disciple(play)
+    play.act(who, "Grey water.", "TIME | 1 hour", "What was before.", kind="cross", text=mortal.region("empire")["crossings"]["yamato"]["title"])
+    my, home, day = world.thing(who["player"])["name"], mortal.region("yamato")["standing"]["sectless"]["at"], lambda: world.now // 1440
+    hall = lambda seen, title: next(one for one in seen["halls"] if one["title"] == title)
+    fights = lambda said: (play.act(who, said, "TIME | 2 days", kind="fight", text=""), play.asked[-2])
+
+    for name in ("The Hall", "The Third Cup"):  # a passage has taken them there by its own word: neither is a school yet, and the map still opens
+        assert not hall(play.act(who, "A door.", f"TIME | 1 minute\nGO | {name} | a low room"), "The Hall of Wet Feet")["shut"]
+    world.bodies.goes["won"] = 1  # a bout is fought as soon as it is certain, long before the player looks at it
+    start, seen = day(), play.act(who, "Vats.", "TIME | 1 hour", text="I walk to The Third Cup and ask for the board")
+    master = world.named("Brewer Denzo", "person")
+    pupil = world.named(seen["fight"]["names"][1], "person")
+    assert seen["place"]["name"] == "The Third Cup" and day() == start + 2 and pupil["place"] == master["place"] == seen["place"]["id"] and hall(seen, "The Third Cup")["now"] == 1
+    assert (master["data"]["level"], pupil["data"]["level"], master["data"]["dao"]) == (2, 1, "Way of the Drunken Master") and "a whole realm above" in hall(seen, "The Widows' School")["shut"]
+    assert play.act(who, "They bow.", "TIME | 1 minute", text="I bow and look around.")["fight"] == seen["fight"] and "Nobody strikes in this passage" in play.asked[-2]
+    seen, told = fights("Down, and home.")
+    assert not seen["fight"] and seen["place"]["name"] == home and day() == start + 4 and "cuts a short bar into it" in told and "short bar" in str(world.notes(who["player"], "fact", 9))
+    assert "come a level further" in hall(seen, "The Third Cup")["shut"] and seen["you"]["hp"] == seen["you"]["max_hp"]
+
+    world.bodies.goes["won"] = 0
+    play.act(who, "Mud.", "TIME | 1 hour", kind="hall", text="The Hall of Wet Feet")
+    seen, told = fights("The pupil is down.")
+    assert seen["fight"]["names"][1] == "Shallow Jinpachi" and hall(seen, "The Hall of Wet Feet")["now"] == 2 and "The water has come up by a hand" in told
+    seen, told = fights("The master is down.")
+    assert not seen["fight"] and hall(seen, "The Hall of Wet Feet")["now"] == 3 and seen["place"]["name"] == "The Hall of Wet Feet" and "holds it out to" in told
+    seen = play.act(who, "Barnacles.", "TIME | 1 hour", text="Take the signboard? I do.")
+    assert seen["place"]["name"] == home and "The signboard of The Hall of Wet Feet" in {one["name"] for one in seen["you"]["items"]} and hall(seen, "The Hall of Wet Feet")["shut"] == "You have its signboard."
+    assert world.bond(world.named("Shallow Jinpachi")["id"], who["player"]) < 0
+    play.act(who, "Rain.", "TIME | 1 minute")
+    assert "having carried off the signboard of The Hall of Wet Feet" in play.asked[-2]
+
+    play.act(who, "Sawdust.", "TIME | 1 hour", kind="hall", text="The Carpenter's Floor")
+    fights("Through a wall."), fights("Through another.")
+    seen = play.act(who, "Two knuckles.", "TIME | 1 hour", text="Hand the signboard back? I do.")
+    lesson = halls.every("yamato")["The Carpenter's Floor"]["lesson"]
+    assert seen["place"]["name"] == home and lesson in play.asked[-2] and seen["arts"]["lesson"] == lesson and "owe you" in hall(seen, "The Carpenter's Floor")["shut"]
+    assert world.thing(world.named("The signboard of The Carpenter's Floor", "item")["holder"])["name"] == halls.every("yamato")["The Carpenter's Floor"]["master"]
+    start, _ = day(), monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "It comes.", "TIME | 3 weeks", kind="practise", text=seen["arts"]["open"][0]["name"])
+    assert day() == start + 1 and lesson in play.asked[-2] and not seen["arts"]["lesson"]
+
+    seen = play.act(who, "Embers.", "TIME | 1 hour", kind="hall", text="The Charcoal Yard")
+    seen = play.act(who, "The day goes by.", "TIME | 1 day", text="I sit down by the kilns and do nothing.")
+    assert not seen["fight"] and seen["place"]["name"] == home and "gone on without" in str(seen["lines"][-3:]) and not hall(seen, "The Charcoal Yard")["shut"]
 
 
 def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, monkeypatch):

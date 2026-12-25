@@ -183,7 +183,7 @@ def _way(kind: str, one: dict) -> tuple[str, str, str]:
 def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     """The errand that the player's own words take on, or what they buy or sell, or whatever ``more`` there is: the kind of turn it is, and its name.
     Told as a story alone, nothing would come of it."""
-    kind, every = of(scene), {}
+    kind, every = None if "hall" in scene.actor["data"] else of(scene), {}
     if scene.actor["data"].get("errand"):
         return None
     if at_home := kind and home(scene):
@@ -194,8 +194,8 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _half(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and", "with", "for", "from", "who", "that", "into", "until"}
-    if kind:  # with a gate and a bell around every corner, one word of a long name does not mean a journey of two weeks
-        every |= {road["title"]: ("errand", road["title"], f"{roads.away(road)} away") for road in roads.every(scene.land["key"]).values() if 2 * len(said & (name := set(re.findall(r"\w{3,}", road["title"].lower())) - {"the"})) >= len(name)}
+    if kind:
+        every |= {road["title"]: ("errand", road["title"], f"{roads.away(road)} away") for road in roads.every(scene.land["key"]).values() if roads.called(road["title"], words)}
     if not (every := {one: row for one, row in every.items() if said & set(re.findall(r"\w+", row[1].lower()))}):
         return None  # only what they have named can be meant, and "take" names nothing
     things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())

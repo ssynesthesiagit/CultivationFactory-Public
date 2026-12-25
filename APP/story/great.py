@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from . import days, mind, mortal, standing, treasures, war
+from . import days, halls, mind, mortal, standing, treasures, war
 from .world import DAY, HOUR, clock_label
 
 ROUNDS = 3  # of eight people, one is left
@@ -94,13 +94,13 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
 def busy(scene) -> dict | None:
     """What the character is in the middle of."""
     data = scene.actor["data"]
-    return data.get("ring") or data.get("war") or data.get("sale")
+    return data.get("ring") or data.get("war") or data.get("sale") or data.get("hall")
 
 
 def waits(scene) -> dict | None:
-    """The character whose next fight, in the ring or in a war, waits for them, whatever they and their friends do before it."""
+    """The character whose next fight, in the ring, in a war or in a school, waits for them, whatever they and their friends do before it."""
     whose = scene.party["data"].get("fight", {}).get("who")
-    return next((one for one in scene.players if one["id"] == whose and ("ring" in one["data"] or "war" in one["data"])), None)
+    return next((one for one in scene.players if one["id"] == whose and {"ring", "war", "hall"} & one["data"].keys()), None)
 
 
 # Who comes, and who leaves
@@ -266,6 +266,8 @@ def now(scene) -> str:
     one, world = waits(scene) or scene.actor, scene.world
     if "war" in one["data"]:
         return war.now(world, one)
+    if "hall" in one["data"]:
+        return halls.now(scene, one)
     if ring := one["data"].get("ring"):
         front, foe = (world.thing(each)["name"] for (each,) in scene.party["data"]["fight"]["sides"])
         return (WAITS if ring["front"] == one["id"] else STANDS).format(front=front, foe=foe, event=ring["event"], name=one["name"])
@@ -290,6 +292,7 @@ def after(scene) -> list[dict]:
 def _out(scene) -> list[dict]:
     if not (now := busy(scene) or scene.actor["data"].get("field")) or scene.place["id"] == now["at"] and scene.world.now < now["until"] and not scene.actor["state"]:
         return []
+    marks = []
     if "war" in scene.actor["data"]:
         war.ends(scene)
     if field := scene.actor["data"].pop("field", None):
@@ -300,9 +303,11 @@ def _out(scene) -> list[dict]:
         ring, last = scene.actor["data"].pop("ring"), scene.party["data"].pop("fight")["sides"][1][0]  # whoever wins, it is not somebody who is out already
         _part(scene, ring)
         days.takes(scene.world, scene.world.thing(last), ring["prize"], "bouts", _event(scene, "bouts"), scene.world.now)
+    elif "hall" in scene.actor["data"]:
+        halls.leaves(scene, marks)
     else:
         _part(scene, scene.actor["data"].pop("sale"))
-    return [{"type": "gone", "text": f"{now['event']} has gone on without {scene.actor['name']}"}]
+    return [{"type": "gone", "text": f"{now['event']} has gone on without {scene.actor['name']}"}, *marks]
 
 
 def view(scene) -> dict | None:
