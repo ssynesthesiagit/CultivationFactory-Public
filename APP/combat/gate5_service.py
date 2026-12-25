@@ -1057,8 +1057,9 @@ class CombatService:
         """The one place where a computer-played fighter chooses its next action; a player's answer finds the choice again."""
         from .read_queries import candidate_pass
         actor_id, engine = candidates[0].actor_id, session.engine
-        # A suggestion for a person is always as good as it can be.
-        skill = getattr(engine, "computer_skill", {}).get(actor_id) if getattr(engine, "typed_control_modes", {}).get(actor_id) == "LOCAL_AUTO" else None
+        # A summoned helper plays as well as whoever called it; a suggestion for a person is always as good as it can be.
+        who = engine.state.actors[actor_id].owner_id or actor_id
+        skill = getattr(engine, "computer_skill", {}).get(who) if getattr(engine, "typed_control_modes", {}).get(who) == "LOCAL_AUTO" else None
         key, name = self._state_key(session), ("local_choice", skill)
         chosen = self._derived_get(key, name) if key is not None else None
         if chosen is not None:

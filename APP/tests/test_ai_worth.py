@@ -99,6 +99,16 @@ def test_finishing_a_foe_beats_hurting_a_fresh_one(tmp_path):
     assert worth.harm(10, foe) > 2 * fresh
 
 
+def test_an_enemy_who_is_down_is_neither_an_aim_nor_a_danger(tmp_path):
+    # Without this a fighter goes on tripping and stunning somebody who has already fallen, and walks around them.
+    combat, _, session = fight(tmp_path, melee=True, foe_at=BESIDE)
+    session.engine.state.actors[FOE].current_hp = 0
+    context = context_for(combat, session)
+    worth, at_it = Worth(context), [c for c in context.legal_candidates if FOE in c.target_ids]
+    assert at_it and max(sum(worth.ability(c).values()) for c in at_it) <= 0
+    assert worth.here == 0
+
+
 def test_the_last_point_of_a_pool_is_dearer_than_the_one_before(tmp_path):
     combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at=FAR)
     worth = Worth(context_for(combat, session))
@@ -241,3 +251,8 @@ def test_a_fights_level_counts_for_the_computer_and_not_for_a_suggestion(tmp_pat
         session = combat._load_session(mid)
         combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))
     assert asked == [4, 1]
+    actor = session.engine.state.actors[OWNER]
+    actor.owner_id, session.engine.computer_skill = FOE, {FOE: 2}  # a helper plays as well as whoever called it
+    session.engine.typed_control_modes = {FOE: "LOCAL_AUTO"}
+    combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))
+    assert asked == [4, 1, 2]

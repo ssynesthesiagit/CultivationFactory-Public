@@ -3,6 +3,7 @@
 `jot` turns the decision context and the computer player's scores into a small record: who stands where, what may be done and what each of it is
 worth. Of hundreds of legal moves it keeps the decent ones (at most K). It reads nothing but the context, so a fighter never knows more than it may.
 """
+from ..ai_worth import Worth
 from ..relations import ALLY, ENEMY, relation
 
 K = 24
@@ -59,6 +60,26 @@ def _decent(ctx, scored, by, foes, pals):
     return kept
 
 
+def _own(ctx):
+    """What the fighter's own strikes are worth, and what it could do from where it stands: also while nobody is in reach."""
+    w = Worth(ctx)
+    if not w.enabled: return None
+    rows = [i for r in w.strikes.values() for i in r]
+    return {"s1": w.strongest["ACTION"], "s2": w.strongest["BONUS_ACTION"], "here": w.here_parts.get("reach", 0),
+            "range": max([5, *(i.get("range") or 5 for i in rows)]) // 5, "strong": max([1, *(i["damage"] for i in rows)])}
+
+
+def _blow(e):
+    p = e["payload"]; hp = int(p.get("hp_damage") or 0)
+    return e["sequence"], e.get("actor_id"), e["target_ids"][0], hp + int(p.get("temporary_hp_absorbed") or 0), e.get("source_definition_id"), int(p.get("hp_before") or 0), hp
+
+
+def _life(e):
+    """What else changed somebody's life: (number, whom, how much; None for struck down)."""
+    p = e["payload"]
+    return e["sequence"], e["target_ids"][0], None if e["event_type"] == "ENTITY_DEFEATED" else max(0, int(p.get("after") or 0) - int(p.get("before") or 0))
+
+
 def jot(ctx, record):
     """(the record, the place of the best scored move in it); one move only when there is nothing to choose."""
     by, arts = {c.candidate_id: c for c in ctx.legal_candidates}, ctx.tactics.get("actions", {})
@@ -67,12 +88,13 @@ def jot(ctx, record):
     foes, pals = ([a for a in ctx.actors if a.active and rel[a.entity_id] == side] for side in "EA")
     top, pol = record.scored_alternatives[0], ctx.policy
     settled = {p.component for p in top.components} & SETTLED and (top.total >= 900 or top.total <= -1000) or not foes or ctx.bystander
-    kept = [top] if settled else _decent(ctx, record.scored_alternatives, by, foes, pals)
+    settled = bool(settled); kept = [top] if settled else _decent(ctx, record.scored_alternatives, by, foes, pals)
     return {"r": ctx.round_number, "me": me.entity_id, "sv": ctx.state_version, "rel": rel,
             "actors": [(a.entity_id, a.team_id, a.owner_id is not None, a.primary_combatant, a.active, a.current_hp, a.maximum_hp, a.temporary_hp, a.armor_class, a.position.x, a.position.y, a.position.z,
                         a.speed_ft, a.movement_remaining_ft, a.action_available, a.bonus_action_available, a.reaction_available, a.conditions, a.concentration_source_id is not None) for a in ctx.actors],
             "res": me.resources, "max": ctx.tactics.get("maximums", {}), "foes": {r[0]: tuple(r[1:]) for r in ctx.tactics.get("foes", ())},
             "cands": [_row(by[s.candidate_id], s, arts.get(by[s.candidate_id].source_definition_id) or {}) for s in kept],
-            "pol": {"role": pol.role, "w": pol.weights, "tw": pol.tactic_weights or {}, "band": pol.preferred_range_bands_ft[0] if pol.preferred_range_bands_ft else (5, 30)},
-            "ev": [(e["sequence"], e.get("actor_id"), e["target_ids"][0], int(e["payload"].get("hp_damage") or 0) + int(e["payload"].get("temporary_hp_absorbed") or 0), e.get("source_definition_id"))
-                   for e in ctx.recent_events if e["event_type"] == "DAMAGE_COMMITTED" and e.get("target_ids")]}, kept.index(top)
+            "settled": settled, "own": None if settled else _own(ctx),
+            "pol": {"role": pol.role, "w": pol.weights, "sw": pol.stress_weights or {}, "tw": pol.tactic_weights or {}, "band": pol.preferred_range_bands_ft[0] if pol.preferred_range_bands_ft else (5, 30)},
+            "now": max([-1, *(e["sequence"] for e in ctx.recent_events)]), "ev": [_blow(e) for e in ctx.recent_events if e["event_type"] == "DAMAGE_COMMITTED" and e.get("target_ids")],
+            "life": [_life(e) for e in ctx.recent_events if e["event_type"] in ("HEALING_APPLIED", "HP_RESTORED", "ENTITY_DEFEATED") and e.get("target_ids")]}, kept.index(top)
