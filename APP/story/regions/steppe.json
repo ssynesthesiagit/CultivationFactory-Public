@@ -11,6 +11,7 @@
   "order": "host",
   "paths": {},
   "start": "The Stranger's Tent",
+  "starts": {"trial": "Climb the Grass Stair for the City That Walks. Whoever passes gets a blue sash, a place in the Colts' Wagon and a quarter share in a horse.", "road": "You are a loose one: you have qi, and no braid in your hair to say who would come if you were killed. You begin alone, out on the grass.", "town": "You sleep in the Stranger's Tent in Sixty Wheels and have no qi. People there know of a drum, a riverbed and a very large man who can wake it, and none of them needs a horse."},
   "gate": "Foot of the Grass Stair",
   "host": "Horse-Speaker Bayarma, a broad woman with a nose that was broken twice, who asks the horse first and the rider afterwards",
   "trial": [

@@ -1,5 +1,5 @@
 Where a life comes from, why it climbs and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody.
+A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not climb (against) is the same for all.
 
 ## Anybody
 home | Kamisaki, a rice village on Haikage land that eats barley
@@ -43,6 +43,12 @@ kin | Father, {man}, alive, has one eye and one story, and they do not agree wit
 kin | An older brother, {boy}, climbed the same stair two years ago. His sword is still in the rack at the foot of it. Father, {man}, alive, has forbidden anybody to look for it. Mother, {woman}, alive, has asked for it in secret.
 kin | There was a betrothal, with sake and both families, and the other one left in the night by boat. Father, {man}, and mother, {woman}, both alive, go out only after dark now. One sister, {girl}, younger, whose turn it would be next.
 kin | Grandmother, {woman}, alive, ninety, who did the raising with a bamboo spoon, both kinds. Parents dead in the same bad summer. No brothers, no sisters.
+against | Will not have anybody's line in the wrist.
+against | Has an old cut on the forearm that the House would ask about in the Skin Room.
+against | Sat among the others on the Slag Stair before dawn, and was the only one who got up again and went down.
+against | The House of Ash took a friend last year, and sent back the sword.
+against | Owes somebody who passed, and that somebody is waiting up there to be paid.
+against | Has heard the people who passed cough, in the bath, through two walls.
 
 ## Abandoned Orphan
 home | a toll bar on the Ridge Road, where the wardens raise what is left there

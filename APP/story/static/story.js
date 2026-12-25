@@ -60,8 +60,17 @@ async function showMasters() {
 
 // The threshold
 
+/** The ways to begin a life, and what the paper is called that each one carries. */
+const STARTS = {
+  trial: { name: "Take the trial", slip: "Trial candidate slip", seal: "准考", reason: "Reason for climbing", head: "You are born a mortal", text: "Nobody chooses where they are born." },
+  road: { name: "Wander", slip: "Road pass", seal: "路引", reason: "Reason for leaving", head: "You are on the road", text: "You never climbed for a sect. Some months ago a little qi came to you by another way, and nobody owns you." },
+  town: { name: "Find your own way", slip: "Lodging slip", seal: "投宿", reason: "Reason for coming", head: "You have a mat and a question", text: "You have no qi, and you will not climb for it. People in this town know of other ways, and none of them is allowed." },
+};
+const day = world => world.clock.split(",")[0];
+
 function threshold() {
   view = null;
+  const [fresh, known] = home.worlds, world = known || fresh;  // the first one is the world that nobody has been born in yet
   document.body.dataset.view = "threshold";
   document.querySelector("#rail-place").hidden = document.querySelector("#hours").hidden = true;
   const living = home.lives.filter(one => one.state !== "dead"), dead = home.lives.filter(one => one.state === "dead");
@@ -79,20 +88,21 @@ function threshold() {
       }, "danger"), button("Keep", () => line.replaceChildren(...whole))))];
     return line;
   };
-  /** A world to be born in, in one of its lands: whoever lives there already, or what people there talk about. */
-  const world = (one, land) => {
-    const mine = home.lives.filter(life => life.world === one.number && life.region === land), alive = mine.filter(life => life.state !== "dead").map(life => life.name);
-    return el("li", {}, el("div", {}, el("strong", {}, `The reign of ${one.reign}`), el("p", {}, `${one.clock}. ${one.season[land]}. `, alive.length ? `${new Intl.ListFormat("en").format(alive)} ${alive.length > 1 ? "live" : "lives"} here.` : mine.length ? "Yours are all dead here." : "None of yours has ever lived here."),
-      !mine.length && one.talk[land] && el("p", { className: "talk" }, one.talk[land])), button("Be born here", () => birth({ world: one, land }), mine.length || home.worlds.length === 1 ? "primary" : ""));
+  /** One land: who of yours lives there or what people talk about, and the ways to begin. */
+  const land = one => {
+    const here = living.filter(life => life.world === world.number && life.region === one.key).map(life => life.name);
+    return el("article", { className: "door" }, el("div", { className: `gate ${one.key}`, ariaHidden: "true" }),
+      el("div", { className: "door-text" }, el("h3", {}, `${one.name}, ${one.native}`), el("p", {}, one.line),
+        el("p", { className: "muted" }, here.length ? `${new Intl.ListFormat("en").format(here)} ${here.length > 1 ? "live" : "lives"} here.` : `${world.season[one.key]}. ${world.talk[one.key] || ""}`)),
+      el("ul", { className: "starts" }, Object.entries(STARTS).map(([start, { name }]) => el("li", {},
+        el("button", { type: "button", onclick: () => birth({ world, land: one.key, start }) }, el("strong", {}, name), el("span", {}, one.starts[start]))))));
   };
   page.replaceChildren(
     ...(living.length ? [el("section", { className: "lives" }, el("h1", {}, "Go on with a life"), el("ul", {}, living.map(life)))] : []),
     el("section", { className: "doors" },
       el(living.length ? "h2" : "h1", {}, living.length ? "Begin another" : "Where are you born?"),
-      el("div", { className: "door-row" },
-        home.regions.map(one => el("article", { className: "door" }, el("div", { className: `gate ${one.key}`, ariaHidden: "true" }),
-          el("div", { className: "door-text" }, el("h3", {}, `${one.name}, ${one.native}`), el("p", {}, one.line),
-            el("p", { className: "muted" }, `Its trial belongs to the ${one.sect}.`), el("ul", { className: "worlds" }, home.worlds.map(each => world(each, one.key)))))))),
+      el("p", { className: "muted" }, known ? `In the world you have been playing in: the reign of ${world.reign}, ${day(world)}. You can change to a new world on the next page.` : `In a new world: the reign of ${world.reign}, ${day(world)}.`),
+      el("div", { className: "door-row" }, home.regions.map(land))),
     ...(dead.length ? [el("section", { className: "lives the-dead" }, el("h2", {}, "The dead"), el("ul", {}, dead.map(life)))] : []));
   scrollTo(0, 0);
 }
@@ -104,33 +114,34 @@ const COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 }, POINTS = 
 const again = id => { location.hash = `again-${id}`; };
 
 /** One life, whose scores the player may buy anew. ``spent``: the scores already bought, kept when only the background changes. ``past``: the dead one whose soul wakes in it.
- * ``start``: "road" for a wanderer who never climbed, or the party to walk over to. ``drawn``: the life on the slip, if it is not a new one. ``who``: what the player has written about them. ``before``: the page as it was before the game master wrote on it. */
-async function birth({ world, land, background = "", spent = null, past = null, start = "", drawn = null, who = "", before = null }) {
+ * ``start``: one of STARTS, or the party to walk over to. ``drawn``: the life on the slip, if it is not a new one. ``who``: what the player has written about them. ``before``: the page as it was before the game master wrote on it. */
+async function birth({ world, land, background = "", spent = null, past = null, start = "trial", drawn = null, who = "", before = null }) {
   const slipped = drawn || await call(`/draw?region=${land}&world=${world.number}${background ? `&background=${encodeURIComponent(background)}` : ""}`);
   let { bought, rise, rises, ...life } = structuredClone(slipped);
   document.body.dataset.view = "birth";
-  const road = start === "road", anew = more => birth({ world, land, background: kinds.value, past, start: beside.value, who: own(), ...more });
+  const paper = STARTS[start] || STARTS.trial, anew = more => birth({ world, land, background: kinds.value, past, start: beside.value, who: own(), ...more });
   const name = el("input", { id: "name", value: life.name, maxLength: 40, autocomplete: "off", spellcheck: false });
   const beside = el("select", { id: "beside", onchange: async () => {
     await anew({ spent, drawn: { ...now(), bought, rise, rises }, who: told.value.trim(), before });
     page.querySelector("#beside").focus({ preventScroll: true });
-  } }, el("option", { value: "" }, past ? "Alone" : "At the trial"), !past && el("option", { value: "road", selected: road }, "On the road"),
+  } }, past ? el("option", { value: "trial" }, "Alone") : Object.entries(STARTS).map(([value, one]) => el("option", { value, selected: value === start }, one.name)),
     home.lives.filter(one => one.world === world.number && one.region === land && one.state !== "dead" && one.trial === "waiting").map(one => el("option", { value: one.party, selected: String(one.party) === start }, `Beside ${one.name}`)));
   const kinds = el("select", { id: "background", onchange: () => anew({ spent }) }, el("option", { value: "" }, "Any background"),
     home.backgrounds.map(one => el("option", { value: one, selected: one === background }, one)));
   const lands = el("select", { id: "land", onchange: event => anew({ spent, land: event.target.value }) }, home.regions.map(one => el("option", { value: one.key, selected: one.key === land }, one.name)));
+  const worlds = el("select", { id: "world", onchange: event => anew({ spent, world: home.worlds[event.target.value], start: STARTS[beside.value] ? beside.value : "trial" }) }, home.worlds.map((one, at) => el("option", { value: at, selected: one === world }, at ? `${one.reign}, ${day(one)}` : "A new world")));
   const sex = el("select", { id: "sex" }, [["f", "Woman"], ["m", "Man"]].map(([value, text]) => el("option", { value, selected: value === life.lean }, text)));
   const told = el("textarea", { id: "who", rows: 6, maxLength: 3000, value: who || life.who || "", placeholder: "Looks, temper, habits, history. A few words are enough.", oninput: () => { write.textContent = offer(); } });
   const untouched = () => before && told.value === life.who;
   const own = () => untouched() ? before.who : told.value.trim();  // what the game master wrote belongs to one slip only
   const offer = () => untouched() ? "Write it differently" : told.value.trim() ? "Let the game master fill it out" : "Let the game master write it";
-  const now = () => ({ ...life, name: name.value.trim() || life.name, lean: sex.value, road });
+  const now = () => ({ ...life, name: name.value.trim() || life.name, lean: sex.value, start: STARTS[start] ? start : "trial" });
   const write = button(offer(), async () => {
     const from = untouched() ? before : { world, land, background, past, drawn: { ...now(), bought, rise, rises }, who: own() };
     write.disabled = begin.disabled = other.disabled = told.readOnly = true;
     write.textContent = "The game master is writing";
     try {
-      const made = await call("/who", { life: { ...from.drawn, road }, text: from.who, world: world.number });
+      const made = await call("/who", { life: { ...from.drawn, start: now().start }, text: from.who, world: world.number });
       await birth({ ...from, spent, start, background: background && made.background, drawn: made, who: "", before: from });
     } catch (problem) { wrong.textContent = problem.message; write.disabled = begin.disabled = other.disabled = told.readOnly = false; write.textContent = offer(); }
   });
@@ -147,14 +158,13 @@ async function birth({ world, land, background = "", spent = null, past = null, 
   }, "primary");
   const other = button(past ? "Look for another body" : "Draw another life", () => anew());
   const field = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
-  const title = road ? "Road pass" : "Trial candidate slip";
-  const slip = el("section", { className: "slip", ariaLabel: title },
+  const slip = el("section", { className: "slip", ariaLabel: paper.slip },
     el("div", { className: "slip-name", lang: "zh-Hant", ariaHidden: "true" }, signs(life.hanzi)),
     el("div", { className: "slip-form" },
-      el("h2", {}, title),
+      el("h2", {}, paper.slip),
       el("label", { htmlFor: "name" }, "Name", name), life.meaning && el("p", { className: "slip-meaning" }, `Means ${life.meaning}`),
-      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field(road ? "Reason for leaving" : "Reason for climbing", life.reason), field("Family", life.kin), field("Dated", `${world.clock.split(",")[0]}, ${world.reign}`)),
-      el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, signs(road ? "路引" : "准考"))));
+      el("dl", {}, field("Age", life.age), field("Trade", life.background), field("From", life.home[0].toUpperCase() + life.home.slice(1)), field(paper.reason, life.reason), start === "town" && field("Why not the trial", life.against), field("Family", life.kin), field("Dated", `${day(world)}, ${world.reign}`)),
+      el("div", { className: "seal", lang: "zh-Hant", ariaHidden: "true" }, signs(paper.seal))));
   if (spent) Object.assign(bought, spent);
   const mod = score => { const bonus = Math.floor((score - 10) / 2); return bonus < 0 ? `−${-bonus}` : `+${bonus}`; };
   const left = el("p", { className: "points", role: "status" }), hp = field("Hit points", "");
@@ -178,8 +188,8 @@ async function birth({ world, land, background = "", spent = null, past = null, 
   settle();
   page.replaceChildren(el("section", { className: "birth" },
     el("div", { className: "birth-head" }, ...past ? [el("h1", {}, `You were ${past.name}`), el("p", {}, "You drank the bowl of forgetting and spilled all of it. Whoever is on this slip died tonight, and nobody has covered the face yet. You will remember everything and carry nothing. The 27 points in the six scores are yours to move.")]
-      : [el("h1", {}, road ? "You are on the road" : "You are born a mortal"), el("p", {}, `${road ? "You never climbed for a sect. Some months ago a little qi came to you by another way, and nobody owns you." : "Nobody chooses where they are born."} Take the life on the slip, draw another, or write under it who you want to be. The 27 points in the six scores are yours to move.${road ? "" : " If you would sooner wander than stand trial, choose the road under Start."}`)]),
-    el("div", { className: "birth-how" }, el("label", { htmlFor: "land" }, "Land", lands), el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "sex" }, "Sex", sex), el("label", { htmlFor: "beside" }, "Start", beside)),
+      : [el("h1", {}, paper.head), el("p", {}, `${paper.text} Take the life on the slip, draw another, or write under it who you want to be. The 27 points in the six scores are yours to move.`)]),
+    el("div", { className: "birth-how" }, el("label", { htmlFor: "land" }, "Land", lands), el("label", { htmlFor: "background" }, "Background", kinds), el("label", { htmlFor: "sex" }, "Sex", sex), el("label", { htmlFor: "beside" }, "Start", beside), !past && el("label", { htmlFor: "world" }, "World", worlds)),
     slip,
     el("div", { className: "birth-who" }, el("label", { htmlFor: "who" }, past ? "Who they were" : "Who you are", told), el("div", {}, write, before && button("Undo", () => birth({ ...before, spent, start }), "quiet"))),
     el("div", { className: "birth-facts" },

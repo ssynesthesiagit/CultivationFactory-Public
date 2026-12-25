@@ -646,7 +646,7 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
 
 def test_a_wanderer_begins_on_the_road_with_qi_of_their_own(play):
     game, land = play.game, mortal.region("empire")
-    who = play._run(("The tow road.", "TIME | 1 minute"), lambda: game.begin({**slip.drawn(game.world, "empire"), "road": True}))
+    who = play._run(("The tow road.", "TIME | 1 minute"), lambda: game.begin({**slip.drawn(game.world, "empire"), "start": "road"}))
     seen, aspect = game.view(who["party"], who["player"]), next(iter(dao.aspects()))
     assert (seen["you"]["trial"], seen["place"]["name"] in mortal.outside(land)) == ("weighing", True) and seen["you"]["way"] in standing.errands("empire", "ways")
     purse, seen = seen["you"]["coin"], play.act(who, f"DAO | You go on.\nASPECT | {aspect} | You went.", kind="weigh")
@@ -748,14 +748,15 @@ def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play
     assert (seen["region"]["key"], seen["you"]["trial"]) == ("empire", "disciple") and {one["title"] for one in seen["standing"]["board"]} <= standing.errands("empire", "duties").keys() and seen["standing"]["heat"] == 4
 
 
-def test_whoever_was_turned_away_wakes_another_way_and_lives_off_work(play, monkeypatch):
+def test_whoever_will_not_climb_wakes_another_way_and_lives_off_work(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
-    who, world = play.born(), play.game.world
-    line = world.one("SELECT max(id) m FROM line")["m"]
-    with world.saving():
-        world.change(who["player"], data={**world.thing(who["player"])["data"], "trial": "refused", "climb": {"event": 2, "stumbles": 3, "from": line}})
+    world, life = play.game.world, {**slip.drawn(play.game.world, "empire"), "start": "town"}
+    who = play._run(("An inn.", "Somebody knows.", "TIME | 5 minutes"), lambda: play.game.begin(life))
     first, second, _ = play.game.view(who["party"], who["player"])["standing"]["board"]
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}" in play.asked[1] and "has never climbed" in play.asked[1]  # the first evening brings word of a way that they can take
+    assert pace.climbs(scene, "I climb after all.", lambda *_: "YES") and scene.place["name"] == mortal.region("empire")["start"]
     for way, last in ((first, "LEFT | was afraid"), (second, "")):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
         assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])

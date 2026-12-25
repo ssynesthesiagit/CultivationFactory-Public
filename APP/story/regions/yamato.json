@@ -14,6 +14,7 @@
     "Spirit Awakening": "In Yamato that is thought filthy. Whoever finds it out moves away, spits, or reaches for a stick, and families deny having had one."
   },
   "start": "The Borrowed Mat",
+  "starts": {"trial": "Climb the Slag Stair for the House of Ash. Whoever passes gets a line of ash in the wrist, a mat on the Long Floor and a master.", "road": "You are a blank: your body has woken, and there is no clan's line on your wrist. You begin alone on the road, and whoever catches you may keep you.", "town": "You are an ordinary body with a mat at the inn in Sabiura. The old soldiers and the divers know how a body is woken without a clan, and what it did to the last one."},
   "gate": "Foot of the Slag Stair",
   "host": "Mistress Shiori, a lean woman with ash in her hair and a voice like a whetstone",
   "trial": [

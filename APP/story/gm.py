@@ -53,6 +53,12 @@ Then, in two or three, who {name} is, what they left and why they came.
 Then, in two or three, what they came for, the trial of the {sect}: what kind of {order} that is, what it gives those who pass, that most who climb fail, and that the climb begins at the {gate} when the bell is struck at dawn.
 Last, in two or three, {place}, where {name} waits for the bell: how big and how loud it is, what it smells of, who fills it and what they are doing.
 Nobody speaks to {name} yet, and nothing happens yet."""
+SEEKS = """Open the story, for a player who has never heard of this world. {name} is "you" and has been here for some days. Write four paragraphs, 210 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
+First, in two or three sentences, the town as {name} has come to know it, beginning with {first}: what kind of town it is, who lives off it, and what one sees, hears and smells there. Only plain facts, nothing that is just talk.
+Then, in two or three, who {name} is, what they left and why they came.
+Then, in three, the trial of the {sect}: what kind of {order} that is, and that it gives qi, the power everything in this land turns on, to the few who pass. {name} will not climb, and this is why: {against} There are said to be other ways to qi, all of them forbidden, and {name} has begun to ask about them in a low voice.
+Last, in two or three, {place}, where {name} sleeps: how big and how loud it is, what it smells of, who fills it and what they are doing this evening.
+Nobody speaks to {name} yet, and nothing happens yet."""
 WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator without a sect, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, {place} as {name} comes along it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
@@ -393,7 +399,9 @@ class Scene:
         """What somebody is in the eyes of this land, and what it makes of where they come from."""
         data, rank, home = one["data"], mortal.rank(one, self.land), mortal.region(one["data"]["region"])
         out = [f"woken without having passed a trial ({data['way']})"] if "way" in data else [f"a disciple of the {mortal.region(data['sect'])['sect']} at home, which counts for nothing here"] if rank != data["trial"] == "disciple" else []
-        if means := self.land["standing"].get(rank, {}).get("is"):
+        if rank == "refused" and "against" in data:
+            out.append(f"who came for the trial of the {self.land['sect']}, has never climbed and asks for another way to qi. What keeps them from the trial: {data['against'].rstrip('.')}")
+        elif means := self.land["standing"].get(rank, {}).get("is"):
             out.append(means + f"; {data.get('merit', 0)} merit to their name there" * (rank == "disciple"))
         if data.get("path") in self.land["paths"]:
             out.append(f"on the path of {data['path']}. {self.land['paths'][data['path']]}")

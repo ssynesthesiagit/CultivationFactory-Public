@@ -69,8 +69,8 @@ dt { color: var(--cf-muted); }
 [data-view="threshold"] h1, .birth h1 { font-size: var(--text-2xl); }
 .doors, .lives { display: grid; gap: var(--space-5); }
 .door-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
-.door { display: grid; grid-template-rows: 340px auto; gap: var(--space-4); }
-.gate { position: relative; align-self: stretch; }
+.door { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: var(--space-4); }
+.gate { position: relative; height: 280px; }
 .gate::before, .gate::after { content: ""; position: absolute; background: var(--cf-shell); animation: catch-light 1.2s cubic-bezier(.16, 1, .3, 1) backwards; }
 .gate::before { inset: 0; mask: var(--cf-gate) center / contain no-repeat; }
 .gate::after { inset: 46% 34% 13%; mask: var(--cf-scene) bottom / contain no-repeat; animation-delay: .35s; }
@@ -80,11 +80,9 @@ dt { color: var(--cf-muted); }
 :is(.gate.yamato, .gate.jambudvipa, .gate.steppe)::after { display: none; }
 @keyframes catch-light { from { opacity: 0; } }
 .door-text { display: grid; gap: var(--space-2); align-content: start; justify-items: start; }
-.worlds { justify-self: stretch; margin-top: var(--space-2); }
-.worlds li { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--cf-line); }
-.worlds li > :first-child { flex: 1 1 200px; }
-.worlds p { color: var(--cf-muted); }
-.worlds .talk { margin-top: var(--space-1); color: var(--cf-text); }
+.starts { display: grid; gap: var(--space-2); align-content: start; }
+.starts button { display: grid; gap: var(--space-1); justify-items: start; width: 100%; padding: var(--space-3); font-weight: 400; text-align: left; }
+.starts strong { font-size: var(--text-md); }
 .lives ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 var(--space-6); }
 .lives li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: start; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
 .lives li > .quiet { margin-top: calc(-1 * var(--space-2)); }
@@ -129,7 +127,7 @@ dt { color: var(--cf-muted); }
 .birth-who textarea { min-height: 9.5rem; margin-top: var(--space-2); line-height: 1.5; field-sizing: content; resize: vertical; }
 .birth-facts { grid-area: facts; }
 .birth-facts, .birth-facts dl { display: grid; gap: var(--space-4); }
-.birth-how { grid-area: how; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.birth-how { grid-area: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); }
 .birth-act { grid-area: act; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-self: end; justify-content: end; }
 .birth-act .wrong { flex: 1 0 100%; }
 
@@ -334,11 +332,10 @@ button.row:hover strong { color: var(--cf-link-hover); }
   .brand > :last-child { display: none; }
   [data-view="birth"] #page { padding-bottom: 0; }
   .door-row { grid-template-columns: minmax(0, 1fr); }
-  .door { grid-template-rows: 200px auto; }
+  .gate { height: 200px; }
   .slip { gap: var(--space-4); padding: var(--space-4); }
   .slip-name { padding-left: var(--space-4); font-size: 3.75rem; }
   .seal { font-size: 1.5rem; }
-  .birth-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .birth-act { position: sticky; bottom: 0; gap: var(--space-3); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--cf-line); background: var(--cf-bg); }
   .birth-act button { flex: 1 1 0; padding-inline: var(--space-2); }
 }

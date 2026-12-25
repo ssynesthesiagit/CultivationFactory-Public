@@ -30,7 +30,7 @@ KINDS = {
                  "took": "has taken a job from {clerk}", "along": "comes along for a share of their own",
                  "won": "{name} stands before {clerk} at {at}, who asks one dry question and, whatever they make of it, counts out {pay}. If {name} left it undone, {clerk} pays nothing",
                  "lost": "{name} stands before {clerk} at {at}, who asks one dry question and pays nothing"},
-    "refused": {"offers": "OTHER WAYS TO QI THAT PEOPLE AT {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to qi, now that the trial has turned them away", "along": "is the one who knows it",
+    "refused": {"offers": "OTHER WAYS TO QI THAT PEOPLE AT {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to qi, which needs no trial", "along": "is the one who knows it",
                 "won": "the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it. If {name} left it undone, the body stays shut instead, and this way closes for good",
                 "lost": "the body stays shut, and this way closes for {name} for good"},
 }

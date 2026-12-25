@@ -11,6 +11,7 @@
   "order": "temple",
   "paths": {},
   "start": "The Pilgrims' Shed",
+  "starts": {"trial": "Climb the River Stair for the Unfinished Temple. Whoever passes gets a rust-red cloth, a clay lamp that may not go out and a mat on the Pupils' Roof.", "road": "You are lampless: you carry the heat, and no temple answers for you. You begin alone on the road, and people want you out of their houses by dusk.", "town": "You sleep at the Pilgrims' Shed in Navadvara and have no qi. A wrestler, an ant library and a dry well are said to light the lamp as well as any temple."},
   "gate": "Foot of the River Stair",
   "host": "Teacher Sarayu, a tall woman with chalk up to the elbows who answers every question with a better one",
   "trial": [

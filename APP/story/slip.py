@@ -32,12 +32,13 @@ All of this is true and all of it is in what you write, in the player's own word
 def drawn(world, region: str, background: str | None = None) -> dict:
     """A mortal drawn at random, with the odd thing that they bring from home."""
     taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
-    return {**mortal.draw(region, background, taken), "keepsake": treasures.keepsake(world)}
+    return {**mortal.draw(region, background, taken), "keepsake": treasures.keepsake(world), "start": "trial"}
 
 
 def _comes(life: dict) -> str:
     sect = mortal.region(life["region"])["sect"]
-    return f"set out for the trial of the {sect} once and never climbed, and who has come by a little qi on the road since and wanders" if life.get("road") else f"comes to climb in the trial of the {sect}"
+    return {"trial": f"comes to climb in the trial of the {sect}", "town": f"came for the trial of the {sect}, will not climb in it after all, and asks in a low voice for another way to qi",
+            "road": f"set out for the trial of the {sect} once and never climbed, and who has come by a little qi on the road since and wanders"}[life["start"]]
 
 
 def _filled(model: dict, life: dict, text: str, world) -> dict:
@@ -62,6 +63,6 @@ def written(model: dict, life: dict, text: str, world) -> dict:
     if text:
         life = _filled(model, life, text, world)
     land, woman, odd = mortal.region(life["region"]), life["lean"] == "f", life["keepsake"]
-    question = WHO.format(comes=_comes(life), name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], reason=life["reason"], kin=life["kin"],
+    question = WHO.format(comes=_comes(life), name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], reason=life["reason"] + f" {life['against']}" * (life["start"] == "town"), kin=life["kin"],
                           carries=", ".join([*life["equipment"], f"{odd['name']} ({odd['text']})"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2))) + gm.PLAINLY
     return {**life, "who": models.ask(model, gm.system(land), [question], heat=0.8, shape='root ::= one (" " one)+' + gm.ONE).strip()}

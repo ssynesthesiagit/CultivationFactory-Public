@@ -97,7 +97,7 @@ def plain(rows: list[list[str]]) -> str:
 
 def regions() -> list[dict]:
     """For the front page: the lands where one can be born."""
-    return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "sect")} for land in LANDS]
+    return [{key: region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "starts")} for land in LANDS]
 
 
 def outside(land: dict) -> list[str]:
@@ -156,14 +156,14 @@ def called(land: dict, dice: random.Random, lean: str, taken=(), styles=("double
 
 
 def _born(land: dict, fits: dict, own: str) -> dict:
-    """Where they come from, why they climb, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
+    """Where they come from, why they climb, what would keep them from it, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
     home, *here = chance.choice(fits["home"])
     reason, *told = chance.choice([one for one in fits["reason"] if not here or len(one) == 1])
     text = chance.choice(told or here or [one for one, in fits["kin"]])
     given = {}
     for key, lean in (("man", "m"), ("woman", "f"), ("boy", "m"), ("girl", "f")):  # no two of a family have the same
         given[key] = next(name for name in iter(lambda: called(land, chance, lean)["name"].split()[-1], None) if name not in (own, *given.values()))
-    return {"home": home, "reason": reason, "kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text]}
+    return {"home": home, "reason": reason, "kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text], "against": chance.choice(fits["against"])[0]}
 
 
 def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:
