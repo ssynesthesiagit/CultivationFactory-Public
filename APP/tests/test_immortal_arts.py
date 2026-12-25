@@ -1,193 +1,65 @@
-"""Immortal Arts fight (owner 2026-09-26): combat/factory_compiler.py delivers each art's source
-talent's typed core at the art's own economy and printed activation cost, with its Factor layer mapped
-where it fits and everything else preserved as a GM rider.  Fixtures below are trimmed copies of real
-constructed Immortal Art records (Ye Yi, Ning Kai, Lingyue Frostveil at CL20) and their source mechanics
-from Tianxia_Typed_Mechanics_Authority_R1.json.
-"""
+"""Immortal Arts (Bible 07 "Immortal Arts and the Great Path"): what a design costs, and what it does once it is an ability of its owner."""
+from combat import immortal
+from tests.foundation_fight import FOE, ME, Fight
+from tests.h1_support import mechanics, script
 
-from pathlib import Path
-
-from combat.factory_compiler import _art_save_dc, compile_character
-from combat.gate2_engine import Gate2Engine
-from tests.factory_character_support import factory_engine
-from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
-
-ROOT = Path(__file__).resolve().parents[1]
-
-# Trimmed real mechanics (source talents the Immortal Arts below reference).
-DOMAIN_PRESSURE = {
-    "mechanic_id": "tianxia.path.spirit_awakening.feature.domain_pressure", "name": "Domain Pressure",
-    "activation": {"economy": "action", "trigger": None}, "cost": [[{"resource": "resonance", "amount": 2}]],
-    "use_limit": None, "range": None, "area": {"shape": "special", "size_ft": None, "text": "Cone originating from you"},
-    "duration": {"kind": "instant"}, "path_id": "tianxia.path.spirit_awakening",
-    "effects": [{"type": "save", "ability": "wis", "dc": "technique_save_dc",
-                "on_fail": [{"type": "condition", "applies_to": "target", "condition": "frightened",
-                            "evidence": "Frightened of you until the end of your next turn"}], "on_success": []}],
-    "riders": ["Area: Cone originating from you."],
-}
-IRON_VOICE = {
-    "mechanic_id": "tianxia.path.body_refining.feature.iron_voice", "name": "Iron Voice",
-    "activation": {"economy": "bonus_action", "trigger": None}, "cost": [[{"resource": "stamina", "amount": 1}]],
-    "use_limit": None, "range": {"kind": "feet", "feet": 30}, "area": None,
-    "duration": {"kind": "instant"}, "path_id": "tianxia.path.body_refining",
-    "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc",
-                "on_fail": [{"type": "condition", "applies_to": "target", "condition": "frightened",
-                            "evidence": "Frightened of you until the end of your next turn"}], "on_success": []}],
-    "riders": ["Iron Voice does not require shared language."],
-}
-QI_ARMOR = {
-    "mechanic_id": "tianxia.path.qi_cultivation.feature.qi_armor", "name": "Qi Armor",
-    "activation": {"economy": "reaction", "trigger": "You are hit by a ranged attack roll."},
-    "cost": [[{"resource": "qi", "amount": 2}]], "use_limit": None, "range": None, "area": None,
-    "duration": {"kind": "instant"}, "path_id": "tianxia.path.qi_cultivation",
-    "effects": [{"type": "ac_bonus", "applies_to": "self", "flat": 3, "evidence": "Gain +3 AC"}],
-    "riders": ["Applies to ranged attacks only."],
-}
-FEATHERFALL = {
-    "mechanic_id": "tianxia.path.qi_cultivation.feature.featherfall", "name": "Featherfall",
-    "activation": {"economy": "reaction", "trigger": "You or any creature within 60 ft starts falling."},
-    "cost": [[{"resource": "text", "text": "1 Qi per target"}]], "use_limit": None, "range": None, "area": None,
-    "duration": {"kind": "minutes", "amount": 1}, "path_id": "tianxia.path.qi_cultivation",
-    "effects": [{"type": "movement", "applies_to": "target", "distance_ft": 60, "evidence": "Descends no more than 60 feet per round."}],
-    "riders": ["Does not grant flight or horizontal movement."],
-}
-SOUL_GAZE = {
-    "mechanic_id": "tianxia.path.spirit_awakening.feature.soul_gaze", "name": "Soul Gaze",
-    "activation": {"economy": "action", "trigger": None}, "cost": [[{"resource": "resonance", "amount": 1}]],
-    "use_limit": None, "range": {"kind": "feet", "feet": 60}, "area": None,
-    "duration": {"kind": "instant"}, "path_id": "tianxia.path.spirit_awakening",
-    "effects": [], "riders": ["Learn the target's current and maximum Hit Points and broad Path."],
-}
-AUTHORITY = {"mechanics": {row["mechanic_id"]: row for row in
-                          (DOMAIN_PRESSURE, IRON_VOICE, QI_ARMOR, FEATHERFALL, SOUL_GAZE)}}
-
-# Trimmed real Immortal Art records (action_surface.factor_application.effective_effect.factor_refinement
-# is copied verbatim from the sealed sheet; only pre-Bible rules-text blobs are dropped).
-DOMAIN_PRESSURE_ART = {
-    "art_id": "tianxia.constructed.immortal_art.8b0a0e7dcef601facc3dfc1b965f3bc449ae4e68",
-    "name": "Domain Pressure — Binding Immortal Art", "display_name": "Domain Pressure — Binding Immortal Art",
-    "source_record_id": "tianxia.path.spirit_awakening.feature.domain_pressure", "path_id": "tianxia.path.spirit_awakening",
-    "key_ability": "WIS", "activation_cp": 5,
-    "factors": [{"factor_id": "speed_reduction", "display_name": "Speed Reduction", "mechanical_chassis": "Use Fettered Movement."}],
-    "action_surface": {
-        "action_type": "action", "dc_basis": "8 + Proficiency Bonus + Wisdom modifier",
-        "factor_application": {"factor_id": "speed_reduction", "effective_effect": {"factor_refinement": {
-            "binding_save": "Strength saving throw against art save DC",
-            "failed_save": "Speed reduced by 10 feet × PB for 1 minute",
-            "failure_by_5": "Speed becomes 0 until start of binder's next turn",
-            "successful_save": "No additional Speed reduction",
-        }}},
-    },
-}
-IRON_VOICE_ART = {
-    "art_id": "tianxia.constructed.immortal_art.6c63ce99135d10435ab250c2b895828a8eee7152",
-    "name": "Iron Voice — Binding Immortal Art", "display_name": "Iron Voice — Binding Immortal Art",
-    "source_record_id": "tianxia.path.body_refining.feature.iron_voice", "path_id": "tianxia.path.body_refining",
-    "key_ability": "CON", "activation_cp": 4,
-    "factors": [{"factor_id": "speed_reduction", "display_name": "Speed Reduction", "mechanical_chassis": "Use Fettered Movement."}],
-    "action_surface": {
-        "action_type": "bonus action", "dc_basis": "8 + Proficiency Bonus + Constitution modifier",
-        "factor_application": {"factor_id": "speed_reduction", "effective_effect": {"factor_refinement": {
-            "failed_save": "Speed reduced by 10 feet × PB for 1 minute",
-        }}},
-    },
-}
-QI_ARMOR_ART = {
-    "art_id": "tianxia.constructed.immortal_art.27c34031c2fff13a02797f0212b58c14c35000d9",
-    "name": "Qi Armor — Fortification Immortal Art", "display_name": "Qi Armor — Fortification Immortal Art",
-    "source_record_id": "tianxia.path.qi_cultivation.feature.qi_armor", "path_id": "tianxia.path.qi_cultivation",
-    "key_ability": "INT", "activation_cp": 5,
-    "factors": [{"factor_id": "temporary_hp_fortification", "display_name": "Temporary HP Fortification",
-                "mechanical_chassis": "Default: target gains one Fortification Package temporary HP."}],
-    "action_surface": {
-        "action_type": "reaction", "dc_basis": "none",
-        "factor_application": {"factor_id": "temporary_hp_fortification", "effective_effect": {"factor_refinement": {
-            "temporary_hp": "PBd6", "duration": "1 minute", "stacking": "Does not stack with the same source",
-        }}},
-    },
-}
-
-SHEET = {
-    "identity": {"key_ability": "INT", "proficiency_bonus": 6, "cultivation_level": 20},
-    "ability_scores_and_statistics": {
-        "abilities": [{"ability": a, "score": 10 + 2 * m, "modifier": m} for a, m in
-                      (("STR", 1), ("DEX", 2), ("CON", 4), ("INT", 3), ("WIS", 4), ("CHA", 0))],
-        "armor_class": {"base_value": 15}, "hit_points": {"maximum": 150}, "speed": {"walking_ft": 30},
-        "technique_save_dc": 18, "technique_attack_bonus": 10,
-        "primary_resource": {"name": "Resonance", "maximum": 20, "definitions": [
-            {"name": "Resonance", "max": 20}, {"name": "Stamina", "max": 30}, {"name": "Qi", "max": 25}]},
-    },
-    "aspects_and_talents": {},
-}
+WHO = {"cl": 15, "pb": 5, "mod": 5, "pool": 60}
+IGNITE = "FIRE_BASE_IGNITE@0"  # one choice of a "Choose one" ability
 
 
-def test_action_immortal_art_delivers_source_effects_own_cost_and_factor_on_fail():
-    """Domain Pressure (Ye Yi, CL15, Spirit Awakening): the save+Frightened core survives, the Speed
-    Reduction Factor rides the failed save as a real Speed penalty, and its unmapped nuances (a separate
-    Strength binding save, escalation by margin) are never dropped -- they land as a rider."""
-    sheet = {**SHEET, "immortal_arts": [DOMAIN_PRESSURE_ART]}
-    bundle = compile_character(sheet, actor_id="actor:test.domain_pressure", typed_authority=AUTHORITY)
-    action = next(row for row in bundle["action_catalog"] if "Domain Pressure" in row["display_name"])
-    assert action["economy"] == "ACTION"
-    assert action["source_definition_id"].startswith("action:typed.") and ".immortal." in action["source_definition_id"]
-    assert list(action["costs"]) == [["resource:core.resonance", 5]]  # activation_cp, its own Path pool
-    typed = action["parameters"]["typed"]
-    save = typed["effects"][0]
-    assert save["type"] == "save" and save["on_fail"][0]["condition"] == "frightened"
-    speed = next(row for row in save["on_fail"] if row["type"] == "speed")
-    assert speed["amount"] == -60  # 10 ft x PB(6)
-    assert any("not automated" in rider and "binding_save" in rider for rider in typed["riders"])
+def art(source, dao, factors, burdens=()):
+    return {"name": "The Art", "idea": "One idea.", "job": "finish", "picture": "", "source": source, "dao": dao, "factors": list(factors), "burdens": list(burdens)}
 
 
-def test_bonus_action_immortal_art_uses_its_own_path_pool():
-    sheet = {**SHEET, "immortal_arts": [IRON_VOICE_ART]}
-    bundle = compile_character(sheet, actor_id="actor:test.iron_voice", typed_authority=AUTHORITY)
-    action = next(row for row in bundle["action_catalog"] if "Iron Voice" in row["display_name"])
-    assert action["economy"] == "BONUS_ACTION"
-    assert list(action["costs"]) == [["resource:core.stamina", 4]]
+def types(fight, start):
+    return [event.event_type for event in fight.e.events[start:]]
 
 
-def test_reaction_immortal_art_compiles_when_its_trigger_is_runnable():
-    """Qi Armor's reaction trigger ("hit by a ranged attack") is one the engine already runs; the
-    Temporary HP Fortification Factor is added as a real temp_hp effect alongside the source's +3 AC."""
-    sheet = {**SHEET, "immortal_arts": [QI_ARMOR_ART]}
-    bundle = compile_character(sheet, actor_id="actor:test.qi_armor", typed_authority=AUTHORITY)
-    assert not any(".immortal." in row["source_definition_id"] for row in bundle["action_catalog"])  # not an action
-    reaction = next(row for row in bundle["typed_reactions"] if "Qi Armor" in row["name"])
-    assert reaction["kind"] == "hit" and reaction["ranged_only"] is True
-    assert reaction["costs"] == [{"resource_id": "resource:core.qi", "amount": 5}]
-    temp_hp = next(row for row in reaction["effects"] if row["type"] == "temp_hp")
-    assert temp_hp["dice"] == {"count_formula": "pb", "sides": 6}
-    assert any(row["type"] == "ac_bonus" for row in reaction["effects"])
+def test_an_art_is_priced_as_printed():
+    source = immortal.source_of(IGNITE, mechanics())
+    price = immortal.price(art(IGNITE, "DESTRUCTION", ["destructive_damage", "many_targets"]), source, WHO)
+    # Destruction 2, Destructive Damage 2, Many Targets 3: complexity 7 against the threshold of 3 at level 15, two factors
+    assert (price["complexity"], price["threshold"], price["pressure"], price["escalation"], price["dc"]) == (7, 3, 8, 3, 10 + 7 + 2 + 3 + 8)
+    assert (price["days"], price["gold"]) == (5 * 7, 25 * 7 * 7)
+    # a third piece asks for more than a natural 20 gives
+    assert immortal.why_not(art(IGNITE, "BINDING", ["restrained", "speed_reduction"]), source, WHO)
 
 
-def test_art_save_dc_uses_its_own_ability_when_it_differs_from_the_sheet_default():
-    mods = {"WIS": 5, "STR": 1}
-    assert _art_save_dc("8 + Proficiency Bonus + Wisdom modifier", mods, 6) == 19  # 8 + 6 + 5
-    assert _art_save_dc("8 + Proficiency Bonus + Strength modifier", mods, 6) == 15
-    assert _art_save_dc("none", mods, 6) is None
-    assert _art_save_dc("The protecting effect's DC", mods, 6) is None
+def test_every_piece_offered_can_be_built():
+    """A factor that says it does something has words the constructor knows, on a blow, a help or an answer to an attack."""
+    have = mechanics()
+    rich = {"cl": 20, "pb": 6, "mod": 40, "pool": 200}  # nothing is too dear for this one: only what fits what is asked
+
+    def built(dao, part):
+        under = (part["does"].get("after") or [])[:1] or ["aspect_installation"] * ("installed" in (part["does"].get("needs") or []))
+        return any(immortal.mechanic_for(art(key, dao["id"], [*under, part["id"]]), have, rich, "art")
+                   for key in (IGNITE, "tianxia.talent.water.living_current_water_pressure#water_whip", "tianxia.talent.blood.blood_mending"))
+
+    lost = [(dao["id"], part["id"]) for dao in immortal.divinities().values() for part in dao["factors"].values() if part.get("does") and not built(dao, part)]
+    assert lost == []
+    wall = immortal.mechanic_for(art("tianxia.talent.blood.blood_mending", "CREATION", ["barrier_creation"]), have, rich, "art")
+    assert not any(row.get("applies_to") == "target" for row in wall["effects"])  # its healing goes to a friend, not to whoever stands where the wall rises
 
 
-def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:
-    engine = factory_engine(seed)
-    actor = engine.state.actors[engine.state.current_actor_id]
-    action = ActionDefinition(source_definition_id="action:typed.immortal.test", display_name="Immortal test", owner_id=actor.entity_id,
-                              economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY",
-                              range_ft=500, parameters={"typed": typed})
-    engine.action_catalog[action.source_definition_id] = action
-    actor.action_ids = (*actor.action_ids, action.source_definition_id)
-    return engine, actor.entity_id
+def test_an_art_is_an_ability_of_its_own_in_a_fight():
+    fight = Fight([IGNITE.partition("@")[0]], cl=15, score=20, qi=30, arts=[art(IGNITE, "BINDING", ["restrained"], ["visible_chains"])])
+    start = len(fight.e.events)
+    script(fight.e, [19, 19, *[1] * 12])
+    fight.me_uses("The Art", FOE)
+    happened = types(fight, start)
+    assert happened.count("ATTACK_ROLLED") == 1  # the choice it was built on, and nothing else the ability offers
+    assert any(event.payload.get("condition_id") == "condition:typed.restrained" for event in fight.e.events[start:])
+    button = next(action for action in fight.e.action_catalog.values() if action.display_name == "The Art")
+    assert "One idea." in button.parameters["typed"]["text"]
 
 
-def test_a_compiled_immortal_art_runs_in_the_engine_without_crashing():
-    sheet = {**SHEET, "immortal_arts": [DOMAIN_PRESSURE_ART]}
-    bundle = compile_character(sheet, actor_id="actor:test.engine", typed_authority=AUTHORITY)
-    action = next(row for row in bundle["action_catalog"] if "Domain Pressure" in row["display_name"])
-    engine, actor_id = _engine_with(action["parameters"]["typed"], "IMMORTAL-ART-ENGINE-TEST")
-    candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.immortal.test")
-    engine.execute_intent(ActionIntent(intent_id="test:immortal", decision_id=candidate.decision_id, candidate_id=candidate.candidate_id,
-                                       state_version=candidate.state_version, actor_id=candidate.actor_id,
-                                       target_ids=candidate.target_ids, destination=candidate.destination))
-    mine = [e.event_type for e in engine.events if e.source_definition_id == "action:typed.immortal.test"]
-    assert "SAVE_ROLLED" in mine or "CONDITION_APPLIED" in mine or "GM_RIDER" in mine
+def test_an_art_that_answers_is_a_reaction():
+    fight = Fight([IGNITE.partition("@")[0]], cl=15, score=20, qi=30, arts=[art(IGNITE, "REFLECTION", ["mirror_defense"], ["shattering_medium"])])
+    assert [row["name"] for row in fight.e.typed_reaction_rows[ME]] == ["The Art", "Opportunity Attack"]
+
+
+def test_an_art_goes_with_the_ability_it_is_built_on():
+    who, mine = {**WHO}, art(IGNITE, "BINDING", ["restrained"], ["visible_chains"])
+    have = mechanics()
+    assert immortal.arts({"immortal_arts": [mine]}, have, who, ["FIRE_BASE_IGNITE"])
+    assert not immortal.arts({"immortal_arts": [mine]}, have, who, [])

@@ -273,7 +273,6 @@ STAGE2_KIND_CONTENT_TYPES: dict[str, frozenset[str]] = {
     "new_aspect_bonus_talent_acquisition": frozenset({"talent"}),
     "equipment_acquisition": frozenset({"item"}),
     "forged_technique_creation": frozenset({"forged_technique_component"}),
-    "immortal_art_creation": frozenset({"immortal_art"}),
     "typed_none": frozenset({"source_document"}),
     # Explicit legacy v1 event kinds remain supported by explicit v1 clients.
     "aspect_acquisition": frozenset({"aspect"}),

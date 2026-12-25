@@ -191,6 +191,10 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
 
     def entered(row: dict, watcher) -> bool:
         radius_ft = radius(row, watcher)
+        if row.get("in_sight"):  # it steps out of cover within that range, or comes that near in the open
+            def seen(cell) -> bool:
+                return _feet(engine, cell, watcher.position) <= radius_ft and engine._line_of_sight_actor_to_cell(watcher, cell)
+            return seen(nxt) and not seen(previous)
         anchors = [watcher] if row.get("self_only") else [a for a in engine.state.actors.values() if a.active and a.team_id == watcher.team_id]
         return any(_feet(engine, previous, a.position) > radius_ft >= _feet(engine, nxt, a.position) for a in anchors)
 

@@ -22,7 +22,8 @@ class Element {
     }
     if (html.startsWith('<h4>')) {
       const slots = new Element('div'); slots.className = 'tt-slots';
-      this.append(new Element('h4'), slots, new Element('button'));
+      const surprised = new Element('input'); surprised.className = 'tt-surprised input';
+      this.append(new Element('h4'), slots, new Element('button'), surprised);
     }
   }
   append(...items) { items.forEach(item => this.appendChild(item)); }

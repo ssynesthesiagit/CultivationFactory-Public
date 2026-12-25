@@ -33,9 +33,12 @@ export function createPicker(title, actions) {
   const kinds = h("div", {class: "kinds", role: "group", "aria-label": "What it does"});
   const closed = h("input", {type: "checkbox", onchange: () => { closedToo = closed.checked; draw(); }}), closedText = h("span"), closedLine = h("label", {class: "closed-line"}, closed, closedText);
   const both = h("input", {type: "checkbox", onchange: () => { together = both.checked; }}), bothLine = h("label", {class: "closed-line"}, both, h("span", null, "Walk more than one Path"));
+  const toldText = h("div", {class: "printed"}), told = h("details", {class: "told"}, h("summary", null, "What each one does"), toldText);
   const unfold = h("button", {type: "button", class: "btn unfold", onclick: () => { folded = false; drawPlaces(); (tools.hidden ? list : search).focus(); }});
   const tools = h("div", {class: "list-tools"}, search, kinds, closedLine);
-  const node = h("section", {class: "choice", "aria-label": title, tabindex: -1}, h("header", null, h("h2", null, title), tally, headPin), hint, tabs, places, unfold, byLevel, tools, note, list, bothLine);
+  const node = h("section", {class: "choice", "aria-label": title, tabindex: -1}, h("header", null, h("h2", null, title), tally, headPin), hint, tabs, places, unfold, told, byLevel, tools, note, list, bothLine);
+
+  const print = (body, id) => actions.text(id).then(text => { if (text.html) body.innerHTML = text.html; else body.replaceChildren(renderReadableRules(document, text.text)); }); // the same card as on the sheet
 
   // Resting on an option, or reaching it by keyboard, tries it on.
   const aim = event => {
@@ -50,12 +53,18 @@ export function createPicker(title, actions) {
 
   const holder = id => slots.find(slot => picks(slot).includes(id)), isClosed = option => option.legal === false && !holder(option.id);
 
+  const lacking = () => slots.reduce((n, slot) => n + (slot.optional ? 0 : Math.max(0, slot.needs - picks(slot).length)), 0);
+
   function take(option) {
     clearTimeout(waiting);
     folded = false;
-    const next = taking(slots, choices, option);
+    const next = taking(slots, choices, option), before = lacking(), adds = next?.picks.includes(option.id);
     put(note, next ? "" : slots.some(slot => picks(slot).length < slot.needs) ? `${option.name} opens at level ${option.cl}, and the places from there on are taken.` : "Every place is taken. Let one go first.");
-    if (next) actions.choose(next.slot, next.picks, option, next.picks.includes(option.id));
+    if (next) actions.choose(next.slot, next.picks, option, adds);
+    if (!adds || lacking() || !before && !(slots.length === 1 && picks(slots[0]).length === slots[0].needs)) return;
+    folded = true; // a long list closes over what was chosen from it, so what comes next is in sight
+    drawPlaces();
+    if (node.classList.contains("is-folded")) { node.focus({preventScroll: true}); node.scrollIntoView({block: "nearest"}); }
   }
 
   function open(row) {
@@ -70,7 +79,7 @@ export function createPicker(title, actions) {
     row.node.classList.add("is-open");
     row.head.setAttribute("aria-expanded", "true");
     paintRow(row);
-    actions.text(option.id).then(text => { if (text.html) body.innerHTML = text.html; else body.replaceChildren(renderReadableRules(document, text.text)); }); // the same card as on the sheet
+    print(body, option.id);
     if (!isClosed(option)) actions.change(slots, option).then(said => put(change, said));
   }
 
@@ -114,7 +123,7 @@ export function createPicker(title, actions) {
     const box = h("div", {class: "options"}), node = h("details", {class: "group", open: isOpen}, h("summary", {onclick: () => toggled.set(name, !node.open)}, h("span", null, name), h("span", {class: "count"})), box);
     node.count = () => {
       const mine = members.filter(option => holder(option.id)).length, since = group.since?.get(name);
-      put(node.querySelector(".count"), [`${mine ? `${mine} of ${members.length} chosen` : `${members.length} to choose from`}`, since].filter(Boolean).join(", "));
+      put(node.querySelector(".count"), [`${mine ? `${mine} of ${members.length} chosen` : `${members.filter(option => !isClosed(option)).length || "none"} to choose from`}`, since].filter(Boolean).join(", "));
     };
     node.count();
     const show = () => { if (node.open && !box.childElementCount) box.append(...members.map(option => rowOf(option).node)); };
@@ -156,15 +165,15 @@ export function createPicker(title, actions) {
 
   /** What is chosen, on top of a list too long to find it in. With many places: folded, level by level. */
   function drawPlaces() {
-    const several = slots.length > 1, need = slots.reduce((n, slot) => n + (slot.optional ? 0 : Math.max(0, slot.needs - picks(slot).length)), 0);
+    const several = slots.length > 1, need = lacking();
     const mine = slots.flatMap(slot => picks(slot).filter(id => byId.has(id)).map(id => ({slot, option: byId.get(id)}))), many = mine.length > 8;
-    const extra = mine.filter(p => p.slot.optional).length, alone = slots.length === 1, extras = alone && slots[0].optional, whole = alone && slots[0].needs > 1 && options.length <= LONG;
-    const shut = folded && !group.unfolded && alone && !need && options.length > LONG;
+    const extra = mine.filter(p => p.slot.optional).length, alone = slots.length === 1, room = slots.reduce((n, slot) => n + (slot.optional ? slot.needs - picks(slot).length : 0), 0), extras = alone && slots[0].optional, whole = alone && slots[0].needs > 1 && options.length <= LONG;
+    const shut = folded && !group.unfolded && !need && options.length > LONG;
     node.classList.toggle("is-folded", shut);
     unfold.hidden = !shut;
-    put(unfold, mine.length ? "Change" : `Choose from ${options.filter(o => !isClosed(o)).length}`);
+    put(unfold, mine.length ? several && room ? "Learn more, or change" : "Change" : `Choose from ${options.filter(o => !isClosed(o)).length}`);
     unfold.setAttribute("aria-label", `${unfold.textContent}: ${title}`);
-    put(tally, need ? `${need} still to choose` : extras ? mine.length ? `${mine.length} chosen` : "Only if you like" : several && !many || whole ? "All chosen" : several && mine.length ? `${mine.length} chosen${extra && extra < mine.length ? `, ${extra} of them extra` : ""}` : "");
+    put(tally, need ? `${need} still to choose` : extras ? mine.length ? `${mine.length} chosen` : "Only if you like" : several && (extra || room) ? `${mine.length || "None"} chosen${extra ? `, ${extra} of them extra` : ""}${room ? `, room for ${room} more` : ""}` : several || whole ? "All chosen" : "");
     tally.classList.toggle("is-open", need > 0);
     const pinOf = (slot, what) => { const pin = pinButton(actions, slot.slot, what); pins.push(pin); return pin.node; }, heads = mine.length && (alone && options.length <= SHORT || whole);
     places.hidden = options.length <= SHORT || many || whole || !mine.length;
@@ -214,6 +223,8 @@ export function createPicker(title, actions) {
     if (most) both.checked = together ||= picks(tab.slots[0]).length > 1;
     slots = most && together ? [{...tab.slots[0], needs: most, optional: true}] : tab.slots;
     put(hint, tab.hint ?? group.hint ?? "");
+    told.hidden = !group.told;
+    if (group.told && told.shown !== group.told) { told.open = options.length < 9; print(toldText, told.shown = group.told); }
     if (now !== drawn) { drawn = now; rows.forEach((row, id) => byId.has(id) || rows.delete(id)); redraw(); } else {
       rows.forEach(row => { row.option = byId.get(row.option.id); paintRow(row); });
       for (const box of list.children) box.count?.();

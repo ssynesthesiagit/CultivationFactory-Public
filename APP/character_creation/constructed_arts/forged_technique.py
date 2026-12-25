@@ -151,6 +151,7 @@ def normalize_forged_technique_request(request: Mapping[str, Any]) -> dict[str, 
         "secondary_talent_ids": list(concept_in.get("secondary_talent_ids") or []),
         "augment_ids": list(concept_in.get("augment_ids") or []),
         "drawback_ids": list(concept_in.get("drawback_ids") or []),
+        **({"table_choices": dict(concept_in["table_choices"])} if concept_in.get("table_choices") else {}),
     }
     for field in ("base_form", "primary_talent_id"):
         if concept[field] is not None:
@@ -460,6 +461,8 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
             "rule_ids": [authority["access"]["rule_id"], authority["forging_check"]["rule_id"], authority["known_limit"]["rule_id"]],
         },
     }
+    if concept.get("table_choices"):  # which condition or trigger an Augment brings: part of the design that is checked below
+        technique["table_choices"] = deepcopy(concept["table_choices"])
     if generator_version >= 2:
         # Version the seeded selection policy. Legacy records omit this field
         # and replay the original draw sequence, still under strict compilation.

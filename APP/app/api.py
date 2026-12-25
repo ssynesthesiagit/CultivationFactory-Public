@@ -1617,8 +1617,9 @@ def create_app(
 
     @app.post("/api/tabletop/characters/{project_id}/advancement/immortal-art")
     def tabletop_advance_immortal_art(project_id: str, body: TabletopImmortalArtRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.immortal_art(project_id, body.design.model_dump(), note=body.note,
-                                                      proof=body.proof.model_dump() if body.proof else None, save=body.save))
+        if body.designs is not None:
+            return _tabletop(lambda: tabletop.keep_immortal_arts(project_id, body.designs))
+        return _tabletop(lambda: tabletop.immortal_arts(project_id, body.design, job=body.job))
 
     @app.post("/api/tabletop/characters/{project_id}/advancement/remove")
     def tabletop_advance_remove(project_id: str, body: TabletopAdvanceRemoveRequest) -> dict[str, Any]:
@@ -1647,7 +1648,7 @@ def create_app(
 
     @app.post("/api/tabletop/characters/{project_id}/forge")
     def tabletop_forge(project_id: str, body: TabletopForgeRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.forge(project_id, body.design.model_dump(), gm=body.gm, save=body.save, source=body.source))
+        return _tabletop(lambda: tabletop.forge(project_id, **body.model_dump()))
 
     @app.get("/api/tabletop/summon-tokens/{kind}/{name}")
     def tabletop_summon_token(kind: str, name: str) -> FileResponse:

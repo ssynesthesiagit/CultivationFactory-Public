@@ -1863,6 +1863,13 @@
     }
    ],
    "keeps_compiling": true
+  },
+  "tianxia.treasure.armor_enhancement.ancestral_battle_dress_spirit": {
+   "block": "condition_immunity",
+   "conditions": [
+    "surprised"
+   ],
+   "keeps_compiling": true
   }
  }
 }

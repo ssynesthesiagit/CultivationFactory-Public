@@ -30,8 +30,8 @@ def projected_path(start, goal, predecessors, horizontal):
             cross = abs(dx * (parent[1] - start[1]) - dy * (parent[0] - start[0]))
             turn = bool(heading and direction != (0, 0) and direction != heading)
             return cross, turn, parent[1], parent[0], parent[2]
-        parent = min((p for p in predecessors[cell]
-                      if horizontal[p] + int(p[:2] != cell[:2]) == horizontal[cell]), key=rank)
+        parents = [p for p in predecessors[cell] if horizontal[p] + (p[:2] != cell[:2]) == horizontal[cell]]
+        parent = parents[0] if len(parents) == 1 else min(parents, key=rank)
         direction = (cell[0] - parent[0], cell[1] - parent[1])
         if direction != (0, 0):
             heading = direction

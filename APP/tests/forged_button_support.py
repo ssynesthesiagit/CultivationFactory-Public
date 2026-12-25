@@ -23,7 +23,7 @@ def _technique(name="Destruction Cone of Air", form="cone", cp=9, talent=PRIMARY
     return {
         "technique_id": f"tianxia.constructed.forged_technique.test.{name.replace(' ', '_')}",
         "name": name, "action_type": "bonus_action", "base_form": {"form_id": form},
-        "primary_aspect_effect": {"talent_id": talent}, "secondary_aspect_effects": [],
+        "primary_aspect_effect": {"talent_id": talent, "talent_name": name}, "secondary_aspect_effects": [],
         "augments": [{"augment_id": name_} for name_ in augments],
         "drawbacks": [{"drawback_id": name_} for name_ in drawbacks],
         "table_choices": {},

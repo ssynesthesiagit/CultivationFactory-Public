@@ -5,16 +5,21 @@ the growth record that creation writes, so a level can be taken back in the same
 """
 from __future__ import annotations
 
+from random import Random
 from typing import Any
 
 import path_keys
 from character_creation import feature_choices
-from combat import table_advance, table_foundation, table_growth, table_method
+from combat import immortal, table_advance, table_foundation, table_growth, table_method
 from combat.table_levelup import entered_subpaths
 from combat.tabletop import sheet_summary
 
+from app.core import canonical_json
+
 from . import sheet as sheets
 from .dice import Dice
+from .forging import Design, Forge
+from .immortal import Workshop
 from .menus import line
 from .walk import Walk, level_features
 
@@ -32,9 +37,8 @@ PURPOSE = {
     "training": "Up to three more arts, if you trained for them: talents, or a new Aspect.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
-    "forged": "Techniques of your own, each built on an art you know.",
-    "forged_form": "How the technique reaches its target.",
-    "immortal": "One comes with each level from 15 on.",
+    "forged": "Moves nobody else has, made from the arts you know.",
+    "immortal": "An ability you have, raised by a Dao. One comes with each level from 15 on.",
 }
 
 
@@ -56,9 +60,15 @@ class Best(Dice):
 
 
 class Climb(Walk):
-    def __init__(self, rules: Any, sheet: dict[str, Any], draft: dict[str, Any], dice: Any = None, quiet: bool = False) -> None:
-        self.sheet, self.rows, self.told = sheet, [], []
+    """``now`` is the character as it stands: its ``base``, its growth record ``saved``, and the ``sheet`` they make."""
+
+    def __init__(self, rules: Any, now: dict[str, Any], draft: dict[str, Any], dice: Any = None, quiet: bool = False) -> None:
+        self.now, self.sheet, self.rows, self.told = now, now["sheet"], [], []
         super().__init__(rules, rules.menus, draft, dice, quiet=quiet)
+        if sheets.made(draft, "forged"):
+            self.settle("forged", self.smith())
+        if sheets.made(draft, "immortal"):
+            self.settle("immortal", self.workshop())
 
     def steps(self) -> None:
         self.stand()
@@ -81,7 +91,7 @@ class Climb(Walk):
         self.built = dict((sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {})
         fields = {contract["acquisition"]["field"] for contract in feature_choices.contracts().values() if contract.get("acquisition")}
         self.taught = {field: list(block.get(field) or []) for field in fields}
-        self.made = {"forged": len(have["forged"]), "immortal": len(table_growth.arts_of(sheet))}
+        self.made = {"forged": len(have["forged"]), "immortal": len(immortal.designs(sheet))}
         self.founded = table_foundation.possessed(sheet)
         self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
                         **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
@@ -123,6 +133,40 @@ class Climb(Walk):
             for earlier in range(1, cl):
                 for row in level_features(self.rules, [path_id], self.subpaths[entered:], earlier):
                     self.pick_feature("path", row, cl)
+
+    def makes(self, kind: str, label: str, needs: int, **more: Any) -> None:
+        """One screen with the builder of these arts (static/tabletop/designs.js), while there is room for another."""
+        if needs > self.made[kind]:
+            super().makes(kind, label, needs - self.made[kind], line=PURPOSE[kind], options=[], best=[], fits=[], **more)
+            self.rows.append(self.chapters["arts"][-1])
+
+    def smith(self) -> Forge:
+        """Where the character forges once it has the new levels."""
+        return sheets.forge_kept(self.rules, *self.beside({}), self.draft["id"])
+
+    def workshop(self) -> Workshop:
+        """Where it raises its Immortal Arts, with the techniques of the new levels."""
+        forged = sheets.made(self.draft, "forged")
+        return sheets.workshop_kept(self.rules, *self.beside({"forged": forged}), forged)
+
+    def beside(self, designs: dict[str, list[Design]]) -> tuple[str, Any]:
+        """The character with the new levels and only these designs: a key for it, and how it is made."""
+        draft = {**self.draft, "designs": designs}
+        return (canonical_json([draft["id"], draft["level"], self.record(), len(self.now["saved"]["levels"]), self.made, designs]),
+                lambda: climbed(self.rules, self.now, self, draft)[0])
+
+    @property
+    def forged(self) -> list[Design]:
+        """The techniques it has made before."""
+        return [self.smith().design_of(row) for row in table_advance.known(self.sheet)["forged"]]
+
+    def have_made(self, kind: str) -> list[Design]:
+        """What it made before and what this draft adds."""
+        return [*(self.forged if kind == "forged" else immortal.designs(self.sheet)), *sheets.made(self.draft, kind)]
+
+    def due(self) -> int:
+        """How many more techniques a character of this level has usually made."""
+        return Dice.forged(self.level) - self.made["forged"] - len(sheets.made(self.draft, "forged"))
 
     # ------------------------------------------------------------------ as screens
 
@@ -196,26 +240,36 @@ class Climb(Walk):
         return made
 
 
-def climbed(rules: Any, base: dict[str, Any], saved: dict[str, Any], walk: Climb, owner: str) -> tuple[dict[str, Any], dict[str, Any]]:
-    """The character with the new levels, and its growth record. ``base`` is the sheet that record is laid over."""
-    draft = {**walk.draft, "choices": walk.record()}
+def climbed(rules: Any, now: dict[str, Any], walk: Climb, draft: dict[str, Any] | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The character with the new levels, and its growth record."""
+    draft = {**(draft or walk.draft), "choices": walk.record()}
     span = range(draft["from"] + 1, draft["level"] + 1)
-    sheet, table = sheets.with_own_arts(rules, draft, owner, base, lambda own: sheets.levels(rules, saved, draft["choices"], span, walk.schools, own, climbing=True))
+    sheet, table = sheets.with_own_arts(rules, draft, draft["id"], now["base"], lambda own: sheets.levels(rules, now["saved"], draft["choices"], span, walk.schools, own, climbing=True))
     return table_advance.memorized(sheet), table
 
 
-def look(rules: Any, base: dict[str, Any], saved: dict[str, Any], sheet: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
+def look(rules: Any, now: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
     """The screens of these levels, and what comes with them by itself."""
-    walk = Climb(rules, sheet, draft)
-    after, table = climbed(rules, base, saved, walk, draft["id"])
+    walk = Climb(rules, now, draft)
+    after, table = climbed(rules, now, walk)
     brings = [{"level": row["cl"], "features": [{"id": each["id"], "name": each["name"], "line": line(rules.menus.text(each["id"])["text"])} for each in row["features"] if not each["id"].endswith(TIMETABLE)]}
-              for row in table["levels"][len(saved["levels"]):]]
-    old, new = sheet_summary(sheet), sheet_summary(after)
+              for row in table["levels"][len(now["saved"]["levels"]):]]
+    old, new = sheet_summary(now["sheet"]), sheet_summary(after)
     rises = [["Hit points", old["hit_points"]["maximum"], new["hit_points"]["maximum"]], ["Proficiency bonus", old["proficiency_bonus"], new["proficiency_bonus"]]]
-    return {"steps": walk.rows, "told": walk.told, "missing": walk.missing, "dropped": walk.dropped, "choices": walk.new(), "brings": brings,
+    had = {pool["name"]: pool["maximum"] for pool in old["resources"]}
+    rises += [[pool["name"], had.get(pool["name"], 0), pool["maximum"]] for pool in new["resources"]]
+    return {"steps": walk.rows, "told": walk.told, "missing": walk.missing, "dropped": walk.dropped, "choices": walk.new(), "designs": walk.draft["designs"], "brings": brings,
             "rises": [{"label": label, "from": was, "to": now} for label, was, now in rises if was != now]}
 
 
-def fill(rules: Any, sheet: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
+def fill(rules: Any, now: dict[str, Any], draft: dict[str, Any]) -> dict[str, Any]:
     """Every choice that is still open, made as fits the character best."""
-    return {**draft, "choices": Climb(rules, sheet, draft, Best()).new()}
+    walk = Climb(rules, now, draft, Best())
+    filled = {**walk.draft, "choices": walk.new()}
+    if "forged" not in draft["designs"] and walk.due() > 0:
+        smith = walk.smith()
+        filled["designs"] = {**filled["designs"], "forged": smith.sketches(walk.due(), Random(draft["id"]), walk.forged)}
+    if "immortal" not in draft["designs"] and draft["level"] - 14 > walk.made["immortal"]:
+        walk.draft, have = filled, immortal.designs(now["sheet"])
+        filled["designs"] = {**filled["designs"], "immortal": walk.workshop().compose(draft["level"] - 14, Random(draft["id"]), have)[len(have):]}
+    return filled

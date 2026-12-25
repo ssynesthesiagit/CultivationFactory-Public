@@ -1023,7 +1023,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
                                                          "manuals": [row.get("name") for row in table["manuals"]],
                                                          "abilities": [{"reason": row.get("reason"), "cl": row.get("cl")} for row in table["abilities"]],
                                                          "insights": [row["id"] for row in table["insights"]],
-                                                         "immortal_arts": [row["art"]["art_id"] for row in table["immortal_arts"]],
+                                                         "immortal_arts": [row["design"]["name"] for row in table["immortal_arts"]],
                                                          "features": [row["id"] for row in table["features"] if row.get("id")]}
     if table["talents"]:
         # The CL each talent was added at, so the sheet's Abilities tab can badge table additions like

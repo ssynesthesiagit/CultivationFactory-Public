@@ -1,25 +1,18 @@
-"""Opt-in supplemental catalog actions and the Ready declaration record.
+"""Supplemental catalog actions, among them the Ready action.
 
 Supplemental actions use their own economy through the normal candidate gates.
-No engine provider offers or resolves Ready options (STRIPALL); ``prepare`` and
-``PreparedOption`` remain for Gate 2 and holders of the prepared condition.
+
+Ready: the fighter spends its Action, says what it will do (one attack, an ability of its own that costs an Action, or a move up
+to its Speed) and which moment it waits for (:func:`_moments`: the reaction events the game already announces). It then holds a
+condition that carries a reaction row of its own (``data["answer"]``, read by typed_reactions._generic_rows), so when that moment
+comes the ordinary reaction question is asked, and "yes" spends its Reaction. An ability is paid for as it is readied, and one that
+is no weapon attack is held with Concentration. Not used by the start of its next turn, it is gone. The computer is never offered it.
 """
-from pydantic import Field, JsonValue
-
 from .state_events import remember_recorded_event
-from .models import StrictModel
 
-SOURCE = "system:combat.ready"
-CONDITION = "condition:typed.prepared_action"
-
-
-class PreparedOption(StrictModel):
-    option_id: str = Field(min_length=1)
-    source_id: str = Field(min_length=1)
-    label: str = Field(min_length=1)
-    trigger: str = Field(min_length=1)
-    data: dict[str, JsonValue] = Field(default_factory=dict)
-    automatic_use: bool = False
+READY = "system:combat.ready"
+READIED = "condition:typed.readied"
+MOMENTS = {"enters_range", "creature_acted", "leaves_reach"}
 
 
 def additional_sources(engine, actor):
@@ -34,7 +27,7 @@ def additional_sources(engine, actor):
     seen = set(actor.action_ids)
     out = []
     for source_ids in (offer_clear_action(engine, actor), offer_doors(engine, actor), offer_escape(engine, actor),
-                       offer_regain(engine, actor), affected_actions(engine, actor), offer_repair(engine, actor),
+                       offer_regain(engine, actor), offer_ready(engine, actor), affected_actions(engine, actor), offer_repair(engine, actor),
                        blessings.offered(engine, actor), borrowed_abilities.offered(engine, actor), lent_actions(engine, actor)):
         for source_id in source_ids or ():
             if source_id not in seen:
@@ -58,20 +51,119 @@ def candidates(engine, actor, *, sources=None, intent=None):
     return offered
 
 
-def prepare(engine, actor, candidate):
-    option = PreparedOption.model_validate(candidate.metadata["prepared"])
-    if not actor.active or not actor.action_available or actor.entity_id != engine.state.current_actor_id:
-        raise ValueError("Ready requires an Action on your turn")
-    actor.action_available = False
-    engine._remove_condition(actor, CONDITION, SOURCE)
-    engine._apply_condition(actor, CONDITION, option.source_id, actor.entity_id,
-                            expires_on="START_OF_SELF_NEXT_TURN", data=option.model_dump(mode="json"))
+def install_ready(engine):
+    from .gate2_runtime_models import ActionDefinition
+    engine.action_catalog[READY] = ActionDefinition(
+        source_definition_id=READY, display_name='Ready', owner_id='*', economy='ACTION', resolution_kind='TYPED', target_kind='SELF', parameters={
+            'typed': {'effects': [{'type': 'ready'}], 'numbers': {}, 'riders': []},
+            'description': 'Spend your Action now and act later, with your Reaction. Choose what you will do (one attack, an ability that costs an '
+                           'Action, or a move up to your Speed) and what you wait for. When that happens you are asked whether to do it. An ability is '
+                           'paid for now and, unless it is a weapon attack, held with Concentration. If you have not done it when your next turn starts, it is lost.'})
+
+
+def offer_ready(engine, actor):
+    from .needle import answerable
+    return [READY] if answerable(engine, actor) else []
+
+
+def _acts(engine, actor):
+    """What the fighter can ready: key -> (name, how far it reaches in feet or None, the effect that does it, its cost, the ability
+    it is one way to use)."""
+    from .attack_reach import current_reach
+    from .borrowed_abilities import techniques
+    from .weapon_delivery import ready_weapons, triggered_melee_weapon
+
+    armed = ready_weapons(engine, actor)
+    weapons = list(armed.values()) or [one for one in [triggered_melee_weapon(engine, actor, unarmed=True)] if one]
+    acts = {}
+    if weapons:
+        acts['attack'] = ('One attack', max(current_reach(engine, actor, weapon) for weapon in weapons),
+                          {'type': 'granted_weapon_attack', 'at': 'target', 'unarmed': not armed}, (), 'attack')
+    acts['move'] = ('Move up to your Speed', None, {'type': 'rider_step', 'distance_ft': 'speed'}, (), 'move')
+    for action in techniques(engine, actor, {'type': 'cast_technique', 'economies': ['ACTION'], 'any': True}):
+        if not action.parameters.get('targeting_variant_of') and engine._can_pay(actor, action.costs, source_id=action.source_definition_id):  # it goes off at a creature
+            area = (action.parameters['typed'].get('area') or {}).get('size_ft')
+            acts[action.source_definition_id] = (
+                action.display_name, action.range_ft or action.reach_ft or area,
+                {'type': 'cast_technique', 'readied': action.source_definition_id, 'name': action.display_name}, action.costs,
+                action.parameters['typed'].get('option_of') or (action.variant.base_key if action.variant else action.source_definition_id))
+    return acts
+
+
+def _moments(engine, actor, feet):
+    """What it can wait for: key -> (words, the reaction moment). ``feet``: how far the readied act reaches (None: a move)."""
+    from .typed_reactions import opportunity_reach
+
+    reach = int(opportunity_reach(engine, actor) or 5)
+    far = feet if feet and feet > reach else None
+    near = {'kind': 'enters_range', 'at_step': True, 'in_sight': True}
+    acted = {'kind': 'creature_acted', 'range_ft': feet, 'requires_sight': True}
+    return {'near': (f'an enemy comes within {reach} feet of you', {**near, 'range_ft': reach}),
+            **({'view': (f'an enemy comes into view, or within {far} feet of you', {**near, 'range_ft': far})} if far else {}),
+            'attacks': ('an enemy has attacked', {**acted, 'where': {'weapon': True}}),
+            'technique': ('an enemy has used a Technique', {**acted, 'where': {'technique': True}}),
+            **({'away': ('an enemy moves out of your reach', {'kind': 'leaves_reach'})} if far or not feet else {})}
+
+
+def ready(ctx, _row):
+    from .save_context import pick
+    from .source_compilation import _traits
+    from .typed_executor import run_effects
+
+    engine, actor = ctx.engine, ctx.actor
+    acts, ways = _acts(engine, actor), {}
+    for key, act in acts.items():  # an ability with several uses is one line, and is then asked which
+        ways.setdefault(act[4], []).append(key)
+    key = pick(engine, actor, 'choice:ready_act', 'Ready', list(ways), subject=actor, optional=False, prompt='What will you do?',
+               labels={one: _name(engine, acts, keys) for one, keys in ways.items()})[0]
+    if len(ways[key]) > 1:
+        ways = ways[key]
+        key = pick(engine, actor, 'choice:ready_way', 'Ready', ways, subject=actor, optional=False, prompt='Which use of it?',
+                   labels={one: acts[one][0] for one in ways})[0]
+    else:
+        key = ways[key][0]
+    name, feet, effect, costs, _ability = acts[key]
+    moments = _moments(engine, actor, feet)
+    words, moment = moments[pick(engine, actor, 'choice:ready_moment', 'Ready', list(moments), subject=actor, optional=False,
+                                 prompt=f'{name}: when will you do it?', labels={one: f'When {row[0]}' for one, row in moments.items()})[0]]
+    lasts = 'until_start_of_next_turn'
+    if key in engine.action_catalog:
+        weapon = engine.action_catalog[key].parameters['typed'].get('weapon')
+        effect['paid'] = not weapon or not any(_traits(engine, actor, 'readied_unpaid'))
+        if effect['paid']:
+            engine._spend_costs(actor, costs, key)
+        if not weapon:
+            from .concentration import limit_duration
+            engine._start_concentration(actor, READY)
+            limit_duration(ctx.__class__(engine, actor, ctx.action, ctx.intent, {**ctx.typed, 'duration': {'kind': lasts}}, [actor], actor), {})
+            lasts = 'concentration'
+    run_effects(ctx, [{'type': 'condition', 'condition': 'readied', 'applies_to': 'self', 'duration': lasts, 'condition_data': {
+        'label': f'Readied: {name}, when {words}', 'choice_owner': True, 'answer': {
+            'feature_id': READY, 'block': 'generic', 'name': f'Ready: {name}', 'ask': True, 'costs': [], 'numbers': {}, **moment,
+            'effects': [{'type': 'release_ready', 'act': effect}]}}}])
+
+
+def _name(engine, acts, keys):
+    """The ability these are the uses of, without the words of any one use."""
+    first = acts[keys[0]][0]
+    option = keys[0] in engine.action_catalog and engine.action_catalog[keys[0]].parameters['typed'].get('option_label')
+    return first.removesuffix(f': {option}') if len(keys) > 1 else first
+
+
+def release(ctx, row):
+    """The moment came and the fighter takes it: what it readied happens, and is no longer held."""
+    from .concentration import copies, end_copy
+    from .typed_executor import run_effects
+
+    engine, actor = ctx.engine, ctx.actor
+    for started in copies(actor, READY):
+        end_copy(engine, actor, started, 'RELEASED')
+    run_effects(ctx, [row['act'], {'type': 'remove_condition', 'applies_to': 'self', 'condition': 'readied'}])
 
 
 def on_event(engine, event):
-    # Gate 2 passes the exact recorded event here before Gate 4 extension delivery.
-    # No engine Ready trigger provider remains (STRIPALL): remembering the event is
-    # all that is left, and a damage packet still repeats that at its settlement.
+    # Gate 2 passes the exact recorded event here before Gate 4 extension delivery; a
+    # damage packet repeats that at its settlement.
     remember_recorded_event(engine, event)
     from .hit_settlement import after_damage
     if event.event_type == 'DAMAGE_COMMITTED':

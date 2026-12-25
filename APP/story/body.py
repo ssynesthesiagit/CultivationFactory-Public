@@ -43,9 +43,12 @@ def _asks(rows: list[dict]) -> list[dict]:
     return [{"id": option["id"], "name": option["name"]} for row in rows for option in row["options"]]
 
 
+NONE_MADE = {"forged": []}  # the Story has no question for a Forged Technique yet
+
+
 def _choices(level: int, chosen: dict[str, list[str]]) -> dict[str, list[str]]:
     """What is chosen on the way to a level. In the Story nobody has more arts than their levels give, and nobody enters a second path."""
-    return {"second_path": [], "forged": [], **{f"training:{number}": [] for number in range(1, level + 1)}, "foundation_stage": ["Awakened"], **chosen}
+    return {"second_path": [], **{f"training:{number}": [] for number in range(1, level + 1)}, "foundation_stage": ["Awakened"], **chosen}
 
 
 class Bodies:
@@ -118,7 +121,7 @@ class Bodies:
 
     def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
         """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""
-        none = [*(f"training:{number}" for number in range(1, level + 1)), "forged", "treasure_weapon", "treasure_armor", "wondrous", "consumables", "bought"]
+        none = [*(f"training:{number}" for number in range(1, level + 1)), "treasure_weapon", "treasure_armor", "wondrous", "consumables", "bought"]
         return self.state.creation.make({"name": name, "idea": concept, "level": level, "power": "heroic", "choices": {**dict.fromkeys(none, []), **choices}})
 
     def _born_with(self, insight: str, data: dict) -> list[str]:
@@ -151,8 +154,7 @@ class Bodies:
 
     def _climb(self, project: str, level: int, choices: dict[str, list[str]], dice: Dice | None = None) -> Climb:
         """The way up to this level, with every choice on it."""
-        sheet = self._sheet(project)
-        return Climb(self.state.creation.rules(), sheet, Leveling(self.state.creation).draft(project, sheet, level, _choices(level, choices)), dice)
+        return Leveling(self.state.creation).walk(project, level, _choices(level, choices), NONE_MADE, dice)
 
     def ahead(self, one: dict) -> dict:
         """What the next level brings by itself, and what it lets them choose."""
@@ -197,7 +199,7 @@ class Bodies:
 
     def _raise(self, one: dict, level: int, choices: dict[str, list[str]]) -> None:
         project = one["data"]["project"]
-        Leveling(self.state.creation).rise(project, level, _choices(level, choices))
+        Leveling(self.state.creation).rise(project, level, _choices(level, choices), NONE_MADE)
         one["body"] = self.of(one)
 
     # Fighting

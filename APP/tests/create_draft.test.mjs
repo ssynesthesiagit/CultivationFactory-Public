@@ -28,7 +28,7 @@ test("the AI and the dice change nothing the player keeps", () => {
 
 // A dropped pick that stayed in the draft would block its place for good, and stay "kept" with nothing in it.
 test("what no longer fits leaves the draft, and what the rules chose by themselves comes in unkept", () => {
-  const draft = {kept: ["talent:1", "training:1", "name"], choices: {"talent:1": ["old"], "training:1": ["old2", "good"]}};
-  const look = {dropped: [{slot: "talent:1", id: "old"}, {slot: "training:1", id: "old2"}], chapters: [{slots: [{slot: "scores", picked: ["STR:15"]}, {slot: "talent:1", picked: []}]}]};
-  assert.deepEqual(agreed(draft, look), {kept: ["training:1", "name"], choices: {"training:1": ["good"], scores: ["STR:15"]}});
+  const draft = {kept: ["talent:1", "training:1", "name"], choices: {"talent:1": ["old"], "training:1": ["old2", "good"]}, designs: {motif: "salt", forged: [{name: "Lost"}, {name: "Kept"}]}};
+  const look = {dropped: [{slot: "talent:1", id: "old"}, {slot: "training:1", id: "old2"}, {slot: "forged", id: "Lost"}], chapters: [{slots: [{slot: "scores", picked: ["STR:15"]}, {slot: "talent:1", picked: []}]}]};
+  assert.deepEqual(agreed(draft, look), {kept: ["training:1", "name"], choices: {"training:1": ["good"], scores: ["STR:15"]}, designs: {motif: "salt", forged: [{name: "Kept"}]}});
 });

@@ -15,7 +15,6 @@ from __future__ import annotations
 from fnmatch import fnmatchcase
 import re
 from dataclasses import replace
-from types import SimpleNamespace
 from typing import Any
 
 from .history_feed import note
@@ -1240,7 +1239,7 @@ def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
     if eff.get("fed_by") and path_pool(engine, item) != eff["fed_by"]:
         return False
     if eff.get("max_source_cl") is not None:  # set by end_effect from "source_cl_at_most_mine"
-        return ((known_source_cl(SimpleNamespace(engine=engine), item) or 0) <= eff["max_source_cl"]) is eff.get("source_cl_at_most_mine", True)
+        return ((known_source_cl(engine, item) or 0) <= eff["max_source_cl"]) is eff.get("source_cl_at_most_mine", True)
     return True
 
 
@@ -1252,8 +1251,8 @@ def _undecided(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str,
     return [row for row in found(engine, holder, loose) if eligibility(engine, row[2], eff) is None]
 
 
-def source_action(ctx: Any, item: Any) -> Any:
-    return ctx.engine.action_catalog.get(str(getattr(item, "source_definition_id", "") or ""))
+def source_action(engine: Any, item: Any) -> Any:
+    return engine.action_catalog.get(str(getattr(item, "source_definition_id", "") or ""))
 
 
 def cultivation_dc(engine: Any, creature: Any) -> int:
@@ -1269,8 +1268,8 @@ def _dc(ctx: Any, item: Any, check: dict[str, Any]) -> int:
     """The effect's save DC: its technique's own; else the check's printed fallback (Silence-Breaking Note's 15); else the
     Cultivation Save DC of whoever put it there."""
     if check.get("pattern"):
-        return pattern_dc(ctx.engine, _source_action(ctx, item), source_cl(ctx, item), _dc(ctx, item, {}))
-    action = _source_action(ctx, item)
+        return pattern_dc(ctx.engine, source_action(ctx.engine, item), source_cl(ctx, item), _dc(ctx, item, {}))
+    action = source_action(ctx.engine, item)
     numbers = (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("numbers") or {}) if action is not None else {}
     if numbers.get("save_dc") or check.get("default_dc"):
         return int(numbers.get("save_dc") or check["default_dc"])
@@ -1310,7 +1309,7 @@ def unwoven(ctx: Any, bearer: Any, maker: Any, kind: str = "pattern_unwoven") ->
         on_event(ctx.engine, {"kind": kind, "actor": ctx.actor, "subject": subject, "source_id": ctx.source})
 
 
-def known_source_cl(ctx: Any, item: Any) -> int | None:
+def known_source_cl(engine: Any, item: Any) -> int | None:
     """Retained Source CL, else immutable compiled source authority; unknown stays unknown.
 
     Shared by explicit authority-gated cleansing effects. Unlike a current actor
@@ -1319,7 +1318,7 @@ def known_source_cl(ctx: Any, item: Any) -> int | None:
     value = (getattr(item, 'data', None) or {}).get('source_cl')
     if type(value) is int and value >= 1:
         return value
-    action = source_action(ctx, item)
+    action = source_action(engine, item)
     numbers = (((getattr(action, 'parameters', None) or {}).get('typed') or {}).get('numbers') or {})
     value = numbers.get('cl')
     if type(value) is int and value >= 1:
@@ -1327,10 +1326,9 @@ def known_source_cl(ctx: Any, item: Any) -> int | None:
     # Some older plug-ins store the mechanic/source name rather than the catalog
     # action id (Hunger's Elemental Gut resistance names the Mantle). Resolve that
     # name only when every action carrying it agrees on one Source CL.
-    engine = getattr(ctx, 'engine', ctx)
     source_id = str(getattr(item, 'source_definition_id', '') or '')
     found = {(typed.get('numbers') or {}).get('cl')
-             for candidate in (getattr(engine, 'action_catalog', None) or {}).values()
+             for candidate in engine.action_catalog.values()
              for typed in [((getattr(candidate, 'parameters', None) or {}).get('typed') or {})]
              if source_id and source_id in (typed.get('source'), typed.get('option_of'))
              and type((typed.get('numbers') or {}).get('cl')) is int
@@ -1340,7 +1338,7 @@ def known_source_cl(ctx: Any, item: Any) -> int | None:
 
 def source_cl(ctx: Any, item: Any) -> int:
     """Effect authority: recorded owning-Path Source CL, legacy technique CL, then caster CL."""
-    action = _source_action(ctx, item)
+    action = source_action(ctx.engine, item)
     numbers = (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("numbers") or {}) if action is not None else {}
     if numbers.get("source_cl") or numbers.get("cl"):
         return int(numbers.get("source_cl") or numbers["cl"])
@@ -1355,7 +1353,6 @@ def source_cl(ctx: Any, item: Any) -> int:
 # found and name directly, so no private spelling of them is kept. Exact-instance removal is
 # combat/effect_removal.remove_instance, imported at the top of this moved section.
 _condition_rule = condition_rule
-_source_action = source_action
 
 
 def _record_instance(engine: Any, holder: Any, kind: str, key: str, item: Any) -> None:

@@ -1838,81 +1838,6 @@ def _ordinary_recorded_art_projection_row(
     }
 
 
-def _immortal_art_projection_rows(
-    events: list[dict[str, Any]],
-    *,
-    event_records: dict[str, dict[str, Any]],
-    packet_by_event: dict[str, str],
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Project a character's own stored Immortal Arts from their creation events."""
-    rows: list[dict[str, Any]] = []
-    indexes: dict[str, int] = {}
-    seen: set[str] = set()
-    for event in sorted(events, key=lambda value: (int(value["sequence"]), value["event_id"])):
-        event_id = event["event_id"]
-        record = event_records.get(event_id)
-        if not isinstance(record, dict) or record.get("content_type") != "immortal_art":
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_INVALID",
-                "An Immortal Art creation event has no locked Immortal Art child record.",
-                details={"event_id": event_id},
-            )
-        art = constructed_art_payload(record)
-        if not isinstance(art, dict) or art.get("art_id") != record.get("record_id"):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_INVALID",
-                "An Immortal Art event does not rederive its locked child identity.",
-                details={"event_id": event_id, "record_id": record.get("record_id")},
-            )
-        art_id = art["art_id"]
-        outputs = ((event.get("advancement") or {}).get("calculation") or {}).get("outputs") or {}
-        output_art = outputs.get("immortal_art")
-        if not isinstance(output_art, dict) or canonical_json(output_art) != canonical_json(art):
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_INVALID",
-                "An Immortal Art event output differs from its authenticated child record.",
-                details={"event_id": event_id, "record_id": record.get("record_id")},
-            )
-        if art_id in seen:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_DUPLICATE",
-                "An Immortal Art may receive only one causal creation event.",
-                details={"record_id": art_id},
-            )
-        seen.add(art_id)
-
-        parent_id = ((art.get("source") or {}).get("progression") or {}).get("parent_record_id")
-        packet_id = packet_by_event.get(event_id)
-        if not isinstance(packet_id, str) or not packet_id:
-            raise FoundryError(
-                "PROJECTION_IMMORTAL_ART_PACKET_MISSING",
-                "An Immortal Art lacks its exact causal event packet.",
-                details={"event_id": event_id, "record_id": art_id},
-            )
-        entry = deepcopy(art)
-        entry.update({
-            "record_id": art["art_id"],
-            "record_hash": record["record_hash"],
-            "state": "known",
-            "acquisition_event_id": event_id,
-            "acquisition_kind": "immortal_art_creation",
-            "record_text": outputs.get("immortal_art_record_text") or record["display_projection"]["full_description"],
-            "source_record_ids": sorted({value for value in (art.get("source_record_id"), art.get("path_id"), parent_id) if isinstance(value, str)}),
-            "source_packet_ids": [packet_id],
-            "event_id": event_id,
-            "outcome": deepcopy(outputs.get("outcome") or {}),
-            "counts_against_trained_choices": False,
-            "slot_cost": 0,
-        })
-        # A creator Art carries its server-derived Refinement Check history
-        # (opening rules 4-6) so the sheet can show how the Art was earned.
-        if isinstance(outputs.get("immortal_refinement"), dict):
-            entry["refinement"] = deepcopy(outputs["immortal_refinement"])
-        indexes[event_id] = len(rows)
-        rows.append(entry)
-    return rows, indexes
-
-
 def _recorded_art_projection_rows(
     events: list[dict[str, Any]],
     *,
@@ -2720,9 +2645,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     # bound to the same authenticated child record.
     supported_kinds.add(RECORDED_ART_CONSTRUCTION_KIND)
     supported_kinds.add("manual_training_attempt")
-    # Immortal Arts are automatic, source-bound constructions.  Their complete
-    # child records and event outputs are rederived below before ledger use.
-    supported_kinds.add("immortal_art_creation")
     # Initial activation uses the versioned, independently reconstructed Method
     # mechanics record and the causal order check below.
     supported_kinds.add("method_activation")
@@ -2798,11 +2720,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         ],
         key=lambda event: (int(event["sequence"]), event["event_id"]),
     )
-    immortal_art_events = sorted(
-        by_kind.get("immortal_art_creation") or [],
-        key=lambda event: (int(event["sequence"]), event["event_id"]),
-    )
-
     locks = _locks(project)
     current_fixture = (
         project.get("project_id") == "40ea751e-7913-557f-b403-a3ec3cd7c004"
@@ -3053,14 +2970,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
             recorded_art_events,
             event_records=event_records,
             locked_records=locked_records,
-            packet_by_event=packet_by_event,
-        )
-    immortal_art_rows: list[dict[str, Any]] = []
-    immortal_art_row_indexes: dict[str, int] = {}
-    if immortal_art_events:
-        immortal_art_rows, immortal_art_row_indexes = _immortal_art_projection_rows(
-            immortal_art_events,
-            event_records=event_records,
             packet_by_event=packet_by_event,
         )
     packets_list: list[dict[str, Any]] = []
@@ -3421,26 +3330,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         )
     if forged_technique_events:
         typed_none.pop("forged_techniques", None)
-    immortal_none_events = sorted(
-        (
-            event
-            for event in by_kind.get("typed_none") or []
-            if (event["advancement"].get("details") or {}).get("target") == "immortal_arts"
-        ),
-        key=lambda event: int(event["sequence"]),
-    )
-    if immortal_art_events and any(
-        int(creation_event["sequence"]) < int(none_event["sequence"])
-        for creation_event in immortal_art_events
-        for none_event in immortal_none_events
-    ):
-        raise FoundryError(
-            "PROJECTION_IMMORTAL_ART_NONE_ORDER_CONFLICT",
-            "A later Immortal Art typed-none event cannot silently override an earlier causal creation.",
-            details={"creation_event_ids": [event["event_id"] for event in immortal_art_events]},
-        )
-    if immortal_art_events:
-        typed_none.pop("immortal_arts", None)
     method_acquisition_events = [
         event for event in events
         if event["advancement"]["kind"] == "method_acquisition"
@@ -3490,7 +3379,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         required_typed_none_targets.add("manuals")
     if not forged_technique_events:
         required_typed_none_targets.add("forged_techniques")
-    if target_cl >= 15 and not immortal_art_events:
+    if target_cl >= 15:
         required_typed_none_targets.add("immortal_arts")
     missing_typed_none_targets = sorted(required_typed_none_targets - set(typed_none))
     if (
@@ -3825,9 +3714,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         "forged_techniques": deepcopy(forged_technique_rows) if forged_technique_events else deepcopy(typed_none["forged_techniques"]),
         "typed_none": typed_none,
     }
-    if immortal_art_events:
-        ledger["immortal_arts"] = deepcopy(immortal_art_rows)
-    elif "immortal_arts" in typed_none:
+    if "immortal_arts" in typed_none:
         ledger["immortal_arts"] = deepcopy(typed_none["immortal_arts"])
     if training_source_events:
         ledger["training_sources"] = deepcopy(training_source_rows)

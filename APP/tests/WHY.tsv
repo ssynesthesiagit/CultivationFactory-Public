@@ -315,7 +315,6 @@ APP/tests/test_son198_object_catalog_engine.py	map object catalog flags work in 
 APP/tests/test_source_expression_policies.py	reviewed expression policies bind current rules text	APP/combat/source_expressions.py:validate_policy
 APP/tests/test_speedseam1_one_session.py	one warm session serves each table action	APP/combat/tabletop_service.py:act
 APP/tests/test_spirit_dew_reduction.py	paid Ash Ward reduction generates Spirit-Source Dew correctly	APP/combat/factory_compiler.py:compile_character
-APP/tests/test_stage2_immortal_art_count_ceiling.py	immortal art count ceiling by cultivation tier	APP/stage2/service.py:_completion_blockers
 APP/tests/test_starting_kit_citation_identity.py	citation-only data edits preserve starting kit identity	APP/character_creation/constructed_arts/records.py:construct_starting_kit
 APP/tests/test_starting_kits.py	printed background and path kits resolve correctly	APP/factory_authoring/starting_kits.py:resolve_starting_kit
 APP/tests/test_starting_kit_stage2_route.py	starting kit record and weapon coverage survive Stage 2	APP/character_creation/constructed_arts/records.py:build_starting_kit_record

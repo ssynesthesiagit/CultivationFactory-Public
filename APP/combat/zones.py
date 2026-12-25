@@ -43,7 +43,8 @@ from . import damage_context, joined_areas, object_interaction, traps
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
 from rule_files import rule_json
-from .read_queries import pure, shared_query
+from .read_queries import enumeration_cache, pure, shared_query
+from .shot_geometry import sight_action
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "terrain.json"
 KIND = "TYPED"
@@ -240,6 +241,11 @@ def sync_walls(engine: Any, *, excluded_zone_ids: tuple[str, ...] = ()) -> None:
     whenever a zone appears, ends or a creature moves, and when a saved fight is loaded (the grid is rebuilt from the
     map then; the walls come back from the fight's zones)."""
     grid = engine.grid
+    cache = enumeration_cache(engine)
+    if cache is not None and not excluded_zone_ids:  # nothing moves while choices are listed: laid once for all the lists of one pass
+        if cache.get("walls_laid") is grid:
+            return
+        cache["walls_laid"] = grid
     walls = [zone for zone in typed_zones(engine) if zone.trigger_profile.get("wall") and zone.zone_id not in excluded_zone_ids]
     opened = {cell for zone in typed_zones(engine) for cell in opened_cells(zone)}
     if not walls and not opened and engine.__dict__.get('_bare_grid') is grid:
@@ -2074,13 +2080,8 @@ def hidden_from(engine: Any, viewer: ActorState, target: ActorState, *, sight_on
     """
     from .space import point
 
-    # A scoped plug-in sight route can be action-specific, exactly as in
-    # senses.perceives, so the owning action is part of this answer's inputs.
-    frame = getattr(engine, '_shot_geometry', None)
-    sight_action = (str(frame['action'].source_definition_id)
-                    if frame and frame.get('actor_id') == viewer.entity_id else None)
     key = ('zones.hidden_from', id(viewer), point(viewer.position),
-           id(target), point(target.position), sight_only, sight_action,
+           id(target), point(target.position), sight_only, sight_action(engine, viewer),
            tuple(sorted(str(c.condition_id) for c in viewer.conditions.values())),
            tuple(sorted(str(c.condition_id) for c in target.conditions.values())))
     return shared_query(engine, key, lambda: (

@@ -180,6 +180,7 @@ class CombatFactoryMatchRequest(StrictModel):
     # Buffs each fighter cast before the fight (owner 2026-09-29), by actor or project id; a fighter left out gets the
     # AI's best two (combat/prefight.py).
     prefight: dict[str, list[str]] | None = None
+    surprised: list[str] | None = None  # the actor ids of the fighters taken by Surprise (combat/fight_setup.py)
 
 
 class CombatFactoryLineupRequest(StrictModel):
@@ -419,7 +420,7 @@ class TabletopAdvanceRequest(StrictModel):
 class TabletopAdvanceRemoveRequest(StrictModel):
     """Remove a recorded gain; adding abilities uses its separate validated route."""
 
-    kind: str = Field(pattern="^(aspect|talent|forged|ability|insight|immortal_art|feature|acquisition)$")
+    kind: str = Field(pattern="^(aspect|talent|forged|ability|insight|feature|acquisition)$")
     record_id: str = Field(min_length=1, max_length=200)
 
 
@@ -430,42 +431,17 @@ class TabletopInsightRequest(StrictModel):
     gm: bool = False
 
 
-class TabletopImmortalArtDesign(StrictModel):
-    name: str = Field(default="", max_length=80)
-    source_record_id: str = Field(min_length=1, max_length=200)
-    aspect_id: str | None = Field(default=None, max_length=200)
-    factor_ids: list[str] = Field(default_factory=list, max_length=12)
-    burdens: list[str] = Field(default_factory=list, max_length=12)
-
-
-class TabletopImmortalArtProof(StrictModel):
-    die: int = Field(ge=1, le=20, strict=True)
-    research_hours: int = Field(ge=0, strict=True)
-    materials_gp: int = Field(ge=0, strict=True)
-
-
 class TabletopImmortalArtRequest(StrictModel):
-    design: TabletopImmortalArtDesign
-    note: str = Field(default="From play", min_length=1, max_length=240)
-    proof: TabletopImmortalArtProof | None = None
-    save: bool = False
+    """Ask for good Arts (``job``: only for this), look at one ``design``, or keep these ``designs`` as the character's Arts."""
 
-
-class TabletopForgeDesign(StrictModel):
-    """A Forged Technique design (Cultivator's Handbook ch. 18): Base Form, Primary and Secondary Aspect Effects, Augments, Drawbacks."""
-
-    name: str | None = Field(default=None, max_length=80)
-    intent: str | None = Field(default=None, max_length=600)
-    base_form: str = Field(min_length=1, max_length=40)
-    primary_talent_id: str = Field(min_length=1, max_length=200)
-    secondary_talent_ids: list[str] = Field(default_factory=list, max_length=4)
-    augment_ids: list[str] = Field(default_factory=list, max_length=12)
-    drawback_ids: list[str] = Field(default_factory=list, max_length=10)
-    choices: dict[str, str] = Field(default_factory=dict)
+    design: dict[str, Any] | None = None  # the record of creation/immortal.py
+    job: str = ""
+    designs: list[dict[str, Any]] | None = None
 
 
 class TabletopForgeRequest(StrictModel):
-    design: TabletopForgeDesign
+    design: dict[str, Any] | None = None  # the record of creation/forging.py; none asks for suggestions
+    job: str = ""
     gm: bool = False
     save: bool = False
     source: str = Field(default="campaign", pattern="^(campaign|manual|jade tablet)$")

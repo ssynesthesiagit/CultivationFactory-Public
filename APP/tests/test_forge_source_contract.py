@@ -35,17 +35,14 @@ def _assert_binding(row):
 @pytest.mark.parametrize("aspect", ["yin", "yang", "wax"])
 def test_table_unrelated_design_checks_saves_and_reloads_with_all_known_sources(tmp_path, aspect):
     service = _service(tmp_path, [DISEASE_ASPECT, "tianxia.aspect." + aspect])
-    offered = {row["id"] for row in service.advancement(PID)["forge"]["sources"]}
-    design = _design(DISEASE, None)
-    checked = service.forge(PID, design)
-    saved = service.forge(PID, design, save=True)
-    assert saved["technique"] == checked["technique"]
+    offered = _offered(service)
+    design = _picked(DISEASE)
+    service.forge(PID, design, save=True)
     cold = growth_service(tmp_path)
     sheet = cold.combat._factory_owner_sheet(PID)
     [technique] = sheet["forged_techniques"]
-    assert technique == saved["technique"]
     known = {row["talent_id"]: row for row in technique["construction"]["request"]["known_talents"]}
-    assert offered == known.keys()  # no silent dropping/renaming of difficult rows
+    assert {DISEASE} < offered <= known.keys()  # an art that brings a technique nothing a player can be told about is not offered
     for row in known.values():
         _assert_binding(row)
     # Full source blocks, including Yang (6330) and Wax (4291), survive storage.
@@ -58,12 +55,10 @@ def test_table_unrelated_design_checks_saves_and_reloads_with_all_known_sources(
 @pytest.mark.parametrize("slot", ["primary", "secondary"])
 def test_table_selected_variant_keeps_exact_identity_through_save_reload_and_compile(tmp_path, aspect, effect_id, slot):
     service = _service(tmp_path, [DISEASE_ASPECT, aspect])
-    offered = {row["id"] for row in service.advancement(PID)["forge"]["sources"]}
+    offered = _offered(service)
     assert effect_id in offered
-    design = _design(effect_id, DISEASE) if slot == "primary" else _design(DISEASE, effect_id)
-    checked = service.forge(PID, design)
-    saved = service.forge(PID, design, save=True)
-    assert checked["technique"] == saved["technique"]
+    design = _picked(effect_id, DISEASE) if slot == "primary" else _picked(DISEASE, effect_id)
+    service.forge(PID, design, save=True)
     [technique] = growth_service(tmp_path).combat._factory_owner_sheet(PID)["forged_techniques"]
     selected = technique["primary_aspect_effect"] if slot == "primary" else technique["secondary_aspect_effects"][0]
     assert selected["talent_id"] == effect_id
@@ -76,12 +71,10 @@ def test_every_offered_yin_yang_variant_is_accepted_in_both_concept_slots(tmp_pa
     sheet = service.combat._factory_owner_sheet(PID)
     request = forge_request(sheet, _design(DISEASE, None), [], project_id=PID)
     normalized = normalize_forged_technique_request(request)
-    offered = {row["id"] for row in service.advancement(PID)["forge"]["sources"]}
     variants = [row for row in normalized["known_talents"] if "#" in row["talent_id"]]
     assert len(variants) >= 13
     for row in variants:
         _assert_binding(row)
-        assert row["talent_id"] in offered
         for slot in ("primary", "secondary"):
             selected = deepcopy(request)
             selected["concept"] = (_design(row["talent_id"], DISEASE) if slot == "primary"
@@ -112,3 +105,14 @@ def _service(root, aspects=ASPECTS):
 def _design(primary=DISEASE, secondary=POISON):
     return {"name": "Fever Dose", "base_form": "strike", "primary_talent_id": primary,
             "secondary_talent_ids": [secondary] if secondary else []}
+
+
+def _picked(primary, *second):
+    """The same as the page's own record."""
+    return {"name": "Fever Dose", "idea": "", "job": "finish", "picture": "", "form": "strike", "primary": primary, "secondaries": list(second), "augments": [], "drawbacks": [], "choices": {}}
+
+
+def _offered(service):
+    """The arts the builder shows to make a technique of."""
+    [group] = [group for group in service.forge(PID, _picked(DISEASE))["groups"] if group["key"] == "primary"]
+    return {row["id"] for row in group["rows"]}

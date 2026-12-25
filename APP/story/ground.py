@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 
 from combat.busy import busy
+from combat.land import build
 from combat.land.plan import CHOICES, PLACES, grammar, question
 
 from . import days, models
@@ -22,10 +23,13 @@ An answer, all in one line, looks like this:
 
 
 def laid(place: dict, many: int, model: dict) -> dict:
-    """What the form says of this place, for a fight of so many. Where the model has a word of its own, the dice decide when the map is made."""
+    """What the form says of this place, for a fight of so many. Where the model has a word of its own, the dice decide when the map is made.
+    The place keeps its form for good, so a map is made of it here: one that no map comes out of ends in an error, and is asked for again."""
     with busy():
         said = json.loads(models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {many}."], heat=.6, shape=grammar()))
-    return {"ground": {key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]} | {"name": place["name"]}}
+    form = {"place": said["place"], **{key: value for key, value in said.items() if key not in CHOICES or value in CHOICES[key]}, "name": place["name"]}
+    build(form, place["id"])
+    return {"ground": form}
 
 
 def now(place: dict, land: dict, at: int) -> dict:

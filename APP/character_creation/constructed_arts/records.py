@@ -33,15 +33,6 @@ from .forged_technique import (
     normalize_forged_technique_request,
 )
 from .forging_authority import load_forging_authority
-from .immortal_art import (
-    IMMORTAL_ART_KIND,
-    IMMORTAL_ART_PACK_VERSION,
-    IMMORTAL_ART_SCHEMA,
-    compile_immortal_art,
-    construct_immortal_art,
-    immortal_art_progression_child_hash,
-    load_immortal_art_authority,
-)
 from .manual import (
     MANUAL_CHANNEL,
     MANUAL_PACK_ID,
@@ -61,10 +52,6 @@ FORGED_TECHNIQUE_PACK_VERSION = "1"
 FORGED_TECHNIQUE_CHANNEL = "factory-constructed-forging"
 FORGED_TECHNIQUE_CONTENT_TYPE = "forged_technique_component"
 FACTORY_CONSTRUCTED_SOURCE_PATH = "FACTORY_CONSTRUCTED_ART"
-IMMORTAL_ART_RECORD_PACK_ID = "tianxia.project.factory_constructed.immortal_art"
-IMMORTAL_ART_RECORD_PACK_VERSION = "1"
-IMMORTAL_ART_RECORD_CHANNEL = "factory-constructed-immortal-art"
-IMMORTAL_ART_RECORD_CONTENT_TYPE = "immortal_art"
 STARTING_KIT_PACK_ID = "tianxia.project.factory_constructed.starting_kit"
 STARTING_KIT_PACK_VERSION = "1"
 STARTING_KIT_CHANNEL = "factory-constructed-starting-kit"
@@ -75,7 +62,6 @@ CONSTRUCTED_ART_PACK_IDS = frozenset({
     FORGED_TECHNIQUE_PACK_ID,
     MANUAL_PACK_ID,
     RECORDED_ART_PACK_ID,
-    IMMORTAL_ART_RECORD_PACK_ID,
     STARTING_KIT_PACK_ID,
 })
 
@@ -271,243 +257,6 @@ def build_forged_technique_record(technique: Mapping[str, Any]) -> dict[str, Any
     }
     record["record_hash"] = canonical_record_hash(record)
     return record
-
-
-def immortal_art_record_text(art: Mapping[str, Any]) -> str:
-    """Render the complete twelve-step Immortal Art for GM-facing records.
-
-    The record remains machine-readable in ``art``.  This renderer deliberately
-    uses labelled scalar/list fields instead of Python mapping reprs so the
-    sealed source, factor chassis, action riders, and each construction step
-    survive in a useful GM-facing audit text.
-    """
-    def render_value(value: Any, indent: int = 0) -> list[str]:
-        pad = " " * indent
-        if isinstance(value, Mapping):
-            lines: list[str] = []
-            # Records are persisted through canonical JSON, which sorts object
-            # keys. Render the same order here so a freshly loaded lock produces
-            # identical human-facing bytes to the in-memory producer.
-            for key in sorted(value, key=lambda item: str(item)):
-                child = value[key]
-                label = str(key).replace("_", " ")
-                if isinstance(child, (Mapping, list, tuple)):
-                    lines.append(f"{pad}{label}:")
-                    lines.extend(render_value(child, indent + 2))
-                else:
-                    lines.append(f"{pad}{label}: {child}")
-            return lines or [f"{pad}(none)"]
-        if isinstance(value, (list, tuple)):
-            if not value:
-                return [f"{pad}(none)"]
-            lines = []
-            for child in value:
-                if isinstance(child, (Mapping, list, tuple)):
-                    lines.append(f"{pad}-")
-                    lines.extend(render_value(child, indent + 2))
-                else:
-                    lines.append(f"{pad}- {child}")
-            return lines
-        if value is None:
-            return [f"{pad}none"]
-        return [f"{pad}{value}"]
-
-    source = art.get("source") if isinstance(art.get("source"), Mapping) else {}
-    action = art.get("action_surface") if isinstance(art.get("action_surface"), Mapping) else {}
-    aspect = art.get("dao_aspect") if isinstance(art.get("dao_aspect"), Mapping) else {}
-    factors = art.get("factors") if isinstance(art.get("factors"), list) else []
-    steps = art.get("steps") if isinstance(art.get("steps"), list) else []
-    source_binding = source.get("source") if isinstance(source.get("source"), Mapping) else {}
-    published_text = source.get("published_text")
-    lines = [
-        f"{art.get('display_name', art.get('art_id'))} (Immortal Art, {art.get('realm')}, CL {art.get('cl_created')})",
-        "",
-        "Record identity:",
-        f"  art id: {art.get('art_id')}",
-        f"  record source id: {art.get('source_record_id')}",
-        f"  record source hash: {art.get('source_record_hash')}",
-        f"  path: {art.get('path_name', art.get('path_id'))} [{art.get('path_id')}]",
-        f"  key ability: {art.get('key_ability')}",
-        "",
-        "Source binding:",
-    ]
-    lines.extend(render_value(source_binding, 2))
-    lines.extend(["", "Published source block (exact authenticated text):", "-----"])
-    if isinstance(published_text, str) and published_text:
-        lines.extend(published_text.splitlines())
-    else:
-        lines.append("(none)")
-    lines.extend(["-----", "", "Dao Divinity:"])
-    lines.extend(render_value(aspect, 2))
-    lines.extend(["", "Mechanical chassis and factor application:", "Factors and sealed chassis:"])
-    if factors:
-        for factor in factors:
-            lines.extend(render_value(factor, 2))
-    else:
-        lines.append("  none")
-    lines.extend([
-        "",
-        "Mandate and refinement:",
-        f"  mandate complexity: {art.get('mandate_complexity')}",
-        f"  mandate threshold: {art.get('mandate_threshold')}",
-        f"  heaven pressure: {art.get('heaven_pressure')}",
-        f"  factor escalation: {art.get('factor_escalation')}",
-        f"  refinement DC: {art.get('refinement_dc')}",
-        f"  activation CP: {art.get('activation_cp')} {action.get('resource_name', '')}".rstrip(),
-        f"  research days: {art.get('research_days')}",
-        f"  material cost GP: {art.get('material_cost_gp')}",
-        "",
-        "complete action surface and resolution:",
-    ])
-    lines.extend(render_value(action, 2))
-    lines.extend(["", "Construction steps (all twelve):"])
-    if steps:
-        for row in steps:
-            if not isinstance(row, Mapping):
-                lines.append(f"  - {row}")
-                continue
-            lines.append(f"  Step {row.get('step')}: {str(row.get('name', 'unnamed')).replace('_', ' ')}")
-            payload = row.get("payload")
-            lines.extend(render_value(payload, 4))
-    else:
-        lines.append("  none")
-    return "\n".join(lines) + "\n"
-
-
-def immortal_art_player_display(art: Mapping[str, Any]) -> dict[str, str]:
-    """What a player reads: when it is used, its own cost, the ability it refines and what each Factor adds.
-
-    ``immortal_art_record_text`` is the full construction record; hashes, paths and forging steps stay there."""
-    action, source = art["action_surface"], art["source"]
-    application = action.get("factor_application") or {}
-    use = f"{action['activation']}, {art['activation_cp']} {action.get('resource_name') or 'CP'}"
-    aspect = art["dao_aspect"]["display_name"]
-    factors = " and ".join(factor["display_name"] for factor in art["factors"])
-    short = f"{source['display_name']} refined with {aspect}: {factors}. {use}."
-    lines = [use, f"This cost replaces the one printed for {source['display_name']}.", "", source["published_text"].strip()]
-    for factor in art["factors"]:
-        lines += ["", f"### {aspect}: {factor['display_name']}"]
-        refinement = (application.get("effective_effect") or {}).get("factor_refinement")
-        if factor["factor_id"] == application.get("factor_id") and refinement:
-            lines += [f"- {key.replace('_', ' ').capitalize().replace(' hp', ' HP')}: {value}" for key, value in refinement.items()]
-        else:
-            lines.append(factor["mechanical_chassis"].strip())
-    return {"short_description": short, "full_description": "\n".join(lines)}
-
-
-def build_immortal_art_record(art: Mapping[str, Any]) -> dict[str, Any]:
-    """Build one authenticated catalog record for a typed Immortal Art."""
-    if not isinstance(art, Mapping) or art.get("schema") != IMMORTAL_ART_SCHEMA:
-        raise FoundryError("IMMORTAL_ART_RECORD_INVALID", "Only a typed Immortal Art can become a locked record.")
-    art = deepcopy(dict(art))
-    record_id = art.get("art_id")
-    if not isinstance(record_id, str) or not record_id:
-        raise FoundryError("IMMORTAL_ART_RECORD_INVALID", "The Immortal Art has no stable identity.")
-    source = art.get("source")
-    source_binding = source.get("source") if isinstance(source, Mapping) else None
-    if not isinstance(source_binding, Mapping):
-        raise FoundryError("IMMORTAL_ART_RECORD_INVALID", "The Immortal Art has no authenticated source binding.")
-    pack_hash = _constructed_pack_hash(
-        IMMORTAL_ART_RECORD_PACK_ID,
-        record_id,
-        IMMORTAL_ART_RECORD_PACK_VERSION,
-    )
-    rule_id = f"{record_id}.immortal-art-creation.v1"
-    authority = {
-        "authority_complete": True,
-        "allowed_kinds": ["immortal_art_creation"],
-        "allowed_channels": [IMMORTAL_ART_RECORD_CHANNEL],
-        "minimum_cl": int(art["cl_created"]),
-        "rule_id": rule_id,
-        "immortal_art": {
-            "art_id": record_id,
-            "name": art.get("name", art.get("display_name")),
-            "display_name": art.get("display_name"),
-            "cl_created": art.get("cl_created"),
-            "pb_at_creation": art.get("pb_at_creation"),
-            "path_id": art.get("path_id"),
-            "path_kind": art.get("path_kind"),
-            "key_ability": art.get("key_ability"),
-            "source_record_id": art.get("source_record_id"),
-            "source_record_hash": art.get("source_record_hash"),
-            "source_binding": deepcopy(dict(source_binding)),
-            "source_package_ids": list(art.get("source_packages_used") or []),
-            "source_aspects_used": art.get("source_aspects_used"),
-            "mandate_complexity": art.get("mandate_complexity"),
-            "mandate_threshold": art.get("mandate_threshold"),
-            "heaven_pressure": art.get("heaven_pressure"),
-            "factor_ids": [row.get("factor_id") for row in art.get("factors") or []],
-            "refinement_dc": art.get("refinement_dc"),
-            "activation_cp": art.get("activation_cp"),
-            "steps": deepcopy(art.get("steps") or []),
-        },
-    }
-    text = immortal_art_record_text(art)
-    contract = {
-        "schema": CONSTRUCTED_ART_SCHEMA,
-        "kind": IMMORTAL_ART_KIND,
-        "pack_id": IMMORTAL_ART_RECORD_PACK_ID,
-        "pack_version": IMMORTAL_ART_RECORD_PACK_VERSION,
-        "pack_hash": pack_hash,
-        "rule_id": rule_id,
-        "art": art,
-    }
-    # Keep this short display summary factual and independent of mapping
-    # insertion order.  The complete effect remains in full_description.
-    action = art.get("action_surface") if isinstance(art.get("action_surface"), Mapping) else {}
-    effect = action.get("effect") if isinstance(action.get("effect"), Mapping) else {}
-    aspect = art.get("dao_aspect") if isinstance(art.get("dao_aspect"), Mapping) else {}
-    effect_summary = effect.get("summary") if isinstance(effect.get("summary"), str) else None
-    display_name = str(art.get("display_name") or record_id)
-    activation = action.get("activation") or action.get("action_type") or "action"
-    aspect_name = aspect.get("display_name") or aspect.get("aspect_id") or "sealed Dao Divinity"
-    summary = f"{display_name}: {effect_summary or 'authenticated source effect'} ({activation}; {aspect_name})"
-    record: dict[str, Any] = {
-        "schema_version": "TianxiaFoundry.RulesCatalogRecord.v1",
-        "record_id": record_id,
-        "content_type": IMMORTAL_ART_RECORD_CONTENT_TYPE,
-        "display_name": display_name,
-        "aliases": [],
-        "tags": ["factory-constructed", "immortal-art", "dao-aspect"],
-        "publication": {"status": "published", "published_version": IMMORTAL_ART_RECORD_PACK_VERSION, "replaced_by": None},
-        "content_binding": {"pack_id": IMMORTAL_ART_RECORD_PACK_ID, "pack_version": IMMORTAL_ART_RECORD_PACK_VERSION, "pack_hash": pack_hash},
-        "source": deepcopy(dict(source_binding)),
-        "summary": summary,
-        "legality": {
-            "acquisition_channels": [IMMORTAL_ART_RECORD_CHANNEL],
-            "prerequisites": [],
-            "incompatibilities": [],
-            "minimum_cl": int(art["cl_created"]),
-            "realm_rules": {"realm": art.get("realm")},
-            "source_cl": {},
-            "suppression": {},
-        },
-        "dependencies": sorted({value for value in (art.get("path_id"), art.get("source_record_id")) if isinstance(value, str)}),
-        "grants": [],
-        "execution_templates": [],
-        "display_projection": {"short_description": text[:500], "full_description": text, "surfaces": ["rules_catalog", "character_sheet"], "sort_key": str(art.get("display_name") or record_id).casefold()},
-        "compatibility": {
-            "factory": {
-                "producer": FACTORY_VERSION,
-                "authority_classification": "factory_constructed",
-                "selected_authority": True,
-                "display_only_not_execution_authority": False,
-                "mechanical_authority": True,
-                "unresolved_normalization_notes": [],
-                "retained_prerequisites": [],
-                "retained_grants": [],
-                "custom_design": False,
-                "constructed_art": contract,
-                "stage2_authority": authority,
-            },
-            "gm_screen": {"consumer": CATALOG_GM_COMPATIBILITY_VERSION, "projection_status": "immortal-art-record"},
-        },
-        "revision_history": [{"version": IMMORTAL_ART_RECORD_PACK_VERSION, "summary": "Factory-constructed Immortal Art from the sealed Dao Divinity authority.", "previous_record_hash": None}],
-        "regression_tests": [{"test_id": f"{record_id}.rederive", "kind": "immortal-art-rederivation", "expected": {"record_id": record_id, "content_type": IMMORTAL_ART_RECORD_CONTENT_TYPE}}],
-    }
-    record["record_hash"] = canonical_record_hash(record)
-    return record
-
 
 
 def _constructed_pack_hash(pack_id: str, record_id: str, pack_version: str = MANUAL_PACK_VERSION) -> str:
@@ -764,7 +513,7 @@ def constructed_art_payload(record: Mapping[str, Any]) -> dict[str, Any] | None:
         return deepcopy(next(row for row in contract["bundle"]["recorded_arts"] if row["record_id"] == record["record_id"]))
     if contract["kind"] == "manual":
         return deepcopy(contract["bundle"]["manual"])
-    return deepcopy(contract[{"forged_technique": "technique", IMMORTAL_ART_KIND: "art", STARTING_KIT_KIND: "kit"}[contract["kind"]]])
+    return deepcopy(contract[{"forged_technique": "technique", STARTING_KIT_KIND: "kit"}[contract["kind"]]])
 
 
 def render_constructed_art_display(
@@ -789,8 +538,6 @@ def _rebuilt_art_display(record: Mapping[str, Any], projected_kind: str | None) 
     kind instead of the original locked record.
     """
     if projected_kind is not None:
-        if projected_kind == IMMORTAL_ART_KIND:
-            return {"display_projection": immortal_art_player_display(record)}
         if projected_kind == "forged_technique":
             from .forged_technique import render_forged_technique_fields
 
@@ -809,9 +556,6 @@ def _rebuilt_art_display(record: Mapping[str, Any], projected_kind: str | None) 
 
         technique = contract["technique"]
         rebuilt = build_forged_technique_record({**technique, **render_forged_technique_fields(technique)})
-    elif kind == IMMORTAL_ART_KIND:
-        display = immortal_art_player_display(contract["art"])
-        return {"summary": display["short_description"], "display_projection": display}
     elif kind == STARTING_KIT_KIND:
         rebuilt = build_starting_kit_record(contract["kit"])
     else:  # Authenticated Manual or Recorded Art.
@@ -967,89 +711,6 @@ def validate_lineage_manual_record(
             raise invalid("The Recorded Art quote is not hash-bound to its published source block.")
         return deepcopy(dict(art))
     return deepcopy(dict(rebuilt_bundle["manual"]))
-
-
-def validate_immortal_art_record(
-    record: Mapping[str, Any],
-    *,
-    root_dir: Path,
-    factory_root: Path | None = None,
-) -> dict[str, Any]:
-    """Re-derive a locked Immortal Art and verify its Bible source block."""
-    def invalid(message: str, **details: Any) -> FoundryError:
-        return FoundryError(
-            "CONSTRUCTED_ART_RECORD_INVALID",
-            message,
-            details={"record_id": record.get("record_id") if isinstance(record, Mapping) else None, **details},
-        )
-
-    contract = constructed_art_contract(record)
-    if contract is None or contract.get("schema") != CONSTRUCTED_ART_SCHEMA or contract.get("kind") != IMMORTAL_ART_KIND:
-        raise invalid("The record does not carry a constructed Immortal Art contract.")
-    art = contract.get("art")
-    if not isinstance(art, Mapping):
-        raise invalid("The constructed Immortal Art contract has no typed Art payload.")
-    source = art.get("source") if isinstance(art.get("source"), Mapping) else {}
-    progression = source.get("progression") if isinstance(source.get("progression"), Mapping) else {}
-    feature_snapshot = progression.get("feature_snapshot")
-    from .native_immortal_sources import NATIVE_COMMITMENT_KIND, native_feature_hash, validate_native_source
-    native_source = source.get("feature_record_hash_kind") == NATIVE_COMMITMENT_KIND
-    commitment_kind = NATIVE_COMMITMENT_KIND if native_source else "subpath_progression_commitment"
-    if feature_snapshot is not None:
-        try:
-            expected_feature_hash = (native_feature_hash if native_source else immortal_art_progression_child_hash)(
-                progression.get("parent_record_id"),
-                progression.get("parent_record_hash"),
-                feature_snapshot,
-            )
-        except FoundryError as exc:
-            raise invalid("The Immortal Art progression-child provenance is malformed.", cause=exc.code) from exc
-        if (
-            source.get("feature_record_hash_kind") != commitment_kind
-            or source.get("record_hash") != expected_feature_hash
-            or progression.get("feature_record_hash_kind") != commitment_kind
-            or progression.get("feature_record_id") != art.get("source_record_id")
-        ):
-            raise invalid("The Immortal Art source hash is not the parent-bound progression commitment.")
-    try:
-        if native_source:
-            path_cl = ((art.get("construction") or {}).get("request") or {}).get("owning_path_cl")
-            validate_native_source(root_dir, factory_root, source, path_cl)
-        authority = load_immortal_art_authority(root_dir)
-        known_sources = [art["source"]] if isinstance(art.get("source"), Mapping) else None
-        compile_immortal_art(
-            authority,
-            art,
-            cl=int(art["cl_created"]),
-            pb=int(art["pb_at_creation"]),
-            known_source_ids={str(art["source_record_id"])},
-            known_sources=known_sources,
-        )
-    except (FoundryError, KeyError, TypeError, ValueError) as exc:
-        if isinstance(exc, FoundryError) and exc.code == "CONSTRUCTED_ART_RECORD_INVALID":
-            raise
-        raise invalid("The Immortal Art does not recompile under the sealed authority.", cause=getattr(exc, "code", type(exc).__name__)) from exc
-    if factory_root is not None:
-        try:
-            from .sources import published_section
-
-            source = art.get("source") or {}
-            progression = source.get("progression") if isinstance(source, Mapping) else None
-            exact_source = progression.get("source") if isinstance(progression, Mapping) else None
-            published = published_section(factory_root, exact_source)
-            expected_text = source.get("published_text") if isinstance(source, Mapping) else None
-            if not isinstance(exact_source, Mapping) or not isinstance(expected_text, str) or not published or published != expected_text:
-                raise invalid("The Immortal Art source block is not the exact hash-verified published Bible section.")
-        except FoundryError:
-            raise
-        except Exception as exc:  # pragma: no cover - defensive source I/O boundary
-            raise invalid("The Immortal Art Bible source block could not be verified.", cause=type(exc).__name__) from exc
-    try:
-        expected = build_immortal_art_record(art)
-    except FoundryError as exc:
-        raise invalid("The Immortal Art cannot rebuild its locked record.", cause=exc.code) from exc
-    _validate_record_derivation(record, expected, invalid)
-    return deepcopy(dict(art))
 
 
 def construct_starting_kit(
@@ -1339,8 +1000,6 @@ def validate_constructed_art_record(
         return forged_technique_of(record)
     if contract.get("kind") in {"manual", "recorded_art"}:
         return validate_lineage_manual_record(record, root_dir=root_dir, factory_root=factory_root)
-    if contract.get("kind") == IMMORTAL_ART_KIND:
-        return validate_immortal_art_record(record, root_dir=root_dir, factory_root=factory_root)
     if contract.get("kind") == STARTING_KIT_KIND:
         return validate_starting_kit_record(record)
     raise FoundryError(
@@ -1357,10 +1016,6 @@ __all__ = [
     "FORGED_TECHNIQUE_CONTENT_TYPE",
     "FORGED_TECHNIQUE_PACK_ID",
     "FORGED_TECHNIQUE_PACK_VERSION",
-    "IMMORTAL_ART_RECORD_CHANNEL",
-    "IMMORTAL_ART_RECORD_CONTENT_TYPE",
-    "IMMORTAL_ART_RECORD_PACK_ID",
-    "IMMORTAL_ART_RECORD_PACK_VERSION",
     "MANUAL_PACK_ID",
     "MANUAL_CHANNEL",
     "RECORDED_ART_PACK_ID",
@@ -1371,12 +1026,8 @@ __all__ = [
     "constructed_art_payload",
     "render_constructed_art_display",
     "forged_technique_record_text",
-    "immortal_art_record_text",
-    "immortal_art_progression_child_hash",
-    "build_immortal_art_record",
     "forged_technique_of",
     "validate_lineage_manual_record",
-    "validate_immortal_art_record",
     "validate_constructed_art_record",
     "STARTING_KIT_CHANNEL",
     "STARTING_KIT_KIND",

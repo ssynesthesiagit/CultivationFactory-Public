@@ -1,25 +1,44 @@
-// The sheet's Grow tab: new Aspects, and composite techniques created and added (Cultivator's Handbook ch. 18
-// Forged Techniques). Rules-checked, with a GM override; the server decides legality (combat/table_advance.py) and
-// builds each technique (character_creation/constructed_arts/forged_technique.py). Additions apply to new fights.
+// The sheet's Grow tab: new Aspects, talents, and the arts a character makes itself (designs.js, creation/forging.py, creation/immortal.py).
+// Rules-checked, with a GM override; the server decides legality (combat/table_advance.py). Additions apply to new fights.
+
+import { createDesigns } from "./designs.js";
 
 let deps = null;          // {h, $, fetchJson, toast, reloadSheet, projectId}
 let data = null;          // GET /advancement
 let query = { aspect: "", talent: "", legalOnly: true };
-let forge = { name: "", base_form: "", primary_talent_id: "", secondary_talent_ids: [], augment_ids: [], drawback_ids: [], choices: {} };
-let preview = null;       // POST /forge result or {error}
+let forge = null;         // the builder of Forged Techniques
+let raise = null;         // the builder of Immortal Arts
 let busy = false;
 let learning = {};
 let featureDraft = {};
 let learningSource = "campaign";
 let insightDraft = { query: "", note: "From play", choice: "" };
-let artDraft = { name: "", source_record_id: "", aspect_id: "", factor_ids: [], burdens: [] };
-let artProof = { die: 1, research_hours: 0, materials_gp: 0 };
-let artNote = "From play";
-let artPreview = null;
 
 export function initGrow(options) {
   deps = options;
   const root = deps.$("grow-root");
+  forge = createDesigns({
+    title: "Forged Techniques", one: "Forged Technique", hint: "Moves nobody else has, made from the arts this character knows. Begin with a good one and change it as you like.",
+    ask: (design, job) => post("forge", { design, job, gm: gm() }),
+    save: (designs, note, name) => run("Not forged", () => note === "let go"
+      ? post("advancement/remove", { kind: "forged", record_id: data.forge.designs.find((one) => one.name === name).technique_id })
+      : post("forge", { design: designs.findLast((one) => one.name === name), gm: gm(), save: true, source: learningSource }), async (result) => {
+      data = result;
+      await deps.reloadSheet();
+      deps.toast("ok", `${name} ${note}`, "It counts in new fights.", 2600);
+    }),
+    extra: (one) => one.gm && deps.h("span", { class: "badge badge-gm", title: "Added past the rules by the GM" }, "GM"),
+  });
+  raise = createDesigns({
+    title: "Immortal Arts", one: "Immortal Art", hint: "An ability this character has, raised by a Dao. One at level 15 and another with each level after it.",
+    ask: (design, job) => post("advancement/immortal-art", { design, job }),
+    save: (designs, note, name) => run("Not kept", () => post("advancement/immortal-art", { designs }), async (result) => {
+      data = result;
+      await deps.reloadSheet();
+      deps.toast("ok", `${name} ${note}`, "It counts in new fights.", 2600);
+    }),
+  });
+  root.before(raise.node, forge.node);
   root.addEventListener("click", onClick);
   root.addEventListener("change", onChange);
   root.addEventListener("input", onInput);
@@ -292,13 +311,12 @@ function render(inPlace = false) {
     return;
   }
   const gmOn = gm();
-  const added = data.added || { aspects: [], talents: [], forged: [] };
+  const added = data.added || { aspects: [], talents: [] };
   const addedRows = [
     ...added.aspects.map((row) => ["aspect", row.id, `${row.name} (Aspect)`, row.gm, row.learning_benefit_labels, false]),
     ...added.talents.map((row) => ["talent", row.id, `${row.name}${row.cl ? ` · cultivation level ${row.cl}` : ""}${row.source ? ` · ${row.source}` : ""}`, row.gm, row.learning_benefit_labels, row.source === "level"]),
     ...(added.acquisitions || []).map((row) => ["acquisition", row.id, `${row.name} · ${row.attainment} · ${row.reference}`, false, [], false]),
     ...(added.feature_choices || []).map((row) => ["feature", String(row.index), `${row.name} (learning choice)`, false, [], false]),
-    ...added.forged.map((row) => ["forged", row.technique_id, `${row.name} — ${row.form}, ${row.cp} CP, Complexity ${row.complexity}${row.source ? ` · ${row.source}` : ""}`, row.gm, row.learning_benefit_labels, false]),
   ];
   const head = h("div", { class: "def-block" },
     h("div", { class: "powering-row" },
@@ -344,10 +362,14 @@ function render(inPlace = false) {
   const sourcePicker = h("label", { class: "powering-row" }, "Learning source ",
     h("select", { id: "grow-source", class: "input" }, ...(data.sources || ["campaign", "manual", "jade tablet"]).map((value) =>
       h("option", { value, selected: learningSource === value || null }, value === "campaign" ? "Campaign reward or training" : value === "manual" ? "Martial manual" : "Jade tablet"))));
-  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), immortalArtBlock(), sourcePicker, forgeBlock(), talentBlock, trainingBlock(), aspectBlock].filter(Boolean);
+  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), sourcePicker, talentBlock, trainingBlock(), aspectBlock].filter(Boolean);
   if (inPlace) patchGrowNode($("grow-root"), h("div", {id:"grow-root"}, ...children));
   else $("grow-root").replaceChildren(...children);
-  refreshForgeInPlace();
+  forge.node.hidden = data.cl < data.forge.minimum_cl;
+  raise.node.hidden = !data.immortal.places;
+  if (busy) return; // data does not know yet what is being saved
+  forge.update(data.forge.designs, data.forge.places);
+  raise.update(data.immortal.designs, data.immortal.places);
 }
 
 // Method changes are cultivation events. Only the server calculates a preview.
@@ -453,110 +475,6 @@ function insightBlock() {
         dataset: { growRemove: "insight", id: String(row.index) } }, "Remove"))));
 }
 
-function immortalArtBlock() {
-  const { h, $ } = deps;
-  const menu = data.immortal_art || {};
-  const aspect = (menu.aspects || []).find((row) => row.id === artDraft.aspect_id);
-  const option = (value, label, selected) => h("option", { value, selected: selected || null }, label);
-  const picks = (kind, rows) => h("div", { class: "grow-chips" }, ...rows.map((row) => h("label", { title: row.text || "" },
-    h("input", { type: "checkbox", dataset: { growArtPick: kind, id: row.id }, checked: artDraft[kind].includes(row.id) || null }), " ", row.name)));
-  const preview = artPreview?.art;
-  return h("details", { class: "def-block def-details", id: "grow-immortal-art", open: $("grow-immortal-art")?.open ?? true },
-    h("summary", null, h("span", { class: "def-label" }, `Custom Immortal Arts (${menu.known || 0} of ${menu.limit || 0} known)`)),
-    h("p", { class: "def-note" }, "At cultivation level 15 or higher, elevate a known action with a Dao Divinity (a powerful principle) and Factors (specific upgrades). Burdens are restrictions that reduce the cost or difficulty. Only source actions supported by the character-creation validator are offered; the same construction rules apply here."),
-    menu.unavailable ? h("p", { class: "grow-why" }, menu.unavailable + " Install the Immortal Art authoring rules to create an Art here.") : null,
-    h("label", null, "Name ", h("input", { class: "input", id: "grow-art-name", maxlength: 80, value: artDraft.name })),
-    h("label", null, "Base action ", h("select", { class: "input", id: "grow-art-source" },
-      option("", "Choose a known source action", !artDraft.source_record_id),
-      ...(menu.sources || []).map((row) => option(row.id, row.name, row.id === artDraft.source_record_id)))),
-    h("label", null, "Dao Divinity ", h("select", { class: "input", id: "grow-art-aspect" },
-      option("", "Choose a principle", !artDraft.aspect_id),
-      ...(menu.aspects || []).map((row) => option(row.id, row.name, row.id === artDraft.aspect_id)))),
-    aspect ? h("div", null, h("p", null, "Factors — select upgrades (hover for rules)"), picks("factor_ids", aspect.factors),
-      h("p", null, "Burdens — restrictions you must follow"), picks("burdens", aspect.burdens)) : null,
-    h("button", { type: "button", class: "btn", disabled: busy || !artDraft.source_record_id || !aspect || null,
-      dataset: { growArtCheck: "1" } }, "Check Art"),
-    preview ? h("div", { class: "grow-preview" },
-      h("p", null, `${artPreview.name}: ${preview.action_surface.action_type}; ${preview.action_surface.range}; ${preview.action_surface.target}; ${preview.action_surface.duration}. Costs ${preview.activation_cp} ${preview.action_surface.resource_name} per use. Complexity ${preview.mandate_complexity}; Refinement Check difficulty ${preview.refinement_dc}.`),
-      h("p", { class: "def-note" }, artPreview.combat_note),
-      h("p", { class: "def-note" }, `Before recording, complete ${artPreview.required_research_hours} hours of research, pay ${artPreview.required_materials_gp} gp in materials, and succeed on a d20 + proficiency bonus + Path ability modifier check. Record what happened at your table; this does not spend money or pass time automatically.`),
-      h("label", null, "Refinement d20 result ", h("input", { class: "input", type: "number", min: 1, max: 20, id: "grow-art-die", value: artProof.die })),
-      h("label", null, "Completed research hours ", h("input", { class: "input", type: "number", min: 0, id: "grow-art-hours", value: artProof.research_hours })),
-      h("label", null, "Materials already paid (gp) ", h("input", { class: "input", type: "number", min: 0, id: "grow-art-gp", value: artProof.materials_gp })),
-      h("label", null, "Where it came from ", h("input", { class: "input", maxlength: 240, id: "grow-art-note", value: artNote })),
-      h("button", { type: "button", class: "btn", disabled: busy || null, dataset: { growArtSave: "1" } }, "Record refined Art")) : null,
-    ...(data.added.immortal_arts || []).map((row) => h("details", { class: "grow-row" },
-      h("summary", null, row.name, " — ", row.note),
-      h("p", null, `Costs ${row.art.activation_cp} ${row.art.action_surface.resource_name}; ${row.art.action_surface.action_type}; ${row.art.action_surface.range}; ${row.art.action_surface.duration}.`),
-      h("p", { class: "def-note" }, "Full source, upgrade and restriction rules are in the sheet's Immortal Arts library."),
-      h("button", { type: "button", class: "btn", disabled: busy || null,
-        dataset: { growRemove: "immortal_art", id: row.id } }, "Remove"))));
-}
-
-function forgeAspectOf(f, id) {
-  return (f.sources || []).find((row) => row.id === id)?.aspect_id;
-}
-
-// Complexity and Aspect count of the design as it stands (Base Form + one per extra Aspect + Augments).
-function forgeCapacity(f) {
-  const form = (f.forms || []).find((row) => row.form_id === forge.base_form);
-  const per = Number(f.aspect_complexity) || 1;
-  const augment = forge.augment_ids.reduce((sum, id) => sum + (Number((f.augments || []).find((row) => row.augment_id === id)?.complexity) || 0), 0);
-  return { complexity: (form ? Number(form.complexity) || 0 : 0) + forge.secondary_talent_ids.length * per + augment,
-           aspects: 1 + forge.secondary_talent_ids.length, per };
-}
-
-// [fits, reason] from the table built at Grow load; no Base Form or Primary yet means nothing is judged.
-function forgeFit(f, id) {
-  if (!forge.base_form || !forge.primary_talent_id) return [true, ""];
-  return ((f.fit || {})[forge.base_form] || {})[id] || [true, ""];
-}
-
-// Greying (not hiding) for Complexity and Aspect limits. Swapping within a picked Aspect stays enabled; GM lifts it.
-function secondaryGrey(f, row) {
-  if (gm() || forge.secondary_talent_ids.includes(row.id)) return "";
-  if (forge.secondary_talent_ids.some((id) => forgeAspectOf(f, id) === row.aspect_id)) return "";
-  const cap = forgeCapacity(f);
-  if (cap.aspects + 1 > f.max_aspects) return `This Realm allows ${f.max_aspects} Aspects; this would make ${cap.aspects + 1}.`;
-  if (cap.complexity + cap.per > f.max_complexity) return `This Realm's Complexity maximum is ${f.max_complexity}; this would make ${cap.complexity + cap.per}.`;
-  return "";
-}
-
-function augmentGrey(f, row) {
-  if (gm() || forge.augment_ids.includes(row.augment_id)) return "";
-  const cap = forgeCapacity(f);
-  if (cap.complexity + (Number(row.complexity) || 0) > f.max_complexity) return `This Realm's Complexity maximum is ${f.max_complexity}; this would make ${cap.complexity + (Number(row.complexity) || 0)}.`;
-  return "";
-}
-
-function forgeStatus(f) {
-  const cap = forgeCapacity(f);
-  return `Complexity ${cap.complexity} of ${f.max_complexity} · ${cap.aspects} of ${f.max_aspects} Aspects`;
-}
-
-// Secondaries grouped by Aspect (Aspect name, then talent name), so the list reads by Aspect.
-function secondaryGroups(f, rows, chipFor) {
-  const byAspect = new Map();
-  for (const row of rows) {
-    if (!byAspect.has(row.aspect)) byAspect.set(row.aspect, []);
-    byAspect.get(row.aspect).push(row);
-  }
-  return [...byAspect.keys()].sort((a, b) => String(a).localeCompare(String(b))).flatMap((aspect) => [
-    deps.h("div", { class: "def-note grow-aspect-head", dataset: { forgeAspectHead: aspect } }, aspect),
-    deps.h("div", { class: "grow-chips", dataset: { forgeAspect: aspect } }, ...byAspect.get(aspect).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(chipFor)),
-  ]);
-}
-
-function forgeChoiceRows() {
-  const { h } = deps;
-  return Object.entries((data.forge || {}).choices || {}).filter(([key]) => forge.augment_ids.includes(key)).map(([key, values]) => {
-    const options = values.map((value) =>
-      h("option", { value, selected: forge.choices[key] === value || null }, value.replace(/_/g, " ")));
-    return h("div", { class: "powering-row" }, h("span", null, key.replace(/_/g, " ")),
-      h("select", { class: "input", dataset: { forgeChoice: key } }, ...options));
-  });
-}
-
 function learningFields(row) {
   const { h } = deps;
   return h("span", null, featureFields(row.id, row.feature_choices || []), ...(row.learning_choices || []).map((choice) => h("label", null, choice.label,
@@ -588,161 +506,6 @@ function featureChoiceBlock() {
     ...rows.map((row) => h("div", {class:"grow-row"}, featureFields(row.feature_id, [row]),
       h("button", {type:"button", class:"btn", disabled:busy || !featureDraft[row.feature_id]?.[row.feature_id] || null,
         dataset:{growFeatureSave:row.feature_id}}, "Record choice"))));
-}
-
-function forgeBlock() {
-  const { h, $ } = deps;
-  const f = data.forge || {};
-  if (!f.available) {
-    return h("details", { class: "def-block def-details" }, h("summary", null, h("span", { class: "def-label" }, "Forge a technique")),
-      h("p", { class: "def-note" }, `Technique Forging opens at CL ${f.minimum_cl || 5} (Foundation).`));
-  }
-  const form = (f.forms || []).find((row) => row.form_id === forge.base_form);
-  const primary = (f.sources || []).find((row) => row.id === forge.primary_talent_id);
-  const secondaries = f.sources || [];
-  const option = (value, label, on) => h("option", { value, selected: on || null }, label);
-  const chips = (kind, rows, picked, label, extra) => h("div", { class: "grow-chips" }, ...rows.map((row) => {
-    const reason = label.grey ? label.grey(row) : "";
-    return h("label", { class: "grow-chip", title: reason || extra?.(row) || "" },
-      h("input", { type: "checkbox", dataset: { forgePick: kind, id: row[label.id] }, checked: picked.includes(row[label.id]) || null,
-                   disabled: ((row.legal === false && !gm()) || reason) || null }),
-      ` ${row[label.name]}${label.cost ? ` (${label.cost(row)})` : ""}`);
-  }));
-  const secondaryChip = (row) => {
-    const reason = secondaryGrey(f, row);
-    return h("label", { class: "grow-chip", title: reason || row.aspect,
-                        hidden: !primary || row.aspect_id === primary.aspect_id || !forgeFit(f, row.id)[0] || null },
-      h("input", { type: "checkbox", dataset: { forgePick: "secondary", id: row.id }, checked: forge.secondary_talent_ids.includes(row.id) || null,
-                   disabled: reason ? true : null }),
-      ` ${row.name}${row.kind === "base_ability" ? " (base ability)" : ""}`);
-  };
-  // Hidden: they don't work with this Base Form. Only the GM override shows them, in their own group.
-  const hidden = secondaries.filter((row) => primary && row.aspect_id !== primary.aspect_id && !forgeFit(f, row.id)[0]);
-  const hiddenNote = form && hidden.length && !gm()
-    ? (hidden.length === 1 ? `1 effect hidden: it doesn't work with a ${form.display_name}.` : `${hidden.length} effects hidden: they don't work with a ${form.display_name}.`)
-    : "";
-  const result = preview?.error ? h("p", { class: "def-note grow-error" }, preview.error)
-    : preview ? h("div", { class: "grow-preview" },
-      h("div", null, h("strong", null, preview.technique.name), ` — ${preview.technique.base_form.display_name}, `,
-        `${preview.technique.cp_cost.final} CP, Complexity ${preview.technique.complexity.final} of ${preview.technique.complexity.realm_maximum}, `,
-        `${preview.technique.action_type}, forging DC ${preview.technique.technique_forging_dc}`),
-      preview.combat ? h("ul", { class: "grow-effects" },
-        h("li", null, [preview.combat.range && `Range ${preview.combat.range}`, preview.combat.area, preview.combat.duration].filter(Boolean).join(" · ")),
-        ...(preview.combat.effects || []).map((line) => h("li", null, line)),
-        ...(preview.combat.gm || []).map((line) => h("li", { class: "def-note" }, `GM: ${line}`))) : null,
-      h("button", { type: "button", class: "btn btn-accent", disabled: busy || null, dataset: { forgeSave: "1" } }, "Add to character"))
-    : null;
-  return h("details", { class: "def-block def-details", id: "grow-forge", open: $("grow-forge")?.open ?? true },
-    h("summary", null, h("span", { class: "def-label" }, `Forge a technique (${f.known} of ${f.limit} known · Complexity up to ${f.max_complexity} · up to ${f.max_aspects} Aspects)`)),
-    h("div", { class: "powering-rows" },
-      h("div", { class: "powering-row" }, h("span", null, "Name"),
-        h("input", { class: "input", id: "forge-name", maxlength: "80", placeholder: "(the Forge names it)", value: forge.name })),
-      h("div", { class: "powering-row" }, h("span", null, "Base Form"),
-        h("select", { class: "input", id: "forge-form" }, option("", "—", !forge.base_form),
-          ...(f.forms || []).map((row) => option(row.form_id, `${row.display_name} (Complexity ${row.complexity}, ${row.starting_cp} CP) — ${row.use}`, row.form_id === forge.base_form)))),
-      h("div", { class: "powering-row" }, h("span", null, "Primary Aspect Effect"),
-        h("select", { class: "input", id: "forge-primary" }, option("", "—", !forge.primary_talent_id),
-          ...(f.sources || []).map((row) => option(row.id, `${row.name}${row.kind === "base_ability" ? " (base ability)" : ""} (${row.aspect})`, row.id === forge.primary_talent_id))))),
-    h("div", { id: "grow-forge-secondaries", hidden: !primary || null },
-      h("div", { class: "def-label" }, "Secondary Aspect Effects (+1 Complexity each, one per Aspect)"),
-      h("p", { class: "def-note", id: "grow-forge-status" }, forgeStatus(f)),
-      ...secondaryGroups(f, secondaries, secondaryChip),
-      h("p", { class: "def-note", id: "grow-forge-hidden", hidden: !hiddenNote || null }, hiddenNote),
-      h("div", { id: "grow-forge-gm", hidden: !gm() || !hidden.length || null },
-        h("div", { class: "def-label" }, "Doesn't fit this Base Form (GM)"),
-        h("div", { class: "grow-chips", id: "grow-forge-gm-chips" }))),
-    h("div", { class: "def-label" }, "Augments"),
-    chips("augment", f.augments || [], forge.augment_ids, { id: "augment_id", name: "display_name", cost: (row) => `+${row.complexity} Complexity, +${row.cp} CP`, grey: (row) => augmentGrey(f, row) },
-      (row) => row.legal === false ? `Needs ${row.minimum_realm}` : row.tier),
-    h("div", { id: "grow-forge-choices", dataset: { choiceKey: Object.keys(f.choices || {}).filter((key) => forge.augment_ids.includes(key)).join(",") } }, ...forgeChoiceRows()),
-    h("div", { class: "def-label" }, "Drawbacks"),
-    chips("drawback", f.drawbacks || [], forge.drawback_ids, { id: "drawback_id", name: "display_name", cost: (row) => `−${row.cp_reduction} CP` }, (row) => row.restriction),
-    h("div", { class: "powering-row" },
-      h("span", { class: "def-note", id: "grow-forge-use" }, form ? form.use : "Choose a Base Form and a Primary Aspect Effect."),
-      h("button", { type: "button", class: "btn", disabled: !form || !primary || busy || null, dataset: { forgePreview: "1" } }, "Check")),
-    h("div", { id: "grow-forge-preview" }, result));
-}
-
-// In-place update after a chip click: no re-render of the Grow page. Returns false when the DOM is not there.
-function refreshForgeInPlace() {
-  const f = data.forge || {};
-  const root = deps.$("grow-forge");
-  if (!root || !root.querySelectorAll) return false;
-  const sources = new Map((f.sources || []).map((row) => [row.id, row]));
-  const primary = sources.get(forge.primary_talent_id);
-  const form = (f.forms || []).find((row) => row.form_id === forge.base_form);
-  const groups = new Map([...root.querySelectorAll("[data-forge-aspect]")].map((el) => [el.dataset.forgeAspect, el]));
-  const gmChips = deps.$("grow-forge-gm-chips");
-  let hiddenCount = 0;
-  for (const input of root.querySelectorAll("input[data-forge-pick]")) {
-    const id = input.dataset.id;
-    const kind = input.dataset.forgePick;
-    if (kind === "secondary") {
-      const row = sources.get(id);
-      const eligible = Boolean(row && primary && row.aspect_id !== primary.aspect_id);
-      const [fits, fitReason] = forgeFit(f, id);
-      if (eligible && !fits) hiddenCount++;
-      const reason = row ? secondaryGrey(f, row) : "";
-      input.checked = forge.secondary_talent_ids.includes(id);
-      input.disabled = Boolean(reason);
-      const label = input.parentElement;
-      if (label && row) {
-        label.title = !fits ? fitReason : reason || row.aspect;
-        if (label.dataset) label.dataset.tip = label.title;
-        label.hidden = !eligible || (!fits && !gm());
-        const container = !fits && gm() ? gmChips : groups.get(row.aspect);
-        if (container && label.parentElement !== container) container.appendChild(label);
-      }
-    } else if (kind === "augment") {
-      const row = (f.augments || []).find((x) => x.augment_id === id);
-      const reason = row ? augmentGrey(f, row) : "";
-      input.checked = forge.augment_ids.includes(id);
-      input.disabled = Boolean((row && row.legal === false && !gm()) || reason);
-      if (input.parentElement) {
-        input.parentElement.title = reason || (row?.legal === false ? `Needs ${row.minimum_realm}` : row?.tier || "");
-        if (input.parentElement.dataset) input.parentElement.dataset.tip = input.parentElement.title;
-      }
-    } else {
-      input.checked = forge.drawback_ids.includes(id);
-    }
-  }
-  const choices = deps.$("grow-forge-choices");
-  const choiceKey = Object.keys(f.choices || {}).filter((key) => forge.augment_ids.includes(key)).join(",");
-  if (choices && choices.replaceChildren && choices.dataset.choiceKey !== choiceKey) {
-    choices.replaceChildren(...forgeChoiceRows());
-    choices.dataset.choiceKey = choiceKey;
-  }
-  for (const head of root.querySelectorAll("[data-forge-aspect-head]")) {
-    const group = groups.get(head.dataset.forgeAspectHead);
-    const empty = !group || ![...group.children].some((label) => !label.hidden);
-    head.hidden = empty;
-    if (group) group.hidden = empty;
-  }
-  const section = deps.$("grow-forge-secondaries");
-  if (section) section.hidden = !primary;
-  const note = deps.$("grow-forge-hidden");
-  if (note) {
-    note.hidden = !form || !hiddenCount || gm();
-    note.textContent = !form ? "" : hiddenCount === 1
-      ? `1 effect hidden: it doesn't work with a ${form.display_name}.`
-      : `${hiddenCount} effects hidden: they don't work with a ${form.display_name}.`;
-  }
-  const gmGroup = deps.$("grow-forge-gm");
-  if (gmGroup) gmGroup.hidden = !gm() || !hiddenCount;
-  const status = deps.$("grow-forge-status");
-  if (status) status.textContent = forgeStatus(f);
-  const use = deps.$("grow-forge-use");
-  if (use) use.textContent = form ? form.use : "Choose a Base Form and a Primary Aspect Effect.";
-  const check = root.querySelector("[data-forge-preview]");
-  if (check) check.disabled = !form || !primary || busy;
-  if (!preview) deps.$("grow-forge-preview")?.replaceChildren();
-  return true;
-}
-
-function design() {
-  return { name: forge.name.trim() || null, base_form: forge.base_form, primary_talent_id: forge.primary_talent_id,
-           secondary_talent_ids: forge.secondary_talent_ids, augment_ids: forge.augment_ids, drawback_ids: forge.drawback_ids,
-           choices: Object.fromEntries(Object.entries(forge.choices).filter(([key]) => forge.augment_ids.includes(key))) };
 }
 
 async function run(label, call, after) {
@@ -786,17 +549,6 @@ function onClick(event) {
     void run("Insight not recorded", () => post("advancement/insight", {
       record_id: insight.dataset.growInsight, note: insightDraft.note, choice: insightDraft.choice, gm: gm()
     }), async (result) => { data = result; await deps.reloadSheet(); });
-    return;
-  }
-  if (t.closest("[data-grow-art-check]")) {
-    void run("Art is not valid", () => post("advancement/immortal-art", { design: artDraft }),
-      (result) => { artPreview = result; });
-    return;
-  }
-  if (t.closest("[data-grow-art-save]")) {
-    void run("Art not recorded", () => post("advancement/immortal-art", {
-      design: artDraft, note: artNote, proof: artProof, save: true
-    }), async (result) => { data = result.advancement; artPreview = null; await deps.reloadSheet(); });
     return;
   }
   if (t.closest("[data-grow-learning-save]") && learnDraft) {
@@ -890,25 +642,6 @@ function onClick(event) {
     });
     return;
   }
-  if (t.closest("[data-forge-preview]")) {
-    void run("Not forged", async () => {
-      try {
-        preview = await post("forge", { design: design(), gm: gm(), save: false, source: learningSource });
-      } catch (error) {
-        preview = { error: error.message };
-      }
-    });
-    return;
-  }
-  if (t.closest("[data-forge-save]")) {
-    void run("Not forged", () => post("forge", { design: design(), gm: gm(), save: true, source: learningSource }), async (result) => {
-      data = result.advancement;
-      preview = null;
-      forge = { name: "", base_form: "", primary_talent_id: "", secondary_talent_ids: [], augment_ids: [], drawback_ids: [], choices: {} };
-      await deps.reloadSheet();
-      deps.toast("ok", `${result.technique.name} forged`, "It is on the Fight tab and in new fights.", 2600);
-    });
-  }
 }
 
 function onChange(event) {
@@ -943,43 +676,7 @@ function onChange(event) {
   }
   if (t.id === "grow-source") { learningSource = t.value; return; }
   if (t.id === "grow-gm") { methodPreview=null;render(); return; }
-  if (t.id === "grow-art-source" || t.id === "grow-art-aspect") {
-    artDraft[t.id === "grow-art-source" ? "source_record_id" : "aspect_id"] = t.value;
-    artDraft.factor_ids = []; artDraft.burdens = []; artPreview = null; render(); return;
-  }
-  if (t.dataset.growArtPick) {
-    const key = t.dataset.growArtPick;
-    artDraft[key] = t.checked ? [...artDraft[key], t.dataset.id] : artDraft[key].filter((id) => id !== t.dataset.id);
-    artPreview = null; render(); return;
-  }
   if (t.id === "grow-legal-only") { query.legalOnly = t.checked; render(); return; }
-  if (t.id === "forge-form") {
-    forge.base_form = t.value;
-    // A Secondary that no longer fits the new Base Form is dropped from the design, not kept invisibly.
-    if (!gm()) forge.secondary_talent_ids = forge.secondary_talent_ids.filter((id) => forgeFit(data.forge || {}, id)[0]);
-    preview = null; refreshForgeInPlace(); return;
-  }
-  if (t.id === "forge-primary") {
-    forge.primary_talent_id = t.value;
-    forge.secondary_talent_ids = [];
-    preview = null;
-    refreshForgeInPlace();
-    return;
-  }
-  if (t.dataset.forgeChoice) { forge.choices[t.dataset.forgeChoice] = t.value; preview = null; refreshForgeInPlace(); return; }
-  if (t.dataset.forgePick) {
-    const key = { secondary: "secondary_talent_ids", augment: "augment_ids", drawback: "drawback_ids" }[t.dataset.forgePick];
-    const id = t.dataset.id;
-    forge[key] = t.checked ? [...forge[key].filter((x) => x !== id), id] : forge[key].filter((x) => x !== id);
-    if (key === "secondary_talent_ids" && t.checked) {
-      // One effect per Aspect: a second pick from the same Aspect replaces the first.
-      const aspect = (data.forge.sources || []).find((row) => row.id === id)?.aspect_id;
-      forge[key] = forge[key].filter((x) => x === id || (data.forge.sources || []).find((row) => row.id === x)?.aspect_id !== aspect);
-    }
-    // All Forge edits, including the first edit after Check, preserve the mounted controls.
-    preview = null;
-    refreshForgeInPlace();
-  }
 }
 
 let typing = 0;
@@ -1018,11 +715,6 @@ function onInput(event) {
       if (again) { again.focus(); again.setSelectionRange(at, at); } }, 150);
     return;
   }
-  if (t.id === "grow-art-name") { artDraft.name = t.value; artPreview = null; return; }
-  if (t.id === "grow-art-note") { artNote = t.value; return; }
-  const proofField = { "grow-art-die": "die", "grow-art-hours": "research_hours", "grow-art-gp": "materials_gp" }[t.id];
-  if (proofField) { artProof[proofField] = Number(t.value); return; }
-  if (t.id === "forge-name") { forge.name = t.value; preview = null; deps.$("grow-forge-preview")?.replaceChildren(); return; }
   if (t.id === "grow-aspect-q" || t.id === "grow-talent-q") {
     query[t.id === "grow-aspect-q" ? "aspect" : "talent"] = t.value;
     clearTimeout(typing);

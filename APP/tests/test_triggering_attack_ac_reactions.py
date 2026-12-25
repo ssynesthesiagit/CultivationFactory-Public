@@ -151,7 +151,7 @@ def test_a_ward_forged_from_an_answer_to_attacks_guards_against_the_next_one():
     talent = "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
     f = Fight([talent], qi=9, forged=[{
         "technique_id": "forged:ward", "name": "Flowing Response Ward", "base_form": {"form_id": "ward"}, "action_type": "action",
-        "primary_aspect_effect": {"talent_id": talent}, "cp_cost": {"final": 1}, "design_policy": "single_resolution_v1"}])
+        "primary_aspect_effect": {"talent_id": talent, "talent_name": "Flowing Response"}, "cp_cost": {"final": 1}, "design_policy": "single_resolution_v1"}])
     faced = lambda: [e.payload["target_ac"] for e in f.e.events if e.event_type == "ATTACK_ROLLED"][-1]
     f.me_uses("Flowing Response Ward", ME)
     f.foe_hits()

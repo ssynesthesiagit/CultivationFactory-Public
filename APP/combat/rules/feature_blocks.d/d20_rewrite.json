@@ -2425,6 +2425,29 @@
      "other": "within 30"
     }
    ]
+  },
+  "insight.patient-trigger": {
+   "block": "d20_rewrite",
+   "passive_traits": [
+    {
+     "kind": "readied_unpaid"
+    }
+   ],
+   "rules": [
+    {
+     "name": "Patient Trigger: Deadly Aim",
+     "rolls": [
+      "attack"
+     ],
+     "of": [
+      "TAL_SNIPER_SNIPER_TRAINING"
+     ],
+     "when": "hits",
+     "op": "better",
+     "while": "readied",
+     "limit": "fight"
+    }
+   ]
   }
  }
 }

@@ -6,9 +6,12 @@ import re
 import pytest
 
 from app.api import create_app
+from combat import table_advance
 from combat.factory_compiler import equipment_list
 from creation import advice, core, mind, sheet
+from creation.dice import Dice
 from creation.leveling import Leveling
+from story.body import Bodies
 from creation.walk import Walk
 
 
@@ -28,7 +31,7 @@ def writer(rng):
 
     def ask(row, system, talk, heard, *, limit, shape):
         rules = dict(re.fullmatch(r"(\w+) ::= (.*)", line).groups() for line in shape.strip().split("\n"))
-        plain = {"said": "A plain sentence.", "told": "A plain sentence. And one more.", "title": "Old Oar"}
+        plain = {"said": "A plain sentence.", "told": "A plain sentence. And one more.", "title": "Old Oar", "image": "An oar laid across the knees"}
         trees = {name: ways(re.findall(r'"(?:[^"\\]|\\.)*"|[()|]|\w+', rule), 0)[0] for name, rule in rules.items() if name not in plain}
 
         def write(node):
@@ -55,6 +58,8 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         assert made["name"] and made["title"] and made["story"].keys() == {"concept", "fights", "looks", "manner", "past"}
         told = {slot: picks for event in heard for slot, picks in event["choices"].items()}
         assert told == made["choices"]  # the page has heard of every choice
+        own = sheet.made(made, "forged")  # its techniques are made of the arts it chose
+        assert len(own) == Dice.forged(level) and not any(core.smith(rules, made).why_not(design) for design in own)
 
         made["kept"] = ["aspect", "background", "name", "concept"]
         other = mind.imagine(rules, made, heard.append, wish="older, and sly")
@@ -110,6 +115,9 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     poor = {"id": "x", "level": 8, "power": "heroic", "choices": {"background": ["tianxia.background.abandoned_orphan"], "consumables": news}, "kept": ["background", "consumables"]}
     orphan = core.fill(rules, poor, seed=4)
     assert orphan["choices"]["consumables"] == news and orphan["choices"]["wondrous"] and not Walk(rules, rules.menus, orphan).dropped
+    # A chapter the player has finished stays as it is: Create buys nothing into it.
+    bare = {**orphan, "choices": {slot: picks for slot, picks in orphan["choices"].items() if slot != "wondrous"}}
+    assert {slot: set(picks) for slot, picks in core.fill(rules, bare, seed=5)["choices"].items()} == {slot: set(picks) for slot, picks in bare["choices"].items()}
 
 
 def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_down(catalog_environment, monkeypatch):
@@ -134,13 +142,39 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     assert leveling.suggest(made, 5, asked["choices"], "talent:5") == {"picks": step["best"], "why": "", "ai": "busy"}
 
     whole = leveling.look(made, 6, asked["choices"], fill=True)
+    technique, = whole["designs"]["forged"]  # one Forged Technique belongs to its new Realm, made as in creation
     assert not whole["missing"] and not whole["dropped"] and leveling.look(made)["choices"] == whole["choices"]  # the draft is kept
-    leveling.rise(made, 6, whole["choices"])
+    monkeypatch.setattr(advice, "state", lambda qwen: "ready")
+    told = leveling.suggest(made, 6, whole["choices"], "forged", whole["designs"])
+    another, = told["designs"]
+    assert another["primary"] != technique["primary"] and told["why"] == another["idea"]
+    assert not leveling.look(made, 6, whole["choices"], {"forged": [technique, another]})["dropped"]
+    leveling.rise(made, 6, whole["choices"], whole["designs"])
     assert owed in table.buttons.get(made)["advancement"]["feature_picks"]
     grown = leveling.stand(made)["sheet"]
+    assert [row["name"] for row in grown["forged_techniques"]] == [technique["name"]]
     assert grown["identity"]["path_levels"] == {qi: 6, body: 6}
     assert table.sheet(made)["summary"]["path_summary"].count(" + ") == 1
     assert set(whole["choices"]["talent:6"]) <= set(grown["aspects_and_talents"]["learned_talent_record_ids"])
     table.undo_level(made)
     table.undo_level(made)
-    assert leveling.stand(made)["sheet"] == stood and table.buttons.get(made)["advancement"] == record
+    assert leveling.stand(made)["sheet"] == stood and table.buttons.get(made)["advancement"]["talents"] == record["talents"]
+
+    # In the Story somebody grows by the same walk, but makes no technique of their own on the way.
+    foe = {"id": 7, "name": "Shen", "data": {"project": made, "dao": "Way of Fire", "path": "Qi Cultivation"}}
+    assert Bodies(state, table).foe(foe, 6)["project"] == made
+    fought = leveling.stand(made)["sheet"]
+    assert table_advance.known(fought)["cl"] == 6 and not table_advance.known(fought)["forged"]
+    table.undo_level(made)
+    table.undo_level(made)
+
+    high = leveling.look(made, 16, {}, fill=True)  # each level from 15 on brings an Immortal Art, which may be raised from a technique of the same levels
+    first, second = high["designs"]["immortal"]
+    assert not high["missing"] and not high["dropped"] and first["source"] != second["source"]
+    told = leveling.suggest(made, 16, high["choices"], "immortal", {**high["designs"], "immortal": [first]})
+    raised, = told["designs"]
+    assert told["why"] == raised["idea"] and raised["source"] != first["source"]
+    leveling.rise(made, 16, high["choices"], {**high["designs"], "immortal": [first, raised]})
+    assert [art["name"] for art in leveling.stand(made)["sheet"]["immortal_arts"]] == [first["name"], raised["name"]]
+    table.undo_level(made)  # it goes with its level
+    assert [art["name"] for art in leveling.stand(made)["sheet"]["immortal_arts"]] == [first["name"]]

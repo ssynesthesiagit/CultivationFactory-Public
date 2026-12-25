@@ -352,18 +352,14 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
     if "full_stamped" in checks:
         # FULLCOV1: a stamped reviewed_final mechanic builds as FULL with
         # no rider GM lines, so the table does not dump its Bible entry
-        # as manual clauses (factory_compiler._gm_lines and
-        # tabletop_service._combat_preview both key that dump off
-        # non-FULL coverage).
+        # as manual clauses (factory_compiler._gm_lines keys that dump
+        # off non-FULL coverage).
         from combat.factory_compiler import _gm_lines as shown_gm_lines
-        from combat.tabletop_service import _combat_preview
 
         assert record["typing_status"] == "reviewed_final", talent_id
         assert record["coverage"] == "FULL", talent_id
         assert not record.get("riders"), talent_id
         assert shown_gm_lines(record.get("riders"), record, record.get("effects") or []) == [], talent_id
-        preview = _combat_preview(record)
-        assert preview and not preview["gm"] and not preview["text"], talent_id
 
 
 def test_olddata_landed_fate_glass_clauses():

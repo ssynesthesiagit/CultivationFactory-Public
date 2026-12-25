@@ -1,9 +1,7 @@
 """Campaign Insight and Immortal Art entries in the single table growth record.
 
-Acquisition adapters only: combat benefits remain in the existing Insight/Art
-compiler and plug-ins. Non-level Insights never award the level-selection +1.
-Arts use the creation constructor and authenticated native source adapters; no
-client-supplied source action, costs, character statistics or proof is trusted.
+Acquisition adapters only: combat benefits remain in the Insight compiler and
+combat/immortal.py. Non-level Insights never award the level-selection +1.
 """
 from __future__ import annotations
 
@@ -13,15 +11,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from app.core import FoundryError, sha256_json
-import path_keys
-from character_creation.constructed_arts.immortal_art import (
-    compile_immortal_art, construct_immortal_art, immortal_art_count_ceiling,
-    load_immortal_art_authority,
-)
+from app.core import FoundryError
 from stage2.insight_authority import compile_insight_stage2_authority, insight_resources
 from stage2.formulas import evaluate_formula
-from . import table_advance as ta
+from . import immortal, table_advance as ta
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -150,177 +143,6 @@ def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str
             "reasons": reasons + [f"GM confirmation needed: {v}" for v in manual]}
 
 
-@lru_cache(maxsize=1)
-def art_authority() -> dict[str, Any]:
-    return load_immortal_art_authority(ROOT)
-
-
-def path_cl(sheet: dict[str, Any], path_id: str) -> int:
-    """Use the producer's per-Path attainment, including modern identity.paths
-    rows. A sealed Art can prove a lower bound for a legacy multi-Path sheet;
-    never assume overall CL belongs to every Path."""
-    have = ta.known(sheet)
-    identity = sheet.get("identity") or {}
-    for row in identity.get("paths") or []:
-        if row.get("path_id") == path_id and type(row.get("effective_cl")) is int:
-            return row["effective_cl"] if 1 <= row["effective_cl"] <= have["cl"] else 0
-    levels = identity.get("path_levels") or (sheet.get("path_and_subpath") or {}).get("path_levels") or {}
-    if isinstance(levels, dict) and type(levels.get(path_id)) is int:
-        return levels[path_id] if 1 <= levels[path_id] <= have["cl"] else 0
-    if have["paths"] == [path_id]:
-        return have["cl"]
-    proven = [request["owning_path_cl"] for art in arts_of(sheet)
-              for request in [(art.get("construction") or {}).get("request") or {}]
-              if request.get("path_id") == path_id and type(request.get("owning_path_cl")) is int
-              and 1 <= request["owning_path_cl"] <= have["cl"]]
-    return max(proven, default=0)
-
-
-def native_sources(path_id: str, cl: int) -> tuple[dict[str, Any], ...]:
-    """Build eligible Art choices from the same compiled grants used in creation."""
-    from character_creation.constructed_arts.native_immortal_sources import native_source_row
-    from character_creation.constructed_arts.sources import native_source_catalog
-
-    if cl < 15:
-        return ()
-    parent = native_source_catalog(ROOT)["parents"].get(path_id)
-    if parent is None:
-        return ()
-    grants = parent["compatibility"]["factory"]["stage2_authority"]["progression_by_cl"]
-    return tuple(native_source_row(ROOT, None, feature_id=fid, parent_record=parent,
-                                   owning_path_cl=cl, construction_cl=cl)
-                 for grant in grants.values() for fid in grant["feature_record_ids"])
-
-
-
-def arts_of(sheet: dict[str, Any]) -> list[dict[str, Any]]:
-    """Owner sheets expose either one Art or a list; count acquisitions, not keys."""
-    value = sheet.get("immortal_arts") or []
-    return value if isinstance(value, list) else [value] if isinstance(value, dict) else []
-
-
-def art_sources(sheet: dict[str, Any]) -> list[dict[str, Any]]:
-    """The native actions of the character's Paths as the rules print them today, and the sources of its own Arts."""
-    sources = {}
-    have = ta.known(sheet)
-    if have["cl"] < 15:
-        return []
-    for pid in have["paths"]:
-        for source in native_sources(pid, path_cl(sheet, pid)):
-            sources[source["record_id"]] = copy.deepcopy(source)
-    # A specialized Subpath source is known only through the Art that was built on it.
-    for art in arts_of(sheet):
-        if art.get("source"):
-            sources.setdefault(art["source"]["record_id"], copy.deepcopy(art["source"]))
-    return list(sources.values())
-
-
-def art_menu(sheet: dict[str, Any]) -> dict[str, Any]:
-    have = ta.known(sheet)
-    try:
-        authority = art_authority()
-    except FoundryError as exc:
-        # Missing optional authoring content must not disable Insights or any
-        # other growth channel on a cold/portable installation.
-        return {"minimum_cl": 15, "limit": immortal_art_count_ceiling(have["cl"]),
-                "known": len(arts_of(sheet)), "sources": [], "aspects": [],
-                "unavailable": exc.message}
-    sources = art_sources(sheet)
-    return {"minimum_cl": 15, "limit": immortal_art_count_ceiling(have["cl"]),
-            "known": len(arts_of(sheet)),
-            "sources": [{"id": row["record_id"], "name": row["display_name"]} for row in sources],
-            "aspects": [{"id": row["aspect_id"], "name": row["display_name"],
-                         "factors": [{"id": f["factor_id"], "name": f["display_name"], "text": f["mechanical_chassis"]} for f in row["factors"]],
-                         "burdens": [{"id": b["burden_id"], "name": b["display_name"], "text": b.get("effect") or b.get("restriction") or b.get("mechanical_chassis") or ""}
-                                     for b in row.get("burdens") or []]} for row in authority["aspects"]]}
-
-
-def construct_art(sheet: dict[str, Any], design: dict[str, Any], project_id: str) -> dict[str, Any]:
-    """Server-owned construction inputs; design contains only owner decisions."""
-    have = ta.known(sheet)
-    if len(arts_of(sheet)) >= immortal_art_count_ceiling(have["cl"]):
-        reject("Immortal Arts need cultivation level 15 or higher and an unused Art slot for your Realm.")
-    source = next((row for row in art_sources(sheet) if row["record_id"] == design.get("source_record_id")), None)
-    if source is None:
-        reject("Choose a known source action from this character's Immortal Art menu.")
-    pid = source["owning_path_id"]
-    level = path_cl(sheet, pid)
-    if level < 15:
-        reject("The powering Path must have reached cultivation level 15.")
-    key = path_keys.sheet_key(sheet, pid)
-    score = ta.current_scores(sheet).get(key)
-    if score is None:
-        reject("The powering Path needs a recorded key ability score.")
-    request = {"seed": "campaign:" + sha256_json(design), "project_id": project_id,
-               "cl": have["cl"], "pb": have["pb"], "path_id": pid, "path_kind": pid.split(".")[-1],
-               "path_name": pid.split(".")[-1].replace("_", " ").title(),
-               "key_ability": key, "key_ability_modifier": ta.ability_modifier(score),
-               "owning_path_cl": level, "path_realm": "Immortal" if level >= 20 else "Nascent Soul",
-               "known_aspects": [{"aspect_id": key, "display_name": key} for key in sorted(have["aspects"])],
-               "known_sources": [source], "source_record_id": source["record_id"],
-               # Ordinal is a creation recipe selector, not the campaign count.
-               # The Realm count ceiling above is the campaign acquisition rule.
-               "art_ordinal": 0, "aspect_id": design.get("aspect_id"),
-               "factor_ids": design.get("factor_ids") or [], "burdens": design.get("burdens") or []}
-    art = construct_immortal_art(art_authority(), request)
-    compile_immortal_art(art_authority(), art, known_sources=[source])
-    return art
-
-
-def refinement(art: dict[str, Any], proof: dict[str, Any]) -> dict[str, Any]:
-    """Record an actual campaign completion, not creator-generated history.
-
-    The same printed d20 + PB + Path modifier, research and material figures
-    used by creation apply. This records the already-paid work; it does not
-    claim to debit a campaign purse or simulate downtime.
-    """
-    die = proof.get("die")
-    hours, gp = art["research_days"] * 8, art["material_cost_gp"]
-    if type(die) is not int or not 1 <= die <= 20:
-        reject("Record the Refinement Check's d20 result (1–20).")
-    request = art["construction"]["request"]
-    total = die + request["pb"] + request["key_ability_modifier"]
-    if total < art["refinement_dc"]:
-        reject(f"The Art is not refined: the check totals {total}, below difficulty {art['refinement_dc']}.")
-    if type(proof.get("research_hours")) is not int or proof["research_hours"] < hours:
-        reject(f"Refinement needs at least {hours} completed research hours.")
-    if type(proof.get("materials_gp")) is not int or proof["materials_gp"] < gp:
-        reject(f"Refinement needs at least {gp} gp of paid materials.")
-    return {"die": die, "total": total, "dc": art["refinement_dc"],
-            "research_hours": proof["research_hours"], "materials_gp": proof["materials_gp"],
-            "scope": "recorded_campaign_completion"}
-
-
-def art_description(art: dict[str, Any]) -> str:
-    """Player-readable Art rules, without construction IDs or hash ledgers."""
-    surface = art["action_surface"]
-    lines = [art["name"],
-             f"{surface['action_type']}; range: {surface['range']}; target: {surface['target']}; duration: {surface['duration']}.",
-             f"Each use costs {art['activation_cp']} {surface['resource_name']}.",
-             f"Dao Divinity (the Art's principle): {art['dao_aspect']['display_name']}.",
-             "Base action:", art["source"].get("published_text") or str(surface.get("effect") or "")]
-    for factor in art.get("factors") or []:
-        lines.append(f"Upgrade — {factor['display_name']}: {factor['mechanical_chassis']}")
-    application = surface.get("factor_application") or {}
-    definitions = (application.get("factor_rules") or {}).get("text")
-    if definitions:
-        lines.append("Upgrade definitions and counterplay:\n" + definitions)
-    refinement = (application.get("effective_effect") or {}).get("factor_refinement") or {}
-    labels = {"temporary_hp": "Temporary Hit Points", "duration": "Duration",
-              "stacking": "Combining protections", "cleanup": "When protection ends"}
-    for key, label in labels.items():
-        if key in refinement:
-            lines.append(label + ": " + str(refinement[key]).replace("PB", "proficiency bonus"))
-    for burden in art.get("burdens") or []:
-        lines.append(f"Restriction — {burden['display_name']}: {burden.get('effect') or ''}")
-    for key, label in (("trigger", "When it can be used"), ("trigger_frequency", "How often"),
-                       ("counterplay", "How it can be opposed"), ("cleanup", "When it ends")):
-        if surface.get(key):
-            lines.append(f"{label}: {surface[key]}")
-    lines.append("The fight runs the source action and supported upgrades; the Game Master resolves any unautomated clauses.")
-    return "\n\n".join(lines)
-
-
 def widen_pools(sheet: dict[str, Any], insight_id: str) -> None:
     """What this Insight adds to a Path's pool: a larger maximum, not a refill."""
     primary = (sheet.get("ability_scores_and_statistics") or {}).get("primary_resource") or {}
@@ -356,11 +178,9 @@ def project(sheet: dict[str, Any], table: dict[str, Any]) -> None:
             {"record_id": key, "display_name": row["name"], "full_description": row["text"],
              "acquisition_cl": row["cl"], "one_line_description": "Gained in play: " + row["note"]})
         widen_pools(sheet, key)
+    sheet["immortal_arts"] = [row["design"] for row in table["immortal_arts"]]
     for row in table["immortal_arts"]:
-        art = copy.deepcopy(row["art"])
-        art.update(name=row["name"], display_name=row["name"], table_growth_label=True)
-        sheet["immortal_arts"] = [*arts_of(sheet), art]
+        design = row["design"]
         sections.setdefault("other", []).append(
-            {"record_id": art["art_id"], "display_name": row["name"], "subsection": "Immortal Art",
-             "acquisition_cl": art["cl_created"], "full_description": art_description(art),
-             "one_line_description": "Refined in play: " + row["note"]})
+            {"record_id": immortal.key_of(design), "display_name": design["name"], "subsection": "Immortal Art", "acquisition_cl": row["cl"],
+             "full_description": design["idea"], "one_line_description": f"Refined in play: {row['note']}" if row["note"] else ""})

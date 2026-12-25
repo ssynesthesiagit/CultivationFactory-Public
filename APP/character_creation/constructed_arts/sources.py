@@ -13,13 +13,12 @@ from __future__ import annotations
 
 import functools
 import hashlib
-import json
 import re
 from pathlib import Path
 from typing import Any, Mapping
 
 from bible_sections import STORE_PATH, section_store
-from non_aspect_authority.subpath_excerpts import BibleSection, bible_line_span, bible_section
+from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section
 
 _ANCHOR_RE = re.compile(r"^line:(\d+)(?::column:(\d+))?$")
 _HEADING_RE = re.compile(r"^(#{1,6})\s")
@@ -57,12 +56,6 @@ def _source_lines(factory_root: Path, source_path: str, expected_hash: str) -> l
         return None
     lines = _verified_source_lines(str(path), expected_hash, stat.st_size, stat.st_mtime_ns)
     return None if lines is None else list(lines)
-
-
-@functools.cache
-def native_source_catalog(app: Path) -> dict:
-    """Shared read-only catalog of native Art construction profiles."""
-    return json.loads((app / "combat/rules/native_art_sources.json").read_bytes())
 
 
 def _compiled_quotation(source: Mapping[str, Any]) -> str:
@@ -192,48 +185,7 @@ def published_section(factory_root: Path | None, source: Mapping[str, Any]) -> s
     return ""
 
 
-COMMON_DAO_ASPECTS_BOOK = "07_immortal_arts_and_mythic/02_common_dao_aspects.md"
-RESTRICTED_DAO_ASPECTS_BOOK = "07_immortal_arts_and_mythic/03_restricted_dao_aspects.md"
-IMMORTAL_CONSTRUCTION_BOOK = "07_immortal_arts_and_mythic/01_immortal_art_construction.md"
-IMMORTAL_CONSTRUCTION_HEADING = "Immortal Art Construction — Nascent Soul & Beyond (CL 15+)"
-_RESTRICTED_ASPECTS = frozenset({"Fate", "Time", "Soul", "Heaven"})
-
-
-def bible_provenance(section: BibleSection, source_id: str | None = None) -> dict[str, Any]:
-    """Provenance for one pinned Bible section: rel_path, line range, PIN file SHA."""
-    provenance: dict[str, Any] = {
-        "path": "authority/bible/" + section.rel_path,
-        "rel_path": section.rel_path,
-        "anchor": f"line:{section.line_start}",
-        "line_start": section.line_start,
-        "line_end": section.line_end,
-        "file_sha256": section.file_sha256,
-        "source_hash": section.file_sha256,
-        "section_sha256": section.section_sha256,
-    }
-    if isinstance(source_id, str) and source_id:
-        provenance["source_id"] = source_id
-    return provenance
-
-
-def dao_aspect_section(display_name: str, heading: str | None = None) -> BibleSection:
-    """Resolve one Dao Divinity section from the pinned Bible, or a subsection inside it."""
-    book = RESTRICTED_DAO_ASPECTS_BOOK if display_name in _RESTRICTED_ASPECTS else COMMON_DAO_ASPECTS_BOOK
-    section = bible_section(book, f"Dao Divinity: {display_name}")
-    if heading is None:
-        return section
-    return bible_section(book, heading, within=section)
-
-
-def immortal_construction_section() -> BibleSection:
-    """Resolve the pinned Bible Immortal Art construction document."""
-    return bible_section(IMMORTAL_CONSTRUCTION_BOOK, IMMORTAL_CONSTRUCTION_HEADING)
-
-
 __all__ = [
-    "bible_provenance",
-    "dao_aspect_section",
-    "immortal_construction_section",
     "published_block",
     "published_section",
 ]

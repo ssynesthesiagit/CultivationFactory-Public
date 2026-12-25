@@ -22375,7 +22375,20 @@
        "type": "same_effects",
        "of": "WARLEADER_BASE_SET_THE_STANDARD"
       }
-     ]
+     ],
+     "self": "not surprised"
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "same_effects",
+       "of": "WARLEADER_BASE_SET_THE_STANDARD"
+      }
+     ],
+     "self": "surprised"
     }
    ],
    "modifier": null,

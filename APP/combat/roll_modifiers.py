@@ -554,6 +554,7 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     a roll; "next" is removed here, exactly once.
     """
     from .creature_types import matches
+    from .typed_reactions import _typed
 
     answers: list[dict[str, Any]] = []
     if creature is None or roll not in ROLLS:
@@ -570,7 +571,7 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
             continue  # the DC is raised for everyone at once, or for each creature of these "kinds" and each save "against" this
         if roll == "check" and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")
             continue
-        if data.get("untrained") and (engine.action_catalog[source].parameters.get("typed") or {}).get("proficient") is not False:
+        if data.get("untrained") and _typed(engine, weapon).get("proficient") is not False:
             continue  # only an attack with a weapon its user is not proficient with
         if data.get("kinds") and not matches(engine.state.actors[target], data["kinds"]):
             continue

@@ -97,7 +97,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
 _FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "holds", "per_item", "conducts", "weapon_hits", "item_profile")
-NATIVE_PROFILES = APP / "combat/rules/native_art_profiles.json"
+NATIVE_SECTIONS = APP / "combat/rules/native_path_sections.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.
 RULES_TEXT = APP / "authority/typed_mechanics/rules_text.json"
@@ -297,55 +297,6 @@ def register_bible_span(sections: dict, book: str, line_start: int, line_end: in
     return _register_section(sections, bible_line_span(book, line_start, line_end), source_id)
 
 
-def compile_immortal_feature_sections(sections: dict) -> None:
-    """Register the Bible Book 3 sections the Immortal Art adapters quote.
-
-    The construction adapters pin each feature's Bible bounds; the build
-    fails if a pin drifts from the pinned Bible, so a Bible edit cannot
-    silently strand an Art.  Dependencies: the Severance Mark definition
-    (Divide), the Dream Threads definition and the Dreamweaver cultivation
-    boundary line (Unreality Bites Back).
-    """
-    from character_creation.constructed_arts.immortal_features import _IMMORTAL_FEATURE_SOURCE_ADAPTERS
-
-    books: dict[str, str] = {}
-    for feature_id, adapter in _IMMORTAL_FEATURE_SOURCE_ADAPTERS.items():
-        resolved = resolve_bible(feature_id, "")
-        if resolved is None:
-            raise ValueError(f"Immortal Art adapter {feature_id} has no pinned Bible section")
-        _text, provenance = resolved
-        book = provenance["path"].removeprefix("authority/bible/")
-        books[feature_id] = book
-        locator = register_bible_section(sections, book, provenance["line"], feature_id)
-        pinned = (adapter["line_start"], adapter["line_end"],
-                  adapter["source_file_sha256"], adapter["section_sha256"])
-        compiled = (locator["line_start"], locator["line_end"],
-                    locator["source_file_sha256"], locator["section_sha256"])
-        if pinned != compiled:
-            raise ValueError(f"Immortal Art adapter {feature_id} pins {pinned} drifted from pinned Bible {compiled}")
-    for feature_id, adapter in _IMMORTAL_FEATURE_SOURCE_ADAPTERS.items():
-        if not adapter.get("mark_source_id"):
-            continue
-        locator = register_bible_section(sections, books[feature_id], "Severance Marks", adapter["mark_source_id"])
-        pinned = (adapter["mark_line_start"], adapter["mark_line_end"], adapter["mark_section_sha256"])
-        compiled = (locator["line_start"], locator["line_end"], locator["section_sha256"])
-        if pinned != compiled or locator["source_file_sha256"] != adapter["source_file_sha256"]:
-            raise ValueError(f"Severance Mark pins {pinned} drifted from pinned Bible {compiled}")
-    dreamweaver = "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back"
-    if dreamweaver in books:
-        book = books[dreamweaver]
-        register_bible_section(sections, book, "Dream Threads",
-                               "source.tianxia.tradition.spirit.dreamweaver.dream_thread_definition")
-        dream = bible_section(book, "01. Dreamweaver")
-        hits = [index for index, line in enumerate(dream.text.splitlines())
-                if line.startswith("**Cultivation boundary:** Dreamweaver alters")]
-        if len(hits) != 1:
-            raise ValueError(f"Dreamweaver cultivation boundary line found {len(hits)} times, expected 1")
-        boundary_line = dream.line_start + hits[0]
-        register_bible_span(sections, book, boundary_line, boundary_line,
-                            "source.tianxia.tradition.spirit.dreamweaver.dreamweaver_cultivation_boundary")
-
-
 def compile_catalog_sections(sections: dict) -> None:
     """Register core Methods, printed tool citations and Book 2 packet sources."""
     book = "04_methods_and_foundations/01_cultivation_methods_catalog.md"
@@ -441,70 +392,13 @@ def compile_catalog_sections(sections: dict) -> None:
             section.setdefault("packet_record_ids", []).append(record_id)
 
 
-def compile_native_sources(mechanics: dict, sections: dict) -> dict:
-    """Join construction choices to compiled combat values and PIN-verified quotations."""
-    from app.core import sha256_json
-    from factory_authoring.native_path_mechanics import native_path_binding
-
-    specs = json.loads(NATIVE_PROFILES.read_bytes())
-    catalog = {"features": {}, "parents": {}}
-    indexes = {}
-
-    for fid, spec in specs.items():
-        row = mechanics[fid]
-        pid = fid.partition(".feature.")[0]
-        if pid not in indexes:
-            binding = native_path_binding(APP, fid)
-            index = json.loads((APP / binding["source"]["path"]).read_bytes())
-            indexes[pid] = {f["canonical_id"]: f for f in index["features"]}, binding["source"]["sha256"]
-            catalog["parents"][pid] = {
-                "record_id": pid, "record_hash": sha256_json(index), "content_type": "path",
-                "compatibility": {"factory": {"stage2_authority": {"progression_by_cl": {}}}},
-            }
-        features, index_hash = indexes[pid]
-        feature = features[fid]
-        grant, = feature["granted_at_cl"]
-        progression = catalog["parents"][pid]["compatibility"]["factory"]["stage2_authority"]["progression_by_cl"]
-        progression.setdefault(str(grant), {"feature_record_ids": []})["feature_record_ids"].append(fid)
-        name = feature["display_name"]
-        source = register_bible_section(sections, spec["book"], f"CL {grant} — {name}", "source.native_path." + fid)
-        dependencies = []
-        if dep := spec.get("dependency"):
-            dep_source = register_bible_section(sections, spec["book"], dep["heading"], dep["id"])
-            text = sections[dep_source["path"]][str(dep_source["line_start"])]["text"]
-            dependencies.append({"dependency_id": dep["id"], "source": dep_source, "published_text": text})
-
-        action = spec["action"]
-        action["action_type"] = row["activation"]["economy"].replace("_", " ")
-        cost, = row["cost"][0]
-        if "amount" in cost:
-            action["resource_cost"] = cost["amount"]
-        # Free-text variable costs carry the resource name in their existing construction choice.
-        action["resource_name"] = spec["resource_name"] if cost["resource"] == "text" else cost["resource"].title()
-        if trigger := row["activation"].get("trigger"):
-            action.setdefault("trigger", trigger)
-        if row["range"] and row["range"]["kind"] == "feet":
-            action["range"] = f"{row['range']['feet']} feet"
-        if row["duration"]["kind"] == "minutes":
-            amount = row["duration"]["amount"]
-            action["duration"] = f"{amount} minute" + ("s" if amount != 1 else "")
-        if row["area"]:
-            action["scaled_area"] = {key: row["area"][key] for key in ("shape", "size_ft_by_cl")}
-        for effect in row["effects"]:
-            if effect["type"] == "ac_bonus":
-                action.setdefault("effect", {})["ac_bonus"] = effect["flat"]
-            if effect["type"] == "damage_modifier":
-                dice = effect["dice"]
-                action.setdefault("effect", {})["damage_reduction"] = f"{dice['count']}d{dice['sides']}"
-
-        catalog["features"][fid] = {
-            "canonical_id": fid, "display_name": name, "granted_at_cl": grant,
-            "source_cl_basis": feature["source_cl_basis"],
-            "native_authority": {"owner_path_id": pid, "source": {"sha256": index_hash}},
-            "source": source, "dependencies": dependencies, "factor": spec["factor"],
-            "tags": spec["tags"], "action": action, "factor_effect": spec.get("factor_effect", {}),
-        }
-    return catalog
+def native_path_texts(sections: dict) -> dict[str, str]:
+    """The printed text of the Path features that have no pack record of their own."""
+    texts = {}
+    for fid, place in json.loads(NATIVE_SECTIONS.read_bytes()).items():
+        source = register_bible_section(sections, place["book"], place["heading"], "source.native_path." + fid)
+        texts[fid] = sections[source["path"]][str(source["line_start"])]["text"]
+    return texts
 
 
 def bible_rules_texts(source_rows: list[dict] | None = None, native_texts: dict[str, str] | None = None) -> dict[str, str]:
@@ -922,17 +816,10 @@ def main() -> int:
     payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=False) + "\n").encode("utf-8")
     OUTPUT.write_bytes(payload)
     sections = {}
-    native = compile_native_sources(data["mechanics"], sections)
+    native_texts = native_path_texts(sections)
     compile_catalog_sections(sections)
-    compile_immortal_feature_sections(sections)
     (APP / "combat/rules/bible_sections.json").write_text(
         json.dumps(sections, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (APP / "combat/rules/native_art_sources.json").write_text(
-        json.dumps(native, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    native_texts = {}
-    for fid, feature in native["features"].items():
-        source = feature["source"]
-        native_texts[fid] = sections[source["path"]][str(source["line_start"])]["text"]
     texts = bible_rules_texts(source_rows, native_texts)
     texts.update(split_part_texts(texts, data["mechanics"]))  # parts cut the unfiltered parent text, as apply_splits does
     rules_text = {key: "\n".join(line for line in text.splitlines() if not _BOOKKEEPING_LINE.match(line)).strip()

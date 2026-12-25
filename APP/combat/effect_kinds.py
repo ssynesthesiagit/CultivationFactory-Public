@@ -174,7 +174,7 @@ def if_missed_by(ctx: Any, row: dict[str, Any]) -> None:
         return
     payload = event.payload or {}
     margin = max(0, int(payload.get("target_ac") or 0) - int(payload.get("modified_total") or 0))
-    if margin <= int(row.get("max") if row.get("max") is not None else 5):
+    if row["min"] <= margin if "min" in row else margin <= int(row.get("max") if row.get("max") is not None else 5):
         _run(ctx, subject, row.get("effects"))
 
 
@@ -1690,6 +1690,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "reserve_held_harm": deferred_damage.reserve,
     "linger_area": lingering_areas.linger,
     "martial_focus_regain": prepared_actions.regain,
+    "ready": prepared_actions.ready,
+    "release_ready": prepared_actions.release,
     "menu": menus.run_menu,
     "menu_pick": menus.run_pick,
     "mount_up": mounts.mount_up,
@@ -1906,6 +1908,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
 
 HARMFUL: dict[str, bool] = {
     "choose_system": True,
+    "recovery_bonus": False,
     "answer_harm": True,
     "compelled_walk": True,
     "initiative_last": True,

@@ -60,8 +60,7 @@
                   "training_source_access",
                   "equipment_acquisition",
                   "printed_rule_grant",
-                  "forged_technique_creation",
-                  "immortal_art_creation"
+                  "forged_technique_creation"
                 ]
               }
             },
@@ -864,7 +863,6 @@
             "equipment_acquisition",
             "printed_rule_grant",
             "forged_technique_creation",
-            "immortal_art_creation",
             "creation_recorded_art_acquisition",
             "typed_none",
             "non_aspect_method_access",

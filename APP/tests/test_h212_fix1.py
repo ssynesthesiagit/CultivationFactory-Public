@@ -45,7 +45,7 @@ def events(engine, kind, source=None):
 def test_forged_downburst_keeps_its_source_save_and_damage(tmp_path, dc, prone):
     doc = sheet([DOWNBURST], cl=17, dc=dc)
     doc["forged_techniques"] = [{"technique_id": "forged:h212.downburst", "name": "Forged Downburst",
-        "primary_aspect_effect": {"talent_id": DOWNBURST}, "base_form": {"form_id": "burst"},
+        "primary_aspect_effect": {"talent_id": DOWNBURST, "talent_name": "Downburst"}, "base_form": {"form_id": "burst"},
         "drawbacks": [], "augments": [], "table_choices": {}, "cp_cost": {"final": 1}, "action_type": "action"}]
     owner = compile_character(doc, actor_id=OWNER, reaction_plan={"ask": True})
     combat, table, mid = fixture(tmp_path, [DOWNBURST], owner_bundle=owner,

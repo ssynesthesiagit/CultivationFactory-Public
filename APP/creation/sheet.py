@@ -4,11 +4,10 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
-from character_creation.constructed_arts.forged_technique import construct_forged_technique
-from character_creation.constructed_arts.forging_authority import load_forging_authority
+from app.core import canonical_json
 from character_creation.constructed_arts.records import construct_starting_kit
 from character_creation.feature_choices import contracts, creation_features
-from combat import table_advance, table_growth, table_method
+from combat import immortal as combat_immortal, table_advance, table_method
 from combat.armour import UNARMORED_AC_RULE
 from combat.factory_compiler import compile_character
 from combat.resource_labels import resource_name
@@ -23,6 +22,8 @@ from rule_files import rule_json
 from stage2.ability_changes import published_path_records
 from stage2.formulas import evaluate_formula
 
+from . import immortal
+from .forging import Forge, smithy
 from .menus import insight_text
 from .rows import ABILITIES, SKILL_ABILITY, numbers
 from .walk import level_features
@@ -166,26 +167,52 @@ def trained(menus: Any, choices: dict[str, list[str]], cl: int) -> tuple[list[st
     return aspects, talents + choices.get(f"talent:{cl}", [])
 
 
+def made(draft: dict[str, Any], kind: str) -> list[dict[str, Any]]:
+    """The designs of the arts a character makes itself: "forged" or "immortal"."""
+    return (draft.get("designs") or {}).get(kind, [])
+
+
+def forge(rules: Any, draft: dict[str, Any]) -> Forge:
+    """Where the character of a draft forges its techniques. It is kept until something it depends on changes, so that each tap is quick."""
+    key = canonical_json([draft["level"], draft["choices"]])
+    return forge_kept(rules, key, lambda: table_advance.apply(level_one(rules, draft), growth(rules, draft)), "draft")
+
+
+def forge_kept(rules: Any, key: str, sheet: Any, owner: str) -> Forge:
+    if rules.forge[0] != key:
+        rules.forge = key, _forge(rules, sheet(), owner)
+    return rules.forge[1]
+
+
+def _forge(rules: Any, sheet: dict[str, Any], owner: str) -> Forge:
+    have = table_advance.known(sheet)["talents"]
+    return smithy(sheet, [row["record"] for key, row in rules.menus.talents.items() if key in have], owner)
+
+
+def workshop(rules: Any, draft: dict[str, Any]) -> immortal.Workshop:
+    """Where the character of a draft makes its Immortal Arts, kept like the forge."""
+    forged = made(draft, "forged")
+    key = canonical_json([draft["level"], draft["choices"], forged])
+    return workshop_kept(rules, key, lambda: grown(rules, {**draft, "designs": {"forged": forged}}, "draft")[0], forged)
+
+
+def workshop_kept(rules: Any, key: str, sheet: Any, forged: list[dict[str, Any]]) -> immortal.Workshop:
+    """``forged``: the techniques that are still designs, which an Art knows by name."""
+    if rules.workshop[0] != key:
+        whole, names = sheet(), {design["name"] for design in forged}
+        rules.workshop = key, immortal.Workshop(whole, {row["technique_id"]: f"forged:{row['name']}" for row in combat_immortal.techniques(whole) if row["name"] in names})
+    return rules.workshop[1]
+
+
 def crafted(rules: Any, draft: dict[str, Any], sheet: dict[str, Any], owner: str) -> dict[str, list[dict[str, Any]]]:
-    """The Forged Techniques and Immortal Arts of the draft, built by the same constructors as at the table."""
-    choices, at = draft["choices"], table_advance.now()
-    forged, arts = [], []
-    known = [row["record"] for key, row in rules.menus.talents.items() if key in table_advance.known(sheet)["talents"]]
-    for effect_id in choices.get("forged", []):
-        if not choices.get(f"forged_form:{effect_id}"):
-            continue
-        form_id = choices[f"forged_form:{effect_id}"][0]
-        name = f"{rules.menus.forge_effect(effect_id)['name']} {next(row['name'] for row in rules.menus.forms if row['id'] == form_id)}"
-        design = {"name": name, "primary_talent_id": effect_id, "base_form": form_id}
-        request = table_advance.forge_request(sheet, design, known, project_id=owner)
-        forged.append({"technique": construct_forged_technique(load_forging_authority(ROOT), request, generator_version=3), "gm": False, "source": "campaign", "cl": draft["level"], "at": at})
-    # One comes with each level from 15 on.
-    made = choices.get("immortal", [])
-    for due, choice in enumerate(made, draft["level"] + 1 - len(made)):
-        cl = max(15, draft.get("from", 0) + 1, due)
-        source_id, dao_id, factor_id = choice.split("|")
-        art = table_growth.construct_art(sheet, {"source_record_id": source_id, "aspect_id": dao_id, "factor_ids": [factor_id]}, owner)
-        arts.append({"art": art, "name": art["name"], "note": "", "refinement": {}, "cl": cl, "at": at})
+    """The Forged Techniques and Immortal Arts of the draft, made as at the table."""
+    at = table_advance.now()
+    smith = _forge(rules, sheet, owner) if made(draft, "forged") else None
+    forged = [{"technique": smith.built(design, place), "gm": False, "source": "campaign", "cl": draft["level"], "at": at} for place, design in enumerate(made(draft, "forged"), len(table_advance.known(sheet)["forged"]))]
+    # A design names a Forged Technique of its draft by name; the finished Art knows it by its id.
+    names = {f"forged:{row['technique']['name']}": row["technique"]["technique_id"] for row in forged}
+    own = made(draft, "immortal")  # one comes with each level from 15 on
+    arts = [{"design": immortal.renamed(design, names), "note": "", "cl": max(15, draft.get("from", 0) + 1, due), "at": at} for due, design in enumerate(own, draft["level"] + 1 - len(own))]
     return {"forged": forged, "immortal_arts": arts}
 
 
@@ -198,7 +225,7 @@ def with_own_arts(rules: Any, draft: dict[str, Any], owner: str, start: dict[str
     """The arts a character makes itself are built from the sheet that has everything else."""
     table = record({})
     sheet = table_advance.apply(start, table)
-    if draft["choices"].get("forged") or draft["choices"].get("immortal"):
+    if made(draft, "forged") or made(draft, "immortal"):
         table = record(crafted(rules, draft, sheet, owner))
         sheet = table_advance.apply(start, table)
     return sheet, table
@@ -269,10 +296,14 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
     return {**table, "levels": [*saved["levels"], *rows]}
 
 
+def ready(choices: dict[str, list[str]]) -> bool:
+    """Whether enough is chosen for a sheet with numbers."""
+    return bool(choices.get("path") and choices.get("scores") and all(choices.get(f"key:{path_id}") for path_id in choices["path"]))
+
+
 def show(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
     """{"summary", "buttons"} as the table shows a finished character; no numbers until Path and scores are chosen."""
-    choices = draft["choices"]
-    if not choices.get("path") or not choices.get("scores") or not all(choices.get(f"key:{path_id}") for path_id in choices["path"]):
+    if not ready(draft["choices"]):
         return {"summary": None, "buttons": []}
     sheet, _ = grown(rules, draft, draft.get("id") or "draft")
     bundle = compile_character(sheet, actor_id="draft")

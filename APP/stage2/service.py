@@ -6,7 +6,7 @@ import threading
 import traceback
 import uuid
 from copy import deepcopy
-from typing import Any, Mapping
+from typing import Any
 
 from app.core import Database, FoundryError, canonical_json, sha256_bytes, sha256_file, sha256_json, utcnow
 import path_keys
@@ -287,7 +287,6 @@ HF1_KINDS = {
     "printed_rule_grant",
     "forged_technique_creation",
     RECORDED_ART_CONSTRUCTION_KIND,
-    "immortal_art_creation",
     "typed_none",
 }
 
@@ -325,7 +324,6 @@ KIND_PARAMETER_KEYS: dict[str, frozenset[str]] = {
     "printed_rule_grant": frozenset(),
     "forged_technique_creation": frozenset({"prewritten_record_id"}),
     RECORDED_ART_CONSTRUCTION_KIND: frozenset({"study_ability", "outcome"}),
-    "immortal_art_creation": frozenset({"immortal_refinement"}),
     "typed_none": frozenset({"target", "reason_code", "reason"}),
 }
 
@@ -1052,22 +1050,6 @@ class RulesCausalStage2Service:
                 )
             state["recorded_arts"].append(deepcopy(outputs["recorded_art"]))
             state["typed_none_states"].pop("manuals", None)
-        elif kind == "immortal_art_creation":
-            art = outputs.get("immortal_art") if isinstance(outputs, dict) else None
-            if not isinstance(art, dict) or art.get("art_id") != rid:
-                raise FoundryError(
-                    "IMMORTAL_ART_CREATION_EVENT_INVALID",
-                    "An Immortal Art event lacks its canonical compiled art or record identity.",
-                    details={"event_id": eid, "record_id": rid},
-                )
-            if any(isinstance(existing, dict) and existing.get("art_id") == art.get("art_id") for existing in state.get("immortal_arts", [])):
-                raise FoundryError(
-                    "IMMORTAL_ART_CREATION_EVENT_DUPLICATED",
-                    "An Immortal Art cannot be acquired twice under the same identity.",
-                    details={"event_id": eid, "art_id": art.get("art_id")},
-                )
-            state["immortal_arts"].append(deepcopy(art))
-            state["typed_none_states"].pop("immortal_arts", None)
         elif kind == "forged_technique_creation":
             current = state["forged_techniques"] if isinstance(state["forged_techniques"], list) else []
             state["forged_techniques"] = current + [deepcopy(outputs["forged_technique"])]
@@ -1142,9 +1124,6 @@ class RulesCausalStage2Service:
         for row in state.get("recorded_arts") or []:
             if isinstance(row, dict) and isinstance(row.get("record_id"), str):
                 present.add(row["record_id"])
-        for row in state.get("immortal_arts") or []:
-            if isinstance(row, dict) and isinstance(row.get("art_id"), str):
-                present.add(row["art_id"])
         return present
 
     def _record_in_final_state(self, state: dict[str, Any], record_id: str) -> bool:
@@ -1275,9 +1254,6 @@ class RulesCausalStage2Service:
         if kind == RECORDED_ART_CONSTRUCTION_KIND:
             if any(x["record_id"] == choice.get("record_id") for x in occurrences.get(kind, [])) or any(x.get("record_id") == record.get("record_id") for x in state.get("recorded_arts", [])):
                 blockers.append(_block("DUPLICATE_UNIQUE_ACQUISITION", pointer + "/record_id", "A Recorded Art can be learned only once in the causal state.", record_id=record.get("record_id")))
-        if kind == "immortal_art_creation":
-            if any(x.get("art_id") == record.get("record_id") for x in state.get("immortal_arts", []) if isinstance(x, dict)) or any(x.get("record_id") == choice.get("record_id") for x in occurrences.get(kind, [])):
-                blockers.append(_block("DUPLICATE_UNIQUE_ACQUISITION", pointer + "/record_id", "An Immortal Art can be acquired only once in the causal state.", record_id=record.get("record_id")))
         if kind == "training_source_access":
             if any(x["record_id"] == choice.get("record_id") for x in occurrences.get(kind, [])):
                 blockers.append(_block("TRAINING_SOURCE_ACCESS_ALREADY_RECORDED", pointer, "Access to this exact training source is already causal.", record_id=choice.get("record_id")))
@@ -1771,448 +1747,6 @@ class RulesCausalStage2Service:
             },
         }
         return [], outputs, bindings
-
-    def _immortal_art_compile(
-        self,
-        conn,
-        project_id: str,
-        record: dict[str, Any],
-        state: dict[str, Any],
-        pointer: str,
-        cl: int,
-        *,
-        generic_prefix: list[dict[str, Any]],
-        record_cache: dict[str, dict[str, Any] | None] | None = None,
-        parameters: Mapping[str, Any] | None = None,
-        event_id: str | None = None,
-    ) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-        """Compile one Immortal Art only from its causal Path/Subpath proof."""
-        from character_creation.constructed_arts.immortal_art import (
-            IMMORTAL_ART_KIND,
-            compile_immortal_art,
-            immortal_art_progression_child_hash,
-            load_immortal_art_authority,
-        )
-        from character_creation.constructed_arts.records import (
-            CONSTRUCTED_ART_SCHEMA,
-            IMMORTAL_ART_RECORD_PACK_ID,
-            immortal_art_record_text,
-            validate_constructed_art_record,
-        )
-        from character_creation.constructed_arts.sources import published_section
-        from character_creation.constructed_arts.immortal_features import _IMMORTAL_FEATURE_SOURCE_ADAPTERS, _authenticated_immortal_feature_action
-        from character_creation.constructed_arts.native_immortal_sources import (
-            NATIVE_COMMITMENT_KIND, native_feature_hash, native_feature_snapshot, validate_native_source,
-        )
-
-        blockers: list[dict[str, Any]] = []
-        bindings: list[dict[str, Any]] = []
-        empty: dict[str, Any] = {}
-        if cl != state.get("current_cl") or cl < 15:
-            blockers.append(_block("IMMORTAL_ART_BEFORE_LEVEL_ADVANCE", pointer, "Immortal Art construction requires the causal level-advance event for its creation CL.", cl=cl, current_cl=state.get("current_cl")))
-        if not blockers:
-            contract_scope = self._creation_training_contract_for_execution(conn, project_id)
-            if contract_scope is None:
-                blockers.append(_block("IMMORTAL_ART_CONSTRUCTION_SCOPE_REQUIRED", pointer, "Immortal Art construction is accepted only inside the trusted initial-creation execution scope."))
-        binding = record.get("content_binding") if isinstance(record.get("content_binding"), dict) else {}
-        factory = ((record.get("compatibility") or {}).get("factory") or {})
-        constructed = factory.get("constructed_art") if isinstance(factory.get("constructed_art"), dict) else {}
-        if (
-            record.get("content_type") != "immortal_art"
-            or binding.get("pack_id") != IMMORTAL_ART_RECORD_PACK_ID
-            or constructed.get("schema") != CONSTRUCTED_ART_SCHEMA
-            or constructed.get("kind") != IMMORTAL_ART_KIND
-            or constructed.get("pack_id") != IMMORTAL_ART_RECORD_PACK_ID
-        ):
-            blockers.append(_block(
-                "IMMORTAL_ART_FACTORY_CONTRACT_REQUIRED",
-                pointer,
-                "Automatic Immortal Art acquisition requires an authenticated Factory immortal_art record and matching constructed pack.",
-                content_type=record.get("content_type"),
-                pack_id=binding.get("pack_id"),
-                constructed_art_kind=constructed.get("kind"),
-            ))
-            return blockers, empty, bindings, {}
-        try:
-            art = validate_constructed_art_record(
-                record,
-                root_dir=self.db.settings.root_dir,
-                factory_root=self.db.settings.root_dir,
-            )
-            authority = load_immortal_art_authority(self.db.settings.root_dir)
-        except FoundryError as exc:
-            blockers.append(_block("IMMORTAL_ART_FACTORY_CONTRACT_INVALID", pointer, "The Factory Immortal Art child does not re-derive from its complete sealed bundle.", cause=exc.code))
-            return blockers, empty, bindings, {}
-        if not isinstance(art, dict) or art.get("art_id") != record.get("record_id"):
-            blockers.append(_block("IMMORTAL_ART_FACTORY_CONTRACT_INVALID", pointer, "The Immortal Art record re-derivation returned a different record identity.", record_id=record.get("record_id")))
-            return blockers, empty, bindings, {}
-        if art.get("cl_created") != cl or art.get("pb_at_creation") != proficiency_bonus(cl):
-            blockers.append(_block("IMMORTAL_ART_CAUSAL_FIGURES_MISMATCH", pointer, "An Immortal Art must retain the PB and creation CL of its actual causal event.", expected={"cl": cl, "pb": proficiency_bonus(cl)}, actual={"cl": art.get("cl_created"), "pb": art.get("pb_at_creation")}))
-        source = art.get("source") if isinstance(art.get("source"), dict) else {}
-        native_source = source.get("feature_record_hash_kind") == NATIVE_COMMITMENT_KIND
-        parent_kind = "path" if native_source else "subpath"
-        commitment_kind = NATIVE_COMMITMENT_KIND if native_source else "subpath_progression_commitment"
-        progression = source.get("progression") if isinstance(source.get("progression"), dict) else {}
-        source_record_id = art.get("source_record_id")
-        parent_id = progression.get("parent_record_id")
-        parent_hash = progression.get("parent_record_hash")
-        path_id = art.get("path_id")
-        if not isinstance(source_record_id, str) or not isinstance(parent_id, str) or not isinstance(parent_hash, str) or not isinstance(path_id, str):
-            blockers.append(_block("IMMORTAL_ART_SOURCE_PROVENANCE_INVALID", pointer, "The Immortal Art must retain feature, parent Subpath, and Path provenance."))
-            return blockers, empty, bindings, {}
-        if parent_id not in state.get("paths" if native_source else "subpaths", []):
-            blockers.append(_block("IMMORTAL_ART_PARENT_SUBPATH_REQUIRED", pointer, "The Immortal Art source's parent Subpath was not acquired before construction.", parent_record_id=parent_id, acquired_subpaths=state.get("subpaths", [])))
-        if path_id not in state.get("paths", []):
-            blockers.append(_block("IMMORTAL_ART_PATH_REQUIRED", pointer, "The Immortal Art powering Path was not selected in the prior causal state.", path_id=path_id, selected_paths=state.get("paths", [])))
-        parent, parent_issues = self._record(conn, project_id, parent_id, pointer + "/source/progression/parent_record_id", record_cache=record_cache)
-        blockers.extend(parent_issues)
-        path, path_issues = self._record(conn, project_id, path_id, pointer + "/path_id", record_cache=record_cache)
-        blockers.extend(path_issues)
-        def prior_event(record_id: str, kind: str) -> dict[str, Any] | None:
-            for candidate in reversed(generic_prefix):
-                if not isinstance(candidate, dict):
-                    continue
-                subject = candidate.get("subject") if isinstance(candidate.get("subject"), dict) else {}
-                advancement = candidate.get("advancement") if isinstance(candidate.get("advancement"), dict) else {}
-                if subject.get("record_id") == record_id and advancement.get("kind") == kind:
-                    return candidate
-            return None
-
-        parent_event = prior_event(parent_id, parent_kind + "_acquisition")
-        parent_event_id = parent_event.get("event_id") if isinstance(parent_event, dict) else None
-        if parent:
-            if parent.get("content_type") != parent_kind or parent.get("record_hash") != parent_hash:
-                blockers.append(_block("IMMORTAL_ART_PARENT_SOURCE_HASH_MISMATCH", pointer, "The Art does not bind the exact locked parent Subpath record.", expected=parent_hash, actual=parent.get("record_hash")))
-            event_binding = parent_event.get("content_binding") if isinstance(parent_event, dict) and isinstance(parent_event.get("content_binding"), dict) else {}
-            if (
-                not isinstance(parent_event_id, str)
-                or not parent_event_id
-                or event_binding.get("record_hash") != parent_hash
-                or parent_event_id != state.get("record_event_ids", {}).get(parent_id)
-            ):
-                blockers.append(_block("IMMORTAL_ART_PARENT_ACQUISITION_PROVENANCE_MISSING", pointer, "The parent Subpath lacks an exact prior causal acquisition event."))
-            else:
-                bindings.append(_binding(parent, "immortal_art_parent_native_path" if native_source else "immortal_art_parent_subpath", parent_event_id))
-        parent_path_id = (parent.get("record_id") if native_source else (parent.get("owning_path_id") or parent.get("parent_path_id"))) if isinstance(parent, dict) else None
-        source_path_id = source.get("owning_path_id") or source.get("path_id")
-        progression_path_id = progression.get("owning_path_id") or progression.get("parent_path_id")
-        for observed, label in ((parent_path_id, "parent"), (source_path_id, "source"), (progression_path_id, "progression")):
-            if observed is not None and observed != path_id:
-                blockers.append(_block("IMMORTAL_ART_PATH_PROVENANCE_MISMATCH", pointer, "The Immortal Art source and parent must remain attached to its powering Path.", expected=path_id, actual=observed, role=label))
-        path_auth = _authority(path) if path else {}
-        path_key_ability = state["path_key_abilities"].get(path_id) if path else None
-        if art.get("key_ability") != path_key_ability:
-            blockers.append(_block("IMMORTAL_ART_PATH_ABILITY_MISMATCH", pointer, "The Art key ability must equal the selected Path's locked key ability.", expected=path_key_ability, actual=art.get("key_ability")))
-        path_event = prior_event(path_id, "path_acquisition")
-        path_event_id = path_event.get("event_id") if isinstance(path_event, dict) else None
-        if path:
-            if path.get("display_name") != art.get("path_name"):
-                blockers.append(_block("IMMORTAL_ART_PATH_NAME_MISMATCH", pointer, "The Art Path name must equal the selected locked Path display name."))
-            path_binding = path_event.get("content_binding") if isinstance(path_event, dict) and isinstance(path_event.get("content_binding"), dict) else {}
-            if (
-                not isinstance(path_event_id, str)
-                or not path_event_id
-                or path_binding.get("record_hash") != path.get("record_hash")
-                or path_event_id != state.get("record_event_ids", {}).get(path_id)
-            ):
-                blockers.append(_block("IMMORTAL_ART_PATH_ACQUISITION_PROVENANCE_MISSING", pointer, "The powering Path lacks an exact prior causal acquisition event."))
-            else:
-                bindings.append(_binding(path, "immortal_art_path_authority", path_event_id))
-        # Count only level events whose proof-bound progression names this Path.
-        owning_path_cl = 0
-        progression_by_cl = path_auth.get("progression_by_cl") if isinstance(path_auth, dict) else {}
-        for prior in generic_prefix:
-            advancement = prior.get("advancement") if isinstance(prior, dict) else None
-            if not isinstance(advancement, dict) or advancement.get("kind") != "level_advance" or int(advancement.get("target_cl", 0)) > cl:
-                continue
-            outputs = (advancement.get("calculation") or {}).get("outputs") or {}
-            native_entries = outputs.get("native_path_progressions")
-            if isinstance(native_entries, list):
-                matching = [entry for entry in native_entries if entry.get("path_id") == path_id and entry.get("cl") == advancement.get("target_cl")]
-                if len(matching) == 1:
-                    owning_path_cl += 1
-                continue
-            progressed_path = (outputs.get("path_progression_authority") or {}).get("path_id")
-            if progressed_path == path_id:
-                owning_path_cl += 1
-                continue
-            event_record_id = (prior.get("subject") or {}).get("record_id")
-            level_entry = progression_by_cl.get(str(advancement.get("target_cl"))) if isinstance(progression_by_cl, dict) else None
-            if isinstance(level_entry, dict) and event_record_id in (level_entry.get("feature_record_ids") or []):
-                owning_path_cl += 1
-        if owning_path_cl < 15:
-            blockers.append(_block("IMMORTAL_ART_PATH_ATTAINMENT_INSUFFICIENT", pointer, "The selected powering Path has not attained the minimum CL independently of overall CL.", path_id=path_id, owning_path_cl=owning_path_cl))
-        expected_realm = "Immortal" if owning_path_cl >= 20 else "Nascent Soul" if owning_path_cl >= 15 else None
-        if expected_realm is not None and art.get("realm") != expected_realm:
-            blockers.append(_block("IMMORTAL_ART_PATH_REALM_MISMATCH", pointer, "The Art Realm must derive from the selected Path's attained CL.", expected=expected_realm, actual=art.get("realm"), owning_path_cl=owning_path_cl))
-        if isinstance(art.get("key_ability"), str):
-            actual_mod = (state.get("ability_modifiers") or {}).get(art["key_ability"])
-            request = ((art.get("construction") or {}).get("request") or {})
-            if type(actual_mod) is int and request.get("key_ability_modifier") != actual_mod:
-                blockers.append(_block("IMMORTAL_ART_ABILITY_MODIFIER_MISMATCH", pointer, "The Art request must use the actual causal Path ability modifier.", expected=actual_mod, actual=request.get("key_ability_modifier")))
-        feature_rows = _authority(parent).get("feature_progression", []) if parent else []
-        feature = next((row for row in feature_rows if isinstance(row, dict) and row.get("canonical_id") == source_record_id), None)
-        if native_source:
-            try:
-                feature = native_feature_snapshot(self.db.settings.root_dir, self.db.settings.root_dir, source_record_id)
-            except FoundryError as exc:
-                blockers.append(_block("IMMORTAL_ART_NATIVE_SOURCE_INVALID", pointer, "The native source no longer authenticates.", cause=exc.code))
-            native_record, native_issues = self._record(conn, project_id, source_record_id, pointer + "/native_feature", record_cache=record_cache)
-            blockers.extend(native_issues)
-            grant_cl = feature.get("granted_at_cl") if isinstance(feature, dict) else None
-            locked_grants = (path_auth.get("progression_by_cl", {}).get(str(grant_cl)) or {}).get("feature_record_ids") or []
-            grant_event = None
-            for prior in generic_prefix:
-                adv = prior.get("advancement") or {}
-                if adv.get("kind") != "level_advance" or adv.get("target_cl") != grant_cl:
-                    continue
-                outputs = (adv.get("calculation") or {}).get("outputs") or {}
-                entries = outputs.get("native_path_progressions")
-                if isinstance(entries, list):
-                    matched = [entry for entry in entries if entry.get("path_id") == path_id and entry.get("cl") == grant_cl]
-                    ids = matched[0].get("automatic_feature_record_ids", []) if len(matched) == 1 else []
-                else:
-                    ids = outputs.get("automatic_feature_record_ids", []) if (outputs.get("path_progression_authority") or {}).get("path_id") == path_id else []
-                proofs = [b for b in adv.get("authority_bindings", []) if b.get("role") == "path_automatic_feature_authority" and b.get("record_id") == source_record_id]
-                if source_record_id in ids and len(proofs) == 1 and native_record and proofs[0].get("record_hash") == native_record.get("record_hash"):
-                    grant_event = prior
-                    break
-            native_index_hash = ((feature or {}).get("native_authority") or {}).get("source", {}).get("sha256")
-            if (source_record_id not in locked_grants or grant_event is None or not native_record
-                    or native_record.get("content_type") != "path_feature"
-                    or (native_record.get("source") or {}).get("source_hash") != native_index_hash):
-                blockers.append(_block("IMMORTAL_ART_NATIVE_FEATURE_GRANT_REQUIRED", pointer, "A native source needs its exact locked index record and prior causal feature-grant proof.", feature_id=source_record_id, grant_cl=grant_cl))
-            else:
-                bindings.append(_binding(native_record, "immortal_art_native_feature_authority", grant_event["event_id"]))
-        if not isinstance(feature, dict):
-            blockers.append(_block("IMMORTAL_ART_FEATURE_PROGRESSION_MISSING", pointer, "The source feature is not one of the parent Subpath's authenticated progression children.", source_record_id=source_record_id, parent_record_id=parent_id))
-        parent_outputs = ((parent_event.get("advancement") or {}).get("calculation") or {}).get("outputs") if isinstance(parent_event, dict) else {}
-        granted_feature_ids = parent_outputs.get("granted_feature_record_ids") if isinstance(parent_outputs, dict) else None
-        if isinstance(granted_feature_ids, list) and granted_feature_ids and source_record_id not in granted_feature_ids:
-            blockers.append(_block("IMMORTAL_ART_FEATURE_NOT_ATTAINED", pointer, "The source feature was not granted by the causal Subpath acquisition event.", source_record_id=source_record_id))
-        acquisition = source.get("acquisition") if isinstance(source.get("acquisition"), dict) else {}
-        granted_at_cl = feature.get("granted_at_cl") if isinstance(feature, dict) else None
-        if type(granted_at_cl) is not int or granted_at_cl > owning_path_cl or granted_at_cl > cl:
-            blockers.append(_block("IMMORTAL_ART_FEATURE_ATTAINMENT_INVALID", pointer, "The source feature's published grant CL is not attained by this Art's causal point.", granted_at_cl=granted_at_cl, owning_path_cl=owning_path_cl, cl=cl))
-        if acquisition.get("feature_record_id") != source_record_id or acquisition.get("parent_record_id") != parent_id or acquisition.get("parent_record_hash") != parent_hash:
-            blockers.append(_block("IMMORTAL_ART_FEATURE_PROVENANCE_MISMATCH", pointer, "The source feature acquisition proof must retain its exact parent identity and hash."))
-        expected_feature_hash = None
-        if isinstance(feature, dict) and isinstance(parent_id, str) and isinstance(parent_hash, str):
-            try:
-                expected_feature_hash = (native_feature_hash if native_source else immortal_art_progression_child_hash)(parent_id, parent_hash, feature)
-            except FoundryError as exc:
-                blockers.append(_block("IMMORTAL_ART_FEATURE_PROVENANCE_INVALID", pointer, "The parent-bound progression feature commitment cannot be computed.", cause=exc.code))
-        if expected_feature_hash is not None and acquisition.get("feature_record_hash") != expected_feature_hash:
-            blockers.append(_block("IMMORTAL_ART_FEATURE_PROVENANCE_MISMATCH", pointer, "The source feature acquisition proof must retain the deterministic parent-bound child commitment.", expected=expected_feature_hash, actual=acquisition.get("feature_record_hash")))
-        if isinstance(feature, dict) and acquisition.get("acquired_at_cl") != feature.get("granted_at_cl"):
-            blockers.append(_block("IMMORTAL_ART_FEATURE_PROVENANCE_MISMATCH", pointer, "The source feature acquisition proof must retain its published grant CL.", expected=feature.get("granted_at_cl"), actual=acquisition.get("acquired_at_cl")))
-        feature_snapshot = progression.get("feature_snapshot")
-        if (
-            not isinstance(feature, dict)
-            or source.get("feature_record_hash_kind") != commitment_kind
-            or progression.get("feature_record_hash_kind") != commitment_kind
-            or not isinstance(feature_snapshot, dict)
-            or canonical_json(feature_snapshot) != canonical_json(feature)
-            or expected_feature_hash is None
-            or art.get("source_record_hash") != expected_feature_hash
-            or source.get("record_hash") != expected_feature_hash
-            or source.get("display_name") != feature.get("display_name")
-        ):
-            blockers.append(_block("IMMORTAL_ART_FEATURE_RECORD_MISMATCH", pointer, "The Art must preserve the parent-bound progression feature identity and display name."))
-        # A progression child is authenticated by its parent authority and the
-        # deterministic commitment above.  It must not be required to exist as
-        # an impossible independent project lock row.  If a legacy row happens
-        # to be present, its canonical bytes still cannot disagree with the
-        # parent-bound commitment.
-        feature_snapshot_row = conn.execute(
-            "SELECT record_hash,record_json FROM project_locked_records WHERE project_id=? AND record_id=?",
-            (project_id, source_record_id),
-        ).fetchone()
-        if feature_snapshot_row and not native_source:
-            try:
-                locked_feature = json.loads(feature_snapshot_row["record_json"])
-            except (TypeError, json.JSONDecodeError):
-                locked_feature = None
-            if (
-                not isinstance(locked_feature, dict)
-                or canonical_json(locked_feature) != feature_snapshot_row["record_json"]
-                or locked_feature.get("record_id") != source_record_id
-                or locked_feature.get("record_hash") != feature_snapshot_row["record_hash"]
-                or feature_snapshot_row["record_hash"] != expected_feature_hash
-            ):
-                blockers.append(_block("IMMORTAL_ART_FEATURE_RECORD_MISMATCH", pointer, "An optional child snapshot disagrees with the parent-bound progression commitment."))
-        adapter = _IMMORTAL_FEATURE_SOURCE_ADAPTERS.get(source_record_id)
-        source_binding = source.get("source") if isinstance(source.get("source"), dict) else {}
-        progression_source = progression.get("source") if isinstance(progression.get("source"), dict) else {}
-        feature_source = feature.get("source") if isinstance(feature, dict) and isinstance(feature.get("source"), dict) else {}
-        if native_source:
-            try:
-                validate_native_source(self.db.settings.root_dir, self.db.settings.root_dir, source, owning_path_cl)
-            except FoundryError as exc:
-                blockers.append(_block("IMMORTAL_ART_NATIVE_SOURCE_INVALID", pointer, "The native action, dependencies and Factor must re-derive from exact authority.", cause=exc.code))
-        elif adapter is None:
-            blockers.append(_block("IMMORTAL_ART_SOURCE_ADAPTER_UNSUPPORTED", pointer, "The source feature has no complete authenticated action adapter.", source_record_id=source_record_id))
-        else:
-            expected_path = feature_source.get("factory_source_path") or feature_source.get("path")
-            expected_source = {
-                "source_id": adapter["source_id"],
-                "path": expected_path,
-                "anchor": f"line:{adapter['line_start']}",
-                "source_hash": adapter["source_file_sha256"],
-            }
-            exact_source = {
-                "source_id": adapter["source_id"],
-                "path": expected_path,
-                "anchor": f"line:{adapter['line_start']}",
-                "source_hash": adapter["source_file_sha256"],
-                "factory_source_path": expected_path,
-                "source_file_sha256": adapter["source_file_sha256"],
-                "line_start": adapter["line_start"],
-                "line_end": adapter["line_end"],
-                "section_sha256": adapter["section_sha256"],
-            }
-            if (
-                not isinstance(expected_path, str)
-                or feature_source.get("source_file_sha256") != adapter["source_file_sha256"]
-                or feature_source.get("line_start") != adapter["line_start"]
-                or feature_source.get("line_end") != adapter["line_end"]
-                or feature_source.get("section_sha256") != adapter["section_sha256"]
-                or source_binding != {key: expected_source[key] for key in ("source_id", "path", "anchor", "source_hash")}
-                or progression_source.get("source_id") != adapter["source_id"]
-            ):
-                blockers.append(_block("IMMORTAL_ART_SOURCE_BINDING_MISMATCH", pointer, "The Art source must equal the proof-bound feature's exact path, line, file hash and section hash.", source_record_id=source_record_id))
-            try:
-                published = published_section(self.db.settings.root_dir, exact_source)
-            except FoundryError as exc:
-                blockers.append(_block("IMMORTAL_ART_SOURCE_UNAVAILABLE", pointer, "The Bible published source section cannot authenticate the selected feature.", cause=exc.code))
-                published = ""
-            if not published or source.get("published_text") != published:
-                blockers.append(_block("IMMORTAL_ART_SOURCE_TEXT_MISMATCH", pointer, "The Art must retain the exact bytes of the published Bible feature section.", source_record_id=source_record_id))
-            expected_action = None
-            expected_dependencies: list[dict[str, Any]] = []
-            if published:
-                try:
-                    expected_action, expected_dependencies = _authenticated_immortal_feature_action(
-                        source_record_id, published, self.db.settings.root_dir, exact_source,
-                    )
-                except FoundryError as exc:
-                    blockers.append(_block("IMMORTAL_ART_SOURCE_DEPENDENCY_UNAVAILABLE", pointer, "A required source dependency cannot be authenticated from the Bible published source.", source_record_id=source_record_id, cause=exc.code))
-            if expected_action is not None and source.get("action_surface") != expected_action:
-                blockers.append(_block("IMMORTAL_ART_ACTION_SOURCE_MISMATCH", pointer, "The Art action surface must be the server-derived complete action adapter for the authenticated feature."))
-            if expected_action is not None and (
-                source.get("source_tags") != adapter["source_tags"]
-                or source.get("supported_factor_ids") != adapter["supported_factor_ids"]
-            ):
-                blockers.append(_block("IMMORTAL_ART_CAPABILITY_SOURCE_MISMATCH", pointer, "Source tags and supported Factors must derive from the authenticated feature adapter."))
-            if source.get("source_dependencies") != expected_dependencies:
-                blockers.append(_block("IMMORTAL_ART_SOURCE_DEPENDENCY_MISMATCH", pointer, "Source dependencies must equal the server-derived, hash-bound dependency set.", source_record_id=source_record_id))
-        if blockers:
-            return blockers, empty, bindings, {}
-        # Recompute once more with the actual locked source snapshot as the
-        # known-source set.  This keeps record validation and the event's
-        # calculation bound to the same bytes.
-        try:
-            compile_immortal_art(
-                authority,
-                art,
-                cl=cl,
-                pb=proficiency_bonus(cl),
-                known_source_ids={source_record_id},
-                known_sources=[source],
-            )
-        except FoundryError as exc:
-            blockers.append(_block("IMMORTAL_ART_REDERIVATION_MISMATCH", pointer, "The Immortal Art does not recompile from its authenticated source snapshot.", cause=exc.code))
-            return blockers, empty, bindings, {}
-        # Opening rules 4-6: a new creator Art is known only after a server-
-        # derived Refinement Check with its research and material history.
-        # Only the character builder may author that history; legacy sealed
-        # events keep their historical no-proof representation.
-        from character_creation.constructed_arts.immortal_art import (
-            immortal_art_refinement_authority,
-            validate_immortal_art_refinement,
-        )
-        refinement_input = parameters.get("immortal_refinement") if isinstance(parameters, Mapping) else None
-        creator_policy_active = self._creator_proof_policy_active(conn, project_id)
-        if refinement_input is not None and not creator_policy_active:
-            blockers.append(_block("IMMORTAL_ART_CREATOR_SCOPE_REQUIRED", pointer, "Creator-generated Immortal Art refinement history requires the authenticated initial-creation scope."))
-            return blockers, empty, bindings, {}
-        if creator_policy_active and not isinstance(refinement_input, Mapping):
-            blockers.append(_block("IMMORTAL_ART_REFINEMENT_EVIDENCE_MISSING", pointer, "A new creator Immortal Art must carry its server-derived Refinement Check, research and material history."))
-            return blockers, empty, bindings, {}
-        refinement = None
-        if isinstance(refinement_input, Mapping):
-            if not isinstance(event_id, str) or not event_id:
-                blockers.append(_block("IMMORTAL_ART_EVENT_BINDING_MISSING", pointer, "Refinement evidence must bind to the canonical event identity."))
-                return blockers, empty, bindings, {}
-            try:
-                refinement = validate_immortal_art_refinement(
-                    refinement_input,
-                    event_id=event_id,
-                    record_id=record["record_id"],
-                    record_hash=record["record_hash"],
-                    cl=cl,
-                    path_id=path_id,
-                    key_ability=art.get("key_ability"),
-                    ability_modifier=(state.get("ability_modifiers") or {}).get(art.get("key_ability")),
-                    pb=proficiency_bonus(cl),
-                    dc=art["refinement_dc"],
-                    research_days=art["research_days"],
-                    material_cost_gp=art["material_cost_gp"],
-                    require_authority_binding=creator_policy_active,
-                )
-            except FoundryError as exc:
-                blockers.append(_block(exc.code, pointer + "/parameters/immortal_refinement", exc.message, **(exc.details or {})))
-                return blockers, empty, bindings, {}
-        request = (art.get("construction") or {}).get("request") or {}
-        inputs = {
-            "record_id": record["record_id"],
-            "art_id": art["art_id"],
-            "cl": cl,
-            "pb": proficiency_bonus(cl),
-            "path_id": path_id,
-            "path_kind": art.get("path_kind"),
-            "key_ability": art.get("key_ability"),
-            "key_ability_modifier": request.get("key_ability_modifier"),
-            "owning_path_cl": owning_path_cl,
-            "parent_subpath_record_id": parent_id,
-            "parent_subpath_record_hash": parent_hash,
-            "parent_subpath_acquisition_event_id": parent_event_id,
-            "source_record_id": source_record_id,
-            "source_record_hash": art.get("source_record_hash"),
-            "source_record_hash_kind": source.get("feature_record_hash_kind"),
-            "source_granted_at_cl": granted_at_cl,
-            "art_ordinal": request.get("art_ordinal"),
-            "training_choice_cost": 0,
-        }
-        outcome = {
-            "schema": "TianxiaFoundry.ImmortalArtCreationOutcome.v1",
-            "result": "constructed",
-            "mode": "automatic_construction",
-            "dice_simulated": False,
-            "counts_against_trained_choices": False,
-            "slot_cost": 0,
-        }
-        outputs = {
-            "immortal_art": deepcopy(art),
-            "immortal_art_record_text": immortal_art_record_text(art),
-            "learning_dc": {"mode": "refinement_dc", "computed_dc": art["refinement_dc"], "formula": "sealed_immortal_art_refinement"},
-            "outcome": outcome,
-            "counts_against_trained_choices": False,
-            "slot_cost": 0,
-            "source_record_id": source_record_id,
-            "source_record_hash": art.get("source_record_hash"),
-            "parent_subpath_record_id": parent_id,
-            "parent_subpath_record_hash": parent_hash,
-            "parent_subpath_acquisition_event_id": parent_event_id,
-            "source_record_hash_kind": source.get("feature_record_hash_kind"),
-            "owning_path_cl": owning_path_cl,
-        }
-        if refinement is not None:
-            inputs["immortal_refinement"] = deepcopy(refinement)
-            outputs["immortal_refinement"] = refinement
-            if creator_policy_active:
-                outputs["immortal_refinement_authority"] = immortal_art_refinement_authority()
-        return blockers, outputs, bindings, inputs
 
     def _creator_proof_policy_active(self, conn, project_id: str) -> bool:
         """Only a character being built may carry new refinement history; see ``creation.make``."""
@@ -2867,7 +2401,7 @@ class RulesCausalStage2Service:
             # event (_present_ids, via _record_in_final_state): every causal
             # holding counts, so a route that requires a Path, Subpath,
             # Insight, Method, Foundation, Background, equipment item,
-            # training source, Recorded Art, or Immortal Art is legal once
+            # training source, or Recorded Art is legal once
             # the character has it.  The bonus check below must use the same
             # set; a narrower set rejects a route while the generic check
             # on this same event passes.
@@ -3617,18 +3151,6 @@ class RulesCausalStage2Service:
                         "slot_cost": 0,
                     }
                     created_records = [record["record_id"]]
-        elif kind == "immortal_art_creation":
-            immortal_blockers, immortal_outputs, immortal_bindings, immortal_inputs = self._immortal_art_compile(
-                conn, row["project_id"], record, state, pointer, cl,
-                generic_prefix=generic_prefix, record_cache=record_cache,
-                parameters=parameters, event_id=event_id,
-            )
-            blockers.extend(immortal_blockers)
-            if not blockers:
-                bindings.extend(immortal_bindings)
-                calculation["inputs"] = immortal_inputs
-                calculation["outputs"] = immortal_outputs
-                created_records = [record["record_id"]]
         elif kind == "forged_technique_creation":
             forged_blockers, forged_outputs, forged_bindings = self._forged_technique_compile(
                 conn,
@@ -3852,23 +3374,6 @@ class RulesCausalStage2Service:
             blockers.append(_block("FOUNDATION_RESOLUTION_REQUIRED", "/final_state/foundation", "A complete character requires a Foundation or a current causal typed-none Foundation resolution."))
         if not state.get("recorded_arts") and not state.get("training_sources") and not causally_none("manuals"):
             blockers.append(_block("MANUALS_RESOLUTION_REQUIRED", "/final_state/recorded_arts", "A complete character requires a learned Recorded Art, a causal training-source access, or a current causal typed-none Manuals resolution."))
-        if target_cl >= 15:
-            from character_creation.constructed_arts.immortal_art import (
-                IMMORTAL_ART_COUNT_CEILING_AUTHORITY,
-                immortal_art_count_ceiling,
-                immortal_art_tier_for_cl,
-            )
-
-            # The lane must be resolved (an Art or a causal typed-none) rather
-            # than filled to a fixed count: an unrefinable Art drops out of the
-            # factory run (opening rules 4-6 Refinement Check).
-            actual_immortal_arts = len(state.get("immortal_arts", [])) if isinstance(state.get("immortal_arts"), list) else 0
-            if actual_immortal_arts < 1 and not causally_none("immortal_arts"):
-                blockers.append(_block("IMMORTAL_ARTS_RESOLUTION_REQUIRED", "/final_state/immortal_arts", "A complete character at Nascent Soul or above requires a causal Immortal Art acquisition or a current causal typed-none resolution.", required=1, actual=actual_immortal_arts))
-            tier = immortal_art_tier_for_cl(target_cl)
-            ceiling = immortal_art_count_ceiling(target_cl)
-            if actual_immortal_arts > ceiling:
-                blockers.append(_block("IMMORTAL_ARTS_COUNT_EXCEEDS_TIER_CEILING", "/final_state/immortal_arts", f"A {tier} character may hold at most {ceiling} refined Immortal Arts.", tier=tier, ceiling=ceiling, actual=actual_immortal_arts, authority=IMMORTAL_ART_COUNT_CEILING_AUTHORITY))
         if not state.get("equipment") and not causally_none("equipment"):
             blockers.append(_block("EQUIPMENT_RESOLUTION_REQUIRED", "/final_state/equipment", "A complete character requires equipment or a current causal typed-none Equipment resolution."))
         for cl in range(1, target_cl + 1):
@@ -5145,55 +4650,7 @@ class RulesCausalStage2Service:
                 else absence_resolution("manuals", "Martial Manual / Recorded Art")
             )
 
-            immortal_entries: list[dict[str, Any]] = []
-            if isinstance(state.get("immortal_arts"), list):
-                for art in state["immortal_arts"]:
-                    if not isinstance(art, dict) or not isinstance(art.get("art_id"), str):
-                        raise FoundryError(
-                            "VISIBLE_LEDGER_IMMORTAL_ART_INVALID",
-                            "A visible Immortal Art lacks its typed identity.",
-                            details={"cl": cl},
-                        )
-                    acquisition_event = next(
-                        (
-                            candidate
-                            for candidate in reversed(cumulative)
-                            if candidate["advancement"]["kind"] == "immortal_art_creation"
-                            and candidate["subject"]["record_id"] == art["art_id"]
-                        ),
-                        None,
-                    )
-                    if acquisition_event is None:
-                        raise FoundryError(
-                            "VISIBLE_LEDGER_IMMORTAL_ART_PROVENANCE_MISSING",
-                            "A visible Immortal Art lacks its causal creation event.",
-                            details={"art_id": art["art_id"], "cl": cl},
-                        )
-                    entry = deepcopy(art)
-                    entry["record_id"] = art["art_id"]
-                    entry["acquisition_event_id"] = acquisition_event["event_id"]
-                    entry["record_hash"] = acquisition_event["content_binding"]["record_hash"]
-                    entry["record_text"] = ((acquisition_event["advancement"].get("calculation") or {}).get("outputs") or {}).get("immortal_art_record_text")
-                    entry["source_record_ids"] = _sort_unique(
-                        [art.get("source_record_id"), art.get("path_id")] + [
-                            value for value in (
-                                (art.get("source", {}).get("progression", {}) if isinstance(art.get("source"), dict) else {}).get("parent_record_id"),
-                            )
-                            if isinstance(value, str)
-                        ]
-                    )
-                    entry["source_evidence"] = source_rows(acquisition_event)
-                    immortal_entries.append(entry)
-            immortal_resolution = (
-                {
-                    "state": "present",
-                    "record_ids": [entry["record_id"] for entry in immortal_entries],
-                    "acquisition_event_ids": [entry["acquisition_event_id"] for entry in immortal_entries],
-                    "entries": deepcopy(immortal_entries),
-                }
-                if immortal_entries
-                else absence_resolution("immortal_arts", "Immortal Art")
-            )
+            immortal_resolution = absence_resolution("immortal_arts", "Immortal Art")
 
             equipment_entries = [
                 {
@@ -6200,36 +5657,7 @@ class RulesCausalStage2Service:
             lines.append(f"- {none_resolution(row['forged_techniques_resolution'])}")
 
             lines.extend(["", "### Immortal Arts", ""])
-            immortal_resolution = row["immortal_arts_resolution"]
-            if immortal_resolution.get("state") == "present":
-                for entry in immortal_resolution.get("entries") or []:
-                    source = entry.get("source") if isinstance(entry.get("source"), dict) else {}
-                    progression = source.get("progression") if isinstance(source.get("progression"), dict) else {}
-                    action = entry.get("action_surface") if isinstance(entry.get("action_surface"), dict) else {}
-                    lines.extend(
-                        [
-                            f"#### {entry.get('display_name', entry.get('record_id'))}",
-                            "",
-                            f"- Immortal Art record: `{entry.get('record_id')}`; acquisition event `{entry.get('acquisition_event_id')}`",
-                            f"- Created at CL **{entry.get('cl_created')}**, PB **+{entry.get('pb_at_creation')}**, Realm **{entry.get('realm')}**; Path **{entry.get('path_name', entry.get('path_id'))}** [`{entry.get('path_id')}`]",
-                            f"- Parent Subpath: `{progression.get('parent_record_id')}` hash `{progression.get('parent_record_hash')}`; feature `{entry.get('source_record_id')}` hash `{entry.get('source_record_hash')}`",
-                            f"- Mandate complexity **{entry.get('mandate_complexity')}** / threshold **{entry.get('mandate_threshold')}**; Heaven Pressure **{entry.get('heaven_pressure')}**; refinement DC **{entry.get('refinement_dc')}**",
-                            f"- Activation: **{entry.get('activation_cp')} {action.get('resource_name', '')}**; automatic construction has no roll and no trained-choice slot cost",
-                            f"- Action: `{action.get('action_type')}`; range {action.get('range')}; target {action.get('target')}; duration {action.get('duration')}",
-                            f"- Effect: {action.get('effect')}",
-                            f"- Resolution: save/check {action.get('save_or_check')}; success {action.get('success')}; failure {action.get('failure')}",
-                            f"- Limits: {action.get('limits')}; counterplay {action.get('counterplay')}; cleanup {action.get('cleanup')}",
-                            "- Complete authenticated record text:",
-                        ]
-                    )
-                    record_text = entry.get("record_text")
-                    if isinstance(record_text, str) and record_text:
-                        lines.extend(f"  {text_line}" for text_line in record_text.rstrip("\n").splitlines())
-                    else:
-                        lines.append("  (record text unavailable)")
-                    lines.append("")
-            else:
-                lines.append(f"- {none_resolution(immortal_resolution)}")
+            lines.append(f"- {none_resolution(row['immortal_arts_resolution'])}")
 
             lines.extend(["", "### Equipment", ""])
             if row["equipment_resolution"]["state"] == "present":

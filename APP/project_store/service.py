@@ -377,7 +377,7 @@ class ProjectStore:
 
         contract = constructed_art_contract(record)
         kwargs: dict[str, Any] = {"root_dir": self.db.settings.root_dir}
-        if isinstance(contract, dict) and contract.get("kind") in {"manual", "recorded_art", "immortal_art"}:
+        if isinstance(contract, dict) and contract.get("kind") in {"manual", "recorded_art"}:
             kwargs["factory_root"] = self.db.settings.root_dir
         return validate_constructed_art_record(record, **kwargs)
 

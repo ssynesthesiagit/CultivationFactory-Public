@@ -1,6 +1,6 @@
 """Choose the base table action by its stable compiled mechanic identity.
 
-Callers that need one specific option pass its full id (``system:combat.ready:counter``);
+Callers that need one specific option pass its full id (``test:critical:<actor>``);
 callers that only need the mechanic pass the base id and get its first family member.
 """
 
@@ -8,7 +8,7 @@ callers that only need the mechanic pass the base id and get its first family me
 def matches_source(source_id, identity):
     """Match an exact source, its dot-delimited typed suffix, or its colon-delimited family.
 
-    Compiled rows such as ``system:combat.ready:<option>`` and ``test:critical:<actor>``
+    Compiled rows such as ``option:gm_ability:<name>`` and ``test:critical:<actor>``
     extend the base identity after a ``:``; those are the same mechanic. A different
     mechanic that merely shares a prefix (``test:critical_roll``) does not match.
     """

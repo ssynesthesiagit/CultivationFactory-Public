@@ -202,7 +202,6 @@ def test_training_source_projection_rows_are_deterministic_and_recorded_art_targ
         ("foundation.held", lambda s: s.__setitem__("foundation", {"record_id": "foundation.held"})),
         ("expression.held", lambda s: s.__setitem__("foundation", {"record_id": None, "expression_record_id": "expression.held"})),
         ("recorded-art.held", lambda s: s["recorded_arts"].append({"record_id": "recorded-art.held"})),
-        ("immortal-art.held", lambda s: s["immortal_arts"].append({"art_id": "immortal-art.held"})),
     ],
 )
 def test_stage2_presence_ids_cover_every_holding_category(held_id: str, hold):

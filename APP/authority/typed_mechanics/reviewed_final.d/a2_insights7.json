@@ -1064,6 +1064,31 @@
    "min_cp_cost": null,
    "text_sha256": "f56798ade8ab8516149c7f4308c190ce746608aa19528ab4f4301ce63a8b42e4",
    "automation_coverage": "FULL"
+  },
+  "insight.patient-trigger": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "printed",
+    "trigger_kind": null,
+    "modifies": null,
+    "trigger_reading": null,
+    "trigger_events": null
+   },
+   "range": null,
+   "area": null,
+   "cost": null,
+   "use_limit": null,
+   "duration": null,
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "2f2799ea24b64cda41b967bb82371836e5e5149246fccb3c71a87b12f7ef6255",
+   "automation_coverage": "FULL"
   }
  }
 }

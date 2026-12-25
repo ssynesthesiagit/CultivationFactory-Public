@@ -9,6 +9,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    ("beast_ally", "spirit"); for another creature also range_ft and see
                    (or_mark: the range also counts from whatever bears this mark of the owner)
   when             bad (default: a friend's roll failed or a foe's succeeded), hit (an attack roll that hits the owner),
+                   hits (the owner's own attack roll, when it hits),
                    natural (a friend's 1, a foe's 20), before (whatever the die shows, which the question does not tell; it
                    never counts as a natural 1 or 20)
   abilities, skills, against, concentration, own_talent      which rolls qualify; "against" names conditions, causes,
@@ -324,6 +325,9 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
             return False
     elif row["when"] == "hit":
         if context["target_id"] != actor.entity_id or not result:
+            return False
+    elif row["when"] == "hits":
+        if not own or not result:
             return False
     elif row["when"] == "before":
         kept = _kept(actor, row, friend)

@@ -1895,6 +1895,7 @@ class CombatService:
         display_name: str | None = None, maximum_rounds: int = 20, arena_id: str | None = None,
         prefight: dict[str, list[str]] | None = None,
         starts: dict[str, dict[str, int]] | None = None,
+        surprised: list[str] | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (owner 2026-09-24: playtest combat).
 
@@ -1903,6 +1904,7 @@ class CombatService:
         saved with the match, so a resumed or replayed fight uses exactly them.
         Factory fighters default to the local AI driven by their Dao policy.
         `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": 1}.
+        `surprised` names the fighters taken by Surprise, by actor id.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
 
@@ -1970,7 +1972,7 @@ class CombatService:
                     positions[aid] = {"x": spot[0], "y": spot[1]}
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                               control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                              maximum_rounds=maximum_rounds)
+                                              maximum_rounds=maximum_rounds, surprised=surprised)
         fixture_positions = {aid: (spot.x, spot.y) for aid, spot in grid.starting_positions.items() if aid in opponents}
         occupied: set[tuple[int, int]] = set()
         for aid, pos in fixture_positions.items():
@@ -2023,7 +2025,7 @@ class CombatService:
             positions[aid] = {'x': spot[0], 'y': spot[1]}
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                          maximum_rounds=maximum_rounds)
+                                          maximum_rounds=maximum_rounds, surprised=surprised)
 
     def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, team_number: int) -> None:
         """Refuse incomplete setup before the engine or persistence sees it."""
@@ -2145,14 +2147,14 @@ class CombatService:
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,
-                              match_seed, display_name, maximum_rounds) -> dict[str, Any]:
+                              match_seed, display_name, maximum_rounds, surprised=None) -> dict[str, Any]:
         from .settings_service import presets_for_roster
         presets = presets_for_roster(self, primary)
         seed = (match_seed or f"FACTORY-{secrets.token_hex(12)}").strip()[:200]
         session = self.persistence.create_match(
             match_seed=seed, maximum_rounds=maximum_rounds,
             roster_setup={"primary_actor_ids": primary, "team_by_actor": teams, "starting_positions": positions,
-                          **({"settings_presets_v1": presets} if presets else {}),
+                          **({"settings_presets_v1": presets} if presets else {}), "surprised": surprised or [],
                           "rules": {"zero_hp": "dying_2024", "finalized_turns": "skip_finalized_v1"},
                           "participant_control_modes": {aid: (control_modes or {}).get(aid, "LOCAL_AUTO") for aid in primary}},
             typed_bundles=tuple(bundles), battlefield=arena,
@@ -2384,6 +2386,23 @@ class CombatService:
                 policy, _ = self.policies.for_actor(candidates[0].actor_id)
             return build_decision_context(session.engine, policy, include_item_actions=True,
                                           prepared_candidates=candidates, own_profile=False)
+
+    def _click_context(self, session: Gate4PersistentSession, payload: dict[str, Any]):
+        """The decision a person's click is checked against: the clicked row alone, not the whole menu around it.
+
+        Only a click that fits nothing (stale, or refused by now) reads the whole menu, for the message it gets.
+        """
+        from .movement_routes import candidate_for_payload
+        from .placement_menu import context_for_payload
+
+        destination = payload.get("destination")
+        row = candidate_for_payload(session.engine, payload) or self._candidate_for_click(
+            session, payload.get("candidate_id"), decision_id=payload.get("decision_id"),
+            state_version=payload.get("state_version"), actor_id=payload.get("actor_id"),
+            target_ids=tuple(payload.get("target_ids") or ()),
+            destination=Position.model_validate(destination) if destination is not None else None)
+        context = self._decision_model(session, candidates=(row,) if row is not None else None)
+        return context_for_payload(session.engine, context, payload)
 
     def ai_decision_context(self, session: Gate4PersistentSession, *, progress_guard: bool = False, candidates=None):
         """Complete AI context, shared by ranking, suggestions and Auto: read it, never edit it.
@@ -2664,8 +2683,7 @@ class CombatService:
                 match_id=match_id,
                 status_code=409,
             )
-        candidates = self._legal_candidates(session)
-        actor_id = candidates[0].actor_id
+        actor_id = session.engine.deciding_actor().entity_id
         mode = self._mode_for_actor(metadata, session, actor_id)
         if mode not in MANUAL_SUBMIT_MODES:
             raise self._error(
@@ -2933,7 +2951,7 @@ class CombatService:
 
         try:
             exact = probe.candidates_for_intent(base_intent)
-            candidates = exact if base_intent.movement_path is not None or base_intent.destination is not None else self._legal_candidates(session)
+            candidates = exact or self._legal_candidates(session)
             with self._execution_candidates(probe, candidates, exact), \
                     bind_preview_aim(executing_intent, bind):
                 probe.execute_intent(executing_intent)
@@ -3011,11 +3029,7 @@ class CombatService:
             metadata = self._read_metadata(match_id, session)
             if not controller_preview:
                 self._require_manual_submit_mode(match_id, session, metadata)
-            context = self._decision_model(session)
-            from .movement_routes import context_for_payload
-            context = context_for_payload(session.engine, context, payload)
-            from .placement_menu import context_for_payload as placement_context
-            context = placement_context(session.engine, context, payload)
+            context = self._click_context(session, payload)
             reactions = tuple(ReactionDecision.model_validate(row) for row in reaction_rows)
             base_intent = self._intent_from_payload(context, payload)
             try:
@@ -3110,11 +3124,7 @@ class CombatService:
                 session = self._load_session(match_id)
             if metadata is None:
                 metadata = self._read_metadata(match_id, session)
-            context = self._decision_model(session)
-            from .movement_routes import context_for_payload
-            context = context_for_payload(session.engine, context, payload)
-            from .placement_menu import context_for_payload as placement_context
-            context = placement_context(session.engine, context, payload)
+            context = self._click_context(session, payload)
             reactions = tuple(ReactionDecision.model_validate(row) for row in reaction_rows)
             base_intent = self._intent_from_payload(context, payload)
             if base_intent.placement_destination is None:
@@ -3155,8 +3165,7 @@ class CombatService:
             roll_start = len(session.engine.rolls)
             try:
                 exact = session.engine.candidates_for_intent(base_intent)
-                candidates = (self._legal_candidates(session)
-                              if executing_intent.movement_path is None and executing_intent.destination is None else exact)
+                candidates = exact or self._legal_candidates(session)
                 record = primary_record or self._manual_record(context, base_intent)
                 from .gate4_engine import recovery_provenance
 

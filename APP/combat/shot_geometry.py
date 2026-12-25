@@ -119,6 +119,23 @@ def route(engine, actor, target, supplied_action=None):
     return bent(engine,actor,target,frame['action'])
 
 
+def sight_action(engine, viewer):
+    """The ability whose own way round a corner may show the viewer more than its eyes do; None: every ability sees alike."""
+    frame=getattr(engine,'_shot_geometry',None)
+    if not frame or frame['actor_id']!=viewer.entity_id or not ((frame.get('bound') or {}).get('route') or bends(viewer, frame['action'])):
+        return None
+    return str(frame['action'].source_definition_id)
+
+
+def bends(actor, action):
+    """How often this ability's shots turn (condition rule ``bends``); only a ranged weapon attack's do."""
+    from .typed_executor import condition_rules
+    typed=(action.parameters or {}).get('typed') or {}
+    if not typed.get('weapon') or int(typed.get('range_ft') or 0)<=5:
+        return 0
+    return max((row.get('bends') or 0 for row in condition_rules(actor)),default=0)
+
+
 def bent(engine, actor, target, action):
     """The shortest way round what stands between them for a ranged weapon attack of one whose shots bend (condition rule
     ``bends``: how often), turning at most 90 degrees at the corners of walls, or off an enemy whose AC the roll must also beat
@@ -127,11 +144,10 @@ def bent(engine, actor, target, action):
     from .effect_cover import rays
     from .typed_executor import condition_rules
 
-    typed=(action.parameters or {}).get('typed') or {}
-    rules=condition_rules(actor)
-    bends=max((row.get('bends') or 0 for row in rules),default=0)
-    if not bends or not typed.get('weapon') or int(typed.get('range_ft') or 0)<=5:
+    turns_left=bends(actor, action)
+    if not turns_left:
         return None
+    rules=condition_rules(actor)
     clear=lambda a,b: engine.grid.line_of_sight(a,b) and next(rays(engine,(a,),(b,),purpose='effect'),None) is not None
     start,end=actor.position,target.position
     if clear(start,end):
@@ -148,7 +164,7 @@ def bent(engine, actor, target, action):
     feet=lambda path: sum(engine.grid.distance_ft(a,b) for a,b in zip(path,path[1:]))
     far=maximum(engine,actor,action)
     paths=[(start,)]
-    for _ in range(bends):
+    for _ in range(turns_left):
         longer={}
         for path in paths:
             for corner in corners:

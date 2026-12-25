@@ -161,15 +161,14 @@ def parse_waypoints(waypoints):
         raise ValueError('Choose valid whole-number grid squares for every step of your route.') from exc
 
 
-def context_for_payload(engine, context, payload):
-    """General service seam: add only the validated route bound to this request."""
+def candidate_for_payload(engine, payload):
+    """The validated walk along the route this request carries, or None when it carries none."""
     if payload.get('movement_path') is None:
         if payload.get('movement_mode') is not None:
             raise ValueError('A movement mode requires a chosen route')
-        return context
+        return None
     path = parse_waypoints(payload['movement_path'])
-    candidate = explicit_candidate(engine, payload.get('actor_id'), path, payload.get('movement_mode') or 'walk')
-    return context.model_copy(update={'legal_candidates': (*context.legal_candidates, candidate)})
+    return explicit_candidate(engine, payload.get('actor_id'), path, payload.get('movement_mode') or 'walk')
 
 
 class SelectedPaths(dict):

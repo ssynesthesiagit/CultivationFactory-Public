@@ -4067,9 +4067,10 @@ async function buildFightBuilder() {
     const box = document.createElement("div");
     box.className = "tt-team";
     box.style.setProperty("--team", `var(--team-${index})`);
-    box.innerHTML = `<h4></h4><div class="tt-slots"></div><button type="button" class="tt-tool">+ Add fighter</button>`;
+    box.innerHTML = `<h4></h4><div class="tt-slots"></div><button type="button" class="tt-tool">+ Add fighter</button>
+      <label class="tt-check tt-surprised" title="These fighters roll Initiative with Disadvantage and start without Martial Focus."><input type="checkbox"> Taken by surprise</label>`;
     box.querySelector("h4").textContent = title;
-    const side = {slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged};
+    const side = {slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged, surprised: box.querySelector(".tt-surprised input")};
     const addButton = box.querySelector("button");
     const updateAddButton = () => {
       const atLimit = !canAddFighter(side.slots.length);
@@ -4236,6 +4237,7 @@ async function buildFightBuilder() {
         const view = await api("/api/combat/factory-matches", {body: {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid),
           control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, prefight,
+          surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
         }});
         pendingSetup = {matchId: view.match_id, modelSeats, resolved: new Set()};
       }

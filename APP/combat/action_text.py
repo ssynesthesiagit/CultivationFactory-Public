@@ -61,7 +61,7 @@ def _button_text(row):
     # ammunition_description and projectile_description wrap control_help and append their stock
     # sentence, so they must precede it in this first-answer chain or the sentence is unreachable.
     replies = (ammunition_description(row), projectile_description(row), control_help(row),
-               layout_description(row), describe_door(row), _button(row), forged_ability_text(row),
+               layout_description(row), describe_door(row), _button(row), forged_ability_text(row), ((row.get("parameters") or {}).get("typed") or {}).get("text"),
                mount_description(row), replacement_choice_help(row), summon_action_cost(row), command_help(row))
     text = next((text for text in replies if isinstance(text, str) and text), "")
     return str(text or "")
@@ -335,13 +335,17 @@ _ECONOMY = {"ACTION": "Action", "BONUS_ACTION": "Bonus Action", "REACTION": "Rea
 _SHAPES = {"sphere": "radius", "burst": "radius", "cone": "cone", "line": "line",
            "square": "square", "cube": "cube", "wall": "wall", "ring": "ring"}
 # The engine's expiry names, in the words the printed rules use for them.
-_WHEN = {"until_start_of_next_turn": "until the start of your next turn",
+_WHEN = {"triggering_attack": "against the attack that sets it off", "until_start_of_next_turn": "until the start of your next turn",
          "until_start_of_your_next_turn": "until the start of your next turn",
          "until_end_of_your_next_turn": "until the end of your next turn",
          "until_end_of_turn": "until the end of the current turn",
          "end_of_turn": "until the end of the current turn",
          "start_of_source_next_turn": "until the start of your next turn",
          "until_start_of_source_next_turn": "until the start of your next turn",
+         "until_end_of_its_next_turn": "until the end of its next turn",
+         "until_start_of_its_next_turn": "until the start of its next turn",
+         "concentration": "while you maintain Concentration on this technique",
+         "special": "",
          "instant": "immediately"}
 
 
@@ -393,7 +397,15 @@ def _own_header(record: str) -> str:
     return ""
 
 
+_LATER = {2: "second", 3: "third", 4: "fourth"}
+
+
 def _when(effect: dict[str, Any], *, who: str = "it") -> str:
+    when = _when_once(effect, who=who)
+    return when.replace("next turn", f"{_LATER[effect['turns']]} turn from now") if effect.get("turns", 1) > 1 else when
+
+
+def _when_once(effect: dict[str, Any], *, who: str = "it") -> str:
     """Explicit expiry, then evidence/on turn wording, then generic duration."""
     holder = "your" if who == "you" else "its"
     turn_names = {
@@ -422,12 +434,19 @@ def _when(effect: dict[str, Any], *, who: str = "it") -> str:
                 return f"for {amount} {name.rstrip('s')}{'s' if amount != 1 else ''}"
             if isinstance(value, dict) and value.get("text"):
                 return str(value["text"]).strip().rstrip(".")
-            return turn_names.get(name) or _WHEN.get(name, f"for {_words(name)}")
+            return turn_names[name] if name in turn_names else _WHEN.get(name, f"for {_words(name)}")
     return ""
 
 
 def _words(text: Any) -> str:
     return str(text or "").replace("_", " ").strip()
+
+
+def _catalogued(key: Any) -> bool:
+    """Whether every player knows this condition by its name."""
+    from .condition_text import condition_table
+
+    return str(key or "") in condition_table()
 
 
 def _condition_name(key: Any) -> str:
@@ -480,10 +499,11 @@ _FORMULAS = {"pb": "your Proficiency Bonus",
              "2*cl": "twice your Cultivation Level",
              "trigger_damage": "the damage dealt",
              "half_trigger": "half the damage dealt",
+             "half_trigger_damage": "half the damage dealt",
              "mount_str": "your mount's Strength modifier"}
 # "you gains" is not a word: the second person takes the plain verb.
 _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become "),
-                  ("regains ", "regain "), ("moves ", "move "), ("is pushed ", "are pushed "),
+                  ("regains ", "regain "), ("moves ", "move "), ("is ", "are "), ("has ", "have "),
                   ("'s ", "r "))
 
 
@@ -500,6 +520,10 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     Only rows the compiled technique actually carries are described; an Augment's extra die is
     already inside the dice, so nothing here restates it.
     """
+    from .condition_text import condition_table
+    from .display_values import display_formula_value
+    from .typed_amounts import by_cl
+
     kind = str(effect.get("type") or "")
     when = _when(effect, who=who)
 
@@ -519,7 +543,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         needed = f"{effect['least']} or more of " if effect.get("least") else ""
         if needed and kind == "if_not_marked":
             verb = "do not bear" if subject == "you" else "does not bear"
-        marks = " or ".join(f"{needed}your {name} mark{'s' if needed else ''}" for name in names)
+        marks = " or ".join(f"{needed}your {re.sub('(?i) mark$', '', name)} mark{'s' if needed else ''}" for name in names)
         return f"if {subject} {verb} {marks}, " + _join(children)
     if kind == "if_lower_cl":
         children = _outcomes(effect.get("effects"), typed, who=who)
@@ -540,26 +564,37 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         key = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
         reading = plain(TabletopService.MARK_READINGS.get(key, "")).split(". ", 1)[0].rstrip(".")
         reading = re.sub(r"\s*\([^)]*\)", "", reading)
-        sentence = f"{who} gains your {name} mark{_tail(when)}"
+        sentence = f"{who} gains your {name if name.lower().endswith('mark') else name + ' mark'}{_tail(when)}"
         return sentence + (f" ({reading})" if reading else "")
+    if typed.get("forged_from") and ("held_" in str(effect.get("formula")) or kind == "resistance" and "$triggering_type" in (effect.get("damage_types") or [])):
+        return ""  # nothing was stored for it, or set it off
     if kind in ("damage", "extra_damage"):
         amount = _amount(effect, typed)
         formula = str(effect.get("formula") or "")
         types = type_choice(effect.get("damage_types"))
         if amount:
             return f"{who} takes {amount} damage{_tail(when)}"
+        from .typed_executor import static_formula
+
+        if formula and formula not in _FORMULAS and (value := static_formula(formula, typed.get("numbers") or {})[0]):
+            return f"{who} takes {value} {types} damage{_tail(when)}".replace("  ", " ")
         if formula and formula != "none":
             base = f"{who} takes damage equal to {_FORMULAS.get(formula, _words(formula))}"
             return f"{base} ({types} damage){_tail(when)}" if types else f"{base}{_tail(when)}"
         flat = int(effect.get("flat") or 0)
         return f"{who} takes {flat} {types} damage{_tail(when)}".replace("  ", " ") if flat or types else ""
-    if kind in ("healing", "heal"):
+    if kind in ("healing", "heal", "recovery_bonus"):
         amount = _amount(effect, typed)
-        return f"{who} regains {amount} hit points{_tail(when)}" if amount else ""
+        return f"{who} regains {amount} hit points{', up to half its maximum' * bool(effect.get('to_half'))}{_tail(when)}" if amount else ""
+    if kind == "condition" and effect.get("condition") == "no_opportunity_attacks":
+        return f"{who} cannot make Opportunity Attacks{_tail(when)}"
+    if kind == "reaction_denied" or kind == "condition" and effect.get("condition") == "reaction_denied":
+        return f"{who} cannot take Reactions{_tail(when)}"
     if kind == "condition":
         condition = _condition_name(effect.get("condition"))
         if not condition:
             return ""
+        label = (effect.get("condition_data") or {}).get("label") or effect.get("condition_label")
         # Match the executor's target-owned condition expiry, including its default.
         if str(effect.get("condition") or "").lower() == "prone":
             when = "until it stands up (standing up costs half its Speed)"
@@ -576,6 +611,13 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
             else:
                 when = "until the end of its next turn"
         sentence = f"{who} becomes {condition}{_tail(when)}"
+        if label:
+            if not (sentence := _named_state(who, effect, typed, when)):
+                return ""
+        elif condition.startswith("Cannot "):
+            sentence = f"{who} {condition.lower()}{_tail(when)}"
+        elif str(effect.get("condition")).rpartition(".")[2] in _PLAIN:
+            sentence = f"{who} {_PLAIN[effect['condition'].rpartition('.')[2]]}{_tail(when)}"
         repeat = effect.get("repeat_save") or {}
         if repeat:
             ability = _ability(repeat.get("ability"))
@@ -584,6 +626,15 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
                          f"against your Cultivation Save DC at the {checkpoint} of each of its turns, "
                          f"ending {condition} on a success")
         return sentence
+    if kind == "state" and effect.get("label") and effect.get("applies_to") == "target" and not typed.get("forged_from"):  # only its own art reads it
+        return f"{who} comes under {effect['label']}{_tail(when)}"
+    if kind == "stop_movement" and typed.get("forged_from") and not typed.get("trigger"):
+        return ""  # nobody walks on your own turn
+    if kind in _PLAIN:
+        return f"{who} {_PLAIN[kind]}{_tail(when)}"
+    if kind == "if_creature_kind":
+        children = _outcomes(effect.get("effects"), typed, who=who)
+        return children and f"if {who} is {' or '.join(_words(name).capitalize() for name in effect['kinds'])}, " + _join(children)
     if kind == "speed":
         possessive = "your" if who == "you" else "its" if who == "it" else f"{who}'s"
         if effect.get("halved"):
@@ -594,8 +645,11 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         amount = int(amount or 0)
         if not amount:
             return ""
+        mode = {"fly": "flying ", "swim": "swimming ", "climb": "climbing ", "burrow": "burrowing "}.get(effect.get("movement_mode"), "")
+        if amount == -999:  # how the data says that nothing is left of it
+            return f"{possessive} {mode}Speed becomes 0{_tail(when)}"
         change = "increases" if amount > 0 else "drops"
-        return f"{possessive} Speed {change} by {abs(amount)} feet{_tail(when)}"
+        return f"{possessive} {mode}Speed {change} by {abs(amount)} feet{_tail(when)}"
     if kind == "exhaustion":
         levels = int(effect.get("amount") or 1)
         return f"{who} gains {levels} level{'s' if levels != 1 else ''} of Exhaustion"
@@ -605,13 +659,16 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
                   else _amount(effect, typed))
         if not amount:
             return ""
-        return f"{who} gains Temporary Hit Points {amount}{_tail(when)}"
+        return f"{who} gains " + (f"Temporary Hit Points {amount}" if amount.startswith("equal") else f"{amount} Temporary Hit Points") + _tail(when)
     if kind == "resistance":
-        types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "this"
+        *most, last = [_words(part) for part in effect.get("damage_types") or [""]]
+        types = f"{', '.join(most)} and {last}" if most else last or ("your weapon's kind of" if effect.get("types_from") == "weapon" else "this kind of")
         return f"{who} gains Resistance to {types} damage{_tail(when)}"
+    if kind == "ignore_resistance" and typed.get("forged_from"):
+        return ""  # a line of its own (_delivery)
     if kind == "ignore_resistance":
         types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "its damage"
-        return f"{who}'s Resistance is ignored by {types} damage from this technique"
+        return f"{'its' if who == 'it' else f"{who}'s"} Resistance is ignored by {types} damage from this technique"
     if kind == "forced_movement":
         # Keep the carried printed clause verbatim, including its reference point and
         # restrictions. Do not turn a pull (or a perpendicular push) into a generic push.
@@ -622,7 +679,9 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         reference = {None: "away from you", "": "away from you", "away": "away from you",
                      "toward": "toward you", "toward_center": "toward the area's center",
                      "away_center": "away from the area's center", "down": "toward the ground"}.get(direction)
-        if reference is None:
+        if "center" in (reference or "") and not (typed.get("area") or {}).get("size_ft") or (typed.get("area") or {}).get("centered_on_self"):
+            reference = (reference or "").replace("the area's center", "you")  # you are the center
+        if not reference:
             return ""  # Unknown direction has no faithful generated description.
         verb = "pulled" if direction in ("toward", "toward_center", "down") else "pushed"
         return f"{who} is {verb} {distance} {reference}{_tail(when)}" if distance else ""
@@ -634,9 +693,66 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         return f"{who} moves up to {distance}{quiet}"
     if kind == "half_damage":
         return f"{who} takes half that damage"
+    if kind == "ongoing" and str(effect.get("condition")).rpartition(".")[2] in _PLAIN:
+        return f"{who} {_PLAIN[effect['condition'].rpartition('.')[2]]}{_tail(when)}"
+    if kind == "ongoing":
+        each = _outcomes(effect.get("turn_start_effects"), typed, who=who)
+        if _catalogued(effect.get("base_condition") or effect.get("condition")):
+            still = " (its Speed becomes 0)" if "speed_zero" in (effect.get("rule") or "") else ""
+            state = f"{who} is {(effect.get('condition_data') or {}).get('label') or effect.get('condition_label') or _condition_name(effect.get('condition'))}{_tail(when)}{still}"
+        else:
+            state = _named_state(who, effect, typed, when)
+        return state and state + (f", and at the start of each of its turns {_join(each)}" if each else "")
+    if kind == "if_state" and not effect.get("names") and not effect.get("otherwise"):
+        states = [*(f"you are {_words(state)}" for state in effect.get("states") or []),
+                  *(f"{who} bears your {state.removeprefix('marked ')}" if state.startswith("marked ") else f"{who} is {_words(state)}" for state in effect.get("target_states") or [])]
+        children = _outcomes(effect.get("effects"), typed, who=who)
+        return f"if {' or '.join(states)}, " + _join(children) if states and children else ""
+    if kind == "ac_bonus":
+        amount = int(effect.get("flat") or 0) + (display_formula_value(effect["formula"], typed["numbers"]) if effect.get("formula") not in (None, "", "none") else 0)
+        if effect.get("duration") == "triggering_attack":
+            when = "against that attack" if typed.get("trigger") else "against the next attack until the start of your next turn"
+        return f"{who} gains {amount:+d} AC {when}" if amount and when else ""
+    if kind in ("advantage", "disadvantage"):
+        rolls = str(effect.get("on") or "").strip().rstrip(".")
+        if (effect.get("roll_target") or {}).get("kind") == "incoming_attack":
+            return f"{'the next attack' if effect.get('shared_next_attack') else 'each attack'} against {who[:1].lower()}{who[1:]} has {kind.capitalize()}{_tail(when)}"
+        moment = str(effect.get("roll")).startswith("triggering") or typed.get("forged_from") and (rolls.startswith(("this ", "triggering")) or not (effect.get("roll_target") or {}).get("kind"))
+        return f"{who} has {kind.capitalize()} on {rolls}{_tail(when)}" if rolls and (typed.get("trigger") or not moment) else ""
+    if kind == "rider_step":
+        quiet = " without provoking Opportunity Attacks" if effect.get("no_oa") or effect.get("no_oa_from_target") else ""
+        return f"{who} moves up to {_distance(by_cl(effect.get('distance_by_cl'), typed['numbers'], effect['distance_ft']))}{quiet}"
+    if kind == "remove_condition":
+        return f"{who} is no longer {_condition_name(effect['condition'])}" if str(effect.get("condition") or "none") in condition_table() else ""
+    if kind == "immunity" and effect.get("damage_types"):
+        return f"{who} gains Immunity to {' and '.join(map(_words, effect['damage_types']))} damage{_tail(when)}"
     # An effect kind this plug-in does not name: fall back to the owner's own evidence line for
     # the row rather than dropping a real effect or inventing one.
-    return f"Printed component rule: {effect['evidence']}" if effect.get("evidence") else ""
+    return f"Printed component rule: {effect['evidence']}" if effect.get("evidence") and not typed.get("forged_from") else ""
+
+
+def _named_state(who: str, effect: dict[str, Any], typed: dict[str, Any], when: str) -> str:
+    """A state with a name of its own and what it does, in the words its status in the fight uses. A Forged Technique leaves out
+    one that only its own art reads."""
+    from .condition_text import mechanics
+
+    data = effect.get("condition_data") or {}
+    rule = data.get("rule") or effect.get("rule") or {}
+    if typed.get("forged_from") and not rule and set(data) <= {"label", "rule", "lasts_while"} and not effect.get("turn_start_effects") and not effect.get("speed_delta"):
+        return ""
+    label = data.get("label") or effect.get("condition_label") or effect.get("mark") or _condition_name(str(effect["condition"]).removeprefix("state.")).title()
+    label, _, reading = str(label).partition(": ")
+    does = [reading.rstrip(".")] if reading else [line[0].lower() + line[1:] for line in (mechanics(rule) if isinstance(rule, dict) else ["its Speed becomes 0"] * ("speed_zero" in rule))]
+    if effect.get("speed_delta") and not reading:
+        does.append(f"Speed {effect['speed_delta']:+d} feet")
+    if not does and not label.istitle():
+        return f"{who} is affected{_tail(when)} ({label[0].lower() + label[1:]})"
+    return f"{who} gains {label}{_tail(when)}" + (f" ({'; '.join(does)})" if does else "")
+
+
+_PLAIN = {"deny_teleport": "cannot teleport", "stop_movement": "stops moving", "lose_concentration": "loses its Concentration",
+          "no_temp_hp": "cannot gain Temporary Hit Points", "no_invisible": "cannot become Invisible", "no_cp_regain": "cannot regain Cultivation Points", "no_cp_spend": "cannot spend Cultivation Points",
+          "no_dash": "cannot Dash", "ignore_difficult": "ignores Difficult Terrain"}
 
 
 def _tail(when: str) -> str:
@@ -648,7 +764,7 @@ def _save_outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str) ->
     ability = _ability(effect.get("ability"))
     sentence = f"{who} makes a {ability + ' ' if ability else ''}saving throw against your Cultivation Save DC"
     for key, result in (("on_fail", "failure"), ("on_success", "success")):
-        outcomes = _outcomes(effect.get(key), typed, who="it" if who.startswith("Each ") else who)
+        outcomes = _outcomes(effect.get(key), typed, who="it" if who.startswith(("Each ", "One ", "The foe")) else who)
         if outcomes:
             sentence += f". On a {result}, " + _join(outcomes)
     return sentence
@@ -666,9 +782,39 @@ def _second_person(sentence: str) -> str:
 
 
 def _outcomes(effects: Any, typed: dict[str, Any], *, who: str = "it") -> list[str]:
-    rows = [_outcome(effect, typed, who=who) for effect in effects or [] if isinstance(effect, dict)]
-    rows = [row for row in rows if row]
+    rows = [_second_person(_outcome(effect, typed, who="you")) if effect.get("applies_to") == "self" else _outcome(effect, typed, who=who)
+            for effect in effects or [] if isinstance(effect, dict)]
+    rows = _one_blow([row for row in rows if row])
     return [_second_person(row) for row in rows] if who == "you" else rows
+
+
+_ADDS = r"(.+ gains? \+|.+ is pushed )(\d+)( AC .+| feet away from you)"
+
+
+def _one_blow(rows: list[str]) -> list[str]:
+    """Damage of one kind is read as one amount, however many pieces it was put together from."""
+    said: list[str] = []
+    for row in rows:
+        more = re.fullmatch(_ADDS, row)
+        for at, old in enumerate(said):
+            if more and (same := re.fullmatch(_ADDS, old)) and same.group(1, 3) == more.group(1, 3):
+                said[at], row = f"{same[1]}{int(same[2]) + int(more[2])}{same[3]}", ""
+        if not row:
+            continue
+        blow = re.fullmatch(r"(.+ takes )([\dd+]+)((?: [a-z ]+)? damage)", row)
+        before = blow and next((at for at, old in enumerate(said) if (same := re.fullmatch(r"(.+ takes )([\dd+]+)((?: [a-z ]+)? damage)", old)) and same[1] == blow[1] and same[3] == blow[3]), None)
+        if before is None:
+            said += [row] * (row not in said)
+            continue
+        dice, flat = {}, 0
+        for part in f"{said[before][len(blow[1]):-len(blow[3])]}+{blow[2]}".split("+"):
+            count, _, sides = part.partition("d")
+            if sides:
+                dice[sides] = dice.get(sides, 0) + int(count)
+            else:
+                flat += int(count)
+        said[before] = blow[1] + "+".join([*(f"{count}d{sides}" for sides, count in dice.items()), *([str(flat)] if flat else [])]) + blow[3]
+    return said
 
 
 def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
@@ -685,16 +831,28 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
     where = "centred on you" if area.get("centered_on_self") else "where you choose"
     lines: list[str] = []
     first = effects[0] if effects else {}
+    feet = f" within {int(row['range_ft'])} feet" if row.get("range_ft") else ""
+    if shape in ("cone", "line") and area.get("centered_on_self"):
+        where = "that starts at you"
+    if first.get("type") == "move_to_aim":
+        lines.append(f"You charge up to {first['distance_ft']} feet in a straight line.")
+        effects = effects[1:]
+        reach = f"Each {'ally' if effects[0].get('applies_to') == 'allies_in_area' else 'foe'} within {first['beside_ft']} feet of your path"
+        first = effects[0]
+    else:
+        whom = "ally" if first.get("applies_to") == "allies_in_area" else "foe" if first.get("applies_to") == "enemies_in_area" else "creature"
+        reach = f"Each {whom} in a {size}-foot {_SHAPES.get(shape, shape)} {where}" if size and shape else "The foe that set it off" if typed.get("trigger") else f"One foe{feet}"
 
-    if first.get("type") == "save":
-        reach = f"Each creature in a {size}-foot {_SHAPES.get(shape, shape)} {where}" if size and shape else "Each target"
+    if first.get("applies_to") == "allies_in_area":
+        lines += [said + "." for effect in effects if effect.get("applies_to") == "allies_in_area" and (said := _outcome(effect, typed, who=reach))]
+    elif first.get("type") == "save":
         creation = "When you create the area: " if typed.get("zone_spec") else ""
         lines.append(creation + _save_outcome(first, typed, who=reach) + ".")
     elif first.get("type") == "attack":
         kind = str(first.get("attack_kind") or "")
         count = int(first.get("count") or 1)
         verb = ("Make a melee or ranged Cultivation Attack" if kind == "cultivation"
-                else "Make a ranged Cultivation Attack" if "ranged" in kind else "Make a weapon attack")
+                else f"Make a ranged Cultivation Attack{feet}" if "ranged" in kind else "Make a weapon attack")
         hits = _outcomes(first.get("on_hit"), typed)
         sentence = f"{verb}{f' {count} times' if count > 1 else ''}."
         if hits:
@@ -703,30 +861,33 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
     elif first.get("type") == "temp_hp":
         feet = row.get("range_ft")
         near = f"within {int(feet)} feet" if feet else "within range"
-        benefits = [effect for effect in effects if effect.get("applies_to") == "target"
-                    and effect.get("type") != "save"]
-        for index, effect in enumerate(benefits):
-            who = f"You or an ally {near}" if index == 0 else "The protected creature"
-            benefit = _outcome(effect, typed, who=who)
-            if benefit:
-                lines.append(benefit + ".")
-    elif first.get("type") == "movement":
-        lines.append(_outcome(first, typed, who="you").capitalize() + ".")
+        benefits = [effect for effect in effects if effect.get("applies_to") in ("target", "ally")
+                    and effect.get("type") not in ("save", "extra_targets")]
+        gains = [_outcome(effect, typed, who="the protected creature" if index else f"You or an ally {near}") for index, effect in enumerate(benefits)]
+        lines += [gain[0].upper() + gain[1:] + "." for gain in _one_blow([gain for gain in gains if gain])]
 
     # An Augment's own saves: each is a separate roll against a separate target.
     for effect in effects[1:]:
         if effect.get("type") == "save":
             lines.append(_save_outcome(effect, typed, who="Each creature affected") + ".")
+        elif effect.get("type") == "extra_targets":
+            lines.append(f"The same on {effect['count']} more {'ally' if effect.get('who') == 'ally' else 'foe'} within its range." if _again(effect, effects)
+                         else _others(effect, typed) + ".")
+    from .forged import _walk
+
+    if any(effect.get("type") == "ignore_resistance" for effect in _walk(effects)):
+        lines.append("Its damage ignores Resistance.")
+    if missed := [row for effect in effects for row in effect.get("on_miss") or [] if row.get("type") == "if_missed_by"]:
+        lines.append(f"If you miss by {missed[0]['min']} or more, " + _join(_outcomes(missed[0]["effects"], typed, who="you")) + ".")
     return lines
 
 
-def _self_costs(typed: dict[str, Any]) -> list[str]:
-    """What the technique costs ITS USER: the Drawbacks and Augments that apply to you."""
-    effects = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict)]
-    rows = _outcomes([effect for effect in effects[1:] if effect.get("applies_to") == "self"], typed, who="you")
-    if effects and effects[0].get("applies_to") == "self" and effects[0].get("type") == "movement":
-        rows = _outcomes([effects[0]], typed, who="you") + rows
-    return rows
+def _own_lines(typed: dict[str, Any]) -> list[str]:
+    """What it does for you, then what it costs you."""
+    mine = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict) and effect.get("applies_to") == "self" and effect.get("type") != "move_to_aim"]
+    price = [effect for effect in mine if effect.get("type") in ("damage", "exhaustion")]
+    gains, costs = (_outcomes(rows, typed, who="you") for rows in ([effect for effect in mine if effect not in price], price))
+    return [*([_join(gains)[:1].upper() + _join(gains)[1:] + "."] if gains else []), *(["It also costs you: " + _join(costs) + "."] if costs else [])]
 
 
 def _reach_line(row: dict[str, Any], typed: dict[str, Any]) -> str:
@@ -758,7 +919,7 @@ def _duration_line(row: dict[str, Any], typed: dict[str, Any]) -> str:
         text = f"Duration: {int(amount or 1)} minute{'s' if int(amount or 1) != 1 else ''}."
     else:
         stated = str(duration.get("text") or "").strip().rstrip(".")
-        deadline = stated or (f"{amount} {_words(kind)}" if amount is not None
+        deadline = stated or (f"{amount} {_words(kind).removesuffix('s' * (amount == 1))}" if amount is not None
                               else _when({"duration": duration}))
         text = f"Duration: {deadline}." if deadline else ""
     if concentration:
@@ -772,8 +933,8 @@ def _join(rows: list[str]) -> str:
         return ""
     if len(rows) == 1:
         return rows[0]
-    head, rest = rows[0], [_lower_first(row) for row in rows[1:]]
-    return head + ", and " + ", ".join(rest)
+    head, *middle, last = rows[0], *(_lower_first(row) for row in rows[1:])
+    return ", ".join([head, *middle]) + f"{',' * bool(middle)} and {last}"
 
 
 def _lower_first(sentence: str) -> str:
@@ -797,43 +958,72 @@ def _cost_line(row: dict[str, Any]) -> str:
     return f"Cost: {', '.join(parts)}." if parts else "Cost: none."
 
 
-def technique_text(row: dict[str, Any]) -> str:
-    """The printed rule of one forged/constructed ability, or '' when it owns none."""
-    typed = (row.get("parameters") or {}).get("typed") or {}
-    name = str(row.get("display_name") or "").strip()
-    primary = str(typed.get("forged_from") or "").strip()
-    form = str(typed.get("base_form") or "").strip()
-    if not name or not primary:
-        return ""
+def forged_lines(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
+    """What a forged technique does, one sentence or two a line: the trigger, the way it is delivered, how long it holds, its price."""
+    lines = [f"When {_lower_first(typed['trigger'])}, you may use it as your reaction."] if typed.get("trigger") else []
+    from .forged import _LASTS, _walk
 
-    action = _ECONOMY.get(str(row.get("economy") or "").upper(), "")
-    lines = [f"{name} — a technique you forged{form and f' (Base Form: {form})' or ''}."]
-    lead = " ".join(part for part in (
-        f"Action type: {action}." if action else "",
-        _cost_line(row),
-        _reach_line(row, typed),
-    ) if part)
-    if lead:
-        lines.append(lead)
-    for line in _delivery(row, typed):
-        lines.append(line)
-    duration = _duration_line(row, typed)
-    if duration:
+    lines += _delivery(row, typed)
+    held = [effect for effect in _walk(typed.get("effects")) if effect.get("type") == "zone" or effect.get("type") in _LASTS and not (effect.get("duration") or effect.get("expires_on"))]
+    if (held or (typed.get("duration") or {}).get("concentration")) and (duration := _duration_line(row, typed)):
         lines.append(duration)
+    return lines + _own_lines(typed)
 
-    costs = _self_costs(typed)
-    if costs:
-        lines.append("It also costs you: " + _join(costs) + ".")
 
-    # Attribution only: the source's complete card advertises uncarried options and delivery.
-    label = _own_header(primary) or "its Primary Aspect Effect"
-    lines.append(f"Primary Aspect Effect — carried from {label}.")
+def forged_told(technique: dict[str, Any], mechanic: dict[str, Any], numbers: dict[str, Any]) -> list[str]:
+    """What a forged technique does for the character with these numbers, in the words of its fight button."""
+    from .forged import reached
 
+    typed = {**mechanic, "effects": reached(mechanic["effects"], numbers["cl"]), "numbers": numbers, "area": mechanic.get("area") or {}, "duration": mechanic.get("duration") or {}, "riders": [],
+             "trigger": (technique.get("table_choices") or {}).get("trigger") if technique["action_type"] == "reaction" else ""}
+    return forged_lines({"range_ft": (mechanic.get("range") or {}).get("feet"), "economy": technique["action_type"]}, typed)
+
+
+def _others(effect: dict[str, Any], typed: dict[str, Any]) -> str:
+    """What an art gives to more creatures than the one it is used on."""
+    count = {"any": "", "pb": (typed.get("numbers") or {}).get("pb")}.get(str(effect["count"]), effect["count"])
+    gains = _outcomes(effect["effects"], typed, who="it" if count == 1 else "each")
+    near = f" within {effect['range_ft']} feet" if effect.get("range_ft") else " in reach"
+    reached = {"ally": "ally", "hostile": "foe"}.get(effect.get("who"), "creature")
+    whom = f"One more {reached}" if count == 1 else f"{f'Up to {count}' if count else 'All'} {reached[:-1] + 'ies' if reached == 'ally' else reached + 's'}"
+    return f"{whom}{near}: {_join(gains)}" if gains else ""
+
+
+def _again(row: dict[str, Any], effects: list[dict[str, Any]]) -> bool:
+    """Whether this row is the Augment that does all of the technique once more."""
+    return row.get("type") == "extra_targets" and bool(row.get("exclude_first")) and all(each in effects for each in row["effects"])
+
+
+def forged_untold(mechanic: dict[str, Any], numbers: dict[str, Any], trigger: str = "") -> bool:
+    """Whether a forged technique carries a piece that has no words of its own: one that only its art's own moment, marks or menu can play."""
+    from .forged import _walk
+
+    typed = {**mechanic, "numbers": numbers, "area": mechanic.get("area") or {}, "duration": mechanic.get("duration") or {}, "trigger": trigger}
+    return any(row.get("type") not in _CARRIERS and not _outcome(row, typed) or not trigger and "trigger" in str(row.get("formula")) for row in _walk([
+        each for row in mechanic["effects"] if not _again(row, mechanic["effects"]) for each in (row["effects"] if row.get("type") == "extra_targets" else [row])]))
+
+
+#: Rows that deliver others, or have a line of their own in ``_delivery``.
+_CARRIERS = {"attack", "save", "zone", "move_to_aim", "half_damage", "ignore_resistance", "if_missed_by"}
+
+
+def made_from(technique: dict[str, Any]) -> str:
+    """The arts a forged technique is made of."""
+    return f"Made from {' and '.join(row['talent_name'] for row in (technique['primary_aspect_effect'], *(technique.get('secondary_aspect_effects') or [])))}."
+
+
+def technique_text(row: dict[str, Any]) -> str:
+    """What the button of a forged technique says: what is seen, what it takes, what it does."""
+    typed = (row.get("parameters") or {}).get("typed") or {}
+    action = _ECONOMY.get(str(row.get("economy") or "").upper(), "")
+    price = {**row, "costs": [cost for cost in row["costs"] if not str(cost[0]).startswith("resource:uses.")]}
+    does = sorted([*forged_lines(row, typed), typed["made_from"]], key=lambda line: line.startswith("Duration:"))  # a field of the card ends its text
+    lines = [action and f"Action type: {action}.", _cost_line(price), typed.get("use_limit") and f"Limit: {typed['use_limit']}.", _reach_line(row, typed), typed.get("picture"), *does]
     extras = [str(rider).strip() for rider in (typed.get("riders") or [])
               if str(rider).strip() and "'" not in str(rider)[:40]]   # drop record dict dumps
     if extras:
         lines.append("This technique also: " + "; ".join(extras) + ".")
-    return " ".join(lines)
+    return "\n".join(filter(None, lines))
 
 
 def forged_ability_text(row: dict[str, Any]) -> str | None:

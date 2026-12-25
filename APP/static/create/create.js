@@ -1,6 +1,7 @@
 // Making a character. One draft, one answer of the server about it (`look`), and three places that show them:
 // the chapters on the left, the open chapter, and the character so far on the right.
 import {armTips, h, icon, put} from "/static/tabletop/dom.js";
+import {createDesigns, reforged} from "/static/tabletop/designs.js";
 import {agreed, taking, withKept} from "./draft.js";
 import * as net from "./net.js";
 import {createPicker, createScores, pinButton} from "./options.js";
@@ -13,14 +14,17 @@ const ABOUT = {path: "How you cultivate. It decides your hit points, your pool a
   body: "What your body and mind are good at.", arts: "What you can do, in a fight and outside it.", gear: "What you carry when the story begins.", person: "Who people meet when they meet you."};
 const LISTS = {
   aspects: {title: "Aspects", hint: "An Aspect teaches you its base arts at once, and opens the rest of its arts to you."},
-  talents: {title: "Arts", hint: "An art goes into the lowest level that can hold it. What is left over after that counts as extra.", empty: "Your arts come from your Aspects. Choose one under Dao first."},
-  insights: {title: "Growth", hint: "Better scores, or an Insight that changes how you play."}, backgrounds: {title: "Background"}, origins: {title: "Origin Insight"}};
+  talents: {title: "Arts", hint: "Every level brings one art, and has room for three extra ones if you like. An art goes into the lowest level that can hold it.", empty: "Your arts come from your Aspects. Choose one under Dao first."},
+  insights: {title: "Growth", hint: "Better scores, or an Insight that changes how you play."}, backgrounds: {title: "Background", hint: "Where you grew up: your coin, what you were trained in, a first art and better scores."}, origins: {title: "Origin Insight", hint: "What those years left in you: a small gift, and one thing you are trained in."}};
 const HINTS = {key: "Sets your attack bonus and how hard your arts are to resist.", method: "How you breathe and gather power. It changes the size of your pool.", background_ability: "One score by 2, or two scores by 1.", subpath: "The school within your Path. It brings its own features as you grow.", foundation: "What your power stands on from level 5."};
+// What a character makes itself: its place in the draft, the words around it, and who knows the rules of it.
+const MADE = {forged: {title: "Forged Techniques", one: "Forged Technique", hint: "Moves nobody else has, made from the arts you know. Begin with a good one and change it as you like.", ask: (...what) => net.forge(draft, ...what)},
+  immortal: {title: "Immortal Arts", one: "Immortal Art", hint: "An ability you have, raised by a Dao. One at level 15 and another with each level after it.", ask: (...what) => net.immortal(draft, ...what)}};
 const EXAMPLES = ["A blind swordswoman who hears lies", "A drunk monk who throws people around", "A quiet healer with a ghost at her side", "A thunder archer from the northern snow"];
 const FIELDS = [["name", "Name", 1], ["title", "Title", 1], ["concept", "In one sentence", 2], ["fights", "How they fight", 3], ["looks", "Looks", 3], ["manner", "Manner", 3], ["past", "Past", 4]];
 
 let options = null; // GET /start
-let draft = null, look = null, past = [], view = null, chapter = "", asking = null, stale = false, failed = "", work = null;
+let draft = null, look = null, past = [], view = null, chapter = "", asking = null, stale = false, heard = null, failed = "", work = null; // heard: the draft that look answers
 const texts = new Map(), tries = new Map();
 
 // ---------------------------------------------------------------- the draft
@@ -28,14 +32,22 @@ const chapterOf = id => look.chapters.find(c => c.id === id);
 const optionsOf = slot => slot.options || look.lists[slot.list] || [];
 let names = new Map(); // id -> name, for everything that can be chosen in this answer
 
+/** What the pool holds with the Method chosen now. A Narrow Channel can leave a low level nothing. */
+function poolNow() {
+  const pool = draft.choices.method && look.sheet.summary?.resource;
+  if (!pool) return "";
+  return pool.maximum ? ` At level ${draft.level} yours holds ${pool.maximum} ${pool.name}.` : ` At level ${draft.level} this one leaves you no ${pool.name}. It grows with every level.`;
+}
+
 /** A chapter as the page shows it: slots over one shared list are chosen from it together. */
 function groupsOf(id) {
   const groups = new Map(), at = level => `Level ${level}`;
-  for (const slot of chapterOf(id).slots) {
+  for (const slot of chapterOf(id).slots.filter(slot => !slot.designs)) {
     const key = slot.list || slot.slot;
-    if (!groups.has(key)) groups.set(key, {title: slot.label.replace(/^./, c => c.toUpperCase()), hint: HINTS[slot.slot.split(":")[0]], ...LISTS[slot.list], ...(slot.line && {hint: slot.line}), key, options: optionsOf(slot), tabs: [{slots: []}]});
+    if (!groups.has(key)) groups.set(key, {title: slot.label.replace(/^./, c => c.toUpperCase()), hint: HINTS[slot.slot.split(":")[0]], ...LISTS[slot.list], ...(slot.line && {hint: slot.line}), ...(slot.told && {hint: "", told: slot.told}), key, options: optionsOf(slot), tabs: [{slots: []}]});
     groups.get(key).tabs[0].slots.push(slot);
   }
+  if (groups.has("method")) groups.get("method").hint += poolNow();
   const aspects = groups.get("aspects"), growth = groups.get("insights"), later = chapterOf("arts").slots.filter(slot => slot.more === "aspects");
   if (aspects && draft.choices.aspect) aspects.tabs = [{label: "Your first", slots: aspects.tabs[0].slots}, {label: "Learned later", empty: "None yet", hint: "Each takes one of your extra arts, and brings an art of its own.", slots: later}];
   const paths = (draft.choices.path || []).map(id => names.get(id)), own = option => paths.some(name => option.group?.includes(name));
@@ -49,8 +61,9 @@ const learnedAspects = () => new Map(look.chapters.flatMap(c => c.slots).flatMap
   slot.slot === "background_talent" ? [[names.get(slot.options.find(option => option.id === id)?.aspect), "from your Background"]]
     : id.startsWith("tianxia.aspect.") ? [[names.get(id), slot.slot === "aspect" ? "your first Aspect" : `learned at level ${slot.level}`]] : [])));
 const pickedIn = groups => groups.flatMap(g => g.key === "scores" ? topScores() : g.tabs.flatMap(tab => tab.slots.flatMap(slot => draft.choices[slot.slot] || []).filter(id => g.options.some(o => o.id === id)).map(id => names.get(id))));
+const madeIn = id => chapterOf(id).slots.filter(slot => slot.designs);
 const topScores = () => (draft.choices.scores || []).map(p => p.split(":")).sort((a, b) => b[1] - a[1]).slice(0, 2).map(p => p.join(" "));
-const picksOf = id => id === "person" ? [draft.name, draft.title].filter(Boolean) : pickedIn(groupsOf(id));
+const picksOf = id => id === "person" ? [draft.name, draft.title].filter(Boolean) : [...pickedIn(groupsOf(id)), ...madeIn(id).flatMap(slot => slot.designs.map(one => one.name))];
 const needed = () => look.chapters.filter(c => c.id !== "idea"); // a character can do without an idea
 const doneShare = () => needed().filter(c => c.done).length / needed().length;
 
@@ -75,7 +88,7 @@ function refresh() {
         look = answer;
         if (failed) notice(failed = "");
         names = new Map([...Object.values(look.lists), ...look.chapters.flatMap(c => c.slots.map(s => s.options || []))].flat().map(o => [o.id, o.name]));
-        if (!stale) draft = agreed(draft, look);
+        if (!stale) draft = heard = agreed(draft, look);
         if (look.dropped.length) notice(`Let go, because it no longer fits: ${look.dropped.map(d => d.name).join(", ")}.`);
         paint();
       }
@@ -96,6 +109,13 @@ const actions = {
     for (const {slot} of slots) if (!(choices[slot] = (choices[slot] || []).filter(id => !isMine(id))).length) delete choices[slot];
     say("All let go");
     change({...draft, choices, kept: draft.kept.filter(key => !(key in draft.choices) || key in choices)});
+  },
+  /** What the character makes itself, as the player left it. Only the one just made or changed is kept from the AI and the dice. */
+  make(kind, designs, note, name) {
+    const names = (draft.designs?.[kind] || []).map(one => one.name), before = new Set(names), now = designs.map(one => one.name);
+    const made = kind === "forged" ? reforged(draft.designs || {}, designs) : {...draft.designs, [kind]: designs};
+    say(`${name} ${note}`);
+    change({...draft, designs: made, kept: [...draft.kept.filter(key => !before.has(key) || now.includes(key) && key !== name), ...now.includes(name) ? [name] : []]});
   },
   known: id => texts.get(id),
   name: id => names.get(id),
@@ -125,12 +145,12 @@ async function imagine(chapters, wish) {
   paint();
   try {
     const before = draft, answers = net.imagine(before, {chapters, wish}, stop.signal);
-    change({...draft, choices: Object.fromEntries(Object.entries(draft.choices).filter(([slot]) => actions.kept(slot) || !list.includes(chapterWith(slot)))), said: Object.fromEntries(Object.entries(draft.said || {}).filter(([id]) => !list.includes(id)))}, {undo: false});
+    change({...draft, choices: Object.fromEntries(Object.entries(draft.choices).filter(([slot]) => actions.kept(slot) || !list.includes(chapterWith(slot)))), designs: list.includes("arts") ? Object.fromEntries(Object.entries(draft.designs || {}).filter(([, made]) => Array.isArray(made)).map(([kind, made]) => [kind, made.filter(one => actions.kept(one.name))]).filter(([, made]) => made.length)) : draft.designs, said: Object.fromEntries(Object.entries(draft.said || {}).filter(([id]) => !list.includes(id)))}, {undo: false});
     for await (const part of answers) {
       if (part.say || Object.keys(part.choices || {}).length) work.got.add(part.chapter);
       work.now = work.got.size ? list.find(id => !work.got.has(id)) : part.chapter;
       if (part.say) say(`${TITLES[part.chapter]}: ${part.say}`);
-      const next = part.draft ? {...withKept(draft, part.draft), said: draft.said} : withKept(draft, {...draft, ...part, choices: {...draft.choices, ...part.choices}, story: {...draft.story, ...part.story}});
+      const next = part.draft ? {...withKept(draft, part.draft), said: draft.said} : withKept(draft, {...draft, ...part, choices: {...draft.choices, ...part.choices}, designs: {...draft.designs, ...part.designs}, story: {...draft.story, ...part.story}});
       if (part.say) next.said = {...draft.said, [part.chapter]: part.say};
       if (part.draft || Object.keys(part.choices || {}).length) change(next, {undo: false}); else { draft = next; paint(); }
     }
@@ -198,7 +218,7 @@ const menu = new Map(ORDER.map(id => {
   const picks = h("span", {class: "menu-picks"}), mark = h("span", {class: "menu-mark"});
   return [id, {picks, mark, node: h("a", {href: `#${id}`}, h("span", {class: "menu-name"}, TITLES[id]), mark, picks)}];
 }));
-const missing = h("p", {class: "missing"}), fillOpen = h("button", {type: "button", class: "btn", onclick: () => { closeSheets(); roll(); }}, "Fill the open ones"), create = h("button", {type: "button", class: "btn btn-accent create", onclick: finish}, "Create");
+const missing = h("p", {class: "missing"}), ending = h("p", {class: "missing"}), fillOpen = h("button", {type: "button", class: "btn", onclick: () => { closeSheets(); roll(); }}, "Fill the open ones"), create = h("button", {type: "button", class: "btn btn-accent create", onclick: finish}, "Create");
 const line = h("p", {class: "notice", role: "status"}), notice = text => put(line, text);
 
 const wish = area({rows: 1, id: "wish", placeholder: "Again, but sneakier", "aria-label": "Tell the AI what to change", onkeydown: event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); askAi(); } }});
@@ -225,7 +245,7 @@ function go(id) { if (location.hash === `#${id}`) return; location.hash = id; }
 
 function chapterView(id) {
   const parts = new Map(), said = h("p", {class: "said"}), box = h("div", {class: "choices"}), next = ORDER[ORDER.indexOf(id) + 1];
-  const node = h("div", {class: `chapter chapter-${id}`}, h("h1", {tabindex: -1}, TITLES[id]), h("p", {class: "about-chapter"}, ABOUT[id]), said, box, next ? h("a", {class: "btn next", href: `#${next}`}, `Next: ${TITLES[next]}`) : null);
+  const node = h("div", {class: `chapter chapter-${id}`}, h("h1", {tabindex: -1}, TITLES[id]), h("p", {class: "about-chapter"}, ABOUT[id]), said, box, next ? h("a", {class: "btn next", href: `#${next}`}, `Next: ${TITLES[next]}`) : ending);
   const person = id === "person" ? personFields() : null, needs = h("p", null, "What you may carry comes from your ", h("a", {href: "#path"}, "Path"), " and your ", h("a", {href: "#origin"}, "Background"), ". Choose them first."); // only Gear can have nothing to choose
   return {node, update() {
     put(said, draft.said?.[id] || "");
@@ -235,7 +255,13 @@ function chapterView(id) {
       if (!parts.has(group.key)) parts.set(group.key, group.key === "scores" ? createScores(actions) : createPicker(group.title, actions));
       parts.get(group.key).update(group, draft, look.sheet.summary);
     }
-    const nodes = [...groups.map(g => parts.get(g.key).node), ...person ? [person.node] : groups.length ? [] : [needs]];
+    const crafts = madeIn(id).map(slot => {
+      const kind = slot.slot, known = parts.has(kind);
+      if (!known) parts.set(kind, createDesigns({...MADE[kind], save: (...what) => actions.make(kind, ...what), extra: one => { const pin = pinButton(actions, one.name, one.name); pin.update(); return pin.node; }}));
+      parts.get(kind).update(...known && heard?.designs !== draft.designs ? [] : [slot.designs, slot.needs]);
+      return parts.get(kind);
+    });
+    const nodes = [...groups.map(g => parts.get(g.key).node), ...crafts.map(part => part.node), ...person ? [person.node] : groups.length ? [] : [needs]];
     for (const gone of [...box.children].filter(n => !nodes.includes(n))) gone.remove();
     nodes.forEach((n, i) => { if (box.children[i] !== n) box.insertBefore(n, box.children[i] || null); }); // what stays is not moved: it may hold the focus
     person?.update();
@@ -287,7 +313,8 @@ function ideaView() {
 // ---------------------------------------------------------------- painting
 function missingLine() {
   const open = needed().filter(c => !c.done).map(c => c.id === "person" ? "a name" : TITLES[c.id]);
-  return open.length ? `Still open: ${open.join(", ").replace(/, ([^,]*)$/, " and $1")}. Create fills them too.` : "Everything is chosen.";
+  const spare = look.chapters.flatMap(c => c.slots).filter(s => s.optional && !s.picked.length && !s.designs?.length && s.options?.some(o => o.legal !== false)).map(s => s.label);
+  return open.length ? `Still open: ${open.join(", ").replace(/, ([^,]*)$/, " and $1")}. Create fills ${open.length > 1 ? "them" : "it"} too.` : `Everything is chosen.${spare.length ? ` Left empty: ${spare.join("; ")}.` : ""}`;
 }
 
 function paint() {
@@ -304,6 +331,7 @@ function paint() {
   view.update();
   side.show(look.sheet, draft, doneShare());
   put(missing, missingLine());
+  put(ending, missingLine());
   fillOpen.hidden = busy || !look.missing.length;
   put(scope.firstChild, chapter === "idea" ? "" : `Only ${TITLES[chapter]}`);
   scope.hidden = chapter === "idea";

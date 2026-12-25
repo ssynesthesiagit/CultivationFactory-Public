@@ -96,7 +96,8 @@ class Element {
     this.children = [];
     if (value.startsWith("<h4>")) {
       const slots = new Element("div"); slots.className = "tt-slots";
-      this.append(new Element("h4"), slots, new Element("button"));
+      const surprised = new Element("input"); surprised.className = "tt-surprised input";
+      this.append(new Element("h4"), slots, new Element("button"), surprised);
     }
   }
   append(...elements) { elements.forEach(element => this.appendChild(element)); }
@@ -153,7 +154,9 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   old.sides[0].addSlot();
   old.sides[0].slots[1].who.value = "c"; old.sides[0].slots[1].who.handlers.change({type: "change"});
   old.sides[1].slots[0].who.value = "b"; old.sides[1].slots[0].who.handlers.change({type: "change"});
+  old.sides[1].surprised.checked = true;
   await old.create.click();
+  assert.deepEqual(old.posts.at(-1).surprised, ["actor:factory.b"], "a side taken by surprise names its fighters");
 
   // New way: click the slot face / "+ Add fighter", then a card in the picker.
   const now = await builder();
@@ -171,6 +174,7 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   opened = now.picker.opened.at(-1);
   assert.deepEqual([...opened.taken], ["a"]);
   opened.onPick({pid: "c", mode: "MANUAL"});
+  right.surprised.checked = true;
   faceOf(right.slots[0]).click();
   opened = now.picker.opened.at(-1);
   assert.equal(opened.mode, "LOCAL_AUTO", "Team 2 defaults to AI, as before");

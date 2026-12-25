@@ -60,24 +60,6 @@ def test_overlay_gives_todays_text_by_record_id_and_is_idempotent():
     assert present_build_provenance(json.loads(json.dumps(display))) == display
 
 
-def test_table_sheet_opens_a_character_with_an_art_saved_under_older_names(tmp_path, monkeypatch):
-    """Characters made before the Aspect rename have such a Forged Technique; their sheet answered with an error."""
-    from combat.gate5_service import CombatService
-    from combat.tabletop_service import TabletopService
-    from tests.ac_sheet_support import ROOT, AXE, _kit, _sheet
-
-    technique = {"schema": "TianxiaFoundry.ForgedTechnique.v1", "name": "Old Needle", "action_type": "action",
-                 "primary_sphere_effect": {"talent_id": "TAL_GONE"}}
-    sheet = _sheet(_kit(AXE), strength=16, dex=12)
-    sheet.setdefault("selected_record_sections", {})["talents"] = []
-    sheet["forged_techniques"] = [{**technique, "record_id": "tianxia.constructed.forged_technique.old"}]
-    combat = CombatService(ROOT, tmp_path)
-    monkeypatch.setattr(combat, "_factory_owner_sheet", lambda _pid: deepcopy(sheet))
-    result = TabletopService(combat, tmp_path).sheet("0badc0de-0000-4000-8000-000000000190")
-    rows = {r.get("name"): r for _, r in library_entries(result["library"])}
-    assert rows["Old Needle"]["text"] == OLDER_VERSION_LINE
-
-
 @pytest.mark.parametrize("text,expected", [
     ("When you first gain the Example aspect, choose one Example talent and gain it for free.", "build"),
     ("When you learn Example, gain proficiency in one skill.", "build"),

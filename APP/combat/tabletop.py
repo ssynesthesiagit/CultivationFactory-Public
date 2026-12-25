@@ -2872,25 +2872,30 @@ INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "partial": "partial", "manual": 
 
 
 def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automated: set[str],
-                   insight_boundaries: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+                   insight_boundaries: dict[str, dict[str, Any]] | None = None, numbers: dict[str, Any] | None = None,
+                   texts: dict[str, str] = {}) -> dict[str, Any]:
     """Everything the character has, with its full rules text, grouped for reading and searching.
 
     Each entry says how the table handles it: ``action`` (a button runs it through the engine;
     ``partial`` when the GM adjudicates extra lines), ``auto`` (a passive or reaction the engine
     applies by itself), ``gm`` (the GM rules on it) or ``info`` (not a combat rule).
 
+    ``numbers`` are the character's own, for the text of the techniques it forged.
     ``insight_boundaries`` is the compiled per-Insight record (factory_compiler
     ``diagnostics.insights``): what the fight applies by itself, what the Game Master
     still rules, and one plain sentence saying which of those it is. An Insight
     reaches it for every id the character owns, so an automated benefit, a partly
     implemented one and one the fight skips no longer share one status. The
-    sentence is added as ``automation`` only for those entries.
+    sentence is added as ``automation`` only for those entries. ``texts``: what the
+    abilities the character made itself say of themselves, by id.
     """
     # General display boundary for every library record; the sheet and authority
     # retain verbatim evidence, while the table reads the builder's projection.
     from .display_text import clean
     from factory_authoring.record_display import record_display
+    from character_creation.constructed_arts.forged_technique import delivered_design
     from character_sheet.build_provenance import present_build_provenance
+    from .action_text import forged_told, made_from
     sheet = present_build_provenance(sheet)
     boundaries = insight_boundaries or {}
     sections = sheet.get("selected_record_sections") or {}
@@ -2942,7 +2947,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             "economy": ECONOMY_LABELS.get(str(info.get("economy") or ""), None) if combat else None,
             "cl": row.get("acquisition_cl"),
             "summary": "" if one_line.lstrip("#").strip() == name or one_line.startswith("#") else clean(one_line),
-            "text": (display["text"] if (display := record_display(record_id)) else clean(row.get("full_description"))),
+            "text": texts.get(record_id) or (display["text"] if (display := record_display(record_id)) else clean(row.get("full_description"))),
             "status": status, "button_id": button["id"] if button else None,
             **({"button_ids": [item["id"] for item in options_by_record[record_id]]}
                if len(options_by_record.get(record_id, [])) > 1 else {}),
@@ -3028,25 +3033,17 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
               "Foundation feature")
         for row in owned_features(sheet)
     ]
-    forged_rows = list(of("Forged Technique Component"))
-    forged_ids = {str(row.get("record_id") or "") for row in forged_rows}
-    # A technique built at the table is appended to ``forged_techniques`` (table_advance.apply), not to
-    # the sealed build's section rows; list it with the same record text the build rows carry.
-    crafted = sheet.get("forged_techniques") if sections else None
-    if isinstance(crafted, list):
-        for technique in crafted:
-            if not isinstance(technique, dict):
-                continue
-            record_id = str(technique.get("technique_id") or technique.get("record_id") or "")
-            if not record_id or record_id in forged_ids:
-                continue
-            forged_rows.append({"record_id": record_id, "display_name": technique.get("name") or "Forged Technique",
-                                "one_line_description": "", "full_description": technique.get("record_text") or "",
-                                "acquisition_cl": technique.get("cl_created"), "subsection": "Forged Technique Component"})
+    techniques = sheet.get("forged_techniques")
+    forged_rows = [] if isinstance(techniques, dict) else [
+        {**entry({"record_id": technique["technique_id"], "display_name": technique["name"], "acquisition_cl": technique.get("cl_created")}, "Forged Technique"),
+         "economy": ECONOMY_LABELS.get(technique["action_type"].replace(" ", "_")),
+         "text": "\n".join(filter(None, (technique.get("picture"), technique.get("idea"), f"Cost: {'; '.join((str(technique['cp_cost']['final']) + ' CP', *technique['limits']))}.",
+                                        *forged_told(technique, delivered_design(technique), numbers), made_from(technique))))}
+        for technique in techniques or []]
     groups = [
         {"key": "aspects", "title": "Aspects", "aspects": aspects},
         {"key": "path", "title": "Path & Subpath", "entries": path},
-        {"key": "techniques", "title": "Forged Techniques", "entries": [entry(row, "Forged Technique") for row in forged_rows]},
+        {"key": "techniques", "title": "Forged Techniques", "entries": forged_rows},
         {"key": "arts", "title": "Immortal Arts", "entries": [entry(row, "Immortal Art") for row in of("Immortal Art")]},
         {"key": "cultivation", "title": "Method & Foundation",
          "entries": [entry(row, row.get("subsection") or "", combat=False) for row in of("Cultivation Method") + of("Foundation")] + foundation_features},
@@ -3064,15 +3061,6 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     forged = {button["label"]: button for button in buttons if ".forged." in str((button.get("combat") or {}).get("source_definition_id") or "")}
     for item in groups[2]["entries"]:
         button = forged.get(item["name"])
-        if button:
-            item["button_id"] = button["id"]
-            item["status"] = _button_status(button)
-    # Immortal Art buttons (action/bonus action economy) use their own ids too; match by name
-    # (owner 2026-09-26).  A reaction-economy art already shows "auto" above: its feature_id
-    # (combat/factory_compiler.py's ``_compile_immortal_arts``) is the art's own record id.
-    immortal = {button["label"]: button for button in buttons if ".immortal." in str((button.get("combat") or {}).get("source_definition_id") or "")}
-    for item in groups[3]["entries"]:
-        button = immortal.get(item["name"])
         if button:
             item["button_id"] = button["id"]
             item["status"] = _button_status(button)

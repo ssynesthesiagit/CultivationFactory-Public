@@ -172,22 +172,22 @@ def collect(engine, actor, destination, path, cost, mode, can_jump_down, route_b
     if rows is None:
         return False
     from . import lazy_menu
-    from .action_legality import vetoed as candidate_vetoed
+    from .action_legality import action_vetoed, vetoed as candidate_vetoed
+    from .read_queries import invariant_memo
     quote = RouteQuote(engine, actor, destination, path, cost, mode, route_bound, can_jump_down, passage)
     # Preserve every engine veto. Nested legality probes must use native
     # candidates and must not append their routes to this table's quote list.
+    action = engine.action_catalog.get(quote.source_definition_id)
     token = _routes.set(None)
     try:
-        denied = candidate_vetoed(engine, actor, quote,
-                                  engine.action_catalog.get(quote.source_definition_id))
+        denied = candidate_vetoed(engine, actor, quote, action, action_blocked=invariant_memo(
+            engine, ('menu_move_vetoed', actor.entity_id), lambda: action_vetoed(engine, actor, action)))
     finally:
         _routes.reset(token)
     if denied:
         from .action_legality import plugin_denial
-        plugin_denial('candidate_unavailability', engine, actor,
-                      engine.action_catalog.get(quote.source_definition_id), quote, stage=2)
+        plugin_denial('candidate_unavailability', engine, actor, action, quote, stage=2)
         return True
-    from .read_queries import invariant_memo
     multiplier = invariant_memo(engine, ('menu_drag_price', actor.entity_id),
                                 lambda: engine._drag_multiplier(actor))
     row = (destination.x, destination.y, destination.z,

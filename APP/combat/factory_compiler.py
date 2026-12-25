@@ -2430,163 +2430,6 @@ def _default_reaction_option(options: list[dict[str, Any]], kind: str) -> int:
     return max(range(len(options)), key=lambda index: (value(options[index]), -index))
 
 
-# ------------------------------------------------------------------ Immortal Arts (owner 2026-09-26)
-_ABILITY_WORDS = {"strength": "STR", "dexterity": "DEX", "constitution": "CON", "intelligence": "INT", "wisdom": "WIS", "charisma": "CHA"}
-_DC_BASIS_RE = re.compile(r"\+\s*(\w+)\s+modifier", re.I)
-_SPEED_FEET_TIMES_PB_RE = re.compile(r"(\d+)\s*feet\s*[×x*]\s*pb", re.I)
-_PB_DICE_RE = re.compile(r"^\s*pb\s*d\s*(\d+)\s*$", re.I)
-
-
-def _art_save_dc(dc_basis: Any, mods: dict[str, int], pb: int) -> int | None:
-    """The art's own save DC when ``dc_basis`` (e.g. "8 + Proficiency Bonus + Wisdom modifier") names an
-    ability, so an Immortal Art built on a different key ability than the character's usual technique save
-    DC still uses its own printed formula (owner 2026-09-26)."""
-    match = _DC_BASIS_RE.search(str(dc_basis or ""))
-    ability = _ABILITY_WORDS.get(match.group(1).lower()) if match else None
-    return 8 + pb + mods.get(ability, 0) if ability else None
-
-
-def _art_factor_effects(art: dict[str, Any], pb: int) -> tuple[list[dict[str, Any]], list[str]]:
-    """Typed effect(s) for the art's own Factor layer(s) and the rider lines for what they printed but
-    this compiler cannot run (owner 2026-09-26).  Only a Factor whose printed refinement is a plain
-    number is mapped -- a flat Speed penalty (Fettered Movement) or a PBd<sides> temporary HP package
-    (Fortification); everything else in the refinement, and any Factor this compiler does not recognize
-    at all, becomes a rider so it is never silently dropped."""
-    added: list[dict[str, Any]] = []
-    riders: list[str] = []
-    surface = art.get("action_surface") or {}
-    application = surface.get("factor_application") or {}
-    refinement = (application.get("effective_effect") or {}).get("factor_refinement")
-    refinement = refinement if isinstance(refinement, dict) else {}
-    primary_factor_id = str(application.get("factor_id") or "")
-    for factor in art.get("factors") or []:
-        if not isinstance(factor, dict):
-            continue
-        factor_id = str(factor.get("factor_id") or "")
-        display = str(factor.get("display_name") or factor_id or "Factor")
-        if factor_id != primary_factor_id or not refinement:
-            if factor.get("mechanical_chassis"):
-                riders.append(f"{display} (not automated): {' '.join(str(factor['mechanical_chassis']).split())}"[:300])
-            continue
-        if factor_id == "speed_reduction":
-            match = _SPEED_FEET_TIMES_PB_RE.search(str(refinement.get("failed_save") or ""))
-            if match:
-                added.append({"type": "speed", "amount": -int(match.group(1)) * pb, "applies_to": "target",
-                              "evidence": f"{display}: {refinement.get('failed_save')}"})
-            extra = "; ".join(f"{key}: {value}" for key, value in refinement.items() if key != "failed_save" and value)
-            if extra:
-                riders.append(f"{display} (not automated): {extra}"[:300])
-        elif factor_id == "temporary_hp_fortification":
-            dice_match = _PB_DICE_RE.match(str(refinement.get("temporary_hp") or ""))
-            if dice_match:
-                added.append({"type": "temp_hp", "dice": {"count_formula": "pb", "sides": int(dice_match.group(1))}, "applies_to": "self",
-                              "evidence": f"{display}: {refinement.get('temporary_hp')} temporary HP"})
-            extra = "; ".join(f"{key}: {value}" for key, value in refinement.items() if key != "temporary_hp" and value)
-            if extra:
-                riders.append(f"{display} (not automated): {extra}"[:300])
-        else:
-            riders.append(f"{display} (not automated): {factor.get('mechanical_chassis') or ''}"[:300])
-    return added, riders
-
-
-def _compile_immortal_arts(owner_sheet: dict[str, Any], mechanics: dict[str, Any], *, actor_id: str, short: str, pb: int,
-                           mods: dict[str, int], numbers: dict[str, int], primary: str, pools: Any,
-                           potency: dict[str, Any] | None, skipped: dict[str, list[str]], powering: dict[str, str] | None,
-                           choosable: list[tuple[str, str, str]]) -> tuple[list[ActionDefinition], dict[str, dict[str, Any]], list[ResourceDefinition]]:
-    """Immortal Arts, modelled on the Forged Technique loop above: each delivers its source talent's
-    typed core (``source_record_id``, always a mechanic already in the authority) at the art's own
-    action economy and its own printed activation cost (``activation_cp``, paid from the art's own Path
-    pool); its Factor layer rides the source effects where ``_art_factor_effects`` can map it.  A
-    reaction art only compiles when its source talent's trigger is one the engine already runs
-    (``reaction_triggers.classify_trigger``); anything else -- an unsupported reaction, a passive, or an
-    art with no typed source at all -- is a reported gap, never a silent drop (owner 2026-09-26)."""
-    from .reaction_triggers import classify_trigger
-
-    raw = owner_sheet.get("immortal_arts")
-    arts = raw if isinstance(raw, list) else [raw] if isinstance(raw, dict) else []
-    actions: list[ActionDefinition] = []
-    reactions: dict[str, dict[str, Any]] = {}
-    extra_resources: list[ResourceDefinition] = []
-    for art in arts:
-        if not isinstance(art, dict):
-            continue
-        name = str(art.get("display_name") or art.get("name") or "Immortal Art")
-        surface = art.get("action_surface") or {}
-        economy = str(surface.get("action_type") or "").strip().lower().replace(" ", "_")
-        mechanic = mechanics.get(str(art.get("source_record_id") or ""))
-        if mechanic is None or not mechanic.get("effects"):
-            skipped["not_typed"].append(name)
-            continue
-        art_id = str(art.get("art_id") or art.get("record_id") or name)
-        action_id = f"action:typed.{short}.immortal.{hashlib.sha256(art_id.encode('utf-8')).hexdigest()[:12]}"
-        cp = int(art.get("activation_cp") or 0)
-        pool, choice = _choose_pool(art, action_id, primary, pools, powering) if cp > 0 else (primary, None)
-        costs: list[tuple[str, int]] = [(RESOURCE_IDS[pool], cp)] if cp > 0 else []
-        if choice:
-            choosable.append((action_id, name, choice))
-        if _fight_limited(mechanic):
-            uses, cost = _uses_of(action_id)
-            extra_resources.append(uses)
-            costs.append(cost)
-        dc = _art_save_dc(surface.get("dc_basis"), mods, pb)
-        action_numbers = {**numbers, "save_dc": dc} if dc is not None and dc != numbers.get("save_dc") else numbers
-        resource_id = RESOURCE_IDS[pool] if cp > 0 else None
-        if potency and resource_id == potency.get("resource_id"):
-            action_numbers = {**action_numbers, "potency": potency["bonus_value"]}
-        effects = name_damage_effects(mechanic.get("effects") or [], mechanic["name"])
-        riders = list(mechanic.get("riders") or [])
-        added, factor_riders = _art_factor_effects(art, pb)
-        speed_adds = [row for row in added if row["type"] == "speed"]
-        other_adds = [row for row in added if row["type"] != "speed"]
-        if speed_adds:
-            attached = _attach(effects, speed_adds, "failed_save")
-            if attached:
-                effects = attached
-            else:
-                factor_riders = [*factor_riders, *(f"Not automated (no matching save branch): {row['evidence']}" for row in speed_adds)]
-        effects = [*effects, *other_adds]
-        riders = [*riders, *factor_riders]
-        effects = _resolve_resource_effects(effects, mechanic=mechanic, primary=primary, pools=pools, foundation_resource=None)
-        if economy in {"action", "bonus_action"}:
-            target_kind, range_ft = _target_kind(mechanic, numbers.get("cl"))
-            typed = {"effects": effects, "riders": riders, "numbers": action_numbers, "weapon": None,
-                     "duration": mechanic.get("duration") or {"kind": "instant"},
-                     "area": _aimed_area(mechanic, numbers.get("cl")),
-                     "range_ft": range_ft, "source": art_id, "typing_status": mechanic.get("typing_status"),
-                     "coverage": mechanic.get("coverage"), "immortal_from": mechanic.get("mechanic_id") or "",
-                     # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
-                     **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
-                     # The printed use limit, carried on the compiled action so a Long Rest can restore its
-                     # use counter (combat/journey.py reads it here, never from printed text).
-                     **({"use_limit": mechanic["use_limit"]} if mechanic.get("use_limit") else {})}
-            actions.append(ActionDefinition(
-                source_definition_id=action_id, display_name=name, owner_id=actor_id,
-                economy=EconomyKind.ACTION if economy == "action" else EconomyKind.BONUS_ACTION,
-                resolution_kind="TYPED", target_kind=target_kind, range_ft=range_ft,
-                radius_ft=(mechanic.get("area") or {}).get("size_ft"), costs=tuple(costs),
-                concentration=bool((mechanic.get("duration") or {}).get("concentration")),
-                parameters={"typed": typed, "expected_damage": _expected_damage(effects, action_numbers, source=art_id)},
-            ))
-        elif economy == "reaction":
-            match = classify_trigger((mechanic.get("activation") or {}).get("trigger"))
-            if not match.runnable:
-                skipped["reaction"].append(name)
-                continue
-            reactions[art_id] = {
-                "feature_id": art_id, "block": "generic", "name": name, "kind": match.kind,
-                "immortal_from": mechanic.get("mechanic_id") or "",
-                "melee_only": match.melee_only, "ranged_only": match.ranged_only, "range_ft": match.range_ft,
-                "includes_self": bool(re.search(r"\byou or (?:an? |another |one )?(?:ally|allies|creature)",
-                                                str((mechanic.get("activation") or {}).get("trigger") or ""), re.I)),
-                "costs": [{"resource_id": resource, "amount": amount} for resource, amount in costs],
-                "effects": effects, "numbers": action_numbers, "use_limit": mechanic.get("use_limit"), "free": False,
-                **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
-            }
-        else:
-            skipped["passive"].append(name)
-    return actions, reactions, extra_resources
-
-
 def primary_resource(owner_sheet: dict[str, Any]) -> tuple[str, int, str]:
     """(resource id, maximum, label) of the character's Path resource (CP)."""
     resource = _json(owner_sheet["ability_scores_and_statistics"].get("primary_resource")) or {}
@@ -2657,8 +2500,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                       reaction_plan: dict[str, Any] | None = None, reaction_hold: str | None = None,
                       held_weapons: list[dict[str, Any]] | None = None, granted_aspects: list[str] | None = None,
                       summon_plan: dict[str, Any] | None = None, left_behind: list[str] | None = None,
-                      attuned: list[str] | None = None, equipment: FightEquipment | None = None) -> dict[str, Any]:
+                      attuned: list[str] | None = None, equipment: FightEquipment | None = None, only_owned: bool = False) -> dict[str, Any]:
     """``equipment``: this fighter's already resolved kit when compiling a whole roster.
+    ``only_owned``: no more than what the character has, by id, and the numbers it uses them with: what an Immortal Art is made from.
     ``summon_plan``: the owner's pick of this character's creatures (combat/summons.py: {group: count, "beasts": [...]}).
     ``held_weapons``: the other fighters' weapons in the same fight ({"owner_action", "row"} from their bundles'
     "weapons"), compiled with this character's own numbers and offered only while it holds one it took."""
@@ -2785,7 +2629,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids = list(dict.fromkeys(ids))
     mechanics, item_pools = stocked(treasures, mechanics, int(numbers["pb"]))
     ids, mechanics = per_charged_item(ids, mechanics, treasures)
-    ids, mechanics = with_expressions(ids, with_picks(ids, mechanics, owner_sheet), owner_sheet)
+    as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
+    ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], int(numbers["cl"])) for key in ids if key in mechanics}}
     ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])))
     ids, mechanics = with_imprints(ids, mechanics)
@@ -2800,6 +2645,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
            or worn and (need is True or worn in ("medium", "heavy"))]
     carried = {str(item.get("item_id")) for item in (kit or {}).get("items") or []}  # "with a sling": not there without that weapon
     ids = [key for key in ids if ((mechanics.get(key) or {}).get("activation") or {}).get("requires_weapon", "") in {"", *carried}]
+    from . import immortal
+
+    # An Immortal Art is one more ability, written from its design and from the ability it is built on.
+    who = {"cl": int(numbers["cl"]), "pb": pb, "mod": int(numbers["key_mod"]), "pool": max(pools.values())}
+    if only_owned:
+        return {"mechanics": {**{key: mechanics[key] for key in ids if key in mechanics}, **immortal.held(owner_sheet, mechanics)}, "who": who, "numbers": numbers, "aspect_names": authority["aspect_names"]}
+    arts = immortal.arts(owner_sheet, mechanics, who, ids)
+    mechanics, ids = {**mechanics, **arts}, [*ids, *arts]
     owner_sheet, skill_features = compiled_skill_sheet(owner_sheet, ids, mechanics, mods, pb, diagnostics)
     stats = owner_sheet["ability_scores_and_statistics"]
     # Every other named pool the character's abilities use (owner 2026-09-26); from here on the Foundation's pool
@@ -2814,7 +2667,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .typed_reactions import compile_blocks
 
     from .forged import event_reactions
-    forged_counters = event_reactions(owner_sheet, mechanics)
+    forged_counters = event_reactions(owner_sheet, as_printed)
     mechanics = {**mechanics, **forged_counters}
     blocks = compile_blocks([*ids, *forged_counters], pb=pb, key_mod=int(numbers.get("key_mod") or 0), cl=int(numbers.get("cl") or 1),
                             saves={ability: mods.get(ability, 0) for ability in ABILITIES},
@@ -3391,7 +3244,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  # use counter (combat/journey.py reads it here, never from printed text).
                  **({"use_limit": mechanic["use_limit"]} if mechanic.get("use_limit") else {}),
                  # Typed category tags, carried for protected_power (see the option row above).
-                 **({"tags": list(mechanic["tags"])} if mechanic.get("tags") else {})}
+                 **({"tags": list(mechanic["tags"])} if mechanic.get("tags") else {}),
+                 **({"text": mechanic["text"]} if mechanic.get("text") else {})}  # an ability its owner made says itself what it does
         _target_mark(typed, mechanic)
         _printed_attack_ranges(typed, mechanic)
         built[mechanic_id] = {"action_id": action_id, "name": mechanic.get("act_name") or mechanic["name"], "economy": economy, "target_kind": target_kind,
@@ -3403,6 +3257,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # the Secondary Aspect Effects, Augments and Drawbacks applied, at its own activation and CP cost from the Path
     # pool. Each is registered as a mechanic, so weapon delivery and zones treat it like a printed talent.
     from . import forged as forged_rules
+    from .action_text import made_from
 
     forged_table = forged_rules.rules() if owner_sheet.get("forged_techniques") else None
     for technique in owner_sheet.get("forged_techniques") or []:
@@ -3416,8 +3271,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             technique_id = forged_rules.known_as(technique)
             if technique_id in forged_counters:
                 continue  # it answers an event: a paid row of its own above
-            forged_mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, mechanics, forged_table)
-            reaction = forged_rules.as_reaction(technique, forged_mechanic, mechanics) if forged_mechanic else None
+            forged_mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, as_printed, forged_table)
+            reaction = forged_rules.as_reaction(technique, forged_mechanic, as_printed) if forged_mechanic else None
             compiled = _generic_reaction(technique_id, reaction, pb=pb, numbers=numbers, primary=primary, pools=pools, diagnostics=diagnostics,
                                          powering=powering, foundation_resource=foundation_resource,
                                          option_pick=((reaction_plan or {}).get("options") or {}).get(technique_id)) if reaction else None
@@ -3435,7 +3290,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             skipped["passive"].append(name)
             continue
         technique_id = forged_rules.known_as(technique)
-        mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, mechanics, forged_table)
+        mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, as_printed, forged_table)
         if mechanic is None or not mechanic.get("effects"):
             skipped["not_typed"].append(name)
             continue
@@ -3461,7 +3316,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  "area": _aimed_area(mechanic, numbers.get("cl")),
                  "range_ft": range_ft, "source": technique_id, "typing_status": mechanic.get("typing_status"),
                  "coverage": mechanic.get("coverage"), "aspect": mechanic.get("aspect_id"),
-                 "forged_from": mechanic["forged_from"], "base_form": mechanic["base_form"]}
+                 "forged_from": mechanic["forged_from"], "base_form": mechanic["base_form"], "picture": technique.get("picture"), "made_from": made_from(technique)}
         # Preserve printed ownership/limit provenance for opaque forged action
         # IDs. This is descriptive metadata; the existing fight-use policy and
         # costs above remain authoritative. Old bundles are never recompiled.
@@ -3525,13 +3380,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                       "duration": {"kind": "instant"}, "riders": []},
                             "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": None,
                             "augment_family_name": row["name"]}))
-
-    # Immortal Arts: owner_sheet["immortal_arts"] is a list, a single dict, or null (owner 2026-09-26).
-    immortal_actions, immortal_reactions, immortal_resources = _compile_immortal_arts(
-        owner_sheet, mechanics, actor_id=actor_id, short=short, pb=pb, mods=mods, numbers=numbers, primary=primary,
-        pools=pools, potency=potency, skipped=skipped, powering=powering, choosable=choosable)
-    actions.extend(immortal_actions)
-    resources.extend(immortal_resources)
 
     # Natural weapons (e.g. Iron Fist): an attack the character always has. A "magical_strikes" row (Refined Iron
     # Fist, Heavenly Fist) makes unarmed strikes magical and may add damage types to pick from.
@@ -4071,7 +3919,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                         if isinstance(row.get("trigger_owner"), str) and row["trigger_owner"]}
     unclaimed_reactions = [row for row in generic_reactions.values() if row["feature_id"] not in claimed_triggers]
     paid_events = [row for row in blocks["passives"] if row["block"] == "on_event" and row.get("optional")]  # Auto / Ask me
-    reaction_rows = [*paid_events, *blocks["reactions"], *unclaimed_reactions, *immortal_reactions.values(),
+    reaction_rows = [*paid_events, *blocks["reactions"], *unclaimed_reactions,
                      {"feature_id": "opportunity_attack", "name": "Opportunity Attack", "block": "opportunity",
                       "resource_id": "", "action_id": opportunity.source_definition_id,
                       **({"made": made_weapons} if (made_weapons := [row.source_definition_id for row in actions if ".made." in row.source_definition_id]) else {}),
@@ -4177,6 +4025,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # subsequent rules edits must not change old saved fights' admission/replay.
     from . import concentration
 
+    bundle["texts"] = {key: art["text"] for key, art in arts.items()}  # what the abilities its owner made say of themselves
     bundle["concentration_rules"] = {"capacity": str(concentration.rules().get("capacity") or "cultivation_level"),
                                      "limits_by_cl": copy.deepcopy(concentration.rules().get("limits_by_cl") or [[1, 1]])}
     # Pure bundle transforms in registration order (journey.seal runs before

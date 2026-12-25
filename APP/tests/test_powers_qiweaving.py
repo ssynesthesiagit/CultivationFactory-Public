@@ -150,7 +150,7 @@ def test_modulations_one_a_use_and_on_forged_techniques():
     """One Modulation a use; Twin-Aspect allows two on a two-Aspect Forged Technique, Shared Cost Scripture takes 1 CP off it."""
     q = T + "qiweaving."
     forged = {"technique_id": "test.gale", "name": "Gale", "action_type": "action", "base_form": {"form_id": "burst"},
-              "primary_aspect_effect": {"talent_id": "FIRE_BASE_CONFLAGRATION"}, "secondary_aspect_effects": [{"talent_id": "AIR_BASE_WIND_LASH"}],
+              "primary_aspect_effect": {"talent_id": "FIRE_BASE_CONFLAGRATION", "talent_name": "Conflagration"}, "secondary_aspect_effects": [{"talent_id": "AIR_BASE_WIND_LASH", "talent_name": "Wind Lash"}],
               "cp_cost": {"final": 3}}
     e = duel([q + "gentle_modulation_1_cp", q + "distant_modulation_1_cp", q + "shared_cost_scripture_harmonic",
               q + "core_unweaving_control#twin_aspect_modulation", "FIRE_BASE_CONFLAGRATION", "AIR_BASE_WIND_LASH"], forged=[forged])

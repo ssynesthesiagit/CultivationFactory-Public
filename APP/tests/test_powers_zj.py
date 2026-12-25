@@ -123,10 +123,20 @@ def test_a_method_granted_by_a_hit_takes_effect(walked):
     assert any(m.target_field == "attack_mode_vs" for m in f.foe.modifiers.values()) is walked
 
 
-def test_a_reaction_strike_is_made_with_the_weapon_in_hand():
-    """Catches: Weapon-Breaking Retort striking with a bare fist while a sword is held, or answering a hit."""
-    f = Fight(parts("#weapon_breaking_retort"), cl=20, focus=1, kit=SWORD_KIT)
-    for answer, kinds in ((f.foe_hits, set()), (f.foe_misses, {"PIERCING"})):
+RETORT, SIGNATURE, ECHOES = "#weapon_breaking_retort", "#one_weapon_ten_thousand_forms", "samsara_wheel_cultivator.feature.echoes_of_former_lives"
+
+
+@pytest.mark.parametrize("own,signature,force", [([], None, set()), ([ECHOES], None, set()), ([SIGNATURE], "the sword", {"FORCE"}), ([SIGNATURE], "a spear", set())])
+def test_a_reaction_strike_is_made_with_the_weapon_in_hand(own, signature, force):
+    """Catches: Weapon-Breaking Retort striking with a bare fist while a sword is held, answering a hit, or stopping the fight for the
+    owner of a power that asks which weapon struck (a Signature Weapon's 2d8 on a Method, the Proficiency Bonus of an untrained one)."""
+    f = Fight(parts(RETORT, *own), cl=20, focus=1, kit=SWORD_KIT)
+    if signature:
+        with picking("Jian", "Breaking"):
+            typed_reactions.on_own_event(f.e, f.me, None, "initiative")
+        if signature == "a spear":
+            typed_executor.active(f.e, f.me, "signature_weapon").data["weapon"] = signature
+    for answer, kinds in ((f.foe_hits, set()), (f.foe_misses, {"PIERCING"} | force)):
         f.me.reaction_available, before = True, len(f.e.events)
         script(f.e, [15] * 9)
         answer(who=ME)

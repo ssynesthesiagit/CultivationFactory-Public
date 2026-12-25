@@ -24,7 +24,7 @@ import path_keys
 from rule_files import rule_json
 
 from . import ground_text
-from . import busy, fight_stream, journal_feed
+from . import busy, fight_stream, immortal, journal_feed
 from .history_feed import format_history_feed, concealed_condition_instances
 from .status_text import printed_rules as _rules_texts
 from .tabletop import (
@@ -2421,8 +2421,6 @@ class TabletopService:
         actors = self._roster_names(cached, engine)
         feature = str(context.get("reaction_source_id") or "").removeprefix("reaction:typed.")
         moment = str(context.get("checkpoint") or "").removeprefix("TYPED:").split("@")[0]
-        prepared = (context.get("choice_trigger") or {}).get("prepared") or {}
-        is_prepared = str(context.get("checkpoint") or "").startswith("READY:") and bool(prepared)
         # All prompts, including extension choices, share action enrichment.
         # Explicit plugin metadata identifies nested attacks rather than the outer turn.
         trigger = dict(context.get("choice_trigger") or {})
@@ -2457,7 +2455,7 @@ class TabletopService:
             (trigger.get("target_id") or "") if trigger.get("target_id") != reactor_id else "")
         asked_name = str(actors.get(_asked_id, ""))
         spec = context.get("extension_choice")
-        if spec and not is_prepared:
+        if spec:
             # A choice riding the reaction transport (Needle's Exploit, Footwork...): the options by name, not Use/Pass on a
             # raw id (e.g. choice:needle.exploit, where Use did nothing).
             trigger = dict(context.get("choice_trigger") or {})
@@ -2552,8 +2550,8 @@ class TabletopService:
         return {
             "context": {key: context.get(key) for key in ("checkpoint", "reactor_id", "reaction_source_id")},
             "reactor": actors.get(reactor_id, reactor_id),
-            "reaction": prepared.get("label") if is_prepared else "Opportunity Attack" if feature in ("opportunity_attack", "system:combat.opportunity_attack") else definitions.get(feature, feature),
-            "moment": "your prepared trigger occurred" if is_prepared else said,
+            "reaction": trigger.get("readied") or ("Opportunity Attack" if feature in ("opportunity_attack", "system:combat.opportunity_attack") else definitions.get(feature, feature)),
+            "moment": said,
             "by": actors.get(attacker_id or "", ""),
             "trigger_actor": actors.get(attacker_id or "", "") if attacker_id else "",
             "action": action,
@@ -2641,9 +2639,8 @@ class TabletopService:
         from character_creation import feature_choices
         from character_sheet.current_rules import overlay_constructed_art_display
 
-        display_sheet = overlay_constructed_art_display(_sheet)
-        library = sheet_library(display_sheet, presented, automated,
-                                {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])})
+        library = sheet_library(overlay_constructed_art_display(_sheet), presented, automated,
+                                {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])}, bundle["actor_numbers"], bundle["texts"])
         from factory_authoring.record_display import record_display
 
         typed = [(row.get("parameters") or {}).get("typed") or {} for row in rows.values()]
@@ -2831,13 +2828,11 @@ class TabletopService:
         return rows
 
     def advancement(self, project_id: str, *, primary_method_id: str = "") -> dict[str, Any]:
-        """What this character may learn now, what the table has added, and the Forge's menu."""
-        from character_creation.constructed_arts.forging_authority import (
-            load_forging_authority, realm_at_least, realm_complexity_limit, realm_for_cl, recommended_maximum_aspects)
+        """What this character may learn now, what the table has added, and what it forged itself."""
+        from character_creation.constructed_arts.forging_authority import realm_for_cl
 
         from . import table_advance, table_levelup, table_method
         from character_creation import feature_choices
-        from .factory_compiler import TYPED_AUTHORITY
         from .feature_access import display_name
 
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
@@ -2893,22 +2888,9 @@ class TabletopService:
             if reason:
                 row.update(legal=False, gm=False, reasons=[*row["reasons"], reason])
         learnable.sort(key=lambda row: (not row["legal"], row["aspect"], int(row.get("minimum_cl") or 0), row["name"] or ""))
-        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
-        authority = load_forging_authority(Path(__file__).resolve().parents[1])
         realm = realm_for_cl(have["cl"])
-        forge_rules = __import__("combat.forged", fromlist=["rules"]).rules()
-        forged_module = __import__("combat.forged", fromlist=["fit_table"])
-        known_source_ids = {part for talent in have["talents"] for part in (mechanics.get(talent) or {}).get("split_into") or [talent]}
-        for aspect_id in have["aspects"]:
-            known_source_ids.update(table_advance.base_abilities(aspect_id, mechanics))
-        sources = [{"id": source_id,
-                    "name": (by_id.get(source_id) or {}).get("display_name") or mechanics[source_id].get("name") or mechanics[source_id].get("display_name"),
-                    "aspect": names.get(mechanics[source_id].get("aspect_id"), mechanics[source_id].get("aspect_id")),
-                    "aspect_id": mechanics[source_id].get("aspect_id"),
-                    "kind": mechanics[source_id].get("kind")}
-                   for source_id in sorted(known_source_ids) if source_id in mechanics and mechanics[source_id].get("effects")]
-        # Fit is computed once here (Grow load), not per chip click: each Base Form x known talent, judged by the compiler.
-        fit = forged_module.fit_table([row["id"] for row in sources], mechanics, forge_rules)
+        forge = self._forge(project_id, sheet)
+        forged = [forge.design_of(row["technique"]) for row in saved["forged"]]
         key_choices = [{"aspect_id": aspect_id, "aspect": names.get(aspect_id, aspect_id), **choice}
                        for aspect_id in have["aspects"]
                        if (choice := body_refining_variants.key_choices(aspect_id, sheet))]
@@ -2923,7 +2905,7 @@ class TabletopService:
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
             "source_learning": [],
-            "insights": insights, "immortal_art": table_growth.art_menu(sheet),
+            "insights": insights, "immortal": self._immortal(sheet, [row["design"] for row in saved["immortal_arts"]]),
             "ability_panel": {"scores": scores, "key_ability": key_ability, "default_spread": table_advance.default_spread(key_ability),
                               "respec_bonuses": history["bonuses"],
                               "point_buy_budget": table_advance.POINT_BUY_BUDGET, "point_buy_cost": table_advance.POINT_BUY_COST,
@@ -2937,23 +2919,10 @@ class TabletopService:
                       "feature_choices": [{"index": i, "name": feature_choices.answer_label(row)}
                                           for i, row in enumerate(saved["feature_choices"])],
                       "insights": [{**row, "index": i} for i, row in enumerate(saved["insights"])],
-                      "immortal_arts": [{**row, "id": row["art"]["art_id"]} for row in saved["immortal_arts"]],
                       "aspects": [{**row, "name": names.get(row.get("id"), row.get("id"))} for row in saved["aspects"]],
-                      "talents": [{**row, "name": (by_id.get(row.get("id")) or {}).get("display_name") or row.get("id")} for row in saved["talents"]],
-                      "forged": [{"technique_id": row["technique"].get("technique_id"), "name": row["technique"].get("name"), "gm": bool(row.get("gm")), "source": row.get("source"), "cl": row.get("cl"),
-                                  "form": (row["technique"].get("base_form") or {}).get("display_name"), "cp": (row["technique"].get("cp_cost") or {}).get("final"),
-                                  "complexity": (row["technique"].get("complexity") or {}).get("final") if isinstance(row["technique"].get("complexity"), dict) else row["technique"].get("complexity")}
-                                 for row in saved["forged"]]},
-            "forge": {"available": have["cl"] >= int(authority["access"]["minimum_cl"]), "minimum_cl": int(authority["access"]["minimum_cl"]),
-                      "max_complexity": int(realm_complexity_limit(authority, realm)["maximum_complexity"]) if have["cl"] >= 5 else 0,
-                      "max_aspects": recommended_maximum_aspects(authority, realm) if have["cl"] >= 5 else 0,
-                      "known": len(have["forged"]), "limit": have["pb"],
-                      "forms": [row for row in authority["base_forms"] if row.get("starting_cp") is not None],
-                      "augments": [{**row, "legal": realm_at_least(realm, row["minimum_realm"])} for row in authority["augments"]],
-                      "drawbacks": authority["drawbacks"], "sources": sources, "fit": fit,
-                      "aspect_complexity": int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"]),
-                      "choices": {key: forge_rules["augments"][key]["choices"] if isinstance(forge_rules["augments"][key]["choices"], list)
-                                  else list(forge_rules["augments"][key]["choices"]) for key in ("minor_hindrance", "major_condition", "severe_hindrance")}},
+                      "talents": [{**row, "name": (by_id.get(row.get("id")) or {}).get("display_name") or row.get("id")} for row in saved["talents"]]},
+            "forge": {"minimum_cl": 5, "places": forge.places,
+                      "designs": [{**forge.shown(design, forged), "gm": row["gm"], "source": row["source"]} for design, row in zip(forged, saved["forged"])]},
         }
         return result
 
@@ -3261,39 +3230,39 @@ class TabletopService:
         self._save_campaign_growth(project_id, saved)
         return self.advancement(project_id)
 
-    @serialized_write
-    def immortal_art(self, project_id: str, design: dict[str, Any], *, note: str = "",
-                     proof: dict[str, Any] | None = None, save: bool = False) -> dict[str, Any]:
-        """Check a custom Art, then record its completed campaign refinement.
-        Construction inputs and source snapshots are always server-owned."""
-        from . import table_advance, table_growth
+    @staticmethod
+    def _immortal(sheet: dict[str, Any], designs: list[dict[str, Any]]) -> dict[str, Any]:
+        """The Immortal Arts of a character as the builder shows them; there are none before level 15."""
+        from creation.immortal import Workshop
+
+        if sheet["identity"]["cultivation_level"] < 15:
+            return {"places": 0, "designs": []}
+        workshop = Workshop(sheet)
+        return {"places": workshop.places, "designs": [workshop.shown(design, designs) for design in designs]}
+
+    def immortal_arts(self, project_id: str, design: dict[str, Any] | None, *, job: str = "") -> dict[str, Any]:
+        """The builder's answer: good Arts for this character, or one design with everything that may be changed about it."""
+        from creation.immortal import Workshop
+
         sheet = self.combat._factory_owner_sheet(project_id)
-        art = table_growth.construct_art(sheet, design, project_id)
-        name = str(design.get("name") or art["name"]).strip()
-        if not name or len(name) > 80:
-            raise TabletopError("TABLETOP_ART_NAME", "Give your Immortal Art a name of 1–80 characters.", 400)
-        # Use the existing combat compiler's ordinary Art path for the preview,
-        # not a second implementation of any Factor or source mechanic.
-        from .factory_compiler import compile_character
-        projected = dict(sheet)
-        projected["immortal_arts"] = [*table_growth.arts_of(sheet), {**art, "name": name, "display_name": name}]
-        bundle = compile_character(projected, actor_id=FACTORY_PREFIX + project_id)
-        result = {"art": art, "name": name,
-                  "required_research_hours": art["research_days"] * 8,
-                  "required_materials_gp": art["material_cost_gp"],
-                  "combat_note": "The fight uses the source action and supported upgrades; unautomated clauses remain for the Game Master.",
-                  "skipped": bundle.get("diagnostics", {}).get("skipped", {})}
-        if save:
-            note = table_growth.source_note(note)
-            completed = table_growth.refinement(art, proof or {})
-            saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-            if any(row["art"]["art_id"] == art["art_id"] for row in saved["immortal_arts"]):
-                raise TabletopError("TABLETOP_ART_KNOWN", "This Immortal Art is already recorded.", 409)
-            saved["immortal_arts"].append({"art": art, "name": name, "note": note,
-                                           "refinement": completed, "at": table_advance.now()})
-            self._save_campaign_growth(project_id, saved)
-            result["advancement"] = self.advancement(project_id)
-        return result
+        return Workshop(sheet).answer(design, job=job, have=immortal.designs(sheet))
+
+    @serialized_write
+    def keep_immortal_arts(self, project_id: str, designs: list[dict[str, Any]]) -> dict[str, Any]:
+        """The character's Immortal Arts from now on: what was there stays as it is, what is new or changed has to be legal."""
+        from creation.immortal import Workshop
+
+        from . import table_advance
+        workshop = Workshop(self.combat._factory_owner_sheet(project_id))
+        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
+        old = {immortal.key_of(row["design"]): row for row in saved["immortal_arts"]}
+        new = [design for design in designs if immortal.key_of(design) not in old]
+        why = [reason for design in new for reason in workshop.why_not(design)] or ["Another Immortal Art comes with the next level."] * (len(designs) > max(workshop.places, len(old)))
+        if why:
+            raise TabletopError("TABLETOP_ART_NOT_LEGAL", " ".join(why), 409)
+        saved["immortal_arts"] = [old.get(immortal.key_of(design)) or {"design": design, "note": "", "cl": workshop.who["cl"], "at": table_advance.now()} for design in designs]
+        self._save_campaign_growth(project_id, saved)
+        return self.advancement(project_id)
 
     @serialized_write
     def remove_advancement(self, project_id: str, kind: str, record_id: str) -> dict[str, Any]:
@@ -3333,16 +3302,13 @@ class TabletopService:
                 table_advance.apply(base, saved)
             self.buttons.save_advancement(project_id, saved)
             return self.advancement(project_id)
-        if kind in {"insight", "immortal_art"}:
-            if kind == "insight":
-                index = int(record_id) if record_id.isdigit() else -1
-                if not 0 <= index < len(saved["insights"]):
-                    raise TabletopError("TABLETOP_INSIGHT_UNKNOWN", "That campaign Insight entry was not found.", 404)
-                if saved["insights"][index].get("source") == "level":
-                    raise TabletopError("TABLETOP_LEVEL_GAIN", "Use Undo last level to remove a level-up Insight.", 409)
-                del saved["insights"][index]
-            else:
-                saved["immortal_arts"] = [row for row in saved["immortal_arts"] if row["art"]["art_id"] != record_id]
+        if kind == "insight":
+            index = int(record_id) if record_id.isdigit() else -1
+            if not 0 <= index < len(saved["insights"]):
+                raise TabletopError("TABLETOP_INSIGHT_UNKNOWN", "That campaign Insight entry was not found.", 404)
+            if saved["insights"][index].get("source") == "level":
+                raise TabletopError("TABLETOP_LEVEL_GAIN", "Use Undo last level to remove a level-up Insight.", 409)
+            del saved["insights"][index]
             self._save_campaign_growth(project_id, saved)
             return self.advancement(project_id)
         key = {"aspect": "aspects", "talent": "talents", "forged": "forged", "acquisition": "features"}.get(kind)
@@ -3360,39 +3326,32 @@ class TabletopService:
         return self.advancement(project_id)
 
     @serialized_write
-    def forge(self, project_id: str, design: dict[str, Any], *, gm: bool = False, save: bool = False, source: str = "campaign") -> dict[str, Any]:
-        """Build a Forged Technique from the owner's design (Cultivator's Handbook ch. 18, checked by the Forge constructor) and show
-        how it plays in combat; ``save`` adds it to the character."""
-        from app.core import FoundryError
-        from character_creation.constructed_arts.forged_technique import construct_forged_technique
-        from character_creation.constructed_arts.forging_authority import load_forging_authority
+    def forge(self, project_id: str, design: dict[str, Any] | None, *, job: str = "", gm: bool = False, save: bool = False, source: str = "campaign") -> dict[str, Any]:
+        """The builder of Forged Techniques (creation/forging.py) for a finished character: good ones to begin with, or one design and what may be
+        changed about it. ``save`` makes it, in the place of the technique it was changed from."""
+        from creation.immortal import renamed
 
-        from . import forged, table_advance
-        from .factory_compiler import TYPED_AUTHORITY
+        from . import table_advance
 
-        if not isinstance(design, dict) or not design.get("primary_talent_id") or not design.get("base_form"):
-            raise TabletopError("TABLETOP_FORGE_INCOMPLETE", "Choose a Base Form and a Primary Aspect Effect.", 400)
         sheet = self.combat._factory_owner_sheet(project_id)
-        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
-        request = table_advance.forge_request(sheet, design, self._catalog_talents(), project_id=project_id, gm=gm, mechanics=mechanics)
-        try:
-            technique = construct_forged_technique(load_forging_authority(Path(__file__).resolve().parents[1]), request, generator_version=3)
-        except FoundryError as exc:
-            raise TabletopError(exc.code, exc.message, 409) from exc
-        picks = design.get("choices") if isinstance(design.get("choices"), dict) else {}
-        technique["table_choices"] = {key: str(picks[key]) for key in ("minor_hindrance", "major_condition", "severe_hindrance") if picks.get(key)}
-        mechanic = forged.mechanic_for(technique, mechanics)
-        result = {"technique": technique, "combat": _combat_preview(mechanic)}
-        if source not in ("campaign", "manual", "jade tablet"):
-            raise TabletopError("TABLETOP_ADVANCE_SOURCE", "Choose campaign, manual, or jade tablet as the learning source.", 400)
-        if save:
-            saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
-            if not any((row.get("technique") or {}).get("technique_id") == technique["technique_id"] for row in saved["forged"]):
-                saved["forged"].append({"technique": technique, "gm": bool(gm), "source": source,
-                                        "cl": table_advance.known(sheet)["cl"], "at": table_advance.now()})
-                self.buttons.save_advancement(project_id, saved)
-            result["advancement"] = self.advancement(project_id)
-        return result
+        saved, forge = table_advance.normalized(self.buttons.get(project_id).get("advancement")), self._forge(project_id, sheet, gm=gm)
+        if not save:
+            return forge.answer(design, job=job, have=[forge.design_of(row["technique"]) for row in saved["forged"]])
+        rows = saved["forged"]
+        at = next((at for at, row in enumerate(rows) if row["technique"]["technique_id"] == design.get("technique_id")), len(rows))
+        if why := forge.why_not(design) or ["There is no place left for it."] * (at >= forge.places):
+            raise TabletopError("TABLETOP_FORGE", " ".join(why), 409)
+        technique, before = forge.built(design), [row["technique"]["technique_id"] for row in rows[at:at + 1]]
+        rows[at:at + 1] = [{"technique": technique, "gm": gm, "source": source, "cl": forge.cl, "at": table_advance.now()}]
+        for art in saved["immortal_arts"]:  # an Art raised from it follows the change
+            art["design"] = renamed(art["design"], dict.fromkeys(before, technique["technique_id"]))
+        self.buttons.save_advancement(project_id, saved)
+        return self.advancement(project_id)
+
+    def _forge(self, project_id: str, sheet: dict[str, Any], *, gm: bool = False) -> Any:
+        from creation.forging import smithy
+
+        return smithy(sheet, self._catalog_talents(), FACTORY_PREFIX + project_id, gm=gm)
 
     # ------------------------------------------------------------ notes (owner 2026-10-17)
     # Free-text notes the player or GM keeps on a character. They sit in the character's table record beside its
@@ -3599,68 +3558,3 @@ class TabletopService:
         pools = [str(name).lower() for name in powering.get("pools") or []]
         choosable = {action_id: pools for action_id in (powering.get("choices") or {})}
         return self.buttons.save_powering(project_id, document, choosable)
-
-
-def _combat_preview(mechanic: dict[str, Any] | None) -> dict[str, Any] | None:
-    """How a Forged Technique plays in combat (combat/forged.py), in words for the Forge panel."""
-    if not mechanic:
-        return None
-    from .display_values import type_choice
-
-    def says(effects: list[Any], depth: int = 0) -> list[str]:
-        out: list[str] = []
-        for effect in effects or []:
-            if not isinstance(effect, dict):
-                continue
-            kind = effect.get("type")
-            if kind == "attack":
-                out.append(f"{'weapon' if effect.get('attack_kind') == 'weapon' else 'technique'} attack; on a hit: " + "; ".join(says(effect.get("on_hit"), depth + 1)))
-            elif kind == "save":
-                fail = "; ".join(says(effect.get("on_fail"), depth + 1)) or "no effect"
-                success = "; ".join(says(effect.get("on_success"), depth + 1))
-                out.append(f"{str(effect.get('ability') or '').upper()} save: fail: {fail}" + (f"; success: {success}" if success else ""))
-            elif kind in ("damage", "extra_damage"):
-                dice = effect.get("dice") or {}
-                amount = f"{dice.get('count')}d{dice.get('sides')}" if dice.get("count") else str(effect.get("formula") or effect.get("flat") or "")
-                who = " to you" if effect.get("applies_to") == "self" else ""
-                out.append(f"{amount} {type_choice(effect.get('damage_types'))} damage{who}".strip())
-            elif kind == "half_damage":
-                out.append("half damage")
-            elif kind == "condition":
-                out.append(str(effect.get("condition") or "condition").replace("_", " ") + (" (repeats the save)" if effect.get("repeat_save") else ""))
-            elif kind == "forced_movement":
-                out.append(f"pushed {effect.get('distance_ft')} ft")
-            elif kind == "movement":
-                out.append(f"you move {effect.get('distance_ft')} ft" + (" without provoking" if effect.get("no_opportunity_attacks") else ""))
-            elif kind == "temp_hp":
-                out.append(f"temporary HP ({effect.get('formula')})")
-            elif kind == "resistance":
-                out.append(f"Resistance to {' and '.join(effect.get('damage_types') or [])}")
-            elif kind == "speed":
-                out.append(f"Speed {effect.get('flat')} ft")
-            elif kind in ("suppress_resistance", "ignore_resistance"):
-                out.append("ignores Resistance")
-            elif kind:
-                out.append(str(kind).replace("_", " "))
-        return out
-
-    area = mechanic.get("area") or {}
-    reach = mechanic.get("range") or {}
-    duration = mechanic.get("duration") or {}
-    gm_lines = [str(row) for row in mechanic.get("riders") or [] if str(row).strip()]
-    text_lines = [str(row) for row in mechanic.get("description") or [] if str(row).strip()]
-    if not gm_lines and not text_lines and mechanic.get("coverage") in ("CORE_WITH_RIDERS", "RIDERS_ONLY"):
-        # Stored rider/description prose is gone (OLDDATATEXT3D): the GM
-        # clause and preview text read the mechanic's Bible entry instead.
-        from .status_text import printed_rules
-
-        printed = str(printed_rules().get(str(mechanic.get("mechanic_id") or "")) or "").strip()
-        if printed:
-            gm_lines = [printed]
-            text_lines = [printed]
-    return {"form": mechanic.get("base_form"), "economy": (mechanic.get("activation") or {}).get("economy"),
-            "range": "self" if reach.get("kind") == "self" else f"{reach.get('feet')} ft" if reach.get("feet") else None,
-            "area": f"{area.get('size_ft')}-ft {area.get('shape')}" if area else None,
-            "duration": ("Concentration, " if duration.get("concentration") else "") + f"{duration.get('amount') or ''} {duration.get('kind') or 'instant'}".strip(),
-            "effects": says(mechanic.get("effects") or []), "gm": gm_lines,
-            "text": text_lines}

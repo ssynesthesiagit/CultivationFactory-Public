@@ -31,7 +31,7 @@ class Dice:
     def pick(self, walk: Any, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> list[str]:
         """``needs`` different options for this slot, the fitting ones more often."""
         if optional:
-            needs = {"forged": max(0, self.forged(walk.level) - walk.made["forged"]), "wielded": 0, "second_path": 0}.get(name, 1)
+            needs = 0 if name in ("wielded", "second_path") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -61,8 +61,8 @@ class Dice:
         return 4.0 ** numbers(walk.wanted.get("scores", [])).get(option["id"], 0)
 
     def _method(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        """A Narrow Channel takes a low level's whole Resonance."""
-        return 0.0 if option["line"].startswith("Narrow Channel") and walk.level < 5 and "spirit" in str(walk.have["paths"]) else 1.0
+        """A Narrow Channel takes a low level's whole pool."""
+        return 1e-6 if option["narrow"] and walk.level < 5 else 1.0
 
     def _aspect(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """The Aspects the Subpaths print beside those the character has, the main one above all."""
@@ -112,7 +112,7 @@ class Dice:
 
     def _kit(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         if option.get("line") and ":" in name:
-            return 1.5 ** (self.hand(walk, option["line"]) - 10)
+            return 1.5 ** (self.hand(walk, option["line"]) - 10) * (1.0 if option["name"] not in walk.armed or "Light" in option["line"] else 1e-6)
         return float(option["id"] != "option_b")
 
     def _treasure_weapon(self, walk: Any, name: str, option: dict[str, Any]) -> float:
@@ -123,18 +123,11 @@ class Dice:
         """Whether an art is one of the character's first Aspect."""
         return option["group"] == walk.menus.names.get(walk.choices.get("aspect", [""])[0])
 
-    def _forged(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        return (5.0 if option["does"] == "Attack" else 1.0) * (4.0 if self.main(walk, option) else 1.0)
-
     def _foundation_stage(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 0.01 if option["id"] == "Unstable" else 1.0  # an unstable Foundation gives none of its features
 
     def _pick(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 100.0 if option["id"].upper() in {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]} else 1.0
-
-    def _immortal(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        known = f"tianxia.aspect.{option['id'].split('|')[1].rsplit('.', 1)[1]}"
-        return 50.0 if known in walk.choices["aspect"] else 10.0 if known in walk.have["aspects"] else 0.1
 
     def graded(self, walk: Any, option: dict[str, Any]) -> float:
         """The finer treasures more often, those made for the character's Aspects, and what mortals make as seldom as other goods for copper."""

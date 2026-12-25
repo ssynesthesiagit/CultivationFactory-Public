@@ -166,12 +166,13 @@ def test_grow_respec_renders_base_earned_and_final_scores_and_cap(tmp_path):
     script = """
       const assert = require('node:assert/strict');
       const fs = require('node:fs');
-      const source = fs.readFileSync(process.argv[1], 'utf8');
       // Preserve the complete planning response without an OS argument-size limit.
       const data = JSON.parse(fs.readFileSync(0, "utf8"));
       const handlers = {};
       let rendered = [];
-      const root = {addEventListener: (kind, fn) => handlers[kind] = fn,
+      const element = () => ({dataset: {}, classList: {add() {}, remove() {}}, addEventListener() {}, setAttribute() {}, append() {}, replaceChildren() {}, contains: () => false});
+      globalThis.document = {createElement: element};
+      const root = {addEventListener: (kind, fn) => handlers[kind] = fn, before() {},
         replaceChildren: (...nodes) => rendered = nodes};
       // Production has a real grow-abilities element after the first render, so a
       // mode click patches only that block (renderAbilities -> replaceWith). Mirror
@@ -182,7 +183,7 @@ def test_grow_respec_renders_base_earned_and_final_scores_and_cap(tmp_path):
       const text = node => node == null ? '' : typeof node === 'object'
         ? (node.children || []).map(text).join('') : String(node);
       (async () => {
-        const grow = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+        const grow = await import(process.argv[1]);
         grow.initGrow({h, $: id => id === 'grow-root' ? root : id === 'grow-abilities' ? abilityStandIn : null,
           fetchJson: async () => data, projectId: () => 'synthetic'});
         await grow.loadGrow();

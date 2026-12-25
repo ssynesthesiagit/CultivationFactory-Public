@@ -14,6 +14,7 @@ from . import senses
 from .candidate_knowledge import active, perceived_ids, target_allowed
 from .gate2_runtime_models import Position
 from .read_queries import pure, memo, invariant_query, read_frame
+from .shot_geometry import sight_action
 from .space import point
 from .stealth import hidden
 
@@ -48,14 +49,9 @@ def can_see(engine: Any, viewer: Any, target: Any) -> bool:
     # Sight depends on both squares, not only on who is looking and who is seen:
     # a route query projects one creature object across many positions inside
     # one read-only frame. Retain the queried objects too, so a short-lived
-    # projected actor's identity cannot be recycled for another footprint. A
-    # scoped plug-in sight route can be action-specific (senses.perceives), so
-    # the owning action is an input as well.
-    frame = getattr(engine, '_shot_geometry', None)
-    sight_action = (str(frame['action'].source_definition_id)
-                    if frame and frame.get('actor_id') == viewer.entity_id else None)
+    # projected actor's identity cannot be recycled for another footprint.
     return memo(engine, ('can_see', permitted, id(viewer), point(viewer.position),
-                         id(target), point(target.position), sight_action),
+                         id(target), point(target.position), sight_action(engine, viewer)),
                 lambda: (viewer, target, viewer.entity_id == target.entity_id or
                          senses.perceives(engine, viewer, target, locate_concealed=True)))[2]
 

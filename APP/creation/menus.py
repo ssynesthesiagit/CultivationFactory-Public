@@ -8,13 +8,10 @@ from itertools import permutations
 from typing import Any
 
 import path_keys
-from app.core import FoundryError
-from character_creation.constructed_arts.forged_technique import _action_type, validate_forged_design
-from character_creation.constructed_arts.forging_authority import load_forging_authority
 from character_creation.starting_proficiency_authority import build_starting_proficiency_choice_contract
 from combat.factory_compiler import TYPED_AUTHORITY
-from combat import summons, table_growth
-from combat.table_advance import base_abilities
+from combat import summons
+from combat.table_advance import base_abilities, base_ability_index
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
@@ -72,6 +69,13 @@ def line(text: str, limit: int = 170) -> str:
     return first if len(first) <= limit else first[:limit].rsplit(" ", 1)[0] + "…"
 
 
+def pool_words(text: str) -> str:
+    """What a Method does to the pool, without the printed short forms."""
+    for short, words in (("max Path resource", "your pool"), ("+PB", "PB"), ("–", "minus "), ("2 × PB", "twice PB"), ("3 × PB", "three times PB"), ("PB", "your Proficiency Bonus")):
+        text = text.replace(short, words)
+    return text
+
+
 def weapon_line(row: dict[str, Any]) -> str:
     return f"{row['damage']}. {row['properties'] or 'No properties'}." if row.get("damage") else ""
 
@@ -80,7 +84,7 @@ def kit_label(menu: dict[str, Any], before: list[str]) -> str:
     """What a choice of a printed kit is about, where the page itself does not say."""
     kinds, names = {row.get("category") for row in menu["items"]}, {name.split(" (")[0] for name in menu["options"]}
     if "weapon" in kinds:
-        return ("A second weapon" if any("weapon" in label for label in before) else "A weapon") + (" or a shield" if "shield" in kinds else "")
+        return ("A weapon", "A second weapon", "A third weapon", "A fourth weapon")[sum("weapon" in label for label in before)] + (" or a shield" if "shield" in kinds else "")
     return names.pop() if len(names) == 1 else "Choose one"
 
 
@@ -91,13 +95,13 @@ def insight_text(record: dict[str, Any]) -> str:
         return text
     source = record["source_reference"]
     row = (ROOT / source["path"]).read_text(encoding="utf-8").splitlines()[source["line"] - 1]
-    return row.partition(":* ")[2]
+    return re.split(r":\*+ ", row, maxsplit=1)[1]
 
 
 def insight_line(record: dict[str, Any]) -> str:
     """The first sentence that says what an Insight does, past its prerequisite and score rise."""
     parts = [part for part in insight_text(record).split("\n\n")
-             if not re.match(r"\*\*(Prerequisite|Ability Bonus|Ability Increase|Source CL|Repeatable)\b", part)]
+             if not re.match(r"\W*(Prerequisite|Requires|CP are|Cultivation points are|Ability Bonus|Ability Increase|Source CL|Repeatable)\b", part)]
     return line(" ".join(parts))
 
 
@@ -174,8 +178,10 @@ class Menus:
         self.methods = []
         for key, row in authority.methods.items():
             taught = [COMPACT_TO_CANONICAL[grant["path_id"]] for grant in row["explicit_ap_grants"] if grant["grants_attainment_points"]]
-            shape = row["source_text"]
-            self.methods.append({"id": key, "name": row["name"], "line": line(shape["resource_shape"]) + f". {plain(row['acquisition']['access_tier'])}.", "paths": taught})
+            shapes = row["per_path_resource_profiles"]
+            words = ". ".join((f"{shape['resource_name']}: " if len(shapes) > 1 else "") + pool_words(line(shape["source_text"])) for shape in shapes)
+            self.methods.append({"id": key, "name": row["name"], "line": f"{words}. {plain(row['acquisition']['access_tier'])}.", "paths": taught,
+                                 "narrow": any(shape["delta_proficiency_bonus_units"] < 0 for shape in shapes)})
         self.aspects = [{**row, "line": core_loops().get(row["name"]) or row["line"], "group": self._aspect_group(row["id"])} for row in options("aspect")]
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
         self.backgrounds = []
@@ -307,47 +313,6 @@ class Menus:
     def foundations(self) -> list[dict[str, Any]]:
         return [{"id": key, "name": row["display_name"], "line": line(fm.foundation_summary(row)), "group": row.get("grade") or ""} for key, row in fm.verified_foundation_records().items()]
 
-    @cached_property
-    def forms(self) -> list[dict[str, Any]]:
-        """The Base Forms of a Forged Technique; the Ritual has no fixed cost and is worked out in play."""
-        return [{"id": row["form_id"], "name": row["display_name"], "line": f"{row['use']}. Costs {row['starting_cp']}.", "cost": row["starting_cp"]}
-                for row in load_forging_authority(ROOT)["base_forms"] if row["starting_cp"] is not None]
-
-    @lru_cache(maxsize=None)
-    def forge_forms(self, effect_id: str) -> list[str]:
-        """The Base Forms that can carry this effect."""
-        def carries(form: dict[str, Any]) -> bool:
-            try:
-                return bool(validate_forged_design({
-                    "name": "", "base_form": {"form_id": form["id"], "display_name": form["name"]}, "primary_aspect_effect": {"talent_id": effect_id},
-                    "secondary_aspect_effects": [], "augments": [], "drawbacks": [], "cp_cost": {"final": form["cost"]}, "action_type": _action_type(form["id"], set())}))
-            except FoundryError:
-                return False
-        return [form["id"] for form in self.forms if carries(form)]
-
-    @lru_cache(maxsize=None)
-    def forge_effect(self, effect_id: str) -> dict[str, Any] | None:
-        row = rule_json(TYPED_AUTHORITY)["mechanics"].get(effect_id) or {}
-        if not row.get("effects") or not self.forge_forms(effect_id):
-            return None
-        known = self.talents.get(effect_id)
-        return {"id": effect_id, "name": known["option"]["name"] if known else row.get("name") or row["display_name"], "line": known["option"]["line"] if known else "",
-                "group": self.names[row["aspect_id"]], "does": purpose(effect_id, "")}
-
-    def forge_effects(self, talents: set[str], aspects: set[str]) -> list[dict[str, Any]]:
-        """The known arts and base abilities a Forged Technique can be built on."""
-        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
-        ids = {part for key in talents for part in (mechanics.get(key) or {}).get("split_into") or [key]}
-        ids.update(key for aspect_id in aspects for key in base_abilities(aspect_id, mechanics))
-        return sorted(filter(None, map(self.forge_effect, ids)), key=lambda row: (row["group"], row["name"]))
-
-    @lru_cache(maxsize=None)
-    def immortal_arts(self, paths: tuple[str, ...], cl: int) -> list[dict[str, Any]]:
-        """Each Path action a Dao Divinity can raise today."""
-        return [
-            {"id": f"{source['record_id']}|{dao['aspect_id']}|{factor['factor_id']}", "name": f"{dao['display_name']}: {source['display_name']}", "line": line(factor["mechanical_chassis"]), "group": dao["display_name"]}
-            for path_id in paths for source in table_growth.native_sources(path_id, cl) for dao in table_growth.art_authority()["aspects"]
-            for factor in dao["factors"] if factor["factor_id"] in source["supported_factor_ids"]]
 
     def text(self, record_id: str) -> dict[str, str]:
         record = self.rules.records.get(record_id) or {}
@@ -357,6 +322,12 @@ class Menus:
         shown = record_display(record_id)
         if shown:
             return {"name": record.get("display_name") or shown["title"], "text": shown["text"], "html": shown["html"]}
+        if record_id in fm.verified_foundation_records():
+            section = fm.foundation_bible_section(fm.verified_foundation_records()[record_id]).text
+            return {"name": self.names[record_id], "text": section.split("\n", 1)[1].split("### Compatibility")[0]}
+        if record_id.startswith("tianxia.aspect."):
+            taught = [self.text(key) for key in dict.fromkeys(each.split("#")[0] for each in base_ability_index().get(record_id, []))]
+            return {"name": self.names[record_id], "text": "\n\n".join(["It teaches you at once:", *(f"### {each['name']}\n{each['text']}" for each in taught)])}
         if record_id in self.rules.authority.methods:
             method = self.rules.authority.methods[record_id]
             return {"name": method["name"], "text": method["source_text"]["description"]}
@@ -364,10 +335,5 @@ class Menus:
             return {"name": self.names[record_id], "text": insight_text(self.insights[record_id]["record"])}
         if record_id in self.treasures:
             return {"name": self.treasures[record_id]["name"], "text": self.treasures[record_id].get("text") or self.treasures[record_id]["property_text"]}
-        if record_id.count("|") == 2:
-            source_id, dao_id, factor_id = record_id.split("|")
-            dao = next(row for row in table_growth.art_authority()["aspects"] if row["aspect_id"] == dao_id)
-            factor = next(row for row in dao["factors"] if row["factor_id"] == factor_id)
-            return {"name": f"{dao['display_name']}: {factor['display_name']}", "text": f"{factor['mechanical_chassis']}\n\n{self.text(source_id)['text']}"}
         return {"name": record.get("display_name") or "", "text": (record.get("display_projection") or {}).get("full_description") or record.get("summary") or ""}
 

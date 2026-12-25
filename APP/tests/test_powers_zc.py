@@ -48,9 +48,9 @@ def test_convergence_gives_two_free_techniques_of_different_aspects():
     assert not buttons(f, "(free)")
 
 
-@pytest.mark.parametrize("cl, regained", [(12, 3), (19, 0)])
+@pytest.mark.parametrize("cl, regained", [(12, 3), (19, 0), (None, 0)])
 def test_a_rebuilt_creature_ignores_only_weaker_cp_seals(cl, regained):
-    """An immunity below a CL also covers "regains no CP"."""
+    """An immunity below a CL also covers "regains no CP"; a seal that names no CL is not known to be weaker, and holds."""
     f = fight("meridian_physician", "heaven_returning_nine_needles")
     f.me_uses("Heaven-Returning Nine Needles: Return the Living", ALLY)
     seal(f, f.ally, cl)

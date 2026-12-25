@@ -521,7 +521,8 @@ def enabled_variant(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
     mode = (getattr(engine, "typed_control_modes", {}) or {}).get(actor.entity_id)
     if mode not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
         return None  # No recorded human seat: preserve legacy engine/AI catalogs.
-    for group in variant_modifiers(action, modifier_index(engine.action_catalog.values())):
+    from .catalog_queries import catalog_fact
+    for group in variant_modifiers(action, catalog_fact(engine, "modifier_index", lambda catalog: modifier_index(catalog.values()))):
         saved = chosen(actor, _item_family(parent_id), group)
         if not saved["on"] and not (group.get("legacy_paid") and not saved.get("family")):
             return False

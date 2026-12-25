@@ -82,13 +82,6 @@
       "section_sha256": "aab7aae5135782e3a26456252e913709573b4b4ff4b3ea0fa55789073c068a65",
       "text": "### CL 2 — Soul Gaze\n**Action** | **Range:** 60 ft | **Cost:** 1 Resonance\nInspect one creature you can see (or any Resonance Marked creature within 60 ft not behind total spiritual concealment) to learn:\n- Current and maximum HP; creature type and Path; relative CL/Source CL; Damage Resistances, Immunities, and Vulnerabilities; surface emotion; and any active curses, possession, Heart Demons, dream intrusion, memory tampering, Spirit Scars, or sustaining Bonds/Anchors. *(Protected secrets require a Cultivation Check contest.)*"
     },
-    "16": {
-      "line_start": 16,
-      "line_end": 26,
-      "source_file_sha256": "2c42b5e66d19d1dd8f244c420fe004474dfcdad36dc9947379dbe6128ead3de4",
-      "section_sha256": "0dc217c8bcdded41164fc8282c188f77e72aa7cec3b162d8ed106cc760723f20",
-      "text": "## Core Spirit Awakening Concepts\n\n- **Soul Anchor:** The spiritual root keeping your awakened soul coherent (a vow, ancestor, shrine, memory, mirror, grief, true name, or bonded spirit). Serves as a legal focus for Spirit Awakening arts; ordinary damage cannot destroy it.\n- **Resonance Mark:** An invisible imprint left on a target's soul lasting until the end of your next turn (max one of your marks per creature). While marked within 60 feet, you sense the mark's presence (though not an exact square through Total Cover).\n- **Spiritual Pressure:** Short-lived soul authority lasting until the start of your next turn (one ordinary pressure per target at a time; immunity to Charmed/Frightened does not block it). Whenever a feature applies ordinary Spiritual Pressure, pick one:\n  1. **Heavy Soul:** Speed reduced by **10 feet**.\n  2. **Stilled Intent:** Cannot take **Reactions**.\n  3. **Shaken Purpose:** **Disadvantage** on its next attack roll.\n  4. **Opened Spirit:** **Disadvantage** on its next INT, WIS, or CHA save against your Spirit Awakening feature.\n  5. **Repelled Heart:** Cannot willingly move closer to you.\n  6. **Revealed Disturbance:** Learn its surface emotion and whether it suffers from possession, spiritual curses, dream intrusion, memory tampering, or your Resonance Mark."
-    },
     "84": {
       "line_start": 84,
       "line_end": 88,
@@ -3011,20 +3004,6 @@
       "c1a_record_ids": [
         "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch"
       ]
-    },
-    "23501": {
-      "line_start": 23501,
-      "line_end": 23577,
-      "source_file_sha256": "1b99a24a29e73a100e5989ff2d90d00bfb2d7486e5d6e3a9a34995dbc913fb86",
-      "section_sha256": "54558b914af0c5c79f3fb164a1ea0ffc7bcb34ba4b521bdb08ab0aab08c2f589",
-      "text": "#### CL14 — Divide Heaven and Earth\n\n**Action**  \n**Range:** 90 feet  \n**Area:** A plane up to 60 feet long, 30 feet high, and 1 inch thick  \n**Duration:** 1 minute  \n**Concentration:** Required  \n**Cost:** 6 Qi\n\nCreate a visible or invisible conceptual division.\n\nChoose one relation that cannot cross the division.\n\n##### Division of Passage\n\nCreatures and objects cannot physically cross.\n\nA creature attempting to cross makes a Strength or Charisma saving throw.\n\n- On failure, its movement ends in the nearest legal space.\n- On success, it crosses but takes `4d8` Force damage.\n\n##### Division of Qi\n\nCultivation techniques, Cultivation Point transfer, Remote Technique Origin, Domain Armament control, and active Qi tethers cannot cross.\n\nA technique whose Source CL equals or exceeds yours may cross after its user succeeds on a Cultivation Check against your save DC.\n\n##### Division of Sight\n\nVision, Truesight, visual divination, and line-of-sight targeting cannot cross.\n\nBlindsight, Tremorsense, or another sense crosses only when its physical medium remains connected around the division.\n\n##### Division of Sound\n\nSound, audible commands, audible techniques, and sound-based communication cannot cross.\n\nThunder damage can cross only if its Source Rule does not require sound transmission and its Source CL equals or exceeds yours.\n\n##### Division of Space\n\nTeleportation, portals, phasing, pocket-space access, summoning, and planar movement cannot cross.\n\nEqual/higher Secret or spatial authority requires a Cultivation Check against your save DC.\n\n##### Division of Healing\n\nHealing, Temporary Hit Points, condition removal, Cultivation Point restoration, and restorative tethers cannot cross.\n\nSelf-healing on either side remains functional.\n\n##### Division of Command\n\nCompanion commands, Formation control, Domain Armament commands, possession control, and summoned-asset orders cannot cross.\n\nAssets retain their last legal instruction or default behavior.\n\n##### Division of Cause and Effect\n\nA hostile or beneficial effect originating on one side cannot affect a target on the other side, even when its physical projectile or visual manifestation crosses.\n\nThis is the most demanding form.\n\n- Increase its Qi cost by 2.\n- A Source CL equal or higher may contest with a Cultivation Check each activation.\n- Secret, Karma, Fate, Samsara, and conceptual effects are not automatically blocked; they contest normally.\n\n##### Move the Division\n\nOnce during each of your turns, move or rotate the plane up to 10 feet without using an action.\n\nIt cannot pass through a creature. A creature in the new space chooses the nearest legal side.\n\n##### Severed Crossing\n\nA creature that forcibly crosses after succeeding on a save gains 1 Severance Mark."
-    },
-    "23221": {
-      "line_start": 23221,
-      "line_end": 23230,
-      "source_file_sha256": "1b99a24a29e73a100e5989ff2d90d00bfb2d7486e5d6e3a9a34995dbc913fb86",
-      "section_sha256": "51c855c23365d1349804817d147686d1da7ec7b4194e2f4a6e1f585332d3cef3",
-      "text": "#### Severance Marks\n\nSeveral features apply **Severance Marks**.\n\n- A target may bear up to 3 Severance Marks from you.\n- Marks last until the scene ends unless a feature states otherwise.\n- A marked target’s important active relationships appear as visible lines, seams, knots, or edges to you.\n- You have Advantage on Cultivation Checks made to identify the target’s Anchors, tethers, command links, attunements, possession links, and cultivation origins.\n\nA Severance Mark can be removed by equal/higher conceptual repair, restoration, Name, Karma, Fate, Samsara, Void, or Secret authority."
     }
   },
   "authority/bible/02_aspects_of_the_dao/25_fire.md": {
@@ -3131,52 +3110,6 @@
       "packet_record_ids": [
         "tianxia.talent.sword.severing_flying_formations_sword_step#sword_qi_step"
       ]
-    }
-  },
-  "authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md": {
-    "870": {
-      "line_start": 870,
-      "line_end": 885,
-      "source_file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
-      "section_sha256": "4e308625e31056e8a1b5af60796454de1c7d53809d2ba776d4d7e8e6e8395040",
-      "text": "#### CL6 - Marrow Regeneration\n\n**Bonus Action**  \n**Cost:** 2 Stamina  \n**Limit:** Once per turn\n\nRegain `2d10 + your Body Refining key ability modifier` Hit Points, increasing to `3d10 + your Body Refining key ability modifier` at CL14.\n\nAfter healing, choose one:\n\n- End one Bleeding state affecting you whose Source CL is no higher than yours.\n- End one temporary Speed reduction caused by a physical injury whose Source CL is no higher than yours.\n- Repeat a saving throw against Poisoned with Advantage.\n- Repeat a saving throw against Paralyzed or Restrained when caused by a broken bone, crushed limb, physical binding, or bodily deformation.\n\nMarrow Regeneration cannot restore a destroyed Foundation, remove a Hidden Injury, or repair soul or identity damage."
-    },
-    "887": {
-      "line_start": 887,
-      "line_end": 916,
-      "source_file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
-      "section_sha256": "f4ab549a947025be5ef30be082b79cd27d9c50188c24678520d398a19269987a",
-      "text": "#### CL10 - Bone Guard Manifestation\n\n**Action**  \n**Range:** An unoccupied space within 30 feet  \n**Duration:** 1 minute  \n**Cost:** 5 Stamina\n\nManifest one Bone Guard. You may maintain only one at a time.\n\n##### Bone Guard Statistics\n\n- **Size:** Medium\n- **AC:** `14 + Proficiency Bonus`\n- **Hit Points:** `5 x your CL`\n- **Speed:** 30 feet\n- **Saving Throws:** Uses your saving-throw modifiers\n- **Immunities:** Poison damage, Poisoned\n- **Cultivation Level:** Your CL\n\n##### Bone Strike\n\n**Melee Cultivation Attack:** Uses your Cultivation Attack Modifier; reach 5 feet; hit `2d8 + your Body Refining key ability modifier` Piercing or Bludgeoning damage.\n\n##### Guard the Sovereign\n\n**Reaction:** When you or an ally within 5 feet of the Bone Guard is targeted by an attack, impose Disadvantage on that attack roll.\n\nThe Bone Guard acts immediately after your turn. As a Bonus Action, command it to Attack, Dash, Disengage, Dodge, Help, Move, or Guard one creature or doorway. Without a command, it takes Dodge and remains within 30 feet of you if possible.\n\nIt disappears at 0 Hit Points, when the duration ends, or when you create another."
-    },
-    "458": {
-      "line_start": 458,
-      "line_end": 474,
-      "source_file_sha256": "38ec039daea339288fa1d9794c02d8c44e1eed7eb5dfb469ac2aea4da429f6ae",
-      "section_sha256": "5971a237f868e376dd6fc33fb70c42bc31a702d86813ae0006527681933c00a7",
-      "text": "#### CL14 - Eye of the Mantis\n\n**Bonus Action**  \n**Range:** 60 feet  \n**Duration:** 1 minute  \n**Cost:** 3 Stamina  \n**Target:** One creature you can see\n\nLearn its current and maximum Hit Points, Armor Class, damage Resistances, damage Immunities, whether it is maintaining Concentration, its active physical conditions, and whether Strength, Dexterity, or Constitution is its lowest physical saving throw.\n\nFor the duration:\n\n- Gain Advantage on the first attack roll you make against it during each turn.\n- Gain Advantage on attempts to Grapple it.\n- It has Disadvantage on the first saving throw it makes against Joint Lock during each of your turns.\n\nThe feature ends if the target is more than 1 mile from you."
-    }
-  },
-  "authority/bible/03_paths_and_subpaths/03_spirit_awakening_traditions.md": {
-    "60": {
-      "line_start": 60,
-      "line_end": 78,
-      "source_file_sha256": "03ae104b25e3bb6ebb7056d20ad57e73e0331307b026d8266470a1411b80b62e",
-      "section_sha256": "ec4a040bdb12cb53af623b14ad6a4b35bee3fdffc1713577ea2e3cca991fdd01",
-      "text": "### CL6 — Unreality Bites Back\n\nYour dream-work resists being dismissed as “only an illusion.”\n\n**Reaction**  \n**Trigger:** A creature within 60 feet succeeds on a check or saving throw made specifically to disbelieve, pierce, escape, suppress, or end one of your dream, illusion, emotional unreality, or Dreamweaver effects.  \n**Cost:** 2 Resonance\n\nThe creature makes a Wisdom saving throw.\n\n**Failed Save:** It takes `3d10` Psychic damage, becomes Resonance Marked by you, and suffers one ordinary Spiritual Pressure effect. You may also create or refresh a Dream Thread on it.\n\n**Successful Save:** It takes half damage and you may create a Dream Thread on it, but it still succeeds against the original effect.\n\nUnreality Bites Back never reverses the triggering success by itself. It punishes spiritual certainty and creates later access.\n\n#### Dream-Thread Passage\n\nAs a Bonus Action, spend 1 Resonance and choose one creature bearing your Dream Thread within 60 feet. Until the end of your turn, you may perceive that creature through ordinary darkness, invisibility, and non-total visual concealment. This does not cross total cover or defeat equal- or higher-Source-CL spiritual concealment without a Cultivation Check."
-    },
-    "19": {
-      "line_start": 19,
-      "line_end": 31,
-      "source_file_sha256": "03ae104b25e3bb6ebb7056d20ad57e73e0331307b026d8266470a1411b80b62e",
-      "section_sha256": "2f9b49b3f50383614904b3a682c1b29f0f1dd46b6aa9382b8eb3993e62caf613",
-      "text": "### Dream Threads\n\nSeveral Dreamweaver features create **Dream Threads**.\n\n- You can maintain a number of Dream Threads equal to your Proficiency Bonus.\n- Each Thread is attached to one creature, dream zone, illusion, or dream object created by you.\n- A creature can bear only one of your Dream Threads at a time.\n- A Thread lasts for the scene, until you dismiss it, or until its attached Source is destroyed or leaves the plane.\n- A Thread is a spiritual state, not a condition, curse, Resonance Mark, or physical object.\n- You know which of your Threads remain, but a Thread does not reveal a hidden creature’s exact location.\n- A creature can attempt to remove its Thread through the **Dream-Confrontation procedure** in the Procedure Addendum. The procedure is performed as part of a Short Rest or Long Rest and requires at least 10 uninterrupted minutes of sleep, meditation, lucid-dream treatment, or spiritual care. It uses a Wisdom or Charisma saving throw against your Cultivation Save DC, chosen by the affected creature, and permits one attempt during that rest unless a separate Source Rule grants another attempt. Ordinary sleep alone does not remove a Thread.\n\nWhen you would create a Thread beyond your maximum, choose one of your existing Threads to end."
-    },
-    "13": {
-      "line_start": 13,
-      "line_end": 13,
-      "source_file_sha256": "03ae104b25e3bb6ebb7056d20ad57e73e0331307b026d8266470a1411b80b62e",
-      "section_sha256": "47fb0ea7bd720bc8f4f8499197655de222a099d85608c8d3b7df5f05574aff75",
-      "text": "**Cultivation boundary:** Dreamweaver alters what a soul accepts as presently real. It does not rewrite actual history, steal Fate’s authority, permanently replace memory without an explicit higher-authority technique, or automatically affect mindless or dreamless entities."
     }
   }
 }

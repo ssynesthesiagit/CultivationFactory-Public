@@ -918,7 +918,7 @@ class Gate2Engine:
         engine leaves its saved state and journal untouched.
         """
         from . import terrain_patches
-        from .prepared_actions import install_regain
+        from .prepared_actions import install_ready, install_regain
         from . import action_text as escape_options
         from .terrain_occlusion import bind_roofs
         from . import typed_executor as restraint_riders
@@ -929,6 +929,7 @@ class Gate2Engine:
         object_interaction.install_doors(self)
         escape_options._install(self)
         install_regain(self)
+        install_ready(self)
         sync_walls(self)
         restraint_riders.escape_action(self)
         bind_roofs(self.grid, self.battlefield_document or {})
@@ -1255,6 +1256,8 @@ class Gate2Engine:
         init_rows: list[tuple[int, int, int, str]] = []
         initiative_rolls: list[RollRecord] = []
         from .event_filters import in_place
+        from .fight_setup import surprise
+        slow = surprise(self, actors)
         quick: set[str] = set()
         bonus = dict.fromkeys(selected_primary, 0)
         for entity_id in selected_primary:
@@ -1274,7 +1277,7 @@ class Gate2Engine:
         for entity_id in selected_primary:
             actor = actors[entity_id]
             roll = self.roller.d20(modifier=actor.initiative_bonus + bonus[entity_id], actor_id=entity_id, reason="INITIATIVE",
-                                   mode="ADVANTAGE" if entity_id in quick else "NORMAL")
+                                   mode="NORMAL" if (entity_id in quick) == (entity_id in slow) else "ADVANTAGE" if entity_id in quick else "DISADVANTAGE")
             self._record_roll(roll)
             initiative_rolls.append(roll)
             init_rows.append((roll.total, actor.initiative_bonus, actor.dexterity_score, entity_id))
@@ -1773,8 +1776,7 @@ class Gate2Engine:
         acting = not any(row.get("no_actions") for row in condition_rules(actor))
         if acting and (sources is None or any(source not in actor.action_ids for source in sources)):
             from .prepared_actions import candidates as prepared_candidates
-            # Supplemental catalog actions enforce their own Action/Bonus/free
-            # economy. Ready declarations retain their separate Action gate.
+            # Supplemental catalog actions enforce their own Action/Bonus/free economy.
             # Pass the query's own narrowing through: a source-scoped expansion
             # and an exact-intent binding build only what they are asked for.
             candidates.extend(c for c in prepared_candidates(self, actor, sources=sources, intent=intent)
@@ -2595,45 +2597,41 @@ class Gate2Engine:
                     self._resolve_movement(actor, candidate, intent, interrupt_after=before_acceptance)
                 elif candidate.kind in {CandidateKind.ACTION, CandidateKind.BONUS_ACTION}:
                     completed = True
-                    if candidate.source_definition_id.startswith("system:combat.ready:"):
-                        from .prepared_actions import prepare
-                        prepare(self, actor, candidate)
-                    else:
-                        action = self.action_catalog[candidate.source_definition_id]
-                        from .technique_interception import activation
-                        typed_activation = getattr(action.resolution_kind, "value", action.resolution_kind) == "TYPED"
-                        stored = False
-                        try:
-                            with activation(self, actor, action, candidate, intent) as (action, resolved_candidate, canceled):
-                                completed = not canceled
-                                if completed:
-                                    from .prepared_attack import act_begins
-                                    from .speech import _record
-                                    completed = act_begins(self, actor, candidate.kind.value, _record(action)[0], candidate)
-                                    if completed is False and actor.active:  # what it would have cost is lost
-                                        self._consume_economy(actor, action)
-                                        self._spend_costs(actor, action.costs, action.source_definition_id)
-                                if completed:
-                                    completed = self._resolve_action(actor, action, resolved_candidate, intent) is not False
-                                if completed:
-                                    self._run_final_riders("resolution_final", self, actor, action, resolved_candidate, intent)
-                                stored = completed
-                        finally:
-                            if typed_activation:
-                                from .ai_tactics import note_free_setting
-                                # Records whether this activation completed, so the AI restraint note can tell a real
-                                # resolution from a canceled, vetoed or failed declaration. Saved and restored rather
-                                # than cleared, so a nested completion inside it cannot erase the outer activation's mark.
-                                previous_mark = self._activation_stored_intent
-                                self._activation_stored_intent = intent.intent_id if stored else None
-                                # Includes declarations canceled before _resolve_action, as well as counter,
-                                # start-veto and exception exits. This is the general transient-state boundary
-                                # for accepted foreground typed Actions and Bonus Actions only.
-                                # Nested follow-ups and reactions do not reach it.
-                                try:
-                                    note_free_setting(self, actor, action, candidate, intent)
-                                finally:
-                                    self._activation_stored_intent = previous_mark
+                    action = self.action_catalog[candidate.source_definition_id]
+                    from .technique_interception import activation
+                    typed_activation = getattr(action.resolution_kind, "value", action.resolution_kind) == "TYPED"
+                    stored = False
+                    try:
+                        with activation(self, actor, action, candidate, intent) as (action, resolved_candidate, canceled):
+                            completed = not canceled
+                            if completed:
+                                from .prepared_attack import act_begins
+                                from .speech import _record
+                                completed = act_begins(self, actor, candidate.kind.value, _record(action)[0], candidate)
+                                if completed is False and actor.active:  # what it would have cost is lost
+                                    self._consume_economy(actor, action)
+                                    self._spend_costs(actor, action.costs, action.source_definition_id)
+                            if completed:
+                                completed = self._resolve_action(actor, action, resolved_candidate, intent) is not False
+                            if completed:
+                                self._run_final_riders("resolution_final", self, actor, action, resolved_candidate, intent)
+                            stored = completed
+                    finally:
+                        if typed_activation:
+                            from .ai_tactics import note_free_setting
+                            # Records whether this activation completed, so the AI restraint note can tell a real
+                            # resolution from a canceled, vetoed or failed declaration. Saved and restored rather
+                            # than cleared, so a nested completion inside it cannot erase the outer activation's mark.
+                            previous_mark = self._activation_stored_intent
+                            self._activation_stored_intent = intent.intent_id if stored else None
+                            # Includes declarations canceled before _resolve_action, as well as counter,
+                            # start-veto and exception exits. This is the general transient-state boundary
+                            # for accepted foreground typed Actions and Bonus Actions only.
+                            # Nested follow-ups and reactions do not reach it.
+                            try:
+                                note_free_setting(self, actor, action, candidate, intent)
+                            finally:
+                                self._activation_stored_intent = previous_mark
                     if completed and getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
                         typed_reactions.on_action_completed(self, actor, candidate.kind.value, candidate.source_definition_id)
                 elif candidate.kind == CandidateKind.HOLD_POSITION:

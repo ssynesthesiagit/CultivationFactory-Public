@@ -1,0 +1,479 @@
+"""Immortal Arts (Bible 07 "Immortal Arts and the Great Path").
+
+An Immortal Art is a design: one ability its owner already has (the source), a Dao Divinity, factors and burdens. This module
+prices the design as printed (``price``), says what does not fit (``why_not``), says in plain words what it does (``lines``) and
+writes it as one more ability of the character (``mechanic_for``), in the shape of the typed mechanics authority, so that a fight,
+a sheet and the computer fighter treat it like any other. Everything printed is data in combat/rules/immortal_arts.json.
+
+A factor's ``does`` says what it changes: rows the source's victim (``foe``), its beneficiary (``friend``), the user (``self``, ``first``:
+before all else) or allies (``allies``, ``ally``) receive; how far it spreads (``targets``, ``friends``, ``area``, ``field``, ``wall``,
+``range_times``); ``pierce``, ``types``, ``die_step``; ``economy``; ``again``; ``answer`` (it becomes a Reaction). In those rows
+"package" is the Art's own dice (Proficiency Bonus times the Divinity's die) and "source" the source's damage types.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Iterator
+
+from rule_files import rule_json
+from .effect_harm import classify_effect
+from .forged import _walk, known_as, mechanic_for as forged_mechanic, payload
+from .reaction_triggers import READINGS_PATH, classify_mechanic_all, rows_by_text
+
+RULES = Path(__file__).resolve().parent / "rules" / "immortal_arts.json"
+KINDS = {"base_ability", "talent", "path_feature", "subpath_feature", "cultivation_insight", "origin_insight", "foundation_feature", "treasure", "forged_technique"}
+CP = {"cp", "qi", "stamina", "resonance"}
+NOT_ITS_OWN = {"options", "upgrades", "answers", "granted_with", "split_into", "modifier", "source", "evidence", "min_cl", "dice_by_cl", "loadout", "augments"}
+NEVER = {"summon", "command_summons", "on_event", "aspect_check", "toggle_augment", "choose_effects", "manual", "spend_resource"}
+SHORT, MINUTE = "until_start_of_your_next_turn", {"kind": "minutes", "amount": 1, "concentration": False}
+
+
+def rules() -> dict[str, Any]:
+    return rule_json(RULES)
+
+
+@lru_cache(maxsize=1)
+def divinities() -> dict[str, dict[str, Any]]:
+    """Each Dao Divinity with its factors (the general ones too) and burdens by id. A factor for role play does nothing in a fight."""
+    table = rules()
+    story = lambda part: {**part, "does": {}, "says": part["roleplay"], "jobs": []} if "roleplay" in part else part
+    return {row["id"]: {**row, "factors": {part["id"]: story(part) for part in [*row["factors"], *({**part, "general": True} for part in table["general"])]},
+                        "burdens": {part["id"]: part for part in row["burdens"]}} for row in table["divinities"]}
+
+
+def pieces(design: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    dao = divinities()[design["dao"]]
+    return dao, [dao["factors"][key] for key in design["factors"]], [dao["burdens"][key] for key in design["burdens"]]
+
+
+# ---------------------------------------------------------------- the source
+def source_ways(mechanic: dict[str, Any]) -> list[str]:
+    """The ids an Art can be built on: the ability itself, or each choice of a "Choose one" ability."""
+    key = mechanic["mechanic_id"]
+    return [f"{key}@{index}" for index in range(len(mechanic["options"]))] if mechanic.get("options") else [key]
+
+
+def source_of(key: str, mechanics: dict[str, Any]) -> dict[str, Any] | None:
+    """The source as one plain ability, a chosen option folded in; None for what the owner does not have."""
+    key, _, index = key.partition("@")
+    mechanic = mechanics.get(key)
+    if not mechanic or not index:
+        return mechanic
+    option = mechanic["options"][int(index)]
+    own = {name: option[name] for name in ("range", "duration", "target", "cost", "use_limit", "effects") if option.get(name)}
+    if "area" in option:
+        own["area"] = option["area"]
+    if option.get("economy"):
+        own["activation"] = {**mechanic["activation"], "economy": option["economy"]}
+    return {**mechanic, **own, "name": f"{mechanic['name']}: {option['label']}", "options": []}
+
+
+def _lead(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The attack or save by which an ability reaches its foe."""
+    for row in rows:
+        if row.get("type") in ("attack", "save") and row.get("applies_to") not in ("self", "ally", "allies"):
+            return row
+        if row.get("type") == "extra_targets" and row.get("who") == "hostile" and (inner := _lead(row.get("effects") or [])):
+            return inner
+    return None
+
+
+def _help(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What an ability gives its user or a friend outright."""
+    return [row for row in rows if row.get("type") not in ("attack", "save", "zone", "teleport", "movement", "extra_targets", "ignore_resistance")
+            and row.get("applies_to") in ("self", "ally", "target", "allies", "allies_in_area", None) and classify_effect(row, source_id="") is False]
+
+
+def carries(source: dict[str, Any]) -> bool:
+    """Whether an Art can stand on this ability: it is used on purpose, for CP or free, and does something of its own."""
+    rows = source.get("effects") or []
+    activation = source["activation"]
+    zones = [row for row in rows if row["type"] == "zone"]
+    return (source["kind"] in KINDS and activation["economy"] in ("action", "bonus_action", "reaction") and not activation.get("modifies") and not source.get("free") and not source.get("state")
+            and _base_cp(source) is not None and not any(row["type"] in NEVER for row in rows)
+            and all(row.get("triggers") or row.get("inside") or row.get("zone_spec") for row in zones)
+            and bool(_lead(rows) or _help(rows) or zones) and (activation["economy"] != "reaction" or any(match.kind != "unsupported" for match in classify_mechanic_all(source))))
+
+
+def _base_cp(source: dict[str, Any]) -> int | None:
+    parts = (source.get("cost") or [[]])[0]
+    return sum(part["amount"] for part in parts if part["resource"] in CP) if all(isinstance(part.get("amount"), int) and part["resource"] in {*CP, "martial_focus"} for part in parts) else None
+
+
+def _all(rows: Any) -> Iterator[dict[str, Any]]:
+    for row in _walk(rows):
+        yield row
+        for trigger in row.get("triggers") or []:
+            yield from _all(trigger.get("effects"))
+
+
+def _damages(source: dict[str, Any]) -> bool:
+    return any(row["type"] in ("damage", "extra_damage") and row.get("applies_to") != "self" for row in _all(source.get("effects")))
+
+
+def _typed_damage(source: dict[str, Any]) -> dict[str, Any] | None:
+    return next((row for row in _all(source["effects"]) if row["type"] in ("damage", "extra_damage") and row.get("damage_types")), None)
+
+
+def functions(source: dict[str, Any]) -> set[str]:
+    """What the ability is about, in the words the Dao Divinities use: from what it does and from its Aspect."""
+    table = rules()
+    found = {table["function_of"].get(f"condition.{row.get('condition')}" if row["type"] == "condition" else row["type"]) for row in _all(source.get("effects"))}
+    for key in table["aspects"].get(source.get("aspect_id") or "", ()):
+        found.update(divinities()[key]["function"])
+    return found - {None}
+
+
+def bridge(factor: dict[str, Any], dao: dict[str, Any], source: set[str]) -> int:
+    """How far the source is from what the factor asks of it: 0 direct, 1 adjacent, 2 unlike (each one Mandate and one CP)."""
+    if factor.get("general"):
+        return 0
+    wanted, near = set(factor.get("function") or dao["function"]), rules()["near"]
+    if wanted & source:
+        return 0
+    return 1 if any(source & set(near.get(word, ())) for word in wanted) else 2
+
+
+# ---------------------------------------------------------------- the price
+def price(design: dict[str, Any], source: dict[str, Any], who: dict[str, Any]) -> dict[str, Any]:
+    """The printed sums. ``who``: cl, pb, mod (the Path's ability), pool (the most CP it can hold)."""
+    dao, factors, burdens = pieces(design)
+    table, words = rules(), functions(source)
+    bridges = sum(bridge(factor, dao, words) for factor in factors)
+    complexity = dao["mandate"] + sum(row["mandate"] for row in factors) + bridges
+    threshold = max(value for level, value in table["threshold"].items() if int(level) <= who["cl"])
+    pressure = 2 * max(0, complexity - threshold)
+    ladder = table["escalation"]
+    escalation = ladder[min(len(factors) + bridges, len(ladder) - 1)]
+    floor = 10 + complexity + 2  # one Aspect or Path behind it, one Divinity
+    dc = max(floor, floor + escalation + pressure - sum(row["stability"] for row in burdens))
+    return {"complexity": complexity, "threshold": threshold, "bridges": bridges, "pressure": pressure, "escalation": escalation, "dc": dc, "bonus": who["pb"] + who["mod"],
+            "cp": max(1, _base_cp(source) + dao["cp"] + sum(row["cp"] for row in factors) + bridges - sum(row["cp"] for row in burdens)),
+            "days": 5 * complexity, "gold": 25 * complexity * complexity}
+
+
+def _merged(factors: list[dict[str, Any]], dao: dict[str, Any], word: str) -> list[Any]:
+    """What the pieces say under one word, without the pieces another one replaces."""
+    replaced = {row["does"].get("instead") for row in factors}
+    return [row["does"][word] for row in [{"id": None, "does": dao.get("chassis") or {}}, *factors] if row["id"] not in replaced and word in row["does"]]
+
+
+def why_not(design: dict[str, Any], source: dict[str, Any] | None, who: dict[str, Any]) -> list[str]:
+    """Why these pieces do not make an Art for this character, in plain words; empty when they do."""
+    if who["cl"] < 15:
+        return ["Immortal Arts begin at Cultivation Level 15."]
+    if source is None:
+        return ["You do not have the ability it is built on."]
+    if not carries(source):
+        return [f"{source['name']} cannot carry an Immortal Art."]
+    dao, factors, burdens = pieces(design)
+    if not factors:
+        return ["Choose at least one factor: it is what the Divinity adds."]
+    if not any(row["does"] for row in factors):
+        return ["Everything it adds is for role play: give it something for a fight as well."]
+    rows, words = source["effects"], functions(source)
+    lead, helps, zones = _lead(rows), _help(rows), [row for row in rows if row["type"] == "zone"]
+    reacts = source["activation"]["economy"] == "reaction"
+    single = not (source.get("area") or {}).get("size_ft") and bool(lead) and lead in rows and not zones
+    chosen, why = {row["id"] for row in factors}, []
+    fields, answers = _merged(factors, dao, "field"), [row for row in factors if "answer" in row["does"]]
+    laid, gives = bool(fields) or bool(_merged(factors, dao, "wall")), any("friend" in row["does"] for row in factors)
+    for row in factors:
+        does, name = row["does"], row["name"]
+        needs = does.get("needs", ())
+        if "damage" in needs and not (_damages(source) or lead and lead["type"] == "attack"):
+            why.append(f"{name}: {source['name']} deals no damage.")
+        if "types" in does and not _typed_damage(source):
+            why.append(f"{name}: {source['name']} deals its weapon's own damage.")
+        if "single" in needs and not (single or not lead and any("foe" in other["does"] for other in factors) or helps and gives):
+            why.append(f"{name}: {source['name']} is not aimed at one creature.")
+        if "friend" in needs and not (helps or gives):
+            why.append(f"{name}: nothing in it helps a friend.")
+        if "ranged" in needs and ((source.get("range") or {}).get("feet") or 0) <= 5:
+            why.append(f"{name}: {source['name']} has no range.")
+        if "action" in needs and source["activation"]["economy"] != "action":
+            why.append(f"{name}: {source['name']} is not an Action.")
+        if "installed" in needs and "aspect_installation" not in chosen:
+            why.append(f"{name}: it needs Aspect Installation.")
+        if does.get("after") and not chosen & set(does["after"]):
+            why.append(f"{name}: it builds on {' or '.join(dao['factors'][key]['name'] for key in does['after'])}.")
+        if row.get("function") != ["soul", "heal"] and (set(row.get("function") or dao["function"]) == {"heal"}) and words and words <= {"harm", "decay"}:
+            why.append(f"{name}: an ability that only harms cannot heal.")
+        if ("repeat" in str(does.get("field")) or "area" in does) and not (lead and payload({"effects": [lead]})["effects"]):
+            why.append(f"{name}: {source['name']} has nothing that could fill a place.")
+        if "area" in does and (not single or zones):
+            why.append(f"{name}: {source['name']} already reaches more than one.")
+        if "again" in does and not lead:
+            why.append(f"{name}: {source['name']} strikes nobody.")
+        if "targets" in does and does["targets"] and "area" in {key for other in factors for key in other["does"]}:
+            why.append(f"{name}: a sphere already takes everyone in it.")
+        if ("foe" in does or "first" in does or "field" in does or "wall" in does) and (reacts or answers) and not ("foe" in does and lead):
+            why.append(f"{name}: a Reaction has no room for it.")
+    if sum("on" in row["does"]["answer"] for row in answers) > 1:
+        why.append("It can answer only one thing.")
+    if answers and reacts:
+        why.append(f"{source['name']} is a Reaction already.")
+    if sum("economy" in row["does"] or "on" in row["does"].get("answer", {}) for row in factors) > 1:
+        why.append("It is used in one way only.")
+    lasting = laid or "one_minute" in str(factors) or "'minutes'" in str(factors)
+    near = (source.get("range") or {}).get("feet") or 0
+    for row in burdens:
+        does = row.get("does") or {}
+        if ("concentration" in does or "short" in does) and not lasting:
+            why.append(f"{row['name']}: nothing in it lasts.")
+        if "concentration" in does and "short" in {key for other in burdens for key in other.get("does") or {}}:
+            why.append(f"{row['name']}: what is gone in a moment needs no Concentration.")
+        if "once" in does and source.get("use_limit") in ("once_per_long_rest", f"once_per_{does['once']}"):
+            why.append(f"{row['name']}: {source['name']} comes no more often as it is.")
+        if "range" in does and (near <= 5 or "area" in {key for other in factors for key in other["does"]} or answers):
+            why.append(f"{row['name']}: it asks for touch where there is no distance to give up.")
+        if "backlash" in does and not lead and not any("foe" in other["does"] for other in factors):
+            why.append(f"{row['name']}: nobody resists it.")
+    sums = price(design, source, who)
+    if len(factors) + sums["bridges"] >= len(rules()["escalation"]):
+        why.append("Too many pieces for one Art.")
+    if sums["dc"] > 20 + sums["bonus"]:
+        why.append(f"Its refinement asks for {sums['dc']}, and {20 + sums['bonus']} is the most you can reach.")
+    if sums["cp"] > who["pool"]:
+        why.append(f"It costs {sums['cp']} CP and you never hold more than {who['pool']}.")
+    return list(dict.fromkeys(why))
+
+
+# ---------------------------------------------------------------- the ability
+def _amounts(who: dict[str, Any], die: int) -> dict[str, int]:
+    pb = who["pb"]
+    return {"pb": pb, "-pb": -pb, "pb+mod": pb + who["mod"], "10*pb": 10 * pb, "30*pb": 30 * pb, "double_pb": 2 * pb, "+1die": f"1d{die}", "-1die": f"-1d{die}"}
+
+
+def _filled(node: Any, who: dict[str, Any], die: int, types: list[str]) -> Any:
+    """A factor's rows with the Art's own numbers in them."""
+    amounts = _amounts(who, die)
+    if isinstance(node, list):
+        return [_filled(row, who, die, types) for row in node]
+    if not isinstance(node, dict):
+        return node
+    out = {}
+    for key, value in node.items():
+        if key == "dice" and value == "package":
+            value = {"count": who["pb"], "sides": die}
+        elif key == "damage_types" and value == "source":
+            value = list(types)
+        elif key in ("flat", "amount", "distance_ft", "save_bonus") and value in amounts:
+            value = amounts[value]
+        out[key] = _filled(value, who, die, types)
+    return out
+
+
+def _brief(node: Any) -> Any:
+    """The same rows, over at the start of the user's next turn instead of after a minute."""
+    if isinstance(node, list):
+        return [_brief(row) for row in node]
+    if not isinstance(node, dict):
+        return node
+    out = {key: _brief(value) for key, value in node.items()}
+    if out.get("duration") == "one_minute" or isinstance(out.get("duration"), dict) and out["duration"].get("kind") in ("minutes", "rounds"):
+        out["duration"] = SHORT if out["duration"] == "one_minute" else {"kind": SHORT}
+        out.pop("repeat_save", None)
+    return out
+
+
+def _aimed(node: Any, at: str) -> Any:
+    if isinstance(node, list):
+        return [_aimed(row, at) for row in node]
+    if not isinstance(node, dict):
+        return node
+    out = {key: _aimed(value, at) for key, value in node.items()}
+    return {**out, "applies_to": at} if out.get("applies_to") in ("target", "enemies_in_area", "creatures_in_area", "ally") else out
+
+
+def _struck(hits: list[dict[str, Any]], ability: str, who: str = "target") -> dict[str, Any]:
+    harms = any(row["type"] in ("damage", "extra_damage") for row in hits)
+    return {"type": "save", "applies_to": who, "ability": ability.lower(), "dc": "technique_save_dc", "on_fail": hits,
+            "on_success": [{"type": "half_damage", "applies_to": "target"}] if harms else []}
+
+
+def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[str, Any], key: str) -> dict[str, Any] | None:
+    """The Art as one ability of its owner, or None when it does not have the source (any more)."""
+    source = source_of(design["source"], mechanics)
+    if source is None or why_not(design, source, who):
+        return None
+    dao, factors, burdens = pieces(design)
+    die = dao["die"] + 2 * sum(_merged(factors, dao, "die_step"))
+    effects = [copy.deepcopy(row) for row in source["effects"]]
+    lead, helps = _lead(effects), _help(effects)
+    base = payload({"effects": [lead]}) if lead else {"effects": [], "ability": None}
+    dealt = _typed_damage({"effects": effects})
+    types = list((dealt or {}).get("damage_types") or dao["damage"])
+    say = lambda rows: _filled(copy.deepcopy(rows), who, die, types)
+    take = lambda word: [row for rows in _merged(factors, dao, word) for row in say(rows)]
+    of_burdens = {word: value for row in burdens for word, value in (row.get("does") or {}).items()}
+
+    # what the victim gets: damage with the blow, the rest behind a save where the source is an attack
+    foe = sorted(take("foe"), key=lambda row: row["type"] != "damage")
+    pierce = _merged(factors, dao, "pierce")
+    through = [{"type": "ignore_resistance", "applies_to": "target", "damage_types": types, **({"immunity_as_resistance": True} if "immunity" in pierce else {})}] if pierce else []
+    if more := [kind for kinds in _merged(factors, dao, "types") for kind in kinds]:
+        dealt["damage_types"] = list(dict.fromkeys([*types, *more]))
+    ability = base["ability"] or dao["save"]
+    everything = [*through, *copy.deepcopy(base["effects"]), *foe]
+    strike = lambda at="target": _struck(_aimed(copy.deepcopy(everything), at) if at == "attacker" else copy.deepcopy(everything), ability, at)
+    reach, area, duration = copy.deepcopy(source.get("range")), copy.deepcopy(source.get("area")), copy.deepcopy(source.get("duration") or {"kind": "instant"})
+    activation, target = source["activation"], source.get("target")
+    if reading := rows_by_text(READINGS_PATH).get((source["mechanic_id"], (source.get("source") or {}).get("text_sha256"))):
+        activation = {**activation, "trigger_events": reading["events"]}  # what its printed trigger was read as
+    answers, sizes = _merged(factors, dao, "answer"), _merged(factors, dao, "area")
+    others = [row for row in effects if row is not lead]
+    if answers:
+        activation = {"economy": "reaction", "trigger": None, "source": "immortal", "trigger_reading": copy.deepcopy(next(row["on"] for row in answers if "on" in row))}
+        activation["trigger_reading"] += [{"kind": f"ally_{row['kind']}", "range_ft": wide["allies"]} for wide in answers if "allies" in wide
+                                          for row in activation["trigger_reading"] if not row["kind"].startswith("ally_") and row["kind"] in ("attacked", "hit", "damaged", "condition_gained")]
+        effects = [*(row for answer in answers for row in say(answer["effects"])), *([strike("attacker")] if everything else []), *_aimed(helps, "self")]
+        reach, area, target, duration = {"kind": "feet", "feet": 60}, None, None, {"kind": "instant"}
+    elif sizes:
+        area, reach = {"shape": "sphere", "size_ft": max(sizes), "centered_on_self": False}, {"kind": "feet", "feet": max(60, int((reach or {}).get("feet") or 0))}
+        effects[effects.index(lead)] = _struck(everything, ability, "enemies_in_area")
+        lead, target = effects[0], None
+    elif lead and lead["type"] == "attack":
+        direct = [row for row in foe if row["type"] == "damage"]
+        rest = [row for row in foe if row["type"] != "damage"]
+        lead["on_hit"] = [*through, *(lead.get("on_hit") or []), *direct, *([{**_struck(rest, dao["save"]), "on_success": []}] if rest else [])]
+    elif lead:
+        lead["on_fail"] = [*through, *(lead.get("on_fail") or []), *foe]
+    elif foe:
+        effects.append({"type": "extra_targets", "who": "hostile", "count": 1, "range_ft": 60, "effects": [_struck(foe, dao["save"])]})
+
+    # what its user and friends get
+    reaches = bool(helps) and any(row.get("applies_to") in ("target", "ally") for row in helps) and not lead
+    friend = [{**row, "applies_to": "target" if reaches else "self"} for row in take("friend")]
+    effects += [*friend, *take("self")]
+    given = [{**row, "applies_to": "target"} for row in [*copy.deepcopy(helps), *friend]]
+    if wide := [say({"flat": count})["flat"] for count in _merged(factors, dao, "friends")]:
+        if given:
+            effects.append({"type": "extra_targets", "who": "ally", "count": max(wide), "range_ft": 60, "exclude_self": True, "effects": given})
+    if rows := take("allies"):
+        effects.append({"type": "extra_targets", "who": "ally", "count": "pb", "range_ft": 60, "exclude_self": True, "effects": rows})
+    if rows := take("ally"):
+        effects.append({"type": "extra_targets", "who": "ally", "count": 1, "range_ft": 60, "exclude_self": True, "effects": rows})
+
+    # how far it goes
+    if (more := [say({"flat": count})["flat"] for count in _merged(factors, dao, "targets")]) and everything:
+        effects.append({"type": "extra_targets", "who": "hostile", "count": max(more), "exclude_first": bool(lead), "range_ft": max(30, int((reach or {}).get("feet") or 0)), "effects": [strike()]})
+    if _merged(factors, dao, "again"):
+        effects.append({"type": "aspect_check", "applies_to": "target", "harmful": True, "name": "Cultivation Check", "dc_of": "target_save_dc", "on_success": [copy.deepcopy(lead)]})
+    if times := _merged(factors, dao, "range_times"):
+        reach = {**reach, "feet": reach["feet"] * times[0]}
+    if fields := _merged(factors, dao, "field"):
+        effects.append(_field(design, fields, strike, say, dao, bool(reach and reach.get("feet")) and target != "self"))
+    if walls := _merged(factors, dao, "wall"):
+        longer = _merged(factors, dao, "longer")
+        # the wall is what is aimed: what the source gives still goes to a friend, not to whoever stands where the wall rises
+        if gifts := [row for row in effects if reaches and row.get("applies_to") == "target"]:
+            effects = [row for row in effects if row not in gifts]
+            if more := next((row for row in effects if row["type"] == "extra_targets" and row["who"] == "ally" and isinstance(row["count"], int)), None):
+                more.update(count=more["count"] + 1, exclude_first=False, exclude_self=False, prefer="all")
+            else:
+                effects.append({"type": "extra_targets", "who": "ally", "count": 1, "range_ft": int((reach or {}).get("feet") or 5), "prefer": "all", "effects": gifts})
+        effects.append({"type": "zone", "applies_to": "self", "duration": MINUTE, "wall": {**copy.deepcopy(walls[0]), "length_ft": max([walls[0]["length_ft"], *longer])}})
+    effects = [*take("first"), *effects]
+    activation = {**activation, "economy": "bonus_action"} if _merged(factors, dao, "economy") else activation
+
+    # what it costs its user
+    effects += [row for burden in burdens for row in say((burden.get("does") or {}).get("self") or [])]
+    if "backlash" in of_burdens:
+        judged = lead if lead else next(row for row in effects if row["type"] == "extra_targets")["effects"][0]
+        place = "on_miss" if judged["type"] == "attack" else "on_success"
+        judged[place] = [*(judged.get(place) or []), *of_burdens["backlash"]]
+    if "range" in of_burdens:
+        reach = {"kind": "touch", "feet": of_burdens["range"]}
+    if "concentration" in of_burdens:
+        duration = {**MINUTE, "concentration": True}
+    sums = price(design, source, who)
+    other_costs = [part for part in (source.get("cost") or [[]])[0] if part["resource"] not in CP]
+    limit = f"once_per_{of_burdens['once']}" if "once" in of_burdens else source.get("use_limit")
+    return {**{name: value for name, value in source.items() if name not in NOT_ITS_OWN}, "mechanic_id": key, "kind": "immortal_art", "name": design["name"],
+            "activation": activation, "cost": [[{"resource": "cp", "amount": sums["cp"], "amount_formula": None}, *other_costs]], "range": reach, "area": area, "target": target,
+            "duration": duration, "use_limit": limit, "effects": _brief(effects) if "short" in of_burdens else effects, "options": [], "riders": [], "coverage": "FULL",
+            "text": told(design, source, who), "immortal_from": source["mechanic_id"]}
+
+
+def key_of(design: dict[str, Any]) -> str:
+    """The Art's id: its pieces and its name, so that the same design is the same ability everywhere."""
+    told = [design["name"], design["source"], design["dao"], *design["factors"], *design["burdens"]]
+    return "tianxia.immortal_art." + hashlib.sha256("|".join(told).encode()).hexdigest()[:12]
+
+
+def techniques(sheet: dict[str, Any]) -> list[dict[str, Any]]:
+    """The Forged Techniques of a sheet, with the ids they are known by."""
+    held = sheet.get("forged_techniques")
+    return [{**row, "technique_id": known_as(row)} for row in held] if isinstance(held, list) else []
+
+
+def held(sheet: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, Any]:
+    """The Forged Techniques of a sheet as abilities an Art can be built on."""
+    made = {}
+    for technique in techniques(sheet):
+        if mechanic := forged_mechanic(technique, mechanics):
+            made[technique["technique_id"]] = mechanic
+    return made
+
+
+def designs(sheet: dict[str, Any]) -> list[dict[str, Any]]:
+    """The Immortal Arts a character has; a built sheet without any says so in words."""
+    return arts if isinstance(arts := sheet.get("immortal_arts"), list) else []
+
+
+def arts(sheet: dict[str, Any], mechanics: dict[str, Any], who: dict[str, Any], owned: list[str]) -> dict[str, dict[str, Any]]:
+    """The Immortal Arts of a sheet as abilities, by id. One whose source its owner no longer has is not there."""
+    if not designs(sheet):
+        return {}
+    have = {**{key: mechanics[key] for key in owned if key in mechanics}, **held(sheet, mechanics)}
+    made = {key_of(design): mechanic_for(design, have, who, key_of(design)) for design in designs(sheet)}
+    return {key: mechanic for key, mechanic in made.items() if mechanic}
+
+
+def _field(design: dict[str, Any], fields: list[dict[str, Any]], strike: Any, say: Any, dao: dict[str, Any], aimed: bool) -> dict[str, Any]:
+    """The place an Art lays on the map: all its field pieces are one area."""
+    rule = {word: value for row in fields for word, value in row.items()}
+    own = bool(rule.get("self") or rule.get("follows")) or not aimed
+    foes = {"who": "any", "roster": "any", "exclude_owner": True} if rule.get("who") == "any" and not rule.get("spare") else {"who": "hostile"}
+    triggers = []
+    if rule.get("repeat"):
+        triggers.append({"id": "source", "name": design["name"], "on": ["enter", "start"], **foes, "effects": [strike()]})
+    if rule.get("burn"):
+        damage = say({"type": "damage", "applies_to": "target", "dice": "package", "damage_types": rule.get("types") or "source"})
+        triggers.append({"id": "burn", "name": design["name"], "on": rule.get("on") or ["enter", "start"], **foes, "effects": [_struck([damage], dao["save"])]})
+    if rule.get("shield"):
+        triggers.append({"id": "shield", "name": design["name"], "on": ["start"], "who": "self", "effects": [say({"type": "temp_hp", "applies_to": "target", "dice": "package"})]})
+    inside = [part for row in fields for part in row.get("inside") or []]
+    spec = {"name": design["name"], "shape": "sphere", "size_ft": rule.get("feet", 20) + rule.get("wider", 0), "duration": dict(MINUTE), "triggers": triggers, "inside": copy.deepcopy(inside),
+            **({"centered_on_self": True} if own else {"center": "impact"}), **{word: rule[word] for word in ("difficult", "obscured") if word in rule},
+            **({"follows_owner": True} if rule.get("follows") else {})}
+    return {"type": "zone", "applies_to": "self" if own else "target", "zone_spec": spec}
+
+
+# ---------------------------------------------------------------- its words
+def told(design: dict[str, Any], source: dict[str, Any], who: dict[str, Any]) -> str:
+    """What a fight button and the sheet say about it."""
+    return "\n".join(part for part in (design["idea"], *lines(design, source, who), design["picture"]) if part)
+
+
+def spoken(text: str, design: dict[str, Any], source: dict[str, Any], who: dict[str, Any]) -> str:
+    dao, factors, _ = pieces(design)
+    die, pb = dao["die"] + 2 * sum(_merged(factors, dao, "die_step")), who["pb"]
+    dealt = _typed_damage(source)
+    helped = any(row.get("applies_to") in ("target", "ally") for row in _help(source["effects"])) and not _lead(source["effects"])
+    words = {"package": f"{pb}d{die}", "pb": pb, "double_pb": 2 * pb, "ten_pb": 10 * pb, "thirty_pb": 30 * pb, "pb_mod": pb + who["mod"],
+             "types": " or ".join((dealt or {}).get("damage_types") or dao["damage"]), "friend": "the one it helps" if helped else "you", "Friend": "The one it helps" if helped else "You"}
+    text = text.format(**words)
+    return text if helped else text.replace("You gains", "You gain").replace("You adds", "You add").replace("You has", "You have").replace("You saves", "You save").replace(
+        "You moves", "You move").replace("You regains", "You regain").replace("their Speed", "your Speed").replace("unless they attack", "unless you attack").replace("you takes", "you take").replace(
+        "makes you Invisible", "makes you Invisible").replace("turn you regains", "turn you regain")
+
+
+def lines(design: dict[str, Any], source: dict[str, Any], who: dict[str, Any]) -> list[str]:
+    """What it does, a sentence for each piece: the source, the factors, the burdens."""
+    _, factors, burdens = pieces(design)
+    return [f"It is {source['name']}, raised by the Dao of {divinities()[design['dao']]['name']}.", *(spoken(row["says"], design, source, who) for row in [*factors, *burdens])]

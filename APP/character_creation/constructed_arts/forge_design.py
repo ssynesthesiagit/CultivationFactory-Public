@@ -190,11 +190,16 @@ def restructure(mechanic):
     if len({r.get("dc") for r in saves}) > 1:
         return out
 
+    chosen = next((r for r in saves if any(x.get("condition") in SEVERE for x in r.get("on_fail", []))), saves[0])
+
     def failure(rows):
         result = []
         for row in rows:
             if row.get("type") == "save":
-                result.extend(failure(row.get("on_fail", [])))
+                for inner in failure(row.get("on_fail", [])):
+                    if str((inner.get("repeat_save") or {}).get("ability")).lower() == str(row["ability"]).lower():
+                        inner["repeat_save"]["ability"] = chosen["ability"]  # it repeats the save it failed
+                    result.append(inner)
             else:
                 result.append(deepcopy(row))
         return result
@@ -203,7 +208,6 @@ def restructure(mechanic):
     # resolution; do not silently turn that into untyped save damage.
     if attacks and any(r.get("weapon_damage") for r in walk(payoff)):
         return out
-    chosen = next((r for r in saves if any(x.get("condition") in SEVERE for x in r.get("on_fail", []))), saves[0])
     saved = {"type": "save", "ability": chosen["ability"], "dc": chosen.get("dc", "technique_save_dc"),
              "on_fail": payoff, "on_success": []}
     if scopes != {"target"}:

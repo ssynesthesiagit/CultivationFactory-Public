@@ -74,7 +74,7 @@ def test_a_path_feature_always_uses_its_own_path_and_is_not_choosable():
 
 def test_a_forged_technique_follows_the_saved_choice():
     technique = {"technique_id": "tianxia.constructed.forged_technique.test_powering", "name": "Channeled Strike",
-                "action_type": "action", "primary_aspect_effect": {"talent_id": "TAL_GENERIC"}, "cp_cost": {"final": 5}}
+                "action_type": "action", "primary_aspect_effect": {"talent_id": "TAL_GENERIC", "talent_name": "Generic"}, "cp_cost": {"final": 5}}
     sheet = {**SHEET, "forged_techniques": [technique]}
     plain = compile_character(sheet, actor_id=ACTOR, typed_authority=AUTHORITY)
     assert _cost_resource(plain, "Channeled Strike") == "resource:core.qi"  # no choice made: primary pool

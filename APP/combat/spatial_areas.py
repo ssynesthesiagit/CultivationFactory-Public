@@ -302,28 +302,34 @@ def difficult_at(engine, actor, destination):
                 lambda: (actor, _difficult_at(engine, actor, destination)))[1]
 
 
-def _difficult_at(engine, actor, destination):
+def _rough_areas(engine, actor):
+    """The areas whose ground is difficult for this creature, and the squares it is excused on. An area with a height of
+    its own may judge the creature by where it stands, so those are asked again at each square."""
     from . import zones
     from .motion import exempt_cells, ignores_area_difficult
-    if ignores_area_difficult(engine, actor):
+
+    def collect():
+        if ignores_area_difficult(engine, actor):
+            return actor, (), ()
+        areas = [zone for zone in zones.typed_zones(engine)
+                 if zone.trigger_profile.get('shape') and zone.owner_id != zones.MAP_OWNER]
+        # These are ground an ability made, so only a benefit that ignores ALL difficult terrain reaches it (the
+        # "magical" scope); Death's Court of the Ninth Grave says "nonmagical" and does not (combat/motion.py exempt_cells).
+        return (actor, exempt_cells(engine, actor, terrain="magical"),
+                [zone for zone in areas if zone.trigger_profile.get('footprint_height_ft') is not None
+                 or zones.zone_is_difficult(engine, zone, actor)])
+    return memo(engine, ('rough_areas', id(actor), point(actor.position)), collect)[1:]
+
+
+def _difficult_at(engine, actor, destination):
+    from . import zones
+    excused, areas = _rough_areas(engine, actor)
+    if (destination.x, destination.y) in excused:
         return False
-    # These are ground an ability made, so only a benefit that ignores ALL difficult terrain reaches it (the
-    # "magical" scope); Death's Court of the Ninth Grave says "nonmagical" and does not (combat/motion.py exempt_cells).
-    if (destination.x, destination.y) in exempt_cells(engine, actor, terrain="magical"):
-        return False
-    for zone in zones.typed_zones(engine):
-        spec = zone.trigger_profile
-        if not spec.get('shape') or zone.owner_id == zones.MAP_OWNER:
-            continue
-        if spec.get('footprint_height_ft') is not None:
-            subject = actor.model_copy(update={'position': destination})
-            if zones.zone_is_difficult(engine, zone, subject) and zone_contains(engine, actor, zone, at=destination):
-                return True
-            continue
-        # Ground and volume movement share recipient policies and per-zone exemptions.
-        if zones.zone_is_difficult(engine, zone, actor) and zone_contains(engine, actor, zone, at=destination):
-            return True
-    return False
+    return any(zone_contains(engine, actor, zone, at=destination)
+               and (zone.trigger_profile.get('footprint_height_ft') is None
+                    or zones.zone_is_difficult(engine, zone, actor.model_copy(update={'position': destination})))
+               for zone in areas)
 
 
 # ---- W3-L8 map_positions: folded from reference/addons/combat/ext/map_positions.py ----

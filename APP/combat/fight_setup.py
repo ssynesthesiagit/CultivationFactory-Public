@@ -7,6 +7,34 @@ from .alternative_payments import owned
 from .gate2_runtime_models import FightSetupTask
 
 SOURCE = 'system:combat.fight_setup'
+SURPRISED = '_round_surprised'
+
+
+def surprise(engine, actors) -> set[str]:
+    """The fighters the fight's maker names under ``surprised``, less those that cannot be: a "condition_immunity" row against
+    "surprised", in such a place ("where"), beside a companion that is there from the start ("with"), or for everybody within
+    ``near_ft`` of its owner. Nobody holds a state before the fight, so a row that needs one ("self") spares nobody. They roll
+    Initiative with Disadvantage, begin without Martial Focus, and stay surprised until their first turn ends."""
+    from .event_filters import in_place
+
+    def spares(row, owner, who) -> bool:
+        return (row.get("block") == "condition_immunity" and "surprised" in row["conditions"] and not row.get("self")
+                and (not row.get("where") or in_place(engine, owner, row["where"]))
+                and (owner is who or row.get("near_ft", 0) >= engine._distance_actor_to_actor(owner, who) > 0)
+                and (not row.get("with") or any(one["owner"] == owner.entity_id and one["arrives"] != "action" and row["with"] in (one["group"], one.get("kin"))
+                                                for one in engine.summon_records.values())))
+
+    caught = {name for name in engine._roster_setup.get("surprised") or () if not any(
+        spares(row, owner, actors[name]) for owner in actors.values() for row in engine.typed_passive_rows.get(owner.entity_id, ()))}
+    for name in caught:
+        actors[name].turn_flags[SURPRISED] = True
+        if "resource:core.martial_focus" in actors[name].resources:
+            actors[name].resources["resource:core.martial_focus"] = 0
+    return caught
+
+
+def surprised(engine, who) -> bool:
+    return SURPRISED in who.turn_flags and (not who.turns_started or who.turns_started == 1 and engine.state.current_actor_id == who.entity_id)
 
 
 def collect(engine):

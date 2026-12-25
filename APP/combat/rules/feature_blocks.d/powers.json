@@ -1,6 +1,11 @@
 {
  "features": {
-  "TAL_AXES_HEWING_STRIKE": {"block": "mark_caps", "caps": {"Bite": "pb"}},
+  "TAL_AXES_HEWING_STRIKE": {
+   "block": "mark_caps",
+   "caps": {
+    "Bite": "pb"
+   }
+  },
   "insight.legacy-iron-bones": {
    "block": "defense",
    "keeps_compiling": true,
@@ -2202,6 +2207,13 @@
    "also": [
     {
      "block": "initiative",
+     "where": "settlement"
+    },
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ],
      "where": "settlement"
     }
    ]
@@ -9693,7 +9705,15 @@
   "tianxia.talent.the_hidden_eye.danger_sense": {
    "block": "initiative",
    "bonus": "pb",
-   "holding": "resource:core.martial_focus"
+   "holding": "resource:core.martial_focus",
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ]
+    }
+   ]
   },
   "TAL_THE_HIDDEN_EYE_ASSASSINATE": {
    "block": "motion",
@@ -9852,7 +9872,15 @@
    "block": "initiative",
    "bonus": "pb",
    "allies": "pb",
-   "reaction": true
+   "reaction": true,
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ]
+    }
+   ]
   },
   "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST": {
    "block": "d20_rewrite",
@@ -11245,7 +11273,15 @@
   },
   "tianxia.subpath.body.karate.feature.mushin": {
    "block": "initiative",
-   "keeps_compiling": true
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ]
+    }
+   ]
   },
   "tianxia.subpath.body.karate.feature.perfect_breath": {
    "block": "d20_rewrite",
@@ -12388,7 +12424,15 @@
    "with": [
     "axe"
    ],
-   "keeps_compiling": true, "also": [{"block": "mark_caps", "more": {"Bite": 2}}]
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "mark_caps",
+     "more": {
+      "Bite": 2
+     }
+    }
+   ]
   },
   "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter": {
    "block": "object_damage",
@@ -13216,7 +13260,15 @@
    ]
   },
   "tianxia.subpath.qi.bell_tower_cultivator.feature.alarm_resonance": {
-   "block": "initiative"
+   "block": "initiative",
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.banner_guards_the_host": {
    "block": "d20_rewrite",
@@ -15602,7 +15654,15 @@
   "tianxia.subpath.qi.storm_soul_cultivator.feature.lightning_reflexes": {
    "block": "initiative",
    "where": null,
-   "keeps_compiling": true
+   "keeps_compiling": true,
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ]
+    }
+   ]
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.echoes_of_former_lives": {
    "block": "d20_rewrite",
@@ -16541,7 +16601,15 @@
    "multiplier": 30
   },
   "tianxia.treasure.wondrous.416.stone_with_a_heartbeat": {
-   "block": "initiative"
+   "block": "initiative",
+   "also": [
+    {
+     "block": "condition_immunity",
+     "conditions": [
+      "surprised"
+     ]
+    }
+   ]
   },
   "tianxia.treasure.wondrous.425.splinter_of_the_tree_heaven_missed": {
    "block": "resistance",
@@ -16772,6 +16840,35 @@
      "roller": "inside Eight-Trigram Grand Boundary"
     }
    ]
+  },
+  "insight.legacy-threads-of-intent": {
+   "block": "condition_immunity",
+   "conditions": [
+    "surprised"
+   ],
+   "keeps_compiling": true
+  },
+  "insight.legacy-shared-instinct": {
+   "block": "condition_immunity",
+   "conditions": [
+    "surprised"
+   ],
+   "with": "spirit",
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.wondrous.340.clay_goose_of_the_east_gate": {
+   "block": "condition_immunity",
+   "conditions": [
+    "surprised"
+   ],
+   "near_ft": 10
+  },
+  "tianxia.treasure.wondrous.135.guardian_ancestor_statue": {
+   "block": "condition_immunity",
+   "conditions": [
+    "surprised"
+   ],
+   "keeps_compiling": true
   }
  }
 }

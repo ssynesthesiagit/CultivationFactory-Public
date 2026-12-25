@@ -284,29 +284,24 @@ def _expiry_plan(view, actor_id, air_position, *, budget=None):
     from .flight import profile
     from .turn_decisions import omits_turn
     actor = view.state.actors[actor_id]
-    if not actor.conditions and not actor.modifiers:
-        return None
-    actor.position = air_position
-    if required(view, actor):
-        return None  # already unsupported is not a predicted expiry
-
     clocked = {field: [key for key, row in getattr(actor, field).items() if _clocked(row)]
                for field in ('conditions', 'modifiers')}
+    actor.position = air_position
+    if not any(clocked.values()) or required(view, actor):
+        return None  # nothing it carries ends on a clock, or it is unsupported already
 
     def boundary(checkpoint):
         for family in range(3):
-            # The native TURN_* event settles before the named expiry hooks.
-            if family == 2 and required(view, actor):
-                return True
             for field in ('conditions', 'modifiers'):
                 records = getattr(actor, field)
-                expired = sorted(key for key in clocked[field] if key in records
-                                 and _expiry_family(records[key], checkpoint) == family
+                expired = sorted(key for key in clocked[field]
+                                 if _expiry_family(records[key], checkpoint) == family
                                  and _expiry_due(view, actor, records[key], checkpoint))
                 if expired and _expiry_can_fall(view, actor, field, expired):
                     return True
                 for key in expired:
                     del records[key]
+                    clocked[field].remove(key)
         return False
 
     if boundary('END_OF_TURN'):
@@ -316,6 +311,8 @@ def _expiry_plan(view, actor_id, air_position, *, budget=None):
         return None
     budgets, states = [], []
     for _ in range(len(order) * FORECAST_TURN_LIMIT):
+        if not any(clocked.values()):
+            return None
         if budget is not None and not budget.step():
             return None  # unverified future allowances: unknown, not a loss
         slot = view.state.current_slot_index + 1

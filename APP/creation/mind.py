@@ -1,6 +1,6 @@
 """The local AI designs a whole character: who they are and how they fight, then the arts that do it, then the person.
 
-It is one conversation of three questions. The first begins with everything there is to choose from, always in the same words, so
+It is one conversation: three questions, and from level 5 on one more for the techniques they made themselves (creation/moves.py). The first begins with everything there is to choose from, always in the same words, so
 that a local model has read it before the player has finished typing. Reading is cheap for it and writing is dear: it gets the
 printed text of every art it may choose, and answers with names and a few sentences, a line for each thing, in a shape it cannot
 write outside of. What is legal the rules say; what the player keeps is offered as the only choice.
@@ -27,7 +27,7 @@ from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
 from story import models
 
-from . import core
+from . import core, moves, raising, sheet
 from .dice import EXTRA, Dice
 from .rows import ABILITIES, numbers, path_level
 from .walk import POINTS, RISE_LEVELS, Walk
@@ -88,7 +88,7 @@ Answer with these lines:
 # One sentence for the player, up to three of them, and a title. Only signs that every page can show, so that the model stays in English.
 WORDS = r'''said ::= [A-Z] [ "-)+-\-/->@-{}~]{25,330} [.!?]
 told ::= said (" " said)? (" " said)?
-title ::= [A-Z] [a-zA-Z' \-]{4,36}
+title ::= [A-Z] [a-zA-Z'\-]{0,16} " " [a-zA-Z' \-]{2,28}
 '''
 WEIGHT = (9, 4, 3.5, 1.5, 1, 1)  # what a point of modifier is worth, by the place of the ability in the order
 
@@ -254,7 +254,7 @@ class Character:
     def open(self) -> dict[str, dict]:
         """The places of the draft that still wait for a choice."""
         self.walk = Walk(self.rules, self.rules.menus, self.draft)
-        return {slot["slot"]: {**slot, "chapter": chapter} for chapter, slots in self.walk.chapters.items() for slot in slots if len(slot["picked"]) < slot["needs"]}
+        return {slot["slot"]: {**slot, "chapter": chapter} for chapter, slots in self.walk.chapters.items() for slot in slots if "designs" not in slot and len(slot["picked"]) < slot["needs"]}
 
     def grant(self, wishes: list[str], chapters: list[str] | None = None) -> None:
         """Put the wishes where the rules allow them, and let the dice take what is still open in these chapters."""
@@ -456,6 +456,19 @@ class Character:
         spare = [key for at, key in enumerate(chosen) if kinds[at] and kinds[:at].count(kinds[at]) >= 2]
         self.grant([*self.second, *(key for key in chosen if key not in spare), *self.later, *spare], ["arts"])
 
+    def immortal(self) -> None:
+        """What the Dao makes of the arts they have by now."""
+        shop = core.workshop(self.rules, self.draft)
+        kept = [design for design in sheet.made(self.draft, "immortal") if not shop.why_not(design)][:shop.places]
+
+        def show(made: list[dict]) -> None:
+            self.draft["designs"] = {**(self.draft.get("designs") or {}), "immortal": made}
+            self.tell({"chapter": "arts", "say": "", "choices": {}, "story": {}, "designs": {"immortal": made}})
+
+        if asked := raising.asked(shop, kept, (self.draft.get("designs") or {}).get("motif", ""), sheet.made(self.draft, "forged"), show):
+            question, shape, take, limit = asked
+            self.ask(question, shape, take, {}, limit)
+
     def person(self) -> None:
         """What they carry, what they learned, and who they are to those who meet them."""
         draft, picks = self.draft, self.draft["choices"]
@@ -494,7 +507,8 @@ class Character:
 
     def so_far(self, draft: dict) -> str:
         story, names_of = draft["story"], self.rules.menus.names
-        return "THE CHARACTER SO FAR: " + "\n".join(filter(None, [draft["idea"], story.get("concept"), story.get("fights"), ", ".join(names_of[one] for picks in draft["choices"].values() for one in picks if one in names_of)]))
+        own = [design["name"] for design in (draft.get("designs") or {}).get("forged", [])]
+        return "THE CHARACTER SO FAR: " + "\n".join(filter(None, [draft["idea"], story.get("concept"), story.get("fights"), ", ".join(names_of[one] for picks in draft["choices"].values() for one in picks if one in names_of), ", ".join(own)]))
 
     def more(self) -> str:
         """What the player says about the character so far, or a few things to begin from where the idea leaves everything open."""
@@ -517,6 +531,10 @@ def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], *, model: dict
     one.direct()
     one.arts()
     one.person()
+    if one.draft["level"] >= 5 and (not chapters or "arts" in chapters):
+        moves.make(one)
+    if one.draft["level"] >= 15 and (not chapters or "arts" in chapters):
+        one.immortal()
     return one.draft
 
 

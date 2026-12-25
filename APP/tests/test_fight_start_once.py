@@ -10,10 +10,11 @@ import pytest
 from combat import factory_compiler, gate4_engine
 from combat import prefight
 from combat.factory_compiler import compile_character
-from combat.fight_setup import SOURCE
+from combat.fight_setup import SOURCE, surprised
 from combat.gate2_runtime_models import ActionIntent, FightSetupTask
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from tests.factory_character_support import factory_match
+from tests.foundation_fight import FOE as H1_FOE, ME as H1, Fight
 from tests.generic_reactions_support import FOE, foe_bundle
 from tests.h1_support import sheet
 from tests.persistence_support import replays
@@ -52,7 +53,7 @@ def fight(tmp_path_factory):
     ):
         match = service.create_factory_match(
             project_ids=[PROJECTS[0]], opponent_actor_ids=[ACTORS[1]],
-            arena_id="battlefield:map.weapon-yard", match_seed="TWO-WEAPON-OWNERS",
+            arena_id="battlefield:map.weapon-yard", match_seed="TWO-WEAPON-OWNERS", surprised=[ACTORS[1]],
         )
     calls = {
         "sheet": Counter(call.args[0] for call in build_sheet.call_args_list),
@@ -69,6 +70,20 @@ def fight(tmp_path_factory):
 def test_fight_start_builds_each_fighter_once(fight, phase, owners):
     _, _, calls = fight
     assert calls[phase] == Counter(owners)
+
+
+def test_a_fighter_taken_by_surprise_rolls_initiative_with_disadvantage_and_has_no_focus(fight):
+    """Surprise is one fact of the fight's maker; whoever cannot be surprised is spared."""
+    service, match_id, _ = fight
+    engine = service.persistence.load_match(match_id).engine
+    modes = {event.actor_id: event.payload["mode"] for event in engine.events if event.event_type == "INITIATIVE_ROLLED"}
+    assert modes == {ACTORS[0]: "NORMAL", ACTORS[1]: "DISADVANTAGE"}
+    assert [surprised(engine, engine.state.actors[one]) for one in ACTORS] == [False, True]
+
+    duel = Fight(["tianxia.talent.the_hidden_eye.danger_sense"], surprised=[H1, H1_FOE]).e
+    modes = {event.actor_id: event.payload["mode"] for event in duel.events if event.event_type == "INITIATIVE_ROLLED"}
+    focus = {one: duel.state.actors[one].resources["resource:core.martial_focus"] for one in (H1, H1_FOE)}
+    assert (modes[H1], modes[H1_FOE], focus) == ("NORMAL", "DISADVANTAGE", {H1: 1, H1_FOE: 0})
 
 
 def _offers_attack(engine, sources, target):

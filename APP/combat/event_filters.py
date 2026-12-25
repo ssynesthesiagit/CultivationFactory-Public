@@ -89,7 +89,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                    concealed in a way its "hidden_also" rule counts), obscured,
                    elsewhere (its attack or technique in flight starts from another place than its own space), "at most 50 hp" (it has that many Hit Points or fewer),
                    "full of fate_tension" (that pool of its is at its maximum), acted (its Action is spent),
-                   unmoved (this turn), still (since its last turn ended), unacted (no turn yet in the first round), dashed (this turn), flying, sheltered (behind cover from an enemy, or Prone when its turn began), shielded, shieldless,
+                   unmoved (this turn), still (since its last turn ended), unacted (no turn yet in the first round), surprised (until its first turn ends), began_surprised, dashed (this turn), flying, sheltered (behind cover from an enemy, or Prone when its turn began), shielded, shieldless,
                    empty_handed (no weapon and no Shield), free_hand (at least one), paired (holds a pair of weapons), focused (holds Martial Focus), down (at 0 HP), bloodied, below_half, wounded (below its maximum HP), spent_half (below half of its Cultivation Points), cannot_heal, concentrating, pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
@@ -852,6 +852,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         return any(is_worn_body_armor(item) and is_metal(item.get("item_id")) and item.get("material_id") not in _not_metal()
                    and item_location(engine, who, item) == (who.entity_id, "worn") for item in (carrying_of(engine, who.entity_id) or {}).get("items") or ())
+    if state in ("surprised", "began_surprised"):  # until its first turn ends; for the whole fight
+        from .fight_setup import SURPRISED, surprised
+
+        return surprised(engine, who) or state == "began_surprised" and SURPRISED in who.turn_flags
     if state == "unacted":  # the first round, and it has not had a turn yet
         return engine.state.round_number == 1 and not who.turns_started
     if state == "dashed":  # it has used a Dash this turn
@@ -1559,7 +1563,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         from .weapon_delivery import weapon_identity
 
         chosen, source = active(engine, owner, line["weapon_of"]), event.get("source_id")
-        if chosen is None or chosen.data["weapon"] != weapon_identity(engine, source, _typed(engine, source), engine.action_catalog[source].parameters):
+        arm = getattr(engine, "_struck_with", {}).get(source) or source  # a power or a Reaction strikes with a weapon in hand
+        if chosen is None or chosen.data["weapon"] != weapon_identity(engine, arm, _typed(engine, arm), getattr(engine.action_catalog.get(arm), "parameters", None)):
             return False
     if line.get("other_weapon"):
         arms = arms_used(engine, actor, upto=event.get("source_id"))

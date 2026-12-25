@@ -1,9 +1,6 @@
 """Campaign gains use one durable record, never the sealed package.
 
-Synthetic installed characters and shipped public authority only. Native Art
-sources require the shipped canonical catalog
-(the existing canonical catalog dependency, provisioned by the public export).
-The optional sealed Art authoring pack is replaced by synthetic authority below.
+Synthetic installed characters and shipped public authority only.
 No model servers, private fixtures, repository history, or browser process.
 """
 import hashlib
@@ -12,9 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from app.core import FoundryError
 from canonical_catalog.service import CanonicalCatalogAuthorityService
-from combat import table_advance as ta, table_growth as growth
+from combat import immortal, table_advance as ta, table_growth as growth
 from combat.factory_compiler import compile_character
 from combat.gate5_service import CombatService
 from combat.tabletop import TabletopError
@@ -24,42 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PID = "0badc0de-0000-4000-8000-000000000021"
 OTHER = "0badc0de-0000-4000-8000-000000000022"
 INSIGHT = "insight.expanded-dantian"
-ART = {"name": "Shelter of the Azure Mountain",
-       "source_record_id": "tianxia.path.qi_cultivation.feature.qi_armor",
-       "aspect_id": "tianxia.dao_aspect.fortification",
-       "factor_ids": ["temporary_hp_fortification"], "burdens": []}
-
-
-@pytest.fixture(autouse=True)
-def synthetic_art_authority(monkeypatch):
-    """The large sealed authoring pack is not in the public CI export.
-    Supply synthetic numeric authority to the real pure constructor, not a
-    fake constructor or a private fixture. Native action proofs still use
-    the public shipped chapters and their real pinned source adapters.
-    """
-    authority = {
-        "schema_version": "TianxiaFoundry.ImmortalArtAuthority.v1", "seal_sha256": "a" * 64,
-        "aspects": [{
-            "aspect_id": "tianxia.dao_aspect.fortification", "display_name": "Fortification",
-            "semantic_tags": ["guard", "protect"], "mandate_cost": 2, "cp_modifier": 2,
-            "source_text": "Synthetic Fortification rules: one minute of temporary protection.\n" * 130,
-            "source": {"source_id": "source.synthetic.fortification", "path": "synthetic/fortification.md",
-                       "source_hash": "b" * 64, "anchor": "document:full-text"},
-            "factors": [{"factor_id": "temporary_hp_fortification", "display_name": "Temporary HP Fortification",
-                         "mandate_cost": 2, "cp_cost": 2, "source_line": 1,
-                         "mechanical_chassis": "Gain temporary Hit Points for 1 minute; ends when depleted."}],
-            "burdens": [],
-        }],
-        "shared_rules": {
-            "realm_thresholds": [{"realm": "Nascent Soul", "mandate_threshold": 3},
-                                 {"realm": "Immortal", "mandate_threshold": 6}],
-            "factor_escalation": {"0": 0, "1": 1, "2": 3, "3": 7, "4": 15, "5": 31},
-            "source_package_modifier": {"1": 0, "2": 1, "3": 2, "4_plus": 3},
-            "research_and_materials": {"research_days_per_complexity": 5, "material_gp_per_complexity_squared": 250},
-        },
-    }
-    monkeypatch.setattr(growth, "art_authority", lambda: authority)
-    return authority
+ART = {"name": "Shelter of the Azure Mountain", "idea": "What strikes the mountain strikes stone.", "job": "answer", "picture": "Blue stone rises.",
+       "source": "tianxia.path.qi_cultivation.feature.qi_armor", "dao": "FORTIFICATION", "factors": ["temporary_hp_fortification"], "burdens": []}
 
 
 def sheet(cl=15, path="qi_cultivation"):
@@ -76,7 +38,8 @@ def sheet(cl=15, path="qi_cultivation"):
             "armor_class": {"base_value": 15}, "hit_points": {"maximum": 100},
             "speed": {"walking_ft": 30}, "technique_save_dc": 8 + pb + 4, "technique_attack_bonus": pb + 4,
             "primary_resource": {"name": resource, "resource_id": f"resource:core.{resource.lower()}", "maximum": 30, "build_state_current": 30}},
-        "aspects_and_talents": {}, "selected_record_sections": {}, "advancement_history": {"levels": []}, "equipment": [],
+        "aspects_and_talents": {"aspect_record_ids": []}, "path_and_subpath": {"path_feature_record_ids": [ART["source"]]},
+        "selected_record_sections": {}, "advancement_history": {"levels": []}, "equipment": [],
     }
 
 
@@ -95,11 +58,6 @@ def service(root):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def completion(preview):
-    return {"die": 20, "research_hours": preview["required_research_hours"],
-            "materials_gp": preview["required_materials_gp"]}
 
 
 def test_insight_round_trip_cold_service_sheet_combat_and_seal(tmp_path):
@@ -134,65 +92,32 @@ def test_art_round_trip_cold_service_sheet_combat_and_seal(tmp_path):
     package, other = install(tmp_path), install(tmp_path, OTHER)
     hashes = digest(package), digest(other)
     s = service(tmp_path)
-    preview = s.immortal_art(PID, ART)
-    assert not s.buttons.get(PID).get("advancement")  # preview is not a mutation
-    added = s.immortal_art(PID, ART, note="Refined during the mountain retreat",
-                          proof=completion(preview), save=True)
-    assert added["advancement"]["added"]["immortal_arts"][0]["name"] == ART["name"]
-    assert not added["advancement"]["added"]["abilities"]
+    shown = s.immortal_arts(PID, ART)["design"]
+    assert not shown["why_not"] and not s.buttons.get(PID).get("advancement")  # looking is not a mutation
+    added = s.keep_immortal_arts(PID, [ART])
+    assert added["immortal"]["designs"][0]["name"] == ART["name"] and not added["added"]["abilities"]
     cold = service(tmp_path)
-    persisted = cold.buttons.get(PID)["advancement"]["immortal_arts"][0]
-    assert persisted["refinement"]["total"] >= persisted["refinement"]["dc"]
-    # Canonical construction retained unchanged; only the overlaid label is custom.
-    growth.compile_immortal_art(growth.art_authority(), persisted["art"])
     applied = cold.combat._factory_owner_sheet(PID)
-    assert applied["immortal_arts"][0]["name"] == ART["name"]
-    bundle = compile_character(applied, actor_id="actor:campaign")
-    assert any(row.get("immortal_from") == ART["source_record_id"] for row in bundle.get("typed_reactions", []))
-    library = cold.sheet(PID)["library"]
-    assert any(row["name"] == ART["name"] for group in library["groups"] if group["key"] == "arts" for row in group["entries"])
+    assert applied["immortal_arts"] == [ART]
+    assert any(row["feature_id"] == immortal.key_of(ART) for row in compile_character(applied, actor_id="actor:campaign")["typed_reactions"])
+    entry = next(row for group in cold.sheet(PID)["library"]["groups"] if group["key"] == "arts" for row in group["entries"])
+    assert entry["name"] == ART["name"] and ART["idea"] in entry["text"]
     assert cold.combat._factory_owner_sheet(OTHER) == sheet()
-    cold.remove_advancement(PID, "immortal_art", persisted["art"]["art_id"])
+    cold.keep_immortal_arts(PID, [])
     assert service(tmp_path).combat._factory_owner_sheet(PID) == sheet()
     assert (digest(package), digest(other)) == hashes
 
 
-@pytest.mark.parametrize("path", ["qi_cultivation", "body_refining", "spirit_awakening"])
-def test_creation_native_adapters_work_with_shipped_catalog_bundle(path):
-    original = sheet(path=path)
-    sources = growth.art_sources(original)
-    assert sources and all(row["owning_path_id"] == "tianxia.path." + path for row in sources)
-    assert original == sheet(path=path)
-
-
-@pytest.mark.parametrize("proof,reason", [
-    ({}, "d20"), ({"die": True}, "d20"), ({"die": 1}, "not refined"),
-    ({"die": 20, "research_hours": 0}, "research"),
-    ({"die": 20, "research_hours": 99999, "materials_gp": 0}, "materials"),
-])
-def test_incomplete_refinement_refused(tmp_path, proof, reason):
+def test_one_art_for_each_level_from_fifteen(tmp_path):
+    """The Handbook's count: one Immortal Art at Cultivation Level 15, another with each level after it."""
+    install(tmp_path, source=sheet(cl=14))
+    with pytest.raises(TabletopError, match="15"):
+        service(tmp_path).keep_immortal_arts(PID, [ART])
     install(tmp_path)
     s = service(tmp_path)
-    with pytest.raises(FoundryError, match=reason):
-        s.immortal_art(PID, ART, note="From play", proof=proof, save=True)
-    assert not s.buttons.get(PID).get("advancement")
-
-
-def test_art_level_and_realm_count_gate_and_remove_frees_slot(tmp_path):
-    install(tmp_path, source=sheet(cl=14))
-    s = service(tmp_path)
-    with pytest.raises(FoundryError, match="15"):
-        s.immortal_art(PID, ART)
-    install(tmp_path, source=sheet(cl=17))
-    for n in range(3):
-        design = {**ART, "name": f"Mountain Shelter {n}"}
-        pv = s.immortal_art(PID, design)
-        s.immortal_art(PID, design, note="From play", proof=completion(pv), save=True)
-    with pytest.raises(FoundryError, match="unused Art slot"):
-        s.immortal_art(PID, {**ART, "name": "Fourth"})
-    first = s.buttons.get(PID)["advancement"]["immortal_arts"][0]["art"]["art_id"]
-    s.remove_advancement(PID, "immortal_art", first)
-    assert s.immortal_art(PID, {**ART, "name": "Replacement"})["art"]
+    s.keep_immortal_arts(PID, [ART])
+    with pytest.raises(TabletopError, match="next level"):
+        s.keep_immortal_arts(PID, [ART, {**ART, "name": "A second one"}])
 
 
 def test_insight_minimum_prerequisites_uniqueness_and_repeat_limits(tmp_path):
@@ -209,34 +134,6 @@ def test_insight_minimum_prerequisites_uniqueness_and_repeat_limits(tmp_path):
     s.add_insight(PID, INSIGHT, note="Tribulation")
     with pytest.raises(TabletopError, match="only 2"):
         s.add_insight(PID, INSIGHT, note="Third", gm=True)
-
-
-@pytest.mark.parametrize("single", [False, True])
-def test_existing_sealed_art_history_does_not_disable_source_menu(single):
-    base = sheet()
-    art = growth.construct_art(base, ART, PID)
-    base["immortal_arts"] = [{**art, "record_id": art["art_id"], "source_packet_ids": ["sealed.packet"],
-                              "refinement": {"attempts": [{"check_die_result": 20}]}}]
-    if single:
-        base["immortal_arts"] = base["immortal_arts"][0]
-    assert growth.art_menu(base)["known"] == 1
-    assert any(row["id"] == ART["source_record_id"] for row in growth.art_menu(base)["sources"])
-    # The Art quotes the rules of the day it was made; the menu offers today's.
-    growth.arts_of(base)[0]["source"]["published_text"] = "Older words."
-    assert "Older words." not in [row["published_text"] for row in growth.art_sources(base)]
-
-
-def test_secondary_path_uses_real_sheet_attainment_and_its_own_key_ability():
-    base = sheet(path="body_refining")
-    base["identity"]["path_ids"].append("tianxia.path.qi_cultivation")
-    base["identity"]["paths"] = [
-        {"path_id": "tianxia.path.body_refining", "effective_cl": 15, "key_ability": "CON"},
-        {"path_id": "tianxia.path.qi_cultivation", "effective_cl": 15, "key_ability": "CHA"}]
-    art = growth.construct_art(base, ART, PID)
-    assert art["key_ability"] == "CHA"
-    assert art["construction"]["request"]["owning_path_cl"] == 15
-    base["identity"]["paths"][1]["effective_cl"] = 8
-    assert not any(row["id"] == ART["source_record_id"] for row in growth.art_menu(base)["sources"])
 
 
 # Gone with STRIPALL (reference/addons/combat/ext/insights_four.py owned the
@@ -293,15 +190,11 @@ def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):
         headers = {"X-Foundry-Token": client.get("/api/session").json()["token"]}
         result = client.post(prefix + "/insight", headers=headers, json={"record_id": INSIGHT, "note": "Quest"})
         assert result.status_code == 200, result.text
-        preview = client.post(prefix + "/immortal-art", headers=headers, json={"design": ART})
-        assert preview.status_code == 200, preview.text
-        result = client.post(prefix + "/immortal-art", headers=headers, json={
-            "design": ART, "note": "Retreat", "save": True, "proof": completion(preview.json())})
+        assert client.post(prefix + "/immortal-art", headers=headers, json={"design": ART}).json()["design"]["why_not"] == []
+        result = client.post(prefix + "/immortal-art", headers=headers, json={"designs": [ART]})
         assert result.status_code == 200, result.text
         owner = app.state.combat._factory_owner_sheet(PID)
         assert INSIGHT in owner["aspects_and_talents"]["cultivation_insight_record_ids"]
         assert owner["immortal_arts"][0]["name"] == ART["name"]
-        assert client.post(prefix + "/immortal-art", headers=headers, json={
-            "design": {**ART, "known_sources": []}}).status_code == 422
         assert client.post(prefix + "/insight", headers=headers, json={"record_id": INSIGHT, "note": ""}).status_code == 422
     assert digest(package) == original_hash

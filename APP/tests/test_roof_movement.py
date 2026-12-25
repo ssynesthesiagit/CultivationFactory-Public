@@ -99,8 +99,8 @@ def test_slow_climb_can_finish_with_faster_supported_roof_walking():
     assert native_path_cost(engine, actor, path, mode='climb') == 25
     assert roof_movement.routes(engine, actor)[path[-1]][1] == 25
     assert roof_movement.max_remaining(engine, actor) == 30
-    assert roof_movement.step_mode(engine, actor, path[2], path[3]) == 'climb'
-    assert roof_movement.step_mode(engine, actor, path[3], path[4]) == 'walk'
+    assert roof_movement.Climber(engine, actor).climbs(path[2], path[3])
+    assert not roof_movement.Climber(engine, actor).climbs(path[3], path[4])
     assert explicit_candidate(engine, actor.entity_id, path, 'climb').movement_cost_ft == 25
 
 

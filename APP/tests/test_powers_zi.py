@@ -1,11 +1,12 @@
 """Weapon arts, seals, shields and stolen things: one test per shared rule, each with what must not happen."""
 import pytest
 
-from combat import typed_executor
-from combat.gate2_runtime_models import Position
+from combat import needle, save_context, typed_executor
+from combat.gate2_runtime_models import Position, ReactionDecision
 from tests.athletics_sweep_support import BOW_KIT
 from tests.foundation_fight import ALLY, FOE, ME, ActionIntent, Fight, mechanics, picking, ready, script, use
 
+FOCUS = "resource:core.martial_focus"
 SNIPE, SHOT = "TAL_SNIPER_SNIPER_TRAINING", "Gong Jian (Bow and Arrow) attack: Snipe Shot"
 SHIELD = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.armor.shield", "name": "Shield", "quantity": 1}]}}
 DAO = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.dao", "name": "Dao", "quantity": 1}]}}
@@ -137,3 +138,74 @@ def test_a_huge_foe_is_held_at_a_distance():
     f.ally.size_category = "Huge"
     press(f, "Unarmed Strike", ME, by=ALLY, dice=[19], pick=["Hold the blow", "World"])
     assert bears(f.ally, "held_at_distance")
+
+
+def hold(f, monkeypatch, *words):
+    """My turn: I press Ready and pick these; then it is the foe's turn."""
+    f.e.typed_control_modes = {ME: "MANUAL"}
+    with picking(*words):
+        monkeypatch.setattr(save_context, "ask", needle.ask)
+        press(f, "Ready", dice=[])
+    ready(f.e)
+    f.e.state.current_actor_id = FOE
+
+
+# Why: Ready is paid for on my turn and played on another's; it must go off once, at the moment picked, with my Reaction, and be lost if the
+# Concentration that holds it breaks. The computer is never offered it (its lists stay as short as they were).
+def test_a_readied_ability_goes_off_when_its_moment_comes(monkeypatch):
+    f = Fight(["FIRE_TAL_FIREBALL_ART"], cl=10, cp=9)
+    ready(f.e)
+    assert not any(c.display_name == "Ready" for c in f.e.legal_candidates())
+    f.foe.position = Position(x=11, y=6)
+    for broken in (False, True):
+        qi = f.me.resource_maximums["resource:core.qi"]
+        hold(f, monkeypatch, "fireball", "within 5 feet")
+        assert f.me.resources["resource:core.qi"] < qi and f.me.concentration and bears(f.me, "readied")
+        if broken:
+            f.e._end_concentration(f.me, "FAILED_SAVE")
+            assert not bears(f.me, "readied")
+        hp, f.me.reaction_available = f.foe.current_hp, True
+        f.foe.position, f.foe.movement_remaining_ft = Position(x=6, y=6), 30
+        step = next(c for c in f.e.legal_candidates() if c.kind == "MOVE" and f.e.grid.distance_ft(c.destination, f.me.position) == 5)
+        f.e.execute_intent(ActionIntent(intent_id=f"walk{broken}", decision_id=step.decision_id, candidate_id=step.candidate_id, actor_id=FOE,
+                                        state_version=step.state_version, target_ids=step.target_ids, destination=step.destination))
+        assert (f.foe.current_hp < hp, f.me.reaction_available) == ((False, True) if broken else (True, False))
+        assert not bears(f.me, "readied") and f.me.concentration is None
+
+
+# Why: "keep Focus if it does not happen": a readied weapon attack of this fighter is paid for only as it is made; and what works on my own hits
+# rolls one die again once a fight, for the readied shot only.
+def test_a_readied_shot_keeps_focus_and_may_roll_again_on_a_hit(monkeypatch):
+    f = Fight([SNIPE, part("#phasic_shot"), "insight.patient-trigger"], cl=9, primary="Qi", kit=BOW_KIT)
+    f.foe.position, f.foe.armor_class, f.ally.position = Position(x=10, y=6), 10, Position(x=11, y=6)
+    hold(f, monkeypatch, "snipe shot", "phasic shot", "has attacked")
+    assert f.me.resources[FOCUS] == 1 and f.me.concentration is None and bears(f.me, "readied")
+    blow = next(c for c in f.e.legal_candidates() if c.display_name == "Unarmed Strike" and ME not in c.target_ids)
+    f.me.reaction_available = True
+    script(f.e, [2, 15, 20, *[2] * 40])  # the foe misses; my shot hits, and rolls again: a 20
+    f.e.execute_intent(ActionIntent(intent_id="blow", decision_id=blow.decision_id, candidate_id=blow.candidate_id, actor_id=FOE,
+                                    state_version=blow.state_version, target_ids=blow.target_ids, destination=blow.destination))
+    shots = [e.payload["total"] for e in f.e.events if e.event_type == "ATTACK_ROLLED" and e.actor_id == ME]
+    assert shots and shots[0] >= 20 and not bears(f.me, "readied")
+
+
+# Why: one Reaction a round: an automatic defence must not take it from the act its player paid an Action to ready; the player says which.
+def test_an_automatic_defence_asks_before_it_takes_the_reaction_of_a_readied_act(monkeypatch):
+    f, asked = Fight([SNIPE, part("#phasic_shot"), "tianxia.talent.fire.fire_ward"], cl=9, primary="Qi", kit=BOW_KIT), []
+
+    def answer(_intent, checkpoint, reactor, source, **_more):
+        asked.append(source)
+        return ReactionDecision(checkpoint=checkpoint, reactor_id=reactor, reaction_source_id=source, selection="USE" if source.endswith("combat.ready") else "DECLINE")
+    for held in (False, True):
+        if held:
+            hold(f, monkeypatch, "snipe shot", "phasic shot", "has attacked")
+        monkeypatch.setattr(f.e, "_reaction_decision", answer)
+        f.e.typed_ask_reactors = {ME}
+        f.e.state.current_actor_id, f.foe.action_available, f.me.reaction_available = FOE, True, True
+        blow = next(c for c in f.e.legal_candidates() if c.display_name == "Unarmed Strike" and ME in c.target_ids)
+        script(f.e, [19, 3, 15, *[2] * 40])
+        f.e.execute_intent(ActionIntent(intent_id=f"blow{held}", decision_id=blow.decision_id, candidate_id=blow.candidate_id, actor_id=FOE,
+                                        state_version=blow.state_version, target_ids=blow.target_ids, destination=blow.destination))
+        assert any("fire_ward" in one for one in asked) is held and not f.me.reaction_available
+        assert any(e.event_type == "ATTACK_ROLLED" and e.actor_id == ME for e in f.e.events) is held
+    assert not bears(f.me, "readied")

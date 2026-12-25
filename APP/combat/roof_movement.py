@@ -7,7 +7,9 @@ ordinary walls never draw a check. Grid routes include the step onto the roof.
 """
 from dataclasses import dataclass
 from contextlib import contextmanager
+from functools import cached_property
 from itertools import product
+from typing import NamedTuple
 import heapq
 
 from .gate2_runtime_models import Position
@@ -254,15 +256,86 @@ def eligible(engine, actor):
                         for row in condition_rules(actor, engine=engine)))
 
 
-def step_mode(engine, actor, previous, destination):
-    """A level supported approach uses walking Speed and walking surcharges.
+class Square(NamedTuple):
+    """What one square offers a climber."""
+    ground: bool  # it carries the creature
+    face: bool  # a real wall, ledge or ceiling is in reach
+    walkway: bool  # a raised structure carries it
 
-    Leaving or regaining a grip uses the climbing allowance, including the
-    level lip step onto a roof. A Climb Speed cannot pay for a long ground walk.
+
+class Climber:
+    """One creature's steps up, down and along walls, from one unchanged state.
+
+    What depends only on the creature is read once and what depends on a square once per square, so a search over
+    many steps and a single executed step go by the same rules.
     """
-    from .falling import supported
-    return ('walk' if previous.z == destination.z
-            and supported(engine, actor, previous) and supported(engine, actor, destination) else 'climb')
+
+    def __init__(self, engine, actor):
+        self.engine, self.actor, self.squares = engine, actor, {}
+
+    @cached_property
+    def own(self):
+        return profile(self.engine, self.actor)
+
+    @cached_property
+    def eligible(self):
+        return eligible(self.engine, self.actor)
+
+    @cached_property
+    def can_ascend(self):
+        from .flight import profile as flight_profile
+        return flight_profile(self.engine, self.actor).can_ascend
+
+    @cached_property
+    def aided(self):
+        """The steps of a chosen rope or ladder route, which supplies the handholds itself."""
+        scope = route_capability(self.engine, self.actor)
+        return frozenset(zip(scope[1], scope[1][1:])) if scope is not None else frozenset()
+
+    @cached_property
+    def sure_footed(self):
+        from .motion import ignores_difficult
+        return ignores_difficult(self.engine, self.actor)
+
+    def square(self, at):
+        key = point(at)
+        found = self.squares.get(key)
+        if found is None:
+            from .falling import supported
+            found = self.squares[key] = Square(supported(self.engine, self.actor, at),
+                bool(faces(self.engine, self.actor, at, include_virtual=False)), on_walkway(self.engine, at))
+        return found
+
+    def climbs(self, previous, destination):
+        """Whether a step is climbed. A level supported approach is walked, at walking Speed and with walking surcharges.
+
+        Leaving or regaining a grip uses the climbing allowance, including the
+        level lip step onto a roof. A Climb Speed cannot pay for a long ground walk.
+        """
+        return previous.z != destination.z or not (self.square(previous).ground and self.square(destination).ground)
+
+    def holds(self, previous, destination):
+        """The creature has ground or a grip at both ends of this step; whether its body fits is ``step_allowed``'s question."""
+        rises = previous.z != destination.z
+        if not self.eligible or destination.z > previous.z and not self.can_ascend:
+            return False
+        before, after, air = self.square(previous), self.square(destination), self.own.virtual_wall
+        if self.own.walkway and destination.z and not after.walkway:
+            return False
+        if (previous, destination) in self.aided:
+            return True
+        if rises:  # climb the face, then step onto the top; no diagonal wall clipping
+            return air or previous.x == destination.x and previous.y == destination.y and before.face and after.face
+        return air or (before.ground or before.face) and (after.ground or after.face)
+
+    def extra(self, previous, destination):
+        """How many times over a climbed step costs its length again."""
+        before, after = self.square(previous), self.square(destination)
+        if before.walkway and after.walkway or self.own.walkway and previous.z == destination.z == 0:
+            return 0  # up a ramp or a stair is a walk
+        if self.own.virtual_wall and not (before.face and after.face):
+            return 0 if self.sure_footed else 1
+        return int(not self.own.speed_ft and (previous.z != destination.z or not before.ground and not after.ground))
 
 
 def max_remaining(engine, actor):
@@ -335,48 +408,9 @@ def can_hold(engine, actor, at=None):
 
 def step_allowed(engine, actor, previous, destination, *, observed=False, occupied=None):
     from .creature_passage import volume_geometry
-    return (step_held(engine, actor, previous, destination)
+    return (Climber(engine, actor).holds(previous, destination)
             and engine.grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
                 occupied_cells=occupied if occupied is not None else volume_geometry(engine, actor, observed=observed)[0]))
-
-
-def step_held(engine, actor, previous, destination):
-    """The creature has ground or a grip at both ends of this step; whether its body fits is ``step_allowed``'s question."""
-    from .falling import supported
-    from .flight import profile as flight_profile
-    if not eligible(engine, actor):
-        return False
-    if destination.z > previous.z and not flight_profile(engine, actor).can_ascend:
-        return False
-    delta = (destination.x - previous.x, destination.y - previous.y, destination.z - previous.z)
-    if profile(engine, actor).walkway and destination.z and not on_walkway(engine, destination):
-        return False
-    scope = route_capability(engine, actor)
-    aided_edge = scope is not None and (previous, destination) in tuple(zip(scope[1], scope[1][1:]))
-    if delta[2] and (delta[0] or delta[1]) and not (aided_edge or profile(engine, actor).virtual_wall):
-        return False  # climb the face, then step onto the top; no diagonal wall clipping
-    if aided_edge:
-        return True  # the physical aid supplies handholds
-    before, after = supported(engine, actor, previous), supported(engine, actor, destination)
-    if delta[2]:
-        return bool(faces(engine, actor, previous) and faces(engine, actor, destination))
-    return (before or bool(faces(engine, actor, previous))) and (after or bool(faces(engine, actor, destination)))
-
-
-def extra_multiplier(engine, actor, previous, destination):
-    from .falling import supported
-    if on_walkway(engine, previous) and on_walkway(engine, destination) or profile(engine, actor).walkway and previous.z == destination.z == 0:
-        return 0  # up a ramp or a stair is a walk
-    if (profile(engine, actor).virtual_wall
-            and not (faces(engine, actor, previous, include_virtual=False)
-                     and faces(engine, actor, destination, include_virtual=False))):
-        from .motion import ignores_difficult
-        return 0 if ignores_difficult(engine, actor) else 1
-    if profile(engine, actor).speed_ft:
-        return 0
-    climbing = (previous.z != destination.z
-                or (not supported(engine, actor, previous) and not supported(engine, actor, destination)))
-    return int(climbing)
 
 
 def valid_climb(engine, actor, path):
@@ -387,7 +421,7 @@ def valid_climb(engine, actor, path):
     if (not eligible(engine, actor) or not path
             or (not supported(engine, actor, path[0]) and not can_hold(engine, actor))):
         return False
-    return any(step_mode(engine, actor, a, b) == 'climb' for a, b in zip(path, path[1:])) or actor.climbing
+    return any(map(Climber(engine, actor).climbs, path, path[1:])) or actor.climbing
 
 
 def routes(engine, actor, path_selector=None, *, grant_ft=None):
@@ -403,7 +437,8 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     if (not eligible(engine, actor)
             or (not supported(engine, actor) and not can_hold(engine, actor))):
         return {}
-    allowance, edge_limit = flight.route_limits(engine, actor, 'climb', grant_ft)
+    travel = flight.Steps(engine, actor)
+    allowance, edge_limit = flight.route_limits(engine, actor, 'climb', grant_ft, steps=travel)
     if allowance < engine.grid.square_size_ft:
         return {}
     from .passage_routes import reachable as receipt_routes
@@ -427,7 +462,6 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
     # Read-only search: this mover's occupancy and passage cost are fixed for every edge, so price them once.
     from .creature_passage import geometry, volume_geometry
     from .motion import repriced
-    from .typed_executor import condition_rules
     occupied = volume_geometry(engine, actor, observed=True)[0]
     with repriced(engine, actor):
         passage_difficult = volume_geometry(engine, actor)[1]
@@ -450,7 +484,7 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
         return positions[key]
     footprint = engine._footprint(actor)
     corners = {offset: tuple(side for side in product(*({0, n} for n in offset)) if any(side) and side != offset) for offset in offsets}
-    legal, stances, steps = {}, {}, {}
+    legal, steps = {}, {}
 
     def fits(xyz):
         if xyz not in legal:
@@ -459,24 +493,17 @@ def routes(engine, actor, path_selector=None, *, grant_ft=None):
 
     # What a step takes from the square it leaves; two squares alike in this share their steps into a third. A single
     # square's own ground is all a small creature enters; a route's own aid and a price for coming nearer go by the exact step.
-    exact = route_capability(engine, actor) is not None or any(
-        rule.get('approach_extra_ft') or rule.get('away_extra_ft') for rule in condition_rules(actor))
-
-    def stance(xyz):
-        if xyz not in stances:
-            at = position(xyz)
-            stances[xyz] = (supported(engine, actor, at), bool(faces(engine, actor, at, include_virtual=False)),
-                            on_walkway(engine, at), not at.z, xyz if exact else None)
-        return stances[xyz]
+    travel.difficult, travel.passage_difficult = difficult, passage_difficult
+    climber = travel.climber
+    exact = bool(climber.aided) or travel.nearness
 
     def step(here, there, offset):
         """(whether it climbs, its price, how much movement may be spent by its end), or None where there is no hold."""
-        key = (there, stance(here), offset if reach > 1 else offset[2] != 0)
+        a, b = position(here), position(there)
+        key = (there, climber.square(a), not a.z, here if exact else None, offset if reach > 1 else offset[2] != 0)
         if key not in steps:
-            a, b = position(here), position(there)
-            steps[key] = (flight.edge_mode(engine, actor, a, b, 'climb') == 'climb',
-                          flight._step_cost(engine, actor, a, b, 'climb', difficult, passage_difficult),
-                          edge_limit(a, b)) if step_held(engine, actor, a, b) else None
+            steps[key] = ((climber.climbs(a, b), travel.cost(a, b, 'climb'), edge_limit(a, b))
+                          if climber.holds(a, b) else None)
         return steps[key]
     with repriced(engine, actor):
         while queue:
@@ -538,7 +565,7 @@ def valid_drop(engine, actor, path):
 
 def needs_check(engine, actor, previous, destination):
     """Only an actual marked climbing edge uses the route's one check."""
-    if profile(engine, actor).without_check or step_mode(engine, actor, previous, destination) == 'walk':
+    if profile(engine, actor).without_check or not Climber(engine, actor).climbs(previous, destination):
         return False
     rows = faces(engine, actor, destination) or faces(engine, actor, previous)
     return any(row.climb_check != 'none' for row in rows)

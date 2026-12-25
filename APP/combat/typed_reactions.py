@@ -358,7 +358,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
         elif block == "trap_rules":
             passives.append({**row, **spec})  # combat/traps.py
         elif block == "condition_immunity":
-            passives.append({**row, "while": spec.get("while"), "conditions": [str(name).lower() for name in spec["conditions"]], "self": spec.get("self")})
+            passives.append({**row, "while": spec.get("while"), "conditions": [str(name).lower() for name in spec["conditions"]],
+                             **{key: spec.get(key) for key in ("self", "where", "with", "near_ft") if key == "self" or key in spec}})
         elif block == "opening":
             passives.append({**row, **({"instead": spec["instead"]} if spec.get("instead") else {})})  # Iron Fist's Opening and Open the Gate (combat/typed_executor.py open_guard)
         elif block == "made_weapon":
@@ -2110,6 +2111,10 @@ def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]
     actor = engine.state.actors[actor_id]
     lent = [row for ally in engine.state.actors.values() if ally.team_id == actor.team_id and ally is not actor
             for row in _rows(engine, ally.entity_id, "generic") if row.get("lent_to") and _in_state(engine, ally, actor, row["lent_to"])]
+    from .prepared_actions import MOMENTS, READIED
+
+    if kind in MOMENTS:
+        lent += [held.data["answer"] for held in actor.conditions.values() if held.condition_id == READIED]
     # A "you or an ally" row (includes_self) answers the reactor's own event too, not only an ally's.
     return [_paid_as_able(engine, actor, row) for row in [*_rows(engine, actor_id, "generic"), *lent]
             if row.get("kind") == kind or (row.get("includes_self") and row.get("kind") == f"ally_{kind}")]
@@ -2444,8 +2449,6 @@ def _generic_context(engine: Any, reactor: Any, other: Any | None, row: dict[str
         targets = [creature for creature in targets if can_hear_from(engine, reactor, creature, row["feature_id"])]
     if "struck" in row:
         typed['_collision_creature_id'] = row["struck"]
-    if row.get('immortal_from'):
-        typed['immortal_from'] = row['immortal_from']
     action = action.model_copy(update={'range_ft': row.get('range_ft'),
         'costs': tuple((c['resource_id'], c['amount']) for raw in row.get('costs') or [] if (c := cost_dict(raw))),
         'parameters': {'typed': typed}})
@@ -2763,8 +2766,15 @@ def _generic_mark_ok(reactor: Any, other: Any | None, row: dict[str, Any]) -> bo
 def _asking(engine: Any, reactor: Any, row: dict[str, Any]) -> bool:
     """A mode where manual reactions stop when a reaction can happen and hand priority over to the player. A reaction of a character set to Ask me (combat/factory_compiler.py
     _reaction_plan marks its rows "ask") while a player controls it in this fight (the service sets
-    ``typed_ask_reactors``); an AI-controlled Ask me character reacts as Auto."""
-    return bool(row.get("ask")) and (not row.get("free") or row.get("optional")) and reactor.entity_id in (getattr(engine, "typed_ask_reactors", None) or ())
+    ``typed_ask_reactors``); an AI-controlled Ask me character reacts as Auto. A player who holds a readied act
+    is asked before any other answer takes the Reaction it needs."""
+    from .prepared_actions import READIED
+
+    if reactor.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ()):
+        return False
+    if row.get("free") and not row.get("optional"):
+        return False
+    return bool(row.get("ask")) or _uses_reaction(row) and any(held.condition_id == READIED for held in reactor.conditions.values())
 
 
 def ask_key(checkpoint: str, engine: Any) -> str:
@@ -3016,9 +3026,15 @@ def _generic_amount(engine: Any, actor: Any, row: dict[str, Any], effect: dict[s
     return max(0, bonus)
 
 
-def _ac_lasts(row: dict[str, Any]) -> bool:
-    """Whether the row's AC bonus outlives the attack it answers."""
-    return any(isinstance(e, dict) and e.get("type") == "ac_bonus" and e.get("duration") != "triggering_attack" for e in row.get("effects") or [])
+def _keep_ac(engine: Any, subject: Any, row: dict[str, Any], amount: int) -> None:
+    """The row's AC bonus outlives the attack it answers: until its bearer's next turn, or as many turns on as the row says."""
+    from .effect_endings import token
+
+    kept = [e for e in row.get("effects") or [] if isinstance(e, dict) and e.get("type") == "ac_bonus" and e.get("duration") != "triggering_attack"]
+    if amount and kept:
+        turns = kept[0].get("turns")
+        engine._add_modifier(subject, row["feature_id"], "armor_class", "ADD", amount, "SELF",
+                             expires_on=token("start", subject.entity_id, subject.turns_started + turns) if turns else "START_OF_SELF_NEXT_TURN")
 
 
 def _state_effects(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
@@ -3219,8 +3235,7 @@ def _offer_ally_hit(engine: Any, target: Any, attacker: Any, spec: dict[str, Any
                     if not _spend_generic(engine, bystander, row):
                         continue
                     spend_reaction(engine, bystander, row)
-                    if ac_amount and _ac_lasts(row):
-                        engine._add_modifier(target, row["feature_id"], "armor_class", "ADD", ac_amount, "SELF", expires_on="START_OF_SELF_NEXT_TURN")
+                    _keep_ac(engine, target, row, ac_amount)
                     new_ac = effective_ac + prevention
                     hit_after = (natural >= int(spec.get("critical_threshold", 20)) or total >= new_ac
                                  if prevention else True)
@@ -3437,8 +3452,7 @@ def _on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any]
                 if not _spend_generic(engine, target, row):
                     continue
                 spend_reaction(engine, target, row)
-                if ac_amount and _ac_lasts(row):
-                    engine._add_modifier(target, row["feature_id"], "armor_class", "ADD", ac_amount, "SELF", expires_on="START_OF_SELF_NEXT_TURN")
+                _keep_ac(engine, target, row, ac_amount)
                 new_ac = effective_ac + prevention
                 hit_after = (natural >= int(spec.get("critical_threshold", 20)) or total >= new_ac
                              if prevention else True)
@@ -5352,6 +5366,7 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
     if subject is None:
         return
     from .event_filters import fits
+    from .prepared_actions import READY
     from .typed_executor import bears_mark
 
     # A recovery notification that follows an answer already given before commitment
@@ -5418,6 +5433,8 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                            "trigger_kind": kind,
                            "reaction_name": (answered.get("row") or {}).get("name") if kind == "reaction_used" else None}
                 inherit_decision_details(engine, row, trigger)
+                if row["feature_id"] == READY:
+                    trigger.update(readied=row["name"], display_rules="Do it now, or keep waiting: it stays readied until your next turn starts.")
                 if not _consent(engine, row, watcher, kind.upper(), trigger=trigger):
                     continue  # "Ask me" (step 16): the player passed
                 with _reaction_activation(engine, watcher, answers, row, range_subject=subject) as permitted:

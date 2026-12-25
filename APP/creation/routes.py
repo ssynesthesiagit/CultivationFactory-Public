@@ -77,17 +77,25 @@ def routes(creation: Creation) -> APIRouter:
         drafts.save(filled)
         return filled
 
+    @router.post("/forge")
+    def forge(draft: dict[str, Any] = Body(...), design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:
+        return core.forge(creation.rules(), draft, design, job)
+
     @router.post("/imagine")
     def imagine(draft: dict[str, Any] = Body(...), chapters: list[str] | None = Body(None), wish: str = Body("")) -> StreamingResponse:
         draft.setdefault("id", uuid.uuid4().hex)
         return StreamingResponse(mind.stream(creation.rules(), draft, chapters=chapters, wish=wish, done=drafts.save), media_type="text/event-stream")
+
+    @router.post("/immortal")
+    def immortal(draft: dict[str, Any] = Body(...), design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:
+        return core.immortal(creation.rules(), draft, design, job)
 
     @router.post("/make")
     def make_character(draft: dict[str, Any] = Body(..., embed=True)) -> dict[str, str]:
         project_id = creation.make(draft)
         if draft.get("id"):
             drafts.delete(draft["id"])
-        return {"project_id": project_id}
+        return {"project_id": project_id, "name": creation.state.projects.get_project(project_id)["working_name"]}
 
     @router.get("/text/{record_id}")
     def text(record_id: str) -> dict[str, str]:

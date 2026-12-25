@@ -18459,7 +18459,8 @@
         }
        ]
       }
-     ]
+     ],
+     "self": "not surprised"
     }
    ],
    "options": null,
@@ -18473,7 +18474,8 @@
     "trigger_qualifiers": null,
     "needs": [
      "not omen_held",
-     "not full of fate_tension"
+     "not full of fate_tension",
+     "began_surprised"
     ]
    },
    "range": null,

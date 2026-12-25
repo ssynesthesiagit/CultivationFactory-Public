@@ -41,16 +41,16 @@ def approach_surcharge(engine, actor, previous, destination):
     return extra
 
 
-def elevation_surcharge(engine, actor, previous, destination, mode):
-    """Pure additional price for a segment that changes height; level is inert."""
-    if previous.z == destination.z:
-        return 0
-    value = elevation_extra(engine, actor, previous, destination, mode)
-    if value is None:
-        return 0
-    if type(value) is not int or value < 0:
-        raise ValueError("Elevation surcharges require nonnegative integer feet")
-    return value
+def nearness_priced(actor):
+    """Whether any condition on this creature prices a step by whom it brings it nearer to or farther from."""
+    from .typed_executor import condition_rules
+    return any(rule.get("approach_extra_ft") or rule.get("away_extra_ft") for rule in condition_rules(actor))
+
+
+def elevation_surcharge(actor):
+    """What each step that changes height costs on top; a level step costs nothing."""
+    return max((int(c.data.get("elevation_extra_ft", 0)) for c in actor.conditions.values()
+                if c.condition_id == BURDEN), default=0)
 
 
 def walk_edge_surcharge(engine, actor):
@@ -104,11 +104,6 @@ def standing_burden(ctx, row):
 def standing_extra(engine, actor):
     # Repeated instances of the same named burden do not stack.
     return max((int(c.data["extra_ft"]) for c in actor.conditions.values()
-                if c.condition_id == BURDEN), default=0) or None
-
-
-def elevation_extra(engine, actor, previous, destination, mode):
-    return max((int(c.data.get("elevation_extra_ft", 0)) for c in actor.conditions.values()
                 if c.condition_id == BURDEN), default=0) or None
 
 

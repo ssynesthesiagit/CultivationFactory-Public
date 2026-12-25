@@ -4,6 +4,7 @@ Ability owners grant flat, recorded condition data. The engine owns geometry, mo
 Zero/default capabilities do not change ground movement or serialized saves.
 """
 from dataclasses import dataclass
+from functools import cached_property
 import heapq
 from typing import Any
 from itertools import product, combinations
@@ -14,11 +15,10 @@ from .space import point, volume
 from .read_queries import memo, pure, shared_query
 from .passage_routes import Reachability, Resources, extend_cost, path_cost, reachable as receipt_routes
 from .creature_passage import geometry, own_grid
-from .motion import ignores_difficult
-from .movement_costs import approach_surcharge, elevation_surcharge, surcharge
+from .movement_costs import approach_surcharge, elevation_surcharge, nearness_priced, surcharge
 from .movement_speeds import grant_basis, has_swim_speed
 from .posture import walking_extra
-from .roof_movement import extra_multiplier, profile as climbing_profile, step_allowed as climb_step, step_mode
+from .roof_movement import Climber, profile as climbing_profile, step_allowed as climb_step
 from .spatial_areas import difficult_at
 from .swimming import in_water, surcharge as swimming_surcharge
 from .terrain_materials import difficult as material_difficult, profile as material_profile
@@ -197,7 +197,7 @@ def allowance(engine, actor, mode, grant_ft=None):
     return _walking_pool(engine, actor, grant_ft)
 
 
-def route_limits(engine, actor, mode, grant_ft=None):
+def route_limits(engine, actor, mode, grant_ft=None, *, steps=None):
     """Return a search ceiling and, for mixed routes, a cumulative per-edge limit.
 
     The largest usable pool bounds the search, not the price of any particular
@@ -211,8 +211,10 @@ def route_limits(engine, actor, mode, grant_ft=None):
         modes.add('swim')
     allowances = {step: allowance(engine, actor, step, grant_ft) for step in modes}
 
+    steps = steps or Steps(engine, actor)
+
     def limit(previous, destination):
-        return allowances[edge_mode(engine, actor, previous, destination, mode)]
+        return allowances[steps.pool(previous, destination, mode)]
 
     return max(allowances.values()), limit if len(modes) > 1 else None
 
@@ -530,22 +532,7 @@ def step_cost(engine, actor, previous, destination, mode="walk", difficult=None,
     from .motion import repriced
 
     with repriced(engine, actor):
-        return _step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult)
-
-
-def _travel_mode(engine, actor, previous, destination, mode):
-    """Which kind of traversal prices this edge, independent of its paying pool."""
-    if (mode == "jump" and previous.z == destination.z) or mode == "jump_down":
-        mode = "walk"
-    elif mode == 'climb':
-        mode = step_mode(engine, actor, previous, destination)
-    # Material routes may connect through dry supported surfaces at any height.
-    # Those steps still walk (or crawl), without the medium's posture exemption.
-    capability = material_profile(engine, actor, mode)
-    if (capability is not None
-            and not material_support(engine, actor, destination, capability)):
-        mode = 'walk'
-    return mode
+        return Steps(engine, actor, difficult, passage_difficult).cost(previous, destination, mode)
 
 
 def _medium_payer(engine, actor, mode):
@@ -554,49 +541,106 @@ def _medium_payer(engine, actor, mode):
 
 def edge_mode(engine, actor, previous, destination, mode):
     """The mode whose Speed pays for this segment, not the route's label."""
-    mode = _travel_mode(engine, actor, previous, destination, mode)
-    if mode == 'walk' and in_water(engine, actor, destination):
-        mode = 'swim'
-    return _medium_payer(engine, actor, mode)
+    return Steps(engine, actor).pool(previous, destination, mode)
 
 
-def _step_cost(engine, actor, previous, destination, mode, difficult, passage_difficult, *, price_segment=True):
-    mode = _travel_mode(engine, actor, previous, destination, mode)
-    if mode == "fly" or previous.z or destination.z:
+class Steps:
+    """The steps one creature could take from one unchanged state: what kind each is, and its price.
+
+    What depends only on the creature is read once and what depends on a square once per square, so a search over
+    many steps and a single executed step go by the same rules. ``difficult`` and ``passage_difficult`` are a
+    search's own ground and creature volumes; without them the engine's are read.
+    """
+
+    def __init__(self, engine, actor, difficult=None, passage_difficult=None):
+        self.engine, self.actor, self.difficult = engine, actor, difficult
+        self.climber, self.rough, self.flat = Climber(engine, actor), {}, {}
+        if passage_difficult is not None:
+            self.passage_difficult = passage_difficult
+
+    @cached_property
+    def passage_difficult(self):
         from .creature_passage import volume_geometry
-        if passage_difficult is None:
-            passage_difficult = volume_geometry(engine, actor)[1]
-        multiplier = 2 if difficult_at(engine, actor, destination) or set(engine._actor_volume(actor, destination)) & passage_difficult else 1
-        if multiplier == 1 and phasing.passes(engine, actor) and phasing.solid(engine, actor, destination) and not ignores_difficult(engine, actor):
-            multiplier = 2
-    else:
-        multiplier = engine.grid.movement_step_multiplier(
-            previous, destination, footprint=engine._footprint(actor), difficult_cells=difficult)
-    if mode == 'climb':
-        if climbing_profile(engine, actor).as_difficult_ground:
-            if not ignores_difficult(engine, actor):
-                multiplier = max(2, multiplier)
+        return volume_geometry(self.engine, self.actor)[1]
+
+    @cached_property
+    def ground(self):
+        return self.engine._hostile_difficult_cells(self.actor) if self.difficult is None else self.difficult
+
+    @cached_property
+    def phases(self):
+        return phasing.passes(self.engine, self.actor) and not self.climber.sure_footed
+
+    @cached_property
+    def nearness(self):
+        return nearness_priced(self.actor)
+
+    def travel(self, previous, destination, mode):
+        """Which kind of traversal prices this edge, independent of its paying pool."""
+        if (mode == "jump" and previous.z == destination.z) or mode == "jump_down":
+            mode = "walk"
+        elif mode == 'climb':
+            mode = 'climb' if self.climber.climbs(previous, destination) else 'walk'
+        # Material routes may connect through dry supported surfaces at any height.
+        # Those steps still walk (or crawl), without the medium's posture exemption.
+        capability = material_profile(self.engine, self.actor, mode)
+        if (capability is not None
+                and not material_support(self.engine, self.actor, destination, capability)):
+            mode = 'walk'
+        return mode
+
+    def pool(self, previous, destination, mode):
+        """The mode whose Speed pays for this segment, not the route's label."""
+        mode = self.travel(previous, destination, mode)
+        if mode == 'walk' and in_water(self.engine, self.actor, destination):
+            mode = 'swim'
+        return _medium_payer(self.engine, self.actor, mode)
+
+    def rough_air(self, destination):
+        """Whether a square entered off the ground costs double."""
+        found = self.rough.get(destination)
+        if found is None:
+            engine, actor = self.engine, self.actor
+            found = self.rough[destination] = bool(difficult_at(engine, actor, destination)
+                or self.passage_difficult and not self.passage_difficult.isdisjoint(engine._actor_volume(actor, destination))
+                or self.phases and phasing.solid(engine, actor, destination))
+        return found
+
+    def every(self, mode):
+        """What each step of this kind costs on top whatever square it enters: (feet, feet when it changes height, times)."""
+        if mode not in self.flat:
+            engine, actor = self.engine, self.actor
+            self.flat[mode] = (surcharge(engine, actor, mode), elevation_surcharge(actor), engine._drag_multiplier(actor))
+        return self.flat[mode]
+
+    def cost(self, previous, destination, mode):
+        engine, actor = self.engine, self.actor
+        mode = self.travel(previous, destination, mode)
+        if mode == "fly" or previous.z or destination.z:
+            multiplier = 2 if self.rough_air(destination) else 1
         else:
-            # Difficult ground doubles a climb into its square, as it doubles a
-            # walking step into it; the vertical branch above only sees
-            # volumetric areas, so ground sources are read here, once, for
-            # every climb step. Searches pass their set in; a quote with none
-            # supplied reads the engine's own.
-            ground = difficult
-            if ground is None:
-                ground = engine._hostile_difficult_cells(actor)
-            footprint = {(x, y) for x, y, _z in engine._actor_volume(actor, destination)}
-            entered = footprint - {(x, y) for x, y, _z in engine._actor_volume(actor, previous)}
-            if any(cell in ground for cell in (entered or footprint)):
-                multiplier = max(2, multiplier)
-            multiplier += extra_multiplier(engine, actor, previous, destination)
-    elif mode == 'walk':
-        multiplier += walking_extra(engine, actor)
-    if material_difficult(engine, actor, previous, destination, mode):
-        multiplier = max(2, multiplier)
-    return (engine.grid.square_size_ft * multiplier + surcharge(engine, actor, mode)
-            + swimming_surcharge(engine, actor, previous, destination, mode) + approach_surcharge(engine, actor, previous, destination)
-            + elevation_surcharge(engine, actor, previous, destination, mode)) * engine._drag_multiplier(actor)
+            multiplier = engine.grid.movement_step_multiplier(
+                previous, destination, footprint=engine._footprint(actor), difficult_cells=self.difficult)
+        if mode == 'climb':
+            if self.climber.own.as_difficult_ground:
+                if not self.climber.sure_footed:
+                    multiplier = max(2, multiplier)
+            else:
+                # Difficult ground doubles a climb into its square, as it doubles a
+                # walking step into it; the vertical branch above only sees
+                # volumetric areas, so ground sources are read here.
+                entered = set(engine._actor_cells(actor, destination))
+                if not (entered - set(engine._actor_cells(actor, previous)) or entered).isdisjoint(self.ground):
+                    multiplier = max(2, multiplier)
+                multiplier += self.climber.extra(previous, destination)
+        elif mode == 'walk':
+            multiplier += walking_extra(engine, actor)
+        if material_difficult(engine, actor, previous, destination, mode):
+            multiplier = max(2, multiplier)
+        extra, rising, times = self.every(mode)
+        return (engine.grid.square_size_ft * multiplier + extra + swimming_surcharge(engine, actor, previous, destination, mode)
+                + (approach_surcharge(engine, actor, previous, destination) if self.nearness else 0)
+                + (rising if previous.z != destination.z else 0)) * times
 
 
 def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=False, occupied=None, passage=None):
@@ -753,7 +797,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     from .falling import supported
     # A flown step's price is its destination's terrain plus one flat charge for changing height. Execution
     # prices each step through step_cost.
-    fly_prices = {}
+    fly_prices, travel = {}, Steps(engine, actor, difficult, passage_difficult)
     def search_cost(previous, destination):
         if mode != 'fly':
             return step_cost(engine, actor, position(previous), position(destination), mode, difficult,
@@ -762,7 +806,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
         if key not in fly_prices:
             # Inside the search's own repriced() context, which already fixes the exemption for every edge.
             square = position(key)
-            fly_prices[key] = _step_cost(engine, actor, square, square, mode, difficult, passage_difficult)
+            fly_prices[key] = travel.cost(square, square, mode)
         return fly_prices[key] + (climbing if previous[2] != key[2] else 0)
     def search():
         steps = tuple((delta, corners[delta]) for delta in neighbors if delta[2] <= 0 or capability.can_ascend)
@@ -809,8 +853,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     from contextlib import nullcontext
     from .motion import repriced
     with repriced(engine, actor) if mode == 'fly' else nullcontext():
-        climbing = (elevation_surcharge(engine, actor, position((0, 0, 0)), position((0, 0, 1)), mode)
-                    * engine._drag_multiplier(actor)) if mode == 'fly' else 0
+        climbing = elevation_surcharge(actor) * engine._drag_multiplier(actor) if mode == 'fly' else 0
         search()
     # Cost strictly increases along every edge. Keep all cost-optimal parents,
     # then minimize horizontal travel independently of flight's 3D price.

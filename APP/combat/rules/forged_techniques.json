@@ -1,46 +1,56 @@
 {
  "schema": "TianxiaFoundry.ForgedTechniqueCombatRules.v1",
  "forms": {
-  "strike": {"delivery": "weapon"},
-  "projection": {"delivery": "attack", "range_ft": 60},
-  "burst": {"delivery": "area", "shape": "sphere", "size_ft": 15, "range_ft": 60},
-  "cone": {"delivery": "area", "shape": "cone", "size_ft": 15, "self": true},
-  "line": {"delivery": "area", "shape": "line", "size_ft": 30, "self": true},
-  "ward": {"delivery": "ward", "range_ft": 30, "temp_hp_formula": "pb"},
-  "aura": {"delivery": "zone", "shape": "sphere", "size_ft": 10, "self": true, "follows": true,
-           "duration": {"kind": "minutes", "amount": 1, "concentration": true}},
-  "zone": {"delivery": "zone", "shape": "sphere", "size_ft": 20, "range_ft": 60,
-           "duration": {"kind": "minutes", "amount": 1, "concentration": true}},
-  "movement": {"delivery": "movement", "distance_ft": 30},
-  "counter": {"delivery": "reaction"}
+  "strike": {"serves": ["finish", "answer"], "how": "put into one blow", "turn": "In One Blow", "delivery": "weapon", "line": "A blow with your weapon. The effect goes in when it hits.", "seen": "The blow lands, and {art} goes in with it."},
+  "projection": {"serves": ["finish", "hold", "answer"], "how": "sent across the field", "turn": "From Afar", "delivery": "attack", "range_ft": 60, "line": "An attack on one foe within 60 feet.", "seen": "An open hand, then {art}, faster than the eye can follow."},
+  "burst": {"serves": ["sweep", "hold", "shelter"], "how": "thrown to burst among them", "turn": "Bursting", "delivery": "area", "shape": "sphere", "size_ft": 15, "range_ft": 60, "line": "Everyone within 15 feet of a point you choose, up to 60 feet away.", "seen": "A point in the air breaks open, and out of it comes {art}."},
+  "cone": {"serves": ["sweep", "hold"], "how": "let out in one breath before you", "turn": "In One Breath", "delivery": "area", "shape": "cone", "size_ft": 15, "self": true, "line": "Everyone in a 15-foot cone before you.", "seen": "One breath out, and {art} fills everything before you."},
+  "line": {"serves": ["sweep"], "how": "driven down one straight line", "turn": "Straight Through", "delivery": "area", "shape": "line", "size_ft": 30, "self": true, "line": "Everyone on a 30-foot line from you.", "seen": "{art}, in one straight line across the ground."},
+  "ward": {"serves": ["shelter", "answer"], "how": "laid over one you protect", "turn": "As a Shield", "delivery": "ward", "range_ft": 30, "temp_hp_formula": "pb", "line": "You or a friend within 30 feet: temporary hit points, and Resistance to its own kind of damage for a round.", "seen": "{art}, like a second skin around the one you guard."},
+  "aura": {"serves": ["hold"], "how": "worn around you like a mantle", "turn": "As a Mantle", "delivery": "zone", "shape": "sphere", "size_ft": 10, "self": true, "follows": true, "duration": {"kind": "minutes", "amount": 1, "concentration": true}, "line": "10 feet around you, moving with you, for a minute while you concentrate.", "seen": "{art}, in a ring around you that steps when you step."},
+  "zone": {"serves": ["hold"], "how": "left on the ground it fell on", "turn": "Taking Root", "delivery": "zone", "shape": "sphere", "size_ft": 20, "range_ft": 60, "duration": {"kind": "minutes", "amount": 1, "concentration": true}, "line": "20 feet around a point, for a minute while you concentrate.", "seen": "Where it falls, the ground belongs to {art}."},
+  "movement": {"serves": ["close"], "how": "worn on a charge through their line", "turn": "On the Charge", "delivery": "movement", "shape": "line", "size_ft": 30, "self": true, "beside_ft": 5, "line": "You charge 30 feet in a line, without Opportunity Attacks, and strike those beside your path.", "seen": "One step, and {art} all along the way you came."},
+  "counter": {"serves": ["answer"], "how": "held back until a foe's own move calls it", "turn": "In Answer", "delivery": "reaction", "line": "Your reaction to something a foe does.", "seen": "You wait, quite still, until they reach out. What they touch is {art}."}
  },
+ "jobs": {
+  "close": {"name": "Closing in", "aim": "to stand among them before they can answer"},
+  "finish": {"name": "Ending one foe", "aim": "to end one foe"},
+  "sweep": {"name": "Striking many", "aim": "to strike everyone who stands together"},
+  "hold": {"name": "Holding them", "aim": "to keep them from doing what they came to do"},
+  "shelter": {"name": "Sheltering", "aim": "to keep your own side standing"},
+  "answer": {"name": "Answering", "aim": "to make every attack on you cost something"}
+ },
+ "triggers": {
+  "A foe within 30 feet hits you with an attack": [{"kind": "hit", "range_ft": 30}],
+  "A foe within your reach misses you with an attack": [{"kind": "missed", "melee_reach": true}],
+  "A foe within 30 feet hits you or an ally with an attack": [{"kind": "ally_hit", "range_ft": 30, "includes_self": true}],
+  "A foe comes within 10 feet of you": [{"kind": "enters_range", "range_ft": 10, "self_only": true}]
+ },
+ "same_deed": {"slowed": "held", "restrained": "held", "grappled": "held", "pinned": "held", "stunned": "stilled", "paralyzed": "stilled", "incapacitated": "stilled", "extra_damage": "damage", "healing": "heal", "temp_hp": "heal", "teleport": "move_self"},
  "default_save": "DEX",
  "augments": {
-  "increased_damage": {"extra_dice": 1, "default_sides": 8},
-  "extended_range": {"multiplier": 2},
-  "expanded_area": {"add_ft": 10},
-  "additional_target": {},
-  "forced_movement": {"distance_ft": 10, "save": "STR"},
-  "minor_hindrance": {"default": "slowed", "choices": {
-    "slowed": {"type": "speed", "flat": -10, "duration": "until_start_of_next_turn", "save": "CON"},
-    "reaction_denied": {"type": "condition", "condition": "reaction_denied", "expires_on": "START_OF_SOURCE_NEXT_TURN", "save": "CON"},
-    "prone": {"type": "condition", "condition": "prone", "save": "STR"}}},
-  "lingering_effect": {},
-  "mobility_rider": {"distance_ft": 10},
-  "major_condition": {"default": "restrained", "choices": ["restrained", "frightened", "blinded", "poisoned", "grappled", "deafened"], "repeat_save": true},
-  "severe_hindrance": {"default": "stunned", "choices": ["stunned", "paralyzed", "incapacitated"], "repeat_save": true, "duration": "until_end_of_next_turn"},
-  "persistent_zone": {"duration": {"kind": "minutes", "amount": 1, "concentration": true}},
-  "ignore_resistance": {},
-  "reaction_activation": {},
-  "bonus_action_activation": {},
-  "domain_effect": {},
-  "conceptual_effect": {}
+  "increased_damage": {"serves": ["close", "finish", "sweep", "answer"], "turn": "With Full Weight", "extra_dice": 1, "default_sides": 8, "line": "One more die of damage."},
+  "extended_range": {"serves": ["finish", "hold", "shelter"], "turn": "Out of the Distance", "multiplier": 2, "line": "It reaches twice as far."},
+  "expanded_area": {"serves": ["close", "sweep", "hold", "shelter"], "turn": "Thrown Wide", "add_ft": 10, "line": "It reaches 10 feet wider."},
+  "additional_target": {"serves": ["hold", "shelter"], "turn": "Twofold", "count": 1, "line": "One more target."},
+  "forced_movement": {"serves": ["close", "sweep", "answer"], "like": "move_foe", "turn": "Driving Them Back", "distance_ft": 10, "save": "STR", "line": "It drives foes 10 feet away."},
+  "minor_hindrance": {"serves": ["close", "sweep", "hold", "answer"], "turn": "That Hinders", "default": "slowed", "choices": {"slowed": {"type": "speed", "flat": -10, "duration": "until_start_of_next_turn", "save": "CON"}, "reaction_denied": {"type": "condition", "condition": "reaction_denied", "expires_on": "START_OF_SOURCE_NEXT_TURN", "save": "CON"}, "prone": {"type": "condition", "condition": "prone", "save": "STR"}}, "line": "It slows them, takes their reaction or puts them on the ground."},
+  "lingering_effect": {"serves": ["close", "sweep", "hold", "shelter", "answer"], "turn": "That Lingers", "rounds": 1, "line": "What it does to them lasts one round longer."},
+  "mobility_rider": {"serves": ["finish", "sweep", "shelter", "answer"], "like": "move_self", "turn": "In Passing", "distance_ft": 10, "line": "You move 10 feet with it."},
+  "major_condition": {"serves": ["close", "hold"], "turn": "That Binds", "default": "restrained", "choices": ["restrained", "frightened", "blinded", "poisoned", "grappled", "deafened"], "repeat_save": true, "line": "It holds, blinds, poisons or frightens them until they shake it off."},
+  "severe_hindrance": {"serves": ["finish", "hold"], "turn": "That Stills", "default": "stunned", "choices": ["stunned", "paralyzed", "incapacitated"], "repeat_save": true, "duration": "until_end_of_next_turn", "line": "It stuns, paralyzes or incapacitates for a round."},
+  "persistent_zone": {"serves": ["hold"], "turn": "That Stays", "duration": {"kind": "minutes", "amount": 1, "concentration": true}, "line": "It stays on the ground for a minute while you concentrate."},
+  "ignore_resistance": {"serves": ["finish", "sweep"], "turn": "That Nothing Withstands", "line": "Resistance does not help against its damage."},
+  "reaction_activation": {"serves": ["answer"], "turn": "In Answer", "line": "You use it on somebody else's turn."},
+  "bonus_action_activation": {"serves": ["close", "finish", "shelter"], "turn": "Before They See It", "line": "It takes a Bonus Action instead of your action."}
  },
- "save_for": {"prone": "STR", "grappled": "STR", "restrained": "STR", "pinned": "STR", "frightened": "WIS", "charmed": "WIS",
-              "incapacitated": "WIS", "stunned": "CON", "paralyzed": "CON", "poisoned": "CON", "blinded": "CON", "deafened": "CON",
-              "reaction_denied": "CON", "burning": "DEX"},
+ "save_for": {"prone": "STR", "grappled": "STR", "restrained": "STR", "pinned": "STR", "frightened": "WIS", "charmed": "WIS", "incapacitated": "WIS", "stunned": "CON", "paralyzed": "CON", "poisoned": "CON", "blinded": "CON", "deafened": "CON", "reaction_denied": "CON", "burning": "DEX"},
  "drawbacks": {
-  "self_damage": {"formula": "pb", "damage_type": "force"},
-  "concentration": {}
+  "self_damage": {"formula": "pb", "damage_type": "force", "line": "It hurts you a little each time."},
+  "backlash": {"missed_by": 5, "formula": "pb", "damage_type": "force", "line": "Miss by 5 or more, and it turns on you."},
+  "exhausting": {"line": "Each use leaves you with a level of Exhaustion."},
+  "concentration": {"line": "It lasts only while you concentrate."},
+  "once_per_short_rest": {"line": "Once, then you must rest."},
+  "once_per_long_rest": {"line": "Once a day."}
  }
 }

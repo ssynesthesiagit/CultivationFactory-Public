@@ -85,7 +85,7 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
         concentration = bool((typed.get("duration") or {}).get("concentration"))
         out.append({"action_id": action.source_definition_id, "name": action.display_name, "concentration": concentration,
                     "costs": costs, **presentation, "duration": _duration_text(typed.get("duration"), concentration),
-                    "description": _description(action, typed, parameters), "gives": _gives(typed.get("effects"))})
+                    "description": _description(action, typed, parameters, costs), "gives": _gives(typed.get("effects"))})
         # Keep legal player choices; equipment changes and combat-disabling
         # forms require a deliberate choice rather than an automatic buff.
         if any(e.get('type') in {'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip', 'handle_item'}
@@ -97,11 +97,11 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
     return out
 
 
-def _description(action: Any, typed: dict[str, Any], parameters: dict[str, Any]) -> str:
+def _description(action: Any, typed: dict[str, Any], parameters: dict[str, Any], costs: list[list[Any]]) -> str:
     """The public shared action text for the compiled choice and selected talent."""
     from .action_text import describe_action
 
-    row = {"source_definition_id": action.source_definition_id, "display_name": action.display_name,
+    row = {"source_definition_id": action.source_definition_id, "display_name": action.display_name, "costs": costs,
            "parameters": {**parameters, "typed": typed}}
     return describe_action(row)
 

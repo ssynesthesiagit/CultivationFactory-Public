@@ -18,7 +18,7 @@ export function taking(slots, choices, option) {
 /** What the AI or the dice made of a draft, with everything the player keeps as it is now. */
 export function withKept(draft, made) {
   const keep = (from, own) => ({...from, ...Object.fromEntries(draft.kept.filter(key => own?.[key]).map(key => [key, own[key]]))});
-  return {...draft, name: made.name, title: made.title, ...keep({}, {name: draft.name, title: draft.title}), choices: keep(made.choices, draft.choices), story: keep(made.story, draft.story)};
+  return {...draft, name: made.name, title: made.title, ...keep({}, {name: draft.name, title: draft.title}), choices: keep(made.choices, draft.choices), story: keep(made.story, draft.story), ...made.designs && {designs: made.designs}};
 }
 
 /** The draft after the rules answered: without what no longer fits, and with the picks the rules made by themselves.
@@ -28,5 +28,8 @@ export function agreed(draft, look) {
   for (const {slot, id} of look.dropped) choices[slot] = (choices[slot] || []).filter(other => other !== id);
   for (const slot of new Set(look.dropped.map(d => d.slot))) if (!choices[slot].length) delete choices[slot];
   for (const {slot, picked, suggested} of look.chapters.flatMap(c => c.slots)) if (!suggested && !choices[slot]?.length && picked.length) choices[slot] = picked;
-  return {...draft, choices, kept: draft.kept.filter(key => !(key in draft.choices) || key in choices)};
+  const designs = {...draft.designs};
+  for (const kind of new Set(look.dropped.map(d => d.slot).filter(slot => slot in designs)))
+    if (!(designs[kind] = designs[kind].filter(one => !look.dropped.some(d => d.slot === kind && d.id === one.name))).length) delete designs[kind];
+  return {...draft, choices, ...draft.designs && {designs}, kept: draft.kept.filter(key => !(key in draft.choices) || key in choices)};
 }

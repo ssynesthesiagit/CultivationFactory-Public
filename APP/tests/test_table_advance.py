@@ -82,21 +82,25 @@ def test_learning_at_the_table_is_rules_checked_and_the_gm_can_grant_past_them(t
 
 def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_path, catalog):
     service = _service(tmp_path, catalog)
-    design = {"name": "Meteor Spit", "base_form": "burst", "primary_talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp",
-              "secondary_talent_ids": ["tianxia.talent.stars.core_stellar_arts#falling_star"], "augment_ids": ["increased_damage", "major_condition"],
-              "drawback_ids": [], "choices": {"major_condition": "blinded"}}
-    preview = service.forge(PID, design)
-    technique = preview["technique"]
-    assert technique["complexity"]["final"] == 6 and technique["cp_cost"]["final"] == 5  # Burst 2 + Stars 1 + 1 + 2; CP 2 + 1 + 2
-    assert preview["combat"]["area"] == "15-ft sphere" and preview["combat"]["effects"][0].startswith("DEX save")
-    with pytest.raises(TabletopError) as over:  # Core Formation's Complexity 6: one more Augment is too much
-        service.forge(PID, {**design, "augment_ids": [*design["augment_ids"], "expanded_area"]})
-    assert over.value.code == "FORGING_COMPLEXITY_EXCEEDED"
-    service.forge(PID, design, save=True)
+    design = {"name": "Meteor Spit", "idea": "", "job": "sweep", "picture": "", "form": "burst", "primary": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp",
+              "secondaries": ["tianxia.talent.stars.core_stellar_arts#falling_star"], "augments": ["increased_damage", "major_condition"],
+              "drawbacks": [], "choices": {"major_condition": "blinded"}}
+    shown = service.forge(PID, design)["design"]
+    assert shown["cost"] == "5 CP, Complexity 6 of 6" and not shown["why_not"]  # Burst 2 + Stars 1 + 1 + 2; CP 2 + 1 + 2
+    assert shown["lines"][0].startswith("Each foe in a 15-foot radius where you choose makes a Dexterity saving throw")
+    with pytest.raises(TabletopError, match="Too complex: 7 of 6"):  # Core Formation's Complexity 6: one more Augment is too much
+        service.forge(PID, {**design, "augments": [*design["augments"], "expanded_area"]}, save=True)
+    [saved] = service.forge(PID, design, save=True)["forge"]["designs"]
+    [changed] = service.forge(PID, {**saved, "name": "Meteor Rain"}, save=True)["forge"]["designs"]  # changed in its place, not made twice
+    assert changed["name"] == "Meteor Rain" and changed["augments"] == design["augments"]
+    stored = service.buttons.get(PID)["advancement"]
+    del stored["forged"][0]["technique"]["job"]
+    service.buttons.save_advancement(PID, stored)
+    assert service.advancement(PID)["forge"]["designs"][0]["job"] == "sweep"  # made before jobs were kept: the Grow tab opens and names the job it does
     bundle = compile_character(service.combat._factory_owner_sheet(PID), actor_id="actor:factory." + PID)
     rows = bundle["action_catalog"].values() if isinstance(bundle["action_catalog"], dict) else bundle["action_catalog"]
     [action] = [row if isinstance(row, dict) else row.model_dump() for row in rows
-                if (row if isinstance(row, dict) else row.model_dump())["display_name"] == "Meteor Spit"]
+                if (row if isinstance(row, dict) else row.model_dump())["display_name"] == "Meteor Rain"]
     save = action["parameters"]["typed"]["effects"][0]
     damage = next(effect for effect in save["on_fail"] if effect.get("type") == "damage")
     assert action["target_kind"] == "CELL" and action["radius_ft"] == 15 and action["costs"][0][1] == 5
@@ -122,7 +126,7 @@ def test_a_forged_zone_is_laid_on_the_map_in_a_fight():
     owner = "actor:factory.forger"
     technique = {"technique_id": "tianxia.constructed.forged_technique.test-zone", "name": "Magma Court", "action_type": "action",
                  "base_form": {"form_id": "zone", "display_name": "Zone"}, "cp_cost": {"final": 3}, "limits": [],
-                 "primary_aspect_effect": {"talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp"}, "augments": [], "drawbacks": []}
+                 "primary_aspect_effect": {"talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp", "talent_name": "Lava Spit"}, "augments": [], "drawbacks": []}
     bundle = compile_character({**BASE, "forged_techniques": [technique]}, actor_id=owner)
     engine = Gate2Engine(ROOT, match_seed="FORGED", typed_bundles=(bundle, foe_bundle()),
                          roster_setup={"primary_actor_ids": [owner, FOE], "team_by_actor": {owner: "team:a", FOE: "team:b"},

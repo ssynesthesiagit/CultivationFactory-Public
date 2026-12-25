@@ -1,0 +1,26 @@
+{
+ "tianxia.path.body_refining.feature.stamina_guard": {
+  "book": "01_cultivators_handbook/04_body_refining.md",
+  "heading": "CL 2 — Stamina Guard"
+ },
+ "tianxia.path.body_refining.feature.iron_voice": {
+  "book": "01_cultivators_handbook/04_body_refining.md",
+  "heading": "CL 9 — Iron Voice"
+ },
+ "tianxia.path.qi_cultivation.feature.qi_armor": {
+  "book": "01_cultivators_handbook/05_qi_cultivation.md",
+  "heading": "CL 5 — Qi Armor"
+ },
+ "tianxia.path.qi_cultivation.feature.featherfall": {
+  "book": "01_cultivators_handbook/05_qi_cultivation.md",
+  "heading": "CL 7 — Featherfall"
+ },
+ "tianxia.path.spirit_awakening.feature.soul_gaze": {
+  "book": "01_cultivators_handbook/06_spirit_awakening.md",
+  "heading": "CL 2 — Soul Gaze"
+ },
+ "tianxia.path.spirit_awakening.feature.domain_pressure": {
+  "book": "01_cultivators_handbook/06_spirit_awakening.md",
+  "heading": "CL 5 — Domain Pressure"
+ }
+}

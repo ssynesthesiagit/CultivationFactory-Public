@@ -166,3 +166,18 @@ def test_a_ward_forged_from_a_weapon_talent_resists_that_weapons_kinds():
     typed_executor.run_effects(_ctx(f.e, f.me, f.ally), forged.mechanic_for(technique, mechanics())["effects"])
     f.ally.temporary_hp = 0
     assert [_committed(f.e, f.ally, 20, kind) for kind in ("SLASHING", "FIRE")] == [10, 20]
+
+
+def test_a_ward_gives_one_amount_of_temporary_hit_points():
+    """Catches: the Ward's own Temporary Hit Points beside those of its art, where only the greater can count."""
+    from tests.h1_support import mechanics
+    technique = {**_technique("ward"), "primary_aspect_effect": {"talent_id": "tianxia.talent.axes.hewing_intent_realm_evolution"}}
+    shield = [row for row in forged.mechanic_for(technique, mechanics())["effects"] if row["type"] == "temp_hp"]
+    assert [row["formula"] for row in shield] == ["2*pb"]
+
+
+def test_a_technique_repeats_the_one_save_it_asks_for():
+    """Catches: a technique that is saved against once with Dexterity and whose Blinded is then shaken off with Constitution."""
+    technique = {**_technique("burst", "major_condition", major_condition="blinded"), "design_policy": "single_resolution_v1"}
+    [save] = [row for row in _walk(forged.mechanic_for(technique, {PRIMARY_ID: _save_primary()})["effects"]) if row["type"] == "save"]
+    assert [row["repeat_save"]["ability"].upper() for row in save["on_fail"] if row.get("repeat_save")] == [save["ability"].upper()]

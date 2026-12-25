@@ -551,13 +551,19 @@ def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None) -> fr
     if not isinstance(where, str):  # a list of places: landing_allowed reads each square against it
         return None
     if "|" in where:  # any of these places
-        return frozenset().union(*(_landing_cells(engine, actor, action, one) or () for one in where.split("|")))
-    return _landing_cells(engine, actor, action, where)
+        return frozenset().union(*(landing_cells(engine, actor, action, one) or () for one in where.split("|")))
+    from . import action_geometry
+    from .read_queries import shared_query
+    from .space import point
+    # Every landing square on offer is checked against this same area: laid out once, not once per square.
+    key = ("landing_cells", id(actor), point(actor.position), point(action_geometry.point(engine, actor)), id(action), where)
+    return shared_query(engine, key, lambda: _landing_cells(engine, actor, action, where), refs=(actor, action))
 
 
 def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozenset | None:
     from . import zones
     from .gate2_runtime_models import Position
+    levels = standing_levels(engine)
 
     if where.startswith("next_to:"):  # "a space adjacent to any Bloodied creature": next to one in any of these states
         from .event_filters import _in_state
@@ -582,18 +588,18 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
     if where == "water":
         from .swimming import in_water
 
-        return frozenset((x, y, z) for x in range(engine.grid.width) for y in range(engine.grid.height) for z in standing_levels(engine)
+        return frozenset((x, y, z) for x in range(engine.grid.width) for y in range(engine.grid.height) for z in levels
                          if in_water(engine, actor, Position(x=x, y=y, z=z)))
     if where == "behind_barrier":  # the far side of a wall: a square no straight line reaches
         here = engine._effect_cells(actor)
-        return frozenset((x, y, z) for x in range(engine.grid.width) for y in range(engine.grid.height) for z in standing_levels(engine)
+        return frozenset((x, y, z) for x in range(engine.grid.width) for y in range(engine.grid.height) for z in levels
                          if not engine.grid.line_of_sight_between_cell_sets(here, (Position(x=x, y=y, z=z),)))
     if where == "remains":  # next to any of them
         from .area_safety import beside_remains
         return beside_remains(engine, actor)
     if where and where not in ("beside_ally", "darkness", "shadowed", "across a threshold") and not where.startswith(("beside:", "within_5:")):
         return frozenset((c.x, c.y, z) for zone in _areas_named(engine, actor, where) for c in zone.affected_cells
-                         for z in standing_levels(engine) if zones._inside(engine, actor, zone, position=Position(x=c.x, y=c.y, z=z)))
+                         for z in levels if zones._inside(engine, actor, zone, position=Position(x=c.x, y=c.y, z=z)))
     if not where.startswith(("beside:", "within_5:")):
         return None
     from . import summons, zones
@@ -606,7 +612,7 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
                 for zone in zones.owned(engine, owner, name) for cell in zone.affected_cells}
         near |= {(who.position.x, who.position.y) for name in where[9:].split(",") for who in creatures if who is not actor
                  and (_in_state(engine, actor, who, name) or any(bears_mark(who, owner, name) for owner in engine.state.actors))}
-        return frozenset((x + dx, y + dy, z) for x, y in near for dx in (-1, 0, 1) for dy in (-1, 0, 1) for z in standing_levels(engine))
+        return frozenset((x + dx, y + dy, z) for x, y in near for dx in (-1, 0, 1) for dy in (-1, 0, 1) for z in levels)
     # From beside one of the mover's own anchors to beside another. The row's reach is the printed distance between
     # the two anchors plus the 5 feet allowed at each end.
     from .typed_executor import teleport_reach

@@ -662,13 +662,7 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
         condition = str(trigger.get("condition_name") or "a condition").replace("_", " ")
         return f"{target} would become {condition}{_source_clause(target, actor, action)}."
     if moment == "ENTERS_RANGE":
-        return f"{actor or target} moved into {reactor}'s reach."
-    if moment.startswith("READY:") and trigger.get("prepared"):
-        prepared = trigger["prepared"]
-        event_type = trigger.get("event_type")
-        moved = event_type in ("ACTOR_MOVED", "MOVEMENT_COMMITTED") or (event.get("payload") or {}).get("kind") == "MOVE"
-        activity = "moves" if moved else f"uses {action or 'an action'}"
-        return f"{actor or target} {activity}{f' on {target}' if target != actor and not moved else ''}; this matches {prepared['label']}."
+        return f"{actor or target} moved into {reactor}'s {'range' if trigger.get('readied') else 'reach'}."
     read = _checkpoint_sentence(moment, target, actor, action, reactor)
     if read is not None:
         return read

@@ -3,6 +3,7 @@
 import {api, enc} from "/static/tabletop/api.js";
 import {armTips, h, put} from "/static/tabletop/dom.js";
 import {renderReadableRules} from "/static/tabletop/rules.js";
+import {createDesigns, reforged} from "/static/tabletop/designs.js";
 import {text} from "/static/create/net.js";
 import {createPicker} from "/static/create/options.js";
 import {compare} from "/static/create/sheet-side.js";
@@ -11,30 +12,32 @@ const $ = id => document.getElementById(id), page = $("page"), say = words => pu
 const id = new URLSearchParams(location.search).get("project"), sheetPage = `/tabletop/sheet?project=${enc(id)}`;
 const ask = (what, body) => api(`/api/tabletop/characters/${enc(id)}/advancement/leveling${what}`, {body});
 const TOP_FITS = 6, START = "start", END = "end";
-let look = null, choices = {}, at = START, view = null, asking = null, stale = false, thinking = false;
+let look = null, choices = {}, designs = {}, at = START, view = null, asking = null, stale = false, thinking = false;
+const draft = more => ({level: look.level, choices, designs, ...more});
 const texts = new Map(), advice = new Map(); // what is printed about an option; what was said about a step
 
 // ---------------------------------------------------------------- where we are
 const picksOf = step => choices[step.slot] || [];
-const names = step => picksOf(step).map(pick => step.options.find(option => option.id === pick)?.name).filter(Boolean).join(", ");
+const names = step => step.designs ? step.designs.map(one => one.name).join(", ") : picksOf(step).map(pick => step.options.find(option => option.id === pick)?.name).filter(Boolean).join(", ");
 const steps = () => look.steps.filter(step => step.slot !== "second_path" || picksOf(step).length || at === "second_path");
 const screens = () => [START, ...steps().map(step => step.slot), END];
 const go = (screen, replace) => { put($("trouble"), ""); history[replace ? "replaceState" : "pushState"](null, "", `#${encodeURIComponent(screen)}`); show(screen); };
 const beside = by => screens()[screens().indexOf(at) + by];
 const onward = async () => { await asking; go(beside(1)); }; // what was just chosen can bring another screen
-const open = step => !step.optional && picksOf(step).length < step.needs;
+const open = step => !step.optional && (step.designs || picksOf(step)).length < step.needs;
 const levelOf = step => look.level > look.from + 1 && step.level ? `Level ${step.level}` : "";
 
 /** Every change: shown at once, then asked about; one question at a time. */
-function change(level, next) {
+function change(level, next, made = designs) {
   look.level = level;
   choices = next;
+  designs = made;
   stale = true;
   view?.update();
   return asking ||= (async () => {
     while (stale) {
       stale = false;
-      const answer = await ask("/look", {level: look.level, choices});
+      const answer = await ask("/look", draft());
       if (!stale) { asking = null; take(answer); }
     }
   })().finally(() => { asking = null; });
@@ -42,7 +45,7 @@ function change(level, next) {
 
 function take(answer) {
   look = answer;
-  ({choices} = look);
+  ({choices, designs} = look);
   if (look.dropped?.length) say(`Let go, because it no longer fits: ${look.dropped.map(gone => gone.name).join(", ")}.`);
   if (screens().includes(at)) paint(); else go(steps().find(open)?.slot || END, true);
 }
@@ -66,7 +69,7 @@ function startView() {
   const less = h("button", {type: "button", class: "btn", "aria-label": "One level fewer", onclick: () => change(look.level - 1, choices)}, "−");
   const more = h("button", {type: "button", class: "btn", "aria-label": "One level more", onclick: () => change(look.level + 1, choices)}, "+");
   const upTo = h("div", {class: "up-to"}, h("span", null, "Up to level"), h("div", {class: "stepper"}, less, number, more)), rest = h("div", {class: "screen-rest"});
-  const all = button("Choose everything for me", async () => { all.disabled = true; take(await ask("/fill", {level: look.level, choices})); go(END); }), next = button("Start", onward, "btn-accent");
+  const all = button("Choose everything for me", async () => { all.disabled = true; take(await ask("/fill", draft())); go(END); }), next = button("Start", onward, "btn-accent");
   body.append(title, upTo, rest);
   return {nodes: [body, h("div", {class: "steer"}, all, next)], title, update() {
     put(title, `Level ${look.from} → ${look.level}`);
@@ -81,7 +84,7 @@ function startView() {
       features(),
       h("section", null, h("h2", null, mine.length === 1 ? "You choose one thing" : `You choose ${mine.length} things`), h("div", {class: "lines"}, mine.map(line))),
       another && !picksOf(another).length && h("button", {type: "button", class: "text-btn", onclick: () => { at = another.slot; go(another.slot); }}, "Walk another Path too"),
-      Object.keys(choices).length > 0 && h("button", {type: "button", class: "text-btn", onclick: () => { advice.clear(); change(look.level, {}); }}, "Start over")].filter(Boolean));
+      (Object.keys(choices).length > 0 || Object.keys(designs).length > 0) && h("button", {type: "button", class: "text-btn", onclick: () => { advice.clear(); change(look.level, {}, {}); }}, "Start over")].filter(Boolean));
   }};
 }
 
@@ -121,16 +124,34 @@ function stepView(slot) {
   }};
 }
 
+/** The arts a character makes itself: the same builder as in creation and on the sheet. */
+const MAKES = {forged: ["technique", "/forge"], immortal: ["Immortal Art", "/raise"]};
+function makeView(slot) {
+  const step = () => look.steps.find(row => row.slot === slot), first = step(), title = h("h1", {tabindex: -1}, first.label), said = h("p", {class: "advice", role: "status"}), [one, where] = MAKES[slot];
+  const made = createDesigns({title: "New", one, hint: "", ask: (design, job) => ask(where, draft({design, job})), save: list => { advice.delete(slot); change(look.level, choices, slot === "forged" ? reforged(designs, list) : {...designs, [slot]: list}); }});
+  const suggest = button("Suggest", () => advise(slot)), next = button("Next", onward, "btn-accent");
+  return {nodes: [h("div", {class: "screen"}, h("div", null, title, h("p", {class: "purpose"}, first.line)), said, made.node), h("div", {class: "steer"}, button("Back", () => go(beside(-1))), suggest, next)], title, update() {
+    const row = step();
+    if (!row) return;
+    put(said, advice.get(slot) || "");
+    if (!stale && !asking) made.update(row.designs, row.needs);
+    put(suggest, thinking ? "Thinking …" : look.ai === "ready" ? "Suggest" : `Suggest (AI ${look.ai})`);
+    suggest.disabled = thinking || row.designs.length >= row.needs;
+    next.disabled = open(row);
+    put(next, row.optional && !row.designs.length ? "Not now" : "Next");
+  }};
+}
+
 /** The AI's pick for one step, or that of the rules of thumb while it sleeps or works for somebody else. */
 async function advise(slot) {
   thinking = true;
   view.update();
   await asking;
-  const {picks, why, ai} = await ask("/suggest", {level: look.level, choices, slot}).finally(() => { thinking = false; }), step = look.steps.find(row => row.slot === slot);
-  const now = step.optional ? [...new Set([...picksOf(step), ...picks])].slice(-step.needs) : picks;
+  const {picks, designs: made, why, ai} = await ask("/suggest", draft({slot})).finally(() => { thinking = false; }), step = look.steps.find(row => row.slot === slot);
+  const now = made ? null : step.optional ? [...new Set([...picksOf(step), ...picks])].slice(-step.needs) : picks;
   advice.set(slot, why || (ai === "ready" ? "This is the one that fits." : `The AI is ${ai}. By the rules of thumb, this fits ${look.name} best.`));
   look.ai = ai;
-  change(look.level, {...choices, [slot]: now});
+  if (made) change(look.level, choices, {...designs, [slot]: [...designs[slot] || [], ...made]}); else change(look.level, {...choices, [slot]: now});
   scrollTo(0, 0);
 }
 
@@ -138,11 +159,11 @@ function endView() {
   const title = h("h1", {tabindex: -1}), rest = h("div", {class: "screen-rest"}), numbers = h("div", {class: "lines"}), up = button("Level up", null, "btn-accent");
   let known = "";
   const count = async () => {
-    const key = JSON.stringify([look.level, choices]);
+    const key = JSON.stringify(draft());
     if (key === known) return;
     known = key;
     numbers.replaceChildren(h("p", {class: "muted"}, "Adding up the new sheet …"));
-    const {before, after} = await ask("/sheets", {level: look.level, choices}), said = compare({summary: before, buttons: []}, {summary: after, buttons: []});
+    const {before, after} = await ask("/sheets", draft()), said = compare({summary: before, buttons: []}, {summary: after, buttons: []});
     if (key === known) numbers.replaceChildren(...said.numbers.map(({label, from, to}) => h("div", null, h("span", null, label), h("span", null, from != null && h("span", {class: "was"}, `${from} → `), h("span", {class: "now"}, to)))));
   };
   return {nodes: [h("div", {class: "screen"}, title, rest), h("div", {class: "steer"}, button("Back", () => go(beside(-1))), up)], title, update() {
@@ -162,7 +183,7 @@ async function rise() {
   const title = h("h1", {tabindex: -1}, `${name} breaks through …`), acts = h("div", {class: "ways-in"});
   page.replaceChildren(h("div", {class: "finish"}, title, acts));
   await asking;
-  await ask("/rise", {level, choices}).catch(error => { show(END); throw error; });
+  await ask("/rise", draft({level})).catch(error => { show(END); throw error; });
   put(title, `${name} is level ${level}.`);
   acts.replaceChildren(h("a", {class: "btn btn-accent", href: sheetPage}, "Open the sheet"), level < look.top ? h("a", {class: "btn", href: `${location.pathname}?project=${enc(id)}`}, "Level up again") : "");
   title.focus();
@@ -179,7 +200,7 @@ function paint() {
 
 function show(screen) {
   at = screen;
-  view = screen === START ? startView() : screen === END ? endView() : stepView(screen);
+  view = screen === START ? startView() : screen === END ? endView() : look.steps.find(step => step.slot === screen).designs ? makeView(screen) : stepView(screen);
   page.replaceChildren(...view.nodes);
   paint();
   scrollTo(0, 0);
@@ -198,7 +219,7 @@ async function begin() {
   put($("who"), look.name);
   $("home").href = sheetPage;
   if (look.from >= look.top) return page.replaceChildren(h("div", {class: "finish"}, h("h1", null, `${look.name} stands at level ${look.top}.`), h("p", null, "There is no level above it."), h("a", {class: "btn btn-accent", href: sheetPage}, "Back to the sheet")));
-  ({choices} = look);
+  ({choices, designs} = look);
   addEventListener("popstate", route);
   route();
 }

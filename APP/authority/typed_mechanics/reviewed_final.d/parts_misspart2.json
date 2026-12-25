@@ -2768,7 +2768,10 @@
        "damage_types": [
         "force"
        ],
-       "dice": "2d8"
+       "dice": {
+        "count": 2,
+        "sides": 8
+       }
       }
      ]
     }

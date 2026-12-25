@@ -33,7 +33,7 @@ from .concentration import concentrating_on
 from .creature_types import matches
 from .read_queries import pure, shared_query
 from .gate2_runtime_models import Position
-from .shot_geometry import sight
+from .shot_geometry import sight, sight_action
 from .sight_lines import answers
 from .terrain_occlusion import segment_clear
 
@@ -402,8 +402,7 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     Candidate enumeration asks this same question for every sampled square and
     every option root of one ability. One candidate pass shares the answer for
     one unchanged pair of projected creatures, keyed by their identities,
-    squares, condition ids and the scoped sight action (a plug-in sight route
-    can be action-specific). Outside a pass every call computes afresh.
+    squares, condition ids and the ability whose shot sees its own way (shot_geometry.sight_action). Outside a pass every call computes afresh.
     """
     from .read_queries import enumeration_cache, invariant_query
 
@@ -414,14 +413,9 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
         # perception) ask thousands of times per read.
         return (_perceives(engine, viewer, seen, locate_concealed=locate_concealed, sight_only=sight_only)
                 or _through_creatures(engine, viewer, seen, locate_concealed, sight_only))
-    frame = getattr(engine, '_shot_geometry', None)
-    # A scoped plug-in sight route is a creature-to-creature projectile
-    # exception. Synthetic cell probes ("can this square be seen?") have no
+    # A shot's own way round a corner leads to a creature. Synthetic cell probes ("can this square be seen?") have no
     # creature target, so their answer is independent of which ability asked.
     cell_probe = str(seen.entity_id) == 'perception:cell'
-    sight_action = (None if cell_probe else
-                    str(frame['action'].source_definition_id)
-                    if frame and frame.get('actor_id') == viewer.entity_id else None)
     viewer_key = (id(viewer), viewer.entity_id, viewer.position.x, viewer.position.y,
                   viewer.position.z, bool(viewer.active),
                   _condition_query_key(viewer), _footprint_query_key(engine, viewer))
@@ -433,7 +427,8 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
                  bool(seen.active),
                  _condition_query_key(seen), _footprint_query_key(engine, seen),
                  str(getattr(seen, 'summon', None))))
-    key = ('perceives', viewer_key, seen_key, locate_concealed, sight_only, sight_action)
+    key = ('perceives', viewer_key, seen_key, locate_concealed, sight_only,
+           None if cell_probe else sight_action(engine, viewer))
     return invariant_query(engine, key,
                            lambda: _perceives(engine, viewer, seen,
                                               locate_concealed=locate_concealed,

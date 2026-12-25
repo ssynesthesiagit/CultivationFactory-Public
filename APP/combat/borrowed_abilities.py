@@ -21,7 +21,7 @@ techniques, and its bearer may use it once with the user's numbers and without i
 it in Qi (:func:`held_record`).
 
 ``cast_technique`` (an effect; ``attack``: only one that attacks): the acting creature uses one of its own techniques now, out of
-its turn: it aims as on its turn and pays what the technique costs, but no action.
+its turn: it aims as on its turn and pays what the technique costs, but no action. ``readied``: this one; ``paid``: already.
 
 A trap that ``holds`` a technique (combat/traps.py): it is paid for as the trap is laid, and ``release_technique`` lets it go
 from there at whoever set the trap off. ``of``: only these abilities (or "consumable": the items it carries). If it needs Concentration the trap keeps it up: one at a time, damage to the trap calls
@@ -77,6 +77,8 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     from .observer_information import is_secret_inheritance
     from .typed_numbers import authority_mechanics
 
+    if row.get("readied"):
+        return [engine.action_catalog[row["readied"]]]
     out = []
     for key in actor.action_ids:
         action = engine.action_catalog[key]
@@ -91,10 +93,10 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
             record = authority_mechanics().get(str(typed.get("source") or "")) or {}
             if not record.get("aspect_id") or _realm(record) not in row["realms"]:
                 continue
-        elif not (typed.get("qi_powered") or costs.get(QI) or row["type"] == "cast_technique") or costs.get(QI, 0) > row["max_cp"]:
+        elif not (typed.get("qi_powered") or costs.get(QI) or row["type"] == "cast_technique") or not row.get("any") and costs.get(QI, 0) > row["max_cp"]:
             continue
-        if typed.get("weapon") or not typed.get("effects") or not typed.get("aspect") \
-                or action.economy.value not in row["economies"] or action.variant and action.variant.base_key != key \
+        if typed.get("weapon") and not (row.get("any") and typed.get("source") in authority_mechanics()) or action.parameters.get("basic") or not typed.get("effects") or not (typed.get("aspect") or row.get("any")) \
+                or action.economy.value not in row["economies"] or action.variant and action.variant.base_key != key and not row.get("any") \
                 or action.parameters.get("inert") or is_secret_inheritance(action) or any("trap" in effect or effect.get("type") == "summon" for effect in typed["effects"]):
             continue
         if row.get("longest") and (lasts.get("kind") not in ("instant", "rounds", "minutes", "turn") and not str(lasts.get("kind")).startswith("until_")
@@ -165,19 +167,25 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     for action in techniques(engine, actor, row):
         if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(action.parameters["typed"]["effects"])):
             continue
-        for aim in engine._action_candidates(actor, action.model_copy(update={"economy": EconomyKind.NONE})):
-            at = [engine.state.actors[key] for key in aim.target_ids] or \
+        free = action.model_copy(update={"economy": EconomyKind.NONE, "parameters": {**action.parameters, "free_primary": True}, **({"costs": ()} if row.get("paid") else {})})
+        for aim in engine._action_candidates(actor, free):
+            at = [actor] if action.target_kind == "SELF" else [engine.state.actors[key] for key in aim.target_ids] or \
                 [one for one in engine.state.actors.values() if one.active and one.position == aim.destination]
             for one in at:
                 aims.setdefault(action.source_definition_id, {}).setdefault(one.entity_id, aim.destination)
-    action = _pick(ctx, [engine.action_catalog[key] for key in aims], row["name"])
+    if row.get("readied"):
+        action = engine.action_catalog[row["readied"]] if aims else None
+    else:
+        action = _pick(ctx, [engine.action_catalog[key] for key in aims], row["name"])
     if action is None:
         return
     reach = aims[action.source_definition_id]
     ids = sorted(reach, key=lambda key: (engine.state.actors[key].team_id == actor.team_id, engine._distance_actor_to_actor(actor, engine.state.actors[key])))
-    at = pick(engine, actor, "choice:technique_at", action.display_name, ids, subject=actor, preferred=ids[:1],
-              labels={key: engine.state.actors[key].display_name for key in ids}, trigger=f"{action.display_name}: at whom?")[0]
-    engine._spend_costs(actor, action.costs, action.source_definition_id)
+    at = ids[0] if len(ids) == 1 else pick(
+        engine, actor, "choice:technique_at", action.display_name, ids, subject=actor, preferred=ids[:1], optional=False,
+        labels={key: engine.state.actors[key].display_name for key in ids}, prompt=f"{action.display_name}: at whom?")[0]
+    if not row.get("paid"):
+        engine._spend_costs(actor, action.costs, action.source_definition_id)
     go_off(ctx, action, actor.position, [engine.state.actors[at]], reach[at])
 
 
@@ -373,7 +381,7 @@ def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str,
             if record.get("aspect_id") not in aspects or not _button_of_its_own(record, "base_ability" if realm == "base" else "talent") or _realm(record) != realm:
                 continue
             state = f"expression_{len(added)}"
-            copied = {**copy.deepcopy(record), "name": f"{record['name']} (spirit)", "granted_with": None}
+            copied = {**copy.deepcopy(record), "name": f"{record['name']} (spirit)", "granted_with": None, "effects": copy.deepcopy(record.get("effects") or [])}
             copied["activation"].update(economy="bonus_action" if realm == "base" else "action", requires_state=state, needs=mechanics[calls]["activation"].get("needs"))
             added[f"{calls}::{key}::{ability}"] = copied
             if realm != "base":

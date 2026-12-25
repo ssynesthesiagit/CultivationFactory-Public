@@ -375,8 +375,8 @@ def _forged(name, form, talent, augments=(), trigger=None):
 def test_a_counter_expressing_a_reaction_runs_on_that_reactions_trigger_and_others_wait_for_a_trigger():
     sheet = _sheet(["tianxia.talent.air.arrow_turning_breath_guard", "tianxia.talent.death.withering_field_corpse_explosion"], ["tianxia.aspect.air", "tianxia.aspect.death"],
                    forged_techniques=[_forged("Arrow-Turning Counter", "counter", "tianxia.talent.air.arrow_turning_breath_guard", ["minor_hindrance"]),
-                                      _forged("Death Counter", "counter", "tianxia.talent.death.withering_field_corpse_explosion"),
-                                      _forged("Written Counter", "counter", "tianxia.talent.death.withering_field_corpse_explosion", trigger="When a creature within 60 feet of you hits you with an attack")])
+                                      _forged("Death Counter", "counter", "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion"),
+                                      _forged("Written Counter", "counter", "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion", trigger="When a creature within 60 feet of you hits you with an attack")])
     bundle = compile_character(sheet, actor_id=ME)
     rows = {row["name"]: row for row in bundle["typed_reactions"]}
     counter = rows["Arrow-Turning Counter"]

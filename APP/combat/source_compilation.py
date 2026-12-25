@@ -91,6 +91,7 @@ _FIELDS = {
     "size_protection_ignored": frozenset({"kind", "larger_by"}),  # a creature at most this much larger has no protection by its size against its Grapples, Shoves and forced movement
     "fall_damage_less": frozenset({"kind"}),  # "per_cl" or "amount" (a number or "pb") off the damage of a fall
     "slam_damage_less": frozenset({"kind"}),  # the same off the damage of being driven into something
+    "readied_unpaid": frozenset({"kind"}),  # what it readies with a weapon is paid for only when it happens
     "lands_upright": frozenset({"kind"}),  # it lands on its feet from a fall while not Incapacitated
     "jump": frozenset({"kind", "standing_times"}),
     "jump_by_dexterity": frozenset({"kind"}),  # its jumps are measured by Dexterity when that is higher

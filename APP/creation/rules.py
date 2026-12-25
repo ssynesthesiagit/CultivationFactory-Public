@@ -18,6 +18,8 @@ class Rules:
         self.db, self.authority, self.catalog = db, authority, catalog
         # What the event compiler reads, by record id. The same for every character.
         self.compiled: dict[str, dict[str, Any] | None] = {}
+        self.forge: tuple[str, Any] = ("", None)  # the character asked about last, and where it forges its techniques
+        self.workshop: tuple[str, Any] = ("", None)  # the same for its Immortal Arts
 
     @cached_property
     def records(self) -> dict[str, dict[str, Any]]:

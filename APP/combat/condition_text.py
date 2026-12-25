@@ -105,6 +105,9 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     fails = [ability for ability, how in saves.items() if how == "AUTO_FAIL"]
     if fails:
         lines.append(f"It automatically fails {' and '.join(_ability(ability) for ability in fails)} saving throws")
+    if len(saves) == 6 and len(set(saves.values()) & set(mode)) == 1 == len(set(saves.values())):
+        lines.append(f"{mode[saves['STR']]} on every saving throw")
+        saves = {}
     for ability, how in saves.items():
         if how in mode:
             lines.append(f"{mode[how]} on {_ability(ability)} saving throws")
@@ -138,6 +141,10 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
                      if cap["most"] else "It can't spend Cultivation Points")
     if rule.get("no_regeneration"):
         lines.append("It regains no Hit Points from regeneration")
+    if rule.get("healing_denied") is True:
+        lines.append("It can't regain Hit Points")
+    if rule.get("temp_hp_denied"):
+        lines.append("It can't gain Temporary Hit Points")
     if times := rule.get("healing_minus_source_pb"):
         lines.append(f"It regains fewer Hit Points: {'twice ' if times == 2 else ''}the Proficiency Bonus of whoever caused this is taken off")
     if rule.get("no_cost_reduction"):

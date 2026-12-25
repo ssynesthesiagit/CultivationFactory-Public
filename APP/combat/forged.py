@@ -19,6 +19,8 @@ from rule_files import rule_json
 from .effect_harm import classify_effect
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "forged_techniques.json"
+#: What an art makes of its user, also where no row says whom it is for.
+_OWN = {"stance", "state", "path_passive", "rider_step"}
 _NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_summons", "movement", "teleport"}
 # Portable zone-trigger contract: delivery changes may carry only these ordinary
 # creature effects. Extension handlers must not be assumed independent of their
@@ -44,6 +46,13 @@ def _walk(effects: Any) -> Iterator[dict[str, Any]]:
                 yield from _walk(effect.get(key))
 
 
+def reached(rows: Any, cl: int) -> Any:
+    """These effects without what they only do from a higher level on ("min_cl")."""
+    if isinstance(rows, dict):
+        return {key: reached(value, cl) for key, value in rows.items()}
+    return [reached(row, cl) for row in rows if not isinstance(row, dict) or cl >= (row.get("min_cl") or 0)] if isinstance(rows, list) else rows
+
+
 def _inside(effect: dict[str, Any]) -> list[dict[str, Any]] | None:
     """What a row brings that only says how it reaches a creature -- the event it answers, the foes it picks, the
     user's own check -- which the Base Form replaces. None for a row that is itself the effect."""
@@ -59,7 +68,11 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     Portable zone saves additionally expose ``success`` for non-damage success outcomes; delivery must preserve
     both branches or reject the selection. Source mechanics are never mutated."""
     # "Choose one effect" (ch. 18): of a talent that is only a menu, its first entry.
-    effects = [effect for effect in mechanic.get("effects") or ((mechanic.get("options") or [{}])[0].get("effects")) or [] if isinstance(effect, dict)]
+    effects = [{**effect, "applies_to": "self"} if effect.get("type") in _OWN and not effect.get("applies_to") else effect
+               for effect in mechanic.get("effects") or ((mechanic.get("options") or [{}])[0].get("effects")) or [] if isinstance(effect, dict)]
+    if (mechanic.get("activation") or {}).get("economy") == "passive":  # what is always on in its owner, a technique lends for one round
+        effects = [{**effect, "duration": "until_start_of_next_turn"} if effect["type"] in _LASTS and effect.get("duration") in (None, "special", "until_removed") else effect
+                   for effect in effects]
     own = [copy.deepcopy(effect) for effect in effects if effect.get("applies_to") == "self" and effect.get("type") not in _NOT_PAYLOAD]
     for effect in effects:
         if effect.get("type") == "attack":
@@ -108,13 +121,33 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     rest = [copy.deepcopy(effect) for effect in effects if effect.get("type") not in _NOT_PAYLOAD and effect.get("applies_to") != "self"]
     rest = [effect for effect in rest if effect["type"] != "on_event"] or rest
     if rest and (inside := _inside(rest[0])) is not None:
-        carried = payload({"effects": inside})
+        ends = rest[0].get("actor") or ()  # the source's own state coming to its end is no gift
+        carried = payload({"effects": [row for row in inside if row.get("type") != "remove_condition" or row.get("condition") not in ends]})
         return {**carried, "own": [*own, *carried["own"]]}
     return {"effects": rest, "ability": None, "half": False, "own": own}
 
 
 def _damage(effects: list[dict[str, Any]]) -> dict[str, Any] | None:
     return next((effect for effect in _walk(effects) if effect.get("type") in ("damage", "extra_damage")), None)
+
+
+#: Effects that stay on a creature.
+_LASTS = {"condition", "speed", "advantage", "disadvantage", "attack_modifier", "ac_bonus", "resistance", "mark", "healing_reduction", "deny_temp_hp", "reaction_denied"}
+
+
+def _linger(row: dict[str, Any], more: int) -> None:
+    """"+1 round": what would end at somebody's next turn ends that many turns later."""
+    from .typed_executor import _turn_edge
+
+    if row.get("type") and _turn_edge(row):
+        row["turns"] = 1 + more
+
+
+def _helps(row: dict[str, Any], source: str) -> bool:
+    """A row that is good for the creature it reaches, itself or in all it wraps."""
+    rule = (row.get("condition_data") or {}).get("rule")
+    harm = classify_effect({"rule": rule} if row["type"] == "condition" and rule else row, source_id=source)
+    return harm is False or harm is None and bool(row.get("effects")) and all(_helps(inner, source) for inner in row["effects"])
 
 
 def _saved(effect: dict[str, Any], ability: str) -> dict[str, Any]:
@@ -165,6 +198,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     choices = technique.get("table_choices") or {}
     rule = table["augments"]
     damage = _damage(hits)
+    hits.sort(key=lambda row: row is not damage)  # the blow lands before what it brings: it would end the sleep of one it puts to sleep
     if "increased_damage" in augments and damage is not None:
         extra = int(rule["increased_damage"]["extra_dice"])
         if damage.get("dice_by_cl"):
@@ -202,9 +236,12 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
             if rule[key].get("expires_on"):
                 effect["expires_on"] = rule[key]["expires_on"]
             hostile.append(_saved(effect, save))
-    for key in ("additional_target", "lingering_effect", "domain_effect", "conceptual_effect"):
-        if key in augments:
-            riders.append(f"{key.replace('_', ' ')} (GM)")
+    for row in _walk(hits):
+        if row.get("type") in ("damage", "extra_damage"):
+            row.pop("duration", None)  # the technique's own blow, not one that waits for later ones
+    if "lingering_effect" in augments:
+        for row in [*_walk(hits), *_walk(hostile), *_walk(base["own"])]:
+            _linger(row, int(rule["lingering_effect"]["rounds"]))
 
     duration = copy.deepcopy(primary.get("duration") or {"kind": "instant", "amount": None, "concentration": False})
     drawbacks = {str(row.get("drawback_id")) for row in technique.get("drawbacks") or [] if isinstance(row, dict)}
@@ -215,6 +252,10 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     grow = int(rule["expanded_area"]["add_ft"]) if "expanded_area" in augments else 0
     save_ability = (ability or table.get("default_save") or "DEX").lower()
     weapon_delivery = None
+    if delivery in ("weapon", "attack", "reaction") and any(_helps(row, primary_id) and row.get("applies_to") != "self" for row in hits):
+        return None  # a blow on a foe has nobody to help
+    if delivery not in ("weapon", "attack", "reaction") and any((row.get("roll_target") or {}).get("vs") for row in base["own"]):
+        return None  # an edge over one foe asks for a blow on that foe
     if delivery in ("weapon", "attack") and ability:
         # A save-based effect carried by a hit: the damage lands with the hit; what it does beyond damage keeps the
         # talent's own save ("Hostile conditions require saving throws", Cultivator's Handbook ch. 18).
@@ -228,12 +269,13 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     elif delivery == "attack":
         effects = [{"type": "attack", "attack_kind": "cultivation_ranged", "count": 1, "on_hit": [*hits, *hostile]}]
         reach = {"kind": "feet", "feet": max(feet, int(form["range_ft"]))}
-    elif delivery in ("area", "zone"):
+    elif delivery in ("area", "zone") or delivery == "movement" and hits:
         size = int(form["size_ft"]) + grow
-        area = {"shape": form["shape"], "size_ft": size, "centered_on_self": bool(form.get("self"))}
+        area = {"shape": form["shape"], "size_ft": size, "centered_on_self": bool(form.get("self")),
+                **({"width_ft": 5 + 2 * int(form["beside_ft"]), "to_aim": True} if delivery == "movement" else {})}
         reach = {"kind": "self"} if form.get("self") else {"kind": "feet", "feet": max(feet, int(form.get("range_ft") or 60))}
         on_success = [*([{"type": "half_damage", "applies_to": "target"}]
-                        if (half or delivery == "area") and _damage(hits) else []), *success]
+                        if (half or delivery != "zone") and _damage(hits) else []), *success]
         # A primary with no creature payload (e.g. a campaign-scale project)
         # has nothing for a delivery save to decide. Augments retain their own
         # saves; do not add a second, outcome-free roll before them.
@@ -241,17 +283,16 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         # areas use the owner's enemies-only default; the primary payload's
         # old delivery scope must not widen this new enclosing save.
         source_id = technique.get("technique_id") or primary_id
-        harmful_hits = [row for row in hits if classify_effect(row, source_id=source_id) is not False]
-        benefits = [row for row in hits if classify_effect(row, source_id=source_id) is False] if harmful_hits else []
+        harmful_hits = [row for row in hits if not _helps(row, source_id)]
+        benefits = [row for row in hits if _helps(row, source_id)]
         # A friendly payload is not contingent on an enemy failing the delivery
         # save. Keep explicit printed scopes; a carried target benefit defaults
         # to the user/allies in this new area, separately from hostile delivery.
         benefits = [{**row, "applies_to": "allies_in_area"}
                     if row.get("applies_to") in (None, "target") else row for row in benefits]
         recipient_scope = "enemies_in_area" if harmful_hits else "creatures_in_area"
-        saved_hits = harmful_hits if harmful_hits else hits
-        effects = [*([{"type": "save", "applies_to": recipient_scope, "ability": save_ability, "dc": "technique_save_dc", "on_fail": saved_hits,
-                      "on_success": on_success}] if hits or on_success else []), *hostile]
+        effects = [*([{"type": "save", "applies_to": recipient_scope, "ability": save_ability, "dc": "technique_save_dc", "on_fail": harmful_hits,
+                      "on_success": on_success}] if harmful_hits or on_success else []), *hostile]
         repeated = copy.deepcopy(effects)
         effects += benefits
         if delivery == "zone":
@@ -264,16 +305,23 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
                             **({"triggers": [{"on": ["enter", "start"], "who": "hostile", "effects": repeated}]} if repeated else {})})
     elif delivery == "ward":
         damage = _damage(hits)
-        effects = [{"type": "temp_hp", "applies_to": "target", "formula": form.get("temp_hp_formula") or "pb"},
-                   *([{"type": "resistance", "applies_to": "target", "damage_types": list((damage or {}).get("damage_types") or []),
-                       **({"types_from": "weapon"} if base.get("weapon") else {}), "duration": "until_start_of_next_turn"}] if damage or base.get("weapon") else []),
-                   *[{**effect, "applies_to": "target"} for effect in base["own"]]]
+        lasts = {"type": "resistance", "applies_to": "target", "duration": "until_start_of_next_turn"}
+        if "lingering_effect" in augments:
+            _linger(lasts, int(rule["lingering_effect"]["rounds"]))
+        # A state is a sign its owner's art reads later: nothing one can give to somebody else.
+        gives = [effect if effect["type"] == "state" else {**effect, "applies_to": "target"} for effect in [*(row for row in hits if _helps(row, primary_id)), *base["own"]]]
+        # Temporary Hit Points do not add up: of the ward's own and the art's, the greater amount stands.
+        gives = [row for row in gives if row["type"] != "temp_hp" or row.get("formula") not in ("pb", "half_pb_up")]
+        shield = [row for row in gives if row["type"] == "temp_hp"] or [{"type": "temp_hp", "applies_to": "target", "formula": form.get("temp_hp_formula") or "pb"}]
+        effects = [*shield,
+                   *([{**lasts, "damage_types": list((damage or {}).get("damage_types") or []), **({"types_from": "weapon"} if base.get("weapon") else {})}]
+                     if damage or base.get("weapon") else []),
+                   *(row for row in gives if row["type"] != "temp_hp")]
         reach = {"kind": "feet", "feet": int(form["range_ft"]) * (int(rule["extended_range"]["multiplier"]) if "extended_range" in augments else 1)}
     elif delivery == "movement":
         reach = {"kind": "self"}
-        effects = [{"type": "movement", "applies_to": "self", "distance_ft": int(form["distance_ft"]) + grow, "no_opportunity_attacks": True}]
-        riders.append(f"{primary.get('name')}: {', '.join(str(row.get('type')).replace('_', ' ') for row in hits[:3])} (GM)")
-    else:  # counter: the GM resolves the trigger
+        effects = [{"type": "movement", "applies_to": "self", "distance_ft": int(form["size_ft"]) + grow, "no_opportunity_attacks": True}]
+    else:  # counter: whoever sets off its trigger saves
         effects = [*([{"type": "save", "ability": save_ability, "dc": "technique_save_dc", "on_fail": hits,
                       "on_success": []}] if hits else []), *hostile]
     if not hits and delivery != "ward":  # a talent that only helps its user carries that help
@@ -290,12 +338,20 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         # Exhausting technique actually pays for it, the same as self_damage above.
         effects.append({"type": "exhaustion", "applies_to": "self", "amount": 1,
                         "evidence": "Exhausting: 1 level of Exhaustion after the technique resolves."})
-    if "concentration" in drawbacks:
+    if "backlash" in drawbacks and effects and effects[0]["type"] == "attack":
+        price = table["drawbacks"]["backlash"]
+        effects[0]["on_miss"] = [{"type": "if_missed_by", "min": int(price["missed_by"]), "effects": [
+            {"type": "damage", "applies_to": "self", "flat": int((technique.get("complexity") or {}).get("final") or 0), "formula": price["formula"], "damage_types": [price["damage_type"]]}]}]
+    stays = any(row.get("type") in _LASTS and row.get("condition") != "prone" and not (row.get("duration") or row.get("expires_on")) for row in _walk(effects))
+    if not stays and not any(row.get("type") == "zone" or "conc" in str(row.get("duration")) for row in _walk(effects)):
+        duration = {"kind": "instant", "amount": None, "concentration": False}  # nothing here lasts as long as the art it was taken from
+    if "concentration" in drawbacks and stays:
         duration = {**duration, "concentration": True, "kind": duration.get("kind") if duration.get("kind") not in (None, "instant") else "minutes",
                     "amount": duration.get("amount") or 1}
-    for row in technique.get("drawbacks") or []:
-        if isinstance(row, dict) and row.get("drawback_id") not in ("self_damage", "exhausting", "concentration", "once_per_short_rest", "once_per_long_rest"):
-            riders.append(f"{row.get('display_name')}: {row.get('restriction')}")
+    if any(row.get("duration") == "concentration" for row in _walk(effects)) and not duration.get("concentration"):
+        duration = {"kind": "minutes", "amount": 1, "concentration": True}  # what holds while you concentrate asks it of you here too
+    riders += [f"{row.get('display_name')} (GM)" for key, known in (("augment", "augments"), ("drawback", "drawbacks"))
+               for row in technique.get(known) or [] if row.get(f"{key}_id") not in table[known]]
     if form.get("follows"):
         text.append("It moves with you.")
     economy = str(technique.get("action_type") or "action").lower().replace(" ", "_")
@@ -309,7 +365,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         "kind": "forged_technique", "name": str(technique.get("name") or "Forged Technique"), "aspect_id": primary.get("aspect_id"),
         "activation": {"economy": economy if economy in ("action", "bonus_action", "reaction") else "action", "trigger": trigger},
         "cost": [[{"resource": "cp", "amount": int((technique.get("cp_cost") or {}).get("final") or 0), "amount_formula": None}]],
-        "range": reach, "area": area, "target": None, "duration": duration, "effects": effects, "options": [],
+        "range": reach, "area": area, "target": {"kind": "ally_or_self"} if delivery == "ward" else None, "duration": duration, "effects": effects, "options": [],
         "riders": riders, "description": text, "typing_status": "forged", "coverage": "CORE" if riders else "FULL",
         "forged_from": primary_id, "base_form": form_id,
         "joins_aspects": any((mechanics.get(str(row.get("talent_id") or "")) or {}).get("aspect_id") not in (None, primary.get("aspect_id"))
@@ -324,6 +380,13 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         # retain their interpretation until the owner chooses to refresh them.
         from character_creation.constructed_arts.forge_design import restructure
         mechanic = restructure(mechanic)
+    if "additional_target" in augments and (delivery in ("weapon", "attack", "ward")):
+        # The same again on one more creature within the technique's reach, chosen as it is used.
+        whom = {"who": "ally", "sight": False} if delivery == "ward" else {"who": "hostile", "prefer": "all_hostile", "action_reach": True}
+        again = [row for row in mechanic["effects"] if row.get("applies_to") in (None, "target")]
+        mechanic["effects"].append({"type": "extra_targets", "count": int(rule["additional_target"]["count"]), "exclude_first": True, **whom, "effects": copy.deepcopy(again)})
+    if delivery == "movement" and area:
+        mechanic["effects"].insert(0, {"type": "move_to_aim", "applies_to": "self", "straight": True, "distance_ft": area["size_ft"], "beside_ft": int(form["beside_ft"])})
     return mechanic
 
 
@@ -341,6 +404,7 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
     primary = mechanics.get(primary_id) or {}
     activation = primary.get("activation") or {}
     trigger = str(technique.get("trigger") or (technique.get("table_choices") or {}).get("trigger") or "").strip()
+    reading = rules()["triggers"].get(trigger)
     # A Counter elevates ANY Primary Aspect Effect into a reaction (that is what choosing the "counter" Base Form, or
     # a Reaction Activation augment, means) -- the technique's own activation is already "reaction" by then
     # (mechanic_for's ``economy``), whatever the primary talent's own printed economy is. Gu's Brute-Gravity Counter
@@ -366,15 +430,19 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
     if not trigger and not borrowed:
         return None
     out = copy.deepcopy(mechanic)
-    out["activation"] = {**activation, "economy": "reaction", "source": "forged"} if borrowed else {"economy": "reaction", "trigger": trigger, "source": "forged"}
+    out["activation"] = {**activation, "economy": "reaction", "source": "forged"} if borrowed else {"economy": "reaction", "trigger": trigger, "source": "forged", **({"trigger_reading": reading} if reading else {})}
     if borrowed:
         out["mechanic_id"] = primary.get("mechanic_id")  # the reviewed reading of that trigger (combat/reaction_triggers.py)
     if mechanic.get("base_form") == "counter" and reacts and not technique.get("trigger"):
         out["effects"] = [*copy.deepcopy(primary.get("effects") or []), *copy.deepcopy(mechanic.get("augment_effects") or [])]
         out["options"] = copy.deepcopy(primary.get("options") or [])
-    if technique.get("design_policy") == "single_resolution_v1":
-        from character_creation.constructed_arts.forge_design import restructure
-        out = restructure(out)
+        if technique.get("design_policy") == "single_resolution_v1":
+            from character_creation.constructed_arts.forge_design import restructure
+            out = restructure(out)
+    if mechanic.get("base_form") == "ward":  # it covers whoever was struck, not the one who struck
+        struck = "ally" if any(row["kind"] == "ally_hit" for row in reading or ()) else "self"
+        for row in out["effects"]:
+            row["applies_to"] = struck if row.get("applies_to") == "target" else row.get("applies_to")
     return out
 
 
@@ -443,11 +511,9 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     raw = list(_raw_rows(_printed(candidate)))
     delivery = form["delivery"]
     scopes = {str(row.get("applies_to")) for row in _walk([*carried.get("effects", []), *carried.get("own", [])])}
-    if delivery == "movement" and scopes & _FOE_SCOPES:
-        return False, "A Movement technique only moves its user; this effect needs a target."
-    if delivery == "ward" and scopes & _FOE_SCOPES:
+    if delivery == "ward" and scopes & _FOE_SCOPES and not all(_helps(row, candidate_id) for row in carried["effects"]):
         return False, "A Ward protects its user and allies; this effect would reach a foe or target."
-    if delivery in ("weapon", "attack", "area", "zone") and scopes == {"self"}:
+    if delivery in ("weapon", "attack", "area", "zone", "movement") and scopes == {"self"}:
         return False, "This delivery affects foes; the effect only helps its user."
     if delivery in ("weapon", "attack") and any(row.get("applies_to") in _AREA_SCOPES for row in raw):
         return False, "It affects an area; a single strike cannot carry it."
@@ -478,52 +544,3 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     if not survives:
         return False, "This Base Form drops the secondary effect instead of applying it."
     return True, ""
-
-
-_PROBE_CACHE: tuple[dict[str, Any], dict[str, str]] | None = None
-
-
-def _probe_by_aspect(mechanics: dict[str, Any], table: dict[str, Any]) -> dict[str, str]:
-    """One stand-alone talent per Aspect, scanned over the whole catalog in sorted order (deterministic).
-    Cached per loaded catalog: the scan runs once per server process, not per Grow load."""
-    global _PROBE_CACHE
-    cached = _PROBE_CACHE
-    if cached and cached[0] is mechanics:
-        return cached[1]
-    found: dict[str, str] = {}
-    for talent_id in sorted(mechanics):
-        row = mechanics[talent_id]
-        aspect = row.get("aspect_id")
-        if row.get("kind") != "talent" or not row.get("effects") or aspect in found:
-            continue
-        solo = {"name": "Fit probe", "base_form": {"form_id": "strike", "display_name": "strike"},
-                "primary_aspect_effect": {"talent_id": talent_id}, "secondary_aspect_effects": [], "augments": [],
-                "drawbacks": [], "cp_cost": {"final": 0}, "action_type": "action"}
-        if mechanic_for(solo, mechanics, table) is not None:
-            found[aspect] = talent_id
-    # Keep only the active catalog. A succession of freshly parsed catalogs must
-    # not retain every 11 MB authority dictionary until process exit.
-    _PROBE_CACHE = (mechanics, found)
-    return found
-
-
-def fit_table(candidate_ids: list[str], mechanics: dict[str, Any], table: dict[str, Any] | None = None) -> dict[str, dict[str, list[Any]]]:
-    """{form_id: {talent_id: [fits, reason]}} for the Forge menu, built once at Grow load.
-
-    The owner's Primary is not known until they pick one, so each candidate is judged against a probe Primary from
-    another Aspect that stands alone. Check still runs the real construction with the owner's actual Primary."""
-    table = table or rules()
-    ids = [str(cid) for cid in candidate_ids if mechanics.get(str(cid))]
-    probes = _probe_by_aspect(mechanics, table)
-    out: dict[str, dict[str, list[Any]]] = {}
-    for form_id in table["forms"]:
-        row: dict[str, list[Any]] = {}
-        for cid in ids:
-            aspect = mechanics[cid].get("aspect_id")
-            probe = next((pid for other, pid in sorted(probes.items()) if other != aspect), None)
-            if probe is None:
-                row[cid] = [False, "No other Aspect can stand as a Primary here."]
-                continue
-            row[cid] = list(secondary_fit(form_id, probe, cid, mechanics, table))
-        out[form_id] = row
-    return out

@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Callable, Iterable
 
 import path_keys
@@ -40,8 +41,8 @@ def sentence(reasons: list[str]) -> str:
 
 
 def treasure_rows(rows: list[dict[str, Any]], key: str, text: str = "text") -> list[Option]:
-    """Treasury and Armory entries as options: grade and the first words of what each does."""
-    return [{"id": row[key], "name": row["name"], "line": line(row[text]), "group": row.get("grade") or row.get("minimum_grade") or ""} for row in rows]
+    """Treasury and Armory entries as options: grade and the first words of what each does, past the title it opens with."""
+    return [{"id": row[key], "name": row["name"], "line": line(re.sub(r"^\*\*[^*]+\*\*\s*", "", row[text])), "group": row.get("grade") or row.get("minimum_grade") or ""} for row in rows]
 
 
 def level_features(rules: Any, paths: list[str], subpaths: list[str], cl: int) -> list[dict[str, str]]:
@@ -56,10 +57,11 @@ def level_features(rules: Any, paths: list[str], subpaths: list[str], cl: int) -
 
 
 class Walk:
-    def __init__(self, rules: Any, menus: Any, draft: dict[str, Any], dice: Any = None, fills: list[str] | None = None, quiet: bool = False) -> None:
+    def __init__(self, rules: Any, menus: Any, draft: dict[str, Any], dice: Any = None, fills: list[str] | None = None, finished: Iterable[str] = (), quiet: bool = False) -> None:
         self.rules, self.menus, self.draft, self.dice = rules, menus, draft, dice
         self.quiet = quiet or bool(dice)  # nobody reads the options of this walk, only what it chose
         self.fills = fills or [key for key, _ in CHAPTERS]
+        self.finished = set(finished)  # chapters in which the dice add nothing that need not be there
         self.level, self.wanted = draft["level"], draft["choices"]
         self.choices: dict[str, list[str]] = {}
         self.assumed: dict[str, list[str]] = {}  # what the sheet reckons with where a choice is still open
@@ -72,6 +74,7 @@ class Walk:
         self.subpaths: list[str] = []
         self.built: dict[str, dict[str, str]] = {}
         self.taught: dict[str, list[str]] = {}
+        self.armed: set[str] = set()  # what the kit has put into the pack already
         self.founded = False  # whether the Foundation has been asked for
         self.made = {"forged": 0, "immortal": 0}  # arts of its own the character has already
         self.steps()
@@ -102,14 +105,14 @@ class Walk:
             elif reason is not None:
                 self.dropped.append({"slot": name, "label": label, "id": record_id, "name": known.get(record_id, {}).get("name") or self.menus.names.get(record_id) or label, "why": reason})
         # An optional choice left empty on purpose stays empty.
-        if self.rolls(chapter) and len(picked) < needs and not (optional and name in self.wanted):
+        if self.rolls(chapter, optional) and len(picked) < needs and not (optional and name in self.wanted):
             picked += self.dice.pick(self, name, [row for row in options if row["id"] not in picked and why(row["id"]) is None], needs - len(picked), optional)
         if usual and not self.dice and not picked:
             picked = [options[0]["id"]]
         return self.show(chapter, name, label, picked, options, needs, why, optional, shared, **extra)
 
-    def rolls(self, chapter: str) -> bool:
-        return bool(self.dice) and chapter in self.fills
+    def rolls(self, chapter: str, optional: bool = False) -> bool:
+        return bool(self.dice) and chapter in self.fills and not (optional and chapter in self.finished)
 
     def show(self, chapter: str, name: str, label: str, picked: list[str], options: list[Option], needs: int, why: Why, optional: bool, shared: str | None, **extra: Any) -> list[str]:
         if picked or optional and name in self.wanted:
@@ -253,7 +256,8 @@ class Walk:
                 continue
             key = row["feature_id"]
             options = [{"id": option["id"], "name": option.get("name") or option["id"]} for option in row["options"]]
-            picked = self.slot(chapter, f"pick:{key}", feature["display_name"], options, level=cl, line=row["prompt"])
+            told = self.choices["foundation"][0] if key.endswith(".refined_expression") else row["pool"].split("#")[0]
+            picked = self.slot(chapter, f"pick:{key}", feature["display_name"], options, level=cl, line=row["prompt"], told=told)
             if picked:
                 self.built[key] = {"choice": picked[0]}
 
@@ -310,7 +314,7 @@ class Walk:
             else:
                 picked.append(record_id)
                 self.train_one(cl, record_id)
-        while self.rolls("arts") and name not in self.wanted and len(picked) < self.dice.extra(self, cl):
+        while self.rolls("arts", optional=True) and name not in self.wanted and len(picked) < self.dice.extra(self, cl):
             record_id = self.dice.train(self, cl)
             if record_id is None:
                 break
@@ -346,24 +350,33 @@ class Walk:
                 picked.append(record_id)
             else:
                 self.dropped.append({"slot": name, "label": label, "id": record_id, "name": names.get(record_id, ""), "why": "No room or budget left for it."})
-        while self.rolls(chapter) and name not in self.wanted and len(picked) < min(needs, rolled) and (left := set(legal(picked))):
+        while self.rolls(chapter, optional=True) and name not in self.wanted and len(picked) < min(needs, rolled) and (left := set(legal(picked))):
             picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: self.dice.graded(self, row))["id"])
         open_ids = set() if self.quiet else {*legal(picked), *picked}
         return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else "No room or budget left for it.", True, None, **extra)
 
     def craft(self) -> None:
-        """What the finished character makes of its arts: Forged Techniques from level 5, Immortal Arts from level 15."""
-        room = self.have["pb"] - self.made["forged"]
-        if self.level >= 5 and room > 0:
-            effects = self.menus.forge_effects(self.have["talents"], self.have["aspects"])
-            for effect_id in self.slot("arts", "forged", "Forged Techniques", effects, needs=room, optional=True, level=self.level):
-                forms = self.menus.forge_forms(effect_id)
-                self.slot("arts", f"forged_form:{effect_id}", f"Form of {next(row['name'] for row in effects if row['id'] == effect_id)}", [row for row in self.menus.forms if row["id"] in forms], level=self.level)
+        """What the finished character makes of its arts: Forged Techniques from level 5, one Immortal Art with each level from 15 on."""
+        if self.level >= 5:
+            self.makes("forged", "Forged Techniques", self.have["pb"], optional=True)
         if self.level >= 15 and self.have["paths"]:
-            arts = self.menus.immortal_arts(tuple(self.have["paths"]), self.level)
-            room = min(self.level - 14, len(arts)) - self.made["immortal"]
-            if room > 0:
-                self.slot("arts", "immortal", "Immortal Arts", arts, needs=room, level=self.level)
+            self.makes("immortal", "Immortal Arts", self.level - 14)
+
+    def makes(self, kind: str, label: str, needs: int, **more: Any) -> None:
+        """The place in the Arts chapter for the arts of a kind that the character makes itself; settle() fills it."""
+        self.chapters["arts"].append({"slot": kind, "label": label, "needs": needs, "picked": [], "designs": [], "level": self.level, **more})
+
+    def settle(self, kind: str, works: Any) -> None:
+        """Keep the designs this character can still have, and say why the others go."""
+        row, kept = next((row for row in self.chapters["arts"] if row["slot"] == kind), {"label": "What it made itself", "designs": []}), []
+        for design in self.draft["designs"][kind]:
+            why = works.why_not(design) if len(kept) < works.places - self.made[kind] else ["There is no place left for it."]
+            if why:
+                self.dropped.append({"slot": kind, "label": row["label"], "id": design["name"], "name": design["name"], "why": " ".join(why)})
+            else:
+                kept.append(design)
+                row["designs"].append(works.shown(design))
+        self.draft = {**self.draft, "designs": {**self.draft["designs"], kind: kept}}
 
     def gear(self) -> None:
         if not self.choices.get("background") or not self.have["paths"]:
@@ -377,8 +390,10 @@ class Walk:
             rows = {menu["options"][index]: {"id": str(index), "name": menu["options"][index], "line": weapon_line(menu["items"][index])} for index in reversed(menu["allowed_indices"])}
             labels.append(menu["printed"] or kit_label(menu, labels))
             name, options = f"kit:{menu['choice_id']}", list(reversed(rows.values()))
-            if not self.one_or_ask("gear", name, labels[-1], options):
+            picked = self.one_or_ask("gear", name, labels[-1], options)
+            if not picked:
                 self.assumed[name] = [options[0]["id"]]
+            self.armed |= {option["name"] for option in options if option["id"] in picked}
         bought = self.shop(path_id, self.choices["background"][0]) if option[0] == "option_b" else []
         if self.level > 1:
             self.treasures(path_id, self.choices["background"][0])
@@ -415,7 +430,9 @@ class Walk:
         grade = plan["weapon_grade"]
         weapons = [{"id": row["item_id"], "name": row["name"], "line": weapon_line(row), "group": "Suits the character" if row["item_id"] in fits else "Other weapons"}
                    for row in treasure_weapons.chassis_options()]
-        weapon = self.slot("gear", "treasure_weapon", f"{grade} treasure weapon", weapons, optional=True, level=self.level)
+        trained = treasure_armor.chassis_options(path_id)
+        later = {} if plan["armor_grade"] or not trained else {"line": "The silver of your first levels buys no treasure armour beside it. That begins at level 5."}
+        weapon = self.slot("gear", "treasure_weapon", f"{grade} treasure weapon", weapons, optional=True, level=self.level, **later)
         if weapon:
             material = self.slot("gear", "treasure_weapon_material", "Material of the weapon", treasure_rows(treasure_weapons.material_options(grade), "material_id", "property_text"), level=self.level)
             if material:
@@ -423,7 +440,7 @@ class Walk:
                            lambda chosen: [row["enchantment_id"] for row in treasure_weapons.enchantment_options(weapon[0], material[0], grade, chosen)], level=self.level)
         if plan["armor_grade"]:
             grade = plan["armor_grade"]
-            armours = [{"id": row["item_id"], "name": row["name"], "line": f"Armor Class {row['armor_class']}."} for row in treasure_armor.chassis_options(path_id)]
+            armours = [{"id": row["item_id"], "name": row["name"], "line": f"Armor Class {row['armor_class']}."} for row in trained]
             armour = self.slot("gear", "treasure_armor", f"{grade} treasure armour", armours, optional=True, level=self.level)
             if armour:
                 stuff = self.slot("gear", "treasure_armor_material", "Material of the armour", treasure_rows(treasure_armor.material_options(grade, armour[0]), "material_id", "property_text"), level=self.level)
@@ -563,6 +580,7 @@ class Walk:
         return wanted if wanted and table_advance.talent_status(row["record"], ready)["legal"] and not path_access.blocked(record_id, self.have["paths"]) else []
 
     def look(self) -> dict[str, Any]:
+        self.missing += [row["slot"] for row in self.chapters["arts"] if "designs" in row and not row.get("optional") and len(row["designs"]) < row["needs"]]
         missing = set(self.missing)
         done = {key: all(row["slot"] not in missing for row in rows) and (bool(rows) or key in ("idea", "person")) for key, rows in self.chapters.items()}
         done["idea"], done["person"] = bool(self.draft.get("idea")), bool(self.draft.get("name"))

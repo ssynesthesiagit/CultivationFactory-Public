@@ -6685,7 +6685,8 @@
      ],
      "by": "self",
      "limit": "once_per_scene",
-     "once_group": "sword_draws"
+     "once_group": "sword_draws",
+     "self": "not surprised"
     }
    ],
    "activation": {

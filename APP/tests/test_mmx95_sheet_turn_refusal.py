@@ -41,10 +41,10 @@ def table_match(tmp_path):
 
 
 def first_action(table, mid):
-    """The menu's first non-move action group, as a client would read it."""
+    """The menu's first non-move action group that asks nothing back, as a client would read it."""
     state = table.state(mid)
     menu = state["menu"]
-    group = next(g for g in menu["actions"] if g["options"])
+    group = next(g for g in menu["actions"] if g["options"] and g["label"] != "Ready")
     return state, menu, group
 
 
