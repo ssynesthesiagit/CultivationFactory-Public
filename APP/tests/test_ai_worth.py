@@ -6,6 +6,7 @@ import pytest
 
 from combat import placement_menu
 from combat.ai_worth import Worth
+from combat.daoheart.past import about, person
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
@@ -212,3 +213,18 @@ def test_a_spent_work_budget_keeps_every_area_ability_and_every_square(tmp_path,
     assert all(c.metadata.get("placement_evaluation") for c in bounded.legal_candidates if c.metadata.get("placement_picker"))
     assert len(calls) <= len(roots) * (len(context.actors) + 1), "it looks no further after the budget is spent"
     assert exact(engine, roots[0], Position(x=FAR["x"] - 1, y=FAR["y"], z=0)) is not None
+
+
+# ---- what it keeps from earlier fights
+def test_whoever_was_struck_down_remembers_by_whom_but_not_after_a_friendly_bout(tmp_path):
+    combat, mid, _ = fight(tmp_path, melee=True, foe_at=BESIDE, foe_hp=1)
+    for actor in (OWNER, FOE):
+        combat.set_controller_mode(mid, actor_id=actor, controller_mode="LOCAL_AUTO")
+    story = type(combat)(combat.source_root, combat.userdata_root).controller  # at the board a fight runs in a process of its own
+    story.canon(mid, {})
+    while (engine := combat._load_session(mid).engine).state.terminal_result is None:
+        combat.local_step(mid, include_match=False)
+    pages = story.remember(engine); page = pages[person(FOE)]
+    assert any(pages[person(OWNER)]["feeling"]), "what it felt in that process came back to the Story"
+    assert page["won"] == -1 and about([page], [OWNER])[1][OWNER]["felled"]
+    assert "felled" not in about([{**page, "bout": True}], [OWNER])[1][OWNER]

@@ -346,7 +346,7 @@ def ground_trail(ctx: Any, effect: dict[str, Any]) -> None:
         ways = {cell_id(cell): cell for spot in ground.values() for cell in engine.grid.cells_in_radius(spot, 1)
                 if (cell.x, cell.y) not in ground and _legal_center(engine, cell)}
         order = sorted(ways, key=lambda key: (min((engine.grid.distance_ft(ways[key], foe) for foe in foes), default=0), key))
-        chosen = pick(engine, actor, MOVE_QUESTION + "ground", name, order, subject=actor, preferred=order[:1], optional=True,
+        chosen = pick(engine, actor, f"{MOVE_QUESTION}ground:{number}", name, order, subject=actor, preferred=order[:1], optional=True,
                       labels={key: f"Carry it to {cell.x},{cell.y}" for key, cell in ways.items()},
                       trigger=f"{name}: square {number} of up to {effect['squares']}", prompt_context={"action_name": name})
         if not chosen:

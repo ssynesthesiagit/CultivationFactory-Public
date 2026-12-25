@@ -3,6 +3,8 @@ prices that were never charged, and base abilities that now do all they print.""
 import pytest
 
 from combat import event_filters, reaction_triggers, typed_amounts
+from combat.gate2_engine import MAP_PICK
+from combat.gate4_models import ReactionDecision
 from combat.roll_modifiers import roll_modifiers
 from tests.foundation_fight import *
 from tests.h1_support import bundle, mechanics, sheet
@@ -10,6 +12,7 @@ from tests.h1_support import bundle, mechanics, sheet
 QI, ST = "resource:core.qi", "resource:core.stamina"
 ASH, FIRE = "tianxia.talent.ash.", "tianxia.talent.fire."
 SMITH = "tianxia.talent.blacksmith."
+PALACES = "tianxia.talent.formations.master_of_nine_palaces_automatic_realm_evolution_at_cl_10"
 THREAD = "THREAD_BASE_DRAW_THE_LINE"
 CUTTING = "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi"
 STAFF = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.gun", "name": "Gun (Staff)", "quantity": 1}]}}
@@ -96,6 +99,24 @@ def test_printed_price_is_charged(name, cost):
 def test_an_area_talent_adds_its_printed_price(base, talent, extra, shaped):
     f = fight([base, talent])
     assert press(f, extra) == press(f, extra.split(" + ")[0] + " at") + shaped
+
+
+@pytest.mark.parametrize("ids,name,squares", [
+    (["FIRE_BASE_CONFLAGRATION", FIRE + "wildfire_trail_conflagration_talent"], "Conflagration + Wildfire Trail at", 6),
+    (["FORMATIONS_BASE_SET_ARRAY", PALACES], "Set Array: Killing Line + Master of Nine Palaces", 3),
+])
+def test_every_piece_of_ground_is_a_question_of_its_own(ids, name, squares):
+    """The second square was given the answer of the first one, which is no choice any more, and the fight stopped."""
+    f, asked = fight(ids), []
+
+    def answer(request):
+        key, last = {k: request[k] for k in ("checkpoint", "reactor_id", "reaction_source_id")}, request["legal_option_ids"][-1:]
+        if request["reaction_source_id"].startswith(MAP_PICK):
+            asked.extend(last)
+        return ReactionDecision(**key, selection="USE", option_ids=last), None
+    f.e._gate4_reaction_provider = answer
+    press(f, name)
+    assert len(asked) == len(set(asked)) == squares
 
 
 def test_talisman_wall_has_ten_hit_points_for_each_talisman_paid():

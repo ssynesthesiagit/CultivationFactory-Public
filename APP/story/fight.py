@@ -107,6 +107,7 @@ SOME = re.compile(r"^(?:[Tt]he |[Ss]ome |[Ss]everal |[Aa] few )?((?:(?!with\b|of
 FEW = 4
 NAMED, ONE = re.compile(r"\b[A-Z]"), re.compile(r"^(?:the |an? )?(other |another |first |second )?", re.I)
 SIDE = 6  # how many of a side are fought one by one; of more than that, only those who are near
+PAGES = 6  # how many of their last fights somebody remembers
 QUIET = re.compile(r"^Spent|already used this round|\bmark\b|\bmark\.|Unconscious|Prone|saving throws|\bchecks?\b|lost Dodge|no longer affects|is affected by|\bdied\.|\bresolved |spent \d+ |(?:gained|lost) (?:\d|[^.]{40})")  # what the board notes and nobody would tell; whether somebody who is down dies is settled afterwards
 DEALT = re.compile(r"(\d+) (\w+) damage( to [^.(]+?)? \((?:\d+ taken by temporary HP; )?(\d+) HP left\)")
 WOUNDS = ((0, "no harm"), (.2, "a light wound"), (.5, "a wound"), (1, "a bad wound"))  # by how much of what they had left it took
@@ -331,6 +332,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     sides, things = [fighters(scene, ids) for ids in now["sides"]], []
     everybody = [*sides[0], *sides[1]]
     for each in everybody:
+        each["data"]["pages"] = [*each["data"].get("pages", []), {**left[each["id"]]["page"], "bout": bout}][-PAGES:]
         things += treasures.among(scene.items(each["id"]))
         gone = treasures.fought(scene, each, left[each["id"]]["pieces"])
         if each is one:

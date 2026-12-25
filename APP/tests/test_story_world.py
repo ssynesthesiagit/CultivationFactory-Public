@@ -89,7 +89,7 @@ class Sheets:
 
     def fought(self, sides, match):
         """``goes``: the side that wins and, by name, what somebody has left. Of the others, those who lost are down."""
-        ends = {one["id"]: {"hp": 5 * (number == self.goes["won"]), "left": 0, "pieces": {}, **self.goes.get(one["name"], {})} for number, side in enumerate(sides) for one in side}
+        ends = {one["id"]: {"hp": 5 * (number == self.goes["won"]), "left": 0, "pieces": {}, "page": {}, **self.goes.get(one["name"], {})} for number, side in enumerate(sides) for one in side}
         return {"won": self.goes["won"], "rounds": 3, "story": self.goes.get("story", "ROUND 1\nKuang Ren:\n  Iron Palm."), "each": ends}
 
 

@@ -196,7 +196,7 @@ class CombatService:
         self.source_root = Path(source_root).resolve()
         self.userdata_root = Path(userdata_root).resolve()
         self.characters_root = self.userdata_root / "character_sheets"
-        self.controller = DaoheartController()
+        self.controller = DaoheartController(folder=self._match_dir)
         self._dao_policies: dict[str, dict[str, Any] | None] = {}
         # What is worked out from one saved state of a fight (legal candidates, the decision menu); see _state_key.
         self._derived: OrderedDict[tuple[str, Any], dict[str, Any]] = OrderedDict()

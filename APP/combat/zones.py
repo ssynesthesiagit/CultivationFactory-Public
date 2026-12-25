@@ -655,7 +655,7 @@ def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneS
                  if (cell.x, cell.y) not in taken and _legal_center(engine, cell)
                  and all(engine.grid.distance_ft(cell, other.center) >= piece.get("apart_ft", 0) for other in placed)}
         order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
-        chosen = order if piece.get("at_middle") else pick(engine, ctx.actor, MOVE_QUESTION + "second_area", name, order, subject=ctx.actor, preferred=order[:1], optional=True,
+        chosen = order if piece.get("at_middle") else pick(engine, ctx.actor, f"{MOVE_QUESTION}second_area:{number}", name, order, subject=ctx.actor, preferred=order[:1], optional=True,
                       labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
                       trigger=f"{name}: put number {number} within {piece['within_ft']} feet of the first", prompt_context={"action_name": name})
         if not chosen:

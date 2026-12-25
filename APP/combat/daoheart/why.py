@@ -1,8 +1,8 @@
 """One plain line about why, taken from the same numbers the heart chose with (nothing is made up: every sentence needs its fact to be true)."""
 import numpy as np
 from .nature import C, MEAN, TRAITS
-def why(raw, o, i, best, mem, names):
-    """None when nothing stands out: then the built-in AI's own sentence is kept."""
+def why(raw, o, i, best, mem, names, before):
+    """None when nothing stands out: then the sentence of the scores is kept. before: what this fighter remembers of the move's target, if that decided."""
     c = raw["cands"][i]; x = o["cand"][i]; n = lambda k: float(x[C[k]]); t = o["seat"][int(o["target"][i])]; T = names.get(t, "the enemy"); me = names.get(raw["me"], "it"); foe = n("foe") > 0
     share = (o["temper"] - MEAN) * o["deeds"][i]; share = share - ((o["temper"] - MEAN) * o["deeds"]).mean(0); lead = [TRAITS[k] for k in np.argsort(-share) if share[k] > .08]
     pals = {a[0]: names.get(a[0], "a friend") for a in raw["actors"] if raw["rel"].get(a[0]) == "A"}
@@ -18,6 +18,13 @@ def why(raw, o, i, best, mem, names):
            "cunning": f"takes away what {T} can do before striking" if foe and n("ctrl") > .1 and not n("strike") else "looks for the angle nobody watches" if n("move") and (n("covered") > 0 or n("near1") > n("near0")) else "strikes from where it cannot be reached" if n("strike") and not n("melee") else "a trick first, the blow after" if n("feint") else None,
            "patient": "prepares now to win later" if n("prep") else "holds and waits for the mistake" if n("end") or n("dodge") else None,
            "showy": "shows something it has not shown yet" if not n("move") and not n("end") and n("used") == 0 else None}
+    if before and foe and n("strike"):
+        if before.get("ffelled"): return f"{T} once struck down {before['friend']}, and that is not forgotten"
+        if before.get("felled"): return f"{T} once struck it down, and that is not forgotten" if (o["temper"] - MEAN)[1] > (o["temper"] - MEAN)[0] else f"faces {T}, who once struck it down"
+        if before.get("harm", 0) > .4: return f"{T} hurt it badly before, and it remembers"
+    if before and n("ally"):
+        if before.get("saved"): return f"{T} once saved its life"
+        if before.get("helped", 0) > .1: return f"{T} helped it before"
     for k in lead:
         if say.get(k): return say[k]
     if helped and n("focus"): return f"joins {helped} against {T}"

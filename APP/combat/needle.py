@@ -333,7 +333,8 @@ def answerable(engine: Any, actor: Any) -> bool:
 
 
 def checkpoint_id(engine: Any, name: str, *parts: Any) -> str:
-    """Unique per triggering event: the event count separates two uses in one intent."""
+    """Unique per triggering event: the event count separates two uses in one intent. An answer is kept under it, so a loop that asks
+    several times before anything happens puts its number into the name."""
     return ":".join(["NEEDLE", name, str(engine.state.event_sequence), *[str(p) for p in parts]])
 
 
