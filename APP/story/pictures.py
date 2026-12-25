@@ -64,7 +64,7 @@ def moment(scene, kind: str, passage: str, ask) -> dict | None:
     shape = SEEN.format(" | ".join(json.dumps(name, ensure_ascii=False) for name in people))
     listed = ", ".join(f"{name} (you, {SEX[one['data']['lean']].lower()})" if one is scene.actor else name for name, one in people.items())
     answer = ask(JUDGE, ASKED.format(listed, passage), "root ::= " + '"NO" | ' * (kind not in ALWAYS) + shape)
-    if answer == "NO":
+    if not answer.startswith("PICTURE"):  # DeepSeek is not held to the shape
         return None
     _, names, seen = answer.split(" | ")
     folder = scene.world.folder / "pictures"
