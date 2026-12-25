@@ -646,8 +646,8 @@ const STANDING = {
 const the = place => place.replace(/^(The )?/, "the ");
 const HEAT = [[0, "Nobody is looking for you."], [1, "There is talk about you."], [6, "People are asking for you by name."], [14, "You are hunted."]];
 function standing() {
-  const { kind, merit, heat, attained, needed, ripe, home, errand, board, costs, shelf, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
-  const free = home && !errand && !view.you.storm && !document.querySelector("#composer").hidden;
+  const { kind, merit, heat, attained, needed, ripe, home, city, errand, board, costs, shelf, light, books, chamber } = view.standing, { level, purse } = view.you, words = STANDING[kind];
+  const still = !errand && !view.you.storm && !document.querySelector("#composer").hidden, free = home && still, given = city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
   const reach = ripe && free && !ripe.gate && reaching(ripe), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const caves = view.caves.toSorted((a, b) => b.mine - a.mine), mine = caves.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
@@ -656,14 +656,14 @@ function standing() {
     needed ? el("progress", { max: needed, value: attained, ariaLabel: "Attainment" }) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
-  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : words.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : words.with(errand.mate))) : null,
+  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : given.on}: ${errand.title}`), el("p", {}, errand.about), el("p", { className: "muted" }, errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : given.with(errand.mate))) : null,
   ripe && free ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${level + 1}`}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm, and three things step out of it that know what you have done. Each wants an answer. Rest first."),
     el("p", {}, `It takes ten hours and one roll${ripe.gate ? " against 20" : ""}. Failing costs half of your attainment, and sometimes blood.${light.length ? ` What you learned from failing adds ${light.join(" and ")}.` : ""}`),
     el("p", { className: "muted" }, "Where nothing disturbs you, you roll twice and keep the better one."),
     el("div", { className: "act-row" }, button(mine ? "Try in your cave" : words.mat, () => goes("mat")), bought(chamber, costs.chamber, () => goes("chamber")))) : null,
-  errand ? null : group(words.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
+  errand ? null : group(given.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
     el("p", { className: "muted" }, `${one.place}, ${one.hours} hours. ${one.pay && `${one.pay}. `}${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`),
-    free && button(words.take, () => send("errand", one.title)))), words.empty(view.standing)),
+    still && button(given.take, () => send("errand", one.title)))), words.empty(view.standing)),
   free && costs.pill ? el("section", { className: "group" }, el("h3", {}, words.buys),
     el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours in ${the(books)}, to find out`), question,
       el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
