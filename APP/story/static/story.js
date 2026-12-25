@@ -292,15 +292,8 @@ function show() {
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => choice(text, last))].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [reading()] : "open" in view.you ? [forming()] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => button(text, () => send("you", text), "choice"))].filter(Boolean)));
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
-}
-
-/** One choice. The one the character's Dao pulls to, and the one from its shadow, carry its hexagram. */
-function choice(text, { dao, shadow }) {
-  const one = button(text, () => send("you", text), "choice"), pull = { [shadow]: ["shadow", "Its shadow"], [dao]: ["dao-pull", view.way ? "Your Dao" : `The Dao of ${view.soul.past?.name}`] }[text], way = view.way || view.soul.past?.way;
-  if (pull) { one.classList.add(pull[0]); one.replaceChildren(hexagram(pull[0] === "shadow" ? way.dark : way.lines), el("span", {}, el("span", { className: "pull-name" }, pull[1]), text)); }
-  return one;
 }
 
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
@@ -373,13 +366,13 @@ function pick(label, rows, change = () => {}) {
 const asked = art => art.asks.map(one => ({ key: one.id, name: one.name, means: "" }));  // an art that leaves something to whoever learns it
 const priced = (one, pool, from = "") => ({ key: one.key, name: from ? `${one.name}, of the ${from}` : one.name, means: `${one.cost ? `It takes ${one.cost} ${pool}. ` : ""}${one.inward ? `${one.inward} ` : ""}${one.about}` });
 
-/** The Dao the trial read and the ways it opens. The player takes one of them, and with it a path, a scripture, gear or coin, and three arts. */
+/** The ways that answer what somebody did when it counted. The player takes one of them, and with it a path, a scripture, gear or coin, and three arts, and may say what they know about themselves. */
 function reading() {
-  const { dao, ways, kits, rests, odd } = view.offer, alone = Boolean(view.you.way);
+  const { ways, kits, rests, odd } = view.offer, alone = Boolean(view.you.way);
   const taken = name => form.querySelector(`[name=${name}]:checked`).value, way = () => ways.find(one => one.name === taken("way")), open = () => way().opens[path.chosen], homes = () => view.offer.homes.filter(one => open().homes.includes(one.id));
   const card = (name, value, checked, title, ...text) => el("label", { className: name === "way" ? "way" : "way plain" }, el("input", { type: "radio", name, value, checked }),
     name === "way" && hexagram(ways.find(one => one.name === value).lines), el("span", {}, el("strong", {}, title), text));
-  const books = el("fieldset"), kit = el("fieldset");
+  const books = el("fieldset"), kit = el("fieldset"), known = el("textarea", { id: "known", rows: 2, maxLength: 240 });
   const path = pick("Your path", [], () => paths());
   const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", []);
   /** What hangs on the path: the scriptures, and the gear. */
@@ -401,10 +394,10 @@ function reading() {
   }
   const turn = () => { path.fill(way().paths.map(one => ({ key: one, name: one, means: `${PATHS[one].means} It rests on your ${rests[one]}. ${odd[one] || ""}` }))); paths(); };
   const form = el("form", { className: "reading", onchange: event => { if (event.target.name === "way") turn(); },
-    onsubmit: event => { event.preventDefault(); send("vow", [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen].join(" | ")); } },
-  el("p", { className: "dao" }, dao), el("fieldset", {}, el("legend", {}, "Three ways answer you. Take one."), ways.map((one, at) => card("way", one.name, !at, one.name,
-    el("span", {}, one.why), el("span", { className: "muted" }, `${one.principle} It goes wrong as ${one.shadow[0].toLowerCase()}${one.shadow.slice(1)}`)))),
-  path, books, kit, home, first, second, el("button", { className: "primary" }, alone ? "Wake" : "Swallow it"));
+    onsubmit: event => { event.preventDefault(); send("vow", [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, plainly(known.value)].join(" | ")); } },
+  el("fieldset", {}, el("legend", {}, "Three ways answer you. Take one."), ways.map((one, at) => card("way", one.name, !at, one.name,
+    one.why && el("span", { className: "deed" }, `“${one.why}”`), el("span", { className: "muted" }, `${one.principle} It goes wrong as ${one.shadow[0].toLowerCase()}${one.shadow.slice(1)}`)))),
+  path, books, kit, home, first, second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone ? "Wake" : "Swallow it"));
   turn();
   return form;
 }
@@ -422,6 +415,21 @@ function forming() {
 const does = one => el("details", {}, el("summary", {}, "What it does"), one.does.map(each => el("p", {}, el("strong", {}, `${each.name}. `), each.text)));
 const PATHS = { "Body Refining": { pool: "Stamina", means: "Flesh and bone become the weapon." }, "Qi Cultivation": { pool: "Qi", means: "You breathe in the world's qi and shape it." }, "Spirit Awakening": { pool: "Resonance", means: "The soul wakes, and you hear things." } };
 const hexagram = (lines, moves = [], hour) => el("span", { className: "hexagram", ariaHidden: "true" }, lines.map((whole, at) => el("i", { className: `${whole ? "" : "broken"} ${moves[at] ? "moves" : ""} ${at === hour ? "hour" : ""}`.trim() })).reverse());
+
+const plainly = text => text.replace(/\s+/g, " ").trim();
+
+/** What somebody did when it counted, in their own words, each under the sign of its day. What it says about them is theirs to find out: the figure is drawn and never explained. */
+function self(idle) {
+  const { words, deeds, lines, odds, ripe } = view.nature;
+  if (!words && !deeds.length) return null;
+  const said = el("textarea", { id: "known", rows: 3, maxLength: 240, required: true });
+  return el("section", { className: "group self" }, el("h3", {}, "Yourself"), words && el("p", { className: "dao" }, words),
+    idle && ripe ? el("form", { className: "entry", onsubmit: event => { event.preventDefault(); if (plainly(said.value)) send("know", plainly(said.value)); } },
+      el("label", { htmlFor: "known" }, "Something in you has come to rest. What have you understood about yourself?"), said, el("button", { className: "primary" }, "Say it to yourself")) : null,
+    odds && el("p", { className: "at-odds" }, odds),
+    deeds.length ? el("div", { className: "counted" }, lines && hexagram(lines), el("div", {}, el("p", { className: "muted" }, "When it counted"),
+      el("ul", {}, deeds.map(({ text, sign }) => el("li", {}, el("span", { lang: "zh-Hant", ariaHidden: "true" }, sign), text))))) : null);
+}
 
 /** What the day stands under, and what it turns into. The page says no more about it than the old book would. */
 function omen({ lines, moves, line, hanzi, name, seen, becomes }, how = "") {
@@ -447,8 +455,7 @@ function drawn(lines) {
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
     else if (line.kind === "roll") out.push(rolled(line.data));
     else if (line.kind === "sign") out.push(...line.who === view.you.id ? [omen({ ...line.data, line: undefined }, "dawns")] : []);
-    else if (line.data?.type === "dao") out.push(el("div", { className: `turning ${line.data.how === "wrong" ? "shadow" : ""}` }, el("p", {}, { further: "Your Dao deepens", against: "Your Dao turns", wrong: "Your Dao darkens" }[line.data.how]),
-      el("p", { className: "dao" }, line.data.dao), el("p", { className: "muted" }, line.data.why)));
+    else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to qi, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
     else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
     else {
@@ -742,7 +749,8 @@ function you() {
   const one = view.you, idle = !document.querySelector("#composer").hidden && one.trial !== "climbing" && !one.errand && !one.storm;
   return [one.face && el("img", { className: "face", src: source(one.id), alt: "" }), el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
-  view.way ? el("section", { className: "group my-way" }, hexagram(one.wrong ? view.way.dark : view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", {}, one.dao), el("p", { className: "muted" }, view.way.principle))) : null,
+  view.way ? el("section", { className: "group my-way" }, hexagram(view.way.lines), el("div", {}, el("h3", {}, one.aspect), el("p", { className: "muted" }, view.way.principle))) : null,
+  self(idle),
   one.state !== "dead" && group("This day", [el("li", {}, omen(view.sign))]),
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),

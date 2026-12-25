@@ -597,12 +597,12 @@ def ripe(one: dict) -> bool:
 
 
 def breakthrough(one: dict, calm: bool) -> dict:
-    """The roll for the next level. Ten undisturbed hours give advantage, and a new realm is much harder to reach."""
+    """The roll for the next level. Ten undisturbed hours give advantage, a new realm is much harder to reach, and so is any for somebody at odds with themselves."""
     data, has = one["data"], one["body"]
     level, key = has["level"], has["key"]
     fell = [mortal.chance.randint(1, 20) for _ in range(2 if calm else 1)]
     light = sum(mortal.roll(die)[0] for die in data.get("light", []))
-    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light, 10 + (level + 1) * (2 if mortal.gate(level) else 1)
+    bonus, dc = mortal.mod(has["scores"][key]) + has["pb"] + light, 10 + (level + 1) * (2 if mortal.gate(level) else 1) + data.get("unrest", 0)
     total = max(fell) + bonus
     roll = {"skill": "Breakthrough", "ability": key, "dc": dc, "dice": fell, "kept": max(fell), "bonus": bonus, "total": total, "edge": "advantage" if calm else "", "passed": total >= dc, "left": "", "stake": ""}
     if not roll["passed"]:
@@ -630,7 +630,7 @@ def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     scene.on_time(marks, "10 hours")
     level, roll = one["body"]["level"], breakthrough(one, calm)
     if not roll["passed"]:
-        came = f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body, and what they understand now that they did not before"
+        came = f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body" + (f", and that this deed of theirs stood in the way, against all the others: {deed}" if (deed := dao.against(one)) else ", and what they understand now that they did not before")
     elif mortal.gate(level):
         one["data"]["storm"] = realm.storm(scene)
         roll["stake"], came = f"the gate of the {mortal.REALMS[(level + 1) // 5]} is open, and Heaven has seen it", "and the wall gave way"
@@ -639,6 +639,20 @@ def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
         came = f"broke through to {mortal.rung(level + 1)}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. {new}"
     roll["text"] = f"Breakthrough {roll['total']} against {roll['dc']}: {'success' if roll['passed'] else 'failure'}. At stake: {roll['stake']}"
     return roll, f"({one['name']} sat for ten hours in {scene.place['name']}, {'alone and undisturbed' if calm else 'with others breathing and coughing around them'}, went for the next {'realm' if mortal.gate(level) else 'level'}, and {came}.)"
+
+
+def know(scene, marks: list[dict], said: str) -> str:
+    """Somebody says what they have understood about themselves. What they did when it counted decides whether it holds (``said`` begins with that verdict)."""
+    one, data, verdict, words = scene.actor, scene.actor["data"], *said.split(" ", 1)
+    scene.on_time(marks, "1 hour")
+    if verdict != "CARRIED":
+        data.update(calm=data["calm"] // 2, unrest=data.get("unrest", 0) + 1)
+        marks.append({"type": "odds", "text": f"\"{words}\" The words do not hold"})
+        return dao.HOLLOW.format(name=one["name"], words=words, deed=dao.against(one) or data["deeds"][-1]["text"])
+    data.update(dao=words, calm=0, unrest=0, understood=data.get("understood", 0) + 1, light=[*data.get("light", []), "1d4"])
+    mortal.rest(one, True)
+    marks += [{"type": "dao", "text": f"{one['name']} has understood: {words}", "dao": words}, {"type": "got", "text": "1d4 more on every later breakthrough"}, *gain(one, thresholds().get(one["body"]["level"], 0) // 4)]
+    return dao.KNOWN.format(name=one["name"], words=words, nature=dao.aspects()[data["aspect"]]["nature"], deeds="; ".join(deed["text"] for deed in data["deeds"] if deed["way"] == dao.nature(one)))
 
 
 def settle(scene, marks: list[dict], chosen: str) -> str:

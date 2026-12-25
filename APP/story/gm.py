@@ -10,7 +10,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, book, caves, crossing, danger, days, fight, great, halls, mind, mortal, mysteries, roads, roots, souls, standing, stones, treasures
+from . import arts, atlas, book, caves, crossing, danger, dao, days, fight, great, halls, mind, mortal, mysteries, roads, roots, souls, standing, stones, treasures
 from .world import COUNT, DAY, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -23,7 +23,7 @@ HOW TO WRITE
 - Most of a passage is what people do and what they say. They speak in their own voices, in quotation marks, and mean something definite by it. Asked something, they answer in the same breath, or lie, refuse or name a price. Riddles and wise sayings are rare.
 - One detail is enough to see a person or a place by, and what the last passages have shown needs no showing again. Keep the room for the moments that count: where something turns, and where it ends.
 - The player knows of this world only what THE STORY SO FAR has told them. The first time a place, a power, an office or a custom comes up there, say in passing and in plain words what it is.
-- Leave the player's words, choices, thoughts and feelings to the player. Go straight to what happens; do not retell their action.
+- Leave the player's words, choices, thoughts and feelings to the player, and what kind of person they are: that is theirs to find out, and neither you nor anybody in the story tells them. Go straight to what happens; do not retell their action.
 - The player's past is settled as well. Their home, their family and what they did before stand in the RECORDS, and nobody in the story knows of any other.
 - When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
 - End on something happening or someone speaking. Never end on a question from you, a list of options or a summing-up.
@@ -59,7 +59,7 @@ Nobody speaks to {name} yet, and nothing happens yet."""
 WANDERS = """Open the story, for a player who has never heard of this world. {name} is "you", a cultivator without a sect, alone on the road. Write four paragraphs, 240 words at most together. Whatever has a name of its own is explained in plain words the first time it is named.
 First, in two or three sentences, {place} as {name} comes to it now, beginning with something that moves there: what kind of place it is, who else is on the way, and what a traveller sees, hears and smells. Only plain facts, nothing that is just talk.
 Then, in two or three, who {name} is, what they left and why.
-Then, in three: they had set out for the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never took it. Tell two things that {name} did on the way there or since, to two different people, each a deed that shows what kind of person this is, one of them hard to be proud of, and what came of each.
+Then, in three: they had set out for the trial of the {sect}, the {order} that gives qi, the power everything in this land turns on, to the few who pass. They never took it. Tell two things that {name} did on the way there or since, to two different people, and what came of each: something done by a person who {one}, and something hard to be proud of, done by a person who {other}. Say what they did there, and never what kind of person that makes them.
 Last, in three: how qi came to them all the same, some months ago: {text} What it asked of them, and that they are since then {is_}, and free to go wherever the road goes.
 Nobody speaks to {name} yet, and nothing happens yet."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
@@ -105,7 +105,7 @@ DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2}
-OFFERS = ("FIRST", "SECOND", "THIRD", "FOURTH", "DAO", "SHADOW", "AWAY")
+OFFERS = (*dao.WAYS, "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 
@@ -375,9 +375,13 @@ class Scene:
         if has["pool"]:
             lines += arts.sheet(one)
         if data.get("dao"):
-            lines.append("Their Dao, in one sentence: " + data["dao"])
+            lines.append("What they have understood about themselves, in their own words: " + data["dao"])
+        if deeds := data.get("deeds"):
+            lines.append("When it counted, they did this: " + "; ".join(deed["text"] for deed in deeds[-3:]))
+        if odds := data.get("unrest"):
+            lines.append(f"{one['name']} is at odds with themselves, and that shows now and then, unexplained: {dao.ODDS[min(odds, len(dao.ODDS) - 1)]}")
         if past := data.get("past"):
-            lines.append(f"They have lived before, as {past['name']}, and nobody knows it. The Dao of that life was: {past['dao']}")
+            lines.append(f"They have lived before, as {past['name']}, and nobody knows it. What that life came to: {past['dao']}")
         if known := self.world.notes(one["id"], "fact", 8):
             lines.append("Known: " + "; ".join(known))
         return "\n".join(lines)
@@ -863,6 +867,7 @@ class Scene:
         self.world.set("clock", now + slept + 2 * HOUR * sits)
         for one in self.living:
             mortal.rest(one, long)
+            marks += dao.night(one) if long else []
         marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and cultivated for two hours" * sits)})
 
     def on_event(self, marks, text, reach="", *_) -> None:

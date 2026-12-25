@@ -113,7 +113,7 @@ class Table:
             stands = {"trial": "waiting"}
             if life["start"] == "road":  # they have woken long ago, by one of the land's other ways to qi
                 way = mortal.chance.choice(list(book.errands(land["key"], "ways").values()))
-                stands = {"trial": "weighing", "road": True, "way": way["title"], "climb": {"from": 0}}
+                stands = {"trial": "weighing", "road": True, "way": way["title"], "climb": {"from": 0}, "lived": dict(zip(mortal.chance.sample(list(dao.WAYS), 2), (2, 1)))}
             elif life["start"] == "town":  # they will not take it, and look for such a way
                 stands = {"trial": "refused", "against": life["against"], "climb": {"from": 0}}
             cities = atlas.read(land["key"], "cities")
@@ -241,10 +241,8 @@ class Table:
                 if meant:
                     kind, text = meant
                 if kind == "weigh":
-                    question, shape = dao.reading(scene)
-                    offer = dao.read(models.ask(model, dao.READER, [question], heat=0.4, shape=shape))
                     with world.saving():
-                        scene.actor["data"].update(trial="offered", offer=offer)
+                        scene.actor["data"].update(trial="offered", offer={"ways": dao.opens(scene)})
                         scene.keep()
                     return self._show(party_id, busy=False)
                 if kind == "fight" and not (text := self._board(scene, text)):
@@ -257,8 +255,8 @@ class Table:
                 meant = meant or not threat and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and pace.sleeps(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | halls.meant(scene, text) | caves.meant(scene, text) | mysteries.meant(scene, text))))
                 if meant and kind == "you":
                     kind, text = meant
-                if kind == "sleep" and scene.actor["data"].get("dao"):
-                    self._dream(party_id, scene, model)
+                if kind == "know":
+                    text = f"{self._judge(dao.HOLDS, dao.claim(scene.actor, text), dao.VERDICT)} {text}"
                 if kind not in ("open", "you", "ask"):
                     with world.saving():
                         if meant:
@@ -281,10 +279,9 @@ class Table:
                 art, paid = arts.called(scene.actor, text) if kind == "you" else ("", None)
                 thing, used = treasures.called(scene, text, self._judge) if kind == "you" else ("", None)
                 found = treasures.found(scene, text, self._judge) if kind == "you" else ""
-                asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (acts, art, thing, found, pace.absent(scene, text)) if told), beat, struck)
+                deed = dao.answers(scene, text, self._judge) if kind == "you" and ("leap" in beat or self._counts(scene)) else {}
+                asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (acts, art, thing, found, pace.absent(scene, text)) if told), beat, struck, deed)
                 with world.saving():
-                    if scene.actor["data"].get("dao"):
-                        dao.lean(scene.actor, scene.offered(), text)
                     if kind in ("you", "ask"):
                         self._line(party_id, kind, player_id, text)
                     for roll in rolls:
@@ -296,7 +293,7 @@ class Table:
                         self._line(party_id, "note", None, f"{scene.actor['name']} comes to {' and '.join(one['name'] for one in there)}", {"type": "go"})
                     line = self._line(party_id, "aside" if kind == "ask" else "gm", player_id, passage)  # they are the "you" in it
                     self._meet(scene, passage)
-                    self._marks(party_id, scene.marks)
+                    self._marks(party_id, scene.marks + deed.get("marks", []))
                     if paid and "fight" not in scene.party["data"]:  # in a fight it is paid for on the board
                         self._marks(party_id, arts.spend(scene.actor, paid))
                     if used:
@@ -327,8 +324,6 @@ class Table:
                 if kind != "ask":
                     self._offer(party_id, model)
                     self._record(party_id, model)
-                    if leap and leap["night"] and kind != "vow" and scene.actor["data"].get("dao"):
-                        self._dream(party_id, gm.Scene(world, party_id, player_id), model)
                     self._go_on(scene.land)
                 self._show(party_id, recorded=line)
                 if kind != "ask":
@@ -359,13 +354,12 @@ class Table:
             choices = gm.split(so_far.rpartition("\n")[0])[1]
             if len(choices) > len(offered):
                 offered[:] = choices
-                pulls = {row[0].lower(): row[1] for row in choices if row[0] in ("DAO", "SHADOW", "AWAY")}  # which of them the Dao offers, and which its shadow
                 with world.saving():
-                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": one["id"], "choices": [row[1] for row in choices], **pulls}), owed["line"]))
+                    world.db.execute("UPDATE line SET data=? WHERE id=?", (json.dumps({"who": one["id"], "choices": [row[1] for row in choices], "ways": {row[1]: row[0] for row in choices}}), owed["line"]))
                 self._show(party_id, offered=len(offered))
 
         asker = world.thing(owed["who"]) if one["id"] != owed["who"] else None  # their friend has just turned to them
-        four, shape = dao.four(one, not (asker or tried or owed["errand"] or great.busy(scene)))
+        four, shape = dao.four(scene, owed["line"], scene.party["data"]["scene"] == 1 or self._counts(scene, 1), not (asker or tried or owed["errand"] or great.busy(scene)))
         passage = scene.last
         question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
             "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER.format(is_=scene.land["trial"]["is"]) if pace.rung(scene)
@@ -373,6 +367,11 @@ class Table:
         if "◇" in passage:
             question += "\n" + gm.SINCE.format(text=passage.rpartition("◇ ")[2])
         show(models.ask(model, gm.PLAYER, [scene.seen() + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
+
+    def _counts(self, scene: gm.Scene, more: int = 0) -> bool:
+        """Whether what somebody does now is one of the answers that say who they are: any in a trial or in Heaven's storm, and the last on a duty, of which ``more`` passages are still to be recorded."""
+        errand = scene.actor["data"].get("errand")
+        return bool(ordeal(scene.actor)) or bool(errand) and errand["part"] + more == standing.PASSAGES - 1
 
     def _record(self, party_id: int, model: dict) -> None:
         """Have the last passage's changes written into the world."""
@@ -446,19 +445,6 @@ class Table:
             for one in changed:
                 self.world.change(one["id"], data=one["data"])
 
-    def _dream(self, party_id: int, scene: gm.Scene, model: dict) -> None:
-        """In the night: what the deeds since the last reading have made of the Dao."""
-        question, shape = dao.again(scene)
-        data, how, changed = scene.actor["data"], dao.way(scene.actor), dao.turned(models.ask(model, dao.READER, [question], heat=0.4, shape=shape))
-        with self.world.saving():
-            if changed:
-                data["dao"], data["wrong"] = changed["dao"], how == "wrong"
-                self._line(party_id, "note", None, f"{scene.actor['name']}'s Dao changes: {changed['dao']}", {"type": "dao", "how": how, **changed})
-                self._marks(party_id, standing.gain(scene.actor, standing.PILL_GAIN * mortal.roll("1d6")[0]))
-            data["read"], data["leaned"] = self.world.one("SELECT max(id) m FROM line")["m"] + 1, {"dao": 0, "shadow": 0}
-            scene.keep()
-        self._show(party_id)
-
     def _picture(self, party_id: int, player_id: int, line: int, kind: str, passage: str) -> None:
         """A picture of this passage, if it is worth one. It comes when it is ready, whatever is being told by then."""
         scene = gm.Scene(self.world, party_id, player_id)
@@ -487,9 +473,9 @@ class Table:
         return self.world.db.execute("INSERT INTO line(party,at,kind,who,text,data) VALUES(?,?,?,?,?,?)",
                                      (party_id, self.world.now, kind, who, text, json.dumps(data) if data else None)).lastrowid
 
-    def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str, acts: str, beat: dict, threat: dict | None) -> tuple[str, str, list[list[str]], list[dict], dict | None]:
+    def _ask(self, party_id: int, scene: gm.Scene, model: dict, text: str, kind: str, acts: str, beat: dict, threat: dict | None, deed: dict) -> tuple[str, str, list[list[str]], list[dict], dict | None]:
         """What was asked, the game master's passage, the lines that came with it, the dice rolled before it, and where the story has gone on by the end of it.
-        ``threat`` is somebody who strikes now if the dice do not get the character away from them."""
+        ``threat`` is somebody who strikes now if the dice do not get the character away from them, ``deed`` what comes of it that this answer counted."""
         one, rolls, blows, fights = scene.actor, [], "", kind == "you" and fight.near(scene)
         tried, reborn = ordeal(one), "past" in one["data"]
         opening, opens, moment = (souls.WAKE, gm.ARRIVED, souls.RISES) if reborn else (gm.WANDERS, gm.ARRIVED, "") if one["data"]["trial"] == "weighing" else (gm.SEEKS, gm.ARRIVED, gm.MOMENT) if one["data"]["trial"] == "refused" else (gm.JOINS, gm.JOINED.replace("{there}", " and ".join(other["name"] for other in pace.others(scene))), "") if scene.lines else (gm.ARRIVE, gm.ARRIVED, gm.MOMENT)  # the town and the trial are told once
@@ -499,7 +485,7 @@ class Table:
         action = f"> {one['name']}: {text}" if kind in ("you", "ask") else f"({one['name']} has just {'begun to breathe again' if reborn else 'arrived'}.)" if kind == "open" else text
         if acts:  # the player's own words come last, so that they weigh most
             action = acts + "\n" + action
-        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "trial": scene.land["trial"]["is"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **(souls.words(scene) if reborn else {})}
+        first = {"name": one["name"], "first": gm.FIRST[one["id"] % len(gm.FIRST)], "place": scene.place["name"], "sect": scene.land["sect"], "order": scene.land["order"], "gate": scene.land["gate"], "trial": scene.land["trial"]["is"], "is_": scene.land["standing"]["sectless"]["is"], "text": text, "against": one["data"].get("against"), **dict(zip(("one", "other"), (dao.WAYS[way][1] for way in one["data"].get("lived", ())))), **(souls.words(scene) if reborn else {})}
 
         fate = {"dead": f" {one['name']} is killed here. Write how it happens and who is left standing.",
                 "dying": f" {one['name']} goes down, bleeding, and can do nothing more."}
@@ -518,7 +504,7 @@ class Table:
                     + (tried.rule(scene, rolls) if tried else f"{beat['order']} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"{ROOM.get(kind, '130 words at most, in two or three')} paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows and "leap" not in beat else "")
-                    + ("" if blows else fate.get(scene.fell, "")))
+                    + ("" if blows else fate.get(scene.fell, "") or dao.WITH.format(name=one["name"]) * bool(deed.get("with") and not rolls) + deed.get("order", "")))
 
         def show(so_far: str) -> None:
             self._show(party_id, text=gm.split(so_far, partly=True)[0])
@@ -530,6 +516,8 @@ class Table:
             if tried is realm and not blows:
                 rolls.append(realm.meets(scene, self._judge(realm.JUDGE, realm.asked(scene, text), realm.SHAPE)))
             elif not blows and "mercy" not in one["data"] and (tried is not trial or trial.answered(scene, text, self._judge)) and (what := danger.asked(scene, text, self._judge, sure=bool(tried or scene.far or threat))):
+                if deed.get("with"):
+                    what[4] = "plain" if what[4].startswith("dis") else "advantage"
                 roll, blows = danger.rolled(scene, what, threat)
                 rolls.append(roll)
             if rolls:
@@ -659,10 +647,11 @@ class Table:
                 "stable": f"({one['name']} lived, and wakes hours later with 1 HP. Say where they are and who is there, if anyone.)",
                 "awake": f"({one['name']} comes to with 1 HP, minutes later.)"}.get(cast["end"], "")
 
-    def _rested(self, party_id: int, scene: gm.Scene, length: str) -> None:
+    def _rested(self, party_id: int, scene: gm.Scene, length: str) -> str:
         marks: list[dict] = []
         scene.on_rest(marks, length)
         self._marks(party_id, marks)
+        return " ".join(f" {mark['text']}." for mark in marks if mark["type"] == "odds")
 
     def _rest(self, party_id: int, scene: gm.Scene, _) -> str:
         self._rested(party_id, scene, "short")
@@ -670,14 +659,14 @@ class Table:
 
     def _sleep(self, party_id: int, scene: gm.Scene, _) -> str:
         hurt, sits = scene.actor["data"].get("hurt"), scene.actor["body"]["pool"] in ("Qi", "Resonance")
-        dreamt = souls.dream(scene) if "past" in scene.actor["data"] else ""
+        dreamt = souls.dream(scene) if "past" in scene.actor["data"] else dao.dream(scene.actor)
         if scene.rank == "waiting":
             bell = pace.bell(scene)
             self._marks(party_id, [*pace.go(scene, bell), {"type": "go", "text": bell["place"]["name"]}])
             return f"({bell['ask']}{dreamt})"
-        self._rested(party_id, scene, "long")
+        odds = self._rested(party_id, scene, "long")
         own = self._told_and_marked(party_id, scene, caves.slept)
-        return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now{', and have sat with their qi for two hours since' * sits}. It is {clock_label(self.world.now)}. Write the waking in a sentence.{own}{dreamt} "
+        return (f"({scene.actor['name']} slept{', and their wounds have closed. They wake' if hurt else ', and wakes'} now{', and have sat with their qi for two hours since' * sits}. It is {clock_label(self.world.now)}. Write the waking in a sentence.{odds}{own}{dreamt} "
                 f"{caves.called(scene) or pace.wakes(scene)})")
 
     def _join(self, party_id: int, scene: gm.Scene, friend: str) -> str:
@@ -708,16 +697,17 @@ class Table:
         """The way, the path, its scripture, the starting kit and the first arts the character chose, and the waking that opens them: by the sect's pill, or without a sect."""
         one, land, marks = scene.actor, scene.land, []
         data, name = one["data"], one["name"]
-        aspect, path, scripture, option, taught, *learned = (part.strip() for part in chosen.split("|"))
+        aspect, path, scripture, option, taught, *learned, said = (part.strip() for part in chosen.split("|", 7))
         way, home = dao.aspects()[aspect], next(each for each in self.world.bodies.offer(data["background"], [])["homes"] if each["id"] == taught)
         gear, coin, picks = mortal.kit(data["background"], path, option, [item["name"] for item in scene.items(one["id"])], [home["art"], *learned], [way["record"], home["aspect"]])
         method = next(each for each in dao.scriptures() if each["id"] == scripture)
         given = ", ".join([f"the first pages of a scripture, the {method['name']}, to be learned by heart and given back", *gear, coin])
         if "way" not in data:
             self._line(party_id, "note", None, f"{name} has passed the trial and belongs to the {land['sect']} now", {"type": "trial"})
-        woke = self._line(party_id, "note", None, f"{name} {'woke' if data.get('road') else 'wakes'} to the {aspect}", {"type": "trial"})
-        data.update(trial="sectless" if "way" in data else "disciple", sect=land["key"], path=path, aspect=aspect, dao=data.pop("offer")["dao"], leaned={"dao": 0, "shadow": 0}, read=woke, hurt=0)
-        data.pop("dying", None)
+        self._line(party_id, "note", None, f"{name} {'woke' if data.get('road') else 'wakes'} to the {aspect}", {"type": "trial"})
+        data.update(trial="sectless" if "way" in data else "disciple", sect=land["key"], path=path, aspect=aspect, hurt=0, **({"dao": said} if said else {}))
+        for over in ("offer", "dying"):
+            data.pop(over, None)
         data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks)
         one["body"] = self.world.bodies.of(one)
         belongs = standing.of(scene)
@@ -813,6 +803,9 @@ class Table:
     def _rise(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """The attempt at the next level, where they sleep or where it is quiet."""
         return self._rolled(party_id, scene, standing.climb, chosen)
+
+    def _know(self, party_id: int, scene: gm.Scene, said: str) -> str:
+        return self._told_and_marked(party_id, scene, standing.know, said)
 
     def _settle(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """After Heaven's storm, the form that the new realm takes."""
@@ -944,7 +937,7 @@ class Table:
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "sign": signs.view(world, one),
-            "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None,
+            "way": dao.aspects()[one["data"]["aspect"]] if "aspect" in one["data"] else None, "nature": dao.view(one),
             "standing": standing.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": roads.view(scene), "halls": halls.view(scene), "caves": caves.view(scene), "riddles": mysteries.view(scene), "cities": crossing.cities(scene), "stays": scene.stays, "crossings": crossing.view(scene), "arts": arts.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **one["data"], "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "",
@@ -972,7 +965,7 @@ class Table:
         first = self.world.bodies.offer(data["background"], [way["name"] for way in ways])
         opens = [[home["art"] for home in first["homes"]], *(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
-        return {"dao": data["offer"]["dao"], "odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
+        return {"odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
                 "ways": [{**way, "paths": sorted(first["ways"][way["name"]], key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: dao.suited(way["name"], path) for path in first["ways"][way["name"]]}} for way in ways],
                 "homes": [{"id": home["id"], "way": home["way"], "art": home["art"], "name": home["name"], "arts": home["arts"]} for home in first["homes"]],
                 "arts": {path: {key: arts.art(key, ("tianxia.path." + mortal.slug(path),)) for key in {key for keys in opens for key in keys}} for path in dao.PATHS},

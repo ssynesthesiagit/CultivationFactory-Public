@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, days, fight, great, hidden, mind, mortal, mysteries, signs, standing
+from . import atlas, book, danger, dao, days, fight, great, hidden, mind, mortal, mysteries, signs, standing
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -70,6 +70,7 @@ BESIDE = """{name} has turned to {other}, and {other}'s own player answers that.
 OTHERS = """ {other} is there as well and belongs to somebody else at this table: tell where {other} stands and what happens to them, and leave it to their player what {other} says, does, wants or decides."""
 WILL = "{who} has wanted something in this all along, and now they {how}"
 HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unless they go looking for it themselves."
+TESTED = "it puts to the test what {name} has understood about themselves, which nobody there has ever heard: {said} If they stay true to it now, it costs them something dear"
 BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
 
 NEXT = """That matter is over and stays behind. The story goes on {when}, somewhere else: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
@@ -89,7 +90,7 @@ LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among the others who have come for the trial, {trial}. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start. 110 words at most, in two paragraphs. {name} is "you" and has not moved yet; stop there."""
 LAST = """That is over as well. The others have gone ahead, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 70 words at most, in one paragraph. Stop before {name}, who is "you", answers."""
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
-OFFER = "The bell has been struck. The FIRST line is that they begin the trial, {is_}, and it says so."
+OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
 
 AFTER = {"open": 3, "sleep": 3, "cross": 3, "travel": 3, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "trace"), 0), "accuse": 1}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
@@ -112,7 +113,7 @@ def beat(scene, words: str, ask, away: bool = False) -> dict:
     left, name = scene.party["data"].get("scene", 0), scene.actor["name"]
     if other := _turned(scene, words, ask):  # what the players have to say to each other is theirs, and as long as they like
         return {"order": BESIDE.format(name=name, other=other["name"]), "left": left, "next": other["id"]}
-    if away or left and (words == scene.offered().get("away") or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
+    if away or left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
         return {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True, **_onward(scene, words)}
@@ -155,6 +156,8 @@ def _turn(scene, words: str) -> str:
     way = signs.turn(scene)
     if behind := scene.party["data"].pop("behind", ""):
         return f"{BEHIND.format(name=scene.actor['name'], behind=behind.rstrip('.'))}, and {way}"  # the sentence it stands in has its own full stop
+    if (said := scene.actor["data"].get("dao")) and mortal.chance.random() < 1 / 3:
+        return f"{TESTED.format(name=scene.actor['name'], said=said)}, and {way}"
     if (around := mind.around(scene, words)) and mortal.chance.random() < 2 / 3:
         one = mortal.chance.choice(around)
         if (how := mind.will(scene, one, words)) == mind.HOW[0]:

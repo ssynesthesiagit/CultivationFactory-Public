@@ -41,6 +41,13 @@ def of(world, one: dict, at: int | None = None) -> dict:
     return {"day": day, "line": line, "moves": moves, "cast": tipped(0), "now": tipped(line), "becomes": tipped(6)}
 
 
+def hour(scene) -> tuple[tuple, bool]:
+    """The trigram that the line of the hour lies in, as it stands by now, and whether that line moves."""
+    day = of(scene.world, scene.actor)
+    half = day["line"] // 3 * 3
+    return day["now"]["lines"][half:half + 3], day["moves"][day["line"]]
+
+
 def turn(scene) -> str:
     """The way in which a matter turns at this hour."""
     day = of(scene.world, scene.actor)
