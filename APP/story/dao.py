@@ -78,14 +78,12 @@ def aspects() -> dict[str, dict]:
         if not kind or re.search("Restricted|Secret|Forbidden|Non-Combat", kind[1]):
             continue
         name = re.sub(r"\s*\*.*", "", re.search(r"^# (.+)", text, re.M)[1])
-        row = re.search(r"\*\*Paths\*\* \| (.+?) \|\s*$", text, re.M)[1].split("Conditional")[0]
         key = file.stem.split("_", 1)[1]
         record = "tianxia.aspect." + key
         dao = aspect_dao.character_dao({record: 0})
         layer, posture = dao["layers"][0], dao["posture"]
         out[name] = {
             "name": name, "key": key, "file": file.name, "record": record, "principle": layer["reality_principle"], "shadow": layer["shadow"],
-            "paths": [path for path in PATHS if path in row or "All Paths" in row],
             "lines": whole(dao["hexagram"]), "dark": whole(dao["excess"]["becomes"]),
             "nature": posture["natural"]["image"], "tested": posture["testing"]["image"]}
     return out
