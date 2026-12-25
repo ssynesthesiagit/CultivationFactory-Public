@@ -48,7 +48,7 @@ class Table:
         self.world.bodies = bodies  # the character sheets of whoever has awakened
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
-        self.changed = threading.Condition()
+        self.changed, self.reading = threading.Condition(), threading.Lock()
         self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other, and the ground they fight on: person or place -> what it adds to them
         self.arena, self.booked = ThreadPoolExecutor(8), {}  # fights that go on while the story is read: party -> who against whom -> how it goes
         self.world.shelve(book.pages())
@@ -67,6 +67,7 @@ class Table:
                 days.begin(world, land)
             world.db.execute("UPDATE setting SET key=key||' empire' WHERE key IN ('lived','spirits')")  # from when there was one land
             world.db.execute("UPDATE thing SET data=json_set(data,'$.sect',region) WHERE kind='player' AND json_extract(data,'$.sect') IS NULL")
+            world.db.execute("UPDATE thing SET data=json_set(data,'$.heat',json_object((SELECT region FROM thing AS party WHERE party.id=json_extract(thing.data,'$.party')),json_extract(data,'$.heat'))) WHERE kind='player' AND json_type(data,'$.heat')='integer'")
             if not world.thing(self.number * SPAN):
                 world.db.execute("INSERT INTO thing(id,kind,name) VALUES(?,'world',?)", (self.number * SPAN, land["reigns"][self.number % len(land["reigns"])]))
             world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
@@ -376,8 +377,8 @@ class Table:
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
         self._read()
-        with self.world.turn:
-            for land in mortal.LANDS:
+        for land in mortal.LANDS:
+            with self.world.turn:
                 self._go_on(mortal.region(land))
 
     def _go_on(self, land: dict) -> None:
@@ -780,12 +781,15 @@ class Table:
             return None
 
     def _read(self) -> None:
-        """Give new records and pages their meaning."""
-        try:
-            while rows := self.world.unread():
-                self.world.keep_vectors([row["ref"] for row in rows], self._embed([f"title: none | text: {row['text']}" for row in rows], 60))
-        except OSError:
-            pass  # the next turn tries again
+        """Give new records and pages their meaning. A new book takes minutes, and nobody's turn waits for it: whoever is reading already finds the new records too."""
+        if self.reading.acquire(blocking=False):
+            try:
+                while rows := self.world.unread():
+                    self.world.keep_vectors([row["ref"] for row in rows], self._embed([f"title: none | text: {row['text']}" for row in rows], 60))
+            except OSError:
+                pass  # the next turn tries again
+            finally:
+                self.reading.release()
 
     def _ahead(self, party_id: int, player_id: int, model: dict) -> None:
         """While the player reads, have the model read the page the next turn begins with."""
@@ -797,8 +801,9 @@ class Table:
         """Give new records their meaning, and fold old lines into a summary."""
         self._read()
         try:
-            if len(scene.lines) > gm.ENOUGH:
-                old = scene.lines[:-gm.KEEP]
+            old = [line for line in scene.lines if line["id"] <= scene.party["data"].get("ashore", 0)]  # whoever has gone over the sea has left all that behind
+            if old or len(scene.lines) > gm.ENOUGH:
+                old = old or scene.lines[:-gm.KEEP]
                 text = models.ask(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)
                 with self.world.saving():
                     row = self.world.db.execute("INSERT INTO summary(party,upto,at,text) VALUES(?,?,?,?)",

@@ -13,7 +13,7 @@ from weapon_requirements import owned_weapon_requirements
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
-LANDS = ("empire", "yamato")  # where somebody can be born; everybody counts the years by the first of them
+LANDS = ("empire", "yamato", "jambudvipa")  # where somebody can be born; everybody counts the years by the first of them
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 SKILLS = {
     "Athletics": "STR", "Acrobatics": "DEX", "Sleight of Hand": "DEX", "Stealth": "DEX", "Arcana": "INT", "History": "INT",

@@ -46,8 +46,7 @@ def go(scene, marks: list[dict], title: str) -> str:
     scene.passes((world.now // DAY + way["days"]) * DAY + 9 * HOUR)
     for each in scene.living:
         data = each["data"]
-        for left in ("heat", "stone"):
-            data.pop(left, None)
+        data.pop("stone", None)
         data["came"] = world.now
         if data["coin"] < way["fare"]:
             broke.append(each)
@@ -56,7 +55,7 @@ def go(scene, marks: list[dict], title: str) -> str:
     who, start = listed(scene.living), world.named(land["start"], "place")
     been = world.one("SELECT 1 FROM knows WHERE who=? AND thing=?", one["id"], start["id"])
     world.happened(f"{who} left on a ship for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - way["days"] * DAY)
-    scene.party["region"] = land["key"]
+    scene.party["region"], scene.party["data"]["ashore"] = land["key"], scene.lines[-1]["id"]
     scene.on_go(marks, start["name"])
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
     if been:
