@@ -15,7 +15,7 @@ from functools import lru_cache
 import re
 from itertools import takewhile
 
-from . import book, danger, days, fight, great, mind, mortal, standing
+from . import atlas, book, danger, days, fight, great, hidden, mind, mortal, standing
 from .world import DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -219,7 +219,7 @@ def _onward(scene, words: str) -> dict:
     if scene.rank == "waiting" and not 6 <= scene.world.now % DAY // HOUR < 18:
         return {"leap": bell(scene)}
     (at, when), now = _when(scene), scene.world.now
-    text, place, more = _matter(scene, words, at)
+    text, place, more = hidden.corner(scene) or _matter(scene, words, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
     ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text)
@@ -310,6 +310,8 @@ def go(scene, leap: dict) -> list[dict]:
     if leap["night"]:
         scene.on_rest(marks, "long")
     world.set("clock", leap["at"])
+    if "hidden" in leap:
+        hidden.lies(scene, leap["hidden"], atlas.spot(scene), near=True)
     town = "" if scene.out or scene.city else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # on the road the next thing lies further along it, and in a city it is somewhere in that city
     scene.on_go([], leap["place"]["name"], leap["place"]["about"], town)
     begins(scene, leap)

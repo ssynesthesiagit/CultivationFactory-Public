@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, gm, great, ground, halls, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
+from story import arts, atlas, book, caves, crossing, danger, dao, days, fight, gm, great, ground, halls, hidden, mind, models, mortal, pace, pictures, realm, roads, roots, routes, slip, souls, standing, stones, table, treasures, trial, voice, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -142,6 +142,7 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
     monkeypatch.setattr(ground, "laid", lambda place, *_: {"ground": {"place": "meadow", "lights": "few", "name": place["name"]}})
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1)))  # the first afternoon, nothing before it
+    monkeypatch.setattr(hidden, "falls", lambda chance: False)  # nor does anybody stumble on anything
     monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
 
     class Play:
@@ -835,6 +836,45 @@ def test_a_far_place_is_as_hard_as_it_is_whoever_comes(play, monkeypatch):
     assert world.thing(find)["holder"] == who["player"] and "errand" not in seen["you"]
     assert (world.now, seen["place"]["name"]) == (start + 2 * beyond["walk"] * 1440 + 720, mortal.region("empire")["standing"]["disciple"]["at"]) and seen["you"]["hp"] == seen["you"]["max_hp"]
     assert play.act(who, "A door.", "TIME | 1 minute\nGO | The Halls | lamps")["place"]["name"] == "The Halls"  # a part of a far name is another place
+
+
+def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_through(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play)
+    charts(world, who, "empire")
+    every, shown = atlas.read("empire", "hidden"), lambda seen: {one["title"]: one for one in seen["roads"] if one["title"] in atlas.read("empire", "hidden")}
+    assert not shown(play.game.view(who["party"], who["player"])) and not any(title in text for title in every for text in map(str, atlas.pages("empire")))  # no map and no book has them
+    monkeypatch.setattr(hidden, "falls", lambda chance: True)
+    monkeypatch.setattr(pace, "left", LEFT)
+    scene_is(play, who, 1)
+    seen = play.act(who, "It is done.", "A hole in the wall.", "TIME | 1 minute")
+    corner = every[seen["place"]["name"]]
+    assert corner["about"] in play.asked[-2] and seen["place"]["in"] == mortal.region("empire")["sect"] and seen["standing"]["home"]  # around the corner from home is still at home
+    assert (shown(seen)[corner["title"]]["level"], shown(seen)[corner["title"]]["days"]) == ("?", 0)
+    monkeypatch.setattr(pace, "left", lambda *_: 99)
+    start, town = world.now // 1440, next(one for one in seen["cities"] if one["title"] == "Xiazhou")
+    seen = play.act(who, "The road, and a hole in it.", "TIME | 1 minute", kind="travel", text="Xiazhou, on foot")
+    deep, gone = every[seen["place"]["name"]], world.now // 1440 - start
+    assert deep["about"] in play.asked[-2] and 0 < gone < town["walk"] and deep is not corner  # they never got to where they wanted to go
+    assert (shown(seen)[deep["title"]]["days"], shown(seen)[corner["title"]]["walk"]) == (0, gone) and "harm" not in shown(seen)[deep["title"]]
+    monkeypatch.setattr(hidden, "falls", lambda chance: False)
+    monkeypatch.setattr(roads, "harm", lambda *_: "")
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert standing.meant(scene, "I go in.", lambda *_: deep["title"], {}) == ("errand", deep["title"]) and f"STANDS BEFORE {deep['title']}" in roads.page(scene)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)  # however deep it goes
+    start = world.now
+    seen = play.act(who, "Dark.", "TIME | 1 hour", kind="errand", text=deep["title"])
+    assert "has sat before it since then" in world.named(seen["standing"]["errand"]["mate"], "person")["about"]  # whoever has not dared to go in alone
+    play.act(who, "It comes out.", "TIME | 1 hour")
+    play.act(who, "It comes to a head.", "TIME | 1 hour")
+    left = world.thing(world.thing(who["player"])["data"]["errand"]["find"])
+    assert left["name"] not in str(play.asked)  # it is at the end of the way
+    seen = play.act(who, "It is over.", "Grass, and no door.", f"TIME | 1 hour\nITEM | {left['name']} | old and heavy | {seen['you']['name']}")
+    assert left["name"] in play.asked[-2] and [item["id"] for item in seen["you"]["items"] if item["name"] == left["name"]] == [left["id"]]
+    assert deep["teaches"] in play.asked[-2] and (seen["arts"]["lesson"], seen["place"]["name"], world.now) == (deep["teaches"], deep["title"], start + 720)
+    assert deep["title"] not in shown(seen) and corner["title"] in shown(seen) and "STANDS BEFORE" not in roads.page(gm.Scene(world, who["party"], who["player"]))
+    assert play.act(who, "On, by barge.", "TIME | 1 hour", kind="travel", text="Xiazhou")["map"]["in"] == "Xiazhou"
 
 
 def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play, monkeypatch):
