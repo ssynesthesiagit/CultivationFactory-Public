@@ -148,3 +148,53 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 ## A grown-up person has knocked at {who}'s door, forty years old, with a beard, and says that he is {who}'s child who will be born in the spring. He knows the tune {who} hums. He has come a long way, he has an hour, and he asks {who} not to do something next week, and cannot say what, because his mouth shuts when he tries. {who} is beside themselves. They want {name}, who has nothing to do with it, to ask him questions to which he can nod. They will do for {name} whatever he nods to.
 - It works, and he grows paler with each nod. If nothing happens next week, he will be somebody else.
 - He is no one's child. He goes from door to door with it, wherever a cradle stands ready, and he is sick for somebody to call him so.
+
+# The road
+
+## {who} is sitting in the middle of the road and does not get up for anybody. They have walked for nineteen days to deliver a letter, paid in advance, in a town that must be somewhere along here. A child has just told them that it burned down in her grandmother's time. The seal on the letter is a month old. {who} asks whoever comes along what one does with such a letter, and would sooner open it in company.
+- Someone in that town is still writing, and still waiting for an answer. The road there can be found, but only after dark.
+- It is addressed to the next person who stops. {who} was told so, and has been too proud to say that nobody had.
+
+## A body with good boots on lies beside the road. {who} was there first, and wants it said by two people that he was dead already when they came. A token of a sect has been sewn into his coat. Riders are coming along the road at a walk, half an hour off, and they are asking everybody they meet one question.
+- {who} killed him, and had cause to. The cause is in his left boot.
+- He is not quite dead. He lies very still, and he has heard all of it.
+
+## {who} is going the same way, does not like to walk alone, and pays for company with half of what they have to eat. By noon it shows that they look at the road behind them more than at the one in front. At the fork they want to take the long way round, and offer {name} a silver to come with them.
+- A court has awarded somebody {who}'s right hand, and that somebody is an hour behind. {who} thinks the judgment unfair, and is wearing gloves.
+- Nobody is following. {who} robs people on the long way round, together with a cousin, and has begun to like {name}.
+
+## The inn is full. {who} has the last bed, which is wide, and shares it for two coppers with someone who does not snore and asks nothing about the box. In the night something knocks in the box, politely, three times. {who} lies there with their eyes shut and breathes too evenly for someone asleep.
+- A small spirit is on its way home in it, and only wants to know whether they are there yet.
+- {who} is paid to lose the box on the road, and needs a witness who will swear that it was stolen.
+
+## A village has shut its gate at noon, in the middle of harvest. {who} stands outside with the others who came too late, and has looked through the gap at the hinge. Everybody is in the square, standing, with their arms at their sides, and in all this time nobody has blinked. There is a way over the wall for two, if one of them makes a back for the other.
+- They have sworn to stand like that until it rains, and the one who proposed it died on his feet yesterday. Nobody dares to be the first to notice.
+- Something is going about among them that can see only what moves. It has just turned its head towards the gate.
+
+## {who} sells directions at the crossroads. They have a small table, a map under a cloth, and four answers at four prices, of which the cheapest is true. They have seen how {name} walks, and would like to buy something instead: a place that {name} has been to and that is not on the map. They pay with the dearest answer, which nobody has ever bought.
+- What is told at this table draws itself on the map, and after that it can be found by everybody, whoever is hiding there.
+- The dearest answer is where {who} has buried what they stole from their teacher. They would like somebody else to dig.
+
+## A cart has come to a stop, with a covered cage on it and three of its four guards sick in the ditch. {who} is the fourth. They need one more pair of hands as far as the next village, before dark, for a silver. What is in the cage is asleep, and harmless as long as it is carried level and nobody sings. That is what {who} was told, and they pass it on as they were told it.
+- In the cage is a person, who has had nine days to learn the guards' names, and what they put in their pot.
+- It is an old beast that belongs to a sect. It has been awake the whole way, and it does not want to arrive.
+
+## {who} greets {name} by name, loudly and like an old friend, before everybody at the well, and their eyes are begging. Two men with sticks have been standing there since the morning, waiting for somebody who travels alone. It has to hold as far as the next milestone, whispers {who}. After that {name} may go their own way, and take the good blanket with them.
+- The two are the law here. {who} has run away from a debt, and the debt is an honest one.
+- The two are waiting for {name}. {who} was sent ahead to find out which name they answer to.
+
+## There will be a duel by the roadside at first light, and {who} is going to lose it. Everybody at the fire knows that, {who} as well, and they are being very kind to them. They ask no help of {name}. They want something carried away tonight, to a person two days on, and they want {name} gone before it begins, because they do not wish to be watched by anyone they have eaten with.
+- The person two days on is the one they are to fight. He has not set out yet, and he need not.
+- What is to be carried away is what both of them are fighting about. {who} does not mean to be there in the morning either.
+
+## The wheel has come off {who}'s cart on the slope. It hangs by a rope of three strands, and one of them has gone. All they own is on it, and an old woman, who refuses to get down. Everyone who comes along stops and gives advice. One more shoulder under the axle would do it, says {who}, and whoever lends one may ride along as far as they are going.
+- The old woman has been dead since the morning. {who} has not found the words to tell the children yet, and the children have noticed.
+- The rope has been cut. It was meant to hold as far as the next bend, and whoever did it is standing among the advisers.
+
+## At a shrine by the road stands a bowl full of food, and a sign: let the hungry take. {who} took, three days ago, and has not got away since. At the tenth step their belly begins to hurt as if they had not eaten for a week. They have tried to put it back. An old man lives up the path who must have painted the sign, and he waves when one shouts, and laughs. {who} asks {name} to go up and find out what is owed.
+- Whoever has eaten cooks for the next one. The old man has seen forty people work that out, and he is keeping a list of how long they took.
+- What lives in the shrine is lonely, and {who} tells very good stories.
+
+## Someone has painted {name}'s face on a board at the crossroads, and not badly, with a sum under it. {who} has been sitting before it for a while, comparing. The sum is odd, too small for a murderer and too large for a thief, and it is signed by a house that {name} has never heard of. {who} has not called anybody. They could share the money, or they could help {name} find out what it is about, and they say frankly that they have not made up their mind.
+- It is somebody who looked like that sixty years ago. The house still pays, and still does not know why it was so angry.
+- {who} painted it. This is how they get into conversation with people who can look after themselves.

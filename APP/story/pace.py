@@ -85,6 +85,7 @@ NEXT = """That matter is over and stays behind. The story goes on {when}, somewh
 HAND = """Then a new matter is at hand, and it cannot wait: {matter} All of it is said outright, in speech: who wants what, what {name} gets for it, and what happens if they refuse. 120 words at most, in two paragraphs. Stop before {name}, who is "you", answers.
 {record}"""
 WANTS = "{matter} Let it be just as it stands there. If it does not go their way, {who} would sooner {how}. {whose}"
+REMEMBERS = """Write how {name}, who is "you", remembers that waking, out on the road and months later, and what they have learned to do with it since. 120 words at most, in two paragraphs. It is over and lies behind them; stop in the present, on the road."""
 PAST, OWN = "Their own past", "It is about {name}'s own past: take that from their home, their reason and their family in the RECORDS, and from nowhere else."
 NEW = "It has nothing to do with {name}'s home and family, or with anything that has come up before."
 BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a profit."
@@ -202,6 +203,11 @@ def _onward(scene, words: str) -> dict:
     return {"left": mortal.chance.choice((2, 3, 3)) * len(scene.living), "leap": {"at": at, "night": (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY, "place": place, "head": f"◇ {when}, {place['name']}", "ask": ask, **more}}
 
 
+def sets_out(scene) -> dict:
+    """Somebody whose story begins on the road looks back at how they woke, and then the first thing comes along."""
+    return {"order": REMEMBERS.format(name=scene.actor["name"]), **_onward(scene, "")}
+
+
 def bell(scene) -> dict:
     """The way to the dawn of the trial: the others who climb, and then the last chance to join them."""
     now, name, gate = scene.world.now, scene.actor["name"], scene.world.named(scene.land["gate"], "place")
@@ -246,7 +252,7 @@ def _matter(scene, words: str, at: int) -> tuple[str, dict, dict]:
         who = dice.choices(there, known)[0] if there and dice.random() < 4 / 5 else None
     new = "" if who else dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
     called = who["name"] if who else new.partition(",")[0]
-    more = drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
+    more = drawn(world, scene.land["key"], name, called, "Anywhere", PAST, "The road" if scene.out else "The sect" if world.thing(town)["name"] == scene.land["sect"] else "A town")
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     if not who:
         place, _, about = scene.corners()[0].partition(": ")
@@ -270,8 +276,8 @@ def go(scene, leap: dict) -> list[dict]:
     if leap["night"]:
         scene.on_rest(marks, "long")
     world.set("clock", leap["at"])
-    town = world.thing(world.town(world.named(scene.land["start"], "place")["id"]))
-    scene.on_go([], leap["place"]["name"], leap["place"]["about"], town["name"])
+    town = "" if scene.out else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # out on the road the next thing lies further along it
+    scene.on_go([], leap["place"]["name"], leap["place"]["about"], town)
     begins(scene, leap)
     if "promise" in leap:
         promise = world.thing(leap["promise"])
@@ -295,7 +301,7 @@ def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
         return 0 if great.busy(scene) or scene.actor["data"].get("errand") else 2
     if "leap" in told and not leapt or "left" not in told and rung(scene):
         return 1
-    return AFTER[kind] * len(scene.living) if kind in AFTER else told.get("left", scene.party["data"].get("scene", 0))
+    return AFTER[kind] * len(scene.living) if kind in AFTER and not leapt else told.get("left", scene.party["data"].get("scene", 0))
 
 
 def rung(scene) -> bool:

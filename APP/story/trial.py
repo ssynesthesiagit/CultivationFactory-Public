@@ -46,6 +46,13 @@ WORD: what they say, ask, admit, lie about, promise, sign, give, take, refuse or
     ("Your aunt's voice comes from under the floor. She asks for your hand, only for a moment.", "I tell her what I should have told her then", "WORD"),
     ("The dog lies across the gate and shows you its teeth.", "I sit down in front of it and wait", "BODY"),
     ("\"There is soup at the bottom,\" says the man with the lantern. \"I can take you.\"", "I go with him", "DOWN")))
+GOES = """You read what somebody does at one moment of a climb. Where are they themselves after it: still on the way UP, or DOWN, because they have given up their climb?
+Whoever leaves others behind, sends them down or refuses to help them is still on the way UP. Whoever turns back, goes home, takes somebody down or follows somebody out is DOWN.
+
+""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
+    ("I give the near one my rope and climb no further", "DOWN"), ("I abandon the old man there", "UP"), ("I tell her that she is dead", "UP"),
+    ("I go with the man with the lantern to the soup at the bottom", "DOWN"), ("I leave him to the wardens. He chose this.", "UP"), ("I carry the girl to the yard", "DOWN"),
+    ("I sit down in front of the dog and wait", "UP"), ("I leave the stair", "DOWN"), ("I send the two of them home and take their rope", "UP")))
 OFFER = """This is the trial. Each of the four settles the moment: something done or said to someone, never a question to learn more. Each is what a different kind of person would do here, for a real reason and at a real cost, and none is hinted to be right."""
 
 
@@ -111,9 +118,9 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
 
 def answered(scene, does: str, ask) -> bool:
     """Is there anything to roll for in what they do? Asked for a passage or a CHECK, the game master rolled for a word given and for a page taken.
-    Whoever gives up the climb has failed it."""
+    Whoever gives up the climb has failed it, and for that a question of its own must say so too: "I leave her there" sounded like giving up."""
     what = ask(ANSWERS, f"Before: {' '.join(scene.last.split()[-60:])}\nWhat they do: {does}\nAnswer:", 'root ::= "BODY" | "WORD" | "DOWN"')
-    scene.actor["data"]["climb"]["down"] = what == "DOWN"
+    scene.actor["data"]["climb"]["down"] = what == "DOWN" and ask(GOES, f"What they do: {does}\nAnswer:", 'root ::= "UP" | "DOWN"') == "DOWN"
     return what == "BODY"
 
 

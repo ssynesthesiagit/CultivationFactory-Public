@@ -248,6 +248,24 @@
     "The Kitchens | Cook's hand in the sect's kitchens, who has no qi and wanted to see the terraces once",
     "Merit Hall | Outer disciple at the second abacus in the Merit Hall, quick, and disliked for it"
   ],
+  "wayside": [
+    "The Toll Nobody Collects: a bar across the tow path, an empty hut, and a notice, forty years old, that the collector will be back shortly. Travellers still pay into the bowl, and somebody has begun to empty it at night",
+    "The Drowned Milestone: a stone that has stood a yard out in the canal since the bank was moved. Boys swim out to read it for a bet, and the number on it has gone down by one since spring",
+    "Pickle Inn: four rooms above the vats and one dish on the board. A guest has not come down for three days, and his ox has begun to answer to the cook",
+    "The Weighed Willow: a tree with a brass scale hanging in it, on which grain dealers swear to their weights. There is a crowd, because the scale was stolen last night and has been hung back crooked",
+    "The Convict Mile: a new piece of embankment, built by men in chains, with a clerk under a parasol who counts them every hour. For the third time he has counted one too many",
+    "Kiln Dogs: three dead brick kilns where the strays of the road sleep, and a man with a burnt face who feeds them and can say who has come by here in the last ten years",
+    "The Two Brothers' Ferry: two rafts side by side on one crossing, run by brothers who have not spoken for nine years. Whoever wants to get across has to choose between them, in front of both",
+    "The Reed Examiner: a marsh where the wind in the reeds comes out as whole sentences. Failed candidates sit along the bank with their sleeves rolled up and take it all down",
+    "The Half Bridge: a stone bridge for which the treasury stopped paying in the middle of the river. There is a market on the finished half, and a proposal to charge people for the view",
+    "Grandfather Salt: a spring that has turned salty, with boiling pans set round it, and two salt inspectors who are searching for it on the other side of the hill",
+    "The Lamp Shed: a shed where the widows of lock keepers clean four hundred lanterns a day. Since yesterday one of them has been burning, and none of the women has lit it",
+    "The Lottery Oxen: a yard with eleven oxen, on whose teeth one may buy tickets. The draw is at noon, and the owner of the winning ox would like to leave before that",
+    "The Sunk Barge: a grain barge on the bottom of the canal, with its mast out of the water and two soldiers to guard it. Everybody in the village behind the bank has wet hair",
+    "Nettle Barracks: a barracks that the army has forgotten, with nettles in the yard. Six deserters live in it and salute whoever comes in, to be on the safe side",
+    "The Burial Window: a hatch in a wall at the crossroads, where one rents a place in the ground by the year. A family that has fallen behind with the rent stands there with spades",
+    "The Warm Stone: a boulder that is warm in every season, with travellers asleep all round it, feet outward. One of them has slept there since the new moon, and is smiling"
+  ],
   "quirks": ["counts coins by touch while talking", "will not sit with their back to a window", "laughs a moment too late", "keeps correcting other people's grammar", "wears one good shoe and one bad", "smells of camphor and wet rope", "writes down everything they are told", "never finishes a meal", "speaks of a dead spouse in the present tense", "has a broken nose set badly and is vain about the rest", "hums the same six notes", "apologises to objects", "bets on anything", "is exactly as polite as they are paid to be", "has burn scars to the elbow", "carries a caged cricket and asks its opinion", "never uses anyone's name", "is far too well dressed for this street", "chews clove for a bad tooth", "repeats the last word said to them, thinking", "has a shadow that arrives a step late, and hopes nobody looks down", "has hair that never dries, and an answer ready for it", "is a spirit in a borrowed shape, has nearly everything right and is proud of it"],
   "wants": ["wants out of a contract", "is looking for a named person", "needs a witness who will not talk", "wants to be owed a favour by someone who will pass", "is selling something stolen from the Granary", "is afraid of a letter they have not opened", "needs money before dawn", "wants to see a particular candidate fail", "is gathering names for somebody", "wants company and will not say so", "is hiding how ill they are", "has made a promise they cannot keep", "wants to learn to read before anyone finds out they cannot", "wants one honest fight", "will sell anyone here for a clean paper", "owes the Wet Rope a favour and it has been called in", "killed somebody on the road and wants to be told it was right", "is looking for whoever informed on their family"]
 }
