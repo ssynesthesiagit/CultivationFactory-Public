@@ -96,11 +96,11 @@ DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2}
-OFFERS = ("CHOICE", "DAO", "SHADOW", "AWAY")
+OFFERS = ("FIRST", "SECOND", "THIRD", "FOURTH", "DAO", "SHADOW", "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS, 'CHECK'])})\s*\|(.*)$")
 HOURS = {"dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
 
-# Shapes a local model cannot write outside of. The account models go by the words alone.
+# Shapes a local model cannot write outside of. The others go by the words alone.
 PROSE = """prose ::= part ("\\n\\n" part)*
 part ::= ("\\"" [A-Z] [a-z' ] | first) run ([.!?]+ (["]? " " ("\\"" | next) | [^ ".!?|—*\\n]) run)* [.!?]* ["]?
 run ::= [^.!?|—*\\n]*

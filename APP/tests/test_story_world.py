@@ -290,7 +290,7 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
 
 
 def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, monkeypatch):
-    who = play.born("A gate.", "A bunk is nine merit.", "CHOICE | I knock.\nCHOICE | I climb the wall.", "TIME | 5 minutes")
+    who = play.born("A gate.", "A bunk is nine merit.", "FIRST | I knock.\nSECOND | I climb the wall.", "TIME | 5 minutes")
     play.game.world.change(who["player"], data=play.game.world.thing(who["player"])["data"] | {"coin": 5})
     seen = play.game.view(who["party"], who["player"])
     assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is nine merit."  # the scene, and then what happens in it
@@ -310,7 +310,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     threading.Timer(0.1, play.game._show, (who["party"],), {"busy": False}).start()
     left, friend = lambda: play.game.world.thing(who["party"])["data"]["scene"], play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"]
     assert left() == 6 and (name := play.game.world.thing(friend)["name"])
-    seen = play.act(who, "The others look round.", "CHOICE | I nod.", "TIME | 1 minute", text="I ask her who she is.")
+    seen = play.act(who, "The others look round.", "FIRST | I nod.", "TIME | 1 minute", text="I ask her who she is.")
     assert seen["lines"][-1]["data"] == {"who": friend, "choices": ["I nod."]} and f"Stop before {name} has answered" in play.asked[-3] and left() == 6
     assert "I ask her who she is." in (four := play.asked[-2].rpartition("What could the character do next?")[2]) and "AWAY" not in four
     assert "Secret:" in play.asked[-3] and "Secret:" not in play.asked[-2]  # the choices know what the player knows
@@ -501,7 +501,7 @@ def test_a_third_failed_roll_or_turning_back_ends_the_trial_but_not_the_life(pla
 
 def test_a_dao_offers_a_choice_calls_its_shadow_and_changes_after_a_night(play):
     who, _ = disciple(play, dao="You hold on.", leaned={"dao": 0, "shadow": 0}, read=0)
-    seen = play.act(who, "The gate.", "CHOICE | I wait.\nDAO | I hold the gate.", "TIME | 1 minute")
+    seen = play.act(who, "The gate.", "FIRST | I wait.\nDAO | I hold the gate.", "TIME | 1 minute")
     for _ in range(dao.FAR):
         assert "SHADOW" not in play.asked[-2]
         assert seen["lines"][-1]["data"]["dao"] == "I hold the gate."

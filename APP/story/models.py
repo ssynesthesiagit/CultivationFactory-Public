@@ -1,7 +1,7 @@
-"""The game master models: local servers first, an account login as an option for playing alone.
+"""The game master models: local servers first, an account of one's own as an option for playing alone.
 
-The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server) or
-``argv`` (an official command-line login, run unmodified on this computer).
+The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server, which is a
+local one if it needs no ``key``, a file in that folder) or ``argv`` (an official command-line login, run unmodified on this computer).
 """
 from __future__ import annotations
 
@@ -21,6 +21,8 @@ DEFAULTS = [
      "options": QWEN},
     {"id": "qwen4-swarmlord", "name": "Qwen 4", "about": "Local, on Swarmlord", "url": "http://127.0.0.1:8187/v1", "model": "qwen4-35b-a3b",
      "options": QWEN},
+    {"id": "deepseek", "name": "DeepSeek", "about": "Your own OpenCode plan, for playing alone", "url": "https://opencode.ai/inference/go/openai/v1", "model": "deepseek-v4.1-flash-fast",
+     "key": "opencode.key", "options": {"thinking": {"type": "disabled"}}},
     {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
     {"id": "codex", "name": "ChatGPT", "about": "Your own account, for playing alone", "account": "codex"},
 ]
@@ -28,14 +30,19 @@ DEFAULTS = [
 
 def listed(folder: Path) -> list[dict]:
     own = folder / "models.json"
-    return json.loads(own.read_text(encoding="utf-8")) if own.exists() else DEFAULTS
+    rows = json.loads(own.read_text(encoding="utf-8")) if own.exists() else DEFAULTS
+    return [{**row, "key": folder / row["key"]} if "key" in row else row for row in rows]
+
+
+def local(row: dict) -> bool:
+    return "url" in row and "key" not in row
 
 
 def chosen(folder: Path) -> dict:
     """The game master of all worlds. Until someone chooses, the first local one that is running."""
     rows, choice = listed(folder), folder / "master"
     named = choice.read_text(encoding="utf-8") if choice.exists() else ""
-    return next((row for row in rows if row["id"] == named), None) or next((row for row in rows if "url" in row and ready(row)), rows[0])
+    return next((row for row in rows if row["id"] == named), None) or next((row for row in rows if local(row) and ready(row)), rows[0])
 
 
 def choose(folder: Path, name: str) -> None:
@@ -48,6 +55,8 @@ def _argv(row: dict) -> list[str]:
 
 
 def ready(row: dict) -> bool:
+    if "key" in row:
+        return row["key"].exists()
     if "url" not in row:
         return bool(shutil.which(_argv(row)[0]))
     try:
@@ -63,12 +72,12 @@ def qwen() -> dict:
 
 
 def silent(row: dict) -> str:
-    return f"{row['name']} is not answering. Start it, or choose another game master."
+    return f"{row['name']} is not answering. {'Start it' if local(row) else 'Try again'}, or choose another game master."
 
 
 def ahead(row: dict, system: str, page: str) -> None:
     """Let a local model read the page the next question begins with, so that the next answer starts at once."""
-    if "url" in row:
+    if local(row):
         server, options = row["url"].removesuffix("/v1"), row.get("options", {})
         send = lambda path, body: json.load(urlopen(Request(server + path, json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=60))
         whole = send("/apply-template", {"messages": [{"role": "system", "content": system}, {"role": "user", "content": page}], **options})["prompt"]
@@ -92,10 +101,26 @@ def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, l
         return text
     messages = [{"role": "system", "content": system},
                 *({"role": "assistant" if turn % 2 else "user", "content": text} for turn, text in enumerate(talk))]
-    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, "grammar": shape, **row.get("options", {})}
-    request = Request(row["url"] + "/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    body = {"model": row["model"], "stream": True, "max_tokens": limit, "temperature": heat, "messages": messages, **row.get("options", {})}
+    headers = {"Content-Type": "application/json"}
+    if local(row):
+        body["grammar"] = shape
+    else:
+        headers |= {"Authorization": "Bearer " + row["key"].read_text().strip(), "User-Agent": "story/1.0", "x-opencode-session": "story"}
+    request = Request(row["url"] + "/chat/completions", data=json.dumps(body).encode(), headers=headers)
+    if local(row):
+        return _written(request, on_text, 240)
+    for wait in (6, 6):  # now and then the plan's service sits on a question for a minute, and answers it at once when it is asked again
+        try:
+            return _written(request, on_text, wait)
+        except TimeoutError:
+            pass
+    return _written(request, on_text, 60)
+
+
+def _written(request: Request, on_text, wait: float) -> str:
     text = ""
-    with urlopen(request, timeout=240) as answer:
+    with urlopen(request, timeout=wait) as answer:
         for line in answer:
             if line.startswith(b"data: {"):
                 for choice in json.loads(line[6:]).get("choices", ()):

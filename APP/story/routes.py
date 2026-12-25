@@ -59,7 +59,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     @app.get("/api/story/masters")
     def masters() -> dict:
         return {"chosen": models.chosen(folder)["id"], "masters": [
-            {"id": row["id"], "name": row["name"], "about": row["about"], "local": "url" in row, "ready": models.ready(row)} for row in models.listed(folder)]}
+            {"id": row["id"], "name": row["name"], "about": row["about"], "local": models.local(row), "ready": models.ready(row)} for row in models.listed(folder)]}
 
     @app.put("/api/story/masters")
     def choose(body: dict = Body()) -> dict:

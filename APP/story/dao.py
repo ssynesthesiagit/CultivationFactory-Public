@@ -142,11 +142,11 @@ def read(answer: str) -> dict:
 
 
 def pulls(one: dict, free: bool) -> list[str]:
-    """What each of the four choices is. A Dao takes one of them, and its shadow another once the character has gone far.
+    """What each of the four choices is, each with a name of its own, or a model writes one too many. A Dao takes one of them, and its shadow another once the character has gone far.
     Until somebody who has lived before has a new Dao, the old one still pulls. Whoever is free to go is offered that as well."""
     data = one["data"]
     kinds = ["DAO"] * bool(data.get("dao") or "past" in data) + ["SHADOW"] * bool(data.get("dao") and sum(data["leaned"].values()) >= FAR) + ["AWAY"] * free
-    return ["CHOICE"] * (4 - len(kinds)) + kinds
+    return ["FIRST", "SECOND", "THIRD", "FOURTH"][:4 - len(kinds)] + kinds
 
 
 def four(one: dict, free: bool) -> tuple[str, str]:

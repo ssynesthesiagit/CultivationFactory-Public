@@ -4487,7 +4487,7 @@ $("#ttViewerApply").addEventListener("click", () => {
 });
 $("#ttViewerGM").addEventListener("click", selectGMView);
 $("#ttViewerAnother").addEventListener("click", () => {
-  if (app.matchId) window.open(tabletopUrl(app.matchId, mintViewId()), "_blank", "noopener");
+  if (app.matchId) window.open(tabletopUrl(app.matchId, mintViewId()), "_blank", "popup=yes,noopener,width=1280,height=860");
 });
 $("#ttZoomIn").addEventListener("click", () => board.zoomBy(1.2));
 $("#ttRoofs").addEventListener("click", event => {
@@ -4499,6 +4499,7 @@ $("#ttRoofs").addEventListener("click", event => {
 $("#ttZoomOut").addEventListener("click", () => board.zoomBy(1 / 1.2));
 $("#ttFit").addEventListener("click", () => board.fit());
 $("#ttCharacters").addEventListener("click", openCharacterList);
+$("#ttMaps").addEventListener("click", () => window.open("/tabletop/maps", "tt-maps", "popup=yes,width=1280,height=860"));
 $("#ttLobbyOpen").addEventListener("click", openLobby);
 const pressed = (node, on) => node.setAttribute("aria-pressed", String(on));
 $("#ttPanels").addEventListener("click", event => pressed(event.currentTarget, document.body.classList.toggle("panels-hidden")));

@@ -49,7 +49,7 @@ test('the shipped picker bind checked fighters and Open another player view star
   assert.equal(next.searchParams.get('match'),'match');
   assert.notEqual(next.searchParams.get('view'),h.viewerStore.viewId);
   assert.equal(next.searchParams.has('actor_ids'),false);
-  assert.equal(target,'_blank'); assert.equal(features,'noopener');
+  assert.equal(target,'_blank'); assert.match(features,/popup=yes,noopener/);
   const fresh=createTableHarness({viewId:next.searchParams.get('view'),roster});
   assert.equal(fresh.currentViewer().status,'unbound');
 });
