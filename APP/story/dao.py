@@ -1,65 +1,81 @@
-"""A Dao is what someone's deeds say about them. The trial reads it, the choices show where it pulls, and it changes with what they do.
+"""A Dao is what somebody finds out about themselves. The game keeps only what they did when it counted, and in which of eight ways, one for each trigram.
 
-An Aspect from the Bible gives it a truth and a shadow. The sentence is the character's own.
+The ways are never named to the player. Whoever keeps to their own comes to rest and is ready one day to say what they have understood; whoever
+goes against it is at odds with themselves, and that shows in the body, in the night and before the next level. The words are the player's own.
+An Aspect from the Bible gives a Dao its truth and its shadow.
 """
 from __future__ import annotations
 
 from functools import lru_cache
+import random
 import re
 
 from factory_authoring import aspect_dao
-from . import mortal
-from .world import tale
+from . import mortal, signs
 
 BIBLE = mortal.APP / "authority" / "bible"
 ASPECTS = BIBLE / "02_aspects_of_the_dao"
 PATHS = ("Body Refining", "Qi Cultivation", "Spirit Awakening")
-FAR = 3  # times someone goes where their Dao pulls, between two nights, before its shadow starts to call
-LONG = 60  # lines of the story one reading looks back over
 
-READER = """You read what a person is from what they did. You are old, exact and hard to fool, and you take no side. Judge the deeds. What someone says about their own deeds is one more deed. Write plainly; no praise, no fortune-telling."""
-READ = """{sheet}
+WAYS = {  # how somebody answers when it counts, by the trigram that this is the nature of
+    "LEAD": ((1, 1, 1), "takes it in hand, decides it for everybody there and answers for it"),
+    "GIVE": ((1, 1, 0), "opens up to the others, with something shared, a joke, the truth about themselves or a bargain that leaves both glad"),
+    "SHOW": ((1, 0, 1), "brings what is hidden to light, before those who ought to see it"),
+    "RUSH": ((1, 0, 0), "strikes, grabs or runs at once, before anybody is ready for it"),
+    "BEND": ((0, 1, 1), "goes round it, with a quiet word, a small lie or patience, and gets there by the side door"),
+    "DARE": ((0, 1, 0), "goes into the danger itself, with their own skin or something dear to them at stake"),
+    "HOLD": ((0, 0, 1), "stays where they stand and gives nothing up, with a refusal, a shut door or somebody guarded"),
+    "BEAR": ((0, 0, 0), "takes it on their own shoulders, the work, the loss or the blame")}
+OF = {lines: way for way, (lines, _) in WAYS.items()}
+ACROSS = {way: OF[tuple(1 - line for line in lines)] for way, (lines, _) in WAYS.items()}  # what is as far from each of them as can be
+FADES, PLAIN, AHEAD = .9, 1.8, .5  # an old deed counts for less with each new one; how much makes a nature plain, and how far it stands before the next
+KEPT = 12  # deeds that are remembered in the player's own words
+RIPE = 4  # how much coming to rest it takes to understand something, and 2 more each time
+ASTRAY = 3  # so much at odds with themselves, and their qi may go the wrong way in the night
 
-WHAT {NAME} DID, as it was written down
-
-{deeds}
-
-THE WAYS A MORTAL CAN WAKE TO: name, the truth it rests on, what it turns into when it goes wrong
-
-{ways}
-
-Read {name}. Answer with four lines and nothing else.
-DAO | one sentence to {name}, "you", 12 to 25 words: the one habit under all these deeds, true enough to sting; it holds for any day of their life, so the deeds and the things in them go unnamed
-ASPECT | the way closest to what they did, its name copied from the list | one sentence to "you" that names a deed from it and what it has to do with this way
-ASPECT | a second way, of a different nature, that also fits | the same
-ASPECT | a third, the one they would not expect | the same"""
-
-PULL = """
-DAO is what {name}'s Dao pulls them to here: something only a person like this would do, as plain and concrete a deed as the others. Do not speak of the Dao or use its images. {name}'s Dao: {dao} The truth under it: {principle}"""
-SHADOW = """
-SHADOW is the same Dao gone wrong: a plain deed that is tempting here, and that someone else would pay for. What it turns into: {shadow}"""
+CHOICES = """
+{ways}. These words are for you alone: write the deed itself, as plain and concrete as what stands before the character, and never name its way."""
 AWAY = """
 AWAY leaves all of this where it is and goes after something else that {name} wants for themselves: where to, and what for."""
-AGAIN = """{sheet}
 
-WHAT {NAME} DID SINCE THEIR DAO WAS LAST READ, as it was written down
+ANSWERED = "What goes on: {before}\nWhat they do: {does}\nAnswer:"
+JUDGE = """You read what somebody does at a moment that counts, and say in which of these ways they do it. Go by the deed, not by how it is put.
+""" + "\n".join(f"{way}: {means}" for way, (_, means) in WAYS.items()) + """
+NONE: it settles nothing, or it only asks something.
 
-{deeds}
+""" + "\n\n".join(f"{ANSWERED.format(before=before, does=does)} {way}" for before, does, way in (
+    ("The clerk lays the list before you. One name on it is wrong, and he knows it.", "I read the wrong name out loud so that the whole hall hears it", "SHOW"),
+    ("The clerk lays the list before you. One name on it is wrong, and he knows it.", "I sign it and say that the mistake was mine", "BEAR"),
+    ("The clerk lays the list before you. One name on it is wrong, and he knows it.", "I ask him quietly what it would cost to lose this page", "BEND"),
+    ("Two brothers pull at one rope, and the boat is drifting off.", "I shout at both of them to let go and tell each what to do", "LEAD"),
+    ("Two brothers pull at one rope, and the boat is drifting off.", "I jump after the boat", "RUSH"),
+    ("Two brothers pull at one rope, and the boat is drifting off.", "Which of them is the older?", "NONE"),
+    ("\"Give me the girl,\" says the man at the gate, \"and the rest of you can go.\"", "I tell him no", "HOLD"),
+    ("\"Give me the girl,\" says the man at the gate, \"and the rest of you can go.\"", "I offer to go with him in her place", "DARE"),
+    ("The widow has cooked for nine, and nobody has come.", "I sit down, eat for three and tell her about my own mother", "GIVE"),
+    ("The widow has cooked for nine, and nobody has come.", "I carry the pots to the neighbours for her and wash up until midnight", "BEAR")))
+SHAPE = "root ::= " + " | ".join(f'"{way}"' for way in (*WAYS, "NONE"))
 
-Their Dao as it was read: {dao}
-The truth it rests on: {principle} What it turns into when it goes wrong: {shadow}
+WITH = " The hour is with {name} in this, which only you know: one small thing falls their way by itself that they had no right to count on, and nobody remarks on it."
+TRUE = " What {name} does here is what they have been all along, which only you know: in one short sentence something in the body comes to rest over it, and you do not say why."
+AGAINST = " What {name} does here goes against everything they have been until now, which only you know: in one short sentence something in the body balks at it, a hand, the breath or the qi, and you do not say why."
+ODDS = ("", "sleeps badly", "has a hand now and then that is slow to do what it is told", "has qi that catches at the breastbone", "hears their own steps a moment late")  # by how much somebody is at odds with themselves
 
-{verdict} Answer with one line and nothing else.
-DAO | one sentence to {name}, "you", 12 to 25 words: the one habit under all they do now, true enough to sting; it grows out of the old sentence and shares none of its words but "you"; it holds for any day of their life, so the deeds and the things in them go unnamed | one sentence to "you" that names the deed that changed it"""
-VERDICTS = {
-    "wrong": "{name} did what their Dao goes wrong as. Write how it has darkened them.",
-    "further": "{name} followed their Dao again and again. Write how it has deepened, and what it asks of them now.",
-    "against": "{name} mostly went other ways than their Dao. If they are the same person still, or did too little to tell, answer with the one word SAME. Else write what they are turning into."}
+CLAIM = "What they did when it counted:\n{deeds}\nWhat they say they have understood: {words}\nAnswer:"
+BEARS, RUSHES = "- I tell the elder that it was my lamp\n- I pay for the boy's bowl and go without\n- I carry the drowned man up myself\n- I ask the ferryman for my change", \
+    "- I open the letter before she can stop me\n- I run at the one with the axe\n- I sell the horse and say it ran off\n- I jump"
+HOLDS = """You are old and exact, and you take no side. Somebody says what they have understood about themselves, and you hold it against what they did when it counted.
+CARRIED: most of the deeds bear it out, and one or two may go against it. It may be clumsy, short, dark or unflattering.
+HOLLOW: most of the deeds speak against it, or it is so general that it would fit anybody, or it says nothing about themselves.
 
-# The shapes a local model cannot write outside of. A text is one sentence; a Dao has one comma at most, so that it is no list.
-TEXT = 'text ::= [^|\\n.!?—]+ [.!?]\ndao ::= part ("," part)? [.!?]\npart ::= [^|\\n.!?—,;:]+\n'
-READ_SHAPE = 'root ::= "DAO | " dao "\\n" way way way\nway ::= "ASPECT | " ({ways}) " | " text "\\n"\n' + TEXT
-AGAIN_SHAPE = 'root ::= "DAO | " dao " | " text{same}\n' + TEXT
+""" + "\n\n".join(f"{CLAIM.format(deeds=deeds, words=words)} {verdict}" for deeds, words, verdict in (
+    (BEARS, "I can't watch somebody else pay for a thing", "CARRIED"),
+    (BEARS, "I am a wolf and take what I want", "HOLLOW"), (BEARS, "everything flows", "HOLLOW"), (BEARS, "i think i do it so nobody can say i owe them", "CARRIED"),
+    (RUSHES, "I would rather be wrong than wait", "CARRIED"),
+    (RUSHES, "Patience is my way", "HOLLOW"), (RUSHES, "I want to be strong and protect my friends", "HOLLOW")))
+VERDICT = 'root ::= "CARRIED" | "HOLLOW"'
+KNOWN = """({name} sat down where it was quiet and saw what they are. In their own words: "{words}" What they did bears it out, this above all: {deeds}. Write how that goes through them, in the image of {nature}: what stops fighting in the body, what the qi does now that nothing holds it back, their wounds closing, and what somebody or something nearby notices of it. Do not explain their words and add nothing to them.)"""
+HOLLOW = """({name} sat down where it was quiet and said this of themselves: "{words}" The qi does not answer it. This stands against it: {deed}. Write how the words come apart in the mouth and how that deed comes back to them instead, close up, and leave it to {name} what it means.)"""
 
 
 def whole(hexagram: dict) -> list[int]:
@@ -84,7 +100,7 @@ def aspects() -> dict[str, dict]:
         layer, posture = dao["layers"][0], dao["posture"]
         out[name] = {
             "name": name, "key": key, "file": file.name, "record": record, "principle": layer["reality_principle"], "shadow": layer["shadow"],
-            "lines": whole(dao["hexagram"]), "dark": whole(dao["excess"]["becomes"]),
+            "lines": whole(dao["hexagram"]),
             "nature": posture["natural"]["image"], "tested": posture["testing"]["image"]}
     return out
 
@@ -114,73 +130,111 @@ def suited(aspect: str, path: str) -> list[dict]:
     return sorted((one for one in scriptures() if one["path"] == path), key=close, reverse=True)[:3]
 
 
-def deeds(scene, since: int) -> str:
-    """What was done from line ``since`` on, as the story told it."""
-    lines = scene.world.rows(f"SELECT * FROM line WHERE {tale(scene.actor)} AND id>=? AND kind IN ('gm','you','roll') ORDER BY id DESC LIMIT ?", since, LONG)
-    return "\n\n".join(map(scene.said, reversed(lines)))
+def halves(name: str) -> tuple[str, str]:
+    """The two ways that an Aspect is made of, by its hexagram."""
+    lines = aspects()[name]["lines"]
+    return OF[tuple(lines[:3])], OF[tuple(lines[3:])]
 
 
-def reading(scene) -> tuple[str, str]:
-    """The question that turns the climber's deeds into a Dao, and the shape of its answer."""
-    one, every = scene.actor, aspects()
-    odd = {} if "way" in one["data"] else scene.land["paths"]  # a school takes only those who can walk a path it knows
-    names = [name for name, row in scene.world.bodies.offer(one["data"]["background"], list(every))["ways"].items() if row.keys() - odd.keys()]
-    ways = [f"{name}: {every[name]['principle']} Goes wrong as: {every[name]['shadow']}" for name in names]
-    mortal.chance.shuffle(ways)  # so that no way is favoured for standing first
-    return (READ.format(name=one["name"], NAME=one["name"].upper(), sheet=scene.sheet(one), deeds=deeds(scene, one["data"]["climb"]["from"]), ways="\n".join(ways)),
-            READ_SHAPE.format(ways=" | ".join(f'"{name}"' for name in names)))
+# What somebody does when it counts
+
+def nature(one: dict) -> str:
+    """The way in which they have answered most, once that is plain."""
+    (first, most), (_, next_) = sorted((one["data"].get("lived", {}) | {"": 0, " ": 0}).items(), key=lambda each: -each[1])[:2]
+    return first if most >= PLAIN and most - next_ >= AHEAD else ""
 
 
-def read(answer: str) -> dict:
-    """The Dao and the ways named in the reader's answer."""
-    rows = [[part.strip(" *`") for part in line.split("|")] for line in answer.splitlines()]
-    dao = next((row[1] for row in rows if row[0] == "DAO" and len(row) > 1), "")
-    ways = {row[1]: row[2] for row in rows if row[0] == "ASPECT" and len(row) > 2 and row[1] in aspects()}
-    if not dao or not ways:
-        raise ValueError("the reading came out blank. Ask for it again.")
-    return {"dao": dao, "ways": [{"name": name, "why": why} for name, why in ways.items()]}
+def against(one: dict) -> str:
+    """The last thing they did that goes against all the rest of it, in their own words."""
+    other = ACROSS.get(nature(one))
+    return next((deed["text"] for deed in reversed(one["data"].get("deeds", [])) if deed["way"] == other), "")
 
 
-def pulls(one: dict, free: bool) -> list[str]:
-    """What each of the four choices is, each with a name of its own, or a model writes one too many. A Dao takes one of them, and its shadow another once the character has gone far.
-    Until somebody who has lived before has a new Dao, the old one still pulls. Whoever is free to go is offered that as well."""
+def words(one: dict) -> str:
+    """What they have understood about themselves, or as long as they have said nothing of the kind, the last thing they did when it counted."""
+    said = one["data"].get("dao") or next((deed["text"] for deed in reversed(one["data"].get("deeds", []))), "")
+    return f"\"{said}\"" if said else "nothing they ever told anybody"
+
+
+def four(scene, line: int, counts: bool, free: bool) -> tuple[str, str]:
+    """The choices to ask for under a line, each in a way of its own, and the shape of the answer. Where the answer counts, one of them is what they have been so far, one the very opposite, and one goes with the hour."""
+    mine, draw, asked = nature(scene.actor), random.Random(line), []
+    if counts:
+        asked = [way for way in (mine, ACROSS.get(mine), OF[signs.hour(scene)[0]]) if way]
+    kinds = list(dict.fromkeys([*asked, *draw.sample(list(WAYS), len(WAYS))]))[:4 - free]
+    draw.shuffle(kinds)
+    every = kinds + ["AWAY"] * free
+    return ("\n".join(f"{kind} | I ..." for kind in every) + CHOICES.format(ways=". ".join(f"{way} {WAYS[way][1]}" for way in kinds)) + AWAY.format(name=scene.actor["name"]) * free,
+            "root ::= " + ' "\\n" '.join(f'"{kind} | I " deed' for kind in every) + "\ndeed ::= [^\\n.,;:—]+")
+
+
+def answers(scene, text: str, ask) -> dict:
+    """Keep what somebody has done when it counted, and in which way. Returns what comes of it: whether the hour is with them, what the game master is told, and what the player sees."""
+    one, data = scene.actor, scene.actor["data"]
+    way = scene.offered().get("ways", {}).get(text) or ask(JUDGE, ANSWERED.format(before=scene.last.rpartition("\n")[2], does=text), SHAPE).partition(" ")[0]
+    if way not in WAYS:
+        return {}
+    mine, (hour, moves), marks, order = nature(one), signs.hour(scene), [], ""
+    lived = {each: weight * FADES for each, weight in data.get("lived", {}).items()}
+    data["lived"] = lived | {way: lived.get(way, 0) + 1}
+    data["deeds"] = [*data.get("deeds", []), {"text": text, "way": way, "sign": signs.of(scene.world, one)["cast"]["hanzi"]}][-KEPT:]
+    if "path" in data and way == mine:
+        data.update(calm=data.get("calm", 0) + 1 + moves, unrest=max(0, data.get("unrest", 0) - 1))
+        order = TRUE
+        marks.append({"type": "rest", "text": "Something in you has come to rest, and wants to be put into words: you find it under You" if ripe(one) else "Something in you comes to rest"})
+    elif "path" in data and way == ACROSS.get(mine):
+        data["unrest"] = data.get("unrest", 0) + 1
+        order = AGAINST
+        marks.append({"type": "odds", "text": "Something in you pulls the other way"})
+    return {"with": OF[hour] == way, "order": order.format(name=one["name"]), "marks": marks}
+
+
+def night(one: dict) -> list[dict]:
+    """What sleep does to somebody who is at odds with themselves: now and then their qi goes the wrong way."""
+    data, unrest = one["data"], one["data"].get("unrest", 0)
+    if unrest < ASTRAY or mortal.chance.random() >= unrest / 10:
+        return []
+    lost = min(mortal.hp(one) - 1, mortal.roll("2d6")[0])
+    data.update(hurt=data.get("hurt", 0) + lost, attained=data.get("attained", 0) * 3 // 4, unrest=unrest - 2)
+    return [{"type": "odds", "text": f"In the night {one['name']}'s qi went the wrong way: {lost} hit points and a quarter of what was gathered are lost"}]
+
+
+def dream(one: dict) -> str:
+    """What comes back at night to somebody who has gone against themselves."""
+    deed = one["data"].get("unrest") and against(one)
+    return f" In the night they did this once more, and could not stop: {deed} Begin with that dream, in two sentences, from inside and a little wrong." if deed else ""
+
+
+# What they understand
+
+def ripe(one: dict) -> bool:
+    """Whether they are ready to say what they have understood about themselves."""
     data = one["data"]
-    kinds = ["DAO"] * bool(data.get("dao") or "past" in data) + ["SHADOW"] * bool(data.get("dao") and sum(data["leaned"].values()) >= FAR) + ["AWAY"] * free
-    return ["FIRST", "SECOND", "THIRD", "FOURTH"][:4 - len(kinds)] + kinds
+    return "path" in data and bool(nature(one)) and data.get("calm", 0) >= RIPE + 2 * data.get("understood", 0)
 
 
-def four(one: dict, free: bool) -> tuple[str, str]:
-    """The four choices to ask for, and the shape of the answer."""
-    kinds, data = pulls(one, free), one["data"]
-    asked = "\n".join(f"{kind} | I ..." for kind in kinds)
-    if "DAO" in kinds:
-        mine = {"name": one["name"], **(data if data.get("dao") else data["past"])}
-        asked = (asked + PULL + (SHADOW if "SHADOW" in kinds else "")).format(**{**aspects()[mine["aspect"]], "name": mine["name"], "dao": mine["dao"]})
-    asked += AWAY.format(name=one["name"]) * free
-    return asked, "root ::= " + ' "\\n" '.join(f'"{kind} | I " deed' for kind in kinds) + "\ndeed ::= [^\\n.,;:—]+"
+def claim(one: dict, said: str) -> str:
+    return CLAIM.format(deeds="\n".join(f"- {deed['text']}" for deed in one["data"]["deeds"]), words=said)
 
 
-def lean(one: dict, offered: dict, text: str) -> None:
-    """Remember that the player took what the Dao, or its shadow, offered."""
-    for pulled in ("dao", "shadow"):
-        one["data"]["leaned"][pulled] += text == offered.get(pulled)
+def view(one: dict) -> dict:
+    """What the player sees of all this: what they did, a figure that nobody explains, how it sits with them, and what they have said."""
+    data = one["data"]
+    ways = sorted(data.get("lived", {}), key=lambda way: -data["lived"][way])[:2]
+    odds = ODDS[min(data.get("unrest", 0), len(ODDS) - 1)]
+    return {"words": data.get("dao", ""), "deeds": [{key: deed[key] for key in ("text", "sign")} for deed in reversed(data.get("deeds", []))], "lines": [line for way in ways for line in WAYS[way][0]] if len(ways) == 2 else None,
+            "odds": odds and f"{one['name']} {odds}.", "ripe": ripe(one)}
 
 
-def way(one: dict) -> str:
-    """Where the choices since the last reading led."""
-    leaned = one["data"]["leaned"]
-    return "wrong" if leaned["shadow"] else "further" if leaned["dao"] >= FAR else "against"
-
-
-def again(scene) -> tuple[str, str]:
-    """The question what the Dao has become, after a night, and the shape of its answer."""
-    one = scene.actor
-    words = {**aspects()[one["data"]["aspect"]], "name": one["name"]}
-    return (AGAIN.format(**words, NAME=one["name"].upper(), sheet=scene.sheet(one), dao=one["data"]["dao"], deeds=deeds(scene, one["data"]["read"]), verdict=VERDICTS[way(one)].format(**words)),
-            AGAIN_SHAPE.format(same=' | "SAME"' if way(one) == "against" else ""))
-
-
-def turned(answer: str) -> dict | None:
-    """The new sentence and the deed behind it, or None if the Dao is as it was."""
-    row = next(([part.strip(" *`") for part in line.split("|")] for line in answer.splitlines() if line.strip(" *`").startswith("DAO")), [])
-    return {"dao": row[1], "why": row[2]} if len(row) > 2 else None
+def opens(scene) -> list[dict]:
+    """The Aspects that answer somebody who wakes, by what they did when it counted: the one closest to it, one that is close in another way, and the one that nothing they did leads to."""
+    one, data = scene.actor, scene.actor["data"]
+    odd = {} if "way" in data else scene.land["paths"]  # a school takes only those who can walk a path it knows
+    names = [name for name, row in scene.world.bodies.offer(data["background"], list(aspects()))["ways"].items() if row.keys() - odd.keys()]
+    mortal.chance.shuffle(names)
+    first, *rest = sorted(names, key=lambda name: -sum(data.get("lived", {}).get(way, 0) for way in halves(name)))
+    second = next((name for name in rest[:-1] if halves(name) != halves(first)), rest[0])
+    ways = []
+    for name in (first, second, rest[-1]):  # each with a deed of its own that speaks for it
+        ways.append({"name": name, "why": next((deed["text"] for deed in reversed(data.get("deeds", [])) if deed["way"] in halves(name) and deed["text"] not in [way["why"] for way in ways]), "")})
+    return ways

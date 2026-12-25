@@ -142,15 +142,8 @@ dt { color: var(--cf-muted); }
 .choices { display: grid; gap: var(--space-2); }
 .choices:not(:empty) { margin-top: var(--space-5); }
 .choice { justify-content: start; padding: var(--space-3) var(--space-4); font-weight: 500; font-size: var(--text-md); line-height: 1.4; text-align: left; }
-.dao-pull, .turning { --pull: var(--cf-gold-text); }
-.shadow { --pull: var(--cf-danger-text); }
-.choice:is(.dao-pull, .shadow) { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: var(--space-3); align-items: center; border-color: var(--pull); }
-.choice .hexagram { gap: 3px; width: 30px; padding: 0; color: var(--pull); }
-.choice .hexagram i { height: 4px; }
-.pull-name { display: block; color: var(--pull); font-size: var(--text-sm); }
 .turning { display: grid; gap: var(--space-2); padding-block: var(--space-4); }
-.turning.shadow { --pull: var(--cf-danger-text); }
-.turning p:first-child { color: var(--pull); }
+.turning p:first-child { color: var(--cf-gold-text); }
 .turning .dao { font-size: var(--text-lg); }
 .blows { display: grid; gap: var(--space-3); font-size: var(--text-md); }
 #board { position: fixed; inset: 0; z-index: 2; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--cf-bg); }
@@ -192,6 +185,14 @@ dt { color: var(--cf-muted); }
 .pick span:last-child { max-width: 70ch; color: var(--cf-muted); line-height: 1.5; white-space: pre-line; max-height: 40vh; overflow-y: auto; }
 .group.my-way { grid-template-columns: 52px minmax(0, 1fr); gap: var(--space-4); }
 .my-way .hexagram { color: var(--cf-gold-text); }
+.self .dao { font-size: var(--text-lg); }
+.at-odds { color: var(--cf-danger-text); }
+.counted { display: flex; gap: var(--space-4); }
+.counted .hexagram { flex: none; gap: 4px; width: 40px; }
+.counted .hexagram i { height: 5px; }
+.counted li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); }
+.counted li span { color: var(--cf-faint); }
+.way .deed { color: var(--cf-accent-text); font-weight: 500; }
 .my-way > div { display: grid; gap: var(--space-2); }
 .passage { display: grid; gap: var(--space-3); font-size: var(--text-md); line-height: 1.65; }
 .aloud { float: right; width: 44px; height: 44px; margin: 0 0 0 var(--space-3); padding: 0; color: var(--cf-accent-text); }
@@ -216,9 +217,9 @@ dt { color: var(--cf-muted); }
 .thinking { color: var(--cf-muted); font-size: var(--text-md); }
 .arrive { padding-top: var(--space-4); font: 700 var(--text-xl)/1.2 var(--cf-font-display); }
 .marks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); color: var(--cf-muted); }
-.mark.promise, .mark.done { color: var(--cf-gold-text); }
+.mark.promise, .mark.done, .mark.rest { color: var(--cf-gold-text); }
 .mark.heal { color: var(--cf-ok-text); }
-.mark.gone, .mark.death { color: var(--cf-danger-text); }
+.mark.gone, .mark.death, .mark.odds { color: var(--cf-danger-text); }
 .roll { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-4); align-items: center; color: var(--cf-muted); }
 .roll strong { color: var(--cf-text); }
 .die { position: relative; display: grid; place-items: center; }

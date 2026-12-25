@@ -54,7 +54,7 @@ def cross(world, old: dict, who: int) -> None:
 def carried(world, old: dict) -> dict:
     """What a soul keeps of the life before."""
     data = old["data"]
-    return {"past": {"id": old["id"], "name": old["name"], "dao": data["dao"], "aspect": data["aspect"], "level": world.bodies.of(old)["level"]}, "light": data.get("light", [])}
+    return {"past": {"id": old["id"], "name": old["name"], "dao": dao.words(old), "aspect": data["aspect"], "level": world.bodies.of(old)["level"]}, "light": data.get("light", []), "lived": {way: weight / 2 for way, weight in data.get("lived", {}).items()}}
 
 
 def _lives(world, one: dict) -> list[int]:
@@ -72,7 +72,7 @@ def words(scene) -> dict:
     died, data = world.one("SELECT * FROM note WHERE thing=? AND kind='change' AND text LIKE 'Died: %' ORDER BY id DESC LIMIT 1", old["id"]), old["data"]
     return {"name": one["name"], "past": old["name"], "born": f"on {clock_label(one['at'])}", "how": died["text"].removeprefix("Died: "), "when": f"on {clock_label(died['at'])}", "place_then": world.thing(old["place"])["name"],
             "who": f"a {'woman' if one['data']['lean'] == 'f' else 'man'} of {one['data']['age']}, {one['data']['background']}",
-            "what": f"a {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['aspect']}, once at {mortal.rung(one['data']['past']['level'])}, whose Dao was: {data['dao']}"}
+            "what": f"a {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['aspect']}, once at {mortal.rung(one['data']['past']['level'])}, and this is what that life came to: {dao.words(old)}"}
 
 
 def page(scene) -> str:
@@ -152,7 +152,7 @@ def inscribe(scene, marks: list[dict]) -> str:
                                         holder=one["id"], region=scene.party["region"], data={"by": one["id"], "read": {}}))
     marks.append({"type": "got", "text": f"{one['name']} now carries: {name}"})
     scene.on_time(marks, "10 hours")
-    return (f"({one['name']} has sat for ten hours with a piece of green jade against the forehead and pressed into it everything they have understood up to {mortal.rung(one['body']['level'])}: {one['data']['dao']} It is {clock_label(world.now)}. "
+    return (f"({one['name']} has sat for ten hours with a piece of green jade against the forehead and pressed into it everything they have understood up to {mortal.rung(one['body']['level'])}: {dao.words(one)} It is {clock_label(world.now)}. "
             "Write what it takes to put it into the stone, the one thing they nearly left out, and how the jade looks now.)")
 
 
@@ -174,7 +174,7 @@ def learn(scene, marks: list[dict], which: str) -> str:
     marks += standing.gain(one, mortal.roll(tablet["dice"])[0])
     scene.on_time(marks, "10 hours")
     voice = "It is their own voice, heard from outside" if by["id"] in _lives(world, one) else f"The voice in it is {by['name']}'s, {by['data']['aspect']}"
-    return (f"({one['name']} has sat for ten hours with {item['name']} against the forehead and read {tablet['part']} of it. {voice}, and what it comes back to is this: {by['data']['dao']} It is {clock_label(world.now)}. "
+    return (f"({one['name']} has sat for ten hours with {item['name']} against the forehead and read {tablet['part']} of it. {voice}, and what it comes back to is this: {dao.words(by)} It is {clock_label(world.now)}. "
             f"Write what it is like to be taught that way, one thing in it that nobody else would have said, and what of it the body has already begun to do, in the image of {dao.aspects()[one['data']['aspect']]['nature']}.)")
 
 

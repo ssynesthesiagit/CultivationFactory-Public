@@ -39,7 +39,7 @@ SHAPE = 'root ::= "FACED" | "TURNED"'
 
 
 def storm(scene) -> dict:
-    """The three shapes, heaviest first, and always last the Dao's own shadow."""
+    """The three shapes, heaviest first, and always last the character: as they were when they went against themselves, or as their Aspect goes wrong."""
     one, world, name = scene.actor, scene.world, scene.actor["name"]
     data, felt = one["data"], "SELECT t.name, b.why FROM bond b JOIN thing t ON t.id=b.person WHERE b.toward=? AND t.state='' AND "
     dead = world.one("SELECT t.name, b.why, (SELECT text FROM note WHERE thing=t.id AND kind='change' ORDER BY id DESC LIMIT 1) ending FROM thing t LEFT JOIN bond b ON b.person=t.id AND b.toward=? "
@@ -54,7 +54,7 @@ def storm(scene) -> dict:
              trusts and f"{trusts['name']}, who trusts {name}: {trusts['why']}. It asks what {name} would let happen to them to go on climbing.",
              f"the door that {name} went out of in {data['home']}, and whoever was left standing in it.",
              f"why {name} came at all: {data['reason']} It asks what is left of that by now."]
-    own = f"{name} as they will be if their Dao goes wrong. {dao.aspects()[data['aspect']]['shadow']} It has their face, and it is calm, and sure that this has already begun."
+    own = f"{name} as they were when they did this, against everything else they have done: {deed} It has their face, and it is calm, and asks which of the two is the real one." if (deed := dao.against(one)) else f"{name} as they will be if it goes wrong with them. {dao.aspects()[data['aspect']]['shadow']} It has their face, and it is calm, and sure that this has already begun."
     return {"burdens": [*[each for each in heavy if each][:2], own], "part": 0, "failed": 0}
 
 
