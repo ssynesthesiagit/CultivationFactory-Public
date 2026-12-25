@@ -200,7 +200,7 @@ def climbed(rules: Any, base: dict[str, Any], saved: dict[str, Any], walk: Climb
     """The character with the new levels, and its growth record. ``base`` is the sheet that record is laid over."""
     draft = {**walk.draft, "choices": walk.record()}
     span = range(draft["from"] + 1, draft["level"] + 1)
-    sheet, table = sheets.with_own_arts(rules, draft, owner, base, lambda own: sheets.levels(rules, saved, draft["choices"], span, walk.schools, own))
+    sheet, table = sheets.with_own_arts(rules, draft, owner, base, lambda own: sheets.levels(rules, saved, draft["choices"], span, walk.schools, own, climbing=True))
     return table_advance.memorized(sheet), table
 
 

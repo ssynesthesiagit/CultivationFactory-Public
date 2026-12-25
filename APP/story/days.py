@@ -26,6 +26,7 @@ GRACE = 3 * DAY  # how long a promise may be late before it is broken
 GREAT = {3: "sale", 8: "bouts", 13: "opening", 18: "sale", 23: "war", 28: "opening"}  # the days of two seasons on which something is held, or opens, or breaks out
 GROWS = 1 / 20  # how often on a day somebody in the land comes a level further
 WALKS = 1 / 12  # and how often somebody sets out for one of the far places
+SIGNS, AT_ONCE = 1 / 2, 4  # how often on a day something secret shows itself, and how many secrets do so at a time
 COMES = 1 / 10  # how often somebody moves in, as long as a town has fewer people than it began with
 
 MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Scholar", in the middle of a sentence
@@ -124,15 +125,16 @@ def _comes(world: World, land: dict, at: int) -> None:
 
 
 def _signs(world: World, land: dict, day: int) -> None:
-    """The next sign of whatever is secretly true, on the days they fall."""
-    truths, shown, town = " ".join(world.setting("truths").values()), world.setting("signs") or {}, world.named(land["start"], "place")
-    for answer, signs in book.signs(land["key"]).items():
-        if answer in truths:
-            count, due = shown.setdefault(answer, [0, day + mortal.chance.randint(0, 12)])
-            if day >= due and count < len(signs):
-                world.happened(signs[count], place=town["id"], region=land["key"], reach="region", at=day * DAY)
-                shown[answer] = [count + 1, day + mortal.chance.randint(5, 14)]
-    world.set("signs", shown)
+    """Every few days the next sign of something that is secretly true. A few secrets at a time show themselves to the end before others begin."""
+    if mortal.chance.random() >= SIGNS:
+        return
+    truths, shown = " ".join(world.setting("truths").values()), world.setting("signs") or {}
+    left = {answer: signs[shown.get(answer, [0])[0]:] for answer, signs in book.signs(land["key"]).items() if answer in truths}
+    begun, new = ([answer for answer, signs in left.items() if signs and (answer in shown) == known] for known in (True, False))
+    if among := begun if len(begun) >= AT_ONCE else begun + new:
+        answer = mortal.chance.choice(among)
+        world.happened(left[answer][0], place=world.named(land["start"], "place")["id"], region=land["key"], reach="region", at=day * DAY)
+        world.set("signs", shown | {answer: [shown.get(answer, [0])[0] + 1]})
 
 
 def _meeting(world: World, land: dict, at: int, told: dict[int, list[str]]) -> None:

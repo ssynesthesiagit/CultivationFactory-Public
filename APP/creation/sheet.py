@@ -212,8 +212,9 @@ def growth(rules: Any, draft: dict[str, Any], own: dict[str, list[dict[str, Any]
 
 
 def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], span: range, subpaths: dict[str, str],
-           own: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    """The growth record with these levels added. ``subpaths``: those entered before, by Path."""
+           own: dict[str, list[dict[str, Any]]], *, climbing: bool = False) -> dict[str, Any]:
+    """The growth record with these levels added. ``subpaths``: those entered before, by Path. ``climbing``: a finished
+    character; an older open choice answered on the way goes with the first level, so taking that back opens it again."""
     menus = rules.menus
     names, at, rows = menus.names, table_advance.now(), []
     picks = {slot[5:]: picked[0] for slot, picked in choices.items() if slot.startswith("pick:")}
@@ -232,7 +233,7 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
 
     paths = list(choices["path"])
     for cl in span:
-        before = {key: list(value) if isinstance(value, list) else value for key, value in table.items() if key not in ("levels", "notes")}
+        before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbing and cl == span[0] else table).items() if key not in ("levels", "notes")}
         row: dict[str, Any] = {"cl": cl, "feature_choices": {}, "at": at, "source": "level"}
         joined = choices.get("second_path", []) if cl == span[0] else []
         for path_id in joined:

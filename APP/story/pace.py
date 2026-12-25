@@ -168,13 +168,13 @@ def _turn(scene, words: str) -> str:
 
 @lru_cache(maxsize=8)
 def _written(key: str) -> list[tuple[str, str, list[str]]]:
-    """What people want of a character in this land: where it fits, the matter, and what may be behind it."""
+    """What people want of a character in this land, or "everywhere": where it fits, the matter, and what may be behind it."""
     return book.cases(mortal.REGIONS / f"{key}_matters.md")
 
 
 def drawn(world, key: str, name: str, who: str, *parts: str) -> dict:
     """A matter from these parts that this world has not seen yet, and what is behind it. Once it has seen them all, they come again."""
-    seen, every = world.setting("matters") or [], [row for row in _written(key) if row[0] in parts]
+    seen, every = world.setting("matters") or [], [row for land in (key, "everywhere") for row in _written(land) if row[0] in parts]
     part, text, ways = mortal.chance.choice([row for row in every if row[1] not in seen] or every)
     told, behind = (words.format(who=who, name=name) for words in (text, mortal.chance.choice(ways)))
     return {"matter": text, "text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}

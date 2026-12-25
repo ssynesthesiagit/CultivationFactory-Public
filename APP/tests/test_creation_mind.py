@@ -117,6 +117,9 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     qi, body = "tianxia.path.qi_cultivation", "tianxia.path.body_refining"
     rules, table, leveling = state.creation.rules(), state.agent_seats.table, Leveling(state.creation)
     made = state.creation.make(core.fill(rules, {"id": "x", "level": 4, "power": "heroic", "choices": {"path": [qi]}}, seed=3))
+    kept = table.buttons.get(made)
+    owed = kept["advancement"]["feature_picks"].popitem()[0]  # an older choice still open: answered on the way, open again after the undo
+    table.buttons._path(made).write_text(json.dumps(kept), encoding="utf-8")
     stood, record = leveling.stand(made)["sheet"], table.buttons.get(made).get("advancement")
     asked = leveling.look(made, 5, {"second_path": [body]})
     assert not any("key:" in step["slot"] for step in leveling.look(made, 5, {})["steps"])
@@ -133,10 +136,11 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     whole = leveling.look(made, 6, asked["choices"], fill=True)
     assert not whole["missing"] and not whole["dropped"] and leveling.look(made)["choices"] == whole["choices"]  # the draft is kept
     leveling.rise(made, 6, whole["choices"])
+    assert owed in table.buttons.get(made)["advancement"]["feature_picks"]
     grown = leveling.stand(made)["sheet"]
     assert grown["identity"]["path_levels"] == {qi: 6, body: 6}
     assert table.sheet(made)["summary"]["path_summary"].count(" + ") == 1
     assert set(whole["choices"]["talent:6"]) <= set(grown["aspects_and_talents"]["learned_talent_record_ids"])
     table.undo_level(made)
     table.undo_level(made)
-    assert leveling.stand(made)["sheet"] == stood and table.buttons.get(made)["advancement"]["talents"] == record["talents"]
+    assert leveling.stand(made)["sheet"] == stood and table.buttons.get(made)["advancement"] == record
