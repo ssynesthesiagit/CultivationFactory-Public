@@ -18,6 +18,9 @@ def _bears(engine, actor, target, wanted):
     if wanted.startswith('condition:typed.inside '):  # inside an area of the user's own
         from .event_filters import _in_state
         return _in_state(engine, actor, target, wanted.removeprefix('condition:typed.'))
+    if wanted == 'condition:typed.incapacitated':  # Stunned, Paralyzed and the like include it
+        from .needle import incapacitated
+        return incapacitated(target)
     return engine._has_condition(target, wanted)
 
 

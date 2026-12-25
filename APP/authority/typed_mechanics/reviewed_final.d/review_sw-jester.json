@@ -744,12 +744,16 @@
          "label": "No Advantage on its attacks",
          "effects": [
           {
-           "type": "disadvantage",
+           "type": "condition",
+           "condition": "no_advantage",
+           "condition_label": "Debt Written on Bone: no Advantage",
            "applies_to": "target",
-           "roll_target": {
-            "kind": "attack"
-           },
-           "duration": "until_end_of_current_turn"
+           "duration": "until_end_of_current_turn",
+           "condition_data": {
+            "rule": {
+             "no_advantage": true
+            }
+           }
           }
          ]
         }

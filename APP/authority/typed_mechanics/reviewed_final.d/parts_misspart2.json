@@ -4693,20 +4693,12 @@
   "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#scripted_technique": {
    "text_sha256": "28c7a06acd69ff10d5631eeb164ff8505bd209050adfdb6d7e1f3b008f24a1ef",
    "activation": {
-    "economy": "ritual",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "model_v2"
    },
-   "cost": [
-    [
-     {
-      "resource": "cp",
-      "amount": 5,
-      "amount_formula": null
-     }
-    ]
-   ],
+   "cost": [],
    "range": {
     "kind": "self",
     "feet": 0
@@ -4719,8 +4711,32 @@
     "concentration": false
    },
    "target": null,
-   "effects": [],
-   "automation_coverage": "RIDERS_ONLY",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "prepare_technique",
+       "name": "Scripted Technique",
+       "realms": [
+        "base",
+        "Mortal"
+       ],
+       "economies": [
+        "ACTION",
+        "BONUS_ACTION"
+       ],
+       "applies_to": "self",
+       "who": "ally",
+       "price_cp": 5,
+       "count": "half_pb"
+      }
+     ]
+    }
+   ],
+   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:99",
    "origin": "reviewed"
   },

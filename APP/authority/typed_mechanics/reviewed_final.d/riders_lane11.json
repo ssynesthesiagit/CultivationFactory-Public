@@ -2159,7 +2159,8 @@
          "no_willing_teleport": true,
          "bars_techniques": [
           "possession"
-         ]
+         ],
+         "no_incorporeal": true
         }
        }
       },
@@ -2351,7 +2352,8 @@
              "no_willing_teleport": true,
              "bars_techniques": [
               "possession"
-             ]
+             ],
+             "no_incorporeal": true
             }
            }
           },
@@ -2782,7 +2784,8 @@
              "no_willing_teleport": true,
              "bars_techniques": [
               "possession"
-             ]
+             ],
+             "no_incorporeal": true
             }
            }
           }
@@ -3042,7 +3045,9 @@
           "rule": {
            "suppresses": [
             "all"
-           ]
+           ],
+           "no_cp_spend": true,
+           "no_cp_regain": true
           }
          }
         },
@@ -3506,7 +3511,8 @@
          "bars_techniques": [
           "possession"
          ],
-         "caged": true
+         "caged": true,
+         "no_incorporeal": true
         }
        },
        "repeat_save": {
@@ -3540,7 +3546,8 @@
            "condition_data": {
             "label": "Prison Clause: Teleportation and planar movement",
             "rule": {
-             "no_willing_teleport": true
+             "no_willing_teleport": true,
+             "no_incorporeal": true
             }
            }
           }
@@ -3681,7 +3688,8 @@
          "no_willing_teleport": true,
          "bars_techniques": [
           "possession"
-         ]
+         ],
+         "no_incorporeal": true
         }
        }
       },
@@ -3702,7 +3710,8 @@
            "condition_data": {
             "label": "Prison Clause: Teleportation and planar movement",
             "rule": {
-             "no_willing_teleport": true
+             "no_willing_teleport": true,
+             "no_incorporeal": true
             }
            }
           }
@@ -27726,9 +27735,11 @@
                "duration": "until_end_of_scene",
                "harmful": true,
                "rule": {
+                "suppresses": [
+                 "all"
+                ],
                 "no_cp_spend": true,
-                "no_cp_regain": true,
-                "bars_techniques": true
+                "no_cp_regain": true
                }
               }
              ],
@@ -27741,9 +27752,11 @@
                "duration": "until_end_of_next_turn",
                "harmful": true,
                "rule": {
+                "suppresses": [
+                 "all"
+                ],
                 "no_cp_spend": true,
-                "no_cp_regain": true,
-                "bars_techniques": true
+                "no_cp_regain": true
                },
                "expires_on": "END_OF_TARGET_NEXT_TURN"
               }
@@ -34400,8 +34413,11 @@
                      "condition": "final_riddle_4",
                      "applies_to": "target",
                      "rule": {
+                      "suppresses": [
+                       "all"
+                      ],
                       "no_cp_spend": true,
-                      "bars_techniques": true
+                      "no_cp_regain": true
                      },
                      "condition_label": "Final Riddle 4: The Unanswered Heaven",
                      "duration": "concentration"
@@ -34527,8 +34543,11 @@
                      "condition": "final_riddle_4",
                      "applies_to": "target",
                      "rule": {
+                      "suppresses": [
+                       "all"
+                      ],
                       "no_cp_spend": true,
-                      "bars_techniques": true
+                      "no_cp_regain": true
                      },
                      "condition_label": "Final Riddle 4: The Unanswered Heaven",
                      "duration": "concentration"
@@ -34654,8 +34673,11 @@
                      "condition": "final_riddle_4",
                      "applies_to": "target",
                      "rule": {
+                      "suppresses": [
+                       "all"
+                      ],
                       "no_cp_spend": true,
-                      "bars_techniques": true
+                      "no_cp_regain": true
                      },
                      "condition_label": "Final Riddle 4: The Unanswered Heaven",
                      "duration": "concentration"
@@ -34781,8 +34803,11 @@
                      "condition": "final_riddle_4",
                      "applies_to": "target",
                      "rule": {
+                      "suppresses": [
+                       "all"
+                      ],
                       "no_cp_spend": true,
-                      "bars_techniques": true
+                      "no_cp_regain": true
                      },
                      "condition_label": "Final Riddle 4: The Unanswered Heaven",
                      "duration": "concentration"
@@ -36018,8 +36043,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -36605,8 +36633,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -37811,8 +37842,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -38398,8 +38432,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -39603,8 +39640,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -40189,8 +40229,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -41392,8 +41435,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -41979,8 +42025,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"
@@ -42565,8 +42614,11 @@
                        "condition": "final_riddle_4",
                        "applies_to": "self",
                        "rule": {
+                        "suppresses": [
+                         "all"
+                        ],
                         "no_cp_spend": true,
-                        "bars_techniques": true
+                        "no_cp_regain": true
                        },
                        "condition_label": "Final Riddle 4: The Unanswered Heaven",
                        "duration": "concentration"

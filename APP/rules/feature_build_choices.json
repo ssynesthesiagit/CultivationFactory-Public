@@ -5391,5 +5391,27 @@
         "grants": {}
       }
     ]
+  },
+  "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum": {
+    "source_id": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum",
+    "name": "Prepared Curriculum Technique",
+    "options_from": {
+      "realms": [
+        "base",
+        "Mortal"
+      ]
+    },
+    "options": []
+  },
+  "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis": {
+    "source_id": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis",
+    "name": "Master Expression",
+    "options_from": {
+      "realms": [
+        "Core Formation"
+      ],
+      "max_cp": 7
+    },
+    "options": []
   }
 }

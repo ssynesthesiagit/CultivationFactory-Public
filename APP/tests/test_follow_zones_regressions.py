@@ -614,7 +614,7 @@ def test_unseen_fear_source_allows_approach_commit_and_reload(tmp_path, ai, frig
 # --- Merged from tests/test_loggap1_f17_haft.py ---
 # A real parked Haft Guard survives a table commit and reload.
 HAFT = 'tianxia.talent.axes.haft_guard_guard'
-KIT = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.fu', 'name': 'Fu (Short Axe)', 'quantity': 1}]}}
+KIT = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.yue', 'name': 'Yue (Greataxe)', 'quantity': 1}]}}
 
 
 def test_haft_guard_parked_reduction_commits_and_reloads(tmp_path):

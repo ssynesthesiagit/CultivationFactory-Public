@@ -1083,14 +1083,6 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
             run_effects(ctx, eff["effects"])
 
 
-def dismiss_summon(ctx: Any, eff: dict[str, Any]) -> None:
-    """A creature somebody called into the fight leaves it."""
-    from .summons import dismiss
-
-    if ctx.target.summon is not None:
-        dismiss(ctx.engine, ctx.target, "DISPELLED")
-
-
 def sever_calls(ctx: Any, eff: dict[str, Any]) -> None:
     """What the target called here leaves the map and the areas it carries with it end; ``of: "target"``: the target itself goes,
     if somebody called it (``check``: as in end_effect, against its caller's DC). ``mount``: a rider is thrown from its mount as well."""
@@ -1780,7 +1772,6 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "on_summon": on_summon,
     "serve_as": serve_as,
     "each_area": each_area,
-    "dismiss_summon": dismiss_summon,
     "sever_calls": sever_calls,
     "raise_maximum_hp": raise_maximum_hp,
     "spend_pool_scaled": resource_costs.spend_pool_scaled,
@@ -1814,6 +1805,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "rider_choose_area_recipients": rider_outcomes.choose_area_recipients,
     "rider_repeat_group": save_context.group,
     "rider_step": granted_movement.step,
+    "ignore_speed_loss": motion.ignore_loss,
     "recall_creatures": recall_creatures,
     "resistance_next": on_hit_data.resistance_next,
     "singleton_benefit": on_hit_data.singleton_benefit,

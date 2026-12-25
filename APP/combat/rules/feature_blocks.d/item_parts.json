@@ -1850,6 +1850,19 @@
      "ft": 5
     }
    ]
+  },
+  "tianxia.treasure.wondrous.172.heaven_veil_imperial_mantle#ward": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "resistance",
+     "damage_types": [
+      "force",
+      "psychic"
+     ]
+    }
+   ],
+   "keeps_compiling": true
   }
  }
 }

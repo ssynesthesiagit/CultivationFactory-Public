@@ -288,7 +288,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "restrained",
-           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ],
          "on_success": [
@@ -297,7 +297,7 @@
            "applies_to": "target",
            "amount": -10,
            "flat": -10,
-           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         }

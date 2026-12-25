@@ -933,9 +933,6 @@ def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str) -> 
 
 
 def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
-    from .action_legality import vetoed
-    from . import needle
-
     engine, actor = ctx.engine, ctx.actor
     intent = ctx.intent or getattr(engine, '_active_intent', None)
     if row.get('after_attack'):
@@ -955,6 +952,26 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
         feet = min(max(0, feet), engine._effective_speed(actor))
     if feet < engine.grid.square_size_ft:
         return
+    # A step too short to drag anyone (each foot would cost 1 extra) is taken alone: a grappler may let go at any time
+    # (2024): it is not dragged, and a hold the step leaves out of reach ends (moved_out_of_reach).
+    held = engine._dragged_by(actor)
+    if held and feet < engine._drag_multiplier(actor) * engine.grid.square_size_ft:
+        actor.turn_flags['steps_alone'] = True
+        try:
+            names = " and ".join(other.display_name for other, _ in held)
+            _take_step(ctx, row, intent, feet, f" The step is too short to drag {names}: leaving reach lets go.")
+        finally:
+            del actor.turn_flags['steps_alone']
+        return
+    _take_step(ctx, row, intent, feet)
+
+
+def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str = '') -> None:
+    """Offer the squares this granted step can reach and move to the one chosen."""
+    from .action_legality import vetoed
+    from . import needle
+
+    engine, actor = ctx.engine, ctx.actor
     smooth = actor.turn_flags.get('ignore_difficult_ft')
     if row.get('ignore_difficult_terrain'):
         actor.turn_flags['ignore_difficult_ft'] = feet
@@ -1016,7 +1033,7 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
                + (f" toward {engine.state.actors[toward_id].display_name}"
                   if toward_id and toward_id in engine.state.actors else "")
                + ". No extra action, resource or ordinary movement is spent."
-               + exempt,
+               + exempt + note,
         name=row.get('label') or ctx.action.display_name,
         target_id=ctx.target.entity_id if ctx.target else actor.entity_id,
         positions={key: c.destination for key, c in options.items() if key.startswith('route:')})

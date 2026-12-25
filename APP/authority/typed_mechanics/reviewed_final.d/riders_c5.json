@@ -1548,16 +1548,6 @@
        "label": "Harden",
        "effects": [
         {
-         "type": "resistance",
-         "applies_to": "ally",
-         "damage_types": [
-          "bludgeoning",
-          "piercing",
-          "slashing"
-         ],
-         "duration": "concentration"
-        },
-        {
          "type": "rider_damage_state",
          "name": "Harden",
          "applies_to": "target",
@@ -2696,7 +2686,17 @@
    "use_limit": null,
    "range": {
     "kind": "feet",
-    "feet": 30
+    "feet": 30,
+    "feet_by_cl": [
+     [
+      15,
+      20,
+      120
+     ]
+    ],
+    "feet_by_path": {
+     "qi": 60
+    }
    },
    "area": null,
    "target": {

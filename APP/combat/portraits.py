@@ -116,7 +116,7 @@ def _graph(prompt: str, seed: int, width: int, height: int, steps: int, prefix: 
     """The text-to-image graph of the accepted Anima trial (receipts/01_reference_turbo.json)."""
     return {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "anima-turbo-v1.1.safetensors", "weight_dtype": "default"}},
-        "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "cpu"}},
+        "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
         "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": prompt}},
         "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": NEGATIVE}},
@@ -197,12 +197,13 @@ def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> byte
 
 
 def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[bytes | None], None], *,
-                width: int = 1152, height: int = 768) -> None:
+                width: int = 1152, height: int = 768, land: str = "ancient China") -> None:
     """A moment of the Story, in which up to two people look as they do in their own pictures: ``people`` are (picture, how
-    they look), from left to right. Returns at once; ``done`` gets the PNG, or None when the card has no room or Anima fails."""
+    they look), from left to right; ``land`` is whose clothes and houses one sees. Returns at once; ``done`` gets the PNG,
+    or None when the card has no room or Anima fails."""
     def paint() -> None:
         try:
-            picture = _scene(words, people[:2], width, height)
+            picture = _scene(words, people[:2], width, height, land)
         except (OSError, subprocess.SubprocessError, TabletopError):
             picture = None
         done(picture)
@@ -210,12 +211,12 @@ def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[
 
 
 @busy()
-def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: int) -> bytes | None:
+def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: int, land: str) -> bytes | None:
     looks = [look.strip().rstrip(".") for _, look in people]
     # One sentence for both, after the scene: "On the left: ... On the right: ..." paints two panels.
     who = f"The person on the left is {looks[0]}, the person on the right is {looks[1]}." if len(looks) > 1 else f"The person is {looks[0]}." if looks else ""
     cast = ("", ", solo", ", 2people, one continuous scene, detailed background behind both")[len(looks)]
-    graph = _graph(f"masterpiece, best quality, score_7, safe, anime illustration, ancient China{cast}. {words.strip()} {who}",
+    graph = _graph(f"masterpiece, best quality, score_7, safe, anime illustration, {land}{cast}. {words.strip()} {who}",
                    random.getrandbits(32), width, height, 12, "tianxia_scene")
     with _brief_studio(processor=False) as on_card:
         if not on_card:

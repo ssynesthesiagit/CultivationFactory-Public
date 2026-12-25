@@ -578,8 +578,8 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
         zone = anchored
     if spec.get("facets"):
         joined_areas.dress(ctx, zone, spec)
-    if spec.get("closed_in"):
-        zone.affected_cells = joined_areas.ground_within(engine, actor, spec["closed_in"])
+    if (cells := joined_areas.followed(engine, actor.entity_id, spec)) is not None:
+        zone.affected_cells = cells
     if wall:
         clear_wall_plan(engine, actor, ctx.source)  # the points it laid out are used up
     for greater in owned(engine, actor, spec["part_of_area"])[:1] if spec.get("part_of_area") else ():
@@ -588,7 +588,7 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
         mine = _limited(engine, actor, ctx.source, spec)
         too_many = max(0, len(mine) + 1 - _most(ctx, spec))
         for old in _given_up(ctx, mine, too_many) if too_many and spec.get("replaces") == "choice" else mine[:too_many]:
-            remove(engine, old, "REPLACED")
+            _give_up(engine, actor, old)
     others = _other_areas(ctx, spec, zone) if spec.get("second_area") else []
     if wall and wall.get("ring") == "outside":  # a wall around the area: the ground within it is an area of its own
         others.append(prospective_zone(ctx, {**spec, "wall": None}, center, zone_id=f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 2}"))
@@ -617,6 +617,17 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
     return zone
 
 
+def _give_up(engine: Any, actor: ActorState, zone: ZoneState) -> None:
+    """An area that makes room for a new one goes, and the Concentration on it with it."""
+    from . import concentration
+
+    states = [state for _, state in concentration.held(actor)] + ([actor.concentration] if actor.concentration else [])
+    for state in states:
+        if state.zone_id == zone.zone_id:
+            concentration.end_copy(engine, actor, state.started_sequence, "REPLACED")
+    remove(engine, zone, "REPLACED")
+
+
 def _given_up(ctx: Any, mine: list[ZoneState], count: int) -> list[ZoneState]:
     """Which of its areas the owner gives up for the new one ("replaces": "choice"); the oldest when it has no wish."""
     from .save_context import pick
@@ -629,7 +640,7 @@ def _given_up(ctx: Any, mine: list[ZoneState], count: int) -> list[ZoneState]:
 
 def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneState]:
     """The separate other pieces of an area, where its user puts them. ``second_area``: {"size_ft" or "size_ft_by_cl" (a wall's length),
-    "within_ft" of the first, "shape" (a cube), "count" (1, or "pb-1"), "apart_ft" from each other, "at_middle": on the first one's own middle, "each" (what the pieces are, where the
+    "within_ft" of the first, "shape" (a cube), "count" of further pieces (1, or "pb-1") or "in_all" pieces with the first, "apart_ft" from each other, "at_middle": on the first one's own middle, "each" (what the pieces are, where the
     first is only the field they stand in)}. Each is the same area in every other way and ends with the first."""
     from .gate2_engine import MOVE_QUESTION, _legal_center
     from .needle import cell_id
@@ -640,10 +651,11 @@ def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneS
     reach = piece.get("within_ft", 0) // engine.grid.square_size_ft
     foes = [other.position for other in engine.state.actors.values() if other.active and other.team_id != ctx.actor.team_id]
     name = str(spec.get("name") or ctx.action.display_name)
-    plain = {**{key: value for key, value in spec.items() if key not in ("second_area", "blocks", "becomes")}, "size_ft": size, "shape": piece.get("shape", "cube"),
+    plain = {**{key: value for key, value in spec.items() if key not in ("second_area", "blocks", "becomes", "at_once")}, "size_ft": size, "shape": piece.get("shape", "cube"),
              **({"inside": [], "triggers": [], "difficult": None, **piece["each"]} if piece.get("each") else {})}
     placed: list[ZoneState] = []
-    for number in range(2, ctx.formula(piece.get("count", 1)) + 2):
+    further = ctx.formula(piece["in_all"]) - 1 if "in_all" in piece else ctx.formula(piece.get("count", 1))
+    for number in range(2, further + 2):
         taken = {(cell.x, cell.y) for zone in (first, *placed) for cell in ((zone.center,) if piece.get("shape") else zone.affected_cells)}
         around = first.affected_cells if reach < max(engine.grid.width, engine.grid.height) else first.affected_cells[:1]
         cells = {cell_id(first.center): first.center} if piece.get("at_middle") else {
@@ -726,7 +738,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"becomes": copy.deepcopy(spec["becomes"])} if spec.get("becomes") else {}),
                          **({"team_sees": True} if spec.get("team_sees") else {}),
                          **({"at_once": spec["at_once"]} if spec.get("at_once") else {}),
-                         **({"closed_in": spec["closed_in"]} if spec.get("closed_in") else {}),
+                         **{key: spec[key] for key in ("closed_in", "along") if spec.get(key)},
                          **{key: spec[key] for key in ("line", "sections") if spec.get(key)},  # joined_areas.stepped, effect_cover.stats
                          **({"divides": dict(spec["divides"])} if spec.get("divides") else {}),  # combat/divisions.py
                          **({"keeps_objects": dict(spec["keeps_objects"])} if spec.get("keeps_objects") else {}),  # objects._kept
@@ -936,7 +948,7 @@ def _current_inside_grants(engine: Any, actor: ActorState) -> dict[str, tuple[Zo
             for row in rows:
                 if not continuous_rule_applies(engine, zone, actor, row):
                     continue
-                same = (zone.owner_id, technique, str(row.get("id")), str(row.get("name")))
+                same = (zone.owner_id, row.get("of") or technique, str(row.get("id")), str(row.get("name")))
                 if same not in newest or order > newest[same][0]:
                     newest[same] = (order, zone, row)
     return {f"{zone.zone_id}|{row.get('id')}": (zone, row) for _order, zone, row in newest.values()}

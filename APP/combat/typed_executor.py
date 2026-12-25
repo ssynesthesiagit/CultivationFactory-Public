@@ -1823,9 +1823,9 @@ def _damage_roll(ctx: Context, effect: dict[str, Any]) -> tuple[int, str]:
     if key not in ctx.damage_cache:
         pool = effect.get("damage_types_from")
         if pool:
-            from . import pool_types
+            from . import kept_kinds
 
-            effect = pool_types.offered(ctx.actor, effect)
+            effect = kept_kinds.offered(ctx.engine, ctx.actor, effect)
         if effect.get("types_from"):
             effect = {**effect, "damage_types": types_from(ctx, effect)}
         # Every target of an area shares one choice of damage type, like the roll (block_save's subjects).
@@ -1884,7 +1884,7 @@ def _damage_roll(ctx: Context, effect: dict[str, Any]) -> tuple[int, str]:
         total = _at_most(ctx, effect, total)
         ctx.damage_cache[key] = (total, damage_type)
         if pool:
-            pool_types.spent(ctx.engine, ctx.actor, pool, damage_type, ctx.source)
+            kept_kinds.spent(ctx.engine, ctx.actor, pool, damage_type, ctx.source)
     return ctx.damage_cache[key]
 
 
@@ -2423,7 +2423,7 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
     # (Grounding Breath: saves against lightning or thunder damage); a row that still chooses its type is not.
     plug_in_named = does | causes | ({"forced_movement"} if any(row.get("type") == "forced_movement" for row in _walk_rows(fail_effects)) else set()) \
         | ({"damaging_save"} if has_damage([*fail_effects, *success_effects]) else set()) \
-        | ({"technique"} if ctx.typed.get("aspect") else set()) \
+        | ({"technique", "aspect:" + ctx.typed["aspect"].rsplit(".", 1)[-1]} if ctx.typed.get("aspect") else set()) \
         | {f"damage:{str(row['damage_types'][0]).lower()}" for row in _walk_rows(fail_effects)
            if row.get("type") == "damage" and len({str(kind).lower() for kind in row.get("damage_types") or []}) == 1}
     # Explicit printed save provenance; absent metadata retains legacy semantics.
@@ -2627,8 +2627,8 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState])
         # Printed operation choices precede all save decisions/reactions.
         fail_effects, success_effects = _prepare_save_operation_choices(
             ctx, subject, (fail_branch, success_branch))
-        # "STR_OR_DEX": the target uses its better one (a 2024 grapple, the rope dart's Grapple).
-        choice = max(ability.split("_OR_"), key=lambda option: subject.saving_throws.get(option, 0)) if "_OR_" in ability else ability
+        # "STR_OR_DEX": the target uses its better one (a 2024 grapple, the rope dart's Grapple); ``worse``: its worse one.
+        choice = (min if effect.get("worse") else max)(ability.split("_OR_"), key=lambda option: subject.saving_throws.get(option, 0)) if "_OR_" in ability else ability
         # Opt-in target-owned decisions (a save row's target_choice); unflagged saved actions retain the old selector.
         options = ability.split("_OR_")
         selected = target_choice(ctx, subject, effect, options)
@@ -2979,9 +2979,9 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
     on_hit = effect.get("on_hit") or []
     on_miss = effect.get("on_miss") or []
     if any(row.get("damage_types_from") for row in on_hit):
-        from .pool_types import offered
+        from .kept_kinds import offered
 
-        on_hit = [offered(ctx.actor, row) if row.get("damage_types_from") else row for row in on_hit]
+        on_hit = [offered(ctx.engine, ctx.actor, row) if row.get("damage_types_from") else row for row in on_hit]
         effect = {**effect, "on_hit": on_hit}
     dice, kinds, damage_type, damage, weapon = resolve_attack_damage(ctx, effect)
 
@@ -2992,7 +2992,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
         if damage is not None:
             picked = owner_damage_type(ctx, damage, kinds, [strike_target])
             if damage.get("damage_types_from"):
-                from .pool_types import spent
+                from .kept_kinds import spent
 
                 picked = picked or kinds[0]
                 spent(ctx.engine, ctx.actor, damage["damage_types_from"], picked, ctx.source)
@@ -4178,6 +4178,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
         # Concentration ends with it, same as a condition (gate2_engine._end_concentration); worker w2-support 2026-09-28.
         # Made without Concentration, it lasts as long as the ability.
         expires = "CONCENTRATION_END" if (ctx.typed.get("duration") or {}).get("concentration") is not False else ctx.expires_on()
+    elif duration_kind == "until_start_of_its_next_turn":
+        expires = _turn_expiry(ctx, "start", ctx.target or ctx.actor, condition=True)
     else:
         expires = rules()["durations"].get(duration_kind)
         if not expires:
@@ -6638,13 +6640,18 @@ def _resource_amount(ctx: Context, effect: dict[str, Any]) -> int:
 CP_POOLS = ("resource:core.qi", "resource:core.stamina", "resource:core.resonance")
 
 
-def pool_emptied(engine: Any, actor: Any, source: str) -> None:
+def pool_emptied(engine: Any, actor: Any, resource_id: str, source: str) -> None:
     """A CP pool was just spent to 0: one level of Exhaustion, unless a state spares it once ("spares_empty_pool")."""
     for held, rule in condition_rule_instances(actor):
         if rule.get("spares_empty_pool"):
             engine._remove_condition_instance(actor, held.instance_id, held.source_definition_id)
             return
-    add(engine, actor, 1, source)
+    if actor.active:
+        from .resource_labels import resource_name
+
+        engine._append_event("PASSIVE_TRIGGERED", source, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
+                             payload={"log": f"{actor.display_name} has no {resource_name(resource_id)} left: 1 level of Exhaustion."})
+        set_level(engine, actor, level(actor) + 1, source, emptied=1)
 
 
 def empties_pool(resource_id: str, before: int, after: int) -> bool:
@@ -6685,7 +6692,7 @@ def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
                 continue
             ctx.engine._gain_resource(subject, resource_id, amount, ctx.source, by=ctx.actor.entity_id)
             if effect.get("remember"):  # the damage type each point is made of
-                from .pool_types import remember
+                from .kept_kinds import kept, store
                 from .typed_reactions import _typed
 
                 kind = effect["remember"]
@@ -6694,7 +6701,8 @@ def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
                              for t in row.get("damage_types") or ()}
                     kinds = [t.upper() for t in kind if t in dealt] or [kind[-1].upper()]
                     kind = owner_damage_type(ctx, {**effect, "owner_chooses_type": True}, kinds, []) or kinds[0]
-                remember(ctx.engine, subject, resource_id, kind, int(subject.resources[resource_id]) - before, ctx.source)
+                store(ctx.engine, subject, resource_id, kept(ctx.engine, subject, resource_id)
+                      + [kind.upper()] * (int(subject.resources[resource_id]) - before), ctx.source)
             if int(subject.resources[resource_id]) > before:
                 from .pressure import schedule_expiry
                 schedule_expiry(ctx.engine, subject, resource_id, effect.get("resource_expires") or effect.get("expires"),
@@ -8237,7 +8245,12 @@ def protected_exhaustion(engine: Any, holder: Any, kind: str, row: Any, source: 
     return None
 
 
-def set_level(engine: Any, actor: Any, new_level: int, source: str, *, scene_locked_levels: int = 0) -> None:
+def empty_pool_levels(actor: Any) -> int:
+    """How many of its levels came from spending a CP pool to 0: ordinary levels leave first."""
+    return max((int((c.data or {}).get("empty_pool_levels") or 0) for c in actor.conditions.values() if c.condition_id == CONDITION_ID), default=0)
+
+
+def set_level(engine: Any, actor: Any, new_level: int, source: str, *, scene_locked_levels: int = 0, emptied: int = 0) -> None:
     """Replace the Exhaustion condition with a fresh one carrying the new level (never edit a condition's data in
     place, combat/ext/__init__.py's rule); -5 ft Speed per level rides in "speed_delta" the same as carry.py's
     Encumbered, so _effective_speed picks it up with no engine change. Mid-turn, the bearer's movement left this
@@ -8251,6 +8264,8 @@ def set_level(engine: Any, actor: Any, new_level: int, source: str, *, scene_loc
     old_conditions = list(actor.conditions.items())
     condition_data = {"level": new_level, "speed_delta": -5 * new_level,
                       **({"scene_locked_levels": protected} if protected else {})}
+    if emptied := min(new_level, empty_pool_levels(actor) + emptied):
+        condition_data["empty_pool_levels"] = emptied
     if protected:
         # Apply before replacing the old row: ordinary prevention of a later,
         # unrelated Exhaustion increase must not erase the protected cost.
@@ -8289,7 +8304,10 @@ def _apply_exhaustion_effect(ctx: Any, effect_row: dict[str, Any]) -> None:
     for subject in _default_subject(ctx, effect_row, harmful=harmful):
         if subject is not None:
             before = level(subject)
-            add(ctx.engine, subject, int(effect_row.get("amount") or 1), ctx.source)
+            amount = int(effect_row.get("amount") or 1)
+            if effect_row.get("spares_empty_pool"):  # "1 level of non-0-CP Exhaustion"
+                amount = max(amount, empty_pool_levels(subject) - before)
+            add(ctx.engine, subject, amount, ctx.source)
             if level(subject) > before:
                 from .typed_reactions import after_condition
                 after_condition(ctx, "exhaustion", subject)
@@ -8486,7 +8504,11 @@ def action_escape_state(ctx, subject, row):
     ability = str(escape.get("ability") or "str").lower()
     name = str(escape.get("name") or "Source restraint")
     ability_name = _ABILITY_NAME.get(ability.upper(), ability.upper())
-    return {"data": {"action_escape": {"ability": ability, "dc": int(ctx.numbers["save_dc"]), "name": name},
+    way = {"ability": ability, "dc": int(escape.get("dc") or ctx.numbers["save_dc"])}  # a printed "DC 18", else the maker's
+    if other := escape.get("or"):  # a second printed way out ({"ability", "dc"}: burst the chain)
+        way["or"] = dict(other)
+        ability_name = f"{ability_name} or {_ABILITY_NAME[str(other['ability']).upper()]}"
+    return {"data": {"action_escape": {**way, "name": name},
                      "label": f"{name}: Restrained; use an Action for a {ability_name} check to escape"}}
 
 
@@ -8555,8 +8577,8 @@ def resolve_action_escape(ctx, key, condition):
     from .posture import escaped, how_for
 
     rule = (condition.data or {}).get("action_escape") or {}
-    ability = str(rule.get("ability") or "STR").upper()
-    dc = int(rule.get("dc") or 10)
+    ways = [(str(way.get("ability") or "STR").upper(), int(way.get("dc") or 10)) for way in (rule, rule.get("or")) if way]
+    ability, dc = max(ways, key=lambda way: ability_modifier(ctx.actor, way[0], numbers=ctx.numbers) - way[1])  # its better way out
     bonus = ability_modifier(ctx.actor, ability, numbers=ctx.numbers)
     name = str(rule.get("name") or "Source restraint")
     success = resolve_escape_check(ctx, {"bonus": bonus}, dc, [condition],

@@ -607,7 +607,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
             return ""
         return f"{who} gains Temporary Hit Points {amount}{_tail(when)}"
     if kind == "resistance":
-        types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "this damage type"
+        types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "this"
         return f"{who} gains Resistance to {types} damage{_tail(when)}"
     if kind == "ignore_resistance":
         types = " and ".join(_words(part) for part in effect.get("damage_types") or []) or "its damage"

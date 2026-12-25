@@ -37,11 +37,23 @@
    },
    "effects": [
     {
-     "type": "afterimage",
-     "applies_to": "self",
-     "distance_ft": 20,
-     "expires_on": "START_OF_SELF_NEXT_TURN",
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:87"
+     "type": "on_event",
+     "event": "moved",
+     "by": "self",
+     "watcher": "self",
+     "own_turn": true,
+     "walked_ft": 20,
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Afterimage",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
     }
    ],
    "cost": [],
@@ -51,7 +63,111 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "name": "Afterimage",
+     "free": true,
+     "activation": {
+      "economy": "no_action",
+      "trigger": "An attack roll hits you",
+      "trigger_reading": {
+       "kind": "hit",
+       "where": {
+        "self": "marked afterimage"
+       }
+      }
+     },
+     "cost": [],
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Afterimage",
+       "applies_to": "self"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Afterimage",
+       "rolled": 2,
+       "options": [
+        {
+         "label": "The attack strikes the afterimage",
+         "effects": [
+          {
+           "type": "negate_attack"
+          }
+         ]
+        },
+        {
+         "label": "The attack finds you",
+         "effects": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.athletics.afterimage_motion"
+     ],
+     "from_cl": 10,
+     "set": {
+      "answers": [
+       {
+        "name": "Afterimage",
+        "free": true,
+        "activation": {
+         "economy": "no_action",
+         "trigger": "An attack roll hits you",
+         "trigger_reading": {
+          "kind": "hit",
+          "where": {
+           "self": "marked afterimage"
+          }
+         }
+        },
+        "cost": [],
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Afterimage",
+          "applies_to": "self"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Afterimage",
+          "rolled": 3,
+          "options": [
+           {
+            "label": "The attack strikes the afterimage",
+            "effects": [
+             {
+              "type": "negate_attack"
+             }
+            ]
+           },
+           {
+            "label": "The attack strikes the afterimage",
+            "effects": [
+             {
+              "type": "negate_attack"
+             }
+            ]
+           },
+           {
+            "label": "The attack finds you",
+            "effects": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
   },
   "tianxia.talent.athletics.swift_movement_unimpeded_positioning_focus": {
    "text_sha256": "91a8facb23e6b71ae1e18f90ef33a1f5184651661c7f52e05a53ded71185e248",
@@ -953,7 +1069,8 @@
           }
          ]
         }
-       ]
+       ],
+       "requires_state": "neared 20"
       }
      ],
      "only_one": "motion"

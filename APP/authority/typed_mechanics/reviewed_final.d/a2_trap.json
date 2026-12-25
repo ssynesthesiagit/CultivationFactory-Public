@@ -54,7 +54,7 @@
          "condition": "grounded",
          "condition_label": "Fly Speed 0",
          "applies_to": "target",
-         "duration": "until_end_of_target_next_turn",
+         "duration": "until_end_of_next_turn",
          "rule": {
           "flight_disabled": true
          }

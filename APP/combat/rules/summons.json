@@ -56,7 +56,7 @@
       "concentration": true,
       "range_ft": 60
     },
-    "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette#double": {"ability": "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette", "creature": "shadow_twin", "group": "severed_silhouette", "name": "Shadow Double", "arrives": "action", "count": 1, "command": "bonus_action", "command_range_ft": 60, "range_ft": 5},
+    "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette#double": {"ability": "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette", "creature": "shadow_twin", "ac": "10+pb", "group": "severed_silhouette", "name": "Shadow Double", "arrives": "action", "count": 1, "command": "bonus_action", "command_range_ft": 60, "range_ft": 5},
     "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
       "creature": "shadow_lurk",
       "arrives": "action",
@@ -1985,6 +1985,8 @@
     },
     "paper_dragon": {
       "name": "Paper Dragon",
+      "mountable": true,
+      "trained": true,
       "size": "large",
       "size_category": "large",
       "ac": "14+pb",

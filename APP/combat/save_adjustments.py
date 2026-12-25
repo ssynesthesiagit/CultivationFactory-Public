@@ -34,13 +34,16 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
     may also collect their provider receipts before next-save grants disappear.
     ``of_source`` in the rule: only saves the condition's own source forces ("saves against your abilities"),
     and with ``aspect`` only those of that Aspect ("against your Yang"), with ``of`` only those of abilities with one of
-    these words in their id, with ``while_source`` only while the source is in this state; ``kinds``: only saves these creature kinds force.
+    these words in their id, with ``while_source`` only while the source is in this state; ``kinds``: only saves these creature kinds force;
+    ``and``: the save must also be one of these ("Frightened by darkness": against the Aspect, and frightened);
+    ``source_area`` {"area", "within_ft"}: only while one of the forcer's areas of that name is this near.
     """
     code = str(ability or "").upper()[:3]
     wanted = {str(value).lower() for value in named or ()} | {f"from:{forced_by}"}
     from .creature_types import matches
     from .event_filters import _in_state
     from .source_expressions import is_path_or_subpath_feature
+    from .zones import owned
     from .typed_reactions import _typed
 
     in_state = lambda engine, who, state: _in_state(engine, who, who, state)
@@ -62,7 +65,11 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
             continue  # "saves to escape": not the save that would first hold the creature
         if rule.get("kinds") and not matches(engine.state.actors.get(forced_by), rule["kinds"]):
             continue
-        if not rule or (abilities and code not in abilities) or (against and not against & wanted):
+        if (near := rule.get("source_area")) and not any(
+                engine.grid.distance_ft(subject.position, zone.center) <= near["within_ft"]
+                for zone in (owned(engine, engine.state.actors[forced_by], near["area"]) if forced_by in engine.state.actors else ())):
+            continue
+        if not rule or (abilities and code not in abilities) or (against and not against & wanted) or rule.get("and") and not wanted & set(rule["and"]):
             continue
         mode = str(rule.get("mode") or "ADVANTAGE")
         if wanted_mode is not None and mode != wanted_mode:

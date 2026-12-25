@@ -437,7 +437,15 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "insight.folded-reflexes"
+     ],
+     "plus_ft": 15
+    }
+   ]
   },
   "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#folded_weapon_line": {
    "text_sha256": "4497825911d48829f07f63f9e18ef29ba4c458060c4c621b06a8cf49314df50c",

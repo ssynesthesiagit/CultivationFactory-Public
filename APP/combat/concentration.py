@@ -60,7 +60,47 @@ def rules_for_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
     return bundle.get("concentration_rules") or _LEGACY_RULES
 
 
-def limit(engine: Any, actor: Any, starting: str | None = None) -> int:
+def _spare_rule(actor: Any) -> dict[str, Any] | None:
+    """{"spare_concentration": {"name", "resource_id", "max_cost", "max_minutes", "upkeep"}}: one more held than usual, when one of
+    them costs no more than that and lasts no longer; while it is used, "upkeep" at the start of each turn."""
+    from .typed_executor import condition_rules
+
+    return next((row["spare_concentration"] for row in condition_rules(actor) if "spare_concentration" in row), None)
+
+
+def _fits_spare(engine: Any, source_id: str, rule: dict[str, Any]) -> bool:
+    action = (getattr(engine, "action_catalog", {}) or {}).get(source_id)
+    if action is None:
+        return False
+    typed = (action.parameters or {}).get("typed") or {}
+    length = typed.get("duration") or {}
+    short = length.get("kind") == "rounds" or length.get("kind") == "minutes" and (length.get("amount") or 1) <= rule["max_minutes"]
+    return bool(short and typed.get("qi_powered")) and dict(action.costs).get(rule["resource_id"], 0) <= rule["max_cost"]
+
+
+def upkeep(engine: Any, actor: Any) -> None:
+    """A turn begins while it holds more than usual by its spare slot: pay for that, or end one the slot covers."""
+    rule = _spare_rule(actor)
+    if rule is None or len(sources(actor)) <= limit(engine, actor, spare=False):
+        return
+    from .save_context import pick
+
+    covered = [source for source in dict.fromkeys(sources(actor)) if _fits_spare(engine, source, rule)]
+    options = [*(["pay"] if actor.resources.get(rule["resource_id"], 0) >= rule["upkeep"] else []), *covered]
+    if not options:
+        return
+    chosen = pick(engine, actor, "spare_concentration", rule["name"], options, subject=actor, optional=False, preferred=options[:1],
+                  labels={"pay": f"Spend {rule['upkeep']} Qi and keep them all", **{source: f"End {_name(engine, source)}" for source in covered}},
+                  trigger=f"{rule['name']}: your turn begins")
+    if chosen[0] == "pay":
+        engine._spend_resource(actor, rule["resource_id"], rule["upkeep"], sources(actor)[-1])
+        return
+    started = next(state.started_sequence for state in (*(state for _iid, state in held(actor)), actor.concentration)
+                   if state and state.source_definition_id == chosen[0])
+    end_copy(engine, actor, started, "DISMISSED")
+
+
+def limit(engine: Any, actor: Any, starting: str | None = None, *, spare: bool = True) -> int:
     """Integer admission bound for the locked engine's next activation.
 
     In unlimited mode (an explicitly selected rules mode, not the default) the next technique always fits: the bound
@@ -93,6 +133,10 @@ def limit(engine: Any, actor: Any, starting: str | None = None) -> int:
 
         held_aspects = {_aspect(technique_of(engine, source)) for source in (*sources(actor), *([starting] if starting else []))}
         capacity += sum(rule.get("free_concentration") in held_aspects for rule in condition_rules(actor))
+        extra = _spare_rule(actor) if spare else None
+        if extra and any(_fits_spare(engine, source, extra) for source in (*sources(actor), *([starting] if starting else []))) \
+                and technique_of(engine, starting or "") not in {technique_of(engine, source) for source in sources(actor)}:  # not the same one twice
+            capacity += 1
     return max(2, len(sources(actor)) + 1) if capacity is None else capacity
 
 

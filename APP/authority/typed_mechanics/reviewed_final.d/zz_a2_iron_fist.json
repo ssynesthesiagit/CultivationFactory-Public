@@ -25,7 +25,118 @@
    "min_cp_cost": null,
    "text_sha256": "c0154985348b35b3b481b9dbff299e8e51bbaee4b220e85c0c6c3618943c8528",
    "min_cl": 6,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_IRON_FIST_FLOWING_COMBINATION"
+     ],
+     "to_events": [
+      {
+       "type": "if_marked",
+       "mark": "Opened",
+       "applies_to": "target",
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:core.martial_focus",
+         "flat": 1
+        }
+       ]
+      },
+      {
+       "type": "choose_effects",
+       "name": "Flowing Combination: a free Grapple or Shove",
+       "applies_to": "target",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Shove: Push 5 ft",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "STR_OR_DEX",
+           "dc": "save_dc+1",
+           "applies_to": "target",
+           "max_size_larger": 1,
+           "on_fail": [
+            {
+             "type": "forced_movement",
+             "distance_ft": 5,
+             "direction": "away",
+             "applies_to": "target"
+            },
+            {
+             "type": "rider_step",
+             "applies_to": "self",
+             "distance_ft": 5,
+             "no_oa_from_target": true,
+             "label": "Flowing Combination Adept"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Shove: Prone",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "STR_OR_DEX",
+           "dc": "save_dc+1",
+           "applies_to": "target",
+           "max_size_larger": 1,
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            },
+            {
+             "type": "rider_step",
+             "applies_to": "self",
+             "distance_ft": 5,
+             "no_oa_from_target": true,
+             "label": "Flowing Combination Adept"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Grapple",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "STR_OR_DEX",
+           "dc": "save_dc+1",
+           "applies_to": "target",
+           "max_size_larger": 1,
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "grappled",
+             "applies_to": "target",
+             "until_escape": true
+            },
+            {
+             "type": "rider_step",
+             "applies_to": "self",
+             "distance_ft": 5,
+             "no_oa_from_target": true,
+             "label": "Flowing Combination Adept"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#breaking_knuckle": {
    "text_sha256": "fb5ef58135cc8d7a81fa616a57ffa2356bccac1cc2179ef48fdb6ccd56424fa0",

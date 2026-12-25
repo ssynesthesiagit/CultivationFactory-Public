@@ -2387,7 +2387,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "restrained",
-         "duration": "until_end_of_your_next_turn"
+         "duration": "until_start_of_your_next_turn"
         }
        ],
        "on_success": [],

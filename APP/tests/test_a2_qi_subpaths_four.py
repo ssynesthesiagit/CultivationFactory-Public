@@ -53,7 +53,7 @@ def test_living_flame_scaling_save_and_reaction_duration(tmp_path, cl, count, dc
 
 
 @pytest.mark.parametrize('feature,name,dice,sides,dc,fail', [
-    (GREAT, 'Great Character: Great Character of Storm', 5, 8, 100, True),
+    (GREAT, 'Great Character of Storm', 5, 8, 100, True),
     (HEAVEN, 'Heaven’s Script: Heaven’s Fire', 10, 8, -100, False),
 ])
 def test_printed_creature_wide_characters_apply_only_the_chosen_option(tmp_path, feature, name, dice, sides, dc, fail):

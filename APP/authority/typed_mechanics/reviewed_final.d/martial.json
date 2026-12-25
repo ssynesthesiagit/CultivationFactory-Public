@@ -2483,7 +2483,8 @@
      "where": {
       "subject": "bloodied"
      }
-    }
+    },
+    "requires_state": "demon_seed"
    },
    "cost": [
     [
@@ -2669,7 +2670,8 @@
     "trigger_reading": {
      "kind": "own_kill"
     },
-    "trigger_events": null
+    "trigger_events": null,
+    "requires_state": "demon_seed"
    },
    "duration": {
     "amount": null,
@@ -2821,7 +2823,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": {
     "kind": "feet",
@@ -3043,7 +3046,8 @@
     "requirement": null,
     "source": "printed_action_type",
     "trigger": null,
-    "needs_target": "not marked dread appetite immunity"
+    "needs_target": "not marked dread appetite immunity",
+    "requires_state": "demon_seed"
    },
    "range": {
     "feet": 60,
@@ -3179,7 +3183,8 @@
      "reactor_hears": false,
      "requires_resource": null,
      "requires_zone_los": null
-    }
+    },
+    "requires_state": "demon_seed"
    },
    "cost": [
     [
@@ -3369,7 +3374,8 @@
        "walled": true
       }
      }
-    ]
+    ],
+    "requires_state": "demon_seed"
    },
    "duration": {
     "amount": null,
@@ -3457,7 +3463,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": {
     "kind": "special",
@@ -3558,7 +3565,8 @@
     "economy": "bonus_action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "requires_state": "demon_seed"
    },
    "range": {
     "feet": 60,
@@ -3594,7 +3602,8 @@
     "economy": "action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "requires_state": "demon_seed"
    },
    "range": null,
    "cost": [
@@ -3971,7 +3980,8 @@
        "thunder"
       ]
      }
-    }
+    },
+    "requires_state": "demon_seed"
    },
    "cost": [
     [
@@ -4347,7 +4357,8 @@
     "economy": "action",
     "requirement": null,
     "source": "printed_action_type",
-    "trigger": null
+    "trigger": null,
+    "requires_state": "demon_seed"
    },
    "area": {
     "centered_on_self": false,
@@ -7085,8 +7096,33 @@
        10
       ]
      ],
-     "formula": "pb",
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
+    },
+    {
+     "type": "choose_effects",
+     "name": "Haft Guard",
+     "count": 1,
+     "allow_decline": true,
+     "options": [
+      {
+       "label": "1 CP: add your proficiency bonus",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "self",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "movement",
@@ -7135,8 +7171,33 @@
          10
         ]
        ],
-       "formula": "pb",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Haft Guard",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "1 CP: add your proficiency bonus",
+         "cost": [
+          [
+           {
+            "resource": "cp",
+            "amount": 1
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "damage_modifier",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "movement",
@@ -7185,8 +7246,33 @@
          10
         ]
        ],
-       "formula": "pb",
        "evidence": "APP/authority/bible/02_aspects_of_the_dao/05_axes.md:59"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Haft Guard",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "1 CP: add your proficiency bonus",
+         "cost": [
+          [
+           {
+            "resource": "cp",
+            "amount": 1
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "damage_modifier",
+           "applies_to": "self",
+           "formula": "pb"
+          }
+         ]
+        }
+       ]
       },
       {
        "type": "mark",
@@ -7209,7 +7295,8 @@
     "trigger_reading": {
      "kind": "hit",
      "melee_only": true
-    }
+    },
+    "needs": "wielding axe+two-handed"
    },
    "cost": [],
    "duration": {

@@ -3506,7 +3506,7 @@
         }
        },
        "on": "its next attack",
-       "duration": "until_end_of_target_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ]
     }

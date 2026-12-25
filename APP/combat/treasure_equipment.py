@@ -58,14 +58,14 @@ def _part_ids(row, column):
     return [one[column] for one in row.get(f"{column.split('_')[0]}s") or []] + ([material["material_id"]] if material else [])
 
 
-def _named(value, key):
+def _named(value, key, word="$item"):
     """An item part's rules with "$item" naming the item that carries it."""
     if isinstance(value, str):
-        return value.replace("$item", key)
+        return value.replace(word, key)
     if isinstance(value, list):
-        return [_named(one, key) for one in value]
+        return [_named(one, key, word) for one in value]
     if isinstance(value, dict):
-        return {_named(name, key): _named(one, key) for name, one in value.items()}
+        return {_named(name, key, word): _named(one, key, word) for name, one in value.items()}
     return value
 
 
@@ -141,12 +141,13 @@ def weapon_hits(row, mechanics):
             for effect in (mechanics.get(part) or {}).get("weapon_hits") or []]
 
 
-def weapon_profile(row, mechanics):
-    """How a weapon's material and enchantments change the weapon itself (their records' ``weapon_profile``): "ranged_add_ft"
+def item_profile(row, mechanics):
+    """How the material and enchantments of a weapon or armour change the item itself (their records' ``item_profile``): "ranged_add_ft"
     on a bow's or crossbow's normal range, "thrown_times" both ranges of a thrown weapon, "weight_times" its weight, and
-    "protected" (it cannot be disarmed or dropped against its bearer's will), "returns" a thrown weapon to hand."""
-    return {name: value for part in _part_ids(row, "enchantment_id")
-            for name, value in ((mechanics.get(part) or {}).get("weapon_profile") or {}).items()}
+    "protected" (it cannot be disarmed or dropped against its bearer's will), "returns" a thrown weapon to hand;
+    "strength" and "stealth" stand in for the armour's own requirement and Disadvantage."""
+    return {name: value for column in ("enchantment_id", "enhancement_id") for part in _part_ids(row, column)
+            for name, value in ((mechanics.get(part) or {}).get("item_profile") or {}).items()}
 
 
 def borne(engine, actor, key, part, struck=None):
@@ -180,6 +181,24 @@ def owned_treasures(kit, owner_items, attuning):
     for row in batches:
         uses[row.get("consumable_id")] = (uses.get(row.get("consumable_id")) or 0) + int(row.get("batch_quantity") or 1)
     return uses
+
+
+def per_charged_item(ids, mechanics, uses):
+    """(ids, the ability table) with a record's "per_item" {"options", "effects"} written out once for each charged treasure
+    carried: "$item" names its pool of charges and "$name" the treasure. With none carried the ability is not there."""
+    charged = [(key.rsplit(".", 1)[-1], mechanics[key]["name"]) for key, quantity in uses.items()
+               if not quantity and (mechanics.get(key) or {}).get("charges")]
+    table, kept = dict(mechanics), []
+    for key in ids:
+        record = mechanics.get(key) or {}
+        if "per_item" in record:
+            if not charged:
+                continue
+            written = {part: [_named(_named(copy.deepcopy(row), item), name, "$name") for item, name in charged for row in rows]
+                       for part, rows in record["per_item"].items()}
+            table[key] = {**record, **{part: [*(record.get(part) or []), *rows] for part, rows in written.items()}}
+        kept.append(key)
+    return kept, table
 
 
 def stocked(uses, mechanics, pb):

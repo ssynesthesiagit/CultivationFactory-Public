@@ -512,6 +512,7 @@
   }
  },
  "natural_ground": {
+  "sand_source": ["sand", "dunes", "coarse_sand", "dirt", "dirt_road", "packed_dirt", "churned_earth", "dry_mud", "furrows", "gravel", "scree", "scree_ground", "rubble_field", "loose rubble", "grave_earth"],
   "earth": ["grass", "sand", "cave", "mountain", "graveyard", "dirt_road", "packed_dirt", "churned_earth", "scree_ground", "dunes", "dark_stone", "lava_rock", "jungle", "forest_loam", "swamp_mud", "grass_meadow", "grass_autumn", "grass_lawn", "grass_wildflower", "grass_trampled", "grass_alpine", "forest_pine_needle", "forest_moss", "forest_fern", "forest_leaf_litter", "forest_mushroom_loam", "forest_root_tangle", "bamboo", "marsh", "loose rubble"],
   "wood": ["grass", "bamboo", "jungle", "marsh", "forest_loam", "grass_meadow", "grass_autumn", "grass_lawn", "grass_wildflower", "grass_trampled", "grass_alpine", "forest_pine_needle", "forest_moss", "forest_fern", "forest_mushroom_loam", "forest_root_tangle", "bamboo thicket", "tree"],
   "water": ["shallows", "marsh"],

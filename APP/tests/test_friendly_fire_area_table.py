@@ -7,6 +7,7 @@ from combat.gate5_service import CombatService
 from tests.h1_support import ROOT
 from tests.tabletop_support import table_fight, LEFT, ALLY, RIGHT
 from tests.persistence_support import replays
+from tests.r10_fixup_support import cast_sender, commit
 
 
 def _commit_area_action(table, mid, group_name, destination, reactions=()):
@@ -91,6 +92,7 @@ def test_enemies_only_plague_asks_no_recipients_and_spares_the_ally(tmp_path):
 
 def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
     combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
+    commit(cast_sender(combat, table, mid, "Demon Seed"))
     result, option = _commit_area_action(table, mid, "World-Devouring Maw", {"x": 4, "y": 2})
     assert result["status"] == "REACTION_REQUIRED", result
     first = result["reaction"]

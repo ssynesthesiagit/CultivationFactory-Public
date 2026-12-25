@@ -324,15 +324,6 @@ def choose_results(ctx, row):
             typed_executor.run_effects(ctx, option["effects"])
 
 
-def ac(engine, target):
-    families = {}
-    for condition in target.conditions.values():
-        if condition.condition_id.startswith("condition:typed.path_ac."):
-            family = condition.condition_id
-            families[family] = min(families.get(family, 0), int(condition.data["amount"]))
-    return sum(families.values())
-
-
 def unarmed_advantage(ctx, row):
     ctx.engine._remove_condition(ctx.actor, NEXT_UNARMED, ctx.source)
     ctx.engine._apply_condition(ctx.actor, NEXT_UNARMED, ctx.source, ctx.actor.entity_id,

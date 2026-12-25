@@ -879,9 +879,24 @@
               "acid"
              ],
              "dice": {
-              "bonus_formula": "key_ability_modifier"
+              "count": 1,
+              "sides": 6
              },
-             "formula": "pb"
+             "dice_by_cl": [
+              [
+               1,
+               9,
+               1,
+               6
+              ],
+              [
+               10,
+               40,
+               2,
+               6
+              ]
+             ],
+             "at_least": "pb+key"
             }
            ]
           }
@@ -2143,7 +2158,7 @@
            "type": "speed",
            "applies_to": "target",
            "flat": -10,
-           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           },
           {
            "type": "mark",
@@ -2596,11 +2611,11 @@
      },
      "effects": [
       {
-       "type": "if_target_state",
-       "states": [
-        "near frost lattice"
-       ],
-       "effects": [
+       "type": "save",
+       "applies_to": "enemies_in_area",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
         {
          "type": "damage",
          "applies_to": "target",
@@ -2612,9 +2627,19 @@
           "cold"
          ]
         }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
        ]
       }
-     ]
+     ],
+     "area": {
+      "shape": "sphere",
+      "size_ft": 5,
+      "centered_on_self": false
+     }
     }
    ],
    "tags": [
@@ -3971,6 +3996,175 @@
     "feet": 60
    },
    "automation_coverage": "FULL"
+  },
+  "tianxia.talent.hunger.heavenly_gourmand_s_thousand_flavour_canon": {
+   "text_sha256": "dfaf6923de0321d06b291f5aa7d766a034a5ce6be9e281a47ebd6d82e3912ac6",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "flavour_sweet",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "flavour_spicy",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "none",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "damage_types": [
+        "fire"
+       ],
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "HUNGER_BASE_DIGESTIVE_MANTLE"
+     ],
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "flavoured"
+       ],
+       "effects": [],
+       "otherwise": [
+        {
+         "type": "choose_effects",
+         "applies_to": "self",
+         "name": "Flavour",
+         "count": 1,
+         "options": [
+          {
+           "label": "Bitter: Advantage against poison",
+           "effects": [
+            {
+             "type": "state",
+             "name": "flavoured",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "Bitter flavour"
+            },
+            {
+             "type": "advantage",
+             "applies_to": "self",
+             "on": "saving throws against poison",
+             "duration": "one_minute",
+             "roll_target": {
+              "kind": "save",
+              "against": [
+               "poisoned"
+              ],
+              "preview": {
+               "kind": "save",
+               "group": "saving throws against poison"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "label": "Sweet: Temporary Hit Points each turn",
+           "effects": [
+            {
+             "type": "state",
+             "name": "flavoured",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "Sweet flavour"
+            },
+            {
+             "type": "state",
+             "name": "flavour_sweet",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "Sweet: PB Temporary Hit Points each turn"
+            }
+           ]
+          },
+          {
+           "label": "Spicy: 1d8 more fire damage on the first hit each turn",
+           "effects": [
+            {
+             "type": "state",
+             "name": "flavoured",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "Spicy flavour"
+            },
+            {
+             "type": "state",
+             "name": "flavour_spicy",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "Spicy: 1d8 fire on the first hit each turn"
+            }
+           ]
+          },
+          {
+           "label": "Smoky: +10 ft Speed",
+           "effects": [
+            {
+             "type": "state",
+             "name": "flavoured",
+             "applies_to": "self",
+             "duration": "one_minute",
+             "label": "Smoky flavour"
+            },
+            {
+             "type": "speed",
+             "applies_to": "self",
+             "flat": 10,
+             "duration": "one_minute"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

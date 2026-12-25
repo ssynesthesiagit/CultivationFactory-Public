@@ -1767,7 +1767,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": null,
    "area": null,
@@ -2144,7 +2145,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": {
     "kind": "feet",
@@ -2278,7 +2280,8 @@
     "economy": "bonus_action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": null,
    "area": {
@@ -2401,7 +2404,8 @@
       "kind": "technique_used",
       "range_ft": 120
      }
-    ]
+    ],
+    "requires_state": "demon_seed"
    },
    "range": null,
    "area": null,

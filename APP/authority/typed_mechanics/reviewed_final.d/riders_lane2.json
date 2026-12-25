@@ -1103,7 +1103,7 @@
        "mark": "Opened",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_current_turn"
+        "kind": "until_end_of_turn"
        }
       }
      ]

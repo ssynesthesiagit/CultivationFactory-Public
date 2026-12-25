@@ -9347,26 +9347,6 @@
           1,
           5
         ]
-      },
-      {
-        "key": "qi_infusion_pill",
-        "name": "Qi Infusion Pill",
-        "text_sha256": "96f7b611aae50ea33e431f3907c7c86b0dd594d52b16155f8fde3e8a37e71499",
-        "text_lines": [
-          0,
-          1,
-          2
-        ]
-      },
-      {
-        "key": "stamina_boiling_pill",
-        "name": "Stamina Boiling Pill",
-        "text_sha256": "96f7b611aae50ea33e431f3907c7c86b0dd594d52b16155f8fde3e8a37e71499",
-        "text_lines": [
-          0,
-          1,
-          2
-        ]
       }
     ]
   },

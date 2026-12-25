@@ -1580,7 +1580,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "requires_state": "demon_seed"
    },
    "range": {
     "kind": "feet",
@@ -2010,7 +2011,10 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "paralyzed",
-       "duration": "one_round"
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
       }
      ],
      "on_success": [

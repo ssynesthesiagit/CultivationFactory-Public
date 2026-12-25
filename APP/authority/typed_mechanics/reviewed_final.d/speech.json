@@ -262,7 +262,7 @@
        "mark": "Heart-Stilled",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_target_next_turn"
+        "kind": "until_end_of_next_turn"
        },
        "rule": {
         "critical_hit_within_ft": 500,

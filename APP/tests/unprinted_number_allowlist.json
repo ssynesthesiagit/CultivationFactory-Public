@@ -168,7 +168,6 @@
  {"id": "tianxia.tradition.spirit.candlemaker.feature.wick_of_the_self", "numbers": [2, 300], "reason": "double PB; anywhere it can be perceived"},
  {"id": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.all_eyes_open", "numbers": [10], "reason": "the Speed -10 choice of Spiritual Pressure"},
  {"id": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.hymn_of_stillness", "numbers": [2], "reason": "until the start of the next turn, counted in rounds"},
- {"id": "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.witness_note", "numbers": [10], "reason": "the Speed -10 choice of Spiritual Pressure"},
  {"id": "tianxia.tradition.spirit.dream_eater.feature.nightmare_touch", "numbers": [10], "reason": "the Speed -10 choice of Spiritual Pressure"},
  {"id": "tianxia.tradition.spirit.echo_scribe.feature.chronicle_of_the_living_soul", "numbers": [5, 60, 300, 600], "reason": "a creature it can perceive; one square; within sight; the length of the scene"},
  {"id": "tianxia.tradition.spirit.echo_step_disciple.feature.pursuit_without_distance", "numbers": [300, 600], "reason": "anywhere it can be perceived; no printed limit, or the length of the scene"},
@@ -427,7 +426,7 @@
  {"id": "tianxia.talent.death.grave_formation_bone_general_corpse_command", "numbers": [30], "reason": "climb and swim at walking Speed"},
  {"id": "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate", "numbers": [5], "reason": "5 feet: a touch or one square"},
  {"id": "tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury", "numbers": [5], "reason": "5 feet: a touch or one square"},
- {"id": "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing", "numbers": [120, 999], "reason": "no range printed; Speed 0 in the air"},
+ {"id": "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing", "numbers": [999], "reason": "Speed 0 in the air"},
  {"id": "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#the_grave_refuses_the_step", "numbers": [1000], "reason": "no printed limit"},
  {"id": "tianxia.talent.protection.sovereign_aegises_unbreakable_citadels#citadel_of_one_breath", "numbers": [1000], "reason": "no printed limit"},
  {"id": "tianxia.tradition.spirit.black_current_walker.feature.river_cut_passage", "numbers": [300], "reason": "no printed limit, or the length of the scene"},
@@ -589,5 +588,12 @@
  {"id": "tianxia.treasure.wondrous.436.frying_pan_of_the_ninth_abbot", "numbers": [5], "reason": "5 feet: the reach of the swing"},
  {"id": "tianxia.treasure.wondrous.173.sect_guardian_heaven_bell", "numbers": [52800], "reason": "the 10-mile-radius domain in feet"},
  {"id": "insight.ruin-without-hatred", "numbers": [10], "reason": "one minute = 10 rounds"},
- {"id": "tianxia.treasure.consumable.001.nine_breath_recovery_pill", "numbers": [5], "reason": "5 feet: given by hand"}
+ {"id": "tianxia.treasure.consumable.001.nine_breath_recovery_pill", "numbers": [5], "reason": "5 feet: given by hand"},
+ {"id": "tianxia.talent.poison.court_of_the_thousand_toxins_domain", "numbers": [3], "reason": "one Domain: the 3d8 of its CL 10+ entry, 02/50:103"},
+ {"id": "tianxia.subpath.qi.tea_sage_cultivator.feature.ceremony_of_honest_steam", "numbers": [12], "reason": "default Anchor AC 12 + PB, 03/00:45"},
+ {"id": "tianxia.mortal.gear.caltrops", "numbers": [15], "reason": "5.5e SRD equivalent, 01/12:21"},
+ {"id": "tianxia.mortal.gear.net", "numbers": [15], "reason": "5.5e SRD equivalent, 01/12:21"},
+ {"id": "tianxia.mortal.gear.chain", "numbers": [13, 18], "reason": "5.5e SRD equivalent, 01/12:21"},
+ {"id": "tianxia.mortal.gear.manacles", "numbers": [13], "reason": "5.5e SRD equivalent, 01/12:21"},
+ {"id": "tianxia.mortal.gear.rope", "numbers": [15], "reason": "5.5e SRD equivalent, 01/12:21"}
 ]

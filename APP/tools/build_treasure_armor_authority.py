@@ -38,6 +38,7 @@ from build_treasure_weapon_authority import (  # noqa: E402
     _entries,
     _group_name,
     _groups,
+    extra_capacity,
     sha256_bytes,
     slug,
 )
@@ -160,6 +161,7 @@ def main() -> None:
                 "opposed_keywords": [],
                 "property_name": header.group(3).strip(),
                 "property_text": header.group(4).strip(),
+                "extra_capacity": extra_capacity(header.group(4).strip()),
                 "source": row["source"],
             })
     if len(materials) != 33:

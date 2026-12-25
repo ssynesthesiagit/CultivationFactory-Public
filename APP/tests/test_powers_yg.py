@@ -63,6 +63,7 @@ def test_healing_can_be_answered():
     law = T + "daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law"
     for die, healed in [(2, False), (19, True)]:
         f = fight(law, cl=12, die=die)
+        f.me_uses("Demon Seed")
         f.foe.current_hp = 100
         run(f, f.foe, f.foe, {"type": "healing", "flat": 10})
         assert (f.foe.current_hp == 110) == healed, die

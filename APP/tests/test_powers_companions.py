@@ -39,7 +39,7 @@ def test_deep_hosting_pick_lasts_and_is_one_pick():
 
 
 def test_overrun_passes_only_the_beaten_creature():
-    name = "Overrun: Overrun (Bonus Action)"
+    name = "Overrun (Bonus Action)"
     # (my width, its width, d20s in order, passes, d20s rolled): the larger side has Advantage, the smaller Disadvantage
     for mine, theirs, dice, passes, rolled in ((1, 1, (2, 19), True, 2), (1, 1, (19, 2), False, 2),
                                                (1, 2, (10, 10, 10), None, 3), (2, 1, (10, 10, 10), None, 3)):

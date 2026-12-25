@@ -7163,7 +7163,10 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "blinded",
-        "duration": "one_round"
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        }
        }
       ],
       "effects": [

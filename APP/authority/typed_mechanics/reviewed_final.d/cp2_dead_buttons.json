@@ -646,7 +646,7 @@
        "benefits": "invisible",
        "against": "anyone",
        "applies_to": "target",
-       "duration": "until_end_of_its_next_turn"
+       "duration": "until_end_of_next_turn"
       }
      ]
     }

@@ -12,6 +12,9 @@ The pool itself is an ordinary resource. The types wait on its holder as a condi
              the unit, "$kinds" every type taken and "$different" how many different ones. ``into``: they wait under that name
              instead, for a later ``use_kept`` of it. "stays": one of the types is only named, not taken. "count": "paid":
              as many as the pool has just paid; "or": the type of a unit that has none.
+
+A damage row with ``damage_types_from``: the pool's id may have the types of the units just spent, and the type chosen is the one
+they take with them. ``alike``: every unit spent was of that one type.
 """
 from __future__ import annotations
 
@@ -27,20 +30,36 @@ def kept(engine: Any, actor: Any, pool: str) -> list[str]:
     return list(held.data["kinds"]) if held else []
 
 
-def _store(ctx: Any, pool: str, kinds: list[str]) -> None:
+def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str) -> None:
     name = pool.rsplit(".", 1)[-1]
-    held = active(ctx.engine, ctx.actor, "kept_" + name)
+    held = active(engine, actor, "kept_" + name)
     if not kinds:
         if held:
-            ctx.engine._remove_condition_instance(ctx.actor, held.instance_id, ctx.source)
+            engine._remove_condition_instance(actor, held.instance_id, source)
         return
     data = {"kinds": kinds, "label": f"{name.replace('_', ' ').title()}: "
             + ", ".join(f"{count} {kind.title()}" for kind, count in Counter(kinds).items())}
     if held:
-        ctx.engine._update_condition_data(ctx.actor, held, data, ctx.source)
+        engine._update_condition_data(actor, held, data, source)
     else:
-        ctx.engine._apply_condition(ctx.actor, CONDITION_PREFIX + "state.kept_" + name, ctx.source, ctx.actor.entity_id, expires_on=None,
-                                    data=data, unavoidable=True)
+        engine._apply_condition(actor, CONDITION_PREFIX + "state.kept_" + name, source, actor.entity_id, expires_on=None,
+                                data=data, unavoidable=True)
+
+
+def offered(engine: Any, actor: Any, effect: dict[str, Any]) -> dict[str, Any]:
+    """The damage effect with the types the units just spent allow."""
+    pool = effect["damage_types_from"]
+    counts = Counter(kept(engine, actor, pool))
+    least = sum(counts.values()) - actor.resources[pool] if effect.get("alike") else 1
+    return {**effect, "damage_types": [kind for kind, count in counts.items() if count >= least] or effect["damage_types"]}
+
+
+def spent(engine: Any, actor: Any, pool: str, kind: str, source: str) -> None:
+    """The units spent are gone: first those of the type used, then the oldest."""
+    kinds = kept(engine, actor, pool)
+    for _ in range(len(kinds) - actor.resources[pool]):
+        kinds.remove(kind if kind in kinds else kinds[0])
+    store(engine, actor, pool, kinds, source)
 
 
 def _ask(ctx: Any, kinds: list[str], count: int, prompt: str) -> list[str]:
@@ -80,11 +99,11 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
         return
     kind = _ask(ctx, kinds, 1, f"{ctx.action.display_name}: choose the damage type to keep.")[0] if len(kinds) > 1 else kinds[0]
     if row.get("into"):
-        _store(ctx, row["into"], kept(engine, ctx.actor, row["into"]) + [kind])
+        store(ctx.engine, ctx.actor, row["into"], kept(engine, ctx.actor, row["into"]) + [kind], ctx.source)
         return
     before = ctx.actor.resources[pool]
     engine._gain_resource(ctx.actor, pool, row.get("count", 1), ctx.source)
-    _store(ctx, pool, kept(engine, ctx.actor, pool) + [kind] * (ctx.actor.resources[pool] - before))
+    store(ctx.engine, ctx.actor, pool, kept(engine, ctx.actor, pool) + [kind] * (ctx.actor.resources[pool] - before), ctx.source)
 
 
 def use(ctx: Any, row: dict[str, Any]) -> None:
@@ -92,22 +111,22 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
     held = kept(ctx.engine, ctx.actor, pool)
     count = len(held) if row["count"] == "all" else len(held) - ctx.actor.resources[pool] if row["count"] == "paid" else min(row["count"], len(held))
     if row.get("stays"):
-        spent = _ask(ctx, list(dict.fromkeys(held)), 1, f"{ctx.action.display_name}: choose a damage type.")
+        taken = _ask(ctx, list(dict.fromkeys(held)), 1, f"{ctx.action.display_name}: choose a damage type.")
     elif row.get("matching"):
-        spent = [str(ctx.engine._typed_pending_damage_type).upper()] * count
+        taken = [str(ctx.engine._typed_pending_damage_type).upper()] * count
     elif len(set(held)) > 1 and count < len(held):
-        spent = _ask(ctx, held, count, f"{ctx.action.display_name}: choose what to spend.")
+        taken = _ask(ctx, held, count, f"{ctx.action.display_name}: choose what to spend.")
     else:
-        spent = held[:max(0, count)] or ([row["or"].upper()] if "or" in row else [])
+        taken = held[:max(0, count)] or ([row["or"].upper()] if "or" in row else [])
     if not row.get("stays"):
-        for kind in spent:
+        for kind in taken:
             if kind in held:
                 held.remove(kind)
-        _store(ctx, pool, held)
+        store(ctx.engine, ctx.actor, pool, held, ctx.source)
     if row.get("into"):
-        _store(ctx, row["into"], spent)
-    kinds = json.dumps([kind.lower() for kind in dict.fromkeys(spent)])
-    for kind in spent:
+        store(ctx.engine, ctx.actor, row["into"], taken, ctx.source)
+    kinds = json.dumps([kind.lower() for kind in dict.fromkeys(taken)])
+    for kind in taken:
         _run_effects_in_chain(ctx, json.loads(json.dumps(row.get("each") or []).replace("$kind", kind.lower())))
-    text = json.dumps(row.get("effects") or []).replace('"$kinds"', kinds).replace('"$different"', str(len(set(spent))))
+    text = json.dumps(row.get("effects") or []).replace('"$kinds"', kinds).replace('"$different"', str(len(set(taken))))
     _run_effects_in_chain(ctx, json.loads(text))

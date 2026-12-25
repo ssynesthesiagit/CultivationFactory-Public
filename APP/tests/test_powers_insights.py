@@ -63,6 +63,7 @@ def test_red_seal_burns_the_first_failed_save_only(owned):
 @pytest.mark.parametrize("owned", [True, False])
 def test_name_chain_answers_the_first_hit_back(owned):
     f = Fight([DEMON] + [I + "name-sealing-demon-chain"] * owned, qi=20)
+    press(f, "Demon Seed", ME)
     press(f, "Demon Mark", dice=[1, 1, 1, 4, 4, 4])
     bites = []
     for _ in range(2):

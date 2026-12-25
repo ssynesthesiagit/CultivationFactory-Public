@@ -2335,7 +2335,7 @@
          "type": "condition",
          "condition": "commanded",
          "applies_to": "target",
-         "duration": "end_of_holder_next_turn"
+         "duration": "until_end_of_next_turn"
         }
        ]
       }
@@ -2366,13 +2366,13 @@
          "type": "condition",
          "condition": "prone",
          "applies_to": "target",
-         "duration": "end_of_holder_next_turn"
+         "duration": "until_end_of_next_turn"
         },
         {
          "type": "condition",
          "condition": "commanded",
          "applies_to": "target",
-         "duration": "end_of_holder_next_turn"
+         "duration": "until_end_of_next_turn"
         }
        ]
       }
@@ -2403,7 +2403,38 @@
          "type": "condition",
          "condition": "disarmed",
          "applies_to": "target",
-         "duration": "end_of_holder_next_turn"
+         "duration": "until_end_of_next_turn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Look at Me",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_success": [
+        {
+         "type": "damage",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "damage_types": [
+          "psychic"
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ],
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "captivated",
+         "applies_to": "target",
+         "duration": "until_end_of_your_next_turn"
         }
        ]
       }

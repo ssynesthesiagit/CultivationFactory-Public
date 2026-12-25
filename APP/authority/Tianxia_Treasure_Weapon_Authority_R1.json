@@ -1853,6 +1853,7 @@
     "Metal",
     "Weapons"
    ],
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.material.refined_hundred_fold_steel",
    "name": "Refined Hundred-Fold Steel",
@@ -1874,6 +1875,7 @@
     "Earth",
     "Weight"
    ],
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.material.black_iron",
    "name": "Black Iron",
@@ -1897,6 +1899,7 @@
     "Beast",
     "Spirit"
    ],
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.material.spirit_beast_bone",
    "name": "Spirit-Beast Bone",
@@ -1921,6 +1924,7 @@
     "Wood",
     "Movement"
    ],
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.material.cloudwood",
    "name": "Cloudwood",
@@ -1946,6 +1950,7 @@
     "Spirit",
     "Sealing"
    ],
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.material.white_jade_composite",
    "name": "White Jade Composite",
@@ -1970,6 +1975,7 @@
     "Qi",
     "Weapons"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.spirit_iron",
    "name": "Spirit Iron",
@@ -1991,6 +1997,7 @@
     "Thunder",
     "Metal"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.storm_iron",
    "name": "Storm Iron",
@@ -2016,6 +2023,7 @@
     "Light",
     "Reflection"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.moon_silver",
    "name": "Moon Silver",
@@ -2041,6 +2049,7 @@
     "Yang",
     "Light"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.sun_copper",
    "name": "Sun Copper",
@@ -2068,6 +2077,7 @@
     "Flow",
     "Movement"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.river_jade",
    "name": "River Jade",
@@ -2092,6 +2102,7 @@
     "Wood",
     "Sound"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.thunderwood",
    "name": "Thunderwood",
@@ -2118,6 +2129,7 @@
     "Water",
     "Yin"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.frost_jade",
    "name": "Frost Jade",
@@ -2142,6 +2154,7 @@
     "Air",
     "Spirit"
    ],
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.material.spirit_bamboo",
    "name": "Spirit Bamboo",
@@ -2166,6 +2179,7 @@
     "Weight",
     "Suppression"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.mountain_root_jade",
    "name": "Mountain-Root Jade",
@@ -2192,6 +2206,7 @@
     "Space",
     "Metal"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.star_silver",
    "name": "Star Silver",
@@ -2217,6 +2232,7 @@
     "Force",
     "Authority"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.dragonfang_ivory",
    "name": "Dragonfang Ivory",
@@ -2238,6 +2254,7 @@
     "Soul",
     "Dark"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.ghost_iron",
    "name": "Ghost Iron",
@@ -2262,6 +2279,7 @@
     "Yang",
     "Renewal"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.phoenix_ash_steel",
    "name": "Phoenix-Ash Steel",
@@ -2287,6 +2305,7 @@
     "Sealing",
     "Reflection"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.voidglass_alloy",
    "name": "Voidglass Alloy",
@@ -2311,6 +2330,7 @@
     "Vitality",
     "Lineage"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.blood_jade",
    "name": "Blood Jade",
@@ -2335,6 +2355,7 @@
     "Water",
     "Pressure"
    ],
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.material.deepsea_cold_iron",
    "name": "Deepsea Cold Iron",
@@ -2360,6 +2381,7 @@
     "Tribulation",
     "Growth"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.tribulation_steel",
    "name": "Tribulation Steel",
@@ -2383,6 +2405,7 @@
     "Metal",
     "Wood"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.five_phase_alloy",
    "name": "Five-Phase Alloy",
@@ -2404,6 +2427,7 @@
     "Spirit",
     "Mind"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.soul_jade",
    "name": "Soul Jade",
@@ -2427,6 +2451,7 @@
     "Earth",
     "Penetration"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.heaven_splitting_stone",
    "name": "Heaven-Splitting Stone",
@@ -2451,6 +2476,7 @@
     "Space",
     "Movement"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.cloud_void_crystal",
    "name": "Cloud-Void Crystal",
@@ -2475,6 +2501,7 @@
     "Drain",
     "Dark"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.demon_heart_iron",
    "name": "Demon-Heart Iron",
@@ -2500,6 +2527,7 @@
     "Water",
     "Illusion"
    ],
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.material.mirror_sea_silver",
    "name": "Mirror-Sea Silver",
@@ -2525,6 +2553,7 @@
     "Renewal",
     "Authority"
    ],
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.material.phoenix_blood_scarlet_gold",
    "name": "Phoenix-Blood Scarlet Gold",
@@ -2551,6 +2580,7 @@
     "Inscription",
     "Growth"
    ],
+   "extra_capacity": 1,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.material.heaven_mark_violet_gold",
    "name": "Heaven-Mark Violet Gold",
@@ -2572,6 +2602,7 @@
     "Lightning",
     "Defense"
    ],
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.material.calamity_tempered_imperial_gold",
    "name": "Calamity-Tempered Imperial Gold",
@@ -2594,6 +2625,7 @@
     "Sanctuary",
     "Suppression"
    ],
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.material.immortal_tear_verdant_gold",
    "name": "Immortal-Tear Verdant Gold",
@@ -2618,6 +2650,7 @@
     "Weight",
     "Authority"
    ],
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.material.dragon_patterned_abyssal_gold",
    "name": "Dragon-Patterned Abyssal Gold",
@@ -2640,6 +2673,7 @@
     "Ascension",
     "Containment"
    ],
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.material.feathered_celestial_green_gold",
    "name": "Feathered Celestial Green Gold",
@@ -2665,6 +2699,7 @@
     "Earth",
     "Origin"
    ],
+   "extra_capacity": 0,
    "grade": "Immortal",
    "material_id": "tianxia.treasure.material.primordial_mother_weight_essence",
    "name": "Primordial Mother-Weight Essence",
@@ -2690,6 +2725,7 @@
     "Suppression",
     "Counteraction"
    ],
+   "extra_capacity": 0,
    "grade": "Immortal",
    "material_id": "tianxia.treasure.material.origin_void_copper",
    "name": "Origin-Void Copper",
@@ -2712,6 +2748,7 @@
     "Mind",
     "Comprehension"
    ],
+   "extra_capacity": 0,
    "grade": "Immortal",
    "material_id": "tianxia.treasure.material.enlightenment_tree_heartwood",
    "name": "Enlightenment Tree Heartwood",
@@ -2737,6 +2774,7 @@
     "World",
     "Formation"
    ],
+   "extra_capacity": 0,
    "grade": "Immortal",
    "material_id": "tianxia.treasure.material.world_heart_crystal",
    "name": "World-Heart Crystal",

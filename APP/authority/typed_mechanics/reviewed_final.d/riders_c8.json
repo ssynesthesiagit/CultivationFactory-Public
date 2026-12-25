@@ -2021,7 +2021,7 @@
         },
         {
          "type": "reaction_denied",
-         "expires_on": "START_OF_HOLDER_NEXT_TURN",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
          "applies_to": "target"
         }
        ],
@@ -6509,7 +6509,7 @@
        "condition": "chosen_orbit",
        "condition_label": "Chosen Bearing: Orbit, +2 AC against Reactions",
        "applies_to": "target",
-       "expires_on": "START_OF_HOLDER_NEXT_TURN"
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
     },
@@ -6698,7 +6698,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "expires_on": "START_OF_HOLDER_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ],
        "on_success": [
@@ -9130,12 +9130,12 @@
           {
            "type": "speed",
            "flat": -10,
-           "expires_on": "START_OF_HOLDER_NEXT_TURN",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "applies_to": "target"
           },
           {
            "type": "reaction_denied",
-           "expires_on": "START_OF_HOLDER_NEXT_TURN",
+           "expires_on": "START_OF_TARGET_NEXT_TURN",
            "applies_to": "target"
           }
          ],
@@ -18074,7 +18074,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "incapacitated",
-           "duration": "until_end_of_targets_next_turn"
+           "duration": "until_end_of_next_turn"
           }
          ]
         }
@@ -18107,7 +18107,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "incapacitated",
-           "duration": "until_end_of_targets_next_turn"
+           "duration": "until_end_of_next_turn"
           }
          ]
         }
@@ -26986,7 +26986,7 @@
        "mark": "Unreachable",
        "applies_to": "ally",
        "duration": {
-        "kind": "until_start_of_target_next_turn"
+        "kind": "until_start_of_its_next_turn"
        }
       },
       {
@@ -28485,7 +28485,7 @@
              "on": "its next attack roll",
              "harmful": true,
              "next": true,
-             "expires_on": "END_OF_TARGET_TURN"
+             "expires_on": "END_OF_CURRENT_TURN"
             }
            ]
           }
@@ -29344,7 +29344,7 @@
                  "on": "its next attack roll",
                  "harmful": true,
                  "next": true,
-                 "expires_on": "END_OF_TARGET_TURN"
+                 "expires_on": "END_OF_CURRENT_TURN"
                 }
                ]
               }
@@ -31019,6 +31019,19 @@
              ]
             },
             {
+             "label": "Movement: swim 30 feet",
+             "effects": [
+              {
+               "type": "state",
+               "name": "hosted_heavy",
+               "applies_to": "self",
+               "duration": "special",
+               "label": "Hosted Trait: Movement",
+               "swim_speed_ft": 30
+              }
+             ]
+            },
+            {
              "label": "Resistance to Necrotic damage",
              "effects": [
               {
@@ -32149,7 +32162,9 @@
          "mark": "Carried",
          "applies_to": "target",
          "exclusive": true,
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
         },
         {
          "type": "ongoing",
@@ -33757,7 +33772,9 @@
        "type": "mark",
        "mark": "Deed Kept",
        "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       }
      ],
      "limit": "once_per_turn"
@@ -33781,7 +33798,9 @@
        "type": "mark",
        "mark": "Deed Kept",
        "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       }
      ],
      "limit": "once_per_turn",
@@ -33808,7 +33827,9 @@
        "type": "mark",
        "mark": "Deed Kept",
        "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       }
      ],
      "limit": "once_per_turn"
@@ -33833,7 +33854,9 @@
        "type": "mark",
        "mark": "Deed Kept",
        "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       }
      ],
      "limit": "once_per_turn"
@@ -33857,7 +33880,9 @@
        "type": "mark",
        "mark": "Deed Kept",
        "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       }
      ],
      "limit": "once_per_turn",
@@ -33884,7 +33909,9 @@
        "type": "mark",
        "mark": "Deed Kept",
        "applies_to": "self",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       }
      ],
      "limit": "once_per_turn"
@@ -34341,7 +34368,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34423,7 +34452,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34507,7 +34538,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34601,7 +34634,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34671,7 +34706,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34745,7 +34782,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34825,7 +34864,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34883,7 +34924,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -34951,7 +34994,9 @@
        "type": "mark",
        "mark": "Contradicted",
        "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN"
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
       },
       {
        "type": "damage",
@@ -35092,7 +35137,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35188,7 +35235,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35284,7 +35333,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35382,7 +35433,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35480,7 +35533,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35578,7 +35633,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35692,7 +35749,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35806,7 +35865,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -35920,7 +35981,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -36020,7 +36083,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -36120,7 +36185,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -36220,7 +36287,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -37974,7 +38043,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38079,7 +38150,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38184,7 +38257,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38291,7 +38366,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38398,7 +38475,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38505,7 +38584,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38628,7 +38709,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38751,7 +38834,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38874,7 +38959,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -38983,7 +39070,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -39092,7 +39181,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -39201,7 +39292,9 @@
          "type": "mark",
          "mark": "Deed Kept",
          "applies_to": "self",
-         "expires_on": "END_OF_CURRENT_TURN"
+         "duration": {
+          "kind": "until_end_of_turn"
+         }
         }
        ],
        "on_miss": [
@@ -40236,7 +40329,7 @@
            "applies_to": "self",
            "name": "eyes_closed",
            "label": "The additional eyes are closed",
-           "expires_on": "START_OF_HOLDER_NEXT_TURN"
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
         },
@@ -42874,10 +42967,9 @@
        "type": "mark",
        "mark": "Off the Beat",
        "duration": {
-        "kind": "until_removed"
+        "kind": "until_end_of_next_turn"
        },
-       "applies_to": "target",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       "applies_to": "target"
       }
      ]
     },
@@ -42892,10 +42984,9 @@
        "type": "mark",
        "mark": "Off the Beat",
        "duration": {
-        "kind": "until_removed"
+        "kind": "until_end_of_next_turn"
        },
-       "applies_to": "target",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       "applies_to": "target"
       }
      ]
     },
@@ -43610,9 +43701,8 @@
          "type": "mark",
          "mark": "Ordered to approach",
          "duration": {
-          "kind": "until_removed"
+          "kind": "until_end_of_next_turn"
          },
-         "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "applies_to": "target"
         },
         {
@@ -43830,9 +43920,8 @@
          "type": "mark",
          "mark": "Ordered to flee",
          "duration": {
-          "kind": "until_removed"
+          "kind": "until_end_of_next_turn"
          },
-         "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "applies_to": "target"
         },
         {
@@ -44274,9 +44363,8 @@
          "type": "mark",
          "mark": "Ordered to yield",
          "duration": {
-          "kind": "until_removed"
+          "kind": "until_end_of_next_turn"
          },
-         "expires_on": "END_OF_HOLDER_NEXT_TURN",
          "applies_to": "target"
         },
         {
@@ -45868,7 +45956,9 @@
          "mark": "Court Tax",
          "applies_to": "target",
          "exclusive": true,
-         "expires_on": "END_OF_HOLDER_NEXT_TURN"
+         "duration": {
+          "kind": "until_end_of_next_turn"
+         }
         }
        ],
        "on_success": [
@@ -48261,9 +48351,8 @@
        "type": "mark",
        "mark": "Drum Heard",
        "duration": {
-        "kind": "until_removed"
+        "kind": "until_end_of_turn"
        },
-       "expires_on": "END_OF_CURRENT_TURN",
        "harmful": true,
        "applies_to": "target"
       }

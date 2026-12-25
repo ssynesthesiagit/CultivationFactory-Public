@@ -2247,7 +2247,11 @@
     "kind": "instant"
    },
    "automation_coverage": "CORE_WITH_RIDERS",
-   "use_limit": "once_per_scene"
+   "use_limit": "once_per_scene",
+   "holds": {
+    "state": "transcendent_state",
+    "limit": "once_per_scene"
+   }
   },
   "tianxia.subpath.qi.sigil_scribe.feature.stored_technique": {
    "text_sha256": "e492cb3a66c642e79443ac84e2d512aab915adefb55f0f2c32eb351078f519ff",
@@ -3839,7 +3843,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -4007,7 +4012,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4063,7 +4069,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4113,7 +4120,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4160,7 +4168,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -4328,7 +4337,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4384,7 +4394,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4434,7 +4445,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4481,7 +4493,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -4525,7 +4538,8 @@
           "rule": {
            "bars_techniques": [
             "possession"
-           ]
+           ],
+           "no_incorporeal": true
           }
          },
          "repeat_save": {
@@ -4591,7 +4605,8 @@
           "rule": {
            "bars_techniques": [
             "possession"
-           ]
+           ],
+           "no_incorporeal": true
           }
          }
         }
@@ -4653,7 +4668,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4709,7 +4725,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4759,7 +4776,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -4806,7 +4824,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -4978,7 +4997,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5034,7 +5054,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5084,7 +5105,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5131,7 +5153,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -5303,7 +5326,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5359,7 +5383,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5409,7 +5434,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5456,7 +5482,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -5624,7 +5651,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5680,7 +5708,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5730,7 +5759,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -5777,7 +5807,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -5949,7 +5980,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6005,7 +6037,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6055,7 +6088,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6102,7 +6136,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -6262,7 +6297,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6318,7 +6354,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6368,7 +6405,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6415,7 +6453,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -6557,7 +6596,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6613,7 +6653,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6663,7 +6704,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6710,7 +6752,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -6882,7 +6925,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6938,7 +6982,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -6988,7 +7033,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7035,7 +7081,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -7207,7 +7254,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7263,7 +7311,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7313,7 +7362,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7366,7 +7416,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -7449,7 +7500,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -7611,7 +7663,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7667,7 +7720,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7717,7 +7771,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -7774,7 +7829,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -7861,7 +7917,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -8031,7 +8088,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8087,7 +8145,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8137,7 +8196,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8194,7 +8254,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -8284,7 +8345,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -8460,7 +8522,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8516,7 +8579,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8566,7 +8630,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8623,7 +8688,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -8712,7 +8778,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -8886,7 +8953,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8942,7 +9010,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -8992,7 +9061,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9049,7 +9119,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -9138,7 +9209,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -9312,7 +9384,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9368,7 +9441,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9418,7 +9492,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9475,7 +9550,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -9564,7 +9640,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -9738,7 +9815,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9794,7 +9872,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9844,7 +9923,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -9901,7 +9981,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -9990,7 +10071,8 @@
             "sealed_teleport",
             "sealed_voice",
             "sealed_weapons"
-           ]
+           ],
+           "quiet": true
           },
           {
            "type": "state",
@@ -10164,7 +10246,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -10220,7 +10303,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -10270,7 +10354,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               }
              ]
             }
@@ -10328,7 +10413,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -10432,7 +10518,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -10586,7 +10673,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -10678,7 +10766,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -10868,7 +10957,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -10988,7 +11078,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -11102,7 +11193,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -11219,7 +11311,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -11314,7 +11407,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -11450,7 +11544,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -11533,7 +11628,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -11705,7 +11801,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -11825,7 +11922,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -11939,7 +12037,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -12056,7 +12155,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -12151,7 +12251,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -12287,7 +12388,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -12370,7 +12472,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -12542,7 +12645,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -12662,7 +12766,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -12776,7 +12881,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -12893,7 +12999,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -12988,7 +13095,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -13124,7 +13232,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -13207,7 +13316,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -13379,7 +13489,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -13499,7 +13610,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -13613,7 +13725,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -13730,7 +13843,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -13825,7 +13939,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -13961,7 +14076,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -14044,7 +14160,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -14216,7 +14333,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -14336,7 +14454,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -14450,7 +14569,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -14567,7 +14687,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -14668,7 +14789,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -14816,7 +14938,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -14905,7 +15028,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -15089,7 +15213,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -15209,7 +15334,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -15323,7 +15449,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -15440,7 +15567,8 @@
           "sealed_teleport",
           "sealed_voice",
           "sealed_weapons"
-         ]
+         ],
+         "quiet": true
         },
         {
          "type": "state",
@@ -15541,7 +15669,8 @@
               "sealed_teleport",
               "sealed_voice",
               "sealed_weapons"
-             ]
+             ],
+             "quiet": true
             },
             {
              "type": "state",
@@ -15689,7 +15818,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -15778,7 +15908,8 @@
                 "sealed_teleport",
                 "sealed_voice",
                 "sealed_weapons"
-               ]
+               ],
+               "quiet": true
               },
               {
                "type": "state",
@@ -15962,7 +16093,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -16082,7 +16214,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -16196,7 +16329,8 @@
                   "sealed_teleport",
                   "sealed_voice",
                   "sealed_weapons"
-                 ]
+                 ],
+                 "quiet": true
                 }
                ],
                "otherwise": [
@@ -24076,6 +24210,71 @@
    },
    "automation_coverage": "FULL",
    "options": []
+  },
+  "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum": {
+   "effects": [],
+   "holds": {},
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "model_v2"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "until_removed"
+   },
+   "automation_coverage": "FULL",
+   "text_sha256": "119798485ac6cdf544506857e4dbbf38d5d2a0e5e32f3699051fb07a06bf5418"
+  },
+  "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.split_meridian_focus": {
+   "text_sha256": "4fee3cdbb644737d355f47cb189fc0830939d95a60815e3c4a9a828d1384f39b",
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "split_meridian",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "label": "Split-Meridian: one more small technique, 1 Qi each turn",
+       "rule": {
+        "spare_concentration": {
+         "name": "Split-Meridian Focus",
+         "resource_id": "resource:core.qi",
+         "max_cost": 4,
+         "max_minutes": 1,
+         "upkeep": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "automation_coverage": "FULL"
   }
  }
 }

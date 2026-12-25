@@ -215,7 +215,7 @@
            "condition": "none",
            "distance_ft": 0,
            "on": "",
-           "duration": "until_start_of_target_next_turn",
+           "duration": "until_start_of_its_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
            "dice": {
             "count": 3,
@@ -232,7 +232,7 @@
            "condition": "smothered",
            "distance_ft": 0,
            "on": "",
-           "duration": "until_start_of_target_next_turn",
+           "duration": "until_start_of_its_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           },
@@ -284,7 +284,7 @@
            "condition": "none",
            "distance_ft": 0,
            "on": "",
-           "duration": "until_start_of_target_next_turn",
+           "duration": "until_start_of_its_next_turn",
            "evidence": "APP/authority/bible/02_aspects_of_the_dao/03_ash.md:184",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }

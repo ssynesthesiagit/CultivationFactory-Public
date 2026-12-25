@@ -133,6 +133,7 @@ def test_the_one_who_does_the_harm_pays_for_it(die, first, second):
 @pytest.mark.parametrize("die,price", [(1, 8), (20, 4)])
 def test_a_cursed_spender_pays_once(die, price):
     f = fight(T + "daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian")
+    cast(f, "Demon Seed")
     cast(f, "Black Sun Over the Dantian", die)
     for _ in range(2):
         script(f.e, [2] * 10)

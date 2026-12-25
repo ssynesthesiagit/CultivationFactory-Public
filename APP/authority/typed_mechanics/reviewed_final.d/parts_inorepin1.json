@@ -109,7 +109,8 @@
      "difficult": {
       "who": "hostile",
       "while": "law_locked_road|locking_gate"
-     }
+     },
+     "at_once": "array_load"
     },
     {
      "type": "state",
@@ -545,7 +546,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "restrained",
-         "duration": "until_end_of_target_next_turn"
+         "duration": "until_end_of_next_turn"
         },
         {
          "type": "end_effect",
@@ -853,9 +854,8 @@
        "mark": "Suppressed Current",
        "applies_to": "target",
        "duration": {
-        "kind": "until_start_of_next_turn"
-       },
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+        "kind": "until_start_of_its_next_turn"
+       }
       },
       {
        "type": "save",
@@ -1022,10 +1022,9 @@
      "once_group": "first_circuit",
      "effects": [
       {
-       "type": "speed",
+       "type": "ignore_speed_loss",
        "applies_to": "self",
-       "flat": 10,
-       "duration": "until_end_of_your_next_turn"
+       "feet": 10
       },
       {
        "type": "remove_condition",

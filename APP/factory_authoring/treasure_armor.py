@@ -22,33 +22,10 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Armor_Authority_R1.json"
-AUTHORITY_SHA256 = "70456f1fc7683e84aa71968356a1c9d9f859b29cde12cda85f5fbe70de266462"
+AUTHORITY_SHA256 = "ea9baeca1557a71b8a38f3f06c35987238c955c3b018f2411b533d841ed96db5"
 # Share of what the weapon leaves that the armour may take.
 ARMOR_BUDGET_SHARE = 0.6
 CATEGORY_ORDER = ("light", "medium", "heavy")
-# See treasure_weapons.CAPACITY_RULES_CURRENT: rules 2 adds Heaven-Mark Violet
-# Gold's "+1 enchantment capacity"; records keep their built version.
-MATERIAL_CAPACITY_BONUS = {"tianxia.treasure.armor_material.heaven_mark_violet_gold": 1}
-# The chassis penalty a material or enhancement takes away: its Strength requirement or its Disadvantage on Stealth.
-LIFTS = {"tianxia.treasure.armor_material.cloud_void_crystal": "strength",
-         "tianxia.treasure.armor_enhancement.weightless_harness": "strength",
-         "tianxia.treasure.armor_enhancement.silent_lacing": "stealth"}
-
-
-def protections(enhancement_ids: list) -> dict:
-    """"Cannot be removed, disarmed, or dropped against your will": the carried item is "protected"."""
-    return {"protected": True} if "tianxia.treasure.armor_enhancement.sure_strap_inscription" in enhancement_ids else {}
-
-
-def chassis_of(chassis: dict, material_id: str, enhancement_ids: list) -> dict:
-    """The record's chassis fields, without the penalties its parts take away."""
-    lifted = {LIFTS.get(part) for part in (material_id, *enhancement_ids)}
-    return {key: "" if key in lifted else chassis[key]
-            for key in ("item_id", "name", "armor_category", "armor_class", "strength", "stealth", "weight", "construction_tags")}
-
-
-def material_capacity_bonus(material_id: str, capacity_rules: int) -> int:
-    return MATERIAL_CAPACITY_BONUS.get(material_id, 0) if capacity_rules >= 2 else 0
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:
@@ -139,7 +116,7 @@ def _opposed(material: Mapping[str, Any], enhancement: Mapping[str, Any]) -> boo
 
 
 def enhancement_options(
-    chassis_id: str, material_id: str, grade: str, chosen_ids: Sequence[str], capacity_rules: int = 2,
+    chassis_id: str, material_id: str, grade: str, chosen_ids: Sequence[str],
 ) -> list[dict[str, Any]]:
     """Enhancements still legal for this armour and within its remaining capacity (Chapter 3C)."""
     data = authority()
@@ -147,7 +124,7 @@ def enhancement_options(
     material = _by_id("materials", "material_id")[material_id]
     enhancements = _by_id("enhancements", "enhancement_id")
     order = data["grade_order"]
-    capacity = data["grades"][grade]["enchantment_capacity"] + material_capacity_bonus(material_id, capacity_rules)
+    capacity = data["grades"][grade]["enchantment_capacity"] + material["extra_capacity"]
     remaining = capacity - sum(enhancements[value]["equivalent_bonus"] for value in chosen_ids)
     return [
         row for row in data["enhancements"]
@@ -167,7 +144,6 @@ def resolve_treasure_armor(
     chassis_id: str,
     material_id: str,
     enhancement_ids: Sequence[str],
-    capacity_rules: int = 1,
 ) -> dict[str, Any]:
     """Validate the choices and compile the final armour entry (Chapter 3A Step 5)."""
     grade_info = armor_grade(target_cl, background_id)
@@ -182,7 +158,7 @@ def resolve_treasure_armor(
         raise _invalid("An enhancement is repeated.")
     chosen: list[str] = []
     for enhancement_id in enhancement_ids:
-        if enhancement_id not in {row["enhancement_id"] for row in enhancement_options(chassis_id, material_id, grade, chosen, capacity_rules)}:
+        if enhancement_id not in {row["enhancement_id"] for row in enhancement_options(chassis_id, material_id, grade, chosen)}:
             raise _invalid("An enhancement is not legal for this armour.", enhancement_id=enhancement_id)
         chosen.append(enhancement_id)
     chassis = _by_id("chassis", "item_id")[chassis_id]
@@ -195,10 +171,10 @@ def resolve_treasure_armor(
         "name": f"{material['name']} {chassis['name']} +{refinement}",
         "grade": grade,
         "grade_label": f"{grade} Treasure",
-        "chassis": chassis_of(chassis, material_id, chosen), **protections(chosen),
+        "chassis": dict(chassis),
         "material": {key: material[key] for key in ("material_id", "name", "grade", "affinities", "property_name", "property_text")},
         "refinement_bonus": refinement,
-        "enchantment_capacity": grade_info["enchantment_capacity"] + material_capacity_bonus(material_id, capacity_rules),
+        "enchantment_capacity": grade_info["enchantment_capacity"] + material["extra_capacity"],
         "enhancements": [
             {key: row[key] for key in ("enhancement_id", "name", "equivalent_bonus", "family", "text")}
             for row in enhancements

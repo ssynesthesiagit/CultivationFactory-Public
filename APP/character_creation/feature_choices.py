@@ -17,7 +17,25 @@ from app.core import FoundryError
 @lru_cache(maxsize=1)
 def contracts():
     rows = json.loads((Path(__file__).resolve().parents[1] / "rules/feature_build_choices.json").read_text())
-    return {key: {**row, "options": rows[row["options_of"]]["options"]} if row.get("options_of") else row for key, row in rows.items()}
+    return {key: {**row, "options": rows[row["options_of"]]["options"]} if row.get("options_of")
+            else {**row, "options": _techniques(**row["options_from"])} if row.get("options_from") else row for key, row in rows.items()}
+
+
+def _techniques(realms, max_cp=None):
+    """Every technique of these realms in the Aspect chapters (one that is activated, finished, not Secret), for a choice of one to hold."""
+    from combat.borrowed_abilities import _realm
+    from combat.typed_numbers import authority_mechanics
+
+    out = []
+    for key, record in authority_mechanics().items():
+        if record.get("kind") not in ("base_ability", "talent") or not record.get("aspect_id") or record.get("coverage") != "FULL" \
+                or (record.get("activation") or {}).get("economy") not in ("action", "bonus_action", "reaction", "no_action") \
+                or "secret" in f"{record['name']} {record.get('tags')}".lower() or _realm(record) not in realms \
+                or max_cp and max((part.get("amount") or 0 for way in record.get("cost") or [] for part in way if part.get("resource") == "cp"), default=0) > max_cp:
+            continue
+        aspect = record["aspect_id"].rpartition(".")[2].replace("_", " ").title()
+        out.append({"id": key, "name": f"{aspect}: {record['name']}", "grants": {}})
+    return sorted(out, key=lambda option: option["name"])
 
 
 def fill(row, pick, grants=None):

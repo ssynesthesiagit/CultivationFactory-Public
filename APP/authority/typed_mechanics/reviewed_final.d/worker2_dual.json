@@ -384,7 +384,7 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "attack rolls against you",
-      "duration": "until_end_of_target_next_turn",
+      "duration": "until_end_of_next_turn",
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/21_dual_wielding.md:45",
       "origin": "model_v2"
      }

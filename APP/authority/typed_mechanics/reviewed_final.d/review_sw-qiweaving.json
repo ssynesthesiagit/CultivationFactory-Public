@@ -327,13 +327,19 @@
        "type": "condition",
        "condition": "blinded",
        "applies_to": "target",
-       "duration": "one_round"
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
       },
       {
        "type": "condition",
        "condition": "stunned",
        "applies_to": "target",
-       "duration": "one_round"
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
       },
       {
        "type": "mark",
@@ -438,13 +444,19 @@
          "type": "condition",
          "condition": "blinded",
          "applies_to": "target",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "condition",
          "condition": "stunned",
          "applies_to": "target",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "mark",
@@ -549,13 +561,19 @@
          "type": "condition",
          "condition": "blinded",
          "applies_to": "target",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "condition",
          "condition": "stunned",
          "applies_to": "target",
-         "duration": "one_round"
+         "duration": {
+          "kind": "rounds",
+          "amount": 1
+         }
         },
         {
          "type": "mark",
@@ -2001,7 +2019,7 @@
      "type": "speed",
      "applies_to": "target",
      "becomes": 5,
-     "duration": "until_end_of_its_next_turn"
+     "duration": "until_end_of_next_turn"
     }
    ],
    "options": null,
@@ -2150,7 +2168,7 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "frightened",
-         "duration": "until_end_of_its_next_turn"
+         "duration": "until_end_of_next_turn"
         }
        ],
        "on_success": []
@@ -2300,7 +2318,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "speech_damaged",
-           "duration": "until_end_of_its_next_turn"
+           "duration": "until_end_of_next_turn"
           }
          ]
         }

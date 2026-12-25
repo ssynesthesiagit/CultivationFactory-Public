@@ -1484,6 +1484,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.armor_material.hundred_fold_steel_plates",
    "name": "Hundred-Fold Steel Plates",
@@ -1510,6 +1511,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.armor_material.lacquered_beast_hide",
    "name": "Lacquered Beast Hide",
@@ -1536,6 +1538,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.armor_material.hundred_layer_battle_cotton",
    "name": "Hundred-Layer Battle Cotton",
@@ -1562,6 +1565,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.armor_material.rattan_bamboo_lamellae",
    "name": "Rattan-Bamboo Lamellae",
@@ -1588,6 +1592,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.armor_material.spirit_beast_bone_lamellae",
    "name": "Spirit-Beast Bone Lamellae",
@@ -1614,6 +1619,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Mortal",
    "material_id": "tianxia.treasure.armor_material.paper_lamellar_scripture_sheets",
    "name": "Paper-Lamellar Scripture Sheets",
@@ -1640,6 +1646,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.spirit_iron_lamellae",
    "name": "Spirit Iron Lamellae",
@@ -1666,6 +1673,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.cloud_silk",
    "name": "Cloud Silk",
@@ -1692,6 +1700,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.storm_iron_mesh",
    "name": "Storm Iron Mesh",
@@ -1718,6 +1727,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.moon_silver_thread",
    "name": "Moon Silver Thread",
@@ -1744,6 +1754,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.sun_copper_plates",
    "name": "Sun Copper Plates",
@@ -1770,6 +1781,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.river_jade_scales",
    "name": "River Jade Scales",
@@ -1796,6 +1808,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.frost_jade_segments",
    "name": "Frost Jade Segments",
@@ -1822,6 +1835,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Spiritual",
    "material_id": "tianxia.treasure.armor_material.spirit_beast_hide",
    "name": "Spirit-Beast Hide",
@@ -1848,6 +1862,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.mountain_root_jade_plates",
    "name": "Mountain-Root Jade Plates",
@@ -1874,6 +1889,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.dragon_scale_lamellae",
    "name": "Dragon Scale Lamellae",
@@ -1900,6 +1916,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.phoenix_ash_silk",
    "name": "Phoenix-Ash Silk",
@@ -1926,6 +1943,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.ghost_iron_mail",
    "name": "Ghost Iron Mail",
@@ -1952,6 +1970,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.voidglass_scales",
    "name": "Voidglass Scales",
@@ -1978,6 +1997,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.blood_jade_links",
    "name": "Blood Jade Links",
@@ -2005,6 +2025,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.mirror_sea_silver",
    "name": "Mirror-Sea Silver",
@@ -2031,6 +2052,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Saint",
    "material_id": "tianxia.treasure.armor_material.deepsea_cold_iron",
    "name": "Deepsea Cold Iron",
@@ -2057,6 +2079,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.armor_material.tribulation_steel",
    "name": "Tribulation Steel",
@@ -2085,6 +2108,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.armor_material.five_phase_alloy",
    "name": "Five-Phase Alloy",
@@ -2111,6 +2135,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.armor_material.soul_jade_plates",
    "name": "Soul Jade Plates",
@@ -2137,6 +2162,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.armor_material.heaven_bearing_stone",
    "name": "Heaven-Bearing Stone",
@@ -2163,6 +2189,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.armor_material.cloud_void_crystal",
    "name": "Cloud-Void Crystal",
@@ -2190,6 +2217,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Sovereign",
    "material_id": "tianxia.treasure.armor_material.world_turtle_shell",
    "name": "World-Turtle Shell",
@@ -2217,6 +2245,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.armor_material.phoenix_blood_scarlet_gold",
    "name": "Phoenix-Blood Scarlet Gold",
@@ -2244,6 +2273,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 1,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.armor_material.heaven_mark_violet_gold",
    "name": "Heaven-Mark Violet Gold",
@@ -2270,6 +2300,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.armor_material.calamity_tempered_imperial_gold",
    "name": "Calamity-Tempered Imperial Gold",
@@ -2297,6 +2328,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.armor_material.immortal_tear_verdant_gold",
    "name": "Immortal-Tear Verdant Gold",
@@ -2324,6 +2356,7 @@
     "shield"
    ],
    "compatible_profiles": "",
+   "extra_capacity": 0,
    "grade": "Imperial",
    "material_id": "tianxia.treasure.armor_material.dragon_patterned_abyssal_gold",
    "name": "Dragon-Patterned Abyssal Gold",

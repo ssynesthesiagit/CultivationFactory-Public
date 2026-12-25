@@ -110,15 +110,17 @@ def approach(engine, actor, row, target):
 
 
 def travel(engine, actor, target, source):
-    """The active origin moves to where it strikes from."""
+    """The active origin moves to where it strikes from. Whether it had to move."""
     from .gate2_engine import put_area
 
     row = record_for(engine, actor)
     if not row or not row.get('moves_ft'):
-        return
+        return False
     zone, cell = engine.state.zones[row['id']], approach(engine, actor, row, target)
-    if _xy(cell) != _xy(zone.center):
+    flies = _xy(cell) != _xy(zone.center)
+    if flies:
         put_area(engine, zone, cell, source)
+    return flies
 
 
 def here(engine, actor):

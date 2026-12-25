@@ -216,7 +216,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -237,7 +237,7 @@
              "mark": "Wound Closed",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              }
             }
            ]
@@ -256,7 +256,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -283,7 +283,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -320,7 +320,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -355,7 +355,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -437,7 +437,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -458,7 +458,7 @@
              "mark": "Wound Closed",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              }
             }
            ]
@@ -477,7 +477,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -504,7 +504,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -541,7 +541,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -576,7 +576,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -658,7 +658,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -679,7 +679,7 @@
              "mark": "Wound Closed",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              }
             }
            ]
@@ -698,7 +698,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -725,7 +725,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -762,7 +762,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -797,7 +797,7 @@
              "mark": "Sentence Delivered",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_current_turn"
+              "kind": "until_end_of_turn"
              },
              "stacking": 9
             },
@@ -1068,53 +1068,17 @@
            ]
           },
           {
-           "label": "Ruined Organ",
+           "label": "Ruined Organ: no Hit Points regained until treated",
            "effects": [
             {
-             "type": "choose_effects",
-             "name": "Ruined Organ",
-             "count": 1,
-             "options": [
-              {
-               "label": "Eyes: Blinded",
-               "effects": [
-                {
-                 "type": "condition",
-                 "condition": "blinded",
-                 "applies_to": "target",
-                 "duration": "until_removed"
-                }
-               ]
-              },
-              {
-               "label": "Ears: Deafened",
-               "effects": [
-                {
-                 "type": "condition",
-                 "condition": "deafened",
-                 "applies_to": "target",
-                 "duration": "until_removed"
-                }
-               ]
-              },
-              {
-               "label": "Throat or jaw: cannot speak",
-               "effects": [
-                {
-                 "type": "condition",
-                 "condition": "severed_jaw",
-                 "applies_to": "target",
-                 "duration": "until_removed",
-                 "condition_data": {
-                  "label": "Throat ruined: cannot speak",
-                  "rule": {
-                   "silenced": true
-                  }
-                 }
-                }
-               ]
-              }
-             ]
+             "type": "ongoing",
+             "condition": "ruined_organ",
+             "label": "Ruined Organ: regains no Hit Points until treated",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "rule": {
+              "healing_denied": true
+             }
             }
            ]
           },

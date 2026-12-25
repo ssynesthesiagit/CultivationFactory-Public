@@ -45,7 +45,7 @@
           "next": false
          },
          "on": "Opportunity Attacks",
-         "expires_on": "START_OF_HOLDER_NEXT_TURN"
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
         }
        ]
       }
@@ -2663,6 +2663,32 @@
         }
        },
        "reading": "Allies inside resist Poison damage and have Advantage on saves against Poisoned and Toxin Effects."
+      }
+     ]
+    },
+    {
+     "type": "state",
+     "name": "thousand_toxins",
+     "applies_to": "self",
+     "duration": "concentration"
+    },
+    {
+     "type": "on_event",
+     "event": "creature_save_failed",
+     "by": "any",
+     "on": "enemy",
+     "within_ft": 20,
+     "while": "thousand_toxins",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Dose Mark",
+       "applies_to": "target",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
       }
      ]
     }

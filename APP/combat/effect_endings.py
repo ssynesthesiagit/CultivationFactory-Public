@@ -925,7 +925,7 @@ BENEFIT_FIELDS = ("armor_class", "armor_class_vs_melee", "armor_class_vs_ranged"
 DEFENSE_FIELDS = tuple(field for field in BENEFIT_FIELDS if field != "speed_ft")
 _BOOKKEEPING = ("mark.", "suppressed.", "concentration_held")
 _TAKES_AWAY = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
-               "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage_against_source", "special_speeds_lost", "condition_immunity_lost", "resistance_lost", "cp_regain")
+               "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage", "no_advantage_against_source", "special_speeds_lost", "condition_immunity_lost", "resistance_lost", "cp_regain")
 
 # The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
 # ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).

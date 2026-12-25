@@ -278,7 +278,9 @@
        "type": "mark",
        "mark": "Battered",
        "applies_to": "target",
-       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
       },
       {
        "type": "choose_effects",

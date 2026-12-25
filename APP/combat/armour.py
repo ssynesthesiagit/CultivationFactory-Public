@@ -106,7 +106,13 @@ def _worn_record(kit: dict[str, Any]) -> dict[str, Any] | None:
     if isinstance(armor, dict) and isinstance(armor.get("chassis"), dict):
         category = armor["chassis"].get("armor_category")
         if category and category != "shield":
-            return dict(armor["chassis"])
+            from rule_files import rule_json
+
+            from .factory_compiler import TYPED_AUTHORITY
+            from .treasure_equipment import item_profile
+
+            profile = item_profile(armor, rule_json(TYPED_AUTHORITY)["mechanics"])
+            return {**armor["chassis"], **{key: value for key, value in profile.items() if key in armor["chassis"]}}
     items = catalog()
     for item in kit.get("items") or []:
         record = items.get(item.get("item_id")) if isinstance(item, dict) else None
