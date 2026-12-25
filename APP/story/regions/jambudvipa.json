@@ -4,7 +4,6 @@
   "native": "Jambu",
   "hanzi": "閻浮提",
   "line": "Sixty cities, nine hundred gods and nobody in charge. What you say aloud before witnesses is a wall, and people live behind it.",
-  "open": true,
   "speech": ["Jambu speech"],
   "learned": "Canal dialect",
   "sect": "Unfinished Temple",
@@ -79,6 +78,26 @@
         "fine grey ash begins to fall on the seventeenth day, and an old woman takes some of it for flour and draws a doorstep with it on the planks",
         "a fishing boat comes alongside, and a man in it holds up his arm, which is full of cuts, and waits for somebody on board to hold up theirs",
         "the sailors count the passengers at dusk and at dawn, aloud, and once they begin again from the beginning"
+      ]
+    },
+    "steppe": {
+      "title": "Go over the roof to the Northern Steppe",
+      "days": 26,
+      "fare": 400,
+      "by": "up through the cloud on foot, and then over the high passes with the Salt Riders and their yaks",
+      "work": "they led a yak each, rubbed its feet with fat and carried its pepper over the bad places",
+      "about": "It goes up. For a week it is still green, and drips, and people put on one after another the coats that are hanging in the trees. Then the Salt Riders take over, with yaks, tea and few words, and for twelve days it goes over passes on which there is only wind and flags. On the far side lies the grass, brown and gold, down to the edge of the world, and somebody always says: is that all?",
+      "sights": [
+        "in the trees below the snow line hang thousands of coats, and two sisters quarrel over a red one until they find a note in the pocket, and hang it up again",
+        "the elephants turn back at the first frost, and one of them lays her trunk on each traveller's head in turn, and lingers over one of them",
+        "a candidate who has vowed never to be silent talks for nine days, and on the pass there is no air left for it, and he smiles for the first time",
+        "the yaks stop in front of an empty place, wait as long as it takes for somebody to go by, and walk on",
+        "a rope bridge has a keeper who asks each traveller what they weigh in regrets, and lets the heavy ones go over one at a time",
+        "a small god from Banyan Market, who has been carried up in a basket, goes out at the third pass like a lamp, and lights up again on the way down, in a very bad temper",
+        "at the highest point the drivers let everybody spit once towards the Empire and once towards the sea, and then they drink tea with butter in it",
+        "somebody has died in the night, sitting, and in the morning his yak has a new red thread in the other ear and carries the pepper for two",
+        "an old woman draws a doorstep in flour before her tent flap, and the Salt Riders ride round it at a distance and talk in low voices",
+        "the first rider of the Steppe whom they meet asks how the grass is in the south, and nobody knows, and he is shaken"
       ]
     }
   },

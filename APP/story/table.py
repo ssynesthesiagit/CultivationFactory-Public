@@ -801,7 +801,7 @@ class Table:
         """Give new records their meaning, and fold old lines into a summary."""
         self._read()
         try:
-            old = [line for line in scene.lines if line["id"] <= scene.party["data"].get("ashore", 0)]  # whoever has gone over the sea has left all that behind
+            old = [line for line in scene.lines if line["id"] <= scene.party["data"].get("ashore", 0)]  # whoever has gone to another land has left all that behind
             if old or len(scene.lines) > gm.ENOUGH:
                 old = old or scene.lines[:-gm.KEEP]
                 text = models.ask(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)
