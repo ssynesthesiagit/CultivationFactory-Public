@@ -516,7 +516,7 @@ export function createScene(under, over, air, {base = "/static/scene/", catalog,
       put(k);
     });
   }
-  return {load, draw, burst, alive, moving, setAreas, setSight, setLight, moveLamps, gl,
+  return {load, draw, burst, mark: spot, alive, moving, setAreas, setSight, setLight, moveLamps, gl,
     shiftArea: (id, shift) => { const a = kept.get(id)?.row; if (a) a.shift = shift; },
     setThings, wipe() { if (map) wipe(map); stood = null; },   // another fight: no marks, and nothing slides into place
     setCreatures: rows => { creatures = rows; },   // [x, y, radius] of who stands below the crowns and roofs

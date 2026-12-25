@@ -10,13 +10,13 @@ import random
 
 from ..tabletop import _slug
 from .check import mend
-from . import built, nature, works
+from . import built, nature, squares, works
 from .plan import dice
 from .site import DATA, Site
 from .smash import smashable
 
-LAYOUTS = {name: getattr(kind, name) for kind, names in ((nature, "wild rock cave isles"), (built, "town compound rooms deck hall fortress camp"),
-                                                               (works, "tiers stage canals aisles ledges floors")) for name in names.split()}
+LAYOUTS = {name: getattr(kind, name) for kind, names in ((nature, "wild rock cave isles"), (built, "town market compound rooms deck hall fortress camp"),
+                                                               (works, "tiers stage canals aisles ledges floors basin"), (squares, "ranks khan")) for name in names.split()}
 
 
 def make_map(plan: dict, seed: int) -> dict:

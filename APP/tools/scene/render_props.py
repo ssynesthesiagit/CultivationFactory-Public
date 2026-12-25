@@ -13,7 +13,7 @@ from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import models_trades as models
+import models_traces as models
 
 DL, OUT, *ONLY = sys.argv[sys.argv.index("--") + 1:]
 DL, OUT = Path(DL), Path(OUT)

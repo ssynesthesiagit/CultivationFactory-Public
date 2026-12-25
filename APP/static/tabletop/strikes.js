@@ -45,3 +45,18 @@ export function strikes(events, at) {
     }
   };
 }
+
+// What a fight has left on the ground so far, for a page that opens it later: the pictures of its blows that leave a mark, each where its creatures
+// stood at that moment. events: the whole log; at: as above, where they are now.
+export function traces(events, at) {
+  const stood = new Map(), walks = row => row.event_type === "MOVEMENT_COMMITTED" && row.raw?.payload?.path;
+  for (const row of events) if (walks(row) && !stood.has(row.actor_id)) stood.set(row.actor_id, walks(row)[0]);
+  const pictures = strikes(events, id => {
+    const now = at(id), then = stood.get(id), shift = now && (now.size - 1) / 2;
+    return now && then ? {...now, x: then.x + shift, y: then.y + shift} : now;
+  });
+  return events.flatMap(row => {
+    if (walks(row)) stood.set(row.actor_id, row.raw.payload.destination || walks(row).at(-1));
+    return pictures(row).filter(picture => picture.mark);
+  });
+}

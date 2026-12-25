@@ -249,11 +249,11 @@
    "shape": "line",
    "points": [
     [
-     49.5,
+     44.5,
      1.5
     ],
     [
-     56.5,
+     50.5,
      1.5
     ]
    ],
@@ -269,11 +269,11 @@
    "shape": "line",
    "points": [
     [
-     49.5,
+     44.5,
      6.5
     ],
     [
-     56.5,
+     50.5,
      6.5
     ]
    ],
@@ -289,11 +289,11 @@
    "shape": "line",
    "points": [
     [
-     49.5,
+     44.5,
      1.5
     ],
     [
-     49.5,
+     44.5,
      6.5
     ]
    ],
@@ -309,11 +309,11 @@
    "shape": "line",
    "points": [
     [
-     56.5,
+     50.5,
      1.5
     ],
     [
-     56.5,
+     50.5,
      6.5
     ]
    ],
@@ -405,6 +405,86 @@
    "height_ft": 10
   },
   {
+   "id": "wall-17",
+   "shape": "line",
+   "points": [
+    [
+     51.5,
+     1.5
+    ],
+    [
+     58.5,
+     1.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "castle_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-18",
+   "shape": "line",
+   "points": [
+    [
+     51.5,
+     7.5
+    ],
+    [
+     58.5,
+     7.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "castle_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-19",
+   "shape": "line",
+   "points": [
+    [
+     51.5,
+     1.5
+    ],
+    [
+     51.5,
+     7.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "castle_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
+   "id": "wall-20",
+   "shape": "line",
+   "points": [
+    [
+     58.5,
+     1.5
+    ],
+    [
+     58.5,
+     7.5
+    ]
+   ],
+   "filled": false,
+   "blocks": "sight_and_movement",
+   "look": "castle_wall",
+   "sight_class": "wall",
+   "occluder": "cell",
+   "height_ft": 10
+  },
+  {
    "id": "prop-7",
    "shape": "circle",
    "points": [
@@ -425,16 +505,16 @@
    "height_ft": 8
   },
   {
-   "id": "prop-61",
+   "id": "prop-62",
    "shape": "circle",
    "points": [
     [
-     4.45,
-     33.74
+     4.86,
+     14.83
     ],
     [
-     6.45,
-     33.74
+     6.78,
+     14.83
     ]
    ],
    "filled": true,
@@ -445,16 +525,116 @@
    "height_ft": 8
   },
   {
-   "id": "prop-112",
+   "id": "prop-63",
    "shape": "circle",
    "points": [
     [
-     53.23,
-     1.98
+     2.28,
+     13.35
     ],
     [
-     53.88,
-     1.98
+     4.38,
+     13.35
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 9
+  },
+  {
+   "id": "prop-71",
+   "shape": "circle",
+   "points": [
+    [
+     4.64,
+     10.78
+    ],
+    [
+     6.56,
+     10.78
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "id": "prop-107",
+   "shape": "circle",
+   "points": [
+    [
+     46.83,
+     6.03
+    ],
+    [
+     47.48,
+     6.03
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 7
+  },
+  {
+   "id": "prop-127",
+   "shape": "circle",
+   "points": [
+    [
+     55.77,
+     2.19
+    ],
+    [
+     56.57,
+     2.19
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 7
+  },
+  {
+   "id": "prop-130",
+   "shape": "circle",
+   "points": [
+    [
+     53.41,
+     6.8
+    ],
+    [
+     54.21,
+     6.8
+    ]
+   ],
+   "filled": true,
+   "blocks": "sight_and_movement",
+   "from_props": true,
+   "sight_class": "object",
+   "occluder": "centerline",
+   "height_ft": 7
+  },
+  {
+   "id": "prop-133",
+   "shape": "circle",
+   "points": [
+    [
+     53.96,
+     2.19
+    ],
+    [
+     54.76,
+     2.19
     ]
    ],
    "filled": true,
@@ -467,134 +647,14 @@
  ],
  "trees": [
   {
-   "x": 36,
-   "y": 8,
-   "size": 1,
-   "seed": 1,
-   "look": "dead_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 28
-  },
-  {
-   "x": 4,
-   "y": 30,
+   "x": 22,
+   "y": 24,
    "size": 1,
    "seed": 1,
    "look": "windswept",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 10
-  },
-  {
-   "x": 20,
-   "y": 2,
-   "size": 1,
-   "seed": 1,
-   "look": "pine",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 38
-  },
-  {
-   "x": 59,
-   "y": 33,
-   "size": 1,
-   "seed": 1,
-   "look": "dead_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 28
-  },
-  {
-   "x": 6,
-   "y": 35,
-   "size": 1,
-   "seed": 1,
-   "look": "dead_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 27
-  },
-  {
-   "x": 53,
-   "y": 35,
-   "size": 1,
-   "seed": 1,
-   "look": "pine",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 40
-  },
-  {
-   "x": 4,
-   "y": 16,
-   "size": 1,
-   "seed": 1,
-   "look": "dead_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 28
-  },
-  {
-   "x": 6,
-   "y": 38,
-   "size": 1,
-   "seed": 1,
-   "look": "windswept",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 10
-  },
-  {
-   "x": 56,
-   "y": 32,
-   "size": 1,
-   "seed": 1,
-   "look": "pine",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 34
-  },
-  {
-   "x": 15,
-   "y": 25,
-   "size": 1,
-   "seed": 1,
-   "look": "pine",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 40
-  },
-  {
-   "x": 33,
-   "y": 0,
-   "size": 1,
-   "seed": 1,
-   "look": "dead_tree",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 30
-  },
-  {
-   "x": 48,
-   "y": 17,
-   "size": 1,
-   "seed": 1,
-   "look": "windswept",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 9
-  },
-  {
-   "x": 27,
-   "y": 25,
-   "size": 1,
-   "seed": 1,
-   "look": "pine",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 34
+   "height_ft": 8
   },
   {
    "x": 0,
@@ -607,48 +667,8 @@
    "height_ft": 38
   },
   {
-   "x": 12,
-   "y": 35,
-   "size": 1,
-   "seed": 1,
-   "look": "windswept",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 9
-  },
-  {
-   "x": 0,
-   "y": 12,
-   "size": 1,
-   "seed": 1,
-   "look": "windswept",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 8
-  },
-  {
-   "x": 21,
-   "y": 37,
-   "size": 1,
-   "seed": 1,
-   "look": "pine",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 39
-  },
-  {
-   "x": 49,
-   "y": 30,
-   "size": 1,
-   "seed": 1,
-   "look": "windswept",
-   "from_props": true,
-   "occluder": "centerline",
-   "height_ft": 9
-  },
-  {
-   "x": 12,
-   "y": 5,
+   "x": 36,
+   "y": 2,
    "size": 1,
    "seed": 1,
    "look": "pine",
@@ -657,28 +677,108 @@
    "height_ft": 37
   },
   {
-   "x": 57,
-   "y": 8,
+   "x": 58,
+   "y": 30,
    "size": 1,
    "seed": 1,
    "look": "pine",
    "from_props": true,
    "occluder": "centerline",
-   "height_ft": 38
+   "height_ft": 32
   },
   {
-   "x": 38,
-   "y": 39,
+   "x": 34,
+   "y": 8,
    "size": 1,
    "seed": 1,
-   "look": "pine",
+   "look": "dead_tree",
    "from_props": true,
    "occluder": "centerline",
    "height_ft": 28
   },
   {
-   "x": 17,
-   "y": 18,
+   "x": 5,
+   "y": 31,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 10
+  },
+  {
+   "x": 2,
+   "y": 16,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "x": 31,
+   "y": 38,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 10
+  },
+  {
+   "x": 26,
+   "y": 26,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 9
+  },
+  {
+   "x": 59,
+   "y": 34,
+   "size": 1,
+   "seed": 1,
+   "look": "dead_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 28
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 8
+  },
+  {
+   "x": 38,
+   "y": 9,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 33
+  },
+  {
+   "x": 6,
+   "y": 37,
+   "size": 1,
+   "seed": 1,
+   "look": "dead_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 24
+  },
+  {
+   "x": 22,
+   "y": 3,
    "size": 1,
    "seed": 1,
    "look": "pine",
@@ -695,6 +795,206 @@
    "from_props": true,
    "occluder": "centerline",
    "height_ft": 36
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "size": 1,
+   "seed": 1,
+   "look": "dead_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 32,
+   "y": 13,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 36
+  },
+  {
+   "x": 6,
+   "y": 15,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 11
+  },
+  {
+   "x": 13,
+   "y": 18,
+   "size": 1,
+   "seed": 1,
+   "look": "dead_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 24
+  },
+  {
+   "x": 55,
+   "y": 28,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 10
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 30
+  },
+  {
+   "x": 13,
+   "y": 14,
+   "size": 1,
+   "seed": 1,
+   "look": "dead_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 29
+  },
+  {
+   "x": 46,
+   "y": 18,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 36
+  },
+  {
+   "x": 26,
+   "y": 39,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 10
+  },
+  {
+   "x": 44,
+   "y": 15,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 35
+  },
+  {
+   "x": 45,
+   "y": 7,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 37
+  },
+  {
+   "x": 0,
+   "y": 33,
+   "size": 1,
+   "seed": 1,
+   "look": "windswept",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 9
+  },
+  {
+   "x": 44,
+   "y": 25,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 39
+  },
+  {
+   "x": 23,
+   "y": 0,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 40
+  },
+  {
+   "x": 54,
+   "y": 34,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 35
+  },
+  {
+   "x": 40,
+   "y": 26,
+   "size": 1,
+   "seed": 1,
+   "look": "dead_tree",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 28
+  },
+  {
+   "x": 51,
+   "y": 29,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 30
+  },
+  {
+   "x": 40,
+   "y": 39,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 34
+  },
+  {
+   "x": 42,
+   "y": 0,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 36
+  },
+  {
+   "x": 48,
+   "y": 9,
+   "size": 1,
+   "seed": 1,
+   "look": "pine",
+   "from_props": true,
+   "occluder": "centerline",
+   "height_ft": 37
   }
  ],
  "props": [
@@ -1123,7 +1423,15 @@
    "variant": 0
   },
   {
-   "id": "fallen_banner",
+   "id": "barricade",
+   "x": 7.75,
+   "y": 33.14,
+   "rot": 348,
+   "scale": 1.03,
+   "variant": 0
+  },
+  {
+   "id": "lying_sword",
    "x": 7.81,
    "y": 36.2,
    "rot": 204,
@@ -1131,497 +1439,457 @@
    "variant": 0
   },
   {
-   "id": "arrows",
-   "x": 9.33,
-   "y": 33.69,
-   "rot": 197,
-   "scale": 0.87,
-   "variant": 0
+   "id": "lying_sword",
+   "x": 10.1,
+   "y": 33.1,
+   "rot": 125,
+   "scale": 1.06,
+   "variant": 1
   },
   {
-   "id": "fallen_banner",
-   "x": 6.2,
-   "y": 32.19,
-   "rot": 108,
-   "scale": 0.97,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 8.42,
-   "y": 31.97,
-   "rot": 301,
-   "scale": 1.04,
+   "id": "broken_weapons",
+   "x": 5.41,
+   "y": 34.18,
+   "rot": 96,
+   "scale": 1.06,
    "variant": 0
   },
   {
    "id": "lying_sword",
-   "x": 8.57,
-   "y": 31.13,
-   "rot": 247,
-   "scale": 0.97,
+   "x": 6.72,
+   "y": 35.2,
+   "rot": 258,
+   "scale": 0.99,
+   "variant": 1
+  },
+  {
+   "id": "fallen_banner",
+   "x": 6.86,
+   "y": 35.92,
+   "rot": 359,
+   "scale": 0.98,
    "variant": 0
   },
   {
-   "id": "arrows",
-   "x": 9.42,
-   "y": 33.63,
-   "rot": 69,
-   "scale": 0.99,
+   "id": "broken_weapons",
+   "x": 6.5,
+   "y": 32.58,
+   "rot": 22,
+   "scale": 0.95,
    "variant": 0
   },
   {
    "id": "fire_pit",
-   "x": 5.16,
-   "y": 31.89,
-   "rot": 31,
+   "x": 2.77,
+   "y": 15.28,
+   "rot": 13,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "tent",
-   "x": 4.45,
-   "y": 33.74,
-   "rot": 359,
-   "scale": 1.0,
-   "variant": 1
+   "x": 4.86,
+   "y": 14.83,
+   "rot": 241,
+   "scale": 0.96,
+   "variant": 2
   },
   {
-   "id": "wolf_pelt",
-   "x": 3.99,
-   "y": 29.67,
-   "rot": 247,
-   "scale": 0.91,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 6.2,
-   "y": 31.5,
-   "rot": 312,
-   "scale": 0.97,
-   "variant": 4
-  },
-  {
-   "id": "wolf_pelt",
-   "x": 7.16,
-   "y": 30.34,
-   "rot": 90,
-   "scale": 0.91,
+   "id": "tent",
+   "x": 2.28,
+   "y": 13.35,
+   "rot": 234,
+   "scale": 1.05,
    "variant": 0
   },
   {
    "id": "sacks",
-   "x": 4.45,
-   "y": 31.12,
-   "rot": 300,
-   "scale": 0.93,
+   "x": 3.96,
+   "y": 16.19,
+   "rot": 219,
+   "scale": 0.88,
    "variant": 0
+  },
+  {
+   "id": "travel_packs",
+   "x": 0.45,
+   "y": 15.81,
+   "rot": 1,
+   "scale": 0.91,
+   "variant": 1
   },
   {
    "id": "firewood",
-   "x": 2.42,
-   "y": 31.84,
-   "rot": 160,
-   "scale": 1.04,
+   "x": 1.06,
+   "y": 15.23,
+   "rot": 26,
+   "scale": 1.08,
    "variant": 0
   },
   {
-   "id": "barrel",
-   "x": 3.6,
-   "y": 32.21,
+   "id": "bedroll",
+   "x": 4.92,
+   "y": 17.04,
    "rot": 83,
-   "scale": 1.05,
-   "variant": 3
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "cushion",
+   "x": 0.89,
+   "y": 14.4,
+   "rot": 92,
+   "scale": 0.99,
+   "variant": 2
+  },
+  {
+   "id": "straw_mat",
+   "x": 1.8,
+   "y": 16.3,
+   "rot": 33,
+   "scale": 1.04,
+   "variant": 1
+  },
+  {
+   "id": "fire_pit",
+   "x": 3.44,
+   "y": 9.48,
+   "rot": 211,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "tent",
+   "x": 4.64,
+   "y": 10.78,
+   "rot": 158,
+   "scale": 0.96,
+   "variant": 1
   },
   {
    "id": "cook_pot",
-   "x": 5.31,
-   "y": 29.7,
-   "rot": 301,
-   "scale": 1.1,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 6.3,
-   "y": 30.23,
-   "rot": 246,
-   "scale": 0.97,
-   "variant": 1
-  },
-  {
-   "id": "wolf_pelt",
-   "x": 3.22,
-   "y": 30.36,
-   "rot": 0,
-   "scale": 1.09,
-   "variant": 0
-  },
-  {
-   "id": "burnt_wagon",
-   "x": 3.53,
-   "y": 7.46,
-   "rot": 125,
-   "scale": 0.99,
-   "variant": 1
-  },
-  {
-   "id": "barricade",
-   "x": 1.65,
-   "y": 6.8,
-   "rot": 194,
-   "scale": 0.96,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 2.7,
-   "y": 3.64,
-   "rot": 206,
-   "scale": 0.91,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 4.05,
-   "y": 4.47,
-   "rot": 196,
-   "scale": 0.87,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 2.44,
-   "y": 5.18,
-   "rot": 135,
-   "scale": 1.03,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 2.73,
-   "y": 3.8,
-   "rot": 29,
-   "scale": 1.04,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 1.15,
-   "y": 4.38,
-   "rot": 217,
-   "scale": 1.08,
-   "variant": 0
-  },
-  {
-   "id": "fire_pit",
-   "x": 4.61,
-   "y": 13.59,
-   "rot": 266,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "wolf_pelt",
-   "x": 6.06,
-   "y": 15.0,
-   "rot": 305,
-   "scale": 1.06,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 5.96,
-   "y": 12.03,
-   "rot": 49,
-   "scale": 1.08,
-   "variant": 0
-  },
-  {
-   "id": "sacks",
-   "x": 3.19,
-   "y": 15.86,
-   "rot": 248,
-   "scale": 0.88,
-   "variant": 3
-  },
-  {
-   "id": "sacks",
-   "x": 6.43,
-   "y": 13.3,
-   "rot": 133,
-   "scale": 0.99,
-   "variant": 1
-  },
-  {
-   "id": "barricade",
-   "x": 9.71,
-   "y": 3.6,
-   "rot": 95,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 9.24,
-   "y": 1.43,
-   "rot": 199,
-   "scale": 0.9,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 11.33,
-   "y": 2.99,
-   "rot": 44,
-   "scale": 0.93,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 11.67,
-   "y": 5.4,
-   "rot": 193,
-   "scale": 1.03,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 7.11,
-   "y": 3.28,
-   "rot": 44,
-   "scale": 1.06,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 9.55,
-   "y": 5.62,
-   "rot": 309,
-   "scale": 0.85,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 9.97,
-   "y": 2.28,
-   "rot": 34,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "fire_pit",
-   "x": 7.23,
-   "y": 28.4,
-   "rot": 346,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 5.51,
-   "y": 27.86,
-   "rot": 152,
-   "scale": 1.1,
-   "variant": 3
-  },
-  {
-   "id": "crate",
-   "x": 8.04,
-   "y": 28.56,
-   "rot": 346,
-   "scale": 1.01,
-   "variant": 2
-  },
-  {
-   "id": "sacks",
-   "x": 7.59,
-   "y": 26.62,
-   "rot": 177,
-   "scale": 1.07,
-   "variant": 2
-  },
-  {
-   "id": "sacks",
-   "x": 9.71,
-   "y": 29.04,
+   "x": 2.36,
+   "y": 10.6,
    "rot": 293,
    "scale": 0.97,
    "variant": 1
   },
   {
-   "id": "sacks",
-   "x": 9.96,
-   "y": 28.09,
-   "rot": 285,
-   "scale": 0.95,
-   "variant": 3
-  },
-  {
-   "id": "firewood",
-   "x": 4.81,
-   "y": 28.82,
-   "rot": 136,
-   "scale": 1.07,
+   "id": "bedroll",
+   "x": 5.47,
+   "y": 8.28,
+   "rot": 286,
+   "scale": 1.02,
    "variant": 1
   },
   {
    "id": "sacks",
-   "x": 6.34,
-   "y": 27.11,
-   "rot": 271,
+   "x": 1.74,
+   "y": 7.59,
+   "rot": 249,
+   "scale": 1.01,
+   "variant": 3
+  },
+  {
+   "id": "barrel",
+   "x": 3.31,
+   "y": 7.05,
+   "rot": 10,
    "scale": 0.94,
    "variant": 0
   },
   {
-   "id": "wolf_pelt",
-   "x": 8.29,
-   "y": 25.88,
-   "rot": 180,
-   "scale": 0.87,
+   "id": "sacks",
+   "x": 3.46,
+   "y": 12.14,
+   "rot": 34,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "travel_packs",
+   "x": 4.51,
+   "y": 6.9,
+   "rot": 326,
+   "scale": 0.88,
    "variant": 0
   },
   {
-   "id": "cushion",
-   "x": 5.76,
-   "y": 26.1,
+   "id": "barricade",
+   "x": 11.58,
+   "y": 36.75,
+   "rot": 178,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "burnt_wagon",
+   "x": 12.76,
+   "y": 36.18,
+   "rot": 225,
+   "scale": 0.98,
+   "variant": 1
+  },
+  {
+   "id": "lying_sword",
+   "x": 10.47,
+   "y": 36.99,
    "rot": 236,
+   "scale": 1.08,
+   "variant": 1
+  },
+  {
+   "id": "lying_sword",
+   "x": 10.64,
+   "y": 37.6,
+   "rot": 17,
+   "scale": 1.1,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 9.58,
+   "y": 32.69,
+   "rot": 124,
+   "scale": 0.96,
+   "variant": 1
+  },
+  {
+   "id": "broken_weapons",
+   "x": 9.53,
+   "y": 37.33,
+   "rot": 248,
+   "scale": 0.88,
+   "variant": 0
+  },
+  {
+   "id": "ground_crack",
+   "x": 13.44,
+   "y": 34.45,
+   "rot": 263,
+   "scale": 0.85,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 9.0,
+   "y": 34.47,
+   "rot": 124,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "lying_sword",
+   "x": 9.81,
+   "y": 35.02,
+   "rot": 267,
+   "scale": 1.01,
+   "variant": 0
+  },
+  {
+   "id": "lying_sword",
+   "x": 9.69,
+   "y": 37.23,
+   "rot": 78,
+   "scale": 0.91,
+   "variant": 0
+  },
+  {
+   "id": "fire_pit",
+   "x": 6.37,
+   "y": 7.71,
+   "rot": 236,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "covered_goods",
+   "x": 7.53,
+   "y": 8.95,
+   "rot": 145,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "covered_goods",
+   "x": 6.39,
+   "y": 6.35,
+   "rot": 229,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "sacks",
+   "x": 5.44,
+   "y": 9.05,
+   "rot": 20,
+   "scale": 1.09,
+   "variant": 1
+  },
+  {
+   "id": "barrel",
+   "x": 8.3,
+   "y": 7.7,
+   "rot": 120,
    "scale": 0.99,
    "variant": 2
   },
   {
+   "id": "cushion",
+   "x": 5.12,
+   "y": 7.27,
+   "rot": 292,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cook_pot",
+   "x": 8.3,
+   "y": 5.97,
+   "rot": 36,
+   "scale": 0.91,
+   "variant": 0
+  },
+  {
+   "id": "cushion",
+   "x": 6.46,
+   "y": 10.2,
+   "rot": 82,
+   "scale": 0.92,
+   "variant": 1
+  },
+  {
    "id": "long_dining_table",
-   "x": 53.49,
-   "y": 4.15,
+   "x": 47.17,
+   "y": 4.06,
    "rot": 90,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "stool",
-   "x": 53.49,
-   "y": 5.15,
-   "rot": 25,
+   "x": 47.17,
+   "y": 5.06,
+   "rot": 47,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "stool",
-   "x": 54.59,
-   "y": 4.15,
-   "rot": 111,
+   "x": 48.27,
+   "y": 4.06,
+   "rot": 219,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "stool",
-   "x": 53.49,
-   "y": 3.15,
-   "rot": 356,
+   "x": 46.07,
+   "y": 4.06,
+   "rot": 358,
    "scale": 1.0,
    "variant": 0
   },
   {
-   "id": "sacks",
-   "x": 55.77,
+   "id": "cabbage_basket",
+   "x": 45.2,
    "y": 5.8,
    "rot": 0,
    "scale": 0.95,
    "variant": 0
   },
   {
-   "id": "steamers",
-   "x": 50.2,
-   "y": 5.76,
+   "id": "firewood",
+   "x": 45.2,
+   "y": 2.23,
    "rot": 0,
    "scale": 0.95,
-   "variant": 0
+   "variant": 1
   },
   {
-   "id": "cabbage_basket",
-   "x": 50.2,
+   "id": "sacks",
+   "x": 49.77,
+   "y": 5.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "chopping_block",
+   "x": 49.8,
    "y": 2.2,
    "rot": 0,
    "scale": 0.95,
    "variant": 0
   },
   {
-   "id": "firewood",
-   "x": 55.8,
-   "y": 2.23,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 0
-  },
-  {
    "id": "clay_oven",
-   "x": 55.05,
-   "y": 5.66,
-   "rot": 178,
+   "x": 45.34,
+   "y": 5.18,
+   "rot": 268,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "meat_rack",
-   "x": 55.95,
-   "y": 4.06,
-   "rot": 88,
+   "x": 49.95,
+   "y": 4.63,
+   "rot": 89,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "noodle_kitchen",
-   "x": 54.98,
+   "x": 48.17,
    "y": 2.06,
-   "rot": 359,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "dumpling_kitchen",
-   "x": 50.06,
-   "y": 4.02,
-   "rot": 269,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "high_cabinet",
-   "x": 53.23,
-   "y": 1.98,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "clay_oven",
-   "x": 51.41,
-   "y": 2.34,
    "rot": 358,
    "scale": 1.0,
    "variant": 0
   },
   {
+   "id": "high_cabinet",
+   "x": 46.83,
+   "y": 6.03,
+   "rot": 181,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "clay_oven",
+   "x": 46.25,
+   "y": 2.34,
+   "rot": 2,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "spilled_grain",
+   "x": 49.38,
+   "y": 5.01,
+   "rot": 279,
+   "scale": 0.94,
+   "variant": 1
+  },
+  {
+   "id": "broken_pots",
+   "x": 47.82,
+   "y": 2.94,
+   "rot": 50,
+   "scale": 0.81,
+   "variant": 0
+  },
+  {
    "id": "anvil",
-   "x": 47.51,
-   "y": 35.27,
+   "x": 47.33,
+   "y": 35.56,
    "rot": 90,
    "scale": 1.0,
    "variant": 0
   },
   {
-   "id": "firewood",
-   "x": 50.8,
-   "y": 37.77,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 1
-  },
-  {
    "id": "grindstone",
    "x": 44.2,
-   "y": 33.26,
+   "y": 37.74,
    "rot": 0,
    "scale": 0.95,
    "variant": 0
@@ -1629,64 +1897,72 @@
   {
    "id": "barrel",
    "x": 50.8,
+   "y": 37.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 1
+  },
+  {
+   "id": "ingots",
+   "x": 44.2,
+   "y": 33.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "sacks",
+   "x": 50.77,
    "y": 33.2,
    "rot": 0,
    "scale": 0.95,
    "variant": 2
   },
   {
-   "id": "sacks",
-   "x": 44.23,
-   "y": 37.8,
-   "rot": 0,
-   "scale": 0.95,
-   "variant": 2
-  },
-  {
    "id": "forge",
-   "x": 49.44,
+   "x": 48.27,
    "y": 37.76,
-   "rot": 179,
+   "rot": 182,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "workbench",
-   "x": 50.95,
-   "y": 35.86,
-   "rot": 92,
+   "x": 49.36,
+   "y": 33.05,
+   "rot": 2,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "forge_chimney",
    "x": 44.35,
-   "y": 35.52,
-   "rot": 271,
+   "y": 35.14,
+   "rot": 268,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "weapon_rack",
-   "x": 44.97,
+   "x": 45.09,
    "y": 37.84,
-   "rot": 182,
+   "rot": 180,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "forge",
    "x": 50.76,
-   "y": 34.36,
-   "rot": 91,
+   "y": 36.18,
+   "rot": 92,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "workbench",
-   "x": 48.05,
+   "x": 45.08,
    "y": 33.05,
-   "rot": 359,
+   "rot": 1,
    "scale": 1.0,
    "variant": 0
   },
@@ -1699,6 +1975,142 @@
    "variant": 0
   },
   {
+   "id": "great_jar",
+   "x": 57.8,
+   "y": 6.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "sacks",
+   "x": 52.23,
+   "y": 6.8,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "barrel",
+   "x": 57.8,
+   "y": 2.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "crate",
+   "x": 52.23,
+   "y": 2.2,
+   "rot": 0,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "crate_stack",
+   "x": 55.77,
+   "y": 2.19,
+   "rot": 359,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "barrel_stack",
+   "x": 57.92,
+   "y": 3.86,
+   "rot": 89,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cargo_bales",
+   "x": 52.38,
+   "y": 3.79,
+   "rot": 268,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "crate_stack",
+   "x": 53.41,
+   "y": 6.8,
+   "rot": 180,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "sacks",
+   "x": 52.17,
+   "y": 4.91,
+   "rot": 272,
+   "scale": 1.0,
+   "variant": 1
+  },
+  {
+   "id": "crate",
+   "x": 56.43,
+   "y": 7.01,
+   "rot": 182,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "crate_stack",
+   "x": 53.96,
+   "y": 2.19,
+   "rot": 358,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "crate",
+   "x": 53.76,
+   "y": 5.45,
+   "rot": 139,
+   "scale": 0.81,
+   "variant": 4
+  },
+  {
+   "id": "barrel",
+   "x": 53.14,
+   "y": 5.01,
+   "rot": 113,
+   "scale": 0.89,
+   "variant": 0
+  },
+  {
+   "id": "barrel",
+   "x": 54.34,
+   "y": 3.15,
+   "rot": 19,
+   "scale": 0.92,
+   "variant": 2
+  },
+  {
+   "id": "sacks",
+   "x": 57.2,
+   "y": 5.84,
+   "rot": 48,
+   "scale": 0.94,
+   "variant": 2
+  },
+  {
+   "id": "sacks",
+   "x": 57.09,
+   "y": 3.4,
+   "rot": 333,
+   "scale": 0.89,
+   "variant": 3
+  },
+  {
+   "id": "rope",
+   "x": 53.73,
+   "y": 4.17,
+   "rot": 118,
+   "scale": 0.99,
+   "variant": 0
+  },
+  {
    "id": "ballista",
    "x": 33.46,
    "y": 12.0,
@@ -1707,35 +2119,35 @@
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 32.44,
-   "y": 13.29,
+   "id": "barrel",
+   "x": 34.21,
+   "y": 10.65,
    "rot": 17,
    "scale": 1.09,
-   "variant": 4
+   "variant": 1
+  },
+  {
+   "id": "arrows",
+   "x": 34.88,
+   "y": 13.33,
+   "rot": 180,
+   "scale": 1.08,
+   "variant": 0
   },
   {
    "id": "crate",
-   "x": 34.84,
-   "y": 11.79,
-   "rot": 209,
-   "scale": 0.87,
+   "x": 31.6,
+   "y": 11.57,
+   "rot": 357,
+   "scale": 1.01,
    "variant": 1
   },
   {
    "id": "crate",
-   "x": 33.72,
-   "y": 10.43,
-   "rot": 96,
-   "scale": 0.95,
-   "variant": 3
-  },
-  {
-   "id": "arrows",
-   "x": 33.41,
-   "y": 13.97,
-   "rot": 344,
-   "scale": 0.93,
+   "x": 32.13,
+   "y": 10.69,
+   "rot": 226,
+   "scale": 1.08,
    "variant": 0
   },
   {
@@ -1747,252 +2159,236 @@
    "variant": 0
   },
   {
-   "id": "arrows",
-   "x": 31.52,
-   "y": 27.52,
-   "rot": 98,
-   "scale": 0.88,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 33.71,
-   "y": 29.49,
-   "rot": 175,
+   "id": "crate",
+   "x": 33.36,
+   "y": 29.68,
+   "rot": 297,
    "scale": 0.95,
-   "variant": 0
+   "variant": 2
   },
   {
    "id": "square_dais",
-   "x": 45.18,
-   "y": 18.46,
+   "x": 44.48,
+   "y": 18.48,
    "rot": 0,
    "scale": 0.8,
    "variant": 0
   },
   {
    "id": "bell",
-   "x": 45.18,
-   "y": 18.46,
+   "x": 44.48,
+   "y": 18.48,
    "rot": 0,
    "scale": 1.4,
    "variant": 0
   },
   {
    "id": "stone_lantern",
-   "x": 46.59,
-   "y": 19.87,
+   "x": 45.9,
+   "y": 19.9,
    "rot": 0,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "stone_lantern",
-   "x": 43.76,
-   "y": 19.87,
+   "x": 43.07,
+   "y": 19.9,
    "rot": 0,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "stone_lantern",
-   "x": 43.76,
-   "y": 17.04,
+   "x": 43.07,
+   "y": 17.07,
    "rot": 0,
    "scale": 1.0,
    "variant": 0
   },
   {
    "id": "stone_lantern",
-   "x": 46.59,
-   "y": 17.04,
+   "x": 45.9,
+   "y": 17.07,
    "rot": 0,
    "scale": 1.0,
    "variant": 0
-  },
-  {
-   "id": "stake_field",
-   "x": 43.3,
-   "y": 5.24,
-   "rot": 84,
-   "scale": 0.96,
-   "variant": 1
   },
   {
    "id": "weapon_rack",
-   "x": 46.97,
-   "y": 4.94,
-   "rot": 66,
-   "scale": 0.91,
+   "x": 39.82,
+   "y": 37.15,
+   "rot": 4,
+   "scale": 0.96,
    "variant": 0
   },
   {
-   "id": "stone_weights",
-   "x": 43.31,
-   "y": 6.31,
-   "rot": 344,
-   "scale": 0.89,
-   "variant": 0
-  },
-  {
-   "id": "stone_weights",
-   "x": 45.84,
-   "y": 3.89,
-   "rot": 254,
-   "scale": 1.02,
-   "variant": 0
-  },
-  {
-   "id": "stone_weights",
-   "x": 47.08,
-   "y": 5.68,
-   "rot": 331,
-   "scale": 0.95,
-   "variant": 0
-  },
-  {
-   "id": "training_dummy",
-   "x": 47.37,
-   "y": 6.17,
-   "rot": 144,
-   "scale": 0.91,
-   "variant": 1
-  },
-  {
-   "id": "training_dummy",
-   "x": 44.79,
-   "y": 5.67,
-   "rot": 130,
-   "scale": 0.89,
-   "variant": 0
-  },
-  {
-   "id": "wooden_man",
-   "x": 45.1,
-   "y": 4.47,
-   "rot": 116,
-   "scale": 1.05,
-   "variant": 0
-  },
-  {
-   "id": "wooden_man",
-   "x": 44.35,
-   "y": 4.93,
-   "rot": 94,
+   "id": "weapon_rack",
+   "x": 39.63,
+   "y": 35.69,
+   "rot": 270,
    "scale": 0.99,
    "variant": 0
   },
   {
-   "id": "cargo_bales",
-   "x": 46.7,
-   "y": 25.25,
-   "rot": 175,
-   "scale": 0.97,
+   "id": "weapon_rack",
+   "x": 40.88,
+   "y": 37.69,
+   "rot": 74,
+   "scale": 1.06,
    "variant": 0
   },
   {
-   "id": "barrel",
-   "x": 47.92,
-   "y": 24.72,
-   "rot": 193,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 47.6,
-   "y": 25.16,
-   "rot": 201,
-   "scale": 1.02,
-   "variant": 0
-  },
-  {
-   "id": "sacks",
-   "x": 47.08,
-   "y": 23.54,
+   "id": "weapon_rack",
+   "x": 41.41,
+   "y": 35.41,
    "rot": 345,
-   "scale": 0.92,
-   "variant": 1
+   "scale": 0.88,
+   "variant": 0
   },
   {
-   "id": "rope",
-   "x": 44.23,
-   "y": 25.16,
-   "rot": 86,
+   "id": "wooden_man",
+   "x": 41.69,
+   "y": 38.04,
+   "rot": 148,
    "scale": 0.86,
    "variant": 0
   },
   {
-   "id": "sacks",
-   "x": 45.11,
-   "y": 23.83,
-   "rot": 64,
-   "scale": 1.09,
-   "variant": 3
+   "id": "training_dummy",
+   "x": 40.58,
+   "y": 33.49,
+   "rot": 8,
+   "scale": 0.94,
+   "variant": 0
   },
   {
-   "id": "crate",
-   "x": 44.8,
-   "y": 25.89,
-   "rot": 352,
-   "scale": 0.93,
-   "variant": 4
+   "id": "straw_mat",
+   "x": 41.03,
+   "y": 36.45,
+   "rot": 83,
+   "scale": 1.04,
+   "variant": 0
   },
   {
-   "id": "barrel_stack",
-   "x": 47.22,
-   "y": 7.31,
-   "rot": 278,
-   "scale": 1.02,
+   "id": "training_dummy",
+   "x": 41.8,
+   "y": 34.21,
+   "rot": 150,
+   "scale": 0.85,
    "variant": 1
   },
   {
-   "id": "barrel_stack",
-   "x": 48.35,
-   "y": 6.57,
-   "rot": 355,
-   "scale": 0.98,
+   "id": "wooden_man",
+   "x": 39.57,
+   "y": 34.4,
+   "rot": 16,
+   "scale": 0.88,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 49.6,
-   "y": 8.2,
-   "rot": 273,
-   "scale": 0.98,
+   "id": "training_dummy",
+   "x": 42.34,
+   "y": 35.97,
+   "rot": 329,
+   "scale": 0.86,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 47.64,
-   "y": 8.99,
-   "rot": 124,
+   "id": "wooden_man",
+   "x": 40.25,
+   "y": 37.83,
+   "rot": 335,
    "scale": 0.91,
-   "variant": 2
+   "variant": 0
   },
   {
-   "id": "barrel",
-   "x": 46.64,
-   "y": 8.91,
-   "rot": 125,
-   "scale": 1.09,
-   "variant": 1
-  },
-  {
-   "id": "rope",
-   "x": 48.6,
-   "y": 7.93,
+   "id": "spilled_grain",
+   "x": 44.17,
+   "y": 12.75,
    "rot": 90,
    "scale": 1.04,
    "variant": 0
   },
   {
-   "id": "sacks",
-   "x": 48.87,
-   "y": 9.66,
-   "rot": 122,
+   "id": "spilled_grain",
+   "x": 41.98,
+   "y": 15.06,
+   "rot": 107,
    "scale": 0.9,
+   "variant": 1
+  },
+  {
+   "id": "sacks",
+   "x": 42.75,
+   "y": 14.82,
+   "rot": 99,
+   "scale": 0.91,
    "variant": 2
+  },
+  {
+   "id": "covered_goods",
+   "x": 50.03,
+   "y": 31.31,
+   "rot": 86,
+   "scale": 1.03,
+   "variant": 2
+  },
+  {
+   "id": "sacks",
+   "x": 52.89,
+   "y": 28.32,
+   "rot": 214,
+   "scale": 1.08,
+   "variant": 1
+  },
+  {
+   "id": "sacks",
+   "x": 49.16,
+   "y": 28.28,
+   "rot": 134,
+   "scale": 1.1,
+   "variant": 3
+  },
+  {
+   "id": "sacks",
+   "x": 49.87,
+   "y": 29.56,
+   "rot": 148,
+   "scale": 1.06,
+   "variant": 0
+  },
+  {
+   "id": "crate",
+   "x": 52.93,
+   "y": 31.33,
+   "rot": 324,
+   "scale": 0.91,
+   "variant": 1
+  },
+  {
+   "id": "sacks",
+   "x": 50.26,
+   "y": 28.37,
+   "rot": 261,
+   "scale": 0.85,
+   "variant": 2
+  },
+  {
+   "id": "spilled_grain",
+   "x": 52.95,
+   "y": 29.7,
+   "rot": 269,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "barrel",
+   "x": 51.32,
+   "y": 28.48,
+   "rot": 233,
+   "scale": 0.93,
+   "variant": 3
   },
   {
    "id": "banner",
@@ -2011,107 +2407,75 @@
    "variant": 0
   },
   {
-   "id": "dead_tree",
-   "x": 36.47,
-   "y": 8.17,
-   "rot": 190,
-   "scale": 0.98,
-   "variant": 0
-  },
-  {
-   "id": "windswept",
-   "x": 4.52,
-   "y": 30.19,
-   "rot": 312,
-   "scale": 1.03,
-   "variant": 0
-  },
-  {
-   "id": "pine",
-   "x": 20.71,
-   "y": 2.22,
-   "rot": 248,
-   "scale": 1.02,
-   "variant": 0
-  },
-  {
-   "id": "dead_tree",
-   "x": 59.55,
-   "y": 33.37,
-   "rot": 130,
-   "scale": 0.99,
-   "variant": 1
-  },
-  {
-   "id": "dead_tree",
-   "x": 6.17,
-   "y": 35.22,
-   "rot": 254,
-   "scale": 0.95,
-   "variant": 1
-  },
-  {
-   "id": "pine",
-   "x": 53.27,
-   "y": 35.4,
-   "rot": 83,
-   "scale": 1.08,
-   "variant": 1
-  },
-  {
-   "id": "dead_tree",
-   "x": 4.17,
-   "y": 16.21,
-   "rot": 231,
+   "id": "cart_tracks",
+   "x": 22.59,
+   "y": 6.35,
+   "rot": 79,
    "scale": 1.0,
    "variant": 0
   },
   {
-   "id": "windswept",
-   "x": 6.84,
-   "y": 38.29,
-   "rot": 68,
-   "scale": 1.02,
+   "id": "cart_tracks",
+   "x": 25.78,
+   "y": 5.79,
+   "rot": 81,
+   "scale": 1.0,
    "variant": 1
   },
   {
-   "id": "pine",
-   "x": 56.04,
-   "y": 32.8,
-   "rot": 293,
-   "scale": 0.92,
+   "id": "cart_tracks",
+   "x": 35.81,
+   "y": 6.0,
+   "rot": 99,
+   "scale": 1.0,
    "variant": 0
   },
   {
-   "id": "pine",
-   "x": 15.81,
-   "y": 25.03,
-   "rot": 88,
-   "scale": 1.07,
+   "id": "cart_tracks",
+   "x": 39.18,
+   "y": 6.81,
+   "rot": 107,
+   "scale": 1.0,
    "variant": 1
   },
   {
-   "id": "dead_tree",
-   "x": 33.22,
-   "y": 0.46,
-   "rot": 129,
-   "scale": 1.05,
+   "id": "cart_tracks",
+   "x": 45.63,
+   "y": 10.85,
+   "rot": 134,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "footprints",
+   "x": 45.63,
+   "y": 10.85,
+   "rot": 134,
+   "scale": 1.0,
+   "variant": 2
+  },
+  {
+   "id": "footprints",
+   "x": 11.67,
+   "y": 26.87,
+   "rot": 126,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "cart_tracks",
+   "x": 49.44,
+   "y": 26.04,
+   "rot": 53,
+   "scale": 1.0,
    "variant": 1
   },
   {
    "id": "windswept",
-   "x": 48.46,
-   "y": 17.82,
-   "rot": 216,
-   "scale": 0.9,
-   "variant": 1
-  },
-  {
-   "id": "pine",
-   "x": 27.26,
-   "y": 25.85,
-   "rot": 133,
-   "scale": 0.91,
+   "x": 22.23,
+   "y": 24.66,
+   "rot": 327,
+   "scale": 0.8,
    "variant": 0
   },
   {
@@ -2120,71 +2484,103 @@
    "y": 27.87,
    "rot": 359,
    "scale": 1.02,
-   "variant": 0
-  },
-  {
-   "id": "windswept",
-   "x": 12.18,
-   "y": 35.93,
-   "rot": 210,
-   "scale": 0.93,
-   "variant": 0
-  },
-  {
-   "id": "windswept",
-   "x": 0.58,
-   "y": 12.92,
-   "rot": 169,
-   "scale": 0.82,
    "variant": 1
   },
   {
    "id": "pine",
-   "x": 21.65,
-   "y": 37.16,
-   "rot": 199,
-   "scale": 1.06,
-   "variant": 1
-  },
-  {
-   "id": "windswept",
-   "x": 49.44,
-   "y": 30.37,
-   "rot": 81,
-   "scale": 0.92,
+   "x": 36.82,
+   "y": 2.31,
+   "rot": 136,
+   "scale": 1.01,
    "variant": 0
   },
   {
    "id": "pine",
-   "x": 12.07,
-   "y": 5.77,
-   "rot": 279,
+   "x": 58.33,
+   "y": 30.08,
+   "rot": 164,
+   "scale": 0.86,
+   "variant": 1
+  },
+  {
+   "id": "dead_tree",
+   "x": 34.74,
+   "y": 8.05,
+   "rot": 257,
    "scale": 1.0,
    "variant": 1
   },
   {
-   "id": "pine",
-   "x": 57.49,
-   "y": 8.15,
-   "rot": 124,
+   "id": "windswept",
+   "x": 5.98,
+   "y": 31.26,
+   "rot": 193,
+   "scale": 0.99,
+   "variant": 1
+  },
+  {
+   "id": "windswept",
+   "x": 2.44,
+   "y": 16.83,
+   "rot": 253,
+   "scale": 0.82,
+   "variant": 0
+  },
+  {
+   "id": "windswept",
+   "x": 31.99,
+   "y": 38.32,
+   "rot": 41,
    "scale": 1.03,
    "variant": 1
   },
   {
+   "id": "windswept",
+   "x": 26.23,
+   "y": 26.84,
+   "rot": 32,
+   "scale": 0.89,
+   "variant": 1
+  },
+  {
+   "id": "dead_tree",
+   "x": 59.1,
+   "y": 34.43,
+   "rot": 218,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "windswept",
+   "x": 5.16,
+   "y": 2.29,
+   "rot": 283,
+   "scale": 0.8,
+   "variant": 1
+  },
+  {
    "id": "pine",
-   "x": 38.85,
-   "y": 39.34,
-   "rot": 94,
-   "scale": 0.75,
+   "x": 38.2,
+   "y": 9.38,
+   "rot": 108,
+   "scale": 0.88,
+   "variant": 1
+  },
+  {
+   "id": "dead_tree",
+   "x": 6.1,
+   "y": 37.84,
+   "rot": 95,
+   "scale": 0.84,
    "variant": 0
   },
   {
    "id": "pine",
-   "x": 17.01,
-   "y": 18.96,
-   "rot": 46,
-   "scale": 1.07,
-   "variant": 0
+   "x": 22.0,
+   "y": 3.77,
+   "rot": 111,
+   "scale": 1.08,
+   "variant": 1
   },
   {
    "id": "pine",
@@ -2192,246 +2588,198 @@
    "y": 24.51,
    "rot": 4,
    "scale": 0.96,
-   "variant": 1
+   "variant": 0
   },
   {
-   "id": "stones",
-   "x": 36.06,
-   "y": 16.53,
-   "rot": 349,
-   "scale": 0.69,
-   "variant": 2
+   "id": "dead_tree",
+   "x": 13.81,
+   "y": 5.5,
+   "rot": 179,
+   "scale": 1.03,
+   "variant": 0
   },
   {
-   "id": "stones",
-   "x": 36.14,
-   "y": 18.35,
-   "rot": 338,
+   "id": "pine",
+   "x": 32.3,
+   "y": 13.87,
+   "rot": 59,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "windswept",
+   "x": 6.67,
+   "y": 15.99,
+   "rot": 263,
    "scale": 1.08,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 37.87,
-   "y": 16.76,
-   "rot": 65,
-   "scale": 0.65,
-   "variant": 0
-  },
-  {
-   "id": "stones",
-   "x": 58.04,
-   "y": 17.16,
-   "rot": 353,
-   "scale": 1.21,
    "variant": 1
   },
   {
-   "id": "stones",
-   "x": 58.01,
-   "y": 15.21,
-   "rot": 117,
-   "scale": 0.94,
-   "variant": 3
-  },
-  {
-   "id": "stones",
-   "x": 1.37,
-   "y": 38.72,
-   "rot": 75,
-   "scale": 0.92,
+   "id": "dead_tree",
+   "x": 13.85,
+   "y": 18.88,
+   "rot": 166,
+   "scale": 0.86,
    "variant": 1
   },
   {
-   "id": "stones",
-   "x": 2.82,
-   "y": 37.26,
-   "rot": 121,
-   "scale": 1.04,
-   "variant": 3
-  },
-  {
-   "id": "stones",
-   "x": 20.14,
-   "y": 19.25,
-   "rot": 231,
-   "scale": 1.01,
-   "variant": 3
-  },
-  {
-   "id": "crag",
-   "x": 20.93,
-   "y": 17.64,
-   "rot": 8,
-   "scale": 1.09,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 27.31,
-   "y": 12.77,
-   "rot": 311,
-   "scale": 0.78,
-   "variant": 0
-  },
-  {
-   "id": "stones",
-   "x": 25.83,
-   "y": 13.94,
-   "rot": 284,
+   "id": "windswept",
+   "x": 55.54,
+   "y": 28.08,
+   "rot": 144,
    "scale": 1.06,
-   "variant": 2
+   "variant": 0
   },
   {
-   "id": "stones",
-   "x": 25.46,
-   "y": 12.14,
-   "rot": 44,
-   "scale": 0.97,
-   "variant": 3
+   "id": "pine",
+   "x": 11.54,
+   "y": 1.84,
+   "rot": 48,
+   "scale": 0.81,
+   "variant": 0
   },
   {
-   "id": "crag",
-   "x": 36.24,
-   "y": 2.9,
-   "rot": 120,
+   "id": "dead_tree",
+   "x": 13.71,
+   "y": 14.84,
+   "rot": 242,
+   "scale": 1.03,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 46.31,
+   "y": 18.71,
+   "rot": 231,
    "scale": 0.96,
    "variant": 0
   },
   {
-   "id": "stones",
-   "x": 24.49,
-   "y": 1.19,
-   "rot": 39,
-   "scale": 1.17,
-   "variant": 2
+   "id": "windswept",
+   "x": 26.7,
+   "y": 39.37,
+   "rot": 8,
+   "scale": 1.04,
+   "variant": 0
   },
   {
-   "id": "stones",
-   "x": 23.39,
-   "y": 2.86,
-   "rot": 72,
-   "scale": 0.85,
-   "variant": 3
-  },
-  {
-   "id": "stones",
-   "x": 22.76,
-   "y": 0.99,
-   "rot": 39,
-   "scale": 1.25,
+   "id": "pine",
+   "x": 44.74,
+   "y": 15.56,
+   "rot": 330,
+   "scale": 0.95,
    "variant": 1
   },
   {
-   "id": "boulder_field",
-   "x": 40.4,
-   "y": 38.45,
-   "rot": 28,
-   "scale": 0.84,
-   "variant": 2
+   "id": "pine",
+   "x": 45.24,
+   "y": 7.85,
+   "rot": 121,
+   "scale": 1.0,
+   "variant": 0
   },
   {
-   "id": "stones",
-   "x": 41.73,
-   "y": 37.74,
-   "rot": 48,
+   "id": "windswept",
+   "x": 0.88,
+   "y": 33.07,
+   "rot": 176,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 44.29,
+   "y": 25.91,
+   "rot": 334,
+   "scale": 1.05,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 23.56,
+   "y": 0.71,
+   "rot": 157,
+   "scale": 1.07,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 54.29,
+   "y": 34.65,
+   "rot": 23,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "dead_tree",
+   "x": 40.21,
+   "y": 26.72,
+   "rot": 59,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 51.48,
+   "y": 29.94,
+   "rot": 188,
+   "scale": 0.8,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 40.0,
+   "y": 39.28,
+   "rot": 171,
+   "scale": 0.92,
+   "variant": 0
+  },
+  {
+   "id": "pine",
+   "x": 42.44,
+   "y": 0.9,
+   "rot": 349,
+   "scale": 0.96,
+   "variant": 1
+  },
+  {
+   "id": "pine",
+   "x": 48.47,
+   "y": 9.18,
+   "rot": 245,
    "scale": 1.0,
    "variant": 1
   },
   {
-   "id": "boulder_field",
-   "x": 40.75,
-   "y": 36.5,
-   "rot": 216,
-   "scale": 0.98,
-   "variant": 1
+   "id": "crag",
+   "x": 57.4,
+   "y": 9.88,
+   "rot": 273,
+   "scale": 0.89,
+   "variant": 0
   },
   {
    "id": "stones",
-   "x": 39.65,
-   "y": 37.25,
-   "rot": 99,
-   "scale": 0.76,
+   "x": 55.92,
+   "y": 9.71,
+   "rot": 176,
+   "scale": 1.0,
    "variant": 2
   },
   {
-   "id": "stones",
-   "x": 38.29,
-   "y": 26.33,
-   "rot": 163,
-   "scale": 0.67,
+   "id": "boulder_field",
+   "x": 23.48,
+   "y": 28.39,
+   "rot": 77,
+   "scale": 1.16,
    "variant": 1
   },
   {
-   "id": "stones",
-   "x": 39.62,
-   "y": 25.65,
-   "rot": 245,
-   "scale": 0.7,
-   "variant": 3
-  },
-  {
-   "id": "stones",
-   "x": 39.18,
-   "y": 24.12,
-   "rot": 169,
-   "scale": 0.92,
-   "variant": 2
-  },
-  {
-   "id": "stones",
-   "x": 37.52,
-   "y": 25.41,
-   "rot": 158,
-   "scale": 1.23,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 40.17,
-   "y": 16.96,
-   "rot": 138,
-   "scale": 0.68,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 39.62,
-   "y": 15.27,
-   "rot": 212,
-   "scale": 1.22,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 39.0,
-   "y": 17.46,
-   "rot": 301,
-   "scale": 0.74,
-   "variant": 0
-  },
-  {
    "id": "boulder_field",
-   "x": 53.44,
-   "y": 13.68,
-   "rot": 172,
+   "x": 21.92,
+   "y": 28.91,
+   "rot": 108,
    "scale": 0.68,
-   "variant": 0
-  },
-  {
-   "id": "stones",
-   "x": 53.74,
-   "y": 12.41,
-   "rot": 92,
-   "scale": 0.97,
-   "variant": 0
-  },
-  {
-   "id": "stones",
-   "x": 54.75,
-   "y": 14.05,
-   "rot": 219,
-   "scale": 0.91,
    "variant": 2
   },
   {
@@ -2440,7 +2788,7 @@
    "y": 18.22,
    "rot": 328,
    "scale": 0.89,
-   "variant": 1
+   "variant": 3
   },
   {
    "id": "stones",
@@ -2448,7 +2796,7 @@
    "y": 18.71,
    "rot": 265,
    "scale": 0.95,
-   "variant": 0
+   "variant": 2
   },
   {
    "id": "stones",
@@ -2456,7 +2804,7 @@
    "y": 17.33,
    "rot": 99,
    "scale": 1.05,
-   "variant": 0
+   "variant": 1
   },
   {
    "id": "stones",
@@ -2464,119 +2812,111 @@
    "y": 18.7,
    "rot": 145,
    "scale": 0.73,
-   "variant": 2
+   "variant": 0
   },
   {
    "id": "crag",
-   "x": 41.91,
-   "y": 3.03,
-   "rot": 183,
-   "scale": 0.8,
+   "x": 4.74,
+   "y": 30.1,
+   "rot": 13,
+   "scale": 1.24,
    "variant": 0
   },
   {
    "id": "stones",
-   "x": 40.84,
-   "y": 2.82,
-   "rot": 265,
-   "scale": 0.96,
+   "x": 4.76,
+   "y": 28.56,
+   "rot": 297,
+   "scale": 0.94,
    "variant": 3
   },
   {
    "id": "stones",
-   "x": 41.62,
-   "y": 4.43,
-   "rot": 149,
-   "scale": 1.1,
+   "x": 3.04,
+   "y": 29.54,
+   "rot": 132,
+   "scale": 0.94,
    "variant": 1
   },
   {
-   "id": "stones",
-   "x": 43.36,
-   "y": 3.65,
-   "rot": 21,
-   "scale": 0.74,
-   "variant": 2
-  },
-  {
-   "id": "stones",
-   "x": 27.4,
-   "y": 11.04,
-   "rot": 99,
-   "scale": 1.02,
+   "id": "crag",
+   "x": 47.82,
+   "y": 31.04,
+   "rot": 283,
+   "scale": 0.88,
    "variant": 0
   },
   {
    "id": "stones",
-   "x": 28.0,
-   "y": 9.7,
-   "rot": 205,
-   "scale": 1.19,
-   "variant": 2
+   "x": 49.03,
+   "y": 30.98,
+   "rot": 247,
+   "scale": 0.83,
+   "variant": 1
+  },
+  {
+   "id": "crag",
+   "x": 49.04,
+   "y": 29.58,
+   "rot": 318,
+   "scale": 0.71,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 32.52,
+   "y": 16.63,
+   "rot": 264,
+   "scale": 1.12,
+   "variant": 1
+  },
+  {
+   "id": "crag",
+   "x": 33.33,
+   "y": 14.98,
+   "rot": 202,
+   "scale": 0.73,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 33.67,
+   "y": 16.1,
+   "rot": 353,
+   "scale": 0.66,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 58.1,
+   "y": 31.68,
+   "rot": 107,
+   "scale": 1.02,
+   "variant": 0
+  },
+  {
+   "id": "crag",
+   "x": 58.78,
+   "y": 33.22,
+   "rot": 345,
+   "scale": 0.67,
+   "variant": 0
   },
   {
    "id": "boulder_field",
-   "x": 38.06,
-   "y": 14.78,
-   "rot": 247,
-   "scale": 0.91,
-   "variant": 2
-  },
-  {
-   "id": "crag",
-   "x": 36.62,
-   "y": 15.29,
-   "rot": 260,
-   "scale": 0.87,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 56.36,
-   "y": 13.37,
-   "rot": 208,
-   "scale": 1.02,
+   "x": 59.27,
+   "y": 30.66,
+   "rot": 147,
+   "scale": 0.79,
    "variant": 0
   },
   {
    "id": "stones",
-   "x": 56.7,
-   "y": 10.82,
-   "rot": 247,
-   "scale": 1.2,
-   "variant": 1
-  },
-  {
-   "id": "crag",
-   "x": 54.8,
-   "y": 11.63,
-   "rot": 155,
-   "scale": 0.94,
-   "variant": 0
-  },
-  {
-   "id": "stones",
-   "x": 57.42,
-   "y": 12.37,
-   "rot": 207,
-   "scale": 1.11,
-   "variant": 0
-  },
-  {
-   "id": "stones",
-   "x": 1.35,
-   "y": 26.24,
-   "rot": 273,
-   "scale": 0.96,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 2.06,
-   "y": 27.16,
-   "rot": 150,
-   "scale": 0.93,
-   "variant": 0
+   "x": 57.83,
+   "y": 32.83,
+   "rot": 35,
+   "scale": 0.76,
+   "variant": 3
   },
   {
    "id": "stones",
@@ -2584,191 +2924,279 @@
    "y": 4.56,
    "rot": 299,
    "scale": 0.98,
-   "variant": 0
-  },
-  {
-   "id": "crag",
-   "x": 8.84,
-   "y": 4.02,
-   "rot": 152,
-   "scale": 0.81,
-   "variant": 0
-  },
-  {
-   "id": "boulder_field",
-   "x": 8.23,
-   "y": 2.97,
-   "rot": 261,
-   "scale": 0.66,
    "variant": 1
   },
   {
+   "id": "boulder_field",
+   "x": 9.16,
+   "y": 3.73,
+   "rot": 191,
+   "scale": 1.16,
+   "variant": 2
+  },
+  {
    "id": "crag",
-   "x": 50.59,
-   "y": 10.63,
-   "rot": 188,
-   "scale": 1.0,
+   "x": 8.09,
+   "y": 5.22,
+   "rot": 58,
+   "scale": 0.83,
    "variant": 0
   },
   {
    "id": "stones",
-   "x": 49.83,
-   "y": 11.91,
-   "rot": 162,
-   "scale": 1.16,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 56.25,
-   "y": 34.54,
-   "rot": 323,
-   "scale": 0.77,
+   "x": 7.81,
+   "y": 3.46,
+   "rot": 181,
+   "scale": 0.71,
    "variant": 0
   },
   {
-   "id": "weeds",
-   "x": 44.27,
-   "y": 27.05,
-   "rot": 42,
-   "scale": 0.79,
+   "id": "crag",
+   "x": 39.12,
+   "y": 17.18,
+   "rot": 83,
+   "scale": 1.17,
    "variant": 0
   },
   {
-   "id": "tall_grass",
-   "x": 24.75,
-   "y": 17.91,
-   "rot": 89,
-   "scale": 0.73,
+   "id": "stones",
+   "x": 38.9,
+   "y": 15.39,
+   "rot": 245,
+   "scale": 0.75,
    "variant": 3
   },
   {
-   "id": "weeds",
-   "x": 56.74,
-   "y": 17.65,
-   "rot": 238,
-   "scale": 0.74,
+   "id": "stones",
+   "x": 20.66,
+   "y": 37.02,
+   "rot": 15,
+   "scale": 0.76,
    "variant": 2
   },
   {
-   "id": "weeds",
-   "x": 57.83,
-   "y": 31.87,
-   "rot": 325,
-   "scale": 0.86,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 17.74,
-   "y": 24.61,
-   "rot": 160,
-   "scale": 0.64,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 41.34,
-   "y": 25.13,
-   "rot": 352,
-   "scale": 0.67,
-   "variant": 3
-  },
-  {
-   "id": "weeds",
-   "x": 8.66,
-   "y": 36.89,
-   "rot": 215,
-   "scale": 0.97,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 19.12,
-   "y": 12.26,
-   "rot": 8,
+   "id": "stones",
+   "x": 18.35,
+   "y": 37.01,
+   "rot": 121,
    "scale": 0.93,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 18.84,
+   "y": 38.6,
+   "rot": 140,
+   "scale": 0.97,
    "variant": 1
   },
   {
-   "id": "weeds",
-   "x": 32.98,
-   "y": 14.64,
-   "rot": 324,
+   "id": "stones",
+   "x": 20.18,
+   "y": 38.29,
+   "rot": 203,
+   "scale": 1.12,
+   "variant": 3
+  },
+  {
+   "id": "stones",
+   "x": 10.88,
+   "y": 39.63,
+   "rot": 0,
    "scale": 0.8,
    "variant": 2
   },
   {
-   "id": "weeds",
-   "x": 45.15,
-   "y": 15.26,
-   "rot": 120,
-   "scale": 0.72,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 20.44,
-   "y": 25.23,
-   "rot": 318,
-   "scale": 0.69,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 18.45,
-   "y": 23.19,
-   "rot": 183,
-   "scale": 1.03,
+   "id": "crag",
+   "x": 11.51,
+   "y": 37.99,
+   "rot": 174,
+   "scale": 0.84,
    "variant": 0
   },
   {
-   "id": "weeds",
-   "x": 41.75,
-   "y": 9.17,
-   "rot": 43,
-   "scale": 1.01,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 15.85,
-   "y": 0.43,
-   "rot": 71,
-   "scale": 1.04,
+   "id": "stones",
+   "x": 13.0,
+   "y": 38.4,
+   "rot": 181,
+   "scale": 0.87,
    "variant": 3
   },
   {
-   "id": "weeds",
-   "x": 37.28,
-   "y": 29.76,
-   "rot": 111,
-   "scale": 0.64,
-   "variant": 1
+   "id": "crag",
+   "x": 55.07,
+   "y": 33.16,
+   "rot": 62,
+   "scale": 1.13,
+   "variant": 0
   },
   {
-   "id": "weeds",
-   "x": 50.25,
-   "y": 29.15,
-   "rot": 43,
-   "scale": 1.04,
+   "id": "boulder_field",
+   "x": 56.71,
+   "y": 34.61,
+   "rot": 276,
+   "scale": 0.78,
    "variant": 2
   },
   {
-   "id": "weeds",
-   "x": 8.12,
-   "y": 0.91,
-   "rot": 196,
-   "scale": 0.87,
+   "id": "stones",
+   "x": 55.9,
+   "y": 33.87,
+   "rot": 283,
+   "scale": 0.73,
+   "variant": 2
+  },
+  {
+   "id": "stones",
+   "x": 39.91,
+   "y": 1.56,
+   "rot": 14,
+   "scale": 0.76,
+   "variant": 2
+  },
+  {
+   "id": "stones",
+   "x": 41.08,
+   "y": 2.74,
+   "rot": 163,
+   "scale": 1.19,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 39.38,
+   "y": 2.72,
+   "rot": 211,
+   "scale": 0.85,
+   "variant": 1
+  },
+  {
+   "id": "stones",
+   "x": 5.77,
+   "y": 3.66,
+   "rot": 158,
+   "scale": 0.68,
+   "variant": 2
+  },
+  {
+   "id": "crag",
+   "x": 6.6,
+   "y": 3.4,
+   "rot": 145,
+   "scale": 0.72,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 17.58,
+   "y": 2.95,
+   "rot": 228,
+   "scale": 1.21,
+   "variant": 2
+  },
+  {
+   "id": "boulder_field",
+   "x": 31.61,
+   "y": 36.05,
+   "rot": 162,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "crag",
+   "x": 33.59,
+   "y": 36.56,
+   "rot": 27,
+   "scale": 1.18,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 33.16,
+   "y": 37.83,
+   "rot": 107,
+   "scale": 0.83,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 32.05,
+   "y": 37.39,
+   "rot": 136,
+   "scale": 0.81,
+   "variant": 1
+  },
+  {
+   "id": "stones",
+   "x": 38.97,
+   "y": 11.68,
+   "rot": 88,
+   "scale": 0.66,
+   "variant": 2
+  },
+  {
+   "id": "stones",
+   "x": 37.66,
+   "y": 11.33,
+   "rot": 339,
+   "scale": 0.97,
+   "variant": 1
+  },
+  {
+   "id": "crag",
+   "x": 36.8,
+   "y": 12.33,
+   "rot": 13,
+   "scale": 0.89,
+   "variant": 0
+  },
+  {
+   "id": "stones",
+   "x": 37.05,
+   "y": 36.08,
+   "rot": 208,
+   "scale": 0.96,
+   "variant": 2
+  },
+  {
+   "id": "stones",
+   "x": 38.59,
+   "y": 34.64,
+   "rot": 308,
+   "scale": 0.65,
+   "variant": 3
+  },
+  {
+   "id": "boulder_field",
+   "x": 37.42,
+   "y": 28.7,
+   "rot": 195,
+   "scale": 0.99,
+   "variant": 2
+  },
+  {
+   "id": "stones",
+   "x": 35.86,
+   "y": 28.86,
+   "rot": 11,
+   "scale": 0.73,
    "variant": 0
   },
   {
    "id": "weeds",
-   "x": 37.01,
-   "y": 0.7,
-   "rot": 314,
-   "scale": 0.78,
-   "variant": 3
+   "x": 16.4,
+   "y": 1.32,
+   "rot": 91,
+   "scale": 0.95,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 27.51,
+   "y": 30.47,
+   "rot": 325,
+   "scale": 0.98,
+   "variant": 1
   },
   {
    "id": "tall_grass",
@@ -2784,14 +3212,14 @@
    "y": 3.0,
    "rot": 224,
    "scale": 0.99,
-   "variant": 2
+   "variant": 3
   },
   {
    "id": "weeds",
-   "x": 34.59,
-   "y": 36.12,
-   "rot": 238,
-   "scale": 0.86,
+   "x": 56.11,
+   "y": 31.34,
+   "rot": 353,
+   "scale": 0.94,
    "variant": 2
   },
   {
@@ -2800,7 +3228,7 @@
    "y": 1.42,
    "rot": 351,
    "scale": 1.0,
-   "variant": 1
+   "variant": 2
   },
   {
    "id": "weeds",
@@ -2816,7 +3244,7 @@
    "y": 27.93,
    "rot": 239,
    "scale": 0.62,
-   "variant": 3
+   "variant": 2
   },
   {
    "id": "weeds",
@@ -2848,70 +3276,78 @@
    "y": 34.23,
    "rot": 167,
    "scale": 1.04,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 5.33,
+   "y": 28.89,
+   "rot": 5,
+   "scale": 0.74,
    "variant": 1
   },
   {
    "id": "weeds",
-   "x": 15.07,
-   "y": 16.93,
-   "rot": 358,
+   "x": 38.39,
+   "y": 4.79,
+   "rot": 48,
+   "scale": 0.95,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 25.17,
+   "y": 26.43,
+   "rot": 137,
+   "scale": 0.61,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 48.77,
+   "y": 24.66,
+   "rot": 263,
    "scale": 0.61,
    "variant": 0
   },
   {
    "id": "weeds",
-   "x": 23.29,
-   "y": 18.64,
-   "rot": 357,
-   "scale": 0.61,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 26.48,
-   "y": 27.12,
-   "rot": 199,
-   "scale": 0.99,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 34.55,
-   "y": 1.57,
-   "rot": 59,
-   "scale": 0.97,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 1.47,
-   "y": 28.41,
-   "rot": 128,
-   "scale": 0.88,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 3.22,
-   "y": 28.32,
-   "rot": 12,
-   "scale": 0.7,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 25.63,
-   "y": 27.74,
-   "rot": 159,
-   "scale": 0.94,
+   "x": 25.96,
+   "y": 27.43,
+   "rot": 326,
+   "scale": 0.67,
    "variant": 2
   },
   {
+   "id": "tall_grass",
+   "x": 17.98,
+   "y": 9.25,
+   "rot": 187,
+   "scale": 0.89,
+   "variant": 0
+  },
+  {
    "id": "weeds",
-   "x": 51.51,
-   "y": 31.38,
-   "rot": 36,
-   "scale": 0.63,
+   "x": 5.98,
+   "y": 32.78,
+   "rot": 78,
+   "scale": 0.84,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 17.81,
+   "y": 25.38,
+   "rot": 79,
+   "scale": 0.71,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 35.3,
+   "y": 10.62,
+   "rot": 182,
+   "scale": 0.83,
    "variant": 3
   },
   {
@@ -2920,55 +3356,71 @@
    "y": 37.17,
    "rot": 274,
    "scale": 0.89,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 57.62,
+   "y": 8.79,
+   "rot": 137,
+   "scale": 0.92,
    "variant": 1
   },
   {
    "id": "weeds",
-   "x": 57.74,
-   "y": 1.72,
-   "rot": 100,
-   "scale": 0.61,
+   "x": 27.21,
+   "y": 14.82,
+   "rot": 24,
+   "scale": 0.86,
    "variant": 3
   },
   {
-   "id": "weeds",
-   "x": 32.59,
-   "y": 3.03,
-   "rot": 211,
-   "scale": 0.64,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 58.7,
-   "y": 31.89,
-   "rot": 330,
-   "scale": 0.7,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 4.88,
-   "y": 15.47,
-   "rot": 118,
+   "id": "tall_grass",
+   "x": 52.35,
+   "y": 30.2,
+   "rot": 19,
    "scale": 0.82,
    "variant": 2
   },
   {
    "id": "tall_grass",
-   "x": 12.27,
-   "y": 16.38,
-   "rot": 316,
-   "scale": 0.9,
-   "variant": 3
+   "x": 38.89,
+   "y": 10.46,
+   "rot": 205,
+   "scale": 1.0,
+   "variant": 2
   },
   {
    "id": "weeds",
-   "x": 17.22,
-   "y": 4.56,
-   "rot": 326,
+   "x": 39.37,
+   "y": 30.45,
+   "rot": 212,
+   "scale": 0.75,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 0.9,
+   "y": 26.51,
+   "rot": 347,
    "scale": 0.89,
-   "variant": 0
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 33.18,
+   "y": 2.28,
+   "rot": 228,
+   "scale": 0.65,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 25.77,
+   "y": 0.16,
+   "rot": 160,
+   "scale": 0.73,
+   "variant": 3
   },
   {
    "id": "tall_grass",
@@ -2976,7 +3428,7 @@
    "y": 13.25,
    "rot": 53,
    "scale": 0.9,
-   "variant": 0
+   "variant": 3
   },
   {
    "id": "tall_grass",
@@ -2984,31 +3436,15 @@
    "y": 29.24,
    "rot": 29,
    "scale": 0.85,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 34.82,
-   "y": 10.72,
-   "rot": 332,
-   "scale": 0.79,
    "variant": 1
   },
   {
-   "id": "tall_grass",
-   "x": 26.73,
-   "y": 14.48,
-   "rot": 334,
-   "scale": 0.67,
-   "variant": 2
-  },
-  {
    "id": "weeds",
-   "x": 32.07,
-   "y": 12.07,
-   "rot": 295,
-   "scale": 0.81,
-   "variant": 3
+   "x": 59.53,
+   "y": 32.3,
+   "rot": 190,
+   "scale": 0.68,
+   "variant": 0
   },
   {
    "id": "weeds",
@@ -3016,23 +3452,23 @@
    "y": 26.86,
    "rot": 303,
    "scale": 0.82,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 51.01,
-   "y": 29.68,
-   "rot": 348,
-   "scale": 0.99,
    "variant": 1
   },
   {
-   "id": "tall_grass",
-   "x": 17.02,
-   "y": 11.3,
-   "rot": 293,
-   "scale": 1.01,
-   "variant": 3
+   "id": "weeds",
+   "x": 17.4,
+   "y": 26.62,
+   "rot": 93,
+   "scale": 0.79,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 35.64,
+   "y": 0.66,
+   "rot": 202,
+   "scale": 0.93,
+   "variant": 2
   },
   {
    "id": "weeds",
@@ -3040,87 +3476,55 @@
    "y": 9.65,
    "rot": 68,
    "scale": 0.87,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 17.15,
-   "y": 14.85,
-   "rot": 321,
-   "scale": 0.76,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 37.65,
-   "y": 24.39,
-   "rot": 175,
-   "scale": 0.87,
    "variant": 0
   },
   {
    "id": "tall_grass",
-   "x": 42.91,
-   "y": 16.73,
-   "rot": 67,
-   "scale": 0.88,
+   "x": 58.64,
+   "y": 35.26,
+   "rot": 192,
+   "scale": 0.74,
    "variant": 3
   },
   {
-   "id": "weeds",
-   "x": 20.76,
-   "y": 13.5,
-   "rot": 106,
-   "scale": 1.05,
-   "variant": 2
+   "id": "tall_grass",
+   "x": 4.81,
+   "y": 8.32,
+   "rot": 238,
+   "scale": 0.9,
+   "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 15.52,
-   "y": 5.02,
-   "rot": 279,
-   "scale": 1.05,
+   "x": 47.59,
+   "y": 24.57,
+   "rot": 249,
+   "scale": 1.02,
    "variant": 1
   },
   {
    "id": "tall_grass",
-   "x": 25.83,
-   "y": 25.61,
-   "rot": 145,
-   "scale": 0.61,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 25.18,
-   "y": 0.26,
-   "rot": 247,
-   "scale": 0.75,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 34.08,
-   "y": 15.68,
-   "rot": 18,
-   "scale": 0.77,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 43.84,
-   "y": 17.91,
-   "rot": 40,
-   "scale": 0.94,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 36.64,
-   "y": 10.74,
-   "rot": 172,
+   "x": 2.1,
+   "y": 31.48,
+   "rot": 318,
    "scale": 0.72,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 0.39,
+   "y": 14.27,
+   "rot": 337,
+   "scale": 0.82,
    "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 22.89,
+   "y": 1.47,
+   "rot": 112,
+   "scale": 0.63,
+   "variant": 1
   },
   {
    "id": "weeds",
@@ -3132,35 +3536,27 @@
   },
   {
    "id": "weeds",
-   "x": 4.89,
-   "y": 16.36,
-   "rot": 158,
-   "scale": 0.77,
+   "x": 15.63,
+   "y": 5.26,
+   "rot": 129,
+   "scale": 0.68,
    "variant": 1
   },
   {
    "id": "weeds",
-   "x": 58.45,
-   "y": 30.72,
-   "rot": 30,
-   "scale": 0.83,
-   "variant": 2
+   "x": 41.02,
+   "y": 26.48,
+   "rot": 153,
+   "scale": 1.01,
+   "variant": 0
   },
   {
    "id": "weeds",
-   "x": 17.1,
-   "y": 25.38,
-   "rot": 21,
-   "scale": 0.71,
+   "x": 9.02,
+   "y": 35.34,
+   "rot": 314,
+   "scale": 0.91,
    "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 46.76,
-   "y": 3.48,
-   "rot": 169,
-   "scale": 1.02,
-   "variant": 1
   },
   {
    "id": "tall_grass",
@@ -3168,7 +3564,7 @@
    "y": 2.96,
    "rot": 44,
    "scale": 0.93,
-   "variant": 0
+   "variant": 1
   },
   {
    "id": "weeds",
@@ -3176,7 +3572,7 @@
    "y": 0.57,
    "rot": 101,
    "scale": 0.95,
-   "variant": 2
+   "variant": 1
   },
   {
    "id": "weeds",
@@ -3192,103 +3588,87 @@
    "y": 6.3,
    "rot": 143,
    "scale": 0.65,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 11.21,
-   "y": 35.65,
-   "rot": 132,
-   "scale": 0.65,
    "variant": 2
   },
   {
    "id": "weeds",
-   "x": 15.99,
-   "y": 7.22,
-   "rot": 326,
-   "scale": 0.94,
+   "x": 8.61,
+   "y": 23.4,
+   "rot": 201,
+   "scale": 1.01,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 41.61,
+   "y": 18.2,
+   "rot": 210,
+   "scale": 0.93,
    "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 13.26,
-   "y": 18.96,
-   "rot": 215,
-   "scale": 0.72,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 15.15,
-   "y": 5.99,
-   "rot": 49,
-   "scale": 0.88,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 43.43,
-   "y": 0.6,
-   "rot": 113,
-   "scale": 0.96,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 27.55,
-   "y": 24.22,
-   "rot": 302,
-   "scale": 0.86,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 44.45,
-   "y": 11.49,
-   "rot": 34,
-   "scale": 0.84,
+   "x": 9.34,
+   "y": 0.71,
+   "rot": 78,
+   "scale": 0.89,
    "variant": 2
   },
   {
    "id": "weeds",
-   "x": 46.91,
-   "y": 1.94,
-   "rot": 73,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 19.15,
-   "y": 6.3,
-   "rot": 260,
+   "x": 22.81,
+   "y": 0.2,
+   "rot": 194,
    "scale": 0.61,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 5.55,
+   "y": 27.79,
+   "rot": 14,
+   "scale": 0.89,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 32.84,
+   "y": 9.45,
+   "rot": 44,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 43.93,
+   "y": 24.14,
+   "rot": 33,
+   "scale": 0.89,
    "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 27.41,
-   "y": 1.17,
-   "rot": 240,
+   "x": 37.05,
+   "y": 24.91,
+   "rot": 153,
+   "scale": 0.88,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 45.52,
+   "y": 9.02,
+   "rot": 328,
    "scale": 0.75,
    "variant": 1
   },
   {
-   "id": "weeds",
-   "x": 0.63,
-   "y": 14.93,
-   "rot": 163,
-   "scale": 0.63,
-   "variant": 3
-  },
-  {
-   "id": "weeds",
-   "x": 58.76,
-   "y": 29.93,
-   "rot": 83,
-   "scale": 0.71,
-   "variant": 3
+   "id": "tall_grass",
+   "x": 16.64,
+   "y": 11.56,
+   "rot": 155,
+   "scale": 1.05,
+   "variant": 1
   },
   {
    "id": "weeds",
@@ -3296,31 +3676,31 @@
    "y": 15.92,
    "rot": 93,
    "scale": 0.7,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 35.94,
-   "y": 31.99,
-   "rot": 268,
-   "scale": 0.98,
    "variant": 0
   },
   {
    "id": "tall_grass",
-   "x": 53.97,
-   "y": 32.04,
-   "rot": 306,
-   "scale": 0.73,
-   "variant": 1
+   "x": 2.03,
+   "y": 27.51,
+   "rot": 66,
+   "scale": 0.98,
+   "variant": 0
   },
   {
    "id": "weeds",
-   "x": 17.76,
-   "y": 13.46,
-   "rot": 134,
-   "scale": 0.8,
-   "variant": 3
+   "x": 35.78,
+   "y": 3.0,
+   "rot": 285,
+   "scale": 1.03,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 16.27,
+   "y": 14.69,
+   "rot": 294,
+   "scale": 1.0,
+   "variant": 0
   },
   {
    "id": "weeds",
@@ -3328,7 +3708,7 @@
    "y": 36.64,
    "rot": 198,
    "scale": 0.75,
-   "variant": 3
+   "variant": 1
   },
   {
    "id": "tall_grass",
@@ -3336,7 +3716,7 @@
    "y": 8.24,
    "rot": 212,
    "scale": 0.91,
-   "variant": 3
+   "variant": 2
   },
   {
    "id": "weeds",
@@ -3344,22 +3724,14 @@
    "y": 24.67,
    "rot": 96,
    "scale": 0.9,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 22.08,
-   "y": 25.11,
-   "rot": 205,
-   "scale": 0.95,
-   "variant": 3
+   "variant": 1
   },
   {
    "id": "weeds",
-   "x": 27.69,
-   "y": 2.83,
-   "rot": 146,
-   "scale": 0.83,
+   "x": 8.19,
+   "y": 34.06,
+   "rot": 40,
+   "scale": 1.04,
    "variant": 0
   },
   {
@@ -3376,167 +3748,135 @@
    "y": 1.41,
    "rot": 224,
    "scale": 1.01,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 10.22,
+   "y": 36.26,
+   "rot": 151,
+   "scale": 0.62,
    "variant": 1
   },
   {
    "id": "weeds",
-   "x": 8.32,
-   "y": 35.17,
-   "rot": 315,
-   "scale": 1.03,
-   "variant": 0
+   "x": 56.09,
+   "y": 32.72,
+   "rot": 61,
+   "scale": 0.71,
+   "variant": 3
   },
   {
    "id": "weeds",
-   "x": 27.76,
-   "y": 14.33,
-   "rot": 147,
+   "x": 8.58,
+   "y": 38.54,
+   "rot": 171,
+   "scale": 0.88,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 0.22,
+   "y": 15.94,
+   "rot": 306,
    "scale": 0.97,
-   "variant": 0
+   "variant": 3
   },
   {
    "id": "weeds",
-   "x": 18.32,
-   "y": 26.55,
+   "x": 52.77,
+   "y": 33.29,
+   "rot": 251,
+   "scale": 0.81,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 36.01,
+   "y": 10.99,
+   "rot": 268,
+   "scale": 0.97,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 46.9,
+   "y": 17.73,
+   "rot": 0,
+   "scale": 1.04,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 27.09,
+   "y": 0.49,
    "rot": 288,
-   "scale": 0.69,
+   "scale": 0.71,
    "variant": 1
   },
   {
-   "id": "tall_grass",
-   "x": 3.14,
-   "y": 31.27,
-   "rot": 159,
-   "scale": 0.65,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 11.54,
-   "y": 24.6,
-   "rot": 48,
-   "scale": 0.61,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 55.72,
-   "y": 36.64,
-   "rot": 307,
-   "scale": 0.99,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 34.96,
-   "y": 12.43,
-   "rot": 238,
-   "scale": 0.83,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 45.63,
-   "y": 0.78,
-   "rot": 307,
-   "scale": 1.02,
+   "id": "weeds",
+   "x": 17.14,
+   "y": 5.26,
+   "rot": 29,
+   "scale": 0.86,
    "variant": 3
   },
   {
    "id": "weeds",
-   "x": 16.72,
-   "y": 3.73,
-   "rot": 323,
-   "scale": 0.8,
-   "variant": 2
+   "x": 23.94,
+   "y": 16.24,
+   "rot": 243,
+   "scale": 0.67,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 10.4,
+   "y": 35.14,
+   "rot": 84,
+   "scale": 0.91,
+   "variant": 0
   },
   {
    "id": "tall_grass",
-   "x": 41.4,
-   "y": 26.55,
-   "rot": 90,
-   "scale": 0.93,
+   "x": 59.57,
+   "y": 11.4,
+   "rot": 70,
+   "scale": 0.76,
    "variant": 2
   },
   {
    "id": "weeds",
-   "x": 39.54,
-   "y": 24.27,
-   "rot": 287,
+   "x": 26.55,
+   "y": 25.19,
+   "rot": 214,
+   "scale": 0.78,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 15.75,
+   "y": 18.6,
+   "rot": 163,
+   "scale": 1.04,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 6.71,
+   "y": 36.08,
+   "rot": 16,
+   "scale": 0.67,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 32.1,
+   "y": 12.09,
+   "rot": 153,
    "scale": 0.98,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 59.69,
-   "y": 30.19,
-   "rot": 202,
-   "scale": 0.69,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 56.19,
-   "y": 33.59,
-   "rot": 274,
-   "scale": 0.91,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 2.26,
-   "y": 25.77,
-   "rot": 15,
-   "scale": 0.99,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 6.51,
-   "y": 14.61,
-   "rot": 242,
-   "scale": 1.03,
    "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 23.84,
-   "y": 29.35,
-   "rot": 69,
-   "scale": 0.97,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 21.06,
-   "y": 7.08,
-   "rot": 56,
-   "scale": 0.97,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 19.95,
-   "y": 15.12,
-   "rot": 52,
-   "scale": 0.84,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 24.34,
-   "y": 16.77,
-   "rot": 83,
-   "scale": 0.91,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 8.79,
-   "y": 1.29,
-   "rot": 167,
-   "scale": 0.82,
-   "variant": 3
   },
   {
    "id": "weeds",
@@ -3552,7 +3892,7 @@
    "y": 0.36,
    "rot": 201,
    "scale": 0.77,
-   "variant": 1
+   "variant": 0
   },
   {
    "id": "weeds",
@@ -3560,7 +3900,7 @@
    "y": 33.29,
    "rot": 135,
    "scale": 0.64,
-   "variant": 2
+   "variant": 1
   },
   {
    "id": "tall_grass",
@@ -3568,15 +3908,15 @@
    "y": 29.15,
    "rot": 21,
    "scale": 0.77,
-   "variant": 3
+   "variant": 1
   },
   {
    "id": "weeds",
-   "x": 57.23,
-   "y": 35.37,
-   "rot": 32,
-   "scale": 0.91,
-   "variant": 0
+   "x": 20.32,
+   "y": 27.92,
+   "rot": 297,
+   "scale": 0.94,
+   "variant": 2
   },
   {
    "id": "weeds",
@@ -3584,23 +3924,23 @@
    "y": 31.26,
    "rot": 79,
    "scale": 1.0,
-   "variant": 3
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 4.08,
+   "y": 34.37,
+   "rot": 137,
+   "scale": 0.83,
+   "variant": 2
   },
   {
    "id": "weeds",
-   "x": 9.69,
-   "y": 0.9,
-   "rot": 216,
-   "scale": 0.77,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 54.58,
-   "y": 34.23,
-   "rot": 249,
-   "scale": 0.98,
-   "variant": 1
+   "x": 55.08,
+   "y": 8.44,
+   "rot": 245,
+   "scale": 0.63,
+   "variant": 0
   },
   {
    "id": "weeds",
@@ -3608,86 +3948,102 @@
    "y": 30.81,
    "rot": 141,
    "scale": 0.76,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 32.61,
+   "y": 15.12,
+   "rot": 140,
+   "scale": 0.61,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 43.53,
+   "y": 5.26,
+   "rot": 297,
+   "scale": 0.95,
    "variant": 0
   },
   {
    "id": "tall_grass",
-   "x": 31.74,
-   "y": 11.23,
-   "rot": 353,
+   "x": 57.2,
+   "y": 28.62,
+   "rot": 225,
+   "scale": 0.82,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 53.52,
+   "y": 33.82,
+   "rot": 50,
    "scale": 0.75,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 39.93,
-   "y": 2.86,
-   "rot": 241,
-   "scale": 1.03,
-   "variant": 2
+   "variant": 1
   },
   {
    "id": "tall_grass",
-   "x": 57.76,
-   "y": 28.54,
-   "rot": 118,
-   "scale": 0.98,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 36.21,
-   "y": 29.39,
-   "rot": 97,
-   "scale": 0.76,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 37.72,
-   "y": 1.44,
-   "rot": 205,
-   "scale": 0.84,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 52.72,
-   "y": 36.59,
-   "rot": 341,
-   "scale": 1.02,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 33.37,
-   "y": 25.76,
-   "rot": 286,
-   "scale": 0.67,
-   "variant": 2
-  },
-  {
-   "id": "tall_grass",
-   "x": 22.28,
-   "y": 27.18,
-   "rot": 115,
-   "scale": 0.9,
+   "x": 40.18,
+   "y": 14.79,
+   "rot": 215,
+   "scale": 1.0,
    "variant": 0
   },
   {
    "id": "weeds",
-   "x": 53.65,
-   "y": 36.13,
-   "rot": 319,
-   "scale": 0.88,
+   "x": 17.98,
+   "y": 6.35,
+   "rot": 158,
+   "scale": 0.68,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 19.63,
+   "y": 27.29,
+   "rot": 17,
+   "scale": 0.62,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 14.92,
+   "y": 26.66,
+   "rot": 143,
+   "scale": 0.93,
    "variant": 3
   },
   {
    "id": "weeds",
-   "x": 24.13,
-   "y": 26.66,
-   "rot": 307,
-   "scale": 0.66,
+   "x": 23.85,
+   "y": 0.08,
+   "rot": 344,
+   "scale": 0.73,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 24.5,
+   "y": 17.41,
+   "rot": 169,
+   "scale": 0.72,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 36.02,
+   "y": 38.39,
+   "rot": 338,
+   "scale": 0.85,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 16.18,
+   "y": 19.48,
+   "rot": 244,
+   "scale": 0.93,
    "variant": 0
   },
   {
@@ -3696,78 +4052,70 @@
    "y": 16.89,
    "rot": 55,
    "scale": 0.65,
+   "variant": 2
+  },
+  {
+   "id": "tall_grass",
+   "x": 8.95,
+   "y": 37.32,
+   "rot": 86,
+   "scale": 0.67,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 15.1,
+   "y": 11.51,
+   "rot": 340,
+   "scale": 0.96,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 43.39,
+   "y": 27.74,
+   "rot": 152,
+   "scale": 1.01,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 25.19,
+   "y": 16.95,
+   "rot": 177,
+   "scale": 1.02,
    "variant": 1
   },
   {
    "id": "weeds",
-   "x": 0.29,
-   "y": 14.25,
-   "rot": 47,
-   "scale": 0.92,
-   "variant": 0
+   "x": 23.23,
+   "y": 24.54,
+   "rot": 131,
+   "scale": 1.01,
+   "variant": 1
   },
   {
-   "id": "weeds",
-   "x": 36.22,
-   "y": 3.92,
-   "rot": 209,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 46.13,
-   "y": 8.14,
-   "rot": 324,
-   "scale": 0.95,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 46.16,
-   "y": 7.38,
-   "rot": 283,
-   "scale": 0.72,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 46.19,
-   "y": 15.66,
-   "rot": 231,
-   "scale": 0.65,
+   "id": "tall_grass",
+   "x": 56.81,
+   "y": 29.8,
+   "rot": 200,
+   "scale": 0.84,
    "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 17.83,
-   "y": 11.34,
-   "rot": 161,
-   "scale": 0.91,
-   "variant": 1
-  },
-  {
-   "id": "weeds",
-   "x": 6.89,
-   "y": 3.43,
-   "rot": 233,
-   "scale": 0.83,
+   "x": 35.18,
+   "y": 15.24,
+   "rot": 104,
+   "scale": 0.99,
    "variant": 2
   },
   {
-   "id": "weeds",
-   "x": 26.1,
-   "y": 1.85,
-   "rot": 64,
-   "scale": 0.83,
-   "variant": 3
-  },
-  {
-   "id": "weeds",
-   "x": 18.6,
-   "y": 25.53,
-   "rot": 329,
-   "scale": 1.05,
+   "id": "tall_grass",
+   "x": 18.67,
+   "y": 11.11,
+   "rot": 198,
+   "scale": 0.94,
    "variant": 3
   },
   {
@@ -3776,15 +4124,7 @@
    "y": 8.68,
    "rot": 232,
    "scale": 0.74,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 15.2,
-   "y": 18.35,
-   "rot": 325,
-   "scale": 0.61,
-   "variant": 2
+   "variant": 1
   },
   {
    "id": "weeds",
@@ -3792,7 +4132,7 @@
    "y": 30.05,
    "rot": 198,
    "scale": 1.02,
-   "variant": 2
+   "variant": 3
   },
   {
    "id": "weeds",
@@ -3800,7 +4140,7 @@
    "y": 35.12,
    "rot": 235,
    "scale": 0.81,
-   "variant": 1
+   "variant": 2
   },
   {
    "id": "tall_grass",
@@ -3808,143 +4148,199 @@
    "y": 13.17,
    "rot": 10,
    "scale": 0.75,
-   "variant": 0
-  },
-  {
-   "id": "tall_grass",
-   "x": 58.87,
-   "y": 11.49,
-   "rot": 165,
-   "scale": 1.0,
    "variant": 3
   },
   {
    "id": "tall_grass",
-   "x": 16.53,
-   "y": 13.98,
-   "rot": 12,
-   "scale": 0.76,
+   "x": 17.74,
+   "y": 24.42,
+   "rot": 216,
+   "scale": 0.84,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 53.07,
+   "y": 36.39,
+   "rot": 26,
+   "scale": 0.74,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 18.03,
+   "y": 4.85,
+   "rot": 183,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.87,
+   "y": 13.39,
+   "rot": 108,
+   "scale": 1.0,
    "variant": 1
   },
   {
    "id": "tall_grass",
-   "x": 32.96,
-   "y": 9.04,
-   "rot": 108,
+   "x": 34.17,
+   "y": 1.11,
+   "rot": 319,
+   "scale": 0.86,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 15.99,
+   "y": 5.95,
+   "rot": 60,
+   "scale": 0.81,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 7.9,
+   "y": 27.53,
+   "rot": 125,
+   "scale": 1.03,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 20.94,
+   "y": 9.43,
+   "rot": 67,
+   "scale": 1.02,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 11.6,
+   "y": 24.5,
+   "rot": 168,
+   "scale": 1.02,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 36.07,
+   "y": 28.7,
+   "rot": 107,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 0.65,
+   "y": 33.78,
+   "rot": 18,
+   "scale": 0.72,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 6.52,
+   "y": 4.32,
+   "rot": 83,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 46.82,
+   "y": 24.16,
+   "rot": 316,
+   "scale": 0.94,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 21.0,
+   "y": 27.56,
+   "rot": 75,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 55.22,
+   "y": 0.62,
+   "rot": 251,
+   "scale": 0.67,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 27.95,
+   "y": 15.29,
+   "rot": 283,
+   "scale": 0.61,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 47.77,
+   "y": 19.98,
+   "rot": 39,
    "scale": 0.8,
    "variant": 0
   },
   {
    "id": "weeds",
-   "x": 23.94,
-   "y": 15.91,
-   "rot": 197,
-   "scale": 0.86,
-   "variant": 1
-  },
-  {
-   "id": "tall_grass",
-   "x": 41.71,
-   "y": 31.04,
-   "rot": 155,
-   "scale": 0.9,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 9.92,
-   "y": 35.5,
-   "rot": 61,
-   "scale": 1.0,
-   "variant": 3
-  },
-  {
-   "id": "tall_grass",
-   "x": 54.45,
-   "y": 36.67,
-   "rot": 262,
-   "scale": 0.78,
+   "x": 0.12,
+   "y": 34.58,
+   "rot": 168,
+   "scale": 0.7,
    "variant": 3
   },
   {
    "id": "weeds",
-   "x": 37.43,
-   "y": 27.84,
-   "rot": 226,
-   "scale": 1.02,
-   "variant": 0
+   "x": 57.47,
+   "y": 34.73,
+   "rot": 338,
+   "scale": 0.83,
+   "variant": 2
   },
   {
-   "id": "tall_grass",
-   "x": 37.01,
-   "y": 24.82,
-   "rot": 255,
-   "scale": 0.64,
+   "id": "weeds",
+   "x": 9.88,
+   "y": 33.02,
+   "rot": 18,
+   "scale": 0.78,
    "variant": 1
   },
   {
+   "id": "weeds",
+   "x": 35.47,
+   "y": 9.59,
+   "rot": 145,
+   "scale": 0.93,
+   "variant": 3
+  },
+  {
    "id": "tall_grass",
-   "x": 12.42,
-   "y": 14.94,
-   "rot": 252,
+   "x": 1.77,
+   "y": 29.15,
+   "rot": 154,
    "scale": 0.65,
    "variant": 2
   },
   {
-   "id": "weeds",
-   "x": 24.03,
-   "y": 0.08,
-   "rot": 108,
-   "scale": 0.87,
+   "id": "tall_grass",
+   "x": 15.28,
+   "y": 15.81,
+   "rot": 352,
+   "scale": 1.02,
    "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 35.37,
-   "y": 30.4,
-   "rot": 23,
-   "scale": 0.9,
-   "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 32.82,
-   "y": 4.27,
-   "rot": 354,
-   "scale": 0.9,
-   "variant": 3
-  },
-  {
-   "id": "weeds",
-   "x": 44.09,
-   "y": 16.8,
-   "rot": 318,
-   "scale": 0.61,
-   "variant": 0
-  },
-  {
-   "id": "weeds",
-   "x": 34.15,
-   "y": 27.51,
-   "rot": 48,
-   "scale": 0.69,
-   "variant": 1
   },
   {
    "id": "tall_grass",
-   "x": 55.41,
-   "y": 33.88,
-   "rot": 133,
-   "scale": 0.76,
+   "x": 58.64,
+   "y": 38.47,
+   "rot": 95,
+   "scale": 0.91,
    "variant": 2
-  },
-  {
-   "id": "weeds",
-   "x": 55.36,
-   "y": 0.78,
-   "rot": 107,
-   "scale": 0.81,
-   "variant": 0
   },
   {
    "id": "weeds",
@@ -3956,707 +4352,747 @@
   },
   {
    "id": "tall_grass",
-   "x": 59.36,
-   "y": 32.44,
-   "rot": 222,
-   "scale": 0.95,
+   "x": 7.1,
+   "y": 37.74,
+   "rot": 66,
+   "scale": 0.71,
    "variant": 1
   },
   {
-   "id": "arrows",
-   "x": 7.76,
-   "y": 39.66,
-   "rot": 194,
-   "scale": 0.66,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 7.97,
-   "y": 38.33,
-   "rot": 183,
-   "scale": 0.73,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 41.27,
-   "y": 15.01,
-   "rot": 242,
-   "scale": 0.68,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 40.87,
-   "y": 16.38,
-   "rot": 311,
-   "scale": 0.75,
-   "variant": 1
-  },
-  {
-   "id": "broken_weapons",
-   "x": 41.58,
-   "y": 16.4,
-   "rot": 68,
-   "scale": 0.84,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 42.16,
-   "y": 15.9,
-   "rot": 267,
-   "scale": 0.8,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 42.09,
-   "y": 15.14,
-   "rot": 110,
-   "scale": 0.77,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 5.44,
-   "y": 39.54,
-   "rot": 204,
+   "id": "tall_grass",
+   "x": 8.09,
+   "y": 39.59,
+   "rot": 344,
    "scale": 0.7,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 4.91,
-   "y": 37.77,
-   "rot": 275,
-   "scale": 0.78,
    "variant": 2
   },
   {
-   "id": "arrows",
-   "x": 5.1,
-   "y": 38.45,
-   "rot": 137,
+   "id": "tall_grass",
+   "x": 38.11,
+   "y": 27.49,
+   "rot": 73,
    "scale": 0.97,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 4.01,
-   "y": 39.02,
-   "rot": 200,
-   "scale": 0.98,
-   "variant": 3
-  },
-  {
-   "id": "crate",
-   "x": 5.97,
-   "y": 38.48,
-   "rot": 64,
-   "scale": 0.85,
+   "id": "weeds",
+   "x": 5.43,
+   "y": 17.78,
+   "rot": 56,
+   "scale": 0.69,
    "variant": 1
   },
   {
-   "id": "broken_weapons",
-   "x": 53.74,
-   "y": 31.13,
-   "rot": 155,
-   "scale": 0.84,
+   "id": "tall_grass",
+   "x": 25.11,
+   "y": 27.76,
+   "rot": 154,
+   "scale": 0.68,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 56.83,
+   "y": 31.66,
+   "rot": 96,
+   "scale": 0.78,
    "variant": 0
   },
   {
-   "id": "broken_weapons",
-   "x": 52.37,
-   "y": 31.28,
-   "rot": 216,
+   "id": "tall_grass",
+   "x": 17.48,
+   "y": 11.3,
+   "rot": 102,
+   "scale": 0.78,
+   "variant": 0
+  },
+  {
+   "id": "weeds",
+   "x": 4.92,
+   "y": 16.96,
+   "rot": 25,
+   "scale": 0.95,
+   "variant": 2
+  },
+  {
+   "id": "weeds",
+   "x": 59.57,
+   "y": 31.39,
+   "rot": 185,
+   "scale": 0.61,
+   "variant": 3
+  },
+  {
+   "id": "tall_grass",
+   "x": 44.5,
+   "y": 11.17,
+   "rot": 235,
    "scale": 0.85,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 34.62,
+   "y": 2.16,
+   "rot": 198,
+   "scale": 0.69,
+   "variant": 1
+  },
+  {
+   "id": "tall_grass",
+   "x": 6.28,
+   "y": 0.22,
+   "rot": 191,
+   "scale": 0.63,
+   "variant": 0
+  },
+  {
+   "id": "tall_grass",
+   "x": 42.84,
+   "y": 2.45,
+   "rot": 340,
+   "scale": 0.92,
+   "variant": 1
+  },
+  {
+   "id": "weeds",
+   "x": 46.42,
+   "y": 23.09,
+   "rot": 322,
+   "scale": 1.02,
+   "variant": 3
+  },
+  {
+   "id": "weeds",
+   "x": 54.99,
+   "y": 36.75,
+   "rot": 122,
+   "scale": 0.8,
+   "variant": 3
+  },
+  {
+   "id": "broken_weapons",
+   "x": 6.58,
+   "y": 11.91,
+   "rot": 243,
+   "scale": 0.94,
    "variant": 0
   },
   {
    "id": "broken_weapons",
-   "x": 53.08,
-   "y": 31.73,
-   "rot": 283,
-   "scale": 0.73,
+   "x": 7.2,
+   "y": 10.61,
+   "rot": 54,
+   "scale": 0.83,
    "variant": 0
   },
   {
-   "id": "rope",
-   "x": 35.01,
-   "y": 1.2,
-   "rot": 216,
+   "id": "broken_weapons",
+   "x": 6.67,
+   "y": 11.11,
+   "rot": 134,
    "scale": 0.79,
    "variant": 0
   },
   {
-   "id": "rope",
-   "x": 35.84,
-   "y": 1.04,
-   "rot": 304,
-   "scale": 0.88,
-   "variant": 0
+   "id": "loose_straw",
+   "x": 53.21,
+   "y": 8.96,
+   "rot": 300,
+   "scale": 0.84,
+   "variant": 1
   },
   {
-   "id": "fallen_shields",
-   "x": 48.21,
-   "y": 3.72,
-   "rot": 228,
-   "scale": 0.82,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 47.88,
-   "y": 3.08,
-   "rot": 135,
+   "id": "loose_straw",
+   "x": 53.28,
+   "y": 10.4,
+   "rot": 286,
    "scale": 0.8,
-   "variant": 1
+   "variant": 2
   },
   {
-   "id": "fallen_shields",
-   "x": 48.14,
-   "y": 4.84,
-   "rot": 92,
-   "scale": 0.82,
-   "variant": 1
-  },
-  {
-   "id": "arrows",
-   "x": 52.27,
-   "y": 12.33,
-   "rot": 0,
-   "scale": 0.85,
+   "id": "loose_straw",
+   "x": 52.23,
+   "y": 9.5,
+   "rot": 74,
+   "scale": 0.78,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 52.14,
-   "y": 13.2,
-   "rot": 92,
-   "scale": 0.66,
-   "variant": 4
-  },
-  {
-   "id": "crate",
-   "x": 50.94,
-   "y": 13.31,
-   "rot": 66,
-   "scale": 0.99,
-   "variant": 1
-  },
-  {
-   "id": "broken_weapons",
-   "x": 1.27,
-   "y": 9.8,
-   "rot": 99,
-   "scale": 0.73,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 2.15,
-   "y": 9.96,
-   "rot": 237,
-   "scale": 0.82,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 14.95,
-   "y": 33.59,
-   "rot": 9,
-   "scale": 0.87,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 15.19,
-   "y": 32.65,
-   "rot": 306,
-   "scale": 0.69,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 14.27,
-   "y": 32.75,
-   "rot": 108,
-   "scale": 0.89,
-   "variant": 1
-  },
-  {
-   "id": "fallen_shields",
-   "x": 14.23,
-   "y": 33.55,
-   "rot": 80,
-   "scale": 0.74,
-   "variant": 1
-  },
-  {
-   "id": "fallen_shields",
-   "x": 21.53,
-   "y": 36.31,
-   "rot": 352,
-   "scale": 0.88,
-   "variant": 1
-  },
-  {
-   "id": "fallen_shields",
-   "x": 20.77,
-   "y": 35.81,
-   "rot": 155,
-   "scale": 0.68,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 21.41,
-   "y": 35.11,
-   "rot": 156,
-   "scale": 0.73,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 59.79,
-   "y": 7.3,
+   "id": "loose_straw",
+   "x": 54.27,
+   "y": 9.36,
    "rot": 213,
    "scale": 0.79,
    "variant": 0
   },
   {
-   "id": "arrows",
-   "x": 58.77,
-   "y": 6.82,
-   "rot": 16,
-   "scale": 0.72,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 58.69,
-   "y": 8.0,
-   "rot": 95,
-   "scale": 0.82,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 32.94,
-   "y": 39.78,
-   "rot": 8,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 32.13,
-   "y": 39.38,
-   "rot": 59,
-   "scale": 0.82,
-   "variant": 0
-  },
-  {
    "id": "fallen_shields",
-   "x": 32.12,
-   "y": 38.51,
-   "rot": 153,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 33.41,
-   "y": 17.4,
-   "rot": 116,
-   "scale": 0.68,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 32.05,
-   "y": 16.03,
-   "rot": 19,
-   "scale": 0.96,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 32.9,
-   "y": 16.7,
-   "rot": 113,
+   "x": 8.33,
+   "y": 31.92,
+   "rot": 36,
    "scale": 0.91,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 31.92,
-   "y": 16.59,
-   "rot": 130,
+   "id": "fallen_shields",
+   "x": 9.15,
+   "y": 30.44,
+   "rot": 359,
+   "scale": 0.67,
+   "variant": 1
+  },
+  {
+   "id": "rope",
+   "x": 8.51,
+   "y": 31.35,
+   "rot": 153,
+   "scale": 0.94,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 8.12,
+   "y": 30.71,
+   "rot": 200,
+   "scale": 0.82,
+   "variant": 1
+  },
+  {
+   "id": "rope",
+   "x": 9.07,
+   "y": 31.06,
+   "rot": 350,
+   "scale": 0.66,
+   "variant": 0
+  },
+  {
+   "id": "covered_goods",
+   "x": 27.39,
+   "y": 35.63,
+   "rot": 222,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 7.91,
+   "y": 1.82,
+   "rot": 317,
+   "scale": 0.66,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 7.02,
+   "y": 2.38,
+   "rot": 84,
    "scale": 0.73,
-   "variant": 2
-  },
-  {
-   "id": "arrows",
-   "x": 7.36,
-   "y": 0.79,
-   "rot": 130,
-   "scale": 0.94,
    "variant": 0
   },
   {
    "id": "arrows",
-   "x": 7.51,
-   "y": 2.46,
+   "x": 6.14,
+   "y": 1.54,
    "rot": 32,
-   "scale": 0.87,
+   "scale": 0.75,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 41.13,
-   "y": 12.88,
-   "rot": 301,
-   "scale": 0.72,
+   "id": "arrows",
+   "x": 7.64,
+   "y": 0.82,
+   "rot": 188,
+   "scale": 0.96,
    "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 42.63,
-   "y": 13.41,
-   "rot": 339,
-   "scale": 0.94,
-   "variant": 3
   },
   {
    "id": "broken_weapons",
-   "x": 41.87,
-   "y": 13.95,
-   "rot": 271,
-   "scale": 0.74,
+   "x": 6.92,
+   "y": 39.46,
+   "rot": 259,
+   "scale": 0.78,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 42.38,
-   "y": 12.98,
-   "rot": 221,
-   "scale": 0.69,
-   "variant": 4
+   "id": "rope",
+   "x": 5.85,
+   "y": 39.99,
+   "rot": 121,
+   "scale": 0.84,
+   "variant": 0
   },
   {
    "id": "arrows",
-   "x": 42.69,
-   "y": 26.38,
-   "rot": 174,
+   "x": 6.96,
+   "y": 38.48,
+   "rot": 221,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "rope",
+   "x": 6.23,
+   "y": 39.67,
+   "rot": 277,
+   "scale": 1.0,
+   "variant": 0
+  },
+  {
+   "id": "spilled_grain",
+   "x": 38.33,
+   "y": 38.29,
+   "rot": 208,
+   "scale": 0.76,
+   "variant": 1
+  },
+  {
+   "id": "loose_straw",
+   "x": 20.96,
+   "y": 1.91,
+   "rot": 273,
+   "scale": 0.89,
+   "variant": 2
+  },
+  {
+   "id": "fallen_shields",
+   "x": 20.43,
+   "y": 3.07,
+   "rot": 138,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "loose_straw",
+   "x": 19.91,
+   "y": 1.24,
+   "rot": 18,
+   "scale": 0.98,
+   "variant": 1
+  },
+  {
+   "id": "loose_straw",
+   "x": 54.32,
+   "y": 28.73,
+   "rot": 155,
+   "scale": 0.71,
+   "variant": 1
+  },
+  {
+   "id": "broken_weapons",
+   "x": 54.13,
+   "y": 27.77,
+   "rot": 181,
+   "scale": 0.98,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 19.07,
+   "y": 16.33,
+   "rot": 87,
+   "scale": 0.65,
+   "variant": 1
+  },
+  {
+   "id": "fallen_shields",
+   "x": 19.68,
+   "y": 17.77,
+   "rot": 305,
+   "scale": 0.8,
+   "variant": 0
+  },
+  {
+   "id": "rope",
+   "x": 42.51,
+   "y": 11.59,
+   "rot": 87,
+   "scale": 0.8,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 42.01,
+   "y": 12.75,
+   "rot": 76,
+   "scale": 0.89,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 55.99,
+   "y": 36.3,
+   "rot": 309,
+   "scale": 0.86,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 56.33,
+   "y": 37.1,
+   "rot": 333,
+   "scale": 0.67,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 1.5,
+   "y": 10.89,
+   "rot": 23,
    "scale": 0.93,
    "variant": 0
   },
   {
    "id": "arrows",
-   "x": 42.29,
-   "y": 24.67,
-   "rot": 352,
-   "scale": 0.95,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 43.12,
-   "y": 25.66,
-   "rot": 298,
-   "scale": 0.82,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 53.5,
-   "y": 33.0,
-   "rot": 192,
-   "scale": 0.9,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 53.2,
-   "y": 34.34,
-   "rot": 213,
-   "scale": 0.94,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 2.6,
-   "y": 39.41,
-   "rot": 88,
-   "scale": 0.85,
-   "variant": 4
-  },
-  {
-   "id": "rope",
-   "x": 3.19,
-   "y": 39.95,
-   "rot": 206,
-   "scale": 0.87,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 3.16,
-   "y": 39.68,
-   "rot": 172,
-   "scale": 0.9,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 4.38,
-   "y": 12.64,
-   "rot": 340,
-   "scale": 0.94,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 5.05,
-   "y": 12.46,
-   "rot": 245,
-   "scale": 0.98,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 5.26,
-   "y": 11.94,
-   "rot": 41,
-   "scale": 0.68,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 4.2,
-   "y": 11.84,
-   "rot": 141,
-   "scale": 1.0,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 36.52,
-   "y": 12.85,
-   "rot": 326,
-   "scale": 0.74,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 35.13,
-   "y": 13.69,
-   "rot": 108,
-   "scale": 0.76,
-   "variant": 2
-  },
-  {
-   "id": "crate",
-   "x": 13.0,
-   "y": 4.26,
-   "rot": 10,
-   "scale": 0.76,
-   "variant": 1
-  },
-  {
-   "id": "arrows",
-   "x": 11.76,
-   "y": 3.74,
-   "rot": 271,
-   "scale": 0.97,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 13.73,
-   "y": 4.19,
-   "rot": 140,
-   "scale": 0.79,
-   "variant": 0
-  },
-  {
-   "id": "arrows",
-   "x": 12.21,
-   "y": 4.65,
-   "rot": 215,
+   "x": 0.38,
+   "y": 10.64,
+   "rot": 184,
    "scale": 0.89,
    "variant": 0
   },
   {
-   "id": "crate",
-   "x": 13.0,
-   "y": 4.9,
-   "rot": 239,
-   "scale": 0.68,
-   "variant": 2
+   "id": "arrows",
+   "x": 40.93,
+   "y": 13.68,
+   "rot": 331,
+   "scale": 0.85,
+   "variant": 0
   },
   {
    "id": "arrows",
-   "x": 5.45,
-   "y": 7.01,
-   "rot": 314,
+   "x": 41.36,
+   "y": 14.84,
+   "rot": 344,
    "scale": 0.83,
    "variant": 0
   },
   {
    "id": "fallen_shields",
-   "x": 5.2,
-   "y": 8.22,
-   "rot": 158,
-   "scale": 0.66,
+   "x": 42.11,
+   "y": 14.14,
+   "rot": 46,
+   "scale": 0.89,
    "variant": 1
   },
   {
-   "id": "broken_weapons",
-   "x": 52.22,
-   "y": 10.26,
+   "id": "arrows",
+   "x": 27.46,
+   "y": 26.53,
+   "rot": 285,
+   "scale": 0.71,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 27.27,
+   "y": 27.93,
+   "rot": 207,
+   "scale": 0.73,
+   "variant": 0
+  },
+  {
+   "id": "rope",
+   "x": 21.89,
+   "y": 13.29,
+   "rot": 276,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 21.1,
+   "y": 13.99,
+   "rot": 354,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 20.95,
+   "y": 14.7,
+   "rot": 355,
+   "scale": 0.93,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 33.18,
+   "y": 25.78,
+   "rot": 182,
+   "scale": 0.72,
+   "variant": 0
+  },
+  {
+   "id": "loose_straw",
+   "x": 32.63,
+   "y": 24.86,
+   "rot": 314,
+   "scale": 0.83,
+   "variant": 2
+  },
+  {
+   "id": "fallen_shields",
+   "x": 19.73,
+   "y": 14.34,
+   "rot": 297,
+   "scale": 0.85,
+   "variant": 1
+  },
+  {
+   "id": "arrows",
+   "x": 18.86,
+   "y": 15.41,
    "rot": 35,
    "scale": 0.67,
    "variant": 0
   },
   {
-   "id": "rope",
-   "x": 52.96,
-   "y": 9.8,
-   "rot": 64,
-   "scale": 0.81,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 52.05,
-   "y": 9.46,
-   "rot": 111,
-   "scale": 0.87,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 52.08,
-   "y": 8.45,
-   "rot": 36,
-   "scale": 0.71,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 52.39,
-   "y": 9.43,
-   "rot": 22,
-   "scale": 0.82,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 19.8,
-   "y": 37.01,
-   "rot": 243,
-   "scale": 0.83,
-   "variant": 0
-  },
-  {
-   "id": "fallen_shields",
-   "x": 18.93,
-   "y": 36.53,
-   "rot": 135,
-   "scale": 0.88,
-   "variant": 1
-  },
-  {
    "id": "arrows",
-   "x": 4.54,
-   "y": 37.16,
-   "rot": 170,
-   "scale": 0.69,
-   "variant": 0
-  },
-  {
-   "id": "crate",
-   "x": 5.18,
-   "y": 36.53,
-   "rot": 122,
-   "scale": 0.96,
-   "variant": 4
-  },
-  {
-   "id": "broken_weapons",
-   "x": 41.46,
-   "y": 34.88,
-   "rot": 147,
-   "scale": 0.84,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 41.05,
-   "y": 33.57,
-   "rot": 132,
-   "scale": 0.72,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 42.41,
-   "y": 33.92,
-   "rot": 116,
-   "scale": 0.97,
-   "variant": 0
-  },
-  {
-   "id": "rope",
-   "x": 41.07,
-   "y": 34.67,
-   "rot": 79,
-   "scale": 0.99,
-   "variant": 0
-  },
-  {
-   "id": "broken_weapons",
-   "x": 41.84,
-   "y": 33.21,
-   "rot": 309,
+   "x": 16.11,
+   "y": 38.68,
+   "rot": 66,
    "scale": 0.79,
    "variant": 0
   },
   {
-   "id": "sandbags",
-   "x": 49.5,
-   "y": 23.5,
-   "rot": 90,
-   "scale": 1.0,
+   "id": "crate",
+   "x": 17.26,
+   "y": 39.11,
+   "rot": 294,
+   "scale": 0.68,
+   "variant": 0
+  },
+  {
+   "id": "crate",
+   "x": 15.39,
+   "y": 38.61,
+   "rot": 246,
+   "scale": 0.8,
    "variant": 1
   },
   {
+   "id": "arrows",
+   "x": 15.88,
+   "y": 39.57,
+   "rot": 37,
+   "scale": 0.87,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 17.28,
+   "y": 39.5,
+   "rot": 15,
+   "scale": 0.8,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 24.95,
+   "y": 11.07,
+   "rot": 353,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 24.11,
+   "y": 12.62,
+   "rot": 119,
+   "scale": 0.92,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 25.46,
+   "y": 12.33,
+   "rot": 7,
+   "scale": 0.96,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 24.15,
+   "y": 11.23,
+   "rot": 46,
+   "scale": 0.97,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 25.65,
+   "y": 11.77,
+   "rot": 334,
+   "scale": 0.76,
+   "variant": 0
+  },
+  {
+   "id": "rope",
+   "x": 11.6,
+   "y": 33.16,
+   "rot": 96,
+   "scale": 0.76,
+   "variant": 0
+  },
+  {
+   "id": "rope",
+   "x": 10.96,
+   "y": 34.28,
+   "rot": 109,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "rope",
+   "x": 11.39,
+   "y": 33.0,
+   "rot": 251,
+   "scale": 0.79,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 18.83,
+   "y": 34.11,
+   "rot": 170,
+   "scale": 0.92,
+   "variant": 0
+  },
+  {
+   "id": "broken_weapons",
+   "x": 19.4,
+   "y": 34.85,
+   "rot": 231,
+   "scale": 0.91,
+   "variant": 0
+  },
+  {
+   "id": "broken_weapons",
+   "x": 18.45,
+   "y": 34.74,
+   "rot": 142,
+   "scale": 0.73,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 40.98,
+   "y": 17.5,
+   "rot": 311,
+   "scale": 0.96,
+   "variant": 0
+  },
+  {
+   "id": "broken_weapons",
+   "x": 41.39,
+   "y": 16.87,
+   "rot": 304,
+   "scale": 0.66,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 40.83,
+   "y": 16.23,
+   "rot": 254,
+   "scale": 0.87,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 41.68,
+   "y": 16.02,
+   "rot": 26,
+   "scale": 0.88,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 36.9,
+   "y": 15.02,
+   "rot": 77,
+   "scale": 0.68,
+   "variant": 0
+  },
+  {
+   "id": "fallen_shields",
+   "x": 37.52,
+   "y": 14.72,
+   "rot": 285,
+   "scale": 0.7,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 37.08,
+   "y": 15.69,
+   "rot": 132,
+   "scale": 0.68,
+   "variant": 0
+  },
+  {
+   "id": "arrows",
+   "x": 37.08,
+   "y": 14.04,
+   "rot": 204,
+   "scale": 0.67,
+   "variant": 0
+  },
+  {
+   "id": "covered_goods",
+   "x": 13.98,
+   "y": 31.99,
+   "rot": 217,
+   "scale": 0.7,
+   "variant": 2
+  },
+  {
+   "id": "broken_weapons",
+   "x": 24.76,
+   "y": 36.14,
+   "rot": 211,
+   "scale": 0.88,
+   "variant": 0
+  },
+  {
+   "id": "broken_weapons",
+   "x": 25.78,
+   "y": 36.29,
+   "rot": 327,
+   "scale": 0.75,
+   "variant": 0
+  },
+  {
+   "id": "broken_weapons",
+   "x": 25.61,
+   "y": 34.73,
+   "rot": 239,
+   "scale": 0.69,
+   "variant": 0
+  },
+  {
+   "id": "broken_weapons",
+   "x": 24.97,
+   "y": 35.24,
+   "rot": 39,
+   "scale": 0.73,
+   "variant": 0
+  },
+  {
    "id": "sandbags",
-   "x": 50.5,
-   "y": 24.5,
+   "x": 52.5,
+   "y": 25.5,
    "rot": 180,
    "scale": 1.0,
-   "variant": 1
+   "variant": 3
   },
   {
-   "id": "sandbags",
-   "x": 49.5,
-   "y": 21.5,
-   "rot": 90,
+   "id": "barricade",
+   "x": 52.5,
+   "y": 23.5,
+   "rot": 180,
    "scale": 1.0,
-   "variant": 1
-  },
-  {
-   "id": "sandbags",
-   "x": 49.5,
-   "y": 17.5,
-   "rot": 0,
-   "scale": 1.0,
-   "variant": 1
+   "variant": 5
   }
  ],
  "starts": {
@@ -4748,16 +5184,16 @@
     23
    ],
    [
+    51,
+    21
+   ],
+   [
     55,
     17
    ],
    [
     55,
     25
-   ],
-   [
-    51,
-    19
    ]
   ]
  },
@@ -5089,33 +5525,11 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     4,
-     30
+     7,
+     33
     ],
     [
-     4,
-     31
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     2,
-     31
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     3,
+     8,
      32
     ]
    ],
@@ -5127,22 +5541,74 @@
    "cells": [
     [
      3,
-     7
+     16
+    ],
+    [
+     4,
+     16
     ]
    ],
    "from_props": true,
-   "height_ft": 4
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     0,
+     15
+    ],
+    [
+     1,
+     15
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
      1,
-     6
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     3,
+     7
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     3,
+     11
     ],
     [
-     2,
-     6
+     3,
+     12
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     11,
+     36
     ]
    ],
    "from_props": true,
@@ -5152,38 +5618,16 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     2,
-     15
+     12,
+     35
     ],
     [
-     3,
-     15
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     6,
-     12
+     12,
+     36
     ],
     [
-     6,
-     13
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     9,
-     3
+     13,
+     36
     ]
    ],
    "from_props": true,
@@ -5194,22 +5638,11 @@
    "cells": [
     [
      7,
-     26
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     9,
-     28
+     8
     ],
     [
-     9,
-     29
+     7,
+     9
     ]
    ],
    "from_props": true,
@@ -5219,16 +5652,8 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     9,
-     27
-    ],
-    [
-     9,
-     28
-    ],
-    [
-     10,
-     28
+     6,
+     6
     ]
    ],
    "from_props": true,
@@ -5239,22 +5664,26 @@
    "cells": [
     [
      4,
-     28
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     6,
-     26
+     9
     ],
     [
-     6,
-     27
+     5,
+     8
+    ],
+    [
+     5,
+     9
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     8,
+     7
     ]
    ],
    "from_props": true,
@@ -5264,29 +5693,7 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     55,
-     5
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     50,
-     5
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     55,
+     45,
      2
     ]
    ],
@@ -5297,11 +5704,29 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     54,
+     49,
      5
-    ],
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
     [
-     55,
+     49,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     45,
      5
     ]
    ],
@@ -5312,11 +5737,7 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     55,
-     3
-    ],
-    [
-     55,
+     49,
      4
     ]
    ],
@@ -5327,11 +5748,7 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     54,
-     2
-    ],
-    [
-     55,
+     48,
      2
     ]
    ],
@@ -5342,574 +5759,220 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
+     46,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     47,
+     35
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     44,
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
      50,
-     3
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     50,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     48,
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     49,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     44,
+     34
+    ],
+    [
+     44,
+     35
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     44,
+     37
+    ],
+    [
+     45,
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     50,
+     35
     ],
     [
      50,
+     36
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     44,
+     33
+    ],
+    [
+     45,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     46,
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     52,
+     6
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     57,
+     2
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     57,
+     3
+    ],
+    [
+     57,
      4
     ]
    ],
    "from_props": true,
    "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     52,
+     3
+    ],
+    [
+     52,
+     4
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
      51,
-     2
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     47,
-     35
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     50,
-     37
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     33
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     50,
-     33
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     37
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     49,
-     37
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     50,
-     35
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     35
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     37
-    ],
-    [
-     45,
-     37
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     50,
-     34
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     47,
-     33
-    ],
-    [
-     48,
-     33
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     46,
-     37
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     32,
-     10
-    ],
-    [
-     32,
-     11
-    ],
-    [
-     32,
-     12
-    ],
-    [
-     32,
-     13
-    ],
-    [
-     33,
-     10
-    ],
-    [
-     33,
-     11
-    ],
-    [
-     33,
-     12
-    ],
-    [
-     33,
-     13
-    ],
-    [
-     34,
-     10
-    ],
-    [
-     34,
-     11
-    ],
-    [
-     34,
-     12
-    ],
-    [
-     34,
-     13
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     32,
-     26
-    ],
-    [
-     32,
-     27
-    ],
-    [
-     32,
-     28
-    ],
-    [
-     32,
-     29
-    ],
-    [
-     33,
-     26
-    ],
-    [
-     33,
-     27
-    ],
-    [
-     33,
-     28
-    ],
-    [
-     33,
-     29
-    ],
-    [
-     34,
-     26
-    ],
-    [
-     34,
-     27
-    ],
-    [
-     34,
-     28
-    ],
-    [
-     34,
-     29
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     17
-    ],
-    [
-     44,
-     18
-    ],
-    [
-     44,
-     19
-    ],
-    [
-     45,
-     17
-    ],
-    [
-     45,
-     18
-    ],
-    [
-     45,
-     19
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     46,
      4
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     46,
-     24
     ],
     [
-     46,
-     25
+     51,
+     5
     ],
     [
-     47,
-     25
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     47,
-     24
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     46,
-     23
+     52,
+     4
     ],
     [
-     47,
-     23
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     44,
-     23
-    ],
-    [
-     45,
-     23
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     47,
-     7
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     48,
-     6
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     46,
-     8
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     48,
-     9
-    ],
-    [
-     49,
-     9
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     37,
-     16
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     20,
-     17
-    ],
-    [
-     21,
-     17
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     27,
-     12
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     36,
-     2
-    ],
-    [
-     36,
-     3
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     39,
-     38
-    ],
-    [
-     40,
-     37
-    ],
-    [
-     40,
-     38
-    ],
-    [
-     40,
-     39
-    ],
-    [
-     41,
-     38
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     39,
-     36
-    ],
-    [
-     40,
-     35
-    ],
-    [
-     40,
-     36
-    ],
-    [
-     40,
-     37
-    ],
-    [
-     41,
-     36
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     40,
-     16
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 3
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     38,
-     15
-    ],
-    [
-     39,
-     14
-    ],
-    [
-     39,
-     15
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     38,
-     17
-    ],
-    [
-     39,
-     17
+     52,
+     5
     ]
    ],
    "from_props": true,
@@ -5920,137 +5983,109 @@
    "cells": [
     [
      53,
-     13
+     5
     ]
    ],
    "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     41,
-     2
-    ],
-    [
-     41,
-     3
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     37,
-     14
-    ],
-    [
-     37,
-     15
-    ],
-    [
-     38,
-     13
-    ],
-    [
-     38,
-     14
-    ],
-    [
-     38,
-     15
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 2
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     36,
-     15
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     55,
-     13
-    ],
-    [
-     56,
-     13
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
      54,
-     11
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     2,
-     27
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     8,
-     4
-    ]
-   ],
-   "from_props": true,
-   "height_ft": 4
-  },
-  {
-   "type": "SIMPLE_COVER",
-   "cells": [
-    [
-     7,
-     2
-    ],
-    [
-     8,
-     2
-    ],
-    [
-     8,
      3
     ]
    ],
    "from_props": true,
-   "height_ft": 2
+   "height_ft": 3
   },
   {
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     50,
+     57,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     56,
+     3
+    ],
+    [
+     57,
+     3
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     32,
+     10
+    ],
+    [
+     32,
+     11
+    ],
+    [
+     32,
+     12
+    ],
+    [
+     32,
+     13
+    ],
+    [
+     33,
+     10
+    ],
+    [
+     33,
+     11
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     33,
+     13
+    ],
+    [
+     34,
+     10
+    ],
+    [
+     34,
+     11
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     34,
+     13
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     34,
      10
     ]
    ],
@@ -6061,8 +6096,150 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
-     49,
-     23
+     32,
+     26
+    ],
+    [
+     32,
+     27
+    ],
+    [
+     32,
+     28
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     33,
+     26
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     33,
+     28
+    ],
+    [
+     33,
+     29
+    ],
+    [
+     34,
+     26
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     34,
+     28
+    ],
+    [
+     34,
+     29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     44,
+     17
+    ],
+    [
+     44,
+     18
+    ],
+    [
+     44,
+     19
+    ],
+    [
+     45,
+     17
+    ],
+    [
+     45,
+     18
+    ],
+    [
+     45,
+     19
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     39,
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     39,
+     35
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     40,
+     37
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     41,
+     35
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     42,
+     14
     ]
    ],
    "from_props": true,
@@ -6073,7 +6250,7 @@
    "cells": [
     [
      50,
-     24
+     31
     ]
    ],
    "from_props": true,
@@ -6083,8 +6260,42 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
+     52,
+     28
+    ],
+    [
+     53,
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     48,
+     28
+    ],
+    [
      49,
-     21
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     49,
+     29
+    ],
+    [
+     50,
+     29
     ]
    ],
    "from_props": true,
@@ -6094,12 +6305,471 @@
    "type": "SIMPLE_COVER",
    "cells": [
     [
+     50,
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     51,
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     57,
+     9
+    ],
+    [
+     57,
+     10
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     22,
+     27
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     22,
+     29
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     23,
+     29
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     21,
+     28
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     22,
+     29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     4,
+     29
+    ],
+    [
+     4,
+     30
+    ],
+    [
+     5,
+     29
+    ],
+    [
+     5,
+     30
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     47,
+     30
+    ],
+    [
+     47,
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     48,
+     29
+    ],
+    [
      49,
+     29
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     14
+    ],
+    [
+     33,
+     15
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     58,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     58,
+     30
+    ],
+    [
+     59,
+     29
+    ],
+    [
+     59,
+     30
+    ],
+    [
+     59,
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     8,
+     5
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     38,
+     16
+    ],
+    [
+     38,
+     17
+    ],
+    [
+     39,
+     16
+    ],
+    [
+     39,
      17
     ]
    ],
    "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     11,
+     37
+    ],
+    [
+     11,
+     38
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     54,
+     33
+    ],
+    [
+     55,
+     32
+    ],
+    [
+     55,
+     33
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     56,
+     34
+    ],
+    [
+     56,
+     35
+    ],
+    [
+     57,
+     34
+    ],
+    [
+     57,
+     35
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     6,
+     3
+    ]
+   ],
+   "from_props": true,
    "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     30,
+     35
+    ],
+    [
+     31,
+     35
+    ],
+    [
+     31,
+     36
+    ],
+    [
+     32,
+     35
+    ],
+    [
+     32,
+     36
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     33,
+     36
+    ],
+    [
+     34,
+     36
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     36,
+     12
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     36,
+     28
+    ],
+    [
+     36,
+     29
+    ],
+    [
+     37,
+     27
+    ],
+    [
+     37,
+     28
+    ],
+    [
+     37,
+     29
+    ],
+    [
+     38,
+     28
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     27,
+     35
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     13,
+     31
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 2
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     52,
+     25
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 3
+  },
+  {
+   "type": "SIMPLE_COVER",
+   "cells": [
+    [
+     52,
+     23
+    ]
+   ],
+   "from_props": true,
+   "height_ft": 4
   }
  ],
  "materials": [
@@ -6833,36 +7503,144 @@
    "material": "floor:dark_wood",
    "cells": [
     [
-     50,
-     2
+     44,
+     33
+    ],
+    [
+     44,
+     34
+    ],
+    [
+     44,
+     35
+    ],
+    [
+     44,
+     36
+    ],
+    [
+     44,
+     37
+    ],
+    [
+     45,
+     33
+    ],
+    [
+     45,
+     34
+    ],
+    [
+     45,
+     35
+    ],
+    [
+     45,
+     36
+    ],
+    [
+     45,
+     37
+    ],
+    [
+     46,
+     33
+    ],
+    [
+     46,
+     34
+    ],
+    [
+     46,
+     35
+    ],
+    [
+     46,
+     36
+    ],
+    [
+     46,
+     37
+    ],
+    [
+     47,
+     33
+    ],
+    [
+     47,
+     34
+    ],
+    [
+     47,
+     35
+    ],
+    [
+     47,
+     36
+    ],
+    [
+     47,
+     37
+    ],
+    [
+     48,
+     33
+    ],
+    [
+     48,
+     34
+    ],
+    [
+     48,
+     35
+    ],
+    [
+     48,
+     36
+    ],
+    [
+     48,
+     37
+    ],
+    [
+     49,
+     33
+    ],
+    [
+     49,
+     34
+    ],
+    [
+     49,
+     35
+    ],
+    [
+     49,
+     36
+    ],
+    [
+     49,
+     37
     ],
     [
      50,
-     3
+     33
     ],
     [
      50,
-     4
+     34
     ],
     [
      50,
-     5
+     35
     ],
     [
-     51,
-     2
+     50,
+     36
     ],
     [
-     51,
-     3
-    ],
-    [
-     51,
-     4
-    ],
-    [
-     51,
-     5
+     50,
+     37
     ],
     [
      52,
@@ -6881,6 +7659,10 @@
      5
     ],
     [
+     52,
+     6
+    ],
+    [
      53,
      2
     ],
@@ -6897,6 +7679,10 @@
      5
     ],
     [
+     53,
+     6
+    ],
+    [
      54,
      2
     ],
@@ -6913,6 +7699,10 @@
      5
     ],
     [
+     54,
+     6
+    ],
+    [
      55,
      2
     ],
@@ -6927,6 +7717,50 @@
     [
      55,
      5
+    ],
+    [
+     55,
+     6
+    ],
+    [
+     56,
+     2
+    ],
+    [
+     56,
+     3
+    ],
+    [
+     56,
+     4
+    ],
+    [
+     56,
+     5
+    ],
+    [
+     56,
+     6
+    ],
+    [
+     57,
+     2
+    ],
+    [
+     57,
+     3
+    ],
+    [
+     57,
+     4
+    ],
+    [
+     57,
+     5
+    ],
+    [
+     57,
+     6
     ]
    ],
    "from_features": true
@@ -7759,42 +8593,6 @@
     [
      46,
      25
-    ],
-    [
-     56,
-     6
-    ],
-    [
-     57,
-     4
-    ],
-    [
-     57,
-     5
-    ],
-    [
-     57,
-     6
-    ],
-    [
-     57,
-     7
-    ],
-    [
-     58,
-     3
-    ],
-    [
-     58,
-     4
-    ],
-    [
-     58,
-     5
-    ],
-    [
-     58,
-     6
     ],
     [
      58,
@@ -9816,22 +10614,6 @@
     ],
     [
      44,
-     2
-    ],
-    [
-     44,
-     3
-    ],
-    [
-     44,
-     4
-    ],
-    [
-     44,
-     5
-    ],
-    [
-     44,
      6
     ],
     [
@@ -9905,30 +10687,6 @@
     [
      45,
      0
-    ],
-    [
-     45,
-     1
-    ],
-    [
-     45,
-     2
-    ],
-    [
-     45,
-     3
-    ],
-    [
-     45,
-     4
-    ],
-    [
-     45,
-     5
-    ],
-    [
-     45,
-     6
     ],
     [
      45,
@@ -10009,30 +10767,6 @@
     [
      46,
      0
-    ],
-    [
-     46,
-     1
-    ],
-    [
-     46,
-     2
-    ],
-    [
-     46,
-     3
-    ],
-    [
-     46,
-     4
-    ],
-    [
-     46,
-     5
-    ],
-    [
-     46,
-     6
     ],
     [
      46,
@@ -10121,30 +10855,6 @@
     [
      47,
      0
-    ],
-    [
-     47,
-     1
-    ],
-    [
-     47,
-     2
-    ],
-    [
-     47,
-     3
-    ],
-    [
-     47,
-     4
-    ],
-    [
-     47,
-     5
-    ],
-    [
-     47,
-     6
     ],
     [
      47,
@@ -10244,30 +10954,6 @@
     ],
     [
      48,
-     1
-    ],
-    [
-     48,
-     2
-    ],
-    [
-     48,
-     3
-    ],
-    [
-     48,
-     4
-    ],
-    [
-     48,
-     5
-    ],
-    [
-     48,
-     6
-    ],
-    [
-     48,
      7
     ],
     [
@@ -10361,14 +11047,6 @@
     [
      49,
      0
-    ],
-    [
-     49,
-     1
-    ],
-    [
-     49,
-     6
     ],
     [
      49,
@@ -10465,6 +11143,14 @@
     [
      50,
      0
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     50,
+     6
     ],
     [
      50,
@@ -10561,6 +11247,10 @@
     [
      51,
      0
+    ],
+    [
+     51,
+     1
     ],
     [
      51,
@@ -10665,10 +11355,6 @@
     [
      52,
      0
-    ],
-    [
-     52,
-     7
     ],
     [
      52,
@@ -10788,10 +11474,6 @@
     ],
     [
      53,
-     7
-    ],
-    [
-     53,
      8
     ],
     [
@@ -10900,10 +11582,6 @@
     ],
     [
      54,
-     7
-    ],
-    [
-     54,
      8
     ],
     [
@@ -11005,10 +11683,6 @@
     [
      55,
      0
-    ],
-    [
-     55,
-     7
     ],
     [
      55,
@@ -11117,14 +11791,6 @@
     [
      56,
      0
-    ],
-    [
-     56,
-     1
-    ],
-    [
-     56,
-     7
     ],
     [
      56,
@@ -11237,18 +11903,6 @@
     [
      57,
      0
-    ],
-    [
-     57,
-     1
-    ],
-    [
-     57,
-     2
-    ],
-    [
-     57,
-     3
     ],
     [
      57,
@@ -11373,10 +12027,6 @@
     [
      58,
      1
-    ],
-    [
-     58,
-     2
     ],
     [
      58,
@@ -11727,144 +12377,84 @@
    "material": "floor:wood_floor",
    "cells": [
     [
-     44,
-     33
-    ],
-    [
-     44,
-     34
-    ],
-    [
-     44,
-     35
-    ],
-    [
-     44,
-     36
-    ],
-    [
-     44,
-     37
+     45,
+     2
     ],
     [
      45,
-     33
+     3
     ],
     [
      45,
-     34
+     4
     ],
     [
      45,
-     35
-    ],
-    [
-     45,
-     36
-    ],
-    [
-     45,
-     37
+     5
     ],
     [
      46,
-     33
+     2
     ],
     [
      46,
-     34
+     3
     ],
     [
      46,
-     35
+     4
     ],
     [
      46,
-     36
-    ],
-    [
-     46,
-     37
+     5
     ],
     [
      47,
-     33
+     2
     ],
     [
      47,
-     34
+     3
     ],
     [
      47,
-     35
+     4
     ],
     [
      47,
-     36
-    ],
-    [
-     47,
-     37
+     5
     ],
     [
      48,
-     33
+     2
     ],
     [
      48,
-     34
+     3
     ],
     [
      48,
-     35
+     4
     ],
     [
      48,
-     36
-    ],
-    [
-     48,
-     37
+     5
     ],
     [
      49,
-     33
+     2
     ],
     [
      49,
-     34
+     3
     ],
     [
      49,
-     35
+     4
     ],
     [
      49,
-     36
-    ],
-    [
-     49,
-     37
-    ],
-    [
-     50,
-     33
-    ],
-    [
-     50,
-     34
-    ],
-    [
-     50,
-     35
-    ],
-    [
-     50,
-     36
-    ],
-    [
-     50,
-     37
+     5
     ]
    ],
    "from_features": true
@@ -13857,28 +14447,28 @@
    "width": 2.4
   },
   {
-   "floor": "dark_wood",
+   "floor": "wood_floor",
    "area": [
     [
-     49.5,
+     44.5,
      1.5
     ],
     [
-     56.5,
+     50.5,
      1.5
     ],
     [
-     56.5,
+     50.5,
      6.5
     ],
     [
-     49.5,
+     44.5,
      6.5
     ]
    ]
   },
   {
-   "floor": "wood_floor",
+   "floor": "dark_wood",
    "area": [
     [
      43.5,
@@ -13895,6 +14485,27 @@
     [
      43.5,
      38.5
+    ]
+   ]
+  },
+  {
+   "floor": "dark_wood",
+   "area": [
+    [
+     51.5,
+     1.5
+    ],
+    [
+     58.5,
+     1.5
+    ],
+    [
+     58.5,
+     7.5
+    ],
+    [
+     51.5,
+     7.5
     ]
    ]
   }
@@ -13904,7 +14515,7 @@
   "style": "grey",
   "regions": [
    {
-    "x": 53,
+    "x": 47,
     "y": 4,
     "enabled": true,
     "style": "black_tiles",
@@ -13914,7 +14525,14 @@
     "x": 47,
     "y": 35,
     "enabled": true,
-    "style": "grey_tiles",
+    "style": "black_tiles",
+    "height_ft": 15
+   },
+   {
+    "x": 55,
+    "y": 4,
+    "enabled": true,
+    "style": "black_tiles",
     "height_ft": 15
    }
   ]
@@ -13927,8 +14545,8 @@
   {
    "id": "light-1",
    "name": "Light",
-   "x": 5,
-   "y": 31,
+   "x": 2,
+   "y": 15,
    "bright_ft": 20,
    "dim_ft": 40,
    "magical": false,
@@ -13938,8 +14556,8 @@
   {
    "id": "light-2",
    "name": "Light",
-   "x": 4,
-   "y": 13,
+   "x": 3,
+   "y": 9,
    "bright_ft": 20,
    "dim_ft": 40,
    "magical": false,
@@ -13949,8 +14567,8 @@
   {
    "id": "light-3",
    "name": "Light",
-   "x": 7,
-   "y": 28,
+   "x": 6,
+   "y": 7,
    "bright_ft": 20,
    "dim_ft": 40,
    "magical": false,
@@ -13960,7 +14578,7 @@
   {
    "id": "light-4",
    "name": "Light",
-   "x": 55,
+   "x": 45,
    "y": 5,
    "bright_ft": 10,
    "dim_ft": 20,
@@ -13971,18 +14589,7 @@
   {
    "id": "light-5",
    "name": "Light",
-   "x": 51,
-   "y": 2,
-   "bright_ft": 10,
-   "dim_ft": 20,
-   "magical": false,
-   "lit": true,
-   "color": "#ff8a4a"
-  },
-  {
-   "id": "light-6",
-   "name": "Light",
-   "x": 49,
+   "x": 48,
    "y": 37,
    "bright_ft": 10,
    "dim_ft": 20,
@@ -13991,7 +14598,7 @@
    "color": "#ff8a4a"
   },
   {
-   "id": "light-7",
+   "id": "light-6",
    "name": "Light",
    "x": 44,
    "y": 35,
@@ -14002,20 +14609,9 @@
    "color": "#ff8a4a"
   },
   {
-   "id": "light-8",
+   "id": "light-7",
    "name": "Light",
-   "x": 50,
-   "y": 34,
-   "bright_ft": 10,
-   "dim_ft": 20,
-   "magical": false,
-   "lit": true,
-   "color": "#ff8a4a"
-  },
-  {
-   "id": "light-9",
-   "name": "Light",
-   "x": 46,
+   "x": 45,
    "y": 19,
    "bright_ft": 15,
    "dim_ft": 30,
@@ -14032,7 +14628,7 @@
   {
    "id": 1,
    "kind": "door",
-   "x": 52,
+   "x": 48,
    "y": 6,
    "mount_axis": "h",
    "mount_line": 650,
@@ -14063,8 +14659,24 @@
   },
   {
    "id": 3,
+   "kind": "door",
+   "x": 55,
+   "y": 7,
+   "mount_axis": "h",
+   "mount_line": 750,
+   "height_ft": 10,
+   "blocks": true,
+   "interaction": "simple_door",
+   "door_open": 0,
+   "door_locked": 0,
+   "door_jammed": 0,
+   "occluder": "cell",
+   "sight_class": "door"
+  },
+  {
+   "id": 4,
    "kind": "barricade",
-   "x": 51,
+   "x": 50,
    "y": 20,
    "rotation": 90,
    "height_ft": 5,
@@ -14076,47 +14688,24 @@
    "sight_class": "object"
   },
   {
-   "id": 4,
+   "id": 5,
    "kind": "barricade",
-   "x": 51,
-   "y": 22,
-   "rotation": 90,
+   "x": 58,
+   "y": 17,
+   "rotation": 0,
    "height_ft": 5,
    "blocks": false,
    "width_cells": 2,
    "length_cells": 1,
    "cover": "half",
    "occluder": "cell",
-   "sight_class": "object"
-  },
-  {
-   "id": 5,
-   "kind": "crate",
-   "x": 43,
-   "y": 23,
-   "rotation": 0,
-   "height_ft": 3,
-   "blocks": false,
-   "occluder": "centerline",
    "sight_class": "object"
   },
   {
    "id": 6,
-   "kind": "barrel",
-   "x": 47,
-   "y": 24,
-   "rotation": 90,
-   "height_ft": 3,
-   "blocks": false,
-   "cover": "half",
-   "occluder": "centerline",
-   "sight_class": "object"
-  },
-  {
-   "id": 7,
    "kind": "barricade",
-   "x": 48,
-   "y": 24,
+   "x": 56,
+   "y": 17,
    "rotation": 0,
    "height_ft": 5,
    "blocks": false,
@@ -14127,10 +14716,33 @@
    "sight_class": "object"
   },
   {
+   "id": 7,
+   "kind": "barrel",
+   "x": 33,
+   "y": 26,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
    "id": 8,
+   "kind": "crate",
+   "x": 31,
+   "y": 27,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 9,
    "kind": "crate_stack",
-   "x": 44,
-   "y": 24,
+   "x": 50,
+   "y": 27,
    "rotation": 90,
    "height_ft": 7,
    "blocks": true,
@@ -14140,21 +14752,10 @@
    "sight_class": "object"
   },
   {
-   "id": 9,
-   "kind": "crate",
-   "x": 32,
-   "y": 17,
-   "rotation": 0,
-   "height_ft": 3,
-   "blocks": false,
-   "occluder": "centerline",
-   "sight_class": "object"
-  },
-  {
    "id": 10,
    "kind": "crate",
-   "x": 44,
-   "y": 26,
+   "x": 38,
+   "y": 14,
    "rotation": 0,
    "height_ft": 3,
    "blocks": false,
@@ -14163,30 +14764,8 @@
   },
   {
    "id": 11,
-   "kind": "crate",
-   "x": 32,
-   "y": 26,
-   "rotation": 0,
-   "height_ft": 3,
-   "blocks": false,
-   "occluder": "centerline",
-   "sight_class": "object"
-  },
-  {
-   "id": 12,
-   "kind": "crate",
-   "x": 34,
-   "y": 27,
-   "rotation": 90,
-   "height_ft": 3,
-   "blocks": false,
-   "occluder": "centerline",
-   "sight_class": "object"
-  },
-  {
-   "id": 13,
    "kind": "barrel",
-   "x": 7,
+   "x": 44,
    "y": 14,
    "rotation": 90,
    "height_ft": 3,
@@ -14196,43 +14775,73 @@
    "sight_class": "object"
   },
   {
-   "id": 14,
-   "kind": "army_tent",
-   "x": 1,
-   "y": 12,
+   "id": 12,
+   "kind": "crate",
+   "x": 37,
+   "y": 13,
+   "rotation": 0,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 13,
+   "kind": "crate",
+   "x": 31,
+   "y": 29,
    "rotation": 90,
-   "height_ft": 8,
+   "height_ft": 3,
+   "blocks": false,
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 14,
+   "kind": "crate_stack",
+   "x": 43,
+   "y": 13,
+   "rotation": 90,
+   "height_ft": 7,
    "blocks": true,
-   "width_cells": 3,
-   "length_cells": 3,
+   "width_cells": 2,
+   "length_cells": 1,
    "occluder": "centerline",
    "sight_class": "object"
   },
   {
    "id": 15,
-   "kind": "army_tent",
-   "x": 6,
+   "kind": "crate",
+   "x": 52,
    "y": 29,
    "rotation": 0,
-   "height_ft": 8,
-   "blocks": true,
-   "width_cells": 3,
-   "length_cells": 3,
+   "height_ft": 3,
+   "blocks": false,
    "occluder": "centerline",
    "sight_class": "object"
   },
   {
    "id": 16,
-   "kind": "barricade",
-   "x": 7,
-   "y": 33,
-   "rotation": 0,
-   "height_ft": 5,
+   "kind": "barrel",
+   "x": 45,
+   "y": 13,
+   "rotation": 90,
+   "height_ft": 3,
    "blocks": false,
-   "width_cells": 2,
-   "length_cells": 1,
    "cover": "half",
-   "occluder": "cell",
+   "occluder": "centerline",
+   "sight_class": "object"
+  },
+  {
+   "id": 17,
+   "kind": "barrel",
+   "x": 50,
+   "y": 31,
+   "rotation": 90,
+   "height_ft": 3,
+   "blocks": false,
+   "cover": "half",
+   "occluder": "centerline",
    "sight_class": "object"
   }
  ],
@@ -14244,95 +14853,199 @@
    ],
    [
     0,
+    13
+   ],
+   [
+    0,
     27
    ],
    [
+    0,
+    33
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
     2,
-    33
+    11
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    16
    ],
    [
     3,
-    32
+    9
    ],
    [
     3,
-    33
+    10
    ],
    [
     3,
-    34
+    11
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    15
    ],
    [
     4,
     16
    ],
    [
-    4,
-    30
-   ],
-   [
-    4,
-    32
-   ],
-   [
-    4,
-    33
-   ],
-   [
-    4,
-    34
-   ],
-   [
-    4,
-    35
-   ],
-   [
     5,
-    32
-   ],
-   [
-    5,
-    33
-   ],
-   [
-    5,
-    34
-   ],
-   [
-    6,
-    35
-   ],
-   [
-    6,
-    38
-   ],
-   [
-    12,
-    5
-   ],
-   [
-    12,
-    35
-   ],
-   [
-    15,
-    25
-   ],
-   [
-    17,
-    18
-   ],
-   [
-    20,
     2
    ],
    [
-    21,
+    5,
+    9
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    5,
+    16
+   ],
+   [
+    5,
+    31
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    6,
     37
    ],
    [
-    27,
-    25
+    11,
+    1
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    22,
+    3
+   ],
+   [
+    22,
+    24
+   ],
+   [
+    23,
+    0
+   ],
+   [
+    26,
+    26
+   ],
+   [
+    26,
+    39
    ],
    [
     28,
@@ -14663,20 +15376,40 @@
     26
    ],
    [
+    31,
+    38
+   ],
+   [
+    32,
+    13
+   ],
+   [
     32,
     24
    ],
    [
-    33,
-    0
-   ],
-   [
-    36,
+    34,
     8
    ],
    [
+    36,
+    2
+   ],
+   [
     38,
+    9
+   ],
+   [
+    40,
+    26
+   ],
+   [
+    40,
     39
+   ],
+   [
+    42,
+    0
    ],
    [
     43,
@@ -14708,11 +15441,55 @@
    ],
    [
     44,
+    1
+   ],
+   [
+    44,
+    2
+   ],
+   [
+    44,
+    3
+   ],
+   [
+    44,
+    4
+   ],
+   [
+    44,
+    5
+   ],
+   [
+    44,
+    6
+   ],
+   [
+    44,
+    15
+   ],
+   [
+    44,
+    25
+   ],
+   [
+    44,
     32
    ],
    [
     44,
     38
+   ],
+   [
+    45,
+    1
+   ],
+   [
+    45,
+    6
+   ],
+   [
+    45,
+    7
    ],
    [
     45,
@@ -14724,55 +15501,63 @@
    ],
    [
     46,
-    38
-   ],
-   [
-    47,
-    32
-   ],
-   [
-    47,
-    38
-   ],
-   [
-    48,
-    17
-   ],
-   [
-    48,
-    32
-   ],
-   [
-    48,
-    38
-   ],
-   [
-    49,
     1
    ],
    [
-    49,
-    2
-   ],
-   [
-    49,
-    3
-   ],
-   [
-    49,
-    4
-   ],
-   [
-    49,
+    46,
     5
    ],
    [
-    49,
+    46,
     6
    ],
    [
+    46,
+    18
+   ],
+   [
+    46,
+    38
+   ],
+   [
+    47,
+    1
+   ],
+   [
+    47,
+    6
+   ],
+   [
+    47,
+    32
+   ],
+   [
+    47,
+    38
+   ],
+   [
+    48,
+    1
+   ],
+   [
+    48,
+    9
+   ],
+   [
+    48,
+    32
+   ],
+   [
+    48,
+    38
+   ],
+   [
     49,
-    30
+    1
+   ],
+   [
+    49,
+    6
    ],
    [
     49,
@@ -14785,6 +15570,22 @@
    [
     50,
     1
+   ],
+   [
+    50,
+    2
+   ],
+   [
+    50,
+    3
+   ],
+   [
+    50,
+    4
+   ],
+   [
+    50,
+    5
    ],
    [
     50,
@@ -14804,7 +15605,31 @@
    ],
    [
     51,
+    2
+   ],
+   [
+    51,
+    3
+   ],
+   [
+    51,
+    4
+   ],
+   [
+    51,
+    5
+   ],
+   [
+    51,
     6
+   ],
+   [
+    51,
+    7
+   ],
+   [
+    51,
+    29
    ],
    [
     51,
@@ -14839,6 +15664,10 @@
     1
    ],
    [
+    52,
+    7
+   ],
+   [
     53,
     1
    ],
@@ -14852,7 +15681,7 @@
    ],
    [
     53,
-    35
+    7
    ],
    [
     54,
@@ -14860,7 +15689,15 @@
    ],
    [
     54,
-    6
+    2
+   ],
+   [
+    54,
+    7
+   ],
+   [
+    54,
+    34
    ],
    [
     55,
@@ -14868,7 +15705,11 @@
    ],
    [
     55,
-    6
+    2
+   ],
+   [
+    55,
+    28
    ],
    [
     56,
@@ -14880,31 +15721,51 @@
    ],
    [
     56,
-    3
-   ],
-   [
-    56,
-    4
-   ],
-   [
-    56,
-    5
-   ],
-   [
-    56,
-    6
-   ],
-   [
-    56,
-    32
+    7
    ],
    [
     57,
-    8
+    1
+   ],
+   [
+    57,
+    7
+   ],
+   [
+    58,
+    1
+   ],
+   [
+    58,
+    2
+   ],
+   [
+    58,
+    3
+   ],
+   [
+    58,
+    4
+   ],
+   [
+    58,
+    5
+   ],
+   [
+    58,
+    6
+   ],
+   [
+    58,
+    7
+   ],
+   [
+    58,
+    30
    ],
    [
     59,
-    33
+    34
    ]
   ],
   "sight": []

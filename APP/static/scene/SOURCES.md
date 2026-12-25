@@ -196,7 +196,7 @@ Poly Haven, licence CC0 (free for any use):
 - wooden_table_02: https://polyhaven.com/a/wooden_table_02
 - worn_rock_natural_01: https://polyhaven.com/a/worn_rock_natural_01
 
-Our own models, made by APP/tools/scene/models.py, models_places.py and models_trades.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:
+Our own models, made by APP/tools/scene/models.py, models_places.py, models_trades.py and models_traces.py (their surfaces come from the materials above), and the sea of clouds, drawn by clouds.py:
 
 - Alchemist's still
 - Alchemist's table
@@ -240,6 +240,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Beast ribcage
 - Bed
 - Bed of red herbs
+- Bedroll
 - Beehives
 - Birch
 - Bird cages
@@ -268,6 +269,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Broken gravestone
 - Broken immortal sword
 - Broken pier
+- Broken pots
 - Broken table
 - Broken weapons
 - Bronze bell
@@ -277,6 +279,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Bubbling cauldron
 - Bun stall
 - Burial jars
+- Burnt beams
 - Burnt tree
 - Burnt wagon
 - Cairn
@@ -289,6 +292,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Capstan
 - Cargo bales
 - Cargo hatch
+- Cart tracks
 - Catapult
 - Cattails
 - Cauldron of red brew
@@ -307,14 +311,17 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Closed trapdoor
 - Cloth stall
 - Coil of rope
+- Cold campfire
 - Command tent
 - Costume rack
 - Covered boat
 - Covered wagon
 - Crab traps
+- Crack in the ground
 - Crate
 - Crater
 - Creepers
+- Cut bamboo
 - Cut stone blocks
 - Cypress
 - Dark pit
@@ -333,10 +340,12 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Dumpling kitchen
 - Eight-sided platform
 - Empty mine cart
+- Fallen beams
 - Fallen blue banner
 - Fallen maple leaves
 - Fallen petals
 - Fallen red banner
+- Fallen roof tiles
 - Fallen shields
 - Fallen statue
 - Fallen tent
@@ -353,6 +362,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Floor grate
 - Floor of stars
 - Flower planter
+- Footprints
 - Forge with a chimney
 - Formation barrier
 - Formation drawn on the ground
@@ -372,7 +382,10 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Golden larch
 - Golden pavilion roof
 - Golden seated statue
+- Goods under canvas
+- Gourd trellis
 - Grain sacks
+- Grape trellis
 - Grave mound
 - Gravestone
 - Great blue crystal
@@ -384,6 +397,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Grey brick wall
 - Grey pelt
 - Grindstone
+- Guardian lion
 - Half-buried jars
 - Hammock
 - Hand cart
@@ -397,6 +411,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Heap of earth
 - Heap of ore
 - Heap of skulls
+- Heap of treasure
 - Herb rack
 - Herb stall
 - Hitching rail
@@ -434,6 +449,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Long red carpet
 - Long rowing boat
 - Loom
+- Loose straw
 - Lotus pads
 - Low stone wall
 - Lying sword
@@ -452,6 +468,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Mine shaft
 - Mine support
 - Mooring posts
+- Moss
 - Mossy stone wall
 - Mountain gate
 - Mulberry
@@ -478,6 +495,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Piece of stone wall
 - Pier
 - Piles of books
+- Pine needles
 - Pit with spikes
 - Plough
 - Poplar
@@ -511,6 +529,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Ripe grain
 - Rock ridge
 - Roofed gate pillar
+- Roped rock
 - Round carpet
 - Round stool
 - Round table
@@ -520,12 +539,17 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Rubble
 - Saddle rack
 - Sand drift
+- Sandals at the door
 - Sandbags
 - Sandstone wall
 - Sarcophagus
+- Sawhorses
 - Scarecrow
+- Scattered papers
 - Scholar's stone
 - Scripture shelf
+- Seashells
+- Seaweed
 - Shackle post
 - Sharpened stakes
 - Ship's mast
@@ -554,6 +578,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Spice stall
 - Spider eggs
 - Spider web
+- Spilled grain
 - Spirit crystals
 - Spirit herbs
 - Spirit spring
@@ -561,14 +586,18 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Spirit stone lamp
 - Square shaft
 - Stack of barrels
+- Stack of bricks
 - Stack of crates
 - Stack of ingots
+- Stack of planks
 - Stage curtain
 - Stalagmites
 - Standing torch
 - Statue plinth
+- Stepping stones
 - Stocks
 - Stone altar
+- Stone basin
 - Stone bench
 - Stone fountain
 - Stone guardian
@@ -584,6 +613,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Stone weights
 - Straw bed
 - Straw dummy
+- Straw mats
 - Swamp tree with hanging moss
 - Sword grave
 - Swords in the ground
@@ -596,6 +626,7 @@ Our own models, made by APP/tools/scene/models.py, models_places.py and models_t
 - Three hay bales
 - Thunder spire
 - Training stakes
+- Travel packs
 - Tree fern
 - Tumbleweed
 - Turtle with stone tablet

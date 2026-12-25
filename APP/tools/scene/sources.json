@@ -1,9 +1,9 @@
 {
  "ground": {
-  "cloud_sea": {"src": "clouds", "label": "Sea of clouds", "squares": 11, "family": "snow", "biomes": ["mountain", "spirit"]},
+  "cloud_sea": {"src": "clouds", "tint": [0.86, 0.89, 0.94], "label": "Sea of clouds", "squares": 11, "family": "snow", "biomes": ["mountain", "spirit"]},
   "chasm": {"src": "sand_03", "tint": [0.24, 0.34, 0.38], "label": "River deep below", "squares": 6, "family": "dirt", "biomes": ["mountain"]},
   "warm_water": {"src": "ganges_river_pebbles", "tint": [0.72, 1.05, 1.02], "label": "Warm spring water", "squares": 3, "family": "water", "biomes": ["palace", "mountain"]},
-  "salt_flat": {"src": "mud_cracked_dry_03", "tint": [1.75, 1.85, 2.05], "label": "Salt flat", "squares": 4, "family": "sand", "biomes": ["desert"]},
+  "salt_flat": {"src": "mud_cracked_dry_03", "tint": [1.3, 1.42, 1.62], "label": "Salt flat", "squares": 4, "family": "sand", "biomes": ["desert"]},
   "glass_sand": {"src": "sand_01", "tint": [0.78, 0.95, 1.12], "label": "Glass sand", "squares": 4, "family": "sand", "biomes": ["desert", "spirit"]},
   "bark_floor": {"src": "chinese_cedar_bark", "tint": [0.95, 0.8, 0.62], "label": "Bark and heartwood", "squares": 4, "family": "forest_floor", "biomes": ["forest", "cave"]},
   "flesh": {"src": "cracked_red_ground", "tint": [1.0, 0.56, 0.5], "label": "Flesh", "squares": 4, "family": "forest_floor", "biomes": ["cave"]},

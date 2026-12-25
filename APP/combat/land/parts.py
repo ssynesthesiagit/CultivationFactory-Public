@@ -132,8 +132,8 @@ def boards(s, line, width=2.3, floor=None):
 
 def heaps(s, table, count, reach=1.1, where=None):
     """Small things as they gather: a few of one kind, with one or two others, against a wall, a rock or a tree. The
-    ways and the open ground between stay clear."""
-    names = list(table)
+    ways and the open ground between stay clear. What the file calls alone lies there by itself."""
+    names = [name for name in table if name not in DATA["alone"]]
     for _ in range(count if table else 0):
         for _ in range(60):
             x, y = s.rng.uniform(.6, s.w - .6), s.rng.uniform(.6, s.h - .6)
@@ -142,7 +142,8 @@ def heaps(s, table, count, reach=1.1, where=None):
         else:
             continue
         main = s.pick(table)
-        s.cluster({main: 5, s.rng.choice(names): 1, s.rng.choice(names): 1}, x, y, reach, s.rng.randint(2, 5), STANDING | WATER | LANE | DRESS, (.65, 1))
+        heap, few = ({main: 1}, 1) if main in DATA["alone"] else ({main: 5, s.rng.choice(names): 1, s.rng.choice(names): 1}, s.rng.randint(2, 5))
+        s.cluster(heap, x, y, reach, few, STANDING | WATER | LANE | DRESS, (.65, 1))
 
 
 def planks(s, a, b, width, floor="deck", bit=PAVED):
@@ -196,14 +197,14 @@ def corner(s, theme, x, y, reach=2.6):
     row = DATA["clutter"][theme]
     if "heart" in row:
         s.put(row["heart"], x, y, avoid=BUSY)
-    s.cluster({name: 1 for name in row["big"]}, x, y, reach, s.rng.randint(1, 2), BUSY | PAVED, (.95, 1.05), square=theme in ("market", "food", "storage", "training", "ship"))
-    s.cluster(row["table"], x, y, reach + .6, s.rng.randint(5, 9), STANDING | WATER)
+    s.cluster({name: 1 for name in row["big"]}, x, y, reach, s.rng.randint(1, 2), BUSY | PAVED | DRESS, (.95, 1.05), square=theme in ("market", "food", "storage", "training", "ship"))
+    s.cluster(row["table"], x, y, reach + .6, s.rng.randint(5, 9), STANDING | WATER | DRESS)
 
 
 def corners(s, count):
     """The plan's little scenes, beside the ways."""
     for k in range(count if s.plan["clutter"] else 0):
-        spot = s.open_spot(1.7, bits=STANDING | WATER | LANE | START | PAVED, tries=120)
+        spot = s.open_spot(1.7, bits=STANDING | WATER | LANE | START | PAVED | DRESS, tries=120)   # DRESS: not on the crops
         if spot:
             corner(s, s.plan["clutter"][k % len(s.plan["clutter"])], *spot)
 
@@ -222,9 +223,19 @@ def ways(s, count, reach=0., width=None):
         s.lane(smooth(pts), width)
 
 
+def tracks(s):
+    """Prints and wheel ruts that follow the ways."""
+    for line in s.lanes:
+        for a, b in zip(line[::3], line[3::3]):
+            for name, share in s.place.get("tracks", {}).items():
+                if s.rng.random() < share * .1:
+                    s.put(name, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot=math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + 90, avoid=STANDING | WATER | PAVED, mark=0)
+
+
 def grow(s, share=1., box=None):
     """Trees in groves, rocks in groups, undergrowth in and around the groves, small things in heaps."""
     hazards(s)
+    tracks(s)
     place, plan, noise = s.place, s.plan, s.noise
     thick = {"bare": .25, "some": 1, "thick": 1.7}[plan["growth"]] * place["growth"] * share
     ramp = lambda v: max(0., min(1., v))
@@ -353,7 +364,7 @@ def yard(s, x, y, w, out):
     if rng.random() < .75:
         for dx in range(1, w, 2):
             s.put(s.place["hedge"], x + dx, y + out * 2.6, rot=0, avoid=BUSY, mark=DRESS)
-    for name in rng.sample(("vegetable_rows", "washing_line", "chicken_coop", "firewood", "water_vat", "herb_bed", "hay_bales", "wheelbarrow", "beehives", "crate_stack", "washtub", "log_pile", "planter", "cart", "pumpkins", "drying_mats", "manger", "plough"), 4):
+    for name in rng.sample(("vegetable_rows", "washing_line", "chicken_coop", "firewood", "water_vat", "herb_bed", "hay_bales", "wheelbarrow", "beehives", "crate_stack", "washtub", "log_pile", "planter", "cart", "pumpkins", "drying_mats", "manger", "plough", "gourd_trellis", "plank_stack", "cut_bamboo", "brick_stack"), 4):
         for _ in range(4):
             if s.put(name, rng.uniform(x + 1, x + w - 1), y + out * rng.uniform(.8, 1.9), rot=rng.choice((0, 180)) + rng.randint(-8, 8), scale=.9, avoid=BUSY | DRESS):
                 break

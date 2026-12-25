@@ -349,25 +349,115 @@ def canals(s):
     grow(s, .9)
 
 
+def basin(s):
+    """A harbour in the middle of a town: a wide square of water between stone quays, an island in it that bridges lead
+    to, jetties with boats, and canals that leave it to both sides."""
+    rng, w, h, plan, place = s.rng, s.w, s.h, s.plan, s.place
+    out, deep = max(4, w * .08), place["canals"]["wide"] / 2
+    cx, cy = w * rng.uniform(.45, .55), h * rng.uniform(.45, .55)
+    rx, ry = w * rng.uniform(.23, .28), h * {"open": .28, "mixed": .26, "tight": .23}[plan["space"]]
+    ix, iy = max(3.2, rx * .3), max(2.6, ry * .42)
+    s.starts, s.middle = [(4.5, cy), (w - 4.5, cy)], (cx, cy)
+    turn = rng.choice((-1, 1))
+    canals = [(cx + turn * rx * rng.uniform(.45, .7), -1), (cx - turn * rx * rng.uniform(.45, .7), 1)]
+    west, east, north, south = cx - rx - 3, cx + rx + 3, cy - ry - 3, cy + ry + 3
+    for y in (north, south):
+        s.lane(smooth([s.starts[0], (west, y + (cy - y) * .35), (west + 2, y), (east - 2, y), (east, y + (cy - y) * .35), s.starts[1]], 1.), 2.8)
+    s.lane([s.starts[0], s.starts[1]], 2.4)
+    s.begin(3.)
+    patches(s, 6 + w // 6)
+    s.measure()
+    grown = lambda box, by: rectangle(box[0] - by, box[1] - by, box[2] + by, box[3] + by)
+    boxes = [(cx - rx, cy - ry, cx + rx, cy + ry)] + [(x - deep, -1, x + deep, cy) if side < 0 else (x - deep, cy, x + deep, h + 1) for x, side in canals]
+    for name, by in ((place["path"], out), (place["bank"], .6)):
+        for box in boxes:
+            s.ground(name, area=grown(box, by if box is boxes[0] or by < 1 else 2))
+    for box in boxes:
+        s.ground(place["deep"], area=grown(box, 0), terrain="WATER", bit=WATER)
+    isle = (cx - ix, cy - iy, cx + ix, cy + iy)
+    s.mark_area(grown(isle, .5), WATER, False)
+    s.ground(place["bank"], area=grown(isle, .5), bit=PAVED)
+    s.ground(place["path"], area=grown(isle, 0))
+    scale = lambda long: long / PROPS["arched_bridge"]["w"]
+    spans = [((x0 + x1) / 2, cy, x1 - x0 + 1.6) for x0, x1 in ((cx - rx, cx - ix), (cx + ix, cx + rx))] + [(x, north if side < 0 else south, 2 * deep + 1.8) for x, side in canals]
+    for x, y, long in spans:
+        planks(s, (x - long / 2, y), (x + long / 2, y), 2.5, place["bridge"], LANE | PAVED)
+        s.put("arched_bridge", x, y, rot=0, scale=max(1.3, scale(long)), avoid=0, mark=PAVED)
+    centre(s, cx, cy, plan["centre"])
+    for x, side in canals:   # jetties, where no canal leaves
+        for k in range(1 + w // 40):
+            u, edge = 2 * cx - x + (k - .5) * 4.6 * (w >= 40), cy + side * ry
+            planks(s, (u, edge + side * .6), (u, edge - side * min(3.4, ry - iy - 1.2)), 1.5, place["bridge"], LANE | PAVED)
+            for v in (.7, 2.6):
+                for turn in (-1, 1):
+                    s.put("mooring_posts", u + turn * .95, edge - side * v, rot=0, avoid=0, mark=DRESS)
+            s.put(s.pick(place["afloat"]), u + 2, edge - side * 2, rot=90, avoid=STANDING | LANE | PAVED, mark=DRESS)
+    huts(s)
+    x0, y0, x1, y1 = grown(boxes[0], 1)[0] + grown(boxes[0], 1)[2]
+    for line, turns in (([(x, y0) for x in range(math.ceil(x0), int(x1), 4)], 0), ([(x, y1) for x in range(math.ceil(x0), int(x1), 4)], 180),
+                        ([(x0, y) for y in range(math.ceil(y0) + 2, int(y1) - 1, 4)], 270), ([(x1, y) for y in range(math.ceil(y0) + 2, int(y1) - 1, 4)], 90)):
+        for x, y in line:   # lanterns, posts and stalls along the edge of the quay
+            s.put(rng.choice(place["quay"]), x + rng.uniform(-.4, .4) * (turns % 180 == 0), y, rot=turns, avoid=STANDING | LANE | START | WATER)
+    corners(s, 3 + w // 10)
+    lamps(s, s.lanes[:2], 6, place.get("lamp", "stone_lantern"), 1.7)
+    shores(s, .5)
+    grow(s, .9)
+
+
 # -- aisles -----------------------------------------------------------------------------------------------------------
+def grid(s, row):
+    """Blocks in even rows, ways between all of them: (blocks as [x, y, wide, high, side of the door], ways,
+    the lines where furniture stands and how it is turned there, the places of the pillars)."""
+    w, h, (uw, uh), gap = s.w, s.h, row["block"], row.get("gap", 2.6)
+    across, down = max(1, int((w - 6 + gap) // (uw + gap))), max(2, int((h - 5 + gap) // (uh + gap)))
+    wide, high = across * (uw + gap) - gap, down * (uh + gap) - gap
+    left, top = round((w - wide) / 2), round((h - high) / 2)
+    boxes = [(left + i * (uw + gap), top + j * (uh + gap), uw, uh, "s" if j < down / 2 else "n") for i in range(across) for j in range(down)]
+    ys = [top + j * (uh + gap) - gap / 2 for j in range(down + 1)]
+    xs = [min(w - 2.6, max(2.6, left + i * (uw + gap) - gap / 2)) for i in range(across + 1)]
+    return boxes, [[(max(2.6, left - 1.2), y), (min(w - 2.6, left + wide + 1.2), y)] for y in ys] + [[(x, ys[0]), (x, ys[-1])] for x in xs], [(1.5, 0), (h - 1.5, 180)], [(x, y) for x in (left - 1.5, left + wide + 1.5) for y in (h * .25, h * .75)]
+
+
+def wards(s, row):
+    """Block beside block along both long walls, back to back down the middle where there is room, wide halls between."""
+    w, h, (uw, uh) = s.w, s.h, row["block"]
+    count = (w - 2) // (uw - 1)
+    left = (w - count * (uw - 1) - 1) / 2
+    middle = int((h - 2 * uh - 4) // (2 * uh + 3))
+    rows = [(.5, "s", 0), (h - uh - .5, "n", 0)]
+    hall = (h - 2 * uh - middle * (2 * uh - 1)) / (middle + 1)
+    ys = [uh + hall / 2 + k * (hall + 2 * uh - 1) for k in range(middle + 1)]
+    for k in range(middle):
+        y = round(ys[k] + hall / 2) + .5
+        rows += [(y, "n", 2), (y + uh - 1, "s", 2)]
+    s.middle = (w / 2, min(ys, key=lambda y: abs(y - h / 2)))
+    boxes = [(left + i * (uw - 1), y, uw, uh, side) for y, side, free in rows for i in range(free, count - free)]
+    return boxes, [[(3, y), (w - 3, y)] for y in ys] + [[(x, ys[0]), (x, ys[-1])] for x in (4.6, w - 4.6)], [(y + side * (hall / 2 - .3), 90 + 90 * side) for y in ys for side in (-1, 1)], [(x, y + side * 1.7) for y in ys for side in (-1, 1) for x in (8.5, w - 8.5)]
+
+
+def heart(s, row):
+    """One great block in the middle, small ones along the long walls."""
+    w, h, (uw, uh) = s.w, s.h, row["block"]
+    gw, gh = round(w * .42), round(h * .36)
+    x, y = (w - gw) / 2, (h - gh) / 2
+    count = int((w - 6) // (uw + 3))
+    left = (w - count * (uw + 3) + 3) / 2
+    boxes = [(x, y, gw, gh, "s")] + [(left + i * (uw + 3), v, uw, uh, "s") for i in range(count) for v in (2.2, h - uh - 2.2)]
+    n, m = round((gw + 6) / 5), round((gh + 6) / 5)
+    posts = [(x - 3 + (gw + 6) * k / n, v) for k in range(n + 1) for v in (y - 3, y + gh + 3)] + [(u, y - 3 + (gh + 6) * k / m) for k in range(1, m) if abs(2 * k - m) > 1 for u in (x - 3, x + gw + 3)]
+    ring = [(x - 1.8, y - 1.6), (x + gw + 1.8, y - 1.6), (x + gw + 1.8, y + gh + 1.6), (x - 1.8, y + gh + 1.6)]
+    return boxes, [[*ring, ring[0]], [s.starts[0], (x - 1.8, h / 2)], [(x + gw + 1.8, h / 2), s.starts[1]]], [(1.5, 0), (h - 1.5, 180)], posts
+
+
 def aisles(s):
     """One great room with the same kind of thing in blocks, and ways between the blocks: shelves, basins, cells, stoves."""
     rng, w, h, plan, row = s.rng, s.w, s.h, s.plan, s.place["aisles"]
-    look, ways_ = s.pick(s.place["walls"]), row.get("gap", 2.6)
-    s.middle = (w / 2, h / 2)
-    uw, uh = row["block"]
-    across, down = max(1, int((w - 6 + ways_) // (uw + ways_))), max(2, int((h - 5 + ways_) // (uh + ways_)))
-    wide, high = across * (uw + ways_) - ways_, down * (uh + ways_) - ways_
-    left, top = round((w - wide) / 2), round((h - high) / 2)
-    s.starts = [(4.6, h / 2), (w - 4.6, h / 2)]
-    boxes = [(i, j, left + i * (uw + ways_), top + j * (uh + ways_)) for i in range(across) for j in range(down)]
-    boxes = [box for box in boxes if all(math.hypot(max(0, abs(box[2] + uw / 2 - x) - uw / 2), max(0, abs(box[3] + uh / 2 - y) - uh / 2)) > 3.1 for x, y in s.starts)]
-    ys = [top + j * (uh + ways_) - ways_ / 2 for j in range(down + 1)]
-    for y in ys:
-        s.lane([(max(2.6, left - 1.2), y), (min(w - 2.6, left + wide + 1.2), y)], 2)
-    for i in range(across + 1):
-        x = min(w - 2.6, max(2.6, left + i * (uw + ways_) - ways_ / 2))
-        s.lane([(x, ys[0]), (x, ys[-1])], 2)
+    look, order = s.pick(s.place["walls"]), {"grid": grid, "wards": wards, "heart": heart}[row.get("order", "grid")]
+    s.starts, s.middle = [(4.6, h / 2), (w - 4.6, h / 2)], (w / 2, h / 2)
+    boxes, paths, along, posts = order(s, row)
+    boxes = [box for box in boxes if all(math.hypot(max(0, abs(box[0] + box[2] / 2 - x) - box[2] / 2), max(0, abs(box[1] + box[3] / 2 - y) - box[3] / 2)) > 3.1 for x, y in s.starts)]
+    for line in paths:
+        s.lane(line, 2)
     s.begin(3.1)
     s.measure()
     s.ground(s.pick(s.place["trim"]), area=rectangle(-1, -1, w + 1, h + 1))
@@ -376,10 +466,11 @@ def aisles(s):
     kinds = [r["kind"] for r in plan["buildings"] for _ in range(r["count"])] or [row.get("room", "store")]
     hazards(s)
     reach = DATA["centres"][plan["centre"]]["reach"]
-    heart = plan["centre"] != "none" and [box for box in boxes if math.dist((box[2] + uw / 2, box[3] + uh / 2), s.middle) < max(uw, uh) * .62 + (reach > 2.2)]
-    for i, j, x, y in boxes:
+    cleared = [box for box in boxes if math.dist((box[0] + box[2] / 2, box[1] + box[3] / 2), s.middle) < max(box[2:4]) * .62 + (reach > 2.2)] if order is grid and plan["centre"] != "none" else []
+    shared = set()
+    for k, (x, y, uw, uh, side) in enumerate(boxes):
         cx, cy = x + uw / 2, y + uh / 2
-        if heart and (i, j, x, y) in heart:
+        if (x, y, uw, uh, side) in cleared:
             continue
         if row["what"] == "rows":   # shelves, stacks, vats: standing side by side, back to back
             flat, name = uw >= uh, s.pick(row["things"])
@@ -398,14 +489,16 @@ def aisles(s):
             s.ground(row["liquid"], area=rectangle(x + .7, y + .7, x + uw - .7, y + uh - .7), terrain="DIFFICULT", bit=WATER)
             for u, v in ((x + .4, y + .4), (x + uw - .4, y + .4), (x + .4, y + uh - .4), (x + uw - .4, y + uh - .4)):
                 s.put(s.pick(row["things"]), u, v, rot=0, avoid=STANDING | START)
-            s.cluster(row["afloat"], cx, cy, min(uw, uh) * .35, 3, STANDING)
+            s.cluster(row["afloat"], cx, cy, min(uw, uh) * .35, int(uw * uh) // 8, STANDING)
         elif row["what"] == "cells":
-            fence, side = row["fence"], "s" if j < down / 2 else "n"
+            fence = row["fence"]
             x0, y0, x1, y1 = x + .5, y + .5, x + uw - .5, y + uh - .5
             door = int(cx) + .5
             s.ground(s.pick(s.place["floors"]), area=rectangle(x0, y0, x1, y1))
             for a, b in (((x0, y0), (x0, y1)), ((x1, y0), (x1, y1)), ((x0, y0 if side == "s" else y1), (x1, y0 if side == "s" else y1))):
-                s.wall([a, b], row.get("sides", fence), row.get("ft", 10))
+                if (a, b) not in shared:   # neighbours share the wall between them
+                    s.wall([a, b], row.get("sides", fence), row.get("ft", 10))
+                    shared.add((a, b))
             v = y1 if side == "s" else y0
             open_ = rng.random() < row.get("open", .5)
             for a, b in ((x0, door - .5), (door + .5, x1)):
@@ -413,27 +506,28 @@ def aisles(s):
             if not open_:
                 s.objects.append({"kind": "door", "x": int(door), "y": int(v), "mount_axis": "h", "mount_line": round(v * 100), "interaction": "simple_door", "door_open": 0, "door_locked": 0, "door_jammed": 0})
             s.mark_rect(int(door), v - 1.8, int(door) + 1, v + 1.8, LANE)
-            furnish(s, x0 + .4, y0 + .4, uw - 1.8, uh - 1.8, kinds[(i + j * across) % len(kinds)], side, light=False)
+            furnish(s, x0 + .4, y0 + .4, uw - 1.8, uh - 1.8, kinds[k % len(kinds)], side, light=False)
         else:   # one great thing with its tools around it
             s.put("square_dais", cx, cy, rot=0, scale=min(uw, uh) / 3.6, avoid=START, mark=DRESS)
             s.put(s.pick(row["things"]), cx, cy, rot=0, scale=row.get("scale", 1), avoid=LANE | START)
             for u, v in ((x + .4, y + .4), (x + uw - .4, y + .4), (x + .4, y + uh - .4), (x + uw - .4, y + uh - .4)):
                 s.put(s.pick(row["around"]), u, v, rot=0, avoid=STANDING | START)
-    if heart:
+    if cleared or order is not grid and plan["centre"] != "none":
         centre(s, *s.middle, plan["centre"])
     names = list(s.place["along"])
     for k, x in enumerate(range(2, w - 1, 3)):   # along the long walls
-        for y in (1.5, h - 1.5):
-            s.put(names[k % len(names)], x + .5, y, rot=0 if y < 2 else 180, avoid=STANDING | START | LANE)
+        for y, turn in along:
+            s.put(names[k % len(names)], x + .5, y, rot=turn, avoid=STANDING | START | LANE)
     for x in (1.5, w - 1.5):
         for y in (h * .18, h * .3, h * .7, h * .82):
             s.put(s.pick(s.place["along"]), x, y, rot=90 if x < 2 else 270, avoid=STANDING | LANE)
-    pairs(s, s.place["pillars"], [(int(x) + .5, int(y) + .5) for x in (left - 1.5, left + wide + 1.5) for y in (h * .25, h * .75)], STANDING | START)
+    pairs(s, s.place["pillars"], [(int(x) + .5, int(y) + .5) for x, y in posts], STANDING | START | WATER)
     if plan["lights"] != "none":
-        pairs(s, s.place["lamp"], [(left + i * (uw + ways_) - ways_ / 2, y) for i in range(across + 1) for y in (2, h - 2)], STANDING | START)
+        pairs(s, s.place["lamp"], [(a[0], y) for a, b in (line[:2] for line in paths) if a[0] == b[0] for y in (2, h - 2)], STANDING | START)
+        lamps(s, paths if order is not grid else [], 5, s.pick(s.place["lamp"]), 1.4)
         for x in range(6, w, 9):
             s.light(x, h / 2, 20, "#ffc27a")
-    corners(s, 2 + w // 24)
+    corners(s, 2 + w // (24 if order is grid else 9))
     heaps(s, s.place["litter"], w // 6)
 
 
@@ -516,8 +610,10 @@ def ledges(s):
         s.ground(s.place["bridge"], area=box, bit=0)
         s.mark_area(box, WATER, on=False)
         ring = smooth([p for i, c in enumerate(box) for p in [tuple(c[z] + (box[(i + 1) % 4][z] - c[z]) * t / 6 for z in (0, 1)) for t in range(6)]], .5, closed=True)
-        gates = [min(ring, key=lambda c, part=part: away(part, *c)) for line in walk for part in zip(line, line[1:]) if inside(box, *part[0]) != inside(box, *part[1])]
-        edge(s, ring, gates, "ship_rail", 3, 1.9)   # open for every way across it, also one that only passes over
+        # a rail only stands over the drop: not across the whole width of a way, not where the next platform touches this one
+        ways = [c for c in ring if any(away(part, *c) < 1.7 for line in walk for part in zip(line, line[1:]))
+                or any(abs(c[0] - spots[j][0]) < spots[j][2] + 1 and abs(c[1] - spots[j][1]) < spots[j][3] + 1 for j in decks - {k})]
+        edge(s, ring, ways, "ship_rail", 3, 0)
         wide, high = int(2 * a - 3), int(2 * b - 3.6)
         if kinds and wide >= 5 and high >= 4 and side[k] and tuple(spots[k][:2]) != s.middle:
             r = kinds.pop()
