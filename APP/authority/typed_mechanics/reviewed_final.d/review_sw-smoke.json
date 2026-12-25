@@ -612,7 +612,10 @@
      {
       "kind": "technique_used",
       "requires_mark": "Smoke Trace",
-      "range_ft": 1000
+      "range_ft": 1000,
+      "where": {
+       "voice": true
+      }
      }
     ]
    },

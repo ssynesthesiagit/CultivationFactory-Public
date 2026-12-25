@@ -3,15 +3,7 @@
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#command_the_unquiet": {
    "text_sha256": "76e51ed855c112c8fa97342e77849c0f8626b4139c9e688d13dc961290a46084",
    "target": {
-    "kind": "any_creature",
-    "creature_types_any": [
-     [
-      "undead"
-     ],
-     [
-      "ghost"
-     ]
-    ]
+    "kind": "any_creature"
    },
    "effects": [
     {
@@ -81,6 +73,10 @@
         }
        ]
       }
+     ],
+     "only_kind": [
+      "undead",
+      "ghost"
      ]
     }
    ],

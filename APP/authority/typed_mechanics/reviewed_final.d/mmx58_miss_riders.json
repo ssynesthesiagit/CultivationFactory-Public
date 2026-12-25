@@ -92,7 +92,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "",
-     "duration": "instant",
+     "duration": "triggering_attack",
      "origin": "model_v2",
      "flat_by_cl": [
       [

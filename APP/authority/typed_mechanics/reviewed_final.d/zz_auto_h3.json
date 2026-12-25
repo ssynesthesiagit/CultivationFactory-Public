@@ -876,19 +876,15 @@
       "count": 2,
       "sides": 8
      },
-     "formula": "key_ability_modifier"
+     "formula": "key_ability_modifier",
+     "only_kind": [
+      "undead",
+      "ghost"
+     ]
     }
    ],
    "target": {
-    "text": "an undead/ghost disrupting a grave",
-    "creature_types_any": [
-     [
-      "undead"
-     ],
-     [
-      "ghost"
-     ]
-    ]
+    "text": "an undead/ghost disrupting a grave"
    },
    "activation": {
     "economy": "action",

@@ -2014,7 +2014,8 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs_target": "size Huge"
    },
    "range": {
     "kind": "feet",

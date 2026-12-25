@@ -959,8 +959,9 @@
       }
      },
      {
-      "kind": "own_hit",
+      "kind": "creature_save_failed",
       "where": {
+       "by": "self",
        "of": [
         "shove",
         "grapple"

@@ -65,7 +65,8 @@
        "resource_id": "resource:core.qi",
        "flat": 1
       }
-     ]
+     ],
+     "spent": "resource:core.qi"
     }
    ],
    "options": null,
@@ -222,7 +223,7 @@
       "unarmed"
      ],
      "own_turn": true,
-     "self": "unmoved",
+     "self": "not moved 10",
      "limit": "once_per_turn",
      "effects": [
       {
@@ -333,6 +334,25 @@
         ]
        },
        "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "check",
+        "next": true,
+        "checks": [
+         "ALL"
+        ]
+       },
+       "duration": "until_start_of_your_next_turn",
+       "hazards": [
+        "forced_movement",
+        "prone",
+        "grappled",
+        "restrained"
+       ],
+       "on": "checks against forced movement, being knocked Prone, Grappled, Restrained"
       }
      ]
     }
@@ -374,7 +394,9 @@
      "by": "self",
      "watcher": "any_creature",
      "aspects": [
-      "tianxia.aspect.dreams"
+      "tianxia.aspect.dreams",
+      "tianxia.subpath.qi.dream_qi_cultivator",
+      "tianxia.subpath.qi.nightmare_dream_qi_cultivator"
      ],
      "limit": "once_per_round"
     }

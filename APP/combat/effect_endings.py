@@ -831,6 +831,8 @@ Effect type "end_effect" (an ability's typed effect):
    "kinds": ["defense", "aura"],          # what it is (``of_kind``); "source_cl_over": 2 -- a source's CL up to two above the user's
    "numbers_only": true,                  # only changed numbers (AC, Speed), no conditions
    "then": [typed rows],                         # run for the user then
+   "success_by": [5, [typed rows]],              # run on the holder when the check beats the DC by that much
+   "failed": [typed rows],                       # run when the check fails; an end_effect among them with "tried" is about that same effect
    "restored_by": {"ability": "WIS", "successes": 2},   # held down, it comes back early after that many saves, one at the end of each turn
    "until": "holder" | "holder_start" | "actor" | "actor_start",  # whose turn ends the suppression: the affected creature's (default) or the
                                           # user's -- "actor_start": until the START of the user's next turn (rider lane C11,
@@ -1292,12 +1294,16 @@ def pattern_dc(engine: Any, action: Any, cl: int, save_dc: int) -> int:
 
 
 def beats_pattern(ctx: Any, check: dict[str, Any], dc: int, against: Any = None) -> bool:
-    """A pattern of Rank half the user's Proficiency Bonus or less comes apart without a roll."""
+    return _margin(ctx, check, dc, against) >= 0
+
+
+def _margin(ctx: Any, check: dict[str, Any], dc: int, against: Any = None) -> int:
+    """How far the check beats the DC. A pattern of Rank half the user's Proficiency Bonus or less comes apart without a roll."""
     from .on_hit_data import roll_aspect
 
     if check.get("pattern") and dc <= 10 + int(ctx.numbers.get("pb") or 0) // 2:
-        return True
-    return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against).total >= dc
+        return 0
+    return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against).total - dc
 
 
 def unwoven(ctx: Any, bearer: Any, maker: Any, kind: str = "pattern_unwoven") -> None:
@@ -1531,18 +1537,19 @@ def _choice_outcome(ctx: Any, holder: Any, eff: dict[str, Any]) -> str:
     return outcome
 
 
-def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> bool:
+def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> int:
+    """How far the check beats the effect's DC: below 0 it fails, 0 when it needs no roll."""
     if check.get("ordinary_below_cl") and source_cl(ctx, item) < int(ctx.numbers.get("cl") or 0) and not (
             check["ordinary_below_cl"] == "not_secret" and is_secret_inheritance(catalog_action(ctx.engine, item.source_definition_id))):
-        return True  # an ordinary effect of a lower source needs no roll
+        return 0  # an ordinary effect of a lower source needs no roll
     if check.get("only_secret") and not is_secret_inheritance(catalog_action(ctx.engine, item.source_definition_id)):
-        return True  # "non-Secret ... automatically; Secret effects contested by Cultivation Check"
+        return 0  # "non-Secret ... automatically; Secret effects contested by Cultivation Check"
     if check.get("shared"):  # one roll for every creature the ability touches
         if "_shared_check" not in ctx.damage_cache:
             from .on_hit_data import roll_aspect
             ctx.damage_cache["_shared_check"] = roll_aspect(ctx, check["name"], _dc(ctx, item, check), check, holder).total
-        return ctx.damage_cache["_shared_check"] >= _dc(ctx, item, check)
-    return beats_pattern(ctx, check, _dc(ctx, item, check), holder)
+        return ctx.damage_cache["_shared_check"] - _dc(ctx, item, check)
+    return _margin(ctx, check, _dc(ctx, item, check), holder)
 
 
 def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int, Any, str]:
@@ -1574,7 +1581,7 @@ def end_pattern(ctx: Any, holder: Any, eff: dict[str, Any], item: Any, ended: bo
 
 def _unweave(ctx: Any, holder: Any, eff: dict[str, Any], check: dict[str, Any], eligible: list[tuple[str, str, Any]]) -> None:
     for item in {(row[2].source_definition_id, row[2].source_actor_id): row[2] for row in eligible}.values():
-        if _check(ctx, holder, item, check):
+        if _check(ctx, holder, item, check) >= 0:
             maker = ctx.engine.state.actors.get(str(item.source_actor_id))
             end_pattern(ctx, holder, eff, item)
             unwoven(ctx, holder, maker)
@@ -1632,6 +1639,18 @@ def unseal(ctx: Any, row: dict[str, Any]) -> None:
     remove_instance(ctx.engine, ctx.actor, "condition", key, ctx.source)
 
 
+def _whole_effects(holder: Any, rows: list) -> list:
+    """The effects these rows belong to, each once: a clause (``parent_condition``) stands for the effect it ends with."""
+    whole = {}
+    for kind, key, item in rows:
+        first = (getattr(item, "data", None) or {}).get("ends_with_instance")
+        parent = holder.conditions.get(first)
+        if parent is not None and parent.source_definition_id == item.source_definition_id:
+            kind, key, item = "condition", first, parent
+        whole.setdefault(key, (kind, key, item))
+    return list(whole.values())
+
+
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
@@ -1643,7 +1662,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     for holder in holders:
         if holder is None or not holder.active:
             continue
-        eligible = found(ctx.engine, holder, eff)
+        eligible = [row for row in found(ctx.engine, holder, eff) if not eff.get("tried") or row[1] == ctx.typed["tried"]]
+        if eff.get("select") and not eff.get("conditions"):
+            eligible = _whole_effects(holder, eligible)
         if (check or {}).get("pattern"):  # one row for each pattern, however many pieces it has
             eligible = list({(row[2].source_definition_id, row[2].source_actor_id): row for row in reversed(eligible)}.values())[::-1]
         for kind, _, unknown in _undecided(ctx.engine, holder, eff):
@@ -1706,6 +1727,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             continue
         ended, bearers = 0, {}
         for kind, key, item in eligible:
+            beaten: list[Any] = []
             label = name(item, kind)
             graded = eff.get("by_cl_gap")  # [[lowest gap, "end" | rounds suppressed | 0 | fields], ...]: the user's CL over the source's
             gap = int(ctx.numbers.get("cl") or 0) - source_cl(ctx, item) if graded else 0
@@ -1719,7 +1741,10 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                     continue
                 success = False
             else:
-                success = _check(ctx, holder, item, check) if check is not None else True
+                margin = _check(ctx, holder, item, check) if check is not None else 0
+                success = margin >= 0
+                if eff.get("success_by") and margin >= eff["success_by"][0]:
+                    beaten = eff["success_by"][1]
             if success and eff.get("resource_id"):  # "when this ends or suppresses an effect, gain one ..."
                 ctx.engine._gain_resource(ctx.actor, eff["resource_id"], 1, ctx.source)
             if success and eff.get("then"):  # what the user gets besides
@@ -1779,7 +1804,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 run_effects(ctx, [{"type": "gain_resource", "applies_to": "self", "resource_id": resource, "flat": amount}
                                   for resource, amount in ctx.action.costs if resource.startswith("resource:uses.")])
             if not success:
-                typed_executor.run_effects(ctx, eff.get("failed") or [])
+                typed_executor.run_effects(replace(ctx, typed={**ctx.typed, "tried": key}), eff.get("failed") or [])
+            typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), beaten)
             if not success and eff.get("failure_advantage"):
                 _steady(ctx, holder, label, eff["failure_advantage"])
         for _ in range(min(ended, eff.get("most", ended)) if eff.get("each") else 0):  # "plus 4d10 for each effect stripped"

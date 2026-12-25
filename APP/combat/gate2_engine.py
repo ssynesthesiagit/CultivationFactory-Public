@@ -2827,7 +2827,7 @@ class Gate2Engine:
         stop_sequence = int(actor.turn_flags.get("movement_interrupted_sequence", 0)) if interrupt_after is None else interrupt_after
         # Native movement scope: plug-ins ask movement_scope(actor_id) while these steps,
         # and the reactions and opportunity attacks they provoke, resolve.
-        with self._movement_scope(actor, grant_source or SYSTEM_MOVE, mode, granted_ft is not None), self._walking_as(actor):
+        with self._movement_scope(actor, grant_source or SYSTEM_MOVE, mode, granted_ft is not None, traversed), self._walking_as(actor):
             for nxt in path[1:]:
                 if int(actor.turn_flags.get("movement_interrupted_sequence", 0)) > stop_sequence:
                     break
@@ -3011,10 +3011,10 @@ class Gate2Engine:
             self._walking_mover_id = outer
 
     @contextmanager
-    def _movement_scope(self, actor: ActorState, source_id: str, mode: str, granted: bool):
+    def _movement_scope(self, actor: ActorState, source_id: str, mode: str, granted: bool, way: list[Position]):
         """Transient, never saved: unwinds on pauses and errors with the move itself."""
         scopes = self.__dict__.setdefault("_movement_scopes", [])
-        scopes.append({"actor_id": actor.entity_id, "source_id": source_id, "mode": mode, "granted": granted})
+        scopes.append({"actor_id": actor.entity_id, "source_id": source_id, "mode": mode, "granted": granted, "way": way})
         try:
             yield
         finally:
@@ -3025,7 +3025,7 @@ class Gate2Engine:
 
         Covers _resolve_movement's steps, including movement_attempt/step
         checkpoints and the opportunity attacks those steps provoke. Returns a
-        copy {actor_id, source_id, mode, granted}; None before validation and
+        copy {actor_id, source_id, mode, granted, way (the spaces walked so far)}; None before validation and
         after MOVEMENT_COMMITTED. Pure query: never stored in saved state.
         """
         for scope in reversed(self.__dict__.get("_movement_scopes") or ()):

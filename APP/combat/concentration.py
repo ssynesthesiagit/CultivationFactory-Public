@@ -61,8 +61,8 @@ def rules_for_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
 
 
 def _spare_rule(actor: Any) -> dict[str, Any] | None:
-    """{"spare_concentration": {"name", "resource_id", "max_cost", "max_minutes", "upkeep"}}: one more held than usual, when one of
-    them costs no more than that and lasts no longer; while it is used, "upkeep" at the start of each turn."""
+    """{"spare_concentration": {"name", "resource_id", "max_cost", "max_minutes", "upkeep"}}: one more held than usual, when none of
+    them costs more than that or lasts longer; while it is used, "upkeep" at the start of each turn."""
     from .typed_executor import condition_rules
 
     return next((row["spare_concentration"] for row in condition_rules(actor) if "spare_concentration" in row), None)
@@ -134,7 +134,7 @@ def limit(engine: Any, actor: Any, starting: str | None = None, *, spare: bool =
         held_aspects = {_aspect(technique_of(engine, source)) for source in (*sources(actor), *([starting] if starting else []))}
         capacity += sum(rule.get("free_concentration") in held_aspects for rule in condition_rules(actor))
         extra = _spare_rule(actor) if spare else None
-        if extra and any(_fits_spare(engine, source, extra) for source in (*sources(actor), *([starting] if starting else []))) \
+        if extra and all(_fits_spare(engine, source, extra) for source in (*sources(actor), *([starting] if starting else []))) \
                 and technique_of(engine, starting or "") not in {technique_of(engine, source) for source in sources(actor)}:  # not the same one twice
             capacity += 1
     return max(2, len(sources(actor)) + 1) if capacity is None else capacity

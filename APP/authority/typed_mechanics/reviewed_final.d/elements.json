@@ -361,7 +361,8 @@
       }
      ],
      "on_miss": [],
-     "origin": "elements-review"
+     "origin": "elements-review",
+     "object_target": "any"
     }
    ],
    "options": null,
@@ -2333,7 +2334,8 @@
    "area": {
     "shape": "sphere",
     "size_ft": 10,
-    "centered_on_self": false
+    "centered_on_self": false,
+    "on_own": "obsidian terrain"
    },
    "cost": [
     [
@@ -3143,10 +3145,19 @@
        "label": "Guard +1 AC",
        "effects": [
         {
-         "type": "ac_bonus",
-         "applies_to": "self",
-         "flat": 1,
-         "duration": "one_minute"
+         "type": "if_target_state",
+         "of": "self",
+         "states": [
+          "not heavy_armor"
+         ],
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 1,
+           "duration": "one_minute"
+          }
+         ]
         }
        ]
       },
@@ -4060,7 +4071,12 @@
         }
        ]
       }
-     ]
+     ],
+     "mark_reach": {
+      "mark": "Conductive",
+      "ft": 10
+     },
+     "chain": true
     }
    ],
    "activation": {

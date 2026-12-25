@@ -115,12 +115,14 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
     target it dropped ("on": "drop") when no other enemy's passive Perception reaches its Stealth."""
     from . import motion
     from .ability_checks import ordinary_check_bonus, passive_score
+    from .event_filters import _names
+    from .typed_reactions import _typed
 
     iid = hidden(actor)
     if iid is None:
         return
     for row in motion._active(engine, actor, "hide_kept"):
-        if row.get("of") and source not in row["of"]:
+        if row.get("of") and not _names(_typed(engine, source)) & set(row["of"]):
             continue
         if row["on"] == "drop" and hit and target.current_hp <= 0:
             total = int((actor.conditions[iid].data or {}).get("stealth_total") or HIDE_DC)

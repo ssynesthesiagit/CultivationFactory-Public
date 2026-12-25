@@ -94,7 +94,7 @@ def _sparks(engine):
 
 def test_spark_uncharged_flash_has_no_penalty(tmp_path):
     _combat, table, mid = _fixture(tmp_path)
-    _act(table, mid, _candidate(table, mid, "Lightning Lash: Flash + Spark Lattice Preservation & Spark-Instrument Method", TARGET))
+    _act(table, mid, _candidate(table, mid, "Lightning Lash + Spark Lattice Preservation & Spark-Instrument Method", TARGET))
     _combat, _table, engine = _reload(tmp_path, mid)
     assert not _sparks(engine)
 
@@ -102,7 +102,7 @@ def test_spark_uncharged_flash_has_no_penalty(tmp_path):
 def test_charged_needle_does_not_ride_lightning_lash_after_table_reload(tmp_path):
     combat, table, match_id, _send, commit = fixture(
         tmp_path, ["TAL_LIGHTNING_LIGHTNING_LASH", "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle"], seed="L21-NEEDLE")
-    commit(candidate(table, match_id, "Lightning Lash: Flash", FOE))
+    commit(candidate(table, match_id, "Lightning Lash", FOE))
     loaded = CombatService(ROOT, tmp_path)._load_session(match_id)
     assert replays(loaded)
     assert not any(e.source_definition_id.endswith("CHARGED_NEEDLE") for e in loaded.engine.events)
@@ -115,7 +115,7 @@ def test_charged_needle_does_not_ride_lightning_lash_after_table_reload(tmp_path
 def test_flash_advantage_is_applied_once_after_table_reload(tmp_path):
     combat, table, match_id, _send, commit = fixture(
         tmp_path, ["TAL_LIGHTNING_LIGHTNING_LASH", "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp"], seed="L21-FLASH")
-    commit(candidate(table, match_id, "Lightning Lash: Flash", FOE))
+    commit(candidate(table, match_id, "Lightning Lash", FOE))
     loaded = CombatService(ROOT, tmp_path)._load_session(match_id)
     assert replays(loaded)
     modifiers = [e for e in loaded.engine.events if e.event_type == "MODIFIER_APPLIED" and FOE in e.target_ids

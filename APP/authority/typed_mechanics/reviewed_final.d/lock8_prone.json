@@ -87,7 +87,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -117,7 +117,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -151,7 +151,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -184,7 +184,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -227,7 +227,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -260,7 +260,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }

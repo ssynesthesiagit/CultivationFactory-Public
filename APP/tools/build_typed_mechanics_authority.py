@@ -96,7 +96,7 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # printed header (OLDDATAOD20 freezes values already typed from the passage so the overlay's exact-input
 # fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
 # "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "holds", "per_item", "conducts", "weapon_hits", "item_profile")
+_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "same_use", "holds", "per_item", "conducts", "weapon_hits", "item_profile")
 NATIVE_SECTIONS = APP / "combat/rules/native_path_sections.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.

@@ -152,6 +152,13 @@
       "kind": "technique_used",
       "range_ft": 60,
       "min_cost": 1
+     },
+     {
+      "kind": "save_forced",
+      "range_ft": 60,
+      "where": {
+       "to": "actor"
+      }
      }
     ],
     "economy": "reaction",

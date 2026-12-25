@@ -1547,12 +1547,11 @@
     },
     {
      "type": "on_event",
-     "event": "technique_used",
+     "event": "aid_barred",
      "by": "any",
      "to": "actor",
-     "actor": "marked battle line",
+     "actor": "severed_line",
      "subject": "marked battle line",
-     "to_another": true,
      "effects": [
       {
        "type": "damage",

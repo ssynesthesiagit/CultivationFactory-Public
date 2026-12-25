@@ -26,7 +26,7 @@
      }
     ]
    ],
-   "use_limit": "text:1/Week",
+   "use_limit": "once_per_week",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -91,7 +91,8 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "same_use": "tianxia.talent.space.void_between_worlds"
   },
   "tianxia.talent.space.void_between_worlds#vanish_between_worlds": {
    "text_sha256": "f2047dd85f360a1e9755448c5ebed6a32b211b51bc79180b6670650f070cad0e",
@@ -124,7 +125,7 @@
      }
     ]
    ],
-   "use_limit": "text:1/Week",
+   "use_limit": "once_per_week",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -150,7 +151,8 @@
      ]
     }
    ],
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "same_use": "tianxia.talent.space.void_between_worlds"
   },
   "tianxia.talent.space.sovereign_dimensional_arts#spatial_maze": {
    "text_sha256": "821ae2d1a5912ee6b77b61a48bcfeed82c1ab5caad7abbea6d442fce9f48305a",

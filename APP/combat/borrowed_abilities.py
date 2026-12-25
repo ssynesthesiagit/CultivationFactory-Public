@@ -114,7 +114,7 @@ def _pick(ctx: Any, options: list[Any], name: str, *, automatic: bool = True) ->
     by_id = {action.source_definition_id: action for action in options}
     ranked = sorted(by_id, key=lambda key: -sum(amount for _pool, amount in by_id[key].costs))
     chosen = pick(ctx.engine, ctx.actor, "choice:set_aside", name, ranked, subject=ctx.actor, preferred=ranked[:1], optional=True,
-                  labels={key: action.display_name for key, action in by_id.items()}, trigger=f"{name}: which technique?", automatic=automatic)
+                  labels={key: action.display_name for key, action in by_id.items()}, prompt=f"{name}: which technique?", automatic=automatic)
     return by_id[chosen[0]] if chosen else None
 
 

@@ -518,7 +518,150 @@
    },
    "target": null,
    "text_sha256": "3d0676561d560e613928b853f659788773b55fffbe70daeadcc344ff29d8f9ed",
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "while_active": [
+    {
+     "state": "capering",
+     "name": "Heaven-Bridge Swing (Capering Footwork)",
+     "economy": "no_action",
+     "use_limit": "once_per_turn",
+     "cost": [
+      [
+       {
+        "resource": "stamina",
+        "amount": 2,
+        "amount_formula": null
+       }
+      ],
+      [
+       {
+        "resource": "cp",
+        "amount": 2,
+        "amount_formula": null
+       }
+      ]
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "area": {
+      "shape": "line",
+      "size_ft": 60,
+      "width_ft": 5,
+      "centered_on_self": true,
+      "to_aim": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "2d0899f6d6b966c8db4a7db9f51bc62f0db8c8e80d01a5d0ead5021591fc6f75": "hostile",
+        "e1110bce44bab44bcb83f9b5e700e34c9e07d826670bce51d6d9deca35591dab": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
+     },
+     "duration": {
+      "kind": "until_end_of_turn",
+      "amount": null,
+      "concentration": false
+     },
+     "effects": [
+      {
+       "type": "move_to_aim",
+       "straight": true,
+       "distance_ft": 60
+      },
+      {
+       "type": "extra_targets",
+       "count": 3,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 8,
+          "bonus_formula": "key_ability_modifier"
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "direction": "away"
+          }
+         ],
+         "on_success": []
+        }
+       ],
+       "who": "hostile",
+       "range_ft": 5,
+       "beside_the_way": true,
+       "range_from_user": false,
+       "sight": false,
+       "prefer": "all_hostile"
+      },
+      {
+       "type": "state",
+       "name": "monkey_chain",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "label": "Monkey Chain open"
+      },
+      {
+       "type": "state",
+       "name": "bridge_swung",
+       "applies_to": "self",
+       "duration": "until_end_of_turn",
+       "label": "Heaven-Bridge Swing: your next melee attack after a Monkey Link deals more damage"
+      },
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.bridge_swung"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ],
+       "by": "self",
+       "melee": true,
+       "own_turn": true,
+       "while": "bridge_swung"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff": {
    "effects": [
@@ -737,7 +880,8 @@
           "applies_to": "self",
           "distance_ft": 15,
           "label": "Staff-Swing Step",
-          "no_oa": true
+          "no_oa": true,
+          "straight_up": true
          }
         ]
        }
@@ -763,7 +907,7 @@
    },
    "target": null,
    "text_sha256": "097b3a103476a77d676f14f3dd1f81c07570508e0ccb5f467ce9fcee9952d30b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
    "effects": [
@@ -2157,18 +2301,20 @@
            "duration": {
             "kind": "minutes",
             "amount": 1
-           },
-           "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52"
+           }
           }
          ],
-         "on_success": [],
-         "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52"
+         "on_success": []
         }
-       ],
-       "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52"
+       ]
+      },
+      {
+       "type": "state",
+       "name": "coated_weapon",
+       "applies_to": "self",
+       "duration": "one_minute"
       }
      ],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:52",
      "origin": "model_v2"
     }
    ],

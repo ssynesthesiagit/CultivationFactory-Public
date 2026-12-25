@@ -660,13 +660,15 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
     elif mode == "jump":
         if not profile(engine, actor).can_ascend:
             return False
+    elif mode == "impulse":
+        pass  # a granted leap carries it through open air, over any drop
     elif destination.z != previous.z:
         return False  # jumps and forced vertical movement use their explicit entry points
     elif previous.z or engine.grid.drops:
         from .falling import supported
         if not supported(engine, actor, previous) or not destination.z and not supported(engine, actor, destination):
             return False  # nobody walks on air, nor over the edge of a drop
-    if mode == "fly" or previous.z or destination.z or engine.grid.finite_heights:
+    if mode in ("fly", "impulse") or previous.z or destination.z or engine.grid.finite_heights:
         from .creature_passage import volume_geometry
         if occupied is None:
             occupied = (volume_geometry(engine, actor, observed=observed) if passage is None

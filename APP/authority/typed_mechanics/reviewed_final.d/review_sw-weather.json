@@ -979,7 +979,8 @@
      ],
      "on_success": [],
      "origin": "model_v2",
-     "applies_to": "target"
+     "applies_to": "target",
+     "max_size_larger": 1
     }
    ],
    "modifier": null,

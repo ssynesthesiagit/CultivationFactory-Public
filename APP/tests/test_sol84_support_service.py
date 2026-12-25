@@ -53,7 +53,7 @@ def test_hostile_ask_me_use_decline_on_manual_and_controller_turns(tmp_path, aut
     _until(table, mid, commit, FOE)
     # The service enforces Prison Bars' Charge prerequisite. Lash: Jolt is a
     # legal hostile supernatural attack without setup and triggers the same row.
-    cid = candidate(table, mid, "Lightning Lash: Jolt", OWNER)
+    cid = candidate(table, mid, "Lightning Lash", OWNER)
     if auto_turn:
         force_ai_candidate(combat, mid, FOE, cid)
     engine = combat._load_session(mid).engine

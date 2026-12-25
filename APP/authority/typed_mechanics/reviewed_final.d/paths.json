@@ -295,6 +295,14 @@
         {
          "type": "condition",
          "condition": "bleeding"
+        },
+        {
+         "type": "mark",
+         "mark": "Thorn Wound",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
         }
        ],
        "on_success": [
@@ -595,7 +603,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         },

@@ -1233,7 +1233,8 @@
        "on_success": [],
        "label": "Wind"
       }
-     ]
+     ],
+     "pick": "wind"
     },
     {
      "label": "Rain (one strike)",
@@ -1309,7 +1310,8 @@
        "on_success": [],
        "label": "Rain"
       }
-     ]
+     ],
+     "pick": "rain"
     },
     {
      "label": "Cold (one strike)",
@@ -1373,7 +1375,8 @@
        "on_success": [],
        "label": "Cold"
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Heat (one strike)",
@@ -1445,7 +1448,8 @@
        "on_success": [],
        "label": "Heat"
       }
-     ]
+     ],
+     "pick": "heat"
     },
     {
      "label": "Dry (one strike)",
@@ -1511,7 +1515,8 @@
        "on_success": [],
        "label": "Dry"
       }
-     ]
+     ],
+     "pick": "dry"
     },
     {
      "label": "Thunder (one strike)",
@@ -1575,7 +1580,8 @@
        "on_success": [],
        "label": "Thunder"
       }
-     ]
+     ],
+     "pick": "thunder"
     },
     {
      "label": "Wind",
@@ -1730,7 +1736,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "wind"
     },
     {
      "label": "Rain",
@@ -1883,7 +1890,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "rain"
     },
     {
      "label": "Cold",
@@ -2012,7 +2020,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Heat",
@@ -2157,7 +2166,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "heat"
     },
     {
      "label": "Dry",
@@ -2290,7 +2300,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "dry"
     },
     {
      "label": "Thunder",
@@ -2419,9 +2430,11 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "thunder"
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   }
  }
 }

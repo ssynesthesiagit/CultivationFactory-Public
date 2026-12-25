@@ -5413,5 +5413,144 @@
       "max_cp": 7
     },
     "options": []
+  },
+  "WEATHER_BASE_SKY_MANTLE": {
+    "source_id": "WEATHER_BASE_SKY_MANTLE",
+    "name": "Weather Sign",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.weather",
+      "field": "weather_signs"
+    },
+    "options": [
+      {
+        "id": "wind",
+        "name": "Wind",
+        "grants": {
+          "weather_signs": [
+            "wind"
+          ]
+        }
+      },
+      {
+        "id": "rain",
+        "name": "Rain",
+        "grants": {
+          "weather_signs": [
+            "rain"
+          ]
+        }
+      },
+      {
+        "id": "cold",
+        "name": "Cold",
+        "grants": {
+          "weather_signs": [
+            "cold"
+          ]
+        }
+      },
+      {
+        "id": "heat",
+        "name": "Heat",
+        "grants": {
+          "weather_signs": [
+            "heat"
+          ]
+        }
+      },
+      {
+        "id": "dry",
+        "name": "Dry",
+        "grants": {
+          "weather_signs": [
+            "dry"
+          ]
+        }
+      },
+      {
+        "id": "thunder",
+        "name": "Thunder",
+        "grants": {
+          "weather_signs": [
+            "thunder"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.talent.weather.additional_weather_sign_repeatable": {
+    "source_id": "tianxia.talent.weather.additional_weather_sign_repeatable",
+    "name": "Additional Weather Sign",
+    "acquisition": {
+      "talent_id": "tianxia.talent.weather.additional_weather_sign_repeatable",
+      "field": "weather_signs",
+      "repeatable": true
+    },
+    "options_of": "WEATHER_BASE_SKY_MANTLE"
+  },
+  "TAL_QIWEAVING_UNWEAVE_PATTERN": {
+    "source_id": "TAL_QIWEAVING_UNWEAVE_PATTERN",
+    "name": "Qiweaving Package",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.qiweaving",
+      "field": "qiweaving_packages"
+    },
+    "options": [
+      {
+        "id": "TAL_QIWEAVING_UNWEAVE_PATTERN",
+        "name": "Unweaving",
+        "grants": {
+          "qiweaving_packages": [
+            "TAL_QIWEAVING_UNWEAVE_PATTERN"
+          ]
+        }
+      },
+      {
+        "id": "TAL_QIWEAVING_QI_BOND",
+        "name": "Qi Bond",
+        "grants": {
+          "qiweaving_packages": [
+            "TAL_QIWEAVING_QI_BOND"
+          ]
+        }
+      },
+      {
+        "id": "QIWEAVING_BASE_MINOR_QI_ARTS",
+        "name": "Modulation",
+        "grants": {
+          "qiweaving_packages": [
+            "QIWEAVING_BASE_MINOR_QI_ARTS"
+          ]
+        }
+      },
+      {
+        "id": "QIWEAVING_BASE_HARMONIC_PACKAGE",
+        "name": "Harmonic",
+        "grants": {
+          "qiweaving_packages": [
+            "QIWEAVING_BASE_HARMONIC_PACKAGE"
+          ]
+        }
+      },
+      {
+        "id": "TAL_QIWEAVING_TURBULENT_FIELD",
+        "name": "Turbulence",
+        "grants": {
+          "qiweaving_packages": [
+            "TAL_QIWEAVING_TURBULENT_FIELD"
+          ]
+        }
+      }
+    ]
+  },
+  "tianxia.talent.qiweaving.additional_qiweaving_package_repeatable": {
+    "source_id": "tianxia.talent.qiweaving.additional_qiweaving_package_repeatable",
+    "name": "Additional Qiweaving Package",
+    "acquisition": {
+      "talent_id": "tianxia.talent.qiweaving.additional_qiweaving_package_repeatable",
+      "field": "qiweaving_packages",
+      "repeatable": true
+    },
+    "options_of": "TAL_QIWEAVING_UNWEAVE_PATTERN"
   }
 }

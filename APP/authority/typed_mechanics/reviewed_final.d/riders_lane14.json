@@ -533,7 +533,10 @@
    "upgrades": [
     {
      "of": [
-      "THE_HIDDEN_EYE_BASE_ANALYZE"
+      "THE_HIDDEN_EYE_BASE_ANALYZE",
+      "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+      "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+      "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
      ],
      "checks": [
       {
@@ -589,7 +592,10 @@
    "upgrades": [
     {
      "of": [
-      "THE_HIDDEN_EYE_BASE_ANALYZE"
+      "THE_HIDDEN_EYE_BASE_ANALYZE",
+      "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+      "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+      "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
      ],
      "checks": [
       {
@@ -657,7 +663,10 @@
    "upgrades": [
     {
      "of": [
-      "THE_HIDDEN_EYE_BASE_ANALYZE"
+      "THE_HIDDEN_EYE_BASE_ANALYZE",
+      "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+      "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+      "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
      ],
      "checks": [
       {

@@ -319,10 +319,17 @@ def _save(engine: Any, zone: Any) -> None:
 
 
 def restore_area(ctx: Any, row: dict[str, Any]) -> None:
-    """The user's own suppressed areas that count as ``mark`` work again at once."""
-    for zone in zones.typed_zones(ctx.engine):
-        for record in records(zone) if zone.owner_id == ctx.actor.entity_id and zone.trigger_profile.get("counts_as") == row["mark"] else ():
-            _restore(ctx.engine, zone, record)
+    """The user's own suppressed areas that count as ``mark``, or that ``area_source`` makes, work again at once
+    (``source_cl_below_mine``: only what a creature of a lower Cultivation Level suppresses)."""
+    from .cultivation_access import cl
+    from .gate2_engine import _areas_of
+
+    engine, actor = ctx.engine, ctx.actor
+    for zone in _areas_of(engine, actor, row["area_source"]) if row.get("area_source") else [
+            zone for zone in zones.typed_zones(engine) if zone.owner_id == actor.entity_id and zone.trigger_profile.get("counts_as") == row["mark"]]:
+        for record in records(zone):
+            if not row.get("source_cl_below_mine") or cl(engine, record["by"]) < cl(engine, actor.entity_id):
+                _restore(engine, zone, record)
 
 
 def suppress(engine: Any, by: Any, zone: Any, until: str, source: str, cells: Any = None,

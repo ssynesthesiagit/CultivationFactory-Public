@@ -85,57 +85,75 @@
      "of": [
       "IMBUEMENT_BASE_COUNTER_MANDATE"
      ],
-     "set": {
-      "effects": [
-       {
-        "type": "end_effect",
-        "applies_to": "target",
-        "harmful": true,
-        "select": "beneficial",
-        "count": 1,
-        "choose_instance": true,
-        "check": {
-         "name": "Imbuement Check"
-        },
-        "on_success": "suppress",
-        "on_failure": "none",
-        "until": "actor",
-        "failed": [
-         {
-          "type": "choose_effects",
-          "name": "Mandate Breaker",
-          "count": 1,
-          "allow_decline": true,
-          "options": [
-           {
-            "label": "1 CP: hold the effect down until the start of your next turn",
-            "cost": [
-             [
-              {
-               "resource": "cp",
-               "amount": 1,
-               "amount_formula": null
-              }
-             ]
-            ],
-            "effects": [
+     "rows": {
+      "end_effect": {
+       "failed": [
+        {
+         "type": "choose_effects",
+         "name": "Mandate Breaker",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "1 CP: hold the effect down until the start of your next turn",
+           "cost": [
+            [
              {
-              "type": "end_effect",
-              "applies_to": "target",
-              "harmful": true,
-              "select": "beneficial",
-              "count": 1,
-              "choose_instance": true,
-              "on_success": "suppress",
-              "until": "actor_start"
+              "resource": "cp",
+              "amount": 1,
+              "amount_formula": null
              }
             ]
+           ],
+           "effects": [
+            {
+             "type": "end_effect",
+             "applies_to": "target",
+             "select": "any",
+             "tried": true,
+             "count": 1,
+             "on_success": "suppress",
+             "until": "actor_start"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "success_by": [
+        5,
+        [
+         {
+          "type": "paid_option",
+          "name": "Mandate Breaker: place the opposite Mandate",
+          "ways": [
+           []
+          ],
+          "limit": "once_per_scene",
+          "effects": [
+           {
+            "type": "choose_effects",
+            "name": "Opposite Mandate",
+            "count": 1,
+            "options": [],
+            "options_from": {
+             "buttons_of": [
+              "IMBUEMENT_BASE_FRAY_MANDATE",
+              "IMBUEMENT_BASE_PLACE_MANDATE"
+             ],
+             "effects": [
+              {
+               "type": "use_now",
+               "of": "$used"
+              }
+             ]
+            }
            }
           ]
          }
         ]
-       }
-      ]
+       ]
+      }
      }
     }
    ]
@@ -193,7 +211,6 @@
           "type": "extra_targets",
           "who": "ally",
           "count": 9,
-          "range_ft": 30,
           "exclude_first": true,
           "effects": [
            {
@@ -224,7 +241,6 @@
           "type": "extra_targets",
           "who": "hostile",
           "count": 10,
-          "range_ft": 30,
           "prefer": "all_hostile",
           "effects": [
            {

@@ -27,7 +27,9 @@ def test_soul_hook_only_offers_printed_types_and_reloads(tmp_path, types, allowe
 
 @pytest.mark.parametrize('label,key,good,qualifies', [
     ('Command the Unquiet', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'undead', True),
-    ('Soul Funeral', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'ghost', False)])
+    ('Soul Funeral', 'tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet', 'ghost', False),
+    ('Overload Ward: A construct', 'tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts', 'construct', True),
+    ('Overload Ward: A construct', 'tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts', 'construct', False)])
 def test_other_printed_type_targets_use_the_same_guard(tmp_path, label, key, good, qualifies):
     combat, table, mid = fight(tmp_path, [key], right_types=(good,) if qualifies else ('beast',))
     targets = [o['target_ids'] for g in table.state(mid)['menu']['actions'] if g['label'] == label for o in g['options']]

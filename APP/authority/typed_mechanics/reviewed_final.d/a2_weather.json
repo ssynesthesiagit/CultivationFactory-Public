@@ -90,7 +90,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind"
       },
       {
        "label": "Rain (Severity 2)",
@@ -150,7 +151,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "rain"
       },
       {
        "label": "Cold (Severity 2)",
@@ -210,7 +212,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "cold"
       },
       {
        "label": "Heat (Severity 2)",
@@ -270,7 +273,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat"
       },
       {
        "label": "Dry (Severity 2)",
@@ -330,7 +334,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "dry"
       },
       {
        "label": "Thunder (Severity 2)",
@@ -390,11 +395,13 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "thunder"
       }
      ]
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.weather.core_stormlord_arts#core_weather_field": {
    "text_sha256": "8c072fc9cbf5df9dfa802fda01ccd4917e43c7115a2b6dddc7ea8827fb284c1c",
@@ -485,7 +492,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind"
       },
       {
        "label": "Rain (Severity 3)",
@@ -545,7 +553,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "rain"
       },
       {
        "label": "Cold (Severity 3)",
@@ -605,7 +614,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "cold"
       },
       {
        "label": "Heat (Severity 3)",
@@ -665,7 +675,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat"
       },
       {
        "label": "Dry (Severity 3)",
@@ -725,7 +736,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "dry"
       },
       {
        "label": "Thunder (Severity 3)",
@@ -785,7 +797,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "thunder"
       },
       {
        "label": "Wind and Rain",
@@ -849,7 +862,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Dry",
@@ -913,7 +927,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Cold",
@@ -977,7 +992,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Heat and Dry",
@@ -1041,7 +1057,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat+dry"
       },
       {
        "label": "Wind and Rain (Severity 2)",
@@ -1105,7 +1122,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Dry (Severity 2)",
@@ -1169,7 +1187,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Cold (Severity 2)",
@@ -1233,7 +1252,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Heat and Dry (Severity 2)",
@@ -1297,7 +1317,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat+dry"
       },
       {
        "label": "Wind and Rain (Severity 3)",
@@ -1361,7 +1382,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Dry (Severity 3)",
@@ -1425,7 +1447,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Cold (Severity 3)",
@@ -1489,7 +1512,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Heat and Dry (Severity 3)",
@@ -1553,7 +1577,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat+dry"
       }
      ]
     },
@@ -1567,7 +1592,8 @@
       }
      }
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.weather.foundation_weather_field_storm_birth#storm_birth": {
    "text_sha256": "8bd6d65cd9875f22ef9edd5f824783028201057f92a886894b466b13f2cb72b6",
@@ -1964,7 +1990,8 @@
         "thunder weather"
        ]
       }
-     ]
+     ],
+     "pick": "wind"
     },
     {
      "label": "Rain",
@@ -1985,7 +2012,8 @@
         "thunder weather"
        ]
       }
-     ]
+     ],
+     "pick": "rain"
     },
     {
      "label": "Cold",
@@ -2006,7 +2034,8 @@
         "thunder weather"
        ]
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Heat",
@@ -2027,7 +2056,8 @@
         "thunder weather"
        ]
       }
-     ]
+     ],
+     "pick": "heat"
     },
     {
      "label": "Dry",
@@ -2048,7 +2078,8 @@
         "thunder weather"
        ]
       }
-     ]
+     ],
+     "pick": "dry"
     },
     {
      "label": "Thunder",
@@ -2069,9 +2100,11 @@
         "thunder weather"
        ]
       }
-     ]
+     ],
+     "pick": "thunder"
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "WEATHER_BASE_GATHER_WEATHER": {
    "text_sha256": "0e28461d0410034cdc5f6e18fa4ad941f16416bc222e07afc677d24b90c60daa",
@@ -2165,7 +2198,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "wind"
     },
     {
      "label": "Rain",
@@ -2225,7 +2259,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "rain"
     },
     {
      "label": "Cold",
@@ -2285,7 +2320,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Heat",
@@ -2345,7 +2381,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "heat"
     },
     {
      "label": "Dry",
@@ -2405,7 +2442,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "dry"
     },
     {
      "label": "Thunder",
@@ -2465,9 +2503,11 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "thunder"
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.weather.core_stormlord_arts#stormlord_s_finger": {
    "text_sha256": "df8c3a921674e7a60945e6f61847620674ff4342ba3838a91d1bac3360b0d82e",

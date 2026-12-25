@@ -448,7 +448,7 @@
              "no_cp_regain": true
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "on_success": [
@@ -830,7 +830,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "on_success": [
@@ -2163,146 +2163,6 @@
            "label": "Move your Domain Armament"
           }
          ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
         }
        ],
        "result": "failed its saving throw"
@@ -3076,7 +2936,7 @@
                "origin": "model_options",
                "type": "reaction_denied",
                "applies_to": "target",
-               "duration": "until_start_of_next_turn",
+               "duration": "until_start_of_its_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]
@@ -3116,7 +2976,7 @@
                "origin": "model_options",
                "type": "suppress_resistance",
                "applies_to": "target",
-               "duration": "until_start_of_next_turn",
+               "duration": "until_start_of_its_next_turn",
                "expires_on": "START_OF_TARGET_NEXT_TURN"
               }
              ]

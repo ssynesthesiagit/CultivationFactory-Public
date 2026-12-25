@@ -1274,9 +1274,8 @@
            "applies_to": "target",
            "on_fail": [
             {
-             "type": "condition",
-             "applies_to": "target",
-             "condition": "disarmed"
+             "type": "take_object",
+             "small": true
             }
            ]
           }

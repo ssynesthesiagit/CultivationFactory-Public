@@ -4102,7 +4102,8 @@
       }
      ],
      "on_success": [],
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:54"
+     "evidence": "APP/authority/bible/02_aspects_of_the_dao/83_wrestling.md:54",
+     "max_size_larger": 1
     }
    ],
    "text_sha256": "aaafda8fe127b4bf0123f1b5bb4fa2a83fe46aa93c1fa3424570fd8fe1ea74ad",
@@ -4738,7 +4739,8 @@
                "mode": "DISADVANTAGE",
                "vs": "others"
               }
-             }
+             },
+             "limit": "pb"
             }
            ]
           }

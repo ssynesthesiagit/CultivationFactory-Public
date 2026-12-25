@@ -994,7 +994,7 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
         return
     if eff.get("with"):
         from .needle import ask, checkpoint_id
-        me = ctx.target
+        me = _default_subject(ctx, eff, harmful=False)[0]
         if eff["with"] == "own ally":
             from . import zones
 
@@ -1020,6 +1020,12 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
         teleport_subject(ctx, me, there, past=(other.entity_id,))
     if me.position == there:
         teleport_subject(ctx, other, here)
+
+
+def catch_hold(ctx: Any, row: dict[str, Any]) -> None:
+    """"You catch the surface and stop falling": the user holds on as one climbing does."""
+    ctx.actor.climbing = True
+    ctx.rider(f"{ctx.actor.display_name} catches the surface.")
 
 
 def raise_maximum_hp(ctx: Any, row: dict[str, Any]) -> None:
@@ -1102,7 +1108,7 @@ def sever_calls(ctx: Any, eff: dict[str, Any]) -> None:
                     zones.remove(ctx.engine, zone, "SEVERED")
         for creature in called:
             tether = SimpleNamespace(source_definition_id=creature.summon["source"], source_actor_id=creature.summon["owner"])
-            if not eff.get("check") or _check(ctx, creature, tether, eff["check"]):
+            if not eff.get("check") or _check(ctx, creature, tether, eff["check"]) >= 0:
                 dismiss(ctx.engine, creature, "SEVERED", log=f"{ctx.actor.display_name} cuts {creature.display_name}'s tether; it leaves the map.")
 
 
@@ -1764,6 +1770,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "round_return": held_moments.round_return,
     "soft_fall": falling.soft_fall,
     "swap_places": swap_places,
+    "catch_hold": catch_hold,
     "bearer_action": lambda ctx, row: None,  # a button on whoever bears the blessing: combat/blessings.py
     "release": blessings.release,
     "spring_trap": traps.spring,

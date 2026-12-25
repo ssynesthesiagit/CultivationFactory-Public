@@ -1120,8 +1120,7 @@
      "range": {
       "weapon_delivery": {
        "kind": "melee",
-       "family": "spear",
-       "special_attack": true
+       "family": "spear"
       }
      }
     },

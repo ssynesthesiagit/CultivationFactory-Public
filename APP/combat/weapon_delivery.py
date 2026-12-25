@@ -284,18 +284,19 @@ def own_strike(engine, actor, strike):
     return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
 
 
-def with_own_strike(ctx, strike):
-    """The context of an attack inside a power, holding the weapon it is made with (``strike``: see own_strike)."""
+def with_own_strike(ctx, strike, reach_ft=None):
+    """The context of an attack inside a power, holding the weapon it is made with (``strike``: see own_strike).
+    ``reach_ft``: the power carries the blow that far, whatever the weapon reaches."""
     from dataclasses import replace
     pick = own_strike(ctx.engine, ctx.actor, strike)
     if pick is None:
         return ctx
     own = pick.parameters["typed"]
-    typed = {**ctx.typed, "weapon": own["weapon"], "weapon_source": own.get("source"), "weapon_source_id": pick.source_definition_id, "reaction_range_ft": own.get("range_ft"),
+    typed = {**ctx.typed, "weapon": own["weapon"], "weapon_source": own.get("source"), "weapon_source_id": pick.source_definition_id, "range_ft": own.get("range_ft"), "reaction_range_ft": own.get("range_ft"),
              "numbers": {**(ctx.typed.get("numbers") or {}), "attack_bonus": int(own["numbers"].get("attack_bonus") or 0)}}
     return replace(ctx, typed=typed, action=ctx.action.model_copy(update={
-        "reach_ft": pick.reach_ft or 5, "range_ft": pick.range_ft,
-        **({} if own.get("range_ft") else {"parameters": {**ctx.action.parameters, "range_from_action": pick.source_definition_id}})}))
+        "reach_ft": reach_ft or pick.reach_ft or 5, "range_ft": None if reach_ft else pick.range_ft,
+        **({} if reach_ft or own.get("range_ft") else {"parameters": {**ctx.action.parameters, "range_from_action": pick.source_definition_id}})}))
 
 
 def is_weapon_hit(ctx, attack):

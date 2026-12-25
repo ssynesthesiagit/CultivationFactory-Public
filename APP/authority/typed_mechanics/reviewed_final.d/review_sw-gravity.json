@@ -507,7 +507,7 @@
         "bonus_formula": null
        },
        "flat": 0,
-       "formula": "none",
+       "formula": "key_ability_modifier",
        "damage_types": [
         "force"
        ],
@@ -613,7 +613,7 @@
           "bonus_formula": null
          },
          "flat": 0,
-         "formula": "none",
+         "formula": "key_ability_modifier",
          "damage_types": [
           "force"
          ],
@@ -727,7 +727,7 @@
           "bonus_formula": null
          },
          "flat": 0,
-         "formula": "none",
+         "formula": "key_ability_modifier",
          "damage_types": [
           "force"
          ],

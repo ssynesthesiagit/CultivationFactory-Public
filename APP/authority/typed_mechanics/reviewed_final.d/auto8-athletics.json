@@ -149,14 +149,6 @@
             ]
            },
            {
-            "label": "The attack strikes the afterimage",
-            "effects": [
-             {
-              "type": "negate_attack"
-             }
-            ]
-           },
-           {
             "label": "The attack finds you",
             "effects": []
            }

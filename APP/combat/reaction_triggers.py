@@ -85,6 +85,8 @@ RUNNABLE_KINDS = frozenset({
     "check_won", "check_lost",
     # Healing, Temporary HP or a damage reduction is about to land (typed_reactions.support_added). on_event rows only.
     "support",
+    # A creature starts a technique on one it may not aid (no_ally_help). on_event rows only.
+    "aid_barred",
     # The actor's push or pull slams the subject into a surface or a creature (Impact Collision). on_event rows only.
     "collided",
     # A Weapon Method was used on a hit, and its saving throw failed; the event's "method" names it. on_event rows only.

@@ -41,7 +41,7 @@ def _techniques(realms, max_cp=None):
 def fill(row, pick, grants=None):
     """What an ability says once the character has chosen: "$pick" ("$PICK" in capitals) is the choice, "$pick_1", "$pick_2" the
     parts of one made of several ("fire+water"), "$<name>" what the choice ``grants``, and anything that carries a ``pick`` (one or
-    several words) stays only when the choice has or grants one of them."""
+    several words) stays only when the choice has or grants one of them; a word "a+b" needs both."""
     parts = pick.split("+")
     grants = {name: value for name, value in (grants or {}).items() if isinstance(value, str)}
     made = {pick, *parts, *grants.values()}
@@ -53,7 +53,7 @@ def fill(row, pick, grants=None):
         text = text.replace(f"${name}", value)
 
     def stays(item):
-        return not isinstance(item, dict) or not item.get("pick") or made & {*item["pick"].split()}
+        return not isinstance(item, dict) or not item.get("pick") or any(made >= {*word.split("+")} for word in item["pick"].split())
 
     def kept(value):
         if isinstance(value, list):

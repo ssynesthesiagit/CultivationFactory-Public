@@ -146,7 +146,7 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     }

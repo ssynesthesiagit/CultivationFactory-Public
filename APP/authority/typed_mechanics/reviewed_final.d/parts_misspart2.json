@@ -7540,7 +7540,23 @@
     {
      "type": "movement",
      "applies_to": "self",
-     "distance_ft": 30,
+     "distance_ft": 10,
+     "duration": "instant",
+     "no_opportunity_attacks": true,
+     "mode": "fly"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 10,
+     "duration": "instant",
+     "no_opportunity_attacks": true,
+     "mode": "fly"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 10,
      "duration": "instant",
      "no_opportunity_attacks": true,
      "mode": "fly"

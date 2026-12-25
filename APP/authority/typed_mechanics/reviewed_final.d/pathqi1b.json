@@ -3640,7 +3640,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "attacker",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       },
@@ -4259,7 +4259,7 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ],
      "on_success": [
@@ -4305,7 +4305,7 @@
                  ]
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               }
              ]
             }
@@ -4325,7 +4325,7 @@
                "no_cp_regain": true
               }
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           },
@@ -4344,7 +4344,7 @@
                ]
               }
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             },
             {
              "type": "remove_condition",
@@ -4379,7 +4379,7 @@
                "flight_disabled": true
               }
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -4422,7 +4422,7 @@
                    ]
                   }
                  },
-                 "duration": "until_start_of_next_turn"
+                 "duration": "until_start_of_its_next_turn"
                 }
                ]
               }
@@ -4442,7 +4442,7 @@
                  "no_cp_regain": true
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               }
              ]
             },
@@ -4461,7 +4461,7 @@
                  ]
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               },
               {
                "type": "remove_condition",
@@ -4496,7 +4496,7 @@
                  "flight_disabled": true
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               }
              ]
             }
@@ -5179,7 +5179,7 @@
              ]
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -5386,7 +5386,7 @@
              ]
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -5598,7 +5598,7 @@
              ]
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -10140,7 +10140,7 @@
            "type": "condition",
            "applies_to": "target",
            "condition": "$event",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "on_success": []
@@ -12982,7 +12982,10 @@
             "label": "Court Diplomat",
             "rule": {
              "save_against": {
-              "charmed": "ADVANTAGE"
+              "mode": "ADVANTAGE",
+              "against": [
+               "charmed"
+              ]
              }
             }
            }
@@ -14067,7 +14070,10 @@
               "label": "Court Diplomat",
               "rule": {
                "save_against": {
-                "charmed": "ADVANTAGE"
+                "mode": "ADVANTAGE",
+                "against": [
+                 "charmed"
+                ]
                }
               }
              }
@@ -14886,7 +14892,10 @@
           "label": "Court Diplomat",
           "rule": {
            "save_against": {
-            "charmed": "ADVANTAGE"
+            "mode": "ADVANTAGE",
+            "against": [
+             "charmed"
+            ]
            }
           },
           "lasts_while": "ten_thousand_lives_domain"
@@ -16213,7 +16222,10 @@
           "label": "Court Diplomat",
           "rule": {
            "save_against": {
-            "charmed": "ADVANTAGE"
+            "mode": "ADVANTAGE",
+            "against": [
+             "charmed"
+            ]
            }
           }
          }
@@ -17456,7 +17468,10 @@
             "label": "Court Diplomat",
             "rule": {
              "save_against": {
-              "charmed": "ADVANTAGE"
+              "mode": "ADVANTAGE",
+              "against": [
+               "charmed"
+              ]
              }
             }
            }

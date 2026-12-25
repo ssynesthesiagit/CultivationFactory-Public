@@ -1505,8 +1505,7 @@
    "automation_coverage": "FULL",
    "use_limit": "once_per_round",
    "once": "round",
-   "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
-   "requires_self_mark": null
+   "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",

@@ -53,7 +53,13 @@
     {
      "type": "move_to_aim",
      "distance_ft": 120,
-     "radius_ft": 20
+     "radius_ft": 20,
+     "chosen_after_arrival": true
+    },
+    {
+     "type": "rider_choose_area_recipients",
+     "perceived_only_for_automatic": true,
+     "after_arrival": true
     },
     {
      "type": "spend_pool_scaled",
@@ -324,6 +330,14 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "bleeding"
+      },
+      {
+       "type": "mark",
+       "mark": "Thorn Wound",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
       }
      ],
      "on_success": [
@@ -403,6 +417,14 @@
             "applies_to": "target",
             "condition": "bleeding",
             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           },
+           {
+            "type": "mark",
+            "mark": "Thorn Wound",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
            },
            {
             "type": "mark",
@@ -3544,7 +3566,6 @@
           "duration": "one_minute",
           "ends_if_unconscious": true,
           "rule": {
-           "attacks_have": "ADVANTAGE",
            "condition_immunities": [
             "frightened",
             "paralyzed",
@@ -4297,7 +4318,6 @@
           "duration": "one_minute",
           "ends_if_unconscious": true,
           "rule": {
-           "attacks_have": "ADVANTAGE",
            "condition_immunities": [
             "frightened",
             "paralyzed",
@@ -8375,7 +8395,7 @@
    "use_limit": null,
    "range": {
     "kind": "feet",
-    "feet": 30
+    "feet": 60
    },
    "area": null,
    "target": null,
@@ -8958,6 +8978,13 @@
      "type": "path_passive",
      "kind": "save_advantage",
      "against": [
+      "disarmed"
+     ]
+    },
+    {
+     "type": "path_passive",
+     "kind": "condition_immunity",
+     "conditions": [
       "disarmed"
      ]
     }
@@ -10117,7 +10144,7 @@
        "effects": [
         {
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
+         "duration": "until_start_of_its_next_turn",
          "type": "reaction_denied"
         }
        ],
@@ -15883,7 +15910,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "duration": "until_end_of_your_next_turn"
             },
             {
              "type": "disadvantage",
@@ -15893,7 +15920,7 @@
               "kind": "attack",
               "next": true
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           },
@@ -15929,7 +15956,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -15,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             },
             {
              "type": "disadvantage",
@@ -15943,7 +15970,7 @@
                "DEX"
               ]
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           }
@@ -15991,7 +16018,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "duration": "until_end_of_your_next_turn"
             },
             {
              "type": "disadvantage",
@@ -16001,7 +16028,7 @@
               "kind": "attack",
               "next": true
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           },
@@ -16037,7 +16064,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -15,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             },
             {
              "type": "disadvantage",
@@ -16051,7 +16078,7 @@
                "DEX"
               ]
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           }
@@ -16113,7 +16140,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "expires_on": "START_OF_TARGET_NEXT_TURN"
+             "duration": "until_end_of_your_next_turn"
             },
             {
              "type": "disadvantage",
@@ -16123,7 +16150,7 @@
               "kind": "attack",
               "next": true
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           },
@@ -16159,7 +16186,7 @@
              "type": "speed",
              "applies_to": "target",
              "flat": -15,
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             },
             {
              "type": "disadvantage",
@@ -16173,7 +16200,7 @@
                "DEX"
               ]
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_end_of_your_next_turn"
             }
            ]
           }
@@ -16708,10 +16735,7 @@
        "type": "extra_damage",
        "applies_to": "target",
        "formula": "pb",
-       "damage_types": [
-        "necrotic",
-        "fire"
-       ]
+       "inherit_damage_type": true
       },
       {
        "type": "spend_mark",
@@ -17179,7 +17203,8 @@
        "on": "this attack",
        "duration": "until_end_of_turn"
       }
-     ]
+     ],
+     "answers_own": true
     },
     {
      "type": "on_event",
@@ -17204,7 +17229,8 @@
         "necrotic"
        ]
       }
-     ]
+     ],
+     "answers_own": true
     },
     {
      "type": "on_event",
@@ -17212,7 +17238,7 @@
      "by": "enemy",
      "on": "self",
      "to": "actor",
-     "by_within_ft": 5,
+     "by_within_ft": "reach",
      "while": "asura_s_rage",
      "limit": "once_per_round",
      "once_group": "asura_s_rage:strike",
@@ -19507,7 +19533,8 @@
           "kind": "save",
           "next": true,
           "against": [
-           "grappled"
+           "grappled",
+           "restrained"
           ],
           "abilities": []
          },
@@ -28813,8 +28840,8 @@
    "effects": [
     {
      "type": "attack",
-     "attack_kind": "ranged weapon",
-     "strike_with": "weapon",
+     "attack_kind": "weapon",
+     "strike_with": "ranged",
      "count": 1,
      "on_hit": [
       {
@@ -31141,7 +31168,8 @@
     {
      "type": "ac_bonus",
      "applies_to": "self",
-     "formula": "pb"
+     "formula": "pb",
+     "duration": "triggering_attack"
     },
     {
      "type": "on_event",
@@ -33168,7 +33196,7 @@
        "type": "ac_bonus",
        "applies_to": "ally",
        "flat": 2,
-       "duration": "instant"
+       "duration": "triggering_attack"
       }
      ]
     }

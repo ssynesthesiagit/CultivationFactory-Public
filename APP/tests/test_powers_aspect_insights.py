@@ -81,7 +81,7 @@ def test_storm_partner(sign, marked):
         at = f"Gather Weather: {sign} at {f.foe.position.x},{f.foe.position.y}"
         press(f, next(b for b in buttons(f) if b.startswith(at)), None)
         f.next_round()
-    press(f, "Lightning Lash: Arc", dice=(18, 18) + (3,) * 8)
+    press(f, "Lightning Lash", dice=(18, 18) + (3,) * 8)
     assert has(f.foe, "conductive") is marked
 
 
@@ -118,7 +118,7 @@ def test_cut_the_snare(condition):
 
 def test_threaded_weapon_adept():
     f = Fight(["insight.threaded-weapon-adept", "THREAD_BASE_THREADED_STRIKE"], qi=30)
-    assert any(b.endswith("Threaded Strike: Follow the Sleeve and Draw the Guard") for b in buttons(f))
+    assert any("Threaded Strike: Follow the Sleeve and Draw the Guard" in b for b in buttons(f))
 
 
 def test_dawn_ward_adept():

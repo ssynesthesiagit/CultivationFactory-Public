@@ -250,19 +250,19 @@
       "kind": "check",
       "next": false,
       "abilities": [],
-      "against": [
-       "grappled",
-       "paralyzed",
-       "petrified",
-       "prone",
-       "restrained",
-       "stunned"
-      ],
       "checks": [
-       "athletics",
-       "acrobatics"
+       "ALL"
       ]
-     }
+     },
+     "hazards": [
+      "grappled",
+      "paralyzed",
+      "petrified",
+      "prone",
+      "restrained",
+      "stunned"
+     ],
+     "on": "checks against Grappled, Paralyzed, Petrified, being knocked Prone, Restrained, Stunned"
     }
    ],
    "activation": {
@@ -1391,7 +1391,10 @@
    "upgrades": [
     {
      "of": [
-      "THE_HIDDEN_EYE_BASE_ANALYZE"
+      "THE_HIDDEN_EYE_BASE_ANALYZE",
+      "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+      "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+      "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
      ],
      "checks": [
       {
@@ -1430,7 +1433,10 @@
    "upgrades": [
     {
      "of": [
-      "THE_HIDDEN_EYE_BASE_ANALYZE"
+      "THE_HIDDEN_EYE_BASE_ANALYZE",
+      "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+      "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+      "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
      ],
      "checks": [
       {
@@ -2069,7 +2075,10 @@
          "kind": "missed",
          "where": {
           "answered_with": [
-           "SHIELD_BASE_ACTIVE_DEFENSE"
+           "SHIELD_BASE_ACTIVE_DEFENSE",
+           "TAL_SHIELD_COVER_ALLY",
+           "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+           "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
           ]
          }
         },
@@ -2077,7 +2086,10 @@
          "kind": "ally_missed",
          "where": {
           "answered_with": [
-           "SHIELD_BASE_ACTIVE_DEFENSE"
+           "SHIELD_BASE_ACTIVE_DEFENSE",
+           "TAL_SHIELD_COVER_ALLY",
+           "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+           "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
           ]
          }
         }
@@ -3347,7 +3359,7 @@
          "effects": [
           {
            "type": "redirect_hit",
-           "range_ft": 600
+           "range_ft": "attack"
           }
          ]
         },
@@ -7825,7 +7837,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind"
       },
       {
        "label": "Rain (Severity 4)",
@@ -7885,7 +7898,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "rain"
       },
       {
        "label": "Cold (Severity 4)",
@@ -7945,7 +7959,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "cold"
       },
       {
        "label": "Heat (Severity 4)",
@@ -8005,7 +8020,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat"
       },
       {
        "label": "Dry (Severity 4)",
@@ -8065,7 +8081,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "dry"
       },
       {
        "label": "Thunder (Severity 4)",
@@ -8125,7 +8142,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "thunder"
       },
       {
        "label": "Wind and Rain (Severity 4)",
@@ -8189,7 +8207,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Dry (Severity 4)",
@@ -8253,7 +8272,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Cold (Severity 4)",
@@ -8317,7 +8337,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Heat and Dry (Severity 4)",
@@ -8381,11 +8402,13 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat+dry"
       }
      ]
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.weather.core_stormlord_arts#twin_season_conjunction": {
    "text_sha256": "4ca5b116b5c6c53661449e0eccef7512071236807fcce7c09aacf7bf471f11f5",
@@ -8514,7 +8537,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Cold",
@@ -8627,7 +8651,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Wind and Heat",
@@ -8736,7 +8761,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "wind+heat"
       },
       {
        "label": "Wind and Dry",
@@ -8833,7 +8859,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Thunder",
@@ -8938,7 +8965,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "wind+thunder"
       },
       {
        "label": "Rain and Cold",
@@ -9028,7 +9056,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "rain+cold"
       },
       {
        "label": "Rain and Heat",
@@ -9114,7 +9143,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "rain+heat"
       },
       {
        "label": "Rain and Thunder",
@@ -9196,7 +9226,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "rain+thunder"
       },
       {
        "label": "Cold and Dry",
@@ -9284,7 +9315,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "cold+dry"
       },
       {
        "label": "Cold and Thunder",
@@ -9380,7 +9412,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "cold+thunder"
       },
       {
        "label": "Heat and Dry",
@@ -9464,7 +9497,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "heat+dry"
       },
       {
        "label": "Heat and Thunder",
@@ -9556,7 +9590,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "heat+thunder"
       },
       {
        "label": "Dry and Thunder",
@@ -9636,7 +9671,8 @@
          "applies_to": "self",
          "duration": "concentration"
         }
-       ]
+       ],
+       "pick": "dry+thunder"
       }
      ]
     },
@@ -9793,7 +9829,8 @@
          "on_success": [],
          "label": "Rain"
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Cold (one strike)",
@@ -9931,7 +9968,8 @@
          "on_success": [],
          "label": "Cold"
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Wind and Heat (one strike)",
@@ -10077,7 +10115,8 @@
          "on_success": [],
          "label": "Heat"
         }
-       ]
+       ],
+       "pick": "wind+heat"
       },
       {
        "label": "Wind and Dry (one strike)",
@@ -10217,7 +10256,8 @@
          "on_success": [],
          "label": "Dry"
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Thunder (one strike)",
@@ -10355,7 +10395,8 @@
          "on_success": [],
          "label": "Thunder"
         }
-       ]
+       ],
+       "pick": "wind+thunder"
       },
       {
        "label": "Rain and Cold (one strike)",
@@ -10492,7 +10533,8 @@
          "on_success": [],
          "label": "Cold"
         }
-       ]
+       ],
+       "pick": "rain+cold"
       },
       {
        "label": "Rain and Heat (one strike)",
@@ -10637,7 +10679,8 @@
          "on_success": [],
          "label": "Heat"
         }
-       ]
+       ],
+       "pick": "rain+heat"
       },
       {
        "label": "Rain and Thunder (one strike)",
@@ -10774,7 +10817,8 @@
          "on_success": [],
          "label": "Thunder"
         }
-       ]
+       ],
+       "pick": "rain+thunder"
       },
       {
        "label": "Cold and Dry (one strike)",
@@ -10901,7 +10945,8 @@
          "on_success": [],
          "label": "Dry"
         }
-       ]
+       ],
+       "pick": "cold+dry"
       },
       {
        "label": "Cold and Thunder (one strike)",
@@ -11026,7 +11071,8 @@
          "on_success": [],
          "label": "Thunder"
         }
-       ]
+       ],
+       "pick": "cold+thunder"
       },
       {
        "label": "Heat and Dry (one strike)",
@@ -11161,7 +11207,8 @@
          "on_success": [],
          "label": "Dry"
         }
-       ]
+       ],
+       "pick": "heat+dry"
       },
       {
        "label": "Heat and Thunder (one strike)",
@@ -11294,7 +11341,8 @@
          "on_success": [],
          "label": "Thunder"
         }
-       ]
+       ],
+       "pick": "heat+thunder"
       },
       {
        "label": "Dry and Thunder (one strike)",
@@ -11421,7 +11469,8 @@
          "on_success": [],
          "label": "Thunder"
         }
-       ]
+       ],
+       "pick": "dry+thunder"
       },
       {
        "label": "Wind and Rain",
@@ -11716,7 +11765,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+rain"
       },
       {
        "label": "Wind and Cold",
@@ -11987,7 +12037,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+cold"
       },
       {
        "label": "Wind and Heat",
@@ -12274,7 +12325,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+heat"
       },
       {
        "label": "Wind and Dry",
@@ -12549,7 +12601,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+dry"
       },
       {
        "label": "Wind and Thunder",
@@ -12820,7 +12873,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "wind+thunder"
       },
       {
        "label": "Rain and Cold",
@@ -13089,7 +13143,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "rain+cold"
       },
       {
        "label": "Rain and Heat",
@@ -13374,7 +13429,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "rain+heat"
       },
       {
        "label": "Rain and Thunder",
@@ -13643,7 +13699,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "rain+thunder"
       },
       {
        "label": "Cold and Dry",
@@ -13892,7 +13949,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "cold+dry"
       },
       {
        "label": "Cold and Thunder",
@@ -14137,7 +14195,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "cold+thunder"
       },
       {
        "label": "Heat and Dry",
@@ -14402,7 +14461,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat+dry"
       },
       {
        "label": "Heat and Thunder",
@@ -14663,7 +14723,8 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "heat+thunder"
       },
       {
        "label": "Dry and Thunder",
@@ -14912,11 +14973,13 @@
           }
          ]
         }
-       ]
+       ],
+       "pick": "dry+thunder"
       }
      ]
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate": {
    "text_sha256": "7639f57d966009008187d069a4e9555567d0656667be4c9f617bb78eb1c4871b",
@@ -15072,7 +15135,8 @@
        ],
        "obscured": "heavy"
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Sun Furnace Mandate",
@@ -15192,12 +15256,14 @@
        ],
        "obscured": "heavy"
       }
-     ]
+     ],
+     "pick": "heat"
     }
    ],
    "tags": [
     "Nascent Soul"
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#typhoon_haboob_gate": {
    "text_sha256": "df7afacb1180ef13fac12930f8c4362d28001b3d0dc4d8318e5c2769ff2dbcaa",
@@ -15336,7 +15402,8 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "wind+rain"
     },
     {
      "label": "Haboob",
@@ -15435,12 +15502,14 @@
         }
        ]
       }
-     ]
+     ],
+     "pick": "wind+dry"
     }
    ],
    "tags": [
     "Nascent Soul"
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks": {
    "text_sha256": "c3c4248be8393d891f31fc93bc98c6845f68dc1c8b1a643d26a111f5e8b7640a",
@@ -16172,7 +16241,7 @@
      "type": "ac_bonus",
      "applies_to": "ally",
      "flat": 2,
-     "duration": "instant"
+     "duration": "triggering_attack"
     },
     {
      "type": "on_summon",
@@ -16252,6 +16321,15 @@
     "trigger_events": [
      {
       "kind": "attacked",
+      "where": {
+       "near_summon": {
+        "summon": "puppet_vessel",
+        "within_ft": 60
+       }
+      }
+     },
+     {
+      "kind": "technique_targets",
       "where": {
        "near_summon": {
         "summon": "puppet_vessel",
@@ -17823,7 +17901,7 @@
        },
        "on": "Concentration saving throws",
        "expires_on": "START_OF_TARGET_NEXT_TURN",
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     },
@@ -18202,7 +18280,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
+           "duration": "until_start_of_its_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
@@ -18215,7 +18293,7 @@
            "condition": "cannot_possess",
            "condition_label": "Furnace-Soul: it cannot willingly enter a creature's body",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
+           "duration": "until_start_of_its_next_turn",
            "rule": {},
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
@@ -18238,7 +18316,7 @@
            "type": "condition",
            "condition": "heat_pressure",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn",
+           "duration": "until_start_of_its_next_turn",
            "expires_on": "START_OF_TARGET_NEXT_TURN"
           }
          ]
@@ -19358,7 +19436,9 @@
        "distance_ft": 10,
        "no_opportunity_attacks": true
       }
-     ]
+     ],
+     "own_turn": true,
+     "spent": "resource:core.qi"
     }
    ],
    "modifier": null,
@@ -19390,24 +19470,10 @@
       "insight.thunderstep"
      ],
      "from_cl": 12,
-     "set": {
-      "effects": [
-       {
-        "type": "on_event",
-        "event": "technique_paid",
-        "by": "self",
-        "limit": "once_per_turn",
-        "effects": [
-         {
-          "type": "movement",
-          "applies_to": "self",
-          "distance_ft": 10,
-          "no_opportunity_attacks": true,
-          "mode": "fly"
-         }
-        ]
-       }
-      ]
+     "rows": {
+      "movement": {
+       "mode": "fly"
+      }
      }
     }
    ]
@@ -19521,7 +19587,8 @@
      "event": "technique_paid",
      "by": "self",
      "aspects": [
-      "tianxia.aspect.void"
+      "tianxia.aspect.void",
+      "tianxia.subpath.qi.void_touched_cultivator"
      ],
      "limit": "once_per_turn",
      "effects": [
@@ -19632,15 +19699,18 @@
     ],
     "group": "Hollow Meridian: past one thin barrier",
     "aspects": [
-     "tianxia.aspect.void"
+     "tianxia.aspect.void",
+     "tianxia.subpath.qi.void_touched_cultivator"
     ],
     "through_walls": true,
     "target_requires": {
      "aspects": [
-      "tianxia.aspect.void"
+      "tianxia.aspect.void",
+      "tianxia.subpath.qi.void_touched_cultivator"
      ]
     },
-    "user_requires_state": "not hollow_used"
+    "user_requires_state": "not hollow_used",
+    "any_feature": true
    },
    "activation": {
     "economy": "passive",
@@ -19941,9 +20011,11 @@
        "label": "Temporary Hit Points",
        "effects": [
         {
-         "type": "temp_hp",
+         "type": "state",
+         "name": "counterflow_ward",
+         "label": "Counterflow: Temporary Hit Points once the damage is dealt",
          "applies_to": "self",
-         "formula": "2*pb"
+         "duration": "until_end_of_turn"
         }
        ]
       },
@@ -20002,6 +20074,29 @@
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "damaged",
+     "by": "any",
+     "on": "self",
+     "while": "counterflow_ward",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "2*pb"
+      },
+      {
+       "type": "end_effect",
+       "applies_to": "self",
+       "conditions": [
+        "state.counterflow_ward"
+       ],
+       "select": "any",
+       "count": "all"
       }
      ]
     }
@@ -20432,7 +20527,9 @@
      "kind": "creature_save_failed",
      "where": {
       "aspects": [
-       "tianxia.aspect.poison"
+       "tianxia.aspect.poison",
+       "tianxia.subpath.qi.poison_cultivator",
+       "tianxia.subpath.qi.venomous_poison_cultivator"
       ]
      }
     }
@@ -20924,7 +21021,7 @@
       "$pick"
      ],
      "powered": true,
-     "limit": "once_per_turn",
+     "limit": "once_per_use",
      "effects": [
       {
        "type": "extra_damage",
@@ -21114,9 +21211,10 @@
             "next": true,
             "checks": [
              "Athletics"
-            ]
+            ],
+            "vs": true
            },
-           "duration": "until_end_of_your_next_turn"
+           "duration": "until_end_of_turn"
           }
          ]
         }
@@ -21200,7 +21298,7 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -5,
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     }
@@ -21640,7 +21738,8 @@
       "demon",
       "demonic beast",
       "possessed",
-      "inner demon manifestation"
+      "inner demon manifestation",
+      "daemonic"
      ],
      "limit": "once_per_turn",
      "effects": [
@@ -21662,7 +21761,8 @@
       "demon",
       "demonic beast",
       "possessed",
-      "inner demon manifestation"
+      "inner demon manifestation",
+      "daemonic"
      ],
      "effects": [
       {
@@ -21749,90 +21849,63 @@
      "of": [
       "THREAD_BASE_THREADED_STRIKE"
      ],
-     "set": {
-      "modifier": {
-       "effects": [],
-       "group": "",
-       "optional": true,
-       "options": [
+     "modifier_options": [
+      {
+       "label": "Follow the Sleeve and Draw the Guard (+1 AC against it)",
+       "effects": [
         {
-         "effects": [
-          {
-           "applies_to": "self",
-           "distance_ft": 5,
-           "duration": "instant",
-           "type": "movement"
-          },
-          {
-           "applies_to": "target",
-           "duration": "until_end_of_turn",
-           "type": "ignore_oa_from_target"
-          }
-         ],
-         "label": "Follow the Sleeve"
+         "applies_to": "self",
+         "distance_ft": 5,
+         "duration": "instant",
+         "type": "movement"
         },
         {
-         "effects": [
-          {
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           },
-           "mark": "Tightened Wrist",
-           "type": "mark"
-          }
-         ],
-         "label": "Tighten the Wrist"
+         "applies_to": "target",
+         "duration": "until_end_of_turn",
+         "type": "ignore_oa_from_target"
         },
         {
-         "effects": [
-          {
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
-           },
-           "mark": "Draw the Guard",
-           "type": "mark"
-          }
-         ],
-         "label": "Draw the Guard"
-        },
-        {
-         "label": "Follow the Sleeve and Draw the Guard",
-         "effects": [
-          {
-           "applies_to": "self",
-           "distance_ft": 5,
-           "duration": "instant",
-           "type": "movement"
-          },
-          {
-           "applies_to": "target",
-           "duration": "until_end_of_turn",
-           "type": "ignore_oa_from_target"
-          },
-          {
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_end_of_your_next_turn"
-           },
-           "mark": "Draw the Guard",
-           "type": "mark"
-          }
-         ]
+         "type": "mark",
+         "mark": "Draw the Guard",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
         }
-       ],
-       "precondition": "",
-       "schema": "TianxiaFoundry.TypedModifier.v1",
-       "scope": "any_attack",
-       "source": "model_v2",
-       "targets": [
-        "melee weapon attack",
-        "Unarmed Strike"
-       ],
-       "when": "hit"
+       ]
+      },
+      {
+       "label": "Follow the Sleeve and Draw the Guard (Advantage)",
+       "effects": [
+        {
+         "applies_to": "self",
+         "distance_ft": 5,
+         "duration": "instant",
+         "type": "movement"
+        },
+        {
+         "applies_to": "target",
+         "duration": "until_end_of_turn",
+         "type": "ignore_oa_from_target"
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "attack",
+          "next": true,
+          "vs": true,
+          "of": [
+           "THREAD_BASE_DRAW_THE_LINE",
+           "tianxia.aspect.thread"
+          ]
+         },
+         "on": "your next Thread Attack against it",
+         "duration": "until_end_of_your_next_turn"
+        }
+       ]
       }
-     }
+     ]
     }
    ]
   },
@@ -21947,181 +22020,60 @@
      "of": [
       "tianxia.talent.radiance.gentle_dawn_purification_action_30_ft_1_cp"
      ],
-     "set": {
-      "options": [
-       {
-        "label": "End Frightened",
-        "effects": [
-         {
-          "type": "remove_condition",
-          "applies_to": "target",
-          "condition": "frightened",
-          "origin": "reviewed"
-         },
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb"
-         }
-        ]
-       },
-       {
-        "label": "Temp HP and Repeat Save",
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "flat": 0,
-          "formula": "none",
-          "damage_types": [],
-          "ability": "none",
-          "condition": "none",
-          "distance_ft": 0,
-          "on": "",
-          "duration": "instant",
-          "dice": {
-           "count": 1,
-           "count_formula": null,
-           "sides": 8,
-           "bonus": null,
-           "bonus_formula": "key_ability_modifier"
-          },
-          "origin": "reviewed"
-         },
-         {
-          "type": "repeat_save",
-          "applies_to": "target",
-          "conditions": [
-           "charmed",
-           "poisoned"
-          ],
-          "count": "1",
-          "origin": "reviewed"
-         }
-        ]
-       }
-      ]
+     "by_label": {
+      "End Frightened": {
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
      }
     },
     {
      "of": [
       "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance"
      ],
-     "set": {
-      "options": [
-       {
-        "label": "Cleanse an ally",
-        "effects": [
-         {
-          "type": "end_effect",
-          "applies_to": "target",
-          "conditions": [
-           "poisoned",
-           "blinded",
-           "frightened"
-          ],
-          "select": "any",
-          "count": 1,
-          "choose_instance": true,
-          "check": {
-           "name": "Cultivation Check"
-          },
-          "on_success": "end"
+     "options": [
+      {
+       "label": "Cleanse as a Bonus Action (once per scene)",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "poisoned",
+          "blinded",
+          "frightened"
+         ],
+         "select": "any",
+         "count": 1,
+         "choose_instance": true,
+         "check": {
+          "name": "Cultivation Check"
          },
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb"
-         }
-        ]
-       },
-       {
-        "label": "Cleanse an ally as a Bonus Action (once per scene)",
-        "effects": [
-         {
-          "type": "end_effect",
-          "applies_to": "target",
-          "conditions": [
-           "poisoned",
-           "blinded",
-           "frightened"
-          ],
-          "select": "any",
-          "count": 1,
-          "choose_instance": true,
-          "check": {
-           "name": "Cultivation Check"
-          },
-          "on_success": "end"
-         },
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb"
-         }
-        ],
-        "economy": "bonus_action",
-        "use_limit": "once_per_scene"
-       },
-       {
-        "label": "Purifying ray",
-        "effects": [
-         {
-          "type": "attack",
-          "attack_kind": "cultivation_ranged",
-          "count": 1,
-          "on_hit": [
-           {
-            "type": "damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 4,
-             "sides": 8
-            },
-            "dice_by_cl": [
-             [
-              1,
-              10,
-              4,
-              8
-             ],
-             [
-              11,
-              16,
-              6,
-              8
-             ],
-             [
-              17,
-              20,
-              8,
-              8
-             ]
-            ],
-            "formula": "none",
-            "damage_types": [
-             "radiant"
-            ]
-           },
-           {
-            "type": "disadvantage",
-            "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
-            "on": "its attack rolls",
-            "roll_target": {
-             "kind": "attack",
-             "preview": {
-              "group": "attack",
-              "kind": "attack"
-             }
-            }
-           }
-          ],
-          "on_miss": []
-         }
-        ]
-       }
-      ]
+         "on_success": "end",
+         "kinds": [
+          "curse"
+         ]
+        }
+       ],
+       "economy": "bonus_action",
+       "use_limit": "once_per_scene"
+      }
+     ],
+     "by_label": {
+      "Cleanse": {
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
      }
     }
    ]
@@ -22316,11 +22268,12 @@
          {
           "type": "if_creature_kind",
           "kinds": [
-           "summoned constructs",
-           "puppet bodies",
-           "temporary clones",
-           "projected vessels",
-           "non-true bodies"
+           "summon",
+           "construct",
+           "puppet body",
+           "clone",
+           "projection",
+           "temporary body"
           ],
           "effects": [
            {
@@ -30790,12 +30743,7 @@
     {
      "label": "A Construct",
      "target": {
-      "text": "A damaged Construct",
-      "creature_types_any": [
-       [
-        "construct"
-       ]
-      ]
+      "text": "A damaged Construct"
      },
      "effects": [
       {
@@ -30826,7 +30774,10 @@
          8
         ]
        ],
-       "formula": "key_ability_modifier+pb"
+       "formula": "key_ability_modifier+pb",
+       "only_kind": [
+        "construct"
+       ]
       }
      ]
     },
@@ -34602,6 +34553,26 @@
           ]
          }
         ]
+       },
+       {
+        "type": "on_event",
+        "event": "own_hit",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "inherit_damage_type": true,
+          "on_hit_bonus": null
+         }
+        ],
+        "by": "ally",
+        "actor": "ally_launch",
+        "melee": true,
+        "limit": "once_per_turn"
        }
       ]
      }
@@ -37731,7 +37702,8 @@
           "court_thunder"
          ]
         }
-       ]
+       ],
+       "pick": "wind"
       },
       {
        "label": "Rain",
@@ -37772,7 +37744,8 @@
           "court_thunder"
          ]
         }
-       ]
+       ],
+       "pick": "rain"
       },
       {
        "label": "Cold",
@@ -37813,7 +37786,8 @@
           "court_thunder"
          ]
         }
-       ]
+       ],
+       "pick": "cold"
       },
       {
        "label": "Heat",
@@ -37854,7 +37828,8 @@
           "court_thunder"
          ]
         }
-       ]
+       ],
+       "pick": "heat"
       },
       {
        "label": "Dry",
@@ -37895,7 +37870,8 @@
           "court_thunder"
          ]
         }
-       ]
+       ],
+       "pick": "dry"
       },
       {
        "label": "Thunder",
@@ -37936,7 +37912,8 @@
           "court_dry"
          ]
         }
-       ]
+       ],
+       "pick": "thunder"
       }
      ]
     }
@@ -38013,7 +37990,8 @@
         "court_thunder"
        ]
       }
-     ]
+     ],
+     "pick": "wind"
     },
     {
      "label": "Rain",
@@ -38086,7 +38064,8 @@
         "court_thunder"
        ]
       }
-     ]
+     ],
+     "pick": "rain"
     },
     {
      "label": "Cold",
@@ -38159,7 +38138,8 @@
         "court_thunder"
        ]
       }
-     ]
+     ],
+     "pick": "cold"
     },
     {
      "label": "Heat",
@@ -38232,7 +38212,8 @@
         "court_thunder"
        ]
       }
-     ]
+     ],
+     "pick": "heat"
     },
     {
      "label": "Dry",
@@ -38305,7 +38286,8 @@
         "court_thunder"
        ]
       }
-     ]
+     ],
+     "pick": "dry"
     },
     {
      "label": "Thunder",
@@ -38378,9 +38360,11 @@
         "court_dry"
        ]
       }
-     ]
+     ],
+     "pick": "thunder"
     }
-   ]
+   ],
+   "pick_of": "WEATHER_BASE_SKY_MANTLE"
   },
   "tianxia.talent.ice.ice_seals_the_door_action_1_cp": {
    "text_sha256": "b598d2b5e8787842bf4ed29cd3a27a16cd328520833f2e3cf27104ec1dc0119d",
@@ -40024,59 +40008,12 @@
      "of": [
       "tianxia.path.qi_cultivation.feature.domain_armament#assault"
      ],
-     "set": {
-      "effects": [
-       {
-        "type": "origin_choice",
-        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-        "only": true,
-        "moves_ft": 20
-       },
-       {
-        "type": "attack",
-        "attack_kind": "cultivation_melee",
-        "count": 1,
-        "on_hit": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            12,
-            1,
-            8
-           ],
-           [
-            13,
-            16,
-            2,
-            8
-           ],
-           [
-            17,
-            20,
-            3,
-            8
-           ]
-          ],
-          "formula": "key_ability_modifier",
-          "damage_types": [
-           "$pick",
-           "bludgeoning",
-           "piercing",
-           "slashing",
-           "force"
-          ]
-         }
-        ],
-        "on_miss": []
-       }
-      ]
+     "rows": {
+      "damage": {
+       "physical_or": "$pick",
+       "owner_chooses_type": true,
+       "source_name": "Elemental Armament"
+      }
      }
     }
    ]
@@ -40420,7 +40357,9 @@
           "piercing",
           "slashing",
           "force"
-         ]
+         ],
+         "floats": "domain_armament",
+         "types_from": "deals domain_armament"
         },
         {
          "type": "choose_effects",
@@ -40536,51 +40475,9 @@
      "of": [
       "tianxia.path.qi_cultivation.feature.domain_armament#assault"
      ],
-     "effects": [
-      {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           1,
-           12,
-           1,
-           8
-          ],
-          [
-           13,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ],
-         "formula": "key_ability_modifier",
-         "damage_types": [
-          "bludgeoning",
-          "piercing",
-          "slashing",
-          "force"
-         ]
-        }
-       ],
-       "on_miss": []
-      }
-     ]
+     "attack": {
+      "count": 2
+     }
     },
     {
      "of": [
@@ -44640,7 +44537,18 @@
        "group": "tension_response",
        "name": "Tension Response",
        "per": "turn",
-       "second_while": "puppet_theater"
+       "second_while": {
+        "puppet_theater": 1,
+        "thousand_puppets": 2
+       }
+      },
+      {
+       "type": "response_use",
+       "group": "tension_response_round",
+       "name": "Tension Response",
+       "per": "round",
+       "times": 3,
+       "while": "thousand_puppets"
       },
       {
        "type": "spend_mark",
@@ -47414,11 +47322,8 @@
             "label": "Restore a Domain Armament that a lower Cultivation Level suppresses",
             "effects": [
              {
-              "type": "end_effect",
-              "applies_to": "self",
-              "conditions": [
-               "system_sealed_domain_armament"
-              ],
+              "type": "restore_area",
+              "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
               "source_cl_below_mine": true
              },
              {
@@ -47596,49 +47501,32 @@
      "of": [
       "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method"
      ],
-     "set": {
-      "modifier": {
-       "schema": "TianxiaFoundry.TypedModifier.v1",
-       "source": "spark-instrument-review",
-       "targets": [
-        "Lightning Lash"
-       ],
-       "scope": "named",
-       "when": "use",
-       "optional": true,
-       "limit": "none",
-       "group": "",
-       "precondition": "",
-       "damage_type": "thunder",
+     "modifier": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "range_ft": 30,
+       "allow_decline": true,
+       "choice_name": "Storm Instrumentalist",
        "effects": [
         {
-         "type": "extra_targets",
-         "count": 1,
-         "who": "ally",
-         "range_ft": 30,
-         "allow_decline": true,
-         "choice_name": "Storm Instrumentalist",
-         "effects": [
-          {
-           "type": "advantage",
-           "applies_to": "target",
-           "roll_target": {
-            "kind": "save",
-            "next": true,
-            "against": [
-             "frightened",
-             "deafened",
-             "reaction_denied"
-            ]
-           },
-           "duration": "until_start_of_your_next_turn"
-          }
-         ]
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [
+           "frightened",
+           "deafened",
+           "reaction_denied"
+          ]
+         },
+         "duration": "until_start_of_your_next_turn"
         }
-       ],
-       "range_ft": 90
+       ]
       }
-     }
+     ]
     }
    ]
   },
@@ -47713,7 +47601,11 @@
          },
          "move_from": "first"
         }
-       ]
+       ],
+       "mark_reach": {
+        "mark": "Conductive",
+        "ft": 10
+       }
       }
      ]
     }
@@ -47790,9 +47682,6 @@
      "event": "damaged",
      "by": "self",
      "on": "enemy",
-     "aspects": [
-      "any"
-     ],
      "own_turn": true,
      "limit": "once_per_turn",
      "once_group": "overchannel",
@@ -48367,16 +48256,14 @@
        "min_cl": 17,
        "max_cl": 20
       }
-     ]
+     ],
+     "powered": true
     },
     {
      "type": "on_event",
      "event": "healed",
      "by": "self",
      "on": "team",
-     "aspects": [
-      "any"
-     ],
      "own_turn": true,
      "limit": "once_per_turn",
      "once_group": "overchannel",
@@ -48931,7 +48818,8 @@
        "min_cl": 17,
        "max_cl": 20
       }
-     ]
+     ],
+     "powered": true
     }
    ],
    "modifier": null,
@@ -49441,6 +49329,19 @@
       {
        "type": "on_summon",
        "summon": "bonded_spirit",
+       "within_ft": 30,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": "half_speed",
+         "no_opportunity_attacks": true
+        }
+       ]
+      },
+      {
+       "type": "on_summon",
+       "summon": "beast_ally",
        "within_ft": 30,
        "effects": [
         {
@@ -53081,14 +52982,12 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "forced_moved",
+     "event": "technique_used",
      "by": "self",
-     "spent": "resource:core.stamina",
      "aspects": [
       "tianxia.aspect.$pick"
      ],
      "limit": "once_per_turn",
-     "on": "enemy",
      "effects": [
       {
        "type": "choose_effects",
@@ -53097,17 +52996,6 @@
        "allow_decline": true,
        "result": "",
        "options": [
-        {
-         "label": "Move it 5 feet farther",
-         "effects": [
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "distance_ft": 5,
-           "heading": "$event"
-          }
-         ]
-        },
         {
          "label": "Costs 1 less (minimum 1)",
          "effects": [
@@ -53118,7 +53006,8 @@
            "flat": 1,
            "refund": true
           }
-         ]
+         ],
+         "while": "paid resource:core.stamina"
         },
         {
          "label": "Temporary Hit Points",
@@ -53168,13 +53057,13 @@
     },
     {
      "type": "on_event",
-     "event": "paid",
+     "event": "forced_moved",
      "by": "self",
-     "spent": "resource:core.stamina",
      "aspects": [
       "tianxia.aspect.$pick"
      ],
      "limit": "once_per_turn",
+     "on": "enemy",
      "effects": [
       {
        "type": "choose_effects",
@@ -53184,55 +53073,13 @@
        "result": "",
        "options": [
         {
-         "label": "Costs 1 less (minimum 1)",
+         "label": "Move it 5 feet farther",
          "effects": [
           {
-           "type": "gain_resource",
-           "applies_to": "self",
-           "resource_id": "resource:core.stamina",
-           "flat": 1,
-           "refund": true
-          }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Move 5 feet without provoking",
-         "effects": [
-          {
-           "type": "move_without_provoking",
-           "applies_to": "self",
+           "type": "forced_movement",
+           "applies_to": "target",
            "distance_ft": 5,
-           "optional": false
-          }
-         ]
-        },
-        {
-         "label": "Advantage on your next save against what it brings",
-         "effects": [
-          {
-           "type": "state",
-           "name": "deep_internalization",
-           "label": "Advantage on the next save against what your technique brings",
-           "applies_to": "self",
-           "duration": "until_start_of_your_next_turn",
-           "rule": {
-            "save_against": {
-             "mode": "ADVANTAGE",
-             "against": "$event:brings",
-             "abilities": [],
-             "next": true
-            }
-           }
+           "heading": "$event"
           }
          ]
         }
@@ -53576,7 +53423,6 @@
       "charmed",
       "frightened"
      ],
-     "limit": "once_per_turn",
      "costs": [
       {
        "resource_id": "resource:core.qi",
@@ -54197,216 +54043,57 @@
      "of": [
       "tianxia.path.qi_cultivation.feature.golden_core_form#circulating"
      ],
-     "set": {
-      "effects": [
-       {
-        "type": "on_event",
-        "event": "technique_paid",
-        "by": "self",
-        "limit": "once_per_turn",
-        "effects": [
-         {
-          "type": "choose_effects",
-          "name": "Circulating Golden Core",
-          "count": 2,
-          "result": "was the subject of your Qi technique",
-          "allow_decline": true,
-          "options": [
-           {
-            "label": "Temporary Hit Points",
-            "effects": [
-             {
-              "type": "temp_hp",
-              "applies_to": "self",
-              "formula": "pb"
-             }
-            ]
+     "plus_picks": 1,
+     "menu": "Circulating Golden Core",
+     "to_events": [
+      {
+       "type": "choose_effects",
+       "name": "Change your Domain Armament",
+       "count": 1,
+       "allow_decline": true,
+       "result": "",
+       "options": [
+        {
+         "label": "Assault Mode",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 1
            },
-           {
-            "label": "Shift 5 feet",
-            "effects": [
-             {
-              "type": "movement",
-              "applies_to": "self",
-              "distance_ft": 5,
-              "no_opportunity_attacks": true
-             }
-            ]
+           "ends_if_unconscious": true,
+           "name": "armament_assault",
+           "ends": [
+            "armament_guard"
+           ]
+          }
+         ],
+         "while_state": "domain_armament"
+        },
+        {
+         "label": "Guard Mode",
+         "effects": [
+          {
+           "type": "state",
+           "applies_to": "self",
+           "duration": {
+            "kind": "hours",
+            "amount": 1
            },
-           {
-            "label": "Move your Domain Armament 10 feet",
-            "effects": [
-             {
-              "type": "move_typed_area",
-              "applies_to": "self",
-              "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-              "distance_ft": 10,
-              "choice": "circulating_armament",
-              "label": "Circulating Golden Core"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "choose_effects",
-          "name": "Change your Domain Armament",
-          "count": 1,
-          "allow_decline": true,
-          "result": "",
-          "options": [
-           {
-            "label": "Assault Mode",
-            "effects": [
-             {
-              "type": "state",
-              "applies_to": "self",
-              "duration": {
-               "kind": "hours",
-               "amount": 1
-              },
-              "ends_if_unconscious": true,
-              "name": "armament_assault",
-              "ends": [
-               "armament_guard"
-              ]
-             }
-            ],
-            "while_state": "domain_armament"
-           },
-           {
-            "label": "Guard Mode",
-            "effects": [
-             {
-              "type": "state",
-              "applies_to": "self",
-              "duration": {
-               "kind": "hours",
-               "amount": 1
-              },
-              "ends_if_unconscious": true,
-              "name": "armament_guard",
-              "ends": [
-               "armament_assault"
-              ]
-             }
-            ],
-            "while_state": "domain_armament"
-           }
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "of": [
-      "tianxia.path.qi_cultivation.feature.golden_core_form#circulating"
-     ],
-     "from_cl": 17,
-     "set": {
-      "effects": [
-       {
-        "type": "on_event",
-        "event": "technique_paid",
-        "by": "self",
-        "limit": "once_per_turn",
-        "effects": [
-         {
-          "type": "choose_effects",
-          "name": "Circulating Golden Core",
-          "count": 3,
-          "result": "was the subject of your Qi technique",
-          "allow_decline": true,
-          "options": [
-           {
-            "label": "Temporary Hit Points",
-            "effects": [
-             {
-              "type": "temp_hp",
-              "applies_to": "self",
-              "formula": "double_pb"
-             }
-            ]
-           },
-           {
-            "label": "Shift 10 feet",
-            "effects": [
-             {
-              "type": "movement",
-              "applies_to": "self",
-              "distance_ft": 10,
-              "no_opportunity_attacks": true
-             }
-            ]
-           },
-           {
-            "label": "Move your Domain Armament 20 feet",
-            "effects": [
-             {
-              "type": "move_typed_area",
-              "applies_to": "self",
-              "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-              "distance_ft": 20,
-              "choice": "circulating_armament",
-              "label": "Circulating Golden Core"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "choose_effects",
-          "name": "Change your Domain Armament",
-          "count": 1,
-          "allow_decline": true,
-          "result": "",
-          "options": [
-           {
-            "label": "Assault Mode",
-            "effects": [
-             {
-              "type": "state",
-              "applies_to": "self",
-              "duration": {
-               "kind": "hours",
-               "amount": 1
-              },
-              "ends_if_unconscious": true,
-              "name": "armament_assault",
-              "ends": [
-               "armament_guard"
-              ]
-             }
-            ],
-            "while_state": "domain_armament"
-           },
-           {
-            "label": "Guard Mode",
-            "effects": [
-             {
-              "type": "state",
-              "applies_to": "self",
-              "duration": {
-               "kind": "hours",
-               "amount": 1
-              },
-              "ends_if_unconscious": true,
-              "name": "armament_guard",
-              "ends": [
-               "armament_assault"
-              ]
-             }
-            ],
-            "while_state": "domain_armament"
-           }
-          ]
-         }
-        ]
-       }
-      ]
-     }
+           "ends_if_unconscious": true,
+           "name": "armament_guard",
+           "ends": [
+            "armament_assault"
+           ]
+          }
+         ],
+         "while_state": "domain_armament"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -54953,7 +54640,7 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -5,
-       "duration": "until_start_of_next_turn",
+       "duration": "until_start_of_its_next_turn",
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
@@ -58973,566 +58660,6 @@
        "ends_if_unconscious": true
       }
      ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
-    },
-    {
-     "name": "Spirit Kite as your Domain Armament",
-     "min_cl": 9,
-     "economy": "no_action",
-     "cost": [],
-     "range": {
-      "kind": "self"
-     },
-     "activation": {
-      "needs": [
-       "with 120 spirit_kite",
-       "not standing domain armament"
-      ]
-     },
-     "effects": [
-      {
-       "type": "on_summon",
-       "applies_to": "self",
-       "summon": "spirit_kite",
-       "effects": [
-        {
-         "type": "serve_as",
-         "as": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-         "name": "Domain Armament"
-        }
-       ]
-      },
-      {
-       "type": "state",
-       "name": "domain_armament",
-       "label": "Domain Armament",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends_if_unconscious": true
-      },
-      {
-       "type": "state",
-       "name": "armament_assault",
-       "label": "Assault Mode",
-       "applies_to": "self",
-       "duration": {
-        "kind": "hours",
-        "amount": 1,
-        "concentration": false
-       },
-       "ends": [
-        "armament_guard"
-       ],
-       "ends_if_unconscious": true
-      }
-     ]
     }
    ]
   },
@@ -61745,401 +60872,6 @@
       "prima_materia",
       "domain_armament"
      ]
-    },
-    {
-     "name": "Elemental Transmutation",
-     "economy": "no_action",
-     "use_limit": "once_per_turn",
-     "once_group": "elemental_transmutation",
-     "range": {
-      "kind": "self"
-     },
-     "state": "prima_materia",
-     "cost": [],
-     "options": [
-      {
-       "label": "Acid damage",
-       "effects": [
-        {
-         "type": "state",
-         "name": "elemental_transmutation",
-         "label": "Your next Qi technique this turn deals Acid damage",
-         "applies_to": "self",
-         "duration": "until_end_of_turn",
-         "rule": {
-          "damage_turned": {
-           "into": [
-            "ACID"
-           ],
-           "first": true
-          }
-         }
-        }
-       ]
-      },
-      {
-       "label": "Cold damage",
-       "effects": [
-        {
-         "type": "state",
-         "name": "elemental_transmutation",
-         "label": "Your next Qi technique this turn deals Cold damage",
-         "applies_to": "self",
-         "duration": "until_end_of_turn",
-         "rule": {
-          "damage_turned": {
-           "into": [
-            "COLD"
-           ],
-           "first": true
-          }
-         }
-        }
-       ]
-      },
-      {
-       "label": "Fire damage",
-       "effects": [
-        {
-         "type": "state",
-         "name": "elemental_transmutation",
-         "label": "Your next Qi technique this turn deals Fire damage",
-         "applies_to": "self",
-         "duration": "until_end_of_turn",
-         "rule": {
-          "damage_turned": {
-           "into": [
-            "FIRE"
-           ],
-           "first": true
-          }
-         }
-        }
-       ]
-      },
-      {
-       "label": "Lightning damage",
-       "effects": [
-        {
-         "type": "state",
-         "name": "elemental_transmutation",
-         "label": "Your next Qi technique this turn deals Lightning damage",
-         "applies_to": "self",
-         "duration": "until_end_of_turn",
-         "rule": {
-          "damage_turned": {
-           "into": [
-            "LIGHTNING"
-           ],
-           "first": true
-          }
-         }
-        }
-       ]
-      },
-      {
-       "label": "Poison damage",
-       "effects": [
-        {
-         "type": "state",
-         "name": "elemental_transmutation",
-         "label": "Your next Qi technique this turn deals Poison damage",
-         "applies_to": "self",
-         "duration": "until_end_of_turn",
-         "rule": {
-          "damage_turned": {
-           "into": [
-            "POISON"
-           ],
-           "first": true
-          }
-         }
-        }
-       ]
-      },
-      {
-       "label": "Thunder damage",
-       "effects": [
-        {
-         "type": "state",
-         "name": "elemental_transmutation",
-         "label": "Your next Qi technique this turn deals Thunder damage",
-         "applies_to": "self",
-         "duration": "until_end_of_turn",
-         "rule": {
-          "damage_turned": {
-           "into": [
-            "THUNDER"
-           ],
-           "first": true
-          }
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Quicksilver Step: carry a companion",
-     "economy": "bonus_action",
-     "cost": [
-      [
-       {
-        "resource": "qi",
-        "amount": 3
-       }
-      ]
-     ],
-     "use_limit": "once_per_turn",
-     "once_group": "quicksilver_step",
-     "range": {
-      "kind": "self"
-     },
-     "effects": [
-      {
-       "type": "teleport",
-       "applies_to": "self",
-       "distance_ft": 60
-      },
-      {
-       "type": "extra_targets",
-       "count": 1,
-       "who": "ally",
-       "range_ft": 5,
-       "exclude_self": true,
-       "effects": [
-        {
-         "type": "teleport",
-         "applies_to": "target",
-         "distance_ft": 60,
-         "beside_user": true
-        }
-       ]
-      },
-      {
-       "type": "choose_effects",
-       "name": "Flowing Arrival",
-       "count": 1,
-       "options": [
-        {
-         "label": "Move 5 feet",
-         "effects": [
-          {
-           "type": "movement",
-           "applies_to": "self",
-           "distance_ft": 5,
-           "no_opportunity_attacks": true
-          }
-         ]
-        },
-        {
-         "label": "Temporary Hit Points",
-         "effects": [
-          {
-           "type": "temp_hp",
-           "applies_to": "self",
-           "formula": "pb"
-          }
-         ]
-        },
-        {
-         "label": "Change Adaptive Alloy",
-         "while": "not alloy_changed",
-         "effects": [
-          {
-           "type": "state",
-           "name": "alloy_changed",
-           "label": "Adaptive Alloy changed this scene",
-           "applies_to": "self",
-           "duration": "one_hour"
-          },
-          {
-           "type": "choose_effects",
-           "name": "Adaptive Alloy",
-           "count": 1,
-           "options": [
-            {
-             "label": "Acid",
-             "effects": [
-              {
-               "type": "state",
-               "name": "alloy_acid",
-               "label": "Adaptive Alloy: Acid",
-               "applies_to": "self",
-               "duration": "until_long_rest",
-               "ends": [
-                "alloy_cold",
-                "alloy_fire",
-                "alloy_lightning",
-                "alloy_poison",
-                "alloy_thunder"
-               ],
-               "rule": {
-                "damage_resistances": [
-                 "ACID"
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "label": "Cold",
-             "effects": [
-              {
-               "type": "state",
-               "name": "alloy_cold",
-               "label": "Adaptive Alloy: Cold",
-               "applies_to": "self",
-               "duration": "until_long_rest",
-               "ends": [
-                "alloy_acid",
-                "alloy_fire",
-                "alloy_lightning",
-                "alloy_poison",
-                "alloy_thunder"
-               ],
-               "rule": {
-                "damage_resistances": [
-                 "COLD"
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "label": "Fire",
-             "effects": [
-              {
-               "type": "state",
-               "name": "alloy_fire",
-               "label": "Adaptive Alloy: Fire",
-               "applies_to": "self",
-               "duration": "until_long_rest",
-               "ends": [
-                "alloy_acid",
-                "alloy_cold",
-                "alloy_lightning",
-                "alloy_poison",
-                "alloy_thunder"
-               ],
-               "rule": {
-                "damage_resistances": [
-                 "FIRE"
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "label": "Lightning",
-             "effects": [
-              {
-               "type": "state",
-               "name": "alloy_lightning",
-               "label": "Adaptive Alloy: Lightning",
-               "applies_to": "self",
-               "duration": "until_long_rest",
-               "ends": [
-                "alloy_acid",
-                "alloy_cold",
-                "alloy_fire",
-                "alloy_poison",
-                "alloy_thunder"
-               ],
-               "rule": {
-                "damage_resistances": [
-                 "LIGHTNING"
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "label": "Poison",
-             "effects": [
-              {
-               "type": "state",
-               "name": "alloy_poison",
-               "label": "Adaptive Alloy: Poison",
-               "applies_to": "self",
-               "duration": "until_long_rest",
-               "ends": [
-                "alloy_acid",
-                "alloy_cold",
-                "alloy_fire",
-                "alloy_lightning",
-                "alloy_thunder"
-               ],
-               "rule": {
-                "damage_resistances": [
-                 "POISON"
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "label": "Thunder",
-             "effects": [
-              {
-               "type": "state",
-               "name": "alloy_thunder",
-               "label": "Adaptive Alloy: Thunder",
-               "applies_to": "self",
-               "duration": "until_long_rest",
-               "ends": [
-                "alloy_acid",
-                "alloy_cold",
-                "alloy_fire",
-                "alloy_lightning",
-                "alloy_poison"
-               ],
-               "rule": {
-                "damage_resistances": [
-                 "THUNDER"
-                ]
-               }
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Move your Domain Armament 20 feet",
-         "while": "domain_armament",
-         "effects": [
-          {
-           "type": "move_typed_area",
-           "applies_to": "self",
-           "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-           "distance_ft": 20,
-           "choice": "domain_armament",
-           "label": "Move your Domain Armament"
-          }
-         ]
-        },
-        {
-         "label": "Advantage on the next saving throw",
-         "effects": [
-          {
-           "type": "advantage",
-           "applies_to": "self",
-           "on": "the next saving throw",
-           "roll_target": {
-            "kind": "save",
-            "next": true
-           },
-           "duration": "until_start_of_next_turn",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          }
-         ]
-        }
-       ]
-      }
-     ],
-     "state": "prima_materia"
     },
     {
      "activation": {
@@ -94258,11 +92990,6 @@
      },
      "target": {
       "kind": "enemy",
-      "creature_types_any": [
-       [
-        "construct"
-       ]
-      ],
       "text": "One Construct"
      },
      "effects": [
@@ -94276,7 +93003,10 @@
         "count": 10,
         "sides": 10
        },
-       "ignore_resistance": true
+       "ignore_resistance": true,
+       "only_kind": [
+        "construct"
+       ]
       }
      ]
     }
@@ -97003,7 +95733,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           },
@@ -97094,7 +95824,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           },
@@ -98213,7 +96943,8 @@
       "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
      ],
      "while": "artifact_resonance_field",
-     "plus_ft": 30
+     "plus_ft": 30,
+     "plus_range_ft": 30
     }
    ],
    "while_active": [
@@ -116328,93 +115059,72 @@
       "tianxia.path.qi_cultivation.feature.domain_armament#guard"
      ],
      "while": "third_chain",
-     "set": {
-      "effects": [
-       {
-        "type": "origin_choice",
-        "area_source": "tianxia.path.qi_cultivation.feature.domain_armament#manifest",
-        "only": true
-       },
-       {
-        "type": "ac_bonus",
-        "applies_to": "ally",
-        "flat": 2,
-        "on": "ranged attack rolls",
-        "duration": "until_start_of_your_next_turn"
-       },
-       {
-        "type": "state",
-        "name": "armament_ward",
-        "label": "Guarded by a Domain Armament",
-        "applies_to": "ally",
-        "duration": "until_start_of_your_next_turn"
-       },
-       {
-        "type": "resistance_next",
-        "applies_to": "ally",
-        "damage_types": [
-         "fire"
-        ],
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "pick": "ash"
-       },
-       {
-        "type": "resistance_next",
-        "applies_to": "ally",
-        "damage_types": [
-         "cold"
-        ],
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "pick": "frost"
-       },
-       {
-        "type": "resistance_next",
-        "applies_to": "ally",
-        "damage_types": [
-         "lightning"
-        ],
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "pick": "storm"
-       },
-       {
-        "type": "resistance_next",
-        "applies_to": "ally",
-        "damage_types": [
-         "necrotic"
-        ],
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "pick": "shadow"
-       },
-       {
-        "type": "resistance_next",
-        "applies_to": "ally",
-        "damage_types": [
-         "poison"
-        ],
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "pick": "venom"
-       },
-       {
-        "type": "damage_reduction",
-        "applies_to": "ally",
-        "formula": "pb",
-        "next": true,
-        "damage_types": [
-         "bludgeoning",
-         "piercing",
-         "slashing"
-        ],
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "pick": "stone"
-       }
-      ]
-     }
+     "effects": [
+      {
+       "type": "resistance_next",
+       "applies_to": "ally",
+       "damage_types": [
+        "fire"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "pick": "ash"
+      },
+      {
+       "type": "resistance_next",
+       "applies_to": "ally",
+       "damage_types": [
+        "cold"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "pick": "frost"
+      },
+      {
+       "type": "resistance_next",
+       "applies_to": "ally",
+       "damage_types": [
+        "lightning"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "pick": "storm"
+      },
+      {
+       "type": "resistance_next",
+       "applies_to": "ally",
+       "damage_types": [
+        "necrotic"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "pick": "shadow"
+      },
+      {
+       "type": "resistance_next",
+       "applies_to": "ally",
+       "damage_types": [
+        "poison"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "pick": "venom"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "ally",
+       "formula": "pb",
+       "next": true,
+       "damage_types": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ],
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "pick": "stone"
+      }
+     ]
     }
    ]
   },
@@ -120214,7 +118924,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -120317,7 +119027,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "otherwise": [
@@ -120337,7 +119047,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -120457,7 +119167,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             },
             {
              "type": "disadvantage",
@@ -120466,14 +119176,14 @@
               "kind": "concentration",
               "next": true
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -120627,7 +119337,7 @@
              "type": "condition",
              "condition": "no_opportunity_attacks",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -120685,7 +119395,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -120786,7 +119496,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "otherwise": [
@@ -120806,7 +119516,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -120925,7 +119635,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             },
             {
              "type": "disadvantage",
@@ -120934,14 +119644,14 @@
               "kind": "concentration",
               "next": true
              },
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ],
            "on_success": [
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -121094,7 +119804,7 @@
              "type": "condition",
              "condition": "no_opportunity_attacks",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -121359,14 +120069,14 @@
                   "held_to_nearest_foe": true
                  }
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121395,7 +120105,7 @@
                 ],
                 "amount": "-1d4",
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -121407,7 +120117,7 @@
                 ],
                 "amount": -1,
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121431,14 +120141,14 @@
                 "type": "condition",
                 "condition": "frightened",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121461,7 +120171,7 @@
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "disadvantage",
@@ -121469,14 +120179,14 @@
                 "roll_target": {
                  "kind": "concentration"
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121500,13 +120210,13 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -121514,7 +120224,7 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121554,7 +120264,7 @@
                 "frightened"
                ]
               },
-              "duration": "until_start_of_next_turn"
+              "duration": "until_start_of_its_next_turn"
              }
             ]
            }
@@ -121653,14 +120363,14 @@
                   "held_to_nearest_foe": true
                  }
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121689,7 +120399,7 @@
                 ],
                 "amount": "-1d4",
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -121701,7 +120411,7 @@
                 ],
                 "amount": -1,
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121725,14 +120435,14 @@
                 "type": "condition",
                 "condition": "frightened",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121755,7 +120465,7 @@
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "disadvantage",
@@ -121763,14 +120473,14 @@
                 "roll_target": {
                  "kind": "concentration"
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121794,13 +120504,13 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -121808,7 +120518,7 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121848,7 +120558,7 @@
                 "frightened"
                ]
               },
-              "duration": "until_start_of_next_turn"
+              "duration": "until_start_of_its_next_turn"
              }
             ]
            }
@@ -121947,14 +120657,14 @@
                   "held_to_nearest_foe": true
                  }
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -121983,7 +120693,7 @@
                 ],
                 "amount": "-1d4",
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -121995,7 +120705,7 @@
                 ],
                 "amount": -1,
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122019,14 +120729,14 @@
                 "type": "condition",
                 "condition": "frightened",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122049,7 +120759,7 @@
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "disadvantage",
@@ -122057,14 +120767,14 @@
                 "roll_target": {
                  "kind": "concentration"
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122088,13 +120798,13 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -122102,7 +120812,7 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122142,7 +120852,7 @@
                 "frightened"
                ]
               },
-              "duration": "until_start_of_next_turn"
+              "duration": "until_start_of_its_next_turn"
              }
             ]
            }
@@ -122241,14 +120951,14 @@
                   "held_to_nearest_foe": true
                  }
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122277,7 +120987,7 @@
                 ],
                 "amount": "-1d4",
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -122289,7 +120999,7 @@
                 ],
                 "amount": -1,
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122313,14 +121023,14 @@
                 "type": "condition",
                 "condition": "frightened",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122343,7 +121053,7 @@
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "disadvantage",
@@ -122351,14 +121061,14 @@
                 "roll_target": {
                  "kind": "concentration"
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122382,13 +121092,13 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -122396,7 +121106,7 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122436,7 +121146,7 @@
                 "frightened"
                ]
               },
-              "duration": "until_start_of_next_turn"
+              "duration": "until_start_of_its_next_turn"
              }
             ]
            }
@@ -122535,14 +121245,14 @@
                   "held_to_nearest_foe": true
                  }
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122571,7 +121281,7 @@
                 ],
                 "amount": "-1d4",
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -122583,7 +121293,7 @@
                 ],
                 "amount": -1,
                 "consume": "next",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122607,14 +121317,14 @@
                 "type": "condition",
                 "condition": "frightened",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122637,7 +121347,7 @@
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "disadvantage",
@@ -122645,14 +121355,14 @@
                 "roll_target": {
                  "kind": "concentration"
                 },
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122676,13 +121386,13 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                },
                {
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ],
               "on_success": [
@@ -122690,7 +121400,7 @@
                 "type": "condition",
                 "condition": "no_opportunity_attacks",
                 "applies_to": "target",
-                "duration": "until_start_of_next_turn"
+                "duration": "until_start_of_its_next_turn"
                }
               ]
              }
@@ -122730,7 +121440,7 @@
                 "frightened"
                ]
               },
-              "duration": "until_start_of_next_turn"
+              "duration": "until_start_of_its_next_turn"
              }
             ]
            }
@@ -122971,7 +121681,7 @@
          }
         }
        },
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     }
@@ -123126,7 +121836,7 @@
                        "type": "speed",
                        "applies_to": "target",
                        "flat": -10,
-                       "duration": "until_start_of_next_turn"
+                       "duration": "until_start_of_its_next_turn"
                       }
                      ]
                     }
@@ -123138,7 +121848,7 @@
                    "type": "speed",
                    "applies_to": "target",
                    "flat": -5,
-                   "duration": "until_start_of_next_turn"
+                   "duration": "until_start_of_its_next_turn"
                   }
                  ]
                 }
@@ -123306,7 +122016,7 @@
                        "type": "speed",
                        "applies_to": "target",
                        "flat": -10,
-                       "duration": "until_start_of_next_turn"
+                       "duration": "until_start_of_its_next_turn"
                       }
                      ]
                     }
@@ -123318,7 +122028,7 @@
                    "type": "speed",
                    "applies_to": "target",
                    "flat": -5,
-                   "duration": "until_start_of_next_turn"
+                   "duration": "until_start_of_its_next_turn"
                   }
                  ]
                 }
@@ -123493,7 +122203,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "attacker",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         },
         {
          "type": "end_areas",
@@ -125561,7 +124271,7 @@
              "no_approach": true
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "on_success": []
@@ -125616,7 +124326,7 @@
              ]
             }
            },
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ],
          "on_success": []
@@ -127323,204 +126033,6 @@
                "duration": "until_end_of_turn"
               }
              ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
             }
            ]
           }
@@ -127616,204 +126128,6 @@
                  "duration": "until_end_of_turn"
                 }
                ]
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
-              }
-             ]
-            },
-            {
-             "label": "Weapon Refinement: one Essence more strikes through the weapon",
-             "while": "conducting",
-             "effects": [
-              {
-               "type": "use_kept",
-               "applies_to": "self",
-               "resource_id": "refined",
-               "count": 1,
-               "stays": true,
-               "into": "weapon_refined",
-               "effects": []
-              },
-              {
-               "type": "state",
-               "name": "weapon_refined",
-               "label": "Weapon Refinement",
-               "applies_to": "self",
-               "duration": "until_end_of_turn"
               }
              ]
             },
@@ -127992,204 +126306,6 @@
              "duration": "until_end_of_turn"
             }
            ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
-          },
-          {
-           "label": "Weapon Refinement: one Essence more strikes through the weapon",
-           "while": "conducting",
-           "effects": [
-            {
-             "type": "use_kept",
-             "applies_to": "self",
-             "resource_id": "refined",
-             "count": 1,
-             "stays": true,
-             "into": "weapon_refined",
-             "effects": []
-            },
-            {
-             "type": "state",
-             "name": "weapon_refined",
-             "label": "Weapon Refinement",
-             "applies_to": "self",
-             "duration": "until_end_of_turn"
-            }
-           ]
           }
          ]
         }
@@ -128269,7 +126385,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       },
@@ -128313,483 +126429,6 @@
        "condition": "principle_translation"
       }
      ]
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
-    },
-    {
-     "type": "on_event",
-     "event": "delivered",
-     "effects": [
-      {
-       "type": "use_kept",
-       "applies_to": "self",
-       "resource_id": "weapon_refined",
-       "count": 1,
-       "each": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "$kind"
-         ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "dice_by_cl": [
-          [
-           3,
-           10,
-           1,
-           8
-          ],
-          [
-           11,
-           16,
-           2,
-           8
-          ],
-          [
-           17,
-           20,
-           3,
-           8
-          ]
-         ]
-        }
-       ]
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.weapon_refined"
-      }
-     ],
-     "by": "self",
-     "while": "weapon_refined",
-     "limit": "once_per_turn"
     },
     {
      "type": "on_event",
@@ -129308,7 +126947,7 @@
          "bands": [
           {
            "while": "cut_short",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           },
           {
            "duration": "one_minute"
@@ -130678,7 +128317,7 @@
            "bands": [
             {
              "while": "cut_short",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             },
             {
              "while": "cut_for_good",
@@ -130867,7 +128506,7 @@
        "bands": [
         {
          "while": "cut_short",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         },
         {
          "by": 6,
@@ -130924,7 +128563,7 @@
                  ]
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               }
              ],
              "otherwise": [
@@ -130971,7 +128610,7 @@
                  "no_cp_spend": true
                 }
                },
-               "duration": "until_start_of_next_turn"
+               "duration": "until_start_of_its_next_turn"
               }
              ],
              "otherwise": [
@@ -131718,7 +129357,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -132097,7 +129736,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -132495,7 +130134,7 @@
             {
              "type": "reaction_denied",
              "applies_to": "target",
-             "duration": "until_start_of_next_turn"
+             "duration": "until_start_of_its_next_turn"
             }
            ]
           }
@@ -133422,7 +131061,7 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     },
@@ -133822,7 +131461,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -134587,7 +132226,7 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     },
@@ -134655,7 +132294,7 @@
            ]
           }
          },
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "otherwise": [
@@ -134687,7 +132326,7 @@
         "label": "It cannot use what it stole",
         "rule": {}
        },
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     },
@@ -135154,7 +132793,7 @@
        "bands": [
         {
          "while": "fruit_short",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         },
         {
          "by": 6,
@@ -135221,7 +132860,7 @@
          ]
         }
        },
-       "duration": "until_start_of_next_turn"
+       "duration": "until_start_of_its_next_turn"
       }
      ]
     },
@@ -144052,19 +141691,8 @@
         "ability": "dex",
         "on_success": "none",
         "on_failure": "full",
-        "flat_by_cl": [
-         [
-          1,
-          10,
-          2
-         ],
-         [
-          11,
-          20,
-          3
-         ]
-        ],
-        "behind_face": true
+        "behind_face": true,
+        "shield_bonus": true
        }
       ]
      }
@@ -151865,6 +149493,18 @@
              "resource_id": "resource:core.qi",
              "amount": 1
             }
+           ],
+           [
+            {
+             "resource_id": "resource:core.stamina",
+             "amount": 1
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.resonance",
+             "amount": 1
+            }
            ]
           ],
           "effects": [
@@ -158149,7 +155789,17 @@
    },
    "range": {
     "kind": "feet",
-    "feet": 30
+    "feet": 30,
+    "feet_by_cl": [
+     [
+      15,
+      20,
+      120
+     ]
+    ],
+    "feet_by_path": {
+     "qi": 60
+    }
    },
    "area": null,
    "cost": [
@@ -158195,7 +155845,6 @@
        "type": "extra_targets",
        "who": "ally",
        "count": "pb-1",
-       "range_ft": 30,
        "exclude_first": true,
        "effects": [
         {
@@ -158226,7 +155875,6 @@
        "type": "extra_targets",
        "who": "hostile",
        "count": "pb",
-       "range_ft": 30,
        "prefer": "all_hostile",
        "effects": [
         {
@@ -158341,7 +155989,17 @@
         "use_limit": "once_per_turn",
         "range": {
          "kind": "feet",
-         "feet": 30
+         "feet": 30,
+         "feet_by_cl": [
+          [
+           15,
+           20,
+           120
+          ]
+         ],
+         "feet_by_path": {
+          "qi": 60
+         }
         },
         "target": {},
         "requires_inside": "Court of Ten Thousand Mandates",
@@ -158375,7 +156033,6 @@
             "type": "extra_targets",
             "who": "ally",
             "count": 2,
-            "range_ft": 30,
             "exclude_first": true,
             "effects": [
              {
@@ -158408,7 +156065,6 @@
             "type": "extra_targets",
             "who": "hostile",
             "count": 3,
-            "range_ft": 30,
             "prefer": "all_hostile",
             "effects": [
              {
@@ -158520,7 +156176,6 @@
          "type": "extra_targets",
          "who": "ally",
          "count": 2,
-         "range_ft": 30,
          "exclude_first": true,
          "effects": [
           {
@@ -159395,6 +157050,26 @@
        "resource_id": "cp",
        "flat": 1
       }
+     ],
+     "once_group": "court_currents_refund"
+    },
+    {
+     "type": "on_event",
+     "event": "paid",
+     "by": "self",
+     "inside": "court_of_ten_thousand_currents",
+     "limit": "once_per_round",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "cp",
+       "flat": 1
+      }
+     ],
+     "once_group": "court_currents_refund",
+     "of": [
+      "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
      ]
     }
    ],
@@ -163526,7 +161201,10 @@
      "type": "state",
      "name": "court_of_moving_banners",
      "label": "Court of Moving Banners",
-     "duration": "one_minute"
+     "duration": "one_minute",
+     "range_for": {
+      "tianxia.talent.warleader.coordinated_aid": 60
+     }
     },
     {
      "type": "prolong",
@@ -167213,7 +164891,7 @@
     {
      "type": "reaction_denied",
      "applies_to": "target",
-     "duration": "until_start_of_next_turn"
+     "duration": "until_start_of_its_next_turn"
     },
     {
      "type": "spend_mark",
@@ -171346,38 +169024,17 @@
       "duration": {
        "kind": "minutes",
        "amount": 1
-      },
-      "effects": [
-       {
-        "type": "response_use",
-        "group": "smoke",
-        "name": "Smoke Response",
-        "second_while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
-        "times": 9
-       },
-       {
-        "type": "spend_mark",
-        "mark": "Smoke Trace",
-        "applies_to": "target"
-       },
-       {
-        "type": "condition",
-        "condition": "tracked_by_soot",
-        "applies_to": "target",
-        "condition_data": {
-         "label": "Followed by its soot: Hidden and Invisible do not work against whoever follows it",
-         "rule": {
-          "suppress_hide_invisibility_against_source": true
-         }
-        },
-        "duration": "one_minute",
-        "repeat_save": {
-         "ability": "DEX",
-         "skill": "Stealth",
-         "when": "end"
-        }
+      }
+     },
+     "rows": {
+      "condition": {
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "DEX",
+        "skill": "Stealth",
+        "when": "end"
        }
-      ]
+      }
      }
     }
    ]
@@ -171728,28 +169385,11 @@
       "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#chimney_escape_method"
      ],
      "while": "smoke_domain",
-     "set": {
-      "effects": [
-       {
-        "type": "response_use",
-        "group": "smoke",
-        "name": "Smoke Response",
-        "second_while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
-        "times": 9
-       },
-       {
-        "type": "spend_mark",
-        "mark": "Smoke Trace",
-        "applies_to": "target",
-        "within_ft": 1000
-       },
-       {
-        "type": "teleport",
-        "applies_to": "self",
-        "distance_ft": 45,
-        "where": "smoke veil"
-       }
-      ]
+     "rows": {
+      "teleport": {
+       "distance_ft": 45,
+       "sight": false
+      }
      }
     }
    ]
@@ -175091,25 +172731,10 @@
      "of": [
       "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus"
      ],
-     "set": {
-      "effects": [
-       {
-        "type": "healing",
-        "applies_to": "target",
-        "formula": "key_ability_modifier",
-        "hit_dice": 1,
-        "reroll_ones": true
-       },
-       {
-        "type": "mark",
-        "applies_to": "target",
-        "mark": "Surgeon's Stitch",
-        "duration": {
-         "kind": "until_removed"
-        },
-        "once_per_creature": true
-       }
-      ]
+     "rows": {
+      "healing": {
+       "reroll_ones": true
+      }
      }
     }
    ]
@@ -175483,7 +173108,7 @@
      ],
      "optional": true,
      "name": "Conceptual Edge",
-     "limit": "once_per_turn",
+     "limit": "once_per_use",
      "costs": [
       {
        "resource_id": "resource:core.qi",
@@ -176385,7 +174010,7 @@
     "all_targets": true,
     "when": "use",
     "optional": true,
-    "limit": "once_per_scene",
+    "limit": "none",
     "precondition": "",
     "group": "Crescent Projection",
     "effects": [],
@@ -176434,7 +174059,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -176881,27 +174506,6 @@
    "min_cp_cost": null,
    "text_sha256": "536f7ed3fa37b5a915cf3688e245a76413a59f4b29605a5c09d04dd061738dcf",
    "automation_coverage": "FULL",
-   "upgrades": [
-    {
-     "of": [
-      "WATER_BASE_WATER_LASH",
-      "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit",
-      "tianxia.talent.water.living_current_water_pressure#pressure_lance",
-      "tianxia.talent.water.living_current_water_pressure#water_whip",
-      "tianxia.talent.water.living_current_water_pressure#crushing_current"
-     ],
-     "attack": {
-      "object_on_hit_effects": [
-       {
-        "type": "object_mark",
-        "applies_to": "object",
-        "mark": "Scouring Erosion",
-        "doubles": "water"
-       }
-      ]
-     }
-    }
-   ],
    "typing_status": "reviewed_final"
   },
   "insight.execution-restraint": {
@@ -177030,9 +174634,8 @@
      "event": "technique_used",
      "by": "self",
      "aspects": [
-      "tianxia.aspect.wood"
+      "tianxia.aspect.verdant_growth"
      ],
-     "spent": "resource:core.qi",
      "unless": "cycle_wood",
      "effects": [
       {
@@ -177077,23 +174680,27 @@
           "state.cycle_fire",
           "state.cycle_earth",
           "state.cycle_metal",
-          "state.cycle_water"
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
          ],
          "select": "any",
          "count": "all"
         }
        ]
       }
-     ]
+     ],
+     "powered": true
     },
     {
      "type": "on_event",
      "event": "technique_used",
      "by": "self",
      "aspects": [
-      "tianxia.aspect.fire"
+      "tianxia.aspect.fire",
+      "tianxia.aspect.magma"
      ],
-     "spent": "resource:core.qi",
      "unless": "cycle_fire",
      "effects": [
       {
@@ -177138,23 +174745,27 @@
           "state.cycle_fire",
           "state.cycle_earth",
           "state.cycle_metal",
-          "state.cycle_water"
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
          ],
          "select": "any",
          "count": "all"
         }
        ]
       }
-     ]
+     ],
+     "powered": true
     },
     {
      "type": "on_event",
      "event": "technique_used",
      "by": "self",
      "aspects": [
-      "tianxia.aspect.earth"
+      "tianxia.aspect.earth",
+      "tianxia.aspect.sand"
      ],
-     "spent": "resource:core.qi",
      "unless": "cycle_earth",
      "effects": [
       {
@@ -177199,14 +174810,18 @@
           "state.cycle_fire",
           "state.cycle_earth",
           "state.cycle_metal",
-          "state.cycle_water"
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
          ],
          "select": "any",
          "count": "all"
         }
        ]
       }
-     ]
+     ],
+     "powered": true
     },
     {
      "type": "on_event",
@@ -177215,7 +174830,6 @@
      "aspects": [
       "tianxia.aspect.metal"
      ],
-     "spent": "resource:core.qi",
      "unless": "cycle_metal",
      "effects": [
       {
@@ -177260,14 +174874,18 @@
           "state.cycle_fire",
           "state.cycle_earth",
           "state.cycle_metal",
-          "state.cycle_water"
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
          ],
          "select": "any",
          "count": "all"
         }
        ]
       }
-     ]
+     ],
+     "powered": true
     },
     {
      "type": "on_event",
@@ -177276,7 +174894,6 @@
      "aspects": [
       "tianxia.aspect.water"
      ],
-     "spent": "resource:core.qi",
      "unless": "cycle_water",
      "effects": [
       {
@@ -177321,14 +174938,210 @@
           "state.cycle_fire",
           "state.cycle_earth",
           "state.cycle_metal",
-          "state.cycle_water"
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
          ],
          "select": "any",
          "count": "all"
         }
        ]
       }
-     ]
+     ],
+     "powered": true
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.ice"
+     ],
+     "unless": "cycle_ice",
+     "effects": [
+      {
+       "type": "state",
+       "name": "cycle_ice",
+       "label": "Cycle: ice",
+       "applies_to": "self",
+       "duration": "until_removed"
+      },
+      {
+       "type": "mark",
+       "mark": "Meridian Cycle",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": 3
+      },
+      {
+       "type": "if_marked",
+       "applies_to": "self",
+       "mark": "Meridian Cycle",
+       "least": 3,
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.cycle_charge",
+         "flat": 1
+        },
+        {
+         "type": "spend_mark",
+         "applies_to": "self",
+         "mark": "Meridian Cycle",
+         "count": 3
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.cycle_wood",
+          "state.cycle_fire",
+          "state.cycle_earth",
+          "state.cycle_metal",
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      }
+     ],
+     "powered": true
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.lightning"
+     ],
+     "unless": "cycle_lightning",
+     "effects": [
+      {
+       "type": "state",
+       "name": "cycle_lightning",
+       "label": "Cycle: lightning",
+       "applies_to": "self",
+       "duration": "until_removed"
+      },
+      {
+       "type": "mark",
+       "mark": "Meridian Cycle",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": 3
+      },
+      {
+       "type": "if_marked",
+       "applies_to": "self",
+       "mark": "Meridian Cycle",
+       "least": 3,
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.cycle_charge",
+         "flat": 1
+        },
+        {
+         "type": "spend_mark",
+         "applies_to": "self",
+         "mark": "Meridian Cycle",
+         "count": 3
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.cycle_wood",
+          "state.cycle_fire",
+          "state.cycle_earth",
+          "state.cycle_metal",
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      }
+     ],
+     "powered": true
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.air"
+     ],
+     "unless": "cycle_air",
+     "effects": [
+      {
+       "type": "state",
+       "name": "cycle_air",
+       "label": "Cycle: air",
+       "applies_to": "self",
+       "duration": "until_removed"
+      },
+      {
+       "type": "mark",
+       "mark": "Meridian Cycle",
+       "applies_to": "self",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": 3
+      },
+      {
+       "type": "if_marked",
+       "applies_to": "self",
+       "mark": "Meridian Cycle",
+       "least": 3,
+       "effects": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.cycle_charge",
+         "flat": 1
+        },
+        {
+         "type": "spend_mark",
+         "applies_to": "self",
+         "mark": "Meridian Cycle",
+         "count": 3
+        },
+        {
+         "type": "end_effect",
+         "applies_to": "self",
+         "conditions": [
+          "state.cycle_wood",
+          "state.cycle_fire",
+          "state.cycle_earth",
+          "state.cycle_metal",
+          "state.cycle_water",
+          "state.cycle_ice",
+          "state.cycle_lightning",
+          "state.cycle_air"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      }
+     ],
+     "powered": true
     },
     {
      "type": "on_event",
@@ -177599,9 +175412,8 @@
    "effects": [
     {
      "type": "on_event",
-     "event": "attacked",
+     "event": "own_hit",
      "by": "self",
-     "on": "enemy",
      "melee": true,
      "while": "flash_duel",
      "effects": [
@@ -177613,11 +175425,30 @@
        ],
        "effects": [
         {
-         "type": "state",
-         "name": "flash_edge",
-         "label": "Flash Step: the blow it opened",
-         "applies_to": "self",
-         "duration": "turn"
+         "type": "choose_effects",
+         "name": "Flash-Step Duelist",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "No bonus lightning: it takes no Opportunity Attacks",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "no_opportunity_attacks",
+             "applies_to": "target",
+             "duration": "until_start_of_its_next_turn"
+            },
+            {
+             "type": "state",
+             "name": "no_bonus_lightning",
+             "label": "No bonus lightning on this blow",
+             "applies_to": "self",
+             "duration": "turn"
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -177634,44 +175465,20 @@
     },
     {
      "type": "on_event",
-     "event": "own_hit",
+     "event": "missed",
      "by": "self",
-     "while": "flash_edge",
+     "on": "enemy",
+     "melee": true,
+     "while": "flash_duel",
      "effects": [
       {
        "type": "end_effect",
        "applies_to": "self",
        "conditions": [
-        "state.flash_edge"
+        "state.flash_duel"
        ],
        "select": "any",
        "count": "all"
-      },
-      {
-       "type": "choose_effects",
-       "name": "Flash-Step Duelist",
-       "count": 1,
-       "allow_decline": true,
-       "options": [
-        {
-         "label": "No bonus lightning: it takes no Opportunity Attacks",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "no_opportunity_attacks",
-           "applies_to": "target",
-           "duration": "until_start_of_next_turn"
-          },
-          {
-           "type": "state",
-           "name": "no_bonus_lightning",
-           "label": "No bonus lightning on this blow",
-           "applies_to": "self",
-           "duration": "turn"
-          }
-         ]
-        }
-       ]
       }
      ]
     }
@@ -178623,7 +176430,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5ff18ff6065d31722966b3a1188c4407309a08033907d7019a5b33905cbd4f93",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "typing_status": "reviewed_final"
   },
   "insight.lawful-captor": {
@@ -179745,7 +177552,6 @@
     "trigger_reading": [
      {
       "kind": "ally_drop_to_zero",
-      "subject_relation": "own_summon",
       "where": {
        "subject": "my puppet_vessel"
       }
@@ -180131,7 +177937,7 @@
     "targets": [],
     "when": "use",
     "optional": true,
-    "limit": "once_per_scene",
+    "limit": "none",
     "precondition": "",
     "effects": [],
     "options": [
@@ -180158,7 +177964,7 @@
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_scene",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -180754,7 +178560,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "804aaa6413f64fed94eba97bb1ba37a6eff23508cbd5659988f53b2667b7f596",
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "typing_status": "reviewed_final"
   },
   "insight.twice-tribulated": {
@@ -185414,31 +183220,6 @@
     },
     {
      "type": "on_event",
-     "event": "healed",
-     "by": "self",
-     "self": "array_mend",
-     "of": [
-      "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman"
-     ],
-     "name": "Talisman Array: one more healing die",
-     "effects": [
-      {
-       "type": "healing",
-       "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 8
-       }
-      },
-      {
-       "type": "remove_condition",
-       "applies_to": "self",
-       "condition": "state.array_mend"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
      "event": "technique_used",
      "by": "self",
      "of": [
@@ -185681,7 +183462,8 @@
         ]
        }
       }
-     ]
+     ],
+     "any_times": true
     },
     {
      "state": "talisman_array",
@@ -185719,7 +183501,8 @@
         ]
        }
       }
-     ]
+     ],
+     "any_times": true
     },
     {
      "state": "talisman_array",
@@ -185744,13 +183527,21 @@
        "count": 1
       },
       {
-       "type": "state",
-       "name": "array_mend",
-       "label": "Its healing restores 1d8 more",
+       "type": "roll_modifier",
        "applies_to": "self",
-       "duration": "turn"
+       "roll": "healing",
+       "amount": "1d8",
+       "consume": "next",
+       "duration": "until_end_of_turn",
+       "scope": {
+        "source": [
+         "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+         "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb"
+        ]
+       }
       }
-     ]
+     ],
+     "any_times": true
     },
     {
      "state": "talisman_array",
@@ -185866,7 +183657,8 @@
      "use_limit": {
       "count": 2,
       "per": "turn"
-     }
+     },
+     "any_times": true
     },
     {
      "state": "talisman_array",
@@ -186175,7 +183967,7 @@
      ]
     },
     {
-     "label": "An alchemy bomb",
+     "label": "An alchemy bomb, Alchemist's Fire or Acid",
      "effects": [
       {
        "type": "zone",
@@ -186192,7 +183984,8 @@
           "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
           "tianxia.talent.alchemy.furnace_vent_volatile",
           "ALCHEMY_BASE_FIELD_FORMULA",
-          "TAL_ALCHEMY_NUMBING_POWDER"
+          "TAL_ALCHEMY_NUMBING_POWDER",
+          "consumable"
          ]
         }
        },
@@ -192281,10 +190074,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Advantage on Perception to notice illusions, spirits or reflections."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.consumable.046.five_flavor_warrior_feast": {
    "text_sha256": "581cc739523479acbc823c8cc66b0a7072df17f47c402dd51267af05463fb10a",
@@ -198827,15 +196617,8 @@
      "on_fail": [],
      "on_success": [
       {
-       "type": "state",
-       "name": "gecko_catch",
-       "label": "Catches the surface",
-       "applies_to": "self",
-       "duration": "until_end_of_turn",
-       "rule": {
-        "fall_damage_immune": true,
-        "fall_lands_upright": true
-       }
+       "type": "catch_hold",
+       "applies_to": "self"
       }
      ]
     }
@@ -198848,7 +196631,10 @@
     "trigger_reading": {
      "kind": "starts_falling",
      "self_only": true,
-     "includes_self": true
+     "includes_self": true,
+     "where": {
+      "self": "beside_wall"
+     }
     }
    },
    "range": {
@@ -198862,10 +196648,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "The surface you catch must be within reach of the fall."
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.014.wind_reading_travel_fan": {
    "text_sha256": "c6aa095cfe38e7db1e275dc491dd2ee4860d3f09ebce8538f499e361a052d86b",
@@ -199648,14 +197431,6 @@
       "kind": "attack"
      },
      "duration": "triggering_attack"
-    },
-    {
-     "type": "condition",
-     "condition": "invisible",
-     "applies_to": "self",
-     "only_if_miss": true,
-     "duration": "until_start_of_your_next_turn",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN"
     }
    ],
    "activation": {
@@ -199686,7 +197461,35 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "modifies": null,
+      "trigger": null,
+      "trigger_reading": {
+       "kind": "missed",
+       "where": {
+        "answered_with": [
+         "tianxia.treasure.wondrous.084.moon_mirror_stillwater_mantle#reflection"
+        ]
+       }
+      },
+      "economy": "no_action"
+     },
+     "free": true,
+     "cost": [],
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "invisible",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.treasure.wondrous.084.moon_mirror_stillwater_mantle": {
    "text_sha256": "f89338cd28d67193e3852fbc38acf207977a457558c72ddfaf825687270cac11",
@@ -201355,11 +199158,8 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "charges": 5,
-   "riders": [
-    "A failure turned into a success leaves a karmic debt: 1d6 off that creature's next successful d20 Test before its Long Rest; one debt at a time."
-   ]
+   "automation_coverage": "FULL",
+   "charges": 5
   },
   "tianxia.treasure.wondrous.149.void_nail_boundary_pagoda": {
    "text_sha256": "cb0a476c86a0a77b50b822519caa410cbbd1ecbe049dfb16b3eab6edc7fc471b",
@@ -213395,6 +211195,58 @@
    },
    "automation_coverage": "FULL",
    "text_sha256": "2b19596f67f8eb3ff49c01d3c65c2c80c6c318fe1324a68628fd235072f5af22"
+  },
+  "insight.conduit-safety-lesson": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "e3793d9523656182f747eb0f1610a8b7c9c74e06a3923c42c85eb6c2f1456228",
+   "automation_coverage": "FULL",
+   "typing_status": "reviewed_final"
+  },
+  "insight.ancestral-treasure-bond": {
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "text_sha256": "248575331ce98dfcc9f19d51c503cd503461a5bc388a62b464428d428f5539da",
+   "automation_coverage": "FULL",
+   "typing_status": "reviewed_final"
   }
  }
 }

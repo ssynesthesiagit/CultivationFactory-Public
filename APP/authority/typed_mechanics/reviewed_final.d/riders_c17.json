@@ -91,7 +91,7 @@
        "mark": "Opened",
        "applies_to": "target",
        "duration": {
-        "kind": "until_start_of_your_next_turn"
+        "kind": "until_end_of_your_next_turn"
        }
       }
      ]

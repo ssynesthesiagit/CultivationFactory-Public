@@ -126,7 +126,7 @@ def test_an_echo_on_an_ally_is_used_once():
     f = rivals("#shield_of_the_second_answer", "SHIELD_BASE_ACTIVE_DEFENSE", "TAL_SHIELD_COVER_ALLY", kit=SHIELD)
     f.foe.team_id, f.foe.position, f.ally.position = f.me.team_id, Position(x=4, y=7), Position(x=4, y=8)
     seen = []
-    for die, answering in ((3, True), (7, False)):
+    for die, answering in ((4, True), (5, False)):
         press(f, "Unarmed Strike", FOE, by=ALLY, dice=[die], pick=["Cover Ally", "Active", "Second"], answering=answering)
         seen.append(bears(f.foe, "second_answer"))
     assert seen == [True, False]

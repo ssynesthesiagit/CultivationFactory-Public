@@ -28,8 +28,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   new_family      true: this weapon is of another family than the one it attacked with before
   other_weapon    true: another weapon, or another of its Domain Armaments, than the one its latest hit before this was made with; "delivered": than the one that delivered its latest technique this turn
   new_aspect      true: an Aspect technique with a CP cost, of another Aspect than its user's last one
-  aspects         only techniques of these Aspects ("tianxia.aspect.sabers"), and attacks with a weapon Aspect's own weapons;
-                  ["any"]: of whatever Aspect
+  aspects         only techniques of these Aspects ("tianxia.aspect.sabers") or Subpaths ("tianxia.subpath.qi.poison_cultivator"), and attacks with a
+                  weapon Aspect's own weapons; ["any"]: of whatever Aspect
   technique       true: only an ability its user activates, not a plain weapon attack
   slows           whether the technique itself reduces Speed by a number of feet
   modified_by     the technique was used with one of these modifiers (a Modulation)
@@ -52,7 +52,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   carries         the technique in flight (or the one whose effect ended) has an effect of one of these kinds ("teleport", "invisible", "transformation"), "buff": a benefit for its own side, "defense": one that protects it,
                   or "cure": the end of a condition
   critical        true: the actor's last attack roll was a critical hit
-  types           damage types
+  types           damage types: of the damage, or where the event deals none (a failed save) those its ability deals
   type_state      "adapted" or "not adapted": the owner is (not) in its state for the event's own damage type or condition ("adapted_fire")
   against         what the save was against, or what a technique can bring (condition names, "forced_movement", "damage:cold", its
                   Aspect); abilities: STR, DEX, ...
@@ -95,7 +95,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
                   near_ally (an ally of the owner is within 5 feet of it), held (the owner is grappling it), grappling (it is grappling somebody),
-                  in_line (beside another of the owner's team; "in_line 10": within 10 feet), beside_object (something stands beside it), hemmed (within the melee reach of two of them),
+                  in_line (beside another of the owner's team; "in_line 10": within 10 feet), beside_object (something stands beside it), beside_wall (a face it could hold is in reach), hemmed (within the melee reach of two of them),
                   marked (it bears a mark the owner placed), "marked <mark>" (it bears the owner's mark of this name), "marked 2 <mark>" (that many), "bears <mark>" (anybody's),
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
                   pillar or larger creature), "inside <area>" / "near <area>" (in, or in or beside, an area
@@ -984,6 +984,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return bool(found(engine, who, {"select": "beneficial"}))
     if state == "temp_hp":
         return who.temporary_hp > 0
+    if state.startswith("paid "):  # the technique it is using cost it some of that pool
+        from .paid_relocation import paid
+
+        return state[5:] in paid(engine, who)
     if state == "spent":  # it has no Cultivation Points left
         from .roll_modifiers import cp_pool
 
@@ -1249,6 +1253,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("crowded "):  # "crowded 10": another enemy of the owner stands within that many feet of it
         return any(other.active and other is not who and other.team_id != owner.team_id and engine._distance_actor_to_actor(other, who) <= int(state[8:])
                    for other in engine.state.actors.values())
+    if state == "beside_wall":  # "within reach of a solid surface": a face it could hold (combat/roof_movement.faces)
+        from .roof_movement import faces
+
+        return bool(faces(engine, who, who.position, include_virtual=False))
     if state == "beside_object":
         return any(not thing.destroyed and engine._distance_actor_to_cell(who, thing.position) <= 5 for thing in engine.state.objects.values())
     if state == "in_line" or state.startswith("in_line "):  # "in_line 10": within that many feet
@@ -1526,12 +1534,14 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "aspects", "with", "without", "paid", "technique", "modified_by", "tagged", "opened")) or line.get("powered") is False:
         from .action_availability import is_opened
+        from .chosen_system import system_of
         from .factory_compiler import with_aspect_weapon
         from .source_expressions import is_path_or_subpath_feature
         from .typed_reactions import _aspect, _source_attack_kinds, _typed
 
         typed = event.get("typed") or _typed(engine, event.get("via") or event.get("source_id"))  # via: the action that delivered a named rider
         aspect = typed.get("aspect") or _aspect(event.get("source_id"))
+        ability = str(event.get("source_id")).removeprefix("passive:").split("+")[0]
         # A power that strikes with a weapon in hand counts as an attack with that weapon.
         arm = _typed(engine, getattr(engine, "_struck_with", {}).get(event.get("source_id"))) or typed
         attack = WEAPON_ATTACKS & _source_attack_kinds(arm)
@@ -1540,10 +1550,11 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         if line.get("dealt_aspects") and _typed(engine, event.get("dealt_by")).get("aspect") not in line["dealt_aspects"]:  # the aspect of what dealt the damage
             return False
         if line.get("weapon") and not attack \
-                or line.get("aspects") and not (aspect and line["aspects"] == ["any"] or aspect in line["aspects"] or any(with_aspect_weapon(typed, own) for own in line["aspects"])) \
+                or line.get("aspects") and not (aspect and line["aspects"] == ["any"] or aspect in line["aspects"]
+                                             or system_of(str(typed.get("source") or ability)) in line["aspects"] or any(with_aspect_weapon(typed, own) for own in line["aspects"])) \
                 or line.get("with") and not suits(event.get("strike") or (_blow(engine, event["struck_with"]) if event.get("struck_with") else arm), set(line["with"])) \
                 or line.get("without") and (weapon_words(event.get("strike") or arm) | attack) & set(line["without"]) \
-                or line.get("of") and not (_names(typed) | {str(event.get("source_id")).removeprefix("passive:").split("+")[0]}
+                or line.get("of") and not (_names(typed) | _names(arm) | {ability}
                                             | {"path_feature" if is_path_or_subpath_feature(event.get("source_id")) else None}) & set(line["of"]) \
                 or line.get("modified_by") and (typed.get("modifier") or {}).get("id") not in line["modified_by"] \
                 or line.get("powered") is not None and line["powered"] != bool(typed.get("qi_powered") or _costs_cp(engine, event)) \
@@ -1698,8 +1709,12 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
 
         if can_see(engine, subject, actor) and not false_images(engine, subject, actor):
             return False
-    if line.get("types") and str(event.get("damage_type") or "").lower() not in line["types"]:
-        return False
+    if line.get("types"):
+        from .typed_reactions import _technique_types, _typed
+
+        if not {str(event["damage_type"]).lower()} & {*line["types"]} if event.get("damage_type") else \
+                not {*_technique_types(_typed(engine, event.get("source_id")))} & {*line["types"]}:
+            return False
     if line.get("type_state"):
         no, name = ("not ", line["type_state"][4:]) if line["type_state"].startswith("not ") else ("", line["type_state"])
         if not _in_state(engine, owner, owner, f"{no}{name}_{event.get('damage_type') or event.get('condition')}".lower()):

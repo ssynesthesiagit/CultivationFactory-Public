@@ -1188,7 +1188,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -1245,7 +1245,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "otherwise": [
@@ -1265,7 +1265,7 @@
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "duration": "until_start_of_next_turn"
+           "duration": "until_start_of_its_next_turn"
           }
          ]
         }
@@ -1287,7 +1287,7 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         },
         {
          "type": "disadvantage",
@@ -1296,14 +1296,14 @@
           "kind": "concentration",
           "next": true
          },
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ],
        "on_success": [
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }
@@ -1349,7 +1349,7 @@
          "type": "condition",
          "condition": "no_opportunity_attacks",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }

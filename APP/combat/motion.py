@@ -227,6 +227,7 @@ def speed_adjustment(engine: Any, actor: Any, *, replacing_source: str | None = 
         feet = grouped_speed_penalty(engine, actor, condition)
         if feet:
             penalties[group] = max(penalties.get(group, 0), feet)
+    delta -= 5 * (typed_executor.counted_level(actor) - typed_executor.level(actor))  # its own levels stand in "speed_delta"
     return delta - sum(penalties.values())
 
 

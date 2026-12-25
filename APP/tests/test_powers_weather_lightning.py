@@ -70,7 +70,7 @@ def test_upgrades_change_reach_area_or_economy():
             (W + "core_stormlord_arts#core_weather_field", GATHER, 15, "Gather Weather: Rain", "area", 60),
             (NASCENT + "nascent_weather_mandate", GATHER, 17, "Gather Weather: Rain", "area", 120),
             (W + "scent_of_coming_rain_sky_bound_range_weather_cut", SHROUD, 10, "Cloud Shroud: Cold", "range_ft", 180),
-            (SPARK, LASH, 10, "Lightning Lash: Flash + Spark Lattice Preservation & Spark-Instrument Method", "range_ft", 90),
+            (SPARK, LASH, 10, "Lightning Lash + Spark Lattice Preservation & Spark-Instrument Method", "range_ft", 90),
             (SPARK, PALM, 10, "Thunderclap Palm", "range_ft", 15),  # the 90 feet is Lash's alone
     ]:
         row = compiled([base, ability], cl, label)
@@ -170,12 +170,11 @@ def test_rider_on_my_hit():
     """What rides my hit, what it pays, and what the foe (or a second foe) takes."""
     pb = 4
     for ability, ids, button, held, other, left, condition in [
-            (LASH, [LASH, CHARGE], "Lightning Lash: Jolt", 1, pb, 0, None),            # Arc spends a Charge
-            (LASH, [LASH, CHARGE], "Lightning Lash: Jolt", 0, 0, 0, None),             # and does nothing without one
+            (LASH, [LASH, CHARGE], "Lightning Lash", 1, pb, 1, None),                  # gains a Charge, Arc spends one
             ("TAL_LIGHTNING_ELECTRIC_FIST_METHOD", [LASH, "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"],
              "Unarmed Strike + Electric Fist Method: Gain 1 Charge", 1, pb, 1, None),
             (CONTROL + "meridian_stopping_spark", [LASH, CONTROL + "meridian_stopping_spark"],
-             "Lightning Lash: Jolt + Meridian", 0, 0, 0, "reaction_denied"),
+             "Lightning Lash + Meridian", 0, pb, 0, "reaction_denied"),
     ]:
         f = Fight(ids, cl=10, qi=10)
         second_foe(f)
@@ -188,7 +187,7 @@ def test_rider_on_my_hit():
     f = Fight([LASH, heart], cl=15, qi=15)
     f.me.resources[SPARKS] = 3
     n = len(f.e.events)
-    press(f, "Lightning Lash: Jolt + Storm-Heart", FOE, (18,) + (5,) * 12)
+    press(f, "Lightning Lash + Storm-Heart", FOE, (18,) + (5,) * 12)
     assert f.me.resources[SPARKS] == 0 and any("6d8" in str(e.payload.get("expression")) for e in f.e.events[n:]), heart
 
 
@@ -223,7 +222,7 @@ def test_circuit_adds_its_own_charge_damage():
         lost = []
         for _ in range(2):
             hp = f.foe.current_hp
-            press(f, "Lightning Lash: Jolt", FOE, (18, 5, 5, 5))
+            press(f, "Lightning Lash", FOE, (18, 5, 5, 5))
             lost.append(hp - f.foe.current_hp)
         return lost
     plain, edge = two_lashes("Gather Charge: Charge Yourself"), two_lashes("Gather Charge: Charge Yourself: Edge Circuit")

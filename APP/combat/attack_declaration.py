@@ -206,27 +206,39 @@ def answerable(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any], r
 
 def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
     """The attack that hit its user strikes this creature instead, with the same roll, if it could have been aimed at it.
-    ``range_ft``: a foe of the user's choice this near the user, whoever attacked it among them, and ``then`` befalls it; ``sure``: it hits."""
+    ``range_ft``: a foe of the user's choice this near the user ("attack": as far as the attack itself carries), whoever attacked it among
+    them, and ``then`` befalls it; ``sure``: it hits.
+    ``swap``: it hit an ally instead: the user changes places with that ally and becomes the attack's target."""
     engine, spec = ctx.engine, ctx.typed["triggering_attack_spec"]
     attacker = engine.state.actors[ctx.typed["triggering_source_id"]]
     if spec.get("turned"):
         return
-    if effect.get("range_ft"):
+    hit = ctx.actor
+    if effect.get("swap"):
+        from .effect_kinds import swap_places
+
+        hit, stood = engine.state.actors[ctx.typed["protects"]], ctx.actor.position
+        swap_places(replace(ctx, target=hit, targets=[hit]), {"applies_to": "target"})
+        if ctx.actor.position == stood:
+            return  # one of the two spaces cannot hold the one who would take it
+        ctx = replace(ctx, target=ctx.actor, targets=[ctx.actor])
+    if feet := effect.get("range_ft"):
         from .needle import CHOICE, ask, checkpoint_id
 
+        feet = spec.get("range_ft") if feet == "attack" else feet
         foes = {attacker.entity_id: attacker, **{foe.entity_id: foe for foe in engine.state.actors.values()
-                                                 if foe.team_id != ctx.actor.team_id and legal_target(engine, ctx.actor, foe, effect["range_ft"])}}
+                                                 if foe.team_id != ctx.actor.team_id and legal_target(engine, ctx.actor, foe, feet)}}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_hit", list(foes),
                      labels={key: foe.display_name for key, foe in foes.items()}, name=ctx.action.display_name,
                      prompt=f"{ctx.action.display_name}: choose who the attack strikes instead.") if len(foes) > 1 else []
         target = foes[(picked or [attacker.entity_id])[0]]
         ctx = replace(ctx, target=target, targets=[target])
-    elif not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):
-        return
-    engine._typed_negated = {*engine._typed_negated, (attacker.entity_id, ctx.actor.entity_id)}
+    elif not effect.get("swap") and not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):
+        return  # (after a swap the user stands where the attack already reached)
+    engine._typed_negated = {*engine._typed_negated, (attacker.entity_id, hit.entity_id)}
     spec["turned_on"] = {**effect, "foes": [ctx.target.entity_id]}
     engine._append_event("ATTACK_RETARGETED", ctx.source, actor_id=attacker.entity_id, target_ids=(ctx.target.entity_id,),
-        payload={"original_target_id": ctx.actor.entity_id, "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})
+        payload={"original_target_id": hit.entity_id, "attack_source_id": spec.get("source_definition_id"), "cover_bonus": 0})
     if effect.get("then"):
         from .typed_executor import run_effects
 

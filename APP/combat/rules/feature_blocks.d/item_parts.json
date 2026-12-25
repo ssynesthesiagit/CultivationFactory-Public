@@ -1472,25 +1472,7 @@
    "resource": "calamity_charge",
    "max": 3,
    "per": "turn",
-   "on": [
-    {
-     "event": "own_save_succeeded",
-     "where": {
-      "against": [
-       "damage:acid",
-       "damage:cold",
-       "damage:fire",
-       "damage:lightning",
-       "damage:poison",
-       "damage:thunder",
-       "damage:force",
-       "damage:necrotic",
-       "damage:psychic",
-       "damage:radiant"
-      ]
-     }
-    }
-   ],
+   "on": [],
    "keeps_compiling": true
   },
   "tianxia.treasure.enchantment.cloud_riding_inscription": {
@@ -1500,6 +1482,15 @@
      "kind": "speed_bonus",
      "ft": 5
     }
+   ]
+  },
+  "tianxia.treasure.material.moon_silver": {
+   "block": "attack_mode_removal",
+   "with": [
+    "$item"
+   ],
+   "remove": [
+    "DISADVANTAGE:dark"
    ]
   },
   "tianxia.treasure.enchantment.pursuing_star_inscription": {

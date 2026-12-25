@@ -33,8 +33,8 @@ def act(f, name, target=None):
 def test_upgraded_reaction_reaches_an_ally_15_ft_away(extra, used):
     f = Fight(["TAL_SHIELD_COVER_ALLY", *extra], kit=SHIELD)
     f.ally.position = f.ally.position.model_copy(update={"y": 9})
-    typed_reactions.on_attacked(f.e, f.foe, f.ally, {"attack_bonus": 5, "reach_ft": 30})
-    assert (not f.me.reaction_available, any(m.value == 2 for m in f.ally.modifiers.values())) == (used, used)
+    gained = typed_reactions.on_attack_rolled(f.e, f.foe, f.ally, {"attack_bonus": 5, "reach_ft": 30}, None, (15, 10, 14))
+    assert (not f.me.reaction_available, gained) == (used, 2 if used else 0)
 
 
 @pytest.mark.parametrize("ability, name, before, after", [

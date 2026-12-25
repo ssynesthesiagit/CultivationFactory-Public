@@ -47,7 +47,12 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
+   "target": {
+    "kind": "self",
+    "requires_state": [
+     "with 5280 spirit"
+    ]
+   },
    "text_sha256": "1dccfdc99e5d40cf1844eea7245d1361a15def4fd48b212e5284d363457b660b",
    "automation_coverage": "FULL"
   },

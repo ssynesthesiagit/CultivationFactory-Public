@@ -633,7 +633,7 @@
         {
          "type": "speed",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
+         "duration": "until_start_of_its_next_turn",
          "becomes": 0
         }
        ],
@@ -646,7 +646,7 @@
          "type": "speed",
          "applies_to": "target",
          "amount": -10,
-         "duration": "until_start_of_next_turn"
+         "duration": "until_start_of_its_next_turn"
         }
        ]
       }

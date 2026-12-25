@@ -1,6 +1,7 @@
 """Body Refining: the shared engine rules its features were built on, one test per rule."""
 
 from combat.factory_compiler import compile_character
+from combat.movement_paths import resolve as force_path
 from combat.paid_relocation import activation, transaction
 from combat.typed_executor import level
 from combat.typed_reactions import on_event, on_forced_movement
@@ -92,6 +93,20 @@ def test_a_state_carries_what_it_grants():
             fight.e.typed_bundle_documents = [*(b for b in fight.e.typed_bundle_documents if b.get("actor_id") != FOE),
                                               {"actor_id": FOE, "cl": level}]
             assert on_forced_movement(fight.e, fight.me, fight.foe, 10) == moved, (cl, level)
+
+
+def test_an_answer_to_being_moved_waits_until_the_move_is_over():
+    """Rebounding Assault: pushed away first, then back beside whoever pushed and one blow."""
+    fight = Fight(["tianxia.subpath.body.returning_heaven_momentum_body.feature.rebounding_assault"], cl=10)
+    price = fight.e.typed_reaction_rows[ME][0]["costs"][0]["resource_id"]
+    fight.me.resource_maximums = {**fight.me.resource_maximums, price: 2}
+    fight.me.resources = {**fight.me.resources, price: 2}
+    start, before = fight.me.position, len(fight.e.events)
+    pushed = [start.model_copy(update={"x": start.x - step}) for step in (0, 1, 2)]
+    force_path(fight.e, fight.me, pushed, "test:push", kind="forced", source_actor_id=FOE)
+    done = [x for x in fight.e.events[before:] if x.event_type in ("MOVEMENT_COMMITTED", "RESOURCE_SPENT", "ATTACK_ROLLED")]
+    assert [x.event_type for x in done[:4]] == ["MOVEMENT_COMMITTED", "RESOURCE_SPENT", "MOVEMENT_COMMITTED", "ATTACK_ROLLED"]
+    assert done[0].payload["destination"]["x"] == start.x - 2
 
 
 def test_a_melee_hit_row_spends_its_pulse():

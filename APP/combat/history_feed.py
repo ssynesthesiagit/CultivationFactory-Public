@@ -817,7 +817,7 @@ def format_history_feed(
             kind = "saving throw" if reason.startswith("SAVE:") else "attack roll" if reason.startswith("ATTACK:") else "ability check" if reason.startswith("CHECK:") else "d20 roll"
             operation = payload.get("operation")
             change = "turned {} into a success" if operation == "succeed" else {
-                "reroll": "rerolled", "replace": "replaced", "set": "replaced the die of", "bonus": "added a bonus to"}.get(operation, "changed") + " {}"
+                "reroll": "rerolled", "replace": "replaced", "set": "replaced the die of", "bonus": "added a bonus to", "penalty": "took a die off"}.get(operation, "changed") + " {}"
             # The ability belongs to the creature that used it, which is not the one
             # whose roll was rewritten when an ally rerolls another's save. The
             # recorded user is the owner; without it the roll's own creature is named.

@@ -2023,14 +2023,6 @@
        10
       ]
      ]
-    },
-    {
-     "type": "movement",
-     "applies_to": "self",
-     "distance_ft": 10,
-     "no_opportunity_attacks": true,
-     "only_if_miss": true,
-     "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:134"
     }
    ],
    "activation": {
@@ -2052,7 +2044,35 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL"
+   "automation_coverage": "FULL",
+   "answers": [
+    {
+     "activation": {
+      "modifies": null,
+      "trigger": null,
+      "trigger_reading": {
+       "kind": "missed",
+       "where": {
+        "answered_with": [
+         "tianxia.talent.air.cloud_sleeve_guard_guard"
+        ]
+       }
+      },
+      "economy": "no_action"
+     },
+     "free": true,
+     "cost": [],
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true,
+       "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:134"
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.air.sky_cleaving_pressure_invisible_blade_vector_cutting#invisible_blade_current": {
    "text_sha256": "aa13e81da8b7165c64663142b376a0c5f66a313663f9adc2b585c8ee7f3b9c5b",

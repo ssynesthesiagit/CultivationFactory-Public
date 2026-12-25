@@ -17656,7 +17656,7 @@
          "type": "reaction_denied",
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_next_turn"
+          "kind": "until_start_of_its_next_turn"
          }
         },
         {
@@ -25010,7 +25010,8 @@
       "kind": "enters_range",
       "range_ft": 5,
       "requires_mark": "Handspan Subject",
-      "self_only": true
+      "self_only": true,
+      "at_step": true
      },
      {
       "kind": "leaves_reach",
@@ -26890,7 +26891,12 @@
       "feet": 120
      },
      "cost": null,
-     "once_group": "no_distance"
+     "once_group": "no_distance",
+     "target": {
+      "kind": "enemy",
+      "text": "A creature in the field that is Far",
+      "requires_state": "far_constellation"
+     }
     },
     {
      "name": "No Distance: weapon attack",
@@ -26908,7 +26914,8 @@
          "applies_to": "target"
         }
        ],
-       "applies_to": "target"
+       "applies_to": "target",
+       "range_ft": 120
       }
      ],
      "duration": {
@@ -26921,7 +26928,12 @@
       "feet": 120
      },
      "cost": null,
-     "once_group": "no_distance"
+     "once_group": "no_distance",
+     "target": {
+      "kind": "enemy",
+      "text": "A creature in the field that is Far",
+      "requires_state": "far_constellation"
+     }
     },
     {
      "name": "No Distance: a Spirit Awakening technique",
@@ -26938,7 +26950,8 @@
      },
      "target": {
       "kind": "enemy",
-      "text": "A creature in the field that is Far"
+      "text": "A creature in the field that is Far",
+      "requires_state": "far_constellation"
      },
      "effects": [
       {
@@ -30777,6 +30790,11 @@
          "option": "Opened Spirit",
          "menu": "spiritual_pressure"
         }
+       ],
+       "only_kind": [
+        "spirit",
+        "ghost",
+        "undead"
        ]
       }
      ],
@@ -30796,18 +30814,7 @@
       "feet": 60
      },
      "target": {
-      "text": "A spirit, ghost, hosted entity or incorporeal undead",
-      "creature_types_any": [
-       [
-        "spirit"
-       ],
-       [
-        "ghost"
-       ],
-       [
-        "undead"
-       ]
-      ]
+      "text": "A spirit, ghost, hosted entity or incorporeal undead"
      },
      "state": "gut_circle"
     }
@@ -31310,6 +31317,11 @@
          ],
          "disadvantage_if_marked": "Resonance"
         }
+       ],
+       "only_kind": [
+        "spirit",
+        "ghost",
+        "undead"
        ]
       },
       {
@@ -31726,22 +31738,16 @@
           }
          ]
         }
+       ],
+       "only_kind": [
+        "spirit",
+        "ghost",
+        "undead"
        ]
       }
      ],
      "target": {
-      "text": "A spirit, ghost, incorporeal undead or possessing entity",
-      "creature_types_any": [
-       [
-        "spirit"
-       ],
-       [
-        "ghost"
-       ],
-       [
-        "undead"
-       ]
-      ]
+      "text": "A spirit, ghost, incorporeal undead or possessing entity"
      }
     },
     {

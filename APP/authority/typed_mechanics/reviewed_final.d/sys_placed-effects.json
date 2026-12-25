@@ -2284,12 +2284,13 @@
     {
      "type": "on_event",
      "event": "attacked",
-     "by": "self",
-     "while": "false_death",
+     "by": "team",
+     "actor": "false_death",
+     "to": "actor",
      "effects": [
       {
        "type": "remove_condition",
-       "applies_to": "self",
+       "applies_to": "target",
        "condition": "invisible"
       },
       {
@@ -2297,7 +2298,7 @@
        "name": "false_death_over",
        "label": "Flower of False Death: you attacked and are seen again",
        "duration": "turn",
-       "applies_to": "self",
+       "applies_to": "target",
        "ends": [
         "false_death"
        ]
@@ -3849,7 +3850,8 @@
           }
          ]
         }
-       ]
+       ],
+       "applies_to": "self"
       }
      ]
     },
@@ -4050,7 +4052,8 @@
           }
          ]
         }
-       ]
+       ],
+       "applies_to": "self"
       }
      ],
      "range": {

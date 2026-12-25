@@ -37,7 +37,10 @@
    "double": true,
    "double_for": [
     "unattended",
-    "structure"
+    "structure",
+    "temporary_barrier",
+    "cart",
+    "formation_anchor"
    ],
    "covers": [
     "vehicles, structures, and Formation Anchors take double damage."

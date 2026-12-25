@@ -6253,10 +6253,10 @@ def test_cover_ally_ac_bonus_scales_at_cl11_in_play():
         engine = _move_engine()
         giver, ally = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE]
         ctx = _move_context(engine, giver, ally)
-        ctx.typed["numbers"] = {"cl": cl}
-        before = engine._ac_modifier(ally)
+        attack = {}
+        ctx.typed.update(numbers={"cl": cl}, triggering_attack_spec=attack)
         typed_executor.run_effects(ctx, [row])
-        assert engine._ac_modifier(ally) - before == want, cl
+        assert attack["attack_only_ac"] == [(FOE, ctx.source, want)], cl
 
 
 def test_retyped_jester_end_scene_rows():

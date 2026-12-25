@@ -190,7 +190,7 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None)
             if cell != actor.position and cost * drag <= feet and path_allowed(engine, actor, path, bar=bar)}
 
 
-def candidates(engine, actor, feet, intent, source, *, native=False, native_modes=False):
+def candidates(engine, actor, feet, intent, source, *, native=False, native_modes=False, mode=None):
     """Legal separate-budget routes as offered candidates, each stamped with the grant that built it.
 
     ``metadata['movement_allowance_ft']`` is the grant's own budget, so a whole-route rule consulted for a
@@ -217,9 +217,9 @@ def candidates(engine, actor, feet, intent, source, *, native=False, native_mode
             out[candidate.candidate_id] = candidate
         return out
     spatial = _spatial(engine, actor)
-    preferred = routes(engine, actor, feet)
+    preferred = routes(engine, actor, feet, mode=mode)
     alternatives = []
-    if native_modes:
+    if native_modes and mode is None:
         from .movement_routes import merge_modes, native_selector, traversal_routes
         from .read_queries import read_frame
         from .voluntary_movement import approach_bar, path_allowed
@@ -234,17 +234,17 @@ def candidates(engine, actor, feet, intent, source, *, native=False, native_mode
 
     out = {}
     for alternative, offered in ((False, preferred.items()), (True, alternatives)):
-        for cell, (path, cost, mode) in offered:
+        for cell, (path, cost, way) in offered:
             altitude = spatial or (native_modes and bool(cell.z))
             suffix = f'{cell.x},{cell.y},{cell.z}' if altitude else f'{cell.x},{cell.y}'
-            key = f'route:{suffix}:{mode}' if alternative else f'step:{suffix}'
-            out[key] = LegalCandidate(candidate_id=f'grant:{suffix}' + (f':{mode}' if alternative else ''),
+            key = f'route:{suffix}:{way}' if alternative else f'step:{suffix}'
+            out[key] = LegalCandidate(candidate_id=f'grant:{suffix}' + (f':{way}' if alternative else ''),
                 decision_id=intent.decision_id, state_version=intent.state_version, kind='MOVE',
                 actor_id=actor.entity_id, source_definition_id=source,
                 display_name=f'Move to {cell.z * 5} ft. altitude' if altitude else 'Step',
                 destination=cell, canonical_path=tuple(path), movement_cost_ft=cost,
                 metadata={'movement_allowance_ft': feet,
-                          **({'movement_mode': mode} if native_modes or spatial else {})})
+                          **({'movement_mode': way} if native_modes or spatial else {})})
     return out
 
 
@@ -948,9 +948,12 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
                 movement_distance_ft(engine, actor, printed, ctx.numbers))
     if row.get('after_bite_ft') and ctx.target is not None and ctx.damage_cache.get('_rider_bite_consumed') == ctx.target.entity_id:
         feet = int(row['after_bite_ft'])
-    if not isinstance(printed, str):  # extra movement cannot override effective Speed; "2*speed" already counts it
+    if not isinstance(printed, str) and row.get('mode') != 'fly':  # extra movement cannot override effective Speed; "2*speed" already counts it
         feet = min(max(0, feet), engine._effective_speed(actor))
     if feet < engine.grid.square_size_ft:
+        return
+    if row.get('straight_up'):
+        _vault(ctx, row, intent, feet)
         return
     # A step too short to drag anyone (each foot would cost 1 extra) is taken alone: a grappler may let go at any time
     # (2024): it is not dragged, and a hold the step leaves out of reach ends (moved_out_of_reach).
@@ -966,16 +969,46 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
     _take_step(ctx, row, intent, feet)
 
 
+def _vault(ctx: Any, row: dict[str, Any], intent: Any, feet: int) -> None:
+    """A leap straight up ("straight_up"): onto a place to stand one square over and up to ``feet`` higher."""
+    from . import needle
+    from .falling import can_stand
+
+    engine, actor = ctx.engine, ctx.actor
+    here, footprint, occupied = actor.position, engine._footprint(actor), engine._occupied_volumes_except(actor.entity_id)
+    spots = [at for up in range(1, feet // engine.grid.square_size_ft + 1) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+             if engine.grid.volume_legal(at := here.model_copy(update={'x': here.x + dx, 'y': here.y + dy, 'z': here.z + up}),
+                                         footprint=footprint, occupied_cells=occupied) and can_stand(engine, actor, at)]
+    if not spots:
+        return
+    stay = needle.cell_id(here)
+    options = {needle.cell_id(at): at for at in spots}
+    labels = {stay: 'Stay where you are', **{key: f'Up to {at.x},{at.y} at {at.z * 5} feet altitude' for key, at in options.items()}}
+    name = row.get('label') or ctx.action.display_name
+    chosen = needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
+        'choice:needle.rider_step', list(labels), labels=labels, preferred=[stay], allow_decline=True,
+        prompt=f'{name}: {actor.display_name} may vault up to {feet} feet straight up. No movement is spent and no Opportunity Attack is provoked.',
+        name=name, positions=options)
+    if chosen and chosen[0] in options:
+        actor.position = options[chosen[0]]
+        engine._append_event('MOVEMENT_COMMITTED', ctx.source, actor_id=actor.entity_id,
+                             payload={'destination': actor.position.model_dump(mode='json'), 'cost_ft': 0,
+                                      'path': [here.model_dump(mode='json'), actor.position.model_dump(mode='json')]})
+
+
 def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str = '') -> None:
     """Offer the squares this granted step can reach and move to the one chosen."""
     from .action_legality import vetoed
-    from . import needle
+    from . import falling, flight, needle
 
     engine, actor = ctx.engine, ctx.actor
     smooth = actor.turn_flags.get('ignore_difficult_ft')
     if row.get('ignore_difficult_terrain'):
         actor.turn_flags['ignore_difficult_ft'] = feet
-    routes = candidates(engine, actor, feet, intent, ctx.source, native_modes=True)
+    aloft = row.get('mode') == 'fly'  # through open air on the grant's own power: it lands on something, unless it can fly
+    routes = candidates(engine, actor, feet, intent, ctx.source, native_modes=True, mode='impulse' if aloft else None)
+    if aloft and not flight.profile(engine, actor).speed_ft:
+        routes = {key: c for key, c in routes.items() if falling.supported(engine, actor, c.destination)}
     options = {key.replace('step:', 'cell:', 1): c for key, c in routes.items()
                if c.destination != actor.position and not vetoed(engine, actor, c, None)}
     if row.get('beside_area'):  # it ends next to the area this activation laid
@@ -1002,7 +1035,7 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     labels = {stay: f'Stay where you are at {actor.position.z * 5} feet altitude; no movement'}
     for key, candidate in options.items():
         position = candidate.destination
-        mode = str(candidate.metadata.get('movement_mode') or 'walk').capitalize()
+        mode = 'Leap' if aloft else str(candidate.metadata.get('movement_mode') or 'walk').capitalize()
         labels[key] = (f'{mode} to {position.x},{position.y} at {position.z * 5} feet altitude '
                        f'({candidate.movement_cost_ft} feet of movement)')
     # What set the step off, in rules words: a Reaction names the action that triggered it instead of

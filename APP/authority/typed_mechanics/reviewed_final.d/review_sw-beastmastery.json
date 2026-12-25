@@ -196,19 +196,19 @@
          "kind": "check",
          "next": false,
          "abilities": [],
-         "against": [
-          "grappled",
-          "paralyzed",
-          "petrified",
-          "prone",
-          "restrained",
-          "stunned"
-         ],
          "checks": [
-          "athletics",
-          "acrobatics"
+          "ALL"
          ]
-        }
+        },
+        "hazards": [
+         "grappled",
+         "paralyzed",
+         "petrified",
+         "prone",
+         "restrained",
+         "stunned"
+        ],
+        "on": "checks against Grappled, Paralyzed, Petrified, being knocked Prone, Restrained, Stunned"
        }
       ]
      }
@@ -493,19 +493,19 @@
          "kind": "check",
          "next": false,
          "abilities": [],
-         "against": [
-          "grappled",
-          "paralyzed",
-          "petrified",
-          "prone",
-          "restrained",
-          "stunned"
-         ],
          "checks": [
-          "athletics",
-          "acrobatics"
+          "ALL"
          ]
-        }
+        },
+        "hazards": [
+         "grappled",
+         "paralyzed",
+         "petrified",
+         "prone",
+         "restrained",
+         "stunned"
+        ],
+        "on": "checks against Grappled, Paralyzed, Petrified, being knocked Prone, Restrained, Stunned"
        }
       ]
      }
