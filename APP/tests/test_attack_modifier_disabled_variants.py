@@ -71,15 +71,14 @@ def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_
 
     # Built-in AI keeps the documented legacy variants despite the saved off
     # preferences. A model pilot on a human seat uses the human gate above.
-    for auto_mode in ("LOCAL_AUTO", "API_AUTO"):
-        combat.set_controller_mode(mid, actor_id=LEFT, controller_mode=auto_mode)
-        engine = reload(combat, mid)
-        with placement_query():
-            candidates = engine.legal_candidates()
-        ai = {json.dumps(c.model_dump(mode="json", exclude={
-            "candidate_id", "decision_id", "state_version", "metadata"}), sort_keys=True)
-              for c in candidates}
-        assert {row for row in on if json.loads(row)["source_definition_id"] in variants} <= ai
+    combat.set_controller_mode(mid, actor_id=LEFT, controller_mode="LOCAL_AUTO")
+    engine = reload(combat, mid)
+    with placement_query():
+        candidates = engine.legal_candidates()
+    ai = {json.dumps(c.model_dump(mode="json", exclude={
+        "candidate_id", "decision_id", "state_version", "metadata"}), sort_keys=True)
+          for c in candidates}
+    assert {row for row in on if json.loads(row)["source_definition_id"] in variants} <= ai
 
 
 def fixture(*, modifiers=("one", "two"), controls=("one", "two"), saved=(), mode="MANUAL", legacy=False, owner_id=None):

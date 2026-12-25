@@ -145,7 +145,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
     menuReadFor: () => ({}), readTableState: async () => { throw new Error("test stops after replacing the fight"); }, openLobby() {},
   };
   runInNewContext("let refreshSequence = 0; let seatReadSequence = 0;", context);
-  for (const name of ["answersHere", "waitingFor", "otherQuestion", "refuseCoveredView", "closeChoice", "invalidateTargeting", "reconcileOptionDraft", "menuHere", "render", "closeLoadedFight", "handleUnavailableFight", "loadMatch", "actOnce", "pendingChoiceText", "refusalFor", "draftOptionRows", "chooseLocalOption", "runButton", "useGroup",
+  for (const name of ["answersHere", "waitingFor", "otherQuestion", "refuseCoveredView", "closeChoice", "invalidateTargeting", "reconcileOptionDraft", "menuHere", "render", "closeLoadedFight", "handleUnavailableFight", "recallMarks", "loadMatch", "actOnce", "pendingChoiceText", "refusalFor", "draftOptionRows", "chooseLocalOption", "runButton", "useGroup",
                       "tokenIdsKey", "rememberedTokenIds", "targetChoiceAt", "takeTargetChoice",
                       "cancelTargeting", "pickTarget", "onCellClick", "broadcastActors"]) {
     runInNewContext(declaration(name), context);

@@ -211,7 +211,7 @@ const projectOf = id => (String(id).startsWith(FACTORY) ? String(id).slice(FACTO
 const teamIndex = actor => Number(actor?.team_index ?? 0);
 // Global manual control, independent of this screen's fighter binding. Models
 // submit through the engine's manual path but keep their own action controls.
-const isManualActor = actor => ["MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"].includes(actor?.controller) && !modelOwner(app.seatStatus, actor);
+const isManualActor = actor => ["MANUAL", "SUGGESTED"].includes(actor?.controller) && !modelOwner(app.seatStatus, actor);
 const automaticSlot = actor => actor && actor.active === false;
 // Whose eyes this screen sees through, whoever plays them. Fog and roofs share one resolver over the complete roster,
 // including inactive/off-map owners. Who may press a fighter's buttons is isManualActor and playsHere.
@@ -294,6 +294,13 @@ function reconcileViewerIdentity() {
   return changed;
 }
 
+// The blows struck before this page opened leave their marks once, as soon as somebody is there to see them.
+function recallMarks() {
+  if (!app.past || !currentViewer().ready) return;
+  board.recall(app.past);
+  app.past = null;
+}
+
 function applyViewerChange() {
   // Remove the prior view's pixels synchronously. State/event reads remain valid:
   // they always include perception and every render resolves the current binding.
@@ -308,6 +315,7 @@ function applyViewerChange() {
     // A committed animation can be ahead of the last state snapshot. Repaint the
     // displayed positions without asking render() to accept an older snapshot.
     renderTokens();
+    recallMarks();
     renderInspector();
     renderHighlights();
     renderActionBar();
@@ -453,6 +461,7 @@ async function loadMatch(matchId) {
   const fog = app.fog;
   app.selected.clear();
   app.explored = null;
+  app.past = null;
   app.mapKey = "";
   history.replaceState(null, "", tabletopUrl(matchId));
   $("#ttFeed").replaceChildren();
@@ -484,7 +493,8 @@ async function loadMatch(matchId) {
     const first = state.presentation.initiative_order?.map(actorById).filter(Boolean).map(actor => actor.display_name).join(", ");
     appendTableLine(`Fight started on ${state.presentation.battlefield.display_name}. Initiative: ${first || "—"}.`);
     appendFeed(everything.events);
-    board.recall(everything.events);
+    app.past = everything.events;
+    recallMarks();
     if (pickerSelection) openViewerPicker(pickerSelection);
     app.loadingMatch = null;
     // With nobody chosen yet the question waits: choosing fighters asks it (applyViewerChange).

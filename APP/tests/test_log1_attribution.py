@@ -15,7 +15,8 @@ def test_hit_riders_have_named_sources_after_table_reload(tmp_path, monkeypatch)
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED"]
     assert [e["source_definition_id"] for e in saves] == [
         "passive:tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"]
-    feed = boundary["feed"]
+    feed = format_history_feed(events, [], pre_state=None, post_state=boundary["state"], definition_names={},
+                               actor_names={key: actor["display_name"] for key, actor in boundary["state"]["actors"].items()})
     assert any("save against Nullifying Strike" in e["summary"] for e in feed)
     assert any("Second Ruin Form" in e["summary"] and "damage against" in e["summary"] for e in feed)
     assert not any("Not automated" in e["summary"] and "Second Ruin Form" in e["summary"] for e in feed)

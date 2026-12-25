@@ -69,7 +69,7 @@ APP/tests/test_choice_without_buttons.py	choice-less prompts never advertise una
 APP/tests/test_combat_battle_history.py	recorded history scrubbable read-only with rolled values	APP/combat/history_feed.py:format_history_feed
 APP/tests/test_combat_gate2b_kernel.py	core rolls, grid movement and candidate binding in engine	APP/combat/gate2_engine.py:execute_intent
 APP/tests/test_combat_gate3_persistence.py	saved fights replay, recover crashes, reload committed state	APP/combat/gate3_reducer.py:apply_events_in_place
-APP/tests/test_combat_gate5_1_correction.py	AI candidates stay enemy-only and deterministic in fights	APP/combat/gate5_service.py:ai_frame
+APP/tests/test_combat_gate5_1_correction.py	AI candidates stay enemy-only and deterministic in fights	APP/combat/gate4_context.py:build_decision_context
 APP/tests/test_compilation_authority_cache.py	cached character compile matches uncached compile exactly	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_concentration_modifiers.py	concentration modifiers end when concentration ends	APP/combat/gate2_engine.py:_end_concentration
 APP/tests/test_concsave1_attached_concentration.py	one concentration save per attacking hit combined damage	APP/combat/attached_concentration.py:attached_concentration_save

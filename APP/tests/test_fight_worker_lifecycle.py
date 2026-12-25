@@ -19,7 +19,7 @@ def router(tmp_path):
         directory = tmp_path / mid
         directory.mkdir()
         (directory / 'Manifest.json').write_text('{}')
-    return fight_router.FightRouter(None, None, None, lambda mid: tmp_path / mid)
+    return fight_router.FightRouter(None, None, lambda mid: tmp_path / mid)
 
 
 def request(router, mid, method='GET'):
@@ -76,7 +76,7 @@ def test_ready_worker_forwards_withheld_seat_completion_and_tolerates_stream_shu
         return 'front answer'
 
     seats = SimpleNamespace(registry=SimpleNamespace(load=lambda: {'seat': profile}), provider=provider)
-    router = fight_router.FightRouter(settings, None, seats, None)
+    router = fight_router.FightRouter(settings, seats, None)
     built = []
     build = fight_worker.build_seats
 

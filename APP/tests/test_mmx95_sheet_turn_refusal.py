@@ -130,7 +130,7 @@ def test_an_ai_controlled_fighter_is_the_only_thing_reported_as_a_turn(tmp_path)
     actor = menu["actor_id"]
     group = next(g for g in menu["actions"] if g["options"])
     combat._load_session(mid)  # a readable session before the mode flips
-    table.combat.set_controller_mode(mid, actor_id=actor, controller_mode="API_AUTO")
+    table.combat.set_controller_mode(mid, actor_id=actor, controller_mode="LOCAL_AUTO")
 
     with pytest.raises(TabletopError) as refused:
         table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
@@ -166,7 +166,7 @@ def test_the_four_refusals_are_four_different_sentences(tmp_path):
     seen.add(str(pending.value))
 
     actor = menu["actor_id"]
-    table.combat.set_controller_mode(mid, actor_id=actor, controller_mode="API_AUTO")
+    table.combat.set_controller_mode(mid, actor_id=actor, controller_mode="LOCAL_AUTO")
     with pytest.raises(TabletopError) as ai:
         table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0)
     assert ai.value.code == "TABLETOP_NOT_YOUR_TURN"

@@ -48,7 +48,7 @@ const ME = 'actor:mine', ALLY = 'actor:ally', FOE = 'actor:foe';
 const ACTORS = [
   {entity_id: ME, display_name: 'Mine', controller: 'MANUAL', team_index: 0, active: true, position: {x: 1, y: 1}, footprint: {width_cells: 1, height_cells: 1}},
   {entity_id: ALLY, display_name: 'Ally', controller: 'LOCAL_AUTO', team_index: 0, active: true, position: {x: 10, y: 3}, footprint: {width_cells: 1, height_cells: 1}},
-  {entity_id: FOE, display_name: 'Foe', controller: 'API_AUTO', team_index: 1, active: true, position: {x: 10, y: 1}, footprint: {width_cells: 1, height_cells: 1}},
+  {entity_id: FOE, display_name: 'Foe', controller: 'LOCAL_AUTO', team_index: 1, active: true, position: {x: 10, y: 1}, footprint: {width_cells: 1, height_cells: 1}},
 ];
 // The same yard with the foe played by a person instead of the AI: the Game Master took that fighter
 // over by hand. Explicit local identity now distinguishes it from yours.
@@ -216,7 +216,7 @@ test('a fresh view stays covered; an all-AI fight is seen through the chosen fig
   const unbound=table('own',{boundIds:null});
   assert.ok(unbound.visibility().every(value=>value === 0));
   assert.equal(unbound.isGMView(),false);
-  const ai=table('own',{roster:ACTORS.map(row=>({...row,controller:'API_AUTO'}))});
+  const ai=table('own',{roster:ACTORS.map(row=>({...row,controller:'LOCAL_AUTO'}))});
   assert.deepEqual([...ai.viewerIds()],[ME]);
   ai.selectGMView(); assert.equal(ai.visibility(),null);
 });

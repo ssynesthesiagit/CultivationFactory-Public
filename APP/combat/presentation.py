@@ -265,24 +265,14 @@ class BattlefieldGeometryProjection(StrictModel):
     mechanical_source_sha256: str
 
 
-class HistoricalBoundaryProjection(StrictModel):
-    boundary_index: int
-    record_sequence: int | None = None
-    transaction_id: str | None = None
-    step_label: str
-
-
 class CombatPresentationProjection(StrictModel):
     schema_name: Literal[PRESENTATION_SCHEMA] = Field(default=PRESENTATION_SCHEMA, alias="schema")
     match_id: str
     display_name: str
-    mode: Literal["LIVE", "HISTORY"]
     state_version: int
-    boundary: HistoricalBoundaryProjection | None = None
     round_number: int
     current_slot_index: int
     current_actor_id: str | None = None
-    paused: bool
     terminal: bool
     terminal_result: dict[str, Any] | None = None
     battlefield: BattlefieldGeometryProjection
@@ -290,7 +280,6 @@ class CombatPresentationProjection(StrictModel):
     actors: tuple[CombatSheetProjection, ...]
     initiative_order: tuple[str, ...]
     zones: tuple[dict[str, Any], ...]
-    feed: tuple[dict[str, Any], ...]
     findings: tuple[PresentationFinding, ...] = ()
 
     @model_validator(mode="after")
@@ -435,8 +424,6 @@ class CombatPresentationProjector:
     def _availability(
         definition: ActionDefinitionProjection,
         actor: dict[str, Any],
-        mode: Literal["LIVE", "HISTORY"],
-        paused: bool,
         current_actor_id: str | None,
         candidates: tuple[LegalCandidate, ...],
         candidate_index: dict | None = None,
@@ -452,11 +439,7 @@ class CombatPresentationProjector:
                 key=lambda row: row[0],
             ))
         reasons: list[str] = []
-        if mode == "HISTORY":
-            reasons.append("historical_mode")
-        elif paused:
-            reasons.append("match_paused")
-        elif not actor.get("active", False):
+        if not actor.get("active", False):
             reasons.append("actor_inactive")
         elif actor["entity_id"] != current_actor_id:
             reasons.append("not_current_actor")
@@ -499,10 +482,7 @@ class CombatPresentationProjector:
         metadata: dict[str, Any],
         state: dict[str, Any],
         catalog: dict[str, Any],
-        mode: Literal["LIVE", "HISTORY"],
         candidates: tuple[LegalCandidate, ...] = (),
-        feed: tuple[dict[str, Any], ...] = (),
-        boundary: dict[str, Any] | None = None,
         typed_actions: dict[str, Any] | None = None,
         include_actions: bool = True,
     ) -> CombatPresentationProjection:
@@ -693,8 +673,6 @@ class CombatPresentationProjector:
                 self._availability(
                     definition,
                     actor,
-                    mode,
-                    bool(metadata.get("paused")),
                     state.get("current_actor_id"),
                     candidates,
                     candidate_index,
@@ -793,24 +771,13 @@ class CombatPresentationProjector:
                 int(team_by_id.get(value, {}).get("team_index", 99)), value
             ))
         )
-        boundary_projection = None
-        if mode == "HISTORY" and boundary is not None:
-            boundary_projection = HistoricalBoundaryProjection(
-                boundary_index=int(boundary["boundary_index"]),
-                record_sequence=boundary.get("record_sequence"),
-                transaction_id=boundary.get("transaction_id"),
-                step_label=str(boundary.get("step_label") or f"Historical step {boundary['boundary_index']}"),
-            )
         return CombatPresentationProjection(
             match_id=match_id,
             display_name=str(metadata.get("display_name") or match_id),
-            mode=mode,
             state_version=int(state.get("state_version", 0)),
-            boundary=boundary_projection,
             round_number=int(state.get("round_number", 0)),
             current_slot_index=int(state.get("current_slot_index", 0)),
             current_actor_id=state.get("current_actor_id"),
-            paused=bool(metadata.get("paused")),
             terminal=state.get("terminal_result") is not None,
             terminal_result=state.get("terminal_result"),
             battlefield=geometry,
@@ -818,6 +785,5 @@ class CombatPresentationProjector:
             actors=tuple(actors),
             initiative_order=tuple(state.get("initiative_order") or []),
             zones=tuple(state.get("zones") or []),
-            feed=feed,
             findings=tuple(presentation_findings),
         )

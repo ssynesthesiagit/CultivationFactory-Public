@@ -1024,15 +1024,10 @@ class SeatRunner:
                 payload = {k: candidate.get(k) for k in ("candidate_id", "decision_id", "state_version",
                            "actor_id", "target_ids", "destination", "option_ids")}
             else:
-                metadata = self.table.combat._read_metadata(mid, session)
-                provider_pending = metadata.get("pending_provider_decision")
-                if provider_pending:
-                    payload = provider_pending["payload"]
-                else:
-                    from combat.gate4_context import build_decision_context
-                    policy, _ = self.table.combat.policies.for_actor(session.engine.state.current_actor_id)
-                    primary = build_decision_context(session.engine, policy, for_ai=True)
-                    payload = self.table.combat.controller.choose_primary_action(primary).intent.model_dump(mode="json")
+                from combat.gate4_context import build_decision_context
+                policy, _ = self.table.combat.policies.for_actor(session.engine.state.current_actor_id)
+                primary = build_decision_context(session.engine, policy, for_ai=True)
+                payload = self.table.combat.controller.choose_primary_action(primary).intent.model_dump(mode="json")
             preview = self.table.combat.preview(mid, payload, pending.get("reactions", []), controller_preview=automatic)
             raw = preview.get("reaction_context")
             if raw and any(raw.get(k) != v for k, v in prompt["context"].items()):
@@ -1232,8 +1227,6 @@ class SeatRunner:
         if menu_version is not None and menu_version != session.engine.state.state_version:
             self._plans.pop(mid, None)
             return "again"
-        if self.table.combat._read_metadata(mid, session).get("paused"):
-            return None
         pending = state.get("pending_action")
         menu = state.get("menu") or {}
         human_action = bool(menu.get("manual") and not self._model_owner(rows, state, menu.get("actor_id")))

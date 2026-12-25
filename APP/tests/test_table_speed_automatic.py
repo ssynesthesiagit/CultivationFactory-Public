@@ -171,7 +171,7 @@ def test_one_authorized_start_two_tabs_observe_without_driving_and_activity(tmp_
     verified(combat, mid)
 
 
-@pytest.mark.parametrize("change", ["pause", "seat", "stop"])
+@pytest.mark.parametrize("change", ["pause", "seat"])
 def test_queued_control_commands_stop_between_commits(tmp_path, monkeypatch, change):
     combat, table, mid, ai = boundary(tmp_path)
     runner = SeatRunner(table)
@@ -189,8 +189,6 @@ def test_queued_control_commands_stop_between_commits(tmp_path, monkeypatch, cha
         before = (combat._match_dir(mid) / "Journal.ndjson").read_bytes()
         if change == "seat":
             runner.set_seat(mid, ai, "MANUAL")
-        elif change == "stop":
-            table.control(mid, "pause")  # existing combat Stop authority
         else:
             runner.set_paused(mid, True)
         release.set()

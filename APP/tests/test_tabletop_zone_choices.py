@@ -5,8 +5,7 @@ from combat.tabletop_service import TabletopService
 from tests.darkness_fight_support import ME, QI, _fight, _do
 
 
-@pytest.mark.parametrize("mode,expected", [("MANUAL", []), ("SUGGESTED", []), ("MANUAL_AI_BRIDGE", []),
-                                          ("LOCAL_AUTO", ["Hungry Darkness"]), ("API_AUTO", ["Hungry Darkness"]), (None, [])])
+@pytest.mark.parametrize("mode,expected", [("MANUAL", []), ("SUGGESTED", []), ("LOCAL_AUTO", ["Hungry Darkness"]), (None, [])])
 def test_unchosen_shape_matches_controller_and_table_marker(mode, expected):
     engine = _fight()
     engine.typed_control_modes = {ME: mode} if mode else {}

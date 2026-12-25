@@ -149,7 +149,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
       renderTokens: viewer.renderTokens, resumeServerPrompt: viewer.resumeServerPrompt,
       render: state => {app.state = state; viewer.reconcileViewerIdentity();}});
     vm.runInContext(functionSource('loadSeats'), ctx);
-    for (const declaration of ['async function loadMatch(', 'async function readTableState(', 'async function refresh(',
+    for (const declaration of ['function recallMarks()', 'async function loadMatch(', 'async function readTableState(', 'async function refresh(',
       'function tokenIdsKey(', 'function rememberedTokenIds(',
       'function closeLoadedFight(', 'async function handleUnavailableFight(']) {
       const start = source.indexOf(declaration);

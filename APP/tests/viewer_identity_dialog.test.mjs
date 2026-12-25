@@ -140,14 +140,24 @@ test('a question that waits while nobody is chosen is asked once a fighter is', 
   assert.deepEqual(h.prompts, [pending_action]);
 });
 
+test('the marks of earlier blows appear once somebody looks at the fight', async () => {
+  const h = createTableHarness({state:tableState([actor('own',OUT)]),initialize:false}), drawn = [];
+  h.board.recall = events => drawn.push(events);
+  assert.equal(await h.loadMatch('match'), true);
+  assert.equal(drawn.length, 0);
+  h.selectGMView();
+  h.selectGMView();
+  assert.equal(drawn.length, 1);
+});
+
 test('a new fight between computer players begins once somebody watches it, an old one waits for Play', async () => {
   for (const fresh of [true, false]) {
     const h = createTableHarness({state:tableState([actor('own',OUT,{controller_mode:'LOCAL_AUTO'})]),initialize:false});
     const played = [], timers = [];
-    const {scheduleAutoPlay, applyViewerChange} = production(h, ['scheduleAutoPlay', 'applyViewerChange'], {
+    const {scheduleAutoPlay, applyViewerChange} = production(h, ['scheduleAutoPlay', 'recallMarks', 'applyViewerChange'], {
       ...renderBindings, scheduleAutoPlay:undefined, play:() => played.push(1), setTimeout:run => timers.push(run),
       serverDriving:() => false, automaticSlot:() => false, isManualActor:() => false, hasManualFighter:() => false,
-      viewerStore:h.viewerStore, NO_FOG_VIEW:'none', DEFAULT_FOG_VIEW:'own', resetViewerPresentation() {}, menuHere:() => null, resumeServerPrompt() {},
+      board:h.board, viewerStore:h.viewerStore, NO_FOG_VIEW:'none', DEFAULT_FOG_VIEW:'own', resetViewerPresentation() {}, menuHere:() => null, resumeServerPrompt() {},
     });
     const settle = () => { while (timers.length) timers.shift()(); };
     h.app.newFight = fresh ? 'match' : null;

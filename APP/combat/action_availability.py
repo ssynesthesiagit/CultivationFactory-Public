@@ -27,8 +27,6 @@ def describe(engine, menu, *, presentation=None):
     selected = loadout.button_action_sources(engine, actor) if actor is not None else {}
     reasons = _describe(engine, menu, actor, selected) if actor is not None else {}
     fallback = {
-        "historical_mode": "Unavailable while viewing an earlier turn.",
-        "match_paused": "The fight is paused. Resume it before taking an action.",
         "actor_inactive": "This fighter cannot act while inactive.",
         "not_current_actor": "Wait for this fighter's turn.",
     }

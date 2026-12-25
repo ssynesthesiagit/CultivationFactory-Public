@@ -275,7 +275,7 @@ def capture(base: dict[str, Any]) -> None:
 
 
 def automatic(engine: Any, actor: Any) -> bool:
-    return (getattr(engine, "typed_control_modes", {}) or {}).get(actor.owner_id or actor.entity_id) in {"LOCAL_AUTO", "API_AUTO"}
+    return (getattr(engine, "typed_control_modes", {}) or {}).get(actor.owner_id or actor.entity_id) == "LOCAL_AUTO"
 
 
 def _item_family(source: str) -> str:
@@ -519,7 +519,7 @@ def enabled_variant(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
     if not parent_id or action.owner_id != actor.entity_id:
         return None
     mode = (getattr(engine, "typed_control_modes", {}) or {}).get(actor.entity_id)
-    if mode not in {"MANUAL", "SUGGESTED", "MANUAL_AI_BRIDGE"}:
+    if mode not in {"MANUAL", "SUGGESTED"}:
         return None  # No recorded human seat: preserve legacy engine/AI catalogs.
     from .catalog_queries import catalog_fact
     for group in variant_modifiers(action, catalog_fact(engine, "modifier_index", lambda catalog: modifier_index(catalog.values()))):
